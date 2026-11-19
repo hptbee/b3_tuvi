@@ -1,0 +1,104 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+  "reviewedDigest": "9c844033fbdcd1c5921e34aca9fdc956cce3845b54cf838d964760487d7976c7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T07:36:26Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:581 clause 七殺同克二三妻 (Thất Sát đồng khắc nhị tam thê -> hình khắc hai đến ba đời vợ). sourceExplanationVi, exclusionVi, and relationNoticeVi accurately cite the J2:581 opener and Tham Lang limb, the J2:581 aggravating malefic tail (加羊陀火鈴空劫更克), the reciprocal J2:590 Thất Sát entry, and the Phu Thê supporting-star entries J2:592-598.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi quotes a contiguous span from J2:590 (“Vũ Khúc đồng diệc khắc, hoặc trì thú miễn hình, Liêm Trinh chủ sinh ly, gia Dương Đà Hỏa Linh Không Kiếp khắc tam thê”) that includes the adjacent Liêm Trinh co-host clause (Liêm Trinh chủ sinh ly) alongside the Vũ Khúc reciprocal clause and trailing malefic tail. While faithful to the literal J2:590 line, noting or eliding the intervening Liêm Trinh limb when revising would keep the reciprocal notice focused strictly on Vũ Khúc – Thất Sát.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(phu_the, vu_khuc) and same_palace(phu_the, [vu_khuc, that_sat]) (structurally Mão/Dậu [4, 10]), with no added brightness or branch filter. exclusionVi faithfully reflects both encoded UNRESOLVED exclusion arms: CO-1 across all 11 Phu Thê supporting stars in J2:592-598 (van_xuong, van_khuc, ta_phu, huu_bat, thien_khoi, thien_viet, loc_ton, kinh_duong, da_la, hoa_tinh, linh_tinh) vs REPORT_BOTH, and B3-ADJ-v1-016 / P2-KIAN opposite-palace UNRESOLVED for the six malefics vs HOST_ONLY, while accurately explaining why the same-polarity aggravating tails in J2:581 (cánh khắc) and J2:590 (khắc tam thê) are not polarity-reversing exclusions.",
+          "locator": "conditionVi; exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Because Phu Thê J2:592-598 has standalone entries for the four sát stars (Kình, Đà, Hỏa, Linh) but not Địa Không / Địa Kiếp, host-palace Địa Không / Địa Kiếp alone do not withhold this adverse reading under CO-1, whereas opposite-palace Địa Không / Địa Kiếp withhold it as UNRESOLVED under $.items[1] (B3-ADJ-v1-016). exclusionVi accurately mirrors every AST leaf and fails closed on opposite-palace malefics.",
+          "locator": "definition.exclusion; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Full classical adverse polarity of 七殺同克二三妻 (hình khắc hai đến ba đời vợ), 兇娶因妻去產, 更克, and 克三妻 is preserved intact without euphemism or softening per OD-INTERP-02, while preserving the favourable Tham Lang limb (chiêu trì vô hình) and late-marriage mitigation limb (hoặc trì thú miễn hình) as separate classical statements.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (bối khắc, trì thú, nhân thê đắc tài, nhân thê khứ sản, hình khắc) are natural and accurate, with zero Han characters and zero raw internal identifiers in publicContent.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi misstates the KONG-B alternative under servedUnder MDC-P2SETS/1#P2-KONG (DECISION-RECORD:P2-SETS) as “với cặp Không – Kiếp dùng Địa Không, Địa Kiếp và công bố phương án KONG-B mở khả năng gộp Thiên Không”. Across the authoritative P2-SETS contract chain (P2_DECISION_CONTRACT_SETS.md S6, RECOMMENDED_DECISIONS.md, ID-HAO-KONG.md, P2-SETS.primary-analysis.md, P2-SETS.adversarial-review.md), KONG-B is specifically the Tuần/Triệt (Triệt Lộ Không Vong / Tuần Không) reading of 空亡, whereas reading Không Kiếp to include Thiên Không is a separate alternative (D-04 Option C in D-04-KONG-IDENTITIES.md from J2:92 天空地劫屬火). Describing KONG-B in served public prose as opening the inclusion of Thiên Không contradicts the cited P2-SETS decision record and misstates the open domain alternative.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Open conventions CO-1 (REPORT_BOTH) and B3-ADJ-v1-016 / P2-KIAN (HOST_ONLY), the non-applied J2:581 limbs, the aggravating malefic tails in J2:581/J2:590, and the separate reciprocal J2:590 Thất Sát clause are otherwise disclosed transparently without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the severe marital-affliction statement as classical astrological commentary rather than a deterministic prediction of divorce, bereavement, or remarriage count; no unsupported personal predictions appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Phu Thê, J2:581, J2:590, J2:592-598) is accurate, unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected under disputes_and_gaps (MEDIUM). P2:vu_khuc:phu_the:1 faithfully translates J2:581 七殺同克二三妻 with full adverse polarity per OD-INTERP-02, accurately handles the non-excluding aggravating malefic tails in J2:581/J2:590, and matches its AST condition and CO-1 / B3-ADJ-v1-016 exclusion arms, but publicContent.exclusionVi misstates KONG-B under MDC-P2SETS/1#P2-KONG as opening the inclusion of Thiên Không (“mở khả năng gộp Thiên Không”), whereas in DECISION-RECORD:P2-SETS KONG-B is the Tuần/Triệt (Triệt Lộ Không Vong / Tuần Không) alternative for 空亡 (Thiên Không belongs to D-04 Option C). Revise exclusionVi to describe KONG-B accurately as the Tuần/Triệt alternative or name KONG-B without the erroneous Thiên Không gloss.",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session (conversation a1cb2515-9a2f-4859-853b-50b92584d530, agent w7-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE.json at digest 9c844033fbdcd1c5921e34aca9fdc956cce3845b54cf838d964760487d7976c7 against derived-juan2.txt (J2:581, J2:590, J2:592-598), P2-SETS.ai-delegated.v2.json, P2_DECISION_CONTRACT_SETS.md, ID-HAO-KONG.md, D-04-KONG-IDENTITIES.md, INTERPRETATION_EDITORIAL_POLICY.md, RELEASE_GOVERNANCE_V2.md, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -2,13 +2,13 @@
 
 ## Active execution roadmap — Knowledge Activation, Wave 7
 
-Baseline `1b85149418cd86b6eba31e4d691430bdb23a0a3a` (#810); [current status](CURRENT_STATUS.md) and [coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) give evidence and ownership. Prior Wave 5/6 plans below are historical.
+Base `0bc7f1589cee05ee33382d1790ccd862e128edc7` (+ Anti 1 Wave 7 `5`-cell Chính Tinh release -> `215/226` V3, `152/168` cells); [current status](CURRENT_STATUS.md) and [coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) give evidence and ownership. Prior Wave 5/6 plans below are historical.
 
 | Priority / owner | Dependencies and acceptance |
 | --- | --- |
-| Owner readiness / Anti 1 | Prepare actionable MDC-SUPCTX/1 decision first; verify actual Owner instruction, exact approved scope, reviewed pins, authority and regressions before activation. All seven pending contracts remain inert. |
-| Supporting pipeline / Anti 1 with Anti 2 on resumption | After applicable adoption, preflight independent batches with exact dependencies, witnesses, source and rights eligibility; release only after independent editorial and runtime gates. SUPBR, SUPSET and SUPGRP follow their own decisions; no adoption is implied. |
-| Major-star coverage / Anti 1 | Address 21 remaining cells using source, expert and applicable decision evidence; no fabricated coverage or releases. |
+| Owner readiness / Anti 1 | Prepare actionable MDC-SUPCTX/1 decision first; verify actual Owner instruction, exact approved scope, reviewed pins, authority and regressions before activation. Confirmed on `0bc7f158` (`0` open PRs/issues) that all seven pending contracts (`MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPSET/1`, `MDC-SUPGRP/1`, `MDC-D2/1`, `MDC-D4/1`, `MDC-D7/1`) currently have no explicit Owner adoption and remain inert. |
+| Supporting pipeline / Anti 1 with Anti 2 on resumption | After applicable adoption, preflight independent batches from existing Batches A–N (`105` cohorts / `100` cells) and Batch O (`2` `Q1b` specs) with exact dependencies, witnesses, source and rights eligibility; release only after independent editorial and runtime gates. SUPBR, SUPSET and SUPGRP follow their own decisions; no adoption is implied. |
+| Major-star coverage / Anti 1 | Completed `5` newly clean cells under active `AUTHORITY_V2` (`147 -> 152/168` = `90.48%`); address the `16` remaining cells (`BD1: 4`, `BD3: 1`, `BOD: 4`, `SL: 3`, `NS: 4`) using source, expert (`HW-*`) and applicable decision evidence; no fabricated coverage or releases. |
 | Formation / Anti 3 on resumption, Anti 1 release | FD-P3-28 requires D-2, fixed source/definition digests, witnesses and independent editorial review. Structural matching is not publication. |
 | M6/M7 / Anti 1 and Anti 3 on resumption | Preserve uncertainty and school attribution; D-4 and D-3/D-7 respectively gate eligible integration. No public synthesis or temporal prose without authorization. |
 | Product QA / Anti 1, Codex support | Verify chart-to-authorized-reading, API/frontend, security and public/private boundaries with exact-SHA evidence. Deployment, Docker and mandatory hosted CI remain deferred; unrun checks remain NOT_RUN. |
