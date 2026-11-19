@@ -4,6 +4,8 @@
 > This document is an executive index and decision-facilitation guide for the project Owner (`hptbee`). **It adopts nothing, activates no contract, authenticates no source, clears no rights, and releases no reading.** Under `AUTHORITY_V2` ([`authorityV2.js`](../../../../backend/src/knowledge/semantics/domainContracts/authorityV2.js)), a contract activates **only** after the Owner posts an explicit comment on a GitHub PR/issue and a reviewed PR merges the populated record, scope extension, `adoptionPins.v2.json` pin, and `V3_DOMAIN_AUTHORITY_V2_BASE` advance to `main`.
 >
 > **Wave 5 Consolidated 7-Contract Decision Package (`+` Extended Blockers):** See [**`OWNER_WAVE5_DECISION_PACKAGE.md`**](./OWNER_WAVE5_DECISION_PACKAGE.md) for the single concise, decision-ready Wave 5 package covering `MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1`, `MDC-D2/1` (`FD-P3-28` / `P3C-28-02` pilot across both `p3FormationPilotReadiness.js` `#773` and `fdP328Pilot.js` `#764`), `MDC-D4/1` (bounded `method: 'NONE'` synthesis), `MDC-D7/1` (Natal-First `LUU_THAI_TUE` pointer), and the `SUP-EXT-BLOCKERS` extended rulings (`OD-SUPBR-EXT-01`, `OD-SUP-VERB-HAO-01`, `OD-SUP-THAN-01`, `OD-SUP-W1-LEADS-01` `#772`) with verified LF SHA-256 digests and a 1-click consolidated approval comment (`OD-WAVE5-ALL-01`).
+>
+> **Wave 7 Concise Action Request (`MDC-SUPCTX/1` First):** See [**`OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md`**](./OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md) and the live [Wave 7 Phase A Supporting Release Queue](../../../engineering/release-preparation/supporting-wave7-release-queue/README.md) for the prioritized Wave 7 Owner decision options (`MDC-SUPCTX/1` `["S1","S2","S3"]` narrowest entry vs staged bundle).
 
 ---
 
