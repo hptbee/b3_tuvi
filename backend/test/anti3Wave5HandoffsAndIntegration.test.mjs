@@ -24,9 +24,15 @@ import {
     PILOT_DEFINITION_ID,
     EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1,
     EXPECTED_PHIEM_THUY_PASSAGE_DIGEST,
+    PILOT_WITNESS_SPECS,
+    REQUIRED_PILOT_SERVED_UNDER_KEYS,
+    buildP3PilotReviewBundle,
     evaluateP3PilotRuntimeGate,
+    simulateP3PilotReleaseEligibility,
+    verifyP3PilotCandidatePackage,
     verifyP3PilotStructuralWitnesses,
 } from '../src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
+import { AI_RUBRIC_VERSION, DIMENSIONS } from '../src/knowledge/stars/aiReleasePolicy.js';
 import {
     buildControlledM6SynthesisReadiness,
     buildReleasedSynthesis,
@@ -43,6 +49,7 @@ import {
     FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1,
     FD_P3_28_EXPECTED_PASSAGE_DIGEST,
     FD_P3_28_PILOT_GOVERNANCE_LOCKS,
+    FD_P3_28_PILOT_WITNESSES,
     inspectFdP328PilotArtifacts,
     evaluateFdP328OnChart,
 } from '../private/integrationHub/fdP328Pilot.js';
@@ -316,6 +323,47 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
         const anti1Witnesses = verifyP3PilotStructuralWitnesses({ repoRoot: REPO_ROOT });
         assert.equal(anti1Witnesses.ok, true);
         assert.equal(anti1Witnesses.valid, true);
+
+        const anti1PkgCheck = verifyP3PilotCandidatePackage({ repoRoot: REPO_ROOT });
+        assert.equal(anti1PkgCheck.ok, true);
+        assert.equal(anti1PkgCheck.valid, true);
+        assert.equal(anti1PkgCheck.status, 'VERIFIED_PRE_ADOPTION_READY');
+        assert.equal(anti1PkgCheck.definitionDigest, FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1);
+
+        const reviewBundle = buildP3PilotReviewBundle({ repoRoot: REPO_ROOT });
+        assert.equal(reviewBundle.ok, true);
+        assert.equal(reviewBundle.contentDigest, 'bb44c3ba7ba924ad7b91915a1239ff97942c91bb2ef4bd0ec0d8f8d7af950814');
+        assert.equal(reviewBundle.bundleDigest, '30ed703f51746cd98884ebc3849c7b1e5d855bd3bb7354d6e7f0ae0e1448ee12');
+
+        const simulatedApprovedReview = {
+            decision: 'approved',
+            reviewedDigest: reviewBundle.contentDigest,
+            rubricVersion: AI_RUBRIC_VERSION,
+            dimensions: Object.fromEntries(DIMENSIONS.map((d) => [d, { verdict: 'PASS', findings: [] }])),
+        };
+
+        // Cross-run all 4 Anti 1 witnesses through Anti 3 evaluateFdP328OnChart
+        for (const spec of PILOT_WITNESS_SPECS) {
+            const anti3Res = evaluateFdP328OnChart(spec.birthInput);
+            assert.equal(anti3Res.ok, true, `Anti 3 evaluateFdP328OnChart failed on Anti 1 witness ${spec.witnessId}`);
+            assert.equal(anti3Res.structuralStatus, spec.expectedFormationStatus, `Structural parity mismatch on ${spec.witnessId}`);
+            assert.equal(anti3Res.d2Policy.status, spec.expectedD2InertStatus, `Inert D-2 parity mismatch on ${spec.witnessId}`);
+            assert.equal(anti3Res.publication, 'WITHHELD');
+            assert.equal(anti3Res.interpretationAllowed, false);
+        }
+
+        // Cross-run all 6 Anti 3 witnesses through Anti 1 simulateP3PilotReleaseEligibility
+        for (const w of [...FD_P3_28_PILOT_WITNESSES.positive, ...FD_P3_28_PILOT_WITNESSES.negative]) {
+            const anti1Sim = simulateP3PilotReleaseEligibility({
+                repoRoot: REPO_ROOT,
+                simulatedActiveKeys: REQUIRED_PILOT_SERVED_UNDER_KEYS,
+                simulatedReview: simulatedApprovedReview,
+                birthInput: w.input,
+            });
+            assert.equal(anti1Sim.ok, true, `Anti 1 simulateP3PilotReleaseEligibility failed on Anti 3 witness ${w.witnessId}`);
+            assert.equal(anti1Sim.chartStatus, w.expectedStatus, `Chart status parity mismatch on ${w.witnessId}`);
+            assert.equal(anti1Sim.availability, w.expectedStatus === 'APPLIES' ? 'released' : 'no_applicable');
+        }
 
         // 3. Anti 3 m6EvidenceBridge.js (#767) <-> Anti 1 releasedSynthesis.js (#768)
         const asyncBridge = await buildM6EvidenceBridge(SHARED_BIRTH_INPUT);

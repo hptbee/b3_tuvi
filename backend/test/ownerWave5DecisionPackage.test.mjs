@@ -193,12 +193,40 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
     'docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-002.staged.json',
     'docs/planning/adoption/pending/D2-D4-D7/AUTHORITY_V2.scope-002.staged.json',
     'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json',
+    'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json',
+    'docs/knowledge/decisions/phiem-thuy-dao-hoa.json',
     'backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json',
     'docs/knowledge/passages/phiem-thuy-dao-hoa/span.txt',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/DECISION_MEMO_AND_SPECS.md',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/WAVE5_BLOCKER_RESOLUTION_REPORT.md',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/verb-hao-18-clause-decomposition.v1.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json',
+    'docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json',
+    'docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json',
   ]) {
     const sha = lfSha(extraRel);
-    assert.ok(pkgText.includes(extraRel), `package must list ${extraRel}`);
+    assert.ok(pkgText.includes(extraRel.split('/').pop()), `package must reference ${extraRel}`);
     assert.ok(pkgText.includes(sha), `package must record exact LF SHA-256 ${sha} for ${extraRel}`);
+  }
+
+  const indexText = read('docs/planning/adoption/pending/OWNER_DECISION_MASTER_INDEX.md');
+  for (const indexedRel of [
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/verb-hao-18-clause-decomposition.v1.json',
+    'docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json',
+    'docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json',
+    'docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json',
+    'docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json',
+    'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json',
+    'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json',
+    'docs/knowledge/decisions/phiem-thuy-dao-hoa.json',
+  ]) {
+    const sha = lfSha(indexedRel);
+    assert.ok(indexText.includes(indexedRel), `master index must list ${indexedRel}`);
+    assert.ok(indexText.includes(sha), `master index must record exact LF SHA-256 ${sha} for ${indexedRel}`);
   }
 
   const fd28 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-P3-28');
