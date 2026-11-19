@@ -1,0 +1,763 @@
+{
+  "schema": "b3.wave6-sa04-supgrp-k-audit/1",
+  "workstreamId": "SA-04",
+  "title": "Wave 6 SA-04 SUPGRP Batch K Co-Host/Group & W1 Evidence Audit (Khoc-Hu J1 Q&A, Xuong-Khuc J2:568, Van Khuc W1 v2_f0025 Restoration)",
+  "sourceAnti": "Anti 2",
+  "targetAnti": "Anti 1",
+  "bidirectionalPartnerAnti": "Anti 3",
+  "designatedIntegrationWriter": "Anti 1",
+  "baselineMainCommit": "44800b32",
+  "batchBaselineCommit": "af2cc7a0",
+  "status": "PENDING_CONTRACT_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "governance": {
+    "editorialReview": "REVIEW_NOT_PERFORMED",
+    "runtimeAuthorization": "INERT_FAIL_CLOSED",
+    "authorityPins": {
+      "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+      "v2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864"
+    },
+    "singleIntegrationWriter": "Anti 1",
+    "mdcSupContractsUnmodified": true,
+    "supGrpCohostOnlyEnforced": true,
+    "modernCopyrightedSynthesisUsed": false
+  },
+  "inputs": {
+    "batchK": {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
+      "lfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "schema": "b3.supporting-wave5-release-batch/1",
+      "batchId": "batch-k-supgrp-cohost-ready",
+      "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
+      "candidateCount": 7,
+      "distinctCellCount": 7,
+      "verifiedWitnessControlCount": 37
+    },
+    "supgrpPreparedCohorts": {
+      "path": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+      "lfSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+      "schema": "b3.supporting-supgrp-prepared-cohorts/1",
+      "cohortCount": 4,
+      "supplementalNegativeControlCount": 8
+    },
+    "wave14PreparedCohorts": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "lfSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "batchKExtractedUnits": [
+        "P2:van_khuc:huynh_de:1",
+        "P2:van_khuc:phuc_duc:1",
+        "P2:van_xuong:huynh_de:1"
+      ]
+    },
+    "najW1Wave3SupportingAudit": {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+      "lfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5",
+      "schema": "b3.naj-w1-wave3-supporting-audit/1",
+      "mandatoryIsolationGroupCount": 6
+    },
+    "sourceFiles": {
+      "qingKuXuJ1": {
+        "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+      },
+      "derivedJuan2": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "w1Juan4RestorationsWave13": {
+        "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd"
+      }
+    }
+  },
+  "summary": {
+    "totalCohorts": 7,
+    "distinctCells": 7,
+    "netNewReleasedCellImpactCeiling": 7,
+    "v3SiblingOverlapCount": 0,
+    "cleanEvaluatableCohorts": 7,
+    "hasUnresolvedLeafCohorts": 0,
+    "maxContractsOnSingleCohort": 3,
+    "all4ContractsSingleCohortCount": 0,
+    "totalBatchWitnessControls": 37,
+    "supplementalSoloAndAbsentNegativeControls": 8,
+    "subLaneCount": 3,
+    "subLaneK1Cohorts": 4,
+    "subLaneK2Cohorts": 2,
+    "subLaneK3Cohorts": 1,
+    "preflightValidationErrors": 0,
+    "preflightConflicts": 0,
+    "anti1ReviewPackageSha256": "bccfdfcc3d70e157de900d9badc69803e24709349e158c46d3d4d8e47ed6bfa3"
+  },
+  "subLanes": [
+    {
+      "subLaneId": "SUB_LANE_K1_KHOC_HU_J1_COHOST",
+      "label": "Sub-Lane K1: 4 Khốc–Hư Co-Host Cohorts (Mệnh & Phụ Mẫu) under MDC-SUPGRP/1 Alone + TOAN_THU_WIKISOURCE_J1",
+      "unitIds": [
+        "P2:thien_hu:menh:1",
+        "P2:thien_hu:phu_mau:1",
+        "P2:thien_khoc:menh:1",
+        "P2:thien_khoc:phu_mau:1"
+      ],
+      "distinctCells": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau"
+      ],
+      "cohortCount": 4,
+      "distinctCellCount": 4,
+      "netNewCells": 4,
+      "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+      "pairStars": [
+        "thien_khoc",
+        "thien_hu"
+      ],
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "sourceFamily": "TOAN_THU_J1_QA",
+      "originSourceTag": "TOAN_THU_WIKISOURCE_J1",
+      "sourceFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "sourceFileSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "primaryLocator": "J1:KHOC_HU#L3",
+      "lineNumber": 3,
+      "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+      "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "cohostGeometricTheorem": "Under annual earthly-branch placement (Thien Khoc from Ngo counter-clockwise by birth year; Thien Hu from Ngo clockwise by birth year), Khoc and Hu co-host strictly in Ngo (Ty year) or Ty (Ngo year). Solo Thien Khoc (without Thien Hu) and solo Thien Hu (without Thien Khoc) evaluate to DOES_NOT_APPLY (NO_MATCH: COHOST_PAIR_INCOMPLETE or HOST_ABSENT) under MDC-SUPGRP/1 CO_HOST_ONLY.",
+      "witnessControlCount": 16,
+      "supplementalNegativeControlCount": 8,
+      "unlockCondition": "Unlocks immediately upon Owner adoption of MDC-SUPGRP/1 (MDC-SUPGRP/1#SUP-GRP) alone (subsetMask 4) plus TOAN_THU_WIKISOURCE_J1 source-scope registration and 2 independent default-tier Gemini editorial approvals."
+    },
+    {
+      "subLaneId": "SUB_LANE_K2_XUONG_KHUC_HUYNH_DE_PURE_J2",
+      "label": "Sub-Lane K2: 2 Xương–Khúc Huynh Đệ Co-Host Cohorts under MDC-SUPGRP/1 + MDC-SUPCTX/1 (Pure J2:568 / WS J2:571)",
+      "unitIds": [
+        "P2:van_khuc:huynh_de:1",
+        "P2:van_xuong:huynh_de:1"
+      ],
+      "distinctCells": [
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ],
+      "cohortCount": 2,
+      "distinctCellCount": 2,
+      "netNewCells": 2,
+      "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+      "pairStars": [
+        "van_xuong",
+        "van_khuc"
+      ],
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "sourceFamily": "TOAN_THU_J2",
+      "originSourceTag": "J2",
+      "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "primaryLocator": "J2:568",
+      "secondaryCorpusNote": "Bound to derived-juan2.txt line 568 (corresponds to Juan 2 Huynh De section WS/classical J2:571 locus).",
+      "lineNumber": 568,
+      "lineText": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+      "lineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+      "cohostGeometricTheorem": "Across all 2,880 Xuong-Khuc co-host charts (Suu at Dau hour, Mui at Mao hour), Dia Khong and Dia Kiep always occupy adjacent Dan/Than palaces (0/2,880 in self or tam phuong tu chinh); across 378 Huynh De co-host charts over 60 years, 0/378 have Kinh/Da/Hoa/Linh solely in tam hop without also hitting host or opposite palace.",
+      "forbiddenBrightness5Compliance": {
+        "vanXuongInForbiddenBrightness5": true,
+        "brightnessOpInvoked": false,
+        "supBrDecisionRequired": false,
+        "mitigationBranchDisclosure": "MITIGATION_BRANCH_OUTSIDE_SUPBR: When Kinh Duong, Da La, Hoa Tinh, or Linh Tinh appear in Huynh De, unit excludes (SUP_EX1_ADVERSE_TAIL_IN_HOST) to protect against false positive; the fallback distinction (廟旺不克 vs 陷宮孤單) is disclosed and awaits Van Xuong SUPBR coverage."
+      },
+      "witnessControlCount": 14,
+      "supplementalNegativeControlCount": 0,
+      "unlockCondition": "Immediately release-eligible on pure J2 once MDC-SUPGRP/1 + MDC-SUPCTX/1 are adopted (subsetMask 5) and 2 independent default-tier Gemini editorial reviews approve!"
+    },
+    {
+      "subLaneId": "SUB_LANE_K3_VAN_KHUC_PHUC_DUC_W1_RESTORATION",
+      "label": "Sub-Lane K3: 1 W1 Primary Restoration Cohort (P2:van_khuc:phuc_duc:1) under MDC-SUPBR/1 + MDC-SUPCTX/1 + MDC-SUPSET/1 + W1_V2_F0025_PRIMARY_RESTORATION",
+      "unitIds": [
+        "P2:van_khuc:phuc_duc:1"
+      ],
+      "distinctCells": [
+        "van_khuc:phuc_duc"
+      ],
+      "cohortCount": 1,
+      "distinctCellCount": 1,
+      "netNewCells": 1,
+      "attributionMode": "INDIVIDUAL_HOST_STAR",
+      "pairStars": [],
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1",
+        "MDC-SUPSET/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "extraRegistrationBlockers": [
+        "W1_V2_F0025_PRIMARY_RESTORATION",
+        "W1_BRIGHTNESS_TABLE_CROSS_CHECK",
+        "SUPCTX_W1_RESTORATION_SCOPE"
+      ],
+      "sourceFamily": "W1_NAJ",
+      "originSourceTag": "W1_NAJ",
+      "sourceFile": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+      "sourceFileSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+      "primaryLocator": "W1:v2_f0025_L#L13",
+      "policyNoteLocator": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt#L26",
+      "w1FrameRef": "NAJ W1 子060-0001 冊2 (v2.list) v2_f0025 L (crop_v2_f0025_vankhuc.jpg)",
+      "replacesOmissionAt": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:806-807",
+      "omittedBetweenJ2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "w1VsQingCorruptionNote": "NAJ W1 Juan 4 folio v2_f0025 L restores the dedicated solo 文曲 Phúc Đức entry (`1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜`, w1_juan4_restorations_wave13.txt#L13..L26) omitted between DJ2:806 (`文昌加吉星入廟享福快樂...`) and DJ2:807 (`左輔加吉星享福獨守...`) and distinct from the `文曲獨守福德` -> `文昌` corruption locus at Qing DJ2:684.",
+      "lineNumber": 13,
+      "lineText": "1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+      "lineSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+      "clause": "文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+      "clauseSha256": "d228bd03e3dca99334a739d7b8a260dc7324f92c0383bedd731ecfe43848e64c",
+      "selfExclusionApplied": true,
+      "selfExclusionStarIds": [
+        "van_khuc"
+      ],
+      "witnessControlCount": 7,
+      "supplementalNegativeControlCount": 0,
+      "unlockCondition": "Decision-key gates unlock under the Trio subset MDC-SUPBR/1 + MDC-SUPCTX/1 + MDC-SUPSET/1 (subsetMask 11, does not require MDC-SUPGRP/1), while canonical V3 registration additionally requires clearing W1_V2_F0025_PRIMARY_RESTORATION, W1_BRIGHTNESS_TABLE_CROSS_CHECK, and SUPCTX_W1_RESTORATION_SCOPE."
+    }
+  ],
+  "supplementalNegativeControlsAudit": {
+    "sourceFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+    "sourceFileSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+    "totalControls": 8,
+    "semanticRule": "CO_HOST_ONLY — Under MDC-SUPGRP/1#SUP-GRP, joint pair clauses for [thien_khoc, thien_hu] require both stars simultaneously present in the target functional palace. Solo thien_khoc (without thien_hu) and solo thien_hu (without thien_khoc) evaluate to DOES_NOT_APPLY (NO_MATCH: COHOST_PAIR_INCOMPLETE when host is present alone, or HOST_ABSENT when only partner is present).",
+    "controls": [
+      {
+        "unitId": "P2:thien_khoc:menh:1",
+        "controlKey": "soloThienHu",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 13, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 6,
+        "branchName": "Tị",
+        "thienKhocPresent": false,
+        "thienHuPresent": true,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_khoc@menh",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_khoc:menh:1",
+        "controlKey": "bothAbsent",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 1, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 12,
+        "branchName": "Hợi",
+        "thienKhocPresent": false,
+        "thienHuPresent": false,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_khoc@menh",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:menh:1",
+        "controlKey": "soloThienHu",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 13, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 6,
+        "branchName": "Tị",
+        "thienKhocPresent": false,
+        "thienHuPresent": true,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "COHOST_PAIR_INCOMPLETE",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:menh:1",
+        "controlKey": "bothAbsent",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 1, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 12,
+        "branchName": "Hợi",
+        "thienKhocPresent": false,
+        "thienHuPresent": false,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_hu@menh",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_khoc:phu_mau:1",
+        "controlKey": "soloThienHu",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 15, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 6,
+        "branchName": "Tị",
+        "thienKhocPresent": false,
+        "thienHuPresent": true,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_khoc@phu_mau",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_khoc:phu_mau:1",
+        "controlKey": "bothAbsent",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 1, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 1,
+        "branchName": "Tí",
+        "thienKhocPresent": false,
+        "thienHuPresent": false,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_khoc@phu_mau",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "controlKey": "soloThienHu",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 15, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 6,
+        "branchName": "Tị",
+        "thienKhocPresent": false,
+        "thienHuPresent": true,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "COHOST_PAIR_INCOMPLETE",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "controlKey": "bothAbsent",
+        "input": { "name": "c", "day": 1, "month": 1, "year": 1984, "hour": 1, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 1,
+        "branchName": "Tí",
+        "thienKhocPresent": false,
+        "thienHuPresent": false,
+        "liveAuthorityStatus": "UNRESOLVED",
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_hu@phu_mau",
+        "directEvalSupGrpCohostResult": "NO_MATCH",
+        "directEvalSupGrpCohostReason": "COHOST_PAIR_INCOMPLETE"
+      }
+    ],
+    "primarySoloThienKhocCounterparts": [
+      {
+        "unitId": "P2:thien_khoc:menh:1",
+        "controlKey": "negative",
+        "input": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 12, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "thienKhocPresent": true,
+        "thienHuPresent": false,
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:menh:1",
+        "controlKey": "negative",
+        "input": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 12, "gender": "nam" },
+        "targetPalace": "menh",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "thienKhocPresent": true,
+        "thienHuPresent": false,
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_hu@menh"
+      },
+      {
+        "unitId": "P2:thien_khoc:phu_mau:1",
+        "controlKey": "negative",
+        "input": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 14, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "thienKhocPresent": true,
+        "thienHuPresent": false,
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "COHOST_PAIR_INCOMPLETE"
+      },
+      {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "controlKey": "negative",
+        "input": { "name": "c", "day": 5, "month": 1, "year": 1984, "hour": 14, "gender": "nam" },
+        "targetPalace": "phu_mau",
+        "branchId": 8,
+        "branchName": "Mùi",
+        "thienKhocPresent": true,
+        "thienHuPresent": false,
+        "simulatedSupGrpStatus": "NO_MATCH",
+        "cohostDisposition": "DOES_NOT_APPLY",
+        "simulatedReason": "HOST_ABSENT:thien_hu@phu_mau"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "unitId": "P2:thien_hu:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5faHU6bWVuaDox",
+      "subLaneId": "SUB_LANE_K1_KHOC_HU_J1_COHOST",
+      "starId": "thien_hu",
+      "palace": "menh",
+      "cell": "thien_hu:menh",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J1_QA",
+      "primaryLocator": "J1:KHOC_HU#L3",
+      "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+      "editorialDigestSha256": "6c546368921458eb2fe5cb029d7946251c7ce72a4b29f18b9900c91332fd11da",
+      "p2UnitDigestSha256": "290a253b3028b5d36394b5a4816767bc4e2508822863c489b576263c007aeb43",
+      "candidateDigestSha256": "882627d18078285abaaf1e499f06102ddedaf4b66e959af75f18598179fa4cb6",
+      "witnessControlCount": 4,
+      "supplementalNegativeControlCount": 2,
+      "odH5PhuMauSectionNoticeVerified": false
+    },
+    {
+      "unitId": "P2:thien_hu:phu_mau:1",
+      "candidateToken": "v3u-UDI6dGhpZW5faHU6cGh1X21hdTox",
+      "subLaneId": "SUB_LANE_K1_KHOC_HU_J1_COHOST",
+      "starId": "thien_hu",
+      "palace": "phu_mau",
+      "cell": "thien_hu:phu_mau",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J1_QA",
+      "primaryLocator": "J1:KHOC_HU#L3",
+      "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+      "editorialDigestSha256": "e235760cba744da8d482678f679fc4c0d10715548ccc3d17a4c15a8e3141d7c1",
+      "p2UnitDigestSha256": "cd6d418ada1094b257d996683715c6df36ade7ae4bd088a8b809bf149f067dc5",
+      "candidateDigestSha256": "8fa7767486529dbf804a4b56b78b78a56441558f78bd2073a47d3b9e23879f85",
+      "witnessControlCount": 4,
+      "supplementalNegativeControlCount": 2,
+      "odH5PhuMauSectionNoticeVerified": true
+    },
+    {
+      "unitId": "P2:thien_khoc:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5fa2hvYzptZW5oOjE",
+      "subLaneId": "SUB_LANE_K1_KHOC_HU_J1_COHOST",
+      "starId": "thien_khoc",
+      "palace": "menh",
+      "cell": "thien_khoc:menh",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J1_QA",
+      "primaryLocator": "J1:KHOC_HU#L3",
+      "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+      "editorialDigestSha256": "b16ef362db849630911bf5ca7dec19673f85b9a8ce73e81f0b985a1859ba5211",
+      "p2UnitDigestSha256": "9a95d3a6ca4d8042cedda058856a341afe23e818012a5d0f006da6baeded1563",
+      "candidateDigestSha256": "6447550a0711a3ce6697d260a769f871e7aef8b050f83d34774d9e911227a4bd",
+      "witnessControlCount": 4,
+      "supplementalNegativeControlCount": 2,
+      "odH5PhuMauSectionNoticeVerified": false
+    },
+    {
+      "unitId": "P2:thien_khoc:phu_mau:1",
+      "candidateToken": "v3u-UDI6dGhpZW5fa2hvYzpwaHVfbWF1OjE",
+      "subLaneId": "SUB_LANE_K1_KHOC_HU_J1_COHOST",
+      "starId": "thien_khoc",
+      "palace": "phu_mau",
+      "cell": "thien_khoc:phu_mau",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J1_QA",
+      "primaryLocator": "J1:KHOC_HU#L3",
+      "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+      "editorialDigestSha256": "502e39adeeacecbcc579d816a49b981764509a198037e37c8ed1e7504c22fb58",
+      "p2UnitDigestSha256": "a23752f3d5f76e95914274da3b4864300eeeef7d14e6588edf0a0477f0fb9b6a",
+      "candidateDigestSha256": "3c6f3d9d5353c93c6b91617edfb81c34fb31bcd80d97af9bf717140a9a0fd4ce",
+      "witnessControlCount": 4,
+      "supplementalNegativeControlCount": 2,
+      "odH5PhuMauSectionNoticeVerified": true
+    },
+    {
+      "unitId": "P2:van_khuc:huynh_de:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+      "subLaneId": "SUB_LANE_K2_XUONG_KHUC_HUYNH_DE_PURE_J2",
+      "starId": "van_khuc",
+      "palace": "huynh_de",
+      "cell": "van_khuc:huynh_de",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J2",
+      "primaryLocator": "J2:568",
+      "lineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+      "clauseSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+      "editorialDigestSha256": "84233e1dc51e8c025d8360a3e4a56928563378a5587131233c31b06874379ceb",
+      "p2UnitDigestSha256": "49baed0bfc59aebcfb23b35d167afcb46ec9ddf606442fe44ab2a5dd399a525d",
+      "candidateDigestSha256": "a9b59dbb673c3411f5d8508b1477f2840046ffc885128e7df3503bfa906a55d8",
+      "witnessControlCount": 7,
+      "supplementalNegativeControlCount": 0,
+      "odH5PhuMauSectionNoticeVerified": false
+    },
+    {
+      "unitId": "P2:van_khuc:phuc_duc:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6cGh1Y19kdWM6MQ",
+      "subLaneId": "SUB_LANE_K3_VAN_KHUC_PHUC_DUC_W1_RESTORATION",
+      "starId": "van_khuc",
+      "palace": "phuc_duc",
+      "cell": "van_khuc:phuc_duc",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1",
+        "MDC-SUPSET/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "extraRegistrationBlockers": [
+        "W1_V2_F0025_PRIMARY_RESTORATION",
+        "W1_BRIGHTNESS_TABLE_CROSS_CHECK",
+        "SUPCTX_W1_RESTORATION_SCOPE"
+      ],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "W1_NAJ",
+      "primaryLocator": "W1:v2_f0025_L#L13",
+      "lineSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+      "clauseSha256": "d228bd03e3dca99334a739d7b8a260dc7324f92c0383bedd731ecfe43848e64c",
+      "editorialDigestSha256": "2f14b2e318b1429de7cce6223d197cd2691710809b061de063d3e924dbae7014",
+      "p2UnitDigestSha256": "5a0e9975be160eebe896add196fdffb52f4d26a845afa1fbcf137613081dedb2",
+      "candidateDigestSha256": "8c1f8a8bcdda8e72c596981fcea09af6b26d93f4010b6736d9a5806e17049ee9",
+      "witnessControlCount": 7,
+      "supplementalNegativeControlCount": 0,
+      "odH5PhuMauSectionNoticeVerified": false
+    },
+    {
+      "unitId": "P2:van_xuong:huynh_de:1",
+      "candidateToken": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+      "subLaneId": "SUB_LANE_K2_XUONG_KHUC_HUYNH_DE_PURE_J2",
+      "starId": "van_xuong",
+      "palace": "huynh_de",
+      "cell": "van_xuong:huynh_de",
+      "netNewReleasedCellImpact": 1,
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "extraRegistrationBlockers": [],
+      "hasUnresolvedLeaf": false,
+      "sourceFamily": "TOAN_THU_J2",
+      "primaryLocator": "J2:568",
+      "lineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+      "clauseSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+      "editorialDigestSha256": "84233e1dc51e8c025d8360a3e4a56928563378a5587131233c31b06874379ceb",
+      "p2UnitDigestSha256": "decdf29cc305dc6fa315457b5b526ec41f5e6e7cf44d713472f576f3c7b6d26a",
+      "candidateDigestSha256": "3c71256a8a2fffe43ff122143a11167ec5a837c91e64224d5e6af86b9a126ecc",
+      "witnessControlCount": 7,
+      "supplementalNegativeControlCount": 0,
+      "odH5PhuMauSectionNoticeVerified": false
+    }
+  ],
+  "schoolBoundariesAndQuarantineVerification": {
+    "sourceAuditFile": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+    "sourceAuditFileSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5",
+    "empiricalResearchCeiling": {
+      "sourceResearchedCells": 473,
+      "noSourceCells": 475,
+      "totalInventoryCells": 948,
+      "corpusExhaustedAtCurrentBaseline": true
+    },
+    "supGrpPairOntology": {
+      "contractId": "MDC-SUPGRP/1",
+      "decisionKey": "MDC-SUPGRP/1#SUP-GRP",
+      "reachableCohostPairsCount": 8,
+      "fixedTrineOnlyPairsCount": 2,
+      "barredNeverCohostPairs": [
+        ["kinh_duong", "da_la"],
+        ["thien_khoi", "thien_viet"]
+      ],
+      "batchKTestedCohostPairs": [
+        ["thien_khoc", "thien_hu"],
+        ["van_xuong", "van_khuc"]
+      ]
+    },
+    "strictEditionAndAuthorSeparation": {
+      "tiepLam1581VsNajW1NonIdentityConfirmed": true,
+      "toyoBunkoVII3157HasImage": false,
+      "nguyenPhatLocVsNguyenManhBaoNeverMerged": true,
+      "classDModernCopyrightedTextExcluded": true
+    },
+    "mandatoryIsolationGroups6": [
+      {
+        "groupNumber": 1,
+        "id": "GR-01_THIEN_KHONG_VS_DIA_KHONG",
+        "preserved": true,
+        "rule": "天空 in Toàn Thư (NAJ W1 v1_f0077 R c5, 1581 Tiep Lam 4912) maps strictly to hour-based dia_khong, never thien_khong."
+      },
+      {
+        "groupNumber": 2,
+        "id": "GR-02_LIANGCHONG_HUAGAI",
+        "preserved": true,
+        "rule": "兩重華蓋 is a positional idiom, never equivalent to catalog star hoa_cai."
+      },
+      {
+        "groupNumber": 3,
+        "id": "GR-03_WUQU_GUASU",
+        "preserved": true,
+        "rule": "武曲寡宿 is an idiom/characterization, never equivalent to catalog star qua_tu."
+      },
+      {
+        "groupNumber": 4,
+        "id": "GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS",
+        "preserved": true,
+        "rule": "Classical office/palace phrases 台輔 / 三台 / 八座 are strictly isolated from supporting stars thai_phu, tam_thai, bat_toa."
+      },
+      {
+        "groupNumber": 5,
+        "id": "GR-05_AN_QUANG_THIEN_QUY_SILENCE",
+        "preserved": true,
+        "rule": "an_quang / thien_quy have 0 contextual prose hits in Chinese Toàn Thư (0/722/W1); never invent Toàn Thư readings."
+      },
+      {
+        "groupNumber": 6,
+        "id": "XIAOER_I_72_75_PLUS_GR_07_AND_RETRACTIONS_AND_CLASS_D_IP",
+        "preserved": true,
+        "rule": "Preserve I:72-75 小耗 omission, ID-HAO separation (Bác Sĩ dai_hao vs Thái Tuế tue_pha), P0 retractions (hoa_cai:no_boc, hong_loan:no_boc), DZ1485 exclusion, and strict Class D IP quarantine."
+      }
+    ]
+  }
+}
