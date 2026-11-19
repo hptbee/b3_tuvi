@@ -1498,7 +1498,8 @@ export {
     inspectFdP328PilotArtifacts,
     evaluateFdP328OnChart,
     runFdP328PilotDemonstration,
-    runFdP328PilotDemonstration as verifyFdP328PilotReadiness,
+    verifyFdP328PublicPrivateParity,
+    verifyFdP328PilotReadiness,
 } from './fdP328Pilot.js';
 export const FD_P3_28_UNIT_ID = 'P3:formation:phiem_thuy_dao_hoa:1';
 export const FD_P3_28_PINNED_DIGESTS = Object.freeze({
@@ -1519,6 +1520,7 @@ export {
     runTemporalPilotVectorVerification,
     runTemporalPilotVectorVerification as verifyTemporalBoundaryScenarios,
     runTemporalVectorSuite,
+    verifyM7TemporalAuthorityAndConventions,
 } from './temporalPilot.js';
 export const TEMPORAL_FORBIDDEN_CLAIMS = Object.freeze([
     'datedEvents',
@@ -1539,6 +1541,8 @@ export {
     buildM6EvidenceBridgeSync,
     buildM6EvidenceBridgeSync as evaluateM6ControlledBridge,
     buildM6EvidenceBridge,
+    buildFourLayerEvidenceEnvelope,
+    verifyM6BridgeLiveReleaseParity,
 } from './m6EvidenceBridge.js';
 export const M6_ENVELOPE_KINDS = Object.freeze({
     RELEASED_EDITORIAL_ENVELOPE: 'RELEASED_EDITORIAL_ENVELOPE',
@@ -1557,3 +1561,15 @@ export {
     evaluateGoldenCorpusEntry,
     verifyGoldenChartCorpus,
 } from './goldenChartCorpus.js';
+
+// 7. supportingStructuralWitnesses.js (Wave 6 WS-06)
+export {
+    SUPPORTING_WITNESS_SUITE_SCHEMA,
+    WAVE5_14_BATCH_PATHS,
+    SUPPORTING_INTERACTION_FAMILIES,
+    buildSupportingInteractionWitnessCatalog,
+    verifySupportingStructuralWitnessCatalog,
+    verifySupportingWave5BatchesStructuralParity,
+} from './supportingStructuralWitnesses.js';
+
+

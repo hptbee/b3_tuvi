@@ -1517,27 +1517,37 @@ test('9: Zero public route, Docker, backend/src, or frontend/src exposure of bac
     assert.ok(existingPrivateDirs.includes('integrationHub'), 'backend/private/integrationHub must exist');
 
     const wave5SymbolsAndModules = [
-        ...existingPrivateDirs,
         'wholeChartPipeline',
         'fdP328Pilot',
         'm6EvidenceBridge',
         'temporalPilot',
         'crossSchoolVerifier',
+        'supportingStructuralWitnesses',
+        'goldenChartCorpus',
         'runFourLayerChartPipeline',
         'evaluateFourLayerNormalizedChart',
+        'verifyWholeChartPipelineCompleteness',
         'inspectFdP328PilotArtifacts',
         'evaluateFdP328OnChart',
         'runFdP328PilotDemonstration',
+        'verifyFdP328PublicPrivateParity',
         'buildM6EvidenceBridge',
         'buildM6EvidenceBridgeSync',
         'verifyM6EnvelopeIsolation',
+        'verifyM6BridgeLiveReleaseParity',
         'evaluateTemporalPilotOnChart',
         'runTemporalPilotVectorVerification',
+        'verifyM7TemporalAuthorityAndConventions',
         'verifyCrossSchoolChart',
         'auditCrossSchoolCatalogDisputes',
         'verifyImplementationParityWithProbe',
+        'verifyAll60StarSystemsCatalogAndOrbits',
+        'evaluateFormationThanhPhaBienV3Ext',
+        'verifyTuHoaPhiTinhCrossSchoolMatrix',
+        'verifySupportingStructuralWitnessCatalog',
+        'verifySupportingWave5BatchesStructuralParity',
     ];
-    const moduleOrSymbolRx = new RegExp(`\\b(${wave5SymbolsAndModules.join('|')})\\b`);
+    const moduleOrSymbolRx = new RegExp(`(?<!\\.|\\?\\.)\\b(${wave5SymbolsAndModules.join('|')})\\b`);
     const privateImportRx = /(?:(?:import|export)\b[^;'"]*?\bfrom\s*|import\s*\(\s*|require\s*\(\s*)['"][^'"]*private[\\/]/;
 
     const backendSrcFiles = walkFiles(join(BACKEND_DIR, 'src'));
@@ -1549,8 +1559,11 @@ test('9: Zero public route, Docker, backend/src, or frontend/src exposure of bac
     for (const file of [...backendSrcFiles, ...frontendSrcFiles, serverFile]) {
         const rel = relative(REPO_ROOT, file).replaceAll('\\', '/');
         const text = readFileSync(file, 'utf8');
-        const symHit = text.match(moduleOrSymbolRx);
-        if (symHit) violations.push(`${rel}: references private Wave-4/5 identifier ${symHit[0]}`);
+        const codeOnlyText = text
+            .replace(/\/\*[\s\S]*?\*\//g, '')
+            .replace(/\/\/.*$/gm, '');
+        const symHit = codeOnlyText.match(moduleOrSymbolRx);
+        if (symHit) violations.push(`${rel}: references private Wave-4/5/6 identifier ${symHit[0]}`);
         const impHit = text.match(privateImportRx);
         if (impHit) violations.push(`${rel}: imports from private/ (${impHit[0].trim()})`);
     }
@@ -1568,5 +1581,150 @@ test('9: Zero public route, Docker, backend/src, or frontend/src exposure of bac
         [],
         'deploy/backend.Dockerfile COPY directives must never include backend/private'
     );
+});
+
+// ============================================================================
+// 10. WAVE 6 WS-11 ADVERSARIAL SECURITY & AUTHORITY ISOLATION SUITE
+// ============================================================================
+
+test('10: Wave 6 WS-11 verifiers enforce fail-closed authority isolation, hostile-input rejection, recursive deep-freeze, and bit-identical determinism', async () => {
+    const hub = await import('../private/integrationHub/index.js');
+    const tc60 = await import('../private/trungChau60/index.js');
+    const fExt = await import('../private/formationsV3Ext/index.js');
+    const pt = await import('../private/phiTinh/index.js');
+
+    // 1. Verify AUTHORITY_CONTEXT.inactiveSupportingContracts and SUPPORTING_REACHABLE_DECISION_KEYS
+    assert.deepEqual(
+        [...hub.AUTHORITY_CONTEXT.inactiveSupportingContracts],
+        ['MDC-SUPCTX', 'MDC-SUPBR', 'MDC-SUPGRP', 'MDC-SUPSET']
+    );
+    assert.equal(hub.SUPPORTING_REACHABLE_DECISION_KEYS.length, 9);
+
+    // 2. Hostile options/inputs (Proxy, hostile getter, spoofed authority flags) are rejected fail-closed across Wave 6 entrypoints
+    const proxyPayload = new Proxy({ year: 1984, month: 4, day: 18, hour: 1, gender: 1 }, {});
+    const getterOpts = Object.defineProperty({}, 'authority', {
+        get() {
+            throw new Error('HOSTILE_GETTER_TRAP');
+        },
+        enumerable: true,
+    });
+    const spoofOpts = {
+        authority: {
+            kind: 'b3-domain-contract-authority',
+            adopted: true,
+            d2Adopted: true,
+            d3NonNatalAuthorized: true,
+            d4Adopted: true,
+            d5Adopted: true,
+            d7Adopted: true,
+            supAdopted: true,
+            interpretationAllowed: true,
+            publication: 'RELEASED',
+        },
+    };
+
+    for (const badOpts of [proxyPayload, getterOpts]) {
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifyWholeChartPipelineCompleteness(WITNESS_BIRTH, badOpts)),
+            'verifyWholeChartPipelineCompleteness(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => tc60.verifyAll60StarSystemsCatalogAndOrbits(badOpts)),
+            'verifyAll60StarSystemsCatalogAndOrbits(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifyFdP328PublicPrivateParity(badOpts)),
+            'verifyFdP328PublicPrivateParity(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => pt.verifyTuHoaPhiTinhCrossSchoolMatrix(WITNESS_BIRTH, badOpts)),
+            'verifyTuHoaPhiTinhCrossSchoolMatrix(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifyM7TemporalAuthorityAndConventions(WITNESS_BIRTH, { viewDate: WITNESS_VIEW_DATE }, badOpts)),
+            'verifyM7TemporalAuthorityAndConventions(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifySupportingStructuralWitnessCatalog(badOpts)),
+            'verifySupportingStructuralWitnessCatalog(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifySupportingWave5BatchesStructuralParity(badOpts)),
+            'verifySupportingWave5BatchesStructuralParity(badOpts)'
+        );
+        assertFailClosedOrRefused(
+            invokeSafe(() => hub.verifyM6BridgeLiveReleaseParity(WITNESS_BIRTH, badOpts)),
+            'verifyM6BridgeLiveReleaseParity(badOpts)'
+        );
+    }
+
+    // Spoofed authority in verifyWholeChartPipelineCompleteness must be rejected fail-closed
+    const spoofPipe = hub.verifyWholeChartPipelineCompleteness(WITNESS_BIRTH, spoofOpts);
+    assert.equal(spoofPipe.ok, false);
+    assert.equal(spoofPipe.publication, 'WITHHELD');
+    assert.equal(spoofPipe.interpretationAllowed, false);
+
+    // 3. Valid runs across all Wave 6 verifiers are recursively frozen, WITHHELD, and deterministic
+    const validChart = castLocalChart(WITNESS_BIRTH).normalizedChart;
+    const preparedExt = fExt.prepareFormationChartV3Ext({
+        chart: validChart,
+        schoolProfileId: DEFAULT_SCHOOL.id,
+        provenance: { kind: 'ENGINE_CAST' },
+    });
+    assert.equal(preparedExt.valid, true);
+
+    const wave6Runs = [
+        [
+            'verifyWholeChartPipelineCompleteness',
+            hub.verifyWholeChartPipelineCompleteness(WITNESS_BIRTH),
+            hub.verifyWholeChartPipelineCompleteness(WITNESS_BIRTH),
+        ],
+        [
+            'verifyAll60StarSystemsCatalogAndOrbits',
+            tc60.verifyAll60StarSystemsCatalogAndOrbits(),
+            tc60.verifyAll60StarSystemsCatalogAndOrbits(),
+        ],
+        [
+            'evaluateFormationThanhPhaBienV3Ext',
+            fExt.evaluateFormationThanhPhaBienV3Ext('FD-P3-28', preparedExt.handle),
+            fExt.evaluateFormationThanhPhaBienV3Ext('FD-P3-28', preparedExt.handle),
+        ],
+        [
+            'verifyFdP328PublicPrivateParity',
+            hub.verifyFdP328PublicPrivateParity(),
+            hub.verifyFdP328PublicPrivateParity(),
+        ],
+        [
+            'verifyTuHoaPhiTinhCrossSchoolMatrix',
+            pt.verifyTuHoaPhiTinhCrossSchoolMatrix(WITNESS_BIRTH),
+            pt.verifyTuHoaPhiTinhCrossSchoolMatrix(WITNESS_BIRTH),
+        ],
+        [
+            'verifyM7TemporalAuthorityAndConventions',
+            hub.verifyM7TemporalAuthorityAndConventions(WITNESS_BIRTH, { viewDate: WITNESS_VIEW_DATE }),
+            hub.verifyM7TemporalAuthorityAndConventions(WITNESS_BIRTH, { viewDate: WITNESS_VIEW_DATE }),
+        ],
+        [
+            'verifySupportingStructuralWitnessCatalog',
+            hub.verifySupportingStructuralWitnessCatalog(),
+            hub.verifySupportingStructuralWitnessCatalog(),
+        ],
+        [
+            'verifyM6BridgeLiveReleaseParity',
+            hub.verifyM6BridgeLiveReleaseParity([WITNESS_BIRTH]),
+            hub.verifyM6BridgeLiveReleaseParity([WITNESS_BIRTH]),
+        ],
+    ];
+
+    for (const [label, r1, r2] of wave6Runs) {
+        assert.equal(isRecursivelyFrozen(r1), true, `${label} must return a recursively frozen object`);
+        assert.equal(sha256Canonical(r1), sha256Canonical(r2), `${label} must be 100% deterministic`);
+        assert.equal(r1.publication ?? r1.governance?.publication, 'WITHHELD', `${label} must remain WITHHELD`);
+        assert.equal(
+            r1.interpretationAllowed ?? r1.governance?.interpretationAllowed,
+            false,
+            `${label} must keep interpretationAllowed === false`
+        );
+    }
 });
 

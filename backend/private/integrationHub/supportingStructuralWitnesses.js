@@ -301,11 +301,25 @@ export function buildSupportingInteractionWitnessCatalog() {
     });
 }
 
+function hasHostileOwnDescriptors(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    if (Object.getOwnPropertySymbols(obj).length > 0) return true;
+    for (const key of Object.getOwnPropertyNames(obj)) {
+        if (key === '__proto__' || key === 'constructor' || key === 'prototype') return true;
+        const desc = Object.getOwnPropertyDescriptor(obj, key);
+        if (!desc || desc.get || desc.set || !desc.enumerable) return true;
+    }
+    return false;
+}
+
 /**
  * Deterministically verifies all 6 WS-06 supporting-star structural witness dimensions.
  */
 export function verifySupportingStructuralWitnessCatalog(options = {}) {
-    if (options !== undefined && (!isPlainRecord(options) || types.isProxy(options))) {
+    if (
+        options !== undefined
+        && (!isPlainRecord(options) || types.isProxy(options) || hasHostileOwnDescriptors(options))
+    ) {
         return deepFreeze({
             ok: false,
             schema: SUPPORTING_WITNESS_SUITE_SCHEMA,
@@ -627,7 +641,10 @@ export function verifySupportingStructuralWitnessCatalog(options = {}) {
  * live fail-closed state (`MDC-SUP*` inactive -> `UNRESOLVED`), and 0 overlap with `supporting-star-release.v1.json`.
  */
 export function verifySupportingWave5BatchesStructuralParity(options = {}) {
-    if (options !== undefined && (!isPlainRecord(options) || types.isProxy(options))) {
+    if (
+        options !== undefined
+        && (!isPlainRecord(options) || types.isProxy(options) || hasHostileOwnDescriptors(options))
+    ) {
         return deepFreeze({
             ok: false,
             schema: SUPPORTING_WITNESS_SUITE_SCHEMA,

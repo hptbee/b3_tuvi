@@ -480,4 +480,54 @@ describe('Anti 3 Wave 5 — Cross-Module Shared-Chart Integration (Anti 3 <-> An
             assert.equal(locks.interpretationAllowed, false);
         }
     });
+
+    it('Wave 6 WS-12: verifies all Wave 6 verifiers and 106-entry Golden Corpus exports via integrationHub/index.js barrel on the shared chart', async () => {
+        const hub = await import('../private/integrationHub/index.js');
+
+        // 1. Pipeline completeness (WS-01)
+        const pipeAudit = hub.verifyWholeChartPipelineCompleteness(SHARED_BIRTH_INPUT);
+        assert.equal(pipeAudit.ok, true);
+        assert.equal(pipeAudit.publication, 'WITHHELD');
+        assert.equal(pipeAudit.interpretationAllowed, false);
+
+        // 2. FD-P3-28 Public-Private Parity (WS-04)
+        const fdParity = hub.verifyFdP328PublicPrivateParity();
+        assert.equal(fdParity.ok, true);
+        assert.equal(fdParity.publication, 'WITHHELD');
+        assert.equal(fdParity.interpretationAllowed, false);
+
+        // 3. M7 Temporal Authority & Conventions (WS-08)
+        const m7Audit = hub.verifyM7TemporalAuthorityAndConventions(SHARED_BIRTH_INPUT, SHARED_TEMPORAL_QUERY);
+        assert.equal(m7Audit.ok, true);
+        assert.equal(m7Audit.publication, 'WITHHELD');
+        assert.equal(m7Audit.interpretationAllowed, false);
+
+        // 4. Supporting Structural Witnesses & 14-Batch Parity (WS-06)
+        const supCat = hub.verifySupportingStructuralWitnessCatalog();
+        assert.equal(supCat.ok, true);
+        assert.equal(supCat.publication, 'WITHHELD');
+        assert.equal(supCat.interpretationAllowed, false);
+
+        const supBatches = hub.verifySupportingWave5BatchesStructuralParity();
+        assert.equal(supBatches.ok, true);
+        assert.equal(supBatches.batchCount, 14);
+        assert.equal(supBatches.totalCohorts, 105);
+        assert.equal(supBatches.distinctCellCount, 100);
+        assert.equal(supBatches.publication, 'WITHHELD');
+
+        // 5. M6 Live Release Parity (WS-07)
+        const m6Parity = hub.verifyM6BridgeLiveReleaseParity([SHARED_BIRTH_INPUT]);
+        assert.equal(m6Parity.ok, true);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.totalRegisteredUnits, 215);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.releasedUnitCount, 204);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.withheldUnitCount, 11);
+        assert.equal(m6Parity.liveV3ReleaseArtifact.distinctReleasedCellCount, 155);
+        assert.equal(m6Parity.publication, 'WITHHELD');
+
+        // 6. 106-Entry Golden Corpus (WS-09)
+        const corpus = hub.getGoldenChartCorpus();
+        assert.equal(corpus.totalEntries, 106);
+        assert.equal(corpus.entries.length, 106);
+    });
 });
+

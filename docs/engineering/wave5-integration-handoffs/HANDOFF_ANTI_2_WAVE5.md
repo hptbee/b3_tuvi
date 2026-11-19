@@ -131,9 +131,29 @@ node --test \
   backend/test/supportingWave5BatchesExtGated.test.mjs \
   backend/test/supportingWave5BatchesBlockedOverlap.test.mjs \
   backend/test/supportingWave5Semantics.test.mjs \
+  backend/test/anti3Wave6SupportingWitnesses.test.mjs \
   backend/test/anti3Wave5FourLayerPipeline.test.mjs \
   backend/test/anti3Wave5CrossSchoolVerification.test.mjs \
   backend/test/anti3Wave5M6EvidenceBridge.test.mjs \
   backend/test/anti3Wave5HandoffsAndIntegration.test.mjs \
   && node scripts/check-doc-links.mjs
 ```
+
+---
+
+## 6. Wave 6 Supporting Structural Witnesses & 14-Batch Parity Update (`PRs #776, #779, #783–#796, #799, #801, #806, #808`)
+
+1. **Wave 5 Batch N (`#776`) & Fast-Lane / Wave 6 Supporting Expansion (`#779`, `#783`–`#796`, `#799`, `#801`):**
+   - **14-Batch Dependency Queue (`105` cohorts across `100` distinct cells):** Expanded from 13 batches (`99` cohorts / `94` cells) to **14 batches (`batch-a`..`batch-n`, `105` cohorts / `100` distinct cells)** with [`batch-n-pre553-menh-ext-6/batch.v1.json`](../release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json) (`6` cohorts / `6` cells: `P2:loc_ton:menh:1`, `P2:kinh_duong:menh:1`, `P2:thien_ma:phu_the:1..2`, `P2:van_khuc:phuc_duc:1`, `P2:thien_khoc:menh:1`).
+   - **Post-Adoption Fast-Lane (`#775` / `#779`):** [`POST_ADOPTION_FAST_LANE.md`](../release-preparation/POST_ADOPTION_FAST_LANE.md) documents the inert promotion preflight over live `AUTHORITY_V2` without registering or releasing candidates.
+   - **Anti 2 Wave 6 Deliverables (`sa01`..`sa16`, `#783`–`#796`, `#799`, `#801`):** Delivered [`wave6SemanticPredicates.js`](../../../backend/private/supportingWave6/wave6SemanticPredicates.js) and [`supporting-wave6-expansion`](../release-preparation/supporting-wave6-expansion) while keeping `backend/src/**` and live `MDC-SUP*` contracts untouched.
+2. **Anti 3 Wave 6 `supportingStructuralWitnesses.js` (`#806`, [`supportingStructuralWitnesses.js`](../../../backend/private/integrationHub/supportingStructuralWitnesses.js)):**
+   - **`verifySupportingStructuralWitnessCatalog()`:** Independently verifies all 6 WS-06 supporting-star structural interaction dimensions across real `castLocalChart` witnesses:
+     - `FAMILY_1_LUC_CAT_LOC_MA` (`ta_phu`, `huu_bat`, `van_xuong`, `van_khuc`, `thien_khoi`, `thien_viet`, `loc_ton`, `thien_ma` across `menh`, `tai_bach`, `quan_loc`, `thien_di`),
+     - `FAMILY_2_LUC_SAT_TU_SAT` (`kinh_duong`, `da_la`, `hoa_tinh`, `linh_tinh`, `dia_khong`, `dia_kiep`),
+     - `FAMILY_3_CAT_SAT_GIAI_NO_NETTING` (side-by-side retention of `catCount`, `satCount`, `giaiCount` across all 6 Trung Châu formation states with `netScore: null` and `polarityNetting: "FORBIDDEN"`),
+     - `FAMILY_4_COHOST_PAIRS_AND_IMPOSSIBILITY` (positive co-host witnesses at `Mùi (8)` / `Sửu (2)` for `Tả–Hữu` and `Xương–Khúc` + exhaustive 10-stem `0/10` non-co-occupancy proof for `Kình–Đà` and `Khôi–Việt`),
+     - `FAMILY_5_BRIGHTNESS_AND_PLACEMENT_DISPUTES` (`supBr.js` 3-star `28`-cell `J2` profile verification + `FORBIDDEN_BRIGHTNESS_5` fail-closed `UNRESOLVED` enforcement),
+     - `FAMILY_6_SELF_EXCLUSION_AND_XIANGSHENG` (`supSet.js` `EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH` verification + `supCtx.js` `supctx_xiangsheng` male vs female branch encodings).
+   - **`verifySupportingWave5BatchesStructuralParity()`:** Audits all **14 Wave 5 batch JSONs (`105` cohorts across `100` distinct cells, `379` `ENGINE_CAST` witness controls)**, confirming 100% live fail-closed (`UNRESOLVED` under default `0/9` active `MDC-SUP*` keys), 100% offline 9-key evaluation parity (`58` clean `MATCH` cohorts + `47` ext-gated `UNRESOLVED` cohorts), 100% `tam_phuong_tu_chinh` zone agreement with Anti 2's `supportingBridge`, and `0` ID collisions with [`supporting-star-release.v1.json`](../../../backend/src/knowledge/stars/supporting-star-release.v1.json).
+
