@@ -50,8 +50,8 @@ test('Wave 7 Phase A supporting release queue matches committed artifacts byte-f
     q.v3ReleaseBaseline.v3ReleaseLfSha256,
     lfSha256('backend/src/knowledge/v3Release/v3-release.v1.json'),
   );
-  assert.equal(q.v3ReleaseBaseline.totalV3Units, 226);
-  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 215);
+  assert.equal(q.v3ReleaseBaseline.totalV3Units, 229);
+  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 218);
   assert.equal(q.v3ReleaseBaseline.withheldV3Units, 11);
   assert.equal(q.v3ReleaseBaseline.supportingUnitsTotal, 16);
   assert.equal(q.v3ReleaseBaseline.supportingUnitsReleased, 15);

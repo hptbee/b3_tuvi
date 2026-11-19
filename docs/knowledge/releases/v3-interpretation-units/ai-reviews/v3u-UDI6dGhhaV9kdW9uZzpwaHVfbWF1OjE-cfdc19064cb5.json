@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE",
+  "reviewedDigest": "cfdc19064cb55a09c894875ed0201c7652ad11f2b0fd8714d702268f564a1a77",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T13:14:20.459Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes Sino-Vietnamese “Cự Môn đồng gia Tứ Sát Không Kiếp tảo khắc” from J2:823 and translates it faithfully (Thái Dương co-hosting Cự Môn in Phụ Mẫu with Tứ Sát or Không Kiếp indicates early hình khắc with parents). sourceExplanationVi cites the J2:822 brightness opening intact and now quotes the full preceding J2:823 clause “Thái Âm đồng khán vô, Dương Đà thấu phụ mẫu toàn trì hình” (preserving the transcription's comma placement across both limbs) plus “Thiên Lương đồng vô hình”. relationNoticeVi accurately cites J2:830, the J2:823/J2:833 Thiên Lương contradiction, and the verbatim OD-H5-SCOPE-01 P-D J2:818 Phụ Mẫu section notice.",
+          "locator": "paragraphs; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "condition AST encodes star_present(phu_mau, thai_duong), same_palace(phu_mau, [thai_duong, cu_mon]) (structurally Dần/Thân [3, 9]), and host-palace disjunction over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep under MDC-P2SETS/1#P2-SISHA and MDC-P2SETS/1#P2-KONG; conditionVi matches every AST leaf and explicitly notes that malefics only in the opposite palace or tam hợp are outside this host-presence scope. exclusion AST encodes CO-1 UNRESOLVED for van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, thien_khoi, thien_viet (J2:836-840, J2:845) with alternative REPORT_BOTH.",
+          "locator": "conditionVi; exclusionVi; definition.condition; definition.exclusion"
+        },
+        {
+          "severity": "LOW",
+          "text": "In exclusionVi, the parenthetical on J2:841 (“gia cát tinh chúng miễn hình”) and J2:843 (“gia cát tinh bình hòa”) states that their “cát tinh” set corresponds to the CO-1 auspicious supporting-star list named above (Xương, Khúc, Tả, Hữu, Lộc Tồn, Khôi, Việt), whereas under MDC-P2SETS/1#P2-JI (JI-B′) generic 吉星 includes Thiên Mã and treats Lộc Tồn as the UNRESOLVED wider arm. Because Kình Dương (J2:841) never occupies Dần/Thân where Thái Dương and Cự Môn co-host and J2:843 (“Hỏa Tinh độc thủ...”) is a solo clause that does not trigger when main stars co-host under CO-1 (R-P2-1), neither auxiliary subclause applies to this unit and the encoded AST exclusion and servedUnder decisions (P2-KONG, P2-SISHA) are unaffected.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Severe unfavourable classical kin polarity (“tảo khắc” — sớm có hình khắc với cha mẹ) is preserved intact without softening, euphemism, or omission under OD-INTERP-01 and OD-INTERP-02.",
+          "locator": "paragraphs; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology are natural, accurate, and free of Han characters, markup, control characters, or raw internal identifiers.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves all Round-1 findings on superseded digest 0f8c64fe67ee: conditionVi now discloses KONG-B (reading Không Vong as Tuần Không / Triệt Lộ Không Vong) under MDC-P2SETS/1#P2-KONG and host-only malefic scope under P2-SISHA; exclusionVi discloses CO-1 (REPORT_BOTH) and the J2:841/J2:843 mitigating subclauses; sourceExplanationVi preserves the full J2:823 Thái Âm / Dương Đà text; and relationNoticeVi presents concordant J2:830, the J2:823/J2:833 Thiên Lương contradiction in plain Vietnamese, and the exact OD-H5-SCOPE-01 P-D J2:818 notice.",
+          "locator": "conditionVi; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi clearly frame the adverse parental reading and J2:818 significator warning as traditional classical text for reference, never a deterministic claim or certain prediction about parents or family circumstances (Rule G).",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Phụ Mẫu, J2:818, J2:822-823, J2:830, J2:833, J2:836-845) and line SHA-256 pins match derived-juan2.txt; unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved (Wave 7.2 Round 2). Regenerated bundle P2:thai_duong:phu_mau:1 at digest cfdc19064cb5 cleanly resolves all Round-1 findings from 0f8c64fe67ee: conditionVi discloses KONG-B (Tuần Không / Triệt Lộ Không Vong) under MDC-P2SETS/1#P2-KONG and host-only malefic scope, sourceExplanationVi quotes the intact J2:823 Thái Âm / Dương Đà clause with its transcription comma, exclusionVi notes the J2:841/J2:843 subclauses, and relationNoticeVi carries the exact OD-H5-SCOPE-01 P-D J2:818 notice and plain-Vietnamese J2:823/J2:833 contradiction disclosure. All 7 rubric dimensions pass (one non-blocking LOW note on auxiliary P2-JI vs CO-1 wording for non-triggering J2:841/J2:843).",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session Round 2 (conversation f6e6b78f-1514-47ff-9216-cb3ccf075a5b, board message #34, request c18840ac-b4aa-4369-99f0-3bedeadca046, agent role w72-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE.json at digest cfdc19064cb55a09c894875ed0201c7652ad11f2b0fd8714d702268f564a1a77 against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:818, J2:822-823, J2:830, J2:833, J2:836-845), docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md, docs/planning/adoption/OD-H5-SCOPE-01.decision.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

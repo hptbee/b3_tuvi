@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T13:14:20.459Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes Sino-Vietnamese “Cự Môn đồng tại Dần cung vượng thịnh” from J2:768 and translates it faithfully (Thái Dương co-hosting Cự Môn in Điền Trạch at Dần indicates flourishing house and land). sourceExplanationVi now completely cites all sibling clauses in J2:768: the brightness opening (“Thái Dương nhập miếu đắc tổ nghiệp, sơ vượng vị bình”), the Thái Âm co-host limb (“Thái Âm đồng gia cát tinh điền đa”), the Thân branch limb (“tại Thân cung thoái tổ, bất vi vô điền sản”), and the hãm địa six-malefic tail (“hãm địa phùng Dương Đà Hỏa Linh Không Kiếp toàn vô”). relationNoticeVi and exclusionVi accurately cite reciprocal Cự Môn J2:776 (“Thái Dương đồng tiên vô hậu hữu” and “gia Dương Đà Hỏa Linh Không Kiếp điền trạch toàn vô”) and J2:780-783.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "condition AST encodes star_present(dien_trach, thai_duong), same_palace(dien_trach, [thai_duong, cu_mon]), and branch(dien_trach, [3]) (Dần only, excluding Thân), matching conditionVi 1-to-1. exclusion AST encodes EX-1 host presence of kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep (alt PAIR_LEVEL), B3-ADJ-v1-016 opposite-palace UNRESOLVED for the same six malefics (alt HOST_ONLY), and CO-1 UNRESOLVED for van_xuong, van_khuc, ta_phu, loc_ton in J2:780-783 (alt REPORT_BOTH; J2:780-787 has no Hữu Bật header). blockers and servedUnder.decisions now list only MDC-P2SETS/1#P2-KONG and MDC-P2SETS/1#P2-SISHA (removing inapplicable MDC-P2SETS/1#P2-RECIPROCAL).",
+          "locator": "conditionVi; exclusionVi; definition.condition; definition.exclusion; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable “vượng thịnh” polarity at Dần is preserved without amplification, while contrasting and adverse limbs in J2:768 (“tại Thân cung thoái tổ, bất vi vô điền sản”, “toàn vô”) and J2:776 (“tiên vô hậu hữu”, “điền trạch toàn vô”) are disclosed intact.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology are natural, clear, and free of Han characters, markup, control characters, or raw internal identifiers.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Resolves all Round-1 findings on superseded digest dd756ee3d8ea: exclusionVi now discloses KONG-B (reading Không Vong as Tuần Không / Triệt Lộ Không Vong) under MDC-P2SETS/1#P2-KONG alongside EX-1 (PAIR_LEVEL), B3-ADJ-v1-016 (HOST_ONLY), and CO-1 (REPORT_BOTH, noting absence of a Hữu Bật entry in J2:780-787); sourceExplanationVi includes the J2:768 Thái Âm co-host limb; and relationNoticeVi accurately describes the soft progression divergence with J2:776 (“Thái Dương đồng tiên vô hậu hữu”, tracked under CSI-D-061 rather than P2-RECIPROCAL) while truthfully noting that the reciprocal Cự Môn clause currently has no separate released reading on the app.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement on Điền Trạch at Dần rather than a guarantee or certain prediction about actual real estate or assets.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, J2:768, J2:776, J2:780-783) and line SHA-256 pins match derived-juan2.txt; unverified-transcription disclosure is present, no public rights/licensing claim appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved (Wave 7.2 Round 2). Regenerated bundle P2:thai_duong:dien_trach:1 at digest be228e7633fa cleanly resolves all Round-1 findings from dd756ee3d8ea: MDC-P2SETS/1#P2-RECIPROCAL is removed from blockers/servedUnder (tracking soft divergence CSI-D-061 accurately), relationNoticeVi truthfully states that the reciprocal J2:776 Cự Môn clause is not yet separately released rather than claiming RC-B co-display, exclusionVi discloses KONG-B (Tuần Không / Triệt Lộ Không Vong) under MDC-P2SETS/1#P2-KONG, and sourceExplanationVi cites the J2:768 Thái Âm co-host limb intact. All 7 rubric dimensions pass.",
+  "provenanceEvidence": "Independent Antigravity swarm editorial review session Round 2 (conversation f6e6b78f-1514-47ff-9216-cb3ccf075a5b, board message #34, request c18840ac-b4aa-4369-99f0-3bedeadca046, agent role w72-editorial-reviewer, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE.json at digest be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180 against docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt (J2:768, J2:776, J2:780-787), docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json, backend/src/knowledge/semantics/domainContracts/P2_DECISION_CONTRACT_SETS.md, docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md, docs/tuvi/RELEASE_GOVERNANCE_V2.md, and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

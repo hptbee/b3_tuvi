@@ -262,6 +262,11 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
     'v3u-UDI6dGhhbV9sYW5nOnRoaWVuX2RpOjE': 'e9cde269845c7c0c9f3585036286ebef10d564357d58bd817c40e14fcd9aafcf', // P2:tham_lang:thien_di:1
     'v3u-UDI6aG9hX3Rpbmg6cGh1Y19kdWM6MQ': '6fc5884d5f8c165d6e83037b9a4c0b51950bc59dcfec3d2d1fc7542da7412842', // P2:hoa_tinh:phuc_duc:1
     'v3u-UDI6ZGlhX2tpZXA6bWVuaDoy': '82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166', // P2:dia_kiep:menh:2
+    // Wave 7.2 Anti 1 Thái Dương co-host cells (phu-the-td-w72-nod-cohort, phu-mau-td-w72-nod-cohort, dien-trach-td-w72-nod-cohort).
+    // All approved Round-2 by carbon-high-editorial (gemini-4-carbon-high) under AUTHORITY_V2 / MDC-P2SETS/1.
+    'v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE': 'd4f1083cfe3f1bdb4f923cd5f9fb98f46de1c771cc16c0d5f94ce0952f1a7fe2', // P2:thai_duong:phu_the:1
+    'v3u-UDI6dGhhaV9kdW9uZzpwaHVfbWF1OjE': 'cfdc19064cb55a09c894875ed0201c7652ad11f2b0fd8714d702268f564a1a77', // P2:thai_duong:phu_mau:1
+    'v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE': 'be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180', // P2:thai_duong:dien_trach:1
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
