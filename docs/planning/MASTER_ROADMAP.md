@@ -1,8 +1,10 @@
 # Tử Vi master roadmap
 
-## Active execution roadmap — Knowledge Activation, Wave 7
+## Active execution roadmap — Knowledge Activation, Wave 7 / Wave 7.2
 
-Base `0bc7f1589cee05ee33382d1790ccd862e128edc7` (+ Anti 1 Wave 7 `5`-cell Chính Tinh release -> `215/226` V3, `152/168` cells); [current status](CURRENT_STATUS.md) and [coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) give evidence and ownership. Prior Wave 5/6 plans below are historical.
+Base `0bc7f1589cee05ee33382d1790ccd862e128edc7` (+ Anti 1 Wave 7 `5`-cell Chính Tinh release → `215/226` V3, `152/168` cells; + Anti 1 **Wave 7.2** `3`-cell Thái Dương co-host release → **`218/229` V3, `155/168` cells, `92.26%`**); [current status](CURRENT_STATUS.md) and [coordination](THREE_ANTI_KNOWLEDGE_ACTIVATION.md) give evidence and ownership. Prior Wave 5/6 plans below are historical.
+
+> **Wave 7.2 DONE (Anti 1):** Released `P2:thai_duong:phu_the:1`, `P2:thai_duong:phu_mau:1`, `P2:thai_duong:dien_trach:1` using `AUTHORITY_V2` / `MDC-P2SETS/1` with independent `carbon-high-editorial` (`gemini-4-carbon-high`) review. Dropped `P2:thai_am:phu_the:1` per reviewer HIGH `OPEN:HAOJI-COMPOUND` finding (J2:585 `耗忌` not encoded). **13 Chính Tinh cells remain unreleased** (BD1=1, BD3=1, BOD=4, SL=3, NS=4).
 
 | Priority / owner | Dependencies and acceptance |
 | --- | --- |

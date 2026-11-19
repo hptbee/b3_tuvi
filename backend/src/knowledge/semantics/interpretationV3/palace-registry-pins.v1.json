@@ -81,7 +81,10 @@
     "docs/engineering/release-preparation/nod-wave-units/phu-the-w7-nod.json": "ec1dc076f708d2fd5e2e0966239f2a1e88065bc31b1712de14dd9bf13641e2d8",
     "docs/engineering/release-preparation/nod-wave-units/phu-mau-w7-nod.json": "7024cc247eb39ed35b5fe59522fa896691f9505127b522984cf242fbb414d256",
     "docs/engineering/release-preparation/nod-wave-units/tat-ach-w7-nod.json": "76420057a56726ae23b79741d355321ffadc3356f92741f7e9e989b786c37b55",
-    "docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json": "72e48174e6842d66b24c33a6311267c7fd246d9008c9e212006de1fa74ecfa81"
+    "docs/engineering/release-preparation/nod-wave-units/thien-di-w7-nod.json": "72e48174e6842d66b24c33a6311267c7fd246d9008c9e212006de1fa74ecfa81",
+    "docs/engineering/release-preparation/nod-wave-units/phu-the-td-w72-nod.json": "be3ed00eef9c29f57051ee5c9d7bb919c11a736cc6e93886a54f8658feabcfff",
+    "docs/engineering/release-preparation/nod-wave-units/phu-mau-td-w72-nod.json": "1a0f9fb9fd4d4a55c11d8adab6ae1b09a0651645653027098ea5c8e68809e840",
+    "docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json": "e8482ecf56ca801ba8aa5a8cb2a3928e81f955c915d3652e5fc3c1c9b1a7e4ff"
   },
   "families": [
     {
@@ -1266,6 +1269,51 @@
       "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
       "units": {
         "P2:tham_lang:thien_di:1": "2ed271c24c13f1270136ff4938829ec9fcf6125f8ef774e357336859b3a84036"
+      }
+    },
+    {
+      "id": "phuthetdw72nod",
+      "palace": "phu_the",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/phu-the-td-w72-nod.json",
+      "stars": [
+        "thai_duong"
+      ],
+      "packet": "276baeba1293e776421004f9081fc4cc4dd9f5a1abcd3bf7c5fcdcc2aa8a3ff0",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_duong:phu_the:1": "085cb49c6c16f61b6338a9ee1179eb2c7b51700b42c8853cb3f7e3f8680d0eee"
+      }
+    },
+    {
+      "id": "phumautdw72nod",
+      "palace": "phu_mau",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/phu-mau-td-w72-nod.json",
+      "stars": [
+        "thai_duong"
+      ],
+      "packet": "da00c2aa50b4a0eb92ef1262b1b3d8fc16085a3b1c5363eae0a26475b5aca00b",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_duong:phu_mau:1": "90717c27cf7c27bbbf65087b2f7c0c611fbd1ac35415cba0e55b6d478038942d"
+      }
+    },
+    {
+      "id": "dientrachtdw72nod",
+      "palace": "dien_trach",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/dien-trach-td-w72-nod.json",
+      "stars": [
+        "thai_duong"
+      ],
+      "packet": "95b886d9803e04c243ea22be55c439c4650322f0fcb2dade5972db97cac7d09e",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_duong:dien_trach:1": "bf0e56e9f3247ce0b2c1f52e2a9f513e421bd47fc18f890e1ca2a22ec3fabb51"
       }
     }
   ]
