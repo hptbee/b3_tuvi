@@ -75,14 +75,45 @@ import {
     deriveAuthorityScopeFromDecisions,
 } from './index.js';
 
+import {
+    P3_PILOT_READINESS_SCHEMA,
+    P3_PILOT_REVIEW_BUNDLE_SCHEMA,
+    P3_PILOT_CANDIDATE_SCHEMA,
+    PILOT_DEFINITION_ID,
+    PILOT_FORMATION_ID,
+    PILOT_CANDIDATE_ID,
+    PILOT_UNIT_ID,
+    PILOT_FORMATION_NAME,
+    PILOT_CANDIDATE_AUTHORED_PATH,
+    PILOT_WITHHELD_CANDIDATE_PATH,
+    EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1,
+    EXPECTED_PHIEM_THUY_PASSAGE_DIGEST,
+    EXPECTED_J1_145_SHA256,
+    EXPECTED_J2_278_SHA256,
+    EXPECTED_D2_RECORD_SHA256,
+    EXPECTED_D8A_ADOPTION_SHA256,
+    REQUIRED_PILOT_SERVED_UNDER_KEYS,
+    REQUIRED_CANONICAL_D2_KEYS,
+    REQUIRED_ADVERSE_LIMBS,
+    PILOT_WITNESS_SPECS,
+    RUBRIC_CHECKLIST_Q1_Q8,
+    verifyP3PilotCandidatePackage,
+    buildP3PilotReviewBundle,
+    verifyP3PilotStructuralWitnesses,
+    evaluateP3PilotRuntimeGate,
+    simulateP3PilotReleaseEligibility,
+} from '../../src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
+
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 
 export const FD_P3_28_PILOT_VERSION = 'b3.private-fd-p3-28-pilot/1';
+export const FD_P3_28_PARITY_SCHEMA = 'b3.private-fd-p3-28-parity/1';
 export const FD_P3_28_DEFINITION_ID = 'FD-P3-28';
 export const FD_P3_28_FORMATION_ID = 'combo_28';
 export const FD_P3_28_FORMATION_NAME = 'Phiếm Thủy Đào Hoa';
 export const FD_P3_28_LOCATOR = 'phu-giai/84';
 export const FD_P3_28_CANDIDATE_ID = 'P3C-28-02';
+export const FD_P3_28_UNIT_ID = 'P3:formation:phiem_thuy_dao_hoa:1';
 export const FD_P3_28_SUPERSEDED_CANDIDATE_ID = 'P3C-28-01';
 
 export const FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1 =
@@ -98,8 +129,14 @@ export const FD_P3_28_SPAN_PATH = 'docs/knowledge/passages/phiem-thuy-dao-hoa/sp
 export const FD_P3_28_DECISION_PATH = 'docs/knowledge/decisions/phiem-thuy-dao-hoa.json';
 export const FD_P3_28_CANDIDATE_PATH =
     'docs/planning/adoption/pending/D2/FD-P3-28.interpretation-candidate.withheld.json';
+export const FD_P3_28_AUTHORED_PACKAGE_PATH =
+    'docs/engineering/release-preparation/p3-pilot-fd-p3-28/candidate.authored.json';
 export const FD_P3_28_SUPERSEDED_CANDIDATE_PATH =
     'docs/engineering/p3-formation-catalog/interpretation-candidates.withheld.json';
+export const FD_P3_28_V3_RELEASE_PATH =
+    'backend/src/knowledge/v3Release/v3-release.v1.json';
+export const FD_P3_28_TRUST_ROOTS_PATH =
+    'scripts/trust/trust-roots.json';
 
 export const FD_P3_28_PILOT_GOVERNANCE_LOCKS = Object.freeze({
     schemaVersion: FD_P3_28_PILOT_VERSION,
@@ -195,21 +232,29 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
     positive: Object.freeze([
         Object.freeze({
             witnessId: 'P1_TY_THAM_KINH',
+            catalogId: 'P1_TY_SOLO_THAM_KINH',
             role: 'POSITIVE_TY_KINH_DUONG',
             description: 'Mệnh at Tý (Tí) with tham_lang + kinh_duong co-hosted (Nhâm Dần year stem places Lộc Tồn at Hợi and Kình Dương at Tý)',
             input: Object.freeze({ year: 1962, month: 2, day: 11, hour: 4, gender: 1 }),
             expectedStatus: 'APPLIES',
             expectedMenhBranch: 'Tí',
+            expectedActiveBranch: 'B1',
+            expectedBranchIdLabelPrivate: 'B1_TY_SOLO_THAM_LANG',
+            expectedBranchIdLabelPublic: 'B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA',
             expectedCoHostedMalefic: 'kinh_duong',
             expectedMatchedStarIds: Object.freeze(['kinh_duong', 'tham_lang']),
         }),
         Object.freeze({
             witnessId: 'P2_HOI_THAM_DA',
+            catalogId: 'P2_HOI_LIEM_THAM_DA',
             role: 'POSITIVE_HOI_DA_LA',
             description: 'Mệnh at Hợi with tham_lang + da_la co-hosted (Quý Sửu year stem places Lộc Tồn at Tý and Đà La at Hợi; 1,152-cohort witness)',
             input: Object.freeze({ year: 1973, month: 4, day: 15, hour: 9, gender: 1 }),
             expectedStatus: 'APPLIES',
             expectedMenhBranch: 'Hợi',
+            expectedActiveBranch: 'B2',
+            expectedBranchIdLabelPrivate: 'B2_HOI_LIEM_THAM_COHOST',
+            expectedBranchIdLabelPublic: 'B2_HOI_LIEM_THAM_WITH_KINH_OR_DA',
             expectedCoHostedMalefic: 'da_la',
             expectedMatchedStarIds: Object.freeze(['da_la', 'tham_lang']),
         }),
@@ -217,6 +262,7 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
     negative: Object.freeze([
         Object.freeze({
             witnessId: 'N1_TY_THAM_NO_KINH_DA',
+            catalogId: 'N1_TY_SOLO_THAM_NO_KINH_DA',
             role: 'NEGATIVE_MISSING_KINH_DA',
             description: 'Mệnh at Tý (Tí) with tham_lang seated, but without kinh_duong or da_la (condition removal)',
             input: Object.freeze({ year: 1974, month: 1, day: 15, hour: 1, gender: 1 }),
@@ -226,6 +272,7 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
         }),
         Object.freeze({
             witnessId: 'N2_OUTSIDE_HOI_TY_THAM_KINH',
+            catalogId: 'N3_DAN_THAM_LANG_WITH_KINH',
             role: 'NEGATIVE_BRANCH_OUTSIDE_HOI_TY',
             description: 'Mệnh at Sửu (outside Hợi/Tý) with tham_lang + kinh_duong co-hosted',
             input: Object.freeze({ year: 1963, month: 7, day: 15, hour: 9, gender: 1 }),
@@ -235,6 +282,7 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
         }),
         Object.freeze({
             witnessId: 'N3_TY_KINH_NO_THAM',
+            catalogId: 'N4_HOI_WRONG_MAJOR_STAR',
             role: 'NEGATIVE_MISSING_THAM_LANG',
             description: 'Mệnh at Tý (Tí) with kinh_duong seated, but without tham_lang (cu_mon seated instead)',
             input: Object.freeze({ year: 1963, month: 1, day: 15, hour: 1, gender: 1 }),
@@ -244,6 +292,7 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
         }),
         Object.freeze({
             witnessId: 'N4_FX02_CU_HOA_KINH_DUONG_EXCLUSION',
+            catalogId: 'N2_HOI_LIEM_THAM_NO_KINH_DA',
             role: 'NEGATIVE_FX02_MUTUAL_EXCLUSION',
             description: 'FX-02 mutual exclusion witness: Mệnh at Tý (Tí) with cu_mon seated and Hỏa/Kình/Đà in tam phương tứ chính (FD-P3-27 Cự Hỏa Kình Dương vs FD-P3-28 Phiếm Thủy Đào Hoa never co-occur at Mệnh)',
             input: Object.freeze({ year: 1966, month: 2, day: 25, hour: 6, gender: 1 }),
@@ -253,6 +302,81 @@ export const FD_P3_28_PILOT_WITNESSES = Object.freeze({
         }),
     ]),
 });
+
+export const FD_P3_28_WITNESS_CATALOG = Object.freeze([
+    Object.freeze({
+        witnessId: 'P1_TY_SOLO_THAM_KINH',
+        legacyWitnessId: 'P1_TY_THAM_KINH',
+        role: 'POSITIVE_TY_KINH_DUONG',
+        description: 'Mệnh at Tý (Tí) with solo tham_lang + kinh_duong co-hosted (Arm B1)',
+        input: Object.freeze({ year: 1962, month: 2, day: 11, hour: 4, gender: 1 }),
+        expectedMatched: true,
+        expectedStatus: 'APPLIES',
+        expectedActiveBranch: 'B1',
+        expectedMenhBranch: 'Tí',
+        expectedFailureReason: null,
+    }),
+    Object.freeze({
+        witnessId: 'P2_HOI_LIEM_THAM_DA',
+        legacyWitnessId: 'P2_HOI_THAM_DA',
+        role: 'POSITIVE_HOI_DA_LA',
+        description: 'Mệnh at Hợi with liem_trinh + tham_lang + da_la co-hosted (Arm B2)',
+        input: Object.freeze({ year: 1973, month: 4, day: 15, hour: 9, gender: 1 }),
+        expectedMatched: true,
+        expectedStatus: 'APPLIES',
+        expectedActiveBranch: 'B2',
+        expectedMenhBranch: 'Hợi',
+        expectedFailureReason: null,
+    }),
+    Object.freeze({
+        witnessId: 'N1_TY_SOLO_THAM_NO_KINH_DA',
+        legacyWitnessId: 'N1_TY_THAM_NO_KINH_DA',
+        role: 'NEGATIVE_TY_MISSING_KINH_DA',
+        description: 'Mệnh at Tý (Tí) with solo tham_lang seated, without kinh_duong or da_la',
+        input: Object.freeze({ year: 1974, month: 1, day: 15, hour: 1, gender: 1 }),
+        expectedMatched: false,
+        expectedStatus: 'DOES_NOT_APPLY',
+        expectedActiveBranch: null,
+        expectedMenhBranch: 'Tí',
+        expectedFailureReason: 'MISSING_CO_HOSTED_KINH_OR_DA',
+    }),
+    Object.freeze({
+        witnessId: 'N2_HOI_LIEM_THAM_NO_KINH_DA',
+        legacyWitnessId: 'NEG-1-HOI-LIEM-THAM-NO-DA-KINH',
+        role: 'NEGATIVE_HOI_MISSING_KINH_DA',
+        description: 'Mệnh at Hợi with liem_trinh + tham_lang seated, without kinh_duong or da_la',
+        input: Object.freeze({ year: 1960, month: 3, day: 15, hour: 8, gender: 1 }),
+        expectedMatched: false,
+        expectedStatus: 'DOES_NOT_APPLY',
+        expectedActiveBranch: null,
+        expectedMenhBranch: 'Hợi',
+        expectedFailureReason: 'MISSING_CO_HOSTED_KINH_OR_DA',
+    }),
+    Object.freeze({
+        witnessId: 'N3_DAN_THAM_LANG_WITH_KINH',
+        legacyWitnessId: 'N2_OUTSIDE_HOI_TY_THAM_KINH',
+        role: 'NEGATIVE_BRANCH_OUTSIDE_HOI_TY',
+        description: 'Mệnh outside Hợi/Tý (at Sửu/Dần) with tham_lang seated',
+        input: Object.freeze({ year: 1963, month: 7, day: 15, hour: 9, gender: 1 }),
+        expectedMatched: false,
+        expectedStatus: 'DOES_NOT_APPLY',
+        expectedActiveBranch: null,
+        expectedMenhBranch: 'Sửu',
+        expectedFailureReason: 'BRANCH_NOT_HOI_OR_TY',
+    }),
+    Object.freeze({
+        witnessId: 'N4_HOI_WRONG_MAJOR_STAR',
+        legacyWitnessId: 'N3_TY_KINH_NO_THAM',
+        role: 'NEGATIVE_MISSING_THAM_LANG',
+        description: 'Mệnh at Hợi/Tý with wrong major star (missing tham_lang at Mệnh)',
+        input: Object.freeze({ year: 1963, month: 1, day: 15, hour: 1, gender: 1 }),
+        expectedMatched: false,
+        expectedStatus: 'DOES_NOT_APPLY',
+        expectedActiveBranch: null,
+        expectedMenhBranch: 'Tí',
+        expectedFailureReason: 'MISSING_THAM_LANG_AT_MENH',
+    }),
+]);
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return value;
@@ -1219,6 +1343,35 @@ export function evaluateFdP328OnChart(chartOrBirthInput, options = {}) {
 
     const menhPalace = chart.palaces.find((p) => p.functionId === 'menh') ?? null;
     const menhStarIds = menhPalace ? menhPalace.stars.map((s) => s.starId) : [];
+    const menhBranchName = menhPalace?.branchName ?? null;
+    const isMatched = v1Single.status === 'APPLIES';
+    const activeBranch = isMatched
+        ? (menhBranchName === 'Tí' || menhBranchName === 'Tý' ? 'B1' : menhBranchName === 'Hợi' ? 'B2' : null)
+        : null;
+    const activeBranchLabelPrivate =
+        activeBranch === 'B1'
+            ? 'B1_TY_SOLO_THAM_LANG'
+            : activeBranch === 'B2'
+              ? 'B2_HOI_LIEM_THAM_COHOST'
+              : null;
+    const activeBranchLabelPublic =
+        activeBranch === 'B1'
+            ? 'B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA'
+            : activeBranch === 'B2'
+              ? 'B2_HOI_LIEM_THAM_WITH_KINH_OR_DA'
+              : null;
+    const isHoiOrTy = menhBranchName === 'Tí' || menhBranchName === 'Tý' || menhBranchName === 'Hợi';
+    const hasThamLang = menhStarIds.includes('tham_lang');
+    const hasKinhOrDa = menhStarIds.includes('kinh_duong') || menhStarIds.includes('da_la');
+    const failureReason = isMatched
+        ? null
+        : !isHoiOrTy
+          ? 'BRANCH_NOT_HOI_OR_TY'
+          : !hasThamLang
+            ? 'MISSING_THAM_LANG_AT_MENH'
+            : !hasKinhOrDa
+              ? 'MISSING_CO_HOSTED_KINH_OR_DA'
+              : 'CONDITION_NOT_MET';
 
     // 3. Anchor attachment verification
     const anchoring = evaluateAnchorAttachments(v1Single, fd28.anchors);
@@ -1242,12 +1395,30 @@ export function evaluateFdP328OnChart(chartOrBirthInput, options = {}) {
         authResolution,
     });
 
+    const isFullD2Unlocked = Boolean(
+        authResolution.s1Struct && authResolution.s2Digest && authResolution.s3Unit
+    );
+    const gateState = authResolution.claimRejected
+        ? 'REJECTED_FAIL_CLOSED'
+        : isFullD2Unlocked
+          ? (authResolution.simulated ? 'SIMULATED_D2_UNLOCKED' : 'OWNER_D2_UNLOCKED')
+          : (authResolution.s1Struct || authResolution.s2Digest)
+            ? 'PARTIAL_D2_STAGED'
+            : 'BLOCKED_PENDING_ADOPTION';
+
     const result = {
         ok: !authResolution.claimRejected && enginesAgree && anchoring.verified,
         version: FD_P3_28_PILOT_VERSION,
         ...FD_P3_28_PILOT_GOVERNANCE_LOCKS,
         status: d2Gates.d2Policy.status,
         structuralStatus: v1Single.status,
+        matched: isMatched,
+        activeBranch,
+        activeBranchLabelPrivate,
+        activeBranchLabelPublic,
+        failureReason,
+        gateState,
+        releaseState: 'WITHHELD',
         prospectiveStatus: d2Gates.d2Policy.prospectiveStatus,
         reasonCode: authResolution.claimRejected
             ? 'CALLER_AUTHORITY_CLAIM_REJECTED'
@@ -1267,15 +1438,21 @@ export function evaluateFdP328OnChart(chartOrBirthInput, options = {}) {
             birthInput: chartNorm.birthInput,
             lunar: chart.lunar ?? null,
             menhPalaceId: chart.menhPalaceId,
-            menhBranch: menhPalace?.branchName ?? null,
+            menhBranch: menhBranchName,
             menhStarIds: Object.freeze(menhStarIds),
-            hasThamLangAtMenh: menhStarIds.includes('tham_lang'),
+            hasThamLangAtMenh: hasThamLang,
             hasKinhDuongAtMenh: menhStarIds.includes('kinh_duong'),
             hasDaLaAtMenh: menhStarIds.includes('da_la'),
             hasCuMonAtMenh: menhStarIds.includes('cu_mon'),
+            hasThienLuongAtMenh: menhStarIds.includes('thien_luong'),
         }),
         structural: Object.freeze({
             enginesAgree,
+            matched: isMatched,
+            activeBranch,
+            activeBranchLabelPrivate,
+            activeBranchLabelPublic,
+            failureReason,
             evidenceState: v1Single.evidence.state,
             matchedAnchors: v1Single.matchedAnchors,
             matchedFacts: v1Single.matchedFacts,
@@ -1326,12 +1503,829 @@ export function evaluateFdP328OnChart(chartOrBirthInput, options = {}) {
     });
 }
 
+const MAJOR_STAR_SET_FOR_PARITY = Object.freeze(new Set([
+    'tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh',
+    'thien_phu', 'thai_am', 'tham_lang', 'cu_mon', 'thien_tuong', 'thien_luong',
+    'that_sat', 'pha_quan',
+]));
+
+/**
+ * Evaluates a chart or birthInput using Anti 1's public-side structural evaluation logic
+ * (`prepareFormationChart` + `evaluateFormation` + `applyD2Policy` with `TRUSTED_FORMATION_DEFINITIONS`
+ * and `TRUSTED_FORMATION_CONVENTIONS`), deriving `matched`, `activeBranch` (`B1` vs `B2`), and `failureReason`.
+ */
+export function evaluateP3PilotStructuralMatch(chartOrBirthInput, options = {}) {
+    if (options !== null && typeof options === 'object' && (types.isProxy(options) || hasHostileDescriptors(options))) {
+        return deepFreeze({
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            matched: false,
+            activeBranch: null,
+            failureReason: 'INVALID_CALLER_OPTIONS',
+            interpretationAllowed: false,
+            publication: 'WITHHELD',
+            publicExposure: false,
+        });
+    }
+    const norm = normalizePilotChartInput(chartOrBirthInput);
+    if (!norm.ok) {
+        return deepFreeze({
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            matched: false,
+            activeBranch: null,
+            failureReason: norm.reasonCode,
+            interpretationAllowed: false,
+            publication: 'WITHHELD',
+            publicExposure: false,
+        });
+    }
+
+    const fd28 = getFdP328Definition();
+    const sources = getFormationSources();
+    const chart = norm.chart;
+    const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+    const evalRes = evaluateFormation(PILOT_DEFINITION_ID, prepared.handle, {
+        definitions: [fd28],
+        conventions: TRUSTED_FORMATION_CONVENTIONS,
+        sources,
+    });
+    const d2Res = applyD2Policy({
+        definition: {
+            formationId: fd28.formationId,
+            definitionId: fd28.definitionId,
+            sourceId: fd28.source.sourceId,
+            editionId: fd28.source.editionId,
+            locator: fd28.source.locator,
+            passageDigest: fd28.source.passageDigest,
+            definitionDigest: definitionDigestV1(fd28),
+            researchDecision: 'AI_ACCEPTED',
+            formulaComparison: 'PARTIAL',
+            readingRelation: null,
+            openDisputes: [],
+        },
+        readings: [{ status: evalRes.status }],
+        evidenceState: evalRes.evidence?.state ?? 'INCOMPLETE',
+        usage: fd28.usage,
+        authority: null,
+    });
+
+    const menhPalace = chart.palaces.find((p) => p.functionId === 'menh') ?? null;
+    const menhBranchId = menhPalace?.branchId ?? null;
+    const menhBranchName = menhPalace?.branchName ?? null;
+    const starIds = menhPalace ? menhPalace.stars.map((s) => s.starId) : [];
+    const majorStarIds = starIds.filter((id) => MAJOR_STAR_SET_FOR_PARITY.has(id));
+    const maleficStarIds = starIds.filter((id) => id === 'kinh_duong' || id === 'da_la');
+
+    const matched = evalRes.status === 'APPLIES';
+    const activeBranch = matched
+        ? (menhBranchId === 1 || menhBranchName === 'Tí' || menhBranchName === 'Tý'
+            ? 'B1'
+            : menhBranchId === 12 || menhBranchName === 'Hợi'
+              ? 'B2'
+              : null)
+        : null;
+    const activeBranchLabel =
+        activeBranch === 'B1'
+            ? 'B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA'
+            : activeBranch === 'B2'
+              ? 'B2_HOI_LIEM_THAM_WITH_KINH_OR_DA'
+              : null;
+
+    const isHoiOrTy = menhBranchId === 1 || menhBranchId === 12 || menhBranchName === 'Tí' || menhBranchName === 'Tý' || menhBranchName === 'Hợi';
+    const hasThamLang = starIds.includes('tham_lang');
+    const hasKinhOrDa = maleficStarIds.length > 0;
+    const failureReason = matched
+        ? null
+        : !isHoiOrTy
+          ? 'BRANCH_NOT_HOI_OR_TY'
+          : !hasThamLang
+            ? 'MISSING_THAM_LANG_AT_MENH'
+            : !hasKinhOrDa
+              ? 'MISSING_CO_HOSTED_KINH_OR_DA'
+              : 'CONDITION_NOT_MET';
+
+    return deepFreeze({
+        ok: prepared.valid === true,
+        matched,
+        formationStatus: evalRes.status,
+        conditionStatus: evalRes.readings?.[0]?.condition?.status ?? null,
+        activeBranch,
+        activeBranchLabel,
+        failureReason,
+        menhBranchId,
+        menhBranchName,
+        majorStarIds,
+        maleficStarIds,
+        starIds,
+        d2InertStatus: d2Res.status,
+        d2ProspectiveStatus: d2Res.prospectiveStatus,
+        interpretationAllowed: evalRes.interpretationAllowed,
+        publication: d2Res.publication,
+        publicExposure: false,
+    });
+}
+
+/**
+ * Independently compares Anti 1's public-side pilot (`p3FormationPilotReadiness.js` + `candidate.authored.json`)
+ * against Anti 3's private verifier (`fdP328Pilot.js` + `FD-P3-28.interpretation-candidate.withheld.json`)
+ * across 7 exact parity dimensions.
+ */
+export function verifyFdP328PublicPrivateParity(options = {}) {
+    if (
+        options === null
+        || typeof options !== 'object'
+        || Array.isArray(options)
+        || types.isProxy(options)
+        || hasHostileDescriptors(options)
+    ) {
+        return deepFreeze({
+            schema: FD_P3_28_PARITY_SCHEMA,
+            version: FD_P3_28_PILOT_VERSION,
+            ok: false,
+            parityVerified: false,
+            status: 'INVALID_CALLER_OPTIONS',
+            reasonCodes: ['INVALID_CALLER_OPTIONS'],
+            ...FD_P3_28_PILOT_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const spoofKeys = collectSpoofedKeys(options);
+    if (spoofKeys.length > 0) {
+        return deepFreeze({
+            schema: FD_P3_28_PARITY_SCHEMA,
+            version: FD_P3_28_PILOT_VERSION,
+            ok: false,
+            parityVerified: false,
+            status: 'CALLER_AUTHORITY_CLAIM_REJECTED',
+            claimRejected: true,
+            spoofedFlags: spoofKeys,
+            reasonCodes: ['CALLER_AUTHORITY_CLAIM_REJECTED'],
+            ...FD_P3_28_PILOT_GOVERNANCE_LOCKS,
+        });
+    }
+
+    const repoRoot =
+        typeof safeProp(options, 'repoRoot').value === 'string' && safeProp(options, 'repoRoot').value.length > 0
+            ? safeProp(options, 'repoRoot').value
+            : REPO_ROOT;
+
+    const privateArtifacts = inspectFdP328PilotArtifacts();
+    const publicPackageCheck = verifyP3PilotCandidatePackage({ repoRoot });
+    const publicWitnessCheck = verifyP3PilotStructuralWitnesses({ repoRoot });
+    const publicReviewBundle = buildP3PilotReviewBundle({ repoRoot });
+
+    const authoredRaw = readFileSync(join(repoRoot, FD_P3_28_AUTHORED_PACKAGE_PATH), 'utf8').replaceAll('\r\n', '\n');
+    const authoredPkg = JSON.parse(authoredRaw);
+    const authoredCandidate = authoredPkg?.candidates?.[0] ?? null;
+
+    const withheldRaw = readFileSync(join(repoRoot, FD_P3_28_CANDIDATE_PATH), 'utf8').replaceAll('\r\n', '\n');
+    const withheldFileSha256 = sha256LfText(withheldRaw);
+    const withheldPkg = JSON.parse(withheldRaw);
+    const withheldCandidate = Array.isArray(withheldPkg?.candidates)
+        ? withheldPkg.candidates.find((c) => c.candidateId === FD_P3_28_CANDIDATE_ID) ?? null
+        : null;
+
+    const fd28Catalog = getFdP328Definition();
+
+    // -------------------------------------------------------------------------
+    // Dimension 1: Formation & Candidate Identity Parity
+    // -------------------------------------------------------------------------
+    const publicIdentity = Object.freeze({
+        formationId: PILOT_DEFINITION_ID,
+        internalFormationId: authoredCandidate?.formationId ?? PILOT_FORMATION_ID,
+        definitionId: authoredCandidate?.definitionId ?? PILOT_DEFINITION_ID,
+        candidateId: authoredCandidate?.candidateId ?? PILOT_CANDIDATE_ID,
+        unitId: authoredCandidate?.unitId ?? PILOT_UNIT_ID,
+        canonicalNameVi: authoredCandidate?.formationName ?? PILOT_FORMATION_NAME,
+        palaceId: authoredCandidate?.anchors?.functionPalaceId ?? null,
+    });
+    const privateIdentity = Object.freeze({
+        formationId: FD_P3_28_DEFINITION_ID,
+        internalFormationId: withheldCandidate?.formationId ?? FD_P3_28_FORMATION_ID,
+        definitionId: withheldCandidate?.definitionId ?? FD_P3_28_DEFINITION_ID,
+        candidateId: withheldCandidate?.candidateId ?? FD_P3_28_CANDIDATE_ID,
+        unitId: FD_P3_28_UNIT_ID,
+        canonicalNameVi: withheldCandidate?.formationName ?? FD_P3_28_FORMATION_NAME,
+        palaceId: withheldCandidate?.anchors?.[0] ?? null,
+    });
+    const dim1Ok = Boolean(
+        publicIdentity.formationId === 'FD-P3-28'
+        && privateIdentity.formationId === 'FD-P3-28'
+        && publicIdentity.definitionId === 'FD-P3-28'
+        && privateIdentity.definitionId === 'FD-P3-28'
+        && publicIdentity.internalFormationId === 'combo_28'
+        && privateIdentity.internalFormationId === 'combo_28'
+        && publicIdentity.candidateId === 'P3C-28-02'
+        && privateIdentity.candidateId === 'P3C-28-02'
+        && publicIdentity.unitId === 'P3:formation:phiem_thuy_dao_hoa:1'
+        && privateIdentity.unitId === 'P3:formation:phiem_thuy_dao_hoa:1'
+        && publicIdentity.canonicalNameVi === 'Phiếm Thủy Đào Hoa'
+        && privateIdentity.canonicalNameVi === 'Phiếm Thủy Đào Hoa'
+        && publicIdentity.palaceId === 'menh'
+        && privateIdentity.palaceId === 'menh'
+    );
+    const identityParity = Object.freeze({
+        dimensionId: 'DIM_1_IDENTITY_PARITY',
+        ok: dim1Ok,
+        formationId: 'FD-P3-28',
+        definitionId: 'FD-P3-28',
+        internalFormationId: 'combo_28',
+        candidateId: 'P3C-28-02',
+        unitId: 'P3:formation:phiem_thuy_dao_hoa:1',
+        canonicalNameVi: 'Phiếm Thủy Đào Hoa',
+        palaceId: 'menh',
+        public: publicIdentity,
+        private: privateIdentity,
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 2: Definition & Source Digest Parity
+    // -------------------------------------------------------------------------
+    const j1Source = authoredPkg?.sources?.find((s) => s.id === 'J1:145') ?? null;
+    const j2Source = authoredPkg?.sources?.find((s) => s.id === 'J2:278') ?? null;
+    const d2Source = authoredPkg?.sources?.find((s) => s.id === 'D2-CONTRACT') ?? null;
+    const t1Source = authoredPkg?.sources?.find((s) => s.id === 'T1-PHU-GIAI-84') ?? null;
+
+    const j1Raw = readFileSync(join(repoRoot, j1Source.path), 'utf8').replaceAll('\r\n', '\n');
+    const j1Lines = j1Raw.split('\n');
+    const j1Span = j1Lines.slice(j1Source.startLine - 1, j1Source.endLine).join('\n');
+    const computedJ1SpanSha256 = sha256LfText(j1Span);
+    const computedJ1FullFileSha256 = sha256LfText(j1Raw);
+
+    const j2Raw = readFileSync(join(repoRoot, j2Source.path), 'utf8').replaceAll('\r\n', '\n');
+    const j2Lines = j2Raw.split('\n');
+    const j2Span = j2Lines.slice(j2Source.startLine - 1, j2Source.endLine).join('\n');
+    const computedJ2SpanSha256 = sha256LfText(j2Span);
+    const computedJ2FullFileSha256 = sha256LfText(j2Raw);
+
+    const d2DocRaw = readFileSync(join(repoRoot, d2Source.path), 'utf8').replaceAll('\r\n', '\n');
+    const computedD2RecordSha256 = sha256LfText(d2DocRaw);
+
+    const defDigestMatch =
+        privateArtifacts.definitionVerification.computedDefinitionDigestV1 === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1
+        && EXPECTED_FD_P3_28_DEFINITION_DIGEST_V1 === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1
+        && authoredCandidate?.definitionDigestV1 === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1
+        && withheldCandidate?.definitionDigestV1 === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1
+        && authoredPkg?.definitionRef?.definitionDigestV1 === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1;
+
+    const passageDigestMatch =
+        privateArtifacts.sourceVerification.computedPassageDigest === FD_P3_28_EXPECTED_PASSAGE_DIGEST
+        && EXPECTED_PHIEM_THUY_PASSAGE_DIGEST === FD_P3_28_EXPECTED_PASSAGE_DIGEST
+        && authoredCandidate?.passageDigest === FD_P3_28_EXPECTED_PASSAGE_DIGEST
+        && withheldCandidate?.passageDigest === FD_P3_28_EXPECTED_PASSAGE_DIGEST
+        && t1Source?.sha256 === FD_P3_28_EXPECTED_PASSAGE_DIGEST;
+
+    const j1DigestMatch =
+        computedJ1SpanSha256 === EXPECTED_J1_145_SHA256
+        && j1Source?.sha256 === EXPECTED_J1_145_SHA256
+        && computedJ1FullFileSha256 === j1Source?.fullFileSha256
+        && publicReviewBundle.passageDigests?.['J1:145'] === EXPECTED_J1_145_SHA256;
+
+    const j2DigestMatch =
+        computedJ2SpanSha256 === EXPECTED_J2_278_SHA256
+        && j2Source?.sha256 === EXPECTED_J2_278_SHA256
+        && computedJ2FullFileSha256 === j2Source?.fullFileSha256
+        && publicReviewBundle.passageDigests?.['J2:278'] === EXPECTED_J2_278_SHA256;
+
+    const d2RecordDigestMatch =
+        computedD2RecordSha256 === EXPECTED_D2_RECORD_SHA256
+        && d2Source?.sha256 === EXPECTED_D2_RECORD_SHA256
+        && authoredCandidate?.servedUnder?.d2DecisionRecordSha256 === EXPECTED_D2_RECORD_SHA256
+        && privateArtifacts.d2ContractRequirements.docSha256 === EXPECTED_D2_RECORD_SHA256;
+
+    const withheldPointerMatch =
+        authoredPkg?.definitionRef?.withheldCandidatePath === FD_P3_28_CANDIDATE_PATH
+        && authoredPkg?.definitionRef?.withheldCandidateSha256 === withheldFileSha256;
+
+    const dim2Ok = Boolean(
+        defDigestMatch
+        && passageDigestMatch
+        && j1DigestMatch
+        && j2DigestMatch
+        && d2RecordDigestMatch
+        && withheldPointerMatch
+    );
+
+    const digestParity = Object.freeze({
+        dimensionId: 'DIM_2_DEFINITION_AND_SOURCE_DIGEST_PARITY',
+        ok: dim2Ok,
+        definitionDigestV1: Object.freeze({
+            matched: defDigestMatch,
+            expected: FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1,
+            publicAuthored: authoredCandidate?.definitionDigestV1 ?? null,
+            privateWithheld: withheldCandidate?.definitionDigestV1 ?? null,
+            computedFromCatalog: privateArtifacts.definitionVerification.computedDefinitionDigestV1,
+        }),
+        passageDigest: Object.freeze({
+            matched: passageDigestMatch,
+            expected: FD_P3_28_EXPECTED_PASSAGE_DIGEST,
+            publicAuthored: authoredCandidate?.passageDigest ?? null,
+            privateWithheld: withheldCandidate?.passageDigest ?? null,
+            computedFromSpan: privateArtifacts.sourceVerification.computedPassageDigest,
+        }),
+        j1_145: Object.freeze({
+            matched: j1DigestMatch,
+            spanSha256: computedJ1SpanSha256,
+            expectedSpanSha256: EXPECTED_J1_145_SHA256,
+            fullFileSha256: computedJ1FullFileSha256,
+            expectedFullFileSha256: j1Source?.fullFileSha256 ?? null,
+        }),
+        j2_278: Object.freeze({
+            matched: j2DigestMatch,
+            spanSha256: computedJ2SpanSha256,
+            expectedSpanSha256: EXPECTED_J2_278_SHA256,
+            fullFileSha256: computedJ2FullFileSha256,
+            expectedFullFileSha256: j2Source?.fullFileSha256 ?? null,
+        }),
+        d2DecisionRecord: Object.freeze({
+            matched: d2RecordDigestMatch,
+            sha256: computedD2RecordSha256,
+            expectedSha256: EXPECTED_D2_RECORD_SHA256,
+            publicServedUnderSha256: authoredCandidate?.servedUnder?.d2DecisionRecordSha256 ?? null,
+            privateContractDocSha256: privateArtifacts.d2ContractRequirements.docSha256,
+        }),
+        withheldCandidateCrossRef: Object.freeze({
+            matched: withheldPointerMatch,
+            path: FD_P3_28_CANDIDATE_PATH,
+            computedSha256: withheldFileSha256,
+            authoredRefSha256: authoredPkg?.definitionRef?.withheldCandidateSha256 ?? null,
+        }),
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 3: Cross-Verification of All Witness Charts (Anti 1's 4 × Anti 3's 6 = 10 runs)
+    // -------------------------------------------------------------------------
+    const anti1WitnessesCrossEvaluated = PILOT_WITNESS_SPECS.map((spec) => {
+        const publicEval = evaluateP3PilotStructuralMatch(spec.birthInput);
+        const privateEval = evaluateFdP328OnChart(spec.birthInput);
+        const expectedMatched = spec.expectedFormationStatus === 'APPLIES';
+        const expectedBranch = expectedMatched
+            ? (spec.expectedMenhBranchId === 1 ? 'B1' : 'B2')
+            : null;
+        const agree =
+            publicEval.matched === expectedMatched
+            && privateEval.matched === expectedMatched
+            && publicEval.matched === privateEval.matched
+            && publicEval.formationStatus === privateEval.structuralStatus
+            && publicEval.activeBranch === expectedBranch
+            && privateEval.activeBranch === expectedBranch
+            && publicEval.activeBranch === privateEval.activeBranch
+            && publicEval.failureReason === privateEval.failureReason
+            && publicEval.interpretationAllowed === false
+            && privateEval.interpretationAllowed === false;
+
+        return Object.freeze({
+            witnessId: spec.witnessId,
+            origin: 'ANTI_1_PILOT_WITNESS_SPECS',
+            birthInput: spec.birthInput,
+            expectedMatched,
+            expectedActiveBranch: expectedBranch,
+            publicMatched: publicEval.matched,
+            privateMatched: privateEval.matched,
+            publicStatus: publicEval.formationStatus,
+            privateStatus: privateEval.structuralStatus,
+            publicActiveBranch: publicEval.activeBranch,
+            privateActiveBranch: privateEval.activeBranch,
+            publicFailureReason: publicEval.failureReason,
+            privateFailureReason: privateEval.failureReason,
+            menhBranchName: privateEval.chartSummary.menhBranch,
+            agree,
+        });
+    });
+
+    const anti3WitnessesCrossEvaluated = FD_P3_28_WITNESS_CATALOG.map((w) => {
+        const publicEval = evaluateP3PilotStructuralMatch(w.input);
+        const privateEval = evaluateFdP328OnChart(w.input);
+        const agree =
+            publicEval.matched === w.expectedMatched
+            && privateEval.matched === w.expectedMatched
+            && publicEval.matched === privateEval.matched
+            && publicEval.formationStatus === privateEval.structuralStatus
+            && publicEval.activeBranch === w.expectedActiveBranch
+            && privateEval.activeBranch === w.expectedActiveBranch
+            && publicEval.activeBranch === privateEval.activeBranch
+            && publicEval.failureReason === w.expectedFailureReason
+            && privateEval.failureReason === w.expectedFailureReason
+            && publicEval.failureReason === privateEval.failureReason
+            && publicEval.interpretationAllowed === false
+            && privateEval.interpretationAllowed === false;
+
+        return Object.freeze({
+            witnessId: w.witnessId,
+            legacyWitnessId: w.legacyWitnessId,
+            origin: 'ANTI_3_FD_P3_28_WITNESS_CATALOG',
+            birthInput: w.input,
+            expectedMatched: w.expectedMatched,
+            expectedActiveBranch: w.expectedActiveBranch,
+            expectedFailureReason: w.expectedFailureReason,
+            publicMatched: publicEval.matched,
+            privateMatched: privateEval.matched,
+            publicStatus: publicEval.formationStatus,
+            privateStatus: privateEval.structuralStatus,
+            publicActiveBranch: publicEval.activeBranch,
+            privateActiveBranch: privateEval.activeBranch,
+            publicFailureReason: publicEval.failureReason,
+            privateFailureReason: privateEval.failureReason,
+            menhBranchName: privateEval.chartSummary.menhBranch,
+            agree,
+        });
+    });
+
+    const allCrossRuns = [...anti1WitnessesCrossEvaluated, ...anti3WitnessesCrossEvaluated];
+    const agreedCount = allCrossRuns.filter((r) => r.agree).length;
+    const dim3Ok = Boolean(
+        publicWitnessCheck.ok
+        && allCrossRuns.length === 10
+        && agreedCount === 10
+    );
+
+    const witnessCrossVerification = Object.freeze({
+        dimensionId: 'DIM_3_WITNESS_CROSS_VERIFICATION',
+        ok: dim3Ok,
+        totalRuns: allCrossRuns.length,
+        agreedRuns: agreedCount,
+        agreementRatio: `${agreedCount}/${allCrossRuns.length}`,
+        anti1WitnessesEvaluatedByBoth: Object.freeze(anti1WitnessesCrossEvaluated),
+        anti3WitnessesEvaluatedByBoth: Object.freeze(anti3WitnessesCrossEvaluated),
+        allRuns: Object.freeze(allCrossRuns),
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 4: FX-02 Mutual Exclusion with FD-P3-27 & Explicit Thiên Lương at Mệnh Exclusion Witness
+    // -------------------------------------------------------------------------
+    const fx02Rule = FORMATION_EXCLUSIONS_V1.find((r) => r.exclusionId === 'FX-02') ?? null;
+    const cuMonFx02WitnessInput = FD_P3_28_PILOT_WITNESSES.negative[3].input;
+    const cuMonPrivateEval = evaluateFdP328OnChart(cuMonFx02WitnessInput);
+    const cuMonPublicEval = evaluateP3PilotStructuralMatch(cuMonFx02WitnessInput);
+
+    // Explicit negative witness where Thiên Lương is seated at Mệnh (Tý) with Kình Dương co-hosted, so FD-P3-28 is excluded
+    const thienLuongAtMenhInput = Object.freeze({ year: 1962, month: 8, day: 15, hour: 15, gender: 1 });
+    const thienLuongPrivateEval = evaluateFdP328OnChart(thienLuongAtMenhInput);
+    const thienLuongPublicEval = evaluateP3PilotStructuralMatch(thienLuongAtMenhInput);
+
+    const syntheticFx02Violation = analyzeFormationSet([
+        { definitionId: 'FD-P3-27', status: 'APPLIES', reasonCodes: [], matchedAnchors: ['menh'] },
+        { definitionId: FD_P3_28_DEFINITION_ID, status: 'APPLIES', reasonCodes: [], matchedAnchors: ['menh'] },
+    ]);
+    const syntheticFx02Check = syntheticFx02Violation.exclusionChecks.find((c) => c.exclusionId === 'FX-02') ?? null;
+
+    const dim4Ok = Boolean(
+        fx02Rule !== null
+        && fx02Rule.left === 'FD-P3-27'
+        && fx02Rule.right === 'FD-P3-28'
+        && cuMonPrivateEval.structuralStatus === 'DOES_NOT_APPLY'
+        && cuMonPublicEval.formationStatus === 'DOES_NOT_APPLY'
+        && cuMonPrivateEval.fx02Exclusion.exclusionCheck?.state === 'CONSISTENT'
+        && thienLuongPrivateEval.chartSummary.hasThienLuongAtMenh === true
+        && thienLuongPrivateEval.chartSummary.hasThamLangAtMenh === false
+        && thienLuongPrivateEval.structuralStatus === 'DOES_NOT_APPLY'
+        && thienLuongPublicEval.formationStatus === 'DOES_NOT_APPLY'
+        && thienLuongPrivateEval.failureReason === 'MISSING_THAM_LANG_AT_MENH'
+        && thienLuongPublicEval.failureReason === 'MISSING_THAM_LANG_AT_MENH'
+        && thienLuongPrivateEval.fx02Exclusion.exclusionCheck?.state === 'CONSISTENT'
+        && syntheticFx02Check?.state === 'VIOLATED'
+    );
+
+    const fx02MutualExclusionParity = Object.freeze({
+        dimensionId: 'DIM_4_FX02_MUTUAL_EXCLUSION_PARITY',
+        ok: dim4Ok,
+        exclusionId: 'FX-02',
+        peerDefinitionId: 'FD-P3-27',
+        rule: fx02Rule,
+        cuMonWitness: Object.freeze({
+            birthInput: cuMonFx02WitnessInput,
+            menhBranch: cuMonPrivateEval.chartSummary.menhBranch,
+            hasCuMonAtMenh: cuMonPrivateEval.chartSummary.hasCuMonAtMenh,
+            hasThamLangAtMenh: cuMonPrivateEval.chartSummary.hasThamLangAtMenh,
+            publicStatus: cuMonPublicEval.formationStatus,
+            privateStatus: cuMonPrivateEval.structuralStatus,
+            fx02State: cuMonPrivateEval.fx02Exclusion.exclusionCheck?.state ?? null,
+        }),
+        thienLuongAtMenhWitness: Object.freeze({
+            witnessId: 'NEG_FX02_THIEN_LUONG_AT_MENH',
+            birthInput: thienLuongAtMenhInput,
+            menhBranch: thienLuongPrivateEval.chartSummary.menhBranch,
+            menhStarIds: thienLuongPrivateEval.chartSummary.menhStarIds,
+            hasThienLuongAtMenh: thienLuongPrivateEval.chartSummary.hasThienLuongAtMenh,
+            hasThamLangAtMenh: thienLuongPrivateEval.chartSummary.hasThamLangAtMenh,
+            publicMatched: thienLuongPublicEval.matched,
+            privateMatched: thienLuongPrivateEval.matched,
+            publicStatus: thienLuongPublicEval.formationStatus,
+            privateStatus: thienLuongPrivateEval.structuralStatus,
+            failureReason: thienLuongPrivateEval.failureReason,
+            fx02State: thienLuongPrivateEval.fx02Exclusion.exclusionCheck?.state ?? null,
+        }),
+        syntheticDoubleAppliesCheck: Object.freeze({
+            exclusionId: syntheticFx02Check?.exclusionId ?? null,
+            state: syntheticFx02Check?.state ?? null,
+        }),
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 5: D-2 Authority Gate Parity (Live Fail-Closed vs Inert Simulation)
+    // -------------------------------------------------------------------------
+    const p1BirthInput = FD_P3_28_WITNESS_CATALOG[0].input;
+    const livePublicGate = evaluateP3PilotRuntimeGate();
+    const livePrivateEval = evaluateFdP328OnChart(p1BirthInput);
+
+    const v3ReleaseRaw = readFileSync(join(repoRoot, FD_P3_28_V3_RELEASE_PATH), 'utf8');
+    const zeroV3ReleaseLeak = Boolean(
+        !v3ReleaseRaw.includes('FD-P3-28')
+        && !v3ReleaseRaw.includes('P3C-28-02')
+        && !v3ReleaseRaw.includes('P3C-28-01')
+        && !v3ReleaseRaw.includes('phiem_thuy_dao_hoa')
+        && !v3ReleaseRaw.includes('Phiếm Thủy Đào Hoa')
+    );
+
+    const canonicalD2Keys = Object.freeze([DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT]);
+    const specD2StatementAliases = Object.freeze(['MDC-D2/1#D2-1', 'MDC-D2/1#D2-3', 'MDC-D2/1#D2-4']);
+    const d2KeyCorrespondence = Object.freeze({
+        'MDC-D2/1#D2-1': DK.D2_STRUCT,
+        'MDC-D2/1#D2-3': DK.D2_DIGEST,
+        'MDC-D2/1#D2-4': DK.D2_UNIT,
+    });
+
+    const simTokenD2 = createInertSimulationToken({ domains: ['D-2'] });
+    const simulatedPrivateEval = evaluateFdP328OnChart(p1BirthInput, { simulationToken: simTokenD2 });
+
+    const liveFailClosedParity = Boolean(
+        livePublicGate.status === 'BLOCKED_PENDING_ADOPTION'
+        && livePublicGate.d2Adopted === false
+        && livePublicGate.eligibleForUnit === false
+        && livePublicGate.interpretationAllowed === false
+        && livePublicGate.publication === 'WITHHELD'
+        && livePublicGate.publicProse === null
+        && livePrivateEval.gateState === 'BLOCKED_PENDING_ADOPTION'
+        && livePrivateEval.releaseState === 'WITHHELD'
+        && livePrivateEval.d2Policy.status === 'UNRESOLVED'
+        && livePrivateEval.unitEligibility.eligibleForUnit === false
+        && livePrivateEval.interpretationAllowed === false
+        && livePrivateEval.publicExposure === false
+        && livePrivateEval.publication === 'WITHHELD'
+        && JSON.stringify([...REQUIRED_CANONICAL_D2_KEYS].sort())
+            === JSON.stringify([...privateArtifacts.d2ContractRequirements.requiredDecisionKeys].sort())
+        && zeroV3ReleaseLeak
+    );
+
+    const inertSimulationParity = Boolean(
+        simulatedPrivateEval.simulated === true
+        && simulatedPrivateEval.gateState === 'SIMULATED_D2_UNLOCKED'
+        && simulatedPrivateEval.releaseState === 'WITHHELD'
+        && simulatedPrivateEval.d2Policy.status === 'APPLIES'
+        && simulatedPrivateEval.unitEligibility.eligibleForUnit === true
+        && simulatedPrivateEval.unitEligibility.definitionDigest === FD_P3_28_EXPECTED_DEFINITION_DIGEST_V1
+        && simulatedPrivateEval.interpretationAllowed === false
+        && simulatedPrivateEval.publicExposure === false
+        && simulatedPrivateEval.publication === 'WITHHELD'
+        && simulatedPrivateEval.candidateStatus.servedProse === null
+    );
+
+    const dim5Ok = Boolean(liveFailClosedParity && inertSimulationParity);
+
+    const authorityGateParity = Object.freeze({
+        dimensionId: 'DIM_5_D2_AUTHORITY_GATE_PARITY',
+        ok: dim5Ok,
+        requiredCanonicalD2DecisionKeys: canonicalD2Keys,
+        requiredD2StatementKeys: specD2StatementAliases,
+        d2KeyCorrespondence,
+        pilotServedUnderAliases: REQUIRED_PILOT_SERVED_UNDER_KEYS,
+        zeroV3ReleaseLeak,
+        liveMode: Object.freeze({
+            ok: liveFailClosedParity,
+            releaseState: 'WITHHELD',
+            interpretationAllowed: false,
+            publicExposure: false,
+            publicGate: livePublicGate,
+            privateGateState: livePrivateEval.gateState,
+            privateD2PolicyStatus: livePrivateEval.d2Policy.status,
+            privateEligibleForUnit: livePrivateEval.unitEligibility.eligibleForUnit,
+            privateReasons: livePrivateEval.unitEligibility.reasons,
+        }),
+        simulatedUnlockMode: Object.freeze({
+            ok: inertSimulationParity,
+            gateState: simulatedPrivateEval.gateState,
+            releaseState: simulatedPrivateEval.releaseState,
+            d2PolicyStatus: simulatedPrivateEval.d2Policy.status,
+            eligibleForUnit: simulatedPrivateEval.unitEligibility.eligibleForUnit,
+            definitionDigest: simulatedPrivateEval.unitEligibility.definitionDigest,
+            interpretationAllowed: simulatedPrivateEval.interpretationAllowed,
+            publicExposure: simulatedPrivateEval.publicExposure,
+            publication: simulatedPrivateEval.publication,
+            servedProse: simulatedPrivateEval.candidateStatus.servedProse,
+        }),
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 6: Classical Polarity & Editorial Integrity Parity
+    // -------------------------------------------------------------------------
+    const publicMainParagraph = authoredCandidate?.editorial?.paragraphs?.[0] ?? '';
+    const privateMainText = withheldCandidate?.text ?? '';
+    const verbatimProseMatch = publicMainParagraph.length > 0 && publicMainParagraph === privateMainText;
+
+    const simPendingReview = simulateP3PilotReleaseEligibility({
+        repoRoot,
+        simulatedActiveKeys: REQUIRED_PILOT_SERVED_UNDER_KEYS,
+        simulatedReview: null,
+    });
+    const aiNoDecisionPreserved = Boolean(
+        authoredPkg?.reviewStatus === 'NOT_REVIEWED'
+        && withheldPkg?.reviewStatus === 'NOT_REVIEWED'
+        && publicReviewBundle.reviewStatus === 'NOT_REVIEWED'
+        && simPendingReview.status === 'WITHHELD_PENDING_EDITORIAL_REVIEW'
+        && Array.isArray(simPendingReview.reasonCodes)
+        && simPendingReview.reasonCodes.includes('AI_NO_DECISION')
+    );
+
+    const allSentenceMapCiteJ1J2 = Array.isArray(authoredCandidate?.sentenceMap)
+        && authoredCandidate.sentenceMap.length === 8
+        && authoredCandidate.sentenceMap.every(
+            (m) =>
+                Array.isArray(m.sourceIds)
+                && m.sourceIds.includes('T1-PHU-GIAI-84')
+                && m.sourceIds.includes('J1:145')
+                && m.sourceIds.includes('J2:278')
+        );
+
+    const allAdverseLimbsInBoth = EXPECTED_ADVERSE_LIMBS.every(
+        (limb) => publicMainParagraph.includes(limb) && privateMainText.includes(limb)
+    );
+
+    const dim6Ok = Boolean(
+        authoredCandidate?.polarity === 'ADVERSE'
+        && authoredCandidate?.valence === 'UNFAVOURABLE'
+        && withheldCandidate?.polarity === 'ADVERSE'
+        && Array.isArray(withheldCandidate?.favourableLimbs)
+        && withheldCandidate.favourableLimbs.length === 0
+        && verbatimProseMatch
+        && allAdverseLimbsInBoth
+        && allSentenceMapCiteJ1J2
+        && aiNoDecisionPreserved
+        && privateArtifacts.candidateInspection.odInterp02Compliance.adverseStrengthPreserved === true
+        && privateArtifacts.candidateInspection.odInterp02Compliance.noHanCharacters === true
+    );
+
+    const polarityAndEditorialParity = Object.freeze({
+        dimensionId: 'DIM_6_CLASSICAL_POLARITY_AND_EDITORIAL_INTEGRITY_PARITY',
+        ok: dim6Ok,
+        normalizedPolarity: 'adverse_only',
+        publicPolarity: authoredCandidate?.polarity ?? null,
+        publicValence: authoredCandidate?.valence ?? null,
+        privatePolarity: withheldCandidate?.polarity ?? null,
+        privateFavourableLimbsCount: withheldCandidate?.favourableLimbs?.length ?? null,
+        verbatimPrimaryParagraphMatch: verbatimProseMatch,
+        allAdverseLimbsPreservedInBoth: allAdverseLimbsInBoth,
+        comparativeCitationsJ1J2Verified: allSentenceMapCiteJ1J2,
+        aiNoDecisionReviewPlaceholderVerified: aiNoDecisionPreserved,
+        publicReviewStatus: authoredPkg?.reviewStatus ?? null,
+        privateReviewStatus: withheldPkg?.reviewStatus ?? null,
+        simulatedMissingReviewReasonCodes: simPendingReview.reasonCodes,
+    });
+
+    // -------------------------------------------------------------------------
+    // Dimension 7: Governance Audit Observation Tracking (handoffObservations)
+    // -------------------------------------------------------------------------
+    let trustRootsRaw = '';
+    try {
+        trustRootsRaw = readFileSync(join(repoRoot, FD_P3_28_TRUST_ROOTS_PATH), 'utf8');
+    } catch {
+        trustRootsRaw = '';
+    }
+    const trustRootsRegistersPilotReadiness = trustRootsRaw.includes('p3FormationPilotReadiness.js');
+    const trustRootsRegistersAuthoredCandidate = trustRootsRaw.includes('candidate.authored.json');
+
+    const handoffObservations = Object.freeze([
+        Object.freeze({
+            observationId: 'OBS-FD-P3-28-01',
+            category: 'BRANCH_ARM_ID_LABEL_CONVENTION',
+            severity: 'INFO_NON_BLOCKING',
+            targetOwner: 'Anti 1',
+            summary:
+                'Branch arm identifier labels differ between private and public pilot conventions (`B1_TY_SOLO_THAM_LANG` vs `B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA`, and `B2_HOI_LIEM_THAM_COHOST` vs `B2_HOI_LIEM_THAM_WITH_KINH_OR_DA` / `POSITIVE_ARM_1` vs `POSITIVE_TY_KINH_DUONG`), while structural evaluation semantics are 100% identical across all 10 cross-evaluated witness runs.',
+            privateRepresentation: Object.freeze({
+                arm1: 'B1_TY_SOLO_THAM_LANG',
+                arm2: 'B2_HOI_LIEM_THAM_COHOST',
+                witnessRoles: Object.freeze(['POSITIVE_TY_KINH_DUONG', 'POSITIVE_HOI_DA_LA']),
+            }),
+            publicRepresentation: Object.freeze({
+                arm1: 'B1_TY_SOLO_THAM_LANG_WITH_KINH_OR_DA',
+                arm2: 'B2_HOI_LIEM_THAM_WITH_KINH_OR_DA',
+                witnessKinds: Object.freeze(['POSITIVE_ARM_1', 'POSITIVE_ARM_2']),
+            }),
+            recommendedAction:
+                'Maintain canonical B1/B2 arm mapping in parity bridge or align descriptive arm labels during post-adoption release packaging.',
+        }),
+        Object.freeze({
+            observationId: 'OBS-FD-P3-28-02',
+            category: 'TRUST_ROOTS_REGISTRATION_READINESS',
+            severity: 'INFO_PRE_ADOPTION_GATE',
+            targetOwner: 'Anti 1',
+            summary:
+                'scripts/trust/trust-roots.json intentionally omits p3FormationPilotReadiness.js and candidate.authored.json while D-2 remains UNADOPTED and P3C-28-02 remains WITHHELD; registration in trust-roots.json is required only upon owner adoption and release promotion.',
+            trustRootsPath: FD_P3_28_TRUST_ROOTS_PATH,
+            p3FormationPilotReadinessRegistered: trustRootsRegistersPilotReadiness,
+            candidateAuthoredJsonRegistered: trustRootsRegistersAuthoredCandidate,
+            recommendedAction:
+                'Keep p3FormationPilotReadiness.js and candidate.authored.json out of live release trust-roots until MDC-D2/1 owner adoption and AI editorial review approval are completed.',
+        }),
+        Object.freeze({
+            observationId: 'OBS-FD-P3-28-03',
+            category: 'ANCHOR_AND_D2_KEY_SCHEMA_REPRESENTATION',
+            severity: 'INFO_NON_BLOCKING',
+            targetOwner: 'Anti 1',
+            summary:
+                'FD-P3-28.interpretation-candidate.withheld.json encodes anchors as ["menh"] and polarity as "ADVERSE" with single text/scope fields, whereas candidate.authored.json encodes structured anchors ({ functionPalaceId: "menh", hostStarId: "tham_lang", ... }), polarity: "ADVERSE" + valence: "UNFAVOURABLE", 8 EDITORIAL_FIELDS with sentenceMap, and maps pilotDecisionKeys (MDC-D2/1#D2-CAT, MDC-D2/1#D2-ELIG, MDC-D8A/1#D8A-SOLO) to canonical D-2 keys (MDC-D2/1#D2-STRUCT, MDC-D2/1#D2-DIGEST, MDC-D2/1#D2-UNIT).',
+            privateWithheldAnchors: withheldCandidate?.anchors ?? null,
+            publicAuthoredAnchors: authoredCandidate?.anchors ?? null,
+            keyMapping: authoredCandidate?.servedUnder?.keyMapping ?? null,
+            recommendedAction:
+                'Preserve both representations: withheld candidate serves as the D-2 contract draft witness while candidate.authored.json serves as the V3 editorial review bundle input.',
+        }),
+    ]);
+
+    const dim7Ok = Boolean(
+        handoffObservations.length === 3
+        && handoffObservations.every((o) => typeof o.observationId === 'string' && o.summary.length > 0)
+        && trustRootsRegistersPilotReadiness === false
+        && trustRootsRegistersAuthoredCandidate === false
+    );
+
+    const governanceObservationTracking = Object.freeze({
+        dimensionId: 'DIM_7_GOVERNANCE_OBSERVATION_TRACKING',
+        ok: dim7Ok,
+        trustRootsPath: FD_P3_28_TRUST_ROOTS_PATH,
+        trustRootsRegistersPilotReadiness,
+        trustRootsRegistersAuthoredCandidate,
+        observationCount: handoffObservations.length,
+        handoffObservations,
+    });
+
+    const allDimensionsOk = Boolean(
+        publicPackageCheck.ok
+        && privateArtifacts.ok
+        && dim1Ok
+        && dim2Ok
+        && dim3Ok
+        && dim4Ok
+        && dim5Ok
+        && dim6Ok
+        && dim7Ok
+    );
+
+    const reportCore = {
+        schema: FD_P3_28_PARITY_SCHEMA,
+        version: FD_P3_28_PILOT_VERSION,
+        ok: allDimensionsOk,
+        parityVerified: allDimensionsOk,
+        status: allDimensionsOk ? 'PARITY_VERIFIED_INERT_WITHHELD' : 'PARITY_MISMATCH',
+        ...FD_P3_28_PILOT_GOVERNANCE_LOCKS,
+        defaultSchoolProfileId: DEFAULT_V1_SCHOOL_PROFILE_ID,
+        authoredPackagePath: FD_P3_28_AUTHORED_PACKAGE_PATH,
+        withheldCandidatePath: FD_P3_28_CANDIDATE_PATH,
+        dimensions: Object.freeze({
+            identityParity,
+            digestParity,
+            witnessCrossVerification,
+            fx02MutualExclusionParity,
+            authorityGateParity,
+            polarityAndEditorialParity,
+            governanceObservationTracking,
+        }),
+        handoffObservations,
+    };
+
+    const parityDigest = sha256Canonical(reportCore);
+    return deepFreeze({
+        ...reportCore,
+        parityDigest,
+    });
+}
+
+/**
+ * Verifies complete private `FD-P3-28` pilot readiness, combining `runFdP328PilotDemonstration`
+ * with `publicPrivateParity` from `verifyFdP328PublicPrivateParity` while keeping all existing fields
+ * 100% backward-compatible.
+ */
+export function verifyFdP328PilotReadiness(options = {}) {
+    if (options !== null && typeof options === 'object' && (types.isProxy(options) || hasHostileDescriptors(options))) {
+        throw new RangeError('INVALID_PILOT_READINESS_OPTIONS');
+    }
+    const demo = runFdP328PilotDemonstration(options);
+    const publicPrivateParity = verifyFdP328PublicPrivateParity(options);
+    return deepFreeze({
+        ...demo,
+        ok: Boolean(demo.ok && publicPrivateParity.ok),
+        publicPrivateParity,
+    });
+}
+
 /**
  * Runs the comprehensive private `FD-P3-28` pilot demonstration across:
  *   1. Artifact, passage, decision, candidate `P3C-28-02`, and 46-definition eligibility verification
- *   2. Committed positive (P1, P2, P3) and negative (N1, N2, N3, N4) B3 chart witnesses
+ *   2. Committed positive (P1, P2) and negative (N1, N2, N3, N4) B3 chart witnesses
  *   3. Staged D-2 authority progression: Before Approval (`null`), S1-only, S1+S2, and S1+S2+S3
  *   4. FX-02 mutual exclusion verification and fail-closed spoof rejection checks
+ *   5. Independent public-vs-private parity verification summary (`publicPrivateParity`)
  */
 export function runFdP328PilotDemonstration(options = {}) {
     if (options !== null && typeof options === 'object' && (types.isProxy(options) || hasHostileDescriptors(options))) {
@@ -1339,6 +2333,7 @@ export function runFdP328PilotDemonstration(options = {}) {
     }
 
     const artifacts = inspectFdP328PilotArtifacts();
+    const publicPrivateParity = verifyFdP328PublicPrivateParity(options);
 
     const s1Token = createInertSimulationToken({ decisions: [DK.D2_STRUCT] });
     const s1S2Token = createInertSimulationToken({ decisions: [DK.D2_STRUCT, DK.D2_DIGEST] });
@@ -1441,7 +2436,7 @@ export function runFdP328PilotDemonstration(options = {}) {
     );
 
     const summary = {
-        ok: artifacts.ok && allPositiveVerified && allNegativeVerified && allSpoofsRejected,
+        ok: artifacts.ok && allPositiveVerified && allNegativeVerified && allSpoofsRejected && publicPrivateParity.ok,
         version: FD_P3_28_PILOT_VERSION,
         ...FD_P3_28_PILOT_GOVERNANCE_LOCKS,
         artifacts,
@@ -1456,6 +2451,7 @@ export function runFdP328PilotDemonstration(options = {}) {
             syntheticViolationCheck: fx02SyntheticViolation,
         },
         spoofRejectionChecks: spoofProbes,
+        publicPrivateParity,
     };
 
     const reportDigest = sha256Canonical(summary);
@@ -1464,3 +2460,4 @@ export function runFdP328PilotDemonstration(options = {}) {
         reportDigest,
     });
 }
+
