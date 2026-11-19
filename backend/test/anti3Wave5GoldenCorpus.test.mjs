@@ -75,7 +75,7 @@ describe('Anti 3 Wave 5 — Real-Chart Golden Corpus (goldenChartCorpus.js)', ()
         assert.equal(c1.schemaVersion, GOLDEN_CORPUS_VERSION);
         assert.equal(c1.publication, 'WITHHELD');
         assert.equal(c1.interpretationAllowed, false);
-        assert.equal(c1.totalEntries, 98);
+        assert.equal(c1.totalEntries, 106);
         assert.equal(typeof c1.corpusDigest, 'string');
         assert.equal(c1.corpusDigest.length, 64);
 
@@ -86,15 +86,15 @@ describe('Anti 3 Wave 5 — Real-Chart Golden Corpus (goldenChartCorpus.js)', ()
         }
     });
 
-    it('verifyGoldenChartCorpus() passes all 98 entries across all 10 dimensions with deterministic digests', () => {
+    it('verifyGoldenChartCorpus() passes all 106 entries across all 10 dimensions with deterministic digests', () => {
         const r1 = verifyGoldenChartCorpus();
         const r2 = verifyGoldenChartCorpus();
 
         assert.equal(r1.ok, true);
         assert.equal(r1.status, 'VERIFIED');
         assert.equal(r1.reasonCode, null);
-        assert.equal(r1.totalEntriesEvaluated, 98);
-        assert.equal(r1.passedEntriesCount, 98);
+        assert.equal(r1.totalEntriesEvaluated, 106);
+        assert.equal(r1.passedEntriesCount, 106);
         assert.equal(r1.failedEntriesCount, 0);
         assert.equal(r1.allNatalOccupancyUnmutated, true);
         assert.equal(r1.direct60CatalogParity, true);
@@ -190,7 +190,7 @@ describe('Anti 3 Wave 5 — Real-Chart Golden Corpus (goldenChartCorpus.js)', ()
     it('Dimension 4 (DIM_04_FORMATION_OUTCOMES_PARITY): verifies APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED formation outcomes', () => {
         const r = verifyGoldenChartCorpus({ dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY' });
         assert.equal(r.ok, true);
-        assert.equal(r.totalEntriesEvaluated, 6);
+        assert.equal(r.totalEntriesEvaluated, 10);
 
         const dimRep = r.dimensionReports.DIM_04_FORMATION_OUTCOMES_PARITY;
         assert.equal(dimRep.ok, true);
@@ -331,15 +331,24 @@ describe('Anti 3 Wave 5 — Real-Chart Golden Corpus (goldenChartCorpus.js)', ()
         assert.equal(tz84.dimensionResult.chartDiffs1984, 1210);
     });
 
-    it('Dimension 10 (DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED): verifies D-2, D-3 non-natal, D-5, and D-7 fail closed under default inactive authority', () => {
+    it('Dimension 10 (DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED): verifies D-2, D-3 non-natal, D-5, D-7, and MDC-SUP* fail closed under default inactive authority', () => {
         const r = verifyGoldenChartCorpus({ dimensionId: 'DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED' });
         assert.equal(r.ok, true);
-        assert.equal(r.totalEntriesEvaluated, 4);
+        assert.equal(r.totalEntriesEvaluated, 8);
 
         const dimRep = r.dimensionReports.DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED;
         assert.equal(dimRep.ok, true);
         assert.equal(dimRep.all4InactiveGatesFailClosed, true);
-        assert.deepEqual(dimRep.contractsCovered, ['D-2', 'D-3', 'D-5', 'D-7']);
+        assert.deepEqual(dimRep.contractsCovered, [
+            'D-2',
+            'D-3',
+            'D-5',
+            'D-7',
+            'MDC-SUPCTX',
+            'MDC-SUPBR',
+            'MDC-SUPGRP',
+            'MDC-SUPSET',
+        ]);
     });
 
     it('rejects spoofed authority flags, forged simulation tokens, proxies, hostile getters, and invalid IDs fail-closed', () => {

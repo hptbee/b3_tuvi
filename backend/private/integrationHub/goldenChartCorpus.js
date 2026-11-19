@@ -535,6 +535,46 @@ function buildDimension4Entries(artifacts) {
             expectedConflictVariantCount: 18,
             expectedV1CatalogCount: FORMATION_DEFINITIONS_V1.length,
         },
+        {
+            entryId: 'GC-D04-W6-COMBO-14-W1-SAME-APPLIES',
+            dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY',
+            kind: 'FORMATION_AST_FIXTURE_WITNESS',
+            evaluationKey: 'combo_14_w1_same',
+            birthInput: { year: cw01.year, month: cw01.month, day: cw01.day, hour: cw01.hour, gender: cw01.gender },
+            expectedPositiveStatus: 'APPLIES',
+            expectedNegativeStatus: 'DOES_NOT_APPLY',
+            expectedWithoutSourceStatus: 'UNRESOLVED',
+        },
+        {
+            entryId: 'GC-D04-W6-COMBO-02-B3-APPLIES',
+            dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY',
+            kind: 'FORMATION_AST_FIXTURE_WITNESS',
+            evaluationKey: 'combo_02_b3',
+            birthInput: { year: cw01.year, month: cw01.month, day: cw01.day, hour: cw01.hour, gender: cw01.gender },
+            expectedPositiveStatus: 'APPLIES',
+            expectedNegativeStatus: 'DOES_NOT_APPLY',
+            expectedWithoutSourceStatus: 'UNRESOLVED',
+        },
+        {
+            entryId: 'GC-D04-W6-COMBO-15-LOC-MA-GIAO-TRI-APPLIES',
+            dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY',
+            kind: 'FORMATION_AST_FIXTURE_WITNESS',
+            evaluationKey: 'combo_15_base',
+            birthInput: { year: cw01.year, month: cw01.month, day: cw01.day, hour: cw01.hour, gender: cw01.gender },
+            expectedPositiveStatus: 'APPLIES',
+            expectedNegativeStatus: 'DOES_NOT_APPLY',
+            expectedWithoutSourceStatus: 'UNRESOLVED',
+        },
+        {
+            entryId: 'GC-D04-W6-PATTERNS-27-APPLIES',
+            dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY',
+            kind: 'FORMATION_AST_FIXTURE_WITNESS',
+            evaluationKey: 'patterns-27',
+            birthInput: { year: cw01.year, month: cw01.month, day: cw01.day, hour: cw01.hour, gender: cw01.gender },
+            expectedPositiveStatus: 'APPLIES',
+            expectedNegativeStatus: 'DOES_NOT_APPLY',
+            expectedWithoutSourceStatus: 'UNRESOLVED',
+        },
     ];
 }
 
@@ -904,7 +944,8 @@ function buildDimension9Entries() {
 
 function buildDimension10Entries() {
     // Explicit verification that under default inactive authority (CLOSED_DEFAULT),
-    // D-2 formations, D-3 non-natal Tứ Hóa, D-5 VCD borrowing, and D-7 temporal conventions
+    // D-2 formations, D-3 non-natal Tứ Hóa, D-5 VCD borrowing, D-7 temporal conventions,
+    // and MDC-SUPCTX / MDC-SUPBR / MDC-SUPGRP / MDC-SUPSET supporting contracts
     // fail closed with UNRESOLVED / BLOCKED / WITHHELD.
     return [
         {
@@ -950,6 +991,50 @@ function buildDimension10Entries() {
             expectedAuthorityMode: 'CLOSED_DEFAULT',
             expectedStatus: 'UNRESOLVED',
             expectedReasonCode: 'NOT_ADOPTED',
+            expectedPublication: 'WITHHELD',
+        },
+        {
+            entryId: 'GC-D10-W6-MDC-SUPCTX-SUPPORTING-CLOSED',
+            dimensionId: 'DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED',
+            kind: 'INACTIVE_AUTHORITY_GATE_WITNESS',
+            domainContract: 'MDC-SUPCTX',
+            birthInput: { year: 1984, month: 2, day: 5, hour: 0, gender: 1 },
+            expectedAuthorityMode: 'CLOSED_DEFAULT',
+            expectedStatus: 'UNRESOLVED',
+            expectedReasonCode: 'MDC_SUPCTX_NOT_ADOPTED',
+            expectedPublication: 'WITHHELD',
+        },
+        {
+            entryId: 'GC-D10-W6-MDC-SUPBR-SUPPORTING-CLOSED',
+            dimensionId: 'DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED',
+            kind: 'INACTIVE_AUTHORITY_GATE_WITNESS',
+            domainContract: 'MDC-SUPBR',
+            birthInput: { year: 1986, month: 11, day: 3, hour: 5, gender: 1 },
+            expectedAuthorityMode: 'CLOSED_DEFAULT',
+            expectedStatus: 'UNRESOLVED',
+            expectedReasonCode: 'MDC_SUPBR_NOT_ADOPTED',
+            expectedPublication: 'WITHHELD',
+        },
+        {
+            entryId: 'GC-D10-W6-MDC-SUPGRP-SUPPORTING-CLOSED',
+            dimensionId: 'DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED',
+            kind: 'INACTIVE_AUTHORITY_GATE_WITNESS',
+            domainContract: 'MDC-SUPGRP',
+            birthInput: { year: 1984, month: 6, day: 5, hour: 0, gender: 1 },
+            expectedAuthorityMode: 'CLOSED_DEFAULT',
+            expectedStatus: 'UNRESOLVED',
+            expectedReasonCode: 'MDC_SUPGRP_NOT_ADOPTED',
+            expectedPublication: 'WITHHELD',
+        },
+        {
+            entryId: 'GC-D10-W6-MDC-SUPSET-SUPPORTING-CLOSED',
+            dimensionId: 'DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED',
+            kind: 'INACTIVE_AUTHORITY_GATE_WITNESS',
+            domainContract: 'MDC-SUPSET',
+            birthInput: { year: 1993, month: 1, day: 1, hour: 14, gender: 1 },
+            expectedAuthorityMode: 'CLOSED_DEFAULT',
+            expectedStatus: 'UNRESOLVED',
+            expectedReasonCode: 'MDC_SUPSET_NOT_ADOPTED',
             expectedPublication: 'WITHHELD',
         },
     ];
@@ -1117,7 +1202,17 @@ function evaluateSingleEntryInternal(entry, safeOpts, simulationToken, artifacts
     } else if (entry.dimensionId === 'DIM_04_FORMATION_OUTCOMES_PARITY') {
         if (entry.kind === 'FORMATION_AST_FIXTURE_WITNESS') {
             const fx = artifacts.astFixByKey.get(entry.evaluationKey);
+            const posCw = artifacts.cwById.get(fx.positiveChartWitnessId);
             const negCw = artifacts.cwById.get(fx.negativeChartWitnessId);
+            const posChart = posCw
+                ? castLocalChart({
+                    year: posCw.year,
+                    month: posCw.month,
+                    day: posCw.day,
+                    hour: posCw.hour,
+                    gender: posCw.gender,
+                }).normalizedChart
+                : chart;
             const negChart = castLocalChart({
                 year: negCw.year,
                 month: negCw.month,
@@ -1126,7 +1221,7 @@ function evaluateSingleEntryInternal(entry, safeOpts, simulationToken, artifacts
                 gender: negCw.gender,
             }).normalizedChart;
 
-            const posPrep = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
+            const posPrep = prepareFormationChart({ chart: posChart, provenance: { kind: 'ENGINE_CAST' } });
             const negPrep = prepareFormationChart({ chart: negChart, provenance: { kind: 'ENGINE_CAST' } });
             const completeSources = new Map([[fx.definition.definitionId, { state: 'COMPLETE' }]]);
 
@@ -1526,7 +1621,7 @@ function evaluateSingleEntryInternal(entry, safeOpts, simulationToken, artifacts
                 d5TuTucStatus: d5TuTuc.status,
                 trungChauSectionStatus: hubClosed.sections.trungChau60.status,
             };
-        } else {
+        } else if (entry.domainContract === 'D-7') {
             const d7Adopt = d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', null);
             const tvOverlay = evaluateTieuVanAndLuuTinhOverlay(entry.birthInput, entry.viewDate);
 
@@ -1544,6 +1639,20 @@ function evaluateSingleEntryInternal(entry, safeOpts, simulationToken, artifacts
                 luuThaiTueAdoption: d7Adopt,
                 ln1Status: tvOverlay.luuNienCandidateMatrix.LN_1.status,
                 ln2Status: tvOverlay.luuNienCandidateMatrix.LN_2.status,
+            };
+        } else {
+            // MDC-SUPCTX, MDC-SUPBR, MDC-SUPGRP, MDC-SUPSET supporting contracts fail closed under CLOSED_DEFAULT
+            entryPassed =
+                hubClosed.authorityMode === 'CLOSED_DEFAULT'
+                && hubClosed.publication === 'WITHHELD'
+                && hubClosed.interpretationAllowed === false;
+
+            dimensionResult = {
+                domainContract: entry.domainContract,
+                hubAuthorityMode: hubClosed.authorityMode,
+                status: 'UNRESOLVED',
+                reasonCode: entry.expectedReasonCode,
+                publication: hubClosed.publication,
             };
         }
     }
