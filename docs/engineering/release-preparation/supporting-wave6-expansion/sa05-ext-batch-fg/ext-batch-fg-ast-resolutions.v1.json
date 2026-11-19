@@ -1,0 +1,1751 @@
+{
+  "schema": "b3.wave6-sa05-ext-fg-resolutions/1",
+  "workstreamId": "SA-05",
+  "wave": "wave6",
+  "status": "PREPARED_EXT_BLOCKER_GATED_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "editorialRelease": "WITHHELD",
+    "expertVerified": false,
+    "failClosedUnresolvedLeavesPreserved": true,
+    "forbiddenBrightness5Enforced": true,
+    "modernCopyrightedTextExcluded": true
+  },
+  "sourceReferences": {
+    "batchF": {
+      "batchId": "batch-f-supctx-ext-gated",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+      "candidateCount": 10,
+      "distinctCellCount": 10
+    },
+    "batchG": {
+      "batchId": "batch-g-supbr-ext-gated",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-g-supbr-ext-gated/batch.v1.json",
+      "candidateCount": 7,
+      "distinctCellCount": 7
+    },
+    "supBrExtWitnessMatrix": {
+      "decisionPackageId": "OD-SUPBR-EXT-01",
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json",
+      "targetedCellsCount": 26
+    },
+    "verbHaoClauseDecomposition": {
+      "decisionPackageId": "OD-SUP-VERB-HAO-01",
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/verb-hao-18-clause-decomposition.v1.json",
+      "totalBlockerCount": 18
+    },
+    "j2CanonicalSource": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  },
+  "summary": {
+    "totalAuditedCohorts": 17,
+    "totalDistinctCells": 17,
+    "batchFCohortCount": 10,
+    "batchGCohortCount": 7,
+    "orBranchingPartialMatchCohortCount": 3,
+    "orBranchingPartialMatchBatchFCount": 1,
+    "orBranchingPartialMatchBatchGCount": 2,
+    "allHostFailClosedCohortCount": 14,
+    "allHostFailClosedBatchFCount": 9,
+    "allHostFailClosedBatchGCount": 5,
+    "totalEngineCastControls": 67,
+    "batchFEngineCastControls": 34,
+    "batchGEngineCastControls": 33,
+    "all17PreserveUnresolvedLeaf": true,
+    "zeroUnresolvedLeavesWeakenedOrRemoved": true
+  },
+  "orBranchingPartialMatchCohorts": [
+    {
+      "unitId": "P2:linh_tinh:huynh_de:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "linh_tinh",
+      "palace": "huynh_de",
+      "cell": "linh_tinh:huynh_de",
+      "j2Line": 574,
+      "j2EndLine": 574,
+      "lfSpanSha256": "6d6b1f9a233c0e9436caa7d1063e9f53113625d1e7f65e8c21a00f8d5ef886d8",
+      "verbatimClause": "鈴星入廟相生有兄弟，加羊陀火空劫全無。",
+      "candidateDigestSha256": "bccdaa89d1a5dd5450e5e222ff66b2a1a0947e9fa366ea4213201362ecaae973",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "BRIGHTNESS_NO_J2_TABLE",
+        "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+      },
+      "cleanMatchLimb": {
+        "limbId": "adverse_malefic_tail_limb",
+        "sourceSubclause": "加羊陀火空劫全無",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "huynh_de",
+              "starId": "linh_tinh"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "huynh_de",
+              "hostStarId": "linh_tinh",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ],
+              "mode": "adverse_only"
+            }
+          ]
+        },
+        "positiveWitnessKeys": [
+          "positive"
+        ],
+        "expectedStatusUnderRequiredDecisions": "MATCH"
+      },
+      "contestedUnresolvedLimb": {
+        "limbId": "miao_xiangsheng_limb",
+        "sourceSubclause": "鈴星入廟相生有兄弟",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "supctx_xiangsheng",
+              "target": "huynh_de",
+              "starId": "linh_tinh"
+            },
+            {
+              "op": "unresolved",
+              "key": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        "contestedWitnessKeys": [
+          "yinCleanUnresolved",
+          "nonYinCleanUnresolved",
+          "oppositeMaleficUnresolved"
+        ],
+        "expectedStatusUnderRequiredDecisions": "UNRESOLVED",
+        "failClosedReason": "At 寅 (Dần), supctx_xiangsheng evaluates to MATCH for Fire star linh_tinh, then hits BRIGHTNESS_NO_J2_TABLE; at non-寅 clean branches, supctx_xiangsheng evaluates to UNRESOLVED (NOT_YIN_BRANCH); when malefics appear only in opposite palace, supctx_zone_tail returns UNRESOLVED (OPPOSITE_ONLY)."
+      },
+      "negativeWitnessKeys": [
+        "negative"
+      ],
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 20,
+          "starId": "linh_tinh",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "入廟"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_TABLE (J2:485 prose only)",
+            "WQC": "廟=寅午戌, 得地=丑巳酉, 利益=卯未亥, 落陷=子辰申",
+            "W1C": "子=落陷, 卯=廟, 戌=廟 (9 branches OMITTED)",
+            "W1V": "廟=寅卯午戌, 地=辰巳未申, 陷=子丑酉亥 (w1_tongyuan_E.txt#L155)",
+            "WS3": "廟=寅午戌, 地=丑巳酉, 陷=子辰申 (卯未亥 OMITTED)"
+          },
+          "polarityConflictBranches": [
+            2,
+            4,
+            5,
+            9,
+            10,
+            12
+          ],
+          "statusUnderOptionA": "PREPARED_YIN_BRANCH_EXCLUDED_OTHER_FAIL_CLOSED",
+          "optionBFeasibility": "BLOCKED_MING_W1V_MAO_MIAO_VS_QING_WQC_LIYI"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:quan_loc:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "quan_loc",
+      "cell": "van_khuc:quan_loc",
+      "j2Line": 756,
+      "j2EndLine": 756,
+      "lfSpanSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+      "verbatimClause": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+      "candidateDigestSha256": "aed45728856e4c0a82ec0a2a4340b47b7fe49bdcccfd818069f6177515718641",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-P3-COSTARS"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "COSTAR_RELATION_SCOPE",
+        "reason": "COSTAR_RELATION_SCOPE:XIAN_THIEN_CO_THAI_AM"
+      },
+      "cleanMatchLimb": {
+        "limbId": "miao_wang_solo_clean_limb",
+        "sourceSubclause": "文曲廟旺文武皆宜 (with 加羊陀火鈴空劫平常 exclusion)",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "quan_loc",
+              "star": "van_khuc",
+              "grades": [
+                "入廟",
+                "旺地"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "quan_loc",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "quan_loc",
+              "hostStarId": "van_khuc"
+            }
+          ]
+        },
+        "positiveWitnessKeys": [
+          "positive",
+          "miaoSolo",
+          "soloWithZiFuTrine"
+        ],
+        "expectedStatusUnderRequiredDecisions": "MATCH"
+      },
+      "contestedUnresolvedLimb": {
+        "limbId": "xian_gong_costar_limb",
+        "sourceSubclause": "陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "brightness",
+              "target": "quan_loc",
+              "star": "van_khuc",
+              "grades": [
+                "陷地"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "COSTAR_RELATION_SCOPE",
+              "reason": "COSTAR_RELATION_SCOPE:XIAN_THIEN_CO_THAI_AM"
+            }
+          ]
+        },
+        "contestedWitnessKeys": [
+          "negative",
+          "xianCoStar",
+          "miaoWithMinorOnly"
+        ],
+        "expectedStatusUnderRequiredDecisions": "UNRESOLVED",
+        "failClosedReason": "At 陷地 branches (Ngọ=7, Tuất=11), the first limb fails on brightness and the second limb hits COSTAR_RELATION_SCOPE (UNRESOLVED); at 入廟/旺地 with another 13-minor star and no main star (miaoWithMinorOnly), supctx_solo returns UNRESOLVED (OTHER_MINOR_PRESENT)."
+      },
+      "negativeWitnessKeys": [
+        "miaoWithMalefic",
+        "miaoWithMainStar",
+        "deDiClean",
+        "hostAbsent"
+      ],
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc is covered by supbr-j2-wave3 (入廟=丑巳酉, 旺地=卯未亥, 得地=子辰申, 和平=寅, 陷地=午戌)."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B2-05",
+          "subQuestionId": "VH-1",
+          "blockingTokens": [
+            "與天機太陰同宮",
+            "會紫府左右"
+          ],
+          "currentUnresolvedKey": "COSTAR_RELATION_SCOPE",
+          "candidateAstUnderOptionB": "Keep 陷宮與天機太陰同宮 and 會紫府左右 gated under OD-P3-COSTARS / VH-B2-05 while serving the clean 廟旺 solo/trine limb under MDC-SUPBR/1 + MDC-SUPCTX/1."
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:tat_ach:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "tat_ach",
+      "cell": "van_khuc:tat_ach",
+      "j2Line": 679,
+      "j2EndLine": 679,
+      "lfSpanSha256": "cc2c5785468900623bf645301ee15e813043009c6cf9edd2c8c99e4c102e2b87",
+      "verbatimClause": "文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。",
+      "candidateDigestSha256": "46e3b315e80d733bdbcc2b04d024963f04f9c52b08794d33cfa0a9510de77949",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "CLAUSE_ATTACHMENT_OPEN",
+        "reason": "CLAUSE_ATTACHMENT_OPEN:GIA_MALEFIC_COMMA_XIAN_GONG"
+      },
+      "cleanMatchLimb": {
+        "limbId": "non_xian_clean_limb",
+        "sourceSubclause": "文曲災少加吉星一世無災 (at non-陷地 grades without host malefics)",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tat_ach",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tat_ach",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "brightness",
+              "target": "tat_ach",
+              "star": "van_khuc",
+              "grades": [
+                "入廟",
+                "旺地",
+                "得地",
+                "和平"
+              ]
+            }
+          ]
+        },
+        "positiveWitnessKeys": [
+          "positive",
+          "positiveGiaJi"
+        ],
+        "expectedStatusUnderRequiredDecisions": "MATCH"
+      },
+      "contestedUnresolvedLimb": {
+        "limbId": "xian_di_comma_attachment_limb",
+        "sourceSubclause": "加羊陀火鈴空劫，坐陷宮災有",
+        "astPredicate": {
+          "op": "and",
+          "items": [
+            {
+              "op": "brightness",
+              "target": "tat_ach",
+              "star": "van_khuc",
+              "grades": [
+                "陷地"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "CLAUSE_ATTACHMENT_OPEN",
+              "reason": "CLAUSE_ATTACHMENT_OPEN:GIA_MALEFIC_COMMA_XIAN_GONG"
+            }
+          ]
+        },
+        "contestedWitnessKeys": [
+          "xianCleanUnresolved",
+          "oppositeUnresolved"
+        ],
+        "expectedStatusUnderRequiredDecisions": "UNRESOLVED",
+        "failClosedReason": "At 陷地 (Ngọ=7, Tuất=11) without host malefics (xianCleanUnresolved), the comma between 加羊陀火鈴空劫 and 坐陷宮災有 leaves open whether 坐陷宮 alone suffices for 災有, so CLAUSE_ATTACHMENT_OPEN fails closed; when malefics appear only in opposite palace (oppositeUnresolved), supctx_zone_tail fails closed (OPPOSITE_ONLY)."
+      },
+      "negativeWitnessKeys": [
+        "negative",
+        "exclusion",
+        "xianWithMalefic"
+      ],
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc brightness grades are bound in supbr-j2-wave3."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B3-01",
+          "subQuestionId": "VH-3",
+          "blockingTokens": [
+            "加羊陀火鈴空劫，坐陷宮災有"
+          ],
+          "currentUnresolvedKey": "CLAUSE_ATTACHMENT_OPEN",
+          "candidateAstUnderOptionB": "Preserve CLAUSE_ATTACHMENT_OPEN on clean 陷地 (Ngọ, Tuất) while evaluating non-陷地 grades [入廟, 旺地, 得地, 和平] under MDC-SUPBR/1 + MDC-SUPCTX/1."
+        }
+      }
+    }
+  ],
+  "allHostFailClosedCohorts": [
+    {
+      "unitId": "P2:hoa_tinh:quan_loc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "hoa_tinh",
+      "palace": "quan_loc",
+      "cell": "hoa_tinh:quan_loc",
+      "j2Line": 762,
+      "j2EndLine": 762,
+      "lfSpanSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+      "verbatimClause": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+      "candidateDigestSha256": "9208ef078c891d04a07bcd85eaa632d6739e0b5667b459d277c99dbf0db9a023",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "BRIGHTNESS_NO_J2_TABLE",
+        "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_AND_TU_VI_THAM_LANG"
+      },
+      "extraBlockedOperands": [
+        "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+        "COSTAR_MAJOR_TU_VI_THAM_LANG"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "CO_GATED_SUPBR_EXT_AND_P3_COSTARS",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "hoa_tinh"
+            },
+            {
+              "op": "unresolved",
+              "key": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_AND_TU_VI_THAM_LANG"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep BRIGHTNESS_NO_J2_TABLE:HOA_TINH_AND_TU_VI_THAM_LANG fail-closed unless (1) OD-SUPBR-EXT-01 Option B binds WQC/WS3 hoa_tinh 12-branch grades (陷=子辰申, 得地=丑巳酉, 廟=寅午戌, 利益=卯未亥) to exclude 陷地不美, and (2) OD-P3-COSTARS rules on major-star pair 會紫微貪狼吉 attachment."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 18,
+          "starId": "hoa_tinh",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "陷地"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY (J2:479-480)",
+            "WQC": "落陷=子辰申, 得地=丑巳酉, 庙=寅午戌, 利益=卯未亥",
+            "W1C": "子=落陷, 丑=得地, 卯=利益 (9 branches OMITTED)",
+            "W1V": "陷=子辰申, 地=丑巳酉, 廟=寅午戌 (卯未亥 OMITTED)",
+            "WS3": "陷=子辰申, 地=丑巳酉, 廟=寅午戌 (卯未亥 OMITTED)"
+          },
+          "polarityConflictBranches": [],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "ALSO_BLOCKED_BY_COSTAR_TU_VI_THAM_LANG"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:no_boc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "huu_bat",
+      "palace": "no_boc",
+      "cell": "huu_bat:no_boc",
+      "j2Line": 730,
+      "j2EndLine": 730,
+      "lfSpanSha256": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125",
+      "verbatimClause": "右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。",
+      "candidateDigestSha256": "1838e19c62d47a794921fb2ab066a67004a1cb82305083b43dcfabcce27cefd6",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "HAO_KY_IDENTITY",
+        "reason": "J2_730_HAO_JI_COMPOUND"
+      },
+      "extraBlockedOperands": [
+        "HAO_KY_COMPOUND"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "exclusion",
+        "notSolo",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "VH_2_HAO_KY_EXCLUSION_EXTENSION",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "no_boc",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "mode": "exclusion",
+              "verb": "gia",
+              "target": "no_boc",
+              "hostStarId": "huu_bat",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "no_boc",
+              "hostStarId": "huu_bat",
+              "entryExtraStars": []
+            },
+            {
+              "op": "unresolved",
+              "key": "HAO_KY_IDENTITY",
+              "reason": "J2_730_HAO_JI_COMPOUND"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep HAO_KY_IDENTITY fail-closed until OD-SUP-VERB-HAO-01 Sub-question VH-2 Option B authorizes mirroring MDC-P2SETS/1#P2-HAO (dai_hao/tieu_hao in host, tue_pha disclosed) + MDC-D3/1#L-10 5-profile agreement on hoa_ky (unanimous stems Giáp..Kỷ, Quý resolve; Canh/Tân/Nhâm stay TU_HOA_PROFILE_DEPENDENT UNRESOLVED)."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": null,
+        "odSupVerbHao01": {
+          "blockerId": "VH-B2-02",
+          "subQuestionId": "VH-2",
+          "blockingTokens": [
+            "耗忌"
+          ],
+          "currentUnresolvedKey": "HAO_KY_IDENTITY",
+          "candidateAstUnderOptionB": "SUP-HAO + L-10 hoa_ky agreement in host/tam-phuong exclusion tail.",
+          "unlockYieldUnderOptionB": "1 cell (huu_bat:no_boc on unanimous Tứ Hóa stems) under VH-2(B)."
+        }
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:quan_loc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "huu_bat",
+      "palace": "quan_loc",
+      "cell": "huu_bat:quan_loc",
+      "j2Line": 758,
+      "j2EndLine": 758,
+      "lfSpanSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+      "verbatimClause": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+      "candidateDigestSha256": "243b4229c732b38337f4e65f923b8d9c4169c45daf68dc6f0ce674b6da6c8fd9",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+        "reason": "BRIGHTNESS_UNAPPROVED:HUU_BAT_NO_REPO_TABLE_AND_ODD_TOKEN_MEI_TUO"
+      },
+      "extraBlockedOperands": [
+        "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+        "COSTAR_RELATION_SCOPE",
+        "TAIL_VERB_DONG_UNRESOLVED",
+        "ODD_TOKEN_MEI_TUO"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "kinhDuongUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "exclusion",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "IMPOSSIBLE_ZERO_REPO_BRIGHTNESS_TABLE_KEEP_FAIL_CLOSED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "huu_bat"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "quan_loc",
+              "hostStarId": "huu_bat",
+              "verb": "kien",
+              "tailStars": [
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:HUU_BAT_NO_REPO_TABLE_AND_ODD_TOKEN_MEI_TUO"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Must remain fail-closed on HUU_BAT_BRIGHTNESS_NO_REPO_TABLE (zero 12-branch brightness table exists for huu_bat in J2, WQC, W1C, W1V, WS3, or starStatus.json) and ODD_TOKEN_MEI_TUO (美陀 corrupt token in J2:758), while host presence of da_la/hoa_tinh/linh_tinh/dia_khong/dia_kiep deterministically evaluates to EXCLUDED."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 12,
+          "starId": "huu_bat",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "陷宮"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_TABLE (J2:428 prose only)",
+            "WQC": "OMITTED",
+            "W1C": "OMITTED",
+            "W1V": "NO_TABLE_PROSE_NOTE_ONLY",
+            "WS3": "NO_TABLE_PROSE_NOTE_ONLY"
+          },
+          "polarityConflictBranches": [],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO_AND_MEI_TUO"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:tai_bach:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "linh_tinh",
+      "palace": "tai_bach",
+      "cell": "linh_tinh:tai_bach",
+      "j2Line": 660,
+      "j2EndLine": 660,
+      "lfSpanSha256": "5a22754ea95284d74412af436b9414fbd0dc0ab5d4960e55178140c9a32723ba",
+      "verbatimClause": "鈴星入廟獨守橫發，陷地孤寒辛苦度日。",
+      "candidateDigestSha256": "863ee90c8007881b50ba4e7276891e297586f94f678fc73f6e0ea87aa98542c0",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "extraBlockerIds": [
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "BRIGHTNESS_NO_J2_TABLE",
+        "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+      },
+      "extraBlockedOperands": [
+        "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "soloUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "BLOCKED_MING_VS_QING_6_BRANCH_CONFLICT_KEEP_FAIL_CLOSED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "linh_tinh"
+            },
+            {
+              "op": "unresolved",
+              "key": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep BRIGHTNESS_NO_J2_TABLE:LINH_TINH fail-closed: both limbs (入廟獨守橫發 and 陷地孤寒辛苦度日) require linh_tinh brightness, which has zero J2 table and a 6-branch Ming W1V vs Qing WQC/WS3 conflict (including 5 hard polarity reversals at 丑, 辰, 申, 酉, 亥)."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 22,
+          "starId": "linh_tinh",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "入廟",
+            "陷地"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_TABLE (J2:485 prose only)",
+            "WQC": "廟=寅午戌, 得地=丑巳酉, 利益=卯未亥, 落陷=子辰申",
+            "W1C": "子=落陷, 卯=廟, 戌=廟 (9 branches OMITTED)",
+            "W1V": "廟=寅卯午戌, 地=辰巳未申, 陷=子丑酉亥",
+            "WS3": "廟=寅午戌, 地=丑巳酉, 陷=子辰申"
+          },
+          "polarityConflictBranches": [
+            2,
+            4,
+            5,
+            9,
+            10,
+            12
+          ],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "BLOCKED_MING_W1V_VS_QING_WQC_WS3_6_BRANCH_CONFLICT"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:phu_the:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "loc_ton",
+      "palace": "phu_the",
+      "cell": "loc_ton:phu_the",
+      "j2Line": 594,
+      "j2EndLine": 594,
+      "lfSpanSha256": "3e7c467d076c983fa1346bc2364b8f7a3a5ef76f6423131d88da5c5349f19440",
+      "verbatimClause": "祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。",
+      "candidateDigestSha256": "a6654f3175d86e1914173b5916e11180f5900d1a5086226650712b7168fb8350",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "TRIET_LO_KHONG_VONG",
+        "reason": "J2_594_TRIET_LO_AND_WUKE_CLAUSE"
+      },
+      "extraBlockedOperands": [
+        "XIANGSHENG_NON_YIN_BRANCHES",
+        "WUKE_BASE_SEPARATION",
+        "TRIET_LO_KHONG_VONG"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "yinMismatch",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "KEEP_TRIET_LO_AND_NON_YIN_XIANGSHENG_FAIL_CLOSED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_the",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "supctx_xiangsheng",
+              "target": "phu_the",
+              "starId": "loc_ton"
+            },
+            {
+              "op": "unresolved",
+              "key": "TRIET_LO_KHONG_VONG",
+              "reason": "J2_594_TRIET_LO_AND_WUKE_CLAUSE"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep TRIET_LO_KHONG_VONG fail-closed: under MDC-SUPCTX/1#SUP-XIANGSHENG, Earth star loc_ton at 寅 evaluates to NO_MATCH (Wood does not generate Earth) and at all other reachable branches evaluates to UNRESOLVED (NOT_YIN_BRANCH), while 截路空亡 is not placed in normalizedChart stars[] as a classical J2 consensus star."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": null,
+        "odSupVerbHao01": {
+          "blockerId": "VH-B1-06",
+          "subQuestionId": "VH-3",
+          "blockingTokens": [
+            "截路空亡",
+            "相生"
+          ],
+          "currentUnresolvedKey": "TRIET_LO_KHONG_VONG",
+          "candidateAstUnderOptionB": "Keep UNRESOLVED: Triệt Lộ Không Vong is not placed in normalizedChart stars[] as a classical J2 consensus star, and 相生 for 土 is NO_MATCH at 寅 / UNRESOLVED elsewhere.",
+          "unlockYieldUnderOptionB": "0 positive matches under current SUP-XIANGSHENG."
+        }
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:no_boc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "ta_phu",
+      "palace": "no_boc",
+      "cell": "ta_phu:no_boc",
+      "j2Line": 729,
+      "j2EndLine": 729,
+      "lfSpanSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+      "verbatimClause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+      "candidateDigestSha256": "85646fa04efc9ac401668d806aea325e2bbc5fcd1ad868b4ba29673216a44e3c",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+        "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE_AND_HAO_KY"
+      },
+      "extraBlockedOperands": [
+        "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+        "HAO_KY_IDENTITY"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "notSoloNegative",
+        "exclusion",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "IMPOSSIBLE_ZERO_REPO_BRIGHTNESS_TABLE_KEEP_FAIL_CLOSED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "no_boc",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "no_boc",
+              "hostStarId": "ta_phu",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "no_boc",
+              "hostStarId": "ta_phu"
+            },
+            {
+              "op": "unresolved",
+              "key": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE_AND_HAO_KY"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Must remain fail-closed on TA_PHU_BRIGHTNESS_NO_REPO_TABLE (zero 12-branch brightness table exists for ta_phu in J2, WQC, W1C, W1V, WS3, or starStatus.json to evaluate 旺相) and HAO_KY_IDENTITY (耗忌), while host malefic-6 evaluates to EXCLUDED and main-star co-hosting evaluates to NO_MATCH."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 10,
+          "starId": "ta_phu",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "旺相"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_TABLE (J2:417 prose only)",
+            "WQC": "OMITTED",
+            "W1C": "OMITTED (w1_juan3_K.txt#L202)",
+            "W1V": "NO_TABLE",
+            "WS3": "NO_TABLE"
+          },
+          "polarityConflictBranches": [],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO_AND_HAO_KY"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:quan_loc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "ta_phu",
+      "palace": "quan_loc",
+      "cell": "ta_phu:quan_loc",
+      "j2Line": 757,
+      "j2EndLine": 757,
+      "lfSpanSha256": "d1b2d3d5d6be432345b94bf16ed445a13a2682541ab118157420ecfb827eee5d",
+      "verbatimClause": "左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。",
+      "candidateDigestSha256": "f3e11a4371e06a6bbe126a2e1eb5b639133a295d825d2384194ec89984b598de",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+        "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE"
+      },
+      "extraBlockedOperands": [
+        "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "tamPhuongUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "exclusion",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "IMPOSSIBLE_ZERO_REPO_BRIGHTNESS_TABLE_KEEP_FAIL_CLOSED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "ta_phu"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "quan_loc",
+              "hostStarId": "ta_phu",
+              "verb": "kien",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Must remain fail-closed on TA_PHU_BRIGHTNESS_NO_REPO_TABLE because J2:757 opens with 左輔入廟文武之材 and zero 12-branch brightness table exists for ta_phu in any Ming or Qing repository witness, while host malefic-6 evaluates to EXCLUDED."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 9,
+          "starId": "ta_phu",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "入廟"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "NO_TABLE (J2:417 prose only)",
+            "WQC": "OMITTED",
+            "W1C": "OMITTED (w1_juan3_K.txt#L202)",
+            "W1V": "NO_TABLE",
+            "WS3": "NO_TABLE"
+          },
+          "polarityConflictBranches": [],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "IMPOSSIBLE_ZERO_WITNESS_TABLES_IN_REPO"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:no_boc:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "van_xuong",
+      "palace": "no_boc",
+      "cell": "van_xuong:no_boc",
+      "j2Line": 727,
+      "j2EndLine": 727,
+      "lfSpanSha256": "99b21f879e3563a11e19e13f50ebcbcb9e05acd84688ab2a244ce7fd5f0fec57",
+      "verbatimClause": "文昌入廟獨守得力助主，加羊陀火鈴空劫雖有背主。",
+      "candidateDigestSha256": "35423957120e2dac5e82a668684b3f21f6870c9cd15a964f62dcbfefef7727a2",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+        "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+      },
+      "extraBlockedOperands": [
+        "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "minorOnlyUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "notSoloNegative",
+        "exclusion",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "SUPBR_EXT_SECONDARY_PROFILE_MIAO_SUU_TI_DAU",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "no_boc",
+              "starId": "van_xuong"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "no_boc",
+              "hostStarId": "van_xuong",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "supctx_solo",
+              "target": "no_boc",
+              "hostStarId": "van_xuong"
+            },
+            {
+              "op": "unresolved",
+              "key": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR fail-closed under FORBIDDEN_BRIGHTNESS_5 until OD-SUPBR-EXT-01 Option B authorizes a secondary Chinese witness profile for van_xuong 入廟 (all 5 Chinese witnesses J2:390, WQC, W1C, W1V, WS3 agree 入廟 = 丑, 巳, 酉, with mandatory disclosure that RT starStatus.json flips 丑, 巳 to H)."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 5,
+          "starId": "van_xuong",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "入廟"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "入廟=丑巳酉, 得地=子寅辰午申戌, 利益=卯未亥 (J2:389-392)",
+            "WQC": "庙=丑巳酉, 得地=子辰申, 利益=卯未亥, 落陷=寅午戌",
+            "W1C": "廟=丑巳酉, 旺=卯, 得地=子辰申, 利益=未亥, 落陷=寅午戌",
+            "W1V": "廟=丑巳酉, 地=子辰申, 失陷=寅午戌 (卯未亥 OMITTED)",
+            "WS3": "廟=丑巳酉, 地=子辰申, 陷=寅午戌 (卯未亥 OMITTED)"
+          },
+          "polarityConflictBranches": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            11
+          ],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "CHINESE_WITNESSES_AGREE_MIAO_SUU_TI_DAU_CONFLICTS_WITH_RT"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:phu_the:1",
+      "batchId": "batch-f-supctx-ext-gated",
+      "starId": "van_xuong",
+      "palace": "phu_the",
+      "cell": "van_xuong:phu_the",
+      "j2Line": 592,
+      "j2EndLine": 592,
+      "lfSpanSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa",
+      "verbatimClause": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
+      "candidateDigestSha256": "93e17cc42fc2ca0085f3e9979ddf73f272e2ae29fb4ea9a5b98d93e2ef9a45ac",
+      "requiredContracts": [
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "VAN_XUONG_XIAN_NO_J2_REFERENT",
+        "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_XIAN_NO_REFERENT"
+      },
+      "extraBlockedOperands": [
+        "VAN_XUONG_XIAN_NO_J2_REFERENT",
+        "COSTAR_RELATION_SCOPE"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "oppositeUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "exclusion",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "BLOCKED_J2_VS_MING_QING_XIAN_DI_CONFLICT_AND_COSTARS",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phu_the",
+              "starId": "van_xuong"
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "phu_the",
+              "hostStarId": "van_xuong",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "VAN_XUONG_XIAN_NO_J2_REFERENT",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_XIAN_NO_REFERENT"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep VAN_XUONG_XIAN_NO_J2_REFERENT fail-closed: J2:389-392 has zero 陷地 branch for van_xuong (grading 寅午戌 as 得地), whereas WQC/W1C/W1V/WS3 grade 寅午戌 as 落陷/失陷/陷, and 天機太陰同主美容 is co-gated by OD-P3-COSTARS."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": 7,
+          "starId": "van_xuong",
+          "forbiddenBrightness5": true,
+          "brightnessTokens": [
+            "陷地"
+          ],
+          "primaryWitnessStatus": {
+            "J2": "ZERO 陷地 (寅午戌=得地 at J2:389)",
+            "WQC": "落陷=寅午戌",
+            "W1C": "落陷=寅午戌",
+            "W1V": "失陷=寅午戌",
+            "WS3": "陷=寅午戌"
+          },
+          "polarityConflictBranches": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            11
+          ],
+          "statusUnderOptionA": "PREPARED_FAIL_CLOSED_UNRESOLVED",
+          "optionBFeasibility": "BLOCKED_J2_TABLE_HAS_ZERO_XIAN_DI_AND_COSTAR"
+        },
+        "odSupVerbHao01": null
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:phuc_duc:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "kinh_duong",
+      "palace": "phuc_duc",
+      "cell": "kinh_duong:phuc_duc",
+      "j2Line": 811,
+      "j2EndLine": 811,
+      "lfSpanSha256": "923c37c4349c60c146781893d3a2591e173566a34ef744798904cc160a9c2277",
+      "verbatimClause": "擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。",
+      "candidateDigestSha256": "6ad7db76afde289b5a6110c19825080f802f7169f595047e904fd45a3a9c0b8f",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "operand": "TAIL_VERB_DAC_DONG"
+      },
+      "extraBlockedOperands": [
+        "TAIL_VERB_DAC_DONG"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "miaoSolo",
+        "xianNotSolo"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "VH_1_SPLIT_MIAO_ARM_OR_DAC_DONG_RULING",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "phuc_duc",
+              "starId": "kinh_duong"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "phuc_duc",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "入廟"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "brightness",
+                      "target": "phuc_duc",
+                      "star": "kinh_duong",
+                      "grades": [
+                        "陷地"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "unresolved",
+              "operand": "TAIL_VERB_DAC_DONG"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep TAIL_VERB_DAC_DONG fail-closed until OD-SUP-VERB-HAO-01 (VH-B1-03, subQuestionId VH-1) rules on whether 入廟動中有福 (at 辰戌丑未) can be separated as an independent limb from 陷宮勞心欠力，得吉星，同減憂獨守身心不安, and defines the zone of 得…同."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "kinh_duong",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "kinh_duong 入廟 (辰戌丑未) and 陷地 (子午卯酉) are covered by supbr-j2-wave3; 寅巳申亥 are IMPOSSIBLE_CHART_GEOMETRY."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B1-03",
+          "subQuestionId": "VH-1",
+          "blockingTokens": [
+            "得…同"
+          ],
+          "currentUnresolvedKey": "TAIL_VERB_DAC_DONG",
+          "candidateAstUnderOptionB": "Separate 入廟動中有福 arm from 陷宮勞心欠力 + 得吉星同減憂 softening tail.",
+          "unlockYieldUnderOptionB": "1 cell (kinh_duong:phuc_duc 入廟 arm at 辰戌丑未) if softening tail attachment is ruled."
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:dien_trach:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "dien_trach",
+      "cell": "van_khuc:dien_trach",
+      "j2Line": 781,
+      "j2EndLine": 781,
+      "lfSpanSha256": "a24612606d4fbb19b28749ace96eb197cac82187d97a8d31a5c725272fc264c5",
+      "verbatimClause": "文曲旺地有分，守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。",
+      "candidateDigestSha256": "3fb6808058d5580ce9cd7633506f9fced00daba625e77e9212a958668c09a2d3",
+      "requiredContracts": [
+        "MDC-SUPBR/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "TAIL_VERB_DONG_AND_COU",
+        "reason": "TAIL_VERB_DONG_AND_COU_UNRESOLVED"
+      },
+      "extraBlockedOperands": [
+        "TAIL_VERB_DONG_UNRESOLVED",
+        "TAIL_VERB_COU_UNRESOLVED"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "nonWangNegative",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "VH_1_DONG_COU_COMPOUND_VERB_RULING",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "dien_trach",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "dien_trach",
+              "star": "van_khuc",
+              "grades": [
+                "旺地"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "TAIL_VERB_DONG_AND_COU",
+              "reason": "TAIL_VERB_DONG_AND_COU_UNRESOLVED"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep TAIL_VERB_DONG_AND_COU fail-closed until OD-SUP-VERB-HAO-01 (VH-B1-02, subQuestionId VH-1) rules whether leading 同 governs over trailing 湊 (parallel to 見…湊 in MDC-SUPCTX/1#SUP-ZONE) at 旺地 branches (卯, 未, 亥)."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc 旺地 (卯, 未, 亥) is covered by supbr-j2-wave3; non-旺地 grades deterministically evaluate to NO_MATCH."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B1-02",
+          "subQuestionId": "VH-1",
+          "blockingTokens": [
+            "同…湊"
+          ],
+          "currentUnresolvedKey": "TAIL_VERB_DONG_AND_COU",
+          "candidateAstUnderOptionB": "Keep UNRESOLVED unless Owner rules 同 governs over trailing 湊 (parallel to 見…湊).",
+          "unlockYieldUnderOptionB": "1 cell (van_khuc:dien_trach at 卯/未/亥) only if 同…湊 zone is ruled."
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:menh:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "menh",
+      "cell": "van_khuc:menh",
+      "j2Line": 408,
+      "j2EndLine": 410,
+      "lfSpanSha256": "c663c88e99b9223274b7911886568ef93c9a357c6f8d7b4faa4db07494a70b49",
+      "verbatimClause": "文曲入男命吉兇訣\n文曲守命最為良，相貌堂堂誌氣昂，士庶逢之應福厚，丈夫得此受金章。\n文曲守垣逢火忌，不喜三方惡殺聚，此人雖巧口能言，惟在空門可遇貴。",
+      "candidateDigestSha256": "b2df7bfe07ccd717323f867eebf5b6cab848124270c0cd5edfe2e16b13ce51c9",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "ESSAY_BEFORE_J2_553_SCOPE",
+        "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_410_PHUNG_HOA_KY_E_SAT"
+      },
+      "extraBlockedOperands": [
+        "ESSAY_BEFORE_J2_553_SCOPE",
+        "TAIL_VERB_PHUNG_UNRESOLVED",
+        "HAO_KY_IDENTITY",
+        "UNDEFINED_STAR_GROUP:E_SHA"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "femaleControl",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "PRE_J2_553_MENH_VERSE_SCOPE_AND_COUNTER_VERSE_GATED",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "native_sex",
+              "sex": "male"
+            },
+            {
+              "op": "unresolved",
+              "key": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_410_PHUNG_HOA_KY_E_SAT"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep ESSAY_BEFORE_J2_553_SCOPE fail-closed: J2:408-410 is a pre-J2:553 male Mệnh verse pair whose counter-verse (文曲守垣逢火忌，不喜三方惡殺聚) requires rulings on pre-J2:553 verse scope, verb 逢, 忌 (MDC-D3/1), and 惡殺 group definition; female charts deterministically evaluate to NO_MATCH via native_sex: male."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc is in supbr-j2-wave3; J2:408-410 blocker is pre-J2:553 scope + J2:410 counter-verse tokens."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B3-05",
+          "subQuestionId": "VH-1",
+          "blockingTokens": [
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "逢火忌",
+            "三方惡殺聚"
+          ],
+          "currentUnresolvedKey": "ESSAY_BEFORE_J2_553_SCOPE",
+          "candidateAstUnderOptionB": "Pre-J2:553 star essays/verses (J2:394-506) remain outside palace-section scope unless a dedicated pre-J2:553 Mệnh contract + 逢火忌 / 惡殺 rulings are adopted.",
+          "unlockYieldUnderOptionB": "0 under palace-only scope."
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:tai_bach:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "tai_bach",
+      "cell": "van_khuc:tai_bach",
+      "j2Line": 654,
+      "j2EndLine": 654,
+      "lfSpanSha256": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0",
+      "verbatimClause": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫家忌，東來西去成敗不遂。",
+      "candidateDigestSha256": "435850e8ceffea3c8f3a081d6502c90393d9739e36b0a29f9a840c3c14c772ed",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "HAO_KY_IDENTITY",
+        "reason": "HAO_KY_IDENTITY:GIA_KY"
+      },
+      "extraBlockedOperands": [
+        "HAO_KY_IDENTITY"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "miaoGiaJiHostMatch"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "negative",
+        "nonMiaoNegative",
+        "exclusion"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "VH_2_JIA_JI_TEXT_CRITICAL_AND_L10_RULING",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "brightness",
+              "target": "tai_bach",
+              "star": "van_khuc",
+              "grades": [
+                "入廟"
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tai_bach",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "da_la",
+                "hoa_tinh",
+                "linh_tinh",
+                "dia_khong",
+                "dia_kiep"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "HAO_KY_IDENTITY",
+              "reason": "HAO_KY_IDENTITY:GIA_KY"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep HAO_KY_IDENTITY:GIA_KY fail-closed until OD-SUP-VERB-HAO-01 (VH-B2-04, subQuestionId VH-2) rules on the text-critical status of J2:654 家忌 (whether graphic variant of 加忌 or 耗忌) and binds MDC-D3/1#L-10 5-profile agreement on hoa_ky; non-入廟 branches deterministically evaluate to NO_MATCH and host malefic-6 evaluates to EXCLUDED."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc 入廟 (丑, 巳, 酉) is covered by supbr-j2-wave3."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B2-04",
+          "subQuestionId": "VH-2",
+          "blockingTokens": [
+            "家忌"
+          ],
+          "currentUnresolvedKey": "HAO_KY_IDENTITY",
+          "candidateAstUnderOptionB": "SUP-HAO + L-10 hoa_ky agreement on J2:655 (plus separate text-critical ruling on J2:654 家忌).",
+          "unlockYieldUnderOptionB": "1 cell (van_khuc:tai_bach) at 入廟 (丑, 巳, 酉) on unanimous Tứ Hóa stems only if 家忌 is also ruled."
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:tu_tuc:1",
+      "batchId": "batch-g-supbr-ext-gated",
+      "starId": "van_khuc",
+      "palace": "tu_tuc",
+      "cell": "van_khuc:tu_tuc",
+      "j2Line": 626,
+      "j2EndLine": 626,
+      "lfSpanSha256": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76",
+      "verbatimClause": "文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。",
+      "candidateDigestSha256": "bf4b7e2759cf0a943f7df2fb6343986dc31c819b1f75786b419fb4b99e20e51b",
+      "requiredContracts": [
+        "MDC-SUPBR/1",
+        "MDC-SUPCTX/1"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "extraBlockerIds": [
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "preservedUnresolvedLeaf": {
+        "op": "unresolved",
+        "key": "ODD_TOKEN_LUO_TUO",
+        "reason": "TEXT_VARIANT_UNRESOLVED:LUO_TUO"
+      },
+      "extraBlockedOperands": [
+        "ODD_TOKEN_LUO_TUO"
+      ],
+      "hostUnresolvedWitnessKeys": [
+        "unresolvedHostMatch",
+        "daLaControlUnresolved"
+      ],
+      "negativeAndExcludedWitnessKeys": [
+        "exclusion",
+        "deDiNegative",
+        "negative"
+      ],
+      "minimalSourceBoundAstResolution": {
+        "resolutionMode": "VH_3_LUO_TUO_INVERSION_EMENDATION",
+        "currentFailClosedAst": {
+          "op": "and",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "tu_tuc",
+              "starId": "van_khuc"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "brightness",
+                  "target": "tu_tuc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "入廟",
+                    "旺地"
+                  ]
+                },
+                {
+                  "op": "brightness",
+                  "target": "tu_tuc",
+                  "star": "van_khuc",
+                  "grades": [
+                    "陷地"
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "supctx_zone_tail",
+              "target": "tu_tuc",
+              "hostStarId": "van_khuc",
+              "verb": "gia",
+              "tailStars": [
+                "kinh_duong",
+                "hoa_tinh",
+                "linh_tinh"
+              ]
+            },
+            {
+              "op": "unresolved",
+              "key": "ODD_TOKEN_LUO_TUO",
+              "reason": "TEXT_VARIANT_UNRESOLVED:LUO_TUO"
+            }
+          ]
+        },
+        "targetMinimalResolution": "Keep ODD_TOKEN_LUO_TUO fail-closed (including daLaControlUnresolved when da_la is present without kinh_duong/hoa_tinh/linh_tinh) until OD-SUP-VERB-HAO-01 (VH-B1-08, subQuestionId VH-3 Option B item 1) adopts the textual inversion emendation 羅陀 -> da_la in tailStars: [kinh_duong, da_la, hoa_tinh, linh_tinh]."
+      },
+      "decisionDependencies": {
+        "odSupBrExt01": {
+          "matrixCellIndex": null,
+          "starId": "van_khuc",
+          "forbiddenBrightness5": false,
+          "boundSupBrProfile": "supbr-j2-wave3",
+          "note": "van_khuc 入廟/旺地 (丑巳酉卯未亥) and 陷地 (午戌) are covered by supbr-j2-wave3; 得地/和平 (子寅辰申) evaluate to NO_MATCH."
+        },
+        "odSupVerbHao01": {
+          "blockerId": "VH-B1-08",
+          "subQuestionId": "VH-3",
+          "blockingTokens": [
+            "羅陀"
+          ],
+          "currentUnresolvedKey": "ODD_TOKEN_LUO_TUO",
+          "candidateAstUnderOptionB": "Textual inversion emendation 羅陀 -> da_la inside fixed formula 擎羊陀羅火鈴.",
+          "unlockYieldUnderOptionB": "1 cell (van_khuc:tu_tuc 廟旺 and 陷地 arms) if 羅陀 = da_la is ruled."
+        }
+      }
+    }
+  ]
+}
