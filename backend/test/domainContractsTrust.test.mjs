@@ -289,17 +289,27 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     const SYNTH = 'backend/src/interpretation/releasedSynthesis.js';
     // temporalEvaluation.js (#728 Layer 3) queries pure d7ConventionAdoption from d7Temporal.js; no authority code.
     const TEMPORAL = 'backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, PSUCC, RUNTIME, SYNTH, TEMPORAL].sort());
+    // p3FormationPilotReadiness.js (#769) imports only pure contracts.js data, d245Authority, and pure D-2 eligibility/digest helpers; no authority loader.
+    const P3PILOT = 'backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
+    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, TEMPORAL].sort());
     for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
-    // Exact named binding for the successor, synthesis and temporal edges, so widening them is a test change, not a silent one.
+    assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../domainContracts/contracts.js', '../domainContracts/d245Contracts.js', '../domainContracts/d2FormationAuthority.js'], P3PILOT);
+    // Exact named binding for the successor, synthesis, temporal and P3 pilot edges, so widening them is a test change, not a silent one.
     assert.deepEqual([...readFileSync(join(root, PSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['P2_REACHABLE_DECISION_KEYS'], PSUCC);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK, P2BR_DN_PALACES'], SYNTH);
     assert.deepEqual([...readFileSync(join(root, TEMPORAL), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
         ['d7ConventionAdoption'], TEMPORAL);
-    for (const f of [INPUTS, P2ENC, PSUCC, SYNTH, TEMPORAL]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['DK'], P3PILOT);
+    assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['d245Authority'], P3PILOT);
+    assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].trim()),
+        ['applyD2Policy, d2UnitEligibility, definitionDigestV1'], P3PILOT);
+    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, SYNTH, TEMPORAL]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
     const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
     // The runtime also takes the AUTHORITY_V2 lane (#548, switched on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): only the v2 loader and the
     // combiner, never authorityV2.js internals, the trusted-base registry (whose minter only scripts/trust/authority-v2-adapter.mjs claims)
