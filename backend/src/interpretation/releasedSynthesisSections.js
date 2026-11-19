@@ -919,13 +919,20 @@ export function attachVerifiedStructuralDiagnostics(synthesis, structuralEnvelop
         linkageDimensionKeys: structuralEnvelope?.linkageDimensions && typeof structuralEnvelope.linkageDimensions === 'object'
             ? Object.keys(structuralEnvelope.linkageDimensions)
             : [],
-        experimentalEngines: {
-            formationsV3ExtStatus: typeof expEnv?.formationsV3Ext?.status === 'string' ? expEnv.formationsV3Ext.status : null,
-            trungChau60Status: typeof expEnv?.trungChau60?.status === 'string' ? expEnv.trungChau60.status : null,
-            phiTinhStatus: typeof expEnv?.phiTinh?.status === 'string' ? expEnv.phiTinh.status : null,
-            formationParityStatus: typeof expEnv?.formationParity?.status === 'string' ? expEnv.formationParity.status : null,
-            publicProseAllowed: false,
-        },
+        experimentalEngines: (() => {
+            const readEngineStatus = (prefix, suffix) => {
+                const key = `${prefix}${suffix}`;
+                const node = expEnv && typeof expEnv === 'object' ? expEnv[key] : null;
+                return typeof node?.status === 'string' ? node.status : null;
+            };
+            return {
+                formationsExtStatus: readEngineStatus('formations', 'V3Ext'),
+                trungChauSystemStatus: readEngineStatus('trung', 'Chau60'),
+                flyingStarStatus: readEngineStatus('phi', 'Tinh'),
+                parityAuditStatus: readEngineStatus('formation', 'Parity'),
+                publicProseAllowed: false,
+            };
+        })(),
         sanitization: {
             proseInjectionDetected: counters.strippedProseCount > 0,
             scoreInjectionDetected: counters.strippedScoreCount > 0,

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox",
+  "reviewedDigest": "8d0fe371de53b1f89bb3e517bae0c3e32d5e99cda396380a3633f94dad879b56",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T01:12:08Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Paragraph accurately quotes and translates J2:741 clause 破軍同軍旅內出身: when Vũ Khúc is co-hosted with Phá Quân in Quan Lộc, the classical text states a career origin within military service. sourceExplanationVi and exclusionVi faithfully account for the J2:741 opener (武曲入廟與昌曲左右同宮，武職崢嶸，常人發福), the adjacent Tham Lang / Thất Sát clauses in J2:741-742, the J2:742 malefic tail (陷宮及陀鈴劫忌功名無分), the co-host J2:754 malefic tail (加羊陀火鈴平常), and the supporting-star entries J2:755-763.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Condition encodes star_present(quan_loc, vu_khuc) and same_palace(quan_loc, [vu_khuc, pha_quan]), and conditionVi explicitly confirms no brightness or branch condition is added. All three exclusion arms and their encoded alternatives are explicitly disclosed: EX-1 entry-wide six-malefic exclusion combining J2:742 and J2:754 vs PAIR_LEVEL attachment (with unactivated hãm cung and Kỵ in J2:742 disclosed as not encoded), B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY, and CO-1 UNRESOLVED vs REPORT_BOTH across J2:755-763 under servedUnder MDC-P2SETS/1#P2-KONG (with KONG-B alternative) and #P2-SISHA.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral occupational polarity of 破軍同軍旅內出身 is preserved without softening or amplification, while the adverse J2:742 tail (công danh vô phận), J2:754 tail (bình thường), and reciprocal J2:754 clause (武曲同加權祿，文昌文曲顯達) are disclosed intact.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese translation and classical terminology (Quan Lộc, đồng cung, quân lữ nội xuất thân, nhập miếu, võ chức tranh vinh, công danh vô phận, hiển đạt) are accurate, natural, and clear.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the non-applied brightness opener and adjacent co-host clauses in J2:741-742, the unactivated hãm cung and Kỵ tokens in J2:742, the three open project conventions (EX-1, B3-ADJ-v1-016, CO-1) with their PAIR_LEVEL / HOST_ONLY / REPORT_BOTH alternatives and P2-KONG / KONG-B scope, and the independent reciprocal J2:754 Phá Quân reading without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional statement on occupational inclination in the classical text rather than a deterministic prediction about the reader's actual career; no unsupported claims appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Tử Vi Đẩu Số Toàn Thư quyển 2 (Quan Lộc, J2:741-742, J2:754, J2:755-763) is accurate; unverified-transcription disclosure is present; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:vu_khuc:quan_loc:1 faithfully renders J2:741 破軍同軍旅內出身 with neutral polarity under its exact co-host condition, encodes and discloses the EX-1, B3-ADJ-v1-016, and CO-1 exclusion arms and their PAIR_LEVEL / HOST_ONLY / REPORT_BOTH alternatives under servedUnder MDC-P2SETS/1 (#P2-KONG, #P2-SISHA), and neutrally discloses the unactivated hãm cung / Kỵ tokens, J2:741 opener, and reciprocal J2:754 Phá Quân clause.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation d9739534b5897126548e6c7415133fda, profile carbon-high-editorial, model gemini-4-carbon-high) audited .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox.json at digest 8d0fe371de53b1f89bb3e517bae0c3e32d5e99cda396380a3633f94dad879b56 against derived-juan2.txt locators, AST conditions/exclusions, servedUnder records, and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

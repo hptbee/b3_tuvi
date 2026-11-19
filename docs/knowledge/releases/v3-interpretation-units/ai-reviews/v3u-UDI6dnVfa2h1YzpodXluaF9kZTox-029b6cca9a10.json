@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZTox",
+  "reviewedDigest": "029b6cca9a106063cd82057f74985b2e2009571e3f91702d411c6f4fab030138",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T01:31:18Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:vu_khuc:huynh_de:1 (v3u-UDI6dnVfa2h1YzpodXluaF9kZTox) after independent review against b3-ai-editorial-rubric/1. The clause 天相同二人 (J2:557) is accurately rendered in Vietnamese with neutral polarity, exact co-host condition (Vũ Khúc and Thiên Tướng co-hosted in Huynh Đệ), complete disclosure of EX-1 and P2-KIAN (J2:557 and J2:564 six-malefic tails with PAIR_LEVEL alternative and P2-KONG / KONG-B), B3-ADJ-v1-016 opposite-palace malefic unresolved convention (HOST_ONLY alternative), CO-1 supporting-star unresolved convention (J2:568-574 REPORT_BOTH alternative), non-deterministic cautionVi free of reader-addressed phrasing, and relationNoticeVi for J2:564.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation 4395fad49bfb12dfd4236a301e4b60a7, reviewer profile carbon-high-editorial, model gemini-4-carbon-high) reviewing .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpodXluaF9kZTox.json at digest 029b6cca9a106063cd82057f74985b2e2009571e3f91702d411c6f4fab030138.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

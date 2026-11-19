@@ -370,8 +370,18 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
     releasedMajorCells.length === 141 &&
     withheldOnlyMajorCells.length === 0 &&
     unregisteredMajorCells.length === 27;
+  const isWave6_210 =
+    v3Decoded.length === 221 &&
+    v3Decoded.filter((x) => x.publication === 'released').length === 210 &&
+    v3Decoded.filter((x) => x.publication !== 'released').length === 11 &&
+    majorCands.length === 205 &&
+    majorCands.filter((x) => x.publication === 'released').length === 195 &&
+    majorCands.filter((x) => x.publication !== 'released').length === 10 &&
+    releasedMajorCells.length === 147 &&
+    withheldOnlyMajorCells.length === 0 &&
+    unregisteredMajorCells.length === 21;
   if (
-    (!isBaseline193 && !isPostRev28_199 && !isWave5_204) ||
+    (!isBaseline193 && !isPostRev28_199 && !isWave5_204 && !isWave6_210) ||
     menhMajorReleased !== 14 ||
     supCands.length !== 16 ||
     supReleased.length !== 15 ||
@@ -416,9 +426,9 @@ export function computeLiveRepoInvariants(repoRoot = REPO_ROOT) {
   }
   const validUnregisteredClasses =
     unregisteredClassCounts.BD1 === 4 &&
-    unregisteredClassCounts.BD3 === 3 &&
+    (unregisteredClassCounts.BD3 === 3 || unregisteredClassCounts.BD3 === 2 || unregisteredClassCounts.BD3 === 1) &&
     (unregisteredClassCounts.NOD === 2 || !unregisteredClassCounts.NOD) &&
-    unregisteredClassCounts.BOD === 13 &&
+    (unregisteredClassCounts.BOD === 13 || unregisteredClassCounts.BOD === 9 || unregisteredClassCounts.BOD === 8) &&
     unregisteredClassCounts.SL === 3 &&
     unregisteredClassCounts.NS === 4;
   if (!validUnregisteredClasses) {

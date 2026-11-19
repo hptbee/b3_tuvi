@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox",
+  "reviewedDigest": "363d63d3c1209b5e8b47ae1f08eaedb820a2ab10758258de208288d8dcc8e84e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T01:31:18Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved P2:thien_dong:huynh_de:1 (v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox) after independent review against b3-ai-editorial-rubric/1. The clause 天梁同二三人 (J2:558) is accurately rendered in Vietnamese with neutral polarity, exact co-host condition (Thiên Đồng and Thiên Lương co-hosted in Huynh Đệ), complete disclosure of EX-1 and P2-KIAN (J2:558 and J2:565 six-malefic tails with PAIR_LEVEL alternative, unactivated Tứ Hóa Kỵ disclosure, and P2-KONG / KONG-B), B3-ADJ-v1-016 opposite-palace malefic unresolved convention (HOST_ONLY alternative), CO-1 supporting-star unresolved convention (J2:568-574 REPORT_BOTH alternative), non-deterministic cautionVi free of reader-addressed phrasing, and relationNoticeVi for J2:565.",
+  "provenanceEvidence": "Independent Antigravity editorial review subagent session (conversation 4395fad49bfb12dfd4236a301e4b60a7, reviewer profile carbon-high-editorial, model gemini-4-carbon-high) reviewing .b3/ai-review/v3/v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox.json at digest 363d63d3c1209b5e8b47ae1f08eaedb820a2ab10758258de208288d8dcc8e84e.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

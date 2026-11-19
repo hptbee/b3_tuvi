@@ -72,7 +72,11 @@
     "docs/engineering/release-preparation/nod-wave-units/no-boc-units-nod.json": "4cbee6143fda15c3b673d92b821f36c32d95615101f63005e5a57771115a8916",
     "docs/engineering/release-preparation/nod-wave-units/tai-bach-units-nod.json": "4af453bbe31b2e46a0d076d5d8969bf10cd67718a41e47cefd55c4326256c03d",
     "docs/engineering/release-preparation/nod-wave-units/no-boc-thai-am-nod.json": "1d24763b5793efb993598e94de0facd42d8c8dd4cfab2e4395f01e9b395e7557",
-    "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json": "61a770eefcf00423d37f58f080aa1fca103dcf0378ecf2d77d11fcf94f94a438"
+    "docs/engineering/release-preparation/nod-wave-units/no-boc-tl-cm-nod.json": "61a770eefcf00423d37f58f080aa1fca103dcf0378ecf2d77d11fcf94f94a438",
+    "docs/engineering/release-preparation/nod-wave-units/huynh-de-w6-nod.json": "161cdf3d524010516fe0f2d695ef06f9baccc75aec36ea646d91b5d86ee57198",
+    "docs/engineering/release-preparation/nod-wave-units/quan-loc-w6-nod.json": "34af877980a20a4c6e616cbfe1151afed81a2b7bd215c48fd0582171b4372ac9",
+    "docs/engineering/release-preparation/nod-wave-units/tu-tuc-w6-nod.json": "7bc346e38e0eab8bd2051c0b9ed6872182573983339beb6b4a8cb60bfbd282f4",
+    "docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json": "91d532fda3f6a71e03df8e64062e2af1bc774a74317f29d01a5019cffbcc9e40"
   },
   "families": [
     {
@@ -1118,6 +1122,70 @@
       "units": {
         "P2:tham_lang:no_boc:1": "151ed30166fa10b16a2ee14643e150442535debd7b45d7340d8e2c34e289739c",
         "P2:cu_mon:no_boc:1": "a5fb07390074373278c55aa7be8875fcc9efe6ca31db1c327a29aaea3dc46303"
+      }
+    },
+    {
+      "id": "huynhdew6nod",
+      "palace": "huynh_de",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/huynh-de-w6-nod.json",
+      "stars": [
+        "pha_quan",
+        "thien_dong",
+        "vu_khuc"
+      ],
+      "packet": "0fb5acbba6baa18814a9d9f9e8176f4dedaa2a3be383f8768616f6d1b8939bb0",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:pha_quan:huynh_de:1": "3a2e677657c9342478dbd315215d20e2575f950019fefbb1becda98e7eabaec1",
+        "P2:vu_khuc:huynh_de:1": "f0b25eee83e6c64e38563706d2484b03170f7bb675a5e8317b0d82abc874e1f4",
+        "P2:thien_dong:huynh_de:1": "dfba600f0affc9ecabf2d075bc701b6939158e271f1126f7cdd6130e6e3de33a"
+      }
+    },
+    {
+      "id": "quanlocw6nod",
+      "palace": "quan_loc",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/quan-loc-w6-nod.json",
+      "stars": [
+        "vu_khuc"
+      ],
+      "packet": "5bdd29b1cfd90b070872f36b146f81c701c95e8062c5560cb474c4da46bd8309",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:vu_khuc:quan_loc:1": "79866688274e2148c9ea19cc5d7e170b7650114c92c8f886c1a8f0d1fd5f41d3"
+      }
+    },
+    {
+      "id": "tutucw6nod",
+      "palace": "tu_tuc",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/tu-tuc-w6-nod.json",
+      "stars": [
+        "thai_am"
+      ],
+      "packet": "39506d2a4c33f589fabf0cf026216c23366c593a38e055a90f04465bccce2edc",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_am:tu_tuc:1": "d8584882cd23bf1db69f9be11249a6c91780583d27db2dc4d307c4c58bf6628c"
+      }
+    },
+    {
+      "id": "dientrachw6nod",
+      "palace": "dien_trach",
+      "packetRef": "docs/engineering/release-preparation/nod-wave-units/dien-trach-w6-nod.json",
+      "stars": [
+        "thai_am"
+      ],
+      "packet": "e762697027e85888ff1a3b8f9066f75697278b9d0bb616bf2d13bdac79ec8840",
+      "source": "afaf987f4a30bfaf3a1f0f94f1fb24680d87a17fdc71c2617638313a34143092",
+      "p1Conventions": "1faf4a7a2c9ff08199e21a80ac15e3f1a1464377ce1dc87315158dc3484f85e2",
+      "p2Conventions": "efd2bb38438e52df6a132009c2d964095cdd80e97d3d614bf71d3a1183ef127d",
+      "units": {
+        "P2:thai_am:dien_trach:1": "27552014abca340fa95e7d93637fcc11576755bbdfdc26e1561e83f6502fac27"
       }
     }
   ]
