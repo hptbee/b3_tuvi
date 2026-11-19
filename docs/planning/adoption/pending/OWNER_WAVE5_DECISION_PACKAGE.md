@@ -3,6 +3,8 @@
 > **Status: `INERT_DECISION_PACKAGE` — Prepared 2026-11-18 against `main` (`12172812`, post-`#758`–`#779`).**
 > This document is an executive, 1-click decision-acceleration package for the project Owner (`hptbee`) covering all **7 prioritized Wave 5 domain contracts** in dependency order, plus the companion **`SUP-EXT-BLOCKERS`** extended supporting-star rulings (`OD-SUPBR-EXT-01`, `OD-SUP-VERB-HAO-01`, `OD-SUP-THAN-01`, `OD-SUP-W1-LEADS-01` `#772`).
 > **Governance Invariant:** This document **adopts nothing, selects no Owner-only option as already adopted, activates no contract at runtime, authenticates no source, clears no third-party rights, and releases no reading.** Under `AUTHORITY_V2` ([`authorityV2.js`](../../../../backend/src/knowledge/semantics/domainContracts/authorityV2.js)) and [`contracts.js`](../../../../backend/src/knowledge/semantics/domainContracts/contracts.js), every contract below remains `AI_DECISION_PENDING_OWNER_ADOPTION` (`INERT`) until the Owner posts an explicit GitHub issue/PR comment and a reviewed PR pins the materialized `AUTHORITY_V2.scope-*.json`, `docs/planning/adoption/v2/*.adoption.v2.json`, `adoptionPins.v2.json`, and advances `V3_DOMAIN_AUTHORITY_V2_BASE` (`V3_DOMAIN_AUTHORITY_BASE`).
+>
+> **Wave 7 Concise Action Request (`MDC-SUPCTX/1` First):** See [`OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md`](./OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md) for the Wave 7 narrowest-entry decision brief (`S1..S3` vs `S1..S4` vs 4-contract bundle) paired with the live [Wave 7 Phase A Supporting Release Queue](../../../engineering/release-preparation/supporting-wave7-release-queue/README.md).
 
 ---
 
