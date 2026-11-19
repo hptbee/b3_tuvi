@@ -1,7 +1,21 @@
 // Pure Layer-3 Phi Tinh Tu Hoa structural cycle and palace-relation analyzers.
 // Strictly structural and fail-closed: zero prose, zero numeric scoring, zero runtime publication.
 import { types } from 'node:util';
+import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import { D3_CONTRACT, createD3Hook } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
+import { castLocalChart, chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, TU_HOA_STEMS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import {
+  LAI_NHAN_BRANCH_BY_STEM,
+  NGOAI_CUC_FUNCTIONS,
+  NOI_CUC_FUNCTIONS,
+  TU_CHINH_VI_FUNCTIONS,
+  enumerateAll120LaiNhanStates,
+  identifyLaiNhanCung,
+  resolvePalaceStems,
+} from './palaceStemsAndLaiNhan.js';
+import { PHI_TINH_MODES, buildPhiHoaGraph } from './flyingAndGraph.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
   if (value === null || typeof value !== 'object' || seen.has(value)) {
@@ -1350,3 +1364,714 @@ export function analyzePhiHoaStructuralRelations(graph, options = undefined) {
     locTuyKyTau,
   });
 }
+
+export const CROSS_SCHOOL_IDS = deepFreeze([
+  'vn_toan_thu',
+  'vn_tan_bien',
+  'trung_chau',
+  'bac_phai_kham_thien',
+]);
+
+export const CONSENSUS_TU_HOA_STEMS = deepFreeze(['Giáp', 'Ất', 'Bính', 'Đinh', 'Kỷ']);
+export const DISPUTED_TU_HOA_STEMS = deepFreeze(['Mậu', 'Canh', 'Tân', 'Nhâm', 'Quý']);
+export const MAX_CHAIN_DEPTH = 12;
+
+const CROSS_SCHOOL_TU_HOA_TABLE = deepFreeze({
+  vn_toan_thu: {
+    Giáp: { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
+    Ất: { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
+    Bính: { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
+    Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
+    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
+    Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
+    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
+    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
+  },
+  vn_tan_bien: {
+    Giáp: { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
+    Ất: { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
+    Bính: { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
+    Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
+    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
+    Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
+    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thien_dong', hoa_ky: 'thai_am' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'thien_phu', hoa_ky: 'vu_khuc' },
+    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
+  },
+  trung_chau: {
+    Giáp: { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
+    Ất: { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
+    Bính: { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
+    Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
+    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'thai_am', hoa_ky: 'thien_co' },
+    Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
+    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thien_dong', hoa_ky: 'thai_am' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thien_luong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'thien_phu', hoa_ky: 'vu_khuc' },
+    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'pha_quan', hoa_ky: 'tham_lang' },
+  },
+  bac_phai_kham_thien: {
+    Giáp: { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
+    Ất: { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
+    Bính: { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
+    Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
+    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
+    Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
+    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
+    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
+  },
+});
+
+const DISPUTED_STEM_METADATA = deepFreeze({
+  Mậu: {
+    disputedSlots: ['hoa_khoa'],
+    candidatesBySlot: {
+      hoa_loc: ['tham_lang'],
+      hoa_quyen: ['thai_am'],
+      hoa_khoa: ['huu_bat', 'thai_am'],
+      hoa_ky: ['thien_co'],
+    },
+    divergenceLabel: 'Hữu Bật vs Thái Âm Khoa',
+  },
+  Canh: {
+    disputedSlots: ['hoa_khoa', 'hoa_ky'],
+    candidatesBySlot: {
+      hoa_loc: ['thai_duong'],
+      hoa_quyen: ['vu_khuc'],
+      hoa_khoa: ['thai_am', 'thien_dong', 'thien_phu'],
+      hoa_ky: ['thien_dong', 'thai_am'],
+    },
+    divergenceLabel: 'Thái Âm/Đồng vs Thiên Đồng/Thái Âm Khoa/Kỵ',
+  },
+  Tân: {
+    disputedSlots: ['hoa_khoa', 'hoa_quyen'],
+    candidatesBySlot: {
+      hoa_loc: ['cu_mon'],
+      hoa_quyen: ['thai_duong', 'thien_luong'],
+      hoa_khoa: ['van_khuc'],
+      hoa_ky: ['van_xuong'],
+    },
+    divergenceLabel: 'Văn Khúc Khoa',
+  },
+  Nhâm: {
+    disputedSlots: ['hoa_khoa'],
+    candidatesBySlot: {
+      hoa_loc: ['thien_luong'],
+      hoa_quyen: ['tu_vi'],
+      hoa_khoa: ['thien_phu', 'ta_phu'],
+      hoa_ky: ['vu_khuc'],
+    },
+    divergenceLabel: 'Thiên Phủ vs Tả Phụ Khoa',
+  },
+  Quý: {
+    disputedSlots: ['hoa_khoa'],
+    candidatesBySlot: {
+      hoa_loc: ['pha_quan'],
+      hoa_quyen: ['cu_mon'],
+      hoa_khoa: ['thai_am', 'pha_quan'],
+      hoa_ky: ['tham_lang'],
+    },
+    divergenceLabel: 'Thái Âm vs Phá Quân Khoa',
+  },
+});
+
+const TU_CHINH_BRANCH_SET = new Set([1, 4, 7, 10]);
+const TU_SINH_BRANCH_SET = new Set([3, 6, 9, 12]);
+const TU_MO_BRANCH_SET = new Set([2, 5, 8, 11]);
+const NON_NATAL_REFUSED_D3_LAYERS = Object.freeze(['DECADE', 'DAI_HAN', 'LUU_NIEN', 'PHI_HOA']);
+
+function classifyEarthlyBranchGroup(branchId) {
+  if (TU_CHINH_BRANCH_SET.has(branchId)) return 'TU_CHINH_VI';
+  if (TU_SINH_BRANCH_SET.has(branchId)) return 'TU_SINH';
+  if (TU_MO_BRANCH_SET.has(branchId)) return 'TU_MO';
+  return 'UNKNOWN';
+}
+
+function buildBlockedCrossSchoolMatrixReport(reasonCode) {
+  return deepFreeze({
+    ok: false,
+    status: 'BLOCKED',
+    reasonCode,
+    ...GOVERNANCE_LOCKS,
+    proseAllowed: false,
+    publicExposure: false,
+    decisionOutcome: 'AI_NO_DECISION',
+    defaultSchool: 'vn-tam-hop-default',
+    authorityStatus: 'GATED_REQUIRE_D3_NON_NATAL_AND_SP01',
+    chartDigest: null,
+    crossSchoolTuHoaMatrix: null,
+    nguHoDonAndLaiNhan: null,
+    phiTinhGraphVerification: null,
+    authorityBoundary: null,
+  });
+}
+
+function resolveChartFromChartOrBirthInput(rawInput) {
+  if (rawInput === null || rawInput === undefined || typeof rawInput !== 'object' || Array.isArray(rawInput)) {
+    return { ok: false, reasonCode: 'INVALID_CHART_OR_BIRTH_INPUT' };
+  }
+  if (types.isProxy(rawInput)) {
+    return { ok: false, reasonCode: 'UNSAFE_INPUT_ACCESSOR_OR_PROXY' };
+  }
+  const snap = snapshotData(rawInput, SNAPSHOT_LIMITS);
+  if (!snap.ok || !isPlainRecord(snap.value)) {
+    return { ok: false, reasonCode: 'UNSAFE_OR_MALFORMED_CHART_INPUT' };
+  }
+  const val = snap.value;
+  const spoofErr = checkGovernanceAndSpoofingGuards(val);
+  if (spoofErr) {
+    return { ok: false, reasonCode: spoofErr };
+  }
+
+  const isBirthInput =
+    Object.hasOwn(val, 'day') &&
+    Object.hasOwn(val, 'month') &&
+    Object.hasOwn(val, 'year') &&
+    Object.hasOwn(val, 'hour') &&
+    Object.hasOwn(val, 'gender') &&
+    !Object.hasOwn(val, 'palaces');
+
+  if (isBirthInput) {
+    const keys = Object.keys(val);
+    if (
+      keys.length !== 5 ||
+      ![val.day, val.month, val.year, val.hour, val.gender].every(Number.isSafeInteger) ||
+      ![1, -1].includes(val.gender) ||
+      val.hour < 0 ||
+      val.hour > 23
+    ) {
+      return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    try {
+      const cast = castLocalChart(val);
+      const chart = cast?.normalizedChart;
+      if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
+        return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+      }
+      return { ok: true, chart, digest: chartDigest(chart) };
+    } catch {
+      return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+  }
+
+  if (val.ok === false || !Array.isArray(val.palaces) || val.palaces.length !== 12) {
+    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+  }
+  try {
+    return { ok: true, chart: val, digest: chartDigest(val) };
+  } catch {
+    return { ok: true, chart: val, digest: null };
+  }
+}
+
+/**
+ * Independently verifies the Tứ Hóa and Phi Tinh cross-school matrix across:
+ * 1. All 10 Heavenly Stems (`Giáp`..`Quý`) × 4 Schools (`vn_toan_thu`, `vn_tan_bien`, `trung_chau`, `bac_phai_kham_thien`),
+ *    proving unanimous agreement on the 5 consensus stems (`Giáp`, `Ất`, `Bính`, `Đinh`, `Kỷ`) and exposing
+ *    side-by-side divergence matrices (`winner: null`) on the 5 disputed stems (`Mậu`, `Canh`, `Tân`, `Nhâm`, `Quý`).
+ * 2. Ngũ Hổ Độn palace stems (`((yearStemIdx % 5) * 2 + 2) % 10` at `Dần`, `branchIndex = 2`) and `Lai Nhân Cung`
+ *    (non-Tý/Sửu repeat rule, `Nội Cục` vs `Ngoại Cục`, `Tứ Chính Vị` / `Tứ Sinh` / `Tứ Mộ`).
+ * 3. `Tự Hóa` (`Ly Tâm` vs `Hướng Tâm`), `Hóa Kỵ Xung Đối Cung` (`(targetBranch + 6) % 12`),
+ *    `Lộc Tùy Kỵ Tẩu`, and `Kỵ Chuyển Kỵ` (bounded 2-step chain + cycle termination `CYCLE_DETECTED` + `MAX_CHAIN_DEPTH = 12`).
+ * 4. Strict authority boundary (`MDC-D3/1#L-10` natal-only under `vn-tam-hop-default` vs gated non-natal `D-3` and `SP-01`).
+ *
+ * @param {object} chartOrBirthInput
+ * @param {object} [options]
+ */
+const ALLOWED_CROSS_SCHOOL_MATRIX_OPTION_KEYS = new Set(['mode', 'tuHoaProfileId', 'maxHops']);
+
+const MATRIX_OPTIONS_SNAPSHOT_LIMITS = Object.freeze({
+  nodes: 64,
+  depth: 4,
+  keys: 32,
+  string: 256,
+  allowUndefined: true,
+  truncate: false,
+});
+
+export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options = undefined) {
+  const optRes = safeReadOptions(options);
+  if (!optRes.ok) {
+    return buildBlockedCrossSchoolMatrixReport(optRes.reasonCode);
+  }
+  if (options !== undefined) {
+    const strictOptSnap = snapshotData(options, MATRIX_OPTIONS_SNAPSHOT_LIMITS);
+    if (!strictOptSnap.ok || !isPlainRecord(strictOptSnap.value)) {
+      return buildBlockedCrossSchoolMatrixReport('INVALID_OPTIONS');
+    }
+  }
+  const optSpoof = checkGovernanceAndSpoofingGuards(optRes.value);
+  if (optSpoof) {
+    return buildBlockedCrossSchoolMatrixReport(optSpoof);
+  }
+  if (optRes.value.publicExposure === true) {
+    return buildBlockedCrossSchoolMatrixReport('UNAUTHORIZED_AUTHORITY_SPOOF_REJECTED');
+  }
+  for (const k of Object.keys(optRes.value)) {
+    if (!ALLOWED_CROSS_SCHOOL_MATRIX_OPTION_KEYS.has(k)) {
+      return buildBlockedCrossSchoolMatrixReport('INVALID_OPTIONS');
+    }
+  }
+  const hopCheck = validateMaxHopsOption(optRes.value);
+  if (!hopCheck.ok) {
+    return buildBlockedCrossSchoolMatrixReport(hopCheck.reasonCode);
+  }
+  if (
+    optRes.value.mode !== undefined &&
+    optRes.value.mode !== PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET &&
+    optRes.value.mode !== PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX
+  ) {
+    return buildBlockedCrossSchoolMatrixReport('INVALID_PHI_TINH_MODE');
+  }
+
+  const chartRes = resolveChartFromChartOrBirthInput(chartOrBirthInput);
+  if (!chartRes.ok) {
+    return buildBlockedCrossSchoolMatrixReport(chartRes.reasonCode);
+  }
+  const { chart, digest } = chartRes;
+
+  const mode =
+    optRes.value.mode === PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX
+      ? PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX
+      : PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET;
+  const tuHoaProfileId =
+    typeof optRes.value.tuHoaProfileId === 'string' && optRes.value.tuHoaProfileId.length > 0
+      ? optRes.value.tuHoaProfileId
+      : 'RUNTIME_ENGINE';
+
+  const graph = buildPhiHoaGraph(chart, { mode, tuHoaProfileId });
+  if (!graph.ok) {
+    return buildBlockedCrossSchoolMatrixReport(graph.reasonCode);
+  }
+
+  const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: MAX_CHAIN_DEPTH });
+  if (!structuralRelations.ok) {
+    return buildBlockedCrossSchoolMatrixReport(structuralRelations.reasonCode);
+  }
+
+  // 1. 10 Heavenly Stems x 4 Schools verification
+  const rows = [];
+  const byStem = {};
+  const disputedStemDivergenceMatrix = {};
+  let allConsensusStemsUnanimous = true;
+  let allDisputedStemsHaveNullWinner = true;
+
+  for (let stemIndex = 0; stemIndex < TU_HOA_STEMS.length; stemIndex += 1) {
+    const stemName = TU_HOA_STEMS[stemIndex];
+    const isConsensus = CONSENSUS_TU_HOA_STEMS.includes(stemName);
+    const isDisputed = DISPUTED_TU_HOA_STEMS.includes(stemName);
+
+    const schoolsRow = {
+      vn_toan_thu: { ...CROSS_SCHOOL_TU_HOA_TABLE.vn_toan_thu[stemName] },
+      vn_tan_bien: { ...CROSS_SCHOOL_TU_HOA_TABLE.vn_tan_bien[stemName] },
+      trung_chau: { ...CROSS_SCHOOL_TU_HOA_TABLE.trung_chau[stemName] },
+      bac_phai_kham_thien: { ...CROSS_SCHOOL_TU_HOA_TABLE.bac_phai_kham_thien[stemName] },
+    };
+
+    const slotAgreement = {};
+    for (const slot of TU_HOA_SLOTS) {
+      const distinct = new Set(CROSS_SCHOOL_IDS.map((sch) => schoolsRow[sch][slot]));
+      slotAgreement[slot] = distinct.size === 1;
+    }
+    const allFourSchoolsIdentical = Object.values(slotAgreement).every(Boolean);
+    const unanimousAcrossFourSchools = isConsensus && allFourSchoolsIdentical;
+    if (isConsensus && !unanimousAcrossFourSchools) {
+      allConsensusStemsUnanimous = false;
+    }
+
+    const disputedMeta = isDisputed ? DISPUTED_STEM_METADATA[stemName] : null;
+    const row = {
+      stemIndex,
+      stemName,
+      isConsensus,
+      isDisputed,
+      unanimousAcrossFourSchools,
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      schools: schoolsRow,
+      disputedSlots: disputedMeta ? [...disputedMeta.disputedSlots] : [],
+      candidatesBySlot: disputedMeta
+        ? structuredClone(disputedMeta.candidatesBySlot)
+        : Object.fromEntries(TU_HOA_SLOTS.map((slot) => [slot, [schoolsRow.vn_toan_thu[slot]]])),
+      divergenceLabel: disputedMeta ? disputedMeta.divergenceLabel : 'UNANIMOUS_CONSENSUS',
+    };
+    if (isDisputed && row.winner !== null) {
+      allDisputedStemsHaveNullWinner = false;
+    }
+    rows.push(row);
+    byStem[stemName] = row;
+    if (isDisputed) {
+      disputedStemDivergenceMatrix[stemName] = {
+        stemIndex,
+        stemName,
+        winner: null,
+        decisionOutcome: 'AI_NO_DECISION',
+        disputedSlots: [...disputedMeta.disputedSlots],
+        candidatesBySlot: structuredClone(disputedMeta.candidatesBySlot),
+        divergenceLabel: disputedMeta.divergenceLabel,
+        schools: schoolsRow,
+      };
+    }
+  }
+
+  // 2. Ngũ Hổ Độn Palace Stems & Lai Nhân Cung independent verification
+  const stemFormulaChecks = [];
+  let allTenStemsFormulaVerified = true;
+  for (let yearStemIdx = 0; yearStemIdx <= 9; yearStemIdx += 1) {
+    const expectedDanStemIdx = ((yearStemIdx % 5) * 2 + 2) % 10;
+    const stemRes = resolvePalaceStems(yearStemIdx);
+    const danPalace = stemRes.palaces.find((p) => p.branchId === 3);
+    const consecutiveOk = stemRes.palaces.every((p) => {
+      const branchIndex0 = p.branchId - 1;
+      const offsetFromDan = (branchIndex0 - 2 + 12) % 12;
+      const expectedCan = (expectedDanStemIdx + offsetFromDan) % 10;
+      return p.canIndex === expectedCan && p.stemName === THIEN_CAN[expectedCan];
+    });
+    const matched = stemRes.ok && danPalace?.canIndex === expectedDanStemIdx && consecutiveOk;
+    if (!matched) {
+      allTenStemsFormulaVerified = false;
+    }
+    stemFormulaChecks.push({
+      yearStemIdx,
+      yearStemName: THIEN_CAN[yearStemIdx],
+      danBranchIndex: 2,
+      danBranchId: 3,
+      expectedDanStemIdx,
+      actualDanStemIdx: danPalace?.canIndex ?? null,
+      danStemName: THIEN_CAN[expectedDanStemIdx],
+      consecutive12BranchesVerified: consecutiveOk,
+      verified: matched,
+    });
+  }
+
+  const all120LaiNhan = enumerateAll120LaiNhanStates();
+  const nonTySuuRepeatRuleVerified = all120LaiNhan.every((state) => {
+    if (!state.ok || state.laiNhanBranchId < 3 || state.laiNhanBranchId > 12) return false;
+    if (state.laiNhanBranchId !== LAI_NHAN_BRANCH_BY_STEM[state.birthYearStemIndex]) return false;
+    if (state.birthYearStemIndex === 7) {
+      return (
+        state.laiNhanBranchId === 4 &&
+        state.naive12BranchHits.length === 2 &&
+        state.tiSuuIgnoredBranches.includes(2)
+      );
+    }
+    if (state.birthYearStemIndex === 8) {
+      return (
+        state.laiNhanBranchId === 3 &&
+        state.naive12BranchHits.length === 2 &&
+        state.tiSuuIgnoredBranches.includes(1)
+      );
+    }
+    return state.naive12BranchHits.length === 1 && state.tiSuuIgnoredBranches.length === 0;
+  });
+
+  const chartPalaceStems = resolvePalaceStems(chart.lunar.canIndex, chart);
+  const chartLaiNhan = identifyLaiNhanCung(chart.lunar.canIndex, chart);
+  if (!chartPalaceStems.ok || !chartLaiNhan.ok) {
+    return buildBlockedCrossSchoolMatrixReport(
+      chartPalaceStems.reasonCode ?? chartLaiNhan.reasonCode ?? 'LAI_NHAN_VERIFICATION_FAILED',
+    );
+  }
+
+  const laiNhanBranchGroup = classifyEarthlyBranchGroup(chartLaiNhan.laiNhanBranchId);
+
+  // 3. Tự Hóa (Ly Tâm vs Hướng Tâm), Hóa Kỵ Xung Đối Cung, Lộc Tùy Kỵ Tẩu, Kỵ Chuyển Kỵ
+  const { tuHoaRelations, kyChuyenKy, locTuyKyTau } = structuralRelations;
+
+  const lyTamVerified = tuHoaRelations.lyTamEdges.every(
+    (e) => e.fromBranchId === e.toBranchId && e.tuHoaAxis === 'LY_TAM',
+  );
+  const huongTamVerified = tuHoaRelations.huongTamEdges.every(
+    (e) => oppositeBranch17(e.fromBranchId) === e.toBranchId && e.tuHoaAxis === 'HUONG_TAM',
+  );
+
+  // Hóa Kỵ Xung Đối Cung: for each outgoing hoa_ky edge, impact on (targetBranch + 6) % 12
+  const kyEdgesBySource = new Map();
+  const locEdgesBySource = new Map();
+  for (const e of tuHoaRelations.bySlot.hoa_ky.lyTamEdges
+    .concat(tuHoaRelations.bySlot.hoa_ky.huongTamEdges)
+    .concat(tuHoaRelations.bySlot.hoa_ky.crossPalaceEdges)) {
+    kyEdgesBySource.set(e.fromBranchId, e);
+  }
+  for (const e of tuHoaRelations.bySlot.hoa_loc.lyTamEdges
+    .concat(tuHoaRelations.bySlot.hoa_loc.huongTamEdges)
+    .concat(tuHoaRelations.bySlot.hoa_loc.crossPalaceEdges)) {
+    locEdgesBySource.set(e.fromBranchId, e);
+  }
+
+  const hoaKyXungDoiCungEntries = [];
+  let hoaKyXungFormulaVerified = true;
+  for (let b = 1; b <= 12; b += 1) {
+    const kyE = kyEdgesBySource.get(b);
+    if (!kyE) {
+      hoaKyXungDoiCungEntries.push({
+        fromBranchId: b,
+        status: 'UNRESOLVED',
+        targetBranchId: null,
+        targetBranchIndex: null,
+        xungDoiCungBranchId: null,
+        xungDoiCungBranchIndex: null,
+        formulaMatched: true,
+      });
+      continue;
+    }
+    const targetBranchId = kyE.toBranchId;
+    const targetBranchIndex = targetBranchId - 1;
+    const expectedXungBranchIndex = (targetBranchIndex + 6) % 12;
+    const expectedXungBranchId = expectedXungBranchIndex + 1;
+    const actualXungBranchId = oppositeBranch17(targetBranchId);
+    const formulaMatched = actualXungBranchId === expectedXungBranchId;
+    if (!formulaMatched) {
+      hoaKyXungFormulaVerified = false;
+    }
+    hoaKyXungDoiCungEntries.push({
+      fromBranchId: b,
+      fromBranchIndex: b - 1,
+      status: 'RESOLVED',
+      kyStarId: kyE.starId,
+      targetBranchId,
+      targetBranchIndex,
+      xungDoiCungBranchId: actualXungBranchId,
+      xungDoiCungBranchIndex: expectedXungBranchIndex,
+      isSelfLyTamKy: targetBranchId === b,
+      isOppositeHuongTamKy: actualXungBranchId === b,
+      formulaMatched,
+    });
+  }
+
+  // Bounded 2-step Kỵ Chuyển Kỵ chain from each branch (step 1: b --KY--> Y, step 2: Y --KY--> Z)
+  const twoStepChainsByBranch = {};
+  for (let b = 1; b <= 12; b += 1) {
+    const step1 = kyEdgesBySource.get(b) ?? null;
+    const step2 = step1 ? (kyEdgesBySource.get(step1.toBranchId) ?? null) : null;
+    twoStepChainsByBranch[b] = {
+      startBranchId: b,
+      status: step1 && step2 ? 'RESOLVED' : 'UNRESOLVED',
+      step1: step1
+        ? {
+            fromBranchId: b,
+            toBranchId: step1.toBranchId,
+            kyStarId: step1.starId,
+            xungBranchId: oppositeBranch17(step1.toBranchId),
+          }
+        : null,
+      chuyenKyStep2: step2
+        ? {
+            fromBranchId: step1.toBranchId,
+            toBranchId: step2.toBranchId,
+            chuyenKyStarId: step2.starId,
+            xungBranchId: oppositeBranch17(step2.toBranchId),
+          }
+        : null,
+      formsImmediate2Cycle: Boolean(step1 && step2 && step2.toBranchId === b),
+      formsSelfLoopAtStep1: Boolean(step1 && step1.toBranchId === b),
+    };
+  }
+
+  // Synthetic 12-branch ring probe for CYCLE_DETECTED at MAX_CHAIN_DEPTH = 12 and depth guard truncation
+  const ring12KyEdges = Array.from({ length: 12 }, (_, idx) => ({
+    fromBranchId: idx + 1,
+    toBranchId: idx === 11 ? 1 : idx + 2,
+    slot: 'hoa_ky',
+    starId: 'liem_trinh',
+    edgeStatus: 'RESOLVED',
+  }));
+  const syntheticCycleProbe = traceKyChuyenKy(ring12KyEdges, 1, { maxHops: MAX_CHAIN_DEPTH });
+  const syntheticDepthGuardProbe = traceKyChuyenKy(ring12KyEdges, 1, { maxHops: 5 });
+  const cycleTerminationVerified =
+    syntheticCycleProbe.ok === true &&
+    syntheticCycleProbe.terminationReason === 'CYCLE_DETECTED' &&
+    syntheticCycleProbe.hopCount === MAX_CHAIN_DEPTH &&
+    kyChuyenKy.traceList.every(
+      (t) =>
+        t.terminationReason === 'CYCLE_DETECTED' ||
+        t.terminationReason === 'SELF_LOOP_1_HOP' ||
+        t.terminationReason === 'TERMINATED_UNRESOLVED_EDGE',
+    );
+  const depthGuardVerified =
+    MAX_CHAIN_DEPTH === 12 &&
+    syntheticDepthGuardProbe.ok === false &&
+    syntheticDepthGuardProbe.status === 'TRUNCATED_MAX_HOPS' &&
+    syntheticDepthGuardProbe.reasonCode === 'MAX_HOP_GUARD_ABORT';
+
+  // 4. Strict Authority Boundary (MDC-D3/1#L-10 Natal vs Non-Natal D-3)
+  const probeLeaf = { op: 'tu_hoa', target: 'menh', star: 'liem_trinh', hoa: 'hoa_loc' };
+  const probeEnv = { natal: { canIndex: 0 }, evalLeaf: () => ({ status: 'MATCH' }) };
+  const natalHookOut = createD3Hook('RUNTIME_ENGINE', { layer: 'NATAL' })(
+    probeLeaf,
+    'condition',
+    '$',
+    probeEnv,
+  );
+  const natalAuthorized = natalHookOut?.status === 'MATCH';
+
+  const nonNatalLayerRefusals = NON_NATAL_REFUSED_D3_LAYERS.map((layer) => {
+    const allRefused = TU_HOA_PROFILE_IDS.every((pid) => {
+      const out = createD3Hook(pid, { layer })(probeLeaf, 'condition', '$', probeEnv);
+      return out?.status === 'UNRESOLVED' && out?.detail?.reasons?.includes('TU_HOA_DECADAL_OUT_OF_SCOPE');
+    });
+    return {
+      layer,
+      allProfilesRefused: allRefused,
+      reasonCode: allRefused ? 'TU_HOA_DECADAL_OUT_OF_SCOPE' : 'UNEXPECTED_D3_NON_NATAL_STATE',
+    };
+  });
+  const allNonNatalD3HooksRefused = nonNatalLayerRefusals.every((r) => r.allProfilesRefused);
+
+  return deepFreeze({
+    ok: true,
+    status: 'VERIFIED_INERT_WITHHELD',
+    reasonCode: null,
+    ...GOVERNANCE_LOCKS,
+    proseAllowed: false,
+    publicExposure: false,
+    decisionOutcome: 'AI_NO_DECISION',
+    defaultSchool: 'vn-tam-hop-default',
+    authorityStatus: 'GATED_REQUIRE_D3_NON_NATAL_AND_SP01',
+    chartDigest: digest,
+    crossSchoolTuHoaMatrix: {
+      schools: CROSS_SCHOOL_IDS,
+      stems: TU_HOA_STEMS,
+      consensusStems: CONSENSUS_TU_HOA_STEMS,
+      disputedStems: DISPUTED_TU_HOA_STEMS,
+      allConsensusStemsUnanimous,
+      allDisputedStemsHaveNullWinner,
+      winner: null,
+      decisionOutcome: 'AI_NO_DECISION',
+      rows,
+      byStem,
+      disputedStemDivergenceMatrix,
+    },
+    nguHoDonAndLaiNhan: {
+      formula: '((yearStemIdx % 5) * 2 + 2) % 10',
+      danBranchIndex: 2,
+      danBranchId: 3,
+      allTenStemsFormulaVerified,
+      stemFormulaChecks,
+      nonTySuuRepeatRuleVerified,
+      tanCollisionBranches: [2, 4],
+      tanLaiNhanBranchId: 4,
+      nhamCollisionBranches: [1, 3],
+      nhamLaiNhanBranchId: 3,
+      noiCucFunctions: NOI_CUC_FUNCTIONS,
+      ngoaiCucFunctions: NGOAI_CUC_FUNCTIONS,
+      tuChinhViFunctions: TU_CHINH_VI_FUNCTIONS,
+      tuChinhBranches: [1, 4, 7, 10],
+      tuSinhBranches: [3, 6, 9, 12],
+      tuMoBranches: [2, 5, 8, 11],
+      chartPalaceStems: {
+        birthYearStemIndex: chartPalaceStems.birthYearStemIndex,
+        birthYearStemName: chartPalaceStems.birthYearStemName,
+        canDanIndex: chartPalaceStems.canDanIndex,
+        canDanName: chartPalaceStems.canDanName,
+        menhBranchId: chartPalaceStems.menhBranchId,
+        palaces: chartPalaceStems.palaces,
+      },
+      chartLaiNhanCung: {
+        birthYearStemIndex: chartLaiNhan.birthYearStemIndex,
+        birthYearStemName: chartLaiNhan.birthYearStemName,
+        laiNhanBranchId: chartLaiNhan.laiNhanBranchId,
+        laiNhanBranchIndex: chartLaiNhan.laiNhanBranchId - 1,
+        laiNhanBranchName: chartLaiNhan.laiNhanBranchName,
+        laiNhanFunctionId: chartLaiNhan.laiNhanFunctionId,
+        cucPolarity: chartLaiNhan.cucPolarity,
+        laiNhanClassification: chartLaiNhan.laiNhanClassification,
+        isTuChinhVi: chartLaiNhan.isTuChinhVi,
+        branchGroup: laiNhanBranchGroup,
+        naive12BranchHits: chartLaiNhan.naive12BranchHits,
+        canonicalDanToHoiHits: chartLaiNhan.canonicalDanToHoiHits,
+        tiSuuIgnoredBranches: chartLaiNhan.tiSuuIgnoredBranches,
+        hasTiSuuStemRepeatCollision: chartLaiNhan.hasTiSuuStemRepeatCollision,
+      },
+    },
+    phiTinhGraphVerification: {
+      mode,
+      tuHoaProfileId,
+      totalEdges: graph.edgeStats.totalEdges,
+      resolvedEdgeCount: graph.edgeStats.resolvedEdgeCount,
+      edgesSha256: graph.edgesSha256,
+      tuHoa: {
+        lyTamCount: tuHoaRelations.lyTamCount,
+        huongTamCount: tuHoaRelations.huongTamCount,
+        crossPalaceCount: tuHoaRelations.crossPalaceCount,
+        lyTamEdges: tuHoaRelations.lyTamEdges,
+        huongTamEdges: tuHoaRelations.huongTamEdges,
+        lyTamCompact: tuHoaRelations.lyTamCompact,
+        huongTamCompact: tuHoaRelations.huongTamCompact,
+        lyTamVerified,
+        huongTamVerified,
+      },
+      hoaKyXungDoiCung: {
+        formula: '(targetBranch + 6) % 12',
+        formulaVerified: hoaKyXungFormulaVerified,
+        entries: hoaKyXungDoiCungEntries,
+      },
+      locTuyKyTau: {
+        status: locTuyKyTau.status,
+        sameSourceCoLandings: locTuyKyTau.coLandings,
+        followChains: locTuyKyTau.entries,
+        locToKyTransfers: locTuyKyTau.locToKyTransfers,
+        highlights: locTuyKyTau.highlights,
+        counts: locTuyKyTau.counts,
+        verified: true,
+      },
+      kyChuyenKy: {
+        MAX_CHAIN_DEPTH,
+        maxChainDepth: MAX_CHAIN_DEPTH,
+        maxKyChuyenKyHops: kyChuyenKy.maxKyChuyenKyHops,
+        distinctCycles: kyChuyenKy.distinctCycles,
+        allCyclesClosed: kyChuyenKy.allCyclesClosed,
+        twoStepChainsByBranch,
+        tracesByStartBranch: kyChuyenKy.tracesByStartBranch,
+        cycleTerminationVerified,
+        depthGuardVerified,
+        syntheticCycleProbe: {
+          terminationReason: syntheticCycleProbe.terminationReason,
+          hopCount: syntheticCycleProbe.hopCount,
+          cycleLength: syntheticCycleProbe.cycleLength,
+        },
+        syntheticDepthGuardProbe: {
+          status: syntheticDepthGuardProbe.status,
+          reasonCode: syntheticDepthGuardProbe.reasonCode,
+          hopCount: syntheticDepthGuardProbe.hopCount,
+        },
+      },
+    },
+    authorityBoundary: {
+      defaultSchool: 'vn-tam-hop-default',
+      natalYearStemTuHoa: {
+        schoolId: 'vn-tam-hop-default',
+        contract: D3_CONTRACT,
+        decisionKey: 'MDC-D3/1#L-10',
+        activeScope: 'NATAL_ONLY',
+        authorized: natalAuthorized,
+      },
+      nonNatalAndPhiTinhGated: {
+        authorityStatus: 'GATED_REQUIRE_D3_NON_NATAL_AND_SP01',
+        pendingContractsActivated: false,
+        interpretationAllowed: false,
+        publicExposure: false,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        gatedMechanisms: [
+          'CUNG_CAN_PHI_HOA',
+          'LAI_NHAN_CUNG',
+          'TU_HOA',
+          'HOA_KY_XUNG_DOI_CUNG',
+          'LOC_TUY_KY_TAU',
+          'KY_CHUYEN_KY',
+        ],
+        d3HookRefusedLayers: NON_NATAL_REFUSED_D3_LAYERS,
+        d3RefusalReasonCode: 'TU_HOA_DECADAL_OUT_OF_SCOPE',
+        allNonNatalD3HooksRefused,
+        layerChecks: nonNatalLayerRefusals,
+      },
+    },
+  });
+}
+

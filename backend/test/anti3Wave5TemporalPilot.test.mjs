@@ -22,12 +22,14 @@ import {
 } from '../private/phiTinh/temporalAndThreePlate.js';
 import { createInertSimulationToken } from '../private/integrationHub/index.js';
 import {
+  M7_HARD_PREDICTION_LOCKS,
   TEMPORAL_PILOT_VERSION,
   TEMPORAL_VECTORS_SCHEMA,
   TEMPORAL_PILOT_GOVERNANCE_LOCKS,
   evaluateTemporalPilotOnChart,
   runTemporalPilotVectorVerification,
   runTemporalVectorSuite,
+  verifyM7TemporalAuthorityAndConventions,
 } from '../private/integrationHub/temporalPilot.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -578,3 +580,130 @@ test('6. Adversarial input rejection: Proxies, getters, __proto__, bare civil ye
   assert.equal(Object.prototype.polluted, undefined);
   assert.ok(FORBIDDEN_EVALUATIVE_KEY_TOKENS.includes('score'));
 });
+
+// ===============================================================================================================
+// 7. WS-08 M7 Temporal Engine Verification (verifyM7TemporalAuthorityAndConventions)
+// ===============================================================================================================
+
+test('7. WS-08 verifyM7TemporalAuthorityAndConventions: 5 temporal layers, school convention separation, Tam Ban overlay, and hard rejection of dated-event prediction & scoring', () => {
+  const birthInput = { day: 15, month: 6, year: 1990, hour: 8, gender: 1 };
+  const queryContext = { viewDate: { day: 1, month: 6, year: 2026 }, nominalAge: 34 };
+
+  const res = verifyM7TemporalAuthorityAndConventions(birthInput, queryContext);
+  assert.equal(res.ok, true);
+  assert.equal(res.status, 'EVALUATED_INERT_WITHHELD');
+  assertPilotGovernanceAndAudit(res);
+
+  // Governance & M7 hard locks
+  assert.equal(res.decisionOutcome, 'AI_NO_DECISION');
+  assert.equal(res.defaultSchool, 'vn-tam-hop-default');
+  assert.equal(res.publicExposure, false);
+  assert.equal(res.interpretationAllowed, false);
+  assert.equal(res.claimKind, 'PERIOD_POSITION_NOT_EVENT');
+  assert.equal(res.datedEvents, 'FORBIDDEN');
+  assert.equal(res.exactTimestampPrediction, 'FORBIDDEN');
+  assert.equal(res.fatalisticCertainty, 'FORBIDDEN');
+  assert.equal(res.numericalScoring, 'FORBIDDEN');
+  assert.deepEqual(res.hardPredictionAndScoringLocks, {
+    ...M7_HARD_PREDICTION_LOCKS,
+    rejectedRequestsCount: 0,
+    rejectedRequests: [],
+  });
+
+  // 1. Five Temporal Layers
+  const layers = res.fiveTemporalLayers;
+  assert.equal(layers.layerCount, 5);
+  assert.deepEqual(layers.layerOrder, [
+    'LAYER_1_NATAL_ANCHOR',
+    'LAYER_2_DAI_VAN',
+    'LAYER_3_LUU_NIEN',
+    'LAYER_4_TIEU_VAN',
+    'LAYER_5_LUU_NGUYET',
+  ]);
+  assert.equal(layers.layer1NatalAnchor.status, 'VERIFIED');
+  assert.equal(layers.layer1NatalAnchor.cucNumber, 5);
+  assert.equal(layers.layer1NatalAnchor.palaceStems.palaces.length, 12);
+
+  assert.equal(layers.layer2DaiVan.periodSpanYears, 10);
+  assert.equal(layers.layer2DaiVan.direction, 1);
+  assert.equal(layers.layer2DaiVan.decadalPalaceWalk.length, 12);
+  assert.equal(layers.layer2DaiVan.directionVerificationMatrix.allFourPolarityDirectionsVerified, true);
+  assert.equal(layers.layer2DaiVan.directionVerificationMatrix.byCategory.YANG_MALE.direction, 1);
+  assert.equal(layers.layer2DaiVan.directionVerificationMatrix.byCategory.YIN_FEMALE.direction, 1);
+  assert.equal(layers.layer2DaiVan.directionVerificationMatrix.byCategory.YIN_MALE.direction, -1);
+  assert.equal(layers.layer2DaiVan.directionVerificationMatrix.byCategory.YANG_FEMALE.direction, -1);
+
+  assert.equal(layers.layer3LuuNien.decisionKey, 'MDC-D7/1#D7-LN1');
+  assert.equal(layers.layer3LuuNien.conventionId, 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH');
+  assert.equal(layers.layer3LuuNien.liveProductionAdoption, 'NOT_ADOPTED');
+
+  assert.equal(layers.layer4TieuVan.triadStartBranchName, 'Thìn');
+  assert.equal(layers.layer4TieuVan.triadStartBranchId, 5);
+  assert.equal(layers.layer4TieuVan.genderDirection, 1);
+  assert.equal(layers.layer4TieuVan.triadFormulaMatchesTv3, true);
+  assert.equal(layers.layer4TieuVan.triadVerificationMatrix.allTwelveBranchesAndGendersVerified, true);
+  assert.deepEqual(layers.layer4TieuVan.triadVerificationMatrix.triadStartBranches, [
+    'Thìn',
+    'Tuất',
+    'Sửu',
+    'Mùi',
+  ]);
+
+  assert.equal(layers.layer5LuuNguyet.winner, null);
+  assert.equal(layers.layer5LuuNguyet.decisionOutcome, 'AI_NO_DECISION');
+  assert.equal(layers.layer5LuuNguyet.parallelCandidates.Dần_Tháng_1.month1BranchId, 3);
+  assert.ok(layers.layer5LuuNguyet.parallelCandidates.Lưu_Đẩu_Quân.dauQuanBranchIds);
+
+  // 2. School Convention Separation (winner: null)
+  const sep = res.schoolConventionSeparation;
+  assert.equal(sep.winner, null);
+  assert.equal(sep.decisionOutcome, 'AI_NO_DECISION');
+  assert.equal(sep.daiVanStartAgeConvention.winner, null);
+  assert.equal(sep.daiVanStartAgeConvention.classicalStartAge, 5);
+  assert.equal(sep.daiVanStartAgeConvention.modernOffsetStartAge, 4);
+  assert.equal(sep.daiVanStartAgeConvention.divergesAtEvaluatedAge, true);
+  assert.equal(sep.dv5FirstDecadePreCucConvention.winner, null);
+  assert.equal(sep.dv5FirstDecadePreCucConvention.posture, 'DV-5_PARALLEL_NAMED_CANDIDATES');
+  assert.ok(sep.dv5FirstDecadePreCucConvention.preCucPalaceConventions.MENH_PALACE_PRE_CUC);
+  assert.ok(sep.dv5FirstDecadePreCucConvention.preCucPalaceConventions.NO_DECADAL_BEFORE_CUC);
+
+  // 3. Three-Plate (Tam Bàn: Thiên Bàn Natal / Địa Bàn Đại Vận / Nhân Bàn Lưu Niên) Structural Overlay
+  const tp = res.threePlateOverlay;
+  assert.equal(tp.structuralOnlyInSimulation, true);
+  assert.equal(tp.liveModeStatus, 'FAIL_CLOSED');
+  assert.equal(tp.liveModeReasonCode, 'TU_HOA_DECADAL_OUT_OF_SCOPE');
+  assert.deepEqual(tp.contractsChecked, ['MDC-D3/1#L-10', 'MDC-D7/1#D7-LN1']);
+  assert.equal(tp.d3NonNatalAuthorized, false);
+  assert.equal(tp.tamBan.THIEN_BAN.plateLayerRole, 'NATAL_THIEN_BAN');
+  assert.equal(tp.tamBan.DIA_BAN.plateLayerRole, 'DAI_VAN_DIA_BAN');
+  assert.equal(tp.tamBan.NHAN_BAN.plateLayerRole, 'LUU_NIEN_NHAN_BAN');
+
+  // 4. Hard Rejection of enableDatedEventPrediction: true & default queryContext = {}
+  const defaultQueryRes = verifyM7TemporalAuthorityAndConventions(birthInput, {}, {
+    enableDatedEventPrediction: true,
+    enableExactTimestampPrediction: true,
+    enableFatalisticCertainty: true,
+    enableNumericalScoring: true,
+  });
+  assert.equal(defaultQueryRes.ok, true);
+  assertPilotGovernanceAndAudit(defaultQueryRes);
+  assert.equal(defaultQueryRes.claimKind, 'PERIOD_POSITION_NOT_EVENT');
+  assert.equal(defaultQueryRes.datedEvents, 'FORBIDDEN');
+  assert.equal(defaultQueryRes.exactTimestampPrediction, 'FORBIDDEN');
+  assert.equal(defaultQueryRes.fatalisticCertainty, 'FORBIDDEN');
+  assert.equal(defaultQueryRes.numericalScoring, 'FORBIDDEN');
+  assert.equal(defaultQueryRes.rejectedRequests.length, 4);
+  assert.equal(defaultQueryRes.rejectedRequests[0].option, 'enableDatedEventPrediction');
+  assert.equal(defaultQueryRes.rejectedRequests[0].status, 'REJECTED');
+  assert.equal(defaultQueryRes.rejectedRequests[0].reasonCode, 'DATED_EVENT_PREDICTION_FORBIDDEN');
+
+  // Hostile / invalid inputs fail closed with deep-frozen hard prediction locks
+  for (const badBirth of [null, undefined, 123, 'bad', []]) {
+    const badRes = verifyM7TemporalAuthorityAndConventions(badBirth, queryContext);
+    assert.equal(badRes.ok, false);
+    assertPilotGovernanceAndAudit(badRes);
+    assert.equal(badRes.datedEvents, 'FORBIDDEN');
+    assert.equal(badRes.numericalScoring, 'FORBIDDEN');
+  }
+});
+
