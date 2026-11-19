@@ -2174,9 +2174,9 @@
     {
       "recordId": "v3-interpretation-units.v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
       "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
-      "contentDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
+      "contentDigest": "79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8",
       "sourceRevision": "34f3412d4ed8acb94ebf58ada0b9a03fcba06d3595136340d23ceefbfb4d579f",
-      "editorialVersion": "8169069fa29643946a1a27c89490dab38eb117c301eca89696accd1474272b66",
+      "editorialVersion": "1a184c59a79ae70dc108e6cce96464ccf3b8348e292a55d4e2c6254abd81ff4a",
       "aiVerification": [
         {
           "decision": "approved",
@@ -2187,6 +2187,25 @@
           "reviewedDigest": "62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4",
           "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox-62559d2d693c.json",
           "reportSha256": "40b4a825bc0cff601b89840eadeda16b7e942632e602054559264f9d3c85d567",
+          "dimensions": {
+            "source_fidelity": "PASS",
+            "conditional_applicability": "PASS",
+            "polarity_preservation": "PASS",
+            "vietnamese_accuracy": "PASS",
+            "disputes_and_gaps": "PASS",
+            "unsupported_assertions": "PASS",
+            "provenance_and_rights_constraints": "PASS"
+          }
+        },
+        {
+          "decision": "approved",
+          "profileId": "carbon-high-editorial",
+          "model": "gemini-4-carbon-high",
+          "rubricVersion": "b3-ai-editorial-rubric/1",
+          "reviewedAt": "2026-11-19T15:24:16Z",
+          "reviewedDigest": "79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8",
+          "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox-79e3efd2eea0.json",
+          "reportSha256": "e5f18d1d2fe223a8b4a80c51c2eab6c1e65f8a1120886c43b3499f005b79cb3e",
           "dimensions": {
             "source_fidelity": "PASS",
             "conditional_applicability": "PASS",

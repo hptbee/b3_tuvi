@@ -581,6 +581,7 @@ test('regression (review MEDIUM-2): reader-addressed longevity under a frame, un
     assert(releasePredictionFindings('Ban se chet som.').map((f) => f.kind).includes('UNACCENTED_PREDICTION'));
     // LOW-6: upper-case codes and every format / separator character.
     assert.deepEqual(textRegressionReasons('Mã nội bộ TU_VI_01 còn sót.'), [REASONS.REGRESSION_RAW_ID]);
+    assert.deepEqual(textRegressionReasons('Bảng tra ghi nhận mã CSI-D-056.'), [REASONS.REGRESSION_RAW_ID]);
     assert.deepEqual(textRegressionReasons('Sao TỬ VI (Tử Vi) chủ quý.'), [], 'upper-case Vietnamese words are not codes');
     for (const code of [0x00ad, 0x061c, 0x2028, 0x2029, 0x200e, 0x200f, 0x202a, 0x202e, 0x2066, 0x2069, 0x180e, 0xfeff]) {
         assert.deepEqual(textRegressionReasons(`Đoạn${String.fromCharCode(code)}văn.`), [REASONS.REGRESSION_MARKUP], code.toString(16));
