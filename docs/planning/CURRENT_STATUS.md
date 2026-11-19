@@ -1,6 +1,6 @@
 # Tử Vi current status
 
-> **Execution plan:** [Knowledge Activation — Wave 5](MASTER_ROADMAP.md); [Three-Anti responsibilities and handoffs](THREE_ANTI_KNOWLEDGE_ACTIVATION.md). This dashboard is a checkpoint at main `1b85149418cd86b6eba31e4d691430bdb23a0a3a` / #810; recompute at the next main HEAD. Artifact release, runtime authorization, witnessed serving and deployment are distinct claims.
+> **Execution plan:** [Knowledge Activation — Wave 7](MASTER_ROADMAP.md); [Three-Anti responsibilities and handoffs](THREE_ANTI_KNOWLEDGE_ACTIVATION.md). This dashboard is a checkpoint at main `1b85149418cd86b6eba31e4d691430bdb23a0a3a` / #810; recompute at the next main HEAD. Artifact release, runtime authorization, witnessed serving and deployment are distinct claims.
 
 <!-- BEGIN VERIFIED STATUS 2026-11-16 -->
 ## Live consolidated status — 2026-11-19 (main #810, Wave 6 checkpoint)
