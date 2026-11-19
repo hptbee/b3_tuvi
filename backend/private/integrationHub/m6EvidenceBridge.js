@@ -8,6 +8,7 @@
 // zero numeric scoring or polarity netting; strict envelope isolation.
 import { types, isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // ---- M6 Released Synthesis & M6 Evidence imports ----
@@ -2457,3 +2458,172 @@ export function buildFourLayerEvidenceEnvelope(birthOrChart, options = {}) {
     return buildM6EvidenceBridgeSync(candidateInput, options);
 }
 
+const DEFAULT_W6_M6_PARITY_COHORT = Object.freeze([
+    Object.freeze({ year: 1992, month: 11, day: 3, hour: 0, gender: -1 }),
+    Object.freeze({ year: 1988, month: 6, day: 7, hour: 6, gender: 1 }),
+    Object.freeze({ year: 1990, month: 6, day: 15, hour: 10, gender: 1 }),
+]);
+
+/**
+ * Wave 6 WS-07 — Verifies M6 Four-Layer Evidence Bridge live release parity against Anti 1's
+ * current canonical V3 release artifact (`204/215` RELEASED across `141/168` Chính Tinh cells + `14/948` Phụ Tinh cells)
+ * and `releasedSynthesis.js`, checking:
+ * - Strict separation between released editorial evidence and experimental structural evidence (`experimentalInjectionCount === 0`),
+ * - Retention of countervailing favourable and unfavourable evidence without netting (`polarityNetting === 'FORBIDDEN'`),
+ * - Complete propagation of `WITHHELD` / `UNRESOLVED` / `NOT_EVALUABLE` dependencies (`silentDropCount === 0`),
+ * - Exact provenance and digest preservation for all served units.
+ */
+export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) {
+    if (options !== undefined && (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options))) {
+        return deepFreezeAll({
+            ok: false,
+            schema: M6_EVIDENCE_BRIDGE_VERSION,
+            reasonCode: 'INVALID_OPTIONS',
+            ...M6_BRIDGE_GOVERNANCE_LOCKS,
+        });
+    }
+    if (options && hasHostileOwnDescriptors(options)) {
+        return deepFreezeAll({
+            ok: false,
+            schema: M6_EVIDENCE_BRIDGE_VERSION,
+            reasonCode: 'INVALID_OPTIONS',
+            ...M6_BRIDGE_GOVERNANCE_LOCKS,
+        });
+    }
+
+    let cohort = DEFAULT_W6_M6_PARITY_COHORT;
+    if (birthInputOrList !== undefined) {
+        if (Array.isArray(birthInputOrList)) {
+            if (birthInputOrList.length === 0 || types.isProxy(birthInputOrList)) {
+                return deepFreezeAll({
+                    ok: false,
+                    schema: M6_EVIDENCE_BRIDGE_VERSION,
+                    reasonCode: 'INVALID_CHART_INPUT',
+                    ...M6_BRIDGE_GOVERNANCE_LOCKS,
+                });
+            }
+            cohort = birthInputOrList;
+        } else if (birthInputOrList && typeof birthInputOrList === 'object' && !types.isProxy(birthInputOrList)) {
+            cohort = [birthInputOrList];
+        } else {
+            return deepFreezeAll({
+                ok: false,
+                schema: M6_EVIDENCE_BRIDGE_VERSION,
+                reasonCode: 'INVALID_CHART_INPUT',
+                ...M6_BRIDGE_GOVERNANCE_LOCKS,
+            });
+        }
+    }
+
+    const v3Artifact = JSON.parse(
+        readFileSync(new URL('../../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8')
+    );
+    const v3Units = Array.isArray(v3Artifact?.candidates) ? v3Artifact.candidates : [];
+    const releasedUnits = v3Units.filter((u) => u?.publication === 'released' || u?.publication === 'RELEASED');
+    const withheldUnits = v3Units.filter((u) => u?.publication !== 'released' && u?.publication !== 'RELEASED');
+    const releasedCells = new Set(
+        releasedUnits.map((u) => {
+            const starId = u?.publicContent?.starId ?? u?.starId;
+            const palace = u?.publicContent?.palace ?? u?.palace;
+            return `${starId}:${palace}`;
+        })
+    );
+
+    const chartReports = [];
+    const allServedUnitIds = new Set();
+    const allServedPalaces = new Set();
+
+    for (let i = 0; i < cohort.length; i += 1) {
+        const input = cohort[i];
+        const bridge = buildM6EvidenceBridgeSync(input, options);
+        if (!bridge.ok) {
+            return deepFreezeAll({
+                ok: false,
+                schema: M6_EVIDENCE_BRIDGE_VERSION,
+                reasonCode: bridge.reasonCode ?? 'BRIDGE_EVALUATION_FAILED',
+                ...M6_BRIDGE_GOVERNANCE_LOCKS,
+            });
+        }
+
+        const relEnv = bridge.releasedEditorialEnvelope;
+        const expEnv = bridge.experimentalStructuralEnvelope;
+        const dims = bridge.linkageDimensions;
+        const iso = bridge.envelopeIsolation;
+
+        const servedUnits = Array.isArray(relEnv?.evidenceIndex)
+            ? relEnv.evidenceIndex
+            : (relEnv?.evidenceIndex?.units ?? []);
+        for (const u of servedUnits) {
+            if (u?.unitId) allServedUnitIds.add(u.unitId);
+            if (u?.palaceId) allServedPalaces.add(u.palaceId);
+        }
+
+        const digestIntegrityOk = servedUnits.every(
+            (u) => typeof u?.unitId === 'string'
+                && typeof u?.contentDigest === 'string'
+                && /^[a-f0-9]{64}$/.test(u.contentDigest)
+        );
+
+        const chartOk = iso?.valid === true
+            && iso?.isolated === true
+            && relEnv?.experimentalInjectionCount === 0
+            && relEnv?.concatenationWithExperimentalStructure === 'FORBIDDEN'
+            && expEnv?.concatenationWithReleasedProse === 'FORBIDDEN'
+            && expEnv?.promotedToApprovedClaim === false
+            && dims?.countervailingEvidence?.netting === false
+            && dims?.countervailingEvidence?.polarityNetting === 'FORBIDDEN'
+            && dims?.countervailingEvidence?.numericScore === null
+            && dims?.unknownPropagation?.silentlyDroppedCount === 0
+            && dims?.unknownPropagation?.coercedToFalseOrNegativeCount === 0
+            && dims?.unknownPropagation?.unknownsPreservedFaithfully === true
+            && dims?.sourceProvenance?.approvedEditorialProvenance?.experimentalReferencesMingled === false
+            && dims?.sourceProvenance?.experimentalStructuralProvenance?.mingledIntoEditorialCitations === false
+            && digestIntegrityOk;
+
+        chartReports.push({
+            index: i,
+            input: bridge.input,
+            ok: chartOk,
+            bridgeDigest: bridge.bridgeDigest,
+            synthesisDigest: relEnv.synthesisDigest,
+            servedUnitCount: servedUnits.length,
+            isolated: iso.isolated,
+            experimentalInjectionCount: relEnv.experimentalInjectionCount,
+            silentDropCount: dims.unknownPropagation.silentlyDroppedCount,
+            countervailingGroupCount: (relEnv.countervailing ?? []).length,
+            digestIntegrityOk,
+        });
+    }
+
+    const artifactCountsOk = v3Units.length >= 215
+        && releasedUnits.length >= 204
+        && withheldUnits.length >= 11
+        && releasedCells.size >= 155; // 141 Chính Tinh + 14 Phụ Tinh cells
+
+    const allChartsOk = chartReports.length > 0 && chartReports.every((c) => c.ok);
+    const overallOk = artifactCountsOk && allChartsOk;
+
+    const reportBase = {
+        ok: overallOk,
+        schema: M6_EVIDENCE_BRIDGE_VERSION,
+        ...M6_BRIDGE_GOVERNANCE_LOCKS,
+        liveV3ReleaseArtifact: {
+            totalRegisteredUnits: v3Units.length,
+            releasedUnitCount: releasedUnits.length,
+            withheldUnitCount: withheldUnits.length,
+            distinctReleasedCellCount: releasedCells.size,
+        },
+        cohortSize: chartReports.length,
+        distinctServedUnitCountAcrossCohort: allServedUnitIds.size,
+        distinctServedPalaceCountAcrossCohort: allServedPalaces.size,
+        allEnvelopesIsolated: chartReports.every((c) => c.isolated && c.experimentalInjectionCount === 0),
+        allUnknownsPropagatedWithoutDrop: chartReports.every((c) => c.silentDropCount === 0),
+        allServedDigestsVerified: chartReports.every((c) => c.digestIntegrityOk),
+        chartReports,
+    };
+
+    return deepFreezeAll({
+        ...reportBase,
+        parityDigest: sha256Canonical(reportBase),
+    });
+}

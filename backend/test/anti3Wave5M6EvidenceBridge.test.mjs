@@ -13,6 +13,7 @@ import {
     buildM6EvidenceBridgeSync,
     verifyM6EnvelopeIsolation,
     propagateUnknowns,
+    verifyM6BridgeLiveReleaseParity,
 } from '../private/integrationHub/m6EvidenceBridge.js';
 
 import {
@@ -492,3 +493,24 @@ test('5: fail-closed authority handling, inert simulation token support, and spo
     assert.equal(proxyInput.ok, false);
     assert.equal(proxyInput.code, 'INVALID_CHART_INPUT');
 });
+
+test('6: Wave 6 WS-07 verifyM6BridgeLiveReleaseParity verifies live 204/215 V3 release artifact parity, envelope isolation, and unknown propagation across cohort', () => {
+    const parity = verifyM6BridgeLiveReleaseParity();
+    assert.equal(deepFrozen(parity), true);
+    assert.equal(parity.ok, true);
+    assert.equal(parity.publication, 'WITHHELD');
+    assert.equal(parity.interpretationAllowed, false);
+    assert.equal(parity.concatenationWithReleasedProse, 'FORBIDDEN');
+    assert.equal(parity.numericScoring, 'FORBIDDEN');
+    assert.equal(parity.polarityNetting, 'FORBIDDEN');
+    assert.ok(parity.liveV3ReleaseArtifact.totalRegisteredUnits >= 215);
+    assert.ok(parity.liveV3ReleaseArtifact.releasedUnitCount >= 204);
+    assert.ok(parity.liveV3ReleaseArtifact.withheldUnitCount >= 11);
+    assert.ok(parity.liveV3ReleaseArtifact.distinctReleasedCellCount >= 155);
+    assert.equal(parity.cohortSize, 3);
+    assert.equal(parity.allEnvelopesIsolated, true);
+    assert.equal(parity.allUnknownsPropagatedWithoutDrop, true);
+    assert.equal(parity.allServedDigestsVerified, true);
+    assert.match(parity.parityDigest, /^[a-f0-9]{64}$/);
+});
+
