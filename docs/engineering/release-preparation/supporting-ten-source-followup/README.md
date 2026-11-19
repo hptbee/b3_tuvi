@@ -3,6 +3,12 @@
 Status: **research only; no adoption, registration, editorial approval, or release**.
 This note is for Anti 1 review and does not modify the shared source index or release artifacts.
 
+The [ten-star existing-candidate inventory](./EXISTING_CANDIDATES.md) identifies
+each prepared unit, verifies its pinned source and batch-file digests, and lists
+the existing offline witness counts and unresolved decisions. Run
+`node docs/engineering/release-preparation/supporting-ten-source-followup/audit-existing.mjs --check`
+from the repository root to repeat that audit.
+
 ## Hữu Bật × Điền Trạch
 
 The [ten-star triage](../supporting-ten-star-audit/README.md) records this cell as
