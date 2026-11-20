@@ -18,9 +18,15 @@ const trackGrow = (period, total) => (period.endAgeInclusive === null ? Math.max
 
 export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart, cycles, pinnacles, metrics, indicators, onViewDate, includeName = false }) {
   const [lineId, setLineId] = useState(null);
-  const [periodId, setPeriodId] = useState(pinnacles.periods.find(period => period.active).id);
+  const [selection, setSelection] = useState(null);
+  const [selectionDate, setSelectionDate] = useState(pinnacles.asOf);
+  if (selectionDate !== pinnacles.asOf) {
+    setSelectionDate(pinnacles.asOf);
+    setSelection(null);
+  }
   const selectedLine = birthGrid.lines.find(line => line.id === lineId);
-  const selected = pinnacles.periods.find(period => period.id === periodId) || pinnacles.periods.find(period => period.active);
+  const selected = (selection?.asOf === pinnacles.asOf && pinnacles.periods.find(period => period.id === selection.id)) || pinnacles.periods.find(period => period.active);
+  const selectPeriod = id => setSelection({ asOf: pinnacles.asOf, id });
   const highlighted = new Set(selectedLine?.digits || []);
   const month = pinnacles.components.month.value;
   const day = pinnacles.components.day.value;
@@ -124,7 +130,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
           const [label, value, edge] = nodeText[id];
           const period = pinnacles.periods.find(item => item.id === id);
           const body = <><span>{label}</span><strong>{value}</strong>{period?.pinnacle.isMaster && <small>Số đặc biệt · Gốc {period.pinnacle.rootValue}</small>}<small>{edge}</small>{period?.active && <small>Đang diễn ra</small>}</>;
-          return period ? <button type="button" key={id} className={selected.id === id ? 'num-node is-selected' : 'num-node'} style={{ left: `${x}%`, top: `${y}%` }} aria-pressed={selected.id === id} onClick={() => setPeriodId(id)}>{body}</button>
+          return period ? <button type="button" key={id} className={selected.id === id ? 'num-node is-selected' : 'num-node'} style={{ left: `${x}%`, top: `${y}%` }} aria-pressed={selected.id === id} onClick={() => selectPeriod(id)}>{body}</button>
             : <span key={id} className="num-node is-base" style={{ left: `${x}%`, top: `${y}%` }}>{body}</span>;
         })}
       </div>
@@ -136,7 +142,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
         {pinnacles.periods.map((period, index) => {
           const range = period.endAgeInclusive === null ? `Từ ${period.startAgeInclusive} tuổi` : `${period.startAgeInclusive}–${period.endAgeInclusive} tuổi`;
           const dates = period.endDate === null ? `Từ ${format(period.startDate)}` : `${format(period.startDate)} – ${format(period.endDate)}`;
-          return <button type="button" key={period.id} className={period.id === selected.id ? 'is-selected' : undefined} data-active={period.active ? 'true' : 'false'} aria-pressed={period.id === selected.id} onClick={() => setPeriodId(period.id)}>
+          return <button type="button" key={period.id} className={period.id === selected.id ? 'is-selected' : undefined} data-active={period.active ? 'true' : 'false'} aria-pressed={period.id === selected.id} onClick={() => selectPeriod(period.id)}>
             <span>{range}</span>
             <span className="num-timeline-years">{yearsOf(period)}</span>
             <strong>{period.challenge.value}</strong>
