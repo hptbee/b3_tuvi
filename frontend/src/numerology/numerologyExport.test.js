@@ -86,6 +86,14 @@ it('reimports only inputs and ignores tampered calculated values', () => {
   expect(JSON.stringify(parsed.input)).not.toContain('script');
 });
 
+it('reimports decomposed Vietnamese names within the server NFC codepoint limit', () => {
+  const fullName = 'a\u0301'.repeat(100);
+  const file = numerologyExportDocument(result, { birthDate, fullName }, { includeName: true });
+  expect(parseNumerologyImport(JSON.stringify(file)).input.fullName).toBe(fullName);
+  file.fullName += 'a\u0301';
+  expect(parseNumerologyImport(JSON.stringify(file)).ok).toBe(false);
+});
+
 it('refuses to export a result outside the published profile', () => {
   expect(() => numerologyExportDocument({ ...result, schemaVersion: '1.0.0' }, { birthDate })).toThrow(/quy ước/);
   expect(() => numerologyExportDocument({ ...result, profile: { id: 'other', version: '1.2.0' } }, { birthDate })).toThrow(/quy ước/);

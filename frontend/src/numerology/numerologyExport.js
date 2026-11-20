@@ -82,7 +82,7 @@ export function parseNumerologyImport(text) {
   if (!birthDate) return { ok: false, message: 'Tệp thiếu ngày sinh hợp lệ.' };
   const input = { birthDate };
   if (data.fullName != null && data.fullName !== '') {
-    if (typeof data.fullName !== 'string' || data.fullName.trim().length > 100 || /[<>]/.test(data.fullName)) {
+    if (typeof data.fullName !== 'string' || [...data.fullName.normalize('NFC').trim()].length > 100 || /[<>]/.test(data.fullName)) {
       return { ok: false, message: 'Họ tên trong tệp không được hỗ trợ.' };
     }
     if (data.fullName.trim()) input.fullName = data.fullName.trim();
