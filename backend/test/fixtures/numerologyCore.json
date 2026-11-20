@@ -50,6 +50,12 @@
       "input":{"birthDate":{"year":1990,"month":6,"day":15},"fullName":"AE"},
       "expected":{"lifePath":4,"birthday":6,"attitude":3,"expression":6,"soulUrge":6,"personality":null,"maturity":1},
       "derivation":"A=1,E=5 vowels, total6; consonants empty; maturity=4+6=10 -> 1"
+    },
+    {
+      "id":"leap-day-two-name-tie",
+      "input":{"birthDate":{"year":2000,"month":2,"day":29},"fullName":"Bob Lee"},
+      "expected":{"lifePath":6,"birthday":11,"attitude":4,"expression":5,"soulUrge":7,"personality":7,"maturity":11},
+      "derivation":"Date digits 2+9+2+2=15 -> 6; birthday 29 -> 11; attitude 11+2=13 -> 4; BOB LEE=2+6+2+3+5+5=23 -> 5; vowels 16 -> 7, consonants 7; maturity 6+5=11"
     }
   ]
 }
