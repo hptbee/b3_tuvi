@@ -1,6 +1,7 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import NumerologyPage from './NumerologyPage';
+import NumerologyAdvanced from './NumerologyAdvanced';
 import { calculateRequest, NumerologyRequestError } from './api';
 
 function samplePinnacles(asOf = '2026-10-13') {
@@ -67,6 +68,25 @@ async function fillDate(user, day = '15') {
   await user.type(screen.getByRole('spinbutton', { name: 'Năm', exact: true }), '1990');
 }
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+it('selects the active period for each new viewing date while allowing manual exploration', async () => {
+  const data = result();
+  const user = userEvent.setup();
+  const { rerender } = render(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  const timeline = screen.getByRole('group', { name: 'Trục tuổi bốn thử thách' });
+  const buttons = within(timeline).getAllByRole('button');
+  expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
+  await user.click(buttons[0]);
+  expect(buttons[0]).toHaveAttribute('aria-pressed', 'true');
+  const changed = structuredClone(data);
+  changed.pinnacles.asOf = '2040-10-13';
+  changed.pinnacles.periods[1].active = false;
+  changed.pinnacles.periods[2].active = true;
+  rerender(<NumerologyAdvanced {...changed} onViewDate={() => {}} />);
+  expect(buttons[2]).toHaveAttribute('aria-pressed', 'true');
+  rerender(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
+});
 
 it.each([
   ['profile ID', body => { body.profile.id = 'other'; }],
