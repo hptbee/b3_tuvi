@@ -567,3 +567,45 @@ test('All Wave 5 release batches A-K (89 cohorts) pass preflight with 0 errors/c
   assert.equal(conflictCodes.has('V3_RELEASED_CELL_OVERLAP'), true);
 });
 
+test('Hardened INTERNAL_CODE_RE rejects CSI-D-056, CLM-01, DE-P2-01, B3-ADJ-v1-016, and MDC-P2SETS/1 in candidate editorial fields', () => {
+  const leakedCodes = [
+    { token: 'CSI-D-056', field: 'paragraphs', line: 702 },
+    { token: 'CLM-01', field: 'conditionVi', line: 625 },
+    { token: 'DE-P2-01', field: 'detailVi', line: 626 },
+    { token: 'B3-ADJ-v1-016', field: 'cautionVi', line: 627 },
+    { token: 'MDC-P2SETS/1', field: 'sourceDisclosureVi', line: 628 },
+  ];
+
+  const candidates = leakedCodes.map(({ token, field, line }, idx) => {
+    const uid = `P2:van_xuong:thien_di:${70 + idx}`;
+    const cand = makeValidWave5Candidate({ unitId: uid });
+    cand.conditionsAndExceptions.p2Unit.unitId = uid;
+    cand.sourceProvenance.line = line;
+    cand.sourceProvenance.lineSha256 = sha256Lf(J2_LINES[line - 1]);
+    cand.sourceProvenance.clause = J2_LINES[line - 1];
+    cand.sourceProvenance.clauseSha256 = sha256Lf(J2_LINES[line - 1]);
+    if (field === 'paragraphs') {
+      cand.editorial.paragraphs = [`Diễn giải tham chiếu mã nội bộ ${token} cần bị chặn.`];
+    } else {
+      cand.editorial[field] = `${cand.editorial[field]} (${token})`;
+    }
+    return cand;
+  });
+
+  const res = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inlineBatches: [{ label: 'hardened-internal-code-leaks.json', document: makeWave5Batch(candidates) }],
+  });
+
+  assert.equal(res.preflightValid, false);
+  assert.equal(res.validationOk, false);
+  for (const { token, field } of leakedCodes) {
+    const matching = res.errors.filter((e) => e.code === 'EDITORIAL_INTERNAL_CODE_LEAK' && e.detail.includes(field));
+    assert.ok(matching.length >= 1, `Expected EDITORIAL_INTERNAL_CODE_LEAK for ${token} in ${field}`);
+  }
+  for (const c of res.candidates) {
+    assert.equal(c.preflightOk, false);
+    assert.equal(c.validationErrors.some((e) => e.code === 'EDITORIAL_INTERNAL_CODE_LEAK'), true);
+  }
+});
+
