@@ -29,6 +29,12 @@ function validMetric(metric, metricId) {
     && metric.parts.every(part => typeof part?.label === 'string' && Array.isArray(part.values) && part.values.every(Number.isFinite) && Number.isFinite(part.total))
     && Array.isArray(metric.steps) && metric.steps.every(step => Array.isArray(step?.digits) && step.digits.every(Number.isFinite) && Number.isFinite(step.input) && Number.isFinite(step.output)) && validMeaning(metric, metricId);
 }
+function validTrace(metric) {
+  return Array.isArray(metric?.parts) && metric.parts.every(part => typeof part?.label === 'string'
+    && Array.isArray(part.values) && part.values.every(Number.isFinite) && Number.isFinite(part.total))
+    && Array.isArray(metric.steps) && metric.steps.every(step => Array.isArray(step?.digits)
+      && step.digits.every(Number.isFinite) && Number.isFinite(step.input) && Number.isFinite(step.output));
+}
 function validPinnacles(body) {
   const item = body.pinnacles;
   const allowed = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22];
@@ -63,18 +69,19 @@ function validAdvanced(body) {
     && digits.every(digit => Number.isInteger(grid.counts?.[digit]) && grid.counts[digit] >= 0 && grid.counts[digit] <= 8)
     && Number.isInteger(grid.ignoredZeroCount) && grid.ignoredZeroCount >= 0 && grid.ignoredZeroCount <= 8
     && Array.isArray(grid.lines) && grid.lines.length === 8 && new Set(grid.lines.map(line => line?.id)).size === 8
-    && grid.lines.every(line => lines.includes(line?.id) && Array.isArray(line.digits) && line.digits.join('-') === line.id && ['present', 'partial', 'absent'].includes(line.state))
+    && grid.lines.every(line => lines.includes(line?.id) && Array.isArray(line.digits) && line.digits.join('-') === line.id && ['present', 'partial', 'absent'].includes(line.state) && (line.note == null || typeof line.note === 'string'))
+    && (grid.lineLayer?.disclaimer == null || typeof grid.lineLayer.disclaimer === 'string')
     && cycle?.policy === 'calendar-year-v1' && cycle.bandPolicy === 'personal-year-cycle-containing-target-v1'
     && typeof cycle.targetDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(cycle.targetDate)
     && Number.isInteger(cycle.year) && Number.isInteger(cycle.month) && cycle.month >= 1 && cycle.month <= 12
     && ['personalYear', 'personalMonth', 'personalDay'].every(id => validMetric(cycle[id], id) && cycle[id].status === 'available' && cycle[id].value >= 1 && cycle[id].value <= 9 && cycle[id].isMaster === false && cycle[id].keepMasters === false)
     && Array.isArray(cycle.yearBand) && cycle.yearBand.length === 9 && cycle.yearBand.filter(item => item?.selected === true).length === 1
-    && cycle.yearBand.every(item => Number.isInteger(item.year) && validMetric(item.personalYear, 'personalYear') && item.personalYear.value >= 1 && item.personalYear.value <= 9 && item.personalYear.keepMasters === false && (item.viewDate === null || typeof item.viewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.viewDate)))
+    && cycle.yearBand.every(item => Number.isInteger(item?.year) && validMetric(item.personalYear, 'personalYear') && item.personalYear.value >= 1 && item.personalYear.value <= 9 && item.personalYear.keepMasters === false && (item.viewDate === null || typeof item.viewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.viewDate)))
     && cycle.yearBand.find(item => item.selected).year === cycle.year
     && cycle.yearBand.find(item => item.selected).personalYear.value === cycle.personalYear.value
     && /^\d{4}-\d{2}-\d{2}$/.test(cycle.yearBand.find(item => item.selected).viewDate)
     && Array.isArray(cycle.months) && cycle.months.length === 12 && cycle.months.filter(item => item?.selected === true).length === 1
-    && cycle.months.every((item, index) => item.month === index + 1 && validMetric(item.personalMonth, 'personalMonth') && item.personalMonth.keepMasters === false && (item.viewDate === null || typeof item.viewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.viewDate)))
+    && cycle.months.every((item, index) => item?.month === index + 1 && validMetric(item.personalMonth, 'personalMonth') && item.personalMonth.keepMasters === false && (item.viewDate === null || typeof item.viewDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.viewDate)))
     && cycle.months.find(item => item.selected).month === cycle.month
     && cycle.months.find(item => item.selected).personalMonth.value === cycle.personalMonth.value
     && validCharts(body) && validIndicators(body);
@@ -87,10 +94,10 @@ function validIndicators(body) {
   const named = body.nameAnalysis !== null;
   if (!named) {
     if (!['hiddenPassion', 'karmicLessons', 'balance', 'rationalThought'].every(id => item[id]?.status === 'unavailable' && item[id].reason === 'missing_name' && item[id].value === null && withheld(item[id]))) return false;
-  } else if (!(item.hiddenPassion?.status === 'available' && digits(item.hiddenPassion.values) && item.hiddenPassion.values.length > 0 && Number.isInteger(item.hiddenPassion.count) && item.hiddenPassion.count >= 1 && withheld(item.hiddenPassion)
+  } else if (!(item.hiddenPassion?.status === 'available' && digits(item.hiddenPassion.values) && item.hiddenPassion.values.length > 0 && Number.isInteger(item.hiddenPassion.count) && item.hiddenPassion.count >= 1 && [1, 2, 3, 4, 5, 6, 7, 8, 9].every(digit => Number.isInteger(item.hiddenPassion.counts?.[digit]) && item.hiddenPassion.counts[digit] >= 0) && withheld(item.hiddenPassion)
     && item.karmicLessons?.status === 'available' && digits(item.karmicLessons.values) && withheld(item.karmicLessons)
-    && item.balance?.status === 'available' && item.balance.keepMasters === false && item.balance.isMaster === false && item.balance.value >= 1 && item.balance.value <= 9 && withheld(item.balance)
-    && item.rationalThought?.status === 'available' && item.rationalThought.keepMasters === false && item.rationalThought.value >= 1 && item.rationalThought.value <= 9 && withheld(item.rationalThought))) return false;
+    && item.balance?.status === 'available' && item.balance.keepMasters === false && item.balance.isMaster === false && item.balance.value >= 1 && item.balance.value <= 9 && validTrace(item.balance) && withheld(item.balance)
+    && item.rationalThought?.status === 'available' && item.rationalThought.keepMasters === false && item.rationalThought.value >= 1 && item.rationalThought.value <= 9 && typeof item.rationalThought.token === 'string' && Number.isInteger(item.rationalThought.calendarDay) && validTrace(item.rationalThought) && withheld(item.rationalThought))) return false;
   const ids = ['lifePath-expression', 'soulUrge-personality', 'lifePath-birthday'];
   return Array.isArray(item.bridges) && item.bridges.length === 3 && item.bridges.every((entry, index) => entry?.id === ids[index] && withheld(entry) && (
     entry.status === 'unavailable' ? entry.value === null : entry.status === 'available' && Number.isInteger(entry.value) && entry.value >= 0 && entry.value <= 32
@@ -104,11 +111,12 @@ function validCharts(body) {
   if (name?.version !== '1.0.0' || name.policy !== 'pythagorean-letter-count-v1') return false;
   if (combined?.version !== '1.0.0' || combined.policy !== 'birth-name-presence-v1') return false;
   if (body.nameAnalysis === null) return name.status === 'unavailable' && name.reason === 'missing_name' && name.counts === null && combined.status === 'unavailable';
-  if (name.status !== 'available' || name.normalized !== body.nameAnalysis.normalized || !Array.isArray(name.letters)) return false;
+  if (name.status !== 'available' || name.normalized !== body.nameAnalysis.normalized || !Array.isArray(name.letters)
+    || JSON.stringify(name.layout) !== JSON.stringify([[3, 6, 9], [2, 5, 8], [1, 4, 7]])) return false;
   if (!digits.every(digit => Number.isInteger(name.counts?.[digit]) && name.counts[digit] >= 0)) return false;
   if (digits.reduce((sum, digit) => sum + name.counts[digit], 0) !== body.nameAnalysis.letters.length) return false;
   return combined.status === 'available' && Array.isArray(combined.digits) && combined.digits.length === 9
-    && combined.digits.every((item, index) => item.digit === index + 1 && item.birth === body.birthGrid.counts[item.digit] && item.name === name.counts[item.digit]
+    && combined.digits.every((item, index) => item?.digit === index + 1 && item.birth === body.birthGrid.counts[item.digit] && item.name === name.counts[item.digit]
       && item.presence === (item.birth > 0 && item.name > 0 ? 'both' : item.birth > 0 ? 'birth' : item.name > 0 ? 'name' : 'neither'));
 }
 export async function calculateRequest(input, signal) {
@@ -127,12 +135,12 @@ export async function calculateRequest(input, signal) {
     const fields = Array.isArray(body?.error?.fields) ? body.error.fields.filter(field => typeof field?.path === 'string' && typeof field.message === 'string') : [];
     throw new NumerologyRequestError(typeof body?.error?.message === 'string' ? body.error.message : 'Chưa tính được chỉ số. Vui lòng thử lại.', fields, response.status >= 500 || response.status === 429);
   }
-  if (body?.ok !== true || typeof body.profile?.id !== 'string' || typeof body.profile?.version !== 'string'
+  if (body?.ok !== true || body.profile?.id !== 'pythagorean-vn-v1' || body.profile?.version !== '1.2.0' || body.schemaVersion !== '1.2.0'
     || (body.contentVersion !== null && (typeof body.contentVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(body.contentVersion)))
     || (Object.values(body.metrics || {}).concat(Object.values(body.cycles || {})).some(metric => metric?.meaningStatus === 'experimental_editorial') && body.contentVersion === null)
-    || typeof body.referenceDate !== 'string' || !validAdvanced(body) || !validPinnacles(body) || !METRIC_IDS.every(id => validMetric(body.metrics?.[id], id))
     || (body.nameAnalysis !== null && (typeof body.nameAnalysis?.normalized !== 'string' || !Array.isArray(body.nameAnalysis?.letters)
-      || !body.nameAnalysis.letters.every(item => typeof item?.letter === 'string' && Number.isFinite(item.value))))) {
+      || !body.nameAnalysis.letters.every(item => typeof item?.letter === 'string' && Number.isFinite(item.value))))
+    || typeof body.referenceDate !== 'string' || !validAdvanced(body) || !validPinnacles(body) || !METRIC_IDS.every(id => validMetric(body.metrics?.[id], id))) {
     throw new NumerologyRequestError('Phản hồi chưa đầy đủ. Vui lòng thử lại.', [], true);
   }
   return body;
