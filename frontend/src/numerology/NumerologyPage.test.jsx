@@ -2,6 +2,7 @@ import { act, cleanup, render, screen, waitFor, within } from '@testing-library/
 import userEvent from '@testing-library/user-event';
 import NumerologyPage from './NumerologyPage';
 import NumerologyAdvanced from './NumerologyAdvanced';
+import CalculationTrace from './CalculationTrace';
 import { calculateRequest, NumerologyRequestError } from './api';
 
 function samplePinnacles(asOf = '2026-10-13') {
@@ -86,6 +87,40 @@ it('selects the active period for each new viewing date while allowing manual ex
   expect(buttons[2]).toHaveAttribute('aria-pressed', 'true');
   rerender(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
   expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('names cycle controls with their calendar period and personal number', () => {
+  const data = result();
+  data.cycles.yearBand[0].viewDate = null;
+  render(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  expect(screen.getByRole('button', { name: '2023: Năm cá nhân 1' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: '2026: Năm cá nhân 4' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Tháng 10: Tháng cá nhân 5' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('shows the first-name reduction before using it in the Rational Thought addition', () => {
+  const metric = { formulaId: 'first-token-plus-calendar-day-no-master-v1', keepMasters: false,
+    parts: [{ label: 'firstToken', values: [8, 9], total: 17 }, { label: 'namePlusDay', values: [8, 15], total: 23 }],
+    steps: [{ input: 17, digits: [1, 7], output: 8 }, { input: 23, digits: [2, 3], output: 5 }] };
+  const { container } = render(<CalculationTrace label="Tư duy" metric={metric} />);
+  expect([...container.querySelectorAll('p')].slice(0, 4).map(p => p.textContent)).toEqual([
+    'Phần tên đứng đầu: 8 + 9 = 17', '17 → 1 + 7 = 8',
+    'Phần tên đã rút và ngày dương lịch: 8 + 15 = 23', '23 → 2 + 3 = 5'
+  ]);
+});
+
+it.each([
+  [5, 5, [], 20, [{ input: 20, digits: [2, 0], output: 2 }]],
+  [99, 9, [{ input: 99, digits: [9, 9], output: 18 }, { input: 18, digits: [1, 8], output: 9 }], 24, [{ input: 24, digits: [2, 4], output: 6 }]]
+])('orders Rational Thought stages for first total %i', (total, reduced, firstSteps, sum, lastSteps) => {
+  const metric = { formulaId: 'first-token-plus-calendar-day-no-master-v1', keepMasters: false,
+    parts: [{ label: 'firstToken', values: [total], total }, { label: 'namePlusDay', values: [reduced, 15], total: sum }],
+    steps: [...firstSteps, ...lastSteps] };
+  const { container } = render(<CalculationTrace label="Tư duy" metric={metric} />);
+  const lines = [...container.querySelectorAll('p')].map(p => p.textContent);
+  expect(lines[0]).toContain('Phần tên đứng đầu');
+  expect(lines[1 + firstSteps.length]).toContain('Phần tên đã rút và ngày dương lịch');
+  expect(lines[2 + firstSteps.length]).toContain(`${sum} →`);
 });
 
 it.each([
@@ -456,6 +491,11 @@ it('follows the server view date and keeps focus on the selected year', async ()
   await fillDate(user);
   await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
   await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  const links = within(screen.getByRole('navigation', { name: 'Mục lục lá số' })).getAllByRole('link');
+  const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+  sections.slice(1).forEach((section, index) => {
+    expect(sections[index].compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
   const earlyYear = document.querySelector('.num-year-band button');
   expect(earlyYear).toHaveTextContent('1987');
   expect(earlyYear).toBeDisabled();
