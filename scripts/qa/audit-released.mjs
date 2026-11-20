@@ -238,8 +238,8 @@ export async function runAudit({mainRef='origin/main',mainSha=null,fast=false}={
    if(!now){main.problems++;add('CRITICAL','main-parity',c.candidateId,`released on ${mainRef} but absent from the feature artifact`);main.detail.push({id:c.candidateId,state:'MISSING'});}
    else if(now.publication!=='released'){main.problems++;add('CRITICAL','main-parity',c.candidateId,`released on ${mainRef} but ${now.publication} on the feature branch (demotion)`);main.detail.push({id:c.candidateId,state:'DEMOTED'});}
    else if(now.contentDigest!==c.contentDigest){
-    const succ=inputs.supersededByRecord?.get(c.candidateId);
-    if(succ&&succ.has(c.contentDigest))main.detail.push({id:c.candidateId,state:'REVISED',from:c.contentDigest,to:now.contentDigest});
+    const succ=inputs.supersededByRecord?.get(c.candidateId),post=inputs.postReleaseBases?.get(c.candidateId);
+    if((succ&&succ.has(c.contentDigest))||(post&&post.has(c.contentDigest)))main.detail.push({id:c.candidateId,state:'REVISED',from:c.contentDigest,to:now.contentDigest});
     else{main.problems++;add('CRITICAL','main-parity',c.candidateId,`digest changed ${c.contentDigest.slice(0,12)} -> ${now.contentDigest.slice(0,12)} without a recorded REVISIONS successor`);main.detail.push({id:c.candidateId,state:'CHANGED_UNRECORDED'});}
    }
    else if(canonicalJson(now.publicContent)!==canonicalJson(c.publicContent)){main.problems++;add('CRITICAL','main-parity',c.candidateId,'same digest but publicContent differs from main');main.detail.push({id:c.candidateId,state:'CONTENT_DRIFT'});}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-19T15:24:16Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs renders J2:740 clause 太陰同貴顯 literally ('Thái Âm đồng, quý hiển': đường công danh hiển vinh, sang quý) without inventing outcomes or copying line J2:740 at length. exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi accurately align with derived-juan2.txt lines J2:740, J2:746 (陷地氣高橫破難顯達 and 會太陽...), J2:756-758, J2:760-763, the J2:740 iztro vs woodblock variant (更君科祿權 vs 更加科權祿), and the Văn Xương vs Văn Khúc witness variant.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present thai_duong and same_palace [thai_duong, thai_am] at quan_loc), accurately states co-location occurs only at Sửu or Mùi (branches [2, 8]), and keeps seat brightness, opposite palace, and the J2:740 入廟 opener excluded. exclusionVi matches all six CO-1 supporting-star arms (J2:762 hoa_tinh; J2:756-758 van_khuc/ta_phu/huu_bat + 6 malefics in quan_loc; unresolved H-grade leaves on huu_bat J2:758, kinh_duong J2:760, linh_tinh J2:763; unresolved undefined 吉星 set on da_la J2:761) plus the B3-ADJ-v1-016 opposite-palace (Thiên Di) fail-closed gate.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 貴顯 is preserved at classical strength ('đường công danh hiển vinh, sang quý') without rank or timing amplification, while supporting-star exclusions and the adverse J2:746 Thái Âm 陷地氣高橫破難顯達 counter-perspective remain visible and un-netted.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Remediated sourceExplanationVi and relationNoticeVi are grammatically sound, natural, and retain classical terms (đồng cung, quý hiển, nhập miếu, hãm địa, hội chiếu, văn tinh, cát tinh, sát tinh). Zero 'CSI-' substrings, zero internal technical-table phrases, zero RAW_ID tokens (no P2:, B3-, v3u-, or snake_case in served prose), and zero markup/control chars appear across publicContent; paragraphs has no Han characters while sourceExplanationVi uses standard concise gloss/variant citations. Minor note: in relationNoticeVi, the semicolon linking the Văn Xương/Văn Khúc note to the parallel-presentation closing clause is mildly loose structurally without altering clarity; CO-1 and J2 line citations are transparent project/source labels and pass checks.regression.",
+          "locator": "publicContent; sourceExplanationVi; relationNoticeVi; exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Even with internal identifier CSI-D-056 and table jargon removed, both sourceExplanationVi and relationNoticeVi clearly and neutrally disclose the witness difference between Văn Xương and Văn Khúc in a related Thái Dương at Quan Lộc supporting-star clause. sourceExplanationVi also discloses J2:740 更君科祿權 vs 更加科權祿, relationNoticeVi discloses J2:746 Thái Âm hãm địa and separate 會太陽 clauses in parallel without netting, and exclusionVi discloses unresolved brightness tables, undefined 吉星 set, and pending opposite-palace convention.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional tendency rather than a deterministic individual prediction of rank or timing and preserves adverse/exception readings; no medical, mortality, fertility, scientific-fact, reader-addressed, or unreleased peer-prose claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Quan Lộc, Thái Dương, J2:756-758, J2:760-763, and Thái Âm J2:746). sourceDisclosureVi carries the canonical unverified-source disclosure verbatim. No authenticated-source or cleared-rights claim appears; sourceAuthentication and rights stay UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-10, baseDigest 62559d2d693c) of P2:thai_duong:quan_loc:1 cleanly removes internal identifier CSI-D-056 and internal technical-table vocabulary from sourceExplanationVi and relationNoticeVi while preserving J2:740 (太陰同貴顯; 更君科祿權 vs 更加科權祿), the Văn Xương vs Văn Khúc witness variant, J2:746 Thái Âm parallel disclosure, all six CO-1 exclusion arms (J2:756-758, J2:760-763) and B3-ADJ-v1-016 opposite-palace gate, and unresolved authentication/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity research subagent review (conversation 760613ec-d080-4624-9d12-96a5a5365b19, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox.json at digest 79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8 against QA finding V3-QA-10, derived-juan2.txt (J2:740, J2:746, J2:756-758, J2:760-763), aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

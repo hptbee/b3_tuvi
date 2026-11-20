@@ -71,8 +71,9 @@ export const V3_QA_FINDING_BASIS='docs/planning/adoption/AI-QA-POST-RELEASE-01.d
 export const qaFindingReportPath=(starId,digest)=>`docs/knowledge/releases/${V3_LIBRARY_ID}/qa-findings/${starId}-${digest.slice(0,12)}-qa1.json`;
 // decisionKey (optional): the adopted decision whose required source a correction under this finding may add (OD-REL-HD-01).
 // It is stored only when given, so the existing entries are unchanged.
-const qaEntry=(starId,reviewedDigest,reportSha256,defects,decisionKey)=>Object.freeze({starId,reviewedDigest,reportPath:qaFindingReportPath(starId,reviewedDigest),reportSha256,
- defects:Object.freeze(defects),basis:V3_QA_FINDING_BASIS,recordedBy:Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'}),...(decisionKey===undefined?{}:{decisionKey})});
+const DEFAULT_QA_RECORDER=Object.freeze({kind:'ai-agent',agent:'claude-code',model:'claude-opus-5-5'});
+const qaEntry=(starId,reviewedDigest,reportSha256,defects,decisionKey,recordedBy=DEFAULT_QA_RECORDER)=>Object.freeze({starId,reviewedDigest,reportPath:qaFindingReportPath(starId,reviewedDigest),reportSha256,
+ defects:Object.freeze(defects),basis:V3_QA_FINDING_BASIS,recordedBy:Object.freeze(recordedBy),...(decisionKey===undefined?{}:{decisionKey})});
 export const RECORDED_V3_QA_FINDINGS=Object.freeze({
  // P2:thien_tuong:dien_trach:1 (released, approved digest 31e58f5b…)
  'V3-QA-01':qaEntry('v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox','31e58f5bd0e43b223cf7344c521b006dd8cbc8f15bdf7fd36a0e0803c0dcb0b5','1fd2b2e2cc141ee94118b5b24a15f3ca52b32a275b0c2507d4ed6f9ec0b5970b',
@@ -98,9 +99,12 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
  // V3-QA-08 (P2:cu_mon:tu_tuc:1) is not listed: its correction failed editorial round 4 (definition gap, J2:617 吉星); the
  // report stays committed as evidence and the released base digest keeps its J2_604_PENDING_CORRECTION exemption.
  'V3-QA-09':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE','1fd1fc71bd42089adfe48656e14b9879101144159e1feaf5dc4697b68f2d6bc9','8a1118ee0ef4144aba81f98e0924fbd099738b311e4bdcc1188f48de2d527f5e',
-  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604')
+  ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604'),
+ // P2:thai_duong:quan_loc:1 (released, approved digest 62559d2d…)
+ 'V3-QA-10':qaEntry('v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox','62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4','ca9281372da5d94986d52b643f633eabf4429419fe3225cd2f1f69f5134dd4be',
+  ['sourceExplanationVi and relationNoticeVi expose internal dispute identifier CSI-D-056 and internal technical-table vocabulary to public readers (REGRESSION_RAW_ID)'],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-pro-orchestrator-argon'})
 });
-const QA_MODELS=['claude-opus-5-5','claude-fable-5-1'];
+const QA_MODELS=['claude-opus-5-5','claude-fable-5-1','gemini-4-carbon-high','gemini-4-hydrogen-high','gemini-4-carbon-medium'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */
 export const qaFindingsFor=(starId,digest)=>Object.entries(RECORDED_V3_QA_FINDINGS).filter(([,e])=>e.starId===starId&&e.reviewedDigest===digest).map(([id])=>id);
 /** null when finding `id` is listed and its committed report (reports[path]) confirms the defect for its record and digest; else a reason. */

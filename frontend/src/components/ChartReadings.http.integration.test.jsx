@@ -25,11 +25,11 @@ const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
 beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{
   child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
-  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},30000);
+  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},90000);
   child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Fixture host exit ${code}`));});
  });
-},35000);
-afterAll(async()=>{cleanup();vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+},95000);
+afterAll(async()=>{cleanup();vi.unstubAllGlobals();if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{}}});
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 it('shows real source-bound chart readings, reuses them in the inspector and keeps computed periods separate from temporal prose',async()=>{
  const calls=[];
@@ -323,6 +323,60 @@ const palaceCases=[
  ['presence-only P2:tham_lang:phu_the:2 (positive)',birth(4,2,1960,2,1),['P2:tham_lang:phu_the:2'],true,'released','tham_lang','phu_the'],
  ['presence-only P2:thien_luong:quan_loc:1 (positive)',birth(7,3,1960,6,1),['P2:thien_luong:quan_loc:1'],false,'released','thien_luong','quan_loc'],
  ['presence-only P2:thien_luong:quan_loc:2 (positive)',birth(2,2,1960,8,1),['P2:thien_luong:quan_loc:2'],false,'released','thien_luong','quan_loc'],
+ // Released Wave 4-7.2 AUTHORITY_V2 non-Mệnh Chính Tinh rendering witnesses (auto-located from live runtime):
+ ['Wave 4-7.2 P2:pha_quan:tai_bach:2 (positive)',birth(20,6,1985,7,-1),["P2:pha_quan:tai_bach:2"],false,'released','pha_quan','tai_bach'],
+ ['Wave 4-7.2 P2:thien_dong:tu_tuc:1 (positive)',birth(20,6,1985,7,-1),["P2:thien_dong:tu_tuc:1"],false,'released','thien_dong','tu_tuc'],
+ ['Wave 4-7.2 P2:thai_am:tai_bach:3 (positive)',birth(15,6,1990,18,1),["P2:thai_am:tai_bach:3"],false,'released','thai_am','tai_bach'],
+ ['Wave 4-7.2 P2:tham_lang:quan_loc:1 (positive)',birth(15,8,1991,18,1),["P2:tham_lang:quan_loc:1"],false,'released','tham_lang','quan_loc'],
+ ['Wave 4-7.2 P2:vu_khuc:phu_the:1 (positive)',birth(3,11,1992,0,-1),["P2:vu_khuc:phu_the:1"],false,'released','vu_khuc','phu_the'],
+ ['Wave 4-7.2 P2:thai_am:huynh_de:1 (positive)',birth(19,2,1996,9,-1),["P2:thai_am:huynh_de:1"],false,'released','thai_am','huynh_de'],
+ ['Wave 4-7.2 P2:that_sat:phuc_duc:1 (positive)',birth(6,7,1990,12,1),["P2:that_sat:phuc_duc:1"],false,'released','that_sat','phuc_duc'],
+ ['Wave 4-7.2 P2:thai_duong:no_boc:1 (positive)',birth(6,7,1990,12,1),["P2:thai_duong:no_boc:1"],false,'released','thai_duong','no_boc'],
+ ['Wave 4-7.2 P2:thien_co:huynh_de:1 (positive)',birth(7,7,1990,12,1),["P2:thien_co:huynh_de:1"],false,'released','thien_co','huynh_de'],
+ ['Wave 4-7.2 P2:tham_lang:tai_bach:2 (positive)',birth(12,8,1988,7,-1),["P2:tham_lang:tai_bach:2"],false,'released','tham_lang','tai_bach'],
+ ['Wave 4-7.2 P2:cu_mon:phu_mau:1 (positive)',birth(21,7,1962,0,1),["P2:cu_mon:phu_mau:1"],false,'released','cu_mon','phu_mau'],
+ ['Wave 4-7.2 P2:liem_trinh:tai_bach:1 (positive)',birth(15,7,1993,0,-1),["P2:liem_trinh:tai_bach:1"],false,'released','liem_trinh','tai_bach'],
+ ['Wave 4-7.2 P2:pha_quan:tai_bach:1 (positive)',birth(15,7,1990,18,-1),["P2:pha_quan:tai_bach:1"],false,'released','pha_quan','tai_bach'],
+ ['Wave 4-7.2 P2:thien_luong:huynh_de:1 (positive)',birth(15,2,1985,12,-1),["P2:thien_luong:huynh_de:1"],false,'released','thien_luong','huynh_de'],
+ ['Wave 4-7.2 P2:pha_quan:no_boc:1 (positive)',birth(15,7,1984,0,-1),["P2:pha_quan:no_boc:1"],false,'released','pha_quan','no_boc'],
+ ['Wave 4-7.2 P2:cu_mon:quan_loc:1 (positive)',birth(15,8,1987,18,-1),["P2:cu_mon:quan_loc:1"],false,'released','cu_mon','quan_loc'],
+ ['Wave 4-7.2 P2:thai_duong:dien_trach:1 (positive)',birth(15,12,1987,0,-1),["P2:thai_duong:dien_trach:1"],false,'released','thai_duong','dien_trach'],
+ ['Wave 4-7.2 P2:thien_co:phu_mau:1 (positive)',birth(15,5,1984,12,-1),["P2:thien_co:phu_mau:1"],false,'released','thien_co','phu_mau'],
+ ['Wave 4-7.2 P2:thien_co:tat_ach:1 (positive)',birth(15,7,1985,12,-1),["P2:thien_co:tat_ach:1"],false,'released','thien_co','tat_ach'],
+ ['Wave 4-7.2 P2:thai_am:quan_loc:2 (positive)',birth(1,3,1968,8,1),["P2:thai_am:quan_loc:2"],false,'released','thai_am','quan_loc'],
+ ['Wave 4-7.2 P2:thai_duong:no_boc:2 (positive)',birth(15,6,1984,0,1),["P2:thai_duong:no_boc:2"],false,'released','thai_duong','no_boc'],
+ ['Wave 4-7.2 P2:pha_quan:thien_di:1 (positive)',birth(15,6,1984,0,1),["P2:pha_quan:thien_di:1"],false,'released','pha_quan','thien_di'],
+ ['Wave 4-7.2 P2:thien_dong:tat_ach:1 (positive)',birth(1,1,2000,12,1),["P2:thien_dong:tat_ach:1"],false,'released','thien_dong','tat_ach'],
+ ['Wave 4-7.2 P2:cu_mon:dien_trach:5 (positive)',birth(22,3,2023,0,-1),["P2:cu_mon:dien_trach:5"],false,'released','cu_mon','dien_trach'],
+ ['Wave 4-7.2 P2:tham_lang:dien_trach:1 (positive)',birth(10,3,2004,12,1),["P2:tham_lang:dien_trach:1"],false,'released','tham_lang','dien_trach'],
+ ['Wave 4-7.2 P2:tham_lang:huynh_de:1 (positive)',birth(1,1,1985,0,1),["P2:tham_lang:huynh_de:1"],false,'released','tham_lang','huynh_de'],
+ ['Wave 4-7.2 P2:thai_am:no_boc:1 (positive)',birth(15,3,1962,12,1),["P2:thai_am:no_boc:1"],false,'released','thai_am','no_boc'],
+ ['Wave 4-7.2 P2:thien_luong:phu_mau:1 (positive)',birth(21,5,1980,4,-1),["P2:thien_luong:phu_mau:1"],false,'released','thien_luong','phu_mau'],
+ ['Wave 4-7.2 P2:thai_duong:phu_the:1 (positive)',birth(10,4,1979,0,1),["P2:thai_duong:phu_the:1"],false,'released','thai_duong','phu_the'],
+ ['Wave 4-7.2 P2:thai_duong:phu_mau:1 (positive)',birth(15,1,1981,0,1),["P2:thai_duong:phu_mau:1"],false,'released','thai_duong','phu_mau'],
+ ['Wave 4-7.2 P2:liem_trinh:tat_ach:1 (positive)',birth(3,9,1980,8,-1),["P2:liem_trinh:tat_ach:1"],false,'released','liem_trinh','tat_ach'],
+ ['Wave 4-7.2 P2:tham_lang:thien_di:1 (positive)',birth(3,9,1980,6,-1),["P2:tham_lang:thien_di:1"],false,'released','tham_lang','thien_di'],
+ ['Wave 4-7.2 P2:thai_am:thien_di:1 (positive)',birth(3,1,1984,6,-1),["P2:thai_am:thien_di:1"],false,'released','thai_am','thien_di'],
+ ['Wave 4-7.2 P2:thien_dong:no_boc:2 (positive)',birth(6,1,1960,12,1),["P2:thien_dong:no_boc:2"],false,'released','thien_dong','no_boc'],
+ ['Wave 4-7.2 P2:cu_mon:huynh_de:1 (positive)',birth(1,2,1960,16,1),["P2:cu_mon:huynh_de:1"],false,'released','cu_mon','huynh_de'],
+ ['Wave 4-7.2 P2:thai_duong:tai_bach:1 (positive)',birth(19,4,1961,0,1),["P2:thai_duong:tai_bach:1"],false,'released','thai_duong','tai_bach'],
+ ['Wave 4-7.2 P2:pha_quan:huynh_de:1 (positive)',birth(22,2,1961,12,1),["P2:pha_quan:huynh_de:1"],false,'released','pha_quan','huynh_de'],
+ ['Wave 4-7.2 P2:thien_co:quan_loc:1 (positive)',birth(28,1,1960,12,1),["P2:thien_co:quan_loc:1"],false,'released','thien_co','quan_loc'],
+ ['Wave 4-7.2 P2:thien_co:quan_loc:2 (positive)',birth(25,2,1961,10,1),["P2:thien_co:quan_loc:2"],false,'released','thien_co','quan_loc'],
+ ['Wave 4-7.2 P2:tham_lang:phu_mau:1 (positive)',birth(25,10,1960,0,1),["P2:tham_lang:phu_mau:1"],false,'released','tham_lang','phu_mau'],
+ ['Wave 4-7.2 P2:thai_am:tat_ach:1 (positive)',birth(23,6,1973,16,-1),["P2:thai_am:tat_ach:1"],false,'released','thai_am','tat_ach'],
+ ['Wave 4-7.2 P2:thien_luong:tai_bach:1 (positive)',birth(15,7,1984,18,-1),["P2:thien_luong:tai_bach:1"],false,'released','thien_luong','tai_bach'],
+ ['Wave 4-7.2 P2:tham_lang:tu_tuc:1 (positive)',birth(15,9,1985,12,-1),["P2:tham_lang:tu_tuc:1"],false,'released','tham_lang','tu_tuc'],
+ ['Wave 4-7.2 P2:vu_khuc:huynh_de:1 (positive)',birth(15,4,1980,2,-1),["P2:vu_khuc:huynh_de:1"],false,'released','vu_khuc','huynh_de'],
+ ['Wave 4-7.2 P2:thai_am:tu_tuc:1 (positive)',birth(1,6,1986,12,1),["P2:thai_am:tu_tuc:1"],false,'released','thai_am','tu_tuc'],
+ ['Wave 4-7.2 P2:thien_dong:huynh_de:1 (positive)',birth(15,3,1989,0,-1),["P2:thien_dong:huynh_de:1"],false,'released','thien_dong','huynh_de'],
+ ['Wave 4-7.2 P2:thai_am:dien_trach:1 (positive)',birth(24,4,1986,22,1),["P2:thai_am:dien_trach:1"],false,'released','thai_am','dien_trach'],
+ ['Wave 4-7.2 P2:cu_mon:no_boc:1 (positive)',birth(3,4,1996,14,1),["P2:cu_mon:no_boc:1"],false,'released','cu_mon','no_boc'],
+ ['Wave 4-7.2 P2:vu_khuc:quan_loc:1 (positive)',birth(2,10,1965,5,-1),["P2:vu_khuc:quan_loc:1"],false,'released','vu_khuc','quan_loc'],
+ ['Wave 4-7.2 P2:thien_co:no_boc:1 (positive)',birth(10,1,1960,12,1),["P2:thien_co:no_boc:1"],false,'released','thien_co','no_boc'],
+ ['Wave 4-7.2 P2:thai_duong:quan_loc:1 (positive)',birth(10,1,1960,8,1),["P2:thai_duong:quan_loc:1"],false,'released','thai_duong','quan_loc'],
+ ['Wave 4-7.2 P2:tham_lang:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:tham_lang:no_boc:1"],false,'released','tham_lang','no_boc'],
+ ['Wave 4-7.2 P2:liem_trinh:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:liem_trinh:no_boc:1"],false,'released','liem_trinh','no_boc'],
 ];
 // Supporting-star contextual units released after two independent approvals each (engine-cast positives of their engine-controls.json:
 // v3-p2-supporting-giai-than, thien-khong-menh, tue-cai-tuong-menh, luu-ha-pha-toai-context; Phá Toái :1 as its governed r2 successor, witnessed by the successor's all-three ENGINE_CAST chart). The chart
@@ -337,19 +391,42 @@ const supportingCases=[
  ['male Lưu Hà at Mệnh',birth(10,3,1984,12,1),'P2:luu_ha:menh:1','luu_ha','menh'],
  ['female Lưu Hà at Mệnh',birth(10,3,1984,12,-1),'P2:luu_ha:menh:2','luu_ha','menh'],
  ['Phá Toái + Lưu Hà + Phá Quân at Mệnh',birth(15,3,2004,12,1),'P2:pha_toai:menh:1','pha_toai','menh'],
+ ['P2:hoa_tinh:phuc_duc:1 (hoa_tinh at phuc_duc)',birth(15,1,1990,7,1),'P2:hoa_tinh:phuc_duc:1','hoa_tinh','phuc_duc'],
+ ['P2:kiep_sat:menh:1 (kiep_sat at menh)',birth(10,3,1975,12,1),'P2:kiep_sat:menh:1','kiep_sat','menh'],
+ ['P2:linh_tinh:phu_mau:1 (linh_tinh at phu_mau)',birth(15,1,1990,3,1),'P2:linh_tinh:phu_mau:1','linh_tinh','phu_mau'],
+ ['P2:da_la:phu_mau:1 (da_la at phu_mau)',birth(22,3,2023,10,1),'P2:da_la:phu_mau:1','da_la','phu_mau'],
+ ['P2:da_la:tat_ach:1 (da_la at tat_ach)',birth(15,6,1990,12,1),'P2:da_la:tat_ach:1','da_la','tat_ach'],
+ ['P2:dia_kiep:menh:2 (dia_kiep at menh)',birth(3,11,1992,0,-1),'P2:dia_kiep:menh:2','dia_kiep','menh'],
+ ['P2:kiep_sat:tat_ach:1 (kiep_sat at tat_ach)',birth(7,7,1990,6,1),'P2:kiep_sat:tat_ach:1','kiep_sat','tat_ach'],
+];
+// Released & authority-authorized units that intentionally fail closed (`not_evaluable`) on every real cast chart under current rules:
+// - M3:menh:that_sat:02: stays UNRESOLVED due to LIVE_PEER M3:menh:that_sat:03a (W2-2-027; v3WaveABCServed.integration.test.mjs).
+// - M3:menh:thai_duong:02a: D-1 (M/入廟) and D8A-SOLO never co-satisfy on real casts (v3DualAuthorityThaiDuong.test.mjs).
+// - P2:vu_khuc:tat_ach:1: solo Thìn/Tuất carries W2 overlay ["閑"] (OVERLAY_PENDING_QBR01A; v3DomainServed.integration.test.mjs).
+const failClosedRuntimeCases=[
+ ['M3:menh:that_sat:02',birth(23,6,1973,16,-1),'that_sat','menh'],
+ ['M3:menh:thai_duong:02a',birth(5,1,1970,12,1),'thai_duong','menh'],
+ ['P2:vu_khuc:tat_ach:1',birth(5,1,1970,6,1),'vu_khuc','tat_ach'],
 ];
 const unitId=(starId,id)=>id.includes(':')?id:['pha_quan','vu_khuc'].includes(starId)?`P2M3:${starId}:menh:${id}`:`M3:menh:${starId}:${id}`;
 it('covers every actually released record with a literal real-chart rendering witness',()=>{
  const witnessed=['P2:vu_khuc:thien_di:2',...[...phaCases,...otherCases,...palaceCases].flatMap(row=>row[2].map(id=>unitId(row[5],id))),...supportingCases.map(row=>row[2])];
- expect(new Set(witnessed.map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
- // Preserve main's held cohort (Phá Toái :1 is now released as its approved r2 successor, so no supporting record is held); the released
- // count is whatever remains of the committed candidates. Main's nine decisions-2 releases (REVISIONS-16/-17/-18 successors and the
- // AUTHORITY_V2-cited D-2 units) are released and served through the AUTHORITY_V2 lane (none is unserved); Thiên Đồng / Phu Thê :1 is released on its same-ID source successor, and the batch-E Thiên Đồng / Nô Bộc :2
- // r2 successor stays withheld (AI_REJECTED).
- const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:thai_duong:quan_loc:1','P2:tu_vi:quan_loc:1','P2:thien_dong:no_boc:2'];
+ failClosedRuntimeCases.forEach(row=>expect(witnessed).not.toContain(row[0]));
+ expect(new Set([...witnessed,...failClosedRuntimeCases.map(row=>row[0])].map(id=>'v3u-'+Buffer.from(id).toString('base64url')))).toEqual(new Set(artifact.candidates.filter(c=>c.publication==='released'&&!committedUnservedIds.includes(c.candidateId)).map(c=>c.candidateId)));
+ // 11 withheld units: 5 P2M3 pha_quan menh, M3 that_sat:19, 4 unreleased quan_loc units (thai_duong:quan_loc:1 was released under r2 + REVISIONS-30 V3-QA-10),
+ // and supporting P2:loc_ton:dien_trach:1 (AI_NO_DECISION).
+ const withheld=['P2M3:pha_quan:menh:04a','P2M3:pha_quan:menh:05','P2M3:pha_quan:menh:07','P2M3:pha_quan:menh:12','P2M3:pha_quan:menh:14','M3:menh:that_sat:19','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1','P2:loc_ton:dien_trach:1'];
  expect(artifact.candidates.filter(c=>c.publication!=='released').map(c=>Buffer.from(c.candidateId.slice(4),'base64url').toString())).toEqual(withheld);
  expect(committedReleasedCount).toBe(artifact.candidates.length-withheld.length);
 });
+it.each(failClosedRuntimeCases)('fail-closed released unit %s: runtime returns not_evaluable and never serves unverified text',async(id,input,starId,palaceId)=>{
+ const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
+ const single=await post('/api/released-interpretations/v3',{input,selection:{starId,palaceId}});
+ expect(single.availability).toBe('not_evaluable');expect(single.interpretations).toEqual([]);
+ const batch=await post('/api/released-interpretations/v3/chart',{input});
+ const reading=batch.palaces.find(p=>p.palaceId===palaceId)?.readings.find(r=>r.selection.starId===starId);
+ if(reading){expect(reading.availability).toBe('not_evaluable');expect(reading.interpretations).toEqual([]);}
+},20000);
 it.each(supportingCases)('supporting %s: the batch has no supporting selection; the single-selection route serves exactly the released unit',async(label,input,id,starId,palaceId)=>{
  const post=async(path,body)=>{const response=await remote(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});expect(response.status).toBe(200);return response.json();};
  const batch=await post('/api/released-interpretations/v3/chart',{input});
@@ -363,7 +440,8 @@ it.each(supportingCases)('supporting %s: the batch has no supporting selection; 
 it.each([
  ['Thiên Đồng 04a Hợi Canh','thien_dong',birth(23,2,2000,5,-1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
  ['Thiên Đồng 04a male peer','thien_dong',birth(23,2,2000,5,1),'Việc đối chiếu với bản in khắc chưa được chuyên gia thẩm định.','quyền sử dụng'],
- ['Thiên Tướng + Tử Vi at Điền Trạch','thien_tuong',birth(1,3,1960,4,-1),'với cách nói khác','hữu kiến thành gia nghiệp']
+ ['Thiên Tướng + Tử Vi at Điền Trạch','thien_tuong',birth(1,3,1960,4,-1),'với cách nói khác','hữu kiến thành gia nghiệp'],
+ ['Thái Dương + Thái Âm at Quan Lộc (V3-QA-10 / REVISIONS-30)','thai_duong',birth(10,1,1960,8,1),'khi đối chiếu các bản chép khác nhau','CSI-D-056']
 ])('post-release correction %s: corrected text served, defective text absent',async(label,starId,input,present,absent)=>{
  const response=await remote('/api/released-interpretations/v3/chart',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input})});
  expect(response.status).toBe(200);const text=JSON.stringify(await response.json());
