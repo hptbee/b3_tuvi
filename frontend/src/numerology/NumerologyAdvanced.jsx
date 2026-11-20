@@ -106,11 +106,11 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
       <div className="section-kicker">MỘT NGÀY, MỘT GÓC NHÌN</div><h2 id="num-cycle-heading">Chu kỳ cá nhân</h2>
       <p className="num-cycle-date">Ngày xem: <strong>{format(cycles.targetDate)}</strong> · Năm {cycles.year}</p>
       <p>Quy ước năm dương lịch từ 01/01 đến 31/12, không đổi vào sinh nhật. Các chu kỳ rút gọn về 1–9. Chín ô năm là một vòng Năm cá nhân chứa năm đang xem, không phải đường tăng hay giảm. Chọn năm hoặc tháng sẽ xem ngày do máy chủ chỉ định, không sớm hơn ngày sinh. Ô trước ngày sinh không bấm được.</p>
-      <div className="num-year-band" role="group" aria-label="Chín năm cá nhân">{cycles.yearBand.map(item => <button type="button" key={item.year} aria-pressed={item.selected} disabled={item.viewDate === null} onClick={() => item.viewDate && onViewDate(item.viewDate)}>
+      <div className="num-year-band" role="group" aria-label="Chín năm cá nhân">{cycles.yearBand.map(item => <button type="button" key={item.year} aria-label={`${item.year}: Năm cá nhân ${item.personalYear.value}`} aria-pressed={item.selected} disabled={item.viewDate === null} onClick={() => item.viewDate && onViewDate(item.viewDate)}>
         <span>{item.year}</span><strong>{item.personalYear.value}</strong>
       </button>)}</div>
       <h3>Mười hai tháng của năm {cycles.year}</h3>
-      <div className="num-month-band" role="group" aria-label="Mười hai tháng cá nhân">{cycles.months.map(item => <button type="button" key={item.month} aria-pressed={item.selected} disabled={item.viewDate === null} onClick={() => item.viewDate && onViewDate(item.viewDate)}>
+      <div className="num-month-band" role="group" aria-label="Mười hai tháng cá nhân">{cycles.months.map(item => <button type="button" key={item.month} aria-label={`Tháng ${item.month}: Tháng cá nhân ${item.personalMonth.value}`} aria-pressed={item.selected} disabled={item.viewDate === null} onClick={() => item.viewDate && onViewDate(item.viewDate)}>
         <span>Tháng {item.month}</span><strong>{item.personalMonth.value}</strong>
       </button>)}</div>
       <div className="num-cycle-grid">{[['personalYear', 'Năm cá nhân'], ['personalMonth', 'Tháng cá nhân'], ['personalDay', 'Ngày cá nhân']].map(([id, label]) => <article key={id} className="num-metric" aria-labelledby={`cycle-${id}`}>
