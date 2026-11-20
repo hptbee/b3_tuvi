@@ -164,7 +164,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
           <p>{range} · {dates}</p>
           <div className="num-pinnacle-values">
             <div><h4>Đỉnh cao</h4><output className="num-value" aria-label={`Đỉnh cao giai đoạn ${index + 1}`}>{period.pinnacle.value}</output>{period.pinnacle.isMaster && <p className="num-master">Số đặc biệt · Gốc {period.pinnacle.rootValue}</p>}<CalculationTrace label={`Đỉnh cao giai đoạn ${index + 1}`} metric={period.pinnacle} /><MetricMeaning label={`Đỉnh cao giai đoạn ${index + 1}`} metric={period.pinnacle} /></div>
-            <div><h4>Thử thách</h4><output className="num-value" aria-label={`Thử thách giai đoạn ${index + 1}`}>{period.challenge.value}</output><p>Hiệu tuyệt đối của {period.challenge.operands[0]} và {period.challenge.operands[1]}.</p>{period.challenge.value === 0 && <p>Hai thành phần bằng nhau nên hiệu là 0. Số 0 được giữ nguyên, không đổi thành 9. Chưa có bài đã duyệt: một tài liệu gắn chủ đề rộng của số 9 cho hiệu bằng 0, tài liệu khác nói là không có một thử thách riêng. Hai cách đọc khác nhau.</p>}<MetricMeaning label={`Thử thách giai đoạn ${index + 1}`} metric={period.challenge} /></div>
+            <div><h4>Thử thách</h4><output className="num-value" aria-label={`Thử thách giai đoạn ${index + 1}`}>{period.challenge.value}</output><p>Hiệu tuyệt đối của {period.challenge.operands[0]} và {period.challenge.operands[1]}.</p>{period.challenge.value === 0 && <p>Hai thành phần bằng nhau nên hiệu là 0. Số 0 được giữ nguyên, không đổi thành 9. Chưa có bài luận đã duyệt cho thử thách 0.</p>}<MetricMeaning label={`Thử thách giai đoạn ${index + 1}`} metric={period.challenge} /></div>
           </div>
         </li>;
       })}</ol>

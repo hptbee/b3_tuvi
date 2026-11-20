@@ -64,4 +64,4 @@ B3 đã giữ 33 ở những phép profile bật master, và không rút thành 
 
 Decoz: thử thách 0 hay gặp; ông gắn đặc điểm của 9 cho hiệu 0 và vẫn gọi đó là thử thách 0.
 Nguồn khác: 0 nghĩa là không có một thử thách duy nhất.
-Hai cách đọc không cùng một kết luận. Hồ sơ không đổi 0 thành 9 và không phát hành bài catalog.
+Đính chính: mục “Challenge Number 0” trên trang Challenge của Decoz cũng nói không có một thử thách duy nhất và nhất quán. Vì vậy không thể kết luận hai ý trên mâu thuẫn chỉ từ mô tả này. Nguồn phụ trong bảng chưa có URL cụ thể để đối chiếu độc lập. Hồ sơ không đổi 0 thành 9 và không phát hành bài catalog; thiếu nguồn catalog phù hợp và review độc lập vẫn là rào cản.
