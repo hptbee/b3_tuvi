@@ -18,6 +18,8 @@ Decoz, trang Challenge và bài Power of Nothing: hiệu 0 vẫn là thử thác
 
 Landnum và Numerologist.com: 0 nghĩa là không có một thử thách được chỉ định riêng.
 
-Hai kết luận không gộp được thành một bài. Báo cáo giữ câu tính: hai thành phần bằng nhau, số 0 không đổi thành 9, và nói chưa có bài đã duyệt vì hai cách đọc khác nhau.
+Đính chính sau khi đọc lại [trang Challenge của Decoz](https://www.worldnumerology.com/numerology-challenges/), mục “Challenge Number 0”: chính trang này vừa liên hệ 0 với đặc điểm của 9, vừa nói không có một thử thách duy nhất và nhất quán trong giai đoạn. Hai ý này không tự chứng minh các nguồn mâu thuẫn. Dòng Landnum/Numerologist.com ở trên chưa có URL cụ thể trong hồ sơ cũ, nên chưa thể đối chiếu độc lập; không dựa vào đó để kết luận xung đột.
+
+Báo cáo chỉ nêu phép tính: hai thành phần bằng nhau, số 0 được giữ nguyên, và chưa có bài đã duyệt. `WITHHELD` tiếp tục vì nguồn catalog đã ghim không có mục 0 và chưa có bài nguồn phù hợp qua cổng biên tập độc lập; việc đọc lại trang không phải xác minh chuyên gia hay cho phép xuất bản.
 
 Không sửa công thức thử thách.

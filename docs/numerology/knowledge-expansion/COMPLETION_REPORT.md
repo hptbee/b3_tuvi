@@ -23,7 +23,7 @@ Không deploy. Không merge. Không đổi công thức Tử Vi hay SQLite.
 | Rational Thought | Decoz Thomas example; 22-sentence not used | First token + raw day, masters off | An day 15 → 2; Thomas 7 | Card, trace, surname note | Withheld | Grok + GPT | `FORMULA_ONLY` |
 | Bridges | Decoz three pairs | Absolute difference of published values | An 1, 10, 2; bridge 0; master 11 | List, no score | Withheld, including 0 and values above 9 | Grok + GPT | `FORMULA_ONLY` |
 | Master 33 | Decoz page; pinned catalog has no 33 | Unchanged | Life path 29/3/1990 stays 33 | Existing master label | No article | Both reviewers | `BLOCKED_WITH_EVIDENCE` |
-| Challenge 0 | Decoz versus “no single challenge” | Unchanged absolute difference | Existing pinnacle tests | Sentence states the conflict | No article | Both reviewers | `BLOCKED_WITH_EVIDENCE` |
+| Challenge 0 | Decoz relates 0 to 9 and also says no single consistent challenge | Unchanged absolute difference | Existing pinnacle tests | States calculation and withholding | No article | Previous reviews; correction not independently reviewed | `BLOCKED_WITH_EVIDENCE` |
 | 154 readings | Pinned community themes | Unchanged | Content gate still 154 | Brief visible, theme body behind “Đọc thêm” | Previously published text kept | GPT: no new claims | `IMPLEMENTED_AND_VERIFIED` |
 | Birth-grid arrows / name-chart psychology | No new gate-eligible source | Unchanged counts | Chart tests | Factual chart only | Not added | Documented | `NOT_IMPLEMENTED` |
 | Heart’s Desire–Expression bridge | Mentioned by Decoz, omitted on purpose | Not in this release | None | None | None | Recorded | `OUT_OF_SCOPE` |
@@ -45,7 +45,7 @@ CI trên GitHub chưa được xem tại thời điểm ghi nhận kiểm thử 
 ## Giới hạn còn lại
 
 - Năm chỉ số có số, chưa có bài.
-- Số 33 và thử thách 0 không có bài vì nguồn mâu thuẫn hoặc không qua cổng catalog.
+- Số 33 và thử thách 0 không có bài vì chưa có nguồn phù hợp qua cổng catalog và bài được review độc lập. Đính chính về thử thách 0: xem `NUMBER_33_CHALLENGE_0.md`; hai ý được mô tả trước đây không tự chứng minh có mâu thuẫn.
 - Gạch nối bị tách thành hai token vì chuẩn hóa tên hiện có. Một ví dụ transit của Decoz giữ họ ghép.
 - Tư duy dùng token đầu. Họ tên Việt ghi họ trước thì đó là họ.
 - Tệp JSON xuất ra không chứa `indicators`; nhập lại chỉ lấy ngày và họ tên rồi tính lại.
