@@ -15,20 +15,26 @@ existing source leads or explicit research blockers; selection is not a claim
 that any particular cell has an admissible, individually applicable passage.
 
 At the pinned baseline, 105 existing prepared cohorts occupy 100 distinct cells;
-two additional Batch O authored specimens occupy two other cells. Together,
-these are 107 existing units in 102 distinct cells;
-nine cells have a released unit and one has a withheld unit. `dia_kiep:menh`
-appears in both the prepared and released sets, so those counts overlap. Two of
-the prepared units are the existing Batch O Q1b specimens, not new work. The
-matrix does not establish actual serving, current runtime authority, review
-approval, source authentication, rights clearance, or independent source review.
+two additional Batch O authored specimens (`thien_hinh:menh` and `thien_dieu:menh`)
+occupy two other cells. Together, these are 107 existing units in 102 distinct
+cells; nine cells have a released unit and one has a withheld unit. Both
+`dia_kiep:menh` (prepared `:1` plus released `:2`) and `loc_ton:dien_trach`
+(prepared `:2/:3/:4` plus registered withheld `:1`, `HOLD_DO_NOT_SUBMIT`) appear
+in both sets, so those counts overlap. The two `authoredSpecUnits` are the
+existing Batch O Q1b specimens, separate from the 105 `preparedCohortUnits` and
+not new work. The matrix does not establish actual serving, current runtime
+authority, review approval, source authentication, rights clearance, or
+independent source review.
 
-Four older Cô Thần source attributions were retracted: the passages concerned
-Thất Sát. The matrix retains the historical status for auditability and marks
-those cells as retracted. Do not resurrect the quarantined interpretations or
-count the historical `SOURCE_RESEARCHED` label as valid independent evidence.
-For Khôi–Việt, OD-SUP-KV-01 point 2 and the edition-variant restrictions remain
-in force; the absence of a prepared candidate is not permission to invent one.
+Four older Cô Thần source attributions (`co_than:phu_mau`, `co_than:dien_trach`,
+`co_than:tu_tuc`, `co_than:phu_the`) were retracted because the passages
+concerned Thất Sát, and `hong_loan:no_boc` was retracted in P0 audit
+(`REQUIRES_HUMAN_ADJUDICATION`). The matrix retains the wave-keyed historical
+statuses for auditability and marks all five cells as `historicalSourceRetracted`.
+Do not resurrect the quarantined interpretations or count the historical
+`SOURCE_RESEARCHED` label as valid independent evidence. For Khôi–Việt,
+OD-SUP-KV-01 point 2 and the edition-variant restrictions remain in force; the
+absence of a prepared candidate is not permission to invent one.
 
 The matrix is a resumable index, not completion of the 360 source investigations.
 No new candidate, approval or release is claimed by this checkpoint.
@@ -38,5 +44,7 @@ secondary transcription mentioning Hỏa Tinh and the Hao pair at Tật Ách. Th
 passages are not verified classical witnesses and are not candidate evidence;
 the group attribution, edition and reuse questions remain unresolved. A separate
 online edition attributed to 《紫微斗數捷覽》 has individual Hữu Bật, Khôi and
-Việt leads; its claimed source edition, modern editing and reuse rights require
-independent verification before authoring.
+Việt leads and was previously audited as a bibliographic/access lead in the
+[Tiệp Lãm lead packet](../jielan-edition-lead-v1/README.md); its claimed source
+edition, modern editing and reuse rights require independent verification before
+authoring.

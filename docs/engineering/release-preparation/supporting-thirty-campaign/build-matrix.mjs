@@ -14,10 +14,11 @@ const paths = {
 };
 const data = Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, JSON.parse(readFileSync(resolve(root, path), 'utf8'))]));
 const sha256 = (path) => createHash('sha256').update(readFileSync(resolve(root, path), 'utf8').replace(/\r\n/g, '\n')).digest('hex');
-if (sha256(paths.v3) !== data.queue.v3ReleaseBaseline.v3ReleaseLfSha256) throw new Error('Wave 7 queue does not match current V3 ledger');
+if (sha256(paths.v3) !== data.queue.v3ReleaseBaseline.v3ReleaseLfSha256) throw new Error('Wave 7 queue does not match current V3 release artifact');
 const stars = ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet', 'kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'loc_ton', 'dia_khong', 'dia_kiep', 'thien_ma', 'thien_hinh', 'thien_dieu', 'thai_tue', 'tue_pha', 'tuong_quan', 'phuc_binh', 'dao_hoa', 'hong_loan', 'dau_quan', 'thien_khoc', 'thien_hu', 'dai_hao', 'tieu_hao', 'co_than', 'qua_tu', 'kiep_sat'];
 const palaces = ['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de'];
 const retracted = new Set(data.amendment.retractedRecords.map((r) => r.cell));
+const waveKeys = ['wave2', 'wave3', 'wave4', 'wave5', 'wave6', 'wave7', 'wave8', 'wave9', 'wave10', 'wave11', 'wave12', 'wave13'];
 const cells = [];
 for (const star of stars) for (const palace of palaces) {
   const key = `${star}:${palace}`;
@@ -26,16 +27,23 @@ for (const star of stars) for (const palace of palaces) {
   const queue = data.queue.preparedCandidates.filter((r) => r.cellKey === key);
   const o = data.batchO.group1AuthoredToanThuQaQ1bCandidates.filter((r) => r.cell === key);
   const registered = data.queue.registeredV3SupportingUnits.filter((r) => r.cellKey === key);
+  const retractionBasis = [
+    ...(retracted.has(key) ? ['WAVE4_WRONG_STAR_SUBJECT'] : []),
+    ...(census.p0Retracted ? ['P0_AUDIT_RETRACTED'] : []),
+  ];
+  const rawContracts = [...queue.flatMap((r) => r.requiredContractKeys.requiredContracts), ...o.flatMap((r) => r.requiredContracts)];
   cells.push({
     cell: key,
     censusWave14Status: census.wave14Status,
-    earlierStatuses: [census.wave2Status, census.wave3Status, census.wave4Status, census.wave5Status, census.wave6Status, census.wave7Status, census.wave8Status, census.wave9Status, census.wave10Status, census.wave11Status, census.wave12Status, census.wave13Status].filter(Boolean),
-    historicalSourceRetracted: retracted.has(key),
+    earlierStatuses: Object.fromEntries(waveKeys.map((w) => [w, census[`${w}Status`]]).filter(([, v]) => Boolean(v))),
+    historicalSourceRetracted: retractionBasis.length > 0,
+    retractionBasis,
+    p0AuditStatus: census.p0AuditStatus ?? null,
     preparedCohortUnits: queue.map((r) => r.unitId).sort(),
     authoredSpecUnits: o.map((r) => r.unitId).sort(),
     registeredUnits: registered.map((r) => ({ unitId: r.unitId, publication: r.publication, digest: r.contentDigest })),
-    pendingDecisions: [...new Set([...queue.flatMap((r) => r.requiredContractKeys.requiredDecisions), ...o.flatMap((r) => r.requiredDecisions)])].sort(),
-    requiredContracts: [...new Set([...queue.flatMap((r) => r.requiredContractKeys.requiredContracts), ...o.flatMap((r) => r.requiredContracts)])].sort(),
+    pendingDecisions: [...new Set([...queue.flatMap((r) => r.requiredContractKeys.requiredDecisions), ...o.flatMap((r) => r.requiredDecisions), ...rawContracts.filter((s) => s.includes('#'))])].sort(),
+    requiredContracts: [...new Set(rawContracts.map((s) => s.split('#')[0]))].sort(),
     note: 'Historical indexes only; no independent source adjudication, review, or served status is inferred.',
   });
 }
@@ -43,6 +51,6 @@ if (new Set(stars).size !== 30 || cells.length !== 360) throw new Error('Unexpec
 const result = JSON.stringify({ schema: 'b3.supporting-thirty-campaign-matrix/1', status: 'HISTORICAL_TRIAGE_NOT_REVIEW_OR_RELEASE', stars, palaces, inputs: Object.fromEntries(Object.entries(paths).map(([key, path]) => [key, { path, lfSha256: sha256(path) }])), cells }, null, 2) + '\n';
 if (process.argv[2] === '--write') writeFileSync(out, result);
 else if (process.argv[2] === '--check') {
-  if (readFileSync(out, 'utf8') !== result) throw new Error('Matrix or its source data changed');
+  if (readFileSync(out, 'utf8').replace(/\r\n/g, '\n') !== result) throw new Error('Matrix or its source data changed');
   console.log(`Verified ${stars.length} stars and ${cells.length} cells`);
 } else throw new Error('Usage: node build-matrix.mjs --write|--check');

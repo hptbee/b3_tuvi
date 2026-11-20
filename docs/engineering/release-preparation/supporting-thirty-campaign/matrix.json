@@ -54,7 +54,7 @@
     },
     "queue": {
       "path": "docs/engineering/release-preparation/supporting-wave7-release-queue/wave7-release-queue.generated.json",
-      "lfSha256": "9c752e9376bf81cabf9b56d85f13f14e34be3d406818d268ca09fe4e41890b4d"
+      "lfSha256": "318c2b051a1fddf5f152d388a5ffae1b40f14e2296469489847f42597148d6f4"
     },
     "batchO": {
       "path": "docs/engineering/release-preparation/supporting-wave6-expansion/sa09-remaining-12-source-ready/batch-o-remaining-12-source-ready.v1.json",
@@ -66,18 +66,20 @@
     },
     "v3": {
       "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "lfSha256": "6da9170735ea80f5a2aa2de345865ef40cfe1cb5aa380c71da11391bf4fb987f"
+      "lfSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c"
     }
   },
   "cells": [
     {
       "cell": "ta_phu:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:menh:1"
       ],
@@ -96,11 +98,13 @@
     {
       "cell": "ta_phu:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:phu_mau:1"
       ],
@@ -119,11 +123,13 @@
     {
       "cell": "ta_phu:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:phuc_duc:1"
       ],
@@ -144,11 +150,13 @@
     {
       "cell": "ta_phu:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:dien_trach:1"
       ],
@@ -166,11 +174,13 @@
     {
       "cell": "ta_phu:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:quan_loc:1"
       ],
@@ -188,11 +198,13 @@
     {
       "cell": "ta_phu:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:no_boc:1"
       ],
@@ -211,11 +223,13 @@
     {
       "cell": "ta_phu:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:thien_di:1"
       ],
@@ -233,11 +247,13 @@
     {
       "cell": "ta_phu:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:tat_ach:1"
       ],
@@ -256,11 +272,13 @@
     {
       "cell": "ta_phu:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:tai_bach:1",
         "P2:ta_phu:tai_bach:2"
@@ -283,11 +301,13 @@
     {
       "cell": "ta_phu:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:tu_tuc:1"
       ],
@@ -308,11 +328,13 @@
     {
       "cell": "ta_phu:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:phu_the:1"
       ],
@@ -332,11 +354,13 @@
     {
       "cell": "ta_phu:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:ta_phu:huynh_de:1"
       ],
@@ -354,11 +378,13 @@
     {
       "cell": "huu_bat:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:menh:1"
       ],
@@ -379,11 +405,13 @@
     {
       "cell": "huu_bat:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:phu_mau:1"
       ],
@@ -402,11 +430,13 @@
     {
       "cell": "huu_bat:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:phuc_duc:1"
       ],
@@ -424,12 +454,14 @@
     {
       "cell": "huu_bat:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -440,11 +472,13 @@
     {
       "cell": "huu_bat:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:quan_loc:1"
       ],
@@ -462,11 +496,13 @@
     {
       "cell": "huu_bat:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:no_boc:1"
       ],
@@ -485,11 +521,13 @@
     {
       "cell": "huu_bat:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:thien_di:1"
       ],
@@ -507,11 +545,13 @@
     {
       "cell": "huu_bat:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:tat_ach:1"
       ],
@@ -530,11 +570,13 @@
     {
       "cell": "huu_bat:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:tai_bach:1",
         "P2:huu_bat:tai_bach:2"
@@ -557,11 +599,13 @@
     {
       "cell": "huu_bat:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:tu_tuc:1"
       ],
@@ -579,11 +623,13 @@
     {
       "cell": "huu_bat:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:phu_the:1"
       ],
@@ -603,11 +649,13 @@
     {
       "cell": "huu_bat:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:huu_bat:huynh_de:1"
       ],
@@ -625,11 +673,13 @@
     {
       "cell": "van_xuong:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:menh:1"
       ],
@@ -648,11 +698,13 @@
     {
       "cell": "van_xuong:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:phu_mau:1"
       ],
@@ -672,11 +724,13 @@
     {
       "cell": "van_xuong:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:phuc_duc:1"
       ],
@@ -695,11 +749,13 @@
     {
       "cell": "van_xuong:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:dien_trach:1"
       ],
@@ -719,11 +775,13 @@
     {
       "cell": "van_xuong:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:quan_loc:1"
       ],
@@ -742,11 +800,13 @@
     {
       "cell": "van_xuong:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:no_boc:1"
       ],
@@ -765,11 +825,13 @@
     {
       "cell": "van_xuong:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:thien_di:1"
       ],
@@ -787,11 +849,13 @@
     {
       "cell": "van_xuong:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:tat_ach:1"
       ],
@@ -810,11 +874,13 @@
     {
       "cell": "van_xuong:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:tai_bach:1"
       ],
@@ -833,11 +899,13 @@
     {
       "cell": "van_xuong:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:tu_tuc:1"
       ],
@@ -857,11 +925,13 @@
     {
       "cell": "van_xuong:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:phu_the:1"
       ],
@@ -879,11 +949,13 @@
     {
       "cell": "van_xuong:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_xuong:huynh_de:1"
       ],
@@ -903,11 +975,13 @@
     {
       "cell": "van_khuc:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:menh:1"
       ],
@@ -926,11 +1000,13 @@
     {
       "cell": "van_khuc:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:phu_mau:1"
       ],
@@ -951,11 +1027,13 @@
     {
       "cell": "van_khuc:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:phuc_duc:1"
       ],
@@ -977,11 +1055,13 @@
     {
       "cell": "van_khuc:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:dien_trach:1"
       ],
@@ -998,11 +1078,13 @@
     {
       "cell": "van_khuc:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:quan_loc:1"
       ],
@@ -1023,11 +1105,13 @@
     {
       "cell": "van_khuc:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:no_boc:1"
       ],
@@ -1047,11 +1131,13 @@
     {
       "cell": "van_khuc:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:thien_di:1"
       ],
@@ -1069,11 +1155,13 @@
     {
       "cell": "van_khuc:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:tat_ach:1"
       ],
@@ -1093,11 +1181,13 @@
     {
       "cell": "van_khuc:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:tai_bach:1"
       ],
@@ -1117,11 +1207,13 @@
     {
       "cell": "van_khuc:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:tu_tuc:1"
       ],
@@ -1141,11 +1233,13 @@
     {
       "cell": "van_khuc:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:phu_the:1"
       ],
@@ -1165,11 +1259,13 @@
     {
       "cell": "van_khuc:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:van_khuc:huynh_de:1"
       ],
@@ -1189,11 +1285,13 @@
     {
       "cell": "thien_khoi:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1204,11 +1302,13 @@
     {
       "cell": "thien_khoi:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1219,11 +1319,13 @@
     {
       "cell": "thien_khoi:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1234,12 +1336,14 @@
     {
       "cell": "thien_khoi:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1250,12 +1354,14 @@
     {
       "cell": "thien_khoi:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1266,12 +1372,14 @@
     {
       "cell": "thien_khoi:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1282,12 +1390,14 @@
     {
       "cell": "thien_khoi:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1298,11 +1408,13 @@
     {
       "cell": "thien_khoi:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1313,11 +1425,13 @@
     {
       "cell": "thien_khoi:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1328,11 +1442,13 @@
     {
       "cell": "thien_khoi:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1343,11 +1459,13 @@
     {
       "cell": "thien_khoi:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1358,12 +1476,14 @@
     {
       "cell": "thien_khoi:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1374,11 +1494,13 @@
     {
       "cell": "thien_viet:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1389,11 +1511,13 @@
     {
       "cell": "thien_viet:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1404,11 +1528,13 @@
     {
       "cell": "thien_viet:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1419,12 +1545,14 @@
     {
       "cell": "thien_viet:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1435,12 +1563,14 @@
     {
       "cell": "thien_viet:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1451,12 +1581,14 @@
     {
       "cell": "thien_viet:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1467,12 +1599,14 @@
     {
       "cell": "thien_viet:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1483,12 +1617,14 @@
     {
       "cell": "thien_viet:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1499,11 +1635,13 @@
     {
       "cell": "thien_viet:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1514,11 +1652,13 @@
     {
       "cell": "thien_viet:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1529,11 +1669,13 @@
     {
       "cell": "thien_viet:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_BARRED_OD_SUP_KV_01"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1544,12 +1686,14 @@
     {
       "cell": "thien_viet:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1560,11 +1704,13 @@
     {
       "cell": "kinh_duong:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:menh:1"
       ],
@@ -1585,11 +1731,13 @@
     {
       "cell": "kinh_duong:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:phu_mau:1"
       ],
@@ -1608,11 +1756,13 @@
     {
       "cell": "kinh_duong:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:phuc_duc:1"
       ],
@@ -1631,11 +1781,13 @@
     {
       "cell": "kinh_duong:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:dien_trach:1"
       ],
@@ -1654,11 +1806,13 @@
     {
       "cell": "kinh_duong:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:quan_loc:1"
       ],
@@ -1675,11 +1829,13 @@
     {
       "cell": "kinh_duong:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:no_boc:1"
       ],
@@ -1696,11 +1852,13 @@
     {
       "cell": "kinh_duong:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:thien_di:1"
       ],
@@ -1721,11 +1879,13 @@
     {
       "cell": "kinh_duong:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:tat_ach:1"
       ],
@@ -1744,11 +1904,13 @@
     {
       "cell": "kinh_duong:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:kinh_duong:tai_bach:1"
       ],
@@ -1765,11 +1927,13 @@
     {
       "cell": "kinh_duong:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1780,11 +1944,13 @@
     {
       "cell": "kinh_duong:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1795,11 +1961,13 @@
     {
       "cell": "kinh_duong:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -1810,11 +1978,13 @@
     {
       "cell": "da_la:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:menh:1"
       ],
@@ -1831,11 +2001,13 @@
     {
       "cell": "da_la:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -1852,11 +2024,13 @@
     {
       "cell": "da_la:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:phuc_duc:1"
       ],
@@ -1878,11 +2052,13 @@
     {
       "cell": "da_la:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:dien_trach:1"
       ],
@@ -1901,11 +2077,13 @@
     {
       "cell": "da_la:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:quan_loc:1"
       ],
@@ -1922,11 +2100,13 @@
     {
       "cell": "da_la:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:no_boc:1"
       ],
@@ -1947,11 +2127,13 @@
     {
       "cell": "da_la:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:thien_di:1"
       ],
@@ -1973,11 +2155,13 @@
     {
       "cell": "da_la:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "CANONICAL_WITHHELD",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "CANONICAL_WITHHELD",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -1994,11 +2178,13 @@
     {
       "cell": "da_la:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:da_la:tai_bach:1"
       ],
@@ -2018,11 +2204,13 @@
     {
       "cell": "da_la:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2033,11 +2221,13 @@
     {
       "cell": "da_la:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2048,11 +2238,13 @@
     {
       "cell": "da_la:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2063,11 +2255,13 @@
     {
       "cell": "hoa_tinh:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:menh:1"
       ],
@@ -2086,11 +2280,13 @@
     {
       "cell": "hoa_tinh:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:phu_mau:1"
       ],
@@ -2110,11 +2306,13 @@
     {
       "cell": "hoa_tinh:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "CANONICAL_WITHHELD",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "CANONICAL_WITHHELD",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -2131,11 +2329,13 @@
     {
       "cell": "hoa_tinh:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:dien_trach:1"
       ],
@@ -2155,11 +2355,13 @@
     {
       "cell": "hoa_tinh:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:quan_loc:1"
       ],
@@ -2176,11 +2378,13 @@
     {
       "cell": "hoa_tinh:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:no_boc:1"
       ],
@@ -2200,11 +2404,13 @@
     {
       "cell": "hoa_tinh:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:thien_di:1"
       ],
@@ -2224,12 +2430,14 @@
     {
       "cell": "hoa_tinh:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2240,11 +2448,13 @@
     {
       "cell": "hoa_tinh:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:tai_bach:1"
       ],
@@ -2264,11 +2474,13 @@
     {
       "cell": "hoa_tinh:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:tu_tuc:1"
       ],
@@ -2288,11 +2500,13 @@
     {
       "cell": "hoa_tinh:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2303,11 +2517,13 @@
     {
       "cell": "hoa_tinh:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:hoa_tinh:huynh_de:1"
       ],
@@ -2326,11 +2542,13 @@
     {
       "cell": "linh_tinh:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:menh:1"
       ],
@@ -2350,11 +2568,13 @@
     {
       "cell": "linh_tinh:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -2371,11 +2591,13 @@
     {
       "cell": "linh_tinh:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:phuc_duc:1"
       ],
@@ -2394,11 +2616,13 @@
     {
       "cell": "linh_tinh:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:dien_trach:1"
       ],
@@ -2417,11 +2641,13 @@
     {
       "cell": "linh_tinh:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:quan_loc:1"
       ],
@@ -2441,11 +2667,13 @@
     {
       "cell": "linh_tinh:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:no_boc:1"
       ],
@@ -2465,11 +2693,13 @@
     {
       "cell": "linh_tinh:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:thien_di:1"
       ],
@@ -2489,11 +2719,13 @@
     {
       "cell": "linh_tinh:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2504,11 +2736,13 @@
     {
       "cell": "linh_tinh:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:tai_bach:1"
       ],
@@ -2525,11 +2759,13 @@
     {
       "cell": "linh_tinh:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:tu_tuc:1"
       ],
@@ -2549,11 +2785,13 @@
     {
       "cell": "linh_tinh:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_CAPTURED_DOMAIN_BLOCKED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_CAPTURED_DOMAIN_BLOCKED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2564,11 +2802,13 @@
     {
       "cell": "linh_tinh:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:linh_tinh:huynh_de:1"
       ],
@@ -2586,11 +2826,13 @@
     {
       "cell": "loc_ton:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:menh:1"
       ],
@@ -2609,11 +2851,13 @@
     {
       "cell": "loc_ton:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:phu_mau:1"
       ],
@@ -2631,11 +2875,13 @@
     {
       "cell": "loc_ton:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:phuc_duc:1"
       ],
@@ -2653,11 +2899,13 @@
     {
       "cell": "loc_ton:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "CANONICAL_WITHHELD",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "CANONICAL_WITHHELD",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:dien_trach:2",
         "P2:loc_ton:dien_trach:3",
@@ -2684,11 +2932,13 @@
     {
       "cell": "loc_ton:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:quan_loc:1"
       ],
@@ -2707,11 +2957,13 @@
     {
       "cell": "loc_ton:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:no_boc:1"
       ],
@@ -2731,11 +2983,13 @@
     {
       "cell": "loc_ton:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:thien_di:1"
       ],
@@ -2753,11 +3007,13 @@
     {
       "cell": "loc_ton:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:tat_ach:1"
       ],
@@ -2776,11 +3032,13 @@
     {
       "cell": "loc_ton:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:tai_bach:1"
       ],
@@ -2800,11 +3058,13 @@
     {
       "cell": "loc_ton:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:tu_tuc:1"
       ],
@@ -2823,11 +3083,13 @@
     {
       "cell": "loc_ton:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:phu_the:1"
       ],
@@ -2846,11 +3108,13 @@
     {
       "cell": "loc_ton:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:loc_ton:huynh_de:1"
       ],
@@ -2870,11 +3134,13 @@
     {
       "cell": "dia_khong:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:dia_khong:menh:1"
       ],
@@ -2894,12 +3160,14 @@
     {
       "cell": "dia_khong:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2910,11 +3178,13 @@
     {
       "cell": "dia_khong:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2925,12 +3195,14 @@
     {
       "cell": "dia_khong:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2941,12 +3213,14 @@
     {
       "cell": "dia_khong:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2957,12 +3231,14 @@
     {
       "cell": "dia_khong:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2973,12 +3249,14 @@
     {
       "cell": "dia_khong:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -2989,12 +3267,14 @@
     {
       "cell": "dia_khong:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3005,11 +3285,13 @@
     {
       "cell": "dia_khong:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3020,12 +3302,14 @@
     {
       "cell": "dia_khong:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3036,12 +3320,14 @@
     {
       "cell": "dia_khong:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3052,12 +3338,14 @@
     {
       "cell": "dia_khong:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3068,11 +3356,13 @@
     {
       "cell": "dia_kiep:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "CANONICAL_WITHHELD",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "CANONICAL_WITHHELD",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:dia_kiep:menh:1"
       ],
@@ -3097,12 +3387,14 @@
     {
       "cell": "dia_kiep:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3113,11 +3405,13 @@
     {
       "cell": "dia_kiep:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3128,12 +3422,14 @@
     {
       "cell": "dia_kiep:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3144,12 +3440,14 @@
     {
       "cell": "dia_kiep:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3160,12 +3458,14 @@
     {
       "cell": "dia_kiep:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3176,12 +3476,14 @@
     {
       "cell": "dia_kiep:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3192,12 +3494,14 @@
     {
       "cell": "dia_kiep:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3208,11 +3512,13 @@
     {
       "cell": "dia_kiep:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3223,12 +3529,14 @@
     {
       "cell": "dia_kiep:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3239,12 +3547,14 @@
     {
       "cell": "dia_kiep:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave7": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3255,12 +3565,14 @@
     {
       "cell": "dia_kiep:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave8": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3271,11 +3583,13 @@
     {
       "cell": "thien_ma:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3286,11 +3600,13 @@
     {
       "cell": "thien_ma:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3301,11 +3617,13 @@
     {
       "cell": "thien_ma:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3316,11 +3634,13 @@
     {
       "cell": "thien_ma:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3331,11 +3651,13 @@
     {
       "cell": "thien_ma:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3346,11 +3668,13 @@
     {
       "cell": "thien_ma:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3361,11 +3685,13 @@
     {
       "cell": "thien_ma:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3376,11 +3702,13 @@
     {
       "cell": "thien_ma:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3391,11 +3719,13 @@
     {
       "cell": "thien_ma:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3406,11 +3736,13 @@
     {
       "cell": "thien_ma:tu_tuc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3421,11 +3753,13 @@
     {
       "cell": "thien_ma:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:thien_ma:phu_the:1",
         "P2:thien_ma:phu_the:2"
@@ -3447,11 +3781,13 @@
     {
       "cell": "thien_ma:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3462,35 +3798,40 @@
     {
       "cell": "thien_hinh:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [
         "P2:thien_hinh:menh:1"
       ],
       "registeredUnits": [],
       "pendingDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
         "OD-SUP-THAN-01#Q1b",
         "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY",
         "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
       ],
       "requiredContracts": [
-        "MDC-SUPCTX/1#SUP-ZONE"
+        "MDC-SUPCTX/1"
       ],
       "note": "Historical indexes only; no independent source adjudication, review, or served status is inferred."
     },
     {
       "cell": "thien_hinh:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3501,12 +3842,14 @@
     {
       "cell": "thien_hinh:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3517,12 +3860,14 @@
     {
       "cell": "thien_hinh:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3533,12 +3878,14 @@
     {
       "cell": "thien_hinh:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3549,11 +3896,13 @@
     {
       "cell": "thien_hinh:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3564,11 +3913,13 @@
     {
       "cell": "thien_hinh:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3579,11 +3930,13 @@
     {
       "cell": "thien_hinh:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3594,12 +3947,14 @@
     {
       "cell": "thien_hinh:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3610,11 +3965,13 @@
     {
       "cell": "thien_hinh:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3625,11 +3982,13 @@
     {
       "cell": "thien_hinh:phu_the",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3640,12 +3999,14 @@
     {
       "cell": "thien_hinh:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3656,33 +4017,38 @@
     {
       "cell": "thien_dieu:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [
         "P2:thien_dieu:menh:1"
       ],
       "registeredUnits": [],
       "pendingDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
         "OD-SUP-THAN-01#Q1b",
         "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY"
       ],
       "requiredContracts": [
-        "MDC-SUPCTX/1#SUP-ZONE"
+        "MDC-SUPCTX/1"
       ],
       "note": "Historical indexes only; no independent source adjudication, review, or served status is inferred."
     },
     {
       "cell": "thien_dieu:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3693,12 +4059,14 @@
     {
       "cell": "thien_dieu:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3709,12 +4077,14 @@
     {
       "cell": "thien_dieu:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3725,12 +4095,14 @@
     {
       "cell": "thien_dieu:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3741,11 +4113,13 @@
     {
       "cell": "thien_dieu:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3756,11 +4130,13 @@
     {
       "cell": "thien_dieu:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3771,12 +4147,14 @@
     {
       "cell": "thien_dieu:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3787,12 +4165,14 @@
     {
       "cell": "thien_dieu:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3803,12 +4183,14 @@
     {
       "cell": "thien_dieu:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3819,12 +4201,14 @@
     {
       "cell": "thien_dieu:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3835,12 +4219,14 @@
     {
       "cell": "thien_dieu:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3851,11 +4237,13 @@
     {
       "cell": "thai_tue:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "RELEASED"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "RELEASED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -3872,11 +4260,13 @@
     {
       "cell": "thai_tue:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3887,11 +4277,13 @@
     {
       "cell": "thai_tue:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3902,11 +4294,13 @@
     {
       "cell": "thai_tue:dien_trach",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3917,12 +4311,14 @@
     {
       "cell": "thai_tue:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3933,11 +4329,13 @@
     {
       "cell": "thai_tue:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3948,12 +4346,14 @@
     {
       "cell": "thai_tue:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3964,11 +4364,13 @@
     {
       "cell": "thai_tue:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3979,12 +4381,14 @@
     {
       "cell": "thai_tue:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -3995,12 +4399,14 @@
     {
       "cell": "thai_tue:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4011,11 +4417,13 @@
     {
       "cell": "thai_tue:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4026,12 +4434,14 @@
     {
       "cell": "thai_tue:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4042,11 +4452,13 @@
     {
       "cell": "tue_pha:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4057,11 +4469,13 @@
     {
       "cell": "tue_pha:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4072,11 +4486,13 @@
     {
       "cell": "tue_pha:phuc_duc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4087,11 +4503,13 @@
     {
       "cell": "tue_pha:dien_trach",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4102,11 +4520,13 @@
     {
       "cell": "tue_pha:quan_loc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4117,11 +4537,13 @@
     {
       "cell": "tue_pha:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4132,11 +4554,13 @@
     {
       "cell": "tue_pha:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4147,12 +4571,14 @@
     {
       "cell": "tue_pha:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4163,11 +4589,13 @@
     {
       "cell": "tue_pha:tai_bach",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4178,11 +4606,13 @@
     {
       "cell": "tue_pha:tu_tuc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4193,11 +4623,13 @@
     {
       "cell": "tue_pha:phu_the",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4208,11 +4640,13 @@
     {
       "cell": "tue_pha:huynh_de",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4223,11 +4657,13 @@
     {
       "cell": "tuong_quan:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "RELEASED"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "RELEASED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -4244,11 +4680,13 @@
     {
       "cell": "tuong_quan:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4259,12 +4697,14 @@
     {
       "cell": "tuong_quan:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4275,12 +4715,14 @@
     {
       "cell": "tuong_quan:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4291,12 +4733,14 @@
     {
       "cell": "tuong_quan:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4307,11 +4751,13 @@
     {
       "cell": "tuong_quan:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4322,12 +4768,14 @@
     {
       "cell": "tuong_quan:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4338,11 +4786,13 @@
     {
       "cell": "tuong_quan:tat_ach",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4353,12 +4803,14 @@
     {
       "cell": "tuong_quan:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4369,12 +4821,14 @@
     {
       "cell": "tuong_quan:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4385,11 +4839,13 @@
     {
       "cell": "tuong_quan:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4400,12 +4856,14 @@
     {
       "cell": "tuong_quan:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4416,12 +4874,14 @@
     {
       "cell": "phuc_binh:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4432,11 +4892,13 @@
     {
       "cell": "phuc_binh:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4447,12 +4909,14 @@
     {
       "cell": "phuc_binh:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4463,12 +4927,14 @@
     {
       "cell": "phuc_binh:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4479,12 +4945,14 @@
     {
       "cell": "phuc_binh:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4495,11 +4963,13 @@
     {
       "cell": "phuc_binh:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4510,12 +4980,14 @@
     {
       "cell": "phuc_binh:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4526,12 +4998,14 @@
     {
       "cell": "phuc_binh:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4542,11 +5016,13 @@
     {
       "cell": "phuc_binh:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4557,12 +5033,14 @@
     {
       "cell": "phuc_binh:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4573,11 +5051,13 @@
     {
       "cell": "phuc_binh:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4588,12 +5068,14 @@
     {
       "cell": "phuc_binh:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4604,11 +5086,13 @@
     {
       "cell": "dao_hoa:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4619,12 +5103,14 @@
     {
       "cell": "dao_hoa:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4635,12 +5121,14 @@
     {
       "cell": "dao_hoa:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4651,12 +5139,14 @@
     {
       "cell": "dao_hoa:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4667,12 +5157,14 @@
     {
       "cell": "dao_hoa:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4683,11 +5175,13 @@
     {
       "cell": "dao_hoa:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4698,12 +5192,14 @@
     {
       "cell": "dao_hoa:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4714,12 +5210,14 @@
     {
       "cell": "dao_hoa:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4730,12 +5228,14 @@
     {
       "cell": "dao_hoa:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4746,11 +5246,13 @@
     {
       "cell": "dao_hoa:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4761,11 +5263,13 @@
     {
       "cell": "dao_hoa:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4776,12 +5280,14 @@
     {
       "cell": "dao_hoa:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4792,11 +5298,13 @@
     {
       "cell": "hong_loan:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4807,12 +5315,14 @@
     {
       "cell": "hong_loan:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4823,12 +5333,14 @@
     {
       "cell": "hong_loan:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4839,12 +5351,14 @@
     {
       "cell": "hong_loan:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4855,12 +5369,14 @@
     {
       "cell": "hong_loan:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4871,12 +5387,16 @@
     {
       "cell": "hong_loan:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "RETRACTED_BY_P0_AUDIT"
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "RETRACTED_BY_P0_AUDIT"
+      },
+      "historicalSourceRetracted": true,
+      "retractionBasis": [
+        "P0_AUDIT_RETRACTED"
       ],
-      "historicalSourceRetracted": false,
+      "p0AuditStatus": "REQUIRES_HUMAN_ADJUDICATION",
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4887,12 +5407,14 @@
     {
       "cell": "hong_loan:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4903,12 +5425,14 @@
     {
       "cell": "hong_loan:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4919,12 +5443,14 @@
     {
       "cell": "hong_loan:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4935,11 +5461,13 @@
     {
       "cell": "hong_loan:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4950,12 +5478,14 @@
     {
       "cell": "hong_loan:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4966,12 +5496,14 @@
     {
       "cell": "hong_loan:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4982,11 +5514,13 @@
     {
       "cell": "dau_quan:menh",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -4997,11 +5531,13 @@
     {
       "cell": "dau_quan:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5012,11 +5548,13 @@
     {
       "cell": "dau_quan:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5027,11 +5565,13 @@
     {
       "cell": "dau_quan:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5042,11 +5582,13 @@
     {
       "cell": "dau_quan:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5057,11 +5599,13 @@
     {
       "cell": "dau_quan:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5072,11 +5616,13 @@
     {
       "cell": "dau_quan:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5087,11 +5633,13 @@
     {
       "cell": "dau_quan:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5102,11 +5650,13 @@
     {
       "cell": "dau_quan:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5117,11 +5667,13 @@
     {
       "cell": "dau_quan:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5132,11 +5684,13 @@
     {
       "cell": "dau_quan:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5147,11 +5701,13 @@
     {
       "cell": "dau_quan:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5162,12 +5718,14 @@
     {
       "cell": "thien_khoc:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:thien_khoc:menh:1"
       ],
@@ -5184,12 +5742,14 @@
     {
       "cell": "thien_khoc:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:thien_khoc:phu_mau:1"
       ],
@@ -5206,12 +5766,14 @@
     {
       "cell": "thien_khoc:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5222,12 +5784,14 @@
     {
       "cell": "thien_khoc:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5238,12 +5802,14 @@
     {
       "cell": "thien_khoc:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5254,12 +5820,14 @@
     {
       "cell": "thien_khoc:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5270,11 +5838,13 @@
     {
       "cell": "thien_khoc:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5285,11 +5855,13 @@
     {
       "cell": "thien_khoc:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5300,12 +5872,14 @@
     {
       "cell": "thien_khoc:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave13": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5316,12 +5890,14 @@
     {
       "cell": "thien_khoc:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5332,11 +5908,13 @@
     {
       "cell": "thien_khoc:phu_the",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5347,11 +5925,13 @@
     {
       "cell": "thien_khoc:huynh_de",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5362,12 +5942,14 @@
     {
       "cell": "thien_hu:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:thien_hu:menh:1"
       ],
@@ -5384,12 +5966,14 @@
     {
       "cell": "thien_hu:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [
         "P2:thien_hu:phu_mau:1"
       ],
@@ -5406,12 +5990,14 @@
     {
       "cell": "thien_hu:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5422,12 +6008,14 @@
     {
       "cell": "thien_hu:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5438,12 +6026,14 @@
     {
       "cell": "thien_hu:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5454,12 +6044,14 @@
     {
       "cell": "thien_hu:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5470,11 +6062,13 @@
     {
       "cell": "thien_hu:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5485,11 +6079,13 @@
     {
       "cell": "thien_hu:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_READY",
-        "SOURCE_READY"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_READY",
+        "wave3": "SOURCE_READY"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5500,12 +6096,14 @@
     {
       "cell": "thien_hu:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave13": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5516,12 +6114,14 @@
     {
       "cell": "thien_hu:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5532,11 +6132,13 @@
     {
       "cell": "thien_hu:phu_the",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5547,11 +6149,13 @@
     {
       "cell": "thien_hu:huynh_de",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5562,12 +6166,14 @@
     {
       "cell": "dai_hao:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5578,11 +6184,13 @@
     {
       "cell": "dai_hao:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5593,12 +6201,14 @@
     {
       "cell": "dai_hao:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5609,12 +6219,14 @@
     {
       "cell": "dai_hao:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5625,12 +6237,14 @@
     {
       "cell": "dai_hao:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5641,12 +6255,14 @@
     {
       "cell": "dai_hao:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5657,12 +6273,14 @@
     {
       "cell": "dai_hao:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5673,12 +6291,14 @@
     {
       "cell": "dai_hao:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5689,12 +6309,14 @@
     {
       "cell": "dai_hao:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5705,12 +6327,14 @@
     {
       "cell": "dai_hao:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5721,12 +6345,14 @@
     {
       "cell": "dai_hao:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5737,12 +6363,14 @@
     {
       "cell": "dai_hao:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5753,12 +6381,14 @@
     {
       "cell": "tieu_hao:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5769,11 +6399,13 @@
     {
       "cell": "tieu_hao:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5784,12 +6416,14 @@
     {
       "cell": "tieu_hao:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5800,12 +6434,14 @@
     {
       "cell": "tieu_hao:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave13": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5816,12 +6452,14 @@
     {
       "cell": "tieu_hao:quan_loc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5832,12 +6470,14 @@
     {
       "cell": "tieu_hao:no_boc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5848,12 +6488,14 @@
     {
       "cell": "tieu_hao:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5864,12 +6506,14 @@
     {
       "cell": "tieu_hao:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5880,12 +6524,14 @@
     {
       "cell": "tieu_hao:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5896,12 +6542,14 @@
     {
       "cell": "tieu_hao:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5912,12 +6560,14 @@
     {
       "cell": "tieu_hao:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5928,12 +6578,14 @@
     {
       "cell": "tieu_hao:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5944,12 +6596,14 @@
     {
       "cell": "co_than:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5960,13 +6614,17 @@
     {
       "cell": "co_than:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "RETRACTED_WRONG_STAR_SUBJECT",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "RETRACTED_WRONG_STAR_SUBJECT",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": true,
+      "retractionBasis": [
+        "WAVE4_WRONG_STAR_SUBJECT"
+      ],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5977,12 +6635,14 @@
     {
       "cell": "co_than:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -5993,13 +6653,17 @@
     {
       "cell": "co_than:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "RETRACTED_WRONG_STAR_SUBJECT",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "RETRACTED_WRONG_STAR_SUBJECT",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": true,
+      "retractionBasis": [
+        "WAVE4_WRONG_STAR_SUBJECT"
+      ],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6010,11 +6674,13 @@
     {
       "cell": "co_than:quan_loc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6025,11 +6691,13 @@
     {
       "cell": "co_than:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6040,11 +6708,13 @@
     {
       "cell": "co_than:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6055,12 +6725,14 @@
     {
       "cell": "co_than:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6071,12 +6743,14 @@
     {
       "cell": "co_than:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6087,13 +6761,17 @@
     {
       "cell": "co_than:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "RETRACTED_WRONG_STAR_SUBJECT",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "RETRACTED_WRONG_STAR_SUBJECT",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": true,
+      "retractionBasis": [
+        "WAVE4_WRONG_STAR_SUBJECT"
+      ],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6104,13 +6782,17 @@
     {
       "cell": "co_than:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "RETRACTED_WRONG_STAR_SUBJECT",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "RETRACTED_WRONG_STAR_SUBJECT",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": true,
+      "retractionBasis": [
+        "WAVE4_WRONG_STAR_SUBJECT"
+      ],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6121,12 +6803,14 @@
     {
       "cell": "co_than:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6137,12 +6821,14 @@
     {
       "cell": "qua_tu:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave12": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6153,12 +6839,14 @@
     {
       "cell": "qua_tu:phu_mau",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6169,12 +6857,14 @@
     {
       "cell": "qua_tu:phuc_duc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6185,12 +6875,14 @@
     {
       "cell": "qua_tu:dien_trach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave9": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6201,11 +6893,13 @@
     {
       "cell": "qua_tu:quan_loc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6216,11 +6910,13 @@
     {
       "cell": "qua_tu:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6231,11 +6927,13 @@
     {
       "cell": "qua_tu:thien_di",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6246,12 +6944,14 @@
     {
       "cell": "qua_tu:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6262,12 +6962,14 @@
     {
       "cell": "qua_tu:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6278,12 +6980,14 @@
     {
       "cell": "qua_tu:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6294,12 +6998,14 @@
     {
       "cell": "qua_tu:phu_the",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave10": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6310,12 +7016,14 @@
     {
       "cell": "qua_tu:huynh_de",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave11": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6326,11 +7034,13 @@
     {
       "cell": "kiep_sat:menh",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "RELEASED"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "RELEASED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -6347,11 +7057,13 @@
     {
       "cell": "kiep_sat:phu_mau",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6362,11 +7074,13 @@
     {
       "cell": "kiep_sat:phuc_duc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6377,11 +7091,13 @@
     {
       "cell": "kiep_sat:dien_trach",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6392,11 +7108,13 @@
     {
       "cell": "kiep_sat:quan_loc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6407,11 +7125,13 @@
     {
       "cell": "kiep_sat:no_boc",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6422,11 +7142,13 @@
     {
       "cell": "kiep_sat:thien_di",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6437,11 +7159,13 @@
     {
       "cell": "kiep_sat:tat_ach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "RELEASED",
-        "RELEASED"
-      ],
+      "earlierStatuses": {
+        "wave2": "RELEASED",
+        "wave3": "RELEASED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [
@@ -6458,11 +7182,13 @@
     {
       "cell": "kiep_sat:tai_bach",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "SOURCE_LIMITED",
-        "SOURCE_LIMITED"
-      ],
+      "earlierStatuses": {
+        "wave2": "SOURCE_LIMITED",
+        "wave3": "SOURCE_LIMITED"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6473,12 +7199,14 @@
     {
       "cell": "kiep_sat:tu_tuc",
       "censusWave14Status": "SOURCE_RESEARCHED",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE",
-        "BLOCKED_WITH_EVIDENCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE",
+        "wave4": "BLOCKED_WITH_EVIDENCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6489,11 +7217,13 @@
     {
       "cell": "kiep_sat:phu_the",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
@@ -6504,11 +7234,13 @@
     {
       "cell": "kiep_sat:huynh_de",
       "censusWave14Status": "EXHAUSTED_ZERO_LEGITIMATE_HITS",
-      "earlierStatuses": [
-        "NO_SOURCE",
-        "NO_SOURCE"
-      ],
+      "earlierStatuses": {
+        "wave2": "NO_SOURCE",
+        "wave3": "NO_SOURCE"
+      },
       "historicalSourceRetracted": false,
+      "retractionBasis": [],
+      "p0AuditStatus": null,
       "preparedCohortUnits": [],
       "authoredSpecUnits": [],
       "registeredUnits": [],
