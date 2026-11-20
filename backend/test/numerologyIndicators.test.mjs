@@ -67,4 +67,28 @@ assert.equal(zero.metrics.lifePath.value, 4);
 assert.equal(zero.metrics.expression.value, 4);
 assert.equal(zero.indicators.bridges[0].value, 0);
 
+// Hand-derived from BOB LEE = 2+6+2 + 3+5+5. This checks all five
+// indicators together, including ties, zero and an unreduced master operand.
+const leap = calculateNumerology({ birthDate: { year: 2000, month: 2, day: 29 }, fullName: 'Bob Lee', targetDate: '2021-02-28' }, today);
+assert.deepEqual(leap.indicators.hiddenPassion.values, [2, 5]);
+assert.equal(leap.indicators.hiddenPassion.count, 2);
+assert.deepEqual(leap.indicators.karmicLessons.values, [1, 4, 7, 8, 9]);
+assert.deepEqual(leap.indicators.balance.initials.map(item => item.value), [2, 3]);
+assert.equal(leap.indicators.balance.value, 5);
+assert.equal(leap.indicators.rationalThought.nameReduced, 1); // BOB: 10 -> 1
+assert.equal(leap.indicators.rationalThought.value, 3); // 1+29 = 30 -> 3
+assert.deepEqual(leap.indicators.rationalThought.steps, [
+    { input: 10, digits: [1, 0], output: 1 },
+    { input: 30, digits: [3, 0], output: 3 }
+]);
+assert.deepEqual(leap.indicators.bridges.map(item => item.value), [1, 0, 5]);
+assert.deepEqual(leap.indicators.bridges[2].operands, [6, 11]);
+assert.deepEqual(leap.pinnacles.periods.map(item => item.challenge.value), [0, 0, 0, 0]);
+assert.equal(leap.pinnacles.completedAge, 20);
+assert.equal(calculateNumerology({ birthDate: { year: 2000, month: 2, day: 29 }, targetDate: '2021-03-01' }, today).pinnacles.completedAge, 21);
+for (const period of leap.pinnacles.periods) {
+    assert.equal(period.challenge.meaning, null);
+    assert.equal(period.challenge.meaningStatus, 'withheld');
+}
+
 console.log('numerology indicators: frequency, initials, rational thought, and published-core bridges passed');
