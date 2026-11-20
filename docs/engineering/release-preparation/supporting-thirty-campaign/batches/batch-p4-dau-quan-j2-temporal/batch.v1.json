@@ -1,0 +1,3103 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-p4-dau-quan-j2-temporal",
+  "campaign": "supporting-thirty-campaign",
+  "tier": "TIER_3_TEMPORAL_D7_GATED",
+  "status": "PENDING_MDC_D7_AND_SUP_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "authoringOwnership": "Antigravity Anti 2 Supporting Knowledge",
+  "description": "30-star campaign Batch P4: 11 non-Mệnh Đẩu Quân J2 temporal-gated specs (J2:575..846), strictly preserving MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL boundary, closed SUP-SHA/SUP-SISHA prerequisite sets, uniform OD-SUP-VERB-HAO-01 coverage on 逢/遇, mandatory OD-H5 Tử Tức & Phụ Mẫu notices, and SA-09 Group 2 cross-references.",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPSET/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPSET/1#SUP-JI",
+    "MDC-SUPSET/1#SUP-SHA",
+    "MDC-SUPSET/1#SUP-SISHA"
+  ],
+  "requiredExtendedBlockers": [
+    "MDC-D2/1",
+    "MDC-D3/1",
+    "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+    "MDC-SUPSET/1#SUP-SHA",
+    "MDC-SUPSET/1#SUP-SISHA",
+    "OD-SRC-TB-01",
+    "OD-SUP-EXING-EX-01",
+    "OD-SUP-NATAL-HOST-SENSITIVITY",
+    "OD-SUP-VERB-HAO-01",
+    "OD-SUP-XIONG-EX-01"
+  ],
+  "candidateCount": 11,
+  "distinctCellCount": 11,
+  "verifiedWitnessControlCount": 22,
+  "distinctCells": [
+    "dau_quan:huynh_de",
+    "dau_quan:phu_the",
+    "dau_quan:tu_tuc",
+    "dau_quan:tai_bach",
+    "dau_quan:tat_ach",
+    "dau_quan:thien_di",
+    "dau_quan:no_boc",
+    "dau_quan:quan_loc",
+    "dau_quan:dien_trach",
+    "dau_quan:phuc_duc",
+    "dau_quan:phu_mau"
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:dau_quan:huynh_de:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46aHV5bmhfZGU6MQ",
+      "starId": "dau_quan",
+      "palace": "huynh_de",
+      "cell": "dau_quan:huynh_de",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "KIN"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 575,
+        "endLine": 575,
+        "clause": "鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，逢兇殺有刑者不見刑主有兄弟爭鬥。",
+        "lfSpanSha256": "8af32a4a6ef8588bc9f337de3109ebd548ed322347caf6700af90f7c93fddfe3",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Huynh Đệ), sách cổ viết sao Đẩu Quân lưu hành đi qua cung Huynh Đệ mà gặp cát tinh thì anh chị em hòa thuận trong năm đó.",
+          "Ngược lại, nếu gặp hung sát có hình thương nhưng không rơi vào trường hợp miễn hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Huynh Đệ cùng điều kiện gặp cát tinh hoặc hung sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Huynh Đệ đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung sát và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "“Quá độ” chỉ sự vận hành theo năm của sao Đẩu Quân đi qua cung; câu văn xét hiệu ứng lưu niên trong một năm chứ không phải sao tọa thủ cố định trên lá số gốc.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Huynh Đệ theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung sát trong nguyên văn Đẩu Quân tại cung Huynh Đệ; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ tại cung Huynh Đệ gặp cát tinh thì anh chị em hòa thuận một năm."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung sát có hình thương thì chủ anh chị em tranh đấu."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Huynh Đệ), sách cổ viết sao Đẩu Quân lưu hành đi qua cung Huynh Đệ mà gặp cát tinh thì anh chị em hòa thuận trong năm đó.",
+          "sourceLine": "J2:575",
+          "sourceClause": "鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung sát có hình thương nhưng không rơi vào trường hợp miễn hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa.",
+          "sourceLine": "J2:575",
+          "sourceClause": "逢兇殺有刑者不見刑主有兄弟爭鬥。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "101414f59159228d6f6079aee732f637cb98e77449ef606054cbc1f80ab6a7ed",
+        "conditionVi": "010f9ed26c0725bc9e1f5d5f73b3a53757f4393912fc1e1c72d28386bbf9c6a7",
+        "exclusionVi": "68742815a41bfe8916c52e6baeb6ed970663afcbc4f58e935fc87a8bcfa310c6",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "637d096d5c81e583d0b62d65b9f7c681d5a3e9341f9318df7dcd6915350bc1ee",
+        "relationNoticeVi": "b5aad150705321df3c1b321870fddccc728e38f62fa571330fc53dd58feb56ab",
+        "attributionVi": "cb94f77f803c259f5f2fa063a512ac8733754394b844ce4fe787fb378e86c6a6",
+        "sourceDisclosureVi": "9ad7d610eccf16c4106722d30e32da276d07038a4214b02df9d2c0f0cc7b23b2"
+      },
+      "paragraphSha256List": [
+        "0a10497fe5fd99c81163688322235f413a78ef9c6699c96a8db6170e19e4fce8",
+        "fc623e660b8e202511933ea4ed1a8325a1554e0ef9ca6eb4cab0935a1fe3a491"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:huynh_de:1",
+          "starId": "dau_quan",
+          "palace": "huynh_de",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "huynh_de",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "XIONG_SHA_UNRESOLVED_TOKEN",
+          "EXCEPTION_HUU_HINH_GIA_NOT_HINH"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": true,
+            "palaceStars": [
+              "long_duc",
+              "thien_giai",
+              "thien_quy",
+              "tam_thai",
+              "thien_tai",
+              "thien_quan",
+              "phi_liem",
+              "dia_khong",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeBranchName": "Tí",
+            "oppositeStars": [
+              "thai_am",
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "hoa_khoa",
+              "thien_thuong",
+              "thien_khong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung huynh_de, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_am",
+              "luc_si",
+              "phuong_cac",
+              "thien_y",
+              "giai_than",
+              "thien_tai",
+              "thien_tho",
+              "hoa_khoa",
+              "da_la",
+              "thai_tue",
+              "dia_khong",
+              "dia_kiep",
+              "thien_dieu"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "thien_co",
+              "hi_than",
+              "thien_viet",
+              "thien_ma",
+              "dia_giai",
+              "duong_phu",
+              "thien_phuc",
+              "tue_pha",
+              "thien_hu",
+              "thien_thuong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@huynh_de"
+            ],
+            "note": "Không có Đẩu Quân tại cung huynh_de -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "b52b078c2252abdbb91b628fcdd1e94b2f8244271754da08693d3736ba2c04f0",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:phu_the:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46cGh1X3RoZTox",
+      "starId": "dau_quan",
+      "palace": "phu_the",
+      "cell": "dau_quan:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "FAMILY"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 599,
+        "endLine": 599,
+        "clause": "鬥君過度在妻宮逢吉星妻妾美無災克，逢惡星妻妾有災厄，又看人本命妻宮若克妻者的主其年刑傷妻妾，若不克者可斷其年有災。",
+        "lfSpanSha256": "19775bd0aa4efe26addbe033cb9f3733598174c244384937fcd15957eec93782",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ viết sao Đẩu Quân quá độ tại cung Phu Thê mà gặp cát tinh thì gia đạo vợ chồng yên ổn, tốt đẹp và không gặp tai khắc trong năm.",
+          "Nếu gặp ác tinh thì vợ chồng có tai ách; sách còn dặn phải xét cung Phu Thê gốc trên lá số: nếu vốn có cách khắc vợ thì năm đó chủ hình thương vợ, còn nếu gốc không khắc thì cũng có thể luận năm đó có tai trở."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Thê Thiếp cùng điều kiện gặp cát tinh hoặc ác tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Phu Thê đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, ác tinh và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Nguyên văn nhắc rõ việc đối chiếu với “bản mệnh thê cung” (cung Phu Thê cố định trên lá số gốc) để phân biệt mức độ tai trở hay hình thương trong năm.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Phu Thê theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thê Thiếp.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp ác tinh trong nguyên văn Đẩu Quân tại cung Thê Thiếp; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ tại cung Phu Thê gặp cát tinh thì vợ chồng tốt đẹp không tai khắc."
+        ],
+        "adverseClausesVi": [
+          "Gặp ác tinh thì vợ chồng có tai ách; tùy cung Phu Thê gốc có cách khắc hay không mà năm đó hình thương hoặc có tai trở."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ viết sao Đẩu Quân quá độ tại cung Phu Thê mà gặp cát tinh thì gia đạo vợ chồng yên ổn, tốt đẹp và không gặp tai khắc trong năm.",
+          "sourceLine": "J2:599",
+          "sourceClause": "鬥君過度在妻宮逢吉星妻妾美無災克，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu gặp ác tinh thì vợ chồng có tai ách; sách còn dặn phải xét cung Phu Thê gốc trên lá số: nếu vốn có cách khắc vợ thì năm đó chủ hình thương vợ, còn nếu gốc không khắc thì cũng có thể luận năm đó có tai trở.",
+          "sourceLine": "J2:599",
+          "sourceClause": "逢惡星妻妾有災厄，又看人本命妻宮若克妻者的主其年刑傷妻妾，若不克者可斷其年有災。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "b6a68cca81554199a2c7caac3bbb2f5df8e1c8475ef549d9adf5aacb50e24432",
+        "conditionVi": "fd9622799d1d48c4b65670fa6f57023833910282a1a66cbe58d70df28dd2cc7e",
+        "exclusionVi": "f1fc6ddad80bdd4bfff54454a29ae74700ee9f082786e0959649e133c8e412f5",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "9fb121eea5cb32f16ce8c115f2c7a16350f6c7b23bf8180d48e7f3873646d72f",
+        "relationNoticeVi": "9514c457a3590729787f65d99881e620739436bea48112e2e9c54420071980a8",
+        "attributionVi": "5feaba52f19bb15208eefef9aefb8397e5105ad6a287ac001e3931d2fa3dc2bc",
+        "sourceDisclosureVi": "d7e7f14cfce1e02a693f0f3cdc432be79512d7491d6284c860f6942735ca8ac5"
+      },
+      "paragraphSha256List": [
+        "62aa85d8d6a08aba13d3a09fa77f75b6a8eb87a009f7aa981998d03dbf9b7e8f",
+        "c2d9145eac730546fbd68dc81437f2bfab53a9dcaa5c5ba4f03bcd2e4976d1b5"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:phu_the:1",
+          "starId": "dau_quan",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "EXING_SET_SCOPE",
+          "NATAL_PHU_THE_CROSS_PALACE_CONDITION"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D2/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 3,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": true,
+            "palaceStars": [
+              "thai_am",
+              "thien_dong",
+              "thanh_long",
+              "thai_tue",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeBranchName": "Ngọ",
+            "oppositeStars": [
+              "thai_phu",
+              "bat_toa",
+              "benh_phu",
+              "tue_pha",
+              "thien_khoc",
+              "thien_hu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung phu_the, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "palaceStars": [
+              "thien_phu",
+              "liem_trinh",
+              "thanh_long",
+              "van_xuong",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "linh_tinh",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeBranchName": "Thìn",
+            "oppositeStars": [
+              "that_sat",
+              "van_khuc",
+              "hong_loan",
+              "nguyet_duc",
+              "benh_phu",
+              "tu_phu",
+              "thien_la"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@phu_the"
+            ],
+            "note": "Không có Đẩu Quân tại cung phu_the -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D2/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D2/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "b2337d0e4a2eeea8d231156b3299b45af3587049bb783abd08b593fc2de9ac08",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:tu_tuc:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46dHVfdHVjOjE",
+      "starId": "dau_quan",
+      "palace": "tu_tuc",
+      "cell": "dau_quan:tu_tuc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "odH5TuTucNoticeRequired": true,
+      "j2_604NoticeRequired": true,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "KIN"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 632,
+        "endLine": 632,
+        "clause": "鬥君在子女宮過度，逢吉子女昌盛，逢兇刑克或子破家。",
+        "lfSpanSha256": "a8b5c6af6c336af86db4daa259447eb311849d9d88ac52028d8349f04cc4f830",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tử Tức), sách cổ viết sao Đẩu Quân quá độ tại cung Tử Tức mà gặp cát tinh thì con cái hưng thịnh, xương thịnh.",
+          "Ngược lại, nếu gặp hung tinh thì sách luận chủ sự hình khắc hoặc con cái làm hao phá gia sản."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Tử Tức cùng điều kiện gặp cát tinh hoặc hung tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Tử Tức đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung tinh và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Câu văn đề cập Đẩu Quân vận hành quá độ qua cung Tử Tức theo chu kỳ thời gian; hai vế thuận và nghịch được giữ nguyên sắc thái cổ thư.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Tử Tức theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung tinh trong nguyên văn Đẩu Quân tại cung Tử Tức; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ tại cung Tử Tức gặp cát tinh thì con cái xương thịnh."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung tinh thì chủ hình khắc hoặc con làm phá gia."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tử Tức), sách cổ viết sao Đẩu Quân quá độ tại cung Tử Tức mà gặp cát tinh thì con cái hưng thịnh, xương thịnh.",
+          "sourceLine": "J2:632",
+          "sourceClause": "鬥君在子女宮過度，逢吉子女昌盛，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung tinh thì sách luận chủ sự hình khắc hoặc con cái làm hao phá gia sản.",
+          "sourceLine": "J2:632",
+          "sourceClause": "逢兇刑克或子破家。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "17d9215f91041b3a1e53dbeed882df17ba60a5a2e44cd50f55d056c2c64f2da3",
+        "conditionVi": "e38ee2b66bda5be8401f2c85a79fb5d9cd7c0544515c1ea493d94624cf2a332e",
+        "exclusionVi": "aead38ba6aa428c44a3c2e3f0d6057f945656f0cb5a9e91c819157e559635d49",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "3c620c92b2163a940318d0d3293efb7cc9cfb9c02fcc4b788ffdddf9a5fedef1",
+        "relationNoticeVi": "5e2a68c4b7e1927de5bc1c7b963abce94a3de2998e413b4a71bd5fa6ab3df5cf",
+        "attributionVi": "e752d66e61401f2594c6443c724ea28dfaa7cdfc861e6691e9f2e30be202bdc6",
+        "sourceDisclosureVi": "97fb2c1f2ff055019bdddcb431119e1a562f802f5ee822756d2ff602e5766ce0"
+      },
+      "paragraphSha256List": [
+        "a42b0abc754a33c1fff1ebdffec056fcba19f2def001cc9c1e89e295575f41df",
+        "2458c530a92592fba7be4e483eda3b43af0ea09007bdd57a8fb88cc591a5a78d"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:tu_tuc:1",
+          "starId": "dau_quan",
+          "palace": "tu_tuc",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "tu_tuc",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 1,
+              "year": 1984,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "that_sat",
+              "hi_than",
+              "van_xuong",
+              "thien_viet",
+              "thien_ma",
+              "duong_phu",
+              "thien_tho",
+              "thien_phuc",
+              "tue_pha",
+              "thien_hu",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeBranchName": "Hợi",
+            "oppositeStars": [
+              "thien_phu",
+              "luc_si",
+              "huu_bat",
+              "phuong_cac",
+              "giai_than",
+              "thai_phu",
+              "da_la",
+              "thai_tue"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung tu_tuc, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "palaceStars": [
+              "tieu_hao",
+              "dieu_khach",
+              "hoa_tinh",
+              "pha_toai"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeBranchName": "Mão",
+            "oppositeStars": [
+              "thai_duong",
+              "thien_luong",
+              "quan_phu_f9",
+              "thien_khoi",
+              "long_tri",
+              "van_tinh",
+              "dai_hao"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@tu_tuc"
+            ],
+            "note": "Không có Đẩu Quân tại cung tu_tuc -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "675b22857544e5cf8ad9a3c6802d8d613760672fbb388e92c93e905b49a8d42b",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:tai_bach:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46dGFpX2JhY2g6MQ",
+      "starId": "dau_quan",
+      "palace": "tai_bach",
+      "cell": "dau_quan:tai_bach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "WEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 662,
+        "endLine": 662,
+        "clause": "鬥君遇吉其月發財。遇兇惡空劫耗忌星其月損財，招口舌官非為財而逃。",
+        "lfSpanSha256": "1eba43404d3d04fdae5d2e028f669e1319378b22b60a1ce570c9f83d6bb41a9c",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tài Bạch), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì trong tháng đó phát tài.",
+          "Nếu gặp các sao hung ác, Địa Không, Địa Kiếp, hao và kỵ tinh thì trong tháng đó hao tổn tiền tài, chiêu chuyện khẩu thiệt, kiện tụng, vì tiền tài mà phải bỏ trốn."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Tài Bạch cùng điều kiện gặp cát tinh hoặc hung ác, Không Kiếp, hao và kỵ tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Tài Bạch đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung ác, Không Kiếp, hao và kỵ tinh và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Câu văn nhấn mạnh mốc thời gian “kỳ nguyệt” (tháng lưu hành) và liệt kê đồng thời Không Kiếp cùng sao hao, kỵ vốn cần tách riêng khỏi phép an bản cung cố định.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Tài Bạch theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung ác, Không Kiếp, hao và kỵ tinh trong nguyên văn Đẩu Quân tại cung Tài Bạch; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân lưu hành gặp cát tinh thì trong tháng đó phát tài."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung ác, Không Kiếp, hao, kỵ tinh thì tháng đó tổn tài, chiêu khẩu thiệt quan phi, vì tài mà bỏ trốn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tài Bạch), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì trong tháng đó phát tài.",
+          "sourceLine": "J2:662",
+          "sourceClause": "鬥君遇吉其月發財。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu gặp các sao hung ác, Địa Không, Địa Kiếp, hao và kỵ tinh thì trong tháng đó hao tổn tiền tài, chiêu chuyện khẩu thiệt, kiện tụng, vì tiền tài mà phải bỏ trốn.",
+          "sourceLine": "J2:662",
+          "sourceClause": "遇兇惡空劫耗忌星其月損財，招口舌官非為財而逃。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "02dd9c7557440661933192771e2256522b5704801d0283e15040707e700f93af",
+        "conditionVi": "c1f94f7aa1bd35ae9e41d1461c6287dd500e572a3a4d2b080f567a7a2f6857e8",
+        "exclusionVi": "75fb285df861cb194486686fc8fc918bc113a54fefe7a5142c865e9eeaa483e5",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "93f31d2db829e7287cdddd78169b6ea9abb19c5ce7dd3f9bbada6458be805ee6",
+        "relationNoticeVi": "c21f6e6d258a1c01e44bb7e64b0c8e4cd9913ccf7b533520bd55d3c884649c00",
+        "attributionVi": "57cf733d5408dad04f616da364f545dbaed49bb9aeee846cbbaf85ed955a470d",
+        "sourceDisclosureVi": "a160cdf71bc9f6da594432b5b14b69ebcc1ae905279e03bb8ea48ff5e75319e4"
+      },
+      "paragraphSha256List": [
+        "fc516a45497799b1ab0b1623f08a5bcfc3cb5b862b011a82412c691d357c45ac",
+        "a213e399b9e99456edaddfc3c7032a54579aa199e53195ecca632a9eb0632db1"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:tai_bach:1",
+          "starId": "dau_quan",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "HAO_KY_IDENTITY",
+          "KONG_JIE_AND_HAO_JI_SET"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 3,
+              "year": 1984,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "van_xuong",
+              "thien_tru",
+              "van_tinh",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "dau_quan",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeBranchName": "Hợi",
+            "oppositeStars": [
+              "thai_am",
+              "thai_phu",
+              "tieu_hao",
+              "truc_phu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung tai_bach, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "palaceStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@tai_bach"
+            ],
+            "note": "Không có Đẩu Quân tại cung tai_bach -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-EXING-EX-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "d28b37b618e3ecd2d51e0a66b204b05010cbd885d3f854f09e2c73bf34c7b11a",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:tat_ach:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46dGF0X2FjaDox",
+      "starId": "dau_quan",
+      "palace": "tat_ach",
+      "cell": "dau_quan:tat_ach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "HEALTH"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 686,
+        "endLine": 686,
+        "clause": "鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+        "lfSpanSha256": "714542f9160e2e8f00965b45dc4627ac20c2784e6d6cd82e31853091c3eab592",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tật Ách), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì thân tâm an ninh, trong năm không gặp tai ương.",
+          "Nếu gặp hung sát mà đương sự lại phạm điều kỵ theo năm sinh thì sách luận năm đó nhiều tai trở."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Tật Ách cùng điều kiện gặp cát tinh hoặc hung sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Tật Ách đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung sát và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Cụm từ “bản sinh nhân hữu úy kỵ” gắn đánh giá lưu niên với can chi năm sinh và sao Đẩu Quân theo năm, ngoài phạm vi an sao Đẩu Quân cố định.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Tật Ách theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung sát trong nguyên văn Đẩu Quân tại cung Tật Ách; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân lưu hành gặp cát tinh thì thân tâm an ninh, trong năm không tai họa."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung sát lại vướng điều kỵ theo năm sinh thì năm đó nhiều tai trở."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Tật Ách), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì thân tâm an ninh, trong năm không gặp tai ương.",
+          "sourceLine": "J2:686",
+          "sourceClause": "鬥君遇吉身心安寧其年無災。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Nếu gặp hung sát mà đương sự lại phạm điều kỵ theo năm sinh thì sách luận năm đó nhiều tai trở.",
+          "sourceLine": "J2:686",
+          "sourceClause": "遇兇殺本生人有畏忌其年多災。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "83025f3400ce7794a6d01824fce7e6ec9ecfc5fbe29a08c7ef8e1796b2fe1aef",
+        "conditionVi": "71cb51858b1e6802fd59e684c8603dae2471913901a4b34bfb3ef5e8338f739a",
+        "exclusionVi": "68742815a41bfe8916c52e6baeb6ed970663afcbc4f58e935fc87a8bcfa310c6",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "a4531edc914c809b3cde5a2cc4763a019fc0c37abf9a6b075d3bf7bab4c9921b",
+        "relationNoticeVi": "3eb57e5aef55ddbcfc6de75164216f1f4bc257d96713b3c0f223c0a298a3b19a",
+        "attributionVi": "e921127742898e3f45ced44586b48dcb96fb43c711dbe1bc1d994f441be820b7",
+        "sourceDisclosureVi": "85b52985dc4c5df260f149d319bfe8a57f3af6c7e6c1615b662dfb74df1dbd8d"
+      },
+      "paragraphSha256List": [
+        "81f8d6b6d15a7e9b85d932315015e94eb148e13a511e175f0bf4a1053398add5",
+        "94e10a040cac803144431ff3167ec5e12a8c51454115509e09893ecb12fdc58c"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:tat_ach:1",
+          "starId": "dau_quan",
+          "palace": "tat_ach",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "tat_ach",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "XIONG_SHA_UNRESOLVED_TOKEN",
+          "BEN_SHENG_REN_YOU_WEI_JI_OPERAND"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-NATAL-HOST-SENSITIVITY",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": true,
+            "palaceStars": [
+              "pha_quan",
+              "hong_loan",
+              "thien_quy",
+              "nguyet_duc",
+              "hoa_loc",
+              "benh_phu",
+              "tu_phu",
+              "dau_quan",
+              "thien_su",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeBranchName": "Tuất",
+            "oppositeStars": [
+              "tu_vi",
+              "thien_tuong",
+              "thanh_long",
+              "thien_hy",
+              "an_quang",
+              "thien_tru",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung tat_ach, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "palaceStars": [
+              "tau_thu",
+              "hoa_cai",
+              "bach_ho",
+              "thien_khoc",
+              "thien_hinh",
+              "thien_su"
+            ],
+            "oppositeBranchId": 2,
+            "oppositeBranchName": "Sửu",
+            "oppositeStars": [
+              "cu_mon",
+              "thien_dong",
+              "an_quang",
+              "thien_quy",
+              "hoa_quyen",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "tang_mon",
+              "dau_quan"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@tat_ach"
+            ],
+            "note": "Không có Đẩu Quân tại cung tat_ach -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-NATAL-HOST-SENSITIVITY",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-NATAL-HOST-SENSITIVITY",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "488cfb401394f5ad70d73b8e459427b60b595c4729be37a4a05531c4c0f26dd6",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:thien_di:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46dGhpZW5fZGk6MQ",
+      "starId": "dau_quan",
+      "palace": "thien_di",
+      "cell": "dau_quan:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "TRAVEL"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 711,
+        "endLine": 711,
+        "clause": "鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+        "lfSpanSha256": "4f1b4be2493cb98745ed58a7ede2ba977fd447f70d06a719af2de25a91a58fcb",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thiên Di), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì trong sự di chuyển, biến động gặp điều cát lợi.",
+          "Ngược lại, nếu gặp hung sát thì trong lúc di chuyển có chuyện khẩu thiệt, thị phi."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Thiên Di cùng điều kiện gặp cát tinh hoặc hung sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Thiên Di đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung sát và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "“Động trung cát” và “động trung hữu khẩu thiệt” mô tả diễn biến khi đi lại hay thay đổi môi trường trong kỳ hạn có Đẩu Quân quá độ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Thiên Di theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung sát trong nguyên văn Đẩu Quân tại cung Thiên Di; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ gặp cát tinh thì trong vận động, đi lại được cát lợi."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung sát thì trong lúc vận động, đi lại có chuyện khẩu thiệt."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thiên Di), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì trong sự di chuyển, biến động gặp điều cát lợi.",
+          "sourceLine": "J2:711",
+          "sourceClause": "鬥君過度遇吉動中吉，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung sát thì trong lúc di chuyển có chuyện khẩu thiệt, thị phi.",
+          "sourceLine": "J2:711",
+          "sourceClause": "遇兇殺動中有口舌。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "f1750d49fd7184703c1ec177fa55701e18d42be9399d7fb070ac8499faac07ee",
+        "conditionVi": "4796e5bc55be538da334d736606dedbd6d0b986911368241dec9c6eedfc3baea",
+        "exclusionVi": "68742815a41bfe8916c52e6baeb6ed970663afcbc4f58e935fc87a8bcfa310c6",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "e2187a172803a87d597a9f04e4aef6f53f1b1720d9f136d7268572258ca39565",
+        "relationNoticeVi": "c19c015f90e06e7f05f5178f06a16ed1adceaafffe3f1d76bf3a500ba21a8bc5",
+        "attributionVi": "ea95eccc3e2588baf48c947daa76ef700d13b4b61aa389caa144c319bf780284",
+        "sourceDisclosureVi": "7e4785aef99d03ca6e77de580ab0e267d80b784b9434818a605e7e7f25539c65"
+      },
+      "paragraphSha256List": [
+        "c42b0d35074e70a020ca2b1d8b7c732f09fc4e9090a1eda61ecb3724e38ab172",
+        "54d59e3d9fa78c9530a0d61c09303e3e21ee2c657e30eb06b9dad9895512192e"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:thien_di:1",
+          "starId": "dau_quan",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "thien_di",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "XIONG_SHA_UNRESOLVED_TOKEN"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 3,
+              "year": 1984,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "thien_tuong",
+              "quan_phu_f9",
+              "long_tri",
+              "hoa_cai",
+              "phuc_binh",
+              "dia_kiep",
+              "dau_quan",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeBranchName": "Tuất",
+            "oppositeStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuong_cac",
+              "giai_than",
+              "thien_tai",
+              "hoa_quyen",
+              "dieu_khach",
+              "qua_tu",
+              "thien_hinh",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung thien_di, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "palaceStars": [
+              "tu_vi",
+              "long_duc",
+              "thien_giai",
+              "thai_phu",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem"
+            ],
+            "oppositeBranchId": 1,
+            "oppositeBranchName": "Tí",
+            "oppositeStars": [
+              "tham_lang",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "thien_khong",
+              "hoa_ky"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@thien_di"
+            ],
+            "note": "Không có Đẩu Quân tại cung thien_di -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "7bacfe7e7776eb46f5d43abd2a0bfb6f453ae178561c6855f2f3466d22d12f2b",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:no_boc:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46bm9fYm9jOjE",
+      "starId": "dau_quan",
+      "palace": "no_boc",
+      "cell": "dau_quan:no_boc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "SOCIAL"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 736,
+        "endLine": 736,
+        "clause": "鬥君過度逢吉星則奴仆歸順。逢兇忌耗殺或恨主而走，或兇奴仆而招是非。",
+        "lfSpanSha256": "b588f68e07c9297a54d2b185073d97dd59c0fb6b412fcc0291bafa596d2eb918",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Nô Bộc), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì người dưới, tôi tớ quy thuận.",
+          "Ngược lại, nếu gặp hung, kỵ, hao, sát thì sách luận người dưới hoặc oán giận chủ mà bỏ đi, hoặc gây điều hung hại liên quan đến tôi tớ khiến vướng thị phi."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Nô Bộc cùng điều kiện gặp cát tinh hoặc hung, kỵ, hao và sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Nô Bộc đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung, kỵ, hao và sát và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Bên cạnh yếu tố vận hạn quá độ của Đẩu Quân, vế bất lợi còn phụ thuộc định danh của sao hao, kỵ và tổ hợp hung sát.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Nô Bộc theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung, kỵ, hao và sát trong nguyên văn Đẩu Quân tại cung Nô Bộc; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ gặp cát tinh thì người dưới quy thuận."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung, kỵ, hao, sát thì người dưới hoặc oán chủ mà bỏ đi, hoặc gây điều hung hại liên quan đến tôi tớ và chuốc thị phi."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Nô Bộc), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì người dưới, tôi tớ quy thuận.",
+          "sourceLine": "J2:736",
+          "sourceClause": "鬥君過度逢吉星則奴仆歸順。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung, kỵ, hao, sát thì sách luận người dưới hoặc oán giận chủ mà bỏ đi, hoặc gây điều hung hại liên quan đến tôi tớ khiến vướng thị phi.",
+          "sourceLine": "J2:736",
+          "sourceClause": "逢兇忌耗殺或恨主而走，或兇奴仆而招是非。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "c8d538e0b29fca5a73a3407593a2ea78244b1317ba94d2d7eb9b51a08f8ba8c0",
+        "conditionVi": "d012ffb2d627923d1b1157ef9c719d0799375934422c7e4da4a7be047722a82f",
+        "exclusionVi": "0226ac0135bac6cf34785d4e9f01a364fb1cfe90500708171fd417abf65f5919",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "9993adc7e3f27871367a47cef72ff04a1d7dc9db052b5071dc054f2a746b9726",
+        "relationNoticeVi": "8aa17bd5f3aa54b6ad0ded083f278ac8556134719db61cf36691cdf5e836df82",
+        "attributionVi": "96144b49fc3df4991961cabc578b45ce9016fb478417f1b4780bbb8fd20fdab9",
+        "sourceDisclosureVi": "c14ddcfd0322141a3779f1827c8204b6f10a1053263a90ad6a2c2ca7dbe9697e"
+      },
+      "paragraphSha256List": [
+        "8caebdb49775ae6b8ee995e0a560779093fa61a77d4524e829379043d1ab6dc6",
+        "d87f9dd7ea1a111fb2897986ab3baefa091c393374fe97e3c6946dcf1097e6dd"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:no_boc:1",
+          "starId": "dau_quan",
+          "palace": "no_boc",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "no_boc",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "HAO_KY_IDENTITY",
+          "XIONG_SHA_UNRESOLVED_TOKEN"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "palaceStars": [
+              "tu_vi",
+              "tham_lang",
+              "quan_phu_f9",
+              "thien_khoi",
+              "long_tri",
+              "thien_quy",
+              "van_tinh",
+              "dai_hao",
+              "dau_quan",
+              "thien_thuong",
+              "hoa_ky"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeBranchName": "Dậu",
+            "oppositeStars": [
+              "thien_tai",
+              "tieu_hao",
+              "dieu_khach",
+              "dia_khong",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung no_boc, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "palaceStars": [
+              "thien_co",
+              "hi_than",
+              "thien_viet",
+              "thien_ma",
+              "dia_giai",
+              "duong_phu",
+              "thien_phuc",
+              "tue_pha",
+              "thien_hu",
+              "thien_thuong"
+            ],
+            "oppositeBranchId": 12,
+            "oppositeBranchName": "Hợi",
+            "oppositeStars": [
+              "thai_am",
+              "luc_si",
+              "phuong_cac",
+              "thien_y",
+              "giai_than",
+              "thien_tai",
+              "thien_tho",
+              "hoa_khoa",
+              "da_la",
+              "thai_tue",
+              "dia_khong",
+              "dia_kiep",
+              "thien_dieu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@no_boc"
+            ],
+            "note": "Không có Đẩu Quân tại cung no_boc -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "f02a27621c6e0a5559aa3f25ac355bf384847f3ea1976e1abd9d87fb7d5694d3",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:quan_loc:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46cXVhbl9sb2M6MQ",
+      "starId": "dau_quan",
+      "palace": "quan_loc",
+      "cell": "dau_quan:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "CAREER",
+          "WEALTH"
+        ],
+        "sa09SplitCrossReference": "Cross-references SA-09 Group 2 split dossier (batch-o-remaining-12-source-ready.v1.json) isolating classical temporal J2:764 (MDC-D7/1) from metadata-only T1-3.51 (OD-SRC-TB-01 / SUP-CTX2:dau_quan:quan_loc:T1-3.51)."
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 764,
+        "endLine": 764,
+        "clause": "鬥君遇吉其年月財官旺，逢兇忌財官不顯達，有勞祿奔波。",
+        "lfSpanSha256": "c48007d509ec1822c43f5ebccb8c90b4f6310942052844e84ae5591053216bf2",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Quan Lộc), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì trong năm và tháng đó tài lộc, quan vận cùng vượng.",
+          "Ngược lại, nếu gặp hung tinh và sao kỵ thì tài lộc, quan vận không hiển đạt, phải chịu cảnh lao lực, bôn ba vất vả."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Quan Lộc cùng điều kiện gặp cát tinh hoặc hung tinh và sao kỵ theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Quan Lộc đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung tinh và sao kỵ và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Câu văn ghi rõ mốc thời gian “kỳ niên nguyệt” (năm tháng lưu hành) nên được tách bạch hoàn toàn với lời luận bản cung Quan Lộc cố định và tách rời hồ sơ biên mục nguồn ngoài.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Quan Lộc theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung tinh và sao kỵ trong nguyên văn Đẩu Quân tại cung Quan Lộc; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân lưu hành gặp cát tinh thì năm tháng đó tài quan cùng vượng."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung tinh và sao kỵ thì tài quan không hiển đạt, lao lực bôn ba."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Quan Lộc), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì trong năm và tháng đó tài lộc, quan vận cùng vượng.",
+          "sourceLine": "J2:764",
+          "sourceClause": "鬥君遇吉其年月財官旺，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung tinh và sao kỵ thì tài lộc, quan vận không hiển đạt, phải chịu cảnh lao lực, bôn ba vất vả.",
+          "sourceLine": "J2:764",
+          "sourceClause": "逢兇忌財官不顯達，有勞祿奔波。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "51f231447db5f21ff2adf3c16f08578e3507760c7e0ec3850ffbd61d00fd886e",
+        "conditionVi": "2d355e0d8395327a3c327da31c1005946162027bbc85e57c2626b862925b8118",
+        "exclusionVi": "508589be51af86620bfdad5f1b0451dd8a67bd889f346e981851973171b7049a",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "ffef011ee42679c3e16c615f3c28227f76c29ba61973b57a96b1a0035f3f654d",
+        "relationNoticeVi": "1d27258475ece7a54e5f462986f05d16eedb358f2a33fb742efd3cd33591369c",
+        "attributionVi": "0b0f0f258a0613c504b0f8db8e093c9e5e15351a024c04adf55e95dc78110862",
+        "sourceDisclosureVi": "de2edbbe70fa8040e7539e1fb8d9fa6cd60e08dc64eee02ed533d926be4aa4f9"
+      },
+      "paragraphSha256List": [
+        "9dcbd91fb741e99687a50e968b8e09f1759d4b1370ecc31abd021ca5b16c0daa",
+        "1724ea4516155785a33703c6f55d4673cb0fe3d1b8f7037c27777e180409ff3b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:quan_loc:1",
+          "starId": "dau_quan",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "quan_loc",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "HAO_KY_IDENTITY"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SRC-TB-01",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 3,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_tuong",
+              "thieu_am",
+              "hong_loan",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeBranchName": "Dậu",
+            "oppositeStars": [
+              "liem_trinh",
+              "pha_quan",
+              "tau_thu",
+              "phuc_duc",
+              "dao_hoa",
+              "thien_hy",
+              "thai_phu",
+              "thien_phuc",
+              "thien_duc",
+              "hoa_loc",
+              "hoa_quyen",
+              "thien_hinh",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung quan_loc, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "palaceStars": [
+              "that_sat",
+              "van_khuc",
+              "hong_loan",
+              "nguyet_duc",
+              "benh_phu",
+              "tu_phu",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeBranchName": "Tuất",
+            "oppositeStars": [
+              "thien_phu",
+              "liem_trinh",
+              "thanh_long",
+              "van_xuong",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "linh_tinh",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@quan_loc"
+            ],
+            "note": "Không có Đẩu Quân tại cung quan_loc -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "SOURCE_READY",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SRC-TB-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SRC-TB-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "3e81028c5b13ff233d75de8dd489624cbaffdc20422a5a5a4f0ddf89fcd19c50",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:dien_trach:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46ZGllbl90cmFjaDox",
+      "starId": "dau_quan",
+      "palace": "dien_trach",
+      "cell": "dau_quan:dien_trach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "PROPERTY"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 788,
+        "endLine": 788,
+        "clause": "鬥君過度遇吉星其年田產倍進，逢兇殺忌耗退敗。",
+        "lfSpanSha256": "8c043363f58268b3c0590317baa568224ca779827b00edb8f226d11cf29739a5",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Điền Trạch), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì trong năm đó điền sản tăng tiến gấp bội.",
+          "Ngược lại, nếu gặp hung, sát, kỵ, hao thì sách luận điền sản suy giảm, thoái bại."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Điền Trạch cùng điều kiện gặp cát tinh hoặc hung, sát, kỵ và hao theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Điền Trạch đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung, sát, kỵ và hao và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "“Kỳ niên điền sản bội tiến” nêu kết quả theo chu kỳ năm khi Đẩu Quân quá độ, đồng thời vế nghịch còn phụ thuộc định danh sao hao, kỵ và tổ hợp hung sát.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Điền Trạch theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung, sát, kỵ và hao trong nguyên văn Đẩu Quân tại cung Điền Trạch; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ gặp cát tinh thì năm đó điền sản tăng tiến bội phần."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung, sát, kỵ, hao thì điền sản thoái bại."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Điền Trạch), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì trong năm đó điền sản tăng tiến gấp bội.",
+          "sourceLine": "J2:788",
+          "sourceClause": "鬥君過度逢吉星其年田產倍進，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung, sát, kỵ, hao thì sách luận điền sản suy giảm, thoái bại.",
+          "sourceLine": "J2:788",
+          "sourceClause": "逢兇殺忌耗退敗。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "53851b2bc36d125b83e22ad9d827c447f65f56cdc7725afaea5eff4793142eed",
+        "conditionVi": "54c924a5c2928af526ac560ac2b4b83e84ef21a0a415c8197ccb92cff7235f5b",
+        "exclusionVi": "ce9c355facb263ca45105495b0bd2f077175f2d7676aa9df04546d5b17b6d486",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "df2c06ee3cf247c130b78a052626959f1824e1909ba54350a6085e2922a6f437",
+        "relationNoticeVi": "c364da6bae8f211d4616b7bcdb21dada14d3001edb81ca829227b309c49de2f5",
+        "attributionVi": "21f7c5bb27e2c515a9981bf6b16526f0693ce74ce6d9568a8931a96b245394e6",
+        "sourceDisclosureVi": "11010d3e5be74124d37e6e51162d4270588427840bb1fbf44a1b42d6276ec3ca"
+      },
+      "paragraphSha256List": [
+        "51e73cc4b9c64d980d43d2c323c8138f3a4c2eaa54fd746fc48f4b4201d95b7e",
+        "1166d363a590f0a30020080063f1e75d583e6f94306155bf30c0c8658dd00a99"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:dien_trach:1",
+          "starId": "dau_quan",
+          "palace": "dien_trach",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "dien_trach",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "HAO_KY_IDENTITY",
+          "XIONG_SHA_UNRESOLVED_TOKEN"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "thai_am",
+              "thieu_am",
+              "thien_tho",
+              "hoa_khoa",
+              "phuc_binh",
+              "co_than",
+              "dau_quan",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeBranchName": "Thân",
+            "oppositeStars": [
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "van_xuong",
+              "thai_phu",
+              "bat_toa",
+              "thien_duc",
+              "thien_hinh",
+              "kiep_sat"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung dien_trach, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "thien_luong",
+              "quan_phu_f9",
+              "thien_khoi",
+              "long_tri",
+              "van_tinh",
+              "dai_hao"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeBranchName": "Dậu",
+            "oppositeStars": [
+              "tieu_hao",
+              "dieu_khach",
+              "hoa_tinh",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@dien_trach"
+            ],
+            "note": "Không có Đẩu Quân tại cung dien_trach -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D3/1",
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "84c160f5887dcb6d2184fc3faccc1755d7d53ea4131c7e2e593a7a9350b1f52e",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:phuc_duc:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46cGh1Y19kdWM6MQ",
+      "starId": "dau_quan",
+      "palace": "phuc_duc",
+      "cell": "dau_quan:phuc_duc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "TEMPERAMENT",
+          "FORTUNE"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 815,
+        "endLine": 815,
+        "clause": "鬥君遇吉其年安靜，逢殺不寧。",
+        "lfSpanSha256": "96ff18666bf230caab88f06577acb5b771e7ae790443a56d1acaa88f32500744",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Phúc Đức), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì năm đó yên ổn, an tĩnh.",
+          "Ngược lại, nếu gặp sát tinh thì năm đó tinh thần và sinh hoạt bất an, không yên ổn."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Phúc Đức cùng điều kiện gặp cát tinh hoặc sát tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Phúc Đức đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, sát tinh và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Ngắn gọn theo thể phú lưu niên cho cung Phúc Đức; không sử dụng để luận tính chất cố định của Đẩu Quân trên lá số gốc.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Phúc Đức theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp sát tinh trong nguyên văn Đẩu Quân tại cung Phúc Đức; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân lưu hành gặp cát tinh thì năm đó an tĩnh."
+        ],
+        "adverseClausesVi": [
+          "Gặp sát tinh thì năm đó bất an, không yên."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Phúc Đức), sách cổ viết sao Đẩu Quân lưu hành gặp cát tinh thì năm đó yên ổn, an tĩnh.",
+          "sourceLine": "J2:815",
+          "sourceClause": "鬥君遇吉其年安靜，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp sát tinh thì năm đó tinh thần và sinh hoạt bất an, không yên ổn.",
+          "sourceLine": "J2:815",
+          "sourceClause": "逢殺不寧。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "d1aeef54b392a8c1c560fb7d0dde8ae4d92e1a61ecaca6bd567ff17f88a9a02a",
+        "conditionVi": "923a1c31e318740ce283ad7923a3a86ee96d420b704e873b3a2fa1136d9ff23b",
+        "exclusionVi": "1d887eedfaae0fe6e931e2406671793ad840c343fc7070b45d73350bcbaff7cd",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "c5d9a442262009a0149d4bd5596cb1de303b51c960d51c94ff25183b8ea04112",
+        "relationNoticeVi": "a7d0339a273cf9d60e4a8f4a7a044309c3c24457e797437301fa1950ce99d1ee",
+        "attributionVi": "97c3ee8de718d8c358ac39d5572053b80aae05f41bebf36ea4d7acde5093f351",
+        "sourceDisclosureVi": "d00daf2ffb008287ea177d5e9a4767f2e1532c6b904d02a8958a120293164daa"
+      },
+      "paragraphSha256List": [
+        "59bb1127de442119d9bcf9f31a5ef38d0efa8a856530ff39582ab4ce54d4f6fc",
+        "e68a90d879b79662aa8e8c4a872158e093c919ad8966fcf3f2c80c1e1de8228e"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:phuc_duc:1",
+          "starId": "dau_quan",
+          "palace": "phuc_duc",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPSET/1#SUP-SHA",
+            "MDC-SUPSET/1#SUP-SISHA"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phuc_duc",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 3,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "thai_am",
+              "loc_ton",
+              "bac_si",
+              "thien_ma",
+              "tang_mon",
+              "co_than",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeBranchName": "Thân",
+            "oppositeStars": [
+              "van_xuong",
+              "thien_giai",
+              "thai_phu",
+              "tam_thai",
+              "phi_liem",
+              "bach_ho"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung phuc_duc, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "palaceStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeBranchName": "Thân",
+            "oppositeStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@phuc_duc"
+            ],
+            "note": "Không có Đẩu Quân tại cung phuc_duc -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "4bbd492bb3e72f83499efaa096195cac77d0d8e0a4c684b0e9fdefc18270677e",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:phu_mau:1",
+      "candidateToken": "v3u-UDI6ZGF1X3F1YW46cGh1X21hdTox",
+      "starId": "dau_quan",
+      "palace": "phu_mau",
+      "cell": "dau_quan:phu_mau",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "odH5PhuMauNoticeRequired": true,
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "TEMPORAL_POINTER_ISOLATED",
+        "temporalBoundaryContract": "MDC-D7/1",
+        "domains": [
+          "KIN"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 846,
+        "endLine": 846,
+        "clause": "鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。",
+        "lfSpanSha256": "06b19526fc3e542775aed0ec983b6cea4d575b7255d5ee8f88056d67453fd343",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "temporalNotice": "Explicit 鬥君過度/遇吉 transit wording belongs to Layer 3 (MDC-D7/1) and is kept strictly gated from natal Layer 2.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-temporal-dau-quan",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, Đẩu Quân quá độ)",
+        "isolationRule": "ISOLATE_LAYER3_DOU_JUN_FROM_NATAL_SUPCTX_AND_VN_TAM_HOP_DEFAULT"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Phụ Mẫu), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì cha mẹ cát lợi không tai thương, được an nhàn, trong ngoài có tin vui.",
+          "Ngược lại, nếu gặp hung tinh thì sách luận bất lợi đối với cha mẹ."
+        ],
+        "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Phụ Mẫu cùng điều kiện gặp cát tinh hoặc hung tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Phụ Mẫu đều giữ trạng thái chưa xác định.",
+        "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung tinh và các động từ gặp hoặc ngộ trong câu.",
+        "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
+        "detailVi": "Lời luận xét vận hạn Đẩu Quân quá độ qua cung Phụ Mẫu; vẫn đi kèm cảnh báo chung của cung Phụ Mẫu theo nguyên tắc giữ nguyên cảnh báo toàn cung.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Phụ Mẫu theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu.",
+        "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung tinh trong nguyên văn Đẩu Quân tại cung Phụ Mẫu; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Đẩu Quân quá độ gặp cát tinh thì cha mẹ cát lợi không tai thương, an dật, trong ngoài có hỷ."
+        ],
+        "adverseClausesVi": [
+          "Gặp hung tinh thì bất lợi cho cha mẹ."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Phụ Mẫu), sách cổ viết sao Đẩu Quân quá độ gặp cát tinh thì cha mẹ cát lợi không tai thương, được an nhàn, trong ngoài có tin vui.",
+          "sourceLine": "J2:846",
+          "sourceClause": "鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu gặp hung tinh thì sách luận bất lợi đối với cha mẹ.",
+          "sourceLine": "J2:846",
+          "sourceClause": "遇兇則父母不利。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "40aac3d2aa03f8e726e660402dbc0623c2e31a0e94396c69ac053739f6bb6294",
+        "conditionVi": "10547c3e02e074e78cf63d97f5f0b4f2400ef403370f39f324c027c205e434a4",
+        "exclusionVi": "aead38ba6aa428c44a3c2e3f0d6057f945656f0cb5a9e91c819157e559635d49",
+        "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
+        "detailVi": "b0752c043101bc4c941f69f59e4122a36f197358f9c0482f3f7b33d1203ddd8d",
+        "relationNoticeVi": "682db64f9429e7f4c1ce670f9f7d057bd1a12a33d43d20602115c23afe81afa3",
+        "attributionVi": "a2d56b1e6ade472d4e95d8c14311482e3111050050b7a3d2340a0e34e2e9826e",
+        "sourceDisclosureVi": "ec6966cbab3a439c6d09667179f409eb1dfa2f4b96ce0f478681eb003ae64655"
+      },
+      "paragraphSha256List": [
+        "e25d7631c4c3b615c8e8767eaba569d30ba935628db20e821f275aa882e7b313",
+        "6132f39338de231f1ae6b9ba3c0e5460ca9fe17c36f2a2ce6ad4f2744a5760a7"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:phu_mau:1",
+          "starId": "dau_quan",
+          "palace": "phu_mau",
+          "encodeStatus": "PARTIAL_TEMPORAL_SCOPE_UNRESOLVED",
+          "gate": "PENDING_MDC_D7_DAU_QUAN_TEMPORAL_AND_MDC_SUP_RULINGS",
+          "temporalBoundaryContract": "MDC-D7/1",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+                "reason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phu_mau",
+            "starId": "dau_quan"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "TEMPORAL_BOUNDARY_GATE",
+            "key": "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+            "contractRef": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+            "reason": "Classical 鬥君 quá độ temporal/annual-monthly pointer must not be conflated with natal palace occupancy."
+          }
+        ],
+        "extraBlockedOperands": [
+          "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+          "TAIL_VERB_PHUNG_OR_NGO"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedNatalHostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "cu_mon",
+              "thien_dong",
+              "an_quang",
+              "thien_quy",
+              "hoa_quyen",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "tang_mon",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeBranchName": "Mùi",
+            "oppositeStars": [
+              "tau_thu",
+              "hoa_cai",
+              "bach_ho",
+              "thien_khoc",
+              "thien_hinh",
+              "thien_su"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+            ],
+            "note": "Đẩu Quân an cố định hiện diện tại cung phu_mau, nhưng giữ trạng thái chưa xác định do phạm vi lưu niên của Đẩu Quân chưa mở."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": false,
+            "palaceStars": [
+              "vu_khuc",
+              "pha_quan",
+              "luc_si",
+              "phuong_cac",
+              "thien_y",
+              "giai_than",
+              "an_quang",
+              "hoa_loc",
+              "da_la",
+              "thai_tue",
+              "thien_dieu"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "thien_tuong",
+              "hi_than",
+              "thien_viet",
+              "thien_ma",
+              "dia_giai",
+              "duong_phu",
+              "thien_phuc",
+              "tue_pha",
+              "thien_hu",
+              "thien_su"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dau_quan@phu_mau"
+            ],
+            "note": "Không có Đẩu Quân tại cung phu_mau -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedNatalHostPresent": "UNRESOLVED",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P4",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "extraRegistrationBlockers": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "9fe57a1e42dbc2caec3613fe9705604a8e516f4548b643d0b1e6f02b5b0c2ac4",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
+      }
+    }
+  ]
+}

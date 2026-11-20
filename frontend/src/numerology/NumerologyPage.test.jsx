@@ -1,6 +1,8 @@
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import NumerologyPage from './NumerologyPage';
+import NumerologyAdvanced from './NumerologyAdvanced';
+import { calculateRequest, NumerologyRequestError } from './api';
 
 function samplePinnacles(asOf = '2026-10-13') {
   const metric = (value, keepMasters = true) => ({ status: 'available', value, rootValue: value, isMaster: false, keepMasters,
@@ -66,6 +68,52 @@ async function fillDate(user, day = '15') {
   await user.type(screen.getByRole('spinbutton', { name: 'Năm', exact: true }), '1990');
 }
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+it('selects the active period for each new viewing date while allowing manual exploration', async () => {
+  const data = result();
+  const user = userEvent.setup();
+  const { rerender } = render(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  const timeline = screen.getByRole('group', { name: 'Trục tuổi bốn thử thách' });
+  const buttons = within(timeline).getAllByRole('button');
+  expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
+  await user.click(buttons[0]);
+  expect(buttons[0]).toHaveAttribute('aria-pressed', 'true');
+  const changed = structuredClone(data);
+  changed.pinnacles.asOf = '2040-10-13';
+  changed.pinnacles.periods[1].active = false;
+  changed.pinnacles.periods[2].active = true;
+  rerender(<NumerologyAdvanced {...changed} onViewDate={() => {}} />);
+  expect(buttons[2]).toHaveAttribute('aria-pressed', 'true');
+  rerender(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
+});
+
+it.each([
+  ['profile ID', body => { body.profile.id = 'other'; }],
+  ['profile version', body => { body.profile.version = '9.0.0'; }],
+  ['schema version', body => { body.schemaVersion = '9.0.0'; }],
+  ['missing name analysis', body => { delete body.nameAnalysis; }],
+  ['incomplete name analysis', body => { delete body.nameAnalysis.letters; }],
+  ['missing name chart layout', body => { delete body.nameChart.layout; }],
+  ['missing hidden passion counts', body => { delete body.indicators.hiddenPassion.counts; }],
+  ['missing balance trace', body => { delete body.indicators.balance.parts; }],
+  ['missing rational thought trace', body => { delete body.indicators.rationalThought.steps; }],
+  ['invalid rational thought token', body => { body.indicators.rationalThought.token = {}; }],
+  ['invalid rational thought day', body => { body.indicators.rationalThought.calendarDay = {}; }],
+  ['invalid grid disclaimer', body => { body.birthGrid.lineLayer = { disclaimer: {} }; }],
+  ['invalid grid note', body => { body.birthGrid.lines[0].note = {}; }],
+  ['null combined chart digit', body => { body.combinedChart.digits[0] = null; }],
+  ['null year band entry', body => { body.cycles.yearBand[0] = null; }],
+  ['null month entry', body => { body.cycles.months[0] = null; }]
+])('rejects incomplete or incompatible responses: %s', async (_label, mutate) => {
+  const body = result(4, 'AN');
+  mutate(body);
+  vi.stubGlobal('fetch', vi.fn(async () => success(body)));
+  await expect(calculateRequest({ birthDate: { year: 1990, month: 6, day: 15 } }))
+    .rejects.toMatchObject({ message: 'Phản hồi chưa đầy đủ. Vui lòng thử lại.', retryable: true });
+  await expect(calculateRequest({ birthDate: { year: 1990, month: 6, day: 15 } }))
+    .rejects.toBeInstanceOf(NumerologyRequestError);
+});
 
 it('submits date-only without a name and explains unavailable metrics', async () => {
   const fetch = vi.fn(async () => success(result()));
@@ -505,7 +553,7 @@ it('rejects an oversized import before sending it', async () => {
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-it('explains when the displayed result cannot be exported', async () => {
+it('rejects a response without a schema before displaying it', async () => {
   const body = result();
   delete body.schemaVersion;
   vi.stubGlobal('fetch', vi.fn(async () => success(body)));
@@ -513,9 +561,8 @@ it('explains when the displayed result cannot be exported', async () => {
   render(<NumerologyPage />);
   await fillDate(user);
   await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
-  await screen.findByRole('status', { name: 'Đường đời', exact: true });
-  await user.click(screen.getByRole('button', { name: 'Tải JSON' }));
-  expect(await screen.findByRole('alert')).toHaveTextContent('không thuộc quy ước');
+  expect(await screen.findByRole('alert')).toHaveTextContent('Phản hồi chưa đầy đủ');
+  expect(screen.queryByRole('status', { name: 'Đường đời', exact: true })).not.toBeInTheDocument();
 });
 
 it('offers a retry when calculation is rate limited', async () => {

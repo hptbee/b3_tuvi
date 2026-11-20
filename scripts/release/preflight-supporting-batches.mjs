@@ -69,7 +69,7 @@ const EDITORIAL_SCALAR_FIELDS = Object.freeze([
 ]);
 
 const HAN_RE = /[\u4e00-\u9fff]/u;
-const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP|SUPSET)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J[23]:\d+|\bdòng \d+\b/u;
+const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP|SUPSET)\/1|MDC-[A-Z0-9-]+\/\d+|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J[23]:\d+|\bdòng \d+\b|CSI-(?:v\d+|D)-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_-]+|DE-P\d+-\d+|B3-[A-Z]+-v\d+-\d+/u;
 const HEX64_RE = /^[a-f0-9]{64}$/;
 const SELF_EXCLUSION_PROSE_RE = /tự loại trừ|không tự tính|ngoài chính|ngoài hai sao|ngoài bản thân|cát tinh khác|sát tinh khác|không tính chính|thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã/iu;
 const TAN_BIEN_ID_RE = /(?:^|[^a-z0-9])(?:tan[_-]?bien|thai[_-]?thu[_-]?lang|od[_-]?src[_-]?tb[_-]?01)(?:$|[^a-z0-9])/i;

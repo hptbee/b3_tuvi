@@ -1,0 +1,1558 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-p3-kong-jie-j3",
+  "campaign": "supporting-thirty-campaign",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "authoringOwnership": "Antigravity Anti 2 Supporting Knowledge",
+  "description": "30-star campaign Batch P3: joint CO_HOST_ONLY Địa Không & Địa Kiếp J3 cohorts across Tài Bạch and Phúc Đức (J3:566 劫空臨財福之鄉生來貧賤), preserving GR-01 Thiên Không vs Địa Không separation and compound-palace fail-closed gate.",
+  "requiredContracts": [
+    "MDC-SUPGRP/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPGRP/1#SUP-GRP"
+  ],
+  "requiredExtendedBlockers": [
+    "OD-SUP-J3-COMPOUND-PALACE-01"
+  ],
+  "candidateCount": 4,
+  "distinctCellCount": 4,
+  "verifiedWitnessControlCount": 16,
+  "distinctCells": [
+    "dia_khong:tai_bach",
+    "dia_kiep:tai_bach",
+    "dia_khong:phuc_duc",
+    "dia_kiep:phuc_duc"
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:dia_khong:tai_bach:1",
+      "candidateToken": "v3u-UDI6ZGlhX2tob25nOnRhaV9iYWNoOjE",
+      "starId": "dia_khong",
+      "palace": "tai_bach",
+      "cell": "dia_khong:tai_bach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "thienKhongIsolationGr01": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J3",
+        "editionId": "derived-juan3-tai-ziwei-fubi-v1",
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "line": 566,
+        "endLine": 566,
+        "clause": "劫空臨財福之鄉生來貧賤",
+        "lfSpanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "coupletContext": {
+          "headingLine": 564,
+          "headingText": "財福",
+          "headingLfSha256": "c9cee400eed9e5bfd952720e509a402841c56e1a2408f2068a50c7703524f205",
+          "priorLine": 565,
+          "priorCoupletText": "權祿守財福之位出世榮華",
+          "priorCoupletLfSha256": "450b8d69ef6d2ea85bb883dd4fac0199fcd8ec45997f725bb40ed9be8699485e"
+        },
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan3-verse",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 3)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Tài Bạch (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Tài Bạch trên lá số theo cặp sao đồng cung (Địa Không an theo giờ sinh, phân biệt hoàn toàn với Thiên Không an theo chi năm). Do câu phú quyển 3 dùng từ ghép chỉ chung hai cung Tài Bạch và Phúc Đức, phạm vi tách cung từ câu phú quyển 3 giữ trạng thái chưa xác định cho đến khi có quy ước riêng.",
+        "exclusionVi": "Không áp dụng nếu chỉ có đơn độc một sao Địa Không hoặc Địa Kiếp tại cung Tài Bạch, và tuyệt đối không áp dụng đối với sao Thiên Không an theo Thái Tuế năm sinh. Khi đủ cặp Địa Không – Địa Kiếp tại bản cung, đơn vị giữ trạng thái chưa xác định do vấn đề từ ghép hai cung quyển 3.",
+        "cautionVi": "Bản thân câu phú quyển 3 phản ánh cách nói mạnh mẽ, cô đọng của văn phú cổ (“sinh lai bần tiện”), được giữ nguyên ý nghĩa bất lợi mà không làm nhẹ hay diễn giảm, dùng để tham khảo truyền thống chứ không phải lời khẳng định chắc chắn về tài vận cá nhân.",
+        "detailVi": "Câu phú này đứng ngay sau câu đối về Quyền Lộc giữ đất Tài Phúc; thuật ngữ Kiếp Không trong bài phú chỉ Địa Kiếp và Địa Không đồng cung an theo giờ sinh, tách biệt với sao Thiên Không thuộc vòng Thái Tuế.",
+        "relationNoticeVi": "Lời luận chỉ xét khi cả Địa Không và Địa Kiếp cùng nằm ngay trong cung Tài Bạch; chỉ có một sao đơn lẻ, có sao Thiên Không thay vì Địa Không, hoặc chiếu từ cung khác đều không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Địa Không được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 3, câu phú mục Tài Phúc.",
+        "sourceDisclosureVi": "Diễn giải nguyên vẹn một vế bất lợi từ câu phú Tài Phúc trong quyển 3 Toàn Thư dưới chế độ đồng cung hai sao; ghi nhận đầy đủ cả câu đầu cặp (Quyền Lộc) ở phần ngữ cảnh biên mục mà không trộn lẫn hay làm nhẹ vế nghèo túng."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Địa Không và Địa Kiếp đồng thời lâm cung Tài Bạch (cụm Tài Phúc) thì sách luận chủ sinh ra nghèo khó, bần hàn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Tài Bạch (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn.",
+          "sourceLine": "J3:566",
+          "sourceClause": "劫空臨財福之鄉生來貧賤",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "f3bbaa036394bcd19397e99e70d8e57c1f285776de4d25408b0280a686dbbd03",
+        "conditionVi": "34867cfd4152f83cb34ece049c8a9f9f956d121a1d6fa31be86d5146c7e78a3f",
+        "exclusionVi": "3831f72b0d32cff79302abc9f8a797f911ba942806ff85c827e73a031f61c264",
+        "cautionVi": "cc41940dbd06a2d4aaba477a513703038278072c89e36a1ab488bb86fdb1add9",
+        "detailVi": "24da190681dc860b1a9c0aa33d49711cc297812eb5cbf1e20f379cfa79148ab9",
+        "relationNoticeVi": "70386f361ee2401e0160aeed1497a68386b8e1cc5fc646638cc2b228fe7ef92b",
+        "attributionVi": "678ecd29d93d5f78c4d42e79c390567d03910a21c8728bc5a81a40369daa574d",
+        "sourceDisclosureVi": "0d88fbe8984a9501591566aca4aa4b63b8b94b63f70d1b212463318804f2115a"
+      },
+      "paragraphSha256List": [
+        "f3bbaa036394bcd19397e99e70d8e57c1f285776de4d25408b0280a686dbbd03"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:tai_bach:1",
+          "starId": "dia_khong",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_AND_J3_COMPOUND_PALACE_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+                "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "tai_bach",
+            "stars": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "hostStarId": "dia_khong"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "policySeparation": "OD-SUP-J3-COMPOUND-PALACE-01",
+            "reason": "Compound palace token 財福 in J3:566 covers Tài Bạch and Phúc Đức simultaneously and needs compound-palace + J3 locator ruling."
+          }
+        ],
+        "extraBlockedOperands": [
+          "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+          "J3_VERSE_COMPOUND_COUPLET_SCOPE"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_kiep"
+          ],
+          "hostMemberOfSupSetShaWiderArm": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Địa Không và Địa Kiếp thuộc nhóm Lục Sát an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh); khi xét các điều kiện sao bổ trợ tại bản cung không tự tính lặp hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 3,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_dong",
+              "tieu_hao",
+              "truc_phu",
+              "dia_khong",
+              "dia_kiep",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "thien_luong",
+              "ta_phu",
+              "thien_tru",
+              "van_tinh",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            ],
+            "note": "Địa Không và Địa Kiếp đồng cung tại Tài Bạch -> chạm COMPOUND_PALACE_TOKEN_TAI_PHUC (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 3,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "palaceStars": [
+              "tau_thu",
+              "phuc_duc",
+              "huu_bat",
+              "dao_hoa",
+              "thien_hy",
+              "thien_giai",
+              "thien_phuc",
+              "thien_duc",
+              "dia_khong",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeBranchName": "Mão",
+            "oppositeStars": [
+              "tu_vi",
+              "tham_lang",
+              "thieu_am",
+              "hong_loan",
+              "kinh_duong",
+              "quan_phu_1ee7"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Địa Không tại Tài Bạch, thiếu Địa Kiếp -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "thienKhongOnlyControl": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "palaceStars": [
+              "tham_lang",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "van_khuc",
+              "dao_hoa",
+              "thien_khong",
+              "hoa_ky"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeBranchName": "Ngọ",
+            "oppositeStars": [
+              "tu_vi",
+              "long_duc",
+              "thien_giai",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem",
+              "linh_tinh"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_khong@tai_bach"
+            ],
+            "note": "Cung Tài Bạch chỉ có Thiên Không (an theo Thái Tuế), không có Địa Không / Địa Kiếp -> NO_MATCH (bảo toàn tách biệt GR-01)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "palaceStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_khong@tai_bach"
+            ],
+            "note": "Không có Địa Không tại Tài Bạch -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "thienKhongOnlyControl": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P3",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "2b5ed82bd15d7f4b5ecdfd68fa4805ff3bb045ea3c9e12e6851020f5b8364b35",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_AND_OD_SUP_J3_COMPOUND_PALACE_01_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:tai_bach:1",
+      "candidateToken": "v3u-UDI6ZGlhX2tpZXA6dGFpX2JhY2g6MQ",
+      "starId": "dia_kiep",
+      "palace": "tai_bach",
+      "cell": "dia_kiep:tai_bach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "thienKhongIsolationGr01": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J3",
+        "editionId": "derived-juan3-tai-ziwei-fubi-v1",
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "line": 566,
+        "endLine": 566,
+        "clause": "劫空臨財福之鄉生來貧賤",
+        "lfSpanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "coupletContext": {
+          "headingLine": 564,
+          "headingText": "財福",
+          "headingLfSha256": "c9cee400eed9e5bfd952720e509a402841c56e1a2408f2068a50c7703524f205",
+          "priorLine": 565,
+          "priorCoupletText": "權祿守財福之位出世榮華",
+          "priorCoupletLfSha256": "450b8d69ef6d2ea85bb883dd4fac0199fcd8ec45997f725bb40ed9be8699485e"
+        },
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan3-verse",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 3)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Tài Bạch (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn."
+        ],
+        "conditionVi": "Cả Địa Kiếp và Địa Không đồng thời tọa thủ tại cung Tài Bạch trên lá số theo cặp sao đồng cung (Địa Không an theo giờ sinh, phân biệt hoàn toàn với Thiên Không an theo chi năm). Do câu phú quyển 3 dùng từ ghép chỉ chung hai cung Tài Bạch và Phúc Đức, phạm vi tách cung từ câu phú quyển 3 giữ trạng thái chưa xác định cho đến khi có quy ước riêng.",
+        "exclusionVi": "Không áp dụng nếu chỉ có đơn độc một sao Địa Không hoặc Địa Kiếp tại cung Tài Bạch, và tuyệt đối không áp dụng đối với sao Thiên Không an theo Thái Tuế năm sinh. Khi đủ cặp Địa Không – Địa Kiếp tại bản cung, đơn vị giữ trạng thái chưa xác định do vấn đề từ ghép hai cung quyển 3.",
+        "cautionVi": "Bản thân câu phú quyển 3 phản ánh cách nói mạnh mẽ, cô đọng của văn phú cổ (“sinh lai bần tiện”), được giữ nguyên ý nghĩa bất lợi mà không làm nhẹ hay diễn giảm, dùng để tham khảo truyền thống chứ không phải lời khẳng định chắc chắn về tài vận cá nhân.",
+        "detailVi": "Câu phú này đứng ngay sau câu đối về Quyền Lộc giữ đất Tài Phúc; thuật ngữ Kiếp Không trong bài phú chỉ Địa Kiếp và Địa Không đồng cung an theo giờ sinh, tách biệt với sao Thiên Không thuộc vòng Thái Tuế.",
+        "relationNoticeVi": "Lời luận chỉ xét khi cả Địa Kiếp và Địa Không cùng nằm ngay trong cung Tài Bạch; chỉ có một sao đơn lẻ, có sao Thiên Không thay vì Địa Không, hoặc chiếu từ cung khác đều không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Địa Kiếp được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 3, câu phú mục Tài Phúc.",
+        "sourceDisclosureVi": "Diễn giải nguyên vẹn một vế bất lợi từ câu phú Tài Phúc trong quyển 3 Toàn Thư dưới chế độ đồng cung hai sao; ghi nhận đầy đủ cả câu đầu cặp (Quyền Lộc) ở phần ngữ cảnh biên mục mà không trộn lẫn hay làm nhẹ vế nghèo túng."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Địa Không và Địa Kiếp đồng thời lâm cung Tài Bạch (cụm Tài Phúc) thì sách luận chủ sinh ra nghèo khó, bần hàn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Tài Bạch (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn.",
+          "sourceLine": "J3:566",
+          "sourceClause": "劫空臨財福之鄉生來貧賤",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "f3bbaa036394bcd19397e99e70d8e57c1f285776de4d25408b0280a686dbbd03",
+        "conditionVi": "798b32fc049b433708cf9ed59b9291caa50ca3f8807b161b14187ac37e1e0ed9",
+        "exclusionVi": "3831f72b0d32cff79302abc9f8a797f911ba942806ff85c827e73a031f61c264",
+        "cautionVi": "cc41940dbd06a2d4aaba477a513703038278072c89e36a1ab488bb86fdb1add9",
+        "detailVi": "24da190681dc860b1a9c0aa33d49711cc297812eb5cbf1e20f379cfa79148ab9",
+        "relationNoticeVi": "8e2d551371ecb75c500b2f9840a230e31ef8b21e265b89c7621346b5e0c813ec",
+        "attributionVi": "678ecd29d93d5f78c4d42e79c390567d03910a21c8728bc5a81a40369daa574d",
+        "sourceDisclosureVi": "0d88fbe8984a9501591566aca4aa4b63b8b94b63f70d1b212463318804f2115a"
+      },
+      "paragraphSha256List": [
+        "f3bbaa036394bcd19397e99e70d8e57c1f285776de4d25408b0280a686dbbd03"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:tai_bach:1",
+          "starId": "dia_kiep",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_AND_J3_COMPOUND_PALACE_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tai_bach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+                "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "tai_bach",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "tai_bach",
+            "stars": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "hostStarId": "dia_kiep"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "policySeparation": "OD-SUP-J3-COMPOUND-PALACE-01",
+            "reason": "Compound palace token 財福 in J3:566 covers Tài Bạch and Phúc Đức simultaneously and needs compound-palace + J3 locator ruling."
+          }
+        ],
+        "extraBlockedOperands": [
+          "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+          "J3_VERSE_COMPOUND_COUPLET_SCOPE"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong"
+          ],
+          "hostMemberOfSupSetShaWiderArm": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Địa Không và Địa Kiếp thuộc nhóm Lục Sát an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh); khi xét các điều kiện sao bổ trợ tại bản cung không tự tính lặp hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 3,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_dong",
+              "tieu_hao",
+              "truc_phu",
+              "dia_khong",
+              "dia_kiep",
+              "dau_quan"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "thien_luong",
+              "ta_phu",
+              "thien_tru",
+              "van_tinh",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            ],
+            "note": "Địa Không và Địa Kiếp đồng cung tại Tài Bạch -> chạm COMPOUND_PALACE_TOKEN_TAI_PHUC (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 1,
+              "year": 1984,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "thien_luong",
+              "hong_loan",
+              "nguyet_duc",
+              "benh_phu",
+              "tu_phu",
+              "dia_kiep",
+              "hoa_tinh",
+              "thien_la"
+            ],
+            "oppositeBranchId": 11,
+            "oppositeBranchName": "Tuất",
+            "oppositeStars": [
+              "thanh_long",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Địa Kiếp tại Tài Bạch, thiếu Địa Không -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "thienKhongOnlyControl": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 15,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "palaceStars": [
+              "tham_lang",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "van_khuc",
+              "dao_hoa",
+              "thien_khong",
+              "hoa_ky"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeBranchName": "Ngọ",
+            "oppositeStars": [
+              "tu_vi",
+              "long_duc",
+              "thien_giai",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem",
+              "linh_tinh"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_kiep@tai_bach"
+            ],
+            "note": "Cung Tài Bạch chỉ có Thiên Không (an theo Thái Tuế), không có Địa Không / Địa Kiếp -> NO_MATCH (bảo toàn tách biệt GR-01)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "palaceStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_kiep@tai_bach"
+            ],
+            "note": "Không có Địa Kiếp tại Tài Bạch -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "thienKhongOnlyControl": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P3",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "19d601dff7ebf31937a1359b213cecec0216ab171414a30d171ffc0b1f70edc5",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_AND_OD_SUP_J3_COMPOUND_PALACE_01_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:phuc_duc:1",
+      "candidateToken": "v3u-UDI6ZGlhX2tob25nOnBodWNfZHVjOjE",
+      "starId": "dia_khong",
+      "palace": "phuc_duc",
+      "cell": "dia_khong:phuc_duc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "thienKhongIsolationGr01": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J3",
+        "editionId": "derived-juan3-tai-ziwei-fubi-v1",
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "line": 566,
+        "endLine": 566,
+        "clause": "劫空臨財福之鄉生來貧賤",
+        "lfSpanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "coupletContext": {
+          "headingLine": 564,
+          "headingText": "財福",
+          "headingLfSha256": "c9cee400eed9e5bfd952720e509a402841c56e1a2408f2068a50c7703524f205",
+          "priorLine": 565,
+          "priorCoupletText": "權祿守財福之位出世榮華",
+          "priorCoupletLfSha256": "450b8d69ef6d2ea85bb883dd4fac0199fcd8ec45997f725bb40ed9be8699485e"
+        },
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan3-verse",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 3)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Phúc Đức (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Phúc Đức trên lá số theo cặp sao đồng cung (Địa Không an theo giờ sinh, phân biệt hoàn toàn với Thiên Không an theo chi năm). Do câu phú quyển 3 dùng từ ghép chỉ chung hai cung Tài Bạch và Phúc Đức, phạm vi tách cung từ câu phú quyển 3 giữ trạng thái chưa xác định cho đến khi có quy ước riêng.",
+        "exclusionVi": "Không áp dụng nếu chỉ có đơn độc một sao Địa Không hoặc Địa Kiếp tại cung Phúc Đức, và tuyệt đối không áp dụng đối với sao Thiên Không an theo Thái Tuế năm sinh. Khi đủ cặp Địa Không – Địa Kiếp tại bản cung, đơn vị giữ trạng thái chưa xác định do vấn đề từ ghép hai cung quyển 3.",
+        "cautionVi": "Bản thân câu phú quyển 3 phản ánh cách nói mạnh mẽ, cô đọng của văn phú cổ (“sinh lai bần tiện”), được giữ nguyên ý nghĩa bất lợi mà không làm nhẹ hay diễn giảm, dùng để tham khảo truyền thống chứ không phải lời khẳng định chắc chắn về tài vận cá nhân.",
+        "detailVi": "Câu phú này đứng ngay sau câu đối về Quyền Lộc giữ đất Tài Phúc; thuật ngữ Kiếp Không trong bài phú chỉ Địa Kiếp và Địa Không đồng cung an theo giờ sinh, tách biệt với sao Thiên Không thuộc vòng Thái Tuế.",
+        "relationNoticeVi": "Lời luận chỉ xét khi cả Địa Không và Địa Kiếp cùng nằm ngay trong cung Phúc Đức; chỉ có một sao đơn lẻ, có sao Thiên Không thay vì Địa Không, hoặc chiếu từ cung khác đều không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Địa Không được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 3, câu phú mục Tài Phúc.",
+        "sourceDisclosureVi": "Diễn giải nguyên vẹn một vế bất lợi từ câu phú Tài Phúc trong quyển 3 Toàn Thư dưới chế độ đồng cung hai sao; ghi nhận đầy đủ cả câu đầu cặp (Quyền Lộc) ở phần ngữ cảnh biên mục mà không trộn lẫn hay làm nhẹ vế nghèo túng."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Địa Không và Địa Kiếp đồng thời lâm cung Phúc Đức (cụm Tài Phúc) thì sách luận chủ sinh ra nghèo khó, bần hàn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Phúc Đức (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn.",
+          "sourceLine": "J3:566",
+          "sourceClause": "劫空臨財福之鄉生來貧賤",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "b5b7e658c771803e91df05bba95da50ab44bcf7726e3c192f667e27f486ac7c7",
+        "conditionVi": "9decb03297b97d98d145eda7939fe38f53638d7d46a329622e5d90c4ecd60ff4",
+        "exclusionVi": "0d37fd7c84cb40c33c297b5a1e3fd82ce71cea219c472ecf857a6f47741af81c",
+        "cautionVi": "cc41940dbd06a2d4aaba477a513703038278072c89e36a1ab488bb86fdb1add9",
+        "detailVi": "24da190681dc860b1a9c0aa33d49711cc297812eb5cbf1e20f379cfa79148ab9",
+        "relationNoticeVi": "a183439749aa681718ea84a5fc73e1dc42d53f534479264fc97a8d68e2d5eb92",
+        "attributionVi": "678ecd29d93d5f78c4d42e79c390567d03910a21c8728bc5a81a40369daa574d",
+        "sourceDisclosureVi": "0d88fbe8984a9501591566aca4aa4b63b8b94b63f70d1b212463318804f2115a"
+      },
+      "paragraphSha256List": [
+        "b5b7e658c771803e91df05bba95da50ab44bcf7726e3c192f667e27f486ac7c7"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:phuc_duc:1",
+          "starId": "dia_khong",
+          "palace": "phuc_duc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_AND_J3_COMPOUND_PALACE_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phuc_duc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phuc_duc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+                "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "dia_khong"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "phuc_duc",
+            "stars": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "hostStarId": "dia_khong"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "policySeparation": "OD-SUP-J3-COMPOUND-PALACE-01",
+            "reason": "Compound palace token 財福 in J3:566 covers Tài Bạch and Phúc Đức simultaneously and needs compound-palace + J3 locator ruling."
+          }
+        ],
+        "extraBlockedOperands": [
+          "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+          "J3_VERSE_COMPOUND_COUPLET_SCOPE"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_kiep"
+          ],
+          "hostMemberOfSupSetShaWiderArm": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Địa Không và Địa Kiếp thuộc nhóm Lục Sát an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh); khi xét các điều kiện sao bổ trợ tại bản cung không tự tính lặp hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 9,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "ta_phu",
+              "tieu_hao",
+              "truc_phu",
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "tu_vi",
+              "that_sat",
+              "thien_tru",
+              "van_tinh",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "dau_quan",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            ],
+            "note": "Địa Không và Địa Kiếp đồng cung tại Phúc Đức -> chạm COMPOUND_PALACE_TOKEN_TAI_PHUC (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 9,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "tau_thu",
+              "phuc_duc",
+              "dao_hoa",
+              "thien_hy",
+              "thien_phuc",
+              "thien_duc",
+              "dia_khong",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 4,
+            "oppositeBranchName": "Mão",
+            "oppositeStars": [
+              "vu_khuc",
+              "that_sat",
+              "thieu_am",
+              "huu_bat",
+              "hong_loan",
+              "thien_giai",
+              "hoa_khoa",
+              "kinh_duong",
+              "quan_phu_1ee7"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Địa Không tại Phúc Đức, thiếu Địa Kiếp -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "thienKhongOnlyControl": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "linh_tinh",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeBranchName": "Ngọ",
+            "oppositeStars": [
+              "thien_luong",
+              "long_duc",
+              "van_khuc",
+              "thien_giai",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_khong@phuc_duc"
+            ],
+            "note": "Cung Phúc Đức chỉ có Thiên Không (an theo Thái Tuế), không có Địa Không / Địa Kiếp -> NO_MATCH (bảo toàn tách biệt GR-01)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "palaceStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeBranchName": "Thân",
+            "oppositeStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_khong@phuc_duc"
+            ],
+            "note": "Không có Địa Không tại Phúc Đức -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "thienKhongOnlyControl": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P3",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "074c15adc55b9ff30b38241c73ef6adb6f590425489557d5dc5d14bc9c3512b9",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_AND_OD_SUP_J3_COMPOUND_PALACE_01_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:phuc_duc:1",
+      "candidateToken": "v3u-UDI6ZGlhX2tpZXA6cGh1Y19kdWM6MQ",
+      "starId": "dia_kiep",
+      "palace": "phuc_duc",
+      "cell": "dia_kiep:phuc_duc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "thienKhongIsolationGr01": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J3",
+        "editionId": "derived-juan3-tai-ziwei-fubi-v1",
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "line": 566,
+        "endLine": 566,
+        "clause": "劫空臨財福之鄉生來貧賤",
+        "lfSpanSha256": "ff7d03092bafcbb426963fca89ab599e4a16b3ae06b985c10831cfba81c28648",
+        "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "coupletContext": {
+          "headingLine": 564,
+          "headingText": "財福",
+          "headingLfSha256": "c9cee400eed9e5bfd952720e509a402841c56e1a2408f2068a50c7703524f205",
+          "priorLine": 565,
+          "priorCoupletText": "權祿守財福之位出世榮華",
+          "priorCoupletLfSha256": "450b8d69ef6d2ea85bb883dd4fac0199fcd8ec45997f725bb40ed9be8699485e"
+        },
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan3-verse",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 3)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "dia_khong",
+          "dia_kiep"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Phúc Đức (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn."
+        ],
+        "conditionVi": "Cả Địa Kiếp và Địa Không đồng thời tọa thủ tại cung Phúc Đức trên lá số theo cặp sao đồng cung (Địa Không an theo giờ sinh, phân biệt hoàn toàn với Thiên Không an theo chi năm). Do câu phú quyển 3 dùng từ ghép chỉ chung hai cung Tài Bạch và Phúc Đức, phạm vi tách cung từ câu phú quyển 3 giữ trạng thái chưa xác định cho đến khi có quy ước riêng.",
+        "exclusionVi": "Không áp dụng nếu chỉ có đơn độc một sao Địa Không hoặc Địa Kiếp tại cung Phúc Đức, và tuyệt đối không áp dụng đối với sao Thiên Không an theo Thái Tuế năm sinh. Khi đủ cặp Địa Không – Địa Kiếp tại bản cung, đơn vị giữ trạng thái chưa xác định do vấn đề từ ghép hai cung quyển 3.",
+        "cautionVi": "Bản thân câu phú quyển 3 phản ánh cách nói mạnh mẽ, cô đọng của văn phú cổ (“sinh lai bần tiện”), được giữ nguyên ý nghĩa bất lợi mà không làm nhẹ hay diễn giảm, dùng để tham khảo truyền thống chứ không phải lời khẳng định chắc chắn về tài vận cá nhân.",
+        "detailVi": "Câu phú này đứng ngay sau câu đối về Quyền Lộc giữ đất Tài Phúc; thuật ngữ Kiếp Không trong bài phú chỉ Địa Kiếp và Địa Không đồng cung an theo giờ sinh, tách biệt với sao Thiên Không thuộc vòng Thái Tuế.",
+        "relationNoticeVi": "Lời luận chỉ xét khi cả Địa Kiếp và Địa Không cùng nằm ngay trong cung Phúc Đức; chỉ có một sao đơn lẻ, có sao Thiên Không thay vì Địa Không, hoặc chiếu từ cung khác đều không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Địa Kiếp được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 3, câu phú mục Tài Phúc.",
+        "sourceDisclosureVi": "Diễn giải nguyên vẹn một vế bất lợi từ câu phú Tài Phúc trong quyển 3 Toàn Thư dưới chế độ đồng cung hai sao; ghi nhận đầy đủ cả câu đầu cặp (Quyền Lộc) ở phần ngữ cảnh biên mục mà không trộn lẫn hay làm nhẹ vế nghèo túng."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Địa Không và Địa Kiếp đồng thời lâm cung Phúc Đức (cụm Tài Phúc) thì sách luận chủ sinh ra nghèo khó, bần hàn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo câu phú trong Tử Vi Đẩu Số Toàn Thư quyển 3 (mục Tài Phúc), sách cổ viết cặp sao Địa Kiếp và Địa Không khi đồng thời lâm vào cung Phúc Đức (trong cụm từ cổ gộp chung Tài Bạch và Phúc Đức) thì chủ sinh ra cảnh nghèo khó, bần hàn.",
+          "sourceLine": "J3:566",
+          "sourceClause": "劫空臨財福之鄉生來貧賤",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "b5b7e658c771803e91df05bba95da50ab44bcf7726e3c192f667e27f486ac7c7",
+        "conditionVi": "0bb7054631b517c0c58a767a7e7d241085dd5786159aa1f117115049cbd318b5",
+        "exclusionVi": "0d37fd7c84cb40c33c297b5a1e3fd82ce71cea219c472ecf857a6f47741af81c",
+        "cautionVi": "cc41940dbd06a2d4aaba477a513703038278072c89e36a1ab488bb86fdb1add9",
+        "detailVi": "24da190681dc860b1a9c0aa33d49711cc297812eb5cbf1e20f379cfa79148ab9",
+        "relationNoticeVi": "e727645ea4fb01a2f29a61aa3d4fb1ec4f12953924ce005400ff8205cdc31c30",
+        "attributionVi": "678ecd29d93d5f78c4d42e79c390567d03910a21c8728bc5a81a40369daa574d",
+        "sourceDisclosureVi": "0d88fbe8984a9501591566aca4aa4b63b8b94b63f70d1b212463318804f2115a"
+      },
+      "paragraphSha256List": [
+        "b5b7e658c771803e91df05bba95da50ab44bcf7726e3c192f667e27f486ac7c7"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:phuc_duc:1",
+          "starId": "dia_kiep",
+          "palace": "phuc_duc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_AND_J3_COMPOUND_PALACE_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phuc_duc",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phuc_duc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+                "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phuc_duc",
+            "starId": "dia_kiep"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "phuc_duc",
+            "stars": [
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "hostStarId": "dia_kiep"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "policySeparation": "OD-SUP-J3-COMPOUND-PALACE-01",
+            "reason": "Compound palace token 財福 in J3:566 covers Tài Bạch and Phúc Đức simultaneously and needs compound-palace + J3 locator ruling."
+          }
+        ],
+        "extraBlockedOperands": [
+          "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+          "J3_VERSE_COMPOUND_COUPLET_SCOPE"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong"
+          ],
+          "hostMemberOfSupSetShaWiderArm": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Địa Không và Địa Kiếp thuộc nhóm Lục Sát an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh); khi xét các điều kiện sao bổ trợ tại bản cung không tự tính lặp hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 9,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "ta_phu",
+              "tieu_hao",
+              "truc_phu",
+              "dia_khong",
+              "dia_kiep"
+            ],
+            "oppositeBranchId": 6,
+            "oppositeBranchName": "Tị",
+            "oppositeStars": [
+              "tu_vi",
+              "that_sat",
+              "thien_tru",
+              "van_tinh",
+              "nguyet_duc",
+              "dai_hao",
+              "tu_phu",
+              "dau_quan",
+              "kiep_sat",
+              "pha_toai"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            ],
+            "note": "Địa Không và Địa Kiếp đồng cung tại Phúc Đức -> chạm COMPOUND_PALACE_TOKEN_TAI_PHUC (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 6,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "kinh_duong",
+              "quan_phu_1ee7",
+              "tang_mon",
+              "dia_kiep"
+            ],
+            "oppositeBranchId": 8,
+            "oppositeBranchName": "Mùi",
+            "oppositeStars": [
+              "that_sat",
+              "liem_trinh",
+              "tau_thu",
+              "thien_giai",
+              "hoa_cai",
+              "bach_ho",
+              "hoa_tinh",
+              "thien_khoc"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Chỉ có Địa Kiếp tại Phúc Đức, thiếu Địa Không -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "thienKhongOnlyControl": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "palaceStars": [
+              "thai_duong",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "huu_bat",
+              "dao_hoa",
+              "linh_tinh",
+              "thien_khong"
+            ],
+            "oppositeBranchId": 7,
+            "oppositeBranchName": "Ngọ",
+            "oppositeStars": [
+              "thien_luong",
+              "long_duc",
+              "van_khuc",
+              "thien_giai",
+              "tam_thai",
+              "thien_quan",
+              "phi_liem"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_kiep@phuc_duc"
+            ],
+            "note": "Cung Phúc Đức chỉ có Thiên Không (an theo Thái Tuế), không có Địa Không / Địa Kiếp -> NO_MATCH (bảo toàn tách biệt GR-01)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "palaceStars": [
+              "vu_khuc",
+              "thien_tuong",
+              "thieu_am",
+              "ta_phu",
+              "phong_cao",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "oppositeBranchId": 9,
+            "oppositeBranchName": "Thân",
+            "oppositeStars": [
+              "pha_quan",
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "bat_toa",
+              "thien_duc",
+              "hoa_loc",
+              "kiep_sat"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:dia_kiep@phuc_duc"
+            ],
+            "note": "Không có Địa Kiếp tại Phúc Đức -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "thienKhongOnlyControl": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P3",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "fee01a9dcaba0152a3b7363476121c211b214ad1064a727d8ee8992b8dc97a49",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_AND_OD_SUP_J3_COMPOUND_PALACE_01_RULINGS"
+      }
+    }
+  ]
+}

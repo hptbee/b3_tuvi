@@ -61,6 +61,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       ||(releasedChartResource.availability==='not_evaluable'&&(!supportingSelection||!released))
       ||(supportingSelection&&!released&&natalUncertain)?'uncertain':'ready';
   const v3=releasedChartResource&&!supportingFallback?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}:single;
+  const retryContext = releasedChartResource && !supportingFallback ? releasedChartResource.retry : single.retry;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
@@ -95,6 +96,9 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
         <h3>{star.name} tại cung {palaceName}</h3>
         <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>
+        {contextState === 'error' && v3.status === 'error' && typeof retryContext === 'function' && (
+          <button type="button" className="explorer-action" onClick={retryContext}>Thử lại</button>
+        )}
       </section>}
     {!hasGeneralLibrary && <p className="star-quick-note">{MESSAGES.unsupported}</p>}
     {hasGeneralLibrary &&     <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
