@@ -30,3 +30,15 @@ it('keeps a valid not_evaluable result distinct from transport failure and no ma
  loader.mockResolvedValue({status:'unavailable'});view.rerender({input:{...birth,hour:4}});
  await waitFor(()=>expect(view.result.current.status).toBe('error'));expect(view.result.current.interpretations).toEqual([]);
 });
+it('retry() after an error refetches and recovers without retaining stale error state',async()=>{
+ const loader=vi.fn().mockResolvedValueOnce({status:'unavailable'}).mockResolvedValueOnce(result());
+ const chart={};const view=renderHook(()=>useV3PublicInterpretations(chart,birth,selection,loader));
+ await waitFor(()=>expect(view.result.current.status).toBe('error'));
+ expect(view.result.current.interpretations).toEqual([]);
+ expect(typeof view.result.current.retry).toBe('function');
+ act(()=>view.result.current.retry());
+ expect(view.result.current.status).toBe('loading');
+ await waitFor(()=>expect(view.result.current.status).toBe('ready'));
+ expect(view.result.current.interpretations).toHaveLength(1);
+ expect(loader).toHaveBeenCalledTimes(2);
+});

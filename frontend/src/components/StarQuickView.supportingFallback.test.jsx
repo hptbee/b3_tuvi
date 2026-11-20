@@ -1,5 +1,6 @@
 // SYNTHETIC contract responses: resource selection, never real release authorization.
 import {act,render,screen,waitFor} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {afterEach,expect,it,vi} from 'vitest';
 import StarQuickView from './StarQuickView';
 import {item} from '../test/v3PublicFixtures';
@@ -74,4 +75,32 @@ it('reuses an unresolved supporting batch verdict without another request',async
  render(<StarQuickView {...props} releasedChartResource={{...batch,palaces:[{palaceId:'menh',readings:[{...body([]),availability:'not_evaluable'}]}]}}/>);
  expect(screen.getByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).toBeVisible();
  await act(async()=>{});expect(fetcher).not.toHaveBeenCalled();
+});
+it('renders error status and invokes releasedChartResource.retry for a main star when the batch resource fails',async()=>{
+ const user=userEvent.setup();
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ const retry=vi.fn();
+ const mainStar={key:'major',starId:'tu_vi',name:'Tử Vi',category:'chinh_tinh',list:'major'};
+ render(<StarQuickView {...props} star={mainStar} releasedChartResource={{status:'unavailable',retry}}/>);
+ expect(screen.getByRole('status')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+ await user.click(screen.getByRole('button',{name:'Thử lại'}));
+ expect(retry).toHaveBeenCalledTimes(1);
+ expect(fetcher).not.toHaveBeenCalled();
+});
+it.each([
+ ['HTTP 500',async()=>new Response('{}',{status:500})],
+ ['network failure',()=>Promise.reject(new Error('network failure'))]
+])('retries supporting-star fallback after %s and displays the recovered reading while keeping general knowledge collapsed',async(_,firstCall)=>{
+ const user=userEvent.setup();
+ const fetcher=vi.fn().mockImplementationOnce(firstCall).mockImplementationOnce(async()=>response(body()));
+ vi.stubGlobal('fetch',fetcher);
+ render(<StarQuickView {...props}/>);
+ expect(await screen.findByRole('status')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+ expect(fetcher).toHaveBeenCalledTimes(1);
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+ await user.click(screen.getByRole('button',{name:'Thử lại'}));
+ expect(await screen.findByText(prose)).toBeVisible();
+ expect(fetcher).toHaveBeenCalledTimes(2);
+ expect(fetcher.mock.calls[1][0]).toMatch(/\/api\/released-interpretations\/v3$/);
+ expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
 });

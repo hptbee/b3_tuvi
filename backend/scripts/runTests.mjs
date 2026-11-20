@@ -403,6 +403,7 @@ export const integrationTests = [
     'test/quanLocThatSatLiemTrinhPublic.integration.test.mjs',
     'test/v3WaveRelease.integration.test.mjs',
     'test/v3Wave72ChinhTinhServed.integration.test.mjs',
+    'test/v3Wave74RuntimeReliability.integration.test.mjs',
     'test/interpretationV3P2Integration.integration.test.mjs',
     'test/interpretationV3Wave1.integration.test.mjs',
     'test/interpretationV3Wave2.integration.test.mjs',
