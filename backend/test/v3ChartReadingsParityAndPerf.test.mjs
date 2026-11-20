@@ -5,8 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
-import { evaluateP2CrossWave, evaluateP2CrossWaveCells } from '../src/knowledge/semantics/interpretationV3/crossWave.js';
+import { CROSS_WAVE_LIMITS, evaluateP2CrossWave, evaluateP2CrossWaveCells } from '../src/knowledge/semantics/interpretationV3/crossWave.js';
 import { loadPublishedP2Palaces } from '../src/knowledge/semantics/interpretationV3/p2Palaces.js';
+import { loadP2Wave1 } from '../src/knowledge/semantics/interpretationV3/p2Wave1.js';
+import { loadP2Wave2 } from '../src/knowledge/semantics/interpretationV3/p2Wave2.js';
 import { prepareV3Chart } from '../src/knowledge/semantics/interpretationV3/applicability.js';
 import { DEFAULT_SCHOOL } from '../src/engine/schoolProfile.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
@@ -85,6 +87,166 @@ test('component-scoped evaluateP2CrossWaveCells matches full evaluateP2CrossWave
         });
         assert.equal(liveUnmapped.valid, true);
         assert.deepEqual(liveUnmapped.cells[0].units, []);
+
+        // Palace-family unitIds scoping: matches unfiltered run (both default and with capability) while leaving sibling cells/units unevaluated.
+        const defaultScoped = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, targetCells, {
+            calendarCertainty: 'COMPUTED',
+            unitIds: ['P2:thai_am:huynh_de:1'],
+        });
+        assert.equal(defaultScoped.valid, true);
+        assert.equal(
+            defaultScoped.cells[0].units.find((u) => u.unitId === 'P2:thai_am:huynh_de:1').applicability.result,
+            full.units['P2:thai_am:huynh_de:1'].result,
+        );
+        const capAll = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, targetCells, {
+            calendarCertainty: 'COMPUTED',
+            capability: cap,
+        });
+        const palaceScoped = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, targetCells, {
+            calendarCertainty: 'COMPUTED',
+            capability: cap,
+            unitIds: ['P2:thai_am:huynh_de:1'],
+        });
+        assert.equal(palaceScoped.valid, true);
+        const huynhDeThaiAm = palaceScoped.cells[0].units.find((u) => u.unitId === 'P2:thai_am:huynh_de:1');
+        assert.deepEqual(
+            huynhDeThaiAm.applicability,
+            capAll.cells[0].units.find((u) => u.unitId === 'P2:thai_am:huynh_de:1').applicability,
+        );
+        const phuMauLuong = palaceScoped.cells[1].units.find((u) => u.unitId === 'P2:thien_luong:phu_mau:1');
+        assert.equal(phuMauLuong.applicability.result, 'NOT_EVALUABLE');
+
+        // Same-cell multi-component scoping in palace registry (thien_tuong@tai_bach has :2 and :3 in separate components).
+        const taiBachCell = [{ starId: 'thien_tuong', palaceId: 'tai_bach' }];
+        const taiBachAll = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, taiBachCell, {
+            calendarCertainty: 'COMPUTED',
+            capability: cap,
+        });
+        const taiBachScoped = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, taiBachCell, {
+            calendarCertainty: 'COMPUTED',
+            capability: cap,
+            unitIds: ['P2:thien_tuong:tai_bach:2'],
+        });
+        assert.equal(
+            taiBachScoped.cells[0].units.find((u) => u.unitId === 'P2:thien_tuong:tai_bach:2').applicability.result,
+            taiBachAll.cells[0].units.find((u) => u.unitId === 'P2:thien_tuong:tai_bach:2').applicability.result,
+        );
+        assert.equal(
+            taiBachScoped.cells[0].units.find((u) => u.unitId === 'P2:thien_tuong:tai_bach:3').applicability.result,
+            'NOT_EVALUABLE',
+        );
+
+        // Fail closed on simulated or forged capability with unitIds (both mapped and unmapped / disjoint).
+        for (const unitIds of [['P2:thai_am:huynh_de:1'], ['P2:unmapped:unit:1']]) {
+            const simUnit = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, targetCells, {
+                calendarCertainty: 'COMPUTED',
+                capability: createSimulatedAdoption(),
+                unitIds,
+            });
+            assert.equal(simUnit.valid, false);
+            assert.equal(simUnit.state, 'not_evaluable');
+            const forgedUnit = evaluateP2CrossWaveCells([loaded.registry], prepared.handle, targetCells, {
+                calendarCertainty: 'COMPUTED',
+                capability: { adopted: true, decisions: ['MDC-P2BR/1#P2-BR'] },
+                unitIds,
+            });
+            assert.equal(forgedUnit.valid, false);
+            assert.equal(forgedUnit.state, 'not_evaluable');
+        }
+    }
+
+    // Malformed unitIds filters throw P2_INVALID_UNIT_FILTER; unitIds: undefined matches omitting it.
+    const cast0 = normalizedChartCastOf(inputs[0]);
+    const prep0 = prepareV3Chart(cast0.chart, {
+        engineVersion: 'b3-normalized-natal-v1',
+        schoolId: DEFAULT_SCHOOL.id,
+        calendarConvention: 'b3-vietnamese-utc7/v1',
+        brightnessProfile: null,
+        tuHoaTable: 'RUNTIME_ENGINE',
+        chuMenhBy: DEFAULT_SCHOOL.chuMenhBy,
+        hourBranch: hourBranchIndex(inputs[0].hour),
+        ...calculationIdentityFromProducer(cast0.calculationIdentity),
+    });
+    const sparse = ['P2:thai_am:huynh_de:1'];
+    sparse.length = 2;
+    const overLimit = Array.from({ length: CROSS_WAVE_LIMITS.units + 1 }, (_, i) => `U:${i}`);
+    for (const bad of [null, 'P2:thai_am:huynh_de:1', [], sparse, [''], ['   '], [' P2:thai_am:huynh_de:1'], ['P2:thai_am:huynh_de:1 '], [123], ['a', 'a'], overLimit]) {
+        assert.throws(
+            () => evaluateP2CrossWaveCells([loaded.registry], prep0.handle, [{ starId: 'thai_am', palaceId: 'huynh_de' }], {
+                calendarCertainty: 'COMPUTED',
+                unitIds: bad,
+            }),
+            /P2_INVALID_UNIT_FILTER/,
+        );
+    }
+    assert.deepEqual(
+        evaluateP2CrossWaveCells([loaded.registry], prep0.handle, [{ starId: 'thai_am', palaceId: 'huynh_de' }], {
+            calendarCertainty: 'COMPUTED',
+            unitIds: undefined,
+        }),
+        evaluateP2CrossWaveCells([loaded.registry], prep0.handle, [{ starId: 'thai_am', palaceId: 'huynh_de' }], {
+            calendarCertainty: 'COMPUTED',
+        }),
+    );
+});
+
+test('wave unitIds scoping isolates M3:menh:thai_am:02 and preserves whole Rule E peer component for M3:menh:that_sat:02 vs 03a', () => {
+    const wave1 = loadP2Wave1(root);
+    const wave2 = loadP2Wave2(root, wave1);
+    const registries = [wave1.registry, wave2.registry];
+    const cap = loadPublishedDomainAuthority(root);
+    const prepareFor = (input) => {
+        const cast = normalizedChartCastOf(input);
+        return prepareV3Chart(cast.chart, {
+            engineVersion: 'b3-normalized-natal-v1',
+            schoolId: DEFAULT_SCHOOL.id,
+            calendarConvention: 'b3-vietnamese-utc7/v1',
+            brightnessProfile: null,
+            tuHoaTable: 'RUNTIME_ENGINE',
+            chuMenhBy: DEFAULT_SCHOOL.chuMenhBy,
+            hourBranch: hourBranchIndex(input.hour),
+            ...calculationIdentityFromProducer(cast.calculationIdentity),
+        }).handle;
+    };
+
+    // 1) Isolated 1-unit component M3:menh:thai_am:02: matches full cell run while unrelated 59-unit thai_am:05a component stays unevaluated.
+    const taHandle = prepareFor({ day: 10, month: 9, year: 1991, hour: 12, gender: -1, name: '' });
+    const taCell = [{ palaceId: 'menh', starId: 'thai_am' }];
+    const taUnfiltered = evaluateP2CrossWaveCells(registries, taHandle, taCell, { calendarCertainty: 'COMPUTED', capability: cap });
+    const taScoped = evaluateP2CrossWaveCells(registries, taHandle, taCell, {
+        calendarCertainty: 'COMPUTED',
+        capability: cap,
+        unitIds: ['M3:menh:thai_am:02'],
+    });
+    assert.equal(taScoped.valid, true);
+    assert.deepEqual(
+        taScoped.cells[0].units.find((u) => u.unitId === 'M3:menh:thai_am:02').applicability,
+        taUnfiltered.cells[0].units.find((u) => u.unitId === 'M3:menh:thai_am:02').applicability,
+    );
+    assert.equal(
+        taScoped.cells[0].units.find((u) => u.unitId === 'M3:menh:thai_am:05a').applicability.result,
+        'NOT_EVALUABLE',
+    );
+
+    // 2) Multi-unit Rule E peer component M3:menh:that_sat:02 <-> M3:menh:that_sat:03a:
+    // scoping to either unit evaluates BOTH in the same batch with full peer parity.
+    const tsHandle = prepareFor({ day: 23, month: 6, year: 1973, hour: 16, gender: -1, name: '' });
+    const tsCell = [{ palaceId: 'menh', starId: 'that_sat' }];
+    const tsUnfiltered = evaluateP2CrossWaveCells(registries, tsHandle, tsCell, { calendarCertainty: 'COMPUTED', capability: cap });
+    const tsExpected02 = tsUnfiltered.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:02').applicability;
+    const tsExpected03a = tsUnfiltered.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:03a').applicability;
+    for (const filterId of ['M3:menh:that_sat:02', 'M3:menh:that_sat:03a']) {
+        const tsScoped = evaluateP2CrossWaveCells(registries, tsHandle, tsCell, {
+            calendarCertainty: 'COMPUTED',
+            capability: cap,
+            unitIds: [filterId],
+        });
+        assert.equal(tsScoped.valid, true);
+        const got02 = tsScoped.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:02').applicability;
+        const got03a = tsScoped.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:03a').applicability;
+        assert.deepEqual(got02, tsExpected02, `${filterId} keeps that_sat:02 peer parity`);
+        assert.deepEqual(got03a, tsExpected03a, `${filterId} keeps that_sat:03a peer parity`);
+        assert.ok(got02.peers.some((p) => p.unitId === 'M3:menh:that_sat:03a' && p.availability === 'EVALUATED'));
     }
 });
 
