@@ -1,0 +1,726 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-p2-huo-ling-j2",
+  "campaign": "supporting-thirty-campaign",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "authoringOwnership": "Antigravity Anti 2 Supporting Knowledge",
+  "description": "30-star campaign Batch P2: joint CO_HOST_ONLY Phu Thê cohorts for Hỏa Tinh & Linh Tinh (J2:597 / NAJ W1 v2_f0006.jpg L), honoring FORBIDDEN_BRIGHTNESS_5 fail-closed guard.",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1",
+    "MDC-SUPSET/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPSET/1#SUP-JI"
+  ],
+  "requiredExtendedBlockers": [
+    "OD-SUPBR-EXT-01"
+  ],
+  "candidateCount": 2,
+  "distinctCellCount": 2,
+  "verifiedWitnessControlCount": 6,
+  "distinctCells": [
+    "hoa_tinh:phu_the",
+    "linh_tinh:phu_the"
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:hoa_tinh:phu_the:1",
+      "candidateToken": "v3u-UDI6aG9hX3Rpbmg6cGh1X3RoZTox",
+      "starId": "hoa_tinh",
+      "palace": "phu_the",
+      "cell": "hoa_tinh:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "hoa_tinh",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "linh_tinh"
+        ],
+        "pairStars": [
+          "hoa_tinh",
+          "linh_tinh"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "forbiddenBrightness5Guard": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 597,
+        "endLine": 597,
+        "clause": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "w1WitnessNote": "Collated with NAJ W1 冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "hoa_tinh",
+          "linh_tinh"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ luận cặp sao Hỏa Tinh và Linh Tinh khi đồng cung tại cung Phu Thê ở thế nhập miếu lại thêm cát tinh thì không bị hình khắc.",
+          "Ngược lại, nếu cặp sao Hỏa Tinh và Linh Tinh tại cung Phu Thê rơi vào thế hãm địa thì sách luận chủ hình khắc trong đời sống vợ chồng."
+        ],
+        "conditionVi": "Cả Hỏa Tinh và Linh Tinh đồng thời tọa thủ tại cung Phu Thê theo câu luận chung hai sao Hỏa Tinh và Linh Tinh trong quyển 2. Do Toàn Thư quyển 2 không có bảng miếu hãm riêng theo từng địa chi cho Hỏa Tinh và Linh Tinh, điều kiện phân tách nhập miếu và hãm địa giữ trạng thái chưa xác định.",
+        "exclusionVi": "Không áp dụng nếu tại cung Phu Thê chỉ có một trong hai sao Hỏa Tinh hoặc Linh Tinh (đơn sao). Khi cả hai sao cùng hiện diện, trạng thái miếu hãm không tự gán bằng bảng ngoài nguồn nên vẫn giữ chưa xác định cho đến khi có quyết định riêng cho Hỏa Tinh và Linh Tinh.",
+        "cautionVi": "Hai chế độ nhập miếu (không hình khắc) và hãm địa (hình khắc) là trái ngược nhau và không gộp chung khi luận giải; do thiếu bảng miếu hãm quyển 2 cho cả hai sao nên đơn vị này không suy đoán kết quả hôn nhân. Đây là câu văn truyền thống của cổ thư để tham khảo học thuật, không phải khẳng định chắc chắn về hôn nhân cá nhân.",
+        "detailVi": "Nguyên văn dùng cụm hai sao Hỏa Tinh và Linh Tinh cùng câu văn ngắn đối xứng hai vế tốt xấu; việc yêu cầu đồng cung hai sao tuân thủ chế độ cặp sao đồng cung, đồng thời tuyệt đối không dùng bảng miếu hãm ngoài nguồn đã đối chiếu.",
+        "relationNoticeVi": "Lời luận chỉ xét trường hợp Hỏa Tinh và Linh Tinh cùng nằm ngay trong cung Phu Thê; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Hỏa Tinh được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2 (đối chiếu bản in cổ quyển 4), phần cung Thê Thiếp.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về cặp sao Hỏa Tinh và Linh Tinh ở cung Phu Thê; bảo toàn cả vế không hình khắc khi nhập miếu gia cát tinh lẫn vế hình khắc khi hãm địa, không làm nhẹ lời cổ và không tự suy diễn bảng miếu hãm."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Hỏa Tinh và Linh Tinh đồng cung tại Phu Thê ở thế nhập miếu gia cát tinh thì không bị hình khắc."
+        ],
+        "adverseClausesVi": [
+          "Hỏa Tinh và Linh Tinh đồng cung tại Phu Thê ở thế hãm địa thì chủ hình khắc."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ luận cặp sao Hỏa Tinh và Linh Tinh khi đồng cung tại cung Phu Thê ở thế nhập miếu lại thêm cát tinh thì không bị hình khắc.",
+          "sourceLine": "J2:597",
+          "sourceClause": "火星鈴星入廟加吉無刑，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu cặp sao Hỏa Tinh và Linh Tinh tại cung Phu Thê rơi vào thế hãm địa thì sách luận chủ hình khắc trong đời sống vợ chồng.",
+          "sourceLine": "J2:597",
+          "sourceClause": "陷地刑克。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "271295ef09eee9ea1439d4aa8da3caeff3637db8872fbdfc447be9c74c03c003",
+        "conditionVi": "c6f6cd252289a8bdc1d0fdd3b21afe2070eaa80ba93e5f1674ca35d55a509d1a",
+        "exclusionVi": "925a7ac97ecc6cc87f7370ba37679723e347ba0a9a0a3b0a6a5eaf16af9c5ffd",
+        "cautionVi": "cfd9b440a6ba5182bdc85ba6a05edec3ef694dfa431ed425031ba3d189d89ed4",
+        "detailVi": "5849776d71b63aaf23558e01fc67d9a7b959c0154b330830b458a34c9cddc9a5",
+        "relationNoticeVi": "a07bfb8221c3a801df7a37512aab4fdb5233d1e9431c160d0f429384212012bb",
+        "attributionVi": "97031ca1d78cf0b762b78892da9c2a3c69e8057ab7a3e6a339ed7741cf74e185",
+        "sourceDisclosureVi": "d323572c349a34304cebcb47d972fcdf6a9e6e5422bb81bfacdba85ea03fe476"
+      },
+      "paragraphSha256List": [
+        "b56e4eb8e15253ae3382fcbca58f15076a01abe3240331bb87d076f6987dc757",
+        "65954080712a35835c75122fd4ba991812ea54bba982b8b5abdcef07b3a1b61b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:hoa_tinh:phu_the:1",
+          "starId": "hoa_tinh",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPCTX_SUPGRP_SUPSET_AND_EXT_BRIGHTNESS_RULINGS",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "hoa_tinh"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "hoa_tinh",
+                  "linh_tinh"
+                ],
+                "hostStarId": "hoa_tinh"
+              },
+              {
+                "op": "unresolved",
+                "key": "BRIGHTNESS_NO_J2_TABLE",
+                "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "hoa_tinh"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "phu_the",
+            "stars": [
+              "hoa_tinh",
+              "linh_tinh"
+            ],
+            "hostStarId": "hoa_tinh"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "BRIGHTNESS_NO_J2_TABLE",
+            "policySeparation": "OD-SUPBR-EXT-01",
+            "reason": "hoa_tinh and linh_tinh belong to FORBIDDEN_BRIGHTNESS_5 with no J2 brightness table."
+          }
+        ],
+        "extraBlockedOperands": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "hoa_tinh",
+          "cohostStarIds": [
+            "linh_tinh"
+          ],
+          "hostMemberOfSupSetSisha": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Hỏa Tinh và Linh Tinh đều thuộc nhóm Tứ Sát nên khi xét các điều kiện sao bổ trợ tại bản cung, không tự tính lặp bản thân hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 11,
+              "month": 3,
+              "year": 1986,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_dong",
+              "thien_luong",
+              "phuong_cac",
+              "thien_ma",
+              "dia_giai",
+              "giai_than",
+              "bat_toa",
+              "van_tinh",
+              "hoa_loc",
+              "dai_hao",
+              "tue_pha",
+              "hoa_tinh",
+              "linh_tinh",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "thien_y",
+              "tieu_hao",
+              "thai_tue",
+              "thien_dieu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+            ],
+            "note": "Hỏa Tinh và Linh Tinh cùng đóng tại Phu Thê (Thân) -> chạm BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 21,
+              "month": 5,
+              "year": 1985,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_co",
+              "cu_mon",
+              "loc_ton",
+              "bac_si",
+              "hoa_loc",
+              "tang_mon",
+              "hoa_tinh"
+            ],
+            "oppositeBranchId": 10,
+            "oppositeBranchName": "Dậu",
+            "oppositeStars": [
+              "phuong_cac",
+              "giai_than",
+              "phi_liem",
+              "bach_ho"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Có Hỏa Tinh tại Phu Thê nhưng thiếu Linh Tinh đồng cung -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "palaceStars": [
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "van_xuong",
+              "thai_phu",
+              "bat_toa",
+              "thien_duc",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "thien_co",
+              "thai_am",
+              "thieu_am",
+              "ta_phu",
+              "hoa_khoa",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:hoa_tinh@phu_the"
+            ],
+            "note": "Không có Hỏa Tinh tại Phu Thê (Thân) -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P2",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "101eed5ed728885d56c7eb308a64260d3da53b867c5115d73745b65ba9302c1b",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_SUPCTX_SUPSET_AND_OD_SUPBR_EXT_01_RULINGS"
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:phu_the:1",
+      "candidateToken": "v3u-UDI6bGluaF90aW5oOnBodV90aGU6MQ",
+      "starId": "linh_tinh",
+      "palace": "phu_the",
+      "cell": "linh_tinh:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "linh_tinh",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "hoa_tinh"
+        ],
+        "pairStars": [
+          "hoa_tinh",
+          "linh_tinh"
+        ],
+        "cohostMode": "CO_HOST_ONLY",
+        "forbiddenBrightness5Guard": true
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 597,
+        "endLine": 597,
+        "clause": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "w1WitnessNote": "Collated with NAJ W1 冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf.",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "hoa_tinh",
+          "linh_tinh"
+        ],
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ luận cặp sao Hỏa Tinh và Linh Tinh khi đồng cung tại cung Phu Thê ở thế nhập miếu lại thêm cát tinh thì không bị hình khắc.",
+          "Ngược lại, nếu cặp sao Hỏa Tinh và Linh Tinh tại cung Phu Thê rơi vào thế hãm địa thì sách luận chủ hình khắc trong đời sống vợ chồng."
+        ],
+        "conditionVi": "Cả Linh Tinh và Hỏa Tinh đồng thời tọa thủ tại cung Phu Thê theo câu luận chung hai sao Hỏa Tinh và Linh Tinh trong quyển 2. Do Toàn Thư quyển 2 không có bảng miếu hãm riêng theo từng địa chi cho Hỏa Tinh và Linh Tinh, điều kiện phân tách nhập miếu và hãm địa giữ trạng thái chưa xác định.",
+        "exclusionVi": "Không áp dụng nếu tại cung Phu Thê chỉ có một trong hai sao Hỏa Tinh hoặc Linh Tinh (đơn sao). Khi cả hai sao cùng hiện diện, trạng thái miếu hãm không tự gán bằng bảng ngoài nguồn nên vẫn giữ chưa xác định cho đến khi có quyết định riêng cho Hỏa Tinh và Linh Tinh.",
+        "cautionVi": "Hai chế độ nhập miếu (không hình khắc) và hãm địa (hình khắc) là trái ngược nhau và không gộp chung khi luận giải; do thiếu bảng miếu hãm quyển 2 cho cả hai sao nên đơn vị này không suy đoán kết quả hôn nhân. Đây là câu văn truyền thống của cổ thư để tham khảo học thuật, không phải khẳng định chắc chắn về hôn nhân cá nhân.",
+        "detailVi": "Nguyên văn dùng cụm hai sao Hỏa Tinh và Linh Tinh cùng câu văn ngắn đối xứng hai vế tốt xấu; việc yêu cầu đồng cung hai sao tuân thủ chế độ cặp sao đồng cung, đồng thời tuyệt đối không dùng bảng miếu hãm ngoài nguồn đã đối chiếu.",
+        "relationNoticeVi": "Lời luận chỉ xét trường hợp Linh Tinh và Hỏa Tinh cùng nằm ngay trong cung Phu Thê; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt lời luận cặp sao này. Phần kiến thức chung về Linh Tinh được tách biệt.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2 (đối chiếu bản in cổ quyển 4), phần cung Thê Thiếp.",
+        "sourceDisclosureVi": "Diễn giải riêng câu về cặp sao Hỏa Tinh và Linh Tinh ở cung Phu Thê; bảo toàn cả vế không hình khắc khi nhập miếu gia cát tinh lẫn vế hình khắc khi hãm địa, không làm nhẹ lời cổ và không tự suy diễn bảng miếu hãm."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Hỏa Tinh và Linh Tinh đồng cung tại Phu Thê ở thế nhập miếu gia cát tinh thì không bị hình khắc."
+        ],
+        "adverseClausesVi": [
+          "Hỏa Tinh và Linh Tinh đồng cung tại Phu Thê ở thế hãm địa thì chủ hình khắc."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Thê Thiếp), sách cổ luận cặp sao Hỏa Tinh và Linh Tinh khi đồng cung tại cung Phu Thê ở thế nhập miếu lại thêm cát tinh thì không bị hình khắc.",
+          "sourceLine": "J2:597",
+          "sourceClause": "火星鈴星入廟加吉無刑，",
+          "valence": "FAVOURABLE"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Ngược lại, nếu cặp sao Hỏa Tinh và Linh Tinh tại cung Phu Thê rơi vào thế hãm địa thì sách luận chủ hình khắc trong đời sống vợ chồng.",
+          "sourceLine": "J2:597",
+          "sourceClause": "陷地刑克。",
+          "valence": "UNFAVOURABLE"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "271295ef09eee9ea1439d4aa8da3caeff3637db8872fbdfc447be9c74c03c003",
+        "conditionVi": "6d75da2c226a957f3b5232cd149f6092326ffc35e856040eb2ec562ff8a5403a",
+        "exclusionVi": "925a7ac97ecc6cc87f7370ba37679723e347ba0a9a0a3b0a6a5eaf16af9c5ffd",
+        "cautionVi": "cfd9b440a6ba5182bdc85ba6a05edec3ef694dfa431ed425031ba3d189d89ed4",
+        "detailVi": "5849776d71b63aaf23558e01fc67d9a7b959c0154b330830b458a34c9cddc9a5",
+        "relationNoticeVi": "a3e34cf4bc7dad52b33a9ddb2e65a69cfd04c65d998efdbe73411be1a96ec060",
+        "attributionVi": "97031ca1d78cf0b762b78892da9c2a3c69e8057ab7a3e6a339ed7741cf74e185",
+        "sourceDisclosureVi": "d323572c349a34304cebcb47d972fcdf6a9e6e5422bb81bfacdba85ea03fe476"
+      },
+      "paragraphSha256List": [
+        "b56e4eb8e15253ae3382fcbca58f15076a01abe3240331bb87d076f6987dc757",
+        "65954080712a35835c75122fd4ba991812ea54bba982b8b5abdcef07b3a1b61b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:linh_tinh:phu_the:1",
+          "starId": "linh_tinh",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPCTX_SUPGRP_SUPSET_AND_EXT_BRIGHTNESS_RULINGS",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "linh_tinh"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "hoa_tinh",
+                  "linh_tinh"
+                ],
+                "hostStarId": "linh_tinh"
+              },
+              {
+                "op": "unresolved",
+                "key": "BRIGHTNESS_NO_J2_TABLE",
+                "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+              }
+            ]
+          }
+        },
+        "coStarAndPalaceConditions": [
+          {
+            "op": "star_present",
+            "target": "phu_the",
+            "starId": "linh_tinh"
+          },
+          {
+            "op": "supgrp_cohost",
+            "target": "phu_the",
+            "stars": [
+              "hoa_tinh",
+              "linh_tinh"
+            ],
+            "hostStarId": "linh_tinh"
+          }
+        ],
+        "exceptions": [],
+        "unresolvedBranches": [
+          {
+            "kind": "PREDICATE_UNRESOLVED_LEAF",
+            "key": "BRIGHTNESS_NO_J2_TABLE",
+            "policySeparation": "OD-SUPBR-EXT-01",
+            "reason": "hoa_tinh and linh_tinh belong to FORBIDDEN_BRIGHTNESS_5 with no J2 brightness table."
+          }
+        ],
+        "extraBlockedOperands": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "selfExclusionDisclosure": {
+          "hostStarId": "linh_tinh",
+          "cohostStarIds": [
+            "hoa_tinh"
+          ],
+          "hostMemberOfSupSetSisha": true,
+          "applicable": false,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Hỏa Tinh và Linh Tinh đều thuộc nhóm Tứ Sát nên khi xét các điều kiện sao bổ trợ tại bản cung, không tự tính lặp bản thân hai sao này."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "unresolvedCohostPresent": {
+            "input": {
+              "name": "c",
+              "day": 11,
+              "month": 3,
+              "year": 1986,
+              "hour": 9,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_dong",
+              "thien_luong",
+              "phuong_cac",
+              "thien_ma",
+              "dia_giai",
+              "giai_than",
+              "bat_toa",
+              "van_tinh",
+              "hoa_loc",
+              "dai_hao",
+              "tue_pha",
+              "hoa_tinh",
+              "linh_tinh",
+              "thien_hu"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "thien_y",
+              "tieu_hao",
+              "thai_tue",
+              "thien_dieu"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "UNRESOLVED",
+            "simulatedReasons": [
+              "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+            ],
+            "note": "Hỏa Tinh và Linh Tinh cùng đóng tại Phu Thê (Thân) -> chạm BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH (UNRESOLVED)."
+          },
+          "soloWithoutPartner": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "palaceStars": [
+              "thien_phu",
+              "liem_trinh",
+              "thanh_long",
+              "van_xuong",
+              "thien_hy",
+              "thien_tru",
+              "truc_phu",
+              "linh_tinh",
+              "qua_tu",
+              "dia_vong"
+            ],
+            "oppositeBranchId": 5,
+            "oppositeBranchName": "Thìn",
+            "oppositeStars": [
+              "that_sat",
+              "van_khuc",
+              "hong_loan",
+              "nguyet_duc",
+              "benh_phu",
+              "tu_phu",
+              "thien_la"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "note": "Có Linh Tinh tại Phu Thê nhưng thiếu Hỏa Tinh đồng cung -> NO_MATCH (COHOST_PAIR_INCOMPLETE)."
+          },
+          "negativeHostAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": "nam"
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "palaceStars": [
+              "tuong_quan",
+              "quoc_an",
+              "phuc_duc",
+              "van_xuong",
+              "thai_phu",
+              "bat_toa",
+              "thien_duc",
+              "kiep_sat"
+            ],
+            "oppositeBranchId": 3,
+            "oppositeBranchName": "Dần",
+            "oppositeStars": [
+              "thien_co",
+              "thai_am",
+              "thieu_am",
+              "ta_phu",
+              "hoa_khoa",
+              "phuc_binh",
+              "co_than",
+              "luu_ha"
+            ],
+            "liveAuthorityStatus": "UNRESOLVED",
+            "liveAuthorityReasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedStatus": "NO_MATCH",
+            "simulatedReasons": [
+              "HOST_ABSENT:linh_tinh@phu_the"
+            ],
+            "note": "Không có Linh Tinh tại Phu Thê (Thân) -> NO_MATCH."
+          }
+        },
+        "expectedStatusesUnderRequiredDecisions": {
+          "unresolvedCohostPresent": "UNRESOLVED",
+          "soloWithoutPartner": "NO_MATCH",
+          "negativeHostAbsent": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "censusClassification": "BLOCKED_WITH_EVIDENCE",
+        "campaignStep": "SUPPORTING_THIRTY_BATCH_P2",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "hasUnresolvedLeaf": true,
+        "extraBlockerIds": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
+        "v3SiblingOverlap": [],
+        "candidateDigestSha256": "39a788635e381690ead54f666d09c3c2ada83e247e81a7ed30148f87862bd8b0",
+        "readyForAnti1EditorialReviewAfterAdoption": false,
+        "unblockCondition": "REQUIRES_MDC_SUPGRP_SUPCTX_SUPSET_AND_OD_SUPBR_EXT_01_RULINGS"
+      }
+    }
+  ]
+}
