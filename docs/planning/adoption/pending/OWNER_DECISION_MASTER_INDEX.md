@@ -6,6 +6,8 @@
 > **Wave 5 Consolidated 7-Contract Decision Package (`+` Extended Blockers):** See [**`OWNER_WAVE5_DECISION_PACKAGE.md`**](./OWNER_WAVE5_DECISION_PACKAGE.md) for the single concise, decision-ready Wave 5 package covering `MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPGRP/1`, `MDC-SUPSET/1`, `MDC-D2/1` (`FD-P3-28` / `P3C-28-02` pilot across both `p3FormationPilotReadiness.js` `#773` and `fdP328Pilot.js` `#764`), `MDC-D4/1` (bounded `method: 'NONE'` synthesis), `MDC-D7/1` (Natal-First `LUU_THAI_TUE` pointer), and the `SUP-EXT-BLOCKERS` extended rulings (`OD-SUPBR-EXT-01`, `OD-SUP-VERB-HAO-01`, `OD-SUP-THAN-01`, `OD-SUP-W1-LEADS-01` `#772`) with verified LF SHA-256 digests and a 1-click consolidated approval comment (`OD-WAVE5-ALL-01`).
 >
 > **Wave 7 Concise Action Request (`MDC-SUPCTX/1` First):** See [**`OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md`**](./OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md) and the live [Wave 7 Phase A Supporting Release Queue](../../../engineering/release-preparation/supporting-wave7-release-queue/README.md) for the prioritized Wave 7 Owner decision options (`MDC-SUPCTX/1` `["S1","S2","S3"]` narrowest entry vs staged bundle).
+>
+> **Final 13 Chính Tinh Cells Turnkey 8-Part Package (`CHINHTINH-FINAL-13`):** See [**`OWNER_CHINHTINH_FINAL_13_DECISION_PACKAGE.md`**](CHINHTINH-FINAL-13/OWNER_CHINHTINH_FINAL_13_DECISION_PACKAGE.md) and its machine-checked ledger [`chinh-tinh-final-13-evidence.v1.json`](CHINHTINH-FINAL-13/chinh-tinh-final-13-evidence.v1.json) (LF SHA-256 `b761b3063d39bbb17a1e8ab21a9cd21cf4cfeb6c9ae4b2ceca07fa5d5ecb5a2e`) for complete primary-source evidence, Wave 7.2 comparison, and 8-part Owner decision packages (`OD-CT13-01`..`OD-CT13-06`) across the remaining 13 unreleased Chính Tinh cells (`155/168` released).
 
 ---
 
