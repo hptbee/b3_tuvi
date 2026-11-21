@@ -42,7 +42,7 @@
     },
     "wave5DependencyQueueArtifact": {
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json",
-      "lfSha256": "68e3c4fa04998ad96f3f7e26cb80dd818c97872c633a29b251de14a36a97d818",
+      "lfSha256": "8f09c6eaadd42c40edc639d47754afa325917cd50df46a952f7d18be0ed88f5a",
       "priorBatchesCount": 13,
       "priorCandidatesCount": 99,
       "priorDistinctCellsCount": 94
@@ -165,7 +165,7 @@
       {
         "batchId": "batch-f-supctx-ext-gated",
         "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-        "manifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+        "manifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
         "tier": "TIER_2_EXT_BLOCKER_GATED",
         "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
         "candidateCount": 10,
@@ -272,7 +272,7 @@
       {
         "batchId": "batch-k-supgrp-cohost-ready",
         "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-        "manifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+        "manifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
         "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
         "status": "PENDING_CONTRACT_ADOPTION_INERT",
         "candidateCount": 7,
@@ -296,7 +296,7 @@
       {
         "batchId": "batch-l-supgrp-blocked-ext",
         "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-        "manifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+        "manifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
         "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
         "status": "PENDING_CONTRACT_ADOPTION_INERT",
         "candidateCount": 6,
@@ -318,7 +318,7 @@
       {
         "batchId": "batch-m-v3-sibling-successors",
         "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-        "manifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+        "manifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
         "tier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
         "status": "PENDING_CONTRACT_ADOPTION_INERT",
         "candidateCount": 4,
@@ -4488,8 +4488,8 @@
       "candidateId": "P2:hoa_tinh:quan_loc:1",
       "unitId": "P2:hoa_tinh:quan_loc:1",
       "candidateToken": "v3u-UDI6aG9hX3Rpbmg6cXVhbl9sb2M6MQ",
-      "contentDigest": "9208ef078c891d04a07bcd85eaa632d6739e0b5667b459d277c99dbf0db9a023",
-      "candidateDigestSha256": "9208ef078c891d04a07bcd85eaa632d6739e0b5667b459d277c99dbf0db9a023",
+      "contentDigest": "d614a8f3f2a603a429f50521930ac6748c410e72a3ab283954a7c3bf53550d6e",
+      "candidateDigestSha256": "d614a8f3f2a603a429f50521930ac6748c410e72a3ab283954a7c3bf53550d6e",
       "starId": "hoa_tinh",
       "functionalPalace": {
         "palace": "quan_loc",
@@ -4531,11 +4531,17 @@
         "unresolvedOperands": [
           "BRIGHTNESS_NO_J2_TABLE",
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-          "COSTAR_MAJOR_TU_VI_THAM_LANG"
+          "COSTAR_MAJOR_TU_VI_THAM_LANG",
+          "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-D7-TEMPORAL-PROSE-01",
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
+          "OD-D7-TEMPORAL-PROSE-01",
           "OD-P3-COSTARS",
           "OD-SUPBR-EXT-01"
         ]
@@ -4883,8 +4889,8 @@
       "candidateId": "P2:linh_tinh:tai_bach:1",
       "unitId": "P2:linh_tinh:tai_bach:1",
       "candidateToken": "v3u-UDI6bGluaF90aW5oOnRhaV9iYWNoOjE",
-      "contentDigest": "863ee90c8007881b50ba4e7276891e297586f94f678fc73f6e0ea87aa98542c0",
-      "candidateDigestSha256": "863ee90c8007881b50ba4e7276891e297586f94f678fc73f6e0ea87aa98542c0",
+      "contentDigest": "dc3ffa0c8041f2ed5f31ff78112990d9771c968e61d1df875f56edf8a7d504b9",
+      "candidateDigestSha256": "dc3ffa0c8041f2ed5f31ff78112990d9771c968e61d1df875f56edf8a7d504b9",
       "starId": "linh_tinh",
       "functionalPalace": {
         "palace": "tai_bach",
@@ -4918,6 +4924,7 @@
         "predicateOps": [
           "and",
           "star_present",
+          "supctx_solo",
           "unresolved"
         ],
         "unresolvedLeafKeys": [
@@ -4928,7 +4935,9 @@
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUPBR-EXT-01"
         ]
@@ -4936,12 +4945,12 @@
       "chartWitnesses": {
         "totalControls": 3,
         "positiveMatchControls": 0,
-        "negativeControls": 1,
+        "negativeControls": 2,
         "excludedControls": 0,
-        "unresolvedControls": 2,
+        "unresolvedControls": 1,
         "controlKeys": [
-          "unresolvedHostMatch",
           "soloUnresolved",
+          "notSoloMajor",
           "negative"
         ],
         "liveAuthorityAllFailClosed": true

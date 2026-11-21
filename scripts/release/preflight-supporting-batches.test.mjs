@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSimulatedAdoption } from '../../backend/src/knowledge/semantics/domainContracts/simulation.js';
 import { DK, SUPPORTING_REACHABLE_DECISION_KEYS } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
+import { evaluateSupportingPendingUnit } from '../../backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { SECTION_SCOPE_NOTICES, J2_604_NOTICE } from '../../backend/src/knowledge/v3Release/sectionScopeNotices.js';
 import {
   ANTI1_REVIEW_PACKAGE_SCHEMA,
@@ -13,6 +14,7 @@ import {
   PREFLIGHT_SCHEMA,
   WAVE5_BATCH_SCHEMA,
   buildAnti1ReviewPackage,
+  classifyPostAuthorityEligibility,
   createChartCastCache,
   preflightSupportingBatches,
   resolvePreflightAuthority,
@@ -628,3 +630,130 @@ test('Hardened INTERNAL_CODE_RE rejects CSI-D-056, CLM-01, DE-P2-01, B3-ADJ-v1-0
   }
 });
 
+test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, hoa_tinh:quan_loc:1 extended blockers, and post-authority classification', () => {
+  const batchAPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json';
+  const batchBPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json';
+  const batchMPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json';
+  const batchFPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json';
+  const wave14Path = 'docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json';
+  const wave15Path = 'docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/wave15-prepared-cohorts.json';
+
+  // Defect 1: P2:linh_tinh:tai_bach:1 short-circuits notSoloMajor -> NO_MATCH (NOT_SOLO) under active SUP-SOLO
+  const bfDoc = JSON.parse(fs.readFileSync(path.join(ROOT, batchFPath), 'utf8'));
+  const w14Doc = JSON.parse(fs.readFileSync(path.join(ROOT, wave14Path), 'utf8'));
+  const linhBf = bfDoc.candidates.find((c) => c.unitId === 'P2:linh_tinh:tai_bach:1');
+  const linhW14 = w14Doc.cohorts.find((c) => c.unitId === 'P2:linh_tinh:tai_bach:1');
+  assert.ok(linhBf, 'Expected P2:linh_tinh:tai_bach:1 in batch-f');
+  assert.ok(linhW14, 'Expected P2:linh_tinh:tai_bach:1 in wave14');
+
+  const cache = createChartCastCache();
+  const soloOnly = new Set([DK.SUP_SOLO]);
+  const soloPlusBr = new Set([DK.SUP_SOLO, DK.SUP_BR]);
+
+  for (const [label, p2Unit, ctrls] of [
+    ['batch-f', linhBf.conditionsAndExceptions.p2Unit, linhBf.witnesses.engineCastControls],
+    ['wave14', linhW14.p2Unit, linhW14.engineCastControls],
+  ]) {
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.notSoloMajor).chart, active: soloOnly }),
+      { status: 'NO_MATCH', reasons: ['NOT_SOLO'] },
+      `${label}: notSoloMajor must short-circuit to NO_MATCH under active SUP-SOLO`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.soloUnresolved).chart, active: soloOnly }),
+      { status: 'UNRESOLVED', reasons: ['BRIGHTNESS_NO_J2_TABLE:LINH_TINH'], key: 'BRIGHTNESS_NO_J2_TABLE' },
+      `${label}: soloUnresolved must stay UNRESOLVED under active SUP-SOLO`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.soloUnresolved).chart, active: soloPlusBr }),
+      { status: 'UNRESOLVED', reasons: ['BRIGHTNESS_NO_J2_TABLE:LINH_TINH'], key: 'BRIGHTNESS_NO_J2_TABLE' },
+      `${label}: soloUnresolved must stay UNRESOLVED even under SUP-SOLO + SUP-BR`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.negative).chart, active: soloOnly }),
+      { status: 'NO_MATCH', reasons: ['HOST_ABSENT:linh_tinh@tai_bach'] },
+      `${label}: negative must evaluate NO_MATCH`,
+    );
+  }
+
+  // Defect 2 & Defect 3: P2:hoa_tinh:quan_loc:1 extended blockers + post-authority classification under live #859 authority
+  const pfCleanAndF = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: [batchAPath, batchBPath, batchMPath, batchFPath],
+    chartCache: cache,
+  });
+  assert.deepEqual(pfCleanAndF.authority.activeSupportingDecisions, [
+    DK.SUP_EX1,
+    DK.SUP_SOLO,
+    DK.SUP_ZONE,
+  ]);
+  assert.equal(pfCleanAndF.summary.contractDecisionsUnlockedCount, 28);
+  assert.equal(pfCleanAndF.summary.authorityUnlockedCount, 28);
+  assert.equal(pfCleanAndF.summary.releaseEligiblePostAuthorityCount, 20);
+
+  const fCandidates = pfCleanAndF.candidates.filter((c) => c.inputPath === batchFPath);
+  assert.equal(fCandidates.length, 10);
+  for (const c of fCandidates) {
+    assert.ok(c.extraRegistrationBlockers.length > 0, `${c.unitId} in batch-f must declare extraRegistrationBlockers`);
+    assert.equal(c.releaseEligiblePostAuthority, false, `${c.unitId} in batch-f must remain fail-closed (not releaseEligiblePostAuthority)`);
+  }
+  const hoaBfPreflight = fCandidates.find((c) => c.unitId === 'P2:hoa_tinh:quan_loc:1');
+  assert.deepEqual(hoaBfPreflight.extraRegistrationBlockers, [
+    'OD-D7-TEMPORAL-PROSE-01',
+    'OD-P3-COSTARS',
+    'OD-SUPBR-EXT-01',
+  ]);
+  assert.ok(hoaBfPreflight.extraBlockedOperands.includes('TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN'));
+
+  const pfW15 = preflightSupportingBatches({ repoRoot: ROOT, inputs: [wave15Path], chartCache: cache });
+  assert.equal(pfW15.preflightValid, true);
+  assert.equal(pfW15.summary.contractDecisionsUnlockedCount, 2);
+  assert.equal(pfW15.summary.authorityUnlockedCount, 2);
+  assert.equal(pfW15.summary.releaseEligiblePostAuthorityCount, 0);
+  const hoaW15Preflight = pfW15.candidates.find((c) => c.unitId === 'P2:hoa_tinh:quan_loc:1');
+  assert.deepEqual(hoaW15Preflight.extraRegistrationBlockers, [
+    'OD-D7-TEMPORAL-PROSE-01',
+    'OD-P3-COSTARS',
+    'OD-SUPBR-EXT-01',
+  ]);
+  assert.ok(hoaW15Preflight.extraBlockedOperands.includes('TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN'));
+
+  const wave7Clean20 = pfCleanAndF.candidates.filter((c) =>
+    c.inputPath === batchAPath
+    || c.inputPath === batchBPath
+    || (c.inputPath === batchMPath && (c.unitId === 'P2:loc_ton:dien_trach:2' || c.unitId === 'P2:loc_ton:dien_trach:3')),
+  );
+  assert.equal(wave7Clean20.length, 20);
+
+  let cleanUnlocked = 0;
+  let cleanReleaseEligible = 0;
+  for (const c of wave7Clean20) {
+    const cls = classifyPostAuthorityEligibility({
+      effectiveRequiredDecisions: c.effectiveRequiredDecisions,
+      missingDecisions: [],
+      hasUnresolvedLeaf: c.hasUnresolvedLeaf,
+      extraBlockedOperands: c.extraBlockedOperands,
+      extraRegistrationBlockers: c.extraRegistrationBlockers,
+    });
+    if (cls.contractDecisionsUnlocked) cleanUnlocked += 1;
+    if (cls.releaseEligiblePostAuthority) cleanReleaseEligible += 1;
+  }
+  assert.equal(cleanUnlocked, 20);
+  assert.equal(cleanReleaseEligible, 20);
+
+  let fUnlocked = 0;
+  let fReleaseEligible = 0;
+  for (const c of fCandidates) {
+    const cls = classifyPostAuthorityEligibility({
+      effectiveRequiredDecisions: c.effectiveRequiredDecisions,
+      missingDecisions: [],
+      hasUnresolvedLeaf: c.hasUnresolvedLeaf,
+      extraBlockedOperands: c.extraBlockedOperands,
+      extraRegistrationBlockers: c.extraRegistrationBlockers,
+    });
+    if (cls.contractDecisionsUnlocked) fUnlocked += 1;
+    if (cls.releaseEligiblePostAuthority) fReleaseEligible += 1;
+  }
+  assert.equal(fUnlocked, 10);
+  assert.equal(fReleaseEligible, 0);
+});

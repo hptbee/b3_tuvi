@@ -403,11 +403,11 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     : Array.isArray(raw?.conditionsAndExceptions?.extraBlockedOperands)
       ? [...raw.conditionsAndExceptions.extraBlockedOperands]
       : [];
-  const extraRegistrationBlockers = Array.isArray(raw?.extraRegistrationBlockers)
-    ? [...raw.extraRegistrationBlockers]
-    : Array.isArray(re?.extraRegistrationBlockers)
-      ? [...re.extraRegistrationBlockers]
-      : [];
+  const extraRegistrationBlockers = [...new Set([
+    ...(Array.isArray(raw?.extraRegistrationBlockers) ? raw.extraRegistrationBlockers : []),
+    ...(Array.isArray(re?.extraRegistrationBlockers) ? re.extraRegistrationBlockers : []),
+    ...(Array.isArray(re?.extraBlockerIds) ? re.extraBlockerIds : []),
+  ].filter((x) => typeof x === 'string' && x.trim()))].sort(cmpStr);
 
   return {
     isWave5,
@@ -1022,6 +1022,37 @@ function arePredicatesStructurallyDisjoint(candA, candB) {
 }
 
 /**
+ * Classify whether a cohort's declared contract decisions are present vs whether
+ * it is genuinely eligible for post-authority registration/release (zero
+ * unresolved predicate leaves, blocked operands, or extra registration blockers).
+ */
+export function classifyPostAuthorityEligibility({
+  effectiveRequiredDecisions = [],
+  missingDecisions = [],
+  hasUnresolvedLeaf = false,
+  extraBlockedOperands = [],
+  extraRegistrationBlockers = [],
+} = {}) {
+  const contractDecisionsUnlocked =
+    Array.isArray(effectiveRequiredDecisions)
+    && effectiveRequiredDecisions.length > 0
+    && Array.isArray(missingDecisions)
+    && missingDecisions.length === 0;
+  const releaseEligiblePostAuthority =
+    contractDecisionsUnlocked
+    && !hasUnresolvedLeaf
+    && Array.isArray(extraBlockedOperands)
+    && extraBlockedOperands.length === 0
+    && Array.isArray(extraRegistrationBlockers)
+    && extraRegistrationBlockers.length === 0;
+  return Object.freeze({
+    contractDecisionsUnlocked,
+    authorityUnlocked: contractDecisionsUnlocked,
+    releaseEligiblePostAuthority,
+  });
+}
+
+/**
  * Run deterministic, fail-closed fast-lane preflight across Wave 5 batches and/or prepared cohort JSON files.
  */
 export function preflightSupportingBatches(options = {}) {
@@ -1214,7 +1245,19 @@ export function preflightSupportingBatches(options = {}) {
     const effectiveRequiredDecisions = sem?.effectiveRequiredDecisions ?? [];
     const missingDecisions = sem?.missingDecisions ?? effectiveRequiredDecisions;
     const hasUnresolvedLeaf = sem?.hasUnresolvedLeaf ?? false;
-    const authorityUnlocked = effectiveRequiredDecisions.length > 0 && missingDecisions.length === 0;
+    const sortedExtraBlockedOperands = [...norm.extraBlockedOperands].sort(cmpStr);
+    const sortedExtraRegistrationBlockers = [...norm.extraRegistrationBlockers].sort(cmpStr);
+    const {
+      contractDecisionsUnlocked,
+      authorityUnlocked,
+      releaseEligiblePostAuthority,
+    } = classifyPostAuthorityEligibility({
+      effectiveRequiredDecisions,
+      missingDecisions,
+      hasUnresolvedLeaf,
+      extraBlockedOperands: sortedExtraBlockedOperands,
+      extraRegistrationBlockers: sortedExtraRegistrationBlockers,
+    });
 
     const editorialDigestSha256 = isPlainObject(norm.editorial) ? sha256Lf(canonicalJson(norm.editorial)) : null;
     const p2UnitDigestSha256 = isPlainObject(norm.p2Unit) ? sha256Lf(canonicalJson(norm.p2Unit)) : null;
@@ -1257,10 +1300,12 @@ export function preflightSupportingBatches(options = {}) {
         requiredDecisions,
         effectiveRequiredDecisions,
         missingDecisions,
+        contractDecisionsUnlocked,
         authorityUnlocked,
+        releaseEligiblePostAuthority,
         hasUnresolvedLeaf,
-        extraBlockedOperands: [...norm.extraBlockedOperands].sort(cmpStr),
-        extraRegistrationBlockers: [...norm.extraRegistrationBlockers].sort(cmpStr),
+        extraBlockedOperands: sortedExtraBlockedOperands,
+        extraRegistrationBlockers: sortedExtraRegistrationBlockers,
         liveAuthorityEvaluation: sem?.liveAuthorityEvaluation ?? Object.freeze({ status: 'INVALID', byControl: Object.freeze({}) }),
         offlineWitnessConsistency: sem?.offlineWitnessConsistency ?? Object.freeze({
           label: 'OFFLINE_STRUCTURAL_WITNESS_CONSISTENCY_NOT_AUTHORITY',
@@ -1458,7 +1503,9 @@ export function preflightSupportingBatches(options = {}) {
       distinctSourceCount: new Set(finalCandidates.map((c) => c.sourceProvenanceSummary?.sourceId).filter(Boolean)).size,
       cleanEvaluatableCount: finalCandidates.filter((c) => !c.hasUnresolvedLeaf && c.extraBlockedOperands.length === 0).length,
       partialUnresolvedCount: finalCandidates.filter((c) => c.hasUnresolvedLeaf || c.extraBlockedOperands.length > 0).length,
+      contractDecisionsUnlockedCount: finalCandidates.filter((c) => c.contractDecisionsUnlocked).length,
       authorityUnlockedCount: finalCandidates.filter((c) => c.authorityUnlocked).length,
+      releaseEligiblePostAuthorityCount: finalCandidates.filter((c) => c.releaseEligiblePostAuthority).length,
       requiredDecisions: [...allRequiredSet].sort(cmpStr),
       missingDecisions: [...allMissingSet].sort(cmpStr),
       validationErrorCount: sortedErrors.length,

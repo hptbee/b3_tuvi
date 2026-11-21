@@ -11,9 +11,9 @@
 
 This package audits all **`10` cohorts across `6` distinct cells** in Wave 5 Batch L and Batch M for the Anti 2 Wave 6 Supporting-Star Knowledge Expansion Swarm:
 
-1. **Batch L (`6` cohorts / `4` cells, `36` witness controls):** [batch-l-supgrp-blocked-ext/batch.v1.json](../../supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json) (`lfSha256: a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641`).
-2. **Batch M (`4` cohorts / `2` cells, `10` witness controls):** [batch-m-v3-sibling-successors/batch.v1.json](../../supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json) (`lfSha256: 876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3`).
-3. **Canonical V3 Release Artifact (`213` candidates):** [v3-release.v1.json](../../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (`lfSha256: 9a0c846e5a175f951dbb0ecaa9d9a657bc068568ff39846e98476677a149b93f`; Wave 5 `af2cc7a0` snapshot `fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712`).
+1. **Batch L (`6` cohorts / `4` cells, `36` witness controls):** [batch-l-supgrp-blocked-ext/batch.v1.json](../../supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json) (`lfSha256: b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb`).
+2. **Batch M (`4` cohorts / `2` cells, `10` witness controls):** [batch-m-v3-sibling-successors/batch.v1.json](../../supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json) (`lfSha256: 8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3`).
+3. **Canonical V3 Release Artifact (`213` candidates):** [v3-release.v1.json](../../../../../backend/src/knowledge/v3Release/v3-release.v1.json) (`lfSha256: 091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c`; Batch M `v3ArtifactSha256: 091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c`).
 4. **Fast-Lane Preflight Validator (`KA-03`):** [preflight-supporting-batches.mjs](../../../../../scripts/release/preflight-supporting-batches.mjs).
 5. **Queue & Overlap Baseline:** [supporting-wave5-batches/README.md](../../supporting-wave5-batches/README.md) and [QUEUE_AND_OVERLAP_AUDIT.md](../../supporting-wave5-batches/QUEUE_AND_OVERLAP_AUDIT.md).
 

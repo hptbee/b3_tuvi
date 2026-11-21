@@ -15,8 +15,8 @@
     "adopted": true,
     "simulated": false,
     "trustedBaseRevision": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
-    "trustedBaseRevisionV2": "d539bf6e1f1c0464b448273265ad5457e93b8864",
-    "activeDecisionCount": 17,
+    "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeDecisionCount": 20,
     "activeDecisions": [
       "MDC-D1-D6/1#D1",
       "MDC-D1-D6/1#DN-COMBINED",
@@ -34,9 +34,16 @@
       "MDC-P2SETS/1#P2-RECIPROCAL",
       "MDC-P2SETS/1#P2-SHA",
       "MDC-P2SETS/1#P2-SISHA",
-      "MDC-P2SETS/1#P2-XIANGSHENG-ZHI"
+      "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
     ],
-    "activeSupportingDecisions": []
+    "activeSupportingDecisions": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
   },
   "v3ReleaseBaseline": {
     "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
@@ -1659,7 +1666,7 @@
     {
       "batchId": "batch-f-supctx-ext-gated",
       "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "manifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "manifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "tier": "TIER_2_EXT_BLOCKER_GATED",
       "cohortCount": 10,
       "distinctCellCount": 10,
@@ -1809,7 +1816,7 @@
     {
       "batchId": "batch-k-supgrp-cohost-ready",
       "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "manifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "manifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "cohortCount": 7,
       "distinctCellCount": 7,
@@ -1837,7 +1844,7 @@
     {
       "batchId": "batch-l-supgrp-blocked-ext",
       "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "manifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "manifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "cohortCount": 6,
       "distinctCellCount": 4,
@@ -1861,7 +1868,7 @@
     {
       "batchId": "batch-m-v3-sibling-successors",
       "manifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "manifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "manifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "tier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "cohortCount": 4,
       "distinctCellCount": 2,
@@ -1946,7 +1953,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -1998,7 +2005,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2052,7 +2059,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2104,7 +2111,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2158,7 +2165,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2210,7 +2217,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2262,7 +2269,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2314,7 +2321,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2366,7 +2373,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2418,7 +2425,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2470,7 +2477,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2522,7 +2529,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2576,7 +2583,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2630,7 +2637,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2682,7 +2689,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2734,7 +2741,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2788,7 +2795,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -2840,7 +2847,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4203,9 +4210,14 @@
       ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-        "COSTAR_MAJOR_TU_VI_THAM_LANG"
+        "COSTAR_MAJOR_TU_VI_THAM_LANG",
+        "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4213,7 +4225,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4263,7 +4275,9 @@
       "extraBlockedOperands": [
         "HAO_KY_COMPOUND"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4271,7 +4285,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4322,7 +4336,11 @@
         "ODD_TOKEN_MEI_TUO",
         "TAIL_VERB_DONG_UNRESOLVED"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4330,7 +4348,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4378,7 +4396,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": true,
@@ -4432,7 +4452,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4440,7 +4462,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 3,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4448,7 +4470,7 @@
       "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
       "netNewCellContributionPotential": 1,
       "assignedWaveId": "WAVE_6_6",
-      "candidateDigestSha256": "1ee394c3ee065aca54b919871854c8cb1443d4883cdb842d31c1c3b3c2b8ff61"
+      "candidateDigestSha256": "a0d318a2ec64221b77e51e42d03bb5bb1498588ef106bd61f00c5d1a83098305"
     },
     {
       "unitId": "P2:loc_ton:phu_the:1",
@@ -4492,7 +4514,9 @@
         "WUKE_BASE_SEPARATION",
         "XIANGSHENG_NON_YIN_BRANCHES"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4551,7 +4575,10 @@
         "HAO_KY_IDENTITY",
         "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4559,7 +4586,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4607,7 +4634,9 @@
       "extraBlockedOperands": [
         "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4615,7 +4644,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4665,7 +4694,9 @@
       "extraBlockedOperands": [
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4673,7 +4704,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 5,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4722,7 +4753,10 @@
         "COSTAR_RELATION_SCOPE",
         "VAN_XUONG_XIAN_NO_J2_REFERENT"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4730,7 +4764,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": true,
       "witnessControlCount": 4,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -4780,7 +4814,9 @@
       "extraBlockedOperands": [
         "TAIL_VERB_DAC_DONG"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4835,7 +4871,9 @@
         "TAIL_VERB_COU_UNRESOLVED",
         "TAIL_VERB_DONG_UNRESOLVED"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4896,7 +4934,9 @@
         "TAIL_VERB_PHUNG_UNRESOLVED",
         "UNDEFINED_STAR_GROUP:E_SHA"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -4958,7 +4998,9 @@
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": true,
@@ -5018,7 +5060,9 @@
       "extraBlockedOperands": [
         "HAO_KY_IDENTITY"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5078,7 +5122,9 @@
       "extraBlockedOperands": [
         "CLAUSE_ATTACHMENT_OPEN"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": true,
@@ -5138,7 +5184,9 @@
       "extraBlockedOperands": [
         "ODD_TOKEN_LUO_TUO"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5204,7 +5252,10 @@
         "TAIL_VERB_HUU",
         "THAN_SCOPE_MENH_COMMA_THAN"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-THAN-01",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5264,7 +5315,11 @@
         "LIEM_SAT_PHA_LINH_COHOST",
         "TAIL_VERB_PHUNG_AND_HUU"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5324,7 +5379,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": true,
@@ -5384,7 +5441,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5446,7 +5505,10 @@
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
         "TAIL_VERB_PHUNG_DONG"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5504,7 +5566,9 @@
       "extraBlockedOperands": [
         "QUANTITY_THRESHOLD"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5562,7 +5626,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": true,
@@ -5623,7 +5689,10 @@
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
         "HAO_KY_IDENTITY"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5683,7 +5752,9 @@
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5743,7 +5814,9 @@
       "extraBlockedOperands": [
         "TAIL_VERB_HUU_DONG"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5804,7 +5877,10 @@
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
         "DUI_GONG_JI_DUO_THRESHOLD"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5864,7 +5940,9 @@
       "extraBlockedOperands": [
         "XIANG_SHENG_OPERAND"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5925,7 +6003,11 @@
         "HAO_KY_IDENTITY",
         "OPPOSITE_OR_MEETING_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -5985,7 +6067,9 @@
       "extraBlockedOperands": [
         "HAO_KY_COMPOUND"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6046,7 +6130,9 @@
         "ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
         "HAO_KY_COMPOUND"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6108,7 +6194,9 @@
       "extraBlockedOperands": [
         "OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6171,7 +6259,10 @@
         "COHOST_TU_VI_THIEN_PHU_VS_SOLO",
         "PHA_SAT_TOKEN"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6235,7 +6326,10 @@
         "HAO_KY_IDENTITY",
         "XIANG_SHENG_OPERAND"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6295,7 +6389,9 @@
       "extraBlockedOperands": [
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6355,7 +6451,10 @@
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
         "VAN_XUONG_XIAN_NO_J2_REFERENT"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6417,7 +6516,12 @@
         "TU_HOA_SCHOOL_VARIANT",
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-D3-TUHOA",
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6478,7 +6582,11 @@
         "TAIL_VERB_DONG_UNRESOLVED",
         "VAN_XUONG_XIAN_NO_J2_REFERENT"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -6539,7 +6647,9 @@
         "QUANTIFIER_GENG_DUO",
         "TAIL_VERB_HUU_UNRESOLVED"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7401,7 +7511,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -7453,7 +7563,7 @@
       "isOrBranchPartialMatch": false,
       "isAllHostFailClosedExtBlocked": false,
       "witnessControlCount": 2,
-      "liveAuthorityStatus": "UNRESOLVED",
+      "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
       "offlineWitnessConsistent": true,
       "editorialEightFieldsVerified": true,
       "alreadyReleasedInV3": false,
@@ -7563,7 +7673,11 @@
         "COSTAR_THAM_LANG_KINH_DUONG",
         "ESSAY_BEFORE_J2_553_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7627,7 +7741,10 @@
         "HAO_KY_IDENTITY",
         "TAIL_VERB_COU_UNRESOLVED"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7693,7 +7810,12 @@
         "THAN_SCOPE_SHEN_MING",
         "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-THAN-01",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7757,7 +7879,11 @@
         "COSTAR_THAM_VU_TU_PHU_TA_HUU",
         "ESSAY_BEFORE_J2_553_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7818,7 +7944,11 @@
         "QUYEN_LOC_IDENTITY",
         "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7880,7 +8010,10 @@
         "TAIL_VERB_PHUNG_UNRESOLVED",
         "TEMPORAL_XIAN_CHONG_SCOPE"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "isNonJ2LocatorGated": false,
       "isPolicyEligibleClean": false,
       "hasPositiveMatchUnderAll4": false,
@@ -7899,5 +8032,5 @@
       "candidateDigestSha256": "548deec2f32774fc1a9ec8e5809031430665b495505492a97c7498979d668edd"
     }
   ],
-  "optimizerSha256": "f2f03f9e509c417a528280aa5e6b22ef5a21b5d6b6fa818caae982c3fddbc963"
+  "optimizerSha256": "211ff92fffdd6b3b4c0077ba5432b6c7e574393a2db86f51005a43bee0d636c3"
 }

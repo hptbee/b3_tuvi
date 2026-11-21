@@ -10,10 +10,10 @@ This package delivers the **SA-04 SUPGRP Batch K Co-Host/Group & W1 Primary Rest
 | Artifact / Pin | Path | LF SHA-256 Digest / Count |
 | --- | --- | --- |
 | Machine-Readable Audit (`SA-04`) | [`supgrp-batch-k-audit.v1.json`](./supgrp-batch-k-audit.v1.json) | `schema: "b3.wave6-sa04-supgrp-k-audit/1"` (`7` cohorts / `3` sub-lanes) |
-| Wave 5 Batch K Prepared Bundle | [`batch.v1.json`](../../supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json) | `55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3` |
+| Wave 5 Batch K Prepared Bundle | [`batch.v1.json`](../../supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json) | `668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7` |
 | Wave 3 SUPGRP Prepared Cohorts | [`supgrp-prepared-cohorts.json`](../../supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json) | `adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92` |
 | NAJ W1 Wave 3 Supporting Audit | [`naj-w1-wave3-supporting-audit.json`](../../../../planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json) | `8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5` |
-| Anti 1 Review Package Digest | `buildAnti1ReviewPackage([batchKPath])` | `bccfdfcc3d70e157de900d9badc69803e24709349e158c46d3d4d8e47ed6bfa3` |
+| Anti 1 Review Package Digest | `buildAnti1ReviewPackage([batchKPath])` | `7449e3ff4d6e03450ee81ef9d073729027d6869abbfda4112232a958e80bad8b` |
 | SUPGRP Domain Evaluator | [`supGrp.js`](../../../../../backend/src/knowledge/semantics/domainContracts/supGrp.js) | `MDC-SUPGRP/1` (`SUP-GRP`, `CO_HOST_ONLY` / `TAM_PHUONG_TU_CHINH`) |
 | Automated Verification Suite | [`supportingWave6Sa04SupgrpK.test.mjs`](../../../../../backend/test/supportingWave6Sa04SupgrpK.test.mjs) | `7` candidates + `8` supplemental negative controls + `3` sub-lanes + `#734` quarantine |
 
@@ -82,7 +82,7 @@ Cross-verified against [`naj-w1-wave3-supporting-audit.json`](../../../../planni
 ## 6. Structured 5-Point Cross-Swarm Handoff (`Anti 2 -> Anti 1` & `Anti 2 <-> Anti 3`)
 
 ### 6.1 `Anti 2 -> Anti 1` (`KA-03` Editorial Reviewer Swarm)
-1. **Batch ID & Digest:** `batch-k-supgrp-cohost-ready` ([`batch.v1.json`](../../supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json), LF SHA-256: `55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3`; review package SHA-256: `bccfdfcc3d70e157de900d9badc69803e24709349e158c46d3d4d8e47ed6bfa3`).
+1. **Batch ID & Digest:** `batch-k-supgrp-cohost-ready` ([`batch.v1.json`](../../supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json), LF SHA-256: `668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7`; review package SHA-256: `7449e3ff4d6e03450ee81ef9d073729027d6869abbfda4112232a958e80bad8b`).
 2. **Candidate Unit IDs (`7` units / `7` net-new cells):**
    - **Sub-Lane K1 (`4` Khốc–Hư):** `P2:thien_hu:menh:1`, `P2:thien_hu:phu_mau:1`, `P2:thien_khoc:menh:1`, `P2:thien_khoc:phu_mau:1`
    - **Sub-Lane K2 (`2` Xương–Khúc Huynh Đệ):** `P2:van_khuc:huynh_de:1`, `P2:van_xuong:huynh_de:1`

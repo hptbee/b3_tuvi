@@ -49,12 +49,17 @@
         "j2SpanLfSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
         "j2SpanText": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
         "declaredBlockerIds": [
+          "OD-D7-TEMPORAL-PROSE-01",
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01",
+          "OD-D7-TEMPORAL-PROSE-01",
           "OD-P3-COSTARS",
           "OD-SUPBR-EXT-01"
         ],
         "declaredBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-          "COSTAR_MAJOR_TU_VI_THAM_LANG"
+          "COSTAR_MAJOR_TU_VI_THAM_LANG",
+          "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
         ]
       },
       {
@@ -74,6 +79,9 @@
         "j2SpanLfSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
         "j2SpanText": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
         "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01",
           "OD-P3-COSTARS",
           "OD-SUP-VERB-HAO-01",
           "OD-SUPBR-EXT-01"
@@ -102,6 +110,8 @@
         "j2SpanLfSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa",
         "j2SpanText": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
         "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01",
           "OD-P3-COSTARS",
           "OD-SUPBR-EXT-01"
         ],
