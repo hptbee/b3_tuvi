@@ -1,7 +1,58 @@
 import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import catalog from '../src/numerology/data/catalog.vi.json' with { type: 'json' };
 import sources from '../src/numerology/data/sources.json' with { type: 'json' };
-import { CONTENT_METRICS, createContentStore, supportedMeaningValue } from '../src/numerology/content.js';
+import { CONTENT_METRICS, createContentStore, loadReviewedContentStore, supportedMeaningValue } from '../src/numerology/content.js';
+
+const verified = loadReviewedContentStore();
+assert.equal(verified.contentVersion, '1.2.1');
+assert.equal(verified.getMeaning('birthday', 11).meaningStatus, 'experimental_editorial');
+for (const changedFile of ['catalog.vi.json', 'stageCopy.vi.json', 'sources.json']) {
+    const changed = loadReviewedContentStore(path => {
+        const bytes = readFileSync(path);
+        return path.pathname.endsWith(changedFile) ? Buffer.concat([bytes, Buffer.from(' ')]) : bytes;
+    });
+    assert.equal(changed.contentVersion, null);
+    assert.deepEqual(changed.getMeaning('lifePath', 4), { meaning: null, meaningStatus: 'withheld', meaningReason: 'content_unreviewed' });
+    const absent = loadReviewedContentStore(path => {
+        if (path.pathname.endsWith(changedFile)) throw new Error('missing artifact');
+        return readFileSync(path);
+    });
+    assert.equal(absent.contentVersion, null);
+}
+const wrongVersion = loadReviewedContentStore(path => {
+    const bytes = readFileSync(path);
+    if (!path.pathname.endsWith('catalog.vi.json')) return bytes;
+    const modified = JSON.parse(bytes.toString('utf8'));
+    modified.version = '1.2.2';
+    return Buffer.from(JSON.stringify(modified));
+});
+assert.equal(wrongVersion.contentVersion, null);
+const missing = loadReviewedContentStore(() => { throw new Error('missing'); });
+assert.equal(missing.contentVersion, null);
+assert.equal(missing.getMeaning('p1', 1).meaning, null);
+// Exercise module initialization and the real calculator with independently
+// altered/missing artifacts, rather than only the loader injection seam.
+const temp = mkdtempSync(path.join(os.tmpdir(), 'num-reviewed-'));
+try {
+    const dir = path.join(temp, 'numerology');
+    cpSync(fileURLToPath(new URL('../src/numerology', import.meta.url)), dir, { recursive: true });
+    writeFileSync(path.join(temp, 'package.json'), '{"type":"module"}');
+    const original = readFileSync(path.join(dir, 'data/catalog.vi.json'));
+    for (const mode of ['tampered', 'missing']) {
+        const artifact = path.join(dir, 'data/catalog.vi.json');
+        if (mode === 'tampered') writeFileSync(artifact, Buffer.concat([original, Buffer.from(' ')]));
+        else rmSync(artifact);
+        const moduleUrl = pathToFileURL(path.join(dir, 'calculate.js')).href;
+        const code = `import {calculateNumerology} from ${JSON.stringify(moduleUrl)}; const r=calculateNumerology({birthDate:{year:1990,month:6,day:15}},'2026-10-13'); console.log(JSON.stringify({version:r.contentVersion,value:r.metrics.lifePath.value,meaning:r.metrics.lifePath.meaning,status:r.metrics.lifePath.meaningStatus}));`;
+        const result = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' }));
+        assert.deepEqual(result, { version: null, value: 4, meaning: null, status: 'withheld' });
+    }
+} finally { rmSync(temp, { recursive: true, force: true }); }
 import { calculateNumerology } from '../src/numerology/calculate.js';
 
 const approved = structuredClone(catalog);
