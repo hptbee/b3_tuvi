@@ -1,5 +1,7 @@
 # Original reflective editorial — policy1.0.0
 
+The runtime loader pins the exact catalog and stage-copy bytes recorded in the 1.2.1 review, the catalog version and evidence ID, and the current source-manifest bytes as an integrity baseline. Any missing, invalid or mismatched artifact withholds all editorial meanings while numerical calculations remain available. The source-manifest pin is not authentication, rights clearance or an expert review; changes to code and pins still require an independently reviewed content decision. Historical review records are unchanged.
+
 The calculator stays experimental product arithmetic. Interpretations are **original Vietnamese editorial prompts**, checked against broadsymbolicthemes in the acquiredcommunitysoftware reference; not translations, directbookexcerpts, expertvalidation or scientificpersonalityclaims. The communitycitation supports only `general_number_theme`; metricroles/calendarplanningapplications come from our product specification and originalwriting. These relationships appear in publicDTOs and UI disclosures.
 
 Catalogdata holds11themes and10context-specific sections, generating102 bounded metric/value articles. A number4 in lifePath, soulUrge or personalYear has a different role/introduction/question; no single sharedarticle is presented as every metric's meaning. Master11/22 have their own themes; **33 stays withheld** because the reference has no matching theme. No fallbacktoroot6. Unavailable name/subsets carryno meaning.

@@ -1,6 +1,20 @@
-import catalogData from './data/catalog.vi.json' with { type: 'json' };
-import sourceData from './data/sources.json' with { type: 'json' };
-import stageCopy from './data/stageCopy.vi.json' with { type: 'json' };
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { URL as NodeURL } from 'node:url';
+
+// Exact bytes reviewed in docs/numerology/reviews/CONTENT_1_2_1_REVIEW.md.
+// A new release needs its own review and pins; these are not source certification.
+const REVIEWED = Object.freeze({
+    version: '1.2.1', evidenceId: 'editorial-content-1.2.1-2026-11-21',
+    catalog: '3a5cfb4fe2d1f3d653aa95732e3fd5d6e9fe6067ff921e4d939594c2035c45ad',
+    stage: 'c9b8ba747f1f3daae9a587d3b54bd5495258da06931d82b1201d6d245b2e9fa2',
+    // Integrity pin for the current attribution manifest, not a source review.
+    sources: '45fc0fe1852866b0211132d2d8f182f040f515f2b41048bfbec69f8994bc0104'
+});
+const catalogPath = new NodeURL('./data/catalog.vi.json', import.meta.url);
+const stagePath = new NodeURL('./data/stageCopy.vi.json', import.meta.url);
+const sourcePath = new NodeURL('./data/sources.json', import.meta.url);
+let defaultStage;
 
 export const CONTENT_METRICS = ['lifePath', 'birthday', 'attitude', 'expression', 'soulUrge', 'personality', 'maturity', 'personalYear', 'personalMonth', 'personalDay', 'p1', 'p2', 'p3', 'p4', 'challenge'];
 export function supportedMeaningValue(metricId, value) {
@@ -18,7 +32,9 @@ const shape = (object, keys) => object !== null && typeof object === 'object' &&
     && Object.keys(object).length === keys.length && keys.every(key => Object.hasOwn(object, key));
 const strings = value => Array.isArray(value) && value.length > 0 && value.length <= 12 && value.every(text);
 
-export function createContentStore(catalogInput, sourceInput) {
+// Structural factory for tests and the verified loader; production uses only
+// loadReviewedContentStore, not this factory directly.
+export function createContentStore(catalogInput, sourceInput, stageCopy = defaultStage) {
     const catalog = structuredClone(catalogInput), manifest = structuredClone(sourceInput);
     for (const [id, context] of Object.entries(stageCopy.contexts)) if (!catalog.contexts[id]) catalog.contexts[id] = structuredClone(context);
     requireValid(shape(catalog, ['version', 'locale', 'profileId', 'compatibleProfileVersions', 'review', 'themes', 'contexts']));
@@ -33,7 +49,7 @@ export function createContentStore(catalogInput, sourceInput) {
         requireValid(text(source.id) && !sources.has(source.id) && text(source.title) && strings(source.authors) && text(source.license));
         requireValid(source.evidenceClass === 'community_reference' && ['reference_checked', 'unreviewed'].includes(source.status) && source.relationship === 'general_number_theme');
         requireValid(source.expertVerified === false && source.bookVerified === false && /^[a-f0-9]{40}$/.test(source.revision) && /^sha256:[a-f0-9]{64}$/.test(source.fingerprint));
-        const locator = new URL(source.locator);
+        const locator = new NodeURL(source.locator);
         requireValid(locator.protocol === 'https:' && locator.hostname === 'github.com' && !locator.username && !locator.password && !locator.search && !locator.hash && locator.pathname.includes(`/blob/${source.revision}/`));
         requireValid(Array.isArray(source.supportedValues) && source.supportedValues.length > 0 && source.supportedValues.length <= 12 && new Set(source.supportedValues).size === source.supportedValues.length && source.supportedValues.every(value => [1,2,3,4,5,6,7,8,9,11,22,33].includes(value)));
         sources.set(source.id, source);
@@ -80,4 +96,24 @@ export function createContentStore(catalogInput, sourceInput) {
     };
 }
 
-export const contentStore = createContentStore(catalogData, sourceData);
+// Read and hash the very bytes subsequently parsed. Failure withholds all
+// editorial content while keeping the arithmetic API available.
+export function loadReviewedContentStore(read = readFileSync) {
+    const closed = { contentVersion: null, getMeaning: () => ({ meaning: null, meaningStatus: 'withheld', meaningReason: 'content_unreviewed' }) };
+    try {
+        const catalogBytes = read(catalogPath), stageBytes = read(stagePath), sourceBytes = read(sourcePath);
+        const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+        if (digest(catalogBytes) !== REVIEWED.catalog || digest(stageBytes) !== REVIEWED.stage || digest(sourceBytes) !== REVIEWED.sources) return closed;
+        const catalog = JSON.parse(catalogBytes.toString('utf8'));
+        const stage = JSON.parse(stageBytes.toString('utf8'));
+        if (catalog.version !== REVIEWED.version || catalog.review?.evidenceId !== REVIEWED.evidenceId) return closed;
+        const store = createContentStore(catalog, JSON.parse(sourceBytes.toString('utf8')), stage);
+        if (store.contentVersion !== REVIEWED.version) return closed;
+        defaultStage = stage;
+        return store;
+    } catch {
+        return closed;
+    }
+}
+
+export const contentStore = loadReviewedContentStore();
