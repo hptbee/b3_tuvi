@@ -36,8 +36,12 @@ test('6 additional MDC-SUPCTX/1 Wave 3 cohorts are NOT_REGISTERED, complete, and
     assert.ok(Array.isArray(c.sentenceMap) && c.sentenceMap.length > 0);
     assert.equal(c.p2Unit?.encodeStatus, 'READY_PENDING_DECISION');
 
+    const unlocked = (c.p2Unit?.requiredDecisions ?? []).every((d) => liveActive.has(d));
     const posChart = normalizedChartCastOf(c.engineCastControls.positive.input).chart;
-    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive }).status, 'UNRESOLVED');
+    assert.equal(
+      evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive }).status,
+      unlocked ? 'MATCH' : 'UNRESOLVED',
+    );
   }
 
   for (const id of ['P2:ta_phu:phu_mau:1', 'P2:huu_bat:phu_mau:1']) {

@@ -270,8 +270,8 @@ export const V3_COMMITTED_RELEASED_DIGESTS = Object.freeze({
 });
 export const V3_COMMITTED_RELEASED = Object.freeze(Object.keys(V3_COMMITTED_RELEASED_DIGESTS));
 // Released in the artifact but not authorized at runtime: declared under a decision the pinned accepted bases do not carry. The v1
-// base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the AUTHORITY_V2 base (#606 merge
-// d539bf6e; first v2 base 8bb26890, #530) carries every decision the V3_COMMITTED_V2_CITED records cite, so none is unserved. The real runtime serves
+// base (#430 merge, D-8a and D-8 S1/S2) serves every v1-declared release, Thien Co 03a included; the AUTHORITY_V2 base (#854 merge
+// 048371b3; earlier d539bf6e #606, 8bb26890 #530) carries every decision the V3_COMMITTED_V2_CITED records cite, so none is unserved. The real runtime serves
 // V3_COMMITTED_RUNTIME_RELEASED_COUNT records.
 export const V3_COMMITTED_UNSERVED = Object.freeze([]);
 // Released records whose servedUnder cites AUTHORITY_V2 decisions: served only through the v2 lane, so they are unserved when the lane

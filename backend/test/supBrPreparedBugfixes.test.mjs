@@ -53,8 +53,11 @@ test('SUPBR prepared cohorts stay unregistered, INERT under live AUTHORITY_V2, a
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_BR, DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+  for (const k of [DK.SUP_BR, DK.SUP_XIANGSHENG]) {
     assert.equal(liveActive.has(k), false, `${k} must remain INERT under live AUTHORITY_V2`);
+  }
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+    assert.equal(liveActive.has(k), true, `${k} is active under OD-SUPCTX-W7-01`);
   }
 
   for (const c of supbr.cohorts) {
@@ -79,7 +82,9 @@ test('SUPBR prepared cohorts stay unregistered, INERT under live AUTHORITY_V2, a
       assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under AUTHORITY_V2`);
       for (const r of c.regimeSplit || []) {
         const rRes = evalRegime(r, ch, liveActive);
-        assert.equal(rRes.status, 'UNRESOLVED', `${r.regimeId} [${ctrlKey}] must fail closed under AUTHORITY_V2`);
+        if (r.requiredDecisions.some((d) => !liveActive.has(d))) {
+          assert.equal(rRes.status, 'UNRESOLVED', `${r.regimeId} [${ctrlKey}] must fail closed under AUTHORITY_V2`);
+        }
       }
     }
   }

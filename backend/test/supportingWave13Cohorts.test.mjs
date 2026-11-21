@@ -34,7 +34,10 @@ test('Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-fie
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+    assert.equal(liveActive.has(k), true, `${k} expected active in AUTHORITY_V2`);
+  }
+  for (const k of [DK.SUP_BR, DK.SUP_XIANGSHENG]) {
     assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
   }
 
@@ -61,10 +64,15 @@ test('Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-fie
       assert.equal(INTERNAL_CODE_RE.test(c.editorial[field]), false, `${c.unitId} editorial.${field} must have no internal code`);
     }
 
+    const unlocked = c.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       const chart = normalizedChartCastOf(ctrl.input).chart;
       const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
-      assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must stay UNRESOLVED under live AUTHORITY_V2`);
+      assert.equal(
+        res.status,
+        unlocked ? c.expectedStatuses[ctrlKey] : 'UNRESOLVED',
+        `${c.unitId} [${ctrlKey}] live AUTHORITY_V2 mismatch`,
+      );
     }
   }
 

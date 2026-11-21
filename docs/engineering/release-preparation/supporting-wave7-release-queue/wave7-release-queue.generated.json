@@ -1,8 +1,8 @@
 {
   "schema": "b3.wave7-supporting-release-queue/1",
   "governance": {
-    "status": "PHASE_A_PRE_ADOPTION_INERT",
-    "liveAuthorityActive": false,
+    "status": "PHASE_B_SUPCTX_UNLOCKED_UNREGISTERED",
+    "liveAuthorityActive": true,
     "promotionAuthorized": false,
     "registeredInV3Release": false,
     "interpretationAllowed": false,
@@ -55,7 +55,7 @@
     "distinctSourceCount": 5,
     "cleanEvaluatableCount": 52,
     "partialUnresolvedCount": 53,
-    "authorityUnlockedCount": 0,
+    "authorityUnlockedCount": 28,
     "validationErrorCount": 0,
     "conflictCount": 8,
     "promotionAuthorized": false,
@@ -73,10 +73,7 @@
     ],
     "missingDecisions": [
       "MDC-SUPBR/1#SUP-BR",
-      "MDC-SUPCTX/1#SUP-EX1",
-      "MDC-SUPCTX/1#SUP-SOLO",
       "MDC-SUPCTX/1#SUP-XIANGSHENG",
-      "MDC-SUPCTX/1#SUP-ZONE",
       "MDC-SUPGRP/1#SUP-GRP",
       "MDC-SUPSET/1#SUP-JI",
       "MDC-SUPSET/1#SUP-SHA",
@@ -400,15 +397,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -473,16 +468,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -548,17 +540,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -623,16 +611,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -698,17 +683,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -773,16 +754,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -847,16 +825,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -921,16 +896,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -995,16 +967,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1069,16 +1038,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 4,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 2,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -1145,16 +1111,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1219,16 +1182,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1294,17 +1254,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1370,17 +1326,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1445,16 +1397,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1519,16 +1468,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1594,17 +1540,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1669,16 +1611,13 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
-        ]
+        "blockers": []
       },
       "witnesses": {
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -1819,9 +1758,7 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
+          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR"
         ]
       },
       "witnesses": {
@@ -1899,8 +1836,7 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
+          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR"
         ]
       },
       "witnesses": {
@@ -2197,9 +2133,7 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
+          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR"
         ]
       },
       "witnesses": {
@@ -2278,10 +2212,7 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE"
+          "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR"
         ]
       },
       "witnesses": {
@@ -2358,7 +2289,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2435,8 +2365,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2514,8 +2442,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2593,8 +2519,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2671,7 +2595,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2748,7 +2671,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2824,7 +2746,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2902,7 +2823,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -2984,7 +2904,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3066,8 +2985,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3149,8 +3066,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3232,7 +3147,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3310,7 +3224,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3387,7 +3300,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA"
         ]
@@ -3466,7 +3378,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3545,8 +3456,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -3625,7 +3534,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_MAJOR_TU_VI_THAM_LANG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -3635,7 +3543,7 @@
         "totalControls": 2,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -3704,9 +3612,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3715,7 +3620,7 @@
         "totalControls": 4,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 3,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -3788,8 +3693,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
           "EXTRA_UNRESOLVED_OPERAND:ODD_TOKEN_MEI_TUO",
@@ -3801,7 +3704,7 @@
         "totalControls": 4,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 2,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -3872,7 +3775,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-XIANGSHENG",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3951,7 +3853,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3960,7 +3861,7 @@
         "totalControls": 3,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -4032,9 +3933,7 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
           "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-XIANGSHENG",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:TRIET_LO_KHONG_VONG",
           "EXTRA_UNRESOLVED_OPERAND:WUKE_BASE_SEPARATION",
           "EXTRA_UNRESOLVED_OPERAND:XIANGSHENG_NON_YIN_BRANCHES",
@@ -4116,9 +4015,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -4128,7 +4024,7 @@
         "totalControls": 4,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 3,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -4198,8 +4094,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4208,7 +4102,7 @@
         "totalControls": 4,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 2,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -4279,9 +4173,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4290,7 +4181,7 @@
         "totalControls": 5,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 3,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -4362,8 +4253,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_XIAN_NO_J2_REFERENT",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -4373,7 +4262,7 @@
         "totalControls": 4,
         "positiveMatchControls": 0,
         "negativeOrExcludedControls": 2,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "exclusion": "EXCLUDED",
@@ -4445,7 +4334,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_DAC_DONG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4607,7 +4495,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_PHUNG_UNRESOLVED",
@@ -4692,9 +4579,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4782,8 +4666,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4866,8 +4748,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:CLAUSE_ATTACHMENT_OPEN",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4952,8 +4832,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "EXTRA_UNRESOLVED_OPERAND:ODD_TOKEN_LUO_TUO",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5038,7 +4916,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
@@ -5123,7 +5000,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "EXTRA_UNRESOLVED_OPERAND:LIEM_SAT_PHA_LINH_COHOST",
@@ -5205,8 +5081,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5288,8 +5162,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5371,7 +5243,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
@@ -5452,7 +5323,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:QUANTITY_THRESHOLD",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5531,7 +5401,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5615,8 +5484,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -5699,8 +5566,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5781,8 +5646,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_HUU_DONG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5864,8 +5727,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "EXTRA_UNRESOLVED_OPERAND:DUI_GONG_JI_DUO_THRESHOLD",
@@ -5948,7 +5809,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:XIANG_SHENG_OPERAND",
@@ -6033,7 +5893,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
@@ -6117,8 +5976,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6200,8 +6057,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
@@ -6284,9 +6139,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6369,9 +6221,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-SOLO",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COHOST_TU_VI_THIEN_PHU_VS_SOLO",
           "EXTRA_UNRESOLVED_OPERAND:PHA_SAT_TOKEN",
@@ -6455,8 +6304,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -6539,8 +6386,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6623,7 +6468,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_NGO_UNRESOLVED",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
@@ -6709,7 +6553,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:QUYEN_LOC_IDENTITY",
@@ -6796,7 +6639,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:KONG_IDENTITY_OPEN",
@@ -6881,8 +6723,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:QUANTIFIER_GENG_DUO",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_HUU_UNRESOLVED",
@@ -7257,8 +7097,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP"
         ]
       },
@@ -7342,8 +7180,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI"
         ]
       },
@@ -7424,8 +7260,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP"
         ]
       },
@@ -7510,8 +7344,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
@@ -7596,8 +7428,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -7685,8 +7515,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
@@ -7774,8 +7602,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
@@ -7860,8 +7686,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -7949,8 +7773,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPGRP/1#SUP-GRP",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
@@ -8041,7 +7863,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "CONFLICT:V3_RELEASED_CELL_OVERLAP",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
@@ -8124,8 +7945,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
           "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP"
@@ -8135,7 +7954,7 @@
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -8206,8 +8025,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
           "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP"
         ]
@@ -8216,7 +8033,7 @@
         "totalControls": 2,
         "positiveMatchControls": 1,
         "negativeOrExcludedControls": 1,
-        "liveAuthorityStatus": "UNRESOLVED",
+        "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
@@ -8289,8 +8106,6 @@
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-EX1",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
@@ -8376,7 +8191,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_REGION_DONG_NAM_XI_BEI",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_YEAR_TRIAD_J2_480",
@@ -8464,7 +8278,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
@@ -8555,7 +8368,6 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_YEAR_BRANCH_SI_MU",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
@@ -8644,7 +8456,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_REGION_DONG_NAM_XI_BEI",
@@ -8732,7 +8543,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
@@ -8819,7 +8629,6 @@
         ],
         "extraRegistrationBlockers": [],
         "blockers": [
-          "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-ZONE",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:VAN_XUONG",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",

@@ -164,8 +164,13 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
 
   const cap = loadPublishedAuthorityCached(repoRoot);
   const liveActive = activeDecisions(cap);
+  const adoptedSupCtx = new Set([DK.SUP_EX1, DK.SUP_SOLO, DK.SUP_ZONE]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    if (liveActive.has(k)) errors.push(`Supporting decision key ${k} unexpectedly active on live AUTHORITY_V2`);
+    if (adoptedSupCtx.has(k)) {
+      if (!liveActive.has(k)) errors.push(`Expected adopted MDC-SUPCTX/1 decision ${k} active on live AUTHORITY_V2`);
+    } else if (liveActive.has(k)) {
+      errors.push(`Unadopted supporting decision key ${k} unexpectedly active on live AUTHORITY_V2`);
+    }
   }
   const simAll = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 

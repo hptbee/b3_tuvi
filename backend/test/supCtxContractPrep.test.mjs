@@ -10,7 +10,7 @@ import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domain
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-test('MDC-SUPCTX/1 is registered as INERT and never active in published authority', () => {
+test('MDC-SUPCTX/1 S1-S3 are active on live authority while SUP-XIANGSHENG (S4) and sibling supporting keys remain INERT', () => {
   const c = contractById('MDC-SUPCTX/1');
   assert.ok(c);
   assert.equal(c.decisionId, 'SUP-CTX-DFR/1');
@@ -18,12 +18,22 @@ test('MDC-SUPCTX/1 is registered as INERT and never active in published authorit
   assert.ok(soloDecision.title.includes('13 named minor stars'), 'SUP-SOLO title must match 13 named minor stars');
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(active.has(k), false, `must stay inert: ${k}`);
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+    assert.equal(active.has(k), true, `expected active at current V3_DOMAIN_AUTHORITY_V2_BASE: ${k}`);
   }
-  const gate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], active);
-  assert.equal(gate.ok, false);
-  assert.deepEqual(gate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_EX1}`, `P2_DECISION_NOT_ACTIVE:${DK.SUP_ZONE}`]);
+  for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
+    if (![DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO].includes(k)) {
+      assert.equal(active.has(k), false, `must stay inert: ${k}`);
+    }
+  }
+  const activeGate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], active);
+  assert.equal(activeGate.ok, true);
+  const deferredGate = checkSupCtxGate([DK.SUP_XIANGSHENG], active);
+  assert.equal(deferredGate.ok, false);
+  assert.deepEqual(deferredGate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_XIANGSHENG}`]);
+  const emptyGate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], new Set());
+  assert.equal(emptyGate.ok, false);
+  assert.deepEqual(emptyGate.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_EX1}`, `P2_DECISION_NOT_ACTIVE:${DK.SUP_ZONE}`]);
 });
 
 test('S2 zone evaluation, linh_tinh:thien_di self-reference guard, S3 solo 3-way, and S4 at Yin', () => {

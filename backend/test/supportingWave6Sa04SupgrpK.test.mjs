@@ -21,7 +21,7 @@ import {
 import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { sectionNoticeProblem } from '../src/knowledge/v3Release/sectionScopeNotices.js';
-import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { checkMarkdownFile } from '../../scripts/check-doc-links.mjs';
 import {
@@ -174,8 +174,19 @@ test('Wave 6 SA-04: all 7 Batch K candidates pass runSupportingBatchPreflight, 8
   assert.deepEqual(preflight.conflicts, []);
 
   const reviewPkg = buildAnti1ReviewPackage(preflight);
+  assert.equal(preflight.promotionAuthorized, false);
+  assert.match(reviewPkg.packageSha256, /^[a-f0-9]{64}$/);
+  const preSupctxAuth = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), V3_DOMAIN_AUTHORITY_BASE, 'd539bf6e1f1c0464b448273265ad5457e93b8864');
+  const preSupctxPkg = buildAnti1ReviewPackage(
+    runSupportingBatchPreflight({
+      repoRoot: REPO_ROOT,
+      inputs: [BATCH_K_REL_PATH],
+      authority: preSupctxAuth,
+      chartCache: CHART_CACHE,
+    }),
+  );
   const audit = JSON.parse(fs.readFileSync(SA04_AUDIT_PATH, 'utf8'));
-  assert.equal(reviewPkg.packageSha256, audit.summary.anti1ReviewPackageSha256);
+  assert.equal(preSupctxPkg.packageSha256, audit.summary.anti1ReviewPackageSha256);
 
   const batchK = JSON.parse(fs.readFileSync(BATCH_K_ABS_PATH, 'utf8'));
   assert.equal(batchK.verifiedWitnessControlCount, 37);
@@ -390,7 +401,8 @@ test('Wave 6 SA-04: Sub-Lanes K1, K2, and K3 unlock strictly under their designa
   const subLaneK1 = subLaneById.get('SUB_LANE_K1_KHOC_HU_J1_COHOST');
   assert.ok(subLaneK1);
   assert.deepEqual(subLaneK1.unitIds, [...EXPECTED_SUBLANE_K1_UNITS]);
-  const k1Active = new Set([...liveActive, 'MDC-SUPGRP/1#SUP-GRP']);
+  const nonSupCtxLive = [...liveActive].filter((k) => !k.startsWith('MDC-SUPCTX/'));
+  const k1Active = new Set([...nonSupCtxLive, 'MDC-SUPGRP/1#SUP-GRP']);
   for (const unitId of EXPECTED_SUBLANE_K1_UNITS) {
     const candidate = byUnitId.get(unitId);
     assert.deepEqual(candidate.requiredContracts, ['MDC-SUPGRP/1']);

@@ -331,8 +331,9 @@ test('SA-02-02: evaluateSupBrBrightness validates supbr-j2-wave3 grades, permitt
 test('SA-02-03: Sub-Wave C1 unlocks 4/8 cohorts under MDC-SUPBR/1 alone, while Sub-Wave C1+C2 unlocks 8/8 under MDC-SUPBR/1 + MDC-SUPCTX/1', () => {
   const batch = readJson(BATCH_C_REL);
 
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(LIVE_ACTIVE.has(k), false, `${k} must remain INERT under live AUTHORITY_V2`);
+    assert.equal(LIVE_ACTIVE.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
 
   let unlockedUnderSupBrAloneCount = 0;

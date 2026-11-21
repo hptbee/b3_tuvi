@@ -1,7 +1,7 @@
 // Real AUTHORITY_V2 records against the real repository history. The candidate base is this checkout's own HEAD, accepted only
 // inside a private shared clone whose refs/remotes/origin/main is set to HEAD for the test. The records are on actual origin/main
-// (first at merge 8bb26890, #530; the one-off MDC-P2BR/1 record and extension at merge d539bf6e, #606). v3Runtime.js loads the v2 lane
-// at d539bf6e (V3_DOMAIN_AUTHORITY_V2_BASE).
+// (first at merge 8bb26890, #530; MDC-P2BR/1 at merge d539bf6e, #606; MDC-SUPCTX/1 S1-S3 at merge 048371b3, #854). v3Runtime.js loads the v2 lane
+// at 048371b3 (V3_DOMAIN_AUTHORITY_V2_BASE).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -68,8 +68,9 @@ test('the real repository activates the v2 records on actual origin/main (main s
     // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
     assert.deepEqual(at(accepted), carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
     assert.deepEqual(at(merge), EXPECTED);
-    // The #606 merge (the production v2 base) adds exactly the three MDC-P2BR/1 decisions.
+    // The #606 merge (previous v2 base) adds the three MDC-P2BR/1 decisions; #854 merge (current v2 base) adds the three MDC-SUPCTX/1 decisions.
     assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);
+    assert.deepEqual(at('048371b397227c5c585fb26be3c106e1a71eddd7'), WITH_SUPCTX);
     // The main-line commit before that merge (its first parent) has no genesis or v2 records: nothing is active.
     const before = execFileSync('git', ['-C', root, 'rev-parse', `${merge}^1`], { encoding: 'utf8' }).trim();
     assert.deepEqual(at(before), []);

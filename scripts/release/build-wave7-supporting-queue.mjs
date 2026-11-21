@@ -305,12 +305,13 @@ export function buildWave7SupportingQueue({ repoRoot = DEFAULT_REPO_ROOT } = {})
   );
 
   const q1bUnitIds = (sa09.data.group1AuthoredToanThuQaQ1bCandidates ?? []).map((c) => c.unitId).sort(cmpStr);
+  const liveUnlocked = preflight.summary.authorityUnlockedCount > 0;
 
   const queueJson = {
     schema: WAVE7_QUEUE_SCHEMA,
     governance: {
-      status: 'PHASE_A_PRE_ADOPTION_INERT',
-      liveAuthorityActive: false,
+      status: liveUnlocked ? 'PHASE_B_SUPCTX_UNLOCKED_UNREGISTERED' : 'PHASE_A_PRE_ADOPTION_INERT',
+      liveAuthorityActive: liveUnlocked,
       promotionAuthorized: false,
       registeredInV3Release: false,
       interpretationAllowed: false,
@@ -410,10 +411,10 @@ export function buildWave7SupportingQueue({ repoRoot = DEFAULT_REPO_ROOT } = {})
   };
 
   const readmeLines = [
-    '# Wave 7 Phase A Supporting-Star Release Queue (`INERT`)',
+    `# Wave 7 Supporting-Star Release Queue (\`${queueJson.governance.status}\`)`,
     '',
-    '> **Status:** `PHASE_A_PRE_ADOPTION_INERT` — Generated from live `v3-release.v1.json`, all 14 Batches A–N manifests, `SA-13` source/rights audit, `SA-14` dependency optimizer, `SA-09` Batch O, and `SA-10` census leads.',
-    '> **Governance Invariant:** `promotionAuthorized: false`, `liveAuthorityActive: false`, `registeredInV3Release: false`, `publication: WITHHELD`. Zero candidate units are registered or released until genuine Owner adoption ([Owner Wave 7 Request](../../../planning/adoption/pending/OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md)), reviewed pins, preflight with zero conflicts, and fresh independent Gemini editorial review (`b3-release-policy/3`).',
+    `> **Status:** \`${queueJson.governance.status}\` — Generated from live \`v3-release.v1.json\`, all 14 Batches A–N manifests, \`SA-13\` source/rights audit, \`SA-14\` dependency optimizer, \`SA-09\` Batch O, and \`SA-10\` census leads.`,
+    `> **Governance Invariant:** \`promotionAuthorized: false\` (full 14-batch pool), \`liveAuthorityActive: ${queueJson.governance.liveAuthorityActive}\` (\`authorityUnlockedCount: ${queueJson.preflightDiagnostics.authorityUnlockedCount}\`), \`registeredInV3Release: false\`, \`publication: WITHHELD\`. Zero candidate units are registered or released until genuine Owner adoption ([Owner Wave 7 Request](../../../planning/adoption/pending/OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md)), reviewed pins, preflight with zero conflicts, and fresh independent Gemini editorial review (\`b3-release-policy/3\`).`,
     '',
     '## 1. Live Baseline & Queue Accounting',
     '',

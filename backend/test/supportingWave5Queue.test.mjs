@@ -7,6 +7,7 @@ import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runti
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
   DECISION_INFO,
+  DK,
   SUPPORTING_REACHABLE_DECISION_KEYS,
   closeDecisions,
 } from '../src/knowledge/semantics/domainContracts/contracts.js';
@@ -307,8 +308,9 @@ test('Representative witnesses across all 13 batches and overlap cells fail clos
   }
 
   const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), false, `${k} must stay INERT on live AUTHORITY_V2`);
+    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
   const simAll4 = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 
@@ -321,8 +323,13 @@ test('Representative witnesses across all 13 batches and overlap cells fail clos
     const rawCtrl = cohort.engineCastControls[firstKey];
     const chart = normalizedChartCastOf(rawCtrl.input ?? rawCtrl).chart;
 
+    const unlocked = cohort.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
     const liveRes = evaluateSupportingPendingUnit({ p2Unit: cohort.p2Unit, chart, active: liveActive });
-    assert.equal(liveRes.status, 'UNRESOLVED', `${unitId} [${firstKey}] must fail closed under live AUTHORITY_V2`);
+    assert.equal(
+      liveRes.status,
+      unlocked ? entry.witnessSummary.simulatedAll4Statuses[firstKey] : 'UNRESOLVED',
+      `${unitId} [${firstKey}] live AUTHORITY_V2 status mismatch`,
+    );
 
     const simRes = evaluateSupportingPendingUnit({ p2Unit: cohort.p2Unit, chart, active: simAll4 });
     assert.equal(simRes.status, entry.witnessSummary.simulatedAll4Statuses[firstKey], `${unitId} [${firstKey}] status mismatch`);

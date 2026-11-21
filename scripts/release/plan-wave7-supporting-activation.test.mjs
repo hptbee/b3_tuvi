@@ -58,8 +58,8 @@ test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 yields 19 units, 19 
   assert.equal(plan1.publication, 'WITHHELD');
   assert.equal(plan1.registeredInV3Release, false);
   assert.equal(plan1.interpretationAllowed, false);
-  assert.equal(plan1.activationAuthorized, false);
-  assert.equal(plan1.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(plan1.activationAuthorized, true);
+  assert.equal(plan1.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
   assert.equal(plan1.planClean, true);
 
   assert.equal(plan1.summary.waveBucketCohortCount, 20);
@@ -144,8 +144,8 @@ test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 yields 19 units, 19 
   assert.deepEqual(plan.activeConflicts, []);
   assert.deepEqual(plan.dtoErrors, []);
   assert.deepEqual(plan.blockers, []);
-  assert.equal(plan.activationAuthorized, false);
-  assert.equal(plan.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(plan.activationAuthorized, true);
+  assert.equal(plan.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
   assert.equal(plan.excludedMutualExclusionAlternatives.length, 1);
   assert.equal(plan.excludedMutualExclusionAlternatives[0].unitId, 'P2:loc_ton:dien_trach:2');
   assert.equal(plan.excludedMutualExclusionAlternatives[0].selectedAlternativeUnitId, 'P2:loc_ton:dien_trach:3');
@@ -221,7 +221,7 @@ test('Invalid exclusive selection fails closed with INVALID_EXCLUSIVE_SELECTION 
   assert.match(io.getErr(), /INVALID_EXCLUSIVE_SELECTION/);
 });
 
-test('CLI exits 0 on clean INERT plan, exits 2 on --require-authorized under live authority, and supports --json', () => {
+test('CLI exits 0 on authorized WAVE_7_1 plan with --require-authorized, exits 2 on unadopted wave with --require-authorized, and supports --json', () => {
   const ioClean = makeIo();
   const codeClean = runActivationPlanCli(
     [
@@ -234,7 +234,7 @@ test('CLI exits 0 on clean INERT plan, exits 2 on --require-authorized under liv
   );
   assert.equal(codeClean, 0, ioClean.getErr());
   assert.match(ioClean.getOut(), /projectedCoverage: 14 -> 33\/948/);
-  assert.match(ioClean.getOut(), /activationAuthorized: false \(BLOCKED_AWAITING_OWNER_ADOPTION\)/);
+  assert.match(ioClean.getOut(), /activationAuthorized: true \(AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW\)/);
 
   const ioAuth = makeIo();
   const codeAuth = runActivationPlanCli(
@@ -246,10 +246,24 @@ test('CLI exits 0 on clean INERT plan, exits 2 on --require-authorized under liv
     ],
     { repoRoot: ROOT, ...ioAuth },
   );
-  assert.equal(codeAuth, 2);
+  assert.equal(codeAuth, 0);
   const parsedAuth = JSON.parse(ioAuth.getOut());
-  assert.equal(parsedAuth.activationAuthorized, false);
-  assert.equal(parsedAuth.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(parsedAuth.activationAuthorized, true);
+  assert.equal(parsedAuth.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+
+  const ioBlocked = makeIo();
+  const codeBlocked = runActivationPlanCli(
+    [
+      '--wave=WAVE_7_2_SUPBR_CLEAN_J2',
+      '--require-authorized',
+      '--json',
+    ],
+    { repoRoot: ROOT, ...ioBlocked },
+  );
+  assert.equal(codeBlocked, 2);
+  const parsedBlocked = JSON.parse(ioBlocked.getOut());
+  assert.equal(parsedBlocked.activationAuthorized, false);
+  assert.equal(parsedBlocked.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
 
   const ioBadWave = makeIo();
   const codeBadWave = runActivationPlanCli(['--wave', 'WAVE_DOES_NOT_EXIST'], { repoRoot: ROOT, ...ioBadWave });
