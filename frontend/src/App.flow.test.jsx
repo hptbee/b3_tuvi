@@ -166,4 +166,21 @@ describe('birth input and result flow', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(shown);
     expect(document.body.textContent).not.toContain(hidden);
   });
+
+  it('clears stale request errors when navigating to /la-so without query params and isolates validation errors per route', async () => {
+    fetch.mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({ error: 'down' }) });
+    const user = userEvent.setup();
+    start('/la-so?day=1&month=1&year=1990&hour=1&gender=1');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa thể lập lá số');
+    await user.click(screen.getByRole('link', { name: 'Lập lá số' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bắt đầu với thông tin sinh' })).toBeVisible();
+
+    fillDate(31, 2, 2000);
+    await user.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+    expect(screen.getByRole('alert')).toBeVisible();
+    await user.click(screen.getByRole('link', { name: 'Tử Vi' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 });

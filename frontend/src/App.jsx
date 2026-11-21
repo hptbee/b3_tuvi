@@ -54,14 +54,14 @@ function App() {
   const [request, setRequest] = useState({ key: '', status: 'idle', error: '', result: null });
   const [retry, setRetry] = useState(0);
   const sequence = useRef(0);
-  const [validationError, setValidationError] = useState(null);
-  const [formNotice, setFormNotice] = useState('');
+  const [formFeedback, setFormFeedback] = useState({ key: '', validationError: null, notice: '' });
   const requestError = useRef(null);
   const resultHeading = useRef(null);
   const focusedRequest = useRef('');
   const navigate = useNavigate();
   const location = useLocation();
   const isNumerology = location.pathname === '/than-so-hoc';
+  const onChartPage = location.pathname === '/la-so';
   useEffect(() => {
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) {
@@ -69,7 +69,7 @@ function App() {
       robots.setAttribute('name', 'robots');
       document.head.appendChild(robots);
     }
-    robots.setAttribute('content', location.pathname === '/la-so' ? 'noindex, nofollow' : 'index, follow');
+    robots.setAttribute('content', onChartPage ? 'noindex, nofollow' : 'index, follow');
     const origin = import.meta.env.VITE_SITE_ORIGIN;
     const canonicalOrigin = typeof origin === 'string' && /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(origin) ? origin : '';
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -83,19 +83,25 @@ function App() {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', `${canonicalOrigin}${location.pathname}`);
-  }, [location.pathname]);
+  }, [location.pathname, onChartPage]);
   const hasQuery = hasBirthQuery(params);
   const query = params.toString();
+  const routeKey = `${location.pathname}?${query}`;
+  const validationError = formFeedback.key === routeKey ? formFeedback.validationError : null;
+  const formNotice = formFeedback.key === routeKey ? formFeedback.notice : '';
   const input = draft.query === query ? draft.input : readInput(params);
-  const setInput = value => { setValidationError(null); setFormNotice(''); setDraft({ query, input: value }); };
+  const setInput = value => { setFormFeedback({ key: routeKey, validationError: null, notice: '' }); setDraft({ query, input: value }); };
   const requestKey = `${query}:${retry}`;
-  const queryError = hasQuery && location.pathname === '/la-so' ? birthQueryIssue(params) : null;
-  const status = queryError ? 'error' : hasQuery && location.pathname === '/la-so' && request.key !== requestKey ? 'loading' : request.status;
-  const error = queryError?.message || request.error;
+  const queryError = hasQuery && onChartPage ? birthQueryIssue(params) : null;
+  const status = !onChartPage || !hasQuery ? 'idle'
+    : queryError ? 'error'
+    : request.key !== requestKey ? 'loading'
+    : request.status;
+  const error = !onChartPage || !hasQuery ? '' : (queryError?.message || request.error);
   const result = request.result;
   useEffect(() => {
     const id = ++sequence.current;
-    if (!hasQuery || location.pathname !== '/la-so') return undefined;
+    if (!hasQuery || !onChartPage) return undefined;
     const birth = readInput(new URLSearchParams(query));
     const invalid = birthQueryIssue(new URLSearchParams(query));
     if (invalid) return undefined;
@@ -114,31 +120,31 @@ function App() {
         setRequest({ key: requestKey, status: 'error', result: null, error: publicApiFailure({ status: 0 }).message });
       });
     return () => controller.abort();
-  }, [query, hasQuery, location.pathname, requestKey]);
+  }, [query, hasQuery, onChartPage, requestKey]);
   const submit = e => {
     e.preventDefault();
     const invalid = validateBirthInput(input);
-    setValidationError(invalid);
+    setFormFeedback(invalid ? { key: routeKey, validationError: invalid, notice: '' } : { key: '', validationError: null, notice: '' });
     if (invalid) {
       e.currentTarget.querySelector('[role="alert"]')?.focus();
       return;
     }
     const next = birthQuery(input);
-    if (location.pathname === '/la-so') {
+    if (onChartPage) {
       if (next.toString() === query) setRetry(value => value + 1);
       else setParams(next);
     } else navigate(`/la-so?${next}`);
   };
-  const form = <BirthForm input={input} onChange={setInput} onSubmit={submit} onReset={() => { setInput({ ...EMPTY_BIRTH_INPUT }); setFormNotice('Đã xóa bản nhập. Nhập lại các mục bắt buộc để lập lá số.'); }} loading={location.pathname === '/la-so' && status === 'loading'} validationError={validationError} invalidField={queryError?.field} legacyDefaults={legacyBirthDefaults(params)} notice={formNotice} />;
+  const form = <BirthForm input={input} onChange={setInput} onSubmit={submit} onReset={() => { setDraft({ query, input: { ...EMPTY_BIRTH_INPUT } }); setFormFeedback({ key: routeKey, validationError: null, notice: 'Đã xóa bản nhập. Nhập lại các mục bắt buộc để lập lá số.' }); }} loading={onChartPage && status === 'loading'} validationError={validationError} invalidField={queryError?.field} legacyDefaults={legacyBirthDefaults(params)} notice={formNotice} />;
   const current = result?.query === query && status === 'ready' ? result : null;
   useEffect(() => {
-    if (location.pathname !== '/la-so' || !current || focusedRequest.current === request.key) return;
+    if (!onChartPage || !current || focusedRequest.current === request.key) return;
     focusedRequest.current = request.key;
     resultHeading.current?.focus();
-  }, [current, request.key, location.pathname]);
+  }, [current, request.key, onChartPage]);
   useEffect(() => {
-    if (location.pathname === '/la-so' && status === 'error') requestError.current?.focus();
-  }, [status, error, request.key, location.pathname]);
+    if (onChartPage && status === 'error') requestError.current?.focus();
+  }, [status, error, request.key, onChartPage]);
   return <div className={`app-container${isNumerology ? ' theme-numbers' : ''}`}>
     <a className="skip-link" href="#main-content">Đến nội dung chính</a>
     <header className="site-nav">

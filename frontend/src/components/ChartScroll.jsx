@@ -26,7 +26,7 @@ export default function ChartScroll({ skipTargetId, children }) {
     const target = document.getElementById(skipTargetId);
     if (!target) return;
     event.preventDefault();
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus();
     target.scrollIntoView?.({ block: 'start' });
   };

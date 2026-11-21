@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { API_BASE } from '../apiBase';
 import './StructuredAnalysis.css';
 import { publicApiFailure, WITHHELD_MESSAGE } from '../utils/publicApiFailure';
@@ -122,15 +122,28 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus, 
     setMajorError('');
   }
   const minorDraft = minorDraftState?.key === key ? minorDraftState : EMPTY_MINOR_DRAFT;
-  const minorOption = minorCommittedState?.key === key ? minorCommittedState.option : null;
+  const minorCommitted = minorCommittedState?.key === key ? minorCommittedState.option : null;
+  const minorOptionProfile = minorCommitted?.profile ?? '';
+  const minorOptionAge = minorCommitted?.nominalAge ?? null;
+  const minorOption = useMemo(
+    () => (minorOptionProfile && minorOptionAge !== null ? { profile: minorOptionProfile, nominalAge: minorOptionAge } : null),
+    [minorOptionProfile, minorOptionAge]
+  );
   const minorKey = minorSignature(minorOption);
   const minorDirty = minorDraft.profile !== (minorOption?.profile || '')
     || minorDraft.age !== (minorOption ? String(minorOption.nominalAge) : '');
   const majorDraft = majorDraftState?.key === key ? majorDraftState : EMPTY_MINOR_DRAFT;
-  const majorOption = majorCommittedState?.key === key ? majorCommittedState.option : null;
+  const majorCommitted = majorCommittedState?.key === key ? majorCommittedState.option : null;
+  const majorOptionProfile = majorCommitted?.profile ?? '';
+  const majorOptionAge = majorCommitted?.nominalAge ?? null;
+  const majorOption = useMemo(
+    () => (majorOptionProfile && majorOptionAge !== null ? { profile: majorOptionProfile, nominalAge: majorOptionAge } : null),
+    [majorOptionProfile, majorOptionAge]
+  );
   const majorKey = minorSignature(majorOption);
   const majorDirty = majorDraft.profile !== (majorOption?.profile || '')
     || majorDraft.age !== (majorOption ? String(majorOption.nominalAge) : '');
+  const hasValidBirth = [userInfo?.day, userInfo?.month, userInfo?.year, userInfo?.hour, userInfo?.gender].every((value) => Number.isInteger(value));
   const requestKey = `${key}:${viewYearBranch}:${minorKey}:${majorKey}:${attempt}`;
   const [state, setState] = useState({ key: '', status: 'idle', body: null, error: '' });
   const [selectedId, setSelectedId] = useState(null);
@@ -211,8 +224,10 @@ export default function StructuredAnalysis({ userInfo, onAnalysis, onTimeFocus, 
     (state.status === 'error' ? retryButton.current : heading.current)?.focus();
   }, [state, requestKey]);
 
-  const current = state.key === requestKey ? state : { key: requestKey, status: 'loading', body: null, error: '' };
-  const loading = current.status === 'idle' || current.status === 'loading';
+  const current = !hasValidBirth
+    ? { key: requestKey, status: 'idle', body: null, error: '' }
+    : state.key === requestKey ? state : { key: requestKey, status: 'loading', body: null, error: '' };
+  const loading = hasValidBirth && (current.status === 'idle' || current.status === 'loading');
   const statements = current.status === 'ready' && Array.isArray(current.body?.statements) ? current.body.statements : [];
   const selected = statements.find((item) => item.statementId === selectedId) || null;
   const blocked = Object.entries(current.body?.time?.capabilities || {}).filter(([, value]) => (

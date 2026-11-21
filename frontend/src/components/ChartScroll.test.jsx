@@ -82,3 +82,16 @@ it('watches both the frame and the board inside it, and disconnects on unmount',
   unmount();
   expect(observer.targets).toEqual([]);
 });
+
+it('keeps natively focusable summary targets in the keyboard tab order', async () => {
+  const user = userEvent.setup();
+  render(<>
+    <ChartScroll skipTargetId="chart-more-tools"><button type="button">Tử Vi</button></ChartScroll>
+    <details><summary id="chart-more-tools">Khám phá thêm</summary></details>
+  </>);
+  await user.click(screen.getByRole('link', { name: 'Bỏ qua lá số' }));
+  const summary = screen.getByText('Khám phá thêm');
+  expect(summary).toHaveFocus();
+  expect(summary.tabIndex).toBe(0);
+  expect(summary).not.toHaveAttribute('tabindex');
+});

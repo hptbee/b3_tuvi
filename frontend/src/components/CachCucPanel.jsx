@@ -63,9 +63,12 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   const retryButton = useRef(null);
   const contextToggle = useRef(null);
   const focusAfterRetry = useRef(null);
+  const hasBoxes = Boolean(chartData?.tuviInfo?.boxes);
+  const chartDataRef = useRef(chartData);
   const onFormationsRef = useRef(onFormations);
-  const loading = Boolean(chartData?.tuviInfo?.boxes) && result.key !== requestKey;
+  const loading = hasBoxes && result.key !== requestKey;
 
+  useEffect(() => { chartDataRef.current = chartData; }, [chartData]);
   useEffect(() => { onFormationsRef.current = onFormations; }, [onFormations]);
 
   useEffect(() => {
@@ -79,9 +82,10 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
   }, [result, requestKey]);
 
   useEffect(() => {
-    if (!chartData?.tuviInfo?.boxes) return;
+    const tuviInfo = chartDataRef.current?.tuviInfo;
+    if (!hasBoxes || !tuviInfo?.boxes) return undefined;
 
-    const { boxes, menh } = chartData.tuviInfo;
+    const { boxes, menh } = tuviInfo;
     let menhChi = '';
     Object.values(boxes).forEach(box => {
       if (box.cungName?.includes('MỆNH')) {
@@ -123,7 +127,7 @@ export default function CachCucPanel({ chartData, userInfo, onFormations, highli
         onFormationsRef.current?.([], 'error');
       });
     return () => controller.abort();
-  }, [chartData, requestKey]);
+  }, [requestKey, hasBoxes]);
 
   const formations = result.key === requestKey ? result.formations : [];
   const error = result.key === requestKey ? result.error : '';
