@@ -138,22 +138,35 @@ function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,
 export function createPublishedP2Executor(root,{capability=null}={}){
  let ref001;try{ref001=ref001Handles(root);}catch(e){ref001=null;console.error(`V3 Ref001 registry unavailable: ${e?.message??e}`);}
  let wave;try{wave=waveRegistry(root);}catch(e){wave=null;console.error(`V3 wave registry unavailable: ${e?.message??e}`);}
- // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
- let supportingKiepSat; // independent fixed-source T1 Kiếp Sát; cached failure closed independently
- let supportingToanThu3; // independent fixed-source Toàn Thư J2 (SUPPORTING_TOAN_THU) wave 3; cached failure closed independently
- let supportingToanThu3B; // independent fixed-source Toàn Thư J2 wave 3 batch B (hoa_tinh:phuc_duc, dia_kiep:menh:female)
- let supportingToanThu3C; // independent fixed-source Toàn Thư J2 wave 3 batch C (loc_ton:dien_trach, W3-J2-L783)
- let supportingLuuPha; // actual table identity remains a required source dependency
- let supportingPhaToaiR2; // successor encoding of the withheld base P2:pha_toai:menh:1; cached failure closed independently
- let supportingTueTuong; // independent fixed-source successor; no approval implied
- let supportingKhongDao; // fixed source successor, cached failure closed independently
- let supportingContext; // undefined: not built; null: failed, never retried.
- let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
- let taiBach; // undefined: not built; null: failed, never retried.
  // Fixed palace source is prepared once per executor, never per selected star.
  let palaces;try{palaces=palaceRegistry(root);}catch(e){palaces=null;console.error(`V3 palace-family registry unavailable: ${e?.message??e}`);}
- return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity}={})=>{
-  const prepared=prepareChart(chart,calculationIdentity);if(!prepared.valid)return null;
+ // Each optional family loads lazily on its first selected unit (or explicitly via warmUnits). A failed build stays null: fail closed.
+ const families=[
+  {ids:TAI_BACH_UNIT_IDS,load:()=>taiBachRegistry(root),onError:()=>'V3 Tài Bạch registry unavailable'},
+  {ids:SUPPORTING_CONTEXT_UNIT_IDS,load:()=>supportingContextRegistry(root),onError:e=>`V3 supporting registry unavailable (context): ${e?.message??e}`},
+  {ids:SUPPORTING_KHONG_DAO_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (thien_khong_dao): ${e?.message??e}`},
+  {ids:SUPPORTING_TUE_CAI_TUONG_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (tue_cai_tuong): ${e?.message??e}`},
+  // The r2 successor encoding of P2:pha_toai:menh:1 replaces its withheld base in place; the base loader excludes it.
+  {ids:SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingPhaToaiR2Context,SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (pha_toai_r2): ${e?.message??e}`},
+  {ids:SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS,matchIds:SUPPORTING_LUU_PHA_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (luu_pha): ${e?.message??e}`},
+  {ids:SUPPORTING_KIEP_SAT_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingKiepSatContext,SUPPORTING_KIEP_SAT_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (kiep_sat): ${e?.message??e}`},
+  {ids:SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3Context,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_w3): ${e?.message??e}`},
+  {ids:SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3BContext,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_w3b): ${e?.message??e}`},
+  {ids:SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,load:()=>supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3CContext,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS),onError:e=>`V3 supporting registry unavailable (toan_thu_w3c): ${e?.message??e}`},
+  {ids:QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,load:()=>quanLocRegistry(root),onError:()=>'V3 Quan Lộc registry unavailable'},
+ ];
+ const ensureFamily=entry=>{
+  if(entry.state===undefined){try{entry.state=entry.load();}catch(e){entry.state=null;console.error(entry.onError(e));}}
+  return entry.state;
+ };
+ const runCrossWave=(reg,preparedHandle,unitId,opts)=>{
+  if(!reg)return null;
+  const out=evaluateP2CrossWaveCells(reg.registries,preparedHandle,[reg.cells.get(unitId)],{...opts,unitIds:[unitId],peerClosure:'direct'});
+  if(!out.valid||out.state!=='evaluated')return null;
+  return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+ };
+ function execute(chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity,preparedChart=null}={}){
+  const prepared=preparedChart??prepareChart(chart,calculationIdentity);if(!prepared?.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
    if(!ref001)return null;
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
@@ -161,97 +174,17 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   }
   // Wave (M3 Menh) and palace-family units may be evaluated under the owner/delegated capability; every other family never is.
   if(underDecision&&(!capability||!(WAVE_UNIT_IDS.includes(unitId)||PALACE_FAMILY_UNIT_IDS.includes(unitId))))return null;
-  if(WAVE_UNIT_IDS.includes(unitId)){
-   if(!wave)return null;
-   const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],underDecision?{calendarCertainty,capability,unitIds:[unitId]}:{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(TAI_BACH_UNIT_IDS.includes(unitId)){
-   if(taiBach===undefined){try{taiBach=taiBachRegistry(root);}catch{taiBach=null;console.error('V3 Tài Bạch registry unavailable');}}
-   if(!taiBach)return null;
-   const out=evaluateP2CrossWaveCells(taiBach.registries,prepared.handle,[taiBach.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_CONTEXT_UNIT_IDS.includes(unitId)){
-   if(supportingContext===undefined){try{supportingContext=supportingContextRegistry(root);}catch(e){supportingContext=null;console.error(`V3 supporting registry unavailable (context): ${e?.message??e}`);}}
-   if(!supportingContext)return null;
-   const out=evaluateP2CrossWaveCells(supportingContext.registries,prepared.handle,[supportingContext.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_KHONG_DAO_UNIT_IDS.includes(unitId)){
-   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch(e){supportingKhongDao=null;console.error(`V3 supporting registry unavailable (thien_khong_dao): ${e?.message??e}`);}}
-   if(!supportingKhongDao)return null;
-   const out=evaluateP2CrossWaveCells(supportingKhongDao.registries,prepared.handle,[supportingKhongDao.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(unitId)){
-   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch(e){supportingTueTuong=null;console.error(`V3 supporting registry unavailable (tue_cai_tuong): ${e?.message??e}`);}}
-   if(!supportingTueTuong)return null;
-   const out=evaluateP2CrossWaveCells(supportingTueTuong.registries,prepared.handle,[supportingTueTuong.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(unitId)){
-   // The r2 successor encoding of P2:pha_toai:menh:1 replaces its withheld base in place, so the executed definition is the one the release
-   // record carries (deriveSupportingLuuPhaRecords substitutes the same successor). The base unit is never executed.
-   if(supportingPhaToaiR2===undefined){try{supportingPhaToaiR2=supportingContextRegistry(root,loadPublishedP2SupportingPhaToaiR2Context,SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS);}catch(e){supportingPhaToaiR2=null;console.error(`V3 supporting registry unavailable (pha_toai_r2): ${e?.message??e}`);}}
-   if(!supportingPhaToaiR2)return null;
-   const out=evaluateP2CrossWaveCells(supportingPhaToaiR2.registries,prepared.handle,[supportingPhaToaiR2.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_LUU_PHA_UNIT_IDS.includes(unitId)){
-   if(supportingLuuPha===undefined){try{supportingLuuPha=supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS);}catch(e){supportingLuuPha=null;console.error(`V3 supporting registry unavailable (luu_pha): ${e?.message??e}`);}}
-   if(!supportingLuuPha)return null;
-   const out=evaluateP2CrossWaveCells(supportingLuuPha.registries,prepared.handle,[supportingLuuPha.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_KIEP_SAT_UNIT_IDS.includes(unitId)){
-   if(supportingKiepSat===undefined){try{supportingKiepSat=supportingContextRegistry(root,loadPublishedP2SupportingKiepSatContext,SUPPORTING_KIEP_SAT_UNIT_IDS);}catch(e){supportingKiepSat=null;console.error(`V3 supporting registry unavailable (kiep_sat): ${e?.message??e}`);}}
-   if(!supportingKiepSat)return null;
-   const out=evaluateP2CrossWaveCells(supportingKiepSat.registries,prepared.handle,[supportingKiepSat.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3===undefined){try{supportingToanThu3=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3Context,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS);}catch(e){supportingToanThu3=null;console.error(`V3 supporting registry unavailable (toan_thu_w3): ${e?.message??e}`);}}
-   if(!supportingToanThu3)return null;
-   const out=evaluateP2CrossWaveCells(supportingToanThu3.registries,prepared.handle,[supportingToanThu3.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3B===undefined){try{supportingToanThu3B=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3BContext,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS);}catch(e){supportingToanThu3B=null;console.error(`V3 supporting registry unavailable (toan_thu_w3b): ${e?.message??e}`);}}
-   if(!supportingToanThu3B)return null;
-   const out=evaluateP2CrossWaveCells(supportingToanThu3B.registries,prepared.handle,[supportingToanThu3B.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3C===undefined){try{supportingToanThu3C=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3CContext,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS);}catch(e){supportingToanThu3C=null;console.error(`V3 supporting registry unavailable (toan_thu_w3c): ${e?.message??e}`);}}
-   if(!supportingToanThu3C)return null;
-   const out=evaluateP2CrossWaveCells(supportingToanThu3C.registries,prepared.handle,[supportingToanThu3C.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(PALACE_FAMILY_UNIT_IDS.includes(unitId)){
-   if(!palaces)return null;
-   const out=evaluateP2CrossWaveCells(palaces.registries,prepared.handle,[palaces.cells.get(unitId)],underDecision?{calendarCertainty,capability,unitIds:[unitId]}:{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
-  }
-  if(QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS.includes(unitId)){
-   if(quanLoc===undefined){try{quanLoc=quanLocRegistry(root);}catch{quanLoc=null;console.error('V3 Quan Lộc registry unavailable');}}
-   if(!quanLoc)return null;
-   const out=evaluateP2CrossWaveCells(quanLoc.registries,prepared.handle,[quanLoc.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
-   if(!out.valid||out.state!=='evaluated')return null;
-   return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
+  if(WAVE_UNIT_IDS.includes(unitId))return runCrossWave(wave,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
+  if(PALACE_FAMILY_UNIT_IDS.includes(unitId))return runCrossWave(palaces,prepared.handle,unitId,underDecision?{calendarCertainty,capability}:{calendarCertainty});
+  for(const entry of families){
+   if((entry.matchIds??entry.ids).includes(unitId))return runCrossWave(ensureFamily(entry),prepared.handle,unitId,{calendarCertainty});
   }
   return null;
+ }
+ execute.prepare=(chart,calculationIdentity)=>prepareChart(chart,calculationIdentity);
+ execute.warmUnits=(unitIds=[])=>{
+  const idSet=new Set(unitIds);
+  for(const entry of families)if(entry.ids.some(id=>idSet.has(id)))ensureFamily(entry);
  };
+ return execute;
 }

@@ -297,3 +297,71 @@ test('all committed released records pass strict frontend normalizeV3PublicInter
     assert.ok(palaceMs < 300, `expected palaceMs < 300ms, got ${Math.round(palaceMs)}ms`);
     console.error(JSON.stringify({ bootMs: Math.round(bootMs), firstChartMs: Math.round(firstMs), secondChartMs: Math.round(secondMs), warmChartMs: Math.round(warmMs), menhMs: Math.round(menhMs), palaceMs: Math.round(palaceMs) }));
 });
+
+test('direct 1-hop peerClosure matches unfiltered evaluateP2CrossWaveCells for thien_co:03a and that_sat units while isolating unrequested peers', () => {
+    const wave1 = loadP2Wave1(root);
+    const wave2 = loadP2Wave2(root, wave1);
+    const registries = [wave1.registry, wave2.registry];
+    const cap = loadPublishedDomainAuthority(root);
+    const prepareFor = (input) => {
+        const cast = normalizedChartCastOf(input);
+        return prepareV3Chart(cast.chart, {
+            engineVersion: 'b3-normalized-natal-v1',
+            schoolId: DEFAULT_SCHOOL.id,
+            calendarConvention: 'b3-vietnamese-utc7/v1',
+            brightnessProfile: null,
+            tuHoaTable: 'RUNTIME_ENGINE',
+            chuMenhBy: DEFAULT_SCHOOL.chuMenhBy,
+            hourBranch: hourBranchIndex(input.hour),
+            ...calculationIdentityFromProducer(cast.calculationIdentity),
+        }).handle;
+    };
+
+    const tcHandle = prepareFor({ day: 1, month: 1, year: 2000, hour: 0, gender: 1, name: '' });
+    const tcCell = [{ palaceId: 'menh', starId: 'thien_co' }];
+    const tcFull = evaluateP2CrossWaveCells(registries, tcHandle, tcCell, { calendarCertainty: 'COMPUTED', capability: cap });
+    const tcDirect = evaluateP2CrossWaveCells(registries, tcHandle, tcCell, {
+        calendarCertainty: 'COMPUTED',
+        capability: cap,
+        unitIds: ['M3:menh:thien_co:03a'],
+        peerClosure: 'direct',
+    });
+    assert.equal(tcDirect.valid, true);
+    assert.deepEqual(
+        tcDirect.cells[0].units.find((u) => u.unitId === 'M3:menh:thien_co:03a').applicability,
+        tcFull.cells[0].units.find((u) => u.unitId === 'M3:menh:thien_co:03a').applicability,
+    );
+
+    const tsHandle = prepareFor({ day: 23, month: 6, year: 1973, hour: 16, gender: -1, name: '' });
+    const tsCell = [{ palaceId: 'menh', starId: 'that_sat' }];
+    const tsFull = evaluateP2CrossWaveCells(registries, tsHandle, tsCell, { calendarCertainty: 'COMPUTED', capability: cap });
+    const tsDirect02 = evaluateP2CrossWaveCells(registries, tsHandle, tsCell, {
+        calendarCertainty: 'COMPUTED',
+        capability: cap,
+        unitIds: ['M3:menh:that_sat:02'],
+        peerClosure: 'direct',
+    });
+    assert.deepEqual(
+        tsDirect02.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:02').applicability,
+        tsFull.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:02').applicability,
+    );
+    // Partial-peer neighbor 03a (also linked to 08b) must stay NOT_EVALUABLE under direct closure for [02] alone.
+    assert.equal(
+        tsDirect02.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:03a').applicability.result,
+        'NOT_EVALUABLE',
+    );
+    const tsDirect03a = evaluateP2CrossWaveCells(registries, tsHandle, tsCell, {
+        calendarCertainty: 'COMPUTED',
+        capability: cap,
+        unitIds: ['M3:menh:that_sat:03a'],
+        peerClosure: 'direct',
+    });
+    assert.deepEqual(
+        tsDirect03a.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:03a').applicability,
+        tsFull.cells[0].units.find((u) => u.unitId === 'M3:menh:that_sat:03a').applicability,
+    );
+    assert.throws(
+        () => evaluateP2CrossWaveCells(registries, tsHandle, tsCell, { calendarCertainty: 'COMPUTED', peerClosure: 'bad' }),
+        /P2_INVALID_PEER_CLOSURE/,
+    );
+});

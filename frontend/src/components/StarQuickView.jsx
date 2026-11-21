@@ -133,7 +133,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     {!hasGeneralLibrary && <p className="star-quick-note">{MESSAGES.unsupported}</p>}
     {hasGeneralLibrary &&     <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
       <h3 id={`${id}-general`} ref={heading} tabIndex={-1} className="star-quick-general-heading">
-        <button type="button" className="star-quick-expand" ref={toggle} aria-expanded={generalOpen} aria-controls={`${id}-reading`}
+        <button type="button" className="star-quick-expand" ref={toggle} aria-expanded={generalOpen} aria-controls={generalOpen ? `${id}-reading` : undefined}
           onClick={() => setGeneralOpen(!generalOpen)}>
           Kiến thức chung về sao<span aria-hidden="true"> {generalOpen ? '−' : '+'}</span>
         </button>
