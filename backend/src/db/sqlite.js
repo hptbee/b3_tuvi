@@ -125,7 +125,7 @@ export function withTransaction(work) {
         database.exec('COMMIT');
         return result;
     } catch (error) {
-        database.exec('ROLLBACK');
+        try { database.exec('ROLLBACK'); } catch { /* ignore if SQLite already rolled back */ }
         throw error;
     }
 }

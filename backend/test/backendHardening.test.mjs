@@ -413,4 +413,41 @@ try {
         }
         assert.equal((await fetch(`${base}/api/health`)).status, 200, 'server still alive after fuzz');
     }));
+
+    await test('CORS exposes Retry-After on 429, validates x-request-id, and keeps Contextual error scope safe', quiet(async () => {
+        const limited = await listen(createApp({ publicRateLimit: { limit: 1, windowMs: 60000, now: () => 1000 } }));
+        const lbase = `http://127.0.0.1:${limited.address().port}`;
+        try {
+            const first = await fetch(`${lbase}/api/health`, { headers: { origin: 'https://other.example', 'x-request-id': 'req_ok-1.2' } });
+            await first.text();
+            assert.equal(first.status, 200);
+            assert.equal(first.headers.get('x-request-id'), 'req_ok-1.2');
+            assert.match(first.headers.get('access-control-expose-headers') || '', /\bRetry-After\b/i);
+
+            const blocked = await fetch(`${lbase}/api/health`, { headers: { origin: 'https://other.example' } });
+            await blocked.text();
+            assert.equal(blocked.status, 429);
+            assert.match(blocked.headers.get('access-control-expose-headers') || '', /\bRetry-After\b/i);
+            assert.ok(blocked.headers.get('retry-after'));
+
+            for (const badId of ['bad id', 'a'.repeat(81), 'bad;header=1']) {
+                const res = await fetch(`${base}/api/health`, { headers: { 'x-request-id': badId } });
+                await res.text();
+                assert.equal(res.status, 200);
+                assert.equal(res.headers.get('x-request-id'), null);
+            }
+
+            const { logSafeError } = await import('../src/http/safeErrorLog.js');
+            const captured = [];
+            const prevErr = console.error;
+            console.error = (...args) => captured.push(args.join(' '));
+            try {
+                logSafeError('Contextual Interpretation Error', new Error(SENT));
+            } finally {
+                console.error = prevErr;
+            }
+            assert.match(captured[0] || '', /^Contextual Interpretation Error Error Request failed$/);
+            assert.ok(!captured.join('\n').includes(SENT));
+        } finally { await close(limited); }
+    }));
 } finally { await close(server); console.log = origLog; console.error = origErr; }

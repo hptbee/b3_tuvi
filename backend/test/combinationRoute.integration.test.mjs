@@ -254,9 +254,40 @@ async function testOtherPublicConsumers() {
     }
 }
 
+async function testMalformedMatchPayloadsReturnSafeEmpty200() {
+    const app = express();
+    app.use(express.json());
+    app.use('/api/combinations', combinationRoutes);
+    const server = await listen(app);
+    try {
+        const boxes = {};
+        for (let i = 1; i <= 12; i++) boxes[i] = { majorStars: [], cungName: i === 1 ? 'MỆNH' : 'PHỤ MẪU', chiName: 'Tí' };
+        const base = `http://127.0.0.1:${server.address().port}/api/combinations/match`;
+        const payloads = [
+            { menhIndex: 1, menhChi: { toString: null }, boxes },
+            { menhIndex: 1, boxes: { ...boxes, 1: { ...boxes[1], cungName: { toString: null } } } },
+            { menhIndex: 1, boxes: { ...boxes, 1: { ...boxes[1], chiName: { toString: null } } } },
+            { menhIndex: 1, boxes: { ...boxes, 1: { ...boxes[1], majorStars: [{ name: 123 }] } } }
+        ];
+        for (const payload of payloads) {
+            const res = await fetch(base, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            assert.strictEqual(res.status, 200);
+            assert.deepStrictEqual(await res.json(), { count: 0, combinations: [] });
+        }
+        console.log('Malformed combination match payloads return 200 empty safely');
+    } finally {
+        await new Promise((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
+    }
+}
+
 await testRouteMatchesPureMatcher();
 await testGetUsesJsonNotSqlite();
 await testPublicProfiles();
 await testOtherPublicConsumers();
+await testMalformedMatchPayloadsReturnSafeEmpty200();
 testTuHoaThroughChart();
 console.log('API integration tests passed');
