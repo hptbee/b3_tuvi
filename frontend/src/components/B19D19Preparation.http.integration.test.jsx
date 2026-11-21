@@ -1,7 +1,7 @@
 /* global Buffer */
 // Actual mounted backend and strict public client. 04a is released only on its own reviewed digest; the Dậu/Canh Q&A context is never published.
 import {beforeAll,afterAll,afterEach,it,expect,vi} from 'vitest';
-import {cleanup,render,screen,within} from '@testing-library/react';
+import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
 import {fork} from 'node:child_process';
 import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
@@ -20,12 +20,12 @@ const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
 beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{
   child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
-  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},30000);
+  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},90000);
   child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Host exited ${code}`));});
  });
-},35000);
+},95000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
-afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+afterAll(async()=>{if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{ /* IPC already closed */ }}});
 it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose reading is served on exactly its prose charts: $id',async f=>{
  const response=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});
  expect(response.status).toBe(200);const chart=await response.json();expect(chart.calendar.certainty).toBe('COMPUTED');const menh=chart.normalizedChart.palaces.find(p=>p.functionId==='menh');
@@ -61,7 +61,7 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
  }
  // Other palaces retain their canonical released/unknown state independently of the 04a source witness.
  // The preserved Dậu/Canh context is not a claim that every other registered reading is a settled negative.
- // The whole-chart endpoint is not_evaluable on this fixture; the panel preserves that global warning even at a palace without readings.
+ // When body.availability is not_evaluable while some palace has per-star readings, undetermined status is scoped to the affected palaces rather than Mệnh alone.
  // Whole-chart availability is the committed release state of feature/chinhtinh: other palaces' released readings
  // (e.g. Thiên Lương at Thiên Di, Thất Sát at Tật Ách, Thiên Phủ at Nô Bộc) or not_evaluable cells set it, never 04a.
  const expectedAvailability={hoi_canh_female:'released',hoi_canh_male_peer:'released',hoi_non_canh:'not_evaluable',dau_canh_not_prose:'released'};
@@ -69,11 +69,19 @@ it.each(fixture.cases)('B19D19: the corrected, re-reviewed 04a Hợi/Canh prose 
  const unknown=body.availability==='not_evaluable';
  const menhReadings=body.palaces.find(p=>p.palaceId==='menh').readings;
  if(unknown)expect(menhReadings).toEqual([]);
+ const chartWideUnknown=unknown&&!body.palaces.some(p=>p.readings.length>0);
+ const menhUnknown=chartWideUnknown||menhReadings.some(r=>r.availability==='not_evaluable');
  expect(menhReadings.filter(r=>r.availability==='released')).toHaveLength(f.proseNecessaryMatch?1:0);
  if(f.proseNecessaryMatch)expect(within(panel).getByRole('region',{name:/Thiên Đồng tại cung/})).toBeVisible();
  else{
-  expect(within(panel).getByText(unknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
+  expect(within(panel).getByText(menhUnknown?/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/:/Chưa có diễn giải đã phát hành phù hợp với cung Mệnh/)).toBeVisible();
   expect(within(panel).queryByRole('region',{name:/Thiên Đồng tại cung/})).not.toBeInTheDocument();
+  if(unknown&&!chartWideUnknown){
+   const undeterminedPalace=body.palaces.find(p=>p.readings.some(r=>r.availability==='not_evaluable'));
+   expect(undeterminedPalace).toBeTruthy();
+   fireEvent.change(within(panel).getByLabelText('Cung đang đọc'),{target:{value:undeterminedPalace.palaceId}});
+   expect(within(panel).getByText(/Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ/)).toBeVisible();
+  }
  }
  expect(JSON.stringify(body)).not.toMatch(/sourceRevision|reviewerId|contentDigest|"input"|"name"/u);
  expect(panel.textContent).not.toMatch(/B19D19|M3:menh:thien_dong|若在亥地|不宜六庚|ENCODABLE_PENDING_RESEARCH/);

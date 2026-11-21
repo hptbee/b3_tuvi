@@ -56,7 +56,7 @@ it('contract /2 rejects undetermined without a released item, a missing or non-b
  const oldShape=payload();oldShape.schema='b3.v3-public-interpretations/1';delete oldShape.undetermined;expect(normalizeV3PublicInterpretations(oldShape,selection).status).toBe('invalid_response');
  const extra=payload();extra.reviewer='x';expect(normalizeV3PublicInterpretations(extra,selection).status).toBe('invalid_response');
 });
-it('abort and eight-second deadline terminate public reads, with no raw response fallback',async()=>{
+it('abort and fifteen-second deadline terminate public reads, with no raw response fallback',async()=>{
  const controller=new AbortController(),fetcher=vi.fn(()=>new Promise(()=>{}));const request=loadV3PublicInterpretations(birth,selection,{fetcher,signal:controller.signal});controller.abort();expect((await request).status).toBe('unavailable');
- vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(8001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}
+ vi.useFakeTimers();try{const timed=loadV3PublicInterpretations(birth,selection,{fetcher});await vi.advanceTimersByTimeAsync(15001);expect((await timed).status).toBe('unavailable');}finally{vi.useRealTimers();}
 });

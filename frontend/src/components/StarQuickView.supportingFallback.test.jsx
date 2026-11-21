@@ -1,8 +1,9 @@
 // SYNTHETIC contract responses: resource selection, never real release authorization.
-import {act,render,screen,waitFor} from '@testing-library/react';
+import {act,render,screen,waitFor,within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {afterEach,expect,it,vi} from 'vitest';
 import StarQuickView from './StarQuickView';
+import useContextualInterpretations from '../tuvi/useContextualInterpretations';
 import {item} from '../test/v3PublicFixtures';
 const star={key:'supporting',starId:'tuong_quan',name:'Tướng Quân',category:'phu_tinh',list:'good'};
 const palace={id:1,functionLabel:'MỆNH',cungName:'MỆNH'};
@@ -103,4 +104,40 @@ it.each([
  expect(fetcher).toHaveBeenCalledTimes(2);
  expect(fetcher.mock.calls[1][0]).toMatch(/\/api\/released-interpretations\/v3$/);
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
+});
+
+it('treats top-level not_evaluable with per-star entries as localized rather than tainting an unaffected major star',()=>{
+ const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);
+ const mainStar={key:'quan_loc:tu_vi',starId:'tu_vi',name:'Tử Vi',category:'chinh_tinh',list:'major'};
+ const quanLoc={id:9,functionLabel:'QUAN LỘC',cungName:'QUAN LỘC'};
+ const localizedBatch={status:'available',availability:'not_evaluable',palaces:[{palaceId:'menh',readings:[{schema:'b3.v3-public-interpretations/2',availability:'not_evaluable',selection:{starId:'thai_duong',palaceId:'menh'},interpretations:[],undetermined:false}]}]};
+ render(<StarQuickView star={mainStar} palace={quanLoc} committedChart={{revision:1,calendar:{certainty:'COMPUTED'}}} committedBirth={birth} releasedChartResource={localizedBatch}/>);
+ expect(screen.getByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible();
+ expect(screen.queryByText('Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao này tại cung này.')).not.toBeInTheDocument();
+ expect(fetcher).not.toHaveBeenCalled();
+});
+
+it('retains focus inside StarQuickView on contextual retry and recovers from legacy contextual failure',async()=>{
+ const user=userEvent.setup();
+ let call=0;
+ vi.stubGlobal('fetch',vi.fn(async()=>{
+  call+=1;
+  return call===1?new Response('{}',{status:500}):new Response(JSON.stringify({schema:'b3.public-contextual/1',availability:'none_released',interpretations:[]}),{status:200});
+ }));
+ const stableChart={revision:1,calendar:{certainty:'COMPUTED'}};
+ const birthWithName={...birth,name:''};
+ function Harness(){
+  const byPalace=useContextualInterpretations(stableChart,birthWithName);
+  return <StarQuickView star={{key:'major',starId:'tu_vi',name:'Tử Vi',category:'chinh_tinh',list:'major'}}
+   palace={palace} committedChart={stableChart} committedBirth={birthWithName}
+   contextualByPalace={byPalace} releasedChartResource={batch}/>;
+ }
+ render(<Harness/>);
+ const retryButton=await screen.findByRole('button',{name:'Thử lại'});
+ await user.click(retryButton);
+ const region=screen.getByRole('region',{name:/Thông tin nhanh sao Tử Vi/});
+ expect(region.contains(document.activeElement)).toBe(true);
+ expect(document.activeElement).not.toBe(document.body);
+ await waitFor(()=>expect(within(region).getByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).toBeVisible());
+ expect(screen.queryByRole('button',{name:'Thử lại'})).not.toBeInTheDocument();
 });

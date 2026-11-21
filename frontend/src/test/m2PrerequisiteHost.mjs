@@ -33,7 +33,7 @@ async function start(synthetic = false) {
         const {tokenOf} = await import('../../../backend/src/knowledge/v3Release/v3Content.js');
         const {publicProvenance} = await import('../../../backend/src/knowledge/stars/starContent.js');
         const {createV3Interpreter} = await import('../../../backend/src/knowledge/v3Release/v3Runtime.js');
-        const read = path => readFileSync(new URL('../../../' + path, import.meta.url), 'utf8');
+        const read = path => readFileSync(new URL('../../../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
         const targetIds = new Set(['P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2'].map(tokenOf));
         const records = [...deriveSupportingTueCaiTuongRecords(read), ...deriveSupportingLuuPhaRecords(read)]
             .filter(record => targetIds.has(record.starId));

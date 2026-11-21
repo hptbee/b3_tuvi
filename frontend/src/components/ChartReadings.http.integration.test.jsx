@@ -29,7 +29,7 @@ beforeAll(async()=>{
   child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Fixture host exit ${code}`));});
  });
 },95000);
-afterAll(async()=>{cleanup();vi.unstubAllGlobals();if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{}}});
+afterAll(async()=>{cleanup();vi.unstubAllGlobals();if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{ /* IPC already closed */ }}});
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 it('shows real source-bound chart readings, reuses them in the inspector and keeps computed periods separate from temporal prose',async()=>{
  const calls=[];

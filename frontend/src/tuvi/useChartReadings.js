@@ -23,7 +23,7 @@ export default function useChartReadings(chart,birth,loader=loadChartReadings){
    entry={chart,body,attempt,controller,users:0};
    // One bounded request; the timeout also covers reading the response body.
    entry.promise=Promise.race([Promise.resolve().then(()=>loader(JSON.parse(body),{signal:controller.signal})),
-    new Promise(resolve=>{entry.timer=setTimeout(()=>{controller.abort();resolve({status:'unavailable'});},8000);})])
+    new Promise(resolve=>{entry.timer=setTimeout(()=>{controller.abort();resolve({status:'unavailable'});},15000);})])
     .catch(()=>({status:'unavailable'})).finally(()=>clearTimeout(entry.timer));
    active.current=entry;
   }

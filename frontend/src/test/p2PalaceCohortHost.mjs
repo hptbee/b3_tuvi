@@ -34,6 +34,7 @@ export async function startCohortHosts(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const host=await startCohortHosts(),charts={};
  for(const f of host.cases){const response=await fetch(host.canonicalUrl+'/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(f.input)});if(!response.ok)throw Error('Fixture chart unavailable');charts[f.id]=await response.json();}
+ defaultV3Release.interpret({...host.cases[0].input,name:''},{starId:host.cases[0].starId,palaceId:host.cases[0].facts.palaceId});
  process.send({canonicalUrl:host.canonicalUrl,syntheticUrl:host.syntheticUrl,cases:host.cases,charts,canonicalReleasedCount:host.canonicalReleasedCount,canonicalReleased:host.canonicalReleased});
  process.on('message',async message=>{if(message==='close'){await host.close();process.exit(0);}});
  process.on('disconnect',async()=>{await host.close();process.exit(0);});

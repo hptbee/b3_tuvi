@@ -7,7 +7,9 @@ function PalaceReadings({resource,palaceId}){
  if(resource.status!=='available')return <p role="status">Chưa tải được diễn giải cho lá số này.</p>;
  const readings=resource.palaces?.find(p=>p.palaceId===palaceId)?.readings??[];
  const released=readings.filter(r=>r.availability==='released');
- const unknown=resource.availability==='not_evaluable'||readings.some(r=>r.availability==='not_evaluable');
+ // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading; otherwise it just means some star is undetermined.
+ const chartWide=resource.availability==='not_evaluable'&&!(resource.palaces??[]).some(p=>(p.readings??[]).length>0);
+ const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable');
  // OD-UX-01: an unmatched or uncertain cell shows only a neutral availability message, never general star knowledge.
  return <div className="chart-readings-palace">
   {unknown&&<p className="chart-readings-neutral">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}

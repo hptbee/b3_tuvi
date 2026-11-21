@@ -87,6 +87,20 @@ describe('chart reading product presentation',()=>{
   expect(screen.getByText(/Chưa đủ dữ liệu chắc chắn để đánh giá diễn giải cho sao/)).toBeVisible();
   expect(screen.queryByText(/Chưa có diễn giải theo sách cổ cho sao này/)).not.toBeInTheDocument();expect(fetcher).not.toHaveBeenCalled();
  });
+  it('treats a top-level not_evaluable as chart-wide only when no palace lists a per-star reading',async()=>{
+   const focus={label:'Đại hạn',detail:'tuổi mụ 12',functionPalaceId:'quan_loc'};
+   const x=body();x.availability='not_evaluable';
+   for(const p of x.palaces)p.readings=[];
+   const menh=body().palaces[0].readings[0];menh.availability='not_evaluable';menh.interpretations=[];
+   x.palaces[0].readings=[menh];
+   const resource=normalizeChartReadings(x);
+   expect(resource.status).toBe('available');
+   render(<ChartReadings resource={resource} temporalFocus={focus}/>);
+   await userEvent.click(screen.getByText('Đối chiếu nguyên cục tại cung Quan lộc'));
+   const panel=within(screen.getByRole('region',{name:'Diễn giải và bối cảnh vận hạn'}));
+   expect(panel.getByText(/Chưa có diễn giải đã phát hành phù hợp/)).toBeVisible();
+   expect(panel.queryByText(/Chưa đủ dữ liệu chắc chắn/)).not.toBeInTheDocument();
+  });
  it('never calls a pending, failed or uncertain temporal-context reading empty',async()=>{
   const focus={label:'Đại hạn',detail:'tuổi mụ 12',functionPalaceId:'quan_loc'};
   const view=render(<ChartReadings resource={{status:'loading'}} temporalFocus={focus}/>);
@@ -123,7 +137,7 @@ describe('one chart-scoped memory resource',()=>{
   const loader=vi.fn((input,options)=>{signal=options.signal;return new Promise(()=>{});}),chart={};
   const {result}=renderHook(()=>useChartReadings(chart,birth,loader));
   await act(async()=>{});expect(result.current.status).toBe('loading');
-  await act(async()=>vi.advanceTimersByTimeAsync(8001));
+  await act(async()=>vi.advanceTimersByTimeAsync(15001));
   expect(result.current.status).toBe('unavailable');expect(signal.aborted).toBe(true);
  });
  it('fails closed on HTTP, malformed and oversized responses with POST-only memory transport',async()=>{

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import useContextualInterpretations from './useContextualInterpretations';
+import useContextualInterpretations, { contextualStatus, retryContextual } from './useContextualInterpretations';
 import { birthFixture, contextualItem, contextualPayload } from '../test/contextualFixtures';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -42,14 +42,23 @@ it('hides old readings while the next chart loads and when birth validation fail
   expect(view.result.current).toEqual({});
   expect(fetch).toHaveBeenCalledTimes(1);
 });
-it('never retries a failure automatically', async () => {
+it('never retries a failure automatically, but recovers cleanly on explicit retry', async () => {
   let signal;
-  vi.stubGlobal('fetch', vi.fn(async (_, init) => { signal = init.signal; return new Response('{}', { status: 429 }); }));
+  const fetcher = vi.fn()
+    .mockImplementationOnce(async (_, init) => { signal = init.signal; return new Response('{}', { status: 429 }); })
+    .mockImplementationOnce(async () => response(contextualPayload(contextualItem({ conditionVi: 'Recovered' }))));
+  vi.stubGlobal('fetch', fetcher);
   const chart = {};
   const view = renderHook(() => useContextualInterpretations(chart, birthFixture));
   await act(async () => {});
   expect(view.result.current).toEqual({});
-  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(contextualStatus(view.result.current)).toBe('error');
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  const retry = retryContextual(view.result.current);
+  expect(typeof retry).toBe('function');
+  await act(async () => { retry(); });
+  await waitFor(() => expect(view.result.current.menh?.[0]?.conditionVi).toBe('Recovered'));
+  expect(fetcher).toHaveBeenCalledTimes(2);
   view.unmount(); await act(async () => {});
   expect(signal.aborted).toBe(false); // Completed transport needs no cancellation.
 });

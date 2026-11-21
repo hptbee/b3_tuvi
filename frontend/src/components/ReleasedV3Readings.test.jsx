@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import ReleasedV3Readings, { UNDETERMINED_NOTE } from './ReleasedV3Readings';
 import StarQuickView from './StarQuickView';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
@@ -125,5 +126,16 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(within(panel).getByText('SYN_SECOND_RELEASED_PARAGRAPH')).toBeVisible();
     if (noteShown) expect(screen.getByText(UNDETERMINED_NOTE)).toBeVisible();
     else expect(screen.queryByText(UNDETERMINED_NOTE)).not.toBeInTheDocument();
+  });
+
+  it('resets detail disclosure state when switching stars in ReleasedV3Readings', async () => {
+    const user = userEvent.setup();
+    const view = render(<ReleasedV3Readings interpretations={[first()]} starName="Phá Quân" palaceName="Mệnh" />);
+    const details = () => view.container.querySelector('details.released-v3-details');
+    expect(details()).not.toHaveAttribute('open');
+    await user.click(within(details()).getByText('Chi tiết và nguồn'));
+    expect(details()).toHaveAttribute('open');
+    view.rerender(<ReleasedV3Readings interpretations={[{ ...first(), starId: 'tu_vi', palace: 'quan_loc' }]} starName="Tử Vi" palaceName="Quan Lộc" />);
+    expect(details()).not.toHaveAttribute('open');
   });
 });

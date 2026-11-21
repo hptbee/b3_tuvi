@@ -46,7 +46,7 @@ export default function ReleasedV3Readings({interpretations,starName,palaceName,
  return <section className="released-v3-readings" aria-label={`${starName} tại cung ${palaceName} — diễn giải đã phát hành`}>
   <h3>{starName} tại cung {palaceName}</h3>
   <p className="released-v3-context">Diễn giải riêng cho sao này tại cung này, kèm điều kiện, loại trừ và nguồn.</p>
-  {interpretations.map((c,index)=><Reading key={index} c={c} index={index} total={interpretations.length}/>)}
+  {interpretations.map((c,index)=><Reading key={`${c.starId}:${c.palace}:${index}`} c={c} index={index} total={interpretations.length}/>)}
   {undetermined&&<p role="note" className="released-v3-undetermined">{UNDETERMINED_NOTE}</p>}
  </section>;
 }

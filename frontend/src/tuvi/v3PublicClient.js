@@ -5,7 +5,7 @@ export async function loadV3PublicInterpretations(input,selection,{signal,fetche
  const controller=new AbortController(),abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)controller.abort();
  let timer,stop;const unavailable=()=>({status:'unavailable'});
  const cancelled=new Promise(resolve=>{stop=()=>resolve(unavailable());controller.signal.addEventListener('abort',stop,{once:true});});
- const deadline=new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(unavailable());},8000);});
+ const deadline=new Promise(resolve=>{timer=setTimeout(()=>{controller.abort();resolve(unavailable());},15000);});
  const request=(async()=>{
   if(controller.signal.aborted)return unavailable();
   try{
