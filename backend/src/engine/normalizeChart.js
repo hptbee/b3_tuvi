@@ -19,7 +19,8 @@ const LISTS = [
 ];
 
 function parseFunction(cungName) {
-    const parts = String(cungName || '').split('/').map((part) => part.trim()).filter(Boolean);
+    const text = typeof cungName === 'string' ? cungName : '';
+    const parts = text.split('/').map((part) => part.trim()).filter(Boolean);
     const isThan = parts.includes('THÂN');
     const functionLabel = parts.find((part) => part !== 'THÂN') || null;
     const functionId = functionLabel ? (FUNCTION_BY_LABEL[functionLabel] || null) : null;

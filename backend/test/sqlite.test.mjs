@@ -114,6 +114,10 @@ try {
     assert.strictEqual(sqlite.isDbReady(), true);
     assert.strictEqual(sqlite.getDb().prepare(`SELECT value FROM schema_meta WHERE key = 'schema_version'`).get().value, '1');
     assert.strictEqual(repo.getHoroscopeById(saved.id).input_data.name, 'An');
+    assert.throws(() => sqlite.withTransaction(() => {
+        sqlite.getDb().exec('ROLLBACK');
+        throw new Error('ORIGINAL_SQLITE_WORK_ERROR');
+    }), /ORIGINAL_SQLITE_WORK_ERROR/);
     console.log('sqlite isolation passed');
 } finally {
     sqlite.closeDatabase();

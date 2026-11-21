@@ -69,16 +69,19 @@ export async function narrate(analysis, provider, config = {}) {
         return { narration, evaluation: evaluateNarration(narration, analysis), rejected: false };
     }
     let draft;
+    let timer;
     try {
         draft = await Promise.race([
             provider.complete(analysis),
             new Promise((_, reject) => {
-                setTimeout(() => reject(new Error('timeout')), budget.timeoutMs);
+                timer = setTimeout(() => reject(new Error('timeout')), budget.timeoutMs);
             })
         ]);
     } catch {
         const narration = deterministicFallback(analysis);
         return { narration, evaluation: evaluateNarration(narration, analysis), rejected: true };
+    } finally {
+        clearTimeout(timer);
     }
     if (typeof draft?.text === 'string' && draft.text.length > budget.maxOutputChars) {
         draft = { ...draft, text: draft.text.slice(0, budget.maxOutputChars) };

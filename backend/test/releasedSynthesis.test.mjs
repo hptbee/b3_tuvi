@@ -4,7 +4,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buildReleasedSynthesis, brightnessAuthorityOf, groupPalaceEvidence, GAP_TEXT_VI, RELEASED_SYNTHESIS_SCHEMA } from '../src/interpretation/releasedSynthesis.js';
+import {
+    buildReleasedSynthesis,
+    buildReleasedChartSynthesis,
+    buildControlledM6SynthesisReadiness,
+    brightnessAuthorityOf,
+    groupPalaceEvidence,
+    GAP_TEXT_VI,
+    RELEASED_SYNTHESIS_SCHEMA,
+} from '../src/interpretation/releasedSynthesis.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 
 const INPUT = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
@@ -238,4 +246,33 @@ test('wholeChart.domain, palace presentationOrder, and formationLinkage d2Author
     assert.equal(out.wholeChart.limitations.invariants.numericScoring, 'FORBIDDEN');
     assert.equal(out.publication, 'WITHHELD');
     assert.ok(!/"score"|"verdict"|"rank"/.test(JSON.stringify(out)));
+});
+
+test('sync synthesis builders fail closed without valid birth input, reject non-COMPUTED calendars, and ignore async warm cache', async () => {
+    const chartWithoutInput = { ...chart, input: {} };
+    const missingInput = buildReleasedChartSynthesis(chartWithoutInput, { v3Runtime: fakeRuntime() });
+    assert.equal(missingInput.ok, false);
+    assert.equal(missingInput.code, 'INVALID_CHART_INPUT');
+    assert.deepEqual(missingInput.evidenceUnits, []);
+
+    const readinessMissing = buildControlledM6SynthesisReadiness(chartWithoutInput, { v3Runtime: fakeRuntime() });
+    assert.equal(readinessMissing.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false);
+    assert.deepEqual(readinessMissing.evidenceUnits, []);
+
+    const uncertainBirth = { day: 1, month: 2, year: 2117, hour: 10, gender: 1 };
+    const uncertainRes = buildReleasedChartSynthesis(chart, { input: uncertainBirth, v3Runtime: fakeRuntime() });
+    assert.equal(uncertainRes.ok, false);
+    assert.equal(uncertainRes.code, 'NOT_EVALUABLE_CALENDAR');
+
+    const readinessUncertain = buildControlledM6SynthesisReadiness(chart, { input: uncertainBirth, v3Runtime: fakeRuntime() });
+    assert.equal(readinessUncertain.fourLayerIsolation.layer1NatalFoundation.menhAvailable, false);
+    assert.deepEqual(readinessUncertain.evidenceUnits, []);
+
+    await buildReleasedSynthesis(INPUT);
+    const syncWithoutRuntime = buildReleasedChartSynthesis(chart);
+    assert.equal(syncWithoutRuntime.ok, true);
+    assert.equal(syncWithoutRuntime.evidenceUnits.length, 0);
+    assert.equal(syncWithoutRuntime.wholeChart.attributionSummary.totalReleasedUnits, 0);
+    const syncReadinessWithoutRuntime = buildControlledM6SynthesisReadiness(chart);
+    assert.equal(syncReadinessWithoutRuntime.evidenceUnits.length, 0);
 });

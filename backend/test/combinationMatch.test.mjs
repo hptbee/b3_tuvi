@@ -1,6 +1,7 @@
 import assert from 'assert';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { matchCombinations, palaceRelations } from '../src/engine/combinationMatch.js';
+import { cleanStarName, getStarRecords, normalizeChi } from '../src/engine/starNames.js';
 import catalog from '../src/data/combinations.json' with { type: 'json' };
 import { FORMULAS, formulaByName, resolveRuntime } from '../src/data/formulaV1.mjs';
 import { publicCatalogCombination, publicMatchedCombination } from '../src/engine/combinationPublic.js';
@@ -335,6 +336,43 @@ function testRelations() {
     console.log('palaceRelations passed');
 }
 
+function testMalformedNonStringObjectsFailSafely() {
+    const base = boxChart(5);
+    const nonStringCases = [
+        { ...base, menhChi: { toString: null } },
+        (() => {
+            const c = boxChart(5);
+            c.boxes[1].cungName = { toString: null };
+            return c;
+        })(),
+        (() => {
+            const c = boxChart(5);
+            c.boxes[1].chiName = { toString: null };
+            return c;
+        })(),
+        (() => {
+            const c = boxChart(5);
+            c.boxes[1].majorStars = [{ name: 123 }];
+            return c;
+        })(),
+        (() => {
+            const c = boxChart(5);
+            c.boxes[1].goodStars = Array.from({ length: 101 }, () => 'Tả Phù');
+            return c;
+        })()
+    ];
+    for (const bad of nonStringCases) {
+        assert.deepStrictEqual(matchCombinations(bad, catalog), []);
+    }
+    assert.strictEqual(cleanStarName({ name: 123 }), '');
+    assert.strictEqual(normalizeChi({ toString: null }), '');
+    assert.deepStrictEqual(
+        getStarRecords({ majorStars: [null, { name: 123 }, 'Tử Vi (M)'] }),
+        [{ raw: 'Tử Vi (M)', name: 'Tử Vi', brightness: 'M' }]
+    );
+    console.log('Malformed non-string combination inputs passed');
+}
+
 testGiapIsPositional();
 testHamBoundToRulePalace();
 testRelations();
@@ -349,4 +387,5 @@ testDangerousNotUniversal();
 testCatalogIntegrity();
 testEachComboHasPosNegOrDisabled();
 testDisclaimerOnHung();
+testMalformedNonStringObjectsFailSafely();
 console.log('All combination tests passed');

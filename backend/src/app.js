@@ -23,7 +23,7 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     // First: every response (rate-limit 429, parser errors, 404s) carries the same headers.
     app.use(securityHeaders);
     app.use('/api', numerologyNoStore);
-    app.use(cors());
+    app.use(cors({ exposedHeaders: ['Retry-After'] }));
     app.use('/api/numerology', createNumerologyRateLimit());
     // One budget for all other public API routes, before parsing or calculation.
     const publicLimiter = createNumerologyRateLimit({
@@ -37,8 +37,9 @@ export function createApp({ publicRateLimit = {}, starRelease, supportingStarRel
     // Only the API parses bodies; any other path never reaches a parser.
     app.use('/api', express.json({ limit: '256kb' }));
     app.use((req, res, next) => {
-        const requestId = typeof req.get('x-request-id') === 'string' && req.get('x-request-id').length <= 80
-            ? req.get('x-request-id')
+        const rawRequestId = req.get('x-request-id');
+        const requestId = typeof rawRequestId === 'string' && /^[A-Za-z0-9._-]{1,80}$/.test(rawRequestId)
+            ? rawRequestId
             : null;
         if (requestId) res.set('x-request-id', requestId);
         console.log(requestLogLine(req));

@@ -43,6 +43,23 @@ const timedOut = await narrate(analysis, {
 }, { timeoutMs: 20 });
 assert.strictEqual(timedOut.narration.source, 'deterministic_fallback');
 
+const realClearTimeout = globalThis.clearTimeout;
+const clearedTimers = [];
+globalThis.clearTimeout = (id) => {
+    clearedTimers.push(id);
+    return realClearTimeout(id);
+};
+try {
+    const before = clearedTimers.length;
+    const fast = await narrate(analysis, {
+        complete: async () => ({ text: 'structured', referencedIds: [analysis.statements[0].statementId], extraClaims: [] })
+    }, { timeoutMs: 60000 });
+    assert.strictEqual(fast.rejected, false);
+    assert.ok(clearedTimers.length > before, 'narrate must clear its timeout handle on fast completion');
+} finally {
+    globalThis.clearTimeout = realClearTimeout;
+}
+
 const hostStatement = analysis.statements[0];
 const otherStar = analysis.statements.find((item) => item.statementId !== hostStatement.statementId && item.stars?.[0]?.starId);
 assert.ok(otherStar);

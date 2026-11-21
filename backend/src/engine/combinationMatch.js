@@ -226,13 +226,22 @@ function placementFromRows(rows) {
 export function matchCombinations(input = {}, catalog = [], options = {}) {
     const useV2 = options.useV2 !== false;
     const { boxes, menhIndex, menhChi } = input;
+    if (menhChi != null && typeof menhChi !== 'string') return [];
     if (!boxes || typeof boxes !== 'object' || Array.isArray(boxes)) return [];
     const menh = Number(menhIndex);
     if (!Number.isInteger(menh) || menh < 1 || menh > 12) return [];
     if (!Array.isArray(boxes[menh]?.majorStars)) return [];
     for (const box of Object.values(boxes)) {
         if (!box || typeof box !== 'object' || Array.isArray(box)) return [];
-        if (['majorStars', 'goodStars', 'badStars', 'minorStars'].some(key => box[key] != null && !Array.isArray(box[key]))) return [];
+        if (['cungName', 'chiName', 'chi'].some((key) => box[key] != null && typeof box[key] !== 'string')) return [];
+        for (const key of ['majorStars', 'goodStars', 'badStars', 'minorStars']) {
+            if (box[key] == null) continue;
+            if (!Array.isArray(box[key]) || box[key].length > 100) return [];
+            if (!box[key].every((item) => typeof item === 'string'
+                || (item !== null && typeof item === 'object' && !Array.isArray(item) && typeof item.name === 'string'))) {
+                return [];
+            }
+        }
     }
     if (Object.keys(boxes).length === 0) return [];
     if (!Array.isArray(catalog) || catalog.length === 0) return [];

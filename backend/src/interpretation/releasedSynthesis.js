@@ -467,22 +467,22 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
             ? chartOrInput.chart
             : (Array.isArray(chartOrInput?.normalizedChart?.palaces) ? chartOrInput.normalizedChart : null));
     let chart = rawChart;
-    let birth = { day: 15, month: 6, year: 1990, hour: 10, gender: 1 };
+    let birth = null;
+    let calendarCertainty = null;
     const candidateInput = options.input ?? (rawChart?.input && typeof rawChart.input === 'object' ? rawChart.input : (!rawChart ? chartOrInput : null));
     if (candidateInput && typeof candidateInput === 'object') {
         const parsed = validateChartInput(candidateInput);
         if (parsed.ok) {
             const { day, month, year, hour, gender } = parsed.value;
             birth = { day, month, year, hour, gender };
-            if (!chart) {
-                const conversion = convertB3(birth);
-                if (conversion.ok && conversion.calendar.certainty === 'COMPUTED') {
-                    chart = normalizedChartCastOf({ ...birth, name: '' })?.chart ?? null;
-                }
+            const conversion = convertB3(birth);
+            calendarCertainty = conversion.ok ? conversion.calendar.certainty : 'UNCOMPUTED';
+            if (!chart && calendarCertainty === 'COMPUTED') {
+                chart = normalizedChartCastOf({ ...birth, name: '' })?.chart ?? null;
             }
         }
     }
-    return { chart, birth };
+    return { chart, birth, calendarCertainty };
 }
 
 /**
@@ -491,19 +491,21 @@ function resolveChartAndBirthInput(chartOrInput, options = {}) {
  */
 export function buildReleasedChartSynthesis(chartData, options = {}) {
     if (!chartData || typeof chartData !== 'object') return refused('INVALID_CHART_INPUT');
-    const { chart, birth } = resolveChartAndBirthInput(chartData, options);
+    const { chart, birth, calendarCertainty } = resolveChartAndBirthInput(chartData, options);
+    if (!birth) return refused('INVALID_CHART_INPUT');
+    if (calendarCertainty !== 'COMPUTED') return refused('NOT_EVALUABLE_CALENDAR');
     if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return refused('NOT_EVALUABLE_CHART');
     const requestedRuntime = options.v3Runtime ?? options.runtime;
     const v3Runtime = requestedRuntime !== undefined
         ? requestedRuntime
-        : (cachedDefaultRuntimes?.v3Runtime ?? inertV3Runtime(options.activeDecisions));
+        : inertV3Runtime(options.activeDecisions);
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
         return refused('RUNTIME_UNAVAILABLE');
     }
     try {
         return evaluateChartSynthesisSync(chart, birth, {
             v3Runtime,
-            supportingRuntime: options.supportingRuntime ?? cachedDefaultRuntimes?.supportingRuntime ?? null,
+            supportingRuntime: options.supportingRuntime ?? null,
             formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
             releasedFormations: options.releasedFormations ?? [],
         });
@@ -519,8 +521,8 @@ export function buildReleasedChartSynthesis(chartData, options = {}) {
 export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) {
     if (chartOrInput?.wholeChart?.wave5ControlledSynthesis) return chartOrInput.wholeChart.wave5ControlledSynthesis;
     if (chartOrInput?.wave5ControlledSynthesis) return chartOrInput.wave5ControlledSynthesis;
-    const { chart, birth } = resolveChartAndBirthInput(chartOrInput, options);
-    if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
+    const { chart, birth, calendarCertainty } = resolveChartAndBirthInput(chartOrInput, options);
+    if (!birth || calendarCertainty !== 'COMPUTED' || !chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return deepFreeze(buildWave5ControlledSynthesis({
             chart: { palaces: [] },
             palaces: [],
@@ -531,7 +533,7 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
             releasedFormations: options.releasedFormations ?? [],
         }));
     }
-    const v3Runtime = options.v3Runtime ?? options.runtime ?? cachedDefaultRuntimes?.v3Runtime ?? inertV3Runtime(options.activeDecisions);
+    const v3Runtime = options.v3Runtime ?? options.runtime ?? inertV3Runtime(options.activeDecisions);
     if (typeof v3Runtime?.interpretIdentified !== 'function' || typeof v3Runtime?.authorizedSelections !== 'function') {
         return deepFreeze(buildWave5ControlledSynthesis({
             chart,
@@ -545,7 +547,7 @@ export function buildControlledM6SynthesisReadiness(chartOrInput, options = {}) 
     }
     const evaluated = evaluateChartSynthesisSync(chart, birth, {
         v3Runtime,
-        supportingRuntime: options.supportingRuntime ?? cachedDefaultRuntimes?.supportingRuntime ?? null,
+        supportingRuntime: options.supportingRuntime ?? null,
         formationEvaluator: options.formationEvaluator ?? getCachedFormationEvaluator(),
         releasedFormations: options.releasedFormations ?? [],
     });

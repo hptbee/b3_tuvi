@@ -8,7 +8,8 @@ const NAME_ALIASES = {
 /** Strip brightness suffixes and canonicalize supported spellings; callers keep raw text. */
 export function cleanStarName(star) {
     if (!star) return '';
-    const name = typeof star === 'string' ? star : (star.name || '');
+    const name = typeof star === 'string' ? star : (typeof star.name === 'string' ? star.name : '');
+    if (!name) return '';
     const cleaned = name.replace(/\s*\([^)]*\)\s*$/g, '').trim();
     return Object.hasOwn(NAME_ALIASES, cleaned) ? NAME_ALIASES[cleaned] : cleaned;
 }
@@ -27,8 +28,8 @@ const CHI_ALIASES = {
 };
 
 export function normalizeChi(chi) {
-    if (!chi) return '';
-    const trimmed = String(chi).trim();
+    if (typeof chi !== 'string' || !chi) return '';
+    const trimmed = chi.trim();
     return CHI_ALIASES[trimmed] || trimmed;
 }
 
@@ -57,11 +58,14 @@ export function getStarRecords(box) {
         ...(box.badStars || []),
         ...(box.minorStars || [])
     ];
-    return stars.map((s) => ({
-        raw: typeof s === 'string' ? s : (s.name || ''),
-        name: cleanStarName(s),
-        brightness: brightnessOf(typeof s === 'string' ? s : (s.name || ''))
-    })).filter((r) => r.name);
+    return stars.map((s) => {
+        const raw = typeof s === 'string' ? s : (typeof s?.name === 'string' ? s.name : '');
+        return {
+            raw,
+            name: cleanStarName(s),
+            brightness: brightnessOf(raw)
+        };
+    }).filter((r) => r.name);
 }
 
 export function palaceHasStar(box, starName) {
