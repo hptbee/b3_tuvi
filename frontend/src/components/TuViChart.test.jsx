@@ -387,3 +387,9 @@ it.each(['COMPUTED','BOUNDARY_UNCERTAIN'])('propagates natal %s certainty to the
  }
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
 });
+
+it('marks the chart toolbar with role="region" and forwards calendarConvention to ChartPrintSummary', () => {
+  render(<TuViChart tuviInfo={chart()} calendar={{ convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED' }} />);
+  expect(screen.getByRole('region', { name: 'Cách xem lá số' })).toHaveClass('chart-toolbar');
+  expect(screen.getByText('Quy ước lịch: b3-vietnamese-utc7/v1')).toBeInTheDocument();
+});

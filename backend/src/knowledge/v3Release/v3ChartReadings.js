@@ -17,6 +17,7 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
   if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable');
   const cleanInput={...input,name:''};
   const cast=normalizedChartCastOf(cleanInput),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable');
+  const preparedChart=typeof runtime.prepareCast==='function'?runtime.prepareCast(cast):null;
   let released=false,unknown=false;
   const palaces=PALACE_FUNCTION_ORDER.map(palaceId=>{
    const palace=chart.palaces.find(p=>p.functionId===palaceId);
@@ -24,7 +25,7 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
    const readings=[];
    for(const star of palace.stars.filter(s=>s.category==='chinh_tinh')){
     const item=typeof runtime.interpretCast==='function'
-     ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId:star.starId,palaceId})
+     ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId:star.starId,palaceId},preparedChart)
      :runtime.interpret(cleanInput,{starId:star.starId,palaceId});
     if(item.availability==='released'){released=true;readings.push(item);}
     else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}

@@ -461,3 +461,63 @@ test('createPublishedP2Executor isolates Ref001 and Wave build failures from unr
     assert.ok(waveWarnings.some((w) => w.includes('V3 wave registry unavailable')));
     assert.equal(waveWarnings.some((w) => w.includes('V3 Ref001 registry unavailable') || w.includes('V3 palace-family registry unavailable')), false);
 });
+
+test('releasedChartReadings calls prepareCast once per chart and forwards preparedChart to all 14 interpretCast calls', () => {
+    const input = { day: 10, month: 3, year: 1993, hour: 12, gender: 1 };
+    let prepareCalls = 0;
+    const seenPrepared = [];
+    let realPrepared = null;
+    const spyRuntime = {
+        releasedCount: () => defaultV3Release.releasedCount(),
+        prepareCast: (cast) => {
+            prepareCalls += 1;
+            realPrepared = defaultV3Release.prepareCast(cast);
+            return realPrepared;
+        },
+        interpretCast: (cast, certainty, selection, preparedChart) => {
+            seenPrepared.push(preparedChart);
+            return defaultV3Release.interpretCast(cast, certainty, selection, preparedChart);
+        },
+    };
+    const got = releasedChartReadings(input, spyRuntime);
+    assert.equal(prepareCalls, 1);
+    assert.equal(seenPrepared.length, 14);
+    assert.ok(realPrepared?.valid);
+    assert.ok(seenPrepared.every((p) => p === realPrepared));
+    assert.deepEqual(got, releasedChartReadings(input, defaultV3Release));
+});
+
+test('createV3Interpreter.warm() calls warmUnits once with authorized unit IDs and pre-warms active lazy families', (t) => {
+    const artifact = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
+    const taiRecord = artifact.candidates.find(
+        (c) => c.publication === 'released' && unitIdOf(c.candidateId) === 'P2:tu_vi:tai_bach:1',
+    );
+    assert.ok(taiRecord, 'released tai_bach record present');
+
+    const warmedBatches = [];
+    const mockRuntime = createV3Interpreter([taiRecord], {
+        root: ROOT,
+        executorFactory: () => {
+            const exec = () => ({ unitId: 'P2:tu_vi:tai_bach:1', result: 'APPLIES', conventions: [] });
+            exec.warmUnits = (ids) => warmedBatches.push(ids);
+            return exec;
+        },
+    });
+    assert.equal(mockRuntime.warm(), true);
+    assert.equal(mockRuntime.warm(), true);
+    assert.deepEqual(warmedBatches, [['P2:tu_vi:tai_bach:1']]);
+
+    // Real filesystem proof: warm() pre-loads active lazy Tài Bạch family before any request runs.
+    const dir = copyExecutorSourceTree(t);
+    fs.unlinkSync(path.join(dir, 'docs/knowledge/research/v3-p2-tai-bach-units/tai-bach-units.json'));
+    const warnings = [];
+    t.mock.method(console, 'error', (...args) => warnings.push(args.join(' ')));
+    const realWarmRuntime = createV3Interpreter([taiRecord], { root: dir });
+    assert.equal(realWarmRuntime.warm(), true);
+    assert.equal(
+        warnings.filter((w) => w === 'V3 Tài Bạch registry unavailable').length,
+        1,
+        'warm() eagerly loads authorized Tài Bạch family before live requests arrive',
+    );
+    assert.equal(warnings.some((w) => w.includes('Quan Lộc')), false, 'unrelated unauthorized lazy families stay untouched');
+});

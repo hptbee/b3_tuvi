@@ -256,3 +256,22 @@ it('shows only matched structural links on demand and preserves highlight toggle
   await user.click(screen.getByRole('button', { name: 'Đánh dấu cách cục SYN matched structure' }));
   expect(highlight).toHaveBeenLastCalledWith(null);
 });
+
+it('omits aria-controls on the general-knowledge toggle while collapsed and binds it when expanded', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+    schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi',
+    publication: { state: 'withheld', reviewStatus: 'unreviewed' }, content: null
+  }), { status: 200 })));
+  const user = userEvent.setup();
+  render(<StarQuickView star={{ key: 'a', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh' }}
+    palace={{ id: 1, functionLabel: 'MỆNH', branchName: 'Tí' }} />);
+  const toggle = screen.getByRole('button', { name: /Kiến thức chung về sao/ });
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(toggle).not.toHaveAttribute('aria-controls');
+
+  await user.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  const controlsId = toggle.getAttribute('aria-controls');
+  expect(controlsId).toBeTruthy();
+  expect(document.getElementById(controlsId)).toBeInTheDocument();
+});

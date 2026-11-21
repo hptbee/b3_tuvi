@@ -181,7 +181,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
 
     return (
         <div className={`tuvi-chart chart-mode-${mode}`} ref={chartElement}>
-            <div className="chart-toolbar" aria-label="Cách xem lá số">
+            <div className="chart-toolbar" role="region" aria-label="Cách xem lá số">
                 <details className="chart-view-options"><summary>Cách xem lá số</summary>
                 <div className="chart-mode-switch" role="group" aria-label="Chế độ xem">
                     <button type="button" aria-pressed={mode === 'traditional'} onClick={() => setMode('traditional')}>Toàn bộ 12 cung</button>
@@ -271,7 +271,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                         formationStars={formationStarsByPalace[position] || null}
                         tuHoaBySource={tuHoaByPalace[position] || null} />)}
             </div>
-            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} />
+            <ChartPrintSummary chart={chart} formations={formations} formationsStatus={formationsStatus} calendarConvention={calendar?.convention || null} />
         </div>
     );
 }
