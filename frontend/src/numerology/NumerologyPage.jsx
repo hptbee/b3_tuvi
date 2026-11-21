@@ -225,7 +225,7 @@ export default function NumerologyPage() {
           ];
           const named = result.metrics.expression.status === 'available';
           return <>
-            <p className="num-dash-identity">{birthLabel}{resultInput.fullName ? ' · Tên đã nhập được chuẩn hóa khi tính các chỉ số từ tên.' : ' · Chưa nhập tên. Nhóm chỉ số từ tên không được tính.'}</p>
+            <p className="num-dash-identity">{birthLabel}{resultInput.fullName?.trim() ? ' · Tên đã nhập được chuẩn hóa khi tính các chỉ số từ tên.' : ' · Chưa nhập tên. Nhóm chỉ số từ tên không được tính.'}</p>
             <div className="num-dash-grid">
               {facts.map(([label, value, note]) => <article key={label}><span>{label}</span><strong>{value}</strong><small>{note}</small></article>)}
               {named ? [['expression', 'Biểu đạt'], ['soulUrge', 'Linh hồn'], ['personality', 'Nhân cách'], ['maturity', 'Trưởng thành']].map(([id, label]) => {

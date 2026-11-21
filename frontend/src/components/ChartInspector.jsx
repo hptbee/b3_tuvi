@@ -13,6 +13,11 @@ function skipClosedSession() {
   window.history.back();
 }
 
+let fallbackTokenCounter = 0;
+function createInspectorToken() {
+  return globalThis.crypto?.randomUUID?.() ?? `b3-inspector-${Date.now()}-${++fallbackTokenCounter}`;
+}
+
 /** Nonmodal: the chart remains operable while this single inspector changes selection. */
 export default function ChartInspector({ title, selection, onClose, children, kind = 'palace' }) {
   const id = useId();
@@ -27,7 +32,7 @@ export default function ChartInspector({ title, selection, onClose, children, ki
   useEffect(() => {
     // Keep the URL and router state intact. One history entry belongs to the
     // inspector session; changing the selected chart instance adds no entries.
-    const token = crypto.randomUUID();
+    const token = createInspectorToken();
     let cancelled = false;
     let active = false;
     pendingBack.then(() => {

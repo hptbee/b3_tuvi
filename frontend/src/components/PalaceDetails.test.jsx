@@ -110,3 +110,14 @@ it('keeps relationships optional in the initial overview', () => {
   expect(view.container.querySelector('.palace-relationships')).not.toHaveAttribute('open');
   expect(screen.getByRole('heading', { name: 'Sao trong cung' })).toBeVisible();
 });
+
+it('only attributes Tứ Hóa in hoaBySource when samePalace is true', () => {
+  const tuVi = { key: 'tv', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh', tuHoa: null };
+  const distantHoa = { key: 'hl', starId: 'hoa_loc', name: 'Hóa Lộc', list: 'good', tuHoa: { label: 'Hóa Lộc', sourceStarId: 'tu_vi', sourceName: 'Tử Vi', samePalace: false } };
+  const view = rtlRender(<PalaceDetails chart={{ palaces: { 1: { id: 1, functionLabel: 'MỆNH', branchName: 'Tí', stars: [tuVi, distantHoa] } } }} palaceId={1} formations={[]} />);
+  expect(screen.queryByText(/mang Hóa Lộc/)).not.toBeInTheDocument();
+
+  const localHoa = { ...distantHoa, tuHoa: { ...distantHoa.tuHoa, samePalace: true } };
+  view.rerender(<PalaceDetails chart={{ palaces: { 1: { id: 1, functionLabel: 'MỆNH', branchName: 'Tí', stars: [tuVi, localHoa] } } }} palaceId={1} formations={[]} />);
+  expect(screen.getByText(/mang Hóa Lộc/)).toBeVisible();
+});

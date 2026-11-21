@@ -57,7 +57,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
     const interpretations = contextualByPalace[functionPalaceId(palace)] || [];
     const relations = analysis?.relations?.[palaceId];
     const overlays = (analysis?.overlays || []).filter(overlay => overlay.palaceId === palaceId);
-    const hoaBySource = Object.fromEntries(palace.stars.filter(star => star.tuHoa).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.name]));
+    const hoaBySource = Object.fromEntries(palace.stars.filter(star => star.tuHoa?.samePalace).map(star => [star.tuHoa.sourceStarId || star.tuHoa.sourceName, star.name]));
     const selectedStar = palace.stars.find(star => star.key === starKey);
     const related = (formations || []).filter(formation => formationMatchesSelection(formation, { palaceId, star: selectedStar }));
     const tags = [

@@ -836,3 +836,14 @@ it('imports during a pending calculation and ignores its late aborted response',
   expect(report.birthDate).toEqual({ year: 1990, month: 6, day: 16 });
   expect(report.metrics.lifePath.value).toBe(5);
 });
+
+it('treats whitespace-only fullName consistently as missing name in the overview copy', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success(result(4, null))));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.type(screen.getByRole('textbox', { name: /Họ tên khai sinh/ }), '   ');
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  expect(await screen.findByText(/15\/6\/1990 · Chưa nhập tên\. Nhóm chỉ số từ tên không được tính\./)).toBeVisible();
+  expect(screen.queryByText(/Tên đã nhập được chuẩn hóa/)).not.toBeInTheDocument();
+});

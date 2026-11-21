@@ -1220,4 +1220,40 @@ describe('calendar safety overlay /2', () => {
       const changed=structuredClone(certain);mutate(changed);expect(validAnalysisBody(changed)).toBe(false);
     }
   });
+
+  it('matches backend minor invalid_chart contract, avoids redundant refetches, and stays idle without valid birth fields', async () => {
+    const minorReq = { minorPeriod: { profile: minorProfile, nominalAge: 16 } };
+    const invalidMinor = majorBody(minorReq);
+    Object.assign(invalidMinor.time.capabilities.tieu_han_modern, {
+      status: 'blocked', reason: 'invalid_chart', branch: null,
+      branchPlacement: 'not_applied', palaceMapping: 'invalid_chart',
+      palaceId: null, functionId: null, functionLabel: null
+    });
+    expect(validMinorResponse(invalidMinor, minorReq.minorPeriod)).toBe(true);
+    invalidMinor.time.capabilities.tieu_han_modern.palaceMapping = 'not_applied';
+    expect(validMinorResponse(invalidMinor, minorReq.minorPeriod)).toBe(false);
+
+    const fetchMock = vi.fn(async (_url, init) => ({ ok: true, json: async () => majorBody(JSON.parse(init.body)) }));
+    vi.stubGlobal('fetch', fetchMock);
+    const user = userEvent.setup();
+    const view = render(<StructuredAnalysis userInfo={birth} />);
+    await screen.findByRole('button', { name: /Mệnh:/ });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await applyMinorAge(user, '2');
+    await screen.findByText('Tuổi mụ 2: chi Thìn — cung Mệnh.');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    await user.click(screen.getByRole('button', { name: 'Áp dụng tuổi mụ' }));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    await applyMajorAge(user, '6');
+    await screen.findByText(/Đại hạn tuổi mụ 6:/);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    await user.click(screen.getByRole('button', { name: 'Áp dụng tuổi mụ Đại hạn' }));
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+
+    view.rerender(<StructuredAnalysis userInfo={{}} />);
+    expect(screen.queryByText(/Đang tải cấu trúc cung/)).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
 });

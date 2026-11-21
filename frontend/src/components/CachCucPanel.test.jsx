@@ -350,3 +350,18 @@ it('navigates to an existing formation anchor and omits unavailable targets and 
   expect(screen.queryByRole('button', { name: 'Đến cung đối chiếu: vị trí 7' })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Chỉ hiện cách cục liên quan' })).not.toBeInTheDocument();
 });
+
+it('does not refetch or emit spurious loading callbacks on referential chartData clones with matching fingerprint', async () => {
+  const fetchMock = vi.fn(async () => success([combination]));
+  vi.stubGlobal('fetch', fetchMock);
+  const onFormations = vi.fn();
+  const view = render(<CachCucPanel chartData={chart} userInfo={birth} onFormations={onFormations} />);
+  expect(await screen.findByRole('button', { name: 'Cách thử', exact: true })).toBeVisible();
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  fetchMock.mockClear();
+  onFormations.mockClear();
+
+  view.rerender(<CachCucPanel chartData={structuredClone(chart)} userInfo={{ ...birth, name: 'Clone' }} onFormations={onFormations} />);
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(onFormations).not.toHaveBeenCalled();
+});

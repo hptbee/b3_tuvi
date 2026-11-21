@@ -64,9 +64,12 @@ function validMinorResponse(body, option) {
     || cap.sourceId !== MINOR_SOURCE || cap.sourcePin !== MINOR_PIN
     || cap.ageInput !== 'caller_supplied' || cap.ageDerivation !== 'not_applied'
     || cap.calendarCompatibility !== MINOR_COMPATIBILITY) return false;
-  if (cap.status === 'blocked') return (['modern_profile_not_approved', 'invalid_chart'].includes(cap.reason)
-    || cap.reason === 'natal_calendar_uncertain' && uncertainNatalOverlay(body))
-    && cap.palaceMapping === 'not_applied' && emptyPlacement;
+  if (cap.status === 'blocked') return emptyPlacement && (
+    ((cap.reason === 'modern_profile_not_approved'
+      || (cap.reason === 'natal_calendar_uncertain' && uncertainNatalOverlay(body)))
+      && cap.palaceMapping === 'not_applied')
+    || (cap.reason === 'invalid_chart' && cap.palaceMapping === 'invalid_chart')
+  );
   if (cap.status !== 'branch_placed' || cap.branchPlacement !== 'supported' || cap.palaceMapping !== 'mapped'
     || !YEAR_BRANCHES.includes(cap.branch) || cap.palaceId !== String(YEAR_BRANCHES.indexOf(cap.branch) + 1)
     || !Object.hasOwn(PALACE_LABELS, cap.functionId)

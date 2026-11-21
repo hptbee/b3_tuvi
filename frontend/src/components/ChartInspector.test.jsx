@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import ChartInspector from './ChartInspector';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 it('resets scroll and focuses the new selection while preserving one portal', () => {
   const view = render(<ChartInspector title="A" selection="1:a" onClose={() => {}}>First</ChartInspector>);
@@ -28,4 +28,11 @@ it('permits native Tab and handles Escape from the chart unless a child consumed
   expect(onClose).not.toHaveBeenCalled();
   fireEvent.keyDown(document.body, { key: 'Escape' });
   expect(onClose).toHaveBeenCalledTimes(1);
+});
+
+it('falls back safely without crashing when crypto.randomUUID is unavailable', () => {
+  vi.stubGlobal('crypto', {});
+  const view = render(<ChartInspector title="Cung Mệnh" selection="1:palace" onClose={() => {}}>Nội dung</ChartInspector>);
+  expect(screen.getByRole('dialog')).toBeVisible();
+  view.unmount();
 });
