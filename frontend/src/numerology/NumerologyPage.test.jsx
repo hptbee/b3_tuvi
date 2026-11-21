@@ -233,6 +233,18 @@ it('draws pinnacle edges, the challenge timeline, and the selected birth-grid li
   expect(document.querySelector('.num-line-overlay polyline')).toHaveClass('is-partial');
 });
 
+it('discloses the advanced-indicator sources and application-specific conventions', async () => {
+  const user = userEvent.setup();
+  render(<NumerologyAdvanced {...result()} onViewDate={() => {}} />);
+  const disclosure = screen.getByText('Nguồn và các khác biệt trong cách tính');
+  await user.click(disclosure);
+  const details = disclosure.closest('details');
+  expect(details).toHaveAttribute('open');
+  expect(within(details).getByText(/nguồn được tham khảo không quy định rõ cách xử lý master/)).toBeVisible();
+  expect(within(details).getByRole('link', { name: /Bridge Numbers/ })).toHaveAttribute('href', 'https://www.worldnumerology.com/numerology-bridge-numbers/');
+  expect(within(details).getByText(/không phải chứng nhận chuyên gia/)).toBeVisible();
+});
+
 it('retains the submitted snapshot while the form is edited', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => success(result(4, 'AN'))));
   const user = userEvent.setup();
