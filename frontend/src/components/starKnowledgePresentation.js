@@ -14,6 +14,7 @@ export const STATUS_TEXT = Object.freeze({
 });
 
 const FACT_LABELS = Object.freeze({ element: 'Ngũ hành', dipper: 'Nam/Bắc đẩu', transformation: 'Hóa khí', governs: 'Cung chủ' });
+export const MAJOR_THEME_POLARITY_ORDER = Object.freeze(['favourable', 'cautionary', 'neutral']);
 
 // The API adapter is the publication boundary. This final presentation guard
 // rejects empty/malformed records and a record belonging to a different star.
@@ -28,7 +29,10 @@ export function readableRecord(record, star) {
       && record.facts.every(fact => fact && typeof fact.key === 'string' && Object.hasOwn(FACT_LABELS, fact.key)
         && fact.label === FACT_LABELS[fact.key] && typeof fact.value === 'string'
         && fact.value.trim().length > 0 && fact.value.length <= 1000
-        && typeof fact.disputed === 'boolean')));
+        && typeof fact.disputed === 'boolean')))
+    && (record.themes === undefined || (Array.isArray(record.themes) && record.themes.length <= 12
+      && record.themes.every(theme => theme && text(theme.key, 80) && text(theme.labelVi, 300)
+        && MAJOR_THEME_POLARITY_ORDER.includes(theme.polarity) && typeof theme.disputed === 'boolean')));
 }
 
 const SUPPORTING_FACT_LABELS = Object.freeze({ element: 'Ngũ hành', dipper: 'Nam/Bắc đẩu', transformation: 'Hóa khí' });

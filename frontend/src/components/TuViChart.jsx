@@ -95,7 +95,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
         if (starKey !== null) { select(palaceId, starKey); return; }
         // Removing a star filter must not navigate or clear an independent time focus.
         if (selectionRuntime.current.palaceId !== palaceId) return;
-        dispatch({ type: 'clear_star', chart, palaceId });
+        dispatch({ type: 'clear_star', chart, palaceId, close: selectionRuntime.current.reading });
         selectionRuntime.current.onSelectionChange?.({ palaceId, star: null });
     }, [chart, select]);
     useEffect(() => {

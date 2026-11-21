@@ -157,3 +157,44 @@ it.each([{ toString: null }, ['dipper']])('rejects malformed normalized fact key
   expect(screen.getByRole('status')).toHaveTextContent('Thông tin sao hiện chưa khả dụng.');
   expect(document.body).not.toHaveTextContent('PRIVATE_FACT');
 });
+
+it('preserves differing classical multi-element rows and renders grouped major-star themes without duplicating dispute notes', () => {
+  const view = show({
+    star: { ...star, starId: 'that_sat', name: 'Thất Sát', element: 'Kim' },
+    knowledge: {
+      status: 'available',
+      record: {
+        ...record,
+        starId: 'that_sat',
+        displayName: 'Thất Sát',
+        facts: [{ key: 'element', label: 'Ngũ hành', value: 'Hỏa, Kim', disputed: false }],
+        themes: [
+          { key: 'quyen_uy', labelVi: 'Uy quyền quyết đoán', polarity: 'favourable', disputed: false },
+          { key: 'hinh_khac', labelVi: 'Dễ gặp hình khắc', polarity: 'cautionary', disputed: true },
+          { key: 'co_loc', labelVi: 'Trung tính cần xét cung', polarity: 'neutral', disputed: false }
+        ]
+      }
+    }
+  });
+  expect(screen.getByText('Hỏa, Kim')).toBeVisible();
+  expect(screen.getByText('Chủ đề cát')).toBeVisible();
+  expect(screen.getByText('Chủ đề cần lưu ý')).toBeVisible();
+  expect(screen.getByText('Dễ gặp hình khắc (các nguồn ghi khác nhau)')).toBeVisible();
+  expect(screen.getByText('Chủ đề trung tính')).toBeVisible();
+
+  view.rerender(<StarMeaningPanel
+    star={{ ...star, starId: 'tham_lang', name: 'Tham Lang', element: 'Mộc' }}
+    palace={palace}
+    knowledge={{
+      status: 'available',
+      record: {
+        ...record,
+        starId: 'tham_lang',
+        displayName: 'Tham Lang',
+        facts: [{ key: 'element', label: 'Ngũ hành', value: 'Thủy, Mộc', disputed: true }]
+      }
+    }}
+  />);
+  expect(screen.getByText('Thủy, Mộc')).toBeVisible();
+  expect(screen.getAllByText('Có cách giải thích khác nhau giữa các nguồn')).toHaveLength(1);
+});

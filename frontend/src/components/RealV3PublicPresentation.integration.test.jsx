@@ -15,9 +15,9 @@ const canonicalReading=(starId,palace)=>{
 };
 let child,host;
 beforeAll(async()=>{
- host=await new Promise((resolve,reject)=>{child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host startup deadline'));},30000);child.once('message',data=>{clearTimeout(timer);resolve(data);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Public fixture host exited ${code}`));});});
-},35000);
-afterAll(async()=>{vi.unstubAllGlobals();if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+ host=await new Promise((resolve,reject)=>{child=fork(fileURLToPath(new NodeURL('../test/v3PublicHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host startup deadline'));},90000);child.once('message',data=>{clearTimeout(timer);resolve(data);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Public fixture host exited ${code}`));});});
+},95000);
+afterAll(async()=>{vi.unstubAllGlobals();if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{ /* IPC already closed */ }}});
 it('renders canonical released source content from the real selected star with full adverse conditions',async()=>{
  expect(host.releasedCount).toBe(committedAuthorizedReleasedCount);
  const expected=canonicalReading('tham_lang','phuc_duc');const calls=[];

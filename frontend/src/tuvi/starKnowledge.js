@@ -104,11 +104,17 @@ function normalizeFacts(facts) {
     const value = valid ? [...ids.map(id => PALACES[id]), ...(other === null ? [] : [other])].join(', ') : '';
     if (!add('governs', 'Cung chủ', valid, value || 'Không ghi')) return null;
   }
-  // Themes are part of the public contract but are not a structural attribute row.
-  if (Object.hasOwn(facts, 'themes') && (!Array.isArray(facts.themes) || facts.themes.length > 12
-    || !facts.themes.every(theme => object(theme) && safeString(theme.key, 80) && safeString(theme.labelVi, 300)
-      && ['neutral', 'favourable', 'cautionary'].includes(theme.polarity)))) return null;
-  return Object.freeze(rows);
+  // Themes are part of the public contract (validated and preserved on major records).
+  let themes;
+  if (Object.hasOwn(facts, 'themes')) {
+    if (!Array.isArray(facts.themes) || facts.themes.length > 12
+      || !facts.themes.every(theme => object(theme) && safeString(theme.key, 80) && safeString(theme.labelVi, 300)
+        && ['neutral', 'favourable', 'cautionary'].includes(theme.polarity) && typeof theme.disputed === 'boolean')
+      || new Set(facts.themes.map(theme => theme.key)).size !== facts.themes.length) return null;
+    themes = Object.freeze(facts.themes.map(({ key, labelVi, polarity, disputed }) =>
+      Object.freeze({ key, labelVi, polarity, disputed })));
+  }
+  return { rows: Object.freeze(rows), themes };
 }
 
 /**
@@ -138,7 +144,8 @@ export function normalizeStarKnowledge(payload, requestedStarId) {
   return { status: 'available', record: Object.freeze({
     starId: requestedStarId, displayName: payload.displayName, scope: 'general', publiclyReleased: true,
     paragraphs: Object.freeze([...paragraphs]), provenance,
-    ...(facts === undefined ? {} : { facts }),
+    ...(facts === undefined ? {} : { facts: facts.rows }),
+    ...(facts?.themes ? { themes: facts.themes } : {}),
     ...(payload.contentVersion === undefined ? {} : { contentVersion: payload.contentVersion })
   }) };
 }

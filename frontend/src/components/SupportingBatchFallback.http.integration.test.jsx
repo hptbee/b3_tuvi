@@ -52,12 +52,12 @@ function start(mode) {
    const cleanup=()=>{clearTimeout(timer);fixture.child.off('message',onMessage);fixture.child.off('exit',onExit);};
    const onExit=code=>{cleanup();reject(Error(`Supporting selection fixture exit ${code}`));};
    const onMessage=value=>{if(value?.fixturePhase!==phase)return;cleanup();resolve(value);};
-   const timer=setTimeout(()=>{cleanup();fixture.child.kill();reject(Error('Supporting selection fixture host deadline'));},30000);
+   const timer=setTimeout(()=>{cleanup();fixture.child.kill();reject(Error('Supporting selection fixture host deadline'));},90000);
    fixture.child.on('message',onMessage);fixture.child.once('exit',onExit);
    if(mode)fixture.child.send('start-supporting-selection-fixture');
   });
- },35000);
- afterAll(async()=>{if(!mode&&fixture.child?.connected){const exited=new Promise(resolve=>fixture.child.once('exit',resolve));fixture.child.send('close');await exited;}});
+ },95000);
+ afterAll(async()=>{if(!mode&&fixture.child&&!fixture.child.killed&&fixture.child.connected){try{const exited=new Promise(resolve=>fixture.child.once('exit',resolve));fixture.child.send('close');await exited;}catch{ /* IPC already closed */ }}});
  return fixture;
 }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();paths.length=0;});

@@ -22,7 +22,7 @@ export function chartInteractionReducer(state, action) {
   }
   if (action.type === 'clear_star') {
     return action.chart && action.chart === state.chart && action.palaceId === state.palaceId && state.starKey !== null
-      ? { ...state, starKey: null, knowledgeOpen: false } : state;
+      ? { ...state, starKey: null, knowledgeOpen: false, open: action.close ? false : state.open } : state;
   }
   if (action.type === 'close' || action.type === 'clear_selection') {
     if (!action.chart || action.chart !== state.chart) return state;

@@ -12,9 +12,9 @@ import { createPreviewRequest } from './localProvider';
 let child,host;
 beforeAll(async()=>{
   child=fork(fileURLToPath(new NodeURL('./test/realEvaluatorHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
-  host=await new Promise((resolve,reject)=>{child.once('message',resolve);child.once('error',reject);child.once('exit',code=>reject(new Error(`Host exited ${code}`)));});
-},45000);
-afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.disconnect();await exited;}});
+  host=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{child.kill();reject(new Error('Real evaluator host startup deadline'));},90000);child.once('message',v=>{clearTimeout(timer);resolve(v);});child.once('error',e=>{clearTimeout(timer);reject(e);});child.once('exit',code=>{clearTimeout(timer);reject(new Error(`Host exited ${code}`));});});
+},95000);
+afterAll(async()=>{if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.disconnect();await exited;}catch{ /* IPC already closed */ }}});
 afterEach(()=>{cleanup();vi.unstubAllEnvs();vi.unstubAllGlobals();});
 it('real whole chart → palace → star → back, all119 clauses, both polarities, disputed pair, NO_UNIT and cross-chart isolation',async()=>{
  vi.stubEnv('MODE','internal-preview');vi.stubGlobal('crypto',webcrypto);

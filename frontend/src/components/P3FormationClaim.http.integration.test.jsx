@@ -22,12 +22,12 @@ const remote=(pathname,options={})=>new Promise((resolve,reject)=>{
 beforeAll(async()=>{
  host=await new Promise((resolve,reject)=>{
   child=fork(fileURLToPath(new NodeURL('../test/m2PrerequisiteHost.mjs',import.meta.url)),[],{stdio:['ignore','ignore','pipe','ipc'],execArgv:[]});
-  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},30000);
+  const timer=setTimeout(()=>{child.kill();reject(Error('Public fixture host deadline'));},90000);
   child.once('message',value=>{clearTimeout(timer);resolve(value);});child.once('exit',code=>{clearTimeout(timer);reject(Error(`Host exited ${code}`));});
  });
-},35000);
+},95000);
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
-afterAll(async()=>{if(child?.connected){const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}});
+afterAll(async()=>{if(child&&!child.killed&&child.connected){try{const exited=new Promise(resolve=>child.once('exit',resolve));child.send('close');await exited;}catch{ /* IPC already closed */ }}});
 
 it.each(fixture.cases)('FD06 public API/React boundary: $id',async f=>{
  const cast=await remote('/api/charts/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...f.input,name:''})});

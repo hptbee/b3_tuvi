@@ -90,6 +90,7 @@ export const SUPPORTING_CLASSIFICATION_TEXT = Object.freeze({
 });
 export const THEME_POLARITY_TEXT = Object.freeze({
   favourable: 'Chủ đề cát',
+  cautionary: 'Chủ đề cần lưu ý',
   unfavourable: 'Chủ đề hung',
   neutral: 'Chủ đề trung tính'
 });

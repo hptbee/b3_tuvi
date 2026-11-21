@@ -64,9 +64,9 @@ describe('public proposal transport concurrency', () => {
 describe('proposed public structured facts', () => {
   const facts = () => ({ element: { valuesVi: ['Thổ'], disputed: true }, dipper: { value: 'nam_dau', disputed: false },
     transformation: { termVi: null, disputed: false }, governs: { palaceIds: [], otherVi: null, disputed: false },
-    themes: [{ key: 'test', labelVi: 'Kiểm thử', polarity: 'neutral' }] });
+    themes: [{ key: 'test', labelVi: 'Kiểm thử', polarity: 'neutral', disputed: false }] });
   const payload = () => { const body = released(); body.content.facts = facts(); return body; };
-  it('copies only immutable public rows, respecting disputes and null attributes', () => {
+  it('copies only immutable public rows and themes, respecting disputes and null attributes', () => {
     const body = payload(); body.content.facts.dipper.evidence = 'PRIVATE'; body.content.facts.debug = 'PRIVATE';
     const record = normalizeStarKnowledge(body, 'tu_vi').record;
     expect(record.facts).toEqual([
@@ -75,6 +75,9 @@ describe('proposed public structured facts', () => {
       { key: 'transformation', label: 'Hóa khí', value: 'Không ghi', disputed: false },
       { key: 'governs', label: 'Cung chủ', value: 'Không ghi', disputed: false }
     ]);
+    expect(record.themes).toEqual([{ key: 'test', labelVi: 'Kiểm thử', polarity: 'neutral', disputed: false }]);
+    expect(Object.isFrozen(record.themes)).toBe(true);
+    expect(Object.isFrozen(record.themes[0])).toBe(true);
     expect(JSON.stringify(record)).not.toContain('PRIVATE'); expect(Object.isFrozen(record.facts)).toBe(true);
     expect(Object.isFrozen(record.facts[0])).toBe(true);
     body.content.facts.element.valuesVi[0] = 'Kim'; expect(record.facts[0].value).toBe('Thổ');
@@ -91,7 +94,11 @@ describe('proposed public structured facts', () => {
     { governs: { palaceIds: [['menh']], otherVi: null, disputed: false } },
     { governs: { palaceIds: ['unknown'], otherVi: null, disputed: false } },
     { governs: { palaceIds: [], otherVi: 'x'.repeat(501), disputed: false } },
-    { themes: [{ key: 'test', labelVi: 'test', polarity: 'certain' }] }, { themes: {} }
+    { themes: [{ key: 'test', labelVi: 'test', polarity: 'certain', disputed: false }] },
+    { themes: [{ key: 'test', labelVi: 'test', polarity: 'neutral' }] },
+    { themes: [{ key: 'test', labelVi: 'test', polarity: 'neutral', disputed: 'yes' }] },
+    { themes: [{ key: 'dup', labelVi: 'a', polarity: 'neutral', disputed: false }, { key: 'dup', labelVi: 'b', polarity: 'favourable', disputed: true }] },
+    { themes: {} }
   ])('rejects malformed facts %j without partial content', value => {
     const body = released(); body.content.facts = value;
     expect(normalizeStarKnowledge(body, 'tu_vi')).toEqual({ status: 'invalid_response' });

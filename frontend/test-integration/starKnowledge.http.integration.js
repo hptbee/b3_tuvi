@@ -1,10 +1,19 @@
 // @vitest-environment node
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { afterEach, describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
-// Native loading keeps node:sqlite out of Vite 5 transformation.
-const { createApp } = createRequire(import.meta.url)('../../backend/src/app.js');
+// Native loading keeps node:sqlite and top-level await out of Vite 5 transformation.
+const here = path.dirname(fileURLToPath(import.meta.url));
+const loadApp = createRequire(import.meta.url)('../../backend/test/fixtures/loadApp.cjs');
+let createApp;
+let createStarReleaseRuntime;
+beforeAll(async () => {
+  ({ createApp } = await loadApp());
+  ({ createStarReleaseRuntime } = await import(pathToFileURL(path.resolve(here, '../../backend/src/knowledge/stars/starReleaseV2.js')).href));
+}, 60000);
 import { createStarKnowledgeClient } from '../src/tuvi/starKnowledge';
 
 const ids = ['tu_vi', 'thien_co', 'thai_duong', 'vu_khuc', 'thien_dong', 'liem_trinh',
@@ -28,7 +37,7 @@ afterEach(async () => {
 });
 
 describe('real HTTP mounted Star Knowledge API', () => {
-  it('serves exactly the 14 withheld identities, with no content, through the production app', async () => {
+  it('serves all 14 released major stars cleanly through the production app, with no internal digests', async () => {
     const base = await listen(createApp());
     const response = await fetch(`${base}/api/stars/`);
     expect(response.status).toBe(200);
@@ -36,6 +45,22 @@ describe('real HTTP mounted Star Knowledge API', () => {
     const index = await response.json();
     expect(index.schema).toBe('b3.public-star-index/1');
     expect(index.stars.map(star => star.starId).sort()).toEqual([...ids].sort());
+    expect(index.stars.every(star => star.publication?.state === 'released')).toBe(true);
+    const client = clientAt(base);
+    for (const id of ids) {
+      const raw = await fetch(`${base}/api/stars/${id}`);
+      expect(raw.status).toBe(200);
+      const body = await raw.json();
+      expect(body.publication).toEqual({ state: 'released', audience: 'public' });
+      expect(body).not.toHaveProperty('contentDigest');
+      expect(body.content?.paragraphs?.length).toBeGreaterThan(0);
+      const loaded = await client.load(id);
+      expect(loaded.status).toBe('available');
+      expect(loaded.record.starId).toBe(id);
+    }
+  });
+  it('keeps every identity withheld with no content through a fail-closed empty release runtime', async () => {
+    const base = await listen(createApp({ starRelease: createStarReleaseRuntime(null) }));
     const client = clientAt(base);
     for (const id of ids) {
       const raw = await fetch(`${base}/api/stars/${id}`);
@@ -55,7 +80,7 @@ describe('real HTTP mounted Star Knowledge API', () => {
   it('maps the actual shared API limiter to rate_limited', async () => {
     const base = await listen(createApp({ publicRateLimit: { limit: 1 } }));
     const client = clientAt(base);
-    expect(await client.load('tu_vi')).toEqual({ status: 'withheld' });
+    expect((await client.load('tu_vi')).status).toBe('available');
     expect(await client.load('thien_co')).toEqual({ status: 'rate_limited' });
   });
 });
