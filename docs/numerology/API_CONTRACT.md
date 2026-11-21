@@ -22,6 +22,8 @@ GET `/api/numerology/meanings/:metricId/:value` uses the same cataloggate as cal
 
 For pinnacle meanings, additive `calculationReachability` metadata describes the active `component-reduce-root-age-v1` calculation, independently of catalog eligibility. Value 22 is `unreachable` for p1, p2 and p4, and `reachable` for p3; other values are `not_assessed`. Legacy requests for all four 22 readings remain supported, with their existing meaning and status unchanged. This metadata is not an interpretation or a change to calculation.
 
+Compatibility limitation: a consumer that rejects unknown top-level JSON properties can reject pinnacle meaning responses because of this field, even though legacy fields retain their values. Consumers must allow unknown response fields or explicitly support `calculationReachability`. The repository frontend does not call the meanings endpoint. Changing the default response shape or introducing negotiated versions requires a separate compatibility decision; this documentation does not assert compatibility for unidentified external consumers.
+
 Active original editorial bundle `1.2.1` contains 102 core and cycle articles, 44 pinnacle-stage readings and 8 challenge readings. Challenge 0 and number 33 stay withheld. Line notes are a separate `arrow-labels-vn-v1` presentation layer on the birth grid. No external expert or physical-book validation claim, and no source-formula upgrade. See `docs/numerology/reviews/CONTENT_1_2_1_REVIEW.md`.
 
 ## Client report files

@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { brotliCompressSync, deflateSync, gzipSync } from 'node:zlib';
+import Ajv from 'ajv';
 
 const dir = mkdtempSync(path.join(os.tmpdir(), 'numerology-api-'));
 process.env.SQLITE_PATH = path.join(dir, 'tuvi.sqlite');
@@ -10,6 +11,8 @@ const { initDatabase, closeDatabase } = await import('../src/db/sqlite.js');
 const { countHoroscopes, countStars, countPalaces } = await import('../src/db/repositories.js');
 const { createApp } = await import('../src/app.js');
 const { calculateNumerology } = await import('../src/numerology/calculate.js');
+const { contentStore } = await import('../src/numerology/content.js');
+const { publicProfile } = await import('../src/numerology/profile.js');
 initDatabase();
 const before = [countHoroscopes(), countStars(), countPalaces()];
 const server = await new Promise(resolve => {
@@ -96,6 +99,33 @@ try {
     const pinnacleMeaning = await (await fetch(`${base}/api/numerology/meanings/p1/4`)).json();
     assert.equal(pinnacleMeaning.meaningStatus, 'experimental_editorial');
     assert.notEqual(pinnacleMeaning.meaning.summary, meaningBody.meaning.summary);
+    // Model a pre-#861 strict consumer as well as an extension-tolerant one.
+    // The former deliberately rejects the additive field; do not label that
+    // consumer compatible without a versioned/negotiated contract decision.
+    const legacyProperties = {
+        ok: { const: true }, metricId: { type: 'string' }, value: { type: 'integer' },
+        profile: { type: 'object' }, contentVersion: { type: ['string', 'null'] },
+        meaning: { type: ['object', 'null'] }, meaningStatus: { enum: ['experimental_editorial', 'withheld'] },
+        meaningReason: { type: 'string' }
+    };
+    const ajv = new Ajv();
+    const legacySchema = { type: 'object', required: ['ok', 'metricId', 'value', 'profile', 'contentVersion', 'meaning', 'meaningStatus'], properties: legacyProperties };
+    const strictLegacy = ajv.compile({ ...legacySchema, additionalProperties: false });
+    const permissiveLegacy = ajv.compile({ ...legacySchema, additionalProperties: true });
+    for (const [id, value] of [['p1', 4], ['p1', 22], ['p2', 22], ['p3', 22], ['p4', 22]]) {
+        const response = await fetch(`${base}/api/numerology/meanings/${id}/${value}`);
+        const body = await response.json();
+        assert.equal(response.status, 200);
+        assert.equal(permissiveLegacy(body), true, `${id}/${value}: extension-tolerant legacy consumer`);
+        assert.equal(strictLegacy(body), false, `${id}/${value}: strict legacy consumer rejects the extension`);
+        assert.ok(strictLegacy.errors.some(error => error.keyword === 'additionalProperties' && error.params.additionalProperty === 'calculationReachability'));
+        const { calculationReachability, ...oldFields } = body;
+        assert.equal(strictLegacy(oldFields), true);
+        assert.deepEqual(oldFields, { ok: true, metricId: id, value, profile: publicProfile(), contentVersion: contentStore.contentVersion, ...contentStore.getMeaning(id, value) });
+        assert.equal(calculationReachability.policy, 'component-reduce-root-age-v1');
+    }
+    assert.equal(strictLegacy(meaningBody), true, 'non-pinnacle response retains the legacy shape');
+    assert.equal(strictLegacy(unsupportedMeaning), true, 'withheld 33 retains the legacy shape');
     for (const id of ['p1', 'p2', 'p3', 'p4']) {
         const response = await fetch(`${base}/api/numerology/meanings/${id}/22`);
         const item = await response.json();
