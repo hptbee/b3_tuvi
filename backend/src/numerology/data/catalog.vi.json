@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "locale": "vi-VN",
   "profileId": "pythagorean-vn-v1",
   "compatibleProfileVersions": [
@@ -10,7 +10,7 @@
     "status": "editorial_reviewed",
     "approvedForPublic": true,
     "reviewerRole": "independent_editorial_reviewer",
-    "evidenceId": "editorial-content-1.2.0-2026-10-13"
+    "evidenceId": "editorial-content-1.2.1-2026-11-21"
   },
   "themes": {
     "1": {
@@ -152,7 +152,7 @@
         "7": "Ngày sinh 7 khởi động chậm vì cần một câu hỏi đúng. Viết câu hỏi đó ra cũng là đã bắt đầu.",
         "8": "Ngày sinh 8 mở việc bằng cách chia phần: ai làm, hạn nào, xong thì trông như thế nào. Đó là cách vào việc, không phải lời hứa thành quả.",
         "9": "Ngày sinh 9 có khi bắt đầu bằng việc dọn một đầu việc còn dang dở. Khép việc cũ cũng là một cách khởi động.",
-        "11": "Ngày sinh 11 là chính ngày 11, giữ số master, không rút thành 2. Cảm nhận lúc bắt đầu cần được ghi lại rồi hỏi thêm một người.",
+        "11": "Chỉ số Ngày sinh 11 giữ số master; ngày 11 hoặc 29 đều có thể cho kết quả này. Hãy ghi lại cảm nhận lúc bắt đầu rồi hỏi thêm một người.",
         "22": "Ngày sinh 22 là chính ngày 22, giữ số master, không rút thành 4. Hãy bắt bằng bước nhỏ nhất của kế hoạch, không bằng một tuyên bố."
       }
     },
@@ -334,7 +334,7 @@
         "3": "Năm cá nhân 3 hỏi bạn muốn đưa ý nào ra ngoài trong năm đang xem. Một sản phẩm nhỏ là đủ.",
         "4": "Năm cá nhân 4 không phải đường đời 4: đây là nhịp của một năm, không phải hướng cả đời. Chọn một thói quen giữ đến hết năm lịch và một quy tắc sẽ nới.",
         "5": "Năm cá nhân 5 mời một thử nghiệm có ngày kết thúc trong năm đang xem. Viết điều bạn muốn học, không đổi cả kế hoạch sống.",
-        "6": "Năm cá nhân 6 hỏi việc chăm sóc nào thuộc năm nay. Ghi giới hạn thời gian bạn thực sự có.",
+        "6": "Năm cá nhân 6 hỏi việc chăm sóc nào thuộc năm đang xem. Ghi giới hạn thời gian bạn thực sự có.",
         "7": "Năm cá nhân 7 dành một phần năm lịch để kiểm một câu hỏi. Chọn nguồn cần đọc hoặc người cần hỏi.",
         "8": "Năm cá nhân 8 là năm nhìn lại cách phân việc và nguồn lực. Không có cam kết tiền bạc nào đi kèm con số.",
         "9": "Năm cá nhân 9 hợp việc kết sổ những gì còn mở trong năm dương lịch. Liệt kê thứ sẽ đóng trước ngày cuối năm."
@@ -371,7 +371,7 @@
     "personalDay": {
       "label": "Ngày cá nhân",
       "opening": "Với Ngày cá nhân đang xem, chủ đề này là một lời nhắc nhẹ để nhìn lại cách sử dụng thời gian.",
-      "application": "Con số không quyết định hôm nay tốt hay xấu, cũng không thay thế việc đánh giá tình huống.",
+      "application": "Con số không quyết định ngày đang xem tốt hay xấu, cũng không thay thế việc đánh giá tình huống.",
       "prompt": "Một hành động vừa sức trong ngày được chọn của bạn là gì?",
       "values": [
         1,
@@ -385,13 +385,13 @@
         9
       ],
       "readings": {
-        "1": "Ngày cá nhân 1 chỉ nhắc một việc nhỏ bạn có thể tự bắt trong ngày đang xem. Ngày mai là một số khác; hôm nay không tốt hay xấu.",
+        "1": "Ngày cá nhân 1 chỉ nhắc một việc nhỏ bạn có thể tự bắt trong ngày đang xem. Ngày tiếp theo có thể trùng hoặc khác số của ngày đang xem; con số không làm ngày tốt hay xấu.",
         "2": "Ngày cá nhân 2 nhắc một câu bạn muốn nói với một người trong ngày này. Xong việc đó là đủ.",
-        "3": "Ngày cá nhân 3 nhắc viết, vẽ hoặc nói một ý còn kẹt trong hôm nay. Không cần hoàn chỉnh.",
+        "3": "Ngày cá nhân 3 nhắc viết, vẽ hoặc nói một ý còn kẹt trong ngày đang xem. Không cần hoàn chỉnh.",
         "4": "Ngày cá nhân 4 khác hẳn đường đời 4: chỉ là cách dùng một ngày. Chọn một khối giờ và một điểm dừng, rồi thôi.",
-        "5": "Ngày cá nhân 5 nhắc thử một cách làm khác trong một việc nhỏ hôm nay. Giữ phần còn lại như cũ.",
+        "5": "Ngày cá nhân 5 nhắc thử một cách làm khác cho một việc nhỏ trong ngày đang xem. Giữ phần còn lại như cũ.",
         "6": "Ngày cá nhân 6 nhắc một việc chăm sóc vừa sức trong ngày, kèm một việc không nhận thêm.",
-        "7": "Ngày cá nhân 7 nhắc ghi một câu hỏi và một chỗ để tra trong hôm nay. Đừng kết luận trước buổi tối.",
+        "7": "Ngày cá nhân 7 nhắc ghi một câu hỏi và một chỗ để tra trong ngày đang xem. Chưa cần kết luận khi còn thiếu dữ kiện.",
         "8": "Ngày cá nhân 8 nhắc sắp một việc: ai cần biết, trước giờ nào. Không phải một ngày hứa hẹn thành quả.",
         "9": "Ngày cá nhân 9 nhắc đóng một việc nhỏ trước khi ngày hết. Phần còn lại để ngày khác."
       }
