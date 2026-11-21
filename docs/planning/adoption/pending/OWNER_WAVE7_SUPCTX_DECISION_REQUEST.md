@@ -1,18 +1,18 @@
 # Wave 7 Owner Decision Request — Supporting-Star Activation (`MDC-SUPCTX/1` First)
 
-> **Status: `AWAITING_OWNER_DECISION / INERT`** — Prepared against `main` (`eed3ad52`, post-`#810`/`#811`; live `v3-release.v1.json` LF SHA-256 `ad9b52c35529f99227a150f06a2a925c58d5f7131700431c1d3844711eacae47`, `210/221 RELEASED`).
+> **Status: `AWAITING_OWNER_DECISION / INERT`** — Refreshed against `main` (`9d5e3f3e`, post-Wave 7.5 `#843`/`#850`/`#851` & Wave 8 supporting handoff `#836`–`#838`; live `v3-release.v1.json` LF SHA-256 `091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c`, `218/229 RELEASED` — `203/213` Chính Tinh across `155/168` cells + `15/16` Phụ Tinh across `14/948` cells).
 > **Governance Invariant:** This request **adopts nothing, activates no contract, writes no authority pin, authenticates no source, clears no third-party rights, and releases no public reading.** Every contract below stays `AI_DECISION_PENDING_OWNER_ADOPTION` (`INERT`) in [`contracts.js`](../../../../backend/src/knowledge/semantics/domainContracts/contracts.js) until the Owner (`hptbee`) posts an explicit GitHub issue/PR comment and Anti 1 merges the reviewed pin PR (`AUTHORITY_V2.scope-*.json`, `docs/planning/adoption/v2/*.adoption.v2.json`, `adoptionPins.v2.json`, and `V3_DOMAIN_AUTHORITY_V2_BASE`).
 >
-> **Companion References:** [Wave 5 Full 7-Contract Package](./OWNER_WAVE5_DECISION_PACKAGE.md) | [Owner Decision Master Index](./OWNER_DECISION_MASTER_INDEX.md) | [Wave 7 Phase A Release Queue](../../../engineering/release-preparation/supporting-wave7-release-queue/README.md) | [MDC-SUP-ALL Simulation](./MDC-SUP-ALL/README.md)
+> **Companion References:** [Wave 8 Decision & Triage Package](./WAVE8_DECISION_AND_TRIAGE_PACKAGE.md) | [Wave 8 Supporting Handoff](../../../engineering/release-preparation/supporting-wave8-handoff/README.md) | [Wave 5 Full 7-Contract Package](./OWNER_WAVE5_DECISION_PACKAGE.md) | [Owner Decision Master Index](./OWNER_DECISION_MASTER_INDEX.md) | [Wave 7 Phase A Release Queue](../../../engineering/release-preparation/supporting-wave7-release-queue/README.md) | [MDC-SUP-ALL Simulation](./MDC-SUP-ALL/README.md)
 
 ---
 
 ## 1. Executive Decision Summary — Why Supporting Stars Are Blocked Today
 
-- **Live Supporting Coverage:** `14/948` cells (`15` RELEASED units, `1` WITHHELD `P2:loc_ton:dien_trach:1`).
-- **Prepared Inert Pool:** `105` cohorts across `100` distinct cells in Batches A–N (`0` preflight validation errors; `52` clean, `53` partial/ext-gated) + `2` Batch O `Q1b` INERT specs (`thien_hinh:menh`, `thien_dieu:menh`).
-- **Active Supporting Authority Today:** `0/9` supporting decision keys (`promotionAuthorized: false`).
-- **Fastest, Narrowest Defensible Unblock:** **Option A — adopt `MDC-SUPCTX/1` (`["S1", "S2", "S3"]`, deferring `S4`)**. That single narrow decision unlocks `20` clean J2 cohorts across `19` net-new cells (`14 -> 33 / 948` after independent Gemini editorial review under `b3-release-policy/3`) with zero unnecessary scope.
+- **Live Supporting Coverage (Verified on `9d5e3f3e`):** **`14/948` cells (`1.48%`)** (`15` `RELEASED` units, `1` `REGISTERED_WITHHELD` `P2:loc_ton:dien_trach:1`).
+- **Prepared Inert Pool:** `105` cohorts across `100` distinct cells in Batches A–N (`0` preflight validation errors; `52` clean, `53` partial/ext-gated) + `2` Batch O `Q1b` INERT specs (`thien_hinh:menh`, `thien_dieu:menh`) + `23` Wave 8 30-star units (`P1`–`P4`), deduplicated in the [Wave 8 Supporting Handoff](../../../engineering/release-preparation/supporting-wave8-handoff/README.md) to **`130` `INERT` units across `125` cells (`461` `ENGINE_CAST` witnesses)**.
+- **Active Supporting Authority Today:** `0/9` supporting decision keys (`docs/planning/adoption/v2/` holds only the `6` existing active files; `promotionAuthorized: false`; `activationAuthorized: false`).
+- **Fastest, Narrowest Defensible Unblock:** **Option A — adopt `MDC-SUPCTX/1` (`["S1", "S2", "S3"]`, deferring `S4`)**. Only after explicit Owner adoption, `AUTHORITY_V2` pin merge, `WITHHELD` cohort registration (selecting at most ONE of `P2:loc_ton:dien_trach:2/:3`), and independent Gemini editorial review under `b3-release-policy/3` can that decision project **`19` conflict-free net-new cells** (conditional post-review projection: `14 -> 33 / 948`, **not** achieved coverage).
 
 ---
 
@@ -58,6 +58,46 @@
 | **Option C** | Staged 4-Contract Bundle (`MDC-SUPCTX/1` + `MDC-SUPBR/1` + `MDC-SUPSET/1` + `MDC-SUPGRP/1`) | `49` clean policy-eligible J1/J2 cohorts / `47` net-new cells (+ `3` non-J2 plate-gated cohorts / `+2` cells after plate gate) | **`14 -> 33 -> 41 -> 55 -> 61 / 948`** (`63/948` after non-J2 plate clearance) | Maximum unlock from the 4 contracts alone; still leaves `48` ext-blocked cohorts fail-closed and `5` `or`-branch cohorts partial until `SUP-EXT-BLOCKERS`. |
 | **Option D** | Defer / Reject all pending contracts | `0` cohorts / `0` cells | **`14 / 948`** (unchanged) | Keeps all 7 contracts `INERT`; no new supporting contextual publications possible. |
 
+### 2.4 Complete Verified Candidate Table (`20` `WAVE_7_1_SUPCTX_CLEAN_J2` Cohorts / `19` Net-New Cells)
+
+Every row below was re-verified on `main` `9d5e3f3e` against [`derived-juan2.txt`](../../../knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt) (`20/20` LF span SHA-256 matches, `20/20` `offlineWitnessConsistent: true`, `42` total `ENGINE_CAST` witness controls, `0` preflight validation errors).
+
+| # | Candidate `unitId` | Cell | Batch | `J2` Locator & LF Span SHA-256 (`12` hex) | Required `MDC-SUPCTX/1` Keys | `candidateDigestSha256` (`12` hex) | Witnesses (`tot / pos / neg`) | Conflict / Overlap Status |
+| --: | --- | --- | --- | --- | --- | --- | :---: | --- |
+| 1 | `P2:da_la:quan_loc:1` | `da_la:quan_loc` | Batch A | `J2:761` (`0dfa7485c105`) | `#SUP-SOLO` | `99049bcbe126` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 2 | `P2:huu_bat:huynh_de:1` | `huu_bat:huynh_de` | Batch A | `J2:570` (`9638f25b7cfb`) | `#SUP-EX1`, `#SUP-ZONE` | `09910e74145c` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 3 | `P2:huu_bat:phu_mau:1` | `huu_bat:phu_mau` | Batch A | `J2:839` (`c886aacf2480`) | `#SUP-EX1`, `#SUP-SOLO`, `#SUP-ZONE` | `394ed878e681` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 4 | `P2:huu_bat:phuc_duc:1` | `huu_bat:phuc_duc` | Batch A | `J2:808` (`4498813a4e9f`) | `#SUP-EX1`, `#SUP-ZONE` | `ed3db0206f7b` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 5 | `P2:huu_bat:tat_ach:1` | `huu_bat:tat_ach` | Batch A | `J2:681` (`b9e83d69d898`) | `#SUP-EX1`, `#SUP-SOLO`, `#SUP-ZONE` | `4b3c9a1e5256` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 6 | `P2:huu_bat:thien_di:1` | `huu_bat:thien_di` | Batch A | `J2:705` (`d2c1acd0e4a3`) | `#SUP-EX1`, `#SUP-ZONE` | `3ade7f0b481a` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 7 | `P2:huu_bat:tu_tuc:1` | `huu_bat:tu_tuc` | Batch A | `J2:624` (`baff0d7fc0df`) | `#SUP-EX1`, `#SUP-ZONE` | `be8b4acb80ab` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 8 | `P2:loc_ton:phu_mau:1` | `loc_ton:phu_mau` | Batch A | `J2:840` (`ac896b012d5e`) | `#SUP-EX1`, `#SUP-ZONE` | `bec38e06a38a` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 9 | `P2:loc_ton:phuc_duc:1` | `loc_ton:phuc_duc` | Batch A | `J2:809` (`15a7f7e5d20b`) | `#SUP-EX1`, `#SUP-ZONE` | `8672601d1799` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 10 | `P2:loc_ton:thien_di:1` | `loc_ton:thien_di` | Batch B | `J2:706` (`96ad06ce0f7c`) | `#SUP-EX1`, `#SUP-ZONE` | `387184680ea6` | `4 / 1 / 2` | `NET_NEW_UNREGISTERED_CELL` |
+| 11 | `P2:ta_phu:dien_trach:1` | `ta_phu:dien_trach` | Batch B | `J2:782` (`c6e769759dd4`) | `#SUP-EX1`, `#SUP-ZONE` | `1e8bd6985442` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 12 | `P2:ta_phu:huynh_de:1` | `ta_phu:huynh_de` | Batch B | `J2:569` (`17b9d03f9a19`) | `#SUP-EX1`, `#SUP-ZONE` | `9f6c5f35fdef` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 13 | `P2:ta_phu:phu_mau:1` | `ta_phu:phu_mau` | Batch B | `J2:838` (`1a7dc4f63c21`) | `#SUP-EX1`, `#SUP-SOLO`, `#SUP-ZONE` | `a94568d5e0d1` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 14 | `P2:ta_phu:tat_ach:1` | `ta_phu:tat_ach` | Batch B | `J2:680` (`209be4f6dda6`) | `#SUP-EX1`, `#SUP-SOLO`, `#SUP-ZONE` | `4cb002cd9523` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 15 | `P2:ta_phu:thien_di:1` | `ta_phu:thien_di` | Batch B | `J2:704` (`95baf45af5b2`) | `#SUP-EX1`, `#SUP-ZONE` | `1354f851af49` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 16 | `P2:van_khuc:thien_di:1` | `van_khuc:thien_di` | Batch B | `J2:703` (`e963b414ea83`) | `#SUP-EX1`, `#SUP-ZONE` | `3df3846c2bdb` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 17 | `P2:van_xuong:tat_ach:1` | `van_xuong:tat_ach` | Batch B | `J2:678` (`10d2e657213f`) | `#SUP-EX1`, `#SUP-SOLO`, `#SUP-ZONE` | `da9492436ebd` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 18 | `P2:van_xuong:thien_di:1` | `van_xuong:thien_di` | Batch B | `J2:702` (`a00f59f62b91`) | `#SUP-EX1`, `#SUP-ZONE` | `26c60a9f9a96` | `2 / 1 / 1` | `NET_NEW_UNREGISTERED_CELL` |
+| 19 | `P2:loc_ton:dien_trach:2` (`favourable`) | `loc_ton:dien_trach` | Batch M | `J2:783` (`b56f54f79ca3`) | `#SUP-EX1`, `#SUP-ZONE` | `9759e0eab782` | `2 / 1 / 1` | **Mutual exclusion (`LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES`)**; supersedes `WITHHELD` `P2:loc_ton:dien_trach:1` |
+| 20 | `P2:loc_ton:dien_trach:3` (`unfavourable`) | `loc_ton:dien_trach` | Batch M | `J2:783` (`b56f54f79ca3`) | `#SUP-EX1`, `#SUP-ZONE` | `8c4c102b30f5` | `2 / 1 / 1` | **Mutual exclusion (`LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES`)**; supersedes `WITHHELD` `P2:loc_ton:dien_trach:1` |
+
+- **Verified Dry-Run Planner Outcomes ([`plan-wave7-supporting-activation.mjs`](../../../../scripts/release/plan-wave7-supporting-activation.mjs)):**
+  - Without `--select-exclusive`: fails closed (`activationStatus: "BLOCKED_UNRESOLVED_MUTUAL_EXCLUSION"`, `planClean: false`).
+  - Selecting `P2:loc_ton:dien_trach:2`: `planClean: true`, `selectedUnitCount: 19`, `excludedAlternativeCount: 1`, `netNewCellCount: 19`, `dtoPassedCount: 19/19`, `activeConflictCount: 0`, `blockerCount: 0`, `activationAuthorized: false` (`BLOCKED_AWAITING_OWNER_ADOPTION`), `planSha256: c07344594e091db860d02e300b00ac047e5369061174a5784474c78e4bb57440`.
+  - Selecting `P2:loc_ton:dien_trach:3`: `planClean: true`, `selectedUnitCount: 19`, `excludedAlternativeCount: 1`, `netNewCellCount: 19`, `dtoPassedCount: 19/19`, `activeConflictCount: 0`, `blockerCount: 0`, `activationAuthorized: false` (`BLOCKED_AWAITING_OWNER_ADOPTION`), `planSha256: 4a86ae4a12fd8876020ec3982d64a07327da7987219dceb5fd269ed779646a7c`.
+  - Note: Sibling `P2:loc_ton:dien_trach:4` (Batch F, `WAVE_7_3_SUPSET_CLEAN_J2`) is part of the same `LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES` group and remains outside `WAVE_7_1_SUPCTX_CLEAN_J2`.
+
+### 2.5 Risks, Fail-Closed Safeguards & Rollback Implications
+
+- **Zero Automatic Publication:** Adopting `MDC-SUPCTX/1` unlocks contract evaluation only; every selected candidate must be registered `WITHHELD` (`publication: "WITHHELD"`) and pass per-digest independent Gemini editorial review under `b3-release-policy/3` before entering `v3-release.v1.json` as `RELEASED`.
+- **Append-Only Governance & Rollback Mechanism:** `AUTHORITY_V2.scope-002.json`, `adoptionPins.v2.json`, and `ai-release-ledger.json` are strictly append-only on `main` (history is never rewritten). To roll back domain authority after adoption, revert `V3_DOMAIN_AUTHORITY_V2_BASE` in `v3Runtime.js` to a pre-adoption commit (or merge a forward-only superseding/revocation decision record + pin PR), which immediately causes the runtime gateway to withhold any `servedUnder`-dependent reading fail-closed (`not_evaluable`). To withhold an already-released unit, use an `OD-PP-1` commissioned rejection or a governed `V3-QA` text revision.
+- **Mutual-Exclusion & Overlap Guard:** Registering both `P2:loc_ton:dien_trach:2` and `:3` (or `:4` later) violates `LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES`; `P2:loc_ton:dien_trach:1` must remain `HOLD_DO_NOT_SUBMIT` (`v3-release.v1.json`).
+- **Source & Rights Posture:** `sourceAuthentication` and `rights` remain `UNRESOLVED`; mandatory `PROVENANCE_NOTE_VI` stays visible on all served public readings.
+
 ---
 
 ## 3. Prioritized Follow-On Supporting Contracts (`MDC-SUPBR/1`, `MDC-SUPSET/1`, `MDC-SUPGRP/1`)
@@ -93,7 +133,7 @@ Combined 4-contract staged scope extension: `docs/planning/adoption/pending/MDC-
 - `sourceAuthentication` and `rights` across all classical & secondary texts (internal metadata; public prose uses `PROVENANCE_NOTE_VI` only).
 - All **6 mandatory quarantine groups** (`GR-01` `天空` ≠ `thien_khong`, `GR-02` `兩重華蓋` ≠ `hoa_cai`, `GR-03` `武曲寡宿` ≠ `qua_tu`, `GR-04` office homonyms, `GR-05` `an_quang`/`thien_quy` silence, `GROUP-06` `DZ1485`/P0 retractions/`ID-HAO`/Class D IP).
 - The `475` `NO_SOURCE` supporting cells and `12` unverified `SA-10` `SET_A_W1_PROMOTION` leads (`473/948` census unchanged).
-- `P2:loc_ton:dien_trach:1` (`HOLD_DO_NOT_SUBMIT`), the `6` `OD-PP-1` `AI_REJECTED` Mệnh units, `4` blocked Quan Lộc batch-1 units, `21` unregistered Chính Tinh cells (`BD1:4, BD3:1, BOD:9, SL:3, NS:4`), and `NAJ W1` `HW-*` paleographic checks.
+- `P2:loc_ton:dien_trach:1` (`HOLD_DO_NOT_SUBMIT`), the `6` `OD-PP-1` `AI_REJECTED` Mệnh units, `4` blocked Quan Lộc batch-1 units, `13` unregistered Chính Tinh cells (`BD1:1, BD3:1, BOD:4, SL:3, NS:4`), and `NAJ W1` `HW-*` paleographic checks.
 
 ---
 
@@ -101,12 +141,12 @@ Combined 4-contract staged scope extension: `docs/planning/adoption/pending/MDC-
 
 ### Option A (Recommended Narrowest Entry — `MDC-SUPCTX/1` `S1..S3`, Deferring `S4`)
 ```text
-OD-SUPCTX-W7-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited to contract MDC-SUPCTX/1, I authorize scope extension AUTHORITY_V2.scope-002 adding MDC-SUPCTX/1 (decisions SUP-EX1, SUP-ZONE, SUP-SOLO) to the AUTHORITY_V2 scope, and at commit eed3ad52cdfd23308093f2fd252ab57be3c027fb I ADOPT SUP-CTX-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json, sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c): statementsAdopted ["S1", "S2", "S3"] (deferring S4 SUP-XIANGSHENG). This adoption authenticates no source, clears no rights, and releases no unit without independent AI editorial review under Release Governance V2 (b3-release-policy/3).
+OD-SUPCTX-W7-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited to contract MDC-SUPCTX/1, I authorize scope extension AUTHORITY_V2.scope-002 adding MDC-SUPCTX/1 (decisions SUP-EX1, SUP-ZONE, SUP-SOLO) to the AUTHORITY_V2 scope, and at commit 9d5e3f3e7b27e52352cd8c0daa144b103aed397c I ADOPT SUP-CTX-DFR/1 (spec docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json, sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md, sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c): statementsAdopted ["S1", "S2", "S3"] (deferring S4 SUP-XIANGSHENG). This adoption authenticates no source, clears no rights, and releases no unit without independent AI editorial review under Release Governance V2 (b3-release-policy/3).
 ```
 
 ### Option B (Full `MDC-SUPCTX/1` `S1..S4`)
 ```text
-OD-SUPCTX-W7-01B: Same scope authorization as OD-SUPCTX-W7-01 for MDC-SUPCTX/1 at commit eed3ad52cdfd23308093f2fd252ab57be3c027fb (spec sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c): statementsAdopted ["S1", "S2", "S3", "S4"]. Authenticates no source, clears no rights, and releases no unit without independent AI editorial review under b3-release-policy/3.
+OD-SUPCTX-W7-01B: Same scope authorization as OD-SUPCTX-W7-01 for MDC-SUPCTX/1 at commit 9d5e3f3e7b27e52352cd8c0daa144b103aed397c (spec sha256 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4; contract sha256 bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c): statementsAdopted ["S1", "S2", "S3", "S4"]. Authenticates no source, clears no rights, and releases no unit without independent AI editorial review under b3-release-policy/3.
 ```
 
 ### Option C (Staged 4-Contract Supporting Bundle — `MDC-SUPCTX/1`, `MDC-SUPBR/1`, `MDC-SUPSET/1`, `MDC-SUPGRP/1`)
@@ -115,4 +155,4 @@ See `OD-SUP-ALL-01` in [OWNER_WAVE5_DECISION_PACKAGE.md](./OWNER_WAVE5_DECISION_
 ### Post-Comment Execution Steps (Anti 1 Only After Genuine Owner Comment)
 1. Materialize `docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json` and adopted `docs/planning/adoption/v2/*.adoption.v2.json` bound to the Owner comment URL & timestamp.
 2. Append LF SHA-256 pins to `authorityV2.js`, `v3Inputs.js`, and `adoptionPins.v2.json`; merge pin PR and advance `V3_DOMAIN_AUTHORITY_V2_BASE`.
-3. Run `preflight-supporting-batches.mjs` on the unlocked wave subset (selecting at most ONE mutually exclusive `loc_ton:dien_trach:2/:3/:4` successor), register units `WITHHELD`, and submit for fresh independent Gemini editorial review (`carbon-high-editorial` / `hydrogen-high-editorial` under `OD-REV-DEFAULT-AGY-01`).
+3. Run `preflight-supporting-batches.mjs` on the unlocked wave subset (selecting at most ONE mutually exclusive `loc_ton:dien_trach:2/:3/:4` successor), register units `WITHHELD`, and submit for fresh independent `default`-tier Gemini editorial review under [OD-REV-DEFAULT-AGY-01](../OD-REV-DEFAULT-AGY-01.decision.md) (`carbon-high-editorial` `gemini-4-carbon-high` is currently registered in [`ai-reviewers.json`](../../../knowledge/releases/ai-reviewers.json); `gemini-4-hydrogen-high` would first require its own separate add-only registration PR by `antigravity-argon` plus `--write` release rebuilds).
