@@ -7,6 +7,11 @@ const STATES = { present: 'Đủ 3 số', partial: 'Có một phần', absent: '
 const PRESENCE = { both: 'Có trong ngày sinh và tên', birth: 'Chỉ có trong ngày sinh', name: 'Chỉ có trong tên', neither: 'Không có trong ngày sinh lẫn tên' };
 const DATE_METRICS = [['lifePath', 'Đường đời'], ['birthday', 'Ngày sinh'], ['attitude', 'Thái độ']];
 const NAME_METRICS = [['expression', 'Biểu đạt'], ['soulUrge', 'Linh hồn'], ['personality', 'Nhân cách'], ['maturity', 'Trưởng thành']];
+const BRIDGE_LABELS = {
+  'lifePath-expression': 'Đường đời – Biểu đạt',
+  'soulUrge-personality': 'Linh hồn – Nhân cách',
+  'lifePath-birthday': 'Đường đời – Ngày sinh'
+};
 const CELL = { 3: [0.5, 0.5], 6: [1.5, 0.5], 9: [2.5, 0.5], 2: [0.5, 1.5], 5: [1.5, 1.5], 8: [2.5, 1.5], 1: [0.5, 2.5], 4: [1.5, 2.5], 7: [2.5, 2.5] };
 const NODES = { p3: [50, 13], p1: [28, 34], p2: [72, 34], month: [16, 58], day: [50, 58], year: [84, 58], p4: [50, 86] };
 const EDGES = [['month', 'p1'], ['day', 'p1'], ['day', 'p2'], ['year', 'p2'], ['p1', 'p3'], ['p2', 'p3'], ['month', 'p4'], ['year', 'p4']];
@@ -193,7 +198,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
         </div>
         <p className="num-disclaimer">“Phần tên đứng đầu” là token đầu sau khi chuẩn hóa. Với họ tên Việt ghi họ trước, đó là họ, không phải tên gọi. Decoz dùng first name kiểu phương Tây.</p>
       </>}
-      {indicators && <ul className="num-relations">{indicators.bridges.map(item => <li key={item.id}>{item.status === 'available' ? `Cầu ${item.id}: hiệu tuyệt đối của ${item.operands[0]} và ${item.operands[1]} là ${item.value}.` : 'Cầu này cần đủ hai số đã tính.'}</li>)}</ul>}
+      {indicators && <><h3>Các chỉ số cầu</h3><ul className="num-relations">{indicators.bridges.map(item => <li key={item.id}><strong>Cầu {BRIDGE_LABELS[item.id]}</strong>: {item.status === 'available' ? `|${item.operands[0]} − ${item.operands[1]}| = ${item.value}.` : unavailableMetricMessage(item)}</li>)}</ul></>}
       <p className="num-disclaimer">Cầu lấy đúng số đã công bố, kể cả 11, 22, 33, và không rút tiếp. Hiệu 0 nghĩa là hai số bằng nhau. Hiệu lớn hơn 9 chưa có bài số đơn.</p>
     </section>
 
@@ -206,7 +211,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
         {metrics.lifePath.isMaster && <li>Đường đời giữ số đặc biệt {metrics.lifePath.value}. Gốc dùng cho tuổi đỉnh là {metrics.lifePath.rootValue}.</li>}
         <li>Đỉnh 1 = tháng {month} + ngày {day}. Đỉnh 2 = ngày {day} + năm {year}. Đỉnh 3 = đỉnh 1 + đỉnh 2. Đỉnh 4 = tháng {month} + năm {year}.</li>
         {indicators?.hiddenPassion?.status === 'available' && <li>Đam mê ẩn là giá trị chữ xuất hiện nhiều nhất trong tên: {indicators.hiddenPassion.values.join(', ')}. Bài học từ tên là số vắng trong tên, không phải ô trống của ngày sinh.</li>}
-        {indicators?.bridges?.filter(item => item.status === 'available').map(item => <li key={item.id}>Cầu {item.id} = |{item.operands[0]} − {item.operands[1]}| = {item.value}.</li>)}
+        {indicators?.bridges?.filter(item => item.status === 'available').map(item => <li key={item.id}>Cầu {BRIDGE_LABELS[item.id]} = |{item.operands[0]} − {item.operands[1]}| = {item.value}.</li>)}
         <li>Thử thách là hiệu tuyệt đối của cùng các cặp đó. Thử thách 3 là hiệu của thử thách 1 và thử thách 2.</li>
         <li>Năm cá nhân dùng ngày sinh và năm xem. Tháng cá nhân cộng thêm tháng xem. Ngày cá nhân cộng thêm ngày xem.</li>
       </ul>
