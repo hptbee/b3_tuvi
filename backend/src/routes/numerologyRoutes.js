@@ -3,6 +3,7 @@ import { calculateNumerology } from '../numerology/calculate.js';
 import { NumerologyInputError } from '../numerology/input.js';
 import { PROFILE, publicProfile } from '../numerology/profile.js';
 import { contentStore, supportedMeaningValue } from '../numerology/content.js';
+import { pinnacleCalculationReachability } from '../numerology/pinnacles.js';
 
 export function numerologyNoStore(req, res, next) {
     res.set('Cache-Control', 'no-store');
@@ -29,7 +30,8 @@ router.get('/meanings/:metricId/:value', (req, res, next) => {
         for (const [key, expected] of [['profileId', PROFILE.id], ['profileVersion', PROFILE.version], ['locale', PROFILE.locale]]) {
             if (req.query[key] !== undefined && req.query[key] !== expected) throw new NumerologyInputError(key === 'locale' ? 'UNSUPPORTED_LOCALE' : 'PROFILE_NOT_FOUND', 'Phương pháp, phiên bản hoặc ngôn ngữ chưa được hỗ trợ.', key);
         }
-        res.json({ ok: true, metricId, value, profile: publicProfile(), contentVersion: contentStore.contentVersion, ...contentStore.getMeaning(metricId, value) });
+        const reachability = pinnacleCalculationReachability(metricId, value);
+        res.json({ ok: true, metricId, value, profile: publicProfile(), contentVersion: contentStore.contentVersion, ...contentStore.getMeaning(metricId, value), ...(reachability ? { calculationReachability: reachability } : {}) });
     } catch (error) { next(error); }
 });
 router.post('/calculate', (req, res, next) => {

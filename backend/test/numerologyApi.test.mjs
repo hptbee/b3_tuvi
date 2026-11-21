@@ -96,6 +96,15 @@ try {
     const pinnacleMeaning = await (await fetch(`${base}/api/numerology/meanings/p1/4`)).json();
     assert.equal(pinnacleMeaning.meaningStatus, 'experimental_editorial');
     assert.notEqual(pinnacleMeaning.meaning.summary, meaningBody.meaning.summary);
+    for (const id of ['p1', 'p2', 'p3', 'p4']) {
+        const response = await fetch(`${base}/api/numerology/meanings/${id}/22`);
+        const item = await response.json();
+        assert.equal(response.status, 200); // Historical catalog access is unchanged.
+        assert.equal(item.meaningStatus, 'experimental_editorial');
+        assert.equal(item.meaning.value, 22);
+        assert.deepEqual(item.calculationReachability, { status: id === 'p3' ? 'reachable' : 'unreachable', policy: 'component-reduce-root-age-v1' });
+    }
+    assert.equal(pinnacleMeaning.calculationReachability.status, 'not_assessed');
     const challengeMeaning = await (await fetch(`${base}/api/numerology/meanings/challenge/1`)).json();
     assert.equal(challengeMeaning.meaning.metricId, 'challenge');
     for (const path of ['/meanings/challenge/0', '/meanings/challenge/9', '/meanings/p4/33']) {
