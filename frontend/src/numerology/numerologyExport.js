@@ -85,7 +85,10 @@ export function parseNumerologyImport(text) {
     if (typeof data.fullName !== 'string' || [...data.fullName.normalize('NFC').trim()].length > 100 || /[<>]/.test(data.fullName)) {
       return { ok: false, message: 'Họ tên trong tệp không được hỗ trợ.' };
     }
-    if (data.fullName.trim()) input.fullName = data.fullName.trim();
+    // Keep the original bytes for the server's name policy: trim() would
+    // silently remove e.g. U+FEFF or a control character at either edge.
+    // Ordinary blank names retain the existing date-only import behavior.
+    if (data.fullName.trim() || /[\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}]/u.test(data.fullName)) input.fullName = data.fullName;
   }
   if (data.targetDate != null && data.targetDate !== '') {
     if (typeof data.targetDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.targetDate)) {

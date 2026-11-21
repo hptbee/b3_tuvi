@@ -1,4 +1,5 @@
 import { numerologyExportDocument, numerologyExportFilename, parseNumerologyImport } from './numerologyExport';
+import { calculateNumerology } from '../../../backend/src/numerology/calculate.js';
 
 const birthDate = { year: 1990, month: 6, day: 15 };
 const result = {
@@ -92,6 +93,20 @@ it('reimports decomposed Vietnamese names within the server NFC codepoint limit'
   expect(parseNumerologyImport(JSON.stringify(file)).input.fullName).toBe(fullName);
   file.fullName += 'a\u0301';
   expect(parseNumerologyImport(JSON.stringify(file)).ok).toBe(false);
+});
+
+it.each(['\uFEFF', '\t', '\uFEFFAn', 'An\uFEFF', '\tAn', 'An\n'])('preserves hidden or control characters in imported names for server validation: %j', fullName => {
+  const file = numerologyExportDocument(result, { birthDate });
+  file.fullName = fullName;
+  const parsed = parseNumerologyImport(JSON.stringify(file));
+  expect(parsed).toEqual({ ok: true, input: { birthDate, fullName, targetDate: '2026-10-13' } });
+  expect(() => calculateNumerology(parsed.input, '2026-10-13')).toThrow(expect.objectContaining({ code: 'UNSUPPORTED_NAME_CHARACTER' }));
+});
+
+it('preserves surrounding ordinary spaces in an imported name', () => {
+  const file = numerologyExportDocument(result, { birthDate });
+  file.fullName = ' An ';
+  expect(parseNumerologyImport(JSON.stringify(file)).input.fullName).toBe(' An ');
 });
 
 it('refuses to export a result outside the published profile', () => {
