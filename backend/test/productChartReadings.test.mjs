@@ -23,18 +23,17 @@ async function host(t,release=defaultV3Release){
  const url=`http://127.0.0.1:${server.address().port}/api/released-interpretations/v3/chart`;
  return {url,post:body=>fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})};
 }
-test('actual artifact returns only the released Tham Lang at Phuc Duc, Thien Dong at No Boc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
+test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at Dien Trach, Thien Dong at No Boc, Vu Khuc at Thien Di and Tu Vi at Phu The across twelve palace groups',async t=>{
  // Thien Co 03a (declared under D-8, not yet on the pinned base) is released in the artifact but not authorized at runtime.
  assert.equal(defaultV3Release.releasedCount(),V3_COMMITTED_RUNTIME_RELEASED_COUNT);
  const h=await host(t),r=await h.post({input}),body=await r.json();
  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');
  assert.equal(body.availability,'released');assert.deepEqual(body.palaces.map(p=>p.palaceId),PALACE_FUNCTION_ORDER);
  const readings=body.palaces.flatMap(p=>p.readings);
-  // P2:tu_vi:phu_the:1 was RELEASED by the chinh tinh campaign (Phu The cohort), so it now applies on this fixture too.
-  // P2:thien_dong:no_boc:3 (AUTHORITY_V2-cited, batch-E r2 successor) is served since V3_DOMAIN_AUTHORITY_V2_BASE carries its decision; it applies here too.
- assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
+  // P2:cu_mon:dien_trach:5 (P2BR/D2) and P2:tu_vi:phu_the:1 (Phu The) were RELEASED on main alongside P2:thien_dong:no_boc:3 (AUTHORITY_V2 batch-E r2).
+ assert.deepEqual(readings.map(r=>r.selection),[{starId:'tham_lang',palaceId:'phuc_duc'},{starId:'cu_mon',palaceId:'dien_trach'},{starId:'thien_dong',palaceId:'no_boc'},{starId:'vu_khuc',palaceId:'thien_di'},{starId:'tu_vi',palaceId:'phu_the'}]);
  for(const reading of readings)assert.deepEqual(reading,defaultV3Release.interpret(input,reading.selection));
- assert.ok(body.palaces.filter(p=>!['phuc_duc','no_boc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
+ assert.ok(body.palaces.filter(p=>!['phuc_duc','dien_trach','no_boc','thien_di','phu_the'].includes(p.palaceId)).every(p=>!p.readings.length));
  assert.equal(normalizeChartReadings(body).status,'available');
  assert.equal(body.synthesis.interpretation,null);assert.equal(body.formations.interpretation,null);
  assert.doesNotMatch(JSON.stringify(body),/P2:|CSI-v|FD-0|docs\/|reviewer|sourceRevision|1993|interpretationAllowed|semanticSupport/);
@@ -49,7 +48,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Thien Don
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,46); // 12 M3 + 10 decisions-2 palace units + 12 batch-E + 8 batch-F + 2 batch-G + 2 batch-H palace units
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,100); // 12 M3 + 10 decisions-2 + batch E/F/G/H + P2-BR/G1/G2/G3/BR1/WHB/disputed + NOD servedUnder records
  // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
  // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);
@@ -142,4 +141,18 @@ test('real temporal API uses the pinned period boundary, preserves unknown/profi
   const readiness=buildTemporalClauseReadiness(natal.handle,request,'P7-T01');
   assert.equal(readiness.executionReadiness,'DENIED');assert.equal(readiness.publicRelease,'WITHHELD');assert.equal(readiness.interpretation,null);
  }
+});
+test('public V3 chart and single routes reject oversized padded payloads and non-object birth inputs uniformly',async t=>{
+ const server=createApp({v3Release:defaultV3Release,publicRateLimit:{maxRequests:100}}).listen(0,'127.0.0.1');
+ await new Promise(resolve=>server.once('listening',resolve));
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const base=`http://127.0.0.1:${server.address().port}`;
+ const post=(path,payload)=>fetch(`${base}${path}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+ const oversized={day:`${'0'.repeat(9000)}10`,month:3,year:1993,hour:12,gender:1};
+ const chartRes=await post('/api/released-interpretations/v3/chart',{input:oversized});
+ assert.equal(chartRes.status,400);
+ assert.equal((await chartRes.json()).code,'INVALID_V3_REQUEST');
+ const singleRes=await post('/api/released-interpretations/v3',{input:[],selection:{starId:'tham_lang',palaceId:'phuc_duc'}});
+ assert.equal(singleRes.status,400);
+ assert.deepEqual(await singleRes.json(),{error:'Yêu cầu diễn giải không hợp lệ.',code:'INVALID_V3_REQUEST'});
 });

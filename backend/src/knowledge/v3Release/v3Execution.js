@@ -150,7 +150,7 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  let quanLoc;// undefined: not built; null: build failed (fail closed, never retried)
  let taiBach; // undefined: not built; null: failed, never retried.
  // Fixed palace source is prepared once per executor, never per selected star.
- let palaces;try{palaces=palaceRegistry(root);}catch{palaces=null;console.error('V3 palace-family registry unavailable');}
+ let palaces;try{palaces=palaceRegistry(root);}catch(e){palaces=null;console.error(`V3 palace-family registry unavailable: ${e?.message??e}`);}
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity}={})=>{
   const prepared=prepareChart(chart,calculationIdentity);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
@@ -172,21 +172,21 @@ export function createPublishedP2Executor(root,{capability=null}={}){
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_CONTEXT_UNIT_IDS.includes(unitId)){
-   if(supportingContext===undefined){try{supportingContext=supportingContextRegistry(root);}catch{supportingContext=null;}}
+   if(supportingContext===undefined){try{supportingContext=supportingContextRegistry(root);}catch(e){supportingContext=null;console.error(`V3 supporting registry unavailable (context): ${e?.message??e}`);}}
    if(!supportingContext)return null;
    const out=evaluateP2CrossWaveCells(supportingContext.registries,prepared.handle,[supportingContext.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_KHONG_DAO_UNIT_IDS.includes(unitId)){
-   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch{supportingKhongDao=null;}}
+   if(supportingKhongDao===undefined){try{supportingKhongDao=supportingContextRegistry(root,loadPublishedP2SupportingThienKhongDaoContext,SUPPORTING_KHONG_DAO_UNIT_IDS);}catch(e){supportingKhongDao=null;console.error(`V3 supporting registry unavailable (thien_khong_dao): ${e?.message??e}`);}}
    if(!supportingKhongDao)return null;
    const out=evaluateP2CrossWaveCells(supportingKhongDao.registries,prepared.handle,[supportingKhongDao.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_TUE_CAI_TUONG_UNIT_IDS.includes(unitId)){
-   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch{supportingTueTuong=null;}}
+   if(supportingTueTuong===undefined){try{supportingTueTuong=supportingContextRegistry(root,loadPublishedP2SupportingTueCaiTuongContext,SUPPORTING_TUE_CAI_TUONG_UNIT_IDS);}catch(e){supportingTueTuong=null;console.error(`V3 supporting registry unavailable (tue_cai_tuong): ${e?.message??e}`);}}
    if(!supportingTueTuong)return null;
    const out=evaluateP2CrossWaveCells(supportingTueTuong.registries,prepared.handle,[supportingTueTuong.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
@@ -195,42 +195,42 @@ export function createPublishedP2Executor(root,{capability=null}={}){
   if(SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS.includes(unitId)){
    // The r2 successor encoding of P2:pha_toai:menh:1 replaces its withheld base in place, so the executed definition is the one the release
    // record carries (deriveSupportingLuuPhaRecords substitutes the same successor). The base unit is never executed.
-   if(supportingPhaToaiR2===undefined){try{supportingPhaToaiR2=supportingContextRegistry(root,loadPublishedP2SupportingPhaToaiR2Context,SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS);}catch{supportingPhaToaiR2=null;}}
+   if(supportingPhaToaiR2===undefined){try{supportingPhaToaiR2=supportingContextRegistry(root,loadPublishedP2SupportingPhaToaiR2Context,SUPPORTING_LUU_PHA_SUCCESSOR_UNIT_IDS);}catch(e){supportingPhaToaiR2=null;console.error(`V3 supporting registry unavailable (pha_toai_r2): ${e?.message??e}`);}}
    if(!supportingPhaToaiR2)return null;
    const out=evaluateP2CrossWaveCells(supportingPhaToaiR2.registries,prepared.handle,[supportingPhaToaiR2.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_LUU_PHA_UNIT_IDS.includes(unitId)){
-   if(supportingLuuPha===undefined){try{supportingLuuPha=supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS);}catch{supportingLuuPha=null;}}
+   if(supportingLuuPha===undefined){try{supportingLuuPha=supportingContextRegistry(root,loadPublishedP2SupportingLuuHaPhaToaiContext,SUPPORTING_LUU_PHA_BASE_EXECUTED_UNIT_IDS);}catch(e){supportingLuuPha=null;console.error(`V3 supporting registry unavailable (luu_pha): ${e?.message??e}`);}}
    if(!supportingLuuPha)return null;
    const out=evaluateP2CrossWaveCells(supportingLuuPha.registries,prepared.handle,[supportingLuuPha.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_KIEP_SAT_UNIT_IDS.includes(unitId)){
-   if(supportingKiepSat===undefined){try{supportingKiepSat=supportingContextRegistry(root,loadPublishedP2SupportingKiepSatContext,SUPPORTING_KIEP_SAT_UNIT_IDS);}catch{supportingKiepSat=null;}}
+   if(supportingKiepSat===undefined){try{supportingKiepSat=supportingContextRegistry(root,loadPublishedP2SupportingKiepSatContext,SUPPORTING_KIEP_SAT_UNIT_IDS);}catch(e){supportingKiepSat=null;console.error(`V3 supporting registry unavailable (kiep_sat): ${e?.message??e}`);}}
    if(!supportingKiepSat)return null;
    const out=evaluateP2CrossWaveCells(supportingKiepSat.registries,prepared.handle,[supportingKiepSat.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3===undefined){try{supportingToanThu3=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3Context,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS);}catch{supportingToanThu3=null;}}
+   if(supportingToanThu3===undefined){try{supportingToanThu3=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3Context,SUPPORTING_TOAN_THU_WAVE3_UNIT_IDS);}catch(e){supportingToanThu3=null;console.error(`V3 supporting registry unavailable (toan_thu_w3): ${e?.message??e}`);}}
    if(!supportingToanThu3)return null;
    const out=evaluateP2CrossWaveCells(supportingToanThu3.registries,prepared.handle,[supportingToanThu3.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3B===undefined){try{supportingToanThu3B=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3BContext,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS);}catch{supportingToanThu3B=null;}}
+   if(supportingToanThu3B===undefined){try{supportingToanThu3B=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3BContext,SUPPORTING_TOAN_THU_WAVE3_B_UNIT_IDS);}catch(e){supportingToanThu3B=null;console.error(`V3 supporting registry unavailable (toan_thu_w3b): ${e?.message??e}`);}}
    if(!supportingToanThu3B)return null;
    const out=evaluateP2CrossWaveCells(supportingToanThu3B.registries,prepared.handle,[supportingToanThu3B.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
   }
   if(SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS.includes(unitId)){
-   if(supportingToanThu3C===undefined){try{supportingToanThu3C=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3CContext,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS);}catch{supportingToanThu3C=null;}}
+   if(supportingToanThu3C===undefined){try{supportingToanThu3C=supportingContextRegistry(root,loadPublishedP2SupportingToanThuWave3CContext,SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS);}catch(e){supportingToanThu3C=null;console.error(`V3 supporting registry unavailable (toan_thu_w3c): ${e?.message??e}`);}}
    if(!supportingToanThu3C)return null;
    const out=evaluateP2CrossWaveCells(supportingToanThu3C.registries,prepared.handle,[supportingToanThu3C.cells.get(unitId)],{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;

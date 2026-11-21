@@ -158,9 +158,11 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
         const movedPalace = triggerPalace.current && Number(triggerPalace.current) !== current?.palaceId;
         const target = movedPalace ? chartElement.current?.querySelector(`[data-position="${current?.palaceId}"] .cung-name-group`) : trigger.current;
         const targetPalace = target?.closest?.('.palace-box');
-        const hiddenPalace = mode === 'focused' && targetPalace && !targetPalace.classList.contains('is-focused');
+        const hiddenPalace = Boolean(targetPalace && (mode === 'reading' || (mode === 'focused' && !targetPalace.classList.contains('is-focused'))));
         if (target?.isConnected && !hiddenPalace) target.focus();
-        else {
+        else if (mode === 'reading') {
+            (chartElement.current?.querySelector('.chart-reading-panel .detail-star[aria-current="true"] .detail-star-name') || readingHeading.current)?.focus();
+        } else {
             const palace = chartElement.current?.querySelector(`[data-position="${current?.palaceId}"]`);
             const star = [...(palace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current?.starKey);
             (star || palace?.querySelector('.cung-name-group') || chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group'))?.focus();

@@ -16,15 +16,17 @@ const hasHiddenElementDispute = (facts, starElement) =>
 function StarThemeList({ id, themes, polarities, progressive }) {
   if (!themes?.length) return null;
   const ThemeContainer = progressive ? 'details' : 'div';
+  const ThemeHeading = progressive ? 'h4' : 'h5';
+  const PolarityHeading = progressive ? 'h5' : 'h6';
   return <ThemeContainer className="star-meaning-section star-meaning-theme-details">
     {progressive && <summary>Chủ đề theo nguồn</summary>}
     <section aria-labelledby={`${id}-themes`}>
-      <h5 id={`${id}-themes`} className={progressive ? 'visually-hidden' : undefined}>Chủ đề theo nguồn</h5>
+      <ThemeHeading id={`${id}-themes`} className={progressive ? 'visually-hidden' : undefined}>Chủ đề theo nguồn</ThemeHeading>
       {polarities.map(polarity => {
         const items = themes.filter(theme => theme.polarity === polarity);
         if (!items.length) return null;
         return <div key={polarity} className="star-meaning-themes" data-polarity={polarity}>
-          <h6 id={`${id}-themes-${polarity}`}>{THEME_POLARITY_TEXT[polarity]}</h6>
+          <PolarityHeading id={`${id}-themes-${polarity}`}>{THEME_POLARITY_TEXT[polarity]}</PolarityHeading>
           <ul aria-labelledby={`${id}-themes-${polarity}`}>{items.map(theme => {
             const flags = [theme.conditional && KNOWLEDGE_FLAG_TEXT.conditional, theme.disputed && KNOWLEDGE_FLAG_TEXT.disputed].filter(Boolean);
             return <li key={theme.key}>{theme.labelVi}{flags.length > 0 && ` (${flags.join('; ')})`}</li>;

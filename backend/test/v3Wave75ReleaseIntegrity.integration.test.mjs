@@ -14,6 +14,7 @@ import {
 } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
     PRIVATE_PUBLIC_TEXT,
+    PUBLIC_MARKUP_CONTROL,
     tokenOf,
     unitIdOf,
     validPublicContent,
@@ -32,22 +33,37 @@ const withheldCandidates = artifact.candidates.filter((c) => c.publication !== '
 
 const FORBIDDEN_TOKENS = Object.freeze([
     'P2:tu_vi:menh:1',
+    'P2S:foo:bar:1',
     'M3:menh:tu_vi:01',
+    'CSI-v',
+    'CSI-v1-',
     'CSI-v1-001',
+    'CSI-D-',
     'CSI-D-056',
     'CLM-01',
     'DE-P2-06',
     'B3-ADJ-v1-016',
     'MDC-SUPCTX/1',
     'MDC-SUPCTX/1#S1',
+    'MDC-P2SETS/1.2',
     'v3u-abc',
     'docs/a.md',
+    'ai-reviews',
+]);
+
+const FORBIDDEN_MARKUP_CONTROL = Object.freeze([
+    '<b>bold</b>',
+    '**bold**',
+    '[link](x)',
+    '\u200b',
+    '\u0007',
 ]);
 
 const ALLOWED_DISCLOSURES = Object.freeze([
     'Theo quy ước MDC-P2SETS/1 đã thông qua.',
     'Theo quy ước MDC-D3/1 đã thông qua.',
     'Theo quy ước MDC-P2BR/1 đã thông qua.',
+    'Áp dụng MDC-P2BR/1.',
     'Cát hung đan xen theo nguyên văn, không suy diễn ngoài sách.',
 ]);
 
@@ -120,6 +136,19 @@ test('backend/frontend leak-guard parity rejects private/internal tokens and pre
         );
     }
 
+    for (const markupOrControl of FORBIDDEN_MARKUP_CONTROL) {
+        assert.match(markupOrControl.replace(/[\t\n\r]/g, ''), PUBLIC_MARKUP_CONTROL, `PUBLIC_MARKUP_CONTROL must reject ${JSON.stringify(markupOrControl)}`);
+        const badContent = { ...baseContent, cautionVi: `${baseContent.cautionVi} (${markupOrControl})` };
+        const badEditorial = { ...baseEditorial, cautionVi: `${baseEditorial.cautionVi} (${markupOrControl})` };
+        assert.equal(validPublicContent(badContent, unitId), false, `validPublicContent rejects ${JSON.stringify(markupOrControl)}`);
+        assert.equal(validPublicEditorial(badEditorial), false, `validPublicEditorial rejects ${JSON.stringify(markupOrControl)}`);
+        assert.equal(
+            normalizeV3PublicInterpretations(asDto(badContent), selection).status,
+            'invalid_response',
+            `frontend normalizeV3PublicInterpretations rejects ${JSON.stringify(markupOrControl)}`,
+        );
+    }
+
     for (const prose of ALLOWED_DISCLOSURES) {
         assert.doesNotMatch(prose, PRIVATE_PUBLIC_TEXT, `PRIVATE_PUBLIC_TEXT must allow ${prose}`);
         const okContent = { ...baseContent, relationNoticeVi: `${baseContent.relationNoticeVi} ${prose}` };
@@ -180,8 +209,8 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
                 throw new Error('SYNTHETIC_EXECUTOR_FAILURE');
             },
         });
-        assert.equal(failRuntime.warm(), true);
-        assert.equal(failRuntime.warm(), true);
+        assert.equal(failRuntime.warm(), false);
+        assert.equal(failRuntime.warm(), false);
         const failHit = failRuntime.interpret(input, selection);
         assert.equal(failFactoryCalls, 1);
         assert.equal(warnings.length, 1);
@@ -190,6 +219,32 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
         assert.deepEqual(failHit.interpretations, []);
     } finally {
         console.error = origError;
+    }
+
+    for (const invalidReturn of [null, {}]) {
+        let calls = 0;
+        const badWarnings = [];
+        const prevError = console.error;
+        console.error = (...args) => badWarnings.push(args.join(' '));
+        try {
+            const badRuntime = createV3Interpreter([sample], {
+                root: ROOT,
+                executorFactory: () => {
+                    calls += 1;
+                    return invalidReturn;
+                },
+            });
+            assert.equal(badRuntime.warm(), false);
+            assert.equal(badRuntime.warm(), false);
+            const badHit = badRuntime.interpret(input, selection);
+            assert.equal(calls, 1);
+            assert.equal(badWarnings.length, 1);
+            assert.match(badWarnings[0], /V3_EXECUTOR_INVALID/);
+            assert.equal(badHit.availability, 'not_evaluable');
+            assert.deepEqual(badHit.interpretations, []);
+        } finally {
+            console.error = prevError;
+        }
     }
 });
 

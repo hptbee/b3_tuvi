@@ -179,6 +179,6 @@ function evaluate(args){
   const peer=byId.get(tokenOf(peerUnit));
   return peer?.eligible?r:{...r,eligible:false,reasons:[...r.reasons,PAIR_PEER_NOT_RELEASED]};
  });
- return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId)};
+ return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId),eligibleRecordKeys:records.filter(r=>r.eligible).map(r=>r.recordKey)};
 }
 export const v3AiReleaseEvaluator=Object.freeze({...baseEvaluator,evaluate});

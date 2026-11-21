@@ -319,7 +319,6 @@ const PUBLIC_IDENTITIES=Object.freeze({
  'P2:thien_tuong:tat_ach:1':['thien_tuong','tat_ach',[],'mixed'],'P2:that_sat:tat_ach:1':['that_sat','tat_ach',[],'unfavourable'],'P2:pha_quan:tat_ach:1':['pha_quan','tat_ach',[],'unfavourable'],
  'P2:tu_vi:phu_the:1':['tu_vi','phu_the',[],'favourable'],'P2:cu_mon:phu_the:1':['cu_mon','phu_the',[],'unfavourable'],'P2:thien_tuong:phu_the:1':['thien_tuong','phu_the',[],'favourable'],
  'P2:vu_khuc:phu_mau:1':['vu_khuc','phu_mau',[],'unfavourable'],'P2:that_sat:phu_mau:1':['that_sat','phu_mau',[],'unfavourable'],'P2:pha_quan:phu_mau:1':['pha_quan','phu_mau',[],'unfavourable'],
- 'P2:tu_vi:huynh_de:1':['tu_vi','huynh_de',[],'favourable'],'P2:thien_phu:huynh_de:1':['thien_phu','huynh_de',[],'neutral'],'P2:that_sat:huynh_de:1':['that_sat','huynh_de',[],'unfavourable'],
  'P2:tu_vi:dien_trach:1':['tu_vi','dien_trach',[],'favourable'],'P2:thien_co:dien_trach:1':['thien_co','dien_trach',[],'mixed'],'P2:thien_phu:dien_trach:1':['thien_phu','dien_trach',[],'favourable'],'P2:thien_luong:dien_trach:1':['thien_luong','dien_trach',['thien_co'],'favourable'],
  // Batch H palace cohorts.
  'P2:thai_am:phu_mau:6':['thai_am','phu_mau',['thien_dong'],'favourable'],'P2:thien_co:tu_tuc:7':['thien_co','tu_tuc',['thai_am'],'neutral'],
@@ -375,10 +374,11 @@ export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','pol
 // Reject private identifiers, internal tokens, and filesystem syntax in public prose, while retaining ordinary cát/hung wording and the 3 adopted decision disclosures in released records.
 // LEGACY_EDITORIAL_TEXT preserves loading of immutable pre-revision historical packets (e.g. before V3-QA-10 / REVISIONS-32 removed CSI-D-056); validPublicContent and new revisions enforce PRIVATE_PUBLIC_TEXT.
 const LEGACY_EDITORIAL_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
-export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-(?:v[0-9]+|D)-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+export const PUBLIC_MARKUP_CONTROL=/[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u;
 const boundedText=(v,re)=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!re.test(v);
 const text=v=>boundedText(v,LEGACY_EDITORIAL_TEXT);
-const publicText=v=>boundedText(v,PRIVATE_PUBLIC_TEXT);
+const publicText=v=>boundedText(v,PRIVATE_PUBLIC_TEXT)&&!PUBLIC_MARKUP_CONTROL.test(v.replace(/[\t\n\r]/g,''));
 // Rights status is internal (RELEASE_GOVERNANCE_V2 OD-REL-03, section 9.1): no served string may state or hint at it. The only public provenance wording is PROVENANCE_NOTE_VI.
 export const PUBLIC_RIGHTS_WORDING=/quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
 export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')));

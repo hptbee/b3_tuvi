@@ -65,6 +65,7 @@ describe('proposed public contract', () => {
     ['empty content', { content: { paragraphs: [] } }], ['empty paragraph', { content: { paragraphs: ['  '] } }],
     ['nontext', { content: { paragraphs: [42] } }], ['HTML', { content: { paragraphs: ['<p>PRIVATE</p>'] } }],
     ['control character', { content: { paragraphs: ['test\u0000'] } }],
+    ['DEL control character', { content: { paragraphs: ['test\u007f'] } }],
     ['oversized paragraph', { content: { paragraphs: ['x'.repeat(4001)] } }],
     ['oversized total', { content: { paragraphs: Array(7).fill('x'.repeat(4000)) } }],
     ['too many paragraphs', { content: { paragraphs: Array(25).fill('test') } }],

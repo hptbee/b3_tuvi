@@ -4,6 +4,7 @@ import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import ReleasedV3Readings from './ReleasedV3Readings';
 function PalaceReadings({resource,palaceId}){
  if(resource.status==='loading')return <p role="status">Đang tải diễn giải đã phát hành…</p>;
+ if(resource.status==='idle')return <p role="status">Chọn hoặc lập lá số để xem diễn giải theo cung.</p>;
  if(resource.status!=='available')return <p role="status">Chưa tải được diễn giải cho lá số này.</p>;
  const readings=resource.palaces?.find(p=>p.palaceId===palaceId)?.readings??[];
  const released=readings.filter(r=>r.availability==='released');
@@ -20,6 +21,7 @@ function PalaceReadings({resource,palaceId}){
 }
 export default function ChartReadings({resource,temporalFocus=null,onClearTimeFocus}){
  const [palaceId,setPalaceId]=useState('menh');
+ const readingsHeading=useRef(null);
  const temporalHeading=useRef(null);
  const availablePalaces=resource.status==='available'?(resource.palaces??[]).flatMap(p=>{
   const count=p.readings.reduce((n,r)=>n+(r.availability==='released'?r.interpretations.length:0),0);
@@ -27,13 +29,13 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
  }):[];
  const focus=temporalFocus&&Object.hasOwn(PALACE_LABELS,temporalFocus.functionPalaceId)?temporalFocus:null;
  return <section className="panel evidence-panel" aria-label="Diễn giải theo cung">
-  <h2>Diễn giải theo cung</h2>
+  <h2 ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
   {availablePalaces.length>0&&<nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
    {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
   </nav>}
   <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
   <PalaceReadings resource={resource} palaceId={palaceId}/>
-  {resource.retry&&resource.status!=='available'&&<button type="button" disabled={resource.status==='loading'} onClick={resource.retry}>Tải lại diễn giải</button>}
+  {resource.retry&&resource.status!=='available'&&<button type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
   <p>Các mục trên là diễn giải riêng theo sao và cung, không phải kết luận tổng hợp cho toàn cung hay toàn lá số.</p>
   <details><summary>Cách cục và tổng hợp lá số</summary><p>Chưa có bản luận cách cục hoặc tổng hợp đã phát hành cho lá số này. Việc khớp cấu trúc không tự tạo thành lời luận.</p></details>
   <section aria-label="Diễn giải và bối cảnh vận hạn">

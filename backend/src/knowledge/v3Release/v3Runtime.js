@@ -85,7 +85,7 @@ export function createV3ReleaseRuntime(inputs,artifactText,{root=REPO_ROOT,now=D
    const record=packet.records.find(r=>r.starId===id&&r.contentDigest===item.contentDigest);if(!record)continue;
    const servedUnder=record.editorialDefinition.servedUnder;
    authorized.set(id,freeze({...JSON.parse(canonicalJson(item)),...(servedUnder?{servedUnder:structuredClone(servedUnder)}:{})}));}
- }catch{/* malformed/missing/stale evidence always means no permission */}
+ }catch{authorized.clear();/* malformed/missing/stale evidence always means no permission */}
  // The capability is needed only when some authorized record declares a decision. Without it, declared records are not
  // authorized at all, so every selection behaves exactly as it would without them (never a spurious not_evaluable).
  const capability=[...authorized.values()].some(r=>r.servedUnder)?domainAuthority(root,now):null;
@@ -112,10 +112,10 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  const ids=new Set(all.map(r=>r.candidateId));
  // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
  const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
- const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null;
+ const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null,executorReady=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
- const ensureExecutor=()=>{if(!executor){try{executor=executorFactory(root,{capability});}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}return executor;};
+ const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;executorReady=false;}}return executor;};
  // One evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`) and of each
  // undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
  function evaluate(input,selection,trace){
@@ -156,8 +156,8 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
-  /** Pre-warms the single fail-closed executor once without evaluating or caching any birth input. */
-  warm:()=>{if(!authorized.length)return false;ensureExecutor();return true;},
+  /** Pre-warms the single fail-closed executor once without evaluating or caching any birth input; returns true only when ready. */
+  warm:()=>{if(!authorized.length)return false;ensureExecutor();return executorReady;},
   interpret:(input,selection)=>evaluate(input,selection,null),
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.

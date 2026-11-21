@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import useStarKnowledge from '../tuvi/useStarKnowledge';
 import { CATEGORY_LABELS, palaceTitle } from '../tuvi/chartModel';
 import { brightnessText } from '../tuvi/brightnessProvenance';
@@ -43,9 +43,13 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const toggle = useRef(null);
   const heading = useRef(null);
   const contextHeading = useRef(null);
+  const releasedHeading = useRef(null);
+  const legacyHeading = useRef(null);
+  const pendingContextFocus = useRef(false);
   const [disclosure, setDisclosure] = useState(() => ({ starKey: star?.key, palaceId: palace?.id, open: false }));
   const sameSelection = disclosure.starKey === star?.key && disclosure.palaceId === palace?.id;
   if (!sameSelection) setDisclosure({ starKey: star?.key, palaceId: palace?.id, open: false });
+  useEffect(() => { pendingContextFocus.current = false; }, [star?.key, palace?.id]);
   const generalOpen = sameSelection && disclosure.open;
   const setGeneralOpen = open => setDisclosure({ starKey: star?.key, palaceId: palace?.id, open });
   const selected={starId:contextualStarId(star),palaceId:functionPalaceId(palace)};
@@ -59,16 +63,28 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const single=useV3PublicInterpretations(!releasedChartResource || supportingFallback ? committedChart : null,committedBirth,selected);
   // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading.
   const chartWideUncertain=releasedChartResource?.availability==='not_evaluable'&&!(releasedChartResource.palaces??[]).some(p=>(p.readings??[]).length>0);
-  const batchStatus=releasedChartResource?.status==='loading'?'loading':releasedChartResource?.status!=='available'?'error'
-    :released?.availability==='not_evaluable'
-      ||(chartWideUncertain&&(!supportingSelection||!released))
-      ||(supportingSelection&&!released&&natalUncertain)?'uncertain':'ready';
+  const batchStatus=releasedChartResource?.status==='loading'?'loading'
+    :releasedChartResource?.status==='idle'?'ready'
+      :releasedChartResource?.status!=='available'?'error'
+        :released?.availability==='not_evaluable'
+          ||(chartWideUncertain&&(!supportingSelection||!released))
+          ||(supportingSelection&&!released&&natalUncertain)?'uncertain':'ready';
   const v3=releasedChartResource&&!supportingFallback?{status:batchStatus,interpretations:released?.interpretations??[],undetermined:released?.undetermined===true}:single;
   const retryContext = releasedChartResource && !supportingFallback ? releasedChartResource.retry : single.retry;
   const { knowledge, retry } = useStarKnowledge(star, Boolean(star && palace && generalOpen), client);
+  const readings = contextualForStar(contextualByPalace, palace, star);
+  useEffect(() => {
+    if (!pendingContextFocus.current) return;
+    if (v3.interpretations.length > 0) {
+      pendingContextFocus.current = false;
+      releasedHeading.current?.focus();
+    } else if (readings.length > 0) {
+      pendingContextFocus.current = false;
+      legacyHeading.current?.focus();
+    }
+  }, [v3.interpretations.length, readings.length]);
   if (!star || !palace) return null;
   const { available, status } = starKnowledgePresentation(star, knowledge);
-  const readings = contextualForStar(contextualByPalace, palace, star);
   const legacyContextState=contextualStatus(contextualByPalace);
   const legacyRetry=retryContextual(contextualByPalace);
   const v3Retryable=v3.status==='error'&&typeof retryContext==='function';
@@ -76,6 +92,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const canRetryContext=v3Retryable||legacyRetryable;
   const handleContextRetry=()=>{
    // The retry button disappears during loading; retain focus inside the contextual section.
+   pendingContextFocus.current = true;
    contextHeading.current?.focus();
    if(v3Retryable)retryContext();
    if(legacyRetryable)legacyRetry();
@@ -102,10 +119,10 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       {star.element && <div><dt>Ngũ hành</dt><dd>{star.element}</dd></div>}
       {hoaFacts && <div><dt>Tứ Hóa</dt><dd>{hoaFacts}</dd></div>}
     </dl>}
-    <ReleasedV3Readings interpretations={v3.interpretations} undetermined={v3.undetermined===true} starName={star.name} palaceName={palaceName}/>
+    <ReleasedV3Readings interpretations={v3.interpretations} undetermined={v3.undetermined===true} starName={star.name} palaceName={palaceName} headingRef={releasedHeading}/>
     {readings.length > 0
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
-        context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} />
+        context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} headingRef={legacyHeading} />
       : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
         <h3 ref={contextHeading} tabIndex={-1}>{star.name} tại cung {palaceName}</h3>
         <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>

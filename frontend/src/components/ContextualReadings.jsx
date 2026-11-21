@@ -4,11 +4,11 @@ import './ContextualReadings.css';
 const DEFAULT_CONTEXT = 'Diễn giải theo điều kiện của cung trong lá số này, khác với kiến thức chung về từng sao.';
 
 /** Released contextual readings in server order. Callers pass only items already scoped to one palace (and star). */
-export default function ContextualReadings({ interpretations = [], title = 'Diễn giải theo sách cổ', context = DEFAULT_CONTEXT, showStarName = true }) {
+export default function ContextualReadings({ interpretations = [], title = 'Diễn giải theo sách cổ', context = DEFAULT_CONTEXT, showStarName = true, headingRef = null }) {
   if (!interpretations.length) return null;
   const disclosure = interpretations.find(item => item.provenance.sourceAuthentication === 'unverified')?.provenance.noteVi;
   return <section className="contextual-readings" aria-label={title}>
-    <h3>{title}</h3>
+    <h3 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{title}</h3>
     <p className="contextual-context">{context}</p>
     {disclosure && <p className="contextual-provenance">{disclosure}</p>}
     {interpretations.map((item, index) => <article key={index} className="contextual-reading">

@@ -15,7 +15,10 @@ const PUBLIC_STARS = Object.freeze({
 });
 const safeString = (value, max) => typeof value === 'string' && value.trim().length > 0
   && value.length <= max && !/[<>]/u.test(value)
-  && !Array.from(value).some(char => char.codePointAt(0) < 32 && !['\t', '\n', '\r'].includes(char));
+  && !Array.from(value).some(char => {
+    const code = char.codePointAt(0);
+    return (code < 32 && ![9, 10, 13].includes(code)) || code === 0x7f;
+  });
 const supported = id => typeof id === 'string' && Object.hasOwn(PUBLIC_STARS, id);
 const failed = () => ({ status: 'invalid_response' });
 const aborted = () => new DOMException('Request cancelled', 'AbortError');

@@ -18,9 +18,9 @@ export default function useChartReadings(chart,birth,loader=loadChartReadings){
  useEffect(()=>{
   if(!body)return undefined;
   let entry=active.current;
-  if(!entry||entry.chart!==chart||entry.body!==body||entry.attempt!==attempt||entry.controller.signal.aborted){
+  if(!entry||entry.chart!==chart||entry.body!==body||entry.loader!==loader||entry.attempt!==attempt||entry.controller.signal.aborted){
    const controller=new AbortController();
-   entry={chart,body,attempt,controller,users:0};
+   entry={chart,body,loader,attempt,controller,users:0};
    // One bounded request; the timeout also covers reading the response body.
    entry.promise=Promise.race([Promise.resolve().then(()=>loader(JSON.parse(body),{signal:controller.signal})),
     new Promise(resolve=>{entry.timer=setTimeout(()=>{controller.abort();resolve({status:'unavailable'});},15000);})])
@@ -28,10 +28,10 @@ export default function useChartReadings(chart,birth,loader=loadChartReadings){
    active.current=entry;
   }
   entry.users++;let subscribed=true;
-  entry.promise.then(result=>{if(subscribed&&active.current===entry)setSnapshot({chart,body,attempt,result});});
+  entry.promise.then(result=>{if(subscribed&&active.current===entry)setSnapshot({chart,body,loader,attempt,result});});
   return()=>{subscribed=false;entry.users--;queueMicrotask(()=>{if(!entry.users){entry.controller.abort();clearTimeout(entry.timer);}});};
  },[chart,body,loader,attempt]);
  if(!body)return {status:'idle'};
- const result=snapshot?.chart===chart&&snapshot?.body===body&&snapshot?.attempt===attempt?snapshot.result:{status:'loading'};
+ const result=snapshot?.chart===chart&&snapshot?.body===body&&snapshot?.loader===loader&&snapshot?.attempt===attempt?snapshot.result:{status:'loading'};
  return {...result,retry:()=>setAttempt(n=>n+1)};
 }
