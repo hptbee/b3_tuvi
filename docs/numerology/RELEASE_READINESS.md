@@ -50,6 +50,9 @@ limit_req_zone $binary_remote_addr zone=numerology:10m rate=120r/m;
 server {
   location /api/numerology/ {
     limit_req zone=numerology nodelay;
+    limit_req_status 429;
+    proxy_hide_header Cache-Control;
+    add_header Cache-Control "no-store" always;
     proxy_set_header X-Numerology-Proxy-Token $numerology_proxy_token;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_pass http://numerology_app;
@@ -60,7 +63,9 @@ server {
 }
 ```
 
-`$numerology_proxy_token` must be defined in the proxy, not taken from the client. This example was not applied to a live server.
+`$numerology_proxy_token` must be defined in the proxy, not taken from the client. This example was not applied to a live server. Proxy-generated 429 responses do not automatically have the application's JSON error envelope or `Retry-After`; configure and verify those separately if the deployment requires them.
+
+For an operator-selected environment, `node backend/scripts/numerologySmoke.mjs https://example.test` sends three low-volume synthetic requests to check the active profile, a known calculation, invalid-date handling and `no-store`. It does not validate SPA routing, cross-origin access, the shared proxy quota, real traffic topology or rollback. Run it only against an environment intended for such checks and record the target revision and results; a local pass is not a staging pass.
 
 ## Chart request ordering
 
