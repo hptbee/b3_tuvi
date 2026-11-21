@@ -45,7 +45,7 @@ test('isolated synthetic pinned units: missing identity stays NE and cannot beco
  try{
   fs.mkdirSync(path.join(temp,'backend'));fs.cpSync(path.join(root,'backend/src'),path.join(temp,'backend/src'),{recursive:true});
   fs.writeFileSync(path.join(temp,'package.json'),JSON.stringify({type:'module'}));
-  fs.symlinkSync(fs.realpathSync(path.join(root,'backend/node_modules')),path.join(temp,'backend/node_modules'),'dir');
+  fs.symlinkSync(fs.realpathSync(path.join(root,'backend/node_modules')),path.join(temp,'backend/node_modules'),process.platform==='win32'?'junction':'dir');
   const dir=path.join(temp,'backend/src/knowledge/semantics/interpretationV3'),read=file=>JSON.parse(fs.readFileSync(path.join(dir,file),'utf8')),write=(file,data)=>fs.writeFileSync(path.join(dir,file),JSON.stringify(data));
   const source=loadSupportingTueCaiTuongSources(root),contexts=source.contexts.map(c=>({...structuredClone(c.context),raw:structuredClone(c.packet.units[0])}));
   const a=contexts[0].raw,b=contexts[1].raw;

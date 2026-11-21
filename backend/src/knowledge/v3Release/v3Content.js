@@ -372,13 +372,19 @@ export const equal=(a,b)=>canonicalJson(a)===canonicalJson(b);
 export const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 export const EDITORIAL_FIELDS=Object.freeze(['paragraphs','conditionVi','exclusionVi','cautionVi','detailVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
 export const PUBLIC_FIELDS=Object.freeze(['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi']);
-// Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording.
-const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
-const text=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v);
+// Reject private identifiers, internal tokens, and filesystem syntax in public prose, while retaining ordinary cát/hung wording and the 3 adopted decision disclosures in released records.
+// LEGACY_EDITORIAL_TEXT preserves loading of immutable pre-revision historical packets (e.g. before V3-QA-10 / REVISIONS-32 removed CSI-D-056); validPublicContent and new revisions enforce PRIVATE_PUBLIC_TEXT.
+const LEGACY_EDITORIAL_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-v[0-9]+-|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+export const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-(?:v[0-9]+|D)-[A-Za-z0-9_-]+|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
+const boundedText=(v,re)=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!re.test(v);
+const text=v=>boundedText(v,LEGACY_EDITORIAL_TEXT);
+const publicText=v=>boundedText(v,PRIVATE_PUBLIC_TEXT);
 // Rights status is internal (RELEASE_GOVERNANCE_V2 OD-REL-03, section 9.1): no served string may state or hint at it. The only public provenance wording is PROVENANCE_NOTE_VI.
 export const PUBLIC_RIGHTS_WORDING=/quyền sử dụng|bản quyền|quyền tác giả|giấy phép|\b(?:rights?|copyright|licen[cs]e)\b/iu;
 export const rightsWordingIn=c=>servedTexts(c).some(t=>typeof t==='string'&&PUBLIC_RIGHTS_WORDING.test(t.normalize('NFC')));
-export function validEditorial(e){return exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(text)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>text(e[k]));}
+const editorialWith=(e,check)=>exact(e,EDITORIAL_FIELDS)&&Array.isArray(e.paragraphs)&&e.paragraphs.length>0&&e.paragraphs.length<=8&&e.paragraphs.every(check)&&EDITORIAL_FIELDS.filter(k=>k!=='paragraphs').every(k=>check(e[k]));
+export function validEditorial(e){return editorialWith(e,text);}
+export function validPublicEditorial(e){return editorialWith(e,publicText);}
 export function publicContentOf(definition,editorialDefinition){
  const a=definition.anchors,e=editorialDefinition.editorial;
  if(!validEditorial(e))throw Error('V3_EDITORIAL_SHAPE');
@@ -390,8 +396,8 @@ export function publicContentOf(definition,editorialDefinition){
 export function validPublicContent(c,unitId){
  const ids=unitId===undefined?Object.values(PUBLIC_IDENTITIES):Object.hasOwn(PUBLIC_IDENTITIES,unitId)?[PUBLIC_IDENTITIES[unitId]]:[];
  return exact(c,PUBLIC_FIELDS)&&ids.some(([star,palace,cohosts,polarity])=>c.starId===star&&c.palace===palace&&equal(c.cohostStarIds,cohosts)&&c.polarity===polarity)
-  &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(text)
-  &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>text(c[k]));
+  &&Array.isArray(c.paragraphs)&&c.paragraphs.length>0&&c.paragraphs.length<=8&&c.paragraphs.every(publicText)
+  &&PUBLIC_FIELDS.filter(k=>k.endsWith('Vi')).every(k=>publicText(c[k]));
 }
 export function recordOf(definition,editorialDefinition){
  const starId=tokenOf(definition.unitId),recordId=`${V3_LIBRARY_ID}.${starId}`;

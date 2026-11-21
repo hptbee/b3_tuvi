@@ -12,7 +12,7 @@ import {derivePreparedPalaceCohort,V3_QA_SOURCES,v3QaSpansOf} from '../src/knowl
 
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','..');
 const sha=t=>createHash('sha256').update(t,'utf8').digest('hex');
-const disk=p=>{try{return fs.readFileSync(path.join(ROOT,p),'utf8');}catch{return null;}};
+const disk=p=>{try{return fs.readFileSync(path.join(ROOT,p),'utf8').replaceAll('\r\n','\n');}catch{return null;}};
 const HD='wave-g2-br-huynh-de-r4',TT='wave-g2-br-tu-tuc-r4',R3_HD='wave-g2-br-huynh-de';
 const fileOf=id=>`docs/engineering/release-preparation/${id}/candidates.authored.json`;
 /** Reader over the checkout with the cohort file replaced by mutate(cohort) and optional path overrides. */

@@ -30,7 +30,8 @@ test('Quan Loc source failure is isolated, cached closed, and retried only by a 
  fs.cpSync(path.join(root,'docs'),path.join(dir,'docs'),{recursive:true});
  fs.cpSync(path.join(root,'backend/src'),path.join(dir,'backend/src'),{recursive:true});
  const ref='docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json',file=path.join(dir,ref),bytes=fs.readFileSync(file);
- const unit=JSON.parse(bytes).units.find(u=>u.unitId==='P2:thai_duong:quan_loc:1');
+ const r2Units=JSON.parse(fs.readFileSync(path.join(dir,'docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json'),'utf8')).units;
+ const unit=r2Units.find(u=>u.unitId==='P2:thai_duong:quan_loc:1');
  const chart=castLocalChart(unit.witnesses.find(w=>w.role==='positive_a').cast).normalizedChart;
  fs.unlinkSync(file);
  const original=console.error,warnings=[];console.error=(...args)=>warnings.push(args);

@@ -162,7 +162,7 @@ test('already-disputed themes, existing dispute keys, resolved-again co-hosts an
     assert.equal(reasonOf(fixture({patch: {claimsPatch: {addDisputedReadings: [dispute({evidence: [recordOf(before, 'luu_ha').themes[0].evidence[0]]})]}, disputesVi: DISPUTES_VI}})), RR.REVISION_CITATION_UNKNOWN);
 });
 
-test('a claimsPatch never reaches a secondary record, and the main library has no claimsPatch', () => {
+test('a claimsPatch never reaches a secondary record, and the main library rejects supporting-only claimsPatch keys', () => {
     const secondaryId = `${LIB}.tuong_quan.toan_thu`;
     const primary = recordOf(before, 'tuong_quan'), theme = primary.themes.find(t => !buildSupportingPublicContent(primary).facts.themes.find(x => x.key === t.key).disputed);
     assert.ok(theme && before.records.some(r => r.recordId === secondaryId));
@@ -171,7 +171,7 @@ test('a claimsPatch never reaches a secondary record, and the main library has n
     const after = JSON.parse(out.text);
     assert.deepEqual(after.records.find(r => r.recordId === secondaryId), before.records.find(r => r.recordId === secondaryId));
     assert.equal(recordOf(after, 'tuong_quan').themes.find(t => t.key === theme.key).disputed, true);
-    // Main library: claimsPatch is not a main patch key.
+    // Main library (OD-REV-CLAIMS-02): supporting-only markThemesDisputed is rejected as REVISION_CLAIMS_NOT_ALLOWED.
     const main = readInputs(), packet = JSON.parse(main.rawPacket), tuVi = packet.records.find(r => r.starId === 'tu_vi');
     const base = Object.fromEntries(['recordId', 'contentDigest', 'sourceRevision', 'editorialVersion'].map(k => [k, tuVi[k]]));
     const reportPath = aiReportPath(packet.libraryId, 'tu_vi', tuVi.contentDigest);
@@ -181,5 +181,5 @@ test('a claimsPatch never reaches a secondary record, and the main library has n
         author: {kind: 'ai-agent', agent: 'fixture-author', model: 'fixture-model', method: 'IN_MEMORY_TEST_ONLY'}};
     const res = applyRecordRevisions(main.rawPacket, serialize({schema: 'b3.star-record-revisions/1', libraryId: packet.libraryId, revisions: [rev]}),
         {reports: {[reportPath]: serialize(fixtureReport(packet.libraryId, 'tu_vi', tuVi.contentDigest, {decision: 'rejected'}))}, starIds: LIBRARIES.starLibraryV2.starIds});
-    assert.equal(res.reason, RR.REVISION_PATCH_NOT_ALLOWED);
+    assert.equal(res.reason, RR.REVISION_CLAIMS_NOT_ALLOWED);
 });

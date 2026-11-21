@@ -377,6 +377,8 @@ export const serialTests = [
     'test/perfSmoke.test.mjs',
     // Asserts a 2 s budget for depth-200 reviewedDigest input; run alone to avoid sibling CPU contention.
     'test/performanceEquivalence.test.mjs',
+    // Asserts wall-clock budgets (< 2500ms warmMs / menhMs, < 300ms palaceMs); run alone to avoid CPU contention.
+    'test/v3ChartReadingsParityAndPerf.test.mjs',
 ];
 
 export const integrationTests = [
@@ -404,6 +406,8 @@ export const integrationTests = [
     'test/v3WaveRelease.integration.test.mjs',
     'test/v3Wave72ChinhTinhServed.integration.test.mjs',
     'test/v3Wave74RuntimeReliability.integration.test.mjs',
+    'test/v3ChartReadingsParityAndPerf.test.mjs',
+    'test/v3Wave75ReleaseIntegrity.integration.test.mjs',
     'test/interpretationV3P2Integration.integration.test.mjs',
     'test/interpretationV3Wave1.integration.test.mjs',
     'test/interpretationV3Wave2.integration.test.mjs',

@@ -11,7 +11,7 @@ import {derivePreparedPalaceCohort} from '../src/knowledge/v3Release/v3Inputs.js
 
 const ROOT=path.join(path.dirname(fileURLToPath(import.meta.url)),'..','..');
 const sha=t=>createHash('sha256').update(t).digest('hex');
-const disk=p=>{try{return fs.readFileSync(path.join(ROOT,p),'utf8');}catch{return null;}};
+const disk=p=>{try{return fs.readFileSync(path.join(ROOT,p),'utf8').replaceAll('\r\n','\n');}catch{return null;}};
 const COHORT='dien-trach-d2-cohort',FILE=`docs/engineering/release-preparation/${COHORT}/candidates.authored.json`;
 const V1={D3:['docs/planning/adoption/M3-D3.ai-delegated.json','f6ed211f13a1fa787e1f0ba5141440a7e843bdcb622f85fa16633fb1e071f0e2'],
  P2:['docs/planning/adoption/P2-SETS.ai-delegated.json','9ff8acfc8cbc70735b631333bd35c37d9642f9c5fa3866b3a92cdf7da99d29eb']};

@@ -90,8 +90,26 @@ test('all fixed published loaders retain every existing source-pin and nonregula
    fs.writeFileSync(target,bytes);pins++;
   }
   assert.deepEqual(family.load(directory).inventory,published[index].inventory);
-  const ref=Object.keys(family.pins.files)[0],target=path.join(directory,ref),bytes=fs.readFileSync(target);fs.unlinkSync(target);fs.symlinkSync(path.join(root,ref),target);
-  assert.throws(()=>family.load(directory),/NONREGULAR_SOURCE/);fs.unlinkSync(target);fs.writeFileSync(target,bytes);
+  const ref=Object.keys(family.pins.files)[0],target=path.join(directory,ref),bytes=fs.readFileSync(target);
+  fs.unlinkSync(target);
+  try{
+   fs.symlinkSync(path.join(root,ref),target);
+   assert.throws(()=>family.load(directory),/NONREGULAR_SOURCE/);
+   fs.unlinkSync(target);
+   fs.writeFileSync(target,bytes);
+  }catch(error){
+   if(process.platform!=='win32'||!['EPERM','EACCES'].includes(error?.code))throw error;
+   // Windows without Developer Mode blocks file symlinks; verify non-regular directory & junction rejection.
+   fs.mkdirSync(target);
+   try{assert.throws(()=>family.load(directory),/NONREGULAR_SOURCE/);}
+   finally{fs.rmSync(target,{recursive:true,force:true});}
+   fs.writeFileSync(target,bytes);
+   const parent=path.dirname(target),realParent=path.join(directory,`_real-parent-${index}`);
+   fs.renameSync(parent,realParent);
+   fs.symlinkSync(realParent,parent,'junction');
+   try{assert.throws(()=>family.load(directory),/NONREGULAR_SOURCE/);}
+   finally{fs.unlinkSync(parent);fs.renameSync(realParent,parent);}
+  }
  }
  t.diagnostic(`${pins} per-family pinned source checks, including shared inputs`);
 });
