@@ -431,6 +431,7 @@ export const integrationTests = [
     'test/modernMajorMutagenApi.test.mjs',
     'test/modernMinorApi.test.mjs',
     'test/numerologyApi.test.mjs',
+    'test/numerologySmoke.test.mjs',
     'test/numerologyRateLimit.test.mjs',
     'test/combinationRoute.integration.test.mjs',
     'test/sqlite.test.mjs',
