@@ -50,7 +50,7 @@ try {
     assert.equal(result.metrics.lifePath.value, 4);
     assert.equal(result.metrics.personality.value, 11);
     assert.equal(result.nameAnalysis.normalized, 'NGUYEN VAN AN');
-    assert.equal(result.contentVersion, '1.2.0');
+    assert.equal(result.contentVersion, '1.2.1');
     assert.equal(result.metrics.lifePath.meaningStatus, 'experimental_editorial');
     assert.equal(result.metrics.lifePath.meaning.expertVerified, false);
     assert.equal(result.metrics.lifePath.meaning.value, 4);
@@ -92,7 +92,7 @@ try {
     assert.equal(unsupportedMeaning.meaning, null);
     assert.equal(unsupportedMeaning.meaningStatus, 'withheld');
     assert.equal(unsupportedMeaning.meaningReason, 'source_unavailable');
-    assert.equal(meaningBody.contentVersion, '1.2.0');
+    assert.equal(meaningBody.contentVersion, '1.2.1');
     const pinnacleMeaning = await (await fetch(`${base}/api/numerology/meanings/p1/4`)).json();
     assert.equal(pinnacleMeaning.meaningStatus, 'experimental_editorial');
     assert.notEqual(pinnacleMeaning.meaning.summary, meaningBody.meaning.summary);

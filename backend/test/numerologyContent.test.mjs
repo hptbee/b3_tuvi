@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import catalog from '../src/numerology/data/catalog.vi.json' with { type: 'json' };
 import sources from '../src/numerology/data/sources.json' with { type: 'json' };
 import { CONTENT_METRICS, createContentStore, supportedMeaningValue } from '../src/numerology/content.js';
+import { calculateNumerology } from '../src/numerology/calculate.js';
 
 const approved = structuredClone(catalog);
 approved.review = { status: 'editorial_reviewed', approvedForPublic: true, reviewerRole: 'independent_editorial_reviewer', evidenceId: 'test-only-fixture-approval' };
 const store = createContentStore(approved, sources);
-assert.equal(store.contentVersion, '1.2.0');
+assert.equal(store.contentVersion, '1.2.1');
 let published = 0;
 for (const metricId of CONTENT_METRICS) for (const value of [1,2,3,4,5,6,7,8,9,11,22,33]) {
     const result = store.getMeaning(metricId, value);
@@ -35,6 +36,21 @@ assert.ok(store.getMeaning('lifePath', 4).meaning.summary.includes('nhiều năm
 assert.ok(store.getMeaning('personalDay', 4).meaning.summary.includes('một ngày'));
 assert.ok(store.getMeaning('lifePath', 11).meaning.summary.includes('không luận bằng gốc 2'));
 assert.equal(store.getMeaning('lifePath', 4).meaning.contentId, 'lifePath-4-vi-v2');
+// Both dates produce the same Birthday master, so the reading cannot imply
+// that the calendar day was necessarily 11.
+for (const day of [11, 29]) {
+    const result = calculateNumerology({ birthDate: { year: 1990, month: 3, day } }, '2026-11-21');
+    assert.equal(result.metrics.birthday.value, 11);
+    assert.match(result.metrics.birthday.meaning.brief, /ngày 11 hoặc 29/i);
+}
+// On a leap-year month boundary the daily value can repeat; a reading for a
+// chosen date must not claim that the following day always has another value.
+const dates = ['2024-02-29', '2024-03-01'].map(targetDate => calculateNumerology({ birthDate: { year: 1990, month: 1, day: 6 }, targetDate }, '2026-11-21'));
+assert.deepEqual(dates.map(result => result.cycles.personalDay.value), [1, 1]);
+assert.match(dates[0].cycles.personalDay.meaning.brief, /có thể trùng hoặc khác/);
+assert.doesNotMatch(store.getMeaning('personalYear', 6).meaning.brief, /năm nay/i);
+for (const value of [1, 3, 5, 7]) assert.doesNotMatch(store.getMeaning('personalDay', value).meaning.brief, /hôm nay|ngày mai/i);
+assert.match(store.getMeaning('p3', 5).meaning.brief, /rút gọn/);
 const risky = /(bạn sẽ|chắc chắn|định mệnh|chẩn đoán|sự nghiệp|kết hôn|giàu có)/iu;
 for (const metricId of CONTENT_METRICS) for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22]) {
     const meaning = store.getMeaning(metricId, value).meaning;

@@ -1,5 +1,7 @@
 # Numerology release readiness — current gate and historical evidence
 
+> **Content update — 2026-11-21:** Catalog `1.2.1` corrects reviewed applicability and calculation-language defects without changing profile `1.2.0`. One inspector screened all 154 identities; two independent reviewers checked the changed copy only. See [disposition](reviews/CONTENT_1_2_DISPOSITION_2026_11_21.md) and [review](reviews/CONTENT_1_2_1_REVIEW.md). Source certification, expert verification, staging, rollback and release approval remain open.
+
 > **Campaign update — 2026-11-21:** PRs #823–825, #833–835 and #839–842 improved response validation, synchronization, Unicode export/import, regression coverage, source disclosures, report navigation, bridge labels and name-sharing consent. The Numerology backend suite passed 34 tests at `074060c0`; the frontend suite passed 100 Numerology tests and a focused name-sharing print test passed in system Chromium on the #842 branch. An earlier system-Chromium run passed 23 browser tests while the integration checkout changed branches, so it is not an exact-SHA release check. These local checks do not establish staging or production readiness. `FORMULA_SOURCE_VERIFIED=false`, `RELEASE_GATES_PASSED=false`, `PRODUCTION_READY=false`.
 
 > **Rebaseline:** 2026-10-14; `main ed31ad1cae7b2411029cccbe8c87da533a996800` after merged PR #24.
