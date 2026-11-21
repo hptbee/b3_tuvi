@@ -1,0 +1,183 @@
+{
+  "schema": "b3.wave8-od-supbr-ext-01-batch-p2-addendum/1",
+  "decisionPackageId": "OD-SUPBR-EXT-01",
+  "addendumId": "OD-SUPBR-EXT-01-BATCH-P2-ADDENDUM",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publication": "WITHHELD",
+    "registrationStatus": "NOT_REGISTERED",
+    "interpretationAllowed": false,
+    "runtimeAuthoritySimulated": false
+  },
+  "pinnedFrozenWave5Artifacts": {
+    "supbrExtPrimaryWitnessMatrix": {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supbr-ext-primary-witness-matrix.v1.json",
+      "lfSha256": "5f77fc81448622af4aeabf89e93c6068e22babcd2552a418dbc3c8a44d4ac254",
+      "hasCr": false
+    },
+    "supportingExtendedBlockersSpec": {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+      "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6",
+      "hasCr": false
+    },
+    "supbrJ2Wave3Profile": {
+      "path": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "lfSha256": "d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb",
+      "hasCr": false
+    },
+    "ws2_1963110": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "hasCr": false
+    },
+    "w1TongyuanE": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+      "lfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+      "hasCr": false
+    }
+  },
+  "countsDelta": {
+    "frozenWave5TargetedCells": 26,
+    "batchP2AddedCells": 2,
+    "combinedNonSupBrJ2Wave3Cells": 28,
+    "batchP2Units": [
+      {
+        "unitId": "P2:hoa_tinh:phu_the:1",
+        "cell": "hoa_tinh:phu_the",
+        "starId": "hoa_tinh",
+        "palace": "phu_the",
+        "j2Line": 597,
+        "j2Clause": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "j2LineLfSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "candidateDigestSha256": "9d9d2019b7ca4e64164a7244dd81491ad16cb4fc5584d4fc47030b7ecd7504e7",
+        "extraBlockerIds": [
+          "OD-SUPBR-EXT-01"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:phu_the:1",
+        "cell": "linh_tinh:phu_the",
+        "starId": "linh_tinh",
+        "palace": "phu_the",
+        "j2Line": 597,
+        "j2Clause": "火星鈴星入廟加吉無刑，陷地刑克。",
+        "j2LineLfSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
+        "candidateDigestSha256": "835658028edaa692e890296ad5c84b3a7210454cb694472e23cc2c9a907b094f",
+        "extraBlockerIds": [
+          "OD-SUPBR-EXT-01"
+        ]
+      }
+    ]
+  },
+  "hoaLinhCohostWitnessIntersection": {
+    "schoolId": "vn-tam-hop-default",
+    "engineFormulaNote": "vn-tam-hop-default (backend/src/engine/tuviRules.mjs) places hoa_tinh and linh_tinh moving in opposite directions, so co-hosts occur ONLY on [1, 3, 7, 9] (Dan-Ngo-Tuat and Than-Ti-Thin years only, zero co-hosts on Ty-Dau-Suu and Hoi-Mao-Mui years), differing from Toan Thu/iztro where movement differs.",
+    "cohostableBranches": [
+      1,
+      3,
+      7,
+      9
+    ],
+    "cohostBirthYearTriads": [
+      "Dan-Ngo-Tuat",
+      "Than-Ti-Thin"
+    ],
+    "zeroCohostBirthYearTriads": [
+      "Ty-Dau-Suu",
+      "Hoi-Mao-Mui"
+    ],
+    "branches": [
+      {
+        "branchId": 1,
+        "branchKey": "1_Ti",
+        "hoaTinhGrades": {
+          "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+          "WQC": "落陷",
+          "W1C": "落陷",
+          "W1V": "陷",
+          "WS3": "陷",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "linhTinhGrades": {
+          "J2": "NO_TABLE",
+          "WQC": "落陷",
+          "W1C": "落陷",
+          "W1V": "陷",
+          "WS3": "陷",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "j2_597DualStarAgreement": "PRIMARY_WITNESSES_AGREE_ON_COHOST_BRANCH",
+        "conflictDetail": null
+      },
+      {
+        "branchId": 3,
+        "branchKey": "3_Dan",
+        "hoaTinhGrades": {
+          "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+          "WQC": "庙",
+          "W1C": "OMITTED",
+          "W1V": "廟",
+          "WS3": "廟",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "linhTinhGrades": {
+          "J2": "NO_TABLE",
+          "WQC": "庙",
+          "W1C": "OMITTED",
+          "W1V": "廟",
+          "WS3": "廟",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "j2_597DualStarAgreement": "PRIMARY_WITNESSES_AGREE_ON_COHOST_BRANCH",
+        "conflictDetail": null
+      },
+      {
+        "branchId": 7,
+        "branchKey": "7_Ngo",
+        "hoaTinhGrades": {
+          "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+          "WQC": "庙",
+          "W1C": "OMITTED",
+          "W1V": "廟",
+          "WS3": "廟",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "linhTinhGrades": {
+          "J2": "NO_TABLE",
+          "WQC": "庙",
+          "W1C": "OMITTED",
+          "W1V": "廟",
+          "WS3": "廟",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "j2_597DualStarAgreement": "PRIMARY_WITNESSES_AGREE_ON_COHOST_BRANCH",
+        "conflictDetail": null
+      },
+      {
+        "branchId": 9,
+        "branchKey": "9_Than",
+        "hoaTinhGrades": {
+          "J2": "NO_PALACE_TABLE_BIRTH_YEAR_ONLY",
+          "WQC": "落陷",
+          "W1C": "OMITTED",
+          "W1V": "陷",
+          "WS3": "陷",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "linhTinhGrades": {
+          "J2": "NO_TABLE",
+          "WQC": "落陷",
+          "W1C": "OMITTED",
+          "W1V": "地",
+          "WS3": "陷",
+          "RT_disclosureOnly": "ABSENT"
+        },
+        "j2_597DualStarAgreement": "CONFLICT_MING_LINH_TINH_DI_VS_QING_XIAN",
+        "conflictDetail": "At 9_Than, hoa_tinh is 陷/落陷 across WQC/W1V/WS3, whereas linh_tinh flips polarity between Ming W1V (地, favourable vs 陷) and Qing WQC/WS3 (落陷/陷, unfavourable), with W1C omitting 申."
+      }
+    ],
+    "polarityReinforcesOptionA": "Even if co-hosted, 9_Than (申) triggers a hard Ming (W1V 地) vs Qing (WQC/WS3 落陷/陷) polarity split on linh_tinh, and W1 differs on Hỏa/Linh placement from vn-tam-hop-default; Option A fail-closed stands reinforced."
+  }
+}

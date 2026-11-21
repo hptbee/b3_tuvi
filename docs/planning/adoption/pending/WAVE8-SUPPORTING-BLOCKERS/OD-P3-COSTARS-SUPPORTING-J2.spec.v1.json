@@ -1,0 +1,1139 @@
+{
+  "schema": "b3.wave8-od-p3-costars-supporting-j2-spec/1",
+  "decisionId": "OD-P3-COSTARS",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publication": "WITHHELD",
+    "registrationStatus": "NOT_REGISTERED",
+    "interpretationAllowed": false,
+    "runtimeAuthoritySimulated": false
+  },
+  "scannedCorpus": {
+    "totalBatchesScanned": 18,
+    "declaredCostarUnitCount": 18,
+    "rawStringOnlyExceptionNotesCount": 3,
+    "rawStringOnlyUnits": [
+      {
+        "batchId": "batch-a-supctx-ready-1",
+        "unitId": "P2:huu_bat:huynh_de:1",
+        "cell": "huu_bat:huynh_de"
+      },
+      {
+        "batchId": "batch-b-supctx-ready-2",
+        "unitId": "P2:ta_phu:huynh_de:1",
+        "cell": "ta_phu:huynh_de"
+      },
+      {
+        "batchId": "batch-b-supctx-ready-2",
+        "unitId": "P2:ta_phu:phu_mau:1",
+        "cell": "ta_phu:phu_mau"
+      }
+    ],
+    "declaredUnits": [
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "unitId": "P2:hoa_tinh:quan_loc:1",
+        "starId": "hoa_tinh",
+        "palace": "quan_loc",
+        "cell": "hoa_tinh:quan_loc",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 762,
+        "j2EndLine": 762,
+        "j2LineLfSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+        "j2SpanLfSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
+        "j2SpanText": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "COSTAR_MAJOR_TU_VI_THAM_LANG"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "unitId": "P2:huu_bat:quan_loc:1",
+        "starId": "huu_bat",
+        "palace": "quan_loc",
+        "cell": "huu_bat:quan_loc",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 758,
+        "j2EndLine": 758,
+        "j2LineLfSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+        "j2SpanLfSha256": "08e3b3fbd543487d82b194505f5d33a49977f0a9de1aaedd2a54b054fbee9040",
+        "j2SpanText": "右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG_UNRESOLVED",
+          "ODD_TOKEN_MEI_TUO"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "unitId": "P2:van_xuong:phu_the:1",
+        "starId": "van_xuong",
+        "palace": "phu_the",
+        "cell": "van_xuong:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 592,
+        "j2EndLine": 592,
+        "j2LineLfSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa",
+        "j2SpanLfSha256": "8632653ec823f460cee8ff2b25284a8ec4a9d66b4cf05187ee0a566623e86faa",
+        "j2SpanText": "文昌妻少內助聰明，天機太陰同主美容，不宜陷地，加羊陀火鈴空劫深忌。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "VAN_XUONG_XIAN_NO_J2_REFERENT",
+          "COSTAR_RELATION_SCOPE"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-g-supbr-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-g-supbr-ext-gated/batch.v1.json",
+        "unitId": "P2:van_khuc:quan_loc:1",
+        "starId": "van_khuc",
+        "palace": "quan_loc",
+        "cell": "van_khuc:quan_loc",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 756,
+        "j2EndLine": 756,
+        "j2LineLfSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+        "j2SpanLfSha256": "39afac09b62bfafe2a75b8426f1724da52e273d8e57d176374d63bf529867fcf",
+        "j2SpanText": "文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS"
+        ],
+        "declaredBlockedOperands": [
+          "COSTAR_RELATION_SCOPE"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-h-supset-ext-gated-1",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-h-supset-ext-gated-1/batch.v1.json",
+        "unitId": "P2:hoa_tinh:huynh_de:1",
+        "starId": "hoa_tinh",
+        "palace": "huynh_de",
+        "cell": "hoa_tinh:huynh_de",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 573,
+        "j2EndLine": 573,
+        "j2LineLfSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869",
+        "j2SpanLfSha256": "ab8e3686985e2ca143f7b62129ef4fcfcb224c066ba72b7b20a6b2a3554d0869",
+        "j2SpanText": "火星入廟逢有吉星有一二人，加廉殺破鈴孤克。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "TAIL_VERB_PHUNG_AND_HUU",
+          "LIEM_SAT_PHA_LINH_COHOST"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-i-supset-ext-gated-2/batch.v1.json",
+        "unitId": "P2:loc_ton:menh:1",
+        "starId": "loc_ton",
+        "palace": "menh",
+        "cell": "loc_ton:menh",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 437,
+        "j2EndLine": 439,
+        "j2LineLfSha256": "4483d1688ebd9007078beb5516065f8ef82eed0769ebec8a569ff4e8c8a667ed",
+        "j2SpanLfSha256": "f5265a0df8be72727792d1ebc1fc1b0f203c740a4c02b70611f5d98532f8adc5",
+        "j2SpanText": "祿存入男命吉兇訣\n人生若遇祿存星，性格剛強百事成，官員遷兮昌曲會，滔滔衣祿顯門庭。\n祿存守命莫逢沖，陀火交加福不全，天機空劫忌相會，空門僧道得清閑。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "COSTAR_RELATION_SCOPE",
+          "HAO_KY_IDENTITY",
+          "OPPOSITE_OR_MEETING_SCOPE"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+        "unitId": "P2:ta_phu:tu_tuc:1",
+        "starId": "ta_phu",
+        "palace": "tu_tuc",
+        "cell": "ta_phu:tu_tuc",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 623,
+        "j2EndLine": 623,
+        "j2LineLfSha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176",
+        "j2SpanLfSha256": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176",
+        "j2SpanText": "左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "declaredBlockedOperands": [
+          "PHA_SAT_TOKEN",
+          "COHOST_TU_VI_THIEN_PHU_VS_SOLO"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+        "unitId": "P2:van_khuc:phu_the:1",
+        "starId": "van_khuc",
+        "palace": "phu_the",
+        "cell": "van_khuc:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 593,
+        "j2EndLine": 593,
+        "j2LineLfSha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100",
+        "j2SpanLfSha256": "e9971ba18c10863256d413a1e1e0ba966f8a77a8386dba7e66bcebcbf7182100",
+        "j2SpanText": "文曲相生會太陰諸吉星諧老，同昌曲妻妾多，加羊陀火鈴空劫忌星有克。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01"
+        ],
+        "declaredBlockedOperands": [
+          "XIANG_SHENG_OPERAND",
+          "COSTAR_RELATION_SCOPE",
+          "HAO_KY_IDENTITY"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+        "unitId": "P2:van_xuong:quan_loc:1",
+        "starId": "van_xuong",
+        "palace": "quan_loc",
+        "cell": "van_xuong:quan_loc",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 755,
+        "j2EndLine": 755,
+        "j2LineLfSha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+        "j2SpanLfSha256": "57bbff57a97ac8f0cd898dad3dc11bbc4edb599c8562e24905bfce7cd99d4569",
+        "j2SpanText": "文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。",
+        "declaredBlockerIds": [
+          "OD-D3-TUHOA",
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG_UNRESOLVED",
+          "TU_HOA_SCHOOL_VARIANT",
+          "QUYEN_LOC_IDENTITY"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+        "unitId": "P2:van_xuong:tai_bach:1",
+        "starId": "van_xuong",
+        "palace": "tai_bach",
+        "cell": "van_xuong:tai_bach",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 653,
+        "j2EndLine": 653,
+        "j2LineLfSha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+        "j2SpanLfSha256": "b88d299410387bf3a7e6720b7e90a006056da328b7f6c33bede4067d8583bfd2",
+        "j2SpanText": "文昌富足倉箱，加吉星財氣旺，巨門同富，陷地將同陀火鈴空敗寒儒輩。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "VAN_XUONG_XIAN_NO_J2_REFERENT",
+          "TAIL_VERB_DONG_UNRESOLVED",
+          "COSTAR_RELATION_SCOPE",
+          "KONG_IDENTITY_OPEN"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-l-supgrp-blocked-ext",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
+        "unitId": "P2:huu_bat:phu_the:1",
+        "starId": "huu_bat",
+        "palace": "phu_the",
+        "cell": "huu_bat:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 595,
+        "j2EndLine": 595,
+        "j2LineLfSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "j2SpanLfSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "j2SpanText": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "declaredBlockerIds": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:COSTAR_RELATION_SCOPE",
+          "EXTRA_OPERAND:TAIL_VERB_DONG",
+          "EXTRA_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ],
+        "declaredBlockedOperands": [
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG",
+          "GEOMETRIC_DIA_KIEP_INVARIANT"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-l-supgrp-blocked-ext",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
+        "unitId": "P2:ta_phu:phu_the:1",
+        "starId": "ta_phu",
+        "palace": "phu_the",
+        "cell": "ta_phu:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 595,
+        "j2EndLine": 595,
+        "j2LineLfSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "j2SpanLfSha256": "1d079b755659d574eab212496ee81255fb955d0687c0f356de2c8129def4ee12",
+        "j2SpanText": "左輔右弼諧老，加羊陀火鈴空劫貪廉同，宜年長剛強之妻。",
+        "declaredBlockerIds": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "EXTRA_OPERAND:COSTAR_RELATION_SCOPE",
+          "EXTRA_OPERAND:TAIL_VERB_DONG",
+          "EXTRA_OPERAND:GEOMETRIC_DIA_KIEP_INVARIANT",
+          "EXTENDED_DECISION:OD-SUP-VERB-HAO-01",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ],
+        "declaredBlockedOperands": [
+          "COSTAR_RELATION_SCOPE",
+          "TAIL_VERB_DONG",
+          "GEOMETRIC_DIA_KIEP_INVARIANT"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
+        "unitId": "P2:hoa_tinh:menh:1",
+        "starId": "hoa_tinh",
+        "palace": "menh",
+        "cell": "hoa_tinh:menh",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 478,
+        "j2EndLine": 480,
+        "j2LineLfSha256": "dfbd8b22727ac5f4f7a8d8eb55b20d03dcb2747e4f9114c36173ac509b9662f6",
+        "j2SpanLfSha256": "841ba938716a283770376132cae99f5033172facb69c117476887b86336ca782",
+        "j2SpanText": "火星\n火星，南鬥浮星。性剛強出眾，唇齒四肢有傷，毛發有異，形容各別。諸宮不美，惟貪狼廟旺同度，指日立邊功，為財官格， 利東南生人不利西北生人，及喜寅卯巳午生人為禍較輕，更與擎羊同垣，則繈褓災厄，孤克下局，只宜過房由外家寄養，或重拜父母方可。 女命心毒內狠外虛狡詐，淩夫克子，不守婦道，多是非，淫欲下賤。\n寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BIRTH_REGION_DONG_NAM_XI_BEI",
+          "BIRTH_YEAR_TRIAD_J2_480",
+          "COSTAR_THAM_LANG_KINH_DUONG"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
+        "unitId": "P2:kinh_duong:menh:1",
+        "starId": "kinh_duong",
+        "palace": "menh",
+        "cell": "kinh_duong:menh",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 456,
+        "j2EndLine": 459,
+        "j2LineLfSha256": "a0a572c95e22be3a2e1e42cd6bcd3ad1e4ed5b45777e762c8b4b554dc38c4d90",
+        "j2SpanLfSha256": "e0f39574cbf26645289b6a3645fc901113d7d2062231e08f1b4398cee211fdfd",
+        "j2SpanText": "擎羊入男命吉兇訣\n祿前一位安擎羊，上將逢之福祿加，更得貴人相守照，兵權萬裏壯皇家。\n擎羊守命性剛強，四墓生人福壽長，若得紫府來會合，須知財谷富倉箱。\n擎羊一曜落閑宮，陀火沖兮便是兇，更若身命同劫殺，定然夭絕在途中。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-THAN-01",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG",
+          "BIRTH_YEAR_BRANCH_SI_MU",
+          "COSTAR_RELATION_SCOPE",
+          "THAN_SCOPE_SHEN_MING"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
+        "unitId": "P2:linh_tinh:menh:1",
+        "starId": "linh_tinh",
+        "palace": "menh",
+        "cell": "linh_tinh:menh",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 484,
+        "j2EndLine": 485,
+        "j2LineLfSha256": "6133daf8ef5a2905e467415b973a391f0f606e9b098414d561a8173285045608",
+        "j2SpanLfSha256": "0623fe263eb5b68c1c650f10619ebe444dd0f322723d20a12b045ac27fc299ea",
+        "j2SpanText": "鈴星\n鈴星火，南鬥浮星。性毒形神破相，膽大出眾，宜寅午戌人權貴，亦利東南生人限行福厚，西北生人限行成敗，雖富貴亦不耐久， 入廟遇貪狼武曲，威鎮邊夷，更會紫府左右不貴即富， 如居陷地夭折破相延壽，或離祖重拜父母。 女命性剛背六親，傷夫克子，遇吉始能豐足。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+          "BIRTH_YEAR_TRIAD_YIN_WU_XU",
+          "BIRTH_REGION_DONG_NAM_XI_BEI",
+          "COSTAR_THAM_VU_TU_PHU_TA_HUU"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
+        "unitId": "P2:ta_phu:menh:1",
+        "starId": "ta_phu",
+        "palace": "menh",
+        "cell": "ta_phu:menh",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 418,
+        "j2EndLine": 420,
+        "j2LineLfSha256": "8d0aa5a125469ec9f5e9899acbbc21477c3275d5eb3d3969566e5681e22cc510",
+        "j2SpanLfSha256": "dfc8f6fc6bc406c307a7e36916456650e74e1c436f912ec6ebcb6cbf559683b4",
+        "j2SpanText": "左輔入男命吉兇訣\n左輔尊星能降福，風流敦厚通今古，紫府祿權貪武會，文官武職多清貴。\n羊陀火鈴三方照，縱有財官非吉兆，廉貞破巨更來沖，若不傷殘終是夭。",
+        "declaredBlockerIds": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
+        "declaredBlockedOperands": [
+          "ESSAY_BEFORE_J2_553_SCOPE",
+          "COSTAR_RELATION_SCOPE",
+          "QUYEN_LOC_IDENTITY",
+          "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
+        ]
+      },
+      {
+        "batchGroup": "THIRTY_CAMPAIGN_BATCHES",
+        "batchId": "batch-p1-yang-tuo-j2",
+        "batchFile": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json",
+        "unitId": "P2:kinh_duong:phu_the:1",
+        "starId": "kinh_duong",
+        "palace": "phu_the",
+        "cell": "kinh_duong:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 596,
+        "j2EndLine": 596,
+        "j2LineLfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
+        "j2SpanLfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
+        "j2SpanText": "羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。",
+        "declaredBlockerIds": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
+        ],
+        "declaredBlockedOperands": [
+          "COSTAR_RELATION_SCOPE"
+        ]
+      },
+      {
+        "batchGroup": "THIRTY_CAMPAIGN_BATCHES",
+        "batchId": "batch-p1-yang-tuo-j2",
+        "batchFile": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json",
+        "unitId": "P2:da_la:phu_the:1",
+        "starId": "da_la",
+        "palace": "phu_the",
+        "cell": "da_la:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "j2Path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "j2Line": 596,
+        "j2EndLine": 596,
+        "j2LineLfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
+        "j2SpanLfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
+        "j2SpanText": "羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。",
+        "declaredBlockerIds": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
+        ],
+        "declaredBlockedOperands": [
+          "COSTAR_RELATION_SCOPE"
+        ]
+      }
+    ]
+  },
+  "j2_596Decomposition": {
+    "affectedUnits": [
+      "P2:kinh_duong:phu_the:1",
+      "P2:da_la:phu_the:1"
+    ],
+    "source": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "line": 596,
+      "endLine": 596,
+      "text": "羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。",
+      "lfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315"
+    },
+    "threeLogicalLimbs": [
+      {
+        "limbId": "J2_596_LIMB_1",
+        "hanText": "羊陀入廟加吉星，遲娶免刑或久和",
+        "polarity": "FAVOURABLE_CONDITIONAL",
+        "starsRequired": "kinh_duong or da_la in miao [2, 5, 8, 11] + generic auspicious costars (吉星)",
+        "blockerGates": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
+        ]
+      },
+      {
+        "limbId": "J2_596_LIMB_2",
+        "hanText": "陷地早克",
+        "polarity": "UNFAVOURABLE",
+        "starsRequired": "kinh_duong in [1, 4, 7, 10] or da_la in [3, 6, 9, 12] (supbr-j2-wave3)",
+        "blockerGates": []
+      },
+      {
+        "limbId": "J2_596_LIMB_3",
+        "hanText": "加日月巨機火鈴武殺，主生離",
+        "polarity": "UNFAVOURABLE_AGGRAVATING",
+        "mixedCostarTargets": [
+          {
+            "starId": "thai_duong",
+            "category": "MAJOR",
+            "han": "日"
+          },
+          {
+            "starId": "thai_am",
+            "category": "MAJOR",
+            "han": "月"
+          },
+          {
+            "starId": "cu_mon",
+            "category": "MAJOR",
+            "han": "巨"
+          },
+          {
+            "starId": "thien_co",
+            "category": "MAJOR",
+            "han": "機"
+          },
+          {
+            "starId": "hoa_tinh",
+            "category": "SUPPORTING",
+            "han": "火"
+          },
+          {
+            "starId": "linh_tinh",
+            "category": "SUPPORTING",
+            "han": "鈴"
+          },
+          {
+            "starId": "vu_khuc",
+            "category": "MAJOR",
+            "han": "武"
+          },
+          {
+            "starId": "that_sat",
+            "category": "MAJOR",
+            "han": "殺"
+          }
+        ],
+        "blockerGates": [
+          "OD-P3-COSTARS"
+        ]
+      }
+    ],
+    "supEx1NonExclusionRule": "MDC-SUPCTX/1#SUP-EX1 resolves co-host/opposite-palace modifiers; it NEVER suppresses an independent unfavourable aggravating limb. Under OD-INTERP-01, Limb 3 (6 major + 2 supporting stars causing sinh ly) cannot be excised to force Limb 1 releasable.",
+    "empiricalCastReachabilityProof": {
+      "verifiedAll32CombinationsReachable": true,
+      "missingCount": 0,
+      "kinhDaMiaoBranches": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "kinhXianBranches": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "daXianBranches": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "witnesses": {
+        "kinh_miao": {
+          "thai_duong": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 1,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thai_duong",
+              "thai_am"
+            ]
+          },
+          "thai_am": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 1,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thai_duong",
+              "thai_am"
+            ]
+          },
+          "cu_mon": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 9,
+              "year": 1985,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "cu_mon"
+            ]
+          },
+          "thien_co": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 6,
+              "year": 1985,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "thien_co",
+              "hoa_tinh"
+            ]
+          },
+          "hoa_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 5,
+              "year": 1985,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "hoa_tinh"
+            ]
+          },
+          "linh_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 15,
+              "month": 12,
+              "year": 1985,
+              "hour": 12,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "thien_co",
+              "linh_tinh"
+            ]
+          },
+          "vu_khuc": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 2,
+              "year": 1985,
+              "hour": 16,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "vu_khuc"
+            ]
+          },
+          "that_sat": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 8,
+              "month": 3,
+              "year": 1985,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 5,
+            "observedMixedCostars": [
+              "that_sat"
+            ]
+          }
+        },
+        "kinh_xian": {
+          "thai_duong": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 8,
+              "month": 2,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "thai_duong"
+            ]
+          },
+          "thai_am": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 3,
+              "year": 1986,
+              "hour": 14,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 7,
+            "observedMixedCostars": [
+              "thai_am",
+              "hoa_tinh"
+            ]
+          },
+          "cu_mon": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 2,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "cu_mon",
+              "thien_co"
+            ]
+          },
+          "thien_co": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 2,
+              "year": 1984,
+              "hour": 18,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "cu_mon",
+              "thien_co"
+            ]
+          },
+          "hoa_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 4,
+              "year": 1984,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "hoa_tinh"
+            ]
+          },
+          "linh_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 10,
+              "year": 1984,
+              "hour": 10,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "linh_tinh"
+            ]
+          },
+          "vu_khuc": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 3,
+              "year": 1984,
+              "hour": 20,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "vu_khuc",
+              "that_sat"
+            ]
+          },
+          "that_sat": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 3,
+              "year": 1984,
+              "hour": 20,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 4,
+            "observedMixedCostars": [
+              "vu_khuc",
+              "that_sat"
+            ]
+          }
+        },
+        "da_miao": {
+          "thai_duong": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 6,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thai_duong",
+              "thai_am",
+              "linh_tinh"
+            ]
+          },
+          "thai_am": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 6,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thai_duong",
+              "thai_am",
+              "linh_tinh"
+            ]
+          },
+          "cu_mon": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 3,
+              "year": 1984,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "cu_mon"
+            ]
+          },
+          "thien_co": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 2,
+              "year": 1984,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thien_co"
+            ]
+          },
+          "hoa_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 4,
+              "year": 1984,
+              "hour": 2,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "cu_mon",
+              "hoa_tinh"
+            ]
+          },
+          "linh_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 6,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "thai_duong",
+              "thai_am",
+              "linh_tinh"
+            ]
+          },
+          "vu_khuc": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 8,
+              "month": 6,
+              "year": 1984,
+              "hour": 6,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "linh_tinh",
+              "vu_khuc"
+            ]
+          },
+          "that_sat": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 2,
+              "year": 1984,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 2,
+            "observedMixedCostars": [
+              "that_sat"
+            ]
+          }
+        },
+        "da_xian": {
+          "thai_duong": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 15,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 12,
+            "observedMixedCostars": [
+              "thai_duong"
+            ]
+          },
+          "thai_am": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 1,
+              "year": 1984,
+              "hour": 0,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 12,
+            "observedMixedCostars": [
+              "thai_am"
+            ]
+          },
+          "cu_mon": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 8,
+              "month": 2,
+              "year": 1985,
+              "hour": 20,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 3,
+            "observedMixedCostars": [
+              "thai_duong",
+              "cu_mon"
+            ]
+          },
+          "thien_co": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 3,
+              "year": 1985,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 3,
+            "observedMixedCostars": [
+              "thai_am",
+              "thien_co"
+            ]
+          },
+          "hoa_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 5,
+              "year": 1985,
+              "hour": 2,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 3,
+            "observedMixedCostars": [
+              "hoa_tinh"
+            ]
+          },
+          "linh_tinh": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 22,
+              "month": 8,
+              "year": 1985,
+              "hour": 8,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 3,
+            "observedMixedCostars": [
+              "linh_tinh"
+            ]
+          },
+          "vu_khuc": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 8,
+              "month": 6,
+              "year": 1985,
+              "hour": 2,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 3,
+            "observedMixedCostars": [
+              "hoa_tinh",
+              "vu_khuc"
+            ]
+          },
+          "that_sat": {
+            "input": {
+              "name": "w8-j2-596-witness",
+              "day": 2,
+              "month": 1,
+              "year": 1984,
+              "hour": 22,
+              "gender": "nam"
+            },
+            "phuTheBranchId": 12,
+            "observedMixedCostars": [
+              "that_sat"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ownerDecisionOptions": [
+    {
+      "optionId": "OPTION_A_RECOMMENDED_DEFAULT",
+      "title": "Keep All OD-P3-COSTARS / COSTAR_RELATION_SCOPE Units Fail-Closed UNRESOLVED",
+      "action": "Leave all 18 declared units WITHHELD/NOT_REGISTERED until explicit P3 mixed-star co-star semantics are authored and adopted.",
+      "recommended": true
+    },
+    {
+      "optionId": "OPTION_B",
+      "title": "Author & Adopt Explicit Mixed-Star P3 Co-Star Predicate Contract (MDC-P3-COSTARS/1)",
+      "action": "Define exact single-star vs pair/set co-host vs trine/opposite vs flanking scope across MAJOR + SUPPORTING costars and bind mixed-limb evaluation.",
+      "recommended": false
+    }
+  ]
+}
