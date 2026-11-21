@@ -1,0 +1,498 @@
+{
+  "schema": "b3.wave8-dau-quan-natal-vs-annual-d7-spec/1",
+  "boundaryId": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+  "contract": "MDC-D7/1",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publication": "WITHHELD",
+    "registrationStatus": "NOT_REGISTERED",
+    "interpretationAllowed": false,
+    "runtimeAuthoritySimulated": false,
+    "d7Wave2BoundaryStatus": "INERT_NOT_ADOPTED",
+    "d7ConventionAdoptionStatus": "NOT_ADOPTED",
+    "nguyetHanAdoptionStatus": "BLOCKED"
+  },
+  "pinnedFrozenD7Files": {
+    "d7DecisionRecord": {
+      "path": "docs/planning/adoption/pending/D7/D7.decision-record.md",
+      "lfSha256": "7f1d2009bf3b559d94a30fef495abc0a9822fe0dcadeaf6ae0759228ccfa7d49",
+      "hasCr": false
+    },
+    "d7AdoptionStaged": {
+      "path": "docs/planning/adoption/pending/D7/D7.adoption.v2.staged.json",
+      "lfSha256": "7847a7f67dedbecd271aa55b8a9a474c28ffc313f96a4fef3f0ef68398fc7ea5",
+      "hasCr": false
+    },
+    "derivedJuan2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hasCr": false
+    }
+  },
+  "boundaryLockSnapshot": {
+    "contract": "MDC-D7/1",
+    "boundaryId": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+    "status": "INERT_NOT_ADOPTED",
+    "adoptedByD7Ln1": false,
+    "natalEngineFormula": {
+      "file": "backend/src/engine/tuviRules.mjs",
+      "expression": "fixChi(thaiTuePos - anSaoMonth + hour)",
+      "sourceConvention": "Tan Bien section 8.35 (birth-year Thai Tue anchor, fixed natal palace)",
+      "reachableBranches": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "defaultUnchanged": true
+    },
+    "classicalAnnualTransitFormula": {
+      "expression": "fixChi(viewingYearBranch - anSaoMonth + hour)",
+      "sourceWitness": "Toan Thu quyen 2 (11 non-Menh transit clauses)",
+      "coincidesWithNatalYearsPer12": 1,
+      "divergesFromNatalYearsPer12": 11,
+      "implicatesBlockedNguyetHan": [
+        "tai_bach",
+        "quan_loc"
+      ]
+    },
+    "gatedPalaces": [
+      "huynh_de",
+      "phu_the",
+      "tu_tuc",
+      "tai_bach",
+      "tat_ach",
+      "thien_di",
+      "no_boc",
+      "quan_loc",
+      "dien_trach",
+      "phuc_duc",
+      "phu_mau"
+    ],
+    "crossPalaceNatalReferences": {
+      "phu_the": "NATAL_PHU_THE_CROSS_PALACE_CONDITION",
+      "tat_ach": "BEN_SHENG_REN_YOU_WEI_JI_OPERAND"
+    },
+    "sa09QuanLocSplit": {
+      "cell": "dau_quan:quan_loc",
+      "classicalTemporalLine": 764,
+      "tanBienNatalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+      "tanBienStatus": "METADATA_ONLY_OD_SRC_TB_01"
+    }
+  },
+  "runtimeTemporalConventions": {
+    "luuThaiTueQuanshu": {
+      "id": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+      "adoption": "NOT_ADOPTED",
+      "decisionRefs": [
+        "D-7",
+        "MDC-D7/1#D7-LN1",
+        "E-A9-04",
+        "P7-T01",
+        "docs/planning/OD_P7_T01_SCOPE_DECISION.md"
+      ],
+      "school": "Toàn Thư (Minh/Thanh); Trung Châu variant not applied"
+    },
+    "nguyetHan": {
+      "id": "NGUYET_HAN",
+      "adoption": "BLOCKED",
+      "decisionRefs": [
+        "E-A9-04",
+        "U-06"
+      ]
+    }
+  },
+  "empirical12x12Proof": {
+    "checkedNatalEngineStates": 1728,
+    "engineMismatchCount": 0,
+    "checkedYearBranchPairs": 144,
+    "coincidingYearPairs": 12,
+    "divergingYearPairs": 132,
+    "coincidesRatio": "12/144",
+    "divergesRatio": "132/144"
+  },
+  "sa09Group2QuanLocSplit": {
+    "cell": "dau_quan:quan_loc",
+    "classicalTemporalLine": 764,
+    "tanBienNatalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+    "tanBienStatus": "METADATA_ONLY_OD_SRC_TB_01",
+    "note": "Toan Thu J2:764 (temporal 其年月) and Tan Bien T1-3.51 (natal metadata-only under OD-SRC-TB-01) remain strictly separated without double-counting."
+  },
+  "d7Ln1NonUnlockLock": "Adopting MDC-D7/1#D7-LN1 unlocks ONLY the LUU_THAI_TUE viewing-year pointer (zero palace rotation). It does NOT unlock temporal Dau Quan transit evaluation or NGUYET_HAN; all 11 Batch P4 units remain UNRESOLVED/WITHHELD.",
+  "nonMenhClauseCount": 11,
+  "nonMenhClauses": [
+    {
+      "unitId": "P2:dau_quan:huynh_de:1",
+      "palace": "huynh_de",
+      "cell": "dau_quan:huynh_de",
+      "j2Line": 575,
+      "j2LineLfSha256": "8af32a4a6ef8588bc9f337de3109ebd548ed322347caf6700af90f7c93fddfe3",
+      "j2ClauseText": "鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，逢兇殺有刑者不見刑主有兄弟爭鬥。",
+      "temporalGranularity": "ANNUAL_TRANSIT",
+      "temporalTextMarkers": [
+        "過度",
+        "一年"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇殺",
+        "有刑者",
+        "逢"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "XIONG_SHA_UNRESOLVED_TOKEN",
+        "EXCEPTION_HUU_HINH_GIA_NOT_HINH"
+      ],
+      "candidateDigestSha256": "57bac2a9f7d5e9adfc6db0386771597695183f167f560ae875c458114f797c4e",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:phu_the:1",
+      "palace": "phu_the",
+      "cell": "dau_quan:phu_the",
+      "j2Line": 599,
+      "j2LineLfSha256": "19775bd0aa4efe26addbe033cb9f3733598174c244384937fcd15957eec93782",
+      "j2ClauseText": "鬥君過度在妻宮逢吉星妻妾美無災克，逢惡星妻妾有災厄，又看人本命妻宮若克妻者的主其年刑傷妻妾，若不克者可斷其年有災。",
+      "temporalGranularity": "ANNUAL_TRANSIT",
+      "temporalTextMarkers": [
+        "過度",
+        "其年"
+      ],
+      "crossPalaceNatalRef": "NATAL_PHU_THE_CROSS_PALACE_CONDITION",
+      "unresolvedTokens": [
+        "惡星",
+        "逢",
+        "本命妻宮若克妻者"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D2/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SUP-EXING-EX-01",
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "EXING_SET_SCOPE",
+        "NATAL_PHU_THE_CROSS_PALACE_CONDITION"
+      ],
+      "candidateDigestSha256": "b2337d0e4a2eeea8d231156b3299b45af3587049bb783abd08b593fc2de9ac08",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:tu_tuc:1",
+      "palace": "tu_tuc",
+      "cell": "dau_quan:tu_tuc",
+      "j2Line": 632,
+      "j2LineLfSha256": "a8b5c6af6c336af86db4daa259447eb311849d9d88ac52028d8349f04cc4f830",
+      "j2ClauseText": "鬥君在子女宮過度，逢吉子女昌盛，逢兇刑克或子破家。",
+      "temporalGranularity": "TRANSIT_OVER_PASS_IMPLICIT_PERIOD",
+      "temporalTextMarkers": [
+        "過度"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "逢"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "XIONG_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "61df368df08bccb217871fabef1febad7a7b61a825ad66215dcea1a21cf0ba63",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:tai_bach:1",
+      "palace": "tai_bach",
+      "cell": "dau_quan:tai_bach",
+      "j2Line": 662,
+      "j2LineLfSha256": "1eba43404d3d04fdae5d2e028f669e1319378b22b60a1ce570c9f83d6bb41a9c",
+      "j2ClauseText": "鬥君遇吉其月發財。遇兇惡空劫耗忌星其月損財，招口舌官非為財而逃。",
+      "temporalGranularity": "MONTHLY_TRANSIT",
+      "temporalTextMarkers": [
+        "其月"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇惡",
+        "空劫",
+        "耗忌星",
+        "遇"
+      ],
+      "nguyetHanOverlap": true,
+      "extraBlockerIds": [
+        "MDC-D3/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SUP-EXING-EX-01",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "HAO_KY_IDENTITY",
+        "KONG_JIE_AND_HAO_JI_SET",
+        "XIONG_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "cced21e2babd009ddc3ab52b9ed2100209e008fcef22983682fea5d138d2d0fd",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:tat_ach:1",
+      "palace": "tat_ach",
+      "cell": "dau_quan:tat_ach",
+      "j2Line": 686,
+      "j2LineLfSha256": "714542f9160e2e8f00965b45dc4627ac20c2784e6d6cd82e31853091c3eab592",
+      "j2ClauseText": "鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+      "temporalGranularity": "ANNUAL_TRANSIT",
+      "temporalTextMarkers": [
+        "其年"
+      ],
+      "crossPalaceNatalRef": "BEN_SHENG_REN_YOU_WEI_JI_OPERAND",
+      "unresolvedTokens": [
+        "兇殺",
+        "遇",
+        "本生人有畏忌"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SUP-NATAL-HOST-SENSITIVITY",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "XIONG_SHA_UNRESOLVED_TOKEN",
+        "BEN_SHENG_REN_YOU_WEI_JI_OPERAND"
+      ],
+      "candidateDigestSha256": "488cfb401394f5ad70d73b8e459427b60b595c4729be37a4a05531c4c0f26dd6",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:thien_di:1",
+      "palace": "thien_di",
+      "cell": "dau_quan:thien_di",
+      "j2Line": 711,
+      "j2LineLfSha256": "4f1b4be2493cb98745ed58a7ede2ba977fd447f70d06a719af2de25a91a58fcb",
+      "j2ClauseText": "鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "temporalGranularity": "TRANSIT_OVER_PASS_IMPLICIT_PERIOD",
+      "temporalTextMarkers": [
+        "過度"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇殺",
+        "遇"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "XIONG_SHA_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "7bacfe7e7776eb46f5d43abd2a0bfb6f453ae178561c6855f2f3466d22d12f2b",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:no_boc:1",
+      "palace": "no_boc",
+      "cell": "dau_quan:no_boc",
+      "j2Line": 736,
+      "j2LineLfSha256": "b588f68e07c9297a54d2b185073d97dd59c0fb6b412fcc0291bafa596d2eb918",
+      "j2ClauseText": "鬥君過度逢吉星則奴仆歸順。逢兇忌耗殺或恨主而走，或兇奴仆而招是非。",
+      "temporalGranularity": "TRANSIT_OVER_PASS_IMPLICIT_PERIOD",
+      "temporalTextMarkers": [
+        "過度"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇忌耗殺",
+        "逢"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D3/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "HAO_KY_IDENTITY",
+        "XIONG_SHA_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "321f5e7437d49929dfab9a961687886b5407d57f09982f524d59bdbcc9b27beb",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:quan_loc:1",
+      "palace": "quan_loc",
+      "cell": "dau_quan:quan_loc",
+      "j2Line": 764,
+      "j2LineLfSha256": "c48007d509ec1822c43f5ebccb8c90b4f6310942052844e84ae5591053216bf2",
+      "j2ClauseText": "鬥君遇吉其年月財官旺，逢兇忌財官不顯達，有勞祿奔波。",
+      "temporalGranularity": "ANNUAL_AND_MONTHLY_TRANSIT",
+      "temporalTextMarkers": [
+        "其年月"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇忌",
+        "遇"
+      ],
+      "nguyetHanOverlap": true,
+      "extraBlockerIds": [
+        "MDC-D3/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SRC-TB-01",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "HAO_KY_IDENTITY",
+        "XIONG_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "2ed824ef57793fee4bbd81e0a2d4b19205bb41be5865ea85659478625f53e139",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:dien_trach:1",
+      "palace": "dien_trach",
+      "cell": "dau_quan:dien_trach",
+      "j2Line": 788,
+      "j2LineLfSha256": "8c043363f58268b3c0590317baa568224ca779827b00edb8f226d11cf29739a5",
+      "j2ClauseText": "鬥君過度遇吉星其年田產倍進，逢兇殺忌耗退敗。",
+      "temporalGranularity": "ANNUAL_TRANSIT",
+      "temporalTextMarkers": [
+        "過度",
+        "其年"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "兇殺忌耗",
+        "遇",
+        "逢"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D3/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "HAO_KY_IDENTITY",
+        "XIONG_SHA_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "84c160f5887dcb6d2184fc3faccc1755d7d53ea4131c7e2e593a7a9350b1f52e",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:phuc_duc:1",
+      "palace": "phuc_duc",
+      "cell": "dau_quan:phuc_duc",
+      "j2Line": 815,
+      "j2LineLfSha256": "96ff18666bf230caab88f06577acb5b771e7ae790443a56d1acaa88f32500744",
+      "j2ClauseText": "鬥君遇吉其年安靜，逢殺不寧。",
+      "temporalGranularity": "ANNUAL_TRANSIT",
+      "temporalTextMarkers": [
+        "其年"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "殺",
+        "遇",
+        "逢"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO"
+      ],
+      "candidateDigestSha256": "4bbd492bb3e72f83499efaa096195cac77d0d8e0a4c684b0e9fdefc18270677e",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    },
+    {
+      "unitId": "P2:dau_quan:phu_mau:1",
+      "palace": "phu_mau",
+      "cell": "dau_quan:phu_mau",
+      "j2Line": 846,
+      "j2LineLfSha256": "06b19526fc3e542775aed0ec983b6cea4d575b7255d5ee8f88056d67453fd343",
+      "j2ClauseText": "鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。",
+      "temporalGranularity": "TRANSIT_OVER_PASS_IMPLICIT_PERIOD",
+      "temporalTextMarkers": [
+        "過度"
+      ],
+      "crossPalaceNatalRef": null,
+      "unresolvedTokens": [
+        "逢",
+        "遇"
+      ],
+      "nguyetHanOverlap": false,
+      "extraBlockerIds": [
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "extraBlockedOperands": [
+        "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
+        "TAIL_VERB_PHUNG_OR_NGO",
+        "XIONG_UNRESOLVED_TOKEN"
+      ],
+      "candidateDigestSha256": "122918cced30d60b2640bb31badc69557de9c728717e5f39cb060d2aea9122a2",
+      "statusUnderD7Ln1": "UNRESOLVED_WITHHELD"
+    }
+  ]
+}

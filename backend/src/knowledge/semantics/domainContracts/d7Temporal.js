@@ -57,3 +57,112 @@ export function d7ConventionAdoption(conventionId, staticAdoption, capability) {
     try { keys = activeDecisions(capability); } catch { keys = new Set(); }
     return keys.has(key) && lanes[key] === DECISION_LANES.V2 ? 'OWNER_ADOPTED' : staticAdoption;
 }
+
+/**
+ * Inert boundary lock isolating natal Dau Quan placement from classical Quan Thu annual/monthly transit prose (no Han characters).
+ * Adopting MDC-D7/1#D7-LN1 (Luu Thai Tue pointer only) leaves all 11 non-Menh Dau Quan clauses UNRESOLVED.
+ */
+export const D7_DAU_QUAN_BOUNDARY_LOCK = deepFreeze({
+    contract: D7_CONTRACT,
+    boundaryId: 'MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL',
+    status: 'INERT_NOT_ADOPTED',
+    adoptedByD7Ln1: false,
+    natalEngineFormula: {
+        file: 'backend/src/engine/tuviRules.mjs',
+        expression: 'fixChi(thaiTuePos - anSaoMonth + hour)',
+        sourceConvention: 'Tan Bien section 8.35 (birth-year Thai Tue anchor, fixed natal palace)',
+        reachableBranches: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        defaultUnchanged: true,
+    },
+    classicalAnnualTransitFormula: {
+        expression: 'fixChi(viewingYearBranch - anSaoMonth + hour)',
+        sourceWitness: 'Toan Thu quyen 2 (11 non-Menh transit clauses)',
+        coincidesWithNatalYearsPer12: 1,
+        divergesFromNatalYearsPer12: 11,
+        implicatesBlockedNguyetHan: ['tai_bach', 'quan_loc'],
+    },
+    gatedPalaces: [
+        'huynh_de',
+        'phu_the',
+        'tu_tuc',
+        'tai_bach',
+        'tat_ach',
+        'thien_di',
+        'no_boc',
+        'quan_loc',
+        'dien_trach',
+        'phuc_duc',
+        'phu_mau',
+    ],
+    crossPalaceNatalReferences: {
+        phu_the: 'NATAL_PHU_THE_CROSS_PALACE_CONDITION',
+        tat_ach: 'BEN_SHENG_REN_YOU_WEI_JI_OPERAND',
+    },
+    sa09QuanLocSplit: {
+        cell: 'dau_quan:quan_loc',
+        classicalTemporalLine: 764,
+        tanBienNatalId: 'SUP-CTX2:dau_quan:quan_loc:T1-3.51',
+        tanBienStatus: 'METADATA_ONLY_OD_SRC_TB_01',
+    },
+});
+
+const DAU_QUAN_BOUNDARY_REASON = 'MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL';
+const fixBranch12 = (x) => {
+    let r = x % 12;
+    if (r <= 0) r += 12;
+    return r;
+};
+const isValidBranch12 = (v) => Number.isInteger(v) && v >= 1 && v <= 12;
+const safeOwnProp = (obj, key) => {
+    const desc = Object.getOwnPropertyDescriptor(obj, key);
+    return desc && Object.hasOwn(desc, 'value') ? desc.value : undefined;
+};
+
+/**
+ * Pure read-only comparison of natal Dau Quan (birth-year Thai Tue anchor) vs classical annual Dau Quan (viewing-year branch).
+ * Always stays fail-closed UNRESOLVED with interpretationAllowed: false.
+ */
+export function computeNatalVsAnnualDauQuanBoundary(input = {}) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+        return deepFreeze({
+            valid: false,
+            natalBranchId: null,
+            annualBranchId: null,
+            coincides: null,
+            resolution: 'UNRESOLVED',
+            reasonCode: DAU_QUAN_BOUNDARY_REASON,
+            interpretationAllowed: false,
+        });
+    }
+    const birthYearBranch = safeOwnProp(input, 'birthYearBranch');
+    const viewingYearBranch = safeOwnProp(input, 'viewingYearBranch');
+    const anSaoMonth = safeOwnProp(input, 'anSaoMonth');
+    const birthHour = safeOwnProp(input, 'birthHour');
+    if (
+        !isValidBranch12(birthYearBranch)
+        || !isValidBranch12(viewingYearBranch)
+        || !isValidBranch12(anSaoMonth)
+        || !isValidBranch12(birthHour)
+    ) {
+        return deepFreeze({
+            valid: false,
+            natalBranchId: null,
+            annualBranchId: null,
+            coincides: null,
+            resolution: 'UNRESOLVED',
+            reasonCode: DAU_QUAN_BOUNDARY_REASON,
+            interpretationAllowed: false,
+        });
+    }
+    const natalBranchId = fixBranch12(birthYearBranch - anSaoMonth + birthHour);
+    const annualBranchId = fixBranch12(viewingYearBranch - anSaoMonth + birthHour);
+    return deepFreeze({
+        valid: true,
+        natalBranchId,
+        annualBranchId,
+        coincides: natalBranchId === annualBranchId,
+        resolution: 'UNRESOLVED',
+        reasonCode: DAU_QUAN_BOUNDARY_REASON,
+        interpretationAllowed: false,
+    });
+}
