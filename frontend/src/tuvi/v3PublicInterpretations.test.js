@@ -14,19 +14,19 @@ it('rejects incomplete conditions/cautions, private fields, malformed states/ide
  for(const attack of attacks){const d=payload();attack(d);expect(normalizeV3PublicInterpretations(d,selection)).toEqual({status:'invalid_response'});}
  const privateTexts=["backend/src/private.js", "scripts/release/private.json", "frontend/src/private.js", "src/private.json", ".b3/review.json", "../private/review.json", "/workspace/review.json", "/etc/private.json", "/private", "C:\\private\\review.json", "C:/private/review.json", "\\\\server\\private\\review.json", "\\private\\review.json", "file:///workspace/review.json", "P3-I-011", "LuậnP3-I-011", "P3-F-PRIVATE", "P5-C-HOUR-PARITY", "P5-G-PRIVATE", "P1:private", "P7:private", "REL-R-03", "CSI-v1-private", "v3u-private"];
  privateTexts.push('P2M3:pha_quan:menh:04a','p2m3:pha_quan:menh:04a','LuậnP2M3:pha_quan:menh:04a','M3:menh:thien_dong:02','m3:menh:thien_dong:02','LuậnM3:menh:thien_dong:02');
- privateTexts.push('CSI-D-056','CLM-01','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','CLM-01.2');
+ privateTexts.push('CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','CLM-01.2','ai-reviews');
  const publicTextFields=['paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi'];
  for(const privateText of privateTexts)for(const field of publicTextFields){
   const d=payload(),text=`Tham khảo ${privateText} trong hồ sơ.`;d.interpretations[0][field]=field==='paragraphs'?[text]:text;
   expect(normalizeV3PublicInterpretations(d,selection),`${field}: ${privateText}`).toEqual({status:'invalid_response'});
  }
- for(const bareToken of ['CSI-D-056','CLM-01','CLM-01.2','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10'])for(const field of publicTextFields){
+ for(const bareToken of ['CSI-D-056','CSI-v','CSI-v1-','CSI-D-','P2S:foo:bar:1','CLM-01','CLM-01.2','DE-P2-01','B3-ADJ-v1-016','MDC-SUPCTX/1','MDC-P2SETS/1#P2-JI','MDC-D3/1#L-10','MDC-P2SETS/1.2','ai-reviews'])for(const field of publicTextFields){
   const d=payload();d.interpretations[0][field]=field==='paragraphs'?[bareToken]:bareToken;
   expect(normalizeV3PublicInterpretations(d,selection),`bare ${field}: ${bareToken}`).toEqual({status:'invalid_response'});
  }
  const prose=payload();for(const field of publicTextFields)prose.interpretations[0][field]=field==='paragraphs'?['Theo sách cổ, cát/hung và “phúc mỏng” giữ nguyên sắc thái.']:'Theo sách cổ, cát/hung và “phúc mỏng” giữ nguyên sắc thái.';
  expect(normalizeV3PublicInterpretations(prose,selection).status).toBe('available');
- const adoptedDisclosure=payload();adoptedDisclosure.interpretations[0].cautionVi='Chỉ hiển thị sau khi các quyết định (MDC-P2SETS/1, MDC-D3/1, MDC-P2BR/1) có hiệu lực.';
+ const adoptedDisclosure=payload();adoptedDisclosure.interpretations[0].cautionVi='Chỉ hiển thị sau khi các quyết định (MDC-P2SETS/1, MDC-D3/1, MDC-P2BR/1.) có hiệu lực.';
  expect(normalizeV3PublicInterpretations(adoptedDisclosure,selection).status).toBe('available');
  let read=false;const bad=payload();Object.defineProperty(bad.interpretations[0],'conditionVi',{enumerable:true,get(){read=true;return 'leak';}});expect(normalizeV3PublicInterpretations(bad,selection).status).toBe('invalid_response');expect(read).toBe(false);
 });

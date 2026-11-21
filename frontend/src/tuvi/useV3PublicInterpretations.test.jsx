@@ -42,3 +42,21 @@ it('retry() after an error refetches and recovers without retaining stale error 
  expect(view.result.current.interpretations).toHaveLength(1);
  expect(loader).toHaveBeenCalledTimes(2);
 });
+it('clears stale failed state to loading immediately when revisiting the same star/chart after deselecting',async()=>{
+ const calls=[];const loader=vi.fn((input,selection,options)=>new Promise(resolve=>calls.push({input,selection,...options,resolve})));
+ const chart={};
+ const view=renderHook(({active})=>useV3PublicInterpretations(active?chart:null,birth,selection,loader),{initialProps:{active:true}});
+ await waitFor(()=>expect(calls).toHaveLength(1));
+ await act(async()=>calls[0].resolve({status:'unavailable'}));
+ expect(view.result.current.status).toBe('error');
+ view.rerender({active:false});
+ expect(view.result.current.status).toBe('ready');
+ expect(view.result.current.interpretations).toEqual([]);
+ view.rerender({active:true});
+ expect(view.result.current.status).toBe('loading');
+ await waitFor(()=>expect(calls).toHaveLength(2));
+ expect(view.result.current.status).toBe('loading');
+ await act(async()=>calls[1].resolve(result()));
+ expect(view.result.current.status).toBe('ready');
+ expect(view.result.current.interpretations).toHaveLength(1);
+});

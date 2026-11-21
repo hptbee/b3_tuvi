@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import StarMeaningPanel from './StarMeaningPanel';
+import StarMeaningPanel, { ReleasedStarKnowledge } from './StarMeaningPanel';
 
 // Synthetic UI fixtures, not approved traditional knowledge or a publication grant.
 const star = { key: '1:tu_vi', starId: 'tu_vi', name: 'Tử Vi', list: 'major', category: 'chinh_tinh', element: 'Thổ', brightness: 'M', brightnessLabel: 'Miếu' };
@@ -197,4 +197,35 @@ it('preserves differing classical multi-element rows and renders grouped major-s
   />);
   expect(screen.getByText('Thủy, Mộc')).toBeVisible();
   expect(screen.getAllByText('Có cách giải thích khác nhau giữa các nguồn')).toHaveLength(1);
+});
+
+it('renders progressive theme headings at h4/h5 (no heading-level skip under h3) while preserving h5/h6 in legacy mode', () => {
+  const withThemes = {
+    status: 'available',
+    record: {
+      ...record,
+      starId: 'that_sat',
+      displayName: 'Thất Sát',
+      themes: [
+        { key: 'quyen_uy', labelVi: 'Uy quyền quyết đoán', polarity: 'favourable', disputed: false },
+        { key: 'hinh_khac', labelVi: 'Dễ gặp hình khắc', polarity: 'cautionary', disputed: true }
+      ]
+    }
+  };
+  const { container } = render(
+    <div>
+      <h3>Kiến thức chung về sao</h3>
+      <ReleasedStarKnowledge star={{ ...star, starId: 'that_sat', name: 'Thất Sát' }} knowledge={withThemes} progressive showProvenance={false} />
+    </div>
+  );
+  expect(container.querySelector('h4')?.textContent).toBe('Chủ đề theo nguồn');
+  expect([...container.querySelectorAll('h5')].map(n => n.textContent)).toEqual(['Chủ đề cát', 'Chủ đề cần lưu ý']);
+  expect(container.querySelector('h6')).toBeNull();
+
+  const panel = show({
+    star: { ...star, starId: 'that_sat', name: 'Thất Sát' },
+    knowledge: withThemes
+  });
+  expect(panel.container.querySelector('h5')?.textContent).toBe('Chủ đề theo nguồn');
+  expect([...panel.container.querySelectorAll('h6')].map(n => n.textContent)).toEqual(['Chủ đề cát', 'Chủ đề cần lưu ý']);
 });

@@ -101,6 +101,7 @@ it.each([
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
  await user.click(screen.getByRole('button',{name:'Thử lại'}));
  expect(await screen.findByText(prose)).toBeVisible();
+ expect(screen.getByRole('heading',{name:'Tướng Quân tại cung MỆNH',level:3})).toHaveFocus();
  expect(fetcher).toHaveBeenCalledTimes(2);
  expect(fetcher.mock.calls[1][0]).toMatch(/\/api\/released-interpretations\/v3$/);
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');

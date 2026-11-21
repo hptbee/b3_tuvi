@@ -2,11 +2,13 @@ import { PALACE_LABELS } from '../components/structuredAnalysisContract.js';
 import { CONTEXT_STAR_NAMES } from './publicStarIdentities.js';
 import { normalizePublicProvenance } from './publicProvenance.js';
 import { mapPublicStarIdentity } from './starKnowledge.js';
+import { PRIVATE_PUBLIC_TEXT } from './publicTextGuard.js';
 
 export const CONTEXT_POLARITIES = Object.freeze({ favourable: 'Cát', unfavourable: 'Hung', mixed: 'Cát hung lẫn lộn', neutral: 'Trung tính' });
 const exact = (value, keys) => value !== null && typeof value === 'object' && !Array.isArray(value)
   && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const plainText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 4096
+  && !PRIVATE_PUBLIC_TEXT.test(value)
   && !/[<>`]|\*\*|\]\(|&(?:#\d+|#x[\da-f]+|[a-z]+);|[\p{Cc}\p{Cf}\u2028\u2029]/iu.test(value.replace(/[\t\n\r]/g, ''));
 const invalid = () => ({ status: 'invalid_response' });
 

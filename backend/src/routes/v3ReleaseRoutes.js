@@ -11,7 +11,7 @@ export function createV3ReleaseRoutes(runtime=defaultV3Release){
   const body=req.body;
   if(Buffer.byteLength(JSON.stringify(body??null))>8192||!exact(body,['input','selection'])||!exact(body.selection,['starId','palaceId'])
    ||typeof body.selection.starId!=='string'||!getStarById(body.selection.starId)||!PALACE_FUNCTION_ORDER.includes(body.selection.palaceId)
-   ||!body.input||!Object.keys(body.input).every(k=>['name','day','month','year','hour','gender'].includes(k)))return res.status(400).json(invalid);
+   ||!body.input||typeof body.input!=='object'||Array.isArray(body.input)||!Object.keys(body.input).every(k=>['name','day','month','year','hour','gender'].includes(k)))return res.status(400).json(invalid);
   const parsed=validateChartInput(body.input);if(!parsed.ok)return res.status(400).json(invalidChartInputBody(parsed));
   return res.json(runtime.interpret(parsed.value,body.selection));
  };

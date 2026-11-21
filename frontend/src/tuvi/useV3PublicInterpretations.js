@@ -8,17 +8,23 @@ export default function useV3PublicInterpretations(chart,birth,selection,loader=
  // Use only committed calculation inputs; names are never sent or retained in this resource.
  const input=birth?Object.fromEntries(['day','month','year','hour','gender'].map(k=>[k,birth[k]])):null;
  const request=chart&&input&&!validateBirthInput({...input,name:''})&&selection?.starId&&selection?.palaceId?JSON.stringify({input,selection}):null;
+ const [token,setToken]=useState(()=>({chart,request,loader,attempt}));
+ if(token.chart!==chart||token.request!==request||token.loader!==loader||token.attempt!==attempt){
+  setToken({chart,request,loader,attempt});
+ }
  useEffect(()=>{
-  if(!request)return undefined;
-  const controller=new AbortController();let current=true;const {input,selection}=JSON.parse(request);
-  Promise.resolve().then(()=>loader(input,selection,{signal:controller.signal})).then(result=>{
-   if(current&&!controller.signal.aborted)setSnapshot({chart,request,attempt,result});
-  },()=>{if(current&&!controller.signal.aborted)setSnapshot({chart,request,attempt,result:{status:'unavailable'}});});
+  if(!token.request)return undefined;
+  const controller=new AbortController();let current=true;const {input,selection}=JSON.parse(token.request);
+  Promise.resolve()
+   .then(()=>{if(!current||controller.signal.aborted)return undefined;return token.loader(input,selection,{signal:controller.signal});})
+   .then(result=>{
+    if(result&&current&&!controller.signal.aborted)setSnapshot({token,result});
+   },()=>{if(current&&!controller.signal.aborted)setSnapshot({token,result:{status:'unavailable'}});});
   return()=>{current=false;controller.abort();};
- },[chart,request,loader,attempt]);
+ },[token]);
  if(!request)return NONE;
  const retry=()=>setAttempt(n=>n+1);
- if(snapshot?.chart!==chart||snapshot?.request!==request||snapshot?.attempt!==attempt)return {...LOADING,retry};
+ if(snapshot?.token!==token)return {...LOADING,retry};
  const result=snapshot.result;
  if(result.status!=='available')return {...FAILED,retry};
  if(result.availability==='not_evaluable')return {...UNCERTAIN,retry};

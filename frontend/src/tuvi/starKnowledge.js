@@ -2,6 +2,7 @@
 // publication and content release remain exclusively server-controlled.
 import { SUPPORTING_CLASSIFICATION_TEXT, SUPPORTING_SECTION_TITLES } from './vocabulary.js';
 import { normalizePublicProvenance } from './publicProvenance.js';
+import { isSafePublicText } from './publicTextGuard.js';
 
 const SCHEMA = 'b3.public-star-knowledge/1';
 const MAX_BODY = 65536;
@@ -13,9 +14,7 @@ const PUBLIC_STARS = Object.freeze({
   tham_lang: 'Tham Lang', cu_mon: 'Cự Môn', thien_tuong: 'Thiên Tướng', thien_luong: 'Thiên Lương',
   that_sat: 'Thất Sát', pha_quan: 'Phá Quân'
 });
-const safeString = (value, max) => typeof value === 'string' && value.trim().length > 0
-  && value.length <= max && !/[<>]/u.test(value)
-  && !Array.from(value).some(char => char.codePointAt(0) < 32 && !['\t', '\n', '\r'].includes(char));
+const safeString = (value, max) => isSafePublicText(value, max);
 const supported = id => typeof id === 'string' && Object.hasOwn(PUBLIC_STARS, id);
 const failed = () => ({ status: 'invalid_response' });
 const aborted = () => new DOMException('Request cancelled', 'AbortError');
@@ -158,14 +157,8 @@ const SUPPORTING_VERSION = 'supporting-stars-v1';
 const SECTION_ORDER = Object.freeze(['overview', 'favourable', 'unfavourable', 'conditions', 'disputes', 'limitations']);
 const OPTIONAL_SECTIONS = Object.freeze(['disputes']);
 const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'neutral']);
-// The server's safe-text rule (tab and line breaks allowed, other C0 and DEL
-// rejected), additionally rejecting C1 controls.
-const strictString = (value, max) => typeof value === 'string' && value.trim().length > 0
-  && value.length <= max && !/[<>]/u.test(value)
-  && !Array.from(value).some(char => {
-    const code = char.codePointAt(0);
-    return (code < 32 && ![9, 10, 13].includes(code)) || (code >= 0x7f && code <= 0x9f);
-  });
+// Enforces the shared leak guard and control/markup rejection across supporting-star prose and labels.
+const strictString = (value, max) => isSafePublicText(value, max);
 const THEME_KEY = /^[a-z][a-z0-9_]{2,40}$/u;
 const exactKeys = (value, required, optional = []) => object(value)
   && required.every(key => Object.hasOwn(value, key))

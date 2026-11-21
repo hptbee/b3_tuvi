@@ -5,8 +5,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROVENANCE_NOTE_VI, publicProvenance } from '../src/knowledge/stars/starContent.js';
+import { defaultStarRelease } from '../src/knowledge/stars/starReleaseV2.js';
+import { defaultSupportingStarRelease } from '../src/knowledge/stars/supportingStarRelease.js';
+import { V3_WAVE_COHORTS } from '../src/knowledge/v3Release/v3Inputs.js';
+import { releasedChartReadings } from '../src/knowledge/v3Release/v3ChartReadings.js';
+import { createPublishedP2Executor } from '../src/knowledge/v3Release/v3Execution.js';
 import {
     PUBLIC_V3_SCHEMA,
     createV3Interpreter,
@@ -14,12 +21,22 @@ import {
 } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
     PRIVATE_PUBLIC_TEXT,
+    PUBLIC_MARKUP_CONTROL,
     tokenOf,
     unitIdOf,
     validPublicContent,
     validPublicEditorial,
 } from '../src/knowledge/v3Release/v3Content.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
+import {
+    PRIVATE_PUBLIC_TEXT as FRONTEND_PRIVATE_PUBLIC_TEXT,
+    PUBLIC_MARKUP_CONTROL as FRONTEND_PUBLIC_MARKUP_CONTROL,
+} from '../../frontend/src/tuvi/publicTextGuard.js';
+import {
+    normalizeStarKnowledge,
+    normalizeSupportingStarKnowledge,
+} from '../../frontend/src/tuvi/starKnowledge.js';
+import { normalizeContextualInterpretations } from '../../frontend/src/tuvi/contextualInterpretations.js';
 import { normalizeV3PublicInterpretations } from '../../frontend/src/tuvi/v3PublicInterpretations.js';
 import { m2VuKhucCases } from './fixtures/m2VuKhucFixtures.mjs';
 
@@ -32,22 +49,37 @@ const withheldCandidates = artifact.candidates.filter((c) => c.publication !== '
 
 const FORBIDDEN_TOKENS = Object.freeze([
     'P2:tu_vi:menh:1',
+    'P2S:foo:bar:1',
     'M3:menh:tu_vi:01',
+    'CSI-v',
+    'CSI-v1-',
     'CSI-v1-001',
+    'CSI-D-',
     'CSI-D-056',
     'CLM-01',
     'DE-P2-06',
     'B3-ADJ-v1-016',
     'MDC-SUPCTX/1',
     'MDC-SUPCTX/1#S1',
+    'MDC-P2SETS/1.2',
     'v3u-abc',
     'docs/a.md',
+    'ai-reviews',
+]);
+
+const FORBIDDEN_MARKUP_CONTROL = Object.freeze([
+    '<b>bold</b>',
+    '**bold**',
+    '[link](x)',
+    '\u200b',
+    '\u0007',
 ]);
 
 const ALLOWED_DISCLOSURES = Object.freeze([
     'Theo quy ước MDC-P2SETS/1 đã thông qua.',
     'Theo quy ước MDC-D3/1 đã thông qua.',
     'Theo quy ước MDC-P2BR/1 đã thông qua.',
+    'Áp dụng MDC-P2BR/1.',
     'Cát hung đan xen theo nguyên văn, không suy diễn ngoài sách.',
 ]);
 
@@ -120,6 +152,19 @@ test('backend/frontend leak-guard parity rejects private/internal tokens and pre
         );
     }
 
+    for (const markupOrControl of FORBIDDEN_MARKUP_CONTROL) {
+        assert.match(markupOrControl.replace(/[\t\n\r]/g, ''), PUBLIC_MARKUP_CONTROL, `PUBLIC_MARKUP_CONTROL must reject ${JSON.stringify(markupOrControl)}`);
+        const badContent = { ...baseContent, cautionVi: `${baseContent.cautionVi} (${markupOrControl})` };
+        const badEditorial = { ...baseEditorial, cautionVi: `${baseEditorial.cautionVi} (${markupOrControl})` };
+        assert.equal(validPublicContent(badContent, unitId), false, `validPublicContent rejects ${JSON.stringify(markupOrControl)}`);
+        assert.equal(validPublicEditorial(badEditorial), false, `validPublicEditorial rejects ${JSON.stringify(markupOrControl)}`);
+        assert.equal(
+            normalizeV3PublicInterpretations(asDto(badContent), selection).status,
+            'invalid_response',
+            `frontend normalizeV3PublicInterpretations rejects ${JSON.stringify(markupOrControl)}`,
+        );
+    }
+
     for (const prose of ALLOWED_DISCLOSURES) {
         assert.doesNotMatch(prose, PRIVATE_PUBLIC_TEXT, `PRIVATE_PUBLIC_TEXT must allow ${prose}`);
         const okContent = { ...baseContent, relationNoticeVi: `${baseContent.relationNoticeVi} ${prose}` };
@@ -180,8 +225,8 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
                 throw new Error('SYNTHETIC_EXECUTOR_FAILURE');
             },
         });
-        assert.equal(failRuntime.warm(), true);
-        assert.equal(failRuntime.warm(), true);
+        assert.equal(failRuntime.warm(), false);
+        assert.equal(failRuntime.warm(), false);
         const failHit = failRuntime.interpret(input, selection);
         assert.equal(failFactoryCalls, 1);
         assert.equal(warnings.length, 1);
@@ -190,6 +235,32 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
         assert.deepEqual(failHit.interpretations, []);
     } finally {
         console.error = origError;
+    }
+
+    for (const invalidReturn of [null, {}]) {
+        let calls = 0;
+        const badWarnings = [];
+        const prevError = console.error;
+        console.error = (...args) => badWarnings.push(args.join(' '));
+        try {
+            const badRuntime = createV3Interpreter([sample], {
+                root: ROOT,
+                executorFactory: () => {
+                    calls += 1;
+                    return invalidReturn;
+                },
+            });
+            assert.equal(badRuntime.warm(), false);
+            assert.equal(badRuntime.warm(), false);
+            const badHit = badRuntime.interpret(input, selection);
+            assert.equal(calls, 1);
+            assert.equal(badWarnings.length, 1);
+            assert.match(badWarnings[0], /V3_EXECUTOR_INVALID/);
+            assert.equal(badHit.availability, 'not_evaluable');
+            assert.deepEqual(badHit.interpretations, []);
+        } finally {
+            console.error = prevError;
+        }
     }
 });
 
@@ -275,4 +346,118 @@ test('full 218/218 released V3 units serve on real ENGINE_CAST charts (215 serve
         assert.equal(res.availability, 'not_evaluable', `${unitId} remains fail-closed not_evaluable`);
         assert.deepEqual(res.interpretations, []);
     }
+});
+
+test('publicTextGuard.js parity enforces leak guards across main stars (14/14), supporting stars (79/79), and contextual V1 adapters', () => {
+    assert.equal(FRONTEND_PRIVATE_PUBLIC_TEXT.source, PRIVATE_PUBLIC_TEXT.source);
+    assert.equal(FRONTEND_PRIVATE_PUBLIC_TEXT.flags, PRIVATE_PUBLIC_TEXT.flags);
+    assert.equal(FRONTEND_PUBLIC_MARKUP_CONTROL.source, PUBLIC_MARKUP_CONTROL.source);
+    assert.equal(FRONTEND_PUBLIC_MARKUP_CONTROL.flags, PUBLIC_MARKUP_CONTROL.flags);
+
+    const releasedMain = defaultStarRelease.index().stars.filter((s) => s.publication.state === 'released');
+    assert.equal(releasedMain.length, 14);
+    for (const s of releasedMain) {
+        const entry = defaultStarRelease.entry(s.starId);
+        assert.equal(normalizeStarKnowledge(JSON.parse(JSON.stringify(entry)), s.starId).status, 'available', `main ${s.starId}`);
+    }
+
+    const releasedSupporting = defaultSupportingStarRelease.index().stars.filter((s) => s.publication.state === 'released');
+    assert.equal(releasedSupporting.length, 79);
+    for (const s of releasedSupporting) {
+        const entry = defaultSupportingStarRelease.entry(s.starId);
+        assert.equal(normalizeSupportingStarKnowledge(JSON.parse(JSON.stringify(entry)), s.starId).status, 'available', `supporting ${s.starId}`);
+    }
+
+    const mainSample = JSON.parse(JSON.stringify(defaultStarRelease.entry('tu_vi')));
+    const supSample = JSON.parse(JSON.stringify(defaultSupportingStarRelease.entry('loc_ton')));
+    for (const token of ['CSI-D-056', 'MDC-SUPCTX/1', 'P2S:foo:bar:1', 'ai-reviews', '**bold**', '\u200b']) {
+        const badMain = structuredClone(mainSample);
+        badMain.content.paragraphs = [`Tham khảo ${token}.`];
+        assert.deepEqual(normalizeStarKnowledge(badMain, 'tu_vi'), { status: 'invalid_response' }, `main rejects ${token}`);
+
+        const badSup = structuredClone(supSample);
+        badSup.content.sections[0].paragraphs = [`Tham khảo ${token}.`];
+        assert.deepEqual(normalizeSupportingStarKnowledge(badSup, 'loc_ton'), { status: 'invalid_response' }, `supporting rejects ${token}`);
+
+        const badCtx = {
+            schema: 'b3.public-contextual/1',
+            availability: 'released',
+            interpretations: [{
+                starId: 'tu_vi',
+                palace: 'menh',
+                polarity: 'favourable',
+                paragraphs: [`Tham khảo ${token}.`],
+                conditionVi: 'Điều kiện theo sách cổ.',
+                cautionVi: 'Lưu ý theo sách cổ.',
+                provenance: { sourceAuthentication: 'authenticated' },
+            }],
+        };
+        assert.deepEqual(normalizeContextualInterpretations(badCtx), { status: 'invalid_response' }, `contextual rejects ${token}`);
+    }
+});
+
+test('releasedChartReadings uses interpretCast once per chart (14 major stars) with exact legacy interpret fallback parity', () => {
+    const input = { day: 10, month: 3, year: 1993, hour: 12, gender: 1 };
+    let interpretCalls = 0;
+    let interpretCastCalls = 0;
+    const singleCastSpy = {
+        releasedCount: () => defaultV3Release.releasedCount(),
+        interpret: () => {
+            interpretCalls += 1;
+            throw new Error('interpret() must not be called when interpretCast() exists');
+        },
+        interpretCast: (cast, certainty, selection) => {
+            interpretCastCalls += 1;
+            return defaultV3Release.interpretCast(cast, certainty, selection);
+        },
+    };
+    const legacyWrapper = {
+        releasedCount: () => defaultV3Release.releasedCount(),
+        interpret: (birth, selection) => defaultV3Release.interpret(birth, selection),
+    };
+    const fastOut = releasedChartReadings(input, singleCastSpy);
+    const legacyOut = releasedChartReadings(input, legacyWrapper);
+    assert.equal(interpretCalls, 0);
+    assert.equal(interpretCastCalls, 14);
+    assert.deepEqual(fastOut, legacyOut);
+});
+
+function copyExecutorSourceTree(t) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b3-exec-isolation-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    fs.cpSync(path.join(ROOT, 'docs'), path.join(dir, 'docs'), { recursive: true });
+    fs.cpSync(path.join(ROOT, 'backend/src'), path.join(dir, 'backend/src'), { recursive: true });
+    return dir;
+}
+
+test('createPublishedP2Executor isolates Ref001 and Wave build failures from unrelated families', (t) => {
+    const refChart = normalizedChartOf({ day: 10, month: 3, year: 1993, hour: 12, gender: 1, name: '' });
+    const waveChart = normalizedChartOf({ day: 10, month: 1, year: 1960, hour: 4, gender: 1, name: '' });
+    const palaceChart = normalizedChartOf({ year: 1960, month: 1, day: 28, hour: 0, gender: 1, name: '' });
+    const qlChart = normalizedChartOf({ year: 1960, month: 1, day: 19, hour: 8, gender: 1, name: '' });
+
+    // 1) Remove Ref001 star-specs -> Ref001 returns null, Wave + Palace keep working cleanly
+    const refDir = copyExecutorSourceTree(t);
+    fs.unlinkSync(path.join(refDir, 'docs/knowledge/research/v3-p2-ref001-star-specs/star-specs.json'));
+    const refWarnings = [];
+    t.mock.method(console, 'error', (...args) => refWarnings.push(args.join(' ')));
+    const execWithoutRef = createPublishedP2Executor(refDir);
+    assert.equal(execWithoutRef(refChart, 'P2:vu_khuc:thien_di:2', 'COMPUTED'), null);
+    assert.equal(execWithoutRef(waveChart, 'P2M3:vu_khuc:menh:03a', 'COMPUTED')?.result, 'APPLIES');
+    assert.equal(execWithoutRef(palaceChart, 'P2:tham_lang:phu_the:1', 'COMPUTED')?.result, 'APPLIES');
+    assert.ok(refWarnings.some((w) => w.includes('V3 Ref001 registry unavailable')));
+    assert.equal(refWarnings.some((w) => w.includes('V3 wave registry unavailable') || w.includes('V3 palace-family registry unavailable')), false);
+
+    // 2) Remove Wave units -> Wave returns null, Ref001 + Palace + Quan Lộc keep working cleanly
+    const waveDir = copyExecutorSourceTree(t);
+    fs.unlinkSync(path.join(waveDir, V3_WAVE_COHORTS[0].units));
+    const waveWarnings = [];
+    t.mock.method(console, 'error', (...args) => waveWarnings.push(args.join(' ')));
+    const execWithoutWave = createPublishedP2Executor(waveDir);
+    assert.equal(execWithoutWave(waveChart, 'P2M3:vu_khuc:menh:03a', 'COMPUTED'), null);
+    assert.equal(execWithoutWave(refChart, 'P2:vu_khuc:thien_di:2', 'COMPUTED')?.result, 'APPLIES');
+    assert.equal(execWithoutWave(palaceChart, 'P2:tham_lang:phu_the:1', 'COMPUTED')?.result, 'APPLIES');
+    assert.equal(execWithoutWave(qlChart, 'P2:thai_duong:quan_loc:1', 'COMPUTED')?.result, 'APPLIES');
+    assert.ok(waveWarnings.some((w) => w.includes('V3 wave registry unavailable')));
+    assert.equal(waveWarnings.some((w) => w.includes('V3 Ref001 registry unavailable') || w.includes('V3 palace-family registry unavailable')), false);
 });

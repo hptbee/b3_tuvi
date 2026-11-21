@@ -8,7 +8,11 @@ connectDB();
 
 const app = createApp();
 const PORT = process.env.PORT || 5000;
+try {
+    defaultV3Release.warm();
+} catch (e) {
+    console.error(`V3 pre-warm failed: ${e?.message ?? e}`);
+}
 app.listen(PORT, () => {
     console.log(`Tuvi Backend Server running on port ${PORT}`);
-    setImmediate(() => defaultV3Release.warm());
 });

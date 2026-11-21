@@ -41,3 +41,24 @@ it('continuous reading retains heading focus and unique structural labels withou
   } });
   expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target) }))).toEqual([]);
 });
+
+it('continuous reading moves focus back inside the visible reading panel if a star-explorer trigger disconnects before closing', async () => {
+  const user = userEvent.setup();
+  const { container } = render(<TuViChart tuviInfo={{ menh: 2, than: 12, boxes }}
+    lunarInfo={{ lunarDay: 1, lunarMonth: 1, lunarYear: 1990 }}
+    userInfo={{ day: 15, month: 6, year: 1990, hour: 8, gender: 1 }} />);
+  await openViewOptions(user);
+  await user.click(screen.getByRole('button', { name: 'Đọc liên tục', exact: true }));
+  await user.click(screen.getByText('Tìm sao'));
+  await user.type(screen.getByRole('searchbox', { name: 'Tìm tên sao' }), 'Tử Vi');
+  await user.click(screen.getByRole('button', { name: 'Xem sao Tử Vi tại cung MỆNH' }));
+  const dialog = screen.getByRole('dialog');
+  expect(dialog).toBeInTheDocument();
+  // Disconnect the star-explorer trigger before closing the inspector.
+  await user.click(screen.getByText('Tìm sao'));
+  await user.click(within(dialog).getByRole('button', { name: 'Đóng thông tin' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  const reading = screen.getByRole('region', { name: 'Đọc cấu trúc lá số' });
+  expect(reading.contains(document.activeElement)).toBe(true);
+  expect(container.querySelector('.grid-container').contains(document.activeElement)).toBe(false);
+});

@@ -151,3 +151,21 @@ describe('one chart-scoped memory resource',()=>{
   vi.stubGlobal('fetch',vi.fn(async()=>new Response('x'.repeat(256*1024+1))));expect((await loadChartReadings(input,{})).status).toBe('unavailable');
  });
 });
+describe('ChartReadings retry focus & idle state',()=>{
+ it('focuses the section heading when retrying and renders idle neutrally without error text',async()=>{
+  const user=userEvent.setup();
+  let view;
+  const retry=vi.fn(()=>view.rerender(<ChartReadings resource={{status:'loading',retry}}/>));
+  view=render(<ChartReadings resource={{status:'unavailable',retry}}/>);
+  const btn=screen.getByRole('button',{name:'Tải lại diễn giải'});
+  await user.click(btn);
+  expect(retry).toHaveBeenCalledOnce();
+  expect(screen.getByRole('heading',{name:'Diễn giải theo cung'})).toHaveFocus();
+  view.rerender(<ChartReadings resource={normalizeChartReadings(body())}/>);
+  expect(screen.queryByRole('button',{name:'Tải lại diễn giải'})).not.toBeInTheDocument();
+  expect(screen.getByRole('heading',{name:'Diễn giải theo cung'})).toHaveFocus();
+  view.rerender(<ChartReadings resource={{status:'idle'}}/>);
+  expect(screen.queryByText(/Chưa tải được diễn giải cho lá số này/)).not.toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Chọn hoặc lập lá số để xem diễn giải theo cung.');
+ });
+});
