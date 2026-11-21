@@ -91,4 +91,25 @@ for (const period of leap.pinnacles.periods) {
     assert.equal(period.challenge.meaningStatus, 'withheld');
 }
 
+// Upper accepted birth-date boundary under an injected reference clock. The
+// complete alphabetic value set makes an empty lesson list a real result.
+// Date digits sum to 28 -> 1; ABCDEFGHI sum to 45 -> 9, vowels 15 -> 6,
+// consonants 30 -> 3. First-token 9 + calendar day 31 -> 40 -> 4.
+const boundary = calculateNumerology({ birthDate: { year: 2199, month: 12, day: 31 }, fullName: 'ABCDEFGHI' }, '2199-12-31');
+assert.deepEqual(Object.fromEntries(Object.entries(boundary.metrics).map(([key, metric]) => [key, metric.value])), {
+    lifePath: 1, birthday: 4, attitude: 7, expression: 9, soulUrge: 6, personality: 3, maturity: 1
+});
+assert.deepEqual(boundary.indicators.hiddenPassion.values, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+assert.equal(boundary.indicators.hiddenPassion.count, 1);
+assert.deepEqual(boundary.indicators.karmicLessons.values, []);
+assert.equal(boundary.indicators.balance.value, 1);
+assert.equal(boundary.indicators.rationalThought.value, 4);
+assert.deepEqual(boundary.indicators.bridges.map(item => item.value), [8, 3, 3]);
+assert.deepEqual(boundary.pinnacles.periods.map(item => item.challenge.value), [1, 1, 0, 0]);
+assert.equal(boundary.pinnacles.completedAge, 0);
+assert.equal(boundary.cycles.targetDate, '2199-12-31');
+assert.equal(boundary.cycles.yearBand.at(-1).year, 2199);
+assert.equal(boundary.cycles.months.at(-1).viewDate, '2199-12-31');
+assert.ok(boundary.cycles.months.slice(0, -1).every(item => item.viewDate === null));
+
 console.log('numerology indicators: frequency, initials, rational thought, and published-core bridges passed');

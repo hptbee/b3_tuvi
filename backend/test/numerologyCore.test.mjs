@@ -46,6 +46,28 @@ for (const total of [1, 9, 11, 22, 33, 29, 48, 999]) {
 for (const invalid of [0, -1, 1.2, NaN, Infinity, '11', Number.MAX_SAFE_INTEGER + 1]) assert.throws(() => reduceNumber(invalid, true), RangeError);
 assert.deepEqual(reduceNumber(29, true).steps, [{ input: 29, digits: [2, 9], output: 11 }]);
 assert.equal(reduceNumber(33, false).value, 6);
+// Independent arithmetic oracle for the full range of totals a 100-letter
+// name can produce. A digital root gives the non-master result without using
+// the implementation's digit-reduction loop. For 1..900, after the first
+// digit sum only 11 and 22 can be encountered as new master numbers.
+for (let total = 1; total <= 900; total++) {
+    const root = 1 + ((total - 1) % 9);
+    const firstSum = Math.floor(total / 100) + Math.floor(total / 10) % 10 + total % 10;
+    const kept = [11, 22, 33].includes(total) ? total : [11, 22].includes(firstSum) ? firstSum : root;
+    for (const keep of [false, true]) {
+        const actual = reduceNumber(total, keep);
+        assert.equal(actual.value, keep ? kept : root, `total ${total}, keep ${keep}`);
+        assert.equal(actual.rootValue, root);
+        let cursor = total;
+        for (const step of actual.steps) {
+            assert.equal(step.input, cursor);
+            assert.deepEqual(step.digits, Array.from(String(cursor), Number));
+            assert.equal(step.output, step.digits.reduce((sum, digit) => sum + digit, 0));
+            cursor = step.output;
+        }
+        assert.equal(cursor, actual.value);
+    }
+}
 const withName = calculateNumerology({ ...base, fullName: 'Nguyễn Văn An' }, today);
 assert.equal(withName.nameAnalysis.normalized, 'NGUYEN VAN AN');
 assert.equal(withName.metrics.expression.rawTotal, withName.metrics.soulUrge.rawTotal + withName.metrics.personality.rawTotal);
