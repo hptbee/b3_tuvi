@@ -412,11 +412,12 @@ test('Wave 5 Tier-1 Batches A–E (42 cohorts / 41 SOURCE_READY cells) satisfy u
   assert.equal(seenCells.size, 41);
 });
 
-test('All 42 Tier-1 candidates fail closed UNRESOLVED under live AUTHORITY_V2 and verify MATCH + negative ENGINE_CAST witnesses under requiredDecisions', () => {
+test('All 42 Tier-1 candidates reflect live AUTHORITY_V2 (MDC-SUPCTX/1 S1-S3 active, unadopted UNRESOLVED) and verify witnesses under requiredDecisions', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
+    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
 
   let totalControls = 0;
@@ -457,11 +458,11 @@ test('All 42 Tier-1 candidates fail closed UNRESOLVED under live AUTHORITY_V2 an
           assert.equal(stars.has(c.starId), ctrl.hostPresent, `${c.unitId} [${ctrlKey}] hostPresent`);
         }
 
+        const unlocked = p2Unit.requiredDecisions.every((d) => liveActive.has(d));
         const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: liveActive });
-        assert.equal(liveRes.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under live AUTHORITY_V2`);
-
         const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: reqActive });
         const expected = w.expectedStatusesUnderRequiredDecisions[ctrlKey];
+        assert.equal(liveRes.status, unlocked ? expected : 'UNRESOLVED', `${c.unitId} [${ctrlKey}] live AUTHORITY_V2 status mismatch`);
         assert.equal(simRes.status, expected, `${c.unitId} [${ctrlKey}] expected ${expected}, got ${simRes.status}`);
 
         if (simRes.status === 'MATCH' && !matchKey) matchKey = ctrlKey;

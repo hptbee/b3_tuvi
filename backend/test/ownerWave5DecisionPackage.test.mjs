@@ -233,16 +233,18 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
   assert.ok(pkgText.includes(definitionDigestV1(fd28)), 'package must record exact FD-P3-28 definitionDigestV1');
 });
 
-test('all 7 Wave 5 contracts and all 14 decision keys remain strictly INERT at runtime before genuine Owner authorization', () => {
+test('all unadopted Wave 5 decision keys remain strictly INERT at runtime while MDC-SUPCTX/1 (S1-S3) is active via OD-SUPCTX-W7-01', () => {
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
+  const supCtxActive = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
 
   for (const pkg of WAVE5_PACKAGES) {
     const c = contractById(pkg.contractId);
     assert.equal(c.status, 'AI_DECISION_PENDING_OWNER_ADOPTION');
 
     for (const rk of pkg.runtimeKeys) {
-      assert.equal(active.has(rk), false, `decision key ${rk} (${pkg.contractId}) must remain INERT before base move`);
+      const expected = supCtxActive.has(rk);
+      assert.equal(active.has(rk), expected, `decision key ${rk} (${pkg.contractId}) expected active=${expected}`);
     }
 
     if (pkg.contractId === 'MDC-SUPCTX/1') {

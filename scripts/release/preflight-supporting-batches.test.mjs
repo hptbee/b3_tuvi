@@ -148,16 +148,23 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
   assert.equal(res.publication, 'WITHHELD');
   assert.equal(res.registeredInV3Release, false);
   assert.equal(res.interpretationAllowed, false);
-  assert.deepEqual(res.authority.activeSupportingDecisions, []);
+  assert.deepEqual(res.authority.activeSupportingDecisions, [
+    'MDC-SUPCTX/1#SUP-EX1',
+    'MDC-SUPCTX/1#SUP-SOLO',
+    'MDC-SUPCTX/1#SUP-ZONE',
+  ]);
   assert.equal(res.summary.candidateCount, 12);
   assert.equal(res.summary.distinctCellCount, 12);
-  assert.equal(res.summary.authorityUnlockedCount, 0);
+  assert.equal(res.summary.authorityUnlockedCount, 2);
 
   for (const c of res.candidates) {
     assert.equal(c.publication, 'WITHHELD');
     assert.equal(c.registeredInV3Release, false);
-    assert.equal(c.authorityUnlocked, false);
-    assert.equal(c.liveAuthorityEvaluation.status, 'UNRESOLVED');
+    const unlocked = ['P2:huu_bat:no_boc:1', 'P2:hoa_tinh:quan_loc:1'].includes(c.unitId);
+    assert.equal(c.authorityUnlocked, unlocked, `${c.unitId} authorityUnlocked=${unlocked}`);
+    if (!unlocked) {
+      assert.equal(c.liveAuthorityEvaluation.status, 'UNRESOLVED');
+    }
     assert.equal(c.offlineWitnessConsistency.promotionAuthorized, false);
     assert.equal(c.offlineWitnessConsistency.consistent, true);
   }
@@ -268,14 +275,26 @@ test('Forged, mock, boolean, plain-object, Set, unfrozen, and SIMULATED_ADOPTION
   const realAuth = resolvePreflightAuthority(ROOT);
   assert.equal(Object.isFrozen(realAuth.capability), true);
 
-  // Genuine owner/combined capability is accepted and still leaves MDC-SUP* inactive
+  // Genuine owner/combined capability unlocks MDC-SUPCTX/1 (S1-S3) while leaving unadopted contracts (SUPBR/SUPGRP/SUPSET/S4) strictly INERT
   const withGenuine = preflightSupportingBatches({
     repoRoot: ROOT,
     authority: realAuth.capability,
     inlineBatches: [{ label: 'genuine.json', document: makeWave5Batch([makeValidWave5Candidate()]) }],
   });
   assert.equal(withGenuine.preflightValid, true);
-  assert.equal(withGenuine.promotionAuthorized, false);
+  assert.equal(withGenuine.promotionAuthorized, true);
+
+  const unadoptedCand = makeValidWave5Candidate({ unitId: 'P2:van_xuong:thien_di:98' });
+  unadoptedCand.conditionsAndExceptions.p2Unit.unitId = 'P2:van_xuong:thien_di:98';
+  unadoptedCand.conditionsAndExceptions.p2Unit.requiredDecisions = [DK.SUP_XIANGSHENG, DK.SUP_EX1, DK.SUP_ZONE];
+  const withUnadopted = preflightSupportingBatches({
+    repoRoot: ROOT,
+    authority: realAuth.capability,
+    inlineBatches: [{ label: 'unadopted.json', document: makeWave5Batch([unadoptedCand]) }],
+  });
+  assert.equal(withUnadopted.preflightValid, true);
+  assert.equal(withUnadopted.promotionAuthorized, false);
+  assert.equal(withUnadopted.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
 
   const simulatedCap = createSimulatedAdoption({ decisions: [...SUPPORTING_REACHABLE_DECISION_KEYS] });
   const badAuthorities = [

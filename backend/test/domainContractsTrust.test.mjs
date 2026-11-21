@@ -348,10 +348,10 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     assert.deepEqual([...code(join(root, `${DC}authorityV2.js`)).matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\/trustedBaseV2Registry\.js['"]/g)].map((m) => m[1].trim()), ['isMintedTrustedBaseV2']);
     // (That only scripts/trust/authority-v2-adapter.mjs claims the v2 trusted-base minter is the repo-wide static guard in
     // domainAuthorityV2.test.mjs; it is not restated here so this file does not name the claim.)
-    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge d539bf6e, #606; first v2 base 8bb26890, #530), never a
+    // The production lane is on only at the reviewed base: the pin is exactly the literal reviewed SHA (merge 048371b3, #854; earlier d539bf6e, #606; 8bb26890, #530), never a
     // computed value, another SHA or an expression.
     assert.deepEqual([...code(join(root, RUNTIME)).matchAll(/\bV3_DOMAIN_AUTHORITY_V2_BASE\s*=\s*([^;]*);/g)].map((m) => m[1].trim()),
-        ["'d539bf6e1f1c0464b448273265ad5457e93b8864'"]);
+        ["'048371b397227c5c585fb26be3c106e1a71eddd7'"]);
     // applicability.js takes only the capability check from the runtime (its overlay hooks verify the capability)
     assert.deepEqual([...readFileSync(join(root, APP), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), ['../domainContracts/authority.js']);
     // Only the cross-wave evaluator imports the batch, and only its owner-only entry (never the simulation entry).

@@ -29,9 +29,11 @@ test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across 
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
-    assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+    assert.equal(liveActive.has(k), true, `${k} expected active in live AUTHORITY_V2`);
   }
+  assert.equal(liveActive.has(DK.SUP_BR), false, `${DK.SUP_BR} must stay INERT in AUTHORITY_V2`);
+  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, `${DK.SUP_XIANGSHENG} must stay INERT in AUTHORITY_V2`);
 
   for (const c of [...supctx.cohorts, ...supbr.cohorts]) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
@@ -50,10 +52,11 @@ test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across 
     assert.equal(c.p2Unit?.encodeStatus, 'READY_PENDING_DECISION');
     assert.ok(Array.isArray(c.p2Unit?.requiredDecisions) && c.p2Unit.requiredDecisions.length > 0);
 
+    const unlocked = c.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
     const posInput = c.engineCastControls.positive.input ?? c.engineCastControls.positive;
     const posChart = normalizedChartCastOf(posInput).chart;
     const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive });
-    assert.equal(res.status, 'UNRESOLVED', `${c.unitId} must stay UNRESOLVED under live AUTHORITY_V2`);
+    assert.equal(res.status, unlocked ? 'MATCH' : 'UNRESOLVED', `${c.unitId} live AUTHORITY_V2 mismatch`);
   }
 
   const phuMau = supctx.cohorts.find(c => c.unitId === 'P2:loc_ton:phu_mau:1');

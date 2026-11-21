@@ -117,18 +117,21 @@ test('All 178 Wave 14 ENGINE_CAST controls fail closed INERT under live AUTHORIT
   const pkg = readJson('docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json');
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), false, `${k} must stay INERT`);
+    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
   const simAll = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 
   let controls = 0;
   for (const c of pkg.cohorts) {
+    const unlocked = (c.p2Unit.requiredDecisions ?? []).every((d) => liveActive.has(d));
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       controls += 1;
       const chart = normalizedChartCastOf(ctrl.input || ctrl).chart;
       const liveRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
-      assert.equal(liveRes.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under live AUTHORITY_V2`);
+      const expected = c.expectedStatuses?.[ctrlKey] ?? ctrl.expectedStatus ?? ctrl.expectedSimStatus;
+      assert.equal(liveRes.status, unlocked ? expected : 'UNRESOLVED', `${c.unitId} [${ctrlKey}] live AUTHORITY_V2 mismatch`);
 
       const pal = chart.palaces.find((p) => p.functionId === c.palace);
       assert.ok(pal, `${c.unitId} [${ctrlKey}] missing ${c.palace}`);
@@ -140,7 +143,6 @@ test('All 178 Wave 14 ENGINE_CAST controls fail closed INERT under live AUTHORIT
       }
 
       const simRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: simAll });
-      const expected = c.expectedStatuses?.[ctrlKey] ?? ctrl.expectedStatus ?? ctrl.expectedSimStatus;
       assert.ok(expected, `${c.unitId} [${ctrlKey}] missing expected status`);
       assert.equal(simRes.status, expected, `${c.unitId} [${ctrlKey}] expected ${expected}, got ${simRes.status} (${simRes.reasons?.join(',')})`);
     }

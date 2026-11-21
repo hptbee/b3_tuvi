@@ -289,12 +289,13 @@ function makeSyntheticZoneChart({
 // ============================================================================
 // Test 1: All 105 Batches A–N Candidates × Live AUTHORITY_V2 Fail-Closed Verification
 // ============================================================================
-test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 fail-closed verification across 379 origin engineCastControls and all 389 batch controls', () => {
+test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 verification (MDC-SUPCTX/1 S1-S3 active, unadopted UNRESOLVED) across 379 origin & 389 batch controls', () => {
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(
       LIVE_ACTIVE_DECISIONS.has(key),
-      false,
-      `Live AUTHORITY_V2 must have 0 adopted supporting decision keys (${key} must be inactive)`,
+      activeSupCtx.has(key),
+      `Live AUTHORITY_V2 mismatch for ${key}`,
     );
   }
 
@@ -313,6 +314,8 @@ test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 fail-clos
       distinctCells.add(`${candidate.starId}:${palace}`);
 
       const p2Unit = getCandidateP2Unit(candidate);
+      const expectedMap = getCandidateExpectedStatuses(candidate);
+      const unlocked = (p2Unit.requiredDecisions ?? []).every((d) => LIVE_ACTIVE_DECISIONS.has(d));
       const controlEntries = Object.entries(getCandidateControlMap(candidate));
       assert.ok(controlEntries.length >= 2, `${candidate.unitId} must have at least 2 controls`);
 
@@ -329,19 +332,35 @@ test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 fail-clos
 
         assert.notEqual(
           evalLive.status,
-          'MATCH',
-          `${candidate.unitId} [${role}] must NEVER evaluate to MATCH under live AUTHORITY_V2`,
-        );
-        assert.notEqual(
-          evalLive.status,
           'RELEASED',
           `${candidate.unitId} [${role}] must NEVER evaluate to RELEASED under live AUTHORITY_V2`,
         );
-        assert.equal(
-          evalLive.status,
-          'UNRESOLVED',
-          `Live status for ${candidate.unitId} [${role}] must fail closed to UNRESOLVED`,
-        );
+        if (unlocked) {
+          const rawExpected =
+            expectedMap[role]
+            ?? rawCtrl?.expectedStatusUnderRequiredDecisions
+            ?? rawCtrl?.expectedStatus
+            ?? rawCtrl?.expectedSimStatus
+            ?? rawCtrl?.simulatedMinimalSubsetStatus;
+          if (rawExpected) {
+            assert.equal(
+              evalLive.status,
+              normalizeExpectedStatus(rawExpected),
+              `Unlocked ${candidate.unitId} [${role}] live status mismatch`,
+            );
+          }
+        } else {
+          assert.notEqual(
+            evalLive.status,
+            'MATCH',
+            `${candidate.unitId} [${role}] must NEVER evaluate to MATCH under live AUTHORITY_V2`,
+          );
+          assert.equal(
+            evalLive.status,
+            'UNRESOLVED',
+            `Live status for ${candidate.unitId} [${role}] must fail closed to UNRESOLVED`,
+          );
+        }
       }
     }
   }
@@ -358,6 +377,8 @@ test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 fail-clos
     for (const cohort of data.cohorts) {
       originCohortCount += 1;
       const p2Unit = getCandidateP2Unit(cohort);
+      const expectedMap = getCandidateExpectedStatuses(cohort);
+      const unlocked = (p2Unit.requiredDecisions ?? []).every((d) => LIVE_ACTIVE_DECISIONS.has(d));
       const ctrlEntries = Object.entries(getCandidateControlMap(cohort));
       for (const [role, rawCtrl] of ctrlEntries) {
         originEngineCastControlCount += 1;
@@ -368,11 +389,27 @@ test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 fail-clos
           active: LIVE_ACTIVE_DECISIONS,
           profile: SUPBR_PROFILE,
         });
-        assert.equal(
-          evalLive.status,
-          'UNRESOLVED',
-          `Origin cohort ${cohort.unitId} [${role}] must fail closed to UNRESOLVED under live AUTHORITY_V2`,
-        );
+        if (unlocked) {
+          const rawExpected =
+            expectedMap[role]
+            ?? rawCtrl?.expectedStatusUnderRequiredDecisions
+            ?? rawCtrl?.expectedStatus
+            ?? rawCtrl?.expectedSimStatus
+            ?? rawCtrl?.simulatedMinimalSubsetStatus;
+          if (rawExpected) {
+            assert.equal(
+              evalLive.status,
+              normalizeExpectedStatus(rawExpected),
+              `Unlocked origin cohort ${cohort.unitId} [${role}] live status mismatch`,
+            );
+          }
+        } else {
+          assert.equal(
+            evalLive.status,
+            'UNRESOLVED',
+            `Origin cohort ${cohort.unitId} [${role}] must fail closed to UNRESOLVED under live AUTHORITY_V2`,
+          );
+        }
       }
     }
   }

@@ -36,8 +36,8 @@ test('Wave 7 Phase A supporting release queue matches committed artifacts byte-f
 
   const q = built.queueJson;
   assert.equal(q.schema, WAVE7_QUEUE_SCHEMA);
-  assert.equal(q.governance.status, 'PHASE_A_PRE_ADOPTION_INERT');
-  assert.equal(q.governance.liveAuthorityActive, false);
+  assert.equal(q.governance.status, 'PHASE_B_SUPCTX_UNLOCKED_UNREGISTERED');
+  assert.equal(q.governance.liveAuthorityActive, true);
   assert.equal(q.governance.promotionAuthorized, false);
   assert.equal(q.governance.registeredInV3Release, false);
   assert.equal(q.governance.interpretationAllowed, false);
@@ -65,6 +65,15 @@ test('Wave 7 Phase A supporting release queue matches committed artifacts byte-f
   assert.equal(q.preflightDiagnostics.distinctCellCount, 100);
   assert.equal(q.preflightDiagnostics.validationErrorCount, 0);
   assert.equal(q.preflightDiagnostics.conflictCount, 8);
+  assert.equal(q.preflightDiagnostics.authorityUnlockedCount, 28);
+  assert.deepEqual(q.preflightDiagnostics.missingDecisions, [
+    'MDC-SUPBR/1#SUP-BR',
+    'MDC-SUPCTX/1#SUP-XIANGSHENG',
+    'MDC-SUPGRP/1#SUP-GRP',
+    'MDC-SUPSET/1#SUP-JI',
+    'MDC-SUPSET/1#SUP-SHA',
+    'MDC-SUPSET/1#SUP-SISHA',
+  ]);
   assert.equal(q.preflightDiagnostics.promotionAuthorized, false);
   assert.equal(q.preparedCandidates.length, 105);
 

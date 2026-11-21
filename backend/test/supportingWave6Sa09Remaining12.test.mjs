@@ -255,9 +255,12 @@ test('Group 1: 2 authored Q1b Toan Thu QA candidates (P2:thien_hinh:menh:1, P2:t
         ctrl.oppositeStars,
       );
 
-      // Live AUTHORITY_V2 always fails closed UNRESOLVED
+      // With MDC-SUPCTX/1 S1-S3 active, unresolvedHostMatch stays UNRESOLVED (OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE) while absent-host controls evaluate NO_MATCH via Kleene short-circuit
       const liveRes = evaluateSupportingPendingUnit({ p2Unit: cand.p2Unit, chart, active: liveActive });
-      assert.equal(liveRes.status, 'UNRESOLVED');
+      assert.equal(liveRes.status, cand.expectedStatuses[ctrlKey]);
+      if (ctrlKey === 'unresolvedHostMatch') {
+        assert.equal(liveRes.status, 'UNRESOLVED');
+      }
 
       // Simulation under all reachable supporting decision keys
       const simRes = evaluateSupportingPendingUnit({ p2Unit: cand.p2Unit, chart, active: simAll });

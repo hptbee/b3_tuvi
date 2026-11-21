@@ -70,10 +70,11 @@ function assertDeepFrozen(value, seen = new Set()) {
     }
 }
 
-test('W5-SEM-01: Live AUTHORITY_V2 keeps all 9 supporting decision keys INERT and fails closed on matching charts', () => {
+test('W5-SEM-01: Live AUTHORITY_V2 keeps the 6 unadopted supporting decision keys INERT (failing closed UNRESOLVED) while S1-S3 SUPCTX keys are active', () => {
     assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 9);
+    const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
     for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
-        assert.equal(LIVE_ACTIVE.has(key), false, `${key} must remain INERT under live AUTHORITY_V2`);
+        assert.equal(LIVE_ACTIVE.has(key), activeSupCtx.has(key), `${key} live AUTHORITY_V2 mismatch`);
     }
 
     const cast = normalizedChartCastOf({ name: 'w5', day: 15, month: 5, year: 1984, hour: 4, gender: 1 }).chart;
@@ -91,8 +92,13 @@ test('W5-SEM-01: Live AUTHORITY_V2 keeps all 9 supporting decision keys INERT an
             chart: cast,
             active: LIVE_ACTIVE,
         });
-        assert.equal(res.status, 'UNRESOLVED');
-        assert.ok(res.reasons.some((r) => r.startsWith('P2_DECISION_NOT_ACTIVE:')));
+        if (activeSupCtx.has(key)) {
+            assert.equal(res.reasons?.some((r) => r.startsWith('P2_DECISION_NOT_ACTIVE:')), false);
+            assert.notEqual(res.status, 'UNRESOLVED');
+        } else {
+            assert.equal(res.status, 'UNRESOLVED');
+            assert.ok(res.reasons.some((r) => r.startsWith('P2_DECISION_NOT_ACTIVE:')));
+        }
         assertDeepFrozen(res);
     }
 });

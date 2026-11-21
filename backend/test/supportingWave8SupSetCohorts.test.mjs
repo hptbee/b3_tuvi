@@ -25,10 +25,11 @@ test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+    assert.equal(liveActive.has(k), true, `${k} expected active in AUTHORITY_V2`);
+  }
   for (const k of [
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
+    DK.SUP_XIANGSHENG,
     SUPSET_DECISION_KEYS.SUP_JI,
     SUPSET_DECISION_KEYS.SUP_SISHA,
     SUPSET_DECISION_KEYS.SUP_SHA,

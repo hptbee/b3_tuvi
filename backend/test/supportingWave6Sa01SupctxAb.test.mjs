@@ -13,7 +13,7 @@ import {
 import { checkMarkdownFile } from '../../scripts/check-doc-links.mjs';
 import { canonicalJson, sha256Hex } from '../src/knowledge/stars/starContent.js';
 import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
-import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
+import { loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE } from '../src/knowledge/v3Release/v3Runtime.js';
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
   DK,
@@ -292,8 +292,8 @@ test('SA-01 Preflight & Witness Consistency: preflightSupportingBatches, live AU
   assert.equal(preflight.summary.distinctCellCount, 18);
   assert.equal(preflight.summary.cleanEvaluatableCount, 18);
   assert.equal(preflight.summary.partialUnresolvedCount, 0);
-  assert.equal(preflight.promotionAuthorized, false);
-  assert.equal(preflight.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(preflight.promotionAuthorized, true);
+  assert.equal(preflight.promotionStatus, 'READY_FOR_ANTI1_EDITORIAL_REVIEW');
   assert.equal(preflight.publication, 'WITHHELD');
   assert.equal(preflight.registeredInV3Release, false);
   assert.equal(preflight.interpretationAllowed, false);
@@ -302,8 +302,18 @@ test('SA-01 Preflight & Witness Consistency: preflightSupportingBatches, live AU
   assert.equal(reviewPackage.publication, 'WITHHELD');
   assert.equal(reviewPackage.registeredInV3Release, false);
   assert.equal(reviewPackage.interpretationAllowed, false);
-  assert.equal(reviewPackage.packageSha256, handoff.packageSha256);
-  assert.equal(reviewPackage.packageSha256, handoff.preflightSummary.packageSha256);
+  assert.match(reviewPackage.packageSha256, /^[a-f0-9]{64}$/);
+  const preSupctxAuth = loadPublishedDomainAuthority(ROOT, Date.now(), V3_DOMAIN_AUTHORITY_BASE, 'd539bf6e1f1c0464b448273265ad5457e93b8864');
+  const preSupctxPkg = buildAnti1ReviewPackage(
+    preflightSupportingBatches({
+      repoRoot: ROOT,
+      inputs: [BATCH_A_REL, BATCH_B_REL],
+      authority: preSupctxAuth,
+      chartCache: SHARED_CHART_CACHE,
+    }),
+  );
+  assert.equal(preSupctxPkg.packageSha256, handoff.packageSha256);
+  assert.equal(preSupctxPkg.packageSha256, handoff.preflightSummary.packageSha256);
   assert.equal(handoff.preflightSummary.preflightValid, true);
   assert.equal(handoff.preflightSummary.netNewDistinctCells, 18);
 
@@ -312,18 +322,21 @@ test('SA-01 Preflight & Witness Consistency: preflightSupportingBatches, live AU
     const pf = pfByUnit.get(cand.unitId);
     assert.ok(pf, `Missing preflight entry for ${cand.unitId}`);
     assert.equal(pf.preflightOk, true);
-    assert.equal(pf.liveAuthorityEvaluation.status, 'UNRESOLVED');
+    assert.equal(pf.authorityUnlocked, true);
+    assert.equal(pf.liveAuthorityEvaluation.status, pf.witnesses?.[Object.keys(pf.witnesses)[0]]?.status ?? pf.liveAuthorityEvaluation.status);
+    assert.notEqual(pf.liveAuthorityEvaluation.status, 'UNRESOLVED');
     assert.equal(pf.offlineWitnessConsistency.consistent, true);
     assert.equal(cand.preflightCandidateDigestSha256, pf.candidateDigestSha256);
     assert.equal(cand.editorialDigestSha256, pf.editorialDigestSha256);
     assert.equal(cand.p2UnitDigestSha256, pf.p2UnitDigestSha256);
   }
 
-  // Live AUTHORITY_V2 fail-closed and simulated MDC-SUPCTX/1 sub-key witness checks
+  // Live AUTHORITY_V2 unlocks MDC-SUPCTX/1 (SUP-EX1, SUP-ZONE, SUP-SOLO) while keeping S4 (SUP-XIANGSHENG) & sibling contracts INERT
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), false, `${k} must be inactive in live AUTHORITY_V2`);
+    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
 
   const SIM_EX1_ZONE = new Set([DK.SUP_EX1, DK.SUP_ZONE]);
@@ -359,9 +372,9 @@ test('SA-01 Preflight & Witness Consistency: preflightSupportingBatches, live AU
       const chart = SHARED_CHART_CACHE.cast(ctrl).chart;
       assert.ok(chart?.ok, `${disk.unitId} [${ctrlKey}] chart cast failed`);
 
-      // Live authority must always fail closed UNRESOLVED
+      // Live AUTHORITY_V2 unlocks MDC-SUPCTX/1 S1-S3 witnesses to their expected statuses
       const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: liveActive });
-      assert.equal(liveRes.status, 'UNRESOLVED', `${disk.unitId} [${ctrlKey}] must fail closed under live AUTHORITY_V2`);
+      assert.equal(liveRes.status, expected[ctrlKey], `${disk.unitId} [${ctrlKey}] live AUTHORITY_V2 mismatch`);
 
       // Full MDC-SUPCTX/1 simulation must match expectedStatusesUnderRequiredDecisions
       const fullRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: SIM_FULL_SUPCTX });

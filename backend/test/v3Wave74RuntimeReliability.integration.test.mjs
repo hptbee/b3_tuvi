@@ -289,11 +289,14 @@ test('CSI-D-056 remediation stays intact on P2:thai_duong:quan_loc:1 across arti
 });
 
 test('the 3 RELEASED not_evaluable units stay legitimately fail-closed on positive charts and unadopted contracts stay inert', async (t) => {
-    // Unadopted contracts remain INERT on live authority
+    // Only MDC-SUPCTX/1 (SUP-EX1, SUP-SOLO, SUP-ZONE) is active among MDC-SUP*; S4 and all other unadopted contracts stay INERT
     const active = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(active) && active.length > 0);
+    const activeSup = new Set(['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-SOLO', 'MDC-SUPCTX/1#SUP-ZONE']);
     for (const id of active) {
-        assert.doesNotMatch(id, /^MDC-SUP/u, 'MDC-SUP* must stay inert');
+        if (id.startsWith('MDC-SUP')) {
+            assert.ok(activeSup.has(id), `unexpected active supporting decision: ${id}`);
+        }
         assert.doesNotMatch(id, /^MDC-D[247]\//u, 'D-2/D-4/D-7 must stay inert');
         assert.doesNotMatch(id, /QBR01A/iu, 'OD-QBR01A-01 must stay inert');
     }

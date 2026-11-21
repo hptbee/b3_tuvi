@@ -9,6 +9,7 @@ import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { activeDecisions } from '../src/knowledge/semantics/domainContracts/authority.js';
 import {
   closeDecisions,
+  DK,
   SUPPORTING_REACHABLE_DECISION_KEYS,
 } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
@@ -669,10 +670,14 @@ test('SA-12 Wave 6 semantic predicates: evaluateWave6SupportingUnitWithTrace ver
   let totalWitnessControlsChecked = 0;
 
   const liveActive = activeDecisions(loadPublishedDomainAuthority(REPO_ROOT));
+  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_SOLO, DK.SUP_ZONE]);
   const liveSupportingActiveCount = SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) =>
     liveActive.has(k),
   ).length;
-  assert.equal(liveSupportingActiveCount, 0);
+  assert.equal(liveSupportingActiveCount, 3);
+  for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
+    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
+  }
 
   for (const { dirName, candidate } of ALL_105_CANDIDATES) {
     const p2Unit = candidate.conditionsAndExceptions?.p2Unit ?? candidate.p2Unit;
@@ -685,15 +690,23 @@ test('SA-12 Wave 6 semantic predicates: evaluateWave6SupportingUnitWithTrace ver
     assert.ok(controls, `Missing controls in ${dirName} ${candidate.unitId}`);
     assert.ok(expectedMap, `Missing expectedStatuses in ${dirName} ${candidate.unitId}`);
 
-    const firstControlEntry = controls[Object.keys(controls)[0]];
+    const firstControlKey = Object.keys(controls)[0];
+    const firstControlEntry = controls[firstControlKey];
     const firstControlChart = firstControlEntry.chart ?? castControlChart(firstControlEntry.input);
 
-    // Live AUTHORITY_V2 has zero supporting decisions activated -> must fail closed to UNRESOLVED
+    // Live AUTHORITY_V2 unlocks MDC-SUPCTX/1 (S1-S3) only; unadopted cohorts fail closed UNRESOLVED
+    const unlocked = (p2Unit.requiredDecisions ?? []).every((d) => liveActive.has(d));
     const liveTrace = evaluateWave6SupportingUnitWithTrace(p2Unit, firstControlChart, {
       active: liveActive,
     });
-    assert.equal(liveTrace.kleeneStatus, 'UNRESOLVED');
-    assert.equal(liveTrace.rawStatus, 'UNRESOLVED');
+    if (unlocked) {
+      const expectedFirstRaw = expectedMap[firstControlKey];
+      assert.equal(liveTrace.rawStatus, expectedFirstRaw);
+      assert.equal(liveTrace.kleeneStatus, expectedFirstRaw === 'NO_MATCH' ? 'DOES_NOT_APPLY' : expectedFirstRaw);
+    } else {
+      assert.equal(liveTrace.kleeneStatus, 'UNRESOLVED');
+      assert.equal(liveTrace.rawStatus, 'UNRESOLVED');
+    }
     assert.equal(liveTrace.invariants.delegatedParityVerified, true);
     assert.equal(liveTrace.invariants.unresolvedNeverReinterpretedAsFalse, true);
     assert.equal(liveTrace.invariants.schoolConventionAutoSelected, false);

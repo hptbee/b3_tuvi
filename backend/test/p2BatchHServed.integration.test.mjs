@@ -1,6 +1,6 @@
 // Batch H palace cohorts (*-h-cohort, research packets docs/knowledge/research/v3-p2-batch-h-units): end to end on real engine casts.
 // Same SIMULATED main base as p2BatchGServed.integration.test.mjs: a local clone with refs/remotes/origin/main moved to HEAD, the real
-// trusted-base adapters, v1 and the AUTHORITY_V2 lane at their production pins (V3_DOMAIN_AUTHORITY_V2_BASE, merge d539bf6e of #606; first v2 base 8bb26890 of #530).
+// trusted-base adapters, v1 and the AUTHORITY_V2 lane at their production pins (V3_DOMAIN_AUTHORITY_V2_BASE, merge 048371b3 of #854; earlier d539bf6e #606, 8bb26890 #530).
 // SYNTHETIC in-memory approvals of the batch-H records stand in for reviews (never written).
 //  - Both units are READY_PENDING_DECISION (servedUnder the v2 P2-SETS record: P2-SISHA for Thái Âm / Phụ Mẫu, P2-J2-604 for
 //    Thiên Cơ / Tử Tức). They serve exactly on their intrinsic APPLIES witnesses under the combined capability, and never with no
@@ -38,7 +38,7 @@ function simulatedMain(t) {
 }
 
 test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, only under the v2 lane', (t) => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, 'd539bf6e1f1c0464b448273265ad5457e93b8864', 'production v2 lane at the reviewed base');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7', 'production v2 lane at the reviewed base');
     const sim = simulatedMain(t);
     assert.ok(sim.combined && sim.v1Only);
     for (const k of KEYS) { assert.ok(activeDecisions(sim.combined).has(k), k); assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} off with the v2 lane off`); }

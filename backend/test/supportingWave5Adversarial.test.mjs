@@ -400,7 +400,7 @@ test('W5-ADV-02: Fast-lane preflight across 12 conflict-free batches (95 cohorts
   assert.equal(res12.summary.inputFileCount, 12);
   assert.equal(res12.summary.candidateCount, 95);
   assert.equal(res12.summary.distinctCellCount, 94);
-  assert.equal(res12.summary.authorityUnlockedCount, 0);
+  assert.equal(res12.summary.authorityUnlockedCount, 26);
 
   // Deterministic Anti-1 review package sha256 invariant under input-order permutations
   const permutedPaths = [
