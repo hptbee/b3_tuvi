@@ -171,8 +171,19 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
     </section>
 
     <section className="num-chapter" id="chi-so-bo-sung" aria-labelledby="num-indicators-heading">
-      <div className="section-kicker">CÔNG THỨC ĐÃ ĐỐI CHIẾU NGUỒN</div><h2 id="num-indicators-heading">Chỉ số bổ sung</h2>
-      <p>Nhóm này dùng quy ước Hans Decoz đã công bố trên worldnumerology.com, phiên bản {indicators?.version || '1.0.0'}. Không đổi các số của hồ sơ pythagorean-vn-v1 1.2.0. Chưa có bài luận đã duyệt cho các số này.</p>
+      <div className="section-kicker">PHÉP TÍNH THAM KHẢO NGUỒN</div><h2 id="num-indicators-heading">Chỉ số bổ sung</h2>
+      <p>Nhóm này tham khảo cách tính do Hans Decoz công bố và áp dụng quy ước riêng của ứng dụng, phiên bản {indicators?.version || '1.0.0'}. Không đổi các số của hồ sơ pythagorean-vn-v1 1.2.0. Chưa có bài luận đã duyệt cho các số này.</p>
+      <details className="num-reading-source"><summary>Nguồn và các khác biệt trong cách tính</summary>
+        <p>Ứng dụng tách dấu gạch nối và dấu nháy thành ranh giới giữa các phần tên khi tính Cân bằng. Với Tư duy, ứng dụng dùng phần tên đứng đầu đã chuẩn hóa và luôn rút về một chữ số. Với Cầu, ứng dụng lấy hiệu của các số đã công bố, giữ nguyên 11, 22, 33 và không rút hiệu; nguồn được tham khảo không quy định rõ cách xử lý master trong phép này. Vì vậy kết quả có thể khác cách tính của nguồn hoặc phương pháp khác.</p>
+        <ul>
+          <li><a href="https://www.worldnumerology.com/do-your-own-reading/" target="_blank" rel="noopener noreferrer">Hans Decoz · Hướng dẫn tự tính</a> — Đam mê ẩn và các chỉ số khác.</li>
+          <li><a href="https://www.worldnumerology.com/numerology-karmic-lessons/" target="_blank" rel="noopener noreferrer">Hans Decoz · Karmic Lessons</a> — các giá trị thiếu trong tên.</li>
+          <li><a href="https://www.worldnumerology.com/numerology-balance-number/" target="_blank" rel="noopener noreferrer">Hans Decoz · Balance Number</a> — chữ cái đầu.</li>
+          <li><a href="https://www.worldnumerology.com/numerology-articles/rational-thought-number.html" target="_blank" rel="noopener noreferrer">Hans Decoz · Rational Thought</a> — tên và ngày sinh.</li>
+          <li><a href="https://www.worldnumerology.com/numerology-bridge-numbers/" target="_blank" rel="noopener noreferrer">Hans Decoz · Bridge Numbers</a> — hiệu giữa hai chỉ số.</li>
+        </ul>
+        <p>Các liên kết là nguồn tham khảo cách tính, không phải chứng nhận chuyên gia hay bằng chứng khoa học cho lời luận.</p>
+      </details>
       {!indicators || indicators.hiddenPassion?.status !== 'available' ? <p>Chưa có tên nên không tính các chỉ số bổ sung từ tên.</p> : <>
         <div className="num-dash-grid">
           <article><span>Đam mê ẩn</span><strong>{indicators.hiddenPassion.values.join(', ')}</strong><small>Giá trị chữ xuất hiện nhiều nhất: {indicators.hiddenPassion.count} lần. Hòa thì giữ mọi giá trị.</small><details className="num-trace"><summary>Cách tính Đam mê ẩn</summary><p>{[1, 2, 3, 4, 5, 6, 7, 8, 9].map(digit => `${digit}: ${indicators.hiddenPassion.counts[digit]}`).join(' · ')}</p></details></article>
