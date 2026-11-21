@@ -3,6 +3,15 @@ import { readFileSync } from 'node:fs';
 import { calculateNumerology } from '../src/numerology/calculate.js';
 import { calculatePinnacles } from '../src/numerology/pinnacles.js';
 import { NumerologyInputError, dateOnly } from '../src/numerology/input.js';
+import { reduceNumber } from '../src/numerology/reduction.js';
+
+// Each component is in 1..9, so the sums for p1, p2 and p4 cannot
+// reach 22. The exhaustive superset is independent of Gregorian dates.
+for (let left = 1; left <= 9; left++) for (let right = 1; right <= 9; right++) {
+    assert.notEqual(reduceNumber(left + right, true).value, 22);
+}
+const witness22 = calculateNumerology({ birthDate: { year: 2000, month: 2, day: 9 } }, '2026-10-13');
+assert.deepEqual(witness22.pinnacles.periods.map(period => period.pinnacle.value), [11, 11, 22, 4]);
 
 const fixtures = JSON.parse(readFileSync(new URL('./fixtures/numerologyPinnacles.json', import.meta.url), 'utf8'));
 const today = '2026-10-13';

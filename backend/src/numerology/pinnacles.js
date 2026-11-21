@@ -1,5 +1,13 @@
 import { reduceNumber } from './reduction.js';
 
+// Catalog support and calculation reachability are separate: retain legacy
+// meanings while describing only the 22 cases established for this profile.
+export function pinnacleCalculationReachability(metricId, value) {
+    if (!['p1', 'p2', 'p3', 'p4'].includes(metricId)) return null;
+    if (value !== 22) return { status: 'not_assessed', policy: 'component-reduce-root-age-v1' };
+    return { status: metricId === 'p3' ? 'reachable' : 'unreachable', policy: 'component-reduce-root-age-v1' };
+}
+
 const iso = (year, month, day) => `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 const isLeap = year => year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 const anniversary = (birth, years) => {
