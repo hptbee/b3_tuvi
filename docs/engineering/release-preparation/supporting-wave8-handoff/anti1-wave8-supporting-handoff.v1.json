@@ -214,6 +214,27 @@
       "conflictCount": 0,
       "promotionAuthorized": false
     },
+    "post859Verification": {
+      "v2BaseRevision": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "combinedAuthorityUnlockedCount": 28,
+      "combinedPromotionAuthorized": false,
+      "tier1CombinedCleanJ2J1": {
+        "unitCount": 46,
+        "distinctCellCount": 46,
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "tier1Supctx18Base": {
+        "unitCount": 18,
+        "distinctCellCount": 18,
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": true
+      }
+    },
     "conflictsInvolvingP1P4": 0,
     "knownWave5Conflicts": [
       {
@@ -286,13 +307,25 @@
   "tier1ConflictFreeSubsets": [
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:van_khuc:phu_mau:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -301,13 +334,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:da_la:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -316,6 +361,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -323,7 +373,13 @@
         "P2:da_la:tai_bach:1",
         "P2:van_khuc:no_boc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -332,13 +388,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:da_la:phuc_duc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -347,6 +415,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -354,7 +427,13 @@
         "P2:da_la:no_boc:1",
         "P2:kinh_duong:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -363,13 +442,23 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:kinh_duong:dien_trach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -378,6 +467,9 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
       "unitCount": 4,
       "conflictFreeUnitCount": 4,
       "excludedConflictUnitIds": [],
@@ -387,7 +479,13 @@
         "P2:kinh_duong:quan_loc:1",
         "P2:kinh_duong:tai_bach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -396,6 +494,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 5,
       "conflictFreeUnitCount": 5,
       "excludedConflictUnitIds": [],
@@ -406,15 +509,26 @@
         "P2:ta_phu:tat_ach:1",
         "P2:van_xuong:tat_ach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
         "promotionAuthorized": false
+      },
+      "post859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": true
       }
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPGRP/1#SUP-GRP|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -422,7 +536,13 @@
         "P2:van_khuc:huynh_de:1",
         "P2:van_xuong:huynh_de:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -431,6 +551,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [
@@ -439,7 +564,13 @@
       "conflictFreeUnitIds": [
         "P2:van_xuong:dien_trach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -448,6 +579,10 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 14,
       "conflictFreeUnitCount": 12,
       "excludedConflictUnitIds": [
@@ -468,15 +603,26 @@
         "P2:van_khuc:thien_di:1",
         "P2:van_xuong:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
         "promotionAuthorized": false
+      },
+      "post859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": true
       }
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 3,
       "conflictFreeUnitCount": 3,
       "excludedConflictUnitIds": [],
@@ -485,7 +631,13 @@
         "P2:hoa_tinh:phu_mau:1",
         "P2:hoa_tinh:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -494,21 +646,34 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-SOLO|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:da_la:quan_loc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
         "promotionAuthorized": false
+      },
+      "post859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": true
       }
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 6,
       "conflictFreeUnitCount": 6,
       "excludedConflictUnitIds": [],
@@ -520,7 +685,13 @@
         "P2:loc_ton:tat_ach:1",
         "P2:loc_ton:tu_tuc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -529,6 +700,9 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPGRP/1#SUP-GRP|",
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
       "unitCount": 4,
       "conflictFreeUnitCount": 4,
       "excludedConflictUnitIds": [],
@@ -538,7 +712,13 @@
         "P2:thien_khoc:menh:1",
         "P2:thien_khoc:phu_mau:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -547,13 +727,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:van_khuc:phuc_duc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -562,13 +754,23 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:thien_ma:phu_the:2"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -577,13 +779,24 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:thien_ma:phu_the:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -591,6 +804,397 @@
       }
     }
   ],
+  "wave71SupctxCleanJ2Variants": {
+    "description": "Clean J2 Wave 7.1 MDC-SUPCTX/1 (S1-S3) subsets (19 net-new cells each) resolving the loc_ton:dien_trach mutual exclusion.",
+    "baseCleanUnitCount": 18,
+    "baseCleanDistinctCellCount": 18,
+    "cellConflictResolution": {
+      "cell": "loc_ton:dien_trach",
+      "mutualExclusionGroup": "LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES",
+      "supersedesHeldV3UnitId": "P2:loc_ton:dien_trach:1",
+      "wave71Alternatives": [
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:3"
+      ],
+      "deferredTier1TrioAlternative": "P2:loc_ton:dien_trach:4",
+      "mutuallyExclusive": true,
+      "rule": "Select at most one of P2:loc_ton:dien_trach:2 (Option A, exclusion) or P2:loc_ton:dien_trach:3 (Option B, adverse_only) in Wave 7.1; keep the unselected alternative excluded and keep HELD P2:loc_ton:dien_trach:1 HOLD_DO_NOT_SUBMIT."
+    },
+    "variantA_exclusion19Cells": {
+      "variantId": "variantA_exclusion19Cells",
+      "selectedLocTonUnitId": "P2:loc_ton:dien_trach:2",
+      "excludedLocTonUnitIds": [
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:dien_trach:4"
+      ],
+      "supersedesV3WithheldUnitId": "P2:loc_ton:dien_trach:1",
+      "unitCount": 19,
+      "distinctCellCount": 19,
+      "netNewCellCount": 19,
+      "declaredEffectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "bySemanticDecisionSubset": {
+        "SUP-EX1+SUP-SOLO+SUP-ZONE": 5,
+        "SUP-EX1+SUP-ZONE": 13,
+        "SUP-SOLO": 1
+      },
+      "semanticSubsetUnitIds": {
+        "SUP-EX1+SUP-SOLO+SUP-ZONE": [
+          "P2:huu_bat:phu_mau:1",
+          "P2:huu_bat:tat_ach:1",
+          "P2:ta_phu:phu_mau:1",
+          "P2:ta_phu:tat_ach:1",
+          "P2:van_xuong:tat_ach:1"
+        ],
+        "SUP-EX1+SUP-ZONE": [
+          "P2:huu_bat:huynh_de:1",
+          "P2:huu_bat:phuc_duc:1",
+          "P2:huu_bat:thien_di:1",
+          "P2:huu_bat:tu_tuc:1",
+          "P2:loc_ton:dien_trach:2",
+          "P2:loc_ton:phu_mau:1",
+          "P2:loc_ton:phuc_duc:1",
+          "P2:loc_ton:thien_di:1",
+          "P2:ta_phu:dien_trach:1",
+          "P2:ta_phu:huynh_de:1",
+          "P2:ta_phu:thien_di:1",
+          "P2:van_khuc:thien_di:1",
+          "P2:van_xuong:thien_di:1"
+        ],
+        "SUP-SOLO": [
+          "P2:da_la:quan_loc:1"
+        ]
+      },
+      "unitIds": [
+        "P2:da_la:quan_loc:1",
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:tu_tuc:1",
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:thien_di:1",
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:thien_di:1",
+        "P2:van_khuc:thien_di:1",
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:thien_di:1"
+      ],
+      "cells": [
+        "da_la:quan_loc",
+        "huu_bat:huynh_de",
+        "huu_bat:phu_mau",
+        "huu_bat:phuc_duc",
+        "huu_bat:tat_ach",
+        "huu_bat:thien_di",
+        "huu_bat:tu_tuc",
+        "loc_ton:dien_trach",
+        "loc_ton:phu_mau",
+        "loc_ton:phuc_duc",
+        "loc_ton:thien_di",
+        "ta_phu:dien_trach",
+        "ta_phu:huynh_de",
+        "ta_phu:phu_mau",
+        "ta_phu:tat_ach",
+        "ta_phu:thien_di",
+        "van_khuc:thien_di",
+        "van_xuong:tat_ach",
+        "van_xuong:thien_di"
+      ],
+      "pre859Preflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 0,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:2"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": true,
+        "authorityUnlockedCount": 0,
+        "all19AuthorityUnlocked": false,
+        "rawPreflightConflictCount": 1,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      },
+      "post859TargetPreflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 0,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:2"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": true,
+        "authorityUnlockedCount": 19,
+        "all19AuthorityUnlocked": true,
+        "rawPreflightConflictCount": 1,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      }
+    },
+    "variantB_adverseOnly19Cells": {
+      "variantId": "variantB_adverseOnly19Cells",
+      "selectedLocTonUnitId": "P2:loc_ton:dien_trach:3",
+      "excludedLocTonUnitIds": [
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:4"
+      ],
+      "supersedesV3WithheldUnitId": "P2:loc_ton:dien_trach:1",
+      "unitCount": 19,
+      "distinctCellCount": 19,
+      "netNewCellCount": 19,
+      "declaredEffectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "bySemanticDecisionSubset": {
+        "SUP-EX1+SUP-SOLO+SUP-ZONE": 5,
+        "SUP-EX1+SUP-ZONE": 12,
+        "SUP-SOLO": 1,
+        "SUP-ZONE": 1
+      },
+      "semanticSubsetUnitIds": {
+        "SUP-EX1+SUP-SOLO+SUP-ZONE": [
+          "P2:huu_bat:phu_mau:1",
+          "P2:huu_bat:tat_ach:1",
+          "P2:ta_phu:phu_mau:1",
+          "P2:ta_phu:tat_ach:1",
+          "P2:van_xuong:tat_ach:1"
+        ],
+        "SUP-EX1+SUP-ZONE": [
+          "P2:huu_bat:huynh_de:1",
+          "P2:huu_bat:phuc_duc:1",
+          "P2:huu_bat:thien_di:1",
+          "P2:huu_bat:tu_tuc:1",
+          "P2:loc_ton:phu_mau:1",
+          "P2:loc_ton:phuc_duc:1",
+          "P2:loc_ton:thien_di:1",
+          "P2:ta_phu:dien_trach:1",
+          "P2:ta_phu:huynh_de:1",
+          "P2:ta_phu:thien_di:1",
+          "P2:van_khuc:thien_di:1",
+          "P2:van_xuong:thien_di:1"
+        ],
+        "SUP-SOLO": [
+          "P2:da_la:quan_loc:1"
+        ],
+        "SUP-ZONE": [
+          "P2:loc_ton:dien_trach:3"
+        ]
+      },
+      "unitIds": [
+        "P2:da_la:quan_loc:1",
+        "P2:huu_bat:huynh_de:1",
+        "P2:huu_bat:phu_mau:1",
+        "P2:huu_bat:phuc_duc:1",
+        "P2:huu_bat:tat_ach:1",
+        "P2:huu_bat:thien_di:1",
+        "P2:huu_bat:tu_tuc:1",
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:phu_mau:1",
+        "P2:loc_ton:phuc_duc:1",
+        "P2:loc_ton:thien_di:1",
+        "P2:ta_phu:dien_trach:1",
+        "P2:ta_phu:huynh_de:1",
+        "P2:ta_phu:phu_mau:1",
+        "P2:ta_phu:tat_ach:1",
+        "P2:ta_phu:thien_di:1",
+        "P2:van_khuc:thien_di:1",
+        "P2:van_xuong:tat_ach:1",
+        "P2:van_xuong:thien_di:1"
+      ],
+      "cells": [
+        "da_la:quan_loc",
+        "huu_bat:huynh_de",
+        "huu_bat:phu_mau",
+        "huu_bat:phuc_duc",
+        "huu_bat:tat_ach",
+        "huu_bat:thien_di",
+        "huu_bat:tu_tuc",
+        "loc_ton:dien_trach",
+        "loc_ton:phu_mau",
+        "loc_ton:phuc_duc",
+        "loc_ton:thien_di",
+        "ta_phu:dien_trach",
+        "ta_phu:huynh_de",
+        "ta_phu:phu_mau",
+        "ta_phu:tat_ach",
+        "ta_phu:thien_di",
+        "van_khuc:thien_di",
+        "van_xuong:tat_ach",
+        "van_xuong:thien_di"
+      ],
+      "pre859Preflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 0,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:3"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": true,
+        "authorityUnlockedCount": 0,
+        "all19AuthorityUnlocked": false,
+        "rawPreflightConflictCount": 1,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      },
+      "post859TargetPreflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 0,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:3"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": true,
+        "authorityUnlockedCount": 19,
+        "all19AuthorityUnlocked": true,
+        "rawPreflightConflictCount": 1,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      }
+    }
+  },
+  "authorityTransitionReadiness": {
+    "pre859Baseline": {
+      "label": "PRE_859_BASELINE",
+      "v2BaseRevision": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "authorityAvailable": true,
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "trustedBaseRevisionV2": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "activeTotalDecisionCount": 17,
+      "activeSupportingKeys": [],
+      "inactiveExpectedKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "unexpectedlyActiveKeys": [],
+      "allExpectedInertKeysStayBlocked": true,
+      "unlockedPreparedCohortCount": 0,
+      "unlockedCleanPreparedCohortCount": 0,
+      "unlockedTier1ConflictFreeBaseUnitCount": 0
+    },
+    "post859Target": {
+      "label": "POST_859_TARGET",
+      "v2BaseRevision": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "authorityAvailable": true,
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "activeTotalDecisionCount": 20,
+      "activeSupportingKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "inactiveExpectedKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "unexpectedlyActiveKeys": [],
+      "allExpectedInertKeysStayBlocked": true,
+      "unlockedPreparedCohortCount": 28,
+      "unlockedCleanPreparedCohortCount": 20,
+      "unlockedTier1ConflictFreeBaseUnitCount": 18
+    },
+    "transitionDelta": {
+      "fromV2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "toV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "activatedContract": "MDC-SUPCTX/1",
+      "activatedStatements": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "newlyActivatedKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "deferredStatementsInSameContract": [
+        "S4"
+      ],
+      "remainingInertKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "remainingInertContracts": [
+        "MDC-SUPCTX/1#SUP-XIANGSHENG (S4)",
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1",
+        "MDC-D2/1",
+        "MDC-D4/1",
+        "MDC-D7/1"
+      ],
+      "governanceInvariant": "Advancing V3_DOMAIN_AUTHORITY_V2_BASE unlocks MDC-SUPCTX/1 (S1-S3) evaluation only; zero V3 units are registered or released until separate cohort registration and independent Gemini review."
+    }
+  },
   "dependencyGroups": {
     "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|": [
       "P2:van_khuc:phu_mau:1"
@@ -7551,5 +8155,5 @@
       }
     }
   ],
-  "packageSha256": "0be038cb9fdb86be256bb0a620e411d315850279b370303922dcb0fb11a141e6"
+  "packageSha256": "339e3996ef5178345f7125282af06fcdc892bd7fe5c2df6008f0bd464310c7cc"
 }

@@ -89,5 +89,5 @@ test('batch G: the committed artifact releases all four batch-G units: the two T
     }
     assert.deepEqual([...BATCH_G_DECISION_UNIT_IDS].sort(), ['P2:thien_phu:quan_loc:1', 'P2:tu_vi:tu_tuc:1']);
     assert.deepEqual(artifact.candidates.filter(c => c.publication === 'released').map(c => c.candidateId), [...V3_COMMITTED_RELEASED]);
-    assert.equal(V3_COMMITTED_RELEASED.length, 184 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'includes Wave A, Wave B (REVISIONS-27), and Wave C (REVISIONS-28) major-star approvals plus all released supporting contextual units');
+    assert.equal(V3_COMMITTED_RELEASED.length, 203 + SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS.length, 'includes Wave A, Wave B (REVISIONS-27), Wave C (REVISIONS-28), and Wave 5/6/7/7.2 NOD-wave major-star approvals plus all released supporting contextual units');
 });
