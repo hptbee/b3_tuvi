@@ -113,6 +113,9 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
  const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
  const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null;
+ // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
+ // once) instead of re-loading every pinned wave source on each request.
+ const ensureExecutor=()=>{if(!executor){try{executor=executorFactory(root,{capability});}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}return executor;};
  // One evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`) and of each
  // undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
  function evaluate(input,selection,trace){
@@ -125,13 +128,11 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
     const cast=normalizedChartCastOf({...input,name:''}),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
     const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
     if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
-    // once) instead of re-loading every pinned wave source on each request.
-    if(!executor){try{executor=executorFactory(root,{capability});}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;}}
+    const run=ensureExecutor();
     const items=[];let undetermined=false;
     for(const released of matches){
      const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=executor(chart,unitId,conversion.calendar.certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
+     try{actual=run(chart,unitId,conversion.calendar.certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
      // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
      // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
      if(released.servedUnder){
@@ -155,6 +156,8 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
+  /** Pre-warms the single fail-closed executor once without evaluating or caching any birth input. */
+  warm:()=>{if(!authorized.length)return false;ensureExecutor();return true;},
   interpret:(input,selection)=>evaluate(input,selection,null),
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.

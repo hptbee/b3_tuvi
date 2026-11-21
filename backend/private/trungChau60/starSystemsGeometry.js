@@ -1910,4 +1910,3 @@ export function verifyAll60StarSystemsCatalogAndOrbits(rawOptions = {}) {
         stateMatrix: includeStateMatrix ? stateMatrix : [],
     });
 }
-

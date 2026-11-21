@@ -147,11 +147,18 @@ test('private module isolation, pure ESM boundaries, quarantine cleanliness, and
         ...walkFiles(path.join(REPO_ROOT, 'frontend', 'src')),
     ];
     assert.ok(publicFiles.length > 100);
-    const leaks = publicFiles.filter((file) => {
+    const exactLeaks = publicFiles.filter((file) => {
         const text = fs.readFileSync(file, 'utf8');
-        return text.includes('trungChau60') || text.includes('starSystemsGeometry');
+        return /starSystemsGeometry|private[\\/]trungChau60|\btrungChau60\b/.test(text);
     });
-    assert.deepEqual(leaks, []);
+    assert.deepEqual(exactLeaks, []);
+    // Only the static closed-gate boolean flag `trungChau60Served: false` in releasedSynthesisSections.js may contain the substring `trungChau60`.
+    const synthesisSectionsFile = path.join(BACKEND_DIR, 'src', 'interpretation', 'releasedSynthesisSections.js');
+    const substringHits = publicFiles.filter((file) => fs.readFileSync(file, 'utf8').includes('trungChau60'));
+    assert.deepEqual(substringHits, [synthesisSectionsFile]);
+    const matchingLines = fs.readFileSync(synthesisSectionsFile, 'utf8').split('\n').filter((line) => line.includes('trungChau60'));
+    assert.equal(matchingLines.length, 1);
+    assert.match(matchingLines[0], /^\s*trungChau60Served:\s*false,?\s*$/);
 
     const moduleText = fs.readFileSync(MODULE_FILE, 'utf8');
     const testText = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8');

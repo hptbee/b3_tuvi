@@ -1,7 +1,7 @@
 // Text-only successor revisions. No mutation of a frozen source packet or prior report.
 import {parseStrictJson} from '../stars/starReleaseGates.js';
 import {readReport,aiReportPath,postPublicationReviewsFor,reportSha256Of,RELEASE_POLICY} from '../stars/aiReleasePolicy.js';
-import {V3_LIBRARY_ID,V3_RECORD_IDS,recordOf,exact,equal,validEditorial,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_RECORD_IDS,recordOf,exact,equal,validPublicEditorial,EDITORIAL_FIELDS,digestOf} from './v3Content.js';
 import {sha256Hex} from '../stars/starContent.js';
 export const V3_REVISIONS_SCHEMA='b3.v3-editorial-revisions/1';
 /**
@@ -202,7 +202,7 @@ export function applyV3Revisions(packet,files,reports,verifyMotivation,verifyCor
    let record=records.get(rev.starId);
    const hasAdded=rev!==null&&typeof rev==='object'&&Object.hasOwn(rev,'addedSourceRefs');
    if(!exact(rev,hasAdded?[...REVISION_KEYS,'addedSourceRefs']:REVISION_KEYS)||!V3_RECORD_IDS.includes(rev.starId)||!record||rev.baseDigest!==record.contentDigest
-    ||!Number.isInteger(rev.revision)||rev.revision!==(counts.get(rev.starId)??0)+1||typeof rev.rationale!=='string'||!rev.rationale.trim()||!validEditorial(rev.editorial))throw Error('V3_REVISION_BASE_OR_PATCH_INVALID');
+    ||!Number.isInteger(rev.revision)||rev.revision!==(counts.get(rev.starId)??0)+1||typeof rev.rationale!=='string'||!rev.rationale.trim()||!validPublicEditorial(rev.editorial))throw Error('V3_REVISION_BASE_OR_PATCH_INVALID');
    const correction=typeof rev.motivatedBy==='object'&&rev.motivatedBy!==null;
    if(correction&&isPostRelease(rev.motivatedBy)){
     const id=rev.motivatedBy.findingId,problem=qaFindingProblem(id,reports);if(problem)throw Error(problem);
