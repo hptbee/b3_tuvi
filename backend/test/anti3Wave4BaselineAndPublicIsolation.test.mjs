@@ -414,6 +414,7 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
         '8463dc50f55ab351e6e7b75edef3e4f4d03a25a509b2a673faaa1efd3b8a5afc',
         '557dbe290c9ce05522a3e74734a9f13e774afbba904be3db0a6f991c67db0e67',
         '9311d01e01c1bb05c9c1fa511863680bf9596c469feccdd1f42af7a9e8ee43da',
+        'a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8',
     ]);
     assert.deepEqual([...TRUSTED_ADOPTION_RECORD_SHA256], pinsV1);
     assert.equal(
@@ -422,7 +423,7 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     );
     assert.equal(
         sha256File('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'),
-        '11c94e395bc774459b2e49da577802f63bda1f71de735893dabd69d4e02268b5'
+        'b39bfad9a64bee931dab6ff280718a01d4b6177d93acdf59fa4fba06d07f4593'
     );
 });
 

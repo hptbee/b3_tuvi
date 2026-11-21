@@ -1,0 +1,22 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension for MDC-SUPCTX/1 (supporting contextual conventions in J2:553-847, S1/S2/S3; S4 deferred), authorized by the owner in OD-SUPCTX-W7-01. The generic scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-SUPCTX-W7-01",
+    "url": "https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057",
+    "verbatim": "Owner Decision Record: OD-SUPCTX-W7-01 (MDC-SUPCTX/1 one-off AUTHORITY_V2 adoption)\n\nRelay disclosure (AGENTS.md): Posted by agent relay of Owner (hptbee) interactive Antigravity selection at 2026-11-21T20:32:32+07:00. A GitHub comment under shared credentials is an audit trail, not cryptographic proof of human identity.\n\nVerbatim Owner selections:\n- A1: (Recommended) Adopt MDC-SUPCTX/1 (OD-SUPCTX-W7-01: S1, S2, S3; defer S4) and prepare the reviewed AUTHORITY_V2 pin PR in an isolated worktree\n- A2: (Recommended) Authorize merging open PR #852 (Wave 8 decision-readiness & triage docs)\n\nOne-off AUTHORITY_V2 scope extension authorization:\nThis decision authorizes a one-off AUTHORITY_V2 scope extension at docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json limited strictly to contract MDC-SUPCTX/1 decisions SUP-EX1, SUP-ZONE, and SUP-SOLO (deferring S4 / SUP-XIANGSHENG). The generic reusable scope-extension mechanism remains PROPOSED and is not adopted as settled policy; any further scope extension requires a separate Owner decision.\n\nAdoption parameters:\n- Contract: MDC-SUPCTX/1 (SUP-CTX-DFR/1), docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md (sha256: bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c)\n- Spec: docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json (sha256: 7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4)\n- Statements adopted: S1, S2, S3 (S4 deferred)\n- Reviewed main commit: 9d5e3f3e7b27e52352cd8c0daa144b103aed397c\n- Decision request: docs/planning/adoption/pending/OWNER_WAVE7_SUPCTX_DECISION_REQUEST.md (merged in PR #852 at 7dea1dd038c2711251d2290be3a28f4d4aacaf05)\n\nTwo-PR boundary note:\nAdoption PR 1 records docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json, docs/planning/adoption/v2/SUPCTX.adoption.v2.json, and code pins (adoptionPins.v2.json, authorityV2.js, v3Inputs.js) without advancing V3_DOMAIN_AUTHORITY_V2_BASE. Runtime activation requires a separate post-merge base-move PR after Adoption PR 1 is reviewed and merged to main. Adopting MDC-SUPCTX/1 releases 0 units.\n",
+    "recordedBy": "agent relay of the owner's Antigravity decision recorded in the GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPCTX/1",
+      "decisions": [
+        "SUP-EX1",
+        "SUP-ZONE",
+        "SUP-SOLO"
+      ]
+    }
+  ]
+}

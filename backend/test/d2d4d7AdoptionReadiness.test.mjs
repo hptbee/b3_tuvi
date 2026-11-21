@@ -53,8 +53,13 @@ test('inert: no record, no pin, no scope extension for the staged contracts', ()
     for (const id of STAGED) {
         for (const p of [v2AdoptionPathFor(id), v2DelegatedPathFor(id)]) assert.equal(existsSync(join(root, p)), false, p);
     }
-    assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => x.path), ['docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json']);
-    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json')), false);
+    assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => x.path), [
+        'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',
+        'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
+    ]);
+    const scope002 = JSON.parse(read('docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json'));
+    assert.equal(scope002.contracts.some((c) => STAGED.includes(c.contractId)), false);
+    assert.equal(existsSync(join(root, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json')), false);
     const pins = JSON.parse(read('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'));
     for (const name of ['D2', 'D4', 'D7']) {
         const staged = read(`${PENDING}/${name}/${name}.adoption.v2.staged.json`);

@@ -1,0 +1,33 @@
+{
+  "id": "SUPCTX.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+    "specSha256": "7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4",
+    "decisionId": "SUP-CTX-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "2026-11-21T13:51:11Z",
+  "reviewedCommit": "9d5e3f3e7b27e52352cd8c0daa144b103aed397c",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057"
+  },
+  "answers": {
+    "recordedBy": "Agent relay of owner decision OD-SUPCTX-W7-01 (interactive Antigravity selection recorded on PR #852); the comment does not prove which human acted.",
+    "scopeExtension": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json (one-off extension for MDC-SUPCTX/1 S1-S3; generic mechanism stays PROPOSED).",
+    "decisionRecord": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+    "notAdopted": "S4 (SUP-XIANGSHENG deferred per OD-SUPCTX-W7-01), unapproved supporting contracts (MDC-SUPBR/1, MDC-SUPGRP/1, MDC-SUPSET/1), J2:807 solo-stay, J3 verses"
+  }
+}

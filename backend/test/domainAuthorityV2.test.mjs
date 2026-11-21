@@ -73,8 +73,9 @@ test('positive control: a pinned, accepted, immutable v2 record activates exactl
 
 test('canonical v2 lane ships exactly the three genesis-scope delegated records and their pins; genesis parses only with its pinned bytes', () => {
     const shipped = ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].map(id => hash(readFileSync(join(root, v2DelegatedPathFor(id)), 'utf8')));
-    // + the one-off MDC-P2BR/1 owner record (OD-D1D6-P2-02, scope extension AUTHORITY_V2.scope-001), appended last.
+    // + the one-off MDC-P2BR/1 (OD-D1D6-P2-02, AUTHORITY_V2.scope-001) and MDC-SUPCTX/1 (OD-SUPCTX-W7-01, AUTHORITY_V2.scope-002) owner records, appended in order.
     shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-P2BR/1')), 'utf8')));
+    shipped.push(hash(readFileSync(join(root, v2AdoptionPathFor('MDC-SUPCTX/1')), 'utf8')));
     assert.deepEqual(adoptionPinsV2, shipped);
     assert.equal(hash(GENESIS), V2_GENESIS_SHA256);
     const g = parseV2Genesis(GENESIS);
@@ -83,7 +84,8 @@ test('canonical v2 lane ships exactly the three genesis-scope delegated records 
     assert.equal(g.historicalRetiredV1RecordSha256.activeInV2, false);
     assert.equal(parseV2Genesis(GENESIS.replace('"COment B"', '"Comment B"')), null);
     assert.equal(parseV2Genesis(GENESIS.replaceAll('\n', '\r\n')) !== null, true, 'LF-normalised digest');
-    for (const c of CONTRACTS) for (const p of [v2AdoptionPathFor(c.id), ...(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].includes(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
+    const ownerAdopted = new Set(['MDC-P2BR/1', 'MDC-SUPCTX/1']);
+    for (const c of CONTRACTS) for (const p of [...(ownerAdopted.has(c.id) ? [] : [v2AdoptionPathFor(c.id)]), ...(['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1'].includes(c.id) ? [] : [v2DelegatedPathFor(c.id)])]) assert.throws(() => readFileSync(join(root, p)), /ENOENT/);
 });
 
 test('missing or forged genesis closes the lane at head and on the base', t => {
