@@ -98,6 +98,19 @@ it('names cycle controls with their calendar period and personal number', () => 
   expect(screen.getByRole('button', { name: 'Tháng 10: Tháng cá nhân 5' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+it('names each bridge, shows its operands, and explains why a bridge is unavailable', () => {
+  const data = result();
+  data.indicators.bridges[1].reason = 'no_vowels';
+  data.indicators.bridges[2].operands = [11, 11];
+  data.indicators.bridges[2].value = 0;
+  render(<NumerologyAdvanced {...data} onViewDate={() => {}} />);
+  const section = screen.getByRole('region', { name: 'Chỉ số bổ sung' });
+  expect(within(section).getByText(/Cầu Đường đời – Biểu đạt/).closest('li').textContent).toContain('Thêm họ tên');
+  expect(within(section).getByText(/Cầu Linh hồn – Nhân cách/).closest('li').textContent).toContain('không có nguyên âm');
+  expect(within(section).getByText(/Cầu Đường đời – Ngày sinh/).closest('li').textContent).toContain('|11 − 11| = 0');
+  expect(section.textContent).not.toContain('lifePath-');
+});
+
 it('shows the first-name reduction before using it in the Rational Thought addition', () => {
   const metric = { formulaId: 'first-token-plus-calendar-day-no-master-v1', keepMasters: false,
     parts: [{ label: 'firstToken', values: [8, 9], total: 17 }, { label: 'namePlusDay', values: [8, 15], total: 23 }],
