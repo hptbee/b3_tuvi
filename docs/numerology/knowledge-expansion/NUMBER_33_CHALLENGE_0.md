@@ -10,7 +10,7 @@ Nguồn cộng đồng đang ghim cho catalog không có khóa 33. Cổng `conte
 
 Quyết định: không phát hành bài. Không dùng bài số 6. `meaning` vẫn null khi giá trị là 33.
 
-33 có thể xuất hiện ở Đường đời, Biểu đạt, Linh hồn, Nhân cách, Trưởng thành và đỉnh khi tổng giữ master. Ngày sinh tối đa 31 nên không phải 33. Thử thách là hiệu nên không phải 33. Chu kỳ rút về 1–9.
+33 có thể xuất hiện ở Đường đời, Biểu đạt, Linh hồn, Nhân cách và Trưởng thành khi tổng giữ master. Với quy ước đỉnh của B3, các thành phần được rút trước và bốn tổng không tạo ra 33; xem [đặc tả](../FORMULA_SPEC.md). Ngày sinh tối đa 31 nên không phải 33. Thử thách là hiệu nên không phải 33. Chu kỳ rút về 1–9.
 
 ## Thử thách 0
 

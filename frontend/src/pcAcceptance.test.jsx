@@ -80,7 +80,8 @@ describe('PC-005: names without vowels or consonants show explicit availability'
     for (const item of document.querySelectorAll('.num-relations li')) expect(item.textContent.trim().length).toBeGreaterThan(5);
     // The soulUrge-personality bridge is unavailable for these names and must say so explicitly.
     expect(api.indicators.bridges.find(item => item.id === 'soulUrge-personality').status).toBe('unavailable');
-    expect(document.querySelector('.num-relations').textContent).toMatch(/cần đủ hai số/);
+    const bridge = within(screen.getByRole('region', { name: 'Chỉ số bổ sung' })).getByText('Cầu Linh hồn – Nhân cách').closest('li');
+    expect(bridge.textContent).toMatch(REASON_TOPIC[reason]);
   });
 });
 

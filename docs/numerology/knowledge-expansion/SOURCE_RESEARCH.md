@@ -57,7 +57,7 @@ Quy ước đã chọn: hiệu tuyệt đối của đúng số đã công bố 
 
 ## Số 33
 
-Decoz gọi 33 là master teacher, khác bài của 6, và nói chỉ kích hoạt ở Life Path, Soul Urge, Expression, Personality, Maturity, Essence hoặc Pinnacle. Chỗ khác ông rút thành 6.
+Decoz gọi 33 là master teacher, khác bài của 6, và liệt kê Life Path, Soul Urge, Expression, Personality, Maturity, Essence và Pinnacle là các vị trí kích hoạt; cùng trang lại nói 33 không thể xuất hiện trong Essence. Hai câu về Essence chưa được phân giải. Các vị trí khác được trang nói rút thành 6; đây là mô tả nguồn, không phải thay đổi profile B3.
 B3 đã giữ 33 ở những phép profile bật master, và không rút thành 6. Nguồn cộng đồng đã ghim không có bài 33. Cổng catalog không nhận URL ngoài GitHub blob. Vì vậy không phát hành bài 33.
 
 ## Thử thách 0

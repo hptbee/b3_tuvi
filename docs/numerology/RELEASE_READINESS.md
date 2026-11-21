@@ -1,5 +1,7 @@
 # Numerology release readiness — current gate and historical evidence
 
+> **Campaign update — 2026-11-21:** PRs #823–825, #833–835 and #839–842 improved response validation, synchronization, Unicode export/import, regression coverage, source disclosures, report navigation, bridge labels and name-sharing consent. The Numerology backend suite passed 34 tests at `074060c0`; the frontend suite passed 100 Numerology tests and a focused name-sharing print test passed in system Chromium on the #842 branch. An earlier system-Chromium run passed 23 browser tests while the integration checkout changed branches, so it is not an exact-SHA release check. These local checks do not establish staging or production readiness. `FORMULA_SOURCE_VERIFIED=false`, `RELEASE_GATES_PASSED=false`, `PRODUCTION_READY=false`.
+
 > **Rebaseline:** 2026-10-14; `main ed31ad1cae7b2411029cccbe8c87da533a996800` after merged PR #24.
 > **Latest CI:** [38438302551](https://github.com/hptbee/b3_tuvi/actions/runs/38438302551) — backend/frontend/e2e all **PASS**.
 > **Gate:** `V1_FEATURE_COMPLETE` for scope; `PRODUCTION_READY=false`; `RELEASE_GATES_PASSED=false`.
