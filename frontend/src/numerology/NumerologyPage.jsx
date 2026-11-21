@@ -45,6 +45,7 @@ export default function NumerologyPage() {
   const focusResult = useRef(true);
   const fileInput = useRef(null);
   const importSequence = useRef(0);
+  const sharedIdentity = useRef(null);
   const [includeName, setIncludeName] = useState(false);
   const [importError, setImportError] = useState('');
   useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); }, []);
@@ -88,6 +89,9 @@ export default function NumerologyPage() {
   };
   const run = async (input, { focus = true, keepResult = false } = {}) => {
     importSequence.current += 1;
+    const identity = JSON.stringify([input.birthDate.year, input.birthDate.month, input.birthDate.day, input.fullName ?? '']);
+    if (sharedIdentity.current !== identity) setIncludeName(false);
+    sharedIdentity.current = identity;
     focusResult.current = focus;
     controller.current?.abort();
     const next = new AbortController();

@@ -498,6 +498,49 @@ it('exports the report without the raw name until the user opts in', async () =>
   expect(JSON.parse(await blobText(blobs[1])).fullName).toBe('An');
 });
 
+it.each(['name', 'birth date', 'import'])('does not carry name-sharing consent to a different %s', async change => {
+  vi.stubGlobal('fetch', vi.fn(async () => success(result(4, 'AN'))));
+  const blobs = [];
+  vi.stubGlobal('URL', { createObjectURL: blob => { blobs.push(blob); return 'blob:report'; }, revokeObjectURL: vi.fn() });
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  await user.type(name, 'An');
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  await user.click(screen.getByRole('checkbox', { name: /Kèm họ tên/ }));
+  if (change === 'name') {
+    await user.clear(name); await user.type(name, 'Binh');
+    await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  } else if (change === 'birth date') {
+    const day = screen.getByRole('spinbutton', { name: 'Ngày', exact: true });
+    await user.clear(day); await user.type(day, '16');
+    await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  } else {
+    await user.upload(screen.getByLabelText('Chọn tệp JSON đã xuất'), savedFile());
+  }
+  await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  expect(screen.getByRole('checkbox', { name: /Kèm họ tên/ })).not.toBeChecked();
+  await user.click(screen.getByRole('button', { name: 'Tải JSON' }));
+  expect(JSON.parse(await blobText(blobs[0])).fullName).toBeNull();
+});
+
+it('keeps name-sharing consent when recalculating the same identity', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => success(result(4, 'AN'))));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.type(screen.getByRole('textbox', { name: /Họ tên khai sinh/ }), 'An');
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  await user.click(screen.getByRole('checkbox', { name: /Kèm họ tên/ }));
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  expect(screen.getByRole('checkbox', { name: /Kèm họ tên/ })).toBeChecked();
+});
+
 it('follows the server view date and keeps focus on the selected year', async () => {
   const first = result();
   first.cycles.yearBand[0].year = 1987;

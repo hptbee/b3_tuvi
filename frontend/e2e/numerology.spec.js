@@ -424,6 +424,22 @@ test('download includes the complete report and shares name traces only when opt
   await expect(page.getByText('FORGED_PRIVATE_TEXT')).toHaveCount(0);
 });
 
+test('name sharing must be selected again for a different person', async ({ page }) => {
+  await page.goto('/than-so-hoc');
+  await fill(page, { name: 'Nguyễn Văn An' });
+  await submit(page);
+  await expect(output(page, 'Biểu đạt')).toHaveText('3');
+  const consent = page.getByRole('checkbox', { name: /Kèm họ tên/ });
+  await consent.check();
+  await page.locator('#num-name').fill('Đỗ');
+  await submit(page);
+  await expect(output(page, 'Biểu đạt')).toHaveText('1');
+  await expect(consent).not.toBeChecked();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.num-results-heading').getByText('Đỗ · 15/6/1990')).toBeHidden();
+  await expect(page.locator('.num-name-trace')).toBeHidden();
+});
+
 test('informational numerology page stays indexable without a birth-data canonical', async ({ page }) => {
   await page.goto('/than-so-hoc');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
