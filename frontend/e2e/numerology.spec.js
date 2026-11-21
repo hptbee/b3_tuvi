@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
 
 const endpoint = '**/api/numerology/calculate';
 const output = (page, name) => page.getByRole('status', { name, exact: true });
@@ -9,6 +12,22 @@ async function fill(page, { day = 15, month = 6, year = 1990, name = '' } = {}) 
   await page.locator('#num-name').fill(name);
 }
 const submit = page => page.getByRole('button', { name: 'Xem kết quả' }).click();
+
+test('calculator and named report pass automated WCAG 2.0/2.1 A and AA tagged checks', async ({ page }) => {
+  test.slow();
+  await page.goto('/than-so-hoc');
+  await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+  const violations = () => page.evaluate(async () => (await window.axe.run('.numerology-page', {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
+  })).violations.map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(node => node.target) })));
+  expect(await violations()).toEqual([]);
+  await fill(page, { name: 'Nguyễn Văn An' });
+  const calculating = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
+  await submit(page);
+  expect((await calculating).status()).toBe(200);
+  await expect(page.getByRole('heading', { name: 'Các chỉ số của bạn' })).toBeVisible();
+  expect(await violations()).toEqual([]);
+});
 function deferred() {
   let resolve;
   const promise = new Promise(done => { resolve = done; });
@@ -454,7 +473,10 @@ test('informational numerology page stays indexable without a birth-data canonic
 });
 
 test('master33 stays numeric with a clear unavailable-reading reason', async ({ page }) => {
-  await page.goto('/than-so-hoc'); await fill(page, { day: 29, month: 3, year: 1990 }); await submit(page);
+  await page.goto('/than-so-hoc'); await fill(page, { day: 29, month: 3, year: 1990 });
+  const calculating = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
+  await submit(page);
+  expect((await calculating).status()).toBe(200);
   const card = page.getByRole('article', { name: 'Đường đời', exact: true });
   await expect(output(page, 'Đường đời')).toHaveText('33');
   await expect(card).toContainText('Số đặc biệt · Gốc 6');
@@ -493,7 +515,9 @@ test('retained cycle exports and print keep the completed snapshot through failu
     await page.goto('/than-so-hoc');
     await fill(page, { name: 'Nguyễn Văn An' });
     await page.locator('#num-target').fill('2026-10-13');
+    const initialCalculation = page.waitForResponse(response => response.url().endsWith('/api/numerology/calculate'));
     await submit(page);
+    expect((await initialCalculation).status()).toBe(200);
     await expect(output(page, 'Đường đời')).toHaveText('4');
     await page.getByRole('button', { name: /^2027/ }).click();
     await captured.promise;
