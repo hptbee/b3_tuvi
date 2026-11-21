@@ -69,14 +69,18 @@ export function parseV2Genesis(text) {
 // immutable file at V2_SCOPE_EXTENSION_PATH_RE whose LF sha256 is pinned HERE, in code, by a reviewed change. It only ADDS contracts that
 // neither the genesis nor an earlier extension declares; it never widens or narrows an existing scope and never activates anything: a
 // contract it adds still needs its own pinned, accepted v2 record. It must cite the owner instruction that authorizes the scope.
-// ONE extension is pinned: AUTHORITY_V2.scope-001 (MDC-P2BR/1), authorized by the owner ONLY as a one-off (OD-D1D6-P2-02,
-// https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379); the reusable mechanism itself stays PROPOSED, so another
-// extension needs a new owner decision on the mechanism, not only on its contract. An extension that is
-// absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
+// TWO one-off extensions are pinned: AUTHORITY_V2.scope-001 (MDC-P2BR/1, OD-D1D6-P2-02,
+// https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379, active at d539bf6e) and AUTHORITY_V2.scope-002 (MDC-SUPCTX/1,
+// OD-SUPCTX-W7-01, https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057, pending base move); the reusable mechanism
+// itself stays PROPOSED, so another extension needs a new owner decision on the mechanism, not only on its contract. An extension that
+// is absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
 export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension/1';
 export const V2_SCOPE_EXTENSION_PATH_RE = /^docs\/planning\/adoption\/v2\/AUTHORITY_V2\.scope-[0-9]{3}\.json$/;
 /** Code-pinned extensions, in order: [{ path, sha256 }]. Only a reviewed change that carries an owner instruction may append one. */
-export const V2_SCOPE_EXTENSIONS = Object.freeze([Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json', sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' })]);
+export const V2_SCOPE_EXTENSIONS = Object.freeze([
+    Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json', sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' }),
+    Object.freeze({ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json', sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' }),
+]);
 // The owner instruction must be one exact comment or review permalink: a bare /pull/N or /issues/N is refused (fail closed).
 const OWNER_INSTRUCTION_URL = /^https:\/\/github\.com\/hptbee\/b3_tuvi\/(?:(?:pull|issues)\/[1-9]\d{0,9}#issuecomment-[1-9]\d{0,19}|pull\/[1-9]\d{0,9}#pullrequestreview-[1-9]\d{0,19})$/;
 // Non-empty text with no template placeholder: any '<' or '>' is refused, so an unfilled <...> template value never parses.

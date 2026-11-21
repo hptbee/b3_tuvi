@@ -242,10 +242,14 @@ test('all 7 Wave 5 contracts and all 14 decision keys remain strictly INERT at r
     assert.equal(c.status, 'AI_DECISION_PENDING_OWNER_ADOPTION');
 
     for (const rk of pkg.runtimeKeys) {
-      assert.equal(active.has(rk), false, `decision key ${rk} (${pkg.contractId}) must remain INERT before Owner adoption`);
+      assert.equal(active.has(rk), false, `decision key ${rk} (${pkg.contractId}) must remain INERT before base move`);
     }
 
-    assert.equal(existsSync(path.join(root, v2AdoptionPathFor(pkg.contractId))), false, `${v2AdoptionPathFor(pkg.contractId)} must not exist in v2/`);
+    if (pkg.contractId === 'MDC-SUPCTX/1') {
+      assert.equal(existsSync(path.join(root, v2AdoptionPathFor(pkg.contractId))), true, `${v2AdoptionPathFor(pkg.contractId)} recorded under OD-SUPCTX-W7-01`);
+    } else {
+      assert.equal(existsSync(path.join(root, v2AdoptionPathFor(pkg.contractId))), false, `${v2AdoptionPathFor(pkg.contractId)} must not exist in v2/`);
+    }
     assert.equal(existsSync(path.join(root, v2DelegatedPathFor(pkg.contractId))), false, `${v2DelegatedPathFor(pkg.contractId)} must not exist in v2/`);
 
     const stagedText = read(pkg.adoptionPath);
@@ -261,11 +265,13 @@ test('all 7 Wave 5 contracts and all 14 decision keys remain strictly INERT at r
 
   assert.deepEqual(
     V2_SCOPE_EXTENSIONS.map((x) => x.path),
-    ['docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json'],
-    'only scope-001 may be pinned in V2_SCOPE_EXTENSIONS before Owner approval'
+    [
+      'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json',
+      'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
+    ],
+    'only one-off scope-001 (MDC-P2BR/1) and scope-002 (MDC-SUPCTX/1) may be pinned'
   );
   for (const unpinnedScope of [
-    'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json',
     'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
     'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json',
     'docs/planning/adoption/v2/AUTHORITY_V2.scope-005.json',
