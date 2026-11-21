@@ -54,14 +54,14 @@ const SPECS = [
     negInput: { name: 'c', day: 1, month: 1, year: 1984, hour: 0, gender: 'nam' },
     paragraphs: [
       'Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Huynh Đệ), sách cổ viết sao Đẩu Quân lưu hành đi qua cung Huynh Đệ mà gặp cát tinh thì anh chị em hòa thuận trong năm đó.',
-      'Ngược lại, nếu gặp hung sát có hình thương nhưng không rơi vào trường hợp miễn hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa.',
+      'Ngược lại, nếu gặp hung sát thì trường hợp vốn có hình khắc chịu hình thương, còn dù không thấy hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa.',
     ],
     sourceClauses: [
       { sourceClause: '鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，', valence: 'FAVOURABLE' },
       { sourceClause: '逢兇殺有刑者不見刑主有兄弟爭鬥。', valence: 'UNFAVOURABLE' },
     ],
     posClausesVi: ['Đẩu Quân quá độ tại cung Huynh Đệ gặp cát tinh thì anh chị em hòa thuận một năm.'],
-    advClausesVi: ['Gặp hung sát có hình thương thì chủ anh chị em tranh đấu.'],
+    advClausesVi: ['Gặp hung sát thì trường hợp vốn có hình khắc chịu hình thương; dù không thấy hình khắc cũng chủ anh chị em tranh đấu.'],
     detailVi: '“Quá độ” chỉ sự vận hành theo năm của sao Đẩu Quân đi qua cung; câu văn xét hiệu ứng lưu niên trong một năm chứ không phải sao tọa thủ cố định trên lá số gốc.',
   },
   {
@@ -107,10 +107,12 @@ const SPECS = [
     extraBlockers: [
       'MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL',
       'OD-SUP-VERB-HAO-01',
+      'OD-SUP-XIONG-EX-01',
     ],
     extraOperands: [
       'MDC_D7_TEMPORAL_DOUJUN_SCOPE',
       'TAIL_VERB_PHUNG_OR_NGO',
+      'XIONG_UNRESOLVED_TOKEN',
     ],
     domains: ['KIN'],
     posInput: { name: 'c', day: 6, month: 1, year: 1984, hour: 9, gender: 'nam' },
@@ -138,12 +140,14 @@ const SPECS = [
       'MDC-D3/1',
       'OD-SUP-EXING-EX-01',
       'OD-SUP-VERB-HAO-01',
+      'OD-SUP-XIONG-EX-01',
     ],
     extraOperands: [
       'MDC_D7_TEMPORAL_DOUJUN_SCOPE',
       'TAIL_VERB_PHUNG_OR_NGO',
       'HAO_KY_IDENTITY',
       'KONG_JIE_AND_HAO_JI_SET',
+      'XIONG_UNRESOLVED_TOKEN',
     ],
     domains: ['WEALTH'],
     posInput: { name: 'c', day: 1, month: 3, year: 1984, hour: 9, gender: 'nam' },
@@ -158,7 +162,7 @@ const SPECS = [
     ],
     posClausesVi: ['Đẩu Quân lưu hành gặp cát tinh thì trong tháng đó phát tài.'],
     advClausesVi: ['Gặp hung ác, Không Kiếp, hao, kỵ tinh thì tháng đó tổn tài, chiêu khẩu thiệt quan phi, vì tài mà bỏ trốn.'],
-    detailVi: 'Câu văn nhấn mạnh mốc thời gian “kỳ nguyệt” (tháng lưu hành) và liệt kê đồng thời Không Kiếp cùng sao hao, kỵ vốn cần tách riêng khỏi phép an bản cung cố định.',
+    detailVi: 'Câu văn nhấn mạnh mốc thời gian theo tháng lưu hành và liệt kê đồng thời Địa Không, Địa Kiếp an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh) cùng sao hao, kỵ vốn cần tách riêng khỏi phép an bản cung cố định.',
   },
   {
     palace: 'tat_ach',
@@ -261,7 +265,7 @@ const SPECS = [
     ],
     posClausesVi: ['Đẩu Quân quá độ gặp cát tinh thì người dưới quy thuận.'],
     advClausesVi: ['Gặp hung, kỵ, hao, sát thì người dưới hoặc oán chủ mà bỏ đi, hoặc gây điều hung hại liên quan đến tôi tớ và chuốc thị phi.'],
-    detailVi: 'Bên cạnh yếu tố vận hạn quá độ của Đẩu Quân, vế bất lợi còn phụ thuộc định danh của sao hao, kỵ và tổ hợp hung sát.',
+    detailVi: 'Bên cạnh yếu tố vận hạn quá độ của Đẩu Quân, vế bất lợi còn phụ thuộc định danh của sao hao, kỵ và tổ hợp hung sát. Nguyên văn quyển 2 chép “hoặc hung nô bộc nhi chiêu thị phi” và chưa có đối chiếu bản khắc cổ nên được giữ nguyên câu chữ hiện hành.',
   },
   {
     palace: 'quan_loc',
@@ -275,11 +279,13 @@ const SPECS = [
       'MDC-D3/1',
       'OD-SRC-TB-01',
       'OD-SUP-VERB-HAO-01',
+      'OD-SUP-XIONG-EX-01',
     ],
     extraOperands: [
       'MDC_D7_TEMPORAL_DOUJUN_SCOPE',
       'TAIL_VERB_PHUNG_OR_NGO',
       'HAO_KY_IDENTITY',
+      'XIONG_UNRESOLVED_TOKEN',
     ],
     domains: ['CAREER', 'WEALTH'],
     posInput: { name: 'c', day: 1, month: 3, year: 1984, hour: 6, gender: 'nam' },
@@ -370,10 +376,12 @@ const SPECS = [
     extraBlockers: [
       'MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL',
       'OD-SUP-VERB-HAO-01',
+      'OD-SUP-XIONG-EX-01',
     ],
     extraOperands: [
       'MDC_D7_TEMPORAL_DOUJUN_SCOPE',
       'TAIL_VERB_PHUNG_OR_NGO',
+      'XIONG_UNRESOLVED_TOKEN',
     ],
     domains: ['KIN'],
     posInput: { name: 'c', day: 1, month: 1, year: 1984, hour: 0, gender: 'nam' },
@@ -650,6 +658,7 @@ export function buildBatchP4() {
     authoringOwnership: 'Antigravity Anti 2 Supporting Knowledge',
     description: '30-star campaign Batch P4: 11 non-Mệnh Đẩu Quân J2 temporal-gated specs (J2:575..846), strictly preserving MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL boundary, closed SUP-SHA/SUP-SISHA prerequisite sets, uniform OD-SUP-VERB-HAO-01 coverage on 逢/遇, mandatory OD-H5 Tử Tức & Phụ Mẫu notices, and SA-09 Group 2 cross-references.',
     requiredContracts: [
+      'MDC-D7/1',
       'MDC-SUPCTX/1',
       'MDC-SUPSET/1',
     ],

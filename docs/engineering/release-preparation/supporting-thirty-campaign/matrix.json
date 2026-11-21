@@ -72,26 +72,26 @@
     },
     "batchP1": {
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json",
-      "lfSha256": "d5f970a8b6e78b9abcc4dcc56549b7268fc2ed9f857668b7b99da2da9946747b"
+      "lfSha256": "803804d36542ac97c03f681fa9a40daf92595bbcaf80dbcd2adeb74aa8dbc4ce"
     },
     "batchP2": {
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/batch.v1.json",
-      "lfSha256": "33562a9f055dab6c6d7cde44df14e9d8693d9459a66c438927a8b983a410116e"
+      "lfSha256": "6b61d494be23df43eef73a0ae916f69194bd2152dc2501d21e9c356f09aa52e3"
     },
     "batchP3": {
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p3-kong-jie-j3/batch.v1.json",
-      "lfSha256": "0b5d874159c71e4dfd538ad1c915f4fde96316b6df708f687e9b032d7b6d372d"
+      "lfSha256": "8d520b577b82b4be7c4f2d784f3cd3c3fe4faedc6c025d7606e54107fdf4dcb2"
     },
     "batchP4": {
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p4-dau-quan-j2-temporal/batch.v1.json",
-      "lfSha256": "5a69d2137f50c78f18c018e2edea5d5d1871da49f6860d15f0819a6a0fcadd14"
+      "lfSha256": "f995f123ae80123a10c26b4802e895aa82bdc3958717f443adbf5e07fa31aee6"
     }
   },
   "newPreparedBatches": [
     {
       "batchId": "batch-p1-yang-tuo-j2",
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json",
-      "lfSha256": "d5f970a8b6e78b9abcc4dcc56549b7268fc2ed9f857668b7b99da2da9946747b",
+      "lfSha256": "803804d36542ac97c03f681fa9a40daf92595bbcaf80dbcd2adeb74aa8dbc4ce",
       "candidateCount": 6,
       "distinctCellCount": 6,
       "verifiedWitnessControlCount": 22,
@@ -100,7 +100,7 @@
     {
       "batchId": "batch-p2-huo-ling-j2",
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/batch.v1.json",
-      "lfSha256": "33562a9f055dab6c6d7cde44df14e9d8693d9459a66c438927a8b983a410116e",
+      "lfSha256": "6b61d494be23df43eef73a0ae916f69194bd2152dc2501d21e9c356f09aa52e3",
       "candidateCount": 2,
       "distinctCellCount": 2,
       "verifiedWitnessControlCount": 6,
@@ -109,7 +109,7 @@
     {
       "batchId": "batch-p3-kong-jie-j3",
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p3-kong-jie-j3/batch.v1.json",
-      "lfSha256": "0b5d874159c71e4dfd538ad1c915f4fde96316b6df708f687e9b032d7b6d372d",
+      "lfSha256": "8d520b577b82b4be7c4f2d784f3cd3c3fe4faedc6c025d7606e54107fdf4dcb2",
       "candidateCount": 4,
       "distinctCellCount": 4,
       "verifiedWitnessControlCount": 16,
@@ -118,7 +118,7 @@
     {
       "batchId": "batch-p4-dau-quan-j2-temporal",
       "path": "docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p4-dau-quan-j2-temporal/batch.v1.json",
-      "lfSha256": "5a69d2137f50c78f18c018e2edea5d5d1871da49f6860d15f0819a6a0fcadd14",
+      "lfSha256": "f995f123ae80123a10c26b4802e895aa82bdc3958717f443adbf5e07fa31aee6",
       "candidateCount": 11,
       "distinctCellCount": 11,
       "verifiedWitnessControlCount": 22,
@@ -2592,6 +2592,7 @@
         "MDC-SUPCTX/1#SUP-ZONE",
         "MDC-SUPSET/1#SUP-JI",
         "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
         "OD-SUP-QUANTITY-01",
         "OD-SUP-VERB-HAO-01"
       ],
@@ -2980,6 +2981,7 @@
         "MDC-SUPCTX/1#SUP-ZONE",
         "MDC-SUPSET/1#SUP-JI",
         "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
         "OD-SUP-QUANTITY-01",
         "OD-SUP-VERB-HAO-01"
       ],
@@ -7579,7 +7581,8 @@
       "newCampaignUnitId": "P2:dau_quan:phu_mau:1",
       "newBatchExtraBlockers": [
         "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-        "OD-SUP-VERB-HAO-01"
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
       ],
       "registeredUnits": [],
       "pendingDecisions": [
@@ -7686,7 +7689,8 @@
         "MDC-D3/1",
         "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
         "OD-SRC-TB-01",
-        "OD-SUP-VERB-HAO-01"
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
       ],
       "registeredUnits": [],
       "pendingDecisions": [
@@ -7831,7 +7835,8 @@
         "MDC-D3/1",
         "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
         "OD-SUP-EXING-EX-01",
-        "OD-SUP-VERB-HAO-01"
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
       ],
       "registeredUnits": [],
       "pendingDecisions": [
@@ -7864,7 +7869,8 @@
       "newCampaignUnitId": "P2:dau_quan:tu_tuc:1",
       "newBatchExtraBlockers": [
         "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-        "OD-SUP-VERB-HAO-01"
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
       ],
       "registeredUnits": [],
       "pendingDecisions": [

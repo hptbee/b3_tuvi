@@ -63,6 +63,7 @@ function buildEditorialHashes(editorial) {
 }
 
 function buildWitnessBundle(p2Unit, starId, palace, witnessSpecs) {
+  const exactReqActive = new Set(p2Unit.requiredDecisions);
   const engineCastControls = {};
   const expectedStatusesUnderRequiredDecisions = {};
   for (const [ctrlKey, spec] of Object.entries(witnessSpecs)) {
@@ -75,12 +76,13 @@ function buildWitnessBundle(p2Unit, starId, palace, witnessSpecs) {
     const oppositeStars = opp ? opp.stars.map((s) => s.starId) : [];
     const hostPresent = palaceStars.includes(starId);
     const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: EMPTY_ACTIVE });
+    const exactRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: exactReqActive });
     const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: OFFLINE_ALL_SUP });
     if (liveRes.status !== 'UNRESOLVED') {
       throw new Error(`${p2Unit.unitId} witness ${ctrlKey} did not fail closed under live authority: ${liveRes.status}`);
     }
-    if (simRes.status !== spec.expectedSimStatus) {
-      throw new Error(`${p2Unit.unitId} witness ${ctrlKey} evaluated to ${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
+    if (exactRes.status !== spec.expectedSimStatus || simRes.status !== spec.expectedSimStatus) {
+      throw new Error(`${p2Unit.unitId} witness ${ctrlKey} exact=${exactRes.status} (${JSON.stringify(exactRes.reasons)}), all=${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
     }
     engineCastControls[ctrlKey] = {
       input: spec.input,
@@ -125,7 +127,7 @@ function makeHuynhDeCandidate(starId, j2Lines, j2Sha, collationEntry) {
   };
   if (!validEditorial(editorial)) throw new Error(`Invalid editorial on ${unitId}`);
 
-  const blockers = ['OD-SUP-QUANTITY-01', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI'];
+  const blockers = ['OD-SUP-QUANTITY-01', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI'].sort();
 
   const p2Unit = {
     unitId,
@@ -332,7 +334,7 @@ function makePhuTheCandidate(starId, j2Lines, j2Sha) {
   };
   if (!validEditorial(editorial)) throw new Error(`Invalid editorial on ${unitId}`);
 
-  const blockers = ['OD-P3-COSTARS', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI'];
+  const blockers = ['OD-P3-COSTARS', 'MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPSET/1#SUP-JI'].sort();
 
   const p2Unit = {
     unitId,
@@ -580,8 +582,9 @@ function makeTuTucCandidate(starId, j2Lines, j2Sha) {
     'OD-SUP-QUANTITY-01',
     'MDC-SUPCTX/1#SUP-ZONE',
     'MDC-SUPSET/1#SUP-JI',
+    'MDC-SUPSET/1#SUP-SISHA',
     'MDC-SUPSET/1#SUP-SHA',
-  ];
+  ].sort();
 
   const p2Unit = {
     unitId,
@@ -724,7 +727,7 @@ function makeTuTucCandidate(starId, j2Lines, j2Sha) {
         {
           kind: 'PREDICATE_UNRESOLVED_LEAF',
           key: 'HAO_KY_IDENTITY',
-          reason: '見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, and MDC-SUPSET/1#SUP-SHA.',
+          reason: '見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, MDC-SUPSET/1#SUP-SISHA, and MDC-SUPSET/1#SUP-SHA.',
         },
       ],
       extraBlockedOperands: ['HAO_KY_IDENTITY', 'OPPOSITE_PALACE_QUANTITY_THRESHOLD', 'SHA_CHONG_SCOPE'],
@@ -733,6 +736,7 @@ function makeTuTucCandidate(starId, j2Lines, j2Sha) {
         hostStarId: starId,
         hostMemberOfSupSetSisha: true,
         applicable: false,
+        applicableWhenSupShaEncoded: true,
         rule: 'EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH',
         disclosedVi: sm.selfExclusionVi,
       },
@@ -800,8 +804,9 @@ export function buildBatchP1() {
       'MDC-SUPBR/1#SUP-BR',
       'MDC-SUPCTX/1#SUP-ZONE',
       'MDC-SUPSET/1#SUP-JI',
+      'MDC-SUPSET/1#SUP-SISHA',
       'MDC-SUPSET/1#SUP-SHA',
-    ],
+    ].sort(),
     requiredExtendedBlockers: [
       'MDC-D3/1',
       'OD-P3-COSTARS',

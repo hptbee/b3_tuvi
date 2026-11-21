@@ -10,6 +10,7 @@
   "authoringOwnership": "Antigravity Anti 2 Supporting Knowledge",
   "description": "30-star campaign Batch P4: 11 non-Mệnh Đẩu Quân J2 temporal-gated specs (J2:575..846), strictly preserving MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL boundary, closed SUP-SHA/SUP-SISHA prerequisite sets, uniform OD-SUP-VERB-HAO-01 coverage on 逢/遇, mandatory OD-H5 Tử Tức & Phụ Mẫu notices, and SA-09 Group 2 cross-references.",
   "requiredContracts": [
+    "MDC-D7/1",
     "MDC-SUPCTX/1",
     "MDC-SUPSET/1"
   ],
@@ -90,7 +91,7 @@
       "editorial": {
         "paragraphs": [
           "Theo Tử Vi Đẩu Số Toàn Thư quyển 2 (phần cung Huynh Đệ), sách cổ viết sao Đẩu Quân lưu hành đi qua cung Huynh Đệ mà gặp cát tinh thì anh chị em hòa thuận trong năm đó.",
-          "Ngược lại, nếu gặp hung sát có hình thương nhưng không rơi vào trường hợp miễn hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa."
+          "Ngược lại, nếu gặp hung sát thì trường hợp vốn có hình khắc chịu hình thương, còn dù không thấy hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa."
         ],
         "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Huynh Đệ cùng điều kiện gặp cát tinh hoặc hung sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Huynh Đệ đều giữ trạng thái chưa xác định.",
         "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung sát và các động từ gặp hoặc ngộ trong câu.",
@@ -106,7 +107,7 @@
           "Đẩu Quân quá độ tại cung Huynh Đệ gặp cát tinh thì anh chị em hòa thuận một năm."
         ],
         "adverseClausesVi": [
-          "Gặp hung sát có hình thương thì chủ anh chị em tranh đấu."
+          "Gặp hung sát thì trường hợp vốn có hình khắc chịu hình thương; dù không thấy hình khắc cũng chủ anh chị em tranh đấu."
         ]
       },
       "sentenceMap": [
@@ -119,14 +120,14 @@
         },
         {
           "sentenceIndex": 2,
-          "vi": "Ngược lại, nếu gặp hung sát có hình thương nhưng không rơi vào trường hợp miễn hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa.",
+          "vi": "Ngược lại, nếu gặp hung sát thì trường hợp vốn có hình khắc chịu hình thương, còn dù không thấy hình khắc thì sách luận chủ anh chị em tranh đấu, bất hòa.",
           "sourceLine": "J2:575",
           "sourceClause": "逢兇殺有刑者不見刑主有兄弟爭鬥。",
           "valence": "UNFAVOURABLE"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "101414f59159228d6f6079aee732f637cb98e77449ef606054cbc1f80ab6a7ed",
+        "paragraphs": "e2e30f57ccf998cb0c94a7b881fd223155ed39ed3ced6c9c29137cd2964947eb",
         "conditionVi": "010f9ed26c0725bc9e1f5d5f73b3a53757f4393912fc1e1c72d28386bbf9c6a7",
         "exclusionVi": "68742815a41bfe8916c52e6baeb6ed970663afcbc4f58e935fc87a8bcfa310c6",
         "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
@@ -137,7 +138,7 @@
       },
       "paragraphSha256List": [
         "0a10497fe5fd99c81163688322235f413a78ef9c6699c96a8db6170e19e4fce8",
-        "fc623e660b8e202511933ea4ed1a8325a1554e0ef9ca6eb4cab0935a1fe3a491"
+        "3db3dc255cfe86b7fbb08eb9fdae0863b6c2c14f7f8c12211d1bbb8854ba57d5"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -331,7 +332,7 @@
           "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "b52b078c2252abdbb91b628fcdd1e94b2f8244271754da08693d3736ba2c04f0",
+        "candidateDigestSha256": "57bac2a9f7d5e9adfc6db0386771597695183f167f560ae875c458114f797c4e",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }
@@ -746,11 +747,13 @@
         ],
         "extraBlockedOperands": [
           "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
-          "TAIL_VERB_PHUNG_OR_NGO"
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "XIONG_UNRESOLVED_TOKEN"
         ],
         "extraRegistrationBlockers": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ]
       },
       "witnesses": {
@@ -863,14 +866,16 @@
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "extraRegistrationBlockers": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "675b22857544e5cf8ad9a3c6802d8d613760672fbb388e92c93e905b49a8d42b",
+        "candidateDigestSha256": "61df368df08bccb217871fabef1febad7a7b61a825ad66215dcea1a21cf0ba63",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }
@@ -922,7 +927,7 @@
         "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Tài Bạch cùng điều kiện gặp cát tinh hoặc hung ác, Không Kiếp, hao và kỵ tinh theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Tài Bạch đều giữ trạng thái chưa xác định.",
         "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung ác, Không Kiếp, hao và kỵ tinh và các động từ gặp hoặc ngộ trong câu.",
         "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
-        "detailVi": "Câu văn nhấn mạnh mốc thời gian “kỳ nguyệt” (tháng lưu hành) và liệt kê đồng thời Không Kiếp cùng sao hao, kỵ vốn cần tách riêng khỏi phép an bản cung cố định.",
+        "detailVi": "Câu văn nhấn mạnh mốc thời gian theo tháng lưu hành và liệt kê đồng thời Địa Không, Địa Kiếp an theo giờ sinh (tách biệt hoàn toàn với Thiên Không an theo năm sinh) cùng sao hao, kỵ vốn cần tách riêng khỏi phép an bản cung cố định.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Tài Bạch theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch.",
         "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung ác, Không Kiếp, hao và kỵ tinh trong nguyên văn Đẩu Quân tại cung Tài Bạch; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
@@ -957,7 +962,7 @@
         "conditionVi": "c1f94f7aa1bd35ae9e41d1461c6287dd500e572a3a4d2b080f567a7a2f6857e8",
         "exclusionVi": "75fb285df861cb194486686fc8fc918bc113a54fefe7a5142c865e9eeaa483e5",
         "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
-        "detailVi": "93f31d2db829e7287cdddd78169b6ea9abb19c5ce7dd3f9bbada6458be805ee6",
+        "detailVi": "dfd67a67f3d4f1ed148885b93bff98006200d7ecd4ed25b56b86a8f5005f4c2e",
         "relationNoticeVi": "c21f6e6d258a1c01e44bb7e64b0c8e4cd9913ccf7b533520bd55d3c884649c00",
         "attributionVi": "57cf733d5408dad04f616da364f545dbaed49bb9aeee846cbbaf85ed955a470d",
         "sourceDisclosureVi": "a160cdf71bc9f6da594432b5b14b69ebcc1ae905279e03bb8ea48ff5e75319e4"
@@ -1014,13 +1019,15 @@
           "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
           "TAIL_VERB_PHUNG_OR_NGO",
           "HAO_KY_IDENTITY",
-          "KONG_JIE_AND_HAO_JI_SET"
+          "KONG_JIE_AND_HAO_JI_SET",
+          "XIONG_UNRESOLVED_TOKEN"
         ],
         "extraRegistrationBlockers": [
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SUP-EXING-EX-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ]
       },
       "witnesses": {
@@ -1134,16 +1141,18 @@
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SUP-EXING-EX-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "extraRegistrationBlockers": [
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SUP-EXING-EX-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "d28b37b618e3ecd2d51e0a66b204b05010cbd885d3f854f09e2c73bf34c7b11a",
+        "candidateDigestSha256": "cced21e2babd009ddc3ab52b9ed2100209e008fcef22983682fea5d138d2d0fd",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }
@@ -1758,7 +1767,7 @@
         "conditionVi": "Nguyên văn quyển 2 gắn sao Đẩu Quân quá độ tại cung Nô Bộc cùng điều kiện gặp cát tinh hoặc hung, kỵ, hao và sát theo năm tháng vận hạn. Do ranh giới giữa Đẩu Quân an cố định trên lá số gốc và Đẩu Quân lưu hành theo năm hoặc tháng chưa được thông qua ở lớp quy tắc thời vận, mọi lá số có Đẩu Quân tại cung Nô Bộc đều giữ trạng thái chưa xác định.",
         "exclusionVi": "Đơn vị này không kích hoạt luận giải cố định khi chưa có quyết định tách ranh giới Đẩu Quân lưu niên và Đẩu Quân bản cung, cùng các quyết định về tập cát tinh, hung, kỵ, hao và sát và các động từ gặp hoặc ngộ trong câu.",
         "cautionVi": "Nội dung trên phản ánh câu văn truyền thống về vận hạn sao Đẩu Quân trong Toàn Thư quyển 2 để tham khảo học thuật, không phải dự đoán có thời hạn cụ thể hay lời khẳng định cho một người cụ thể.",
-        "detailVi": "Bên cạnh yếu tố vận hạn quá độ của Đẩu Quân, vế bất lợi còn phụ thuộc định danh của sao hao, kỵ và tổ hợp hung sát.",
+        "detailVi": "Bên cạnh yếu tố vận hạn quá độ của Đẩu Quân, vế bất lợi còn phụ thuộc định danh của sao hao, kỵ và tổ hợp hung sát. Nguyên văn quyển 2 chép “hoặc hung nô bộc nhi chiêu thị phi” và chưa có đối chiếu bản khắc cổ nên được giữ nguyên câu chữ hiện hành.",
         "relationNoticeVi": "Lời luận chỉ dành cho trường hợp sao Đẩu Quân gắn với cung Nô Bộc theo nguyên văn quyển 2; Đẩu Quân trên lá số gốc khác với sao Đẩu Quân lưu hành theo năm hoặc tháng nên đơn vị này không tự kích hoạt như luận giải cố định. Phần kiến thức chung về Đẩu Quân được tách biệt.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc.",
         "sourceDisclosureVi": "Diễn giải trọn vẹn cả vế thuận khi gặp cát tinh lẫn vế bất lợi khi gặp hung, kỵ, hao và sát trong nguyên văn Đẩu Quân tại cung Nô Bộc; giữ tách biệt hoàn toàn lớp thời vận quá độ với lớp an sao cố định và không làm nhẹ sắc thái cổ văn."
@@ -1793,7 +1802,7 @@
         "conditionVi": "d012ffb2d627923d1b1157ef9c719d0799375934422c7e4da4a7be047722a82f",
         "exclusionVi": "0226ac0135bac6cf34785d4e9f01a364fb1cfe90500708171fd417abf65f5919",
         "cautionVi": "d2bea13683e8a3c1ab8170d3a8d6a377278222d95c161362dcf9346b637144d3",
-        "detailVi": "9993adc7e3f27871367a47cef72ff04a1d7dc9db052b5071dc054f2a746b9726",
+        "detailVi": "71500a97b19c0da3103dbcea7c1923a32e64deb37f067932d4cd4fe1e88cd201",
         "relationNoticeVi": "8aa17bd5f3aa54b6ad0ded083f278ac8556134719db61cf36691cdf5e836df82",
         "attributionVi": "96144b49fc3df4991961cabc578b45ce9016fb478417f1b4780bbb8fd20fdab9",
         "sourceDisclosureVi": "c14ddcfd0322141a3779f1827c8204b6f10a1053263a90ad6a2c2ca7dbe9697e"
@@ -1994,7 +2003,7 @@
           "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "f02a27621c6e0a5559aa3f25ac355bf384847f3ea1976e1abd9d87fb7d5694d3",
+        "candidateDigestSha256": "321f5e7437d49929dfab9a961687886b5407d57f09982f524d59bdbcc9b27beb",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }
@@ -2139,13 +2148,15 @@
         "extraBlockedOperands": [
           "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
           "TAIL_VERB_PHUNG_OR_NGO",
-          "HAO_KY_IDENTITY"
+          "HAO_KY_IDENTITY",
+          "XIONG_UNRESOLVED_TOKEN"
         ],
         "extraRegistrationBlockers": [
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SRC-TB-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ]
       },
       "witnesses": {
@@ -2265,16 +2276,18 @@
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SRC-TB-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "extraRegistrationBlockers": [
           "MDC-D3/1",
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
           "OD-SRC-TB-01",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "3e81028c5b13ff233d75de8dd489624cbaffdc20422a5a5a4f0ddf89fcd19c50",
+        "candidateDigestSha256": "2ed824ef57793fee4bbd81e0a2d4b19205bb41be5865ea85659478625f53e139",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }
@@ -2965,11 +2978,13 @@
         ],
         "extraBlockedOperands": [
           "MDC_D7_TEMPORAL_DOUJUN_SCOPE",
-          "TAIL_VERB_PHUNG_OR_NGO"
+          "TAIL_VERB_PHUNG_OR_NGO",
+          "XIONG_UNRESOLVED_TOKEN"
         ],
         "extraRegistrationBlockers": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ]
       },
       "witnesses": {
@@ -3087,14 +3102,16 @@
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "extraRegistrationBlockers": [
           "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
-          "OD-SUP-VERB-HAO-01"
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUP-XIONG-EX-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "9fe57a1e42dbc2caec3613fe9705604a8e516f4548b643d0b1e6f02b5b0c2ac4",
+        "candidateDigestSha256": "122918cced30d60b2640bb31badc69557de9c728717e5f39cb060d2aea9122a2",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_D7_TEMPORAL_DOUJUN_AND_MDC_SUP_RULINGS"
       }

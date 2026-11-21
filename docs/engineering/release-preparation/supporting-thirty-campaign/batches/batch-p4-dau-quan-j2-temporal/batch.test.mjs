@@ -51,11 +51,24 @@ test('Batch P4 enforces J2:575..846 provenance, OD-H5 notices, closed requiredDe
   assert.equal(doc.authoringOwnership, 'Antigravity Anti 2 Supporting Knowledge');
   assert.equal(doc.candidateCount, 11);
   assert.equal(doc.distinctCellCount, 11);
+  assert.deepEqual(doc.requiredContracts, ['MDC-D7/1', 'MDC-SUPCTX/1', 'MDC-SUPSET/1']);
 
   const expectedReqUnion = [...new Set(doc.candidates.flatMap((c) => c.conditionsAndExceptions.p2Unit.requiredDecisions))].sort();
   const expectedExtUnion = [...new Set(doc.candidates.flatMap((c) => c.releaseEligibility.extraBlockerIds))].sort();
   assert.deepEqual(doc.requiredDecisionKeys, expectedReqUnion);
   assert.deepEqual(doc.requiredExtendedBlockers, expectedExtUnion);
+
+  const expectedXiongPalaces = new Set([
+    'huynh_de',
+    'tu_tuc',
+    'tai_bach',
+    'tat_ach',
+    'thien_di',
+    'no_boc',
+    'quan_loc',
+    'dien_trach',
+    'phu_mau',
+  ]);
 
   for (const cand of doc.candidates) {
     assert.equal(cand.starId, 'dau_quan');
@@ -83,6 +96,23 @@ test('Batch P4 enforces J2:575..846 provenance, OD-H5 notices, closed requiredDe
     assert.deepEqual(cand.releaseEligibility.extraRegistrationBlockers, cand.releaseEligibility.extraBlockerIds);
     assert.equal(cand.conditionsAndExceptions.extraRegistrationBlockers.includes('MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL'), true);
     assert.equal(cand.conditionsAndExceptions.extraRegistrationBlockers.includes('OD-SUP-VERB-HAO-01'), true);
+    assert.equal(
+      cand.conditionsAndExceptions.extraRegistrationBlockers.includes('OD-SUP-XIONG-EX-01'),
+      expectedXiongPalaces.has(cand.palace),
+      `${cand.unitId} OD-SUP-XIONG-EX-01 parity mismatch`,
+    );
+
+    if (cand.palace === 'huynh_de') {
+      assert.equal(cand.editorial.paragraphs[1].includes('vốn có hình khắc chịu hình thương'), true);
+      assert.equal(cand.editorial.paragraphs[1].includes('dù không thấy hình khắc thì sách luận chủ anh chị em tranh đấu'), true);
+      assert.equal(cand.editorial.paragraphs[1].includes('không rơi vào trường hợp miễn hình khắc'), false);
+      assert.equal(cand.clausePolarity.adverseClausesVi[0].includes('vốn có hình khắc chịu hình thương'), true);
+    } else if (cand.palace === 'tai_bach') {
+      assert.equal(cand.editorial.detailVi.includes('Địa Không, Địa Kiếp an theo giờ sinh'), true);
+      assert.equal(cand.editorial.detailVi.includes('Thiên Không an theo năm sinh'), true);
+    } else if (cand.palace === 'no_boc') {
+      assert.equal(cand.editorial.detailVi.includes('chưa có đối chiếu bản khắc cổ'), true);
+    }
 
     assert.equal(validEditorial(cand.editorial), true);
     const allTexts = [...cand.editorial.paragraphs, ...Object.entries(cand.editorial).filter(([k]) => k !== 'paragraphs').map(([, v]) => v)];
