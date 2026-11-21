@@ -127,7 +127,19 @@ function planRegistries(registryHandles) {
         const data = inspectPreparedP2Unit(handle); if (!data) fail('P2_UNPREPARED_UNIT');
         return {unitId: data.unit.unitId, registryId: registry.registryId, handle, relations: data.relations};
     }));
-    const out = Object.freeze({registries: Object.freeze(registries), plan: planCrossWave(members)});
+    const plan = planCrossWave(members);
+    const poolIds = new Set(plan.units.map(u => u.unitId));
+    const neighbors = new Map([...poolIds].map(id => [id, new Set()]));
+    for (const member of members) {
+        const set = neighbors.get(member.unitId);
+        if (!set) continue;
+        for (const rel of member.relations) {
+            if (!rel || (rel.left !== member.unitId && rel.right !== member.unitId)) continue;
+            const peerId = rel.left === member.unitId ? rel.right : rel.left;
+            if (poolIds.has(peerId)) set.add(peerId);
+        }
+    }
+    const out = Object.freeze({registries: Object.freeze(registries), plan, neighbors});
     if (cacheable) {
         let node = PLAN_CACHE_ROOT;
         for (const h of registryHandles) {
@@ -143,10 +155,10 @@ function planRegistries(registryHandles) {
     return out;
 }
 
-function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = null, targetCells = null, targetUnitIds = null) {
+function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = null, targetCells = null, targetUnitIds = null, peerClosure = 'component') {
     const context = inspectV3Chart(chartHandle); if (!context) fail('P2_UNPREPARED_INTEGRATION');
     if (expectedRevision !== undefined && expectedRevision !== context.contextId) fail('CROSS_WAVE_REVISION_MISMATCH');
-    const {registries, plan} = planRegistries(registryHandles);
+    const {registries, plan, neighbors} = planRegistries(registryHandles);
     if (!plan.valid) return {context, registries, plan, valid: false, errors: plan.errors, results: new Map(), batches: 0};
     const byId = new Map(plan.units.map(u => [u.unitId, u]));
     // Connected components of target cells/units stay self-contained under Rule E because every relation edge lies within one component.
@@ -159,27 +171,55 @@ function evaluateFull(registryHandles, chartHandle, expectedRevision, domain = n
     const effectiveTargetIds = targetUnitIds
         ? (cellTargetUnitIds ? new Set([...targetUnitIds].filter(id => cellTargetUnitIds.has(id))) : targetUnitIds)
         : cellTargetUnitIds;
-    let selectedComponents = effectiveTargetIds
-        ? plan.components.filter(component => component.unitIds.some(id => effectiveTargetIds.has(id)))
-        : plan.components;
-    if ((cellTargetUnitIds || targetUnitIds) && selectedComponents.length === 0 && plan.components.length > 0) {
-        // Retain one non-empty component so capability/chart validation remains identical and fail-closed even for unmapped cells/units.
-        selectedComponents = plan.components.slice(0, 1);
+    const targetGroups = [];
+    if (peerClosure === 'direct' && effectiveTargetIds) {
+        const directPoolTargets = new Set([...effectiveTargetIds].filter(id => byId.has(id)));
+        for (const component of plan.components) {
+            const compTargets = component.unitIds.filter(id => directPoolTargets.has(id));
+            if (!compTargets.length) continue;
+            const closureSet = new Set(compTargets);
+            for (const targetId of compTargets) {
+                for (const peerId of neighbors.get(targetId) ?? []) closureSet.add(peerId);
+            }
+            const unitIds = [...closureSet].sort(compare);
+            targetGroups.push({unitIds, size: unitIds.length});
+        }
     }
-    // Deterministic packing of whole components into <=512-handle batches; packing never splits a component.
+    let selectedGroups = targetGroups;
+    if (!selectedGroups.length) {
+        let selectedComponents = effectiveTargetIds
+            ? plan.components.filter(component => component.unitIds.some(id => effectiveTargetIds.has(id)))
+            : plan.components;
+        if ((cellTargetUnitIds || targetUnitIds) && selectedComponents.length === 0 && plan.components.length > 0) {
+            // Retain one non-empty component so capability/chart validation remains identical and fail-closed even for unmapped cells/units.
+            selectedComponents = plan.components.slice(0, 1);
+        }
+        selectedGroups = selectedComponents;
+    }
+    // Deterministic packing of peer-complete groups into <=512-handle batches; packing never splits a group.
     const bins = [];
-    for (const component of selectedComponents) {
+    for (const group of selectedGroups) {
         const last = bins.at(-1);
-        if (last && last.size + component.size <= CROSS_WAVE_LIMITS.batch) {last.ids.push(...component.unitIds); last.size += component.size;}
-        else bins.push({ids: [...component.unitIds], size: component.size});
+        if (last && last.size + group.size <= CROSS_WAVE_LIMITS.batch) {last.ids.push(...group.unitIds); last.size += group.size;}
+        else bins.push({ids: [...group.unitIds], size: group.size});
     }
+    const directMode = peerClosure === 'direct' && Boolean(effectiveTargetIds);
     const results = new Map();
     for (const bin of bins) {
         const handles = bin.ids.map(id => byId.get(id).handle);
         const batch = domain ? evaluateV3BatchUnderDomainContracts(handles, chartHandle, domain.capability, {calendarCertainty: domain.calendarCertainty})
             : evaluateV3Batch(handles, chartHandle);
         if (!batch.valid) return {context, registries, plan, valid: false, errors: batch.errors, results, batches: bins.length};
-        for (const row of batch.results) results.set(row.unitId, row);
+        if (directMode) {
+            const binSet = new Set(bin.ids);
+            for (const row of batch.results) {
+                if (!effectiveTargetIds.has(row.unitId)) continue;
+                const peers = neighbors.get(row.unitId);
+                if (!peers || [...peers].every(pid => binSet.has(pid))) results.set(row.unitId, row);
+            }
+        } else {
+            for (const row of batch.results) results.set(row.unitId, row);
+        }
     }
     return {context, registries, plan, valid: true, errors: [], results, batches: bins.length};
 }
@@ -243,8 +283,9 @@ export function evaluateP2CrossWaveCell(registryHandles, chartHandle, palaceId, 
 }
 
 /** Many cells (max 168, no duplicates) from ONE full evaluation. Each entry is identical to evaluateP2CrossWaveCell for that cell. */
-export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision, capability, unitIds} = {}) {
+export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {calendarCertainty, expectedRevision, capability, unitIds, peerClosure = 'component'} = {}) {
     if (!Array.isArray(cells) || cells.length > CROSS_WAVE_CELL_LIMIT) fail('P2_INVALID_CELL');
+    if (peerClosure !== 'component' && peerClosure !== 'direct') fail('P2_INVALID_PEER_CLOSURE');
     const seen = new Set();
     for (const c of cells) {
         if (!c || typeof c !== 'object' || !validCell(c.palaceId, c.starId ?? null) || (c.starId === undefined)) fail('P2_INVALID_CELL');
@@ -264,7 +305,7 @@ export function evaluateP2CrossWaveCells(registryHandles, chartHandle, cells, {c
         targetUnitIds = seenUnits;
     }
     // `capability` (optional): an owner domain-contract capability; undefined keeps the default evaluation byte for byte.
-    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}, cells, targetUnitIds), head = runHead(run);
+    const run = evaluateFull(registryHandles, chartHandle, expectedRevision, capability === undefined ? null : {capability, calendarCertainty}, cells, targetUnitIds, peerClosure), head = runHead(run);
     const projected = cells.map(c => projectCell(run, registryHandles, head, c.palaceId, c.starId, calendarCertainty));
     return freeze({schemaVersion: CROSS_WAVE_CELLS_SCHEMA, valid: run.valid, errors: run.errors, state: run.valid && calendarCertainty === 'COMPUTED' ? 'evaluated' : 'not_evaluable',
         ...head, cells: projected, method: 'NONE', publication: 'WITHHELD'});

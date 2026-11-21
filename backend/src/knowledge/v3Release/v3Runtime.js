@@ -112,13 +112,13 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  const ids=new Set(all.map(r=>r.candidateId));
  // A noncanonical id is not a pair member here; the per-selection checks below keep failing it closed as before.
  const peerOf=r=>{try{return requiredPairPeerOf(unitIdOf(r.candidateId));}catch{return null;}};
- const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null,executorReady=false;
+ const authorized=Object.freeze(all.filter(r=>{const peer=peerOf(r);return peer===null||ids.has(tokenOf(peer));}));let executor=null,executorReady=false,warmed=false;
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
  const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;executorReady=false;}}return executor;};
  // Shared single/batch evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`)
  // and of each undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
- function evaluateCast(cast,certainty,selection,trace){
+ function evaluateCast(cast,certainty,selection,trace,preparedChart=null){
   if(!authorized.length)return response('none_released',selection);
   try{
    if(certainty!=='COMPUTED')return response('not_evaluable',selection);
@@ -128,10 +128,11 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
    if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
    const run=ensureExecutor();
+   const prepared=preparedChart??(typeof run.prepare==='function'?run.prepare(chart,cast.calculationIdentity):null);
    const items=[];let undetermined=false;
    for(const released of matches){
     const unitId=unitIdOf(released.candidateId);let actual=null;
-    try{actual=run(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
+    try{actual=run(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity,...(prepared?{preparedChart:prepared}:{})});}catch{actual=null;}
     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
     if(released.servedUnder){
@@ -164,11 +165,22 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
-  /** Pre-warms the single fail-closed executor once without evaluating or caching any birth input; returns true only when ready. */
-  warm:()=>{if(!authorized.length)return false;ensureExecutor();return executorReady;},
+  /** Pre-warms the single fail-closed executor and all active lazy registries once without caching any birth input; returns true only when ready. */
+  warm:()=>{
+   if(!authorized.length)return false;
+   const run=ensureExecutor();
+   if(executorReady&&!warmed){warmed=true;try{run.warmUnits?.(authorized.map(r=>unitIdOf(r.candidateId)));}catch{}}
+   return executorReady;
+  },
   interpret:(input,selection)=>evaluate(input,selection,null),
-  /** Server-internal only: reuses a pre-cast validated chart + COMPUTED certainty across selections in one batch request. */
-  interpretCast:(cast,certainty,selection)=>evaluateCast(cast,certainty,selection,null),
+  /** Server-internal only: prepares one validated chart handle once for batch interpretCast calls. */
+  prepareCast:(cast)=>{
+   if(!authorized.length||!cast?.chart?.ok)return null;
+   const run=ensureExecutor();
+   return typeof run.prepare==='function'?run.prepare(cast.chart,cast.calculationIdentity):null;
+  },
+  /** Server-internal only: reuses a pre-cast validated chart + COMPUTED certainty (and optional preparedChart handle) across selections in one batch request. */
+  interpretCast:(cast,certainty,selection,preparedChart=null)=>evaluateCast(cast,certainty,selection,null,preparedChart),
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
    * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`
