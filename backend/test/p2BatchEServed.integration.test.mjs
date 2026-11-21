@@ -5,9 +5,9 @@
 //  - READY_PENDING_DECISION units (servedUnder the v2 P2-SETS record) serve exactly on their intrinsic APPLIES witnesses under the combined
 //    capability, and never with no capability or with the v2 lane off.
 //  - The four presence-only READY units serve exactly on their APPLIES witnesses whatever the capability.
-// This proves nothing about the committed artifact: there eleven batch-E digests are RELEASED on recorded AI reviews (the eight
-// decision-gated ones unserved while the v2 lane is off); the five rejected digests are replaced by their r2 same-ID source successors:
-// two approved and released (Vu Khuc No Boc:1 served, Thien Dong No Boc:3 unserved while the v2 lane is off), three rejected (AI_REJECTED).
+// This proves nothing about the committed artifact: there all sixteen batch-E digests are RELEASED on recorded AI reviews (11 base
+// digests plus the five same-ID/REVISIONS successors, including Thien Dong No Boc:2 on REVISIONS-27; the decision-gated ones stay
+// unserved while the v2 lane is off; zero rejected/withheld remain).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -80,12 +80,12 @@ test('batch E: every unit serves exactly on its APPLIES engine-cast witnesses; d
     assert.ok(negatives > positives * 4);
 });
 
-test('batch E: the committed artifact releases exactly the approved batch-E digests; the one remaining rejected digest is withheld', () => {
+test('batch E: the committed artifact releases all sixteen approved batch-E digests', () => {
     const {artifact, evaluation} = deriveV3Release(readV3Inputs());
     for (const id of BATCH_E_UNIT_IDS) {
         const c = artifact.candidates.find(x => x.candidateId === tokenOf(id)), reasons = evaluation.records.find(r => r.starId === tokenOf(id)).reasons;
         if (V3_COMMITTED_RELEASED.includes(tokenOf(id))) { assert.equal(c.publication, 'released', id); assert.deepEqual(reasons, [], id); }
         else { assert.equal(c.publication, 'withheld', id); assert.deepEqual(reasons, ['AI_REJECTED'], id); }
     }
-    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 15);
+    assert.equal(BATCH_E_UNIT_IDS.filter(id => V3_COMMITTED_RELEASED.includes(tokenOf(id))).length, 16);
 });

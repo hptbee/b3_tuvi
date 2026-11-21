@@ -6,14 +6,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../../../../backend/src/knowledge/stars/starContent.js';
+import { unitIdOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
+import { activeDecisions, inspectAuthority } from '../../../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { DK, SUPPORTING_REACHABLE_DECISION_KEYS } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
+import {
+  V3_DOMAIN_AUTHORITY_BASE,
+  loadPublishedDomainAuthority,
+} from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { CANONICAL_14_BATCH_MANIFEST_PATHS, NON_J2_LOCATOR_GATED_UNIT_IDS } from '../../../../scripts/release/optimize-supporting-release-waves.mjs';
-import { createChartCastCache, preflightSupportingBatches } from '../../../../scripts/release/preflight-supporting-batches.mjs';
+import {
+  createChartCastCache,
+  preflightSupportingBatches,
+} from '../../../../scripts/release/preflight-supporting-batches.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(HERE, '../../../..');
 export const OUT_REL = 'docs/engineering/release-preparation/supporting-wave8-handoff/anti1-wave8-supporting-handoff.v1.json';
 const OUT_ABS = path.join(REPO_ROOT, OUT_REL);
 export const HANDOFF_SCHEMA = 'b3.anti2-wave8-supporting-handoff/1';
+export const PRE_859_V2_BASE = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
+export const POST_859_TARGET_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
+const SUPCTX_S1_S3_KEYS = new Set([DK.SUP_EX1, DK.SUP_SOLO, DK.SUP_ZONE]);
+const INERT_AFTER_859_KEYS = Object.freeze([
+  DK.SUP_XIANGSHENG,
+  DK.SUP_BR,
+  DK.SUP_GRP,
+  DK.SUP_JI,
+  DK.SUP_SISHA,
+  DK.SUP_SHA,
+  DK.D2_STRUCT,
+  DK.D2_DIGEST,
+  DK.D2_UNIT,
+  DK.D4_A,
+  DK.D7_LN1,
+].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
 
 const P_PATHS = [
   'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p1-yang-tuo-j2/batch.v1.json',
@@ -49,10 +75,160 @@ function contractsFromTokens(tokens = []) {
   )].sort(cmp);
 }
 
+function collectPredicateLeaves(node, out = []) {
+  if (!node || typeof node !== 'object') return out;
+  if (typeof node.op === 'string') {
+    if ((node.op === 'and' || node.op === 'or') && Array.isArray(node.items)) {
+      for (const child of node.items) collectPredicateLeaves(child, out);
+    } else {
+      out.push(node);
+    }
+  }
+  return out;
+}
+
+/** Semantic MDC-SUPCTX/1 decision subset derived from predicate leaves (separates adverse_only SUP-ZONE from SUP-EX1+SUP-ZONE). */
+function semanticSupctxSubsetOf(rawCandidate) {
+  const predicate = rawCandidate?.conditionsAndExceptions?.p2Unit?.predicate ?? rawCandidate?.p2Unit?.predicate;
+  const keys = new Set();
+  for (const leaf of collectPredicateLeaves(predicate)) {
+    if (leaf.op === 'supctx_zone_tail') {
+      keys.add('SUP-ZONE');
+      if (leaf.mode !== 'adverse_only') keys.add('SUP-EX1');
+    } else if (leaf.op === 'supctx_solo') {
+      keys.add('SUP-SOLO');
+    }
+  }
+  return [...keys].sort(cmp).join('+');
+}
+
+function makeInlineBatch(label, rawCandidates) {
+  return [{
+    label,
+    document: {
+      schema: 'b3.supporting-wave5-release-batch/1',
+      publication: 'WITHHELD',
+      registeredInV3Release: false,
+      interpretationAllowed: false,
+      candidates: rawCandidates,
+    },
+  }];
+}
+
+function summarizeAuthoritySnapshot({ label, baseRevision, capability, batchFiles, chartCache, tier1ConflictFreeIds }) {
+  const report = capability ? inspectAuthority(capability) : null;
+  const activeSet = capability ? activeDecisions(capability) : new Set();
+  const pfCap = capability
+    ? preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: batchFiles, chartCache, authority: capability })
+    : null;
+  const unlocked = pfCap ? pfCap.candidates.filter((c) => c.authorityUnlocked) : [];
+  const cleanUnlocked = unlocked.filter(
+    (c) => !c.hasUnresolvedLeaf && c.extraBlockedOperands.length === 0 && c.extraRegistrationBlockers.length === 0,
+  );
+  const unlockedSet = new Set(unlocked.map((c) => c.unitId));
+  return {
+    label,
+    v2BaseRevision: baseRevision,
+    authorityAvailable: capability !== null,
+    mode: report?.mode ?? 'CLOSED_UNAVAILABLE',
+    trustedBaseRevisionV2: report?.trustedBaseRevisionV2 ?? null,
+    activeTotalDecisionCount: activeSet.size,
+    activeSupportingKeys: SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => activeSet.has(k)),
+    inactiveExpectedKeys: INERT_AFTER_859_KEYS.filter((k) => !activeSet.has(k)),
+    unexpectedlyActiveKeys: INERT_AFTER_859_KEYS.filter((k) => activeSet.has(k)),
+    allExpectedInertKeysStayBlocked: INERT_AFTER_859_KEYS.every((k) => !activeSet.has(k)),
+    unlockedPreparedCohortCount: unlocked.length,
+    unlockedCleanPreparedCohortCount: cleanUnlocked.length,
+    unlockedTier1ConflictFreeBaseUnitCount: tier1ConflictFreeIds.filter((uid) => unlockedSet.has(uid)).length,
+  };
+}
+
+function buildWave71Variant({
+  variantId,
+  selectedLocTonId,
+  excludedLocTonIds,
+  supctx18Base,
+  unitById,
+  rawOfUnit,
+  v3ReleasedCells,
+  chartCache,
+  pre859Cap,
+  post859Cap,
+}) {
+  const selectedUnit = unitById.get(selectedLocTonId);
+  if (!selectedUnit) throw new Error(`Missing Wave 7.1 unit ${selectedLocTonId}`);
+  const variantUnits = [...supctx18Base, selectedUnit].sort((a, b) => cmp(a.unitId, b.unitId));
+  const rawCandidates = variantUnits.map((u) => rawOfUnit.get(u.unitId));
+  const inlineBatches = makeInlineBatch(`<w8-wave71:${variantId}>`, rawCandidates);
+
+  const runVariantPreflight = (authority) => {
+    const res = preflightSupportingBatches({
+      repoRoot: REPO_ROOT,
+      inlineBatches,
+      chartCache,
+      authority,
+    });
+    const isExpectedWithheldSupersession = (c) =>
+      c.code === 'V3_REGISTERED_WITHHELD_CELL_OVERLAP'
+      && c.cell === 'loc_ton:dien_trach'
+      && c.unitIds.includes('P2:loc_ton:dien_trach:1')
+      && c.unitIds.includes(selectedLocTonId);
+    const withheldSupersessions = res.conflicts.filter(isExpectedWithheldSupersession);
+    const internalConflicts = res.conflicts.filter((c) => !isExpectedWithheldSupersession(c));
+    return {
+      validationErrorCount: res.summary.validationErrorCount,
+      internalBatchConflictCount: internalConflicts.length,
+      declaredV3WithheldSupersessionCount: withheldSupersessions.length,
+      declaredV3WithheldSupersessions: withheldSupersessions.map((c) => ({ code: c.code, cell: c.cell, unitIds: [...c.unitIds] })),
+      conflictFreeWithinBatch: res.summary.validationErrorCount === 0 && internalConflicts.length === 0,
+      authorityUnlockedCount: res.candidates.filter((c) => c.authorityUnlocked).length,
+      all19AuthorityUnlocked: res.candidates.every((c) => c.authorityUnlocked),
+      rawPreflightConflictCount: res.summary.conflictCount,
+      rawPreflightValid: res.preflightValid,
+      rawPromotionAuthorized: res.promotionAuthorized,
+    };
+  };
+
+  const subsetCounts = {};
+  const subsetUnitIds = {};
+  for (const u of variantUnits) {
+    const key = semanticSupctxSubsetOf(rawOfUnit.get(u.unitId));
+    subsetCounts[key] = (subsetCounts[key] ?? 0) + 1;
+    (subsetUnitIds[key] ??= []).push(u.unitId);
+  }
+  const sortedSubsetCounts = Object.fromEntries(Object.keys(subsetCounts).sort(cmp).map((k) => [k, subsetCounts[k]]));
+  const sortedSubsetUnitIds = Object.fromEntries(Object.keys(subsetUnitIds).sort(cmp).map((k) => [k, subsetUnitIds[k]]));
+  const distinctCells = [...new Set(variantUnits.map((u) => u.cell))].sort(cmp);
+  const netNewCells = distinctCells.filter((cell) => !v3ReleasedCells.has(cell));
+
+  return {
+    variantId,
+    selectedLocTonUnitId: selectedLocTonId,
+    excludedLocTonUnitIds: [...excludedLocTonIds].sort(cmp),
+    supersedesV3WithheldUnitId: 'P2:loc_ton:dien_trach:1',
+    unitCount: variantUnits.length,
+    distinctCellCount: distinctCells.length,
+    netNewCellCount: netNewCells.length,
+    declaredEffectiveRequiredDecisions: [...new Set(variantUnits.flatMap((u) => u.effectiveRequiredDecisions))].sort(cmp),
+    bySemanticDecisionSubset: sortedSubsetCounts,
+    semanticSubsetUnitIds: sortedSubsetUnitIds,
+    unitIds: variantUnits.map((u) => u.unitId),
+    cells: distinctCells,
+    pre859Preflight: { authorityAvailable: true, ...runVariantPreflight(pre859Cap) },
+    post859TargetPreflight: { authorityAvailable: true, ...runVariantPreflight(post859Cap) },
+  };
+}
+
 export function buildHandoff() {
+  const now = Date.now();
+  const pre859Cap = loadPublishedDomainAuthority(REPO_ROOT, now, V3_DOMAIN_AUTHORITY_BASE, PRE_859_V2_BASE);
+  const post859Cap = loadPublishedDomainAuthority(REPO_ROOT, now, V3_DOMAIN_AUTHORITY_BASE, POST_859_TARGET_V2_BASE);
+  if (!pre859Cap || !post859Cap) {
+    throw new Error('Missing genuine pre-#859 or post-#859 domain authority capability from repository git history');
+  }
   const batchFiles = [...CANONICAL_14_BATCH_MANIFEST_PATHS, ...P_PATHS];
   const chartCache = createChartCastCache();
-  const pf = preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: batchFiles, chartCache });
+  const pf = preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: batchFiles, chartCache, authority: pre859Cap });
   const docs = batchFiles.map((rel) => ({ rel, doc: JSON.parse(readRaw(rel)) }));
   const batchOfUnit = new Map();
   const rawOfUnit = new Map();
@@ -161,11 +337,20 @@ export function buildHandoff() {
 
   const v3 = JSON.parse(readRaw(V3_REL));
   const v3Ids = new Set((v3.candidates ?? []).map((c) => c.candidateId));
+  const v3ReleasedCells = new Set();
+  for (const c of v3.candidates ?? []) {
+    if (c.publication !== 'released') continue;
+    const uid = unitIdOf(c.candidateId);
+    const parts = uid.split(':');
+    const starId = c.publicContent?.starId ?? (parts[0] === 'M3' ? parts[2] : parts[1]);
+    const palace = c.publicContent?.palace ?? (parts[0] === 'M3' ? parts[1] : parts[2]);
+    if (starId && palace) v3ReleasedCells.add(`${starId}:${palace}`);
+  }
   const v3Collisions = units.filter((u) => v3Ids.has(u.candidateToken)).map((u) => u.unitId);
   const dupUnitIds = units.length - new Set(units.map((u) => u.unitId)).size;
   const cells = new Set(units.map((u) => u.cell));
 
-  // Tier 1 conflict-free subsets: live preflight over filtered inline batches.
+  // Tier 1 conflict-free subsets: pinned pre-#859 and post-#859 preflight over filtered inline batches.
   const t1Groups = new Map();
   for (const u of units) {
     if (u.tier.startsWith('TIER_1') && u.sourceLayer === 'PREPARED_COHORT') {
@@ -174,54 +359,46 @@ export function buildHandoff() {
     }
   }
   const conflictUnits = new Set(pf.conflicts.flatMap((c) => c.unitIds));
+  const summarizeSubsetPreflight = (r) => (r
+    ? {
+        preflightValid: r.preflightValid,
+        validationErrorCount: r.summary.validationErrorCount,
+        conflictCount: r.summary.conflictCount,
+        promotionAuthorized: r.promotionAuthorized,
+      }
+    : null);
   const tier1Subsets = [...t1Groups.entries()].sort((a, b) => cmp(a[0], b[0])).map(([gid, us]) => {
     const kept = us.filter((u) => !conflictUnits.has(u.unitId));
     const excluded = us.filter((u) => conflictUnits.has(u.unitId)).map((u) => u.unitId);
-    const inline = [{
-      label: `<w8-subset:${gid}>`,
-      document: {
-        schema: 'b3.supporting-wave5-release-batch/1',
-        publication: 'WITHHELD',
-        registeredInV3Release: false,
-        interpretationAllowed: false,
-        candidates: kept.map((u) => rawOfUnit.get(u.unitId)),
-      },
-    }];
-    const r = kept.length ? preflightSupportingBatches({ repoRoot: REPO_ROOT, inlineBatches: inline, chartCache }) : null;
+    const requiredDecisions = [...(us[0]?.effectiveRequiredDecisions ?? [])];
+    const inline = makeInlineBatch(`<w8-subset:${gid}>`, kept.map((u) => rawOfUnit.get(u.unitId)));
+    const rPre = kept.length
+      ? preflightSupportingBatches({ repoRoot: REPO_ROOT, inlineBatches: inline, chartCache, authority: pre859Cap })
+      : null;
+    const rPost = kept.length
+      ? preflightSupportingBatches({ repoRoot: REPO_ROOT, inlineBatches: inline, chartCache, authority: post859Cap })
+      : null;
     return {
       dependencyGroupId: gid,
+      requiredDecisions,
       unitCount: us.length,
       conflictFreeUnitCount: kept.length,
       excludedConflictUnitIds: excluded.sort(cmp),
       conflictFreeUnitIds: kept.map((u) => u.unitId),
-      livePreflight: r
-        ? {
-            preflightValid: r.preflightValid,
-            validationErrorCount: r.summary.validationErrorCount,
-            conflictCount: r.summary.conflictCount,
-            promotionAuthorized: r.promotionAuthorized,
-          }
-        : null,
+      pre859Preflight: summarizeSubsetPreflight(rPre),
+      post859Preflight: summarizeSubsetPreflight(rPost),
     };
   });
 
-  // Combined live preflight over ALL 46 clean-J2/J1 conflict-free Tier 1 units and ALL 49 Tier 1 conflict-free units
+  // Combined pinned preflight over ALL 46 clean-J2/J1 conflict-free Tier 1 units and ALL 49 Tier 1 conflict-free units
   const t1CleanConflictFree = units.filter((u) => u.tier === 'TIER_1_CLEAN_POST_ADOPTION' && !conflictUnits.has(u.unitId));
   const t1AllConflictFree = units.filter((u) => u.tier.startsWith('TIER_1') && u.sourceLayer === 'PREPARED_COHORT' && !conflictUnits.has(u.unitId));
-  const runCombinedT1Preflight = (label, subsetUnits) => {
+  const runCombinedT1Preflight = (label, subsetUnits, authority = pre859Cap) => {
     const pfSub = preflightSupportingBatches({
       repoRoot: REPO_ROOT,
-      inlineBatches: [{
-        label,
-        document: {
-          schema: 'b3.supporting-wave5-release-batch/1',
-          publication: 'WITHHELD',
-          registeredInV3Release: false,
-          interpretationAllowed: false,
-          candidates: subsetUnits.map((u) => rawOfUnit.get(u.unitId)),
-        },
-      }],
+      inlineBatches: makeInlineBatch(label, subsetUnits.map((u) => rawOfUnit.get(u.unitId))),
       chartCache,
+      authority,
     });
     return {
       unitCount: subsetUnits.length,
@@ -231,6 +408,92 @@ export function buildHandoff() {
       conflictCount: pfSub.summary.conflictCount,
       promotionAuthorized: pfSub.promotionAuthorized,
     };
+  };
+
+  // Authority transition readiness (pre-#859 baseline vs post-#859 target) & Wave 7.1 19-cell variants
+  const unitById = new Map(units.map((u) => [u.unitId, u]));
+  const supctx18Base = units.filter(
+    (u) => u.tier === 'TIER_1_CLEAN_POST_ADOPTION'
+      && u.sourceLayer === 'PREPARED_COHORT'
+      && !conflictUnits.has(u.unitId)
+      && u.effectiveRequiredDecisions.every((d) => SUPCTX_S1_S3_KEYS.has(d)),
+  );
+  const wave71SupctxCleanJ2Variants = {
+    description: 'Clean J2 Wave 7.1 MDC-SUPCTX/1 (S1-S3) subsets (19 net-new cells each) resolving the loc_ton:dien_trach mutual exclusion.',
+    baseCleanUnitCount: supctx18Base.length,
+    baseCleanDistinctCellCount: new Set(supctx18Base.map((u) => u.cell)).size,
+    cellConflictResolution: {
+      cell: 'loc_ton:dien_trach',
+      mutualExclusionGroup: 'LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES',
+      supersedesHeldV3UnitId: 'P2:loc_ton:dien_trach:1',
+      wave71Alternatives: ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:3'],
+      deferredTier1TrioAlternative: 'P2:loc_ton:dien_trach:4',
+      mutuallyExclusive: true,
+      rule: 'Select at most one of P2:loc_ton:dien_trach:2 (Option A, exclusion) or P2:loc_ton:dien_trach:3 (Option B, adverse_only) in Wave 7.1; keep the unselected alternative excluded and keep HELD P2:loc_ton:dien_trach:1 HOLD_DO_NOT_SUBMIT.',
+    },
+    variantA_exclusion19Cells: buildWave71Variant({
+      variantId: 'variantA_exclusion19Cells',
+      selectedLocTonId: 'P2:loc_ton:dien_trach:2',
+      excludedLocTonIds: ['P2:loc_ton:dien_trach:3', 'P2:loc_ton:dien_trach:4'],
+      supctx18Base,
+      unitById,
+      rawOfUnit,
+      v3ReleasedCells,
+      chartCache,
+      pre859Cap,
+      post859Cap,
+    }),
+    variantB_adverseOnly19Cells: buildWave71Variant({
+      variantId: 'variantB_adverseOnly19Cells',
+      selectedLocTonId: 'P2:loc_ton:dien_trach:3',
+      excludedLocTonIds: ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:4'],
+      supctx18Base,
+      unitById,
+      rawOfUnit,
+      v3ReleasedCells,
+      chartCache,
+      pre859Cap,
+      post859Cap,
+    }),
+  };
+
+  const t1CleanSupctxBaseIds = supctx18Base.map((u) => u.unitId);
+  const authorityTransitionReadiness = {
+    pre859Baseline: summarizeAuthoritySnapshot({
+      label: 'PRE_859_BASELINE',
+      baseRevision: PRE_859_V2_BASE,
+      capability: pre859Cap,
+      batchFiles,
+      chartCache,
+      tier1ConflictFreeIds: t1CleanSupctxBaseIds,
+    }),
+    post859Target: summarizeAuthoritySnapshot({
+      label: 'POST_859_TARGET',
+      baseRevision: POST_859_TARGET_V2_BASE,
+      capability: post859Cap,
+      batchFiles,
+      chartCache,
+      tier1ConflictFreeIds: t1CleanSupctxBaseIds,
+    }),
+    transitionDelta: {
+      fromV2Base: PRE_859_V2_BASE,
+      toV2Base: POST_859_TARGET_V2_BASE,
+      activatedContract: 'MDC-SUPCTX/1',
+      activatedStatements: ['S1', 'S2', 'S3'],
+      newlyActivatedKeys: [DK.SUP_EX1, DK.SUP_SOLO, DK.SUP_ZONE].sort(cmp),
+      deferredStatementsInSameContract: ['S4'],
+      remainingInertKeys: [...INERT_AFTER_859_KEYS],
+      remainingInertContracts: [
+        'MDC-SUPCTX/1#SUP-XIANGSHENG (S4)',
+        'MDC-SUPBR/1',
+        'MDC-SUPGRP/1',
+        'MDC-SUPSET/1',
+        'MDC-D2/1',
+        'MDC-D4/1',
+        'MDC-D7/1',
+      ],
+      governanceInvariant: 'Advancing V3_DOMAIN_AUTHORITY_V2_BASE unlocks MDC-SUPCTX/1 (S1-S3) evaluation only; zero V3 units are registered or released until separate cohort registration and independent Gemini review.',
+    },
   };
 
   // Source & rights summary across all 130 units
@@ -246,7 +509,8 @@ export function buildHandoff() {
   const groupIndex = {};
   for (const u of units) (groupIndex[u.dependencyGroupId] ??= []).push(u.unitId);
 
-  const p4Only = preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: P_PATHS, chartCache });
+  const p4Only = preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: P_PATHS, chartCache, authority: pre859Cap });
+  const pfPost = preflightSupportingBatches({ repoRoot: REPO_ROOT, inputs: batchFiles, chartCache, authority: post859Cap });
   const payload = {
     schema: HANDOFF_SCHEMA,
     status: 'INERT_HANDOFF_NO_REGISTRATION_NO_REVIEW_NO_RELEASE',
@@ -329,12 +593,21 @@ export function buildHandoff() {
         conflicts: p4Only.conflicts.length,
         promotionAuthorized: p4Only.promotionAuthorized,
       },
-      tier1CombinedCleanJ2J1Preflight: runCombinedT1Preflight('<w8-tier1-clean-j2-j1>', t1CleanConflictFree),
-      tier1CombinedAll49Preflight: runCombinedT1Preflight('<w8-tier1-all-49>', t1AllConflictFree),
+      tier1CombinedCleanJ2J1Preflight: runCombinedT1Preflight('<w8-tier1-clean-j2-j1>', t1CleanConflictFree, pre859Cap),
+      tier1CombinedAll49Preflight: runCombinedT1Preflight('<w8-tier1-all-49>', t1AllConflictFree, pre859Cap),
+      post859Verification: {
+        v2BaseRevision: POST_859_TARGET_V2_BASE,
+        combinedAuthorityUnlockedCount: pfPost.candidates.filter((c) => c.authorityUnlocked).length,
+        combinedPromotionAuthorized: pfPost.promotionAuthorized,
+        tier1CombinedCleanJ2J1: runCombinedT1Preflight('<w8-tier1-clean-j2-j1-post859>', t1CleanConflictFree, post859Cap),
+        tier1Supctx18Base: runCombinedT1Preflight('<w8-tier1-supctx18-post859>', supctx18Base, post859Cap),
+      },
       conflictsInvolvingP1P4: pf.conflicts.filter((c) => c.unitIds.some((u) => pUnitIds.has(u))).length,
       knownWave5Conflicts: pf.conflicts.map((c) => ({ code: c.code, cell: c.cell, unitIds: c.unitIds })),
     },
     tier1ConflictFreeSubsets: tier1Subsets,
+    wave71SupctxCleanJ2Variants,
+    authorityTransitionReadiness,
     dependencyGroups: Object.fromEntries(Object.keys(groupIndex).sort(cmp).map((k) => [k, groupIndex[k].sort(cmp)])),
     units,
   };
