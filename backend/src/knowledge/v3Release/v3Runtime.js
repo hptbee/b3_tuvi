@@ -116,49 +116,59 @@ export function createV3Interpreter(records,{root=REPO_ROOT,executorFactory=crea
  // Built once per process. A failed build is cached as an executor that determines nothing (fail closed, logged
  // once) instead of re-loading every pinned wave source on each request.
  const ensureExecutor=()=>{if(!executor){try{const built=executorFactory(root,{capability});if(typeof built!=='function')throw Error('V3_EXECUTOR_INVALID');executor=built;executorReady=true;}catch(e){console.error(`V3 executor unavailable: ${e?.message??e}`);executor=()=>null;executorReady=false;}}return executor;};
- // One evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`) and of each
- // undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
- function evaluate(input,selection,trace){
-   if(!authorized.length)return response('none_released',selection);
-   try{
-    const conversion=convertB3(input);
-    if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
-    const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
-    if(!matches.length)return response('no_applicable',selection);
-    const cast=normalizedChartCastOf({...input,name:''}),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
-    const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
-    if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
-    const run=ensureExecutor();
-    const items=[];let undetermined=false;
-    for(const released of matches){
-     const unitId=unitIdOf(released.candidateId);let actual=null;
-     try{actual=run(chart,unitId,conversion.calendar.certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
-     // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
-     // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
-     if(released.servedUnder){
-      if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
-      else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
-      continue;
-     }
-     // CONTESTED or convention-dependent results require an independently reviewed typed
-     // disclosure contract; the current records authorize only unconditional APPLIES.
-     // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
-     // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
-     const conventionFree=actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
-     if(conventionFree&&actual.result==='APPLIES'){
-      items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
-     else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+ // Shared single/batch evaluation path. `trace`, when given, receives the identity of each served item (aligned with `interpretations`)
+ // and of each undetermined record; it is a server-internal side channel (released-synthesis layer) and never changes the public response.
+ function evaluateCast(cast,certainty,selection,trace){
+  if(!authorized.length)return response('none_released',selection);
+  try{
+   if(certainty!=='COMPUTED')return response('not_evaluable',selection);
+   const matches=authorized.filter(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId);
+   if(!matches.length)return response('no_applicable',selection);
+   const chart=cast?.chart;if(!chart?.ok)return response('not_evaluable',selection);
+   const palace=chart.palaces.find(p=>p.functionId===selection.palaceId);
+   if(!palace?.stars.some(s=>s.starId===selection.starId))return response('no_applicable',selection);
+   const run=ensureExecutor();
+   const items=[];let undetermined=false;
+   for(const released of matches){
+    const unitId=unitIdOf(released.candidateId);let actual=null;
+    try{actual=run(chart,unitId,certainty,{...(released.servedUnder?{underDecision:true}:{}),calculationIdentity:cast.calculationIdentity});}catch{actual=null;}
+    // A record served under an owner-adopted decision (owner choice 2026-11-05 UTC: presented as APPLIES, its dependency disclosed in
+    // the record's reviewed prose) is served only by servedUnderDecision; any other positive on it is undetermined.
+    if(released.servedUnder){
+     if(servedUnderDecision(actual,unitId,released.servedUnder,capability)){items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
+     else if(!(actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+     continue;
     }
-    if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
-    const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024){if(trace)trace.status='RESPONSE_BUDGET_EXCEEDED';return response('not_evaluable',selection);}
-    return out;
-   }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
+    // CONTESTED or convention-dependent results require an independently reviewed typed
+    // disclosure contract; the current records authorize only unconditional APPLIES.
+    // A negative is determined only when it is convention-free too: a decisive convention (e.g. an EX-1 tail exclusion
+    // whose alternative reading applies) leaves the record undetermined, never a settled DOES_NOT_APPLY/EXCLUDED.
+    const conventionFree=actual&&actual.unitId===unitId&&Array.isArray(actual.conventions)&&!actual.conventions.length;
+    if(conventionFree&&actual.result==='APPLIES'){
+     items.push({...released.publicContent,applicability:'APPLIES',provenance:released.provenance});trace?.served.push(identityOf(released,unitId));}
+    else if(!(conventionFree&&['DOES_NOT_APPLY','EXCLUDED'].includes(actual.result))){undetermined=true;trace?.undetermined.push(identityOf(released,unitId));}
+   }
+   if(!items.length)return response(undetermined?'not_evaluable':'no_applicable',selection);
+   const out=response('released',selection,items,undetermined);if(Buffer.byteLength(JSON.stringify(out))>64*1024){if(trace)trace.status='RESPONSE_BUDGET_EXCEEDED';return response('not_evaluable',selection);}
+   return out;
+  }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
+ }
+ function evaluate(input,selection,trace){
+  if(!authorized.length)return response('none_released',selection);
+  try{
+   const conversion=convertB3(input);
+   if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable',selection);
+   if(!authorized.some(r=>r.publicContent.starId===selection.starId&&r.publicContent.palace===selection.palaceId))return response('no_applicable',selection);
+   return evaluateCast(normalizedChartCastOf({...input,name:''}),conversion.calendar.certainty,selection,trace);
+  }catch{if(trace)trace.status='EVALUATION_FAILED';return response('not_evaluable',selection);}
  }
  return Object.freeze({
   releasedCount:()=>authorized.length,
   /** Pre-warms the single fail-closed executor once without evaluating or caching any birth input; returns true only when ready. */
   warm:()=>{if(!authorized.length)return false;ensureExecutor();return executorReady;},
   interpret:(input,selection)=>evaluate(input,selection,null),
+  /** Server-internal only: reuses a pre-cast validated chart + COMPUTED certainty across selections in one batch request. */
+  interpretCast:(cast,certainty,selection)=>evaluateCast(cast,certainty,selection,null),
   /**
    * Server-internal (not routed): the same frozen public response plus the identity of every served and undetermined record.
    * Identities are copied from the authorized set only, so a WITHHELD record can never appear. A response that is not `released`

@@ -1,6 +1,6 @@
 // Product projection of the existing released P2 contract, never a synthesis/release verifier.
 import {PALACE_FUNCTION_ORDER} from '../../engine/palaceCatalog.js';
-import {normalizedChartOf} from '../../routes/contextualRoutes.js';
+import {normalizedChartCastOf} from '../../routes/contextualRoutes.js';
 import {convertB3} from '../../calendar/b3Calendar.js';
 import {defaultV3Release} from './v3Runtime.js';
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
@@ -15,14 +15,17 @@ export function releasedChartReadings(input,runtime=defaultV3Release){
   if(runtime.releasedCount()===0)return response('none_released');
   const conversion=convertB3(input);
   if(!conversion.ok||conversion.calendar.certainty!=='COMPUTED')return response('not_evaluable');
-  const chart=normalizedChartOf({...input,name:''});if(!chart?.ok)return response('not_evaluable');
+  const cleanInput={...input,name:''};
+  const cast=normalizedChartCastOf(cleanInput),chart=cast?.chart;if(!chart?.ok)return response('not_evaluable');
   let released=false,unknown=false;
   const palaces=PALACE_FUNCTION_ORDER.map(palaceId=>{
    const palace=chart.palaces.find(p=>p.functionId===palaceId);
    if(!palace)throw Error('INVALID_CHART');
    const readings=[];
    for(const star of palace.stars.filter(s=>s.category==='chinh_tinh')){
-    const item=runtime.interpret({...input,name:''},{starId:star.starId,palaceId});
+    const item=typeof runtime.interpretCast==='function'
+     ?runtime.interpretCast(cast,conversion.calendar.certainty,{starId:star.starId,palaceId})
+     :runtime.interpret(cleanInput,{starId:star.starId,palaceId});
     if(item.availability==='released'){released=true;readings.push(item);}
     else if(item.availability==='not_evaluable'){unknown=true;readings.push(item);}
    }

@@ -1,12 +1,11 @@
 // Strict public presentation only. No publication allowlist, private identity registry or research imports.
 import {CONTEXT_STAR_NAMES} from './publicStarIdentities.js';
 import {PALACE_LABELS} from '../components/structuredAnalysisContract.js';
-import {normalizePublicProvenance} from './publicProvenance.js';
+import { normalizePublicProvenance } from './publicProvenance.js';
+import { isSafePublicText } from './publicTextGuard.js';
 const fields=['starId','palace','cohostStarIds','polarity','paragraphs','conditionVi','exclusionVi','cautionVi','sourceExplanationVi','relationNoticeVi','attributionVi','sourceDisclosureVi','applicability','provenance'];
 const exact=(v,keys)=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
-// Reject private identifiers and filesystem syntax in public prose, while retaining ordinary cát/hung wording and the 3 adopted decision disclosures in released records.
-const PRIVATE_PUBLIC_TEXT=/(?:(?:P[1-7]:|P2M3:|P2S:|M3:|P3-[IF]-|P5-[CG]-|REL-R-|CSI-(?:v[0-9]*|D-)[A-Za-z0-9_-]*|CLM-[A-Za-z0-9_.-]+|DE-P[0-9]+-[0-9]+|B3-[A-Z]+-v[0-9]+-[0-9]+|MDC-(?!(?:P2SETS|D3|P2BR)\/1(?![A-Za-z0-9_/#-]|[.:][0-9A-Za-z]))[A-Z0-9-]+\/[0-9]+|v3u-)|\bai-reviews\b|\bfile:|\b(?:backend|frontend|scripts|docs|src|test|tests|deploy|node_modules)[\\/]|(?:^|[\s("'“‘[{=:;])(?:\.(?:b3|git|github|agents|cursor)[\\/]|\.{1,2}[\\/]|~[\\/]|[A-Za-z]:[\\/]|[\\/]{1,2})[^\s"'“”‘’<>]+)/iu;
-const plain=v=>typeof v==='string'&&v.trim().length>0&&v.length<=4000&&!PRIVATE_PUBLIC_TEXT.test(v)&&!/[<>`]|\*\*|\]\(|[\p{Cf}\u2028\u2029\p{Cc}]/u.test(v.replace(/[\t\n\r]/g,''));
+const plain=v=>isSafePublicText(v,4000);
 const freeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
 function snapshot(input){
  let nodes=0;

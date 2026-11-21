@@ -136,7 +136,8 @@ function supportingContextRegistry(root,loader=loadPublishedP2SupportingContext,
  * capability the call returns null (fail closed); a record that does not declare a decision is never evaluated this way.
  */
 export function createPublishedP2Executor(root,{capability=null}={}){
- const ref001=ref001Handles(root),wave=waveRegistry(root);
+ let ref001;try{ref001=ref001Handles(root);}catch(e){ref001=null;console.error(`V3 Ref001 registry unavailable: ${e?.message??e}`);}
+ let wave;try{wave=waveRegistry(root);}catch(e){wave=null;console.error(`V3 wave registry unavailable: ${e?.message??e}`);}
  // Each optional family is loaded only on its first selected unit. A failed build stays null: fail closed.
  let supportingKiepSat; // independent fixed-source T1 Kiếp Sát; cached failure closed independently
  let supportingToanThu3; // independent fixed-source Toàn Thư J2 (SUPPORTING_TOAN_THU) wave 3; cached failure closed independently
@@ -154,12 +155,14 @@ export function createPublishedP2Executor(root,{capability=null}={}){
  return (chart,unitId=PILOT_UNIT_ID,calendarCertainty,{underDecision=false,calculationIdentity}={})=>{
   const prepared=prepareChart(chart,calculationIdentity);if(!prepared.valid)return null;
   if(REF001_EXECUTED_IDS.includes(unitId)){
+   if(!ref001)return null;
    const actual=evaluateV3Batch(ref001,prepared.handle);if(!actual.valid)return null;
    return actual.results.find(r=>r.unitId===unitId)??null;
   }
   // Wave (M3 Menh) and palace-family units may be evaluated under the owner/delegated capability; every other family never is.
   if(underDecision&&(!capability||!(WAVE_UNIT_IDS.includes(unitId)||PALACE_FAMILY_UNIT_IDS.includes(unitId))))return null;
   if(WAVE_UNIT_IDS.includes(unitId)){
+   if(!wave)return null;
    const out=evaluateP2CrossWaveCells(wave.registries,prepared.handle,[wave.cells.get(unitId)],underDecision?{calendarCertainty,capability,unitIds:[unitId]}:{calendarCertainty,unitIds:[unitId]});
    if(!out.valid||out.state!=='evaluated')return null;
    return out.cells[0].units.find(u=>u.unitId===unitId)?.applicability??null;
