@@ -79,6 +79,9 @@ test('Batch P1 candidates satisfy exact J2/W1 provenance, INERT governance, edit
     'P2:da_la:tu_tuc:1',
   ];
   assert.deepEqual(doc.candidates.map((c) => c.unitId), expectedOrder);
+  assert.deepEqual(doc.requiredDecisionKeys, [...doc.requiredDecisionKeys].sort(), 'batch requiredDecisionKeys must be sorted');
+  assert.equal(doc.requiredDecisionKeys.includes('MDC-SUPSET/1#SUP-SHA'), true);
+  assert.equal(doc.requiredDecisionKeys.includes('MDC-SUPSET/1#SUP-SISHA'), true, 'SUP-SHA requires SUP-SISHA closure at batch level');
 
   for (const cand of doc.candidates) {
     assert.equal(cand.candidateToken, tokenOf(cand.unitId));
@@ -94,6 +97,11 @@ test('Batch P1 candidates satisfy exact J2/W1 provenance, INERT governance, edit
     assert.equal(cand.releaseEligibility.readyForAnti1EditorialReviewAfterAdoption, false);
 
     assert.deepEqual(
+      cand.releaseEligibility.extraBlockerIds,
+      [...cand.releaseEligibility.extraBlockerIds].sort(),
+      `${cand.unitId} extraBlockerIds must be deterministically sorted`,
+    );
+    assert.deepEqual(
       cand.conditionsAndExceptions.extraRegistrationBlockers,
       cand.releaseEligibility.extraBlockerIds,
       `${cand.unitId} blocker lists must stay synchronized`,
@@ -102,6 +110,13 @@ test('Batch P1 candidates satisfy exact J2/W1 provenance, INERT governance, edit
       cand.releaseEligibility.extraRegistrationBlockers,
       cand.releaseEligibility.extraBlockerIds,
     );
+    if (cand.releaseEligibility.extraBlockerIds.includes('MDC-SUPSET/1#SUP-SHA')) {
+      assert.equal(
+        cand.releaseEligibility.extraBlockerIds.includes('MDC-SUPSET/1#SUP-SISHA'),
+        true,
+        `${cand.unitId} SUP-SHA must declare prerequisite MDC-SUPSET/1#SUP-SISHA`,
+      );
+    }
 
     assert.equal(cand.sourceProvenance.fileLfSha256, j2Sha);
     const lineText = j2Lines[cand.sourceProvenance.line - 1];
@@ -125,6 +140,8 @@ test('Batch P1 candidates satisfy exact J2/W1 provenance, INERT governance, edit
         contentDigest: 'candidate',
         publicContent: { palace: 'tu_tuc', relationNoticeVi: cand.editorial.relationNoticeVi },
       }), null);
+      assert.equal(cand.conditionsAndExceptions.selfExclusionDisclosure.applicable, false);
+      assert.equal(cand.conditionsAndExceptions.selfExclusionDisclosure.applicableWhenSupShaEncoded, true);
     }
 
     const { releaseEligibility, ...coreCandidate } = cand;
@@ -170,14 +187,17 @@ test('Batch P1 evaluates fail-closed under live authority, matches simulated sta
 
   for (const cand of doc.candidates) {
     const p2Unit = cand.conditionsAndExceptions.p2Unit;
+    const exactReq = new Set(p2Unit.requiredDecisions);
     const ctrls = cand.witnesses.engineCastControls;
     const expected = cand.witnesses.expectedStatusesUnderRequiredDecisions;
     for (const [k, w] of Object.entries(ctrls)) {
       totalWitnesses += 1;
       const { chart } = normalizedChartCastOf(w.input);
       const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: empty });
+      const exactRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: exactReq });
       const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: allSup });
       assert.equal(liveRes.status, 'UNRESOLVED', `${cand.unitId}.${k} must fail closed`);
+      assert.equal(exactRes.status, expected[k], `${cand.unitId}.${k} exact requiredDecisions mismatch`);
       assert.equal(simRes.status, expected[k], `${cand.unitId}.${k} simulated mismatch`);
     }
   }

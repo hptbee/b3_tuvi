@@ -51,6 +51,16 @@
           "linh_tinh"
         ],
         "cohostMode": "CO_HOST_ONLY",
+        "cohostReachableBranchesVnTamHopDefault": [
+          1,
+          3,
+          7,
+          9
+        ],
+        "cohostUnreachableBirthYearTriadsVnTamHopDefault": [
+          "ti_dau_suu",
+          "hoi_mao_mui"
+        ],
         "forbiddenBrightness5Guard": true
       },
       "sourceProvenance": {
@@ -63,7 +73,14 @@
         "clause": "火星鈴星入廟加吉無刑，陷地刑克。",
         "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
-        "w1WitnessNote": "Collated with NAJ W1 冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf.",
+        "w1FolioReference": {
+          "relativePath": "stream-b/naj_w1/v2_f0006.jpg",
+          "imageSha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+          "folioLocator": "Vol. 2 卷之四 妻妾 left half-leaf (same folio as w1-j4-phu_the-thien_ma)",
+          "collationCrossRefId": "w1-j4-phu_the-thien_ma",
+          "folioLevelReferenceOnly": true,
+          "exactClauseCollationVerified": false
+        },
         "sourceAuthentication": "UNRESOLVED",
         "rights": "UNRESOLVED"
       },
@@ -368,7 +385,7 @@
           "OD-SUPBR-EXT-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "101eed5ed728885d56c7eb308a64260d3da53b867c5115d73745b65ba9302c1b",
+        "candidateDigestSha256": "9d9d2019b7ca4e64164a7244dd81491ad16cb4fc5584d4fc47030b7ecd7504e7",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPGRP_SUPCTX_SUPSET_AND_OD_SUPBR_EXT_01_RULINGS"
       }
@@ -394,6 +411,16 @@
           "linh_tinh"
         ],
         "cohostMode": "CO_HOST_ONLY",
+        "cohostReachableBranchesVnTamHopDefault": [
+          1,
+          3,
+          7,
+          9
+        ],
+        "cohostUnreachableBirthYearTriadsVnTamHopDefault": [
+          "ti_dau_suu",
+          "hoi_mao_mui"
+        ],
         "forbiddenBrightness5Guard": true
       },
       "sourceProvenance": {
@@ -406,7 +433,14 @@
         "clause": "火星鈴星入廟加吉無刑，陷地刑克。",
         "lfSpanSha256": "ef4785fb06668932302a374ca89f06606ad4d96d9e13ba9ffa6933828f184811",
         "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
-        "w1WitnessNote": "Collated with NAJ W1 冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf.",
+        "w1FolioReference": {
+          "relativePath": "stream-b/naj_w1/v2_f0006.jpg",
+          "imageSha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+          "folioLocator": "Vol. 2 卷之四 妻妾 left half-leaf (same folio as w1-j4-phu_the-thien_ma)",
+          "collationCrossRefId": "w1-j4-phu_the-thien_ma",
+          "folioLevelReferenceOnly": true,
+          "exactClauseCollationVerified": false
+        },
         "sourceAuthentication": "UNRESOLVED",
         "rights": "UNRESOLVED"
       },
@@ -717,7 +751,7 @@
           "OD-SUPBR-EXT-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "39a788635e381690ead54f666d09c3c2ada83e247e81a7ed30148f87862bd8b0",
+        "candidateDigestSha256": "835658028edaa692e890296ad5c84b3a7210454cb694472e23cc2c9a907b094f",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPGRP_SUPCTX_SUPSET_AND_OD_SUPBR_EXT_01_RULINGS"
       }

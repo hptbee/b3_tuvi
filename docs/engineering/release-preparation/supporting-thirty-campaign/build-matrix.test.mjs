@@ -93,6 +93,17 @@ test('30-star matrix enforces exhaustive 360-cell finalDisposition partition, ze
   assert.equal(dqQuanLoc.finalDisposition, 'NEW_PREPARED_CAMPAIGN_BATCH_P1_P4');
   assert.equal(dqQuanLoc.newCampaignBatchId, 'batch-p4-dau-quan-j2-temporal');
   assert.equal(dqQuanLoc.newCampaignUnitId, 'P2:dau_quan:quan_loc:1');
+  assert.equal(dqQuanLoc.newBatchExtraBlockers.includes('OD-SUP-XIONG-EX-01'), true);
+
+  for (const xiongCell of ['dau_quan:tu_tuc', 'dau_quan:tai_bach', 'dau_quan:quan_loc', 'dau_quan:phu_mau']) {
+    const row = matrix.cells.find((c) => c.cell === xiongCell);
+    assert.equal(row.newBatchExtraBlockers.includes('OD-SUP-XIONG-EX-01'), true, `${xiongCell} must include OD-SUP-XIONG-EX-01`);
+  }
+  for (const sishaCell of ['kinh_duong:tu_tuc', 'da_la:tu_tuc']) {
+    const row = matrix.cells.find((c) => c.cell === sishaCell);
+    assert.equal(row.newBatchExtraBlockers.includes('MDC-SUPSET/1#SUP-SHA'), true);
+    assert.equal(row.newBatchExtraBlockers.includes('MDC-SUPSET/1#SUP-SISHA'), true);
+  }
 
   const expectedRetracted = [
     'co_than:dien_trach',

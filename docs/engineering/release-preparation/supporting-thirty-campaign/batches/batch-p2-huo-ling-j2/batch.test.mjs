@@ -20,6 +20,7 @@ const BATCH_REL = 'docs/engineering/release-preparation/supporting-thirty-campai
 const README_REL = 'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/README.md';
 const BUILD_REL = 'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/build.mjs';
 const J2_REL = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
+const COLLATIONS_REL = 'docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json';
 
 const HAN_RE = /[\u4e00-\u9fff]/u;
 const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP|SUPSET)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J[23]:\d+|\bdòng \d+\b/u;
@@ -50,6 +51,9 @@ test('Batch P2 enforces FORBIDDEN_BRIGHTNESS_5, provenance, INERT governance, ed
   const j2Text = fs.readFileSync(path.join(ROOT, J2_REL), 'utf8').replaceAll('\r\n', '\n');
   const j2Sha = sha256Lf(j2Text);
   const j2Lines = j2Text.split('\n');
+  const collations = JSON.parse(fs.readFileSync(path.join(ROOT, COLLATIONS_REL), 'utf8'));
+  const w1PhuTheFolio = collations.juan4PalaceDefectAndLexicalCollations.find((c) => c.collationId === 'w1-j4-phu_the-thien_ma');
+  assert.ok(w1PhuTheFolio, 'Missing w1-j4-phu_the-thien_ma collation entry');
 
   assert.equal(doc.schema, 'b3.supporting-wave5-release-batch/1');
   assert.equal(doc.authoringOwnership, 'Antigravity Anti 2 Supporting Knowledge');
@@ -69,6 +73,17 @@ test('Batch P2 enforces FORBIDDEN_BRIGHTNESS_5, provenance, INERT governance, ed
     assert.equal(cand.sourceProvenance.fileLfSha256, j2Sha);
     assert.equal(cand.sourceProvenance.line, 597);
     assert.equal(cand.sourceProvenance.clause, j2Lines[596]);
+    assert.equal(cand.sourceProvenance.w1WitnessNote, undefined);
+    assert.deepEqual(cand.sourceProvenance.w1FolioReference, {
+      relativePath: w1PhuTheFolio.w1ImageAnchor.relativePath,
+      imageSha256: w1PhuTheFolio.w1ImageAnchor.sha256,
+      folioLocator: 'Vol. 2 卷之四 妻妾 left half-leaf (same folio as w1-j4-phu_the-thien_ma)',
+      collationCrossRefId: 'w1-j4-phu_the-thien_ma',
+      folioLevelReferenceOnly: true,
+      exactClauseCollationVerified: false,
+    });
+    assert.deepEqual(cand.anchors.cohostReachableBranchesVnTamHopDefault, [1, 3, 7, 9]);
+    assert.deepEqual(cand.anchors.cohostUnreachableBirthYearTriadsVnTamHopDefault, ['ti_dau_suu', 'hoi_mao_mui']);
 
     const p2Unit = cand.conditionsAndExceptions.p2Unit;
     assert.equal(p2Unit.requiredDecisions.includes(DK.SUP_BR), false, `${cand.unitId} must never declare SUP-BR`);
@@ -98,13 +113,17 @@ test('Batch P2 fails closed under live authority, matches simulated cohost/solo/
 
   for (const cand of doc.candidates) {
     const p2Unit = cand.conditionsAndExceptions.p2Unit;
+    const exactReq = new Set(p2Unit.requiredDecisions);
     for (const [k, w] of Object.entries(cand.witnesses.engineCastControls)) {
       totalWitnesses += 1;
       const { chart } = normalizedChartCastOf(w.input);
       assert.equal(evaluateSupportingPendingUnit({ p2Unit, chart, active: empty }).status, 'UNRESOLVED');
+      const exactRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: exactReq });
       const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: allSup });
+      assert.equal(exactRes.status, cand.witnesses.expectedStatusesUnderRequiredDecisions[k], `${cand.unitId}.${k} failed exact requiredDecisions closure`);
       assert.equal(simRes.status, cand.witnesses.expectedStatusesUnderRequiredDecisions[k]);
       if (k === 'soloWithoutPartner') {
+        assert.deepEqual(exactRes.reasons, ['COHOST_PAIR_INCOMPLETE']);
         assert.deepEqual(simRes.reasons, ['COHOST_PAIR_INCOMPLETE']);
       }
     }

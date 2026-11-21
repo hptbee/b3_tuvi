@@ -18,7 +18,8 @@
     "MDC-SUPBR/1#SUP-BR",
     "MDC-SUPCTX/1#SUP-ZONE",
     "MDC-SUPSET/1#SUP-JI",
-    "MDC-SUPSET/1#SUP-SHA"
+    "MDC-SUPSET/1#SUP-SHA",
+    "MDC-SUPSET/1#SUP-SISHA"
   ],
   "requiredExtendedBlockers": [
     "MDC-D3/1",
@@ -214,9 +215,9 @@
           "QUANTITY_THRESHOLD"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "kinh_duong",
@@ -388,17 +389,17 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "4a121a6acfc8a6d6ae5d2852dc8177bbdb83204ead3fac977de6e34a99cd6fcf",
+        "candidateDigestSha256": "7dc709d31f195c41fcb34e69aa9421e3ac0673be0c03894b2824676d752fd4ff",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_SUPJI_SUPZONE_AND_QUANTITY_THRESHOLD_RULINGS"
       }
@@ -579,9 +580,9 @@
           "QUANTITY_THRESHOLD"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "da_la",
@@ -751,17 +752,17 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-SUP-QUANTITY-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "f1260a6739bcecb7a32073cd35307b8e752b2903ef197cddafe30949b081b8e7",
+        "candidateDigestSha256": "03696211ea663c2ac15fde574dc970764a55c45df01a898f3834c552148ce8da",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_SUPJI_SUPZONE_AND_QUANTITY_THRESHOLD_RULINGS"
       }
@@ -951,9 +952,9 @@
           "COSTAR_RELATION_SCOPE"
         ],
         "extraRegistrationBlockers": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "kinh_duong",
@@ -1212,17 +1213,17 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "extraRegistrationBlockers": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "cd2d2ae0ea6ba9d33e2244d21c651709ab0f7047260cce237aba6833eca5e7c7",
+        "candidateDigestSha256": "f82fac2310d5399926ebf304ff80502bd6b7702002529077b486bdc95905d4c0",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_SUPJI_SUPZONE_AND_OD_P3_COSTARS_RULINGS"
       }
@@ -1412,9 +1413,9 @@
           "COSTAR_RELATION_SCOPE"
         ],
         "extraRegistrationBlockers": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "da_la",
@@ -1681,17 +1682,17 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "extraRegistrationBlockers": [
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI"
+          "MDC-SUPSET/1#SUP-JI",
+          "OD-P3-COSTARS"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "6a61f425016e9e649c50bcaa597e1faaeaf4e080e0dab0c08e34b44a69a2928a",
+        "candidateDigestSha256": "2bebaf0b02a195b7f91aeb7e0bed92211b439f113b3949bead56bacf1e8a5a92",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_SUPJI_SUPZONE_AND_OD_P3_COSTARS_RULINGS"
       }
@@ -1853,7 +1854,7 @@
           {
             "kind": "PREDICATE_UNRESOLVED_LEAF",
             "key": "HAO_KY_IDENTITY",
-            "reason": "見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, and MDC-SUPSET/1#SUP-SHA."
+            "reason": "見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, MDC-SUPSET/1#SUP-SISHA, and MDC-SUPSET/1#SUP-SHA."
           }
         ],
         "extraBlockedOperands": [
@@ -1862,17 +1863,19 @@
           "SHA_CHONG_SCOPE"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "kinh_duong",
           "hostMemberOfSupSetSisha": true,
           "applicable": false,
+          "applicableWhenSupShaEncoded": true,
           "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
           "disclosedVi": "Kình Dương thuộc nhóm Tứ Sát nên khi xét các sao bổ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân Kình Dương."
         }
@@ -2024,23 +2027,25 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "03833ff5c5453e4ba0412e99bb51234bce9152606681f98b4728e951971d85f0",
+        "candidateDigestSha256": "6156a142b5b9f8b4dfeaf76c53bacf76f0f6bbdecc33722c61563679657b9806",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_HAO_KY_IDENTITY_SUPJI_SUPSHA_SUPZONE_AND_QUANTITY_RULINGS"
       }
@@ -2202,7 +2207,7 @@
           {
             "kind": "PREDICATE_UNRESOLVED_LEAF",
             "key": "HAO_KY_IDENTITY",
-            "reason": "見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, and MDC-SUPSET/1#SUP-SHA."
+            "reason": "見耗殺忌 + 對宮有吉星多無殺沖 require OD-SUP-VERB-HAO-01, MDC-D3/1, OD-SUP-QUANTITY-01, MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-JI, MDC-SUPSET/1#SUP-SISHA, and MDC-SUPSET/1#SUP-SHA."
           }
         ],
         "extraBlockedOperands": [
@@ -2211,17 +2216,19 @@
           "SHA_CHONG_SCOPE"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "selfExclusionDisclosure": {
           "hostStarId": "da_la",
           "hostMemberOfSupSetSisha": true,
           "applicable": false,
+          "applicableWhenSupShaEncoded": true,
           "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
           "disclosedVi": "Đà La thuộc nhóm Tứ Sát nên khi xét các sao bổ trợ hoặc sát tinh tại bản cung, không tự tính lặp bản thân Đà La."
         }
@@ -2379,23 +2386,25 @@
         ],
         "hasUnresolvedLeaf": true,
         "extraBlockerIds": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "extraRegistrationBlockers": [
-          "OD-SUP-VERB-HAO-01",
           "MDC-D3/1",
-          "OD-SUP-QUANTITY-01",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "MDC-SUPSET/1#SUP-SHA"
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "OD-SUP-QUANTITY-01",
+          "OD-SUP-VERB-HAO-01"
         ],
         "v3SiblingOverlap": [],
-        "candidateDigestSha256": "e63143ee7781ab37eaa0a4de0e8e68cb598d0dddb194661363333d00c9bc6083",
+        "candidateDigestSha256": "21a2fc7d967888fa5ec3e8dfe3dbcb3845460dcf6f749a625253e938c8490fc8",
         "readyForAnti1EditorialReviewAfterAdoption": false,
         "unblockCondition": "REQUIRES_MDC_SUPBR_HAO_KY_IDENTITY_SUPJI_SUPSHA_SUPZONE_AND_QUANTITY_RULINGS"
       }

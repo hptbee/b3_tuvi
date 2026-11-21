@@ -16,6 +16,7 @@ export const REPO_ROOT = path.resolve(MODULE_DIR, '../../../../../..');
 export const BATCH_JSON_REL = 'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p3-kong-jie-j3/batch.v1.json';
 export const BATCH_JSON_ABS = path.join(REPO_ROOT, BATCH_JSON_REL);
 export const J3_REL = 'docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt';
+export const COLLATIONS_REL = 'docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json';
 
 const OFFLINE_ALL_SUP = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 const EMPTY_ACTIVE = new Set();
@@ -61,6 +62,7 @@ function buildEditorialHashes(editorial) {
 }
 
 function buildWitnessBundle(p2Unit, starId, palace, witnessSpecs) {
+  const exactReqActive = new Set(p2Unit.requiredDecisions);
   const engineCastControls = {};
   const expectedStatusesUnderRequiredDecisions = {};
   for (const [ctrlKey, spec] of Object.entries(witnessSpecs)) {
@@ -76,12 +78,13 @@ function buildWitnessBundle(p2Unit, starId, palace, witnessSpecs) {
       throw new Error(`Witness ${ctrlKey} expected thien_khong in ${palace}`);
     }
     const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: EMPTY_ACTIVE });
+    const exactRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: exactReqActive });
     const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: OFFLINE_ALL_SUP });
     if (liveRes.status !== 'UNRESOLVED') {
       throw new Error(`${p2Unit.unitId}.${ctrlKey} failed live fail-closed check: ${liveRes.status}`);
     }
-    if (simRes.status !== spec.expectedSimStatus) {
-      throw new Error(`${p2Unit.unitId}.${ctrlKey} simulated=${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
+    if (exactRes.status !== spec.expectedSimStatus || simRes.status !== spec.expectedSimStatus) {
+      throw new Error(`${p2Unit.unitId}.${ctrlKey} exact=${exactRes.status} (${JSON.stringify(exactRes.reasons)}), all=${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
     }
     engineCastControls[ctrlKey] = {
       input: spec.input,
@@ -107,7 +110,7 @@ function buildWitnessBundle(p2Unit, starId, palace, witnessSpecs) {
   };
 }
 
-function makeCandidate(starId, palace, j3Lines, j3Sha) {
+function makeCandidate(starId, palace, j3Lines, j3Sha, ws3CollationAnchor) {
   const pm = PALACE_META[palace];
   const sm = STAR_META[starId];
   const unitId = `P2:${starId}:${palace}:1`;
@@ -200,6 +203,7 @@ function makeCandidate(starId, palace, j3Lines, j3Sha) {
       cohostStarIds: [sm.partnerId],
       pairStars: ['dia_khong', 'dia_kiep'],
       cohostMode: 'CO_HOST_ONLY',
+      cohostReachableBranches: [6, 12],
       thienKhongIsolationGr01: true,
     },
     sourceProvenance: {
@@ -220,6 +224,7 @@ function makeCandidate(starId, palace, j3Lines, j3Sha) {
         priorCoupletText: couplet565,
         priorCoupletLfSha256: sha256Lf(couplet565),
       },
+      ws3CollationAnchor: { ...ws3CollationAnchor },
       sourceAuthentication: 'UNRESOLVED',
       rights: 'UNRESOLVED',
     },
@@ -303,12 +308,26 @@ export function buildBatchP3() {
   const j3Text = lf(fs.readFileSync(path.join(REPO_ROOT, J3_REL), 'utf8'));
   const j3Sha = sha256Lf(j3Text);
   const j3Lines = j3Text.split('\n');
+  const collations = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, COLLATIONS_REL), 'utf8'));
+  const dj3Finding = collations.structuralAndProvenanceFindings.find((f) => f.findingId === 'dj3-opencc-mirror-of-ws3');
+  if (!dj3Finding) throw new Error('Missing dj3-opencc-mirror-of-ws3 finding');
+  const extWs3 = dj3Finding.externalWikitextAnchors?.find((a) => a.startLine === 668) ?? dj3Finding.externalWikitextAnchors?.[0];
+  if (!extWs3) throw new Error('Missing externalWikitextAnchors entry on dj3-opencc-mirror-of-ws3');
+  const ws3CollationAnchor = {
+    collationId: dj3Finding.findingId,
+    committedFileLfSha256: j3Sha,
+    externalRelativePath: extWs3.relativePath,
+    revId: extWs3.revId,
+    line: extWs3.startLine,
+    spanSha256: extWs3.spanSha256,
+    truncationNote: 'WS3 rev2268626 truncates prematurely at line 668 (OpenCC s2tw source of derived-juan3.txt:566), dropping the 6 closing W1 卷之五 palace subsections.',
+  };
 
   const candidates = [
-    makeCandidate('dia_khong', 'tai_bach', j3Lines, j3Sha),
-    makeCandidate('dia_kiep', 'tai_bach', j3Lines, j3Sha),
-    makeCandidate('dia_khong', 'phuc_duc', j3Lines, j3Sha),
-    makeCandidate('dia_kiep', 'phuc_duc', j3Lines, j3Sha),
+    makeCandidate('dia_khong', 'tai_bach', j3Lines, j3Sha, ws3CollationAnchor),
+    makeCandidate('dia_kiep', 'tai_bach', j3Lines, j3Sha, ws3CollationAnchor),
+    makeCandidate('dia_khong', 'phuc_duc', j3Lines, j3Sha, ws3CollationAnchor),
+    makeCandidate('dia_kiep', 'phuc_duc', j3Lines, j3Sha, ws3CollationAnchor),
   ];
 
   const witnessCount = candidates.reduce((acc, c) => acc + Object.keys(c.witnesses.engineCastControls).length, 0);

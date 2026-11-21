@@ -16,6 +16,7 @@ export const REPO_ROOT = path.resolve(MODULE_DIR, '../../../../../..');
 export const BATCH_JSON_REL = 'docs/engineering/release-preparation/supporting-thirty-campaign/batches/batch-p2-huo-ling-j2/batch.v1.json';
 export const BATCH_JSON_ABS = path.join(REPO_ROOT, BATCH_JSON_REL);
 export const J2_REL = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
+export const COLLATIONS_REL = 'docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json';
 
 const OFFLINE_ALL_SUP = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 const EMPTY_ACTIVE = new Set();
@@ -54,6 +55,7 @@ function buildEditorialHashes(editorial) {
 }
 
 function buildWitnessBundle(p2Unit, starId, witnessSpecs) {
+  const exactReqActive = new Set(p2Unit.requiredDecisions);
   const engineCastControls = {};
   const expectedStatusesUnderRequiredDecisions = {};
   for (const [ctrlKey, spec] of Object.entries(witnessSpecs)) {
@@ -66,12 +68,13 @@ function buildWitnessBundle(p2Unit, starId, witnessSpecs) {
     const oppositeStars = opp ? opp.stars.map((s) => s.starId) : [];
     const hostPresent = palaceStars.includes(starId);
     const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: EMPTY_ACTIVE });
+    const exactRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: exactReqActive });
     const simRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: OFFLINE_ALL_SUP });
     if (liveRes.status !== 'UNRESOLVED') {
       throw new Error(`${p2Unit.unitId} witness ${ctrlKey} failed live fail-closed check: ${liveRes.status}`);
     }
-    if (simRes.status !== spec.expectedSimStatus) {
-      throw new Error(`${p2Unit.unitId} witness ${ctrlKey} simulated=${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
+    if (exactRes.status !== spec.expectedSimStatus || simRes.status !== spec.expectedSimStatus) {
+      throw new Error(`${p2Unit.unitId} witness ${ctrlKey} exact=${exactRes.status} (${JSON.stringify(exactRes.reasons)}), all=${simRes.status} (${JSON.stringify(simRes.reasons)}), expected ${spec.expectedSimStatus}`);
     }
     engineCastControls[ctrlKey] = {
       input: spec.input,
@@ -97,7 +100,7 @@ function buildWitnessBundle(p2Unit, starId, witnessSpecs) {
   };
 }
 
-function makeCandidate(starId, j2Lines, j2Sha) {
+function makeCandidate(starId, j2Lines, j2Sha, w1PhuTheFolio) {
   const meta = PAIR_META[starId];
   const unitId = `P2:${starId}:phu_the:1`;
   const clauseText = j2Lines[597 - 1];
@@ -182,6 +185,8 @@ function makeCandidate(starId, j2Lines, j2Sha) {
       cohostStarIds: [meta.partnerId],
       pairStars: ['hoa_tinh', 'linh_tinh'],
       cohostMode: 'CO_HOST_ONLY',
+      cohostReachableBranchesVnTamHopDefault: [1, 3, 7, 9],
+      cohostUnreachableBirthYearTriadsVnTamHopDefault: ['ti_dau_suu', 'hoi_mao_mui'],
       forbiddenBrightness5Guard: true,
     },
     sourceProvenance: {
@@ -194,7 +199,14 @@ function makeCandidate(starId, j2Lines, j2Sha) {
       clause: clauseText,
       lfSpanSha256: sha256Lf(clauseText),
       fileLfSha256: j2Sha,
-      w1WitnessNote: 'Collated with NAJ W1 冊2, 卷之四 (Juan 4), Folio v2_f0006.jpg left half-leaf.',
+      w1FolioReference: {
+        relativePath: w1PhuTheFolio.w1ImageAnchor.relativePath,
+        imageSha256: w1PhuTheFolio.w1ImageAnchor.sha256,
+        folioLocator: 'Vol. 2 卷之四 妻妾 left half-leaf (same folio as w1-j4-phu_the-thien_ma)',
+        collationCrossRefId: w1PhuTheFolio.collationId,
+        folioLevelReferenceOnly: true,
+        exactClauseCollationVerified: false,
+      },
       sourceAuthentication: 'UNRESOLVED',
       rights: 'UNRESOLVED',
     },
@@ -287,10 +299,13 @@ export function buildBatchP2() {
   const j2Text = lf(fs.readFileSync(path.join(REPO_ROOT, J2_REL), 'utf8'));
   const j2Sha = sha256Lf(j2Text);
   const j2Lines = j2Text.split('\n');
+  const collations = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, COLLATIONS_REL), 'utf8'));
+  const w1PhuTheFolio = collations.juan4PalaceDefectAndLexicalCollations.find((c) => c.collationId === 'w1-j4-phu_the-thien_ma');
+  if (!w1PhuTheFolio) throw new Error('Missing w1-j4-phu_the-thien_ma collation entry');
 
   const candidates = [
-    makeCandidate('hoa_tinh', j2Lines, j2Sha),
-    makeCandidate('linh_tinh', j2Lines, j2Sha),
+    makeCandidate('hoa_tinh', j2Lines, j2Sha, w1PhuTheFolio),
+    makeCandidate('linh_tinh', j2Lines, j2Sha, w1PhuTheFolio),
   ];
 
   const witnessCount = candidates.reduce((acc, c) => acc + Object.keys(c.witnesses.engineCastControls).length, 0);

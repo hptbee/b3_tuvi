@@ -15,7 +15,9 @@ Deterministic preparation batch under the Antigravity `[Anti2]` 30 Supporting-St
   - `P2:dau_quan:phuc_duc:1` (`derived-juan2.txt:815`)
   - `P2:dau_quan:phu_mau:1` (`derived-juan2.txt:846`, mandatory `OD-H5` `J2:818` notice)
 - **Guardrails:**
-  - Every `p2Unit.predicate` stays strictly fail-closed on `MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL` (`MDC_D7_TEMPORAL_DOUJUN_SCOPE`), while `p2Unit.requiredDecisions` contains only valid `SUPPORTING_REACHABLE_DECISION_KEYS`.
+  - Every `p2Unit.predicate` stays strictly fail-closed on `MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL` (`MDC_D7_TEMPORAL_DOUJUN_SCOPE`), while `p2Unit.requiredDecisions` contains only valid `SUPPORTING_REACHABLE_DECISION_KEYS` and top-level `requiredContracts` declares `["MDC-D7/1", "MDC-SUPCTX/1", "MDC-SUPSET/1"]`.
+  - Uniform `OD-SUP-XIONG-EX-01` blocker taxonomy across all `9` `兇` clauses (`huynh_de`, `tu_tuc`, `tai_bach`, `tat_ach`, `thien_di`, `no_boc`, `quan_loc`, `dien_trach`, `phu_mau`), `OD-SUP-EXING-EX-01` on `phu_the` (`惡星`) and `tai_bach` (`兇惡`), and bare-`殺` `SUP-SHA` / `SUP-SISHA` closure on `phuc_duc`.
+  - Exact classical polarity on `J2:575` (`huynh_de`: `有刑者不見刑主有兄弟爭鬥`) and `GR-01` `thien_khong` vs `dia_khong` isolation disclosure on `J2:662` (`tai_bach`).
   - Zero certainty markers or dated personal predictions across all `11` candidates.
 - **Governance:** All `11` units stay `WITHHELD`, `NOT_REGISTERED`, `registeredInV3Release: false`, `interpretationAllowed: false`, `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`.
 - **Files:**
