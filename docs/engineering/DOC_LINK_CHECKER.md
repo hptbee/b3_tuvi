@@ -17,21 +17,18 @@ node scripts/check-doc-links.test.mjs
 
 - `docs/**/*.md`
 - Root `README.md`, `AGENTS.md`
-- `rules/**/*.md` (includes backtick `docs/...` path validation)
-- `.cursor/**/*.md`, `.agents/**/*.md`
 
 ## Supported link forms
 
 | Form | Example (illustrative) | Validated |
 | --- | --- | --- |
-| Markdown relative | `[label](../planning/ROADMAP_SPRINT_9_14.md)` | Yes |
+| Markdown relative | `[label](../planning/MASTER_ROADMAP.md)` | Yes |
 | Markdown root-relative | `[label](/README.md)` | Yes |
 | Angle autolink | angle-bracket path under `docs/` | Yes |
-| Rules backtick path | `` `docs/engineering/CONTRIBUTING.md` `` | Yes, in `rules/` only; resolved from **repository root**, not from `rules/` |
 | Fragment only | `[§](#anchor)` | Skipped |
 | External URL | `https://...` | Skipped |
-| B3 system doc | `` `{B3_HOME}/docs/precedence.md` `` | Skipped (external to product tree) |
-| B3 review-loop pointers | `../../review-loop/strategy.md` in `.cursor/commands` | Skipped |
+
+> **Compatibility note:** `scripts/check-doc-links.mjs` safely skips missing scan roots via `existsSync`, and `scripts/check-doc-links.test.mjs` retains backward-compatible fixture tests for legacy optional roots/placeholders.
 
 ## Not supported (by design)
 

@@ -1,12 +1,8 @@
 # Antigravity Agent Workflow & Runtime Model Governance
 
-## Three-Anti execution and handoff (Wave 5)
+## Three-Anti orchestration & shared operating rules
 
-Three independent Antigravity orchestrators use the Argon orchestration and reviewer governance below: Anti 1 integrates authority and release, Anti 2 prepares supporting knowledge, Anti 3 develops private advanced interpretation engineering. [Workstream matrix and handoff protocol](../planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) assigns one writer per shared scope; Anti 1 is the canonical release/authority integration writer. This scheduling model does not grant Owner or editorial authority. This one-time Owner-requested Codex documentation update is attributed to Codex and does not change the external-session rule for future work.
-
-Maintain dependency-aware queues and isolated worktrees with non-overlapping file ownership; rebase on latest main, verify independently and adversarially, and integrate eligible PRs continuously. Serialize shared ledger, manifest, pin and authority changes through their designated writer. Record blocked tasks, exact decisions and safe independent next work; do not regenerate exhaustive research without new evidence or a concrete need. Sub-agent concurrency adapts to capacity and risk, with independent review separate from authorship. If only two orchestrators are available, rotate Anti 1+2, 1+3 and 2+3 by dependency; preserve each workstream's ownership and hand off state at each rotation. Anti 1 retains integration ownership when absent.
-
-Every new Antigravity orchestrator PR uses `[Anti1] ...`, `[Anti2] ...`, or `[Anti3] ...`, respectively, with branch prefix `anti1/`, `anti2/`, or `anti3/`. Preserve existing reviewer registration, tier and escalation rules; merge only after applicable review and repository policy checks.
+Multi-orchestrator roles (Anti 1 Release Commander, Anti 2 Knowledge Production, Anti 3 Advanced Interpretation Engineering), single-writer serialization, isolated worktrees/branches (`anti1/`, `anti2/`, `anti3/`), PR naming (`[Anti1]`, `[Anti2]`, `[Anti3]`), and 5-point handoff contracts are maintained canonically in [**`THREE_ANTI_KNOWLEDGE_ACTIVATION.md`**](../planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md). This document owns the **Antigravity Gemini runtime model catalog and official `b3-release-policy/3` editorial reviewer governance**.
 
 **Status:** canonical active agent workflow (effective 2026-11-18, `Asia/Saigon` / `2026-11-17T17:15:00Z`).
 **Supersedes:** previous active operating assumptions assigning live work to external Codex CLI or Claude Code sessions, and the previous preference for `claude-fable-5-2` (`Claude Fable Low`) in research, verification, advisory, and new escalation editorial review.

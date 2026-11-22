@@ -30,21 +30,19 @@ Tạo **Issue** với nhãn `enhancement`, mô tả rõ:
 - (Tuỳ chọn) Ý tưởng thiết kế UI/UX.
 
 ### 3. Đóng góp dữ liệu Luận giải (Astrology Data)
-Dữ liệu luận giải tĩnh ở `backend/src/data/`. Ý nghĩa sao/cung và lá số đã lập nằm trong SQLite (`backend/data/tuvi.sqlite`) sau khi seed/chạy API.
-- `starMeanings.js`: Ý nghĩa các sao.
-- `palaceMeanings.js`: Ý nghĩa các cung.
-- Lời văn cần logic, khách quan, không chứa thông tin cực đoan.
+- Dữ liệu luận giải legacy nằm ở `backend/src/data/meanings/legacy-*.v1.json` (seed qua `backend/src/db/legacyMeaningSeed.js` vào SQLite `backend/data/tuvi.sqlite`; route `/api/meanings/*` trả `403 INTERPRETATION_WITHHELD` để chặn phục vụ public prose chưa duyệt).
+- Kiến thức chung và luận giải V3 theo ngữ cảnh cung chức năng tuân theo [Tử Vi interpretation and editorial policy](../tuvi/INTERPRETATION_EDITORIAL_POLICY.md) và [Release governance V2](../tuvi/RELEASE_GOVERNANCE_V2.md) (không thêm luận giải công khai bằng tay ngoài pipeline/gate đã phê duyệt).
+- Lời văn cần bám sát nguồn cổ điển, khách quan, bảo toàn hai chiều cát/hung theo chính sách biên tập.
 
 ### 4. Đóng góp mã nguồn (Pull Requests)
 
-1. Fork dự án.
-2. Tạo branch mới: `git checkout -b feature/TenTinhNang`
-3. Chạy đầy đủ môi trường để test:
-   - `cd backend && npm run db:seed` (lần đầu)
-   - `cd backend && node server.js` (API)
-   - `cd frontend && npm run dev` (UI)
-4. Commit: `git commit -m 'feat: Mô tả thay đổi'`
-5. Push và tạo Pull Request.
+1. Tuân thủ quy trình Three-Anti trong `AGENTS.md`, `docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md`, và `docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md`.
+2. Tạo nhánh theo tiền tố sở hữu (`anti1/...`, `anti2/...`, `anti3/...`) từ `origin/main` mới nhất.
+3. Chạy test phù hợp theo `docs/engineering/quality/TEST_STRATEGY.md`:
+   - `cd backend && npm test` (hoặc unit/integration tests liên quan)
+   - `cd frontend && npm test` (khi sửa UI)
+   - `node scripts/check-doc-links.mjs` (khi sửa tài liệu)
+4. Commit và mở Pull Request với tiêu đề đúng tiền tố (`[Anti1] ...`, `[Anti2] ...`, `[Anti3] ...`).
 
 ## Tiêu chuẩn Code (Code Style)
 
@@ -66,7 +64,7 @@ Dữ liệu luận giải tĩnh ở `backend/src/data/`. Ý nghĩa sao/cung và 
 Bốn điều không làm im lặng:
 
 1. **Công thức.** Không sửa `tuviRules.mjs`, bảng an sao, `rulesV2.json`, hoặc logic trong `combinations.json` khi chưa có đối chiếu nguồn và duyệt nếu công thức đang tranh luận. Test phần mềm PASS không phải phép sửa thư.
-2. **Trạng thái nguồn.** Không nâng `bibliographicStatus`, `authenticated`, `formulaCheckedAgainstSource`, hay `verification_status` chỉ vì test xanh hoặc vì một PDF dựng lại. Sprint 9 ủy quyền đối chiếu đoạn sách cho dual-AI cross-review. Kết quả đó là `AI_CROSS_REVIEWED`, `expertVerified` vẫn `false`, và không tự mở merge công thức, migration SQLite production, hay luận giải/AI public. Chủ dự án vẫn quyết các cổng phát hành đó.
+2. **Trạng thái nguồn.** Không nâng `bibliographicStatus`, `authenticated`, `formulaCheckedAgainstSource`, hay `verification_status` chỉ vì test xanh hoặc vì một PDF dựng lại. Trong lịch sử Sprint 9, việc đối chiếu đoạn sách dùng dual-AI cross-review (`AI_CROSS_REVIEWED`, `expertVerified` vẫn `false`); quy trình biên tập phát hành hiện hành tuân theo `docs/tuvi/RELEASE_GOVERNANCE_V2.md` và `docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md`. Chủ dự án vẫn quyết các cổng phát hành nguồn và quyền sử dụng.
 3. **SQLite người dùng.** Không ghi đè hoặc xóa `backend/data/*.sqlite`. Schema production chỉ đổi khi có backup và duyệt.
 4. **Merge nhạy cảm.** Công thức, nguồn đã nâng cấp, migration dữ liệu, và AI luận giải công khai không merge vào `main` khi chưa được duyệt.
 
@@ -83,7 +81,7 @@ Giữ riêng, không gộp một điểm:
 
 Cổng edition: `authenticated: true` là đủ. `textCollatedAgainstOriginal`, `originalEditionAuthenticated`, `authenticationScope` chỉ ghi dấu vết, không chặn. Authenticated không tự nâng `formulaStatus` của mọi claim.
 
-Chi tiết: `docs/tuvi/KNOWLEDGE_CLAIM_MODEL.md`, `docs/planning/AUTODEV_MASTER_PLAN_V2.md`.
+Chi tiết: `docs/tuvi/KNOWLEDGE_CLAIM_MODEL.md`, `docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md`, `docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md`, `docs/planning/CURRENT_STATUS.md`. (Lịch sử V2: `docs/planning/AUTODEV_MASTER_PLAN_V2.md`.)
 
 ## Ngoài phạm vi sản phẩm
 

@@ -1,25 +1,14 @@
 # Chiêm nghiệm — Tử Vi & Thần Số Học (`b3_tuvi`)
 
-> **Active plan:** [Knowledge Activation — Wave 7](docs/planning/MASTER_ROADMAP.md) and [current status](docs/planning/CURRENT_STATUS.md); [Three-Anti coordination](docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) describes ownership and handoffs. The dated branch notices below are historical, not the current main status. Private calculation and preparation do not imply public interpretation or deployment.
-
-> **Current supporting reconciliation — 2026-11-10 Asia/Saigon, IN_PROGRESS.** Local `phutinh/main-reconciliation` combines supporting `55cd7078` with latest verified main `5bd73fd9` (merged #438). General supporting knowledge is **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered**; supporting contextual units are **8 canonical, all WITHHELD /0 RELEASED**. The combined V3 artifact is **106/135 RELEASED**, preserving all127 incoming-main records and authority base `57eee207`; no unmerged #506 decisions are adopted. [Reconciliation evidence](docs/engineering/supporting-campaign/MAIN_RECONCILIATION_2026-11-10.md) records focused tests and two independently found/fixed merge/UI defects. Final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) remains DRAFT; current full-suite acceptance and integration delivery are pending. Earlier “running” claims and counts below are dated checkpoints, not current PASS evidence. No new editorial approval or release is claimed.
-
-
-> **Latest supporting integration checkpoint — 2026-11-08 Asia/Saigon, IN_PROGRESS.** On `feature/phutinh` at `e76bddfb25c9bfc462bc167019f1c366164b0497`, general knowledge is **52 canonical /37 RELEASED /15 WITHHELD /27 unregistered** across79 identities. Supporting contextual records are **2 canonical /0 RELEASED**, both Giải Thần and WITHHELD. This supersedes earlier supporting-branch checkpoints below, not historical main facts. Main remains `c52fb6cddd13001a6154a490a71c4c6a2421f6ce`; final [PR #464](https://github.com/hptbee/b3_tuvi/pull/464) exists and remains DRAFT. Full backend acceptance is running on isolated `e76bddfb`; frontend full acceptance and reconciliation with major [#438](https://github.com/hptbee/b3_tuvi/pull/438) remain pending. No new editorial approval, release or deployment is claimed.
-
-> **Supporting-star campaign checkpoint (2026-11-08, IN_PROGRESS):** development is isolated on `feature/phutinh`; the inspected main baseline `c52fb6cd` still has 51 canonical supporting records, 37 released. Integration checkpoint `36ec85a5` has **52 canonical / 37 RELEASED / 15 WITHHELD / 27 unregistered** after the source-scoped Lưu Hà addition. No new public release or deployment is claimed. See the [campaign tracker](docs/engineering/supporting-campaign/README.md) for source limits, pending eligible editorial review and final acceptance. The older dated main overview below is preserved as a historical checkpoint.
+> **Active plan & governance:** [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md), [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) (sole live release/coverage owner), [Three-Anti orchestration](docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md), [Antigravity workflow](docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md), and [Four-Layer Architecture Contract](docs/tuvi/FOUR_LAYER_ARCHITECTURE_CONTRACT.md). Private calculation, `INERT` preparation, and test passes do not imply public interpretation, owner adoption, source authentication, or deployment.
 
 Ứng dụng web giúp người dùng khám phá lá số Tử Vi và tìm hiểu các góc nhìn về bản thân. Giao diện theo hướng **landing page**, với menu ngang, phần giới thiệu, hai khu vực Tử Vi/Thần Số Học, form lập lá số và FAQ.
 
-**Tử Vi đã có công cụ tính.** **Thần Số Học** có báo cáo nhiều chương trên `/than-so-hoc`: bảy chỉ số cốt lõi, lưới ngày sinh/tên/ghép, chu kỳ 9 năm/12 tháng, đỉnh/thử thách, **154 bài diễn giải** (catalog `1.2.0`), xuất/nhập JSON (tính lại trên server), in A4, và **năm nhóm chỉ số nâng cao chỉ công thức** (Hidden Passion, Karmic Lessons, Balance, Rational Thought, Bridge — PR #31): hiển thị số và trace, **lời luận withheld**. Quy ước `pythagorean-vn-v1` `1.2.0`; chưa `FORMULA_SOURCE_VERIFIED` hay phát hành production. Xem [trạng thái triển khai](docs/numerology/IMPLEMENTATION_STATUS.md) và [Roadmap Thần Số Học](docs/planning/ROADMAP_NUMEROLOGY_A_TO_Z.md).
+**Tử Vi đã có công cụ tính.** **Thần Số Học** có báo cáo nhiều chương trên `/than-so-hoc`: bảy chỉ số cốt lõi, lưới ngày sinh/tên/ghép, chu kỳ 9 năm/12 tháng, đỉnh/thử thách, **154 bài diễn giải** (catalog `1.2.1`), xuất/nhập JSON (tính lại trên server), in A4, và **năm nhóm chỉ số nâng cao chỉ công thức** (Hidden Passion, Karmic Lessons, Balance, Rational Thought, Bridge — PR #31): hiển thị số và trace, **lời luận withheld**. Quy ước `pythagorean-vn-v1` `1.2.0`; chưa `FORMULA_SOURCE_VERIFIED` hay phát hành production. Xem [trạng thái triển khai](docs/numerology/IMPLEMENTATION_STATUS.md) và [Roadmap Thần Số Học](docs/planning/ROADMAP_NUMEROLOGY_A_TO_Z.md).
 
-> Dành cho developers/agents: bắt đầu tại [Documentation index](docs/README.md), rồi [AI Context](docs/engineering/AI_CONTEXT.md), [Agent Engineering](docs/engineering/AGENT_ENGINEERING.md) và [Contributing](docs/engineering/CONTRIBUTING.md). Trước khi sửa công thức Tử Vi, đọc thêm [Domain Knowledge](docs/tuvi/DOMAIN_KNOWLEDGE.md). Test phần mềm đạt không đồng nghĩa công thức hoặc lời luận đã được đối chiếu nguồn.
+> Dành cho developers/agents: bắt đầu tại [AGENTS.md](AGENTS.md) và [Documentation index](docs/README.md), rồi [AI Context](docs/engineering/AI_CONTEXT.md) và [Contributing](docs/engineering/CONTRIBUTING.md). Trước khi sửa công thức Tử Vi, đọc [Domain Knowledge](docs/tuvi/DOMAIN_KNOWLEDGE.md) và [Four-Layer Architecture Contract](docs/tuvi/FOUR_LAYER_ARCHITECTURE_CONTRACT.md). Test phần mềm đạt không đồng nghĩa công thức hoặc lời luận đã được đối chiếu nguồn.
 
-**Trạng thái `feature/chinhtinh` (checkpoint 09/11/2026 `ec154f33`, PR #438 Draft):** V3 có **104/116 reading RELEASED**, 12 WITHHELD, **77/168 ô** (45,8%), **11/14 chính tinh tại Mệnh**. Số runtime-authorized **104 reading / 77 ô** mới được suy ra từ pin `57eee207`, không phải xác nhận đã deploy. #489, #490, #493, #494 đã merge; #493/#494 chỉ nghiên cứu, **không kích hoạt D-1 hay quyết định nghiệp vụ**. **63 ô SOURCE_READY trong matrix đang bị PR #492 (OPEN) phản biện**; #494 còn cho thấy giới hạn mô hình không hỗ trợ hứa hẹn 85–90% hiện nay. Xem [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) và [TRACKER](docs/planning/chinhtinh-campaign/TRACKER.md).
-
-**Trước đó (đối chiếu `main` `0c562209`, 07/11/2026, lịch sử):** Xem [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) và [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md). Artifact V3 **45/59 reading RELEASED**, 14 WITHHELD, **23/168 ô chính tinh × cung**, **11/14 chính tinh tại Mệnh**. Runtime được phép phục vụ **44 reading / 22 ô / 10 chính tinh tại Mệnh** vì Thiên Cơ × Mệnh 03a (#431) đã release nhưng còn chờ cập nhật accepted base D-8: #430 đã merge/adopt S1/S2, nhưng `V3_DOMAIN_AUTHORITY_BASE` vẫn ghim `b2fe16ff`. Tri thức chung **1/14 chính tinh**, **37/51 phụ tinh RELEASED**, 14 phụ tinh WITHHELD, **51/79** phụ tinh đăng ký (28 chưa đăng ký; Thiên Không/Đào Hoa #432 vẫn withheld). Tất cả PR đã merge; #419 rút sáu reading Mệnh, #429 chỉ nghiên cứu bản sửa còn BLOCKED. #433 có Docker image fix/test tại SHA riêng, **không phải bằng chứng deploy**; CI trên `main` còn chạy khi kiểm tra và chưa có full-suite PASS.
-
-**Ưu tiên lịch sử — Knowledge-First Research Strategy:** giữ phương pháp nghiên cứu đa nguồn, xuất xứ, ngữ cảnh và khác biệt trường phái theo [roadmap nghiên cứu](docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md). Thực thi hiện tại theo [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) và [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md); [TUVI_ACTIVE_ROADMAP](docs/planning/TUVI_ACTIVE_ROADMAP.md) là snapshot 2026-10-26. T030–T038 vẫn là lịch sử engineering, T034 chưa được duyệt; không đồng nhất V3 contextual readings với legacy meanings hay AI narration.
+**Chiến lược nghiên cứu & tách lớp trạng thái:** giữ phương pháp nghiên cứu đa nguồn, xuất xứ, ngữ cảnh và khác biệt trường phái theo [roadmap nghiên cứu](docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md). Thực thi hiện tại theo [MASTER_ROADMAP](docs/planning/MASTER_ROADMAP.md) và [CURRENT_STATUS](docs/planning/CURRENT_STATUS.md) (`RESEARCHED ≠ AUTHORED ≠ REGISTERED ≠ REVIEWED ≠ RELEASED ≠ RUNTIME_AUTHORIZED ≠ SERVED ≠ DEPLOYED`; không đồng nhất V3 contextual readings với legacy meanings hay chuẩn bị `INERT`).
 
 ## Trạng thái tính năng
 
@@ -28,7 +17,7 @@
 | Landing page | Hero, CTA đến form, hai lĩnh vực, hướng dẫn và FAQ | Không có tài khoản hoặc dashboard cá nhân |
 | Tử Vi | Calendar V4 (1960–2199, quy ước UTC+7), an sao, 12 cung, explorer và reading mode | Độ đúng theo nguồn phải được đánh giá riêng với test kỹ thuật |
 | Vị trí theo nguồn | Thiên Đức / Nguyệt Đức theo năm xem; [Tiểu hạn iztro](docs/tuvi/MODERN_MINOR_PROFILE.md) tuổi mụ 1–120 và [Đại hạn iztro](docs/tuvi/MODERN_MAJOR_PROFILE.md) tuổi mụ 1–125, có lựa chọn chi cung, can–chi hoặc liên kết Tứ Hóa theo bảng mặc định iztro | Chỉ đối chiếu vị trí; Đại hạn chỉ 12 chặng Cục..Cục+119, không tự suy tuổi hoặc luận vận hạn; hồ sơ cổ điển giữ khóa riêng |
-| Ý nghĩa sao/cung | **1/14** chính tinh chung, **37/51** phụ tinh chung RELEASED; V3 contextual **104/116 RELEASED**, **77/168** ô theo artifact `feature/chinhtinh` `ec154f33`; runtime (suy ra) **104** reading / **77** ô | 12 V3 và 14 phụ tinh WITHHELD; 28/79 phụ tinh chưa đăng ký; legacy `/api/meanings/*` withheld; chưa có P3/M6 tổng hợp hoặc luận vận hạn |
+| Ý nghĩa sao/cung | **14/14** chính tinh chung (`star-release.v2.json`), **79/79** phụ tinh chung (`supporting-star-release.v1.json`) `RELEASED`; V3 contextual **237/248 `RELEASED`** (**203/213** chính tinh trên **155/168** ô + **34/35** phụ tinh trên **33/948** ô) tại `origin/main` `719275ec` ([CURRENT_STATUS](docs/planning/CURRENT_STATUS.md)) | **11** bản ghi V3 vẫn `WITHHELD` (`10` chính tinh + `1` phụ tinh `P2:loc_ton:dien_trach:1`); **105** ô Anti 2 + **40** ô Anti 3 `Q1–Q4` đang ở trạng thái `INERT`/`WITHHELD`; `/api/meanings/*` trả về `403 INTERPRETATION_WITHHELD`; P3/M6/M7 public vẫn `WITHHELD` |
 | Cách cục | Đối chiếu catalog JSON; hiển thị trạng thái và giới hạn | Khớp điều kiện runtime không tự chứng minh thành/phá cách theo nguồn |
 | Phân tích có cấu trúc | Cung, sao, quan hệ và nguồn; 14 claim nội bộ theo phạm vi riêng; V3 public đọc được theo từng sao × cung có release | Nội dung semantic legacy, lời tổng hợp cách cục/toàn lá số và lời vận hạn vẫn withheld |
 | In / xuất JSON | In lá số, tải `la-so.json` | Không đồng nhất file xuất với gói luận giải V3 được phát hành; release API/UI là luồng riêng |
@@ -50,7 +39,7 @@ Form đang sửa và dữ liệu lá số đã lập được tách riêng. Thay
 2. Chọn **Xem kết quả** để mở báo cáo nhiều chương: tổng quan, bảy chỉ số (kèm bài đọc khi đủ điều kiện), lưới ngày sinh, biểu đồ tên/ghép, kim tự tháp đỉnh/thử thách, chu kỳ 9 năm/12 tháng, mối nối và (khi có tên) năm chỉ số nâng cao **chỉ hiển thị phép tính**, không kèm bài luận mới.
 3. Mở **Cách tính**, xuất/nhập JSON hoặc in A4. Họ tên chỉ vào JSON/bản in khi chọn. Sửa form giữ kết quả đã gửi đến khi tính lại.
 
-Quy ước `pythagorean-vn-v1` **`1.2.0`**: Đường đời cộng tất cả chữ số ngày sinh; giữ 11/22/33 theo từng chỉ số (Thái độ về 1–9). Tên tiếng Việt chuẩn hóa theo spec; thiếu tên → chỉ số tên và chỉ số nâng cao unavailable. Catalog **`1.2.0`**: 154 bài (102 core/chu kỳ + 44 đỉnh + 8 thử thách); **33**, **Challenge 0** và lời luận cho chỉ số nâng cao **withheld**. `product_specification_only` — chưa đối chiếu ấn bản sách/chuyên gia.
+Quy ước `pythagorean-vn-v1` **`1.2.0`**: Đường đời cộng tất cả chữ số ngày sinh; giữ 11/22/33 theo từng chỉ số (Thái độ về 1–9). Tên tiếng Việt chuẩn hóa theo spec; thiếu tên → chỉ số tên và chỉ số nâng cao unavailable. Catalog **`1.2.1`**: 154 bài (102 core/chu kỳ + 44 đỉnh + 8 thử thách); **33**, **Challenge 0** và lời luận cho chỉ số nâng cao **withheld**. `product_specification_only` — chưa đối chiếu ấn bản sách/chuyên gia.
 
 ### Route giao diện
 
@@ -167,22 +156,6 @@ npm run dev --prefix frontend -- --host 127.0.0.1 --port 5173 --strictPort
 
 Frontend mặc định cổng 5173, backend cổng 5000. Kiểm tra backend bằng `GET /api/health`; phản hồi có `database: "sqlite"` khi database được khởi tạo.
 
-## B3 / autodev trên Codex cloud
-
-Các skill B3 không nằm trong Git checkout của sản phẩm: `.agents/skills` là index liên kết cục bộ, còn `.b3/home` có thể trỏ tới máy Windows. Trên Linux/cloud, chạy từ thư mục gốc:
-
-```bash
-bash scripts/setup-b3-cloud.sh
-export B3_HOME="$(cat .b3/cloud-home)"
-bash scripts/setup-b3-cloud.sh --verify
-```
-
-Bootstrap cài nguồn B3 được pin và dùng installer chính thức để tạo liên kết cho `$autodev` cùng các skill khác. Nó giữ nguyên `.b3/home`, không sao chép nội dung skill và không thay skill riêng đang có. Cần quyền đọc repository `hptbee/b3_ai-engineering` qua Git; không cần tự thêm token nếu authentication hiện tại hoạt động.
-
-Kiểm tra hồi quy installer: `bash scripts/test-b3-cloud.sh` (có kiểm tra clone mới, cần mạng). Xem thêm [hướng dẫn Codex cloud](.cursor/README.md#codex-cloud--linux).
-
-Codex cloud không đăng ký B3 vào catalog chỉ bằng việc tạo liên kết trên filesystem. Dùng tin nhắn thường: **`B3: autodev status`**, **`B3: plan <yêu cầu>`**, **`B3: autodev <yêu cầu hoặc plan>`**. `AGENTS.md` hướng dẫn agent đọc và thực hiện thủ tục B3 gốc; không cần menu `$skill` hoặc slash command. Xem [hướng dẫn B3 trên Codex cloud](docs/engineering/CODEX_CLOUD_B3.md). Không coi restart/Publish là bằng chứng native discovery hoạt động.
-
 ## API hiện có
 
 | Method | Endpoint | Mô tả |
@@ -191,8 +164,12 @@ Codex cloud không đăng ký B3 vào catalog chỉ bằng việc tạo liên k�
 | `GET` | `/api/numerology/profiles` | Profile thử nghiệm và trạng thái capability |
 | `POST` | `/api/numerology/calculate` | Tính 7 chỉ số với trace; không lưu tên/ngày sinh; `no-store` |
 | `POST` | `/api/charts/generate` | Tính và trả `lunarInfo`, `tuviInfo`, `normalizedChart`; không lưu ngày giờ sinh |
-| `GET` | `/api/meanings/star/:name?palace=` | Ý nghĩa sao tại cung; dùng SQLite |
-| `GET` | `/api/meanings/palace/:name` | Ý nghĩa cung; hỗ trợ cung kép `Mệnh / Thân` |
+| `GET` | `/api/stars`, `/api/stars/:starId` | Danh mục & tri thức chung chính tinh đã phát hành (`star-release.v2.json`) |
+| `GET` | `/api/supporting-stars`, `/api/supporting-stars/:starId` | Danh mục & tri thức chung phụ tinh đã phát hành (`supporting-star-release.v1.json`) |
+| `POST` | `/api/released-interpretations/v3` | Tính lá số phía server và trả luận giải V3 contextual cho cặp `(starId, palaceId)` (`b3.v3-public-interpretations/2`) |
+| `POST` | `/api/released-interpretations/v3/chart` | Tính lá số phía server và trả các bản ghi V3 được cấp quyền phục vụ |
+| `POST` | `/api/contextual-interpretations` | Luận giải theo ngữ cảnh cho lá số khớp trên server |
+| `ALL` | `/api/meanings/*` | Legacy route luôn chặn fail-closed (`403 INTERPRETATION_WITHHELD`) |
 | `POST` | `/api/combinations/match` | Khớp cách cục từ `boxes`, `menhIndex`, `menhChi` |
 | `GET` | `/api/combinations?type=` | Catalog JSON; lọc loại nếu truyền `type` |
 | `POST` | `/api/interpretations/analyze` | Tính lại lá số từ input sinh và trả phân tích cấu trúc |
@@ -298,9 +275,13 @@ Tử Vi và Thần Số Học là các hệ thống diễn giải mang tính tha
 | Tài liệu | Phạm vi |
 |---|---|
 | [Trạng thái Thần Số Học](docs/numerology/IMPLEMENTATION_STATUS.md) | Năng lực MVP hiện có, test evidence và backlog kế tiếp |
-| [Roadmap Thần Số Học A–Z](docs/planning/ROADMAP_NUMEROLOGY_A_TO_Z.md) | Kế hoạch mới: công thức, chuẩn hóa tên, engine, API, nội dung, UX, tests và phát hành |
-| [Roadmap tổng Tử Vi](docs/planning/MASTER_ROADMAP.md) | **Roadmap Data-first đang áp dụng**: sửa 14 V3 WITHHELD (đặc biệt sáu OD-PP-1), hoàn thiện 12 phụ tinh WITHHELD và 30 chưa đăng ký, mở rộng P2 ngoài Mệnh, rồi P3/M5/M6 về sau |
-| [Trạng thái hiện tại](docs/planning/CURRENT_STATUS.md) | **Nguồn trạng thái duy nhất**: ma trận tính năng DONE/PARTIAL/NOT_STARTED/BLOCKED/UNVERIFIED |
+| [Roadmap Thần Số Học A–Z](docs/planning/ROADMAP_NUMEROLOGY_A_TO_Z.md) | Kế hoạch công thức, chuẩn hóa tên, engine, API, nội dung, UX, tests và phát hành |
+| [Roadmap tổng Tử Vi](docs/planning/MASTER_ROADMAP.md) | **Roadmap thực thi hiện hành**: 13 ô Chính Tinh còn lại, các đợt Phụ Tinh tiếp theo (`SUPBR`/`SUPSET`/`SUPGRP` & Supporting-150), QA và quyết định Owner |
+| [Trạng thái hiện tại](docs/planning/CURRENT_STATUS.md) | **Nguồn trạng thái duy nhất**: số liệu hợp nhất trên `main`, cổng runtime và kiểm thử |
+| [Phân phối Three-Anti](docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md) | Vai trò Anti 1/2/3, quy tắc single-writer, prefix PR và giao thức handoff |
+| [Antigravity Agent Workflow](docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md) | Danh mục model Gemini trên Antigravity và quản trị reviewer phát hành |
+| [Four-Layer Architecture Contract](docs/tuvi/FOUR_LAYER_ARCHITECTURE_CONTRACT.md) | Ranh giới 4 tầng diễn giải, tách biệt module private/INERT và cổng fail-closed |
+| [Supporting-150 Expansion (Anti 3)](docs/engineering/release-preparation/supporting-150-expansion-anti3/README.md) | Phân hoạch 948 ô, chuẩn hóa witness 110 đơn vị, các lô `Q1–Q4` (`INERT`) và optimizer |
 | [Roadmap Tử Vi đang áp dụng (bản chụp)](docs/planning/TUVI_ACTIVE_ROADMAP.md) | Bản chụp trạng thái ngày 2026-10-26, giữ làm lịch sử |
 | [Roadmap nghiên cứu Tử Vi — Knowledge-First](docs/planning/ROADMAP_KNOWLEDGE_RESEARCH.md) | **Đang áp dụng:** nghiên cứu đa nguồn, kiểm kê sách/ebook, tri thức và khác biệt trường phái; không tự khởi chạy AutoDev |
 | [Roadmap Tử Vi Sprint 9–14](docs/planning/ROADMAP_SPRINT_9_14.md) | Lịch sử kế hoạch engineering, hiện tạm hoãn sau khi chuyển hướng sang nghiên cứu |
