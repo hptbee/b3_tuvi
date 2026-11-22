@@ -46,8 +46,11 @@ export default function NumerologyPage() {
   const fileInput = useRef(null);
   const importSequence = useRef(0);
   const sharedIdentity = useRef(null);
+  const handledError = useRef(null);
   const [includeName, setIncludeName] = useState(false);
   const [importError, setImportError] = useState('');
+  const currentPayload = payload(draft);
+  const sameInput = request.input && JSON.stringify(request.input) === JSON.stringify(currentPayload);
   useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); }, []);
   useEffect(() => {
     const previousTitle = document.title;
@@ -61,8 +64,17 @@ export default function NumerologyPage() {
   }, []);
   useEffect(() => {
     if (request.status === 'ready' && focusResult.current) resultHeading.current?.focus();
-    if (request.status === 'error' && !request.error.fields.length) errorBox.current?.focus();
   }, [request]);
+  useEffect(() => {
+    if (request.status !== 'error' || handledError.current === request) return;
+    handledError.current = request;
+    if (!request.error.fields.length) errorBox.current?.focus();
+    else if (sameInput) {
+      if (request.error.fields.some(field => field.path === 'targetDate')) targetInput.current?.focus();
+      else if (request.error.fields.some(field => field.path === 'fullName')) nameInput.current?.focus();
+      else if (request.error.fields.some(field => field.path === 'birthDate')) dayInput.current?.focus();
+    }
+  }, [request, sameInput]);
   useEffect(() => {
     if (request.status !== 'ready' || typeof IntersectionObserver === 'undefined') return undefined;
     const nav = document.querySelector('.num-toc');
@@ -77,8 +89,6 @@ export default function NumerologyPage() {
     sections.forEach(section => observer.observe(section));
     return () => observer.disconnect();
   }, [request]);
-  const currentPayload = payload(draft);
-  const sameInput = request.input && JSON.stringify(request.input) === JSON.stringify(currentPayload);
   const fields = request.status === 'error' && sameInput ? request.error.fields : [];
   const dateError = fields.find(field => field.path === 'birthDate');
   const nameError = fields.find(field => field.path === 'fullName');
@@ -105,9 +115,6 @@ export default function NumerologyPage() {
     } catch (error) {
       if (next.signal.aborted || id !== sequence.current || error.name === 'AbortError') return;
       setRequest(current => ({ status: 'error', result: keepResult ? current.result : null, resultInput: keepResult ? current.resultInput : null, input, error }));
-      if (error.fields?.some(field => field.path === 'targetDate')) targetInput.current?.focus();
-      else if (error.fields?.some(field => field.path === 'fullName')) nameInput.current?.focus();
-      else if (error.fields?.some(field => field.path === 'birthDate')) dayInput.current?.focus();
     }
   };
   const submit = event => { event.preventDefault(); run(currentPayload); };
@@ -165,8 +172,8 @@ export default function NumerologyPage() {
       </div>
       <section className="form-container num-form" aria-labelledby="num-form-heading"><h2 id="num-form-heading">Tính chỉ số của bạn</h2>
         <form className="tuviform" onSubmit={submit} aria-busy={request.status === 'loading'}>
-          <fieldset className="date-fields" aria-describedby={dateError ? 'num-date-error' : undefined}><legend>Ngày sinh dương lịch</legend>
-            {[['day', 'Ngày', 1, 31], ['month', 'Tháng', 1, 12], ['year', 'Năm', 1200, 2199]].map(([key, label, min, max]) => <label key={key} htmlFor={`num-${key}`}>{label}<input ref={key === 'day' ? dayInput : undefined} id={`num-${key}`} name={key} type="number" inputMode="numeric" required min={min} max={max} value={draft[key]} onChange={change} aria-invalid={Boolean(dateError)} /></label>)}
+          <fieldset className="date-fields"><legend>Ngày sinh dương lịch</legend>
+            {[['day', 'Ngày', 1, 31], ['month', 'Tháng', 1, 12], ['year', 'Năm', 1200, 2199]].map(([key, label, min, max]) => <label key={key} htmlFor={`num-${key}`}>{label}<input ref={key === 'day' ? dayInput : undefined} id={`num-${key}`} name={key} type="number" inputMode="numeric" required min={min} max={max} value={draft[key]} onChange={change} aria-invalid={Boolean(dateError)} aria-describedby={dateError ? 'num-date-error' : undefined} /></label>)}
           </fieldset>
           {dateError && <p className="num-field-error" id="num-date-error">{dateError.message}</p>}
           <label htmlFor="num-name">Họ tên khai sinh <span className="optional">(không bắt buộc)</span><input ref={nameInput} id="num-name" name="fullName" autoComplete="name" value={draft.fullName} onChange={change} aria-invalid={Boolean(nameError)} aria-describedby={nameError ? 'num-name-hint num-name-error' : 'num-name-hint'} /></label>

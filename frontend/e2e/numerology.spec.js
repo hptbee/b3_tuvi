@@ -136,6 +136,7 @@ test('impossible date focuses the date field and corrected input calculates', as
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page.locator('#num-day')).toBeFocused();
   await expect(page.locator('#num-day')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#num-day')).toHaveAccessibleDescription(/Ngày sinh dương lịch không tồn tại/);
   await expect(page.locator('.num-results')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Thử lại' })).toHaveCount(0);
   await fill(page);
@@ -284,6 +285,8 @@ test('birth grid and calendar cycles match real server fixtures for selected and
   await expect(page.getByRole('cell', { name: 'Số 2: 0 lần', exact: true })).toContainText('Không xuất hiện');
   await expect(page.locator('.num-grid-zero')).toContainText('2 chữ số 0');
   await expect(page.locator('.num-lines li').filter({ hasText: '1 – 5 – 9' })).toContainText('Đủ 3 số');
+  await page.getByRole('button', { name: /1 – 5 – 9/ }).click();
+  await expect(page.locator('#bieu-do-ngay-sinh [role="status"]')).toContainText('Đang xem tuyến 1–5–9');
   await expect(page.locator('.num-cycle-date')).toContainText('01/01/2027');
   await page.locator('#num-target').fill('2028-01-01');
   await expect(page.locator('.num-cycle-date')).toContainText('01/01/2027');
