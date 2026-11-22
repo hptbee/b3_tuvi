@@ -40,13 +40,13 @@ function inventory(bytes) {
 }
 
 function main(args) {
-    if (args.length > 1 || args.some(arg => !arg.startsWith('--compare=') || arg.length === 10)) {
-        throw Error('Usage: node scripts/qa/supporting150-acceptance.mjs [--compare=<known-good Git ref>]');
+    if (args.length !== 1 || args.some(arg => !arg.startsWith('--compare=') || arg.length === 10)) {
+        throw Error('Usage: node scripts/qa/supporting150-acceptance.mjs --compare=<known-good Git ref>');
     }
     const sha = git('rev-parse', 'HEAD');
     const clean = () => git('rev-parse', 'HEAD') === sha && !git('status', '--porcelain', '--untracked-files=no');
     if (!clean()) throw Error('Use a checkout with clean tracked files for exact revision evidence');
-    const base = git('rev-parse', '--verify', '--end-of-options', `${args[0]?.slice(10) ?? 'origin/main'}^{commit}`);
+    const base = git('rev-parse', '--verify', '--end-of-options', `${args[0].slice(10)}^{commit}`);
     const bytes = readFileSync(resolve(root, artifactPath));
     const current = inventory(bytes);
     const previous = inventory(git('show', `${base}:${artifactPath}`));
