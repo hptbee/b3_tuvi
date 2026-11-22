@@ -39,7 +39,7 @@ import {
   j2_604NoticeProblem,
   sectionNoticeProblem,
 } from '../src/knowledge/v3Release/sectionScopeNotices.js';
-import { unitIdOf, validEditorial } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, unitIdOf, validEditorial } from '../src/knowledge/v3Release/v3Content.js';
 import { loadPublishedDomainAuthority } from '../src/knowledge/v3Release/v3Runtime.js';
 import {
   ANTI1_REVIEW_PACKAGE_SCHEMA,
@@ -1323,7 +1323,7 @@ test('SA-15 Test 8: Authority spoofing and simulated capability rejection across
 // ============================================================================
 // Test 9: Public Release Artifact & Importer Lock Immutability
 // ============================================================================
-test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-release.v1.json 229 records, supporting-star-release.v1.json 79/79, adoptionPins.v2.json)', () => {
+test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-release.v1.json 248 records, supporting-star-release.v1.json 79/79, adoptionPins.v2.json)', () => {
   const v3Release = JSON.parse(fs.readFileSync(V3_RELEASE_PATH, 'utf8'));
   const supRelease = JSON.parse(fs.readFileSync(SUPPORTING_RELEASE_PATH, 'utf8'));
   const adoptionPins = JSON.parse(fs.readFileSync(ADOPTION_PINS_PATH, 'utf8'));
@@ -1335,14 +1335,14 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   assert.equal(releasedSupStars.length, 79, 'All 79 general supporting star records must be RELEASED');
   const supStarIds = new Set(supRelease.stars.map((s) => s.starId));
 
-  // 9B. Verify v3-release.v1.json (229 records: 218 RELEASED / 11 WITHHELD;
-  //     16 supporting contextual: 15 RELEASED across 14 cells, 1 WITHHELD P2:loc_ton:dien_trach:1).
+  // 9B. Verify v3-release.v1.json (248 records: 237 RELEASED / 11 WITHHELD;
+  //     35 supporting contextual: 34 RELEASED across 33 cells, 1 WITHHELD P2:loc_ton:dien_trach:1).
   assert.equal(Array.isArray(v3Release.candidates), true);
-  assert.equal(v3Release.candidates.length, 229, 'v3-release.v1.json must contain exactly 229 records');
+  assert.equal(v3Release.candidates.length, 248, 'v3-release.v1.json must contain exactly 248 records');
 
   const v3Released = v3Release.candidates.filter((c) => c.publication === 'released');
   const v3Withheld = v3Release.candidates.filter((c) => c.publication === 'withheld');
-  assert.equal(v3Released.length, 218, 'v3-release.v1.json must have 218 RELEASED records');
+  assert.equal(v3Released.length, 237, 'v3-release.v1.json must have 237 RELEASED records');
   assert.equal(v3Withheld.length, 11, 'v3-release.v1.json must have 11 WITHHELD records');
 
   const v3SupportingContextual = v3Release.candidates.filter((c) => {
@@ -1352,13 +1352,13 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   });
   assert.equal(
     v3SupportingContextual.length,
-    16,
-    'v3-release.v1.json must contain 16 supporting contextual records',
+    35,
+    'v3-release.v1.json must contain 35 supporting contextual records',
   );
 
   const v3SupReleased = v3SupportingContextual.filter((c) => c.publication === 'released');
   const v3SupWithheld = v3SupportingContextual.filter((c) => c.publication === 'withheld');
-  assert.equal(v3SupReleased.length, 15, '15 supporting contextual records must be RELEASED');
+  assert.equal(v3SupReleased.length, 34, '34 supporting contextual records must be RELEASED');
   assert.equal(v3SupWithheld.length, 1, '1 supporting contextual record must be WITHHELD');
   assert.equal(
     unitIdOf(v3SupWithheld[0].candidateId),
@@ -1371,21 +1371,24 @@ test('SA-15 Test 9: Public release artifact & importer lock immutability (v3-rel
   );
   assert.equal(
     v3SupReleasedCells.size,
-    14,
-    '15 RELEASED supporting contextual records must span 14 star x palace cells',
+    33,
+    '34 RELEASED supporting contextual records must span 33 star x palace cells',
   );
 
-  // 9C. Verify none of the 105 Batches A–N pending unitIds exist in v3-release.v1.json
-  // and none of the 4 supporting contracts exist in adoptionPins.v2.json.
+  // 9C. Out of the 105 Batches A–N units, only the 19 Wave 7.1 units exist in v3-release.v1.json (all RELEASED);
+  // all remaining 86 pending units stay absent from public v3-release.v1.json, and adoptionPins.v2.json pins no unadopted contracts.
   const v3UnitIds = new Set(v3Release.candidates.map((c) => unitIdOf(c.candidateId)));
+  const w7Set = new Set(SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS);
   const all105UnitIds = loadAll14BatchManifests().flatMap((b) =>
     b.manifest.candidates.map((c) => c.unitId),
   );
   for (const pendingId of all105UnitIds) {
     assert.equal(
       v3UnitIds.has(pendingId),
-      false,
-      `Pending Wave 5/6 unit ${pendingId} must NOT appear in public v3-release.v1.json`,
+      w7Set.has(pendingId),
+      w7Set.has(pendingId)
+        ? `Wave 7.1 unit ${pendingId} must exist in v3-release.v1.json`
+        : `Pending Wave 5/6 unit ${pendingId} must NOT appear in public v3-release.v1.json`,
     );
   }
 
@@ -1427,9 +1430,14 @@ test('SA-15 Test 10: Multi-batch preflight determinism across clean Tier-1 batch
   assert.equal(run1.schema, PREFLIGHT_SCHEMA);
   assert.equal(run1.summary.inputFileCount, 4);
   assert.equal(run1.summary.candidateCount, 34, 'Batches A..D must contain 9 + 9 + 8 + 8 = 34 clean candidates');
-  assert.equal(run1.preflightValid, true);
   assert.equal(run1.validationOk, true);
-  assert.equal(run1.hasConflicts, false);
+  assert.equal(run1.hasConflicts, true);
+  assert.equal(run1.preflightValid, false);
+  assert.equal(run1.conflicts.length, 18);
+  assert.equal(
+    run1.conflicts.every((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION' && SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS.includes(c.unitIds[0])),
+    true,
+  );
   assert.equal(run1.promotionAuthorized, false);
 
   assert.equal(pkg1.schema, ANTI1_REVIEW_PACKAGE_SCHEMA);

@@ -11,7 +11,11 @@ import {RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND} from '../../src/knowledge
 export const SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS = Object.freeze(['P2:giai_than:dien_trach:1', 'P2:giai_than:tai_bach:1',
     'P2:thien_khong:menh:1', 'P2:thai_tue:menh:1', 'P2:tuong_quan:menh:1', 'P2:luu_ha:menh:1', 'P2:luu_ha:menh:2', 'P2:pha_toai:menh:1',
     'P2:kiep_sat:menh:1', 'P2:kiep_sat:tat_ach:1', 'P2:da_la:phu_mau:1', 'P2:da_la:tat_ach:1', 'P2:linh_tinh:phu_mau:1',
-    'P2:hoa_tinh:phuc_duc:1', 'P2:dia_kiep:menh:2']);
+    'P2:hoa_tinh:phuc_duc:1', 'P2:dia_kiep:menh:2',
+    'P2:da_la:quan_loc:1', 'P2:huu_bat:huynh_de:1', 'P2:huu_bat:phu_mau:1', 'P2:huu_bat:phuc_duc:1', 'P2:huu_bat:tat_ach:1',
+    'P2:huu_bat:thien_di:1', 'P2:huu_bat:tu_tuc:1', 'P2:loc_ton:dien_trach:2', 'P2:loc_ton:phu_mau:1', 'P2:loc_ton:phuc_duc:1',
+    'P2:loc_ton:thien_di:1', 'P2:ta_phu:dien_trach:1', 'P2:ta_phu:huynh_de:1', 'P2:ta_phu:phu_mau:1', 'P2:ta_phu:tat_ach:1',
+    'P2:ta_phu:thien_di:1', 'P2:van_khuc:thien_di:1', 'P2:van_xuong:tat_ach:1', 'P2:van_xuong:thien_di:1']);
 // Registered WITHHELD with no decision on file. None at the committed state: registration is not review or release.
 export const SUPPORTING_CONTEXTUAL_WITHHELD_UNIT_IDS = Object.freeze([]);
 // Registered WITHHELD on a recorded AI rejection of the current digest (AI_REJECTED). None at the committed state after Wave A approval of Đà La × Tật Ách :1.

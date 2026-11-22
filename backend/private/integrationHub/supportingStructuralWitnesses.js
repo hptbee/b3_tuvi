@@ -656,6 +656,9 @@ export function verifySupportingWave5BatchesStructuralParity(options = {}) {
         ? options.repoRoot
         : DEFAULT_REPO_ROOT;
 
+    const liveAuth = resolveBridgeAuthority({ repoRoot });
+    const liveActiveDecisionSet = new Set(liveAuth.ok ? liveAuth.activeDecisionKeys : []);
+
     const supReleasePkg = JSON.parse(
         readFileSync(path.join(repoRoot, 'backend/src/knowledge/stars/supporting-star-release.v1.json'), 'utf8')
     );
@@ -713,11 +716,17 @@ export function verifySupportingWave5BatchesStructuralParity(options = {}) {
                     }
 
                     // 2. Project candidate through Anti 3 supportingBridge to verify structural zone agreement
+                    //    and live AUTHORITY_V2 parity (adopted MDC-SUPCTX/1 S1-S3 vs unadopted cohorts staying UNRESOLVED)
                     const proj = projectSupportingUnitToFormationSignals(chart, p2Unit);
+                    const liveAuthorityExpected = evaluateSupportingPendingUnit({
+                        chart,
+                        p2Unit,
+                        active: liveActiveDecisionSet,
+                    });
                     if (
                         proj.ok === true
                         && proj.structuralZoneAgreement === true
-                        && proj.unit.liveStatusUnderAuthorityV2 === 'UNRESOLVED'
+                        && proj.unit.liveStatusUnderAuthorityV2 === liveAuthorityExpected.status
                     ) {
                         batchBridgeAgreed += 1;
                         bridgeProjectionAgreementCount += 1;

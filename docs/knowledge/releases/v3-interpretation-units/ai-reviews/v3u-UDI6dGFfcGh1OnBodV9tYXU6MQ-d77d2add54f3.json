@@ -1,0 +1,82 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ",
+  "reviewedDigest": "d77d2add54f320d7aa7a626b1a034513b7e2416213cfa7a05ae1b449dae2f34b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs, sourceExplanationVi ('nhị tính'), attributionVi, and sourceDisclosureVi faithfully paraphrase all four limbs of J2:838 (TT3-TA_PHU-PHU_MAU-CLAUSE; SHA-256 verified against derived-juan2.txt).",
+          "locator": "publicContent.paragraphs; TT3-TA_PHU-PHU_MAU-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "definition.exclusion encodes an opposite-palace UNRESOLVED branch ($.items[1]: opposite(phu_mau, kinh_duong|da_la|hoa_tinh|linh_tinh) + SUP_ZONE_OPPOSITE_ONLY), but exclusionVi and cautionVi only state host-palace ('tại bản cung') evaluation and completely omit the opposite-palace UNRESOLVED condition.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.condition requires absence of 12 specific minor stars (otherwise SUP_SOLO_OTHER_MINOR_PRESENT UNRESOLVED) in addition to no main star, yet exclusionVi states only 'Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung' and cautionVi hides the 12 minor stars behind an undisclosed 'danh sách đối chiếu' without naming them or stating that their presence leaves the condition UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi uses 'đơn thủ' while paragraphs, conditionVi, and cautionVi use 'độc thủ'.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While cautionVi properly discloses '廉貞同早刑', '加文昌相生無刑', and the stricter NO_OTHER_STAR alternative for 'độc thủ', publicContent fails to disclose the SUP_ZONE_OPPOSITE_ONLY gap (opposite-palace malefic makes the unit UNRESOLVED) and leaves the 12-star SUP_SOLO_OTHER_MINOR_PRESENT comparison list unspecified ('danh sách đối chiếu'). Minor LOW note: cautionVi still refers to 'quy ước đề xuất'.",
+          "locator": "publicContent.cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "relationNoticeVi includes the exact mandatory P-D section notice verbatim, zero Han characters, zero internal IDs, zero rights/auth claims in publicContent, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for P2:ta_phu:phu_mau:1. J2:838 citation hashes match, paragraphs and polarity faithfully preserve all limbs, and relationNoticeVi carries the mandatory P-D notice verbatim; however, exclusionVi/cautionVi omit the exclusion AST's opposite-palace UNRESOLVED arm (SUP_ZONE_OPPOSITE_ONLY) and leave the 12-minor-star SUP-SOLO condition undisclosed behind 'danh sách đối chiếu' while exclusionVi mentions only no main star.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (ad47aed4-d1fc-4a79-896c-0f3026d10836) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ.json at digest d77d2add54f320d7aa7a626b1a034513b7e2416213cfa7a05ae1b449dae2f34b under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

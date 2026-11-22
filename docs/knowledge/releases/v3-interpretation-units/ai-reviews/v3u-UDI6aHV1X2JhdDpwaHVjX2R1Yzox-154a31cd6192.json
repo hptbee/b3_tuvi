@@ -1,0 +1,65 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox",
+  "reviewedDigest": "154a31cd6192487a503ab763ff97570bde039e9e1e0437562ad6dc4156b9f037",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:39:11Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] renders 生平福祿全美 as \"suốt đời phúc lộc vẹn toàn\" whereas exclusionVi/sourceExplanationVi use \"phúc lộc toàn mỹ\", and paragraphs[1] renders 湊 as \"hội lại\" whereas exclusionVi/cautionVi use \"tụ họp\"/\"tụ lại\".",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi asserts \"khi không có các sao này tại bản cung thì giữ vế sinh bình phúc lộc toàn mỹ\", contradicting the opposite-palace branch of definition.exclusion (opposite + SUP_ZONE_OPPOSITE_ONLY evaluates UNRESOLVED, not NO_MATCH) and over-generalizing host-only absence over xung chiếu/tam phương zone scope for 見…湊.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While cautionVi discloses the undefined 吉星 set and notes that 見…湊 is evaluated at bản cung by convention, neither exclusionVi nor cautionVi acknowledges that opposite-palace malefics make exclusion UNRESOLVED (SUP_ZONE_OPPOSITE_ONLY) or that tam phương scope remains unsettled.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: J2:808 citations and paragraphs are faithful, but exclusionVi asserts that absence of the six malefics at bản cung alone keeps the favourable base, contradicting the opposite-palace SUP_ZONE_OPPOSITE_ONLY UNRESOLVED branch in definition.exclusion without disclosing xung chiếu/tam phương zone ambiguity.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (321bc6df-0a75-4566-b812-aafe7357ad22) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox.json at digest 154a31cd6192487a503ab763ff97570bde039e9e1e0437562ad6dc4156b9f037 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

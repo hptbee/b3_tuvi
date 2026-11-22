@@ -1,0 +1,85 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "f01556f16900fb32121709094d39bd140f60d4311e5b6b0e2ef51306419d48c3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:39:49Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All statements in paragraphs, conditionVi, exclusionVi, and sourceExplanationVi faithfully correspond to J2:703 (\"文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\").",
+          "locator": "TT3-VAN_KHUC-THIEN_DI-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi and relationNoticeVi match star_present(thien_di, van_khuc). Minor precision note: exclusionVi states \"khi không có các sao này tại bản cung thì giữ vế ra ngoài gần quý nhân\" without spelling out that definition.exclusion ($.items[1]) also holds opposite-palace presence UNRESOLVED (SUP_ZONE_OPPOSITE_ONLY), though cautionVi explicitly flags that bản cung evaluation follows a proposed convention and the unit is withheld when opposite matches.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both favourable limbs (\"ở ngoài gần quý nhân\", \"thêm cát tinh thì được tiền của\") and the adverse limb (\"thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí\") are preserved in full with polarity \"mixed\"."
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate, natural, and properly toned, with \"toại chí\" retained and glossed in sourceExplanationVi."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "cautionVi explicitly acknowledges both the unenumerated \"cát tinh\" set gap and that bản cung evaluation of the four malefics is a proposed convention (\"xét tại bản cung theo quy ước đề xuất\"), though it could also note explicitly that opposite-palace (xung chiếu) presence remains unresolved.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claims beyond J2:703; non-certainty disclaimer is present and no medical, mortality, fertility, or personal certainty claim is made."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J2:703 LF SHA-256 (e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714) and context span match derived-juan2.txt; attribution is accurate; zero Han characters, internal IDs, or rights/auth/review claims appear in publicContent; sourceAuthentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Approved: faithful to J2:703 with complete favourable and adverse limbs, accurate attribution and glosses, explicit cautionVi disclosures of the unresolved \"cát tinh\" set and proposed bản cung convention, and only minor LOW notes on spelling out the opposite-palace UNRESOLVED guard.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (54bed28f-3d94-434d-8c95-7005ce74c174) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ.json at digest f01556f16900fb32121709094d39bd140f60d4311e5b6b0e2ef51306419d48c3 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
+  "reviewedDigest": "1ee58ecc3153efea2873613f594af819a93bbfb85957c59a16ecdff065c7c7f5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:58Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved (+r1): contentDigest and sentenceMap hashes match the revised unit; citations match J2:702 and context J2:687-711; Round-1 defects resolved by retaining 'tiểu nhân bất túc' with the base limb in exclusionVi and neutrally presenting both classical readings in cautionVi ('sách không nói rõ'), while accurately reflecting the 6-star (Kình, Đà, Hỏa, Linh, Không, Kiếp) bản cung exclusion, opposite-only unresolved status, and open tam hợp scope; zero Han chars, internal tokens, rights/auth claims, or certain predictions; sourceAuthentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (9848a4a7-a1c5-44d9-bda7-e3767444346b) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE.json at digest 1ee58ecc3153efea2873613f594af819a93bbfb85957c59a16ecdff065c7c7f5 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

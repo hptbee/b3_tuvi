@@ -1,0 +1,64 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ",
+  "reviewedDigest": "6bf017d66a23892189136c6c52a03700dd05f67ad1e4e1d4abf4c7d1e90f9b19",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:57Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Accurately reflects definition.condition (van_xuong in tat_ach, empty major host_stars, and absence of all 12 reference supporting stars with SUP_SOLO_OTHER_MINOR_PRESENT unresolved branch) and definition.exclusion (6 sát tinh at bản cung vs opposite-only unresolved vs tam hợp non-exclusion).",
+          "locator": "conditionVi,exclusionVi,cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "The parenthetical '(do còn cách hiểu chặt hơn đòi hỏi bản cung không có sao khác)' slightly conflates the strictest any-star solo alternative with why presence of one of the 12 reference supporting stars yields an unresolved condition state (which stems from the boundary between major-star-only vs 12-star/stricter solo readings). Because conditionVi and cautionVi both accurately state the adopted 12-star boundary and the stricter no-other-star option, and the runtime unresolved behavior for the 12 stars is stated accurately, this is non-blocking.",
+          "locator": "exclusionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "Explicitly discloses the unencoded 'cùng các cát tinh thì một đời không tai ách' limb (unresolved scope of 'cùng' and cát tinh set), the open tam hợp zone scope, and the stricter no-other-star solo alternative.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved (+r1): contentDigest and sentenceMap hashes match the revised unit; citations match J2:678 and context J2:663-686; Round-1 defects resolved by restoring 'nhiều tai ách', unifying 'độc thủ' wording with explicit major-star exclusion and all 12 supporting stars, and disclosing opposite-only unresolved status plus the unencoded 'cùng các cát tinh' limb; zero Han chars, internal tokens, rights/auth claims, or medical/certain predictions; sourceAuthentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (9848a4a7-a1c5-44d9-bda7-e3767444346b) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ.json at digest 6bf017d66a23892189136c6c52a03700dd05f67ad1e4e1d4abf4c7d1e90f9b19 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "99172f628d1b104cbff294d2d893fc09375cec0e65da068178263d0de39711e0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi claims that without the six malefics in the host palace it retains 'vế giữ vững tổ nghiệp, gia tăng điền sản'. J2:782 base clause ('左輔有祖業') only states 'có tổ nghiệp' (has ancestral estate); it does not state 'giữ vững tổ nghiệp' or 'gia tăng điền sản', and '田地少，會吉星多' conditions abundance ('nhiều') strictly on meeting auspicious stars (會吉星).",
+          "locator": "publicContent.exclusionVi; TT3-TA_PHU-DIEN_TRACH-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi states 'khi không có các sao này tại bản cung thì giữ vế...', omitting and contradicting the exclusion AST's second branch ($.items[1]: opposite palace presence of the six malefics + unresolved SUP_ZONE_OPPOSITE_ONLY), under which presence in the opposite palace yields UNRESOLVED rather than keeping the base reading. It also collapses the unresolved '會吉星多' condition into the un-maleficed base.",
+          "locator": "publicContent.exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi amplifies the base 'có tổ nghiệp' into 'giữ vững tổ nghiệp, gia tăng điền sản' by importing unconditional abundance without the required '會吉星' condition.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[1] renders '會吉星' as 'gặp cát tinh' while cautionVi refers to 'vế hội cát tinh'; 'hội' is closer to the classical verb.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Omission of the SUP_ZONE_OPPOSITE_ONLY unresolved branch when malefics appear in the opposite palace; additionally, exclusionVi's claim of 'gia tăng điền sản' upon absence of malefics contradicts cautionVi's own disclosure that 'hội cát tinh thì nhiều' is unresolved. Minor LOW note: cautionVi still calls the adopted convention 'quy ước đề xuất'.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi asserts 'giữ vững tổ nghiệp, gia tăng điền sản' beyond what '左輔有祖業' supports without '會吉星'.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected for P2:ta_phu:dien_trach:1. While J2:782 citation hashes match and paragraphs preserve the base and adverse limbs, exclusionVi fabricates/amplifies 'giữ vững tổ nghiệp, gia tăng điền sản' (collapsing unresolved 會吉星多 into 有祖業) and omits/contradicts the exclusion AST's opposite-palace UNRESOLVED branch (SUP_ZONE_OPPOSITE_ONLY).",
+  "provenanceEvidence": "Independent Antigravity research subagent session (ad47aed4-d1fc-4a79-896c-0f3026d10836) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ.json at digest 99172f628d1b104cbff294d2d893fc09375cec0e65da068178263d0de39711e0 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -42,7 +42,8 @@ test('2: verifySupportingStructuralWitnessCatalog verifies all 6 WS-06 dimension
     assert.equal(res.interpretationAllowed, false);
     assert.equal(res.publicServingAllowed, false);
     assert.equal(res.liveAuthority.ok, true);
-    assert.equal(res.liveAuthority.activeSupportingKeyCount, 0);
+    assert.equal(res.liveAuthority.activeSupportingKeyCount, 3);
+    assert.equal(res.liveAuthority.inactiveSupportingKeyCount, 6);
 
     const fv = res.familyVerification;
     assert.equal(fv.family1LucCatAndLocMa.ok, true);

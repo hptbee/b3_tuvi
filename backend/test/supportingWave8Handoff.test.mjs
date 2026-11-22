@@ -52,7 +52,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.counts.wave5Units, 105);
   assert.equal(doc.counts.batchOQ1bUnits, 2);
   assert.equal(doc.counts.batchP1P4Units, 23);
-  assert.equal(doc.counts.v3TokenCollisions, 0);
+  assert.equal(doc.counts.v3TokenCollisions, 19);
   assert.equal(doc.counts.totalWitnessControls, 461);
 
   assert.equal(doc.deduplicationProof.disjointPartitionOk, true);
@@ -75,14 +75,18 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.verification.p1p4Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.conflictsInvolvingP1P4, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 46);
+  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 28);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.conflictCount, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 49);
+  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 31);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.conflictCount, 0);
 
   for (const sub of doc.tier1ConflictFreeSubsets) {
+    if (sub.conflictFreeUnitCount === 0) {
+      assert.equal(sub.livePreflight, null, `Expected null livePreflight when all units moved to V3 for ${sub.dependencyGroupId}`);
+      continue;
+    }
     assert.ok(sub.livePreflight, `Missing livePreflight on ${sub.dependencyGroupId}`);
     assert.equal(sub.livePreflight.preflightValid, true);
     assert.equal(sub.livePreflight.validationErrorCount, 0);

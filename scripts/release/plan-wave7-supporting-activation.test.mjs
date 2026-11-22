@@ -32,7 +32,7 @@ const makeIo = () => {
   };
 };
 
-test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 yields 19 units, 19 net-new cells (14 -> 33/948), 0 conflicts/DTO errors, deterministic planSha256, and never mutates release files', () => {
+test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees active MDC-SUPCTX/1 (S1-S3), 33/948 released cells (0 net-new), fail-closed duplicate-release blocking, deterministic planSha256, and never mutates release files', () => {
   const v3Before = lfSha256('backend/src/knowledge/v3Release/v3-release.v1.json');
   const pinsV2Before = lfSha256('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json');
 
@@ -58,26 +58,36 @@ test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 yields 19 units, 19 
   assert.equal(plan1.publication, 'WITHHELD');
   assert.equal(plan1.registeredInV3Release, false);
   assert.equal(plan1.interpretationAllowed, false);
-  assert.equal(plan1.activationAuthorized, true);
-  assert.equal(plan1.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
-  assert.equal(plan1.planClean, true);
+  assert.equal(plan1.authority.mode, 'OWNER_ADOPTION_V1_V2');
+  assert.equal(plan1.authority.activeSupportingDecisions.length, 3);
+  assert.deepEqual(plan1.wave.missingDecisions, []);
+  assert.equal(plan1.activationAuthorized, false);
+  assert.equal(plan1.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
+  assert.equal(plan1.planClean, false);
 
   assert.equal(plan1.summary.waveBucketCohortCount, 20);
   assert.equal(plan1.summary.selectedUnitCount, 19);
   assert.equal(plan1.summary.excludedAlternativeCount, 1);
   assert.equal(plan1.summary.distinctCellCount, 19);
-  assert.equal(plan1.summary.netNewCellCount, 19);
-  assert.equal(plan1.summary.startingSupportingReleasedCells, 14);
+  assert.equal(plan1.summary.netNewCellCount, 0);
+  assert.equal(plan1.summary.startingSupportingReleasedCells, 33);
   assert.equal(plan1.summary.projectedSupportingReleasedCells, 33);
   assert.equal(plan1.summary.projectedCoverageRatio, '33/948');
   assert.equal(plan1.summary.dtoValidatedCount, 19);
   assert.equal(plan1.summary.dtoPassedCount, 19);
   assert.equal(plan1.summary.dtoErrorCount, 0);
   assert.equal(plan1.summary.preflightErrorCount, 0);
-  assert.equal(plan1.summary.activeConflictCount, 0);
+  assert.equal(plan1.summary.activeConflictCount, 21);
   assert.equal(plan1.summary.blockerCount, 0);
 
-  assert.deepEqual(plan1.activeConflicts, []);
+  assert.equal(
+    plan1.activeConflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length,
+    19,
+  );
+  assert.equal(
+    plan1.activeConflicts.filter((c) => c.code === 'V3_RELEASED_CELL_OVERLAP').length,
+    2,
+  );
   assert.deepEqual(plan1.dtoErrors, []);
   assert.deepEqual(plan1.preflightErrors, []);
   assert.deepEqual(plan1.blockers, []);
@@ -129,7 +139,7 @@ test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 yields 19 units, 19 
   assert.equal(lfSha256('backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json'), pinsV2Before);
 });
 
-test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 yields 19 units, 19 net-new cells, 0 conflicts, and records P2:loc_ton:dien_trach:2 in excludedMutualExclusionAlternatives', () => {
+test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 fails closed against released :2 & 18 unit collisions and records :2 in excludedMutualExclusionAlternatives', () => {
   const plan = planWave7SupportingActivation({
     repoRoot: ROOT,
     wave: 'WAVE_7_1_SUPCTX_CLEAN_J2',
@@ -139,13 +149,24 @@ test('WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:3 yields 19 units, 19 
   });
 
   assert.equal(plan.summary.selectedUnitCount, 19);
-  assert.equal(plan.summary.netNewCellCount, 19);
+  assert.equal(plan.summary.netNewCellCount, 0);
+  assert.equal(plan.summary.startingSupportingReleasedCells, 33);
   assert.equal(plan.summary.projectedSupportingReleasedCells, 33);
-  assert.deepEqual(plan.activeConflicts, []);
+  assert.equal(plan.summary.projectedCoverageRatio, '33/948');
+  assert.equal(plan.activeConflicts.length, 19);
+  assert.equal(
+    plan.activeConflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length,
+    18,
+  );
+  assert.equal(
+    plan.activeConflicts.filter((c) => c.code === 'V3_RELEASED_CELL_OVERLAP').length,
+    1,
+  );
   assert.deepEqual(plan.dtoErrors, []);
   assert.deepEqual(plan.blockers, []);
-  assert.equal(plan.activationAuthorized, true);
-  assert.equal(plan.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(plan.activationAuthorized, false);
+  assert.equal(plan.planClean, false);
+  assert.equal(plan.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
   assert.equal(plan.excludedMutualExclusionAlternatives.length, 1);
   assert.equal(plan.excludedMutualExclusionAlternatives[0].unitId, 'P2:loc_ton:dien_trach:2');
   assert.equal(plan.excludedMutualExclusionAlternatives[0].selectedAlternativeUnitId, 'P2:loc_ton:dien_trach:3');
@@ -221,35 +242,46 @@ test('Invalid exclusive selection fails closed with INVALID_EXCLUSIVE_SELECTION 
   assert.match(io.getErr(), /INVALID_EXCLUSIVE_SELECTION/);
 });
 
-test('CLI exits 0 on authorized WAVE_7_1 plan with --require-authorized, exits 2 on unadopted wave with --require-authorized, and supports --json', () => {
-  const ioClean = makeIo();
-  const codeClean = runActivationPlanCli(
+test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadopted wave without/with --require-authorized, and supports --json', () => {
+  const ioAlreadyReleased = makeIo();
+  const codeAlreadyReleased = runActivationPlanCli(
     [
       '--wave',
       'WAVE_7_1_SUPCTX_CLEAN_J2',
       '--select-exclusive',
       'LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES=P2:loc_ton:dien_trach:2',
     ],
-    { repoRoot: ROOT, ...ioClean },
+    { repoRoot: ROOT, ...ioAlreadyReleased },
   );
-  assert.equal(codeClean, 0, ioClean.getErr());
-  assert.match(ioClean.getOut(), /projectedCoverage: 14 -> 33\/948/);
-  assert.match(ioClean.getOut(), /activationAuthorized: true \(AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW\)/);
+  assert.equal(codeAlreadyReleased, 1);
+  assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 33 -> 33\/948/);
+  assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=3, missing=0\)/);
+  assert.match(ioAlreadyReleased.getOut(), /activationAuthorized: false \(BLOCKED_ACTIVE_CONFLICTS\)/);
+  assert.match(ioAlreadyReleased.getErr(), /ACTIVATION_PLAN_BLOCKED: ACTIVE_CONFLICT:V3_RELEASED_CELL_OVERLAP/);
 
-  const ioAuth = makeIo();
-  const codeAuth = runActivationPlanCli(
+  const ioAlreadyReleasedJson = makeIo();
+  const codeAlreadyReleasedJson = runActivationPlanCli(
     [
       '--wave=WAVE_7_1_SUPCTX_CLEAN_J2',
       '--select-exclusive=LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES=P2:loc_ton:dien_trach:2',
       '--require-authorized',
       '--json',
     ],
-    { repoRoot: ROOT, ...ioAuth },
+    { repoRoot: ROOT, ...ioAlreadyReleasedJson },
   );
-  assert.equal(codeAuth, 0);
-  const parsedAuth = JSON.parse(ioAuth.getOut());
-  assert.equal(parsedAuth.activationAuthorized, true);
-  assert.equal(parsedAuth.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(codeAlreadyReleasedJson, 1);
+  const parsedAlreadyReleased = JSON.parse(ioAlreadyReleasedJson.getOut());
+  assert.equal(parsedAlreadyReleased.activationAuthorized, false);
+  assert.equal(parsedAlreadyReleased.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
+  assert.equal(parsedAlreadyReleased.authority.activeSupportingDecisions.length, 3);
+  assert.equal(parsedAlreadyReleased.wave.missingDecisions.length, 0);
+
+  const ioCleanUnadopted = makeIo();
+  const codeCleanUnadopted = runActivationPlanCli(
+    ['--wave=WAVE_7_2_SUPBR_CLEAN_J2'],
+    { repoRoot: ROOT, ...ioCleanUnadopted },
+  );
+  assert.equal(codeCleanUnadopted, 0, ioCleanUnadopted.getErr());
 
   const ioBlocked = makeIo();
   const codeBlocked = runActivationPlanCli(

@@ -1,0 +1,71 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+  "reviewedDigest": "cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:59Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "In relationNoticeVi, the opening phrase of the T-D notice compresses '凡看子女先看本宮星宿主有幾子' to 'xem con cái trước xem sao ở bản cung' (omitting 'chủ có mấy con'); all substantive conditions, polarities, and J2:604 ('tất nhiên'/'tất yếu' vs 'e') distinctions are faithfully preserved.",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "cautionVi explicitly discloses that the six-malefic exclusion is evaluated at bản cung 'theo quy ước đề xuất' and that the auspicious-star set ('cát tinh') is unresolved, though conditionVi/exclusionVi do not explicitly name 'cung đối diện chưa xác định' for the AST's SUP_ZONE_OPPOSITE_ONLY branch.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi glosses 'Quý tử' while paragraphs[1] uses 'con quý'; in relationNoticeVi, J2:604 renders '必然' as 'tất yếu' in the summary sentence and then notes 'Sách dùng chữ “tất nhiên”, tức tất yếu'. Both remain clear and accurate.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Citation records in b3.ai-review-bundle/1 use sha256 with hashMethod LF_SPAN_NO_TERMINAL_LF rather than a boolean lfSha256Matches key; SHA-256 of citations[3].original matches clauseSha256 and locator.lfSpanSha256, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "citations[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Approved: faithful to J2:624, properly frames classical fertility statements with no certain predictions, discloses the proposed bản cung convention and unresolved cát tinh set in cautionVi, includes both T-D (J2:601) and S8 (J2:604) notices in relationNoticeVi, and passes all hygiene and rights/auth constraints.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (cf0b7592-39cd-40bd-8236-cecb1715c827) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ.json at digest cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

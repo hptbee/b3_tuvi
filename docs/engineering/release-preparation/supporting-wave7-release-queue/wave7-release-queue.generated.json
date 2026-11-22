@@ -19,30 +19,49 @@
   },
   "v3ReleaseBaseline": {
     "v3ReleasePath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "v3ReleaseLfSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
-    "totalV3Units": 229,
-    "releasedV3Units": 218,
+    "v3ReleaseLfSha256": "2ca7029ba07d82b74f0b1fe620564dc507a19c7f6b11ce5996310c4697862201",
+    "totalV3Units": 248,
+    "releasedV3Units": 237,
     "withheldV3Units": 11,
-    "supportingUnitsTotal": 16,
-    "supportingUnitsReleased": 15,
+    "supportingUnitsTotal": 35,
+    "supportingUnitsReleased": 34,
     "supportingUnitsWithheld": 1,
-    "supportingReleasedCells": 14,
+    "supportingReleasedCells": 33,
     "supportingTotalInventoryCells": 948,
     "releasedSupportingCells": [
       "da_la:phu_mau",
+      "da_la:quan_loc",
       "da_la:tat_ach",
       "dia_kiep:menh",
       "giai_than:dien_trach",
       "giai_than:tai_bach",
       "hoa_tinh:phuc_duc",
+      "huu_bat:huynh_de",
+      "huu_bat:phu_mau",
+      "huu_bat:phuc_duc",
+      "huu_bat:tat_ach",
+      "huu_bat:thien_di",
+      "huu_bat:tu_tuc",
       "kiep_sat:menh",
       "kiep_sat:tat_ach",
       "linh_tinh:phu_mau",
+      "loc_ton:dien_trach",
+      "loc_ton:phu_mau",
+      "loc_ton:phuc_duc",
+      "loc_ton:thien_di",
       "luu_ha:menh",
       "pha_toai:menh",
+      "ta_phu:dien_trach",
+      "ta_phu:huynh_de",
+      "ta_phu:phu_mau",
+      "ta_phu:tat_ach",
+      "ta_phu:thien_di",
       "thai_tue:menh",
       "thien_khong:menh",
-      "tuong_quan:menh"
+      "tuong_quan:menh",
+      "van_khuc:thien_di",
+      "van_xuong:tat_ach",
+      "van_xuong:thien_di"
     ],
     "withheldSupportingCells": [
       "loc_ton:dien_trach"
@@ -57,7 +76,7 @@
     "partialUnresolvedCount": 53,
     "authorityUnlockedCount": 28,
     "validationErrorCount": 0,
-    "conflictCount": 8,
+    "conflictCount": 29,
     "promotionAuthorized": false,
     "promotionStatus": "BLOCKED_AWAITING_OWNER_ADOPTION",
     "requiredDecisions": [
@@ -152,6 +171,176 @@
           "P2:dia_kiep:menh:2"
         ],
         "detail": "Cell \"dia_kiep:menh\" already has RELEASED unit \"P2:dia_kiep:menh:2\" in v3-release.v1.json"
+      },
+      {
+        "code": "V3_RELEASED_CELL_OVERLAP",
+        "cell": "loc_ton:dien_trach",
+        "unitIds": [
+          "P2:loc_ton:dien_trach:2",
+          "P2:loc_ton:dien_trach:3"
+        ],
+        "detail": "Cell \"loc_ton:dien_trach\" already has RELEASED unit \"P2:loc_ton:dien_trach:2\" in v3-release.v1.json"
+      },
+      {
+        "code": "V3_RELEASED_CELL_OVERLAP",
+        "cell": "loc_ton:dien_trach",
+        "unitIds": [
+          "P2:loc_ton:dien_trach:2",
+          "P2:loc_ton:dien_trach:4"
+        ],
+        "detail": "Cell \"loc_ton:dien_trach\" already has RELEASED unit \"P2:loc_ton:dien_trach:2\" in v3-release.v1.json"
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "da_la:quan_loc",
+        "unitIds": [
+          "P2:da_la:quan_loc:1"
+        ],
+        "detail": "unitId \"P2:da_la:quan_loc:1\" (v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:huynh_de",
+        "unitIds": [
+          "P2:huu_bat:huynh_de:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:huynh_de:1\" (v3u-UDI6aHV1X2JhdDpodXluaF9kZTox) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:phu_mau",
+        "unitIds": [
+          "P2:huu_bat:phu_mau:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:phu_mau:1\" (v3u-UDI6aHV1X2JhdDpwaHVfbWF1OjE) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:phuc_duc",
+        "unitIds": [
+          "P2:huu_bat:phuc_duc:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:phuc_duc:1\" (v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:tat_ach",
+        "unitIds": [
+          "P2:huu_bat:tat_ach:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:tat_ach:1\" (v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:thien_di",
+        "unitIds": [
+          "P2:huu_bat:thien_di:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:thien_di:1\" (v3u-UDI6aHV1X2JhdDp0aGllbl9kaTox) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "huu_bat:tu_tuc",
+        "unitIds": [
+          "P2:huu_bat:tu_tuc:1"
+        ],
+        "detail": "unitId \"P2:huu_bat:tu_tuc:1\" (v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "loc_ton:dien_trach",
+        "unitIds": [
+          "P2:loc_ton:dien_trach:2"
+        ],
+        "detail": "unitId \"P2:loc_ton:dien_trach:2\" (v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "loc_ton:phu_mau",
+        "unitIds": [
+          "P2:loc_ton:phu_mau:1"
+        ],
+        "detail": "unitId \"P2:loc_ton:phu_mau:1\" (v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "loc_ton:phuc_duc",
+        "unitIds": [
+          "P2:loc_ton:phuc_duc:1"
+        ],
+        "detail": "unitId \"P2:loc_ton:phuc_duc:1\" (v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "loc_ton:thien_di",
+        "unitIds": [
+          "P2:loc_ton:thien_di:1"
+        ],
+        "detail": "unitId \"P2:loc_ton:thien_di:1\" (v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "ta_phu:dien_trach",
+        "unitIds": [
+          "P2:ta_phu:dien_trach:1"
+        ],
+        "detail": "unitId \"P2:ta_phu:dien_trach:1\" (v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "ta_phu:huynh_de",
+        "unitIds": [
+          "P2:ta_phu:huynh_de:1"
+        ],
+        "detail": "unitId \"P2:ta_phu:huynh_de:1\" (v3u-UDI6dGFfcGh1Omh1eW5oX2RlOjE) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "ta_phu:phu_mau",
+        "unitIds": [
+          "P2:ta_phu:phu_mau:1"
+        ],
+        "detail": "unitId \"P2:ta_phu:phu_mau:1\" (v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "ta_phu:tat_ach",
+        "unitIds": [
+          "P2:ta_phu:tat_ach:1"
+        ],
+        "detail": "unitId \"P2:ta_phu:tat_ach:1\" (v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "ta_phu:thien_di",
+        "unitIds": [
+          "P2:ta_phu:thien_di:1"
+        ],
+        "detail": "unitId \"P2:ta_phu:thien_di:1\" (v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "van_khuc:thien_di",
+        "unitIds": [
+          "P2:van_khuc:thien_di:1"
+        ],
+        "detail": "unitId \"P2:van_khuc:thien_di:1\" (v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "van_xuong:tat_ach",
+        "unitIds": [
+          "P2:van_xuong:tat_ach:1"
+        ],
+        "detail": "unitId \"P2:van_xuong:tat_ach:1\" (v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ) already exists in v3-release.v1.json with publication=\"released\""
+      },
+      {
+        "code": "V3_RELEASE_UNIT_ID_COLLISION",
+        "cell": "van_xuong:thien_di",
+        "unitIds": [
+          "P2:van_xuong:thien_di:1"
+        ],
+        "detail": "unitId \"P2:van_xuong:thien_di:1\" (v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE) already exists in v3-release.v1.json with publication=\"released\""
       }
     ]
   },
@@ -183,7 +372,7 @@
       "subsetMask": 1,
       "cohortCount": 20,
       "distinctCellCount": 19,
-      "netNewDistinctCellCount": 19,
+      "netNewDistinctCellCount": 0,
       "policyEligibleCount": 20,
       "locatorOrPlateGatedCount": 0,
       "requiredContracts": [
@@ -194,7 +383,7 @@
         "batch-b-supctx-ready-2",
         "batch-m-v3-sibling-successors"
       ],
-      "startingReleasedSupportingCells": 14,
+      "startingReleasedSupportingCells": 33,
       "endingReleasedSupportingCells": 33
     },
     {
@@ -224,7 +413,7 @@
       "subsetMask": 11,
       "cohortCount": 15,
       "distinctCellCount": 15,
-      "netNewDistinctCellCount": 15,
+      "netNewDistinctCellCount": 14,
       "policyEligibleCount": 15,
       "locatorOrPlateGatedCount": 0,
       "requiredContracts": [
@@ -338,7 +527,7 @@
   "wave6ProjectionReference": {
     "sourceOptimizerSchema": "b3.supporting-wave6-release-optimizer/1",
     "releasedCellsProgression": [
-      14,
+      33,
       33,
       41,
       55,
@@ -360,10 +549,15 @@
       "starId": "da_la",
       "palace": "quan_loc",
       "cellKey": "da_la:quan_loc",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:da_la:quan_loc:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "99049bcbe126556256e4c656599f5dd25e5b86c1e3131c83253b9e796207c108",
       "editorialDigestSha256": "fa5855aca238d55b2a625a52441897eccded9932bf860f4a34b9f12e12bac88e",
@@ -397,7 +591,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -416,7 +612,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -430,10 +626,15 @@
       "starId": "huu_bat",
       "palace": "huynh_de",
       "cellKey": "huu_bat:huynh_de",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:huynh_de:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "09910e74145c0d76b05e8ebc1bd9a7b5058b95747dc1b2b7410283596e9d7a5b",
       "editorialDigestSha256": "f38a10a85e2a671f1826fc70b4df25d85a4f86f0be8aa68cad4a5a4018fe0878",
@@ -468,7 +669,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -487,7 +690,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -501,10 +704,15 @@
       "starId": "huu_bat",
       "palace": "phu_mau",
       "cellKey": "huu_bat:phu_mau",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:phu_mau:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "394ed878e6819a164ed0bb02f31c8c264fe5dca1db06f23d30652002c395c68e",
       "editorialDigestSha256": "e8b2adb830208eb7f9f4954e6fe2fd3d0afaebccc9df0a062c90ed51274a31ca",
@@ -540,7 +748,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -559,7 +769,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -573,10 +783,15 @@
       "starId": "huu_bat",
       "palace": "phuc_duc",
       "cellKey": "huu_bat:phuc_duc",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:phuc_duc:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "ed3db0206f7bbcf6140bb90fbd1f813232be39b51455fbe6cde2306440e637d9",
       "editorialDigestSha256": "114a24b5ad62de12978ada6eca9e06586acad8ed3bd812cbefd5c8c0a6f33c2a",
@@ -611,7 +826,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -630,7 +847,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -644,10 +861,15 @@
       "starId": "huu_bat",
       "palace": "tat_ach",
       "cellKey": "huu_bat:tat_ach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:tat_ach:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "4b3c9a1e525654c059ea7b13beaed3b0fb82a5f278032be9a3ce23c01a27c7ed",
       "editorialDigestSha256": "096e2dc8f0d6dc527aa25ae22862366ce0e5612686d3ef2b2c1b796e6cd20aa1",
@@ -683,7 +905,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -702,7 +926,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -716,10 +940,15 @@
       "starId": "huu_bat",
       "palace": "thien_di",
       "cellKey": "huu_bat:thien_di",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:thien_di:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "3ade7f0b481a4d80fb4ef28fb75e5a113072aa28d98f4f2e1c0fafb44640e01a",
       "editorialDigestSha256": "d642eec59c432eb42f24b1e838d2958459d864f4920d728107ccee6565478c3a",
@@ -754,7 +983,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -773,7 +1004,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -787,10 +1018,15 @@
       "starId": "huu_bat",
       "palace": "tu_tuc",
       "cellKey": "huu_bat:tu_tuc",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:huu_bat:tu_tuc:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "be8b4acb80ab844b7b4f9615eff337f1f125a3eee704c490dd16c8007e89adc1",
       "editorialDigestSha256": "a57bc526dc51c45bdbe23415b87153cf2a43d71493bff9193a5b4a0bf80427d9",
@@ -825,7 +1061,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -844,7 +1082,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -858,10 +1096,15 @@
       "starId": "loc_ton",
       "palace": "phu_mau",
       "cellKey": "loc_ton:phu_mau",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:loc_ton:phu_mau:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "bec38e06a38a6ff0893940753e28382a47fb29e5afed4bfb7a35df93ea702494",
       "editorialDigestSha256": "9130533093aef3c8234b59d9533a94f99c4cbbb7c42ab6ae98c397a347121c67",
@@ -896,7 +1139,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -915,7 +1160,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -929,10 +1174,15 @@
       "starId": "loc_ton",
       "palace": "phuc_duc",
       "cellKey": "loc_ton:phuc_duc",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:loc_ton:phuc_duc:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "8672601d1799d5b7504fc0b114e7379365aa783a322cf68bc85f04df16c2f725",
       "editorialDigestSha256": "33a18e85c95903541cb3bcbfe480b951221216f39566b5c02e7cd7cf38af5e69",
@@ -967,7 +1217,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -986,7 +1238,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1000,10 +1252,15 @@
       "starId": "loc_ton",
       "palace": "thien_di",
       "cellKey": "loc_ton:thien_di",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:loc_ton:thien_di:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "387184680ea6b4f0370c18860c7da509ec80263a4bda5ac86e5874bf2cdd7f97",
       "editorialDigestSha256": "c579660d8f2df14a49bc4647c194ae0654d01afa66b56e040feb6b57b0c6b599",
@@ -1038,7 +1295,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 4,
@@ -1059,7 +1318,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1073,10 +1332,15 @@
       "starId": "ta_phu",
       "palace": "dien_trach",
       "cellKey": "ta_phu:dien_trach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:ta_phu:dien_trach:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "1e8bd69854422571438cbd0f6c16f871fca254d39efa5284c0f7728595f757c4",
       "editorialDigestSha256": "e0ca04282782b0c562bd0eb5f1d06afd2b5d49c88247578d79db5eafb7eb8541",
@@ -1111,7 +1375,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1130,7 +1396,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1144,10 +1410,15 @@
       "starId": "ta_phu",
       "palace": "huynh_de",
       "cellKey": "ta_phu:huynh_de",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:ta_phu:huynh_de:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "9f6c5f35fdefee84a2861ee6507e3853534362f91637bb2bffb9d5bbf46cab2c",
       "editorialDigestSha256": "fdf72d2ed0192da1195cb47d7fba4ed1398afd2af9238801550a51b458372327",
@@ -1182,7 +1453,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1201,7 +1474,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1215,10 +1488,15 @@
       "starId": "ta_phu",
       "palace": "phu_mau",
       "cellKey": "ta_phu:phu_mau",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:ta_phu:phu_mau:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "a94568d5e0d1a0837055781d45c492ead66478f6b4a701d7a54af4779e9f68f6",
       "editorialDigestSha256": "b82cbe0ed9158cc662933e819be0075829f05855d99ae23e66628998d189d34d",
@@ -1254,7 +1532,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1273,7 +1553,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1287,10 +1567,15 @@
       "starId": "ta_phu",
       "palace": "tat_ach",
       "cellKey": "ta_phu:tat_ach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:ta_phu:tat_ach:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "4cb002cd9523bee0cd23ff531560d2204f4ee636cf2beda66537cf5aed3e895e",
       "editorialDigestSha256": "eccdf203c954f362f78bceb39f7a5dda8b7b7190eccdb5d994516a6efb54f238",
@@ -1326,7 +1611,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1345,7 +1632,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1359,10 +1646,15 @@
       "starId": "ta_phu",
       "palace": "thien_di",
       "cellKey": "ta_phu:thien_di",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:ta_phu:thien_di:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "1354f851af4992ac3e0b8ec13a01952ee88e9053a51e13dd6b3b29cd6b926b04",
       "editorialDigestSha256": "3d27233b20a091cc9d13eef6b23462eaa077e9631ee45e7896669e17565f8f32",
@@ -1397,7 +1689,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1416,7 +1710,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1430,10 +1724,15 @@
       "starId": "van_khuc",
       "palace": "thien_di",
       "cellKey": "van_khuc:thien_di",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:van_khuc:thien_di:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "3df3846c2bdb6422a10525dbe263a48765e54e877733d9b77269b59d1a0df0f6",
       "editorialDigestSha256": "f2e4fc706e7689296c88cb8376878a213a774b1ce21197480493f904b56afcaf",
@@ -1468,7 +1767,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1487,7 +1788,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1501,10 +1802,15 @@
       "starId": "van_xuong",
       "palace": "tat_ach",
       "cellKey": "van_xuong:tat_ach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:van_xuong:tat_ach:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "da9492436ebd5d262999e3e212794573f45079bb204e7a56fd8c43a06cade542",
       "editorialDigestSha256": "71f3b7cb54a8c4842a46d58ef4dd6830ac5cdd9b8e5a43925aafebea0ff75a75",
@@ -1540,7 +1846,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1559,7 +1867,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -1573,10 +1881,15 @@
       "starId": "van_xuong",
       "palace": "thien_di",
       "cellKey": "van_xuong:thien_di",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": false,
-      "v3SiblingOverlap": [],
-      "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
+      "v3SiblingOverlap": [
+        {
+          "unitId": "P2:van_xuong:thien_di:1",
+          "publication": "released"
+        }
+      ],
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "26c60a9f9a9618d89e1b3cd682a0c3b904f88f75bd6e31daaa105f73c53ace1a",
       "editorialDigestSha256": "c36adc3f0643976439da39c6e56e2395c4393572504a3fca5bfb017c22179c34",
@@ -1611,7 +1924,9 @@
         "isAllHostFailClosedExtBlocked": false,
         "extraBlockedOperands": [],
         "extraRegistrationBlockers": [],
-        "blockers": []
+        "blockers": [
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
+        ]
       },
       "witnesses": {
         "totalControls": 2,
@@ -1630,7 +1945,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -7901,15 +8216,19 @@
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": true,
       "v3SiblingOverlap": [
         {
           "unitId": "P2:loc_ton:dien_trach:1",
           "publication": "withheld"
+        },
+        {
+          "unitId": "P2:loc_ton:dien_trach:2",
+          "publication": "released"
         }
       ],
-      "overlapDisposition": "SUPERSEDES_REGISTERED_WITHHELD_V3_CELL",
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "9759e0eab782031d23938ba4d4cbc6043530f7309e2d1937d8ee3b5ecd0dddfd",
       "editorialDigestSha256": "4993d01ae0302f9233a46b452f24b2736b55b06365d292cde9dc29b593a29089",
@@ -7947,7 +8266,9 @@
         "blockers": [
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
-          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP"
+          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+          "CONFLICT:V3_RELEASED_CELL_OVERLAP",
+          "CONFLICT:V3_RELEASE_UNIT_ID_COLLISION"
         ]
       },
       "witnesses": {
@@ -7967,7 +8288,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -7981,15 +8302,19 @@
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": true,
       "v3SiblingOverlap": [
         {
           "unitId": "P2:loc_ton:dien_trach:1",
           "publication": "withheld"
+        },
+        {
+          "unitId": "P2:loc_ton:dien_trach:2",
+          "publication": "released"
         }
       ],
-      "overlapDisposition": "SUPERSEDES_REGISTERED_WITHHELD_V3_CELL",
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "8c4c102b30f5cfc094b5ab7bdec3e110af092edad942695de7825a1a1c4d8adf",
       "editorialDigestSha256": "3460f031831503293d965e70a1a60302cc4f9619cc17c111bd5ac3b2f3afd7ce",
@@ -8026,7 +8351,8 @@
         "extraRegistrationBlockers": [],
         "blockers": [
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
-          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP"
+          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+          "CONFLICT:V3_RELEASED_CELL_OVERLAP"
         ]
       },
       "witnesses": {
@@ -8046,7 +8372,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_1",
       "phaseABucket": "WAVE_7_1_SUPCTX_CLEAN_J2"
     },
@@ -8060,15 +8386,19 @@
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
-      "cellAlreadyReleasedInV3": false,
+      "cellAlreadyReleasedInV3": true,
       "registeredWithheldInV3": true,
       "v3SiblingOverlap": [
         {
           "unitId": "P2:loc_ton:dien_trach:1",
           "publication": "withheld"
+        },
+        {
+          "unitId": "P2:loc_ton:dien_trach:2",
+          "publication": "released"
         }
       ],
-      "overlapDisposition": "SUPERSEDES_REGISTERED_WITHHELD_V3_CELL",
+      "overlapDisposition": "ALREADY_RELEASED_SIBLING_CELL_IN_V3",
       "contentDigest": null,
       "candidateDigestSha256": "5e4860e12b7c8eef9949dcf73eb88b9d61cc96f957ef0532ca8b3a5594a505fd",
       "editorialDigestSha256": "08faa5b37853004c6a08ff7767eadb905ed8ebb2ea531755063fffebb8351005",
@@ -8109,7 +8439,8 @@
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "CONFLICT:MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT",
           "CONFLICT:NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT",
-          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP"
+          "CONFLICT:V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+          "CONFLICT:V3_RELEASED_CELL_OVERLAP"
         ]
       },
       "witnesses": {
@@ -8131,7 +8462,7 @@
       "review": "REVIEW_NOT_PERFORMED_AWAITING_AUTHORITY_AND_ANTI1_REGISTRATION",
       "publication": "WITHHELD",
       "interpretationAllowed": false,
-      "netNewCellPotential": 1,
+      "netNewCellPotential": 0,
       "assignedWaveId": "WAVE_6_3",
       "phaseABucket": "WAVE_7_3_SUPSET_CLEAN_J2"
     },
@@ -8673,6 +9004,16 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:da_la:quan_loc:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ",
+      "starId": "da_la",
+      "palace": "quan_loc",
+      "cellKey": "da_la:quan_loc",
+      "publication": "released",
+      "contentDigest": "255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:da_la:tat_ach:1",
       "candidateId": "v3u-UDI6ZGFfbGE6dGF0X2FjaDox",
       "starId": "da_la",
@@ -8723,6 +9064,66 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:huu_bat:huynh_de:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDpodXluaF9kZTox",
+      "starId": "huu_bat",
+      "palace": "huynh_de",
+      "cellKey": "huu_bat:huynh_de",
+      "publication": "released",
+      "contentDigest": "1220955f55dbdd00c15318ae97d6cafcac0e7e0b6ad1d2d4b274b6054058503c",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:huu_bat:phu_mau:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDpwaHVfbWF1OjE",
+      "starId": "huu_bat",
+      "palace": "phu_mau",
+      "cellKey": "huu_bat:phu_mau",
+      "publication": "released",
+      "contentDigest": "698a8a04f9de9cb4784a832cd9130c74b414ff08e376ec246f02b14170ead74b",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:huu_bat:phuc_duc:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox",
+      "starId": "huu_bat",
+      "palace": "phuc_duc",
+      "cellKey": "huu_bat:phuc_duc",
+      "publication": "released",
+      "contentDigest": "9d11b4839047f13a0adf552a4cf9237d7bd37db1cf811f2312c5fba521c1d671",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:huu_bat:tat_ach:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE",
+      "starId": "huu_bat",
+      "palace": "tat_ach",
+      "cellKey": "huu_bat:tat_ach",
+      "publication": "released",
+      "contentDigest": "3e6ff487b5e9e1cb42b28aaa9ef3e80e1f2f3bc5e3c7d0fa9200f312753010a7",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:huu_bat:thien_di:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDp0aGllbl9kaTox",
+      "starId": "huu_bat",
+      "palace": "thien_di",
+      "cellKey": "huu_bat:thien_di",
+      "publication": "released",
+      "contentDigest": "b7a52613e559bd254133bd8844400ab7245309eac39559905b3a7afe78f769bc",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:huu_bat:tu_tuc:1",
+      "candidateId": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+      "starId": "huu_bat",
+      "palace": "tu_tuc",
+      "cellKey": "huu_bat:tu_tuc",
+      "publication": "released",
+      "contentDigest": "cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:kiep_sat:menh:1",
       "candidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
       "starId": "kiep_sat",
@@ -8762,6 +9163,46 @@
       "statusNote": "HOLD_DO_NOT_SUBMIT — WITHHELD (AI_NO_DECISION); superseded by mutually exclusive Batch M candidates :2/:3/:4"
     },
     {
+      "unitId": "P2:loc_ton:dien_trach:2",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+      "starId": "loc_ton",
+      "palace": "dien_trach",
+      "cellKey": "loc_ton:dien_trach",
+      "publication": "released",
+      "contentDigest": "b007b568319a92c9abbeb19fa2a1f8f208c9b2623e5d6f3c448da782bc0bba42",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:loc_ton:phu_mau:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE",
+      "starId": "loc_ton",
+      "palace": "phu_mau",
+      "cellKey": "loc_ton:phu_mau",
+      "publication": "released",
+      "contentDigest": "d314bf148efb4ea3acf9ef80b93ba4aa73c55fb8a353416ddefbef30f5a1c6d5",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:loc_ton:phuc_duc:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox",
+      "starId": "loc_ton",
+      "palace": "phuc_duc",
+      "cellKey": "loc_ton:phuc_duc",
+      "publication": "released",
+      "contentDigest": "4c337918fc144a05c680ab543197a1dac87094e5ed35eb1d8943b1a6b81e10cc",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:loc_ton:thien_di:1",
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+      "starId": "loc_ton",
+      "palace": "thien_di",
+      "cellKey": "loc_ton:thien_di",
+      "publication": "released",
+      "contentDigest": "548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:luu_ha:menh:1",
       "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
       "starId": "luu_ha",
@@ -8792,6 +9233,56 @@
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     },
     {
+      "unitId": "P2:ta_phu:dien_trach:1",
+      "candidateId": "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ",
+      "starId": "ta_phu",
+      "palace": "dien_trach",
+      "cellKey": "ta_phu:dien_trach",
+      "publication": "released",
+      "contentDigest": "374c4f75152056e83e3ac5c507dea907ecdb74f453e16360c84f0b92aa62216d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:ta_phu:huynh_de:1",
+      "candidateId": "v3u-UDI6dGFfcGh1Omh1eW5oX2RlOjE",
+      "starId": "ta_phu",
+      "palace": "huynh_de",
+      "cellKey": "ta_phu:huynh_de",
+      "publication": "released",
+      "contentDigest": "c73667214edbf271a2db6086a53912b14c4fed8eb53f640942911341c8604c84",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:ta_phu:phu_mau:1",
+      "candidateId": "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ",
+      "starId": "ta_phu",
+      "palace": "phu_mau",
+      "cellKey": "ta_phu:phu_mau",
+      "publication": "released",
+      "contentDigest": "61a7fe4585e9ad01f41012c631f0cb198b65a0bad0f86f70426c65d6d92665d3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:ta_phu:tat_ach:1",
+      "candidateId": "v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ",
+      "starId": "ta_phu",
+      "palace": "tat_ach",
+      "cellKey": "ta_phu:tat_ach",
+      "publication": "released",
+      "contentDigest": "d1b96fd9dd716ec2f4d34edde06f8b021f8f3bc275e96032d9c40cee19f06bd8",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:ta_phu:thien_di:1",
+      "candidateId": "v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE",
+      "starId": "ta_phu",
+      "palace": "thien_di",
+      "cellKey": "ta_phu:thien_di",
+      "publication": "released",
+      "contentDigest": "7143c7030bf11bddd8564ada4c9c1cf41141e0972d5b06c0db8354c524e9c21d",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
       "unitId": "P2:thai_tue:menh:1",
       "candidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
       "starId": "thai_tue",
@@ -8819,6 +9310,36 @@
       "cellKey": "tuong_quan:menh",
       "publication": "released",
       "contentDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:van_khuc:thien_di:1",
+      "candidateId": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ",
+      "starId": "van_khuc",
+      "palace": "thien_di",
+      "cellKey": "van_khuc:thien_di",
+      "publication": "released",
+      "contentDigest": "f01556f16900fb32121709094d39bd140f60d4311e5b6b0e2ef51306419d48c3",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:van_xuong:tat_ach:1",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ",
+      "starId": "van_xuong",
+      "palace": "tat_ach",
+      "cellKey": "van_xuong:tat_ach",
+      "publication": "released",
+      "contentDigest": "6bf017d66a23892189136c6c52a03700dd05f67ad1e4e1d4abf4c7d1e90f9b19",
+      "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
+    },
+    {
+      "unitId": "P2:van_xuong:thien_di:1",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
+      "starId": "van_xuong",
+      "palace": "thien_di",
+      "cellKey": "van_xuong:thien_di",
+      "publication": "released",
+      "contentDigest": "1ee58ecc3153efea2873613f594af819a93bbfb85957c59a16ecdff065c7c7f5",
       "statusNote": "CANONICALLY_RELEASED_AND_RUNTIME_AUTHORIZED"
     }
   ],
