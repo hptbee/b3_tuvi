@@ -58,15 +58,15 @@
     },
     "v3ReleaseSummary": {
       "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "totalCandidates": 229,
-      "releasedCount": 218,
+      "totalCandidates": 248,
+      "releasedCount": 237,
       "withheldCount": 11,
-      "releasedCollisions": 0,
+      "wave76ReleasedCohortMatches": 19,
+      "excludedMutuallyExclusiveAlternativeCount": 1,
+      "excludedMutuallyExclusiveAlternativeUnitId": "P2:loc_ton:dien_trach:3",
       "withheldCellOverlaps": 1,
       "withheldOverlapUnitId": "P2:loc_ton:dien_trach:1",
-      "netNewUnregisteredCells": 18,
-      "withheldSuccessorCell": 1,
-      "totalNetNewCells": 19,
+      "releasedCellsCovered": 19,
       "totalVerifiedCohorts": 20
     }
   },
@@ -102,8 +102,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ",
+            "unitId": "P2:da_la:quan_loc:1",
+            "publication": "released",
+            "palace": "quan_loc",
+            "starId": "da_la"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -342,8 +350,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDpodXluaF9kZTox",
+            "unitId": "P2:huu_bat:huynh_de:1",
+            "publication": "released",
+            "palace": "huynh_de",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -643,8 +659,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDpwaHVfbWF1OjE",
+            "unitId": "P2:huu_bat:phu_mau:1",
+            "publication": "released",
+            "palace": "phu_mau",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -1014,8 +1038,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDpwaHVjX2R1Yzox",
+            "unitId": "P2:huu_bat:phuc_duc:1",
+            "publication": "released",
+            "palace": "phuc_duc",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -1316,8 +1348,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE",
+            "unitId": "P2:huu_bat:tat_ach:1",
+            "publication": "released",
+            "palace": "tat_ach",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -1686,8 +1726,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDp0aGllbl9kaTox",
+            "unitId": "P2:huu_bat:thien_di:1",
+            "publication": "released",
+            "palace": "thien_di",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -1983,8 +2031,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+            "unitId": "P2:huu_bat:tu_tuc:1",
+            "publication": "released",
+            "palace": "tu_tuc",
+            "starId": "huu_bat"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -2286,8 +2342,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE",
+            "unitId": "P2:loc_ton:phu_mau:1",
+            "publication": "released",
+            "palace": "phu_mau",
+            "starId": "loc_ton"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -2583,8 +2647,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox",
+            "unitId": "P2:loc_ton:phuc_duc:1",
+            "publication": "released",
+            "palace": "phuc_duc",
+            "starId": "loc_ton"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -2884,8 +2956,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+            "unitId": "P2:loc_ton:thien_di:1",
+            "publication": "released",
+            "palace": "thien_di",
+            "starId": "loc_ton"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -3237,8 +3317,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ",
+            "unitId": "P2:ta_phu:dien_trach:1",
+            "publication": "released",
+            "palace": "dien_trach",
+            "starId": "ta_phu"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -3538,8 +3626,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dGFfcGh1Omh1eW5oX2RlOjE",
+            "unitId": "P2:ta_phu:huynh_de:1",
+            "publication": "released",
+            "palace": "huynh_de",
+            "starId": "ta_phu"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -3839,8 +3935,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ",
+            "unitId": "P2:ta_phu:phu_mau:1",
+            "publication": "released",
+            "palace": "phu_mau",
+            "starId": "ta_phu"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -4212,8 +4316,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ",
+            "unitId": "P2:ta_phu:tat_ach:1",
+            "publication": "released",
+            "palace": "tat_ach",
+            "starId": "ta_phu"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -4582,8 +4694,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE",
+            "unitId": "P2:ta_phu:thien_di:1",
+            "publication": "released",
+            "palace": "thien_di",
+            "starId": "ta_phu"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -4881,8 +5001,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ",
+            "unitId": "P2:van_khuc:thien_di:1",
+            "publication": "released",
+            "palace": "thien_di",
+            "starId": "van_khuc"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -5181,8 +5309,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dmFuX3h1b25nOnRhdF9hY2g6MQ",
+            "unitId": "P2:van_xuong:tat_ach:1",
+            "publication": "released",
+            "palace": "tat_ach",
+            "starId": "van_xuong"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -5551,8 +5687,16 @@
         "originSourceShaMatches": true
       },
       "v3Overlap": {
-        "cellInV3": false,
-        "existingRecords": []
+        "cellInV3": true,
+        "existingRecords": [
+          {
+            "candidateId": "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
+            "unitId": "P2:van_xuong:thien_di:1",
+            "publication": "released",
+            "palace": "thien_di",
+            "starId": "van_xuong"
+          }
+        ]
       },
       "editorialAudit": {
         "checkedFieldCount": 8,
@@ -5856,6 +6000,13 @@
             "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
             "unitId": "P2:loc_ton:dien_trach:1",
             "publication": "withheld",
+            "palace": "dien_trach",
+            "starId": "loc_ton"
+          },
+          {
+            "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+            "unitId": "P2:loc_ton:dien_trach:2",
+            "publication": "released",
             "palace": "dien_trach",
             "starId": "loc_ton"
           }
@@ -6167,6 +6318,13 @@
             "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
             "unitId": "P2:loc_ton:dien_trach:1",
             "publication": "withheld",
+            "palace": "dien_trach",
+            "starId": "loc_ton"
+          },
+          {
+            "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+            "unitId": "P2:loc_ton:dien_trach:2",
+            "publication": "released",
             "palace": "dien_trach",
             "starId": "loc_ton"
           }
@@ -24923,5 +25081,5 @@
       }
     ]
   },
-  "packageSha256": "efc8e629ae562cacfbfcfd3c2587c2a0b699c74440617e919afe43f009264499"
+  "packageSha256": "7678d86d2ed74f8064d5f47119a9dfc7fec7dfe8c5c3b4e9cbd5393a70e228da"
 }
