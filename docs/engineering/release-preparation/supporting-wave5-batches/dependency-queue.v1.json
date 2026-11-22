@@ -622,10 +622,17 @@
         "MDC-SUPCTX/1#SUP-ZONE"
       ],
       "extendedBlockerPackages": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
         "OD-SUP-VERB-HAO-01",
         "OD-SUPBR-EXT-01"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "sourceFamilies": [
         "J2"
       ],
@@ -4872,7 +4879,11 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -4964,7 +4975,9 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5059,7 +5072,11 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5153,7 +5170,9 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "or",
@@ -5249,10 +5268,13 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
+        "supctx_solo",
         "unresolved"
       ],
       "hasUnresolvedLeaf": true,
@@ -5262,15 +5284,15 @@
       "witnessSummary": {
         "controlCount": 3,
         "controlKeys": [
-          "unresolvedHostMatch",
           "soloUnresolved",
+          "notSoloMajor",
           "negative"
         ],
         "supplementalNegativeControlCount": 0,
         "liveAuthorityAllUnresolved": true,
         "simulatedAll4Statuses": {
-          "unresolvedHostMatch": "UNRESOLVED",
           "soloUnresolved": "UNRESOLVED",
+          "notSoloMajor": "NO_MATCH",
           "negative": "NO_MATCH"
         },
         "hasPositiveMatchWitness": false,
@@ -5343,7 +5365,9 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5437,7 +5461,10 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5532,7 +5559,9 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5628,7 +5657,9 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",
@@ -5725,7 +5756,10 @@
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
-      "extraRegistrationBlockers": [],
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "predicateOps": [
         "and",
         "star_present",

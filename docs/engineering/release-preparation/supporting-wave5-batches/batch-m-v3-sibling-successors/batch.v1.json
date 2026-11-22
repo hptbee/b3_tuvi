@@ -37,7 +37,7 @@
   },
   "v3SiblingOverlap": {
     "v3ArtifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "v3ArtifactSha256": "fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712",
+    "v3ArtifactSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
     "overlaps": [
       {
         "cell": "dia_kiep:menh",
@@ -366,7 +366,7 @@
       "siblingBoundaryNote": "P2:dia_kiep:menh:2 (v3u-UDI6ZGlhX2tpZXA6bWVuaDoy, currently released in v3-release.v1.json with contentDigest 82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166) covers exclusively the female-specific clause at J2:500 (女命只可為偏房妓婢而已。, nativeSex: female), whereas P2:dia_kiep:menh:1 covers the remaining general/male star-essay and verse clauses at J2:499 and J2:502, gated on MDC-SUPSET/1 (MDC-SUPSET/1#SUP-JI) plus extra unresolved operands ESSAY_BEFORE_J2_553_SCOPE and TAIL_VERB_HUU (keeping :1 fail-closed UNRESOLVED on all host-present charts and preserving exact non-overlapping boundary with released P2:dia_kiep:menh:2).",
       "v3SiblingOverlap": {
         "v3ArtifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "v3ArtifactSha256": "fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712",
+        "v3ArtifactSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
         "v3SiblingUnitId": "P2:dia_kiep:menh:2",
         "v3CandidateId": "v3u-UDI6ZGlhX2tpZXA6bWVuaDoy",
         "v3Publication": "released",
@@ -650,7 +650,7 @@
       "conflictResolutionRule": "ANTI1_MUST_SELECT_AT_MOST_ONE_REGIME_AND_SUPERSEDE_P2_LOC_TON_DIEN_TRACH_1",
       "v3SiblingOverlap": {
         "v3ArtifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "v3ArtifactSha256": "fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712",
+        "v3ArtifactSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
         "v3SiblingUnitId": "P2:loc_ton:dien_trach:1",
         "v3CandidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
         "v3Publication": "withheld",
@@ -951,7 +951,7 @@
       "conflictResolutionRule": "ANTI1_MUST_SELECT_AT_MOST_ONE_REGIME_AND_SUPERSEDE_P2_LOC_TON_DIEN_TRACH_1",
       "v3SiblingOverlap": {
         "v3ArtifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "v3ArtifactSha256": "fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712",
+        "v3ArtifactSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
         "v3SiblingUnitId": "P2:loc_ton:dien_trach:1",
         "v3CandidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
         "v3Publication": "withheld",
@@ -1346,7 +1346,7 @@
       "conflictResolutionRule": "ANTI1_MUST_SELECT_AT_MOST_ONE_REGIME_AND_SUPERSEDE_P2_LOC_TON_DIEN_TRACH_1",
       "v3SiblingOverlap": {
         "v3ArtifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "v3ArtifactSha256": "fe23c3d823455a8476501eef6e7c53ae3dfb41335b60110bb48e9fe2959cf712",
+        "v3ArtifactSha256": "091ef67c8b6b2106c48bce7359dac7bfa07d0682cf45db236e02b983c07c989c",
         "v3SiblingUnitId": "P2:loc_ton:dien_trach:1",
         "v3CandidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjE",
         "v3Publication": "withheld",

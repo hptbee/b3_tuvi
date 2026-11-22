@@ -42,7 +42,7 @@
     },
     "dependencyQueueV1": {
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json",
-      "lfSha256": "68e3c4fa04998ad96f3f7e26cb80dd818c97872c633a29b251de14a36a97d818"
+      "lfSha256": "08602cf95d98cbc6679b5f3a44bafb4d9550a67da36333b0d50ac9d028e9fc55"
     },
     "thanAndW1LeadsAuditV1": {
       "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json",
@@ -66,9 +66,9 @@
     "allHostFailClosedExtBlockedCohorts": 48,
     "originControlStatusesUnderAll4Contracts": {
       "MATCH": 83,
-      "NO_MATCH": 148,
+      "NO_MATCH": 149,
       "EXCLUDED": 42,
-      "UNRESOLVED": 106
+      "UNRESOLVED": 105
     },
     "liveAuthorityActiveSupportingDecisions": 0,
     "liveAuthorityUnresolvedOriginControls": 387,
@@ -100,7 +100,7 @@
     "clean12BatchesCount": 12,
     "clean12CandidatesCount": 95,
     "clean12DistinctCellsCount": 94,
-    "clean12ReviewPackageSha256": "80c1af334fb1c17cdf159c2b5c32903c9a2934428fa3e1038ff7d41d1058ef04",
+    "clean12ReviewPackageSha256": "3ad6069433f3bc7b8d3d7f49edde3cefa90ba3a95295d2517149db65596d7a87",
     "all14BatchesValidationOk": true,
     "all14BatchesExpectedConflictCount": 8
   },
@@ -176,7 +176,7 @@
       "name": "Non-target functional palace (host star occupies a palace other than candidate.palace)",
       "status": "VERIFIED_PASS",
       "verifiedCohortCount": 105,
-      "verifiedWitnessControlCount": 148,
+      "verifiedWitnessControlCount": 149,
       "expectedEvaluationOutcomes": [
         "NO_MATCH"
       ],
@@ -187,7 +187,7 @@
         "P2:van_xuong:phu_the:1",
         "P2:thien_ma:phu_the:1"
       ],
-      "verificationSummary": "Because every natal star occupies at most 1 of the 12 functional palaces on any cast chart, placing the host star in any of the 11 non-target palaces (including opposite or tam phương palaces) causes star_present on candidate.palace to evaluate to NO_MATCH (HOST_ABSENT), verified across 148 NO_MATCH origin controls and all 98 Golden Corpus charts × 105 cohorts."
+      "verificationSummary": "Because every natal star occupies at most 1 of the 12 functional palaces on any cast chart, placing the host star in any of the 11 non-target palaces (including opposite or tam phương palaces) causes star_present on candidate.palace to evaluate to NO_MATCH (HOST_ABSENT), verified across 149 NO_MATCH origin controls and all 98 Golden Corpus charts × 105 cohorts."
     },
     {
       "categoryId": "ADV-CAT-05",
@@ -464,7 +464,7 @@
     },
     {
       "path": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
-      "lfSha256": "7f9239a98a5f4dd65955b4d4277c41c2d17bb13ca2f932ab8c9a9cba72f2e34f",
+      "lfSha256": "7cea82a5a8b35443173f10c8969e8db95aa539b75a4a1e4495982ac369a58018",
       "cohortCount": 38,
       "primaryControlCount": 178,
       "supplementalControlCount": 0,
@@ -472,7 +472,7 @@
     },
     {
       "path": "docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/wave15-prepared-cohorts.json",
-      "lfSha256": "6e66c46caa8fa3e9e826d46d1a9e2a6f4b8f3516955f3a1214ba7c663bf296a7",
+      "lfSha256": "8c988c79f31628d90418eb71fb83e8e211b1c850f1410b51c7780a8f616a9a9f",
       "cohortCount": 12,
       "primaryControlCount": 35,
       "supplementalControlCount": 0,
@@ -541,7 +541,7 @@
     {
       "batchId": "batch-f-supctx-ext-gated",
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "lfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "lfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "tier": "TIER_2_EXT_BLOCKER_GATED",
       "candidateCount": 10,
       "distinctCellCount": 10,
@@ -591,7 +591,7 @@
     {
       "batchId": "batch-k-supgrp-cohost-ready",
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "lfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "lfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "candidateCount": 7,
       "distinctCellCount": 7,
@@ -601,7 +601,7 @@
     {
       "batchId": "batch-l-supgrp-blocked-ext",
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "lfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "lfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "tier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "candidateCount": 6,
       "distinctCellCount": 4,
@@ -611,7 +611,7 @@
     {
       "batchId": "batch-m-v3-sibling-successors",
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "lfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "lfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "tier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "candidateCount": 4,
       "distinctCellCount": 2,
@@ -3958,6 +3958,7 @@
       ],
       "predicateLeafOps": [
         "star_present",
+        "supctx_solo",
         "unresolved"
       ],
       "hasUnresolvedLeaf": true,
@@ -3971,15 +3972,6 @@
       "allOfflineControlsParityOk": true,
       "editorialEightFieldsValid": true,
       "primaryControls": {
-        "unresolvedHostMatch": {
-          "menhPalaceId": "8",
-          "thanPalaceId": "6",
-          "thanDisjointFromMenh": true,
-          "liveStatus": "UNRESOLVED",
-          "simStatusUnderAll4": "UNRESOLVED",
-          "expectedStatusUnderRequiredDecisions": "UNRESOLVED",
-          "parityOk": true
-        },
         "soloUnresolved": {
           "menhPalaceId": "2",
           "thanPalaceId": "12",
@@ -3987,6 +3979,15 @@
           "liveStatus": "UNRESOLVED",
           "simStatusUnderAll4": "UNRESOLVED",
           "expectedStatusUnderRequiredDecisions": "UNRESOLVED",
+          "parityOk": true
+        },
+        "notSoloMajor": {
+          "menhPalaceId": "8",
+          "thanPalaceId": "6",
+          "thanDisjointFromMenh": true,
+          "liveStatus": "UNRESOLVED",
+          "simStatusUnderAll4": "NO_MATCH",
+          "expectedStatusUnderRequiredDecisions": "NO_MATCH",
           "parityOk": true
         },
         "negative": {

@@ -3,7 +3,7 @@
 ## 1. Executive Summary
 
 - **Workstream:** Anti 2 Wave 6 Swarm — **SA-15: Independent Chart Witness and Adversarial QA Engineer** (`anti2/w6-sa15`)
-- **Schema & Machine-Verifiable Artifact:** [adversarial-witness-qa-report.v1.json](./adversarial-witness-qa-report.v1.json) (`b3.wave6-sa15-adversarial-witness-qa-report/1`, LF-normalized SHA-256: `31142eacbeb5f07801017365eef938b9bd4dbac561e4f36555da3acb4f2f00ec`)
+- **Schema & Machine-Verifiable Artifact:** [adversarial-witness-qa-report.v1.json](./adversarial-witness-qa-report.v1.json) (`b3.wave6-sa15-adversarial-witness-qa-report/1`, LF-normalized SHA-256: `9e5357ac6754e3c8a56f07a3013623e8a8cd7591ddd98ca6c97bb64273f0cce8`)
 - **Verification Suite:** [supportingWave6Sa15AdversarialWitnessQa.test.mjs](../../../../../backend/test/supportingWave6Sa15AdversarialWitnessQa.test.mjs)
 - **Baseline Commit:** `44800b3285c63ea6795ba9c40c4e77f60150b6a2`
 - **Governance & Publication Lock:**
@@ -41,11 +41,11 @@
   - [backend/src/knowledge/v3Release/v3-release.v1.json](../../../../../backend/src/knowledge/v3Release/v3-release.v1.json): `b4c57ef22cf528d54c9b2e5e62f3cb0495479a5cf26a8b8c9bc8fb3f22b41664` (`215` candidates: `204 RELEASED / 11 WITHHELD`)
   - [backend/src/knowledge/stars/supporting-star-release.v1.json](../../../../../backend/src/knowledge/stars/supporting-star-release.v1.json): `01d3b955a8116ec20dc05752fa86f233e9301e6271cd743bf9f11a98dc46e835` (`79/79 RELEASED`)
   - [backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json](../../../../../backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json): `7b1bc8e06ca8ba62e8870745d8b10fb1db04f47395709e0f2367c6371861c3d8` (`0` supporting contracts adopted)
-  - [docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json](../../supporting-wave5-batches/dependency-queue.v1.json): `e8b4e38c26ea10085d87e2d183ee332234b6ecae4cbba5ebcc706154bd5ecab3`
+  - [docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json](../../supporting-wave5-batches/dependency-queue.v1.json): `08602cf95d98cbc6679b5f3a44bafb4d9550a67da36333b0d50ac9d028e9fc55`
   - [docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json](../../../../planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json): `3a39b664dbde0b191cf38ba19ceca1a129375303ec867d20816fb3cc81974347`
 - **Deterministic Anti 1 Review Package Digests (`buildAnti1ReviewPackage`):**
   - Tier-1 Clean Batches A..D (`4` batches, `34` candidates across `34` cells): `c19a791d3e1d126a7786f3e855aaf1f1388a0a58d5a7592ca5be68c680cfbed3`
-  - All 12 Conflict-Free Batches A..K + N (`12` batches, `95` candidates across `94` cells): `80c1af334fb1c17cdf159c2b5c32903c9a2934428fa3e1038ff7d41d1058ef04`
+  - All 12 Conflict-Free Batches A..K + N (`12` batches, `95` candidates across `94` cells): `3ad6069433f3bc7b8d3d7f49edde3cefa90ba3a95295d2517149db65596d7a87`
 - **Focused Test Execution:**
   - `node --test backend/test/supportingWave6Sa15AdversarialWitnessQa.test.mjs` — `11/11 PASS`
 - **Unrun Checks:**
@@ -114,9 +114,9 @@
 
 - **Simulated `MDC-SUP-ALL` Status Distribution across `379` Primary Controls:**
   - `MATCH`: `83` controls (spanning `57` cohorts: `52` clean zero-unresolved-leaf cohorts + `5` branch-scoped OR positive-match cohorts `P2:van_khuc:quan_loc:1`, `P2:van_khuc:tat_ach:1`, `P2:hoa_tinh:no_boc:1`, `P2:linh_tinh:dien_trach:1`, `P2:linh_tinh:huynh_de:1`)
-  - `NO_MATCH`: `148` controls (plus `8/8` supplemental SUPGRP solo-counterpart controls = `156` total `NO_MATCH` controls across the `387` origin controls)
+  - `NO_MATCH`: `149` controls (plus `8/8` supplemental SUPGRP solo-counterpart controls = `157` total `NO_MATCH` controls across the `387` origin controls)
   - `EXCLUDED`: `42` controls
-  - `UNRESOLVED`: `106` controls
+  - `UNRESOLVED`: `105` controls
 
 ---
 
@@ -127,7 +127,7 @@
 | `ADV-CAT-01` | **Co-star absent** (required co-host partner, `SUPSET_JI_B_PRIME`, or `SUPSET_SISHA` missing; host-only self-exclusion) | 41 | 45 | `NO_MATCH` (`COHOST_PAIR_INCOMPLETE`, `SELF_EXCLUDED`, `SUPSET_CONDITION_ABSENT`) | `PASS` |
 | `ADV-CAT-02` | **Opposite polarity co-present** (malefic tail in host palace vs opposite/trine palace) | 54 | 72 | `EXCLUDED` in host (`42` controls); `UNRESOLVED` in opposite/trine without host match | `PASS` |
 | `ADV-CAT-03` | **Disputed brightness grade & `FORBIDDEN_BRIGHTNESS_5` isolation** (`hoa_tinh`, `huu_bat`, `linh_tinh`, `ta_phu`, `van_xuong`) | 72 (`55` FB5 + `17` SUPBR) | 54 | `NO_MATCH` on non-matching J2 grades; `UNRESOLVED` (`STAR_NOT_IN_SUPBR_CONTRACT`) on FB5 probes | `PASS` |
-| `ADV-CAT-04` | **Non-target functional palace** (host star occupies one of the 11 other palaces instead of `candidate.palace`) | 105 | 148 | `NO_MATCH` (`HOST_ABSENT`) with `0` false-positive applicability across all `98` Golden Corpus charts | `PASS` |
+| `ADV-CAT-04` | **Non-target functional palace** (host star occupies one of the 11 other palaces instead of `candidate.palace`) | 105 | 149 | `NO_MATCH` (`HOST_ABSENT`) with `0` false-positive applicability across all `98` Golden Corpus charts | `PASS` |
 | `ADV-CAT-05` | **Thân != Mệnh separation** (`menhPalaceId !== thanPalaceId` on non-Tý/Ngọ hours & `11` `OD-SUP-THAN-01` cells) | 105 | 223 (`+ 45` Golden Corpus charts) | Pure `functionId` lookup; Thân occupancy never substitutes for Mệnh occupancy | `PASS` |
 | `ADV-CAT-06` | **Inactive authority contract & spoofed capability fail-closed** (live `AUTHORITY_V2`, Proxy traps, hostile getters) | 105 | 387 (`+ 389` batch controls) | `100% UNRESOLVED` under live authority; `FORGED_OR_INVALID_AUTHORITY_REJECTED` / `BLOCKED` on spoofs | `PASS` |
 

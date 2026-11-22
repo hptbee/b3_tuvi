@@ -276,12 +276,12 @@ function collectDeclaredCostarUnits(repoRoot, batches, j2Data) {
       const rel = c.releaseEligibility || {};
       const cond = c.conditionsAndExceptions || {};
       const rawJson = JSON.stringify(c);
-      const blockerIds = [
+      const blockerIds = [...new Set([
         ...(rel.extraBlockerIds || []),
         ...(rel.extraRegistrationBlockers || []),
         ...(rel.blockingGates || []),
-      ];
-      const operands = [...(cond.extraBlockedOperands || [])];
+      ])];
+      const operands = [...new Set(cond.extraBlockedOperands || [])];
       const predicateText = JSON.stringify(cond.p2Unit?.predicate || {});
       const unresolvedText = JSON.stringify(cond.unresolvedBranches || []);
 

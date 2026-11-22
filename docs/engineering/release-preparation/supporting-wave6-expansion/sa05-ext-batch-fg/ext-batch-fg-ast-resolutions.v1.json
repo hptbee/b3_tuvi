@@ -445,7 +445,7 @@
       "j2EndLine": 762,
       "lfSpanSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
       "verbatimClause": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
-      "candidateDigestSha256": "9208ef078c891d04a07bcd85eaa632d6739e0b5667b459d277c99dbf0db9a023",
+      "candidateDigestSha256": "d614a8f3f2a603a429f50521930ac6748c410e72a3ab283954a7c3bf53550d6e",
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
@@ -453,6 +453,7 @@
         "MDC-SUPCTX/1#SUP-ZONE"
       ],
       "extraBlockerIds": [
+        "OD-D7-TEMPORAL-PROSE-01",
         "OD-P3-COSTARS",
         "OD-SUPBR-EXT-01"
       ],
@@ -463,7 +464,8 @@
       },
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-        "COSTAR_MAJOR_TU_VI_THAM_LANG"
+        "COSTAR_MAJOR_TU_VI_THAM_LANG",
+        "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
       ],
       "hostUnresolvedWitnessKeys": [
         "unresolvedHostMatch"
@@ -710,7 +712,7 @@
       "j2EndLine": 660,
       "lfSpanSha256": "5a22754ea95284d74412af436b9414fbd0dc0ab5d4960e55178140c9a32723ba",
       "verbatimClause": "鈴星入廟獨守橫發，陷地孤寒辛苦度日。",
-      "candidateDigestSha256": "863ee90c8007881b50ba4e7276891e297586f94f678fc73f6e0ea87aa98542c0",
+      "candidateDigestSha256": "dc3ffa0c8041f2ed5f31ff78112990d9771c968e61d1df875f56edf8a7d504b9",
       "requiredContracts": [
         "MDC-SUPCTX/1"
       ],
@@ -729,10 +731,10 @@
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
       "hostUnresolvedWitnessKeys": [
-        "unresolvedHostMatch",
         "soloUnresolved"
       ],
       "negativeAndExcludedWitnessKeys": [
+        "notSoloMajor",
         "negative"
       ],
       "minimalSourceBoundAstResolution": {
@@ -744,6 +746,11 @@
               "op": "star_present",
               "target": "tai_bach",
               "starId": "linh_tinh"
+            },
+            {
+              "op": "supctx_solo",
+              "target": "tai_bach",
+              "hostStarId": "linh_tinh"
             },
             {
               "op": "unresolved",

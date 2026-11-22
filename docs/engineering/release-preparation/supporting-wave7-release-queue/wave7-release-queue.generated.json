@@ -3489,7 +3489,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "hoa_tinh",
       "palace": "quan_loc",
       "cellKey": "hoa_tinh:quan_loc",
@@ -3530,12 +3530,21 @@
         "isAllHostFailClosedExtBlocked": true,
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-          "COSTAR_MAJOR_TU_VI_THAM_LANG"
+          "COSTAR_MAJOR_TU_VI_THAM_LANG",
+          "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-D7-TEMPORAL-PROSE-01",
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-D7-TEMPORAL-PROSE-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_MAJOR_TU_VI_THAM_LANG",
+          "EXTRA_UNRESOLVED_OPERAND:TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
       },
@@ -3566,7 +3575,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "huu_bat",
       "palace": "no_boc",
       "cellKey": "huu_bat:no_boc",
@@ -3610,8 +3619,11 @@
         "extraBlockedOperands": [
           "HAO_KY_COMPOUND"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3645,7 +3657,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "huu_bat",
       "palace": "quan_loc",
       "cellKey": "huu_bat:quan_loc",
@@ -3691,8 +3703,15 @@
           "ODD_TOKEN_MEI_TUO",
           "TAIL_VERB_DONG_UNRESOLVED"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
           "EXTRA_UNRESOLVED_OPERAND:ODD_TOKEN_MEI_TUO",
@@ -3729,7 +3748,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "linh_tinh",
       "palace": "huynh_de",
       "cellKey": "linh_tinh:huynh_de",
@@ -3772,9 +3791,12 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3809,7 +3831,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "linh_tinh",
       "palace": "tai_bach",
       "cellKey": "linh_tinh:tai_bach",
@@ -3818,10 +3840,10 @@
       "v3SiblingOverlap": [],
       "overlapDisposition": "NET_NEW_UNREGISTERED_CELL",
       "contentDigest": null,
-      "candidateDigestSha256": "1ee394c3ee065aca54b919871854c8cb1443d4883cdb842d31c1c3b3c2b8ff61",
+      "candidateDigestSha256": "a0d318a2ec64221b77e51e42d03bb5bb1498588ef106bd61f00c5d1a83098305",
       "editorialDigestSha256": "191e353f7d14d47057179d9614a6e292e260ba15409071137dc1bdf7adf6e028",
-      "p2UnitDigestSha256": "1b443c1b15815c365b4651f4db0288540d331c1634f140a51a0432cedae78414",
-      "sa14DigestSha256": "1ee394c3ee065aca54b919871854c8cb1443d4883cdb842d31c1c3b3c2b8ff61",
+      "p2UnitDigestSha256": "455dcc30f27b1c4110c343e3c5e0886fe165fa09abe9e64bba4998d722837369",
+      "sa14DigestSha256": "a0d318a2ec64221b77e51e42d03bb5bb1498588ef106bd61f00c5d1a83098305",
       "sourceLocator": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3851,8 +3873,11 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -3860,13 +3885,13 @@
       "witnesses": {
         "totalControls": 3,
         "positiveMatchControls": 0,
-        "negativeOrExcludedControls": 1,
+        "negativeOrExcludedControls": 2,
         "liveAuthorityStatus": "EVALUATED_UNDER_ACTIVE_AUTHORITY",
         "offlineWitnessConsistent": true,
         "byControlOffline": {
           "negative": "NO_MATCH",
-          "soloUnresolved": "UNRESOLVED",
-          "unresolvedHostMatch": "UNRESOLVED"
+          "notSoloMajor": "NO_MATCH",
+          "soloUnresolved": "UNRESOLVED"
         },
         "positiveMatchUnderAll4Contracts": false,
         "negativeOrExcludedUnderAll4Contracts": true
@@ -3885,7 +3910,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "loc_ton",
       "palace": "phu_the",
       "cellKey": "loc_ton:phu_the",
@@ -3931,9 +3956,12 @@
           "WUKE_BASE_SEPARATION",
           "XIANGSHENG_NON_YIN_BRANCHES"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:TRIET_LO_KHONG_VONG",
           "EXTRA_UNRESOLVED_OPERAND:WUKE_BASE_SEPARATION",
           "EXTRA_UNRESOLVED_OPERAND:XIANGSHENG_NON_YIN_BRANCHES",
@@ -3968,7 +3996,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "ta_phu",
       "palace": "no_boc",
       "cellKey": "ta_phu:no_boc",
@@ -4013,8 +4041,13 @@
           "HAO_KY_IDENTITY",
           "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -4049,7 +4082,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "ta_phu",
       "palace": "quan_loc",
       "cellKey": "ta_phu:quan_loc",
@@ -4092,8 +4125,11 @@
         "extraBlockedOperands": [
           "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4127,7 +4163,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "van_xuong",
       "palace": "no_boc",
       "cellKey": "van_xuong:no_boc",
@@ -4171,8 +4207,11 @@
         "extraBlockedOperands": [
           "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4207,7 +4246,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "batchTier": "TIER_2_EXT_BLOCKER_GATED",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-      "batchManifestLfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11",
+      "batchManifestLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
       "starId": "van_xuong",
       "palace": "phu_the",
       "cellKey": "van_xuong:phu_the",
@@ -4251,8 +4290,13 @@
           "COSTAR_RELATION_SCOPE",
           "VAN_XUONG_XIAN_NO_J2_REFERENT"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_XIAN_NO_J2_REFERENT",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -4331,9 +4375,12 @@
         "extraBlockedOperands": [
           "TAIL_VERB_DAC_DONG"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_DAC_DONG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4409,9 +4456,12 @@
           "TAIL_VERB_COU_UNRESOLVED",
           "TAIL_VERB_DONG_UNRESOLVED"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_COU_UNRESOLVED",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_DONG_UNRESOLVED",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -4492,9 +4542,12 @@
           "TAIL_VERB_PHUNG_UNRESOLVED",
           "UNDEFINED_STAR_GROUP:E_SHA"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_PHUNG_UNRESOLVED",
@@ -4576,9 +4629,12 @@
         "extraBlockedOperands": [
           "COSTAR_RELATION_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4663,9 +4719,12 @@
         "extraBlockedOperands": [
           "HAO_KY_IDENTITY"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4745,9 +4804,12 @@
         "extraBlockedOperands": [
           "CLAUSE_ATTACHMENT_OPEN"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:CLAUSE_ATTACHMENT_OPEN",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4829,9 +4891,12 @@
         "extraBlockedOperands": [
           "ODD_TOKEN_LUO_TUO"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:ODD_TOKEN_LUO_TUO",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -4914,10 +4979,15 @@
           "TAIL_VERB_HUU",
           "THAN_SCOPE_MENH_COMMA_THAN"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-THAN-01",
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-THAN-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:QUANTITY_THRESHOLD",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_HUU",
@@ -4998,9 +5068,16 @@
           "LIEM_SAT_PHA_LINH_COHOST",
           "TAIL_VERB_PHUNG_AND_HUU"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "EXTRA_UNRESOLVED_OPERAND:LIEM_SAT_PHA_LINH_COHOST",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_PHUNG_AND_HUU",
@@ -5079,9 +5156,12 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5160,9 +5240,12 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5241,10 +5324,15 @@
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "TAIL_VERB_PHUNG_DONG"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_PHUNG_DONG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5321,9 +5409,12 @@
         "extraBlockedOperands": [
           "QUANTITY_THRESHOLD"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:QUANTITY_THRESHOLD",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5399,9 +5490,12 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5482,9 +5576,14 @@
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAO_KY_IDENTITY"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5564,9 +5663,12 @@
         "extraBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5644,9 +5746,12 @@
         "extraBlockedOperands": [
           "TAIL_VERB_HUU_DONG"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_HUU_DONG",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5725,9 +5830,14 @@
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "DUI_GONG_JI_DUO_THRESHOLD"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
           "EXTRA_UNRESOLVED_OPERAND:DUI_GONG_JI_DUO_THRESHOLD",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -5807,10 +5917,13 @@
         "extraBlockedOperands": [
           "XIANG_SHENG_OPERAND"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:XIANG_SHENG_OPERAND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -5891,9 +6004,16 @@
           "HAO_KY_IDENTITY",
           "OPPOSITE_OR_MEETING_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -5974,9 +6094,12 @@
         "extraBlockedOperands": [
           "HAO_KY_COMPOUND"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -6055,9 +6178,12 @@
           "ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
           "HAO_KY_COMPOUND"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_COMPOUND",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6137,9 +6263,12 @@
         "extraBlockedOperands": [
           "OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -6219,9 +6348,14 @@
           "COHOST_TU_VI_THIEN_PHU_VS_SOLO",
           "PHA_SAT_TOKEN"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:COHOST_TU_VI_THIEN_PHU_VS_SOLO",
           "EXTRA_UNRESOLVED_OPERAND:PHA_SAT_TOKEN",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6302,9 +6436,14 @@
           "HAO_KY_IDENTITY",
           "XIANG_SHENG_OPERAND"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:XIANG_SHENG_OPERAND",
@@ -6384,9 +6523,12 @@
         "extraBlockedOperands": [
           "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
         ]
@@ -6466,9 +6608,14 @@
           "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "VAN_XUONG_XIAN_NO_J2_REFERENT"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_NGO_UNRESOLVED",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
           "EXTRA_UNRESOLVED_OPERAND:VAN_XUONG_XIAN_NO_J2_REFERENT",
@@ -6551,9 +6698,18 @@
           "TU_HOA_SCHOOL_VARIANT",
           "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-D3-TUHOA",
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-D3-TUHOA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:QUYEN_LOC_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_DONG_UNRESOLVED",
@@ -6637,9 +6793,16 @@
           "TAIL_VERB_DONG_UNRESOLVED",
           "VAN_XUONG_XIAN_NO_J2_REFERENT"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:KONG_IDENTITY_OPEN",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_DONG_UNRESOLVED",
@@ -6721,9 +6884,12 @@
           "QUANTIFIER_GENG_DUO",
           "TAIL_VERB_HUU_UNRESOLVED"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
           "EXTRA_UNRESOLVED_OPERAND:QUANTIFIER_GENG_DUO",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_HUU_UNRESOLVED",
           "HAS_UNRESOLVED_PREDICATE_LEAF"
@@ -6756,7 +6922,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "thien_hu",
       "palace": "menh",
       "cellKey": "thien_hu:menh",
@@ -6830,7 +6996,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "thien_hu",
       "palace": "phu_mau",
       "cellKey": "thien_hu:phu_mau",
@@ -6904,7 +7070,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "thien_khoc",
       "palace": "menh",
       "cellKey": "thien_khoc:menh",
@@ -6978,7 +7144,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "thien_khoc",
       "palace": "phu_mau",
       "cellKey": "thien_khoc:phu_mau",
@@ -7052,7 +7218,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "van_khuc",
       "palace": "huynh_de",
       "cellKey": "van_khuc:huynh_de",
@@ -7132,7 +7298,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "van_khuc",
       "palace": "phuc_duc",
       "cellKey": "van_khuc:phuc_duc",
@@ -7215,7 +7381,7 @@
       "batchId": "batch-k-supgrp-cohost-ready",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_COHOST",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-      "batchManifestLfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3",
+      "batchManifestLfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7",
       "starId": "van_xuong",
       "palace": "huynh_de",
       "cellKey": "van_xuong:huynh_de",
@@ -7295,7 +7461,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "huu_bat",
       "palace": "phu_the",
       "cellKey": "huu_bat:phu_the",
@@ -7381,7 +7547,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "huu_bat",
       "palace": "tai_bach",
       "cellKey": "huu_bat:tai_bach",
@@ -7466,7 +7632,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "huu_bat",
       "palace": "tai_bach",
       "cellKey": "huu_bat:tai_bach",
@@ -7553,7 +7719,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "ta_phu",
       "palace": "phu_the",
       "cellKey": "ta_phu:phu_the",
@@ -7639,7 +7805,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "ta_phu",
       "palace": "tai_bach",
       "cellKey": "ta_phu:tai_bach",
@@ -7724,7 +7890,7 @@
       "batchId": "batch-l-supgrp-blocked-ext",
       "batchTier": "TIER_3_BLOCKED_WITH_EVIDENCE_EXT",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-      "batchManifestLfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641",
+      "batchManifestLfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb",
       "starId": "ta_phu",
       "palace": "tai_bach",
       "cellKey": "ta_phu:tai_bach",
@@ -7811,7 +7977,7 @@
       "batchId": "batch-m-v3-sibling-successors",
       "batchTier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "batchManifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "batchManifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "starId": "dia_kiep",
       "palace": "menh",
       "cellKey": "dia_kiep:menh",
@@ -7897,7 +8063,7 @@
       "batchId": "batch-m-v3-sibling-successors",
       "batchTier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "batchManifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "batchManifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
@@ -7977,7 +8143,7 @@
       "batchId": "batch-m-v3-sibling-successors",
       "batchTier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "batchManifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "batchManifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
@@ -8056,7 +8222,7 @@
       "batchId": "batch-m-v3-sibling-successors",
       "batchTier": "TIER_4_V3_SIBLING_SUCCESSOR_REVIEW",
       "batchManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-      "batchManifestLfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3",
+      "batchManifestLfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
       "starId": "loc_ton",
       "palace": "dien_trach",
       "cellKey": "loc_ton:dien_trach",
@@ -8189,9 +8355,16 @@
           "COSTAR_THAM_LANG_KINH_DUONG",
           "ESSAY_BEFORE_J2_553_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_REGION_DONG_NAM_XI_BEI",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_YEAR_TRIAD_J2_480",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
@@ -8276,11 +8449,16 @@
           "HAO_KY_IDENTITY",
           "TAIL_VERB_COU_UNRESOLVED"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SHA",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
           "EXTRA_UNRESOLVED_OPERAND:TAIL_VERB_COU_UNRESOLVED",
@@ -8365,10 +8543,19 @@
           "THAN_SCOPE_SHEN_MING",
           "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-THAN-01",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPBR/1#SUP-BR",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-THAN-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_YEAR_BRANCH_SI_MU",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
@@ -8454,10 +8641,17 @@
           "COSTAR_THAM_VU_TU_PHU_TA_HUU",
           "ESSAY_BEFORE_J2_553_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-SISHA",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_REGION_DONG_NAM_XI_BEI",
           "EXTRA_UNRESOLVED_OPERAND:BIRTH_YEAR_TRIAD_YIN_WU_XU",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
@@ -8541,9 +8735,16 @@
           "QUYEN_LOC_IDENTITY",
           "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-P3-COSTARS",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:COSTAR_RELATION_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:QUYEN_LOC_IDENTITY",
@@ -8627,9 +8828,14 @@
           "TAIL_VERB_PHUNG_UNRESOLVED",
           "TEMPORAL_XIAN_CHONG_SCOPE"
         ],
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "blockers": [
           "AWAITING_OWNER_ADOPTION:MDC-SUPSET/1#SUP-JI",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUP-VERB-HAO-01",
+          "EXTRA_REGISTRATION_BLOCKER:OD-SUPBR-EXT-01",
           "EXTRA_UNRESOLVED_OPERAND:BRIGHTNESS_NO_J2_TABLE:VAN_XUONG",
           "EXTRA_UNRESOLVED_OPERAND:ESSAY_BEFORE_J2_553_SCOPE",
           "EXTRA_UNRESOLVED_OPERAND:HAO_KY_IDENTITY",
@@ -8958,7 +9164,7 @@
   },
   "sa10ClassicalExpansionReconciliation": {
     "artifactPath": "docs/engineering/release-preparation/supporting-wave6-expansion/sa10-classical-source-expansion/classical-source-expansion-leads.v1.json",
-    "artifactLfSha256": "c5ce261c6e0fd59f5165dbe2bc37be694321ecafe1e455327eddd0d299eb943f",
+    "artifactLfSha256": "a4a935fc4999a07cb34243a37f091e77c04f796fe8d775750fba699fee324290",
     "censusSourceResearched": 473,
     "censusNoSource": 475,
     "sa10LeadCount": 24,

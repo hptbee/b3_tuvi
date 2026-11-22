@@ -6878,7 +6878,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_khuc:tai_bach:1",
@@ -7474,7 +7477,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_khuc:dien_trach:1",
@@ -7856,7 +7862,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_khuc:tu_tuc:1",
@@ -8497,7 +8506,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:phu_mau:1",
@@ -8896,7 +8908,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:no_boc:1",
@@ -9352,7 +9367,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:phu_the:1",
@@ -9751,7 +9769,11 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:phuc_duc:1",
@@ -10009,7 +10031,11 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:tai_bach:1",
@@ -10299,7 +10325,12 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:quan_loc:1",
@@ -10554,7 +10585,13 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-D3-TUHOA",
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:ta_phu:quan_loc:1",
@@ -10982,7 +11019,10 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:ta_phu:no_boc:1",
@@ -11390,7 +11430,11 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:huu_bat:quan_loc:1",
@@ -11789,7 +11833,12 @@
           ]
         }
       },
-      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A"
+      "wave14Batch": "S5_SOURCE_READY_AND_NAJ_W1_BATCH_A",
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:thien_ma:phu_the:2",
@@ -13689,7 +13738,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:da_la:no_boc:1",
@@ -16018,7 +16070,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:hoa_tinh:tai_bach:1",
@@ -16357,7 +16412,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:hoa_tinh:tu_tuc:1",
@@ -16620,7 +16678,11 @@
         "hostMemberOfSupSetSha": true,
         "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
         "disclosedVi": "Hỏa Tinh thuộc nhóm Tứ Sát; khi xét các vế gặp Sát tinh ở cung Tử Tức, không tự tính chính Hỏa Tinh (và sao đồng cung nếu có) vào tập Sát tinh kích hoạt."
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:dien_trach:1",
@@ -17113,7 +17175,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:no_boc:1",
@@ -17555,7 +17620,11 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:huynh_de:1",
@@ -18023,7 +18092,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:quan_loc:1",
@@ -18370,7 +18442,10 @@
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:tai_bach:1",
@@ -18412,8 +18487,8 @@
         }
       },
       "expectedStatuses": {
-        "unresolvedHostMatch": "UNRESOLVED",
         "soloUnresolved": "UNRESOLVED",
+        "notSoloMajor": "NO_MATCH",
         "negative": "NO_MATCH"
       },
       "editorial": {
@@ -18516,6 +18591,11 @@
               "starId": "linh_tinh"
             },
             {
+              "op": "supctx_solo",
+              "target": "tai_bach",
+              "hostStarId": "linh_tinh"
+            },
+            {
               "op": "unresolved",
               "key": "BRIGHTNESS_NO_J2_TABLE",
               "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
@@ -18524,48 +18604,6 @@
         }
       },
       "engineCastControls": {
-        "unresolvedHostMatch": {
-          "input": {
-            "name": "c",
-            "day": 1,
-            "month": 1,
-            "year": 1984,
-            "hour": 10,
-            "gender": "nam"
-          },
-          "branchId": 4,
-          "branchName": "Mão",
-          "hostPresent": true,
-          "palaceStars": [
-            "thien_tuong",
-            "quan_phu_f9",
-            "thien_khoi",
-            "long_tri",
-            "van_tinh",
-            "dai_hao",
-            "linh_tinh"
-          ],
-          "oppositeBranchId": 10,
-          "oppositeStars": [
-            "liem_trinh",
-            "pha_quan",
-            "van_khuc",
-            "hoa_loc",
-            "tieu_hao",
-            "dieu_khach",
-            "pha_toai"
-          ],
-          "hostJiMatched": [
-            "thien_khoi"
-          ],
-          "tamPhuongJiMatched": [
-            "thien_khoi",
-            "van_khuc"
-          ],
-          "hostSishaMatched": [],
-          "hostMalefic6Matched": [],
-          "note": "Linh Tinh + main star in Tai Bach -> p2Unit UNRESOLVED (BRIGHTNESS_NO_J2_TABLE:LINH_TINH), miao_doc_thu NO_MATCH."
-        },
         "soloUnresolved": {
           "input": {
             "name": "c",
@@ -18605,6 +18643,48 @@
           "hostSishaMatched": [],
           "hostMalefic6Matched": [],
           "note": "Linh Tinh solo in Tai Bach -> fails closed UNRESOLVED (BRIGHTNESS_NO_J2_TABLE:LINH_TINH) across all regimes."
+        },
+        "notSoloMajor": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 1,
+            "year": 1984,
+            "hour": 10,
+            "gender": "nam"
+          },
+          "branchId": 4,
+          "branchName": "Mão",
+          "hostPresent": true,
+          "palaceStars": [
+            "thien_tuong",
+            "quan_phu_f9",
+            "thien_khoi",
+            "long_tri",
+            "van_tinh",
+            "dai_hao",
+            "linh_tinh"
+          ],
+          "oppositeBranchId": 10,
+          "oppositeStars": [
+            "liem_trinh",
+            "pha_quan",
+            "van_khuc",
+            "hoa_loc",
+            "tieu_hao",
+            "dieu_khach",
+            "pha_toai"
+          ],
+          "hostJiMatched": [
+            "thien_khoi"
+          ],
+          "tamPhuongJiMatched": [
+            "thien_khoi",
+            "van_khuc"
+          ],
+          "hostSishaMatched": [],
+          "hostMalefic6Matched": [],
+          "note": "Linh Tinh + main star (Thiên Tướng) in Tài Bạch -> supctx_solo returns NO_MATCH under active SUP-SOLO."
         },
         "negative": {
           "input": {
@@ -18652,17 +18732,20 @@
       },
       "regimeExpectedStatuses": {
         "linh_tinh:tai_bach:miao_doc_thu": {
-          "unresolvedHostMatch": "NO_MATCH",
           "soloUnresolved": "UNRESOLVED",
+          "notSoloMajor": "NO_MATCH",
           "negative": "NO_MATCH"
         },
         "linh_tinh:tai_bach:xian": {
-          "unresolvedHostMatch": "UNRESOLVED",
           "soloUnresolved": "UNRESOLVED",
+          "notSoloMajor": "UNRESOLVED",
           "negative": "NO_MATCH"
         }
       },
-      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B"
+      "wave14Batch": "S6_SOURCE_READY_AND_NAJ_W1_BATCH_B",
+      "extraRegistrationBlockers": [
+        "OD-SUPBR-EXT-01"
+      ]
     }
   ]
 }

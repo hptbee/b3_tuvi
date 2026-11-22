@@ -108,6 +108,8 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   assert.equal(result.summary.allEditorialEightFieldsVerified, true);
   assert.deepEqual(result.summary.waveProgressionReleasedCells, [14, 33, 41, 55, 61, 63, 113]);
 
+  const activeSupporting = new Set(result.authority?.activeSupportingDecisions ?? []);
+
   // Verify every cohort requires 1..3 contracts (0 require all 4)
   for (const c of result.cohorts) {
     assert.ok(c.requiredContractCount >= 1 && c.requiredContractCount <= 3, `${c.unitId} requiredContractCount=${c.requiredContractCount}`);
@@ -116,7 +118,8 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
     assert.equal(c.registeredInV3Release, false);
     assert.equal(c.interpretationAllowed, false);
     assert.equal(c.promotionAuthorized, false);
-    assert.equal(c.liveAuthorityStatus, 'UNRESOLVED');
+    const allDecisionsActive = c.effectiveRequiredDecisions.length > 0 && c.effectiveRequiredDecisions.every((d) => activeSupporting.has(d));
+    assert.equal(c.liveAuthorityStatus, allDecisionsActive ? 'EVALUATED_UNDER_ACTIVE_AUTHORITY' : 'UNRESOLVED');
     assert.equal(c.offlineWitnessConsistent, true);
     assert.equal(c.editorialEightFieldsVerified, true);
   }
