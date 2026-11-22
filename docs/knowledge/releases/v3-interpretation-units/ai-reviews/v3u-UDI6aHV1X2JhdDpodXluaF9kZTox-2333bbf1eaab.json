@@ -1,0 +1,93 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDpodXluaF9kZTox",
+  "reviewedDigest": "2333bbf1eaab4473ade2bd6fa9c0966984b6417f6dd04b5c8c355142f95d529c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:39:11Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi claims \"khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.\" J2:570 (右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。) states only three siblings (\"ba người\") for the base, never \"đông anh em\" (4-5 requires 同府相紫微昌曲) and never \"hòa thuận\" (harmony appears only negated under 有空劫欠力不和睦).",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi paraphrases 二人 as \"ít anh em (khoảng hai người)\", adding \"khoảng\" where paragraphs[1] renders \"hai người\".",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "exclusionVi asserts that absence of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh at bản cung keeps \"vế đông anh em, hòa thuận\", conflating the base with the 同府相紫微昌曲 clause, omitting the opposite-palace UNRESOLVED branch (SUP_ZONE_OPPOSITE_ONLY) in definition.exclusion, and disregarding the unresolved 有空劫 limb.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.exclusion omits any guard for the adverse limb 有空劫欠力不和睦 (dia_khong/dia_kiep under verb 有), so charts with Địa Không or Địa Kiếp in huynh_de and no Kình/Đà/Hỏa/Linh evaluate exclusion to NO_MATCH rather than UNRESOLVED.",
+          "locator": "definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Stating that absence of Kình/Đà/Hỏa/Linh at bản cung keeps \"vế đông anh em, hòa thuận\" inflates the base reading and suppresses the unresolved adverse limb 有空劫欠力不和睦, contradicting cautionVi and OD-INTERP-02.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi defines \"Hòa mục\" (和睦), whereas paragraphs translates 不和睦 as \"không hòa thuận\" without mentioning \"hòa mục\".",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi contradicts cautionVi (\"vế nền không được xem là vô điều kiện\") by treating absence of Kình/Đà/Hỏa/Linh at bản cung as keeping the base, and neither exclusionVi nor cautionVi discloses the opposite-palace (SUP_ZONE_OPPOSITE_ONLY) or tam phương zone ambiguity.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "Asserting \"vế đông anh em, hòa thuận\" when Kình/Đà/Hỏa/Linh are absent from bản cung is unsupported by J2:570.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected: J2:570 citations and paragraphs are accurate, but exclusionVi fabricates \"đông anh em, hòa thuận\" for the base, ignores the opposite-palace SUP_ZONE_OPPOSITE_ONLY branch and unresolved 有空劫 limb, and definition.exclusion lacks a guard for 有空劫 (dia_khong/dia_kiep).",
+  "provenanceEvidence": "Independent Antigravity research subagent session (321bc6df-0a75-4566-b812-aafe7357ad22) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDpodXluaF9kZTox.json at digest 2333bbf1eaab4473ade2bd6fa9c0966984b6417f6dd04b5c8c355142f95d529c under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

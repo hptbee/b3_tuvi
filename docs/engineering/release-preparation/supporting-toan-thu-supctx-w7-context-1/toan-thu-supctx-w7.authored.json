@@ -1,0 +1,2927 @@
+{
+  "schema": "b3.v3-wave-editorial-candidates/2",
+  "cohortId": "supporting-toan-thu-supctx-w7-context-1",
+  "about": "First WAVE_7_1_SUPCTX_CLEAN_J2 Supporting-Star cohort (19 conflict-free J2 units governed by MDC-SUPCTX/1 SUP-EX1, SUP-ZONE, SUP-SOLO; LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES selects P2:loc_ton:dien_trach:2 superseding withheld :1).",
+  "author": {
+    "kind": "ai-agent",
+    "agent": "anti1-wave76-release-commander",
+    "role": "editorial-preparation",
+    "registeredEditorialReview": false
+  },
+  "unitsRef": {
+    "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-supctx-w7/toan-thu-supctx-w7-units.json",
+    "sha256": "51106ed6bcbd7c83cb41f78fcadd707f199c29b27435b7a8c57d6e1f25f6caba"
+  },
+  "sources": [
+    {
+      "id": "TT3-DA_LA-QUAN_LOC-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 761,
+      "endLine": 761,
+      "sha256": "0dfa7485c105b524f8845657c9269a5455c52b73f18998c79723ff249188ae24",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "陀羅獨守平常，加吉星亦虛名而已。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-DA_LA-QUAN_LOC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 737,
+      "endLine": 764,
+      "sha256": "e036adb619841d719ea2aff35cb75880ae8b050e4aae7702924382383c0e9743",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "官祿宮 ​\n紫微廟旺遇左右昌曲魁鉞，軒勝位至封候伯，加羊陀火鈴平常，天府同權貴名利兩全，天相加內外權貴清正，破軍同鬧中安身。\n天機入廟權貴，會文曲為良巨，見羊陀火鈴方宜，天梁同文武之材，太陰同名振邊夷，陷宮退官失職，吏員立腳。\n太陽入廟文武為良，不見羊陀火鈴吉，太陰同貴顯，左右昌曲魁鉞同更君科祿權，定居一品之貴。\n武曲入廟與昌曲左右同宮，武職崢嶸，常人發福，會科權祿為財富之官，貪狼同為貪汙之官，破軍同軍旅內出身，\n與安身七殺同橫立功名，陷宮及陀鈴劫忌功名無分。\n天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陽昌曲科權祿吉美天姿，同權貴太陰同，陷宮胥更論。\n廉貞入廟武職權貴不耐久，貪狼同鬧中權貴，紫微會三方文職諭，七殺同軍旅出身，天相天府同衣錦富貴。\n天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。\n太陰入廟多貴，陷地氣高橫破難顯達，會太陽昌曲左右三品之貴，天同同文武皆宜，天機同鬧中進身吏員立腳。\n貪狼入廟遇火鈴武職掌大權，紫微同文武之職權貴非小，陷宮貪汙之官，加羊陀空劫平常。\n巨門入廟武職權貴，文人不耐久，太陽同有進退，入廟久長，天機同在卯宮吉美，在酉宮雖美無始終，\n陷宮遭悔吝，加羊陀火鈴空劫更不美，退宮卸職。\n天相入廟文武皆宜食祿千鐘，陷地成敗，紫微同權貴，昌曲左右同權顯榮貴，\n武曲同邊夷之職，廉貞同崢嶸權貴，加羊陀火鈴空劫有貶謫。\n天梁廟午會左右魁鉞，文武之材天同同權貴不小，天機同崢嶸貴顯，加羊陀火鈴空劫平。\n七殺廟旺武職崢嶸權貴非小，不宜文人，武曲同權貴，廉貞同功名顯達。\n破軍廟旺武職軒勝，武曲同加權祿，文昌文曲顯達，加羊陀火鈴平常，紫微同宮名振揚，廉貞同文人不耐久，胥吏最美。\n文昌入廟太陽同加吉科權祿，文武之材，同天府文曲富貴雙全。\n文曲廟旺文武皆宜，陷宮與天機太陰同宮，胥吏權貴，會紫府左右近君頻而執政，加羊陀火鈴空劫平常。\n左輔入廟文武之材，武職最旺，不利文人，會吉星身中清，文武皆良，見羊陀火鈴空劫進退聲名。\n右弼宜居武職，不和文人，與紫府昌曲同，財官雙美，陷宮成敗有貶謫，見美陀火鈴空劫亦有黜降。\n祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。\n擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。\n陀羅獨守平常，加吉星亦虛名而已。\n火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。\n鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。\n鬥君遇吉其年月財官旺，逢兇忌財官不顯達，有勞祿奔波。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 570,
+      "endLine": 570,
+      "sha256": "9638f25b7cfbe2a6b8bf9ad187bae1f5f820badfe81cc44224c935d02a654a14",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 553,
+      "endLine": 575,
+      "sha256": "347e031b5cdac4ae4ce8d733f343eeee7fdf2a48c592ae3ba66263644d598f1d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "兄弟宮 ​\n紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三人，或各胞生，加羊陀火鈴空劫克害有則欠和。\n天機廟旺有二人，與巨門同二人，陷地，相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而克害。\n太陽廟旺三人，與巨門同無殺加有三人，太陰同五人，陷地，不和欠力，加羊陀火鈴空劫更克減半。\n武曲廟旺有二人，不合，陷宮加殺只一人，天相同二人，破軍七殺同有一人，不和睦，加昌曲左右有三人，見羊陀火鈴空劫孤單。\n天同入廟四五人，天梁同二三人，巨門同無殺三人，太陰同四五人，陷地，只二人，見羊陀火鈴空劫忌，少宜分居不和。\n廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。\n天府有五人，紫微同加左右昌曲有六七人，廉貞同三人，見羊陀火鈴空劫只二人。\n太陰入廟兄弟五人，太陽同亦五六人，天機同二人，科權同四五人，見羊陀火鈴空劫減半，且克宜分居相背。\n貪狼廟旺二人，陷地宜各胞，廉貞同不和，紫微同有三人，加羊陀火鈴空劫孤單。\n巨門廟旺二人，陷地，各胞有，宜分居，太陽同加左右昌曲有三人，天機同有二人，更乖違不一心，天同二三人，加羊陀火鈴空劫孤克。\n天相和平有二三人，見殺全無紫微同有三四人，武曲同二人，廉貞同二人，見羊陀火鈴空劫孤單。\n天梁廟旺二人和順，或多不同胞且不和，陷宮全無，天同同三人，天機同二人，見羊陀火鈴空劫少。\n七殺主孤克，在子午寅申宮方有三人，也不和宜各人，加昌曲左右更好。\n破軍入廟三人，陷地加殺孤單，武曲同二人，紫微同二人，廉貞同一人，加昌曲左右有三人和睦加，羊陀火鈴空劫孤單。\n文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。\n左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。\n右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。\n祿存相生有兄弟見殺克害招怨。\n羊玲克害入廟一人，眾吉星加有二三人，陷地全無。\n火星入廟逢有吉星有一二人，加廉殺破鈴孤克。\n鈴星入廟相生有兄弟，加羊陀火空劫全無。\n鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，逢兇殺有刑者不見刑主有兄弟爭鬥。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 839,
+      "endLine": 839,
+      "sha256": "c886aacf248088b6df4eea654fac58714d69afed0795830038b028dc7839453d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 817,
+      "endLine": 850,
+      "sha256": "04f6660fb0855d33e0b37bf33c5a7bbe57246cdfd6cea75160925e130633ca4a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "父母宮 ​\n凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。\n紫微無克，天府同亦無刑，加羊陀火鈴空劫亦克，天相同無刑，貪狼同無殺加亦無刑，破軍同早克。\n天機廟旺無刑，陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅，\n太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。\n太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，\n太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。\n武曲克早，退祖業不刑，貪狼同刑克，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，祖重拜，貪狼同早刑，七殺孤克，天府同免刑，破軍同早刑，加羊陀火鈴空劫，父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同，在廟旺無刑，加羊陀火鈴空劫主傷。\n太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。\n貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。\n擎羊刑克早會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。\n火星獨守孤克，二姓延生，加吉星平和。\n鈴星刑克孤單，二姓安居，重拜父母，入贅過房。\n魁鉞主父母榮貴同吉星雙全。\n鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。\nPrevious page卷一\nNext page卷三\n© 2025 iztro.com All rights reserved.\n友情链接： 紫微派",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 808,
+      "endLine": 808,
+      "sha256": "4498813a4e9f833cf42bb382c7ebb89426634c2a13b835df062ee919f6596daf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 789,
+      "endLine": 816,
+      "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "福德宮 ​\n紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。\n天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，\n女人會吉星，招賢明之夫，享福，加羊陀火鈴空劫忌耗，終身不美之論。\n武曲勞心費力，入廟安然享福，破軍同東走西行，不寧靜，天相同老境安康，\n七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。\n天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。\n廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。\n天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。\n太陰入廟享福快樂，太陽同極美，僧道亦清潔享福，天機同心忙，天同同安靜無憂，加羊陀火鈴空劫，有憂有喜，不得安靜。\n貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。\n巨門勞力不安，太陽同有憂有喜，天機同心忙不安，天同同享福，加羊陀火鈴空劫生平多憂。\n天相安逸享福有壽，紫微同快樂，天機同忙中吉，太陽同福壽雙全加羊陀火鈴空劫不得心靜。\n七殺入廟享福，陷地加羊陀火鈴勞心費力，武曲同欠安，廉貞同辛勤，\n紫微同先勞後逸，末年方如意遂心，女人單居福德，則必為娼婢。\n破軍勞心費力，武曲同欠安，廉貞同辛勤，紫微同安樂，加羊陀火鈴空劫操心，不得寧靜。\n文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。\n左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。\n右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。\n祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。\n魁鉞有貴人，為伴享福快樂。\n擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。\n陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。\n火星欠安勞力辛勤，加吉星晚年遂誌。\n鈴星勞苦，加吉星平和，獨守辛勤。\n鬥君遇吉其年安靜，逢殺不寧。\n歲君大小限過，逢吉則享福，逢兇則勞力辛苦。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 681,
+      "endLine": 681,
+      "sha256": "b9e83d69d898f8f9e3b74b029f042384784749cb0cea1da3d037d72081190ca6",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼獨守逢災有救，見羊陀火鈴空劫災多。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 663,
+      "endLine": 686,
+      "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "疾厄宮 ​\n先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之。\n紫微災少，天府同亦少，天相同皮胎勞，如加破軍血氣不和，同羊鈴主有暗疾，加空劫主疢疾心氣疾。\n天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。\n太陽頭風，太陰同加化忌，羊陀主眼目有傷，陷宮亦主目疾欠光明。\n武曲繈褓災迍手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡。\n天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。\n廉貞繈褓災瘡腰足之疾，入廟加吉和平，遇貪狼同，陷地眼疾災多，七殺破軍天府同災少。\n天府災少臨災有救，紫微同災少，加羊陀火鈴空劫有瘋疾，廉貞同加劫殺空亡，半途傷殘。\n太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，\n若太陽同加吉美一生災少，羊陀火鈴眼目疾，加空劫有瘋疾，天同同加羊陀，陷宮主加癥同火鈴多災。\n巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。\n天相災少面皮黃腫血氣之疾，紫微同災少，武曲同加四殺破相，廉貞同加空劫手足傷。\n七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同主目疾，加擎羊四肢有傷殘。\n破軍幼年瘡癩濃血羸黃，武曲同目視疾，紫微同災少，廉貞同加羊火四肢有傷殘。\n文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。\n文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。\n左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。\n右弼獨守逢災有救，見羊陀火鈴空劫災多。\n祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。\n陀羅幼年災，磨唇齒頭面，有傷破方可延壽。\n擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。\n羊鈴主一生災少，身體健旺伶俐。\n鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 705,
+      "endLine": 705,
+      "sha256": "d2c1acd0e4a31cefad7064055da04a42a250a51cf61e09363721058fc5c2f6fe",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 711,
+      "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​\n紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。\n天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。\n太陽宜出外發福不耐靜守，太陰同出外忙中吉，巨門勞心，加羊陀火鈴空劫在外心身不清閑。\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂誌。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。\n天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺，在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\n文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。\n鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。\n鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-TU_TUC-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 624,
+      "endLine": 624,
+      "sha256": "baff0d7fc0df5f3bff3471d7f98aacfd04c1b4349b6502717ed587c14fc65f92",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "右弼三人加吉星有貴子，見羊陀火鈴空劫減半。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-HUU_BAT-TU_TUC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 600,
+      "endLine": 632,
+      "sha256": "62e3e8d293004ef7be24b576c1fffb71166d96fb0af0c6c408513b416dce0721",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "子女宮 ​\n凡看子女先看本宮星宿主有幾子。若加羊陀火玲空劫殺忌主生子女有刑克，次看對宮有沖刑否。\n如本宮無星曜專看對宮有何星宿主有幾子。若善星貴星守子女宮必主其人生子昌盛貴顯。若惡星又同刑殺守子女宮，不是刑克，主生強橫破蕩之子。\n又看三方四正得南鬥星多主生男，北鬥星多主生女。若太陽星落在陽宮主先生男，太陰星落在陰宮主先生女。\n專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。\n紫微廟旺男三女二，加左右昌曲有五人，加羊陀火鈴空劫只一雙，不然偏室生者多，或招祀子居長，破軍同三人，\n天府同加吉星四五人，加昌曲左右有貴子，若獨守再加空劫孤君。\n天機廟旺二人，或庶生多，巨門一人，天梁同在寅宮，有二三人，在申宮女多男少，只可一子，太陰同二三人，加羊陀火鈴空劫全無子。\n太陽入廟男三女二晚子貴，巨門同三人，太陰同五人，陷地有三子不成蓋，再加羊陀火鈴空劫止留一子送終。\n武曲主一子或成至生者多，破軍同主刑，止有一人，加羊陀火鈴空劫絕祀，貪狼晚招二子，天相同先招外子，後親生一子，七殺同主孤或傷殘之子。\n天同廟旺五子有貴，巨門同三人，太陰同五人，在午宮陷地減半，天梁同先女後男有二子，守在申宮只可留一子送終，\n在寅宮加吉星有三子，加羊陀火鈴空劫見刑克，子少送終。\n廉貞一人，天府同主貴子三人，若貪狼破軍七殺同主孤，再加羊陀火鈴空劫全無，天相同有二子。\n天府五人，武曲同二人，紫微同四五人，廉貞同三人，加羊陀火鈴空劫止三人。\n太陰女三男二先女後男，廟旺有貴子，陷地減半，招軟弱之子，或虛花不成器，\n太陽同五人，天機同二人，天同同五人，廟地無克，陷宮有克，加羊陀火鈴空劫子少。\n貪狼廟旺二人，早有刑克，紫微同二人，廉貞同子少，如占星二人，武曲同三人，先難後易。\n巨門入廟二入，先難後易，太陽同居一二子易養，加羊陀火鈴子少，天機同一人，有吉星同二人加空劫全無。\n天相無羊陀火鈴同有二子成器，有殺先招祀子居長，親生一二子，\n紫微同如昌曲左右有三四人，武曲同有三人，見羊陀火鈴空劫必克，宜偏室生。\n天梁廟旺二人，加羊陀火鈴空劫早克，天同同加昌曲左右吉星有三人，天機同有二人，加羊陀火鈴空劫全無。\n七殺主孤一人之分，紫微同再吉星有三人，見羊陀火鈴空劫全無，縱有不成器，必強橫敗家之子。\n破軍入廟三人，剛強之子，紫微同三人，武曲同加昌曲左右有三人，廉貞同一人，見羊陀相生有製，無製見空劫火陀少子。\n左輔單居男三女一，見紫微天府諸吉星主貴子，見破殺羊陀火鈴空劫止二人，有也不成器。\n右弼三人加吉星有貴子，見羊陀火鈴空劫減半。\n文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。\n文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。\n祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。\n羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。\n火星逢吉同不孤，陷宮加殺刑傷。\n鈴星獨守孤單，加吉星入廟可許庶出，看對宮吉多二三人。\n魁鉞單守主有貴子。\n鬥君在子女宮過度，逢吉子女昌盛，逢兇刑克或子破家。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 783,
+      "endLine": 783,
+      "sha256": "b56f54f79ca3124c081ade6db8f529e99994f5ea751257cd724f4acc40ec8e92",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 765,
+      "endLine": 788,
+      "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "田宅宮 ​\n紫微茂盛自置旺相，加羊陀火鈴空劫，有置有去，破軍同退祖，天相同有見成家業，得左右昌曲。\n天機退祖新創置，巨門同在卯宮有田莊，在酉宮不守祖業，先大後小，天梁同有置晚年富，太陰同自置旺相。\n太陽入廟得祖業，初旺未平，太陰同加吉星田多，巨門同在寅宮旺盛，在申宮退祖，不為無田產，陷地逢羊陀火鈴空劫全無。\n武曲單居旺地，得祖父大業，陷地退後方成，破軍大耗同破蕩家產，有也不耐久，\n天相同先見破後方有，七殺同心不欲，天府同守見成家業，貪狼同晚置，見火鈴星同極美，田產茂盛，同空劫有進有退。\n天同先少後多，自置甚旺，巨門同田少，太陰同入廟大富，天梁同先退後進，加羊陀火鈴空忌全無。\n廉貞破祖，貪狼同有祖業，不耐久，七殺同自置，天府同守見成家業，天相同先無後有。\n天府田園茂盛，守祖自置旺相，紫微同大富，廉貞武曲同守祖業榮昌，見羊陀火鈴空劫更少，有成敗。\n太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無，天機同自創置，天同同白手自置，同左右權祿及祿存主多田產。\n貪狼陷宮退祖一世田少，廟旺有祖業，也去中未自有置，廉貞同無分，紫微同有祖業，武曲同晚置，見火鈴星守祖業，有自創，但恐火焚屋宅。\n巨門廟旺橫發置買，陷地無分，因田產招非，太陽同先無後有，加羊陀火鈴空劫田宅全無。\n天相廟旺有分，紫微同自置，武曲同無分，廉貞加羊陀火鈴空劫飄零祖業。\n天梁入廟旺有祖業，天同同先難後易，天機同不見羊陀火鈴空劫，終有田宅。\n破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。\n文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。\n文曲旺地有分，守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。\n左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。\n祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。\n擎羊入廟先破後成陷地加空劫退祖業。\n陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。\n火星獨守，退祖業，會吉星先無後有，加空劫全無。\n鈴星退祖，入廟加吉星自有置，見空劫全無。\n鬥君過度遇吉星其年田產倍進，逢兇殺忌耗退敗。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-PHU_MAU-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 840,
+      "endLine": 840,
+      "sha256": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-PHU_MAU-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 817,
+      "endLine": 850,
+      "sha256": "04f6660fb0855d33e0b37bf33c5a7bbe57246cdfd6cea75160925e130633ca4a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "父母宮 ​\n凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。\n紫微無克，天府同亦無刑，加羊陀火鈴空劫亦克，天相同無刑，貪狼同無殺加亦無刑，破軍同早克。\n天機廟旺無刑，陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅，\n太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。\n太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，\n太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。\n武曲克早，退祖業不刑，貪狼同刑克，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，祖重拜，貪狼同早刑，七殺孤克，天府同免刑，破軍同早刑，加羊陀火鈴空劫，父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同，在廟旺無刑，加羊陀火鈴空劫主傷。\n太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。\n貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。\n擎羊刑克早會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。\n火星獨守孤克，二姓延生，加吉星平和。\n鈴星刑克孤單，二姓安居，重拜父母，入贅過房。\n魁鉞主父母榮貴同吉星雙全。\n鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。\nPrevious page卷一\nNext page卷三\n© 2025 iztro.com All rights reserved.\n友情链接： 紫微派",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 809,
+      "endLine": 809,
+      "sha256": "15a7f7e5d20bae5b63ddcc4d1f3a3dfba9d8fd4a940645275a178a3edf3b5b57",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 789,
+      "endLine": 816,
+      "sha256": "1ad123491278d5fcc8c568956085100468f59e45bc57035339586d3387bc5757",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "福德宮 ​\n紫微福厚享福安樂，天府天相同終身獲吉，破軍同勞心費力不安，加羊陀鈴空劫福薄，天機同享福終身。\n天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，\n女人會吉星，招賢明之夫，享福，加羊陀火鈴空劫忌耗，終身不美之論。\n武曲勞心費力，入廟安然享福，破軍同東走西行，不寧靜，天相同老境安康，\n七殺同欠安康，貪狼同晚年享福，見火鈴星安逸，加羊陀操心得力。\n天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。\n廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。\n天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。\n太陰入廟享福快樂，太陽同極美，僧道亦清潔享福，天機同心忙，天同同安靜無憂，加羊陀火鈴空劫，有憂有喜，不得安靜。\n貪狼勞心不安，廉貞同福薄，紫微同晚年快樂。\n巨門勞力不安，太陽同有憂有喜，天機同心忙不安，天同同享福，加羊陀火鈴空劫生平多憂。\n天相安逸享福有壽，紫微同快樂，天機同忙中吉，太陽同福壽雙全加羊陀火鈴空劫不得心靜。\n七殺入廟享福，陷地加羊陀火鈴勞心費力，武曲同欠安，廉貞同辛勤，\n紫微同先勞後逸，末年方如意遂心，女人單居福德，則必為娼婢。\n破軍勞心費力，武曲同欠安，廉貞同辛勤，紫微同安樂，加羊陀火鈴空劫操心，不得寧靜。\n文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫，心身俱不得安靜。\n左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。\n右弼生平福祿全美，加吉星一生少憂，見羊陀火鈴空劫，湊勞心欠安。\n祿存終身福厚安靜處世，加吉星有喜有福，見羊陀火鈴空劫，心身不得寧靜。\n魁鉞有貴人，為伴享福快樂。\n擎羊入廟動中有福，陷宮勞心欠力，得吉星，同減憂獨守身心不安。\n陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。\n火星欠安勞力辛勤，加吉星晚年遂誌。\n鈴星勞苦，加吉星平和，獨守辛勤。\n鬥君遇吉其年安靜，逢殺不寧。\n歲君大小限過，逢吉則享福，逢兇則勞力辛苦。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-THIEN_DI-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 706,
+      "endLine": 706,
+      "sha256": "96ad06ce0f7c0414026cf88a4f797c8669c33cef7364cd21557c3493526e7088",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-LOC_TON-THIEN_DI-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 711,
+      "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​\n紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。\n天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。\n太陽宜出外發福不耐靜守，太陰同出外忙中吉，巨門勞心，加羊陀火鈴空劫在外心身不清閑。\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂誌。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。\n天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺，在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\n文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。\n鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。\n鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 782,
+      "endLine": 782,
+      "sha256": "c6e769759dd4939beeeb3d5cd61c8a606be0c6f1561a37be7a8dfc7f381e9b70",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 765,
+      "endLine": 788,
+      "sha256": "66c1a214119aab5b0228ef7cf74fe15f99fa7b01fd5ff0b8704de22aaf6dac83",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "田宅宮 ​\n紫微茂盛自置旺相，加羊陀火鈴空劫，有置有去，破軍同退祖，天相同有見成家業，得左右昌曲。\n天機退祖新創置，巨門同在卯宮有田莊，在酉宮不守祖業，先大後小，天梁同有置晚年富，太陰同自置旺相。\n太陽入廟得祖業，初旺未平，太陰同加吉星田多，巨門同在寅宮旺盛，在申宮退祖，不為無田產，陷地逢羊陀火鈴空劫全無。\n武曲單居旺地，得祖父大業，陷地退後方成，破軍大耗同破蕩家產，有也不耐久，\n天相同先見破後方有，七殺同心不欲，天府同守見成家業，貪狼同晚置，見火鈴星同極美，田產茂盛，同空劫有進有退。\n天同先少後多，自置甚旺，巨門同田少，太陰同入廟大富，天梁同先退後進，加羊陀火鈴空忌全無。\n廉貞破祖，貪狼同有祖業，不耐久，七殺同自置，天府同守見成家業，天相同先無後有。\n天府田園茂盛，守祖自置旺相，紫微同大富，廉貞武曲同守祖業榮昌，見羊陀火鈴空劫更少，有成敗。\n太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無，天機同自創置，天同同白手自置，同左右權祿及祿存主多田產。\n貪狼陷宮退祖一世田少，廟旺有祖業，也去中未自有置，廉貞同無分，紫微同有祖業，武曲同晚置，見火鈴星守祖業，有自創，但恐火焚屋宅。\n巨門廟旺橫發置買，陷地無分，因田產招非，太陽同先無後有，加羊陀火鈴空劫田宅全無。\n天相廟旺有分，紫微同自置，武曲同無分，廉貞加羊陀火鈴空劫飄零祖業。\n天梁入廟旺有祖業，天同同先難後易，天機同不見羊陀火鈴空劫，終有田宅。\n破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。\n文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。\n文曲旺地有分，守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。\n左輔有祖業，加羊陀火鈴空劫退祖，田地少，會吉星多。\n祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。\n擎羊入廟先破後成陷地加空劫退祖業。\n陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。\n火星獨守，退祖業，會吉星先無後有，加空劫全無。\n鈴星退祖，入廟加吉星自有置，見空劫全無。\n鬥君過度遇吉星其年田產倍進，逢兇殺忌耗退敗。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 569,
+      "endLine": 569,
+      "sha256": "17b9d03f9a19b2328e6f08ba7a5de194413341858cbaff91bb4a37779ace77a5",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 553,
+      "endLine": 575,
+      "sha256": "347e031b5cdac4ae4ce8d733f343eeee7fdf2a48c592ae3ba66263644d598f1d",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "兄弟宮 ​\n紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三人，或各胞生，加羊陀火鈴空劫克害有則欠和。\n天機廟旺有二人，與巨門同二人，陷地，相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而克害。\n太陽廟旺三人，與巨門同無殺加有三人，太陰同五人，陷地，不和欠力，加羊陀火鈴空劫更克減半。\n武曲廟旺有二人，不合，陷宮加殺只一人，天相同二人，破軍七殺同有一人，不和睦，加昌曲左右有三人，見羊陀火鈴空劫孤單。\n天同入廟四五人，天梁同二三人，巨門同無殺三人，太陰同四五人，陷地，只二人，見羊陀火鈴空劫忌，少宜分居不和。\n廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。\n天府有五人，紫微同加左右昌曲有六七人，廉貞同三人，見羊陀火鈴空劫只二人。\n太陰入廟兄弟五人，太陽同亦五六人，天機同二人，科權同四五人，見羊陀火鈴空劫減半，且克宜分居相背。\n貪狼廟旺二人，陷地宜各胞，廉貞同不和，紫微同有三人，加羊陀火鈴空劫孤單。\n巨門廟旺二人，陷地，各胞有，宜分居，太陽同加左右昌曲有三人，天機同有二人，更乖違不一心，天同二三人，加羊陀火鈴空劫孤克。\n天相和平有二三人，見殺全無紫微同有三四人，武曲同二人，廉貞同二人，見羊陀火鈴空劫孤單。\n天梁廟旺二人和順，或多不同胞且不和，陷宮全無，天同同三人，天機同二人，見羊陀火鈴空劫少。\n七殺主孤克，在子午寅申宮方有三人，也不和宜各人，加昌曲左右更好。\n破軍入廟三人，陷地加殺孤單，武曲同二人，紫微同二人，廉貞同一人，加昌曲左右有三人和睦加，羊陀火鈴空劫孤單。\n文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。\n左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。\n右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和睦。\n祿存相生有兄弟見殺克害招怨。\n羊玲克害入廟一人，眾吉星加有二三人，陷地全無。\n火星入廟逢有吉星有一二人，加廉殺破鈴孤克。\n鈴星入廟相生有兄弟，加羊陀火空劫全無。\n鬥君逢在兄弟宮過度，逢吉星兄弟一年和睦，逢兇殺有刑者不見刑主有兄弟爭鬥。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-PHU_MAU-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 838,
+      "endLine": 838,
+      "sha256": "1a7dc4f63c216b4e55165df3e5f11374614598abc4ca27dccf8cbdf3b7cc28d4",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-PHU_MAU-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 817,
+      "endLine": 850,
+      "sha256": "04f6660fb0855d33e0b37bf33c5a7bbe57246cdfd6cea75160925e130633ca4a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "父母宮 ​\n凡看父母以太陽星為父，太陰星為母。太陽在陷宮主先克父，太陰星在陷宮主先克母。 如二星具在陷地，只以人之本生時，日生者主父存，夜生者主母在。若夜生者太陰星主母存，反背不明主母先克。 日生時者主父在，反背暗晦主父先克。余試之屢驗矣，學者宜細心識之。先有本宮某星主刑克，又加惡殺的以刑克斷之， 據理參詳，在乎人之自悟耳。\n紫微無克，天府同亦無刑，加羊陀火鈴空劫亦克，天相同無刑，貪狼同無殺加亦無刑，破軍同早克。\n天機廟旺無刑，陷地逢羊陀火鈴空劫，二姓寄居，重拜父母，或過房入贅，\n太陰同免刑，天梁同無刑，俱要無殺，加有殺，加也不免刑傷，巨門早刑。\n太陽入廟無克，陷地克父，加羊陀火鈴空劫克父母早，\n太陰同看無，羊陀湊父母全遲刑，巨門同加四殺空劫早克，天梁同無刑。\n武曲克早，退祖業不刑，貪狼同刑克，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和太陰同父母雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，祖重拜，貪狼同早刑，七殺孤克，天府同免刑，破軍同早刑，加羊陀火鈴空劫，父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同，在廟旺無刑，加羊陀火鈴空劫主傷。\n太陰入廟無克，加羊陀火鈴克母，不然過房棄祖，太陽同無四殺父母雙全，天機同無刑天同同極美。\n貪狼狼陷地早棄祖，重拜過房，入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷克棄祖過房，太陽同少和，天機同重，拜天同同或退祖無刑，加羊陀火鈴空劫父母不周全。\n天相廟旺無刑，紫微同無刑克，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地，加羊陀火鈴孤克，棄祖入贅，更名寄人，保養免刑，\n天同同加四殺有刑，無殺無刑，天機同無刑，太陽同克遲，加四殺空劫亦克早。\n七殺克早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫，父母不周全。\n破軍克早離祖，更名寄養免刑，武曲同克早，廉貞同亦早克，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑，或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷，退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊，離祖二姓安居。\n祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。\n擎羊刑克早會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。\n火星獨守孤克，二姓延生，加吉星平和。\n鈴星刑克孤單，二姓安居，重拜父母，入贅過房。\n魁鉞主父母榮貴同吉星雙全。\n鬥君過度逢吉父母吉利無災傷，得安逸內外有喜。遇兇則父母不利。\nPrevious page卷一\nNext page卷三\n© 2025 iztro.com All rights reserved.\n友情链接： 紫微派",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-TAT_ACH-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 680,
+      "endLine": 680,
+      "sha256": "209be4f6dda635472120fbde6c67bf4d74b4a8e4568d496bd4487f478a3359dc",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-TAT_ACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 663,
+      "endLine": 686,
+      "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "疾厄宮 ​\n先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之。\n紫微災少，天府同亦少，天相同皮胎勞，如加破軍血氣不和，同羊鈴主有暗疾，加空劫主疢疾心氣疾。\n天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。\n太陽頭風，太陰同加化忌，羊陀主眼目有傷，陷宮亦主目疾欠光明。\n武曲繈褓災迍手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡。\n天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。\n廉貞繈褓災瘡腰足之疾，入廟加吉和平，遇貪狼同，陷地眼疾災多，七殺破軍天府同災少。\n天府災少臨災有救，紫微同災少，加羊陀火鈴空劫有瘋疾，廉貞同加劫殺空亡，半途傷殘。\n太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，\n若太陽同加吉美一生災少，羊陀火鈴眼目疾，加空劫有瘋疾，天同同加羊陀，陷宮主加癥同火鈴多災。\n巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。\n天相災少面皮黃腫血氣之疾，紫微同災少，武曲同加四殺破相，廉貞同加空劫手足傷。\n七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同主目疾，加擎羊四肢有傷殘。\n破軍幼年瘡癩濃血羸黃，武曲同目視疾，紫微同災少，廉貞同加羊火四肢有傷殘。\n文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。\n文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。\n左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。\n右弼獨守逢災有救，見羊陀火鈴空劫災多。\n祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。\n陀羅幼年災，磨唇齒頭面，有傷破方可延壽。\n擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。\n羊鈴主一生災少，身體健旺伶俐。\n鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-THIEN_DI-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 704,
+      "endLine": 704,
+      "sha256": "95baf45af5b26ad189165b1efc8e1fa0d987e13044e98e9e7d5eb8a8dd0d519e",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-TA_PHU-THIEN_DI-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 711,
+      "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​\n紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。\n天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。\n太陽宜出外發福不耐靜守，太陰同出外忙中吉，巨門勞心，加羊陀火鈴空劫在外心身不清閑。\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂誌。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。\n天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺，在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\n文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。\n鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。\n鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 703,
+      "endLine": 703,
+      "sha256": "e963b414ea83d29e37dde7a42946b03a69f672422a0963b748981816d86f7714",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 711,
+      "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​\n紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。\n天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。\n太陽宜出外發福不耐靜守，太陰同出外忙中吉，巨門勞心，加羊陀火鈴空劫在外心身不清閑。\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂誌。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。\n天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺，在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\n文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。\n鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。\n鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 678,
+      "endLine": 678,
+      "sha256": "10d2e657213f94e78abb75525c70f43149c389007d839c9c6bf4f7c92c076ddf",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 663,
+      "endLine": 686,
+      "sha256": "5983082017347cc98238f468190117431f69e4818aac31ad739196496855534a",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "疾厄宮 ​\n先看命宮星曜落陷加羊陀火鈴空劫化忌守照如何，又看疾厄宮星曜善惡廟旺落陷如何斷之。\n紫微災少，天府同亦少，天相同皮胎勞，如加破軍血氣不和，同羊鈴主有暗疾，加空劫主疢疾心氣疾。\n天機繈褓多災，陷地頭面破相，巨門同血氣疾，天梁同下部疾，太陰同瘡災，加羊火陷宮有目疾，四肢無力。\n太陽頭風，太陰同加化忌，羊陀主眼目有傷，陷宮亦主目疾欠光明。\n武曲繈褓災迍手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺，眼手足疾痔疾瘋瘡。\n天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。\n廉貞繈褓災瘡腰足之疾，入廟加吉和平，遇貪狼同，陷地眼疾災多，七殺破軍天府同災少。\n天府災少臨災有救，紫微同災少，加羊陀火鈴空劫有瘋疾，廉貞同加劫殺空亡，半途傷殘。\n太陰廟旺無災，陷地災多主勞傷之癥，女人主大傷殘，\n若太陽同加吉美一生災少，羊陀火鈴眼目疾，加空劫有瘋疾，天同同加羊陀，陷宮主加癥同火鈴多災。\n巨門少年膿血之厄，太陽同有頭瘋疽，天同同下部主有瘋癥，加羊火酒免之疾，加忌有耳目之憂。\n天相災少面皮黃腫血氣之疾，紫微同災少，武曲同加四殺破相，廉貞同加空劫手足傷。\n七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同主目疾，加擎羊四肢有傷殘。\n破軍幼年瘡癩濃血羸黃，武曲同目視疾，紫微同災少，廉貞同加羊火四肢有傷殘。\n文昌獨守災少，加羊陀火鈴空劫災多，同諸吉星一生無災。\n文曲災少加吉星一世無災，加羊陀火鈴空劫，坐陷宮災有。\n左輔獨守平和，加吉星災少，見羊陀火鈴空劫常有災。\n右弼獨守逢災有救，見羊陀火鈴空劫災多。\n祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。\n陀羅幼年災，磨唇齒頭面，有傷破方可延壽。\n擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。\n羊鈴主一生災少，身體健旺伶俐。\n鬥君遇吉身心安寧其年無災。遇兇殺本生人有畏忌其年多災。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 702,
+      "endLine": 702,
+      "sha256": "a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "startLine": 687,
+      "endLine": 711,
+      "sha256": "13c11e31194596e1f7c20d8a5ab975cd566d90c6b5d681cf097053c9033f9591",
+      "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+      "original": "遷移宮 ​\n紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。\n天機出外遇貴居家有是非，巨門同動中則吉，天梁同出外稱意，太陰同忙中吉，加羊陀火鈴在外多是非身不安靜。\n太陽宜出外發福不耐靜守，太陰同出外忙中吉，巨門勞心，加羊陀火鈴空劫在外心身不清閑。\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂誌。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀並三方有兇殺死於外道。\n天府出外遇貴人扶，持同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，太陰同欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺，在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提撕，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂誌，加羊陀火鈴空劫又操心不寧或流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴，奔馳巧藝走途中，加文昌文曲武曲相會優伶之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\n文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫，在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。\n鈴星有吉星同在外吉，加羊火鈴空劫不足招是非。\n鬥君過度遇吉動中吉，遇兇殺動中有口舌。",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "ziwei-quanshu-iztro-transcription",
+      "editionId": "iztro-juan2-2f00e2ab0c80",
+      "sourceFamily": "TOAN_THU_J2_IZTRO_TRANSCRIPTION"
+    },
+    {
+      "id": "SUPCTX-W7-BATCH-A",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json",
+      "sha256": "66f884f2a4ea24c0da733f843ce4e3749e450a892bb82252850d36fd9b26d17a",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "SUPCTX-W7-BATCH-B",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json",
+      "sha256": "72bf25bc124b3abc47481c50dbf3ca9ad8b956158eba6bcab1da9fdd4a845f3d",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "SUPCTX-W7-BATCH-M",
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
+      "sha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_mapping"
+    },
+    {
+      "id": "SUPCTX-W7-UNITS",
+      "path": "docs/knowledge/research/v3-p2-supporting-toan-thu-supctx-w7/toan-thu-supctx-w7-units.json",
+      "sha256": "51106ed6bcbd7c83cb41f78fcadd707f199c29b27435b7a8c57d6e1f25f6caba",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "source_units"
+    },
+    {
+      "id": "DECISION-RECORD:SUPCTX",
+      "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+      "sha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+      "hashMethod": "FULL_FILE_BYTES",
+      "role": "owner_adoption_record"
+    }
+  ],
+  "candidates": [
+    {
+      "unitId": "P2:da_la:quan_loc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "da_la",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.",
+          "Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Quan Lộc không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác), và vế thêm cát tinh cũng chỉ là hư danh chưa xác định tập cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Hư danh” là có tiếng mà không có thực quyền, thực lợi.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Quan Lộc; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải sát với một vế bất lợi trong câu nguồn Toàn Thư quyển 2; giữ nguyên sắc thái bất lợi mà không làm nhẹ nghĩa."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0a247a3dd77d1095db9402a624d0f738aeefd0cc88492db3e40f8e1cfe27e1af",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "fa225e04ee40f955b5f973690a53ad743b19b32b47878b8c563645a13df707a4",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "cced5ab81e27f15c3c57791be142f16c55b6c32a4ac8746c92a42b67710a2cd1",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "190a8300716289c13e333bc347ac60bef53ee5fcef3fd93c6ed26b53a012db9d",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "0abc20c08bee10fd6984afc1358a5732629269fe28dc0c2d21dd229a8c22d60a",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c9d8f985aefa15f13d84b141c7e813bdb65076a6aa70ec75fb8831462d88ed26",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8e70c58f3f68670debb2231c0a4313343c2ad300fdc81f1e31606a197749a70b",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "95f9c6908f9b655e7bad2af0b977fffa263a9c41b9f5f6135706081faa73ebab",
+          "sourceIds": [
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:huynh_de:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Huynh Đệ thì sách ghi “ba người”.",
+          "Sách ghi cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, không hòa thuận."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Huynh Đệ.",
+        "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; tuy nhiên vế cùng Thiên Phủ, Thiên Tướng, Tử Vi, Văn Xương, Văn Khúc (phạm vi đồng cung hay hội chiếu) và vế bất lợi có Địa Không, Địa Kiếp (phạm vi chữ “có”) vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện.",
+        "detailVi": "“Hòa mục” là hòa thuận, êm ấm.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Huynh Đệ; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5f0fc801182f462161f292afbcd58043628d369a9173d1948eec62dfcf8f9078",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f77c59c51267ce031d74819b81b83d6a36e5b7ed08950a5df12f1aa4e1e20c16",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9f01d74bf81754a79c738382a0ec05343d20f5c4681f461dd820599ed958d775",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8b6a7c7f021d0aa04633d469c60899232f0392e7cf36c17fc9fe186a13bdb028",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ae4137ea647d1f5d07ab0e1683629f00405a6a9abbc02bcd1613377afb09322a",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bf01cae7c8c5cd4d9f408344ca336db38d0937eee924c4e3330693d8b8a831db",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7e753fc1c36a4dc415d264b1869b4336b1570d9a2115bd834368cea8d5aa0c1a",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "fa90ad8d4879cd1b9075c8fb760fdfc829a291e0891cfae26be3dda3752d098b",
+          "sourceIds": [
+            "TT3-HUU_BAT-HUYNH_DE-CLAUSE",
+            "TT3-HUU_BAT-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:phu_mau:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi thêm cát tinh thì được cha mẹ che chở; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hội lại thì rời tổ, sống yên dưới hai họ."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Phụ Mẫu; câu nguồn nói Hữu Bật độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh tụ họp ngay tại bản cung thì xét theo vế hình khắc cha mẹ.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh tụ lại xét theo chữ “gặp” tại bản cung theo quy ước đề xuất; còn vế thêm cát tinh được cha mẹ che chở chưa xác định tập cát tinh. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tý ấm” là được che chở, nhờ phúc của cha mẹ.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phụ Mẫu; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "95f27ced9556f16c41606482cea231402cdeda302fc0f27c9791abb8c0502e5f",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0e5faca2a526761096c6c2cc7885c19ab957089e26c349697d5ed06ce4ce5fe1",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7fb156c6bff1abdbd3b0a3d9545eba666966a420f9a68bf6bc8356465f759f7d",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "9c9c2cd9fa241416adf761de19d8a06c43ad10df6d49d13371f7090259465a61",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "df178502f319e88a1a50a3c74d0a49b285a7b20433ffb6849ae86aa595dbd4fc",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b31d1faf91a4e1b2faef552dc8f92a7b165672a1182bb624fdc7fff54c958cd9",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d7de699c2d7cd312e7de693dde5d4d5e3e8e651b8b8b89025cd830c4c8bbb27b",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "06caba4c49dd2798d8c60d68c1ad9733d7bbeb6e2523e96c05fc829c82f520b3",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHU_MAU-CLAUSE",
+            "TT3-HUU_BAT-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Phúc Đức chủ suốt đời phúc lộc vẹn toàn.",
+          "Sách ghi thêm cát tinh thì một đời ít lo; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp hội lại thì nhọc lòng, kém yên."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Phúc Đức.",
+        "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp tụ họp ngay tại bản cung thì xét theo vế nhọc lòng, kém yên; khi không có các sao này tại bản cung thì giữ vế sinh bình phúc lộc toàn mỹ.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh ít lo nên vế đó chưa xác định được trên lá số; vế bất lợi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tụ lại xét theo chữ “gặp” tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phúc lộc toàn mỹ” là phúc và lộc đều đầy đủ, tốt đẹp.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Phúc Đức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "551a5be54ecb2427fb2a4e883b3ac601fb09eefdf25418310cfdfa9525782806",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6424cef1415542f30a4ae5df732aba88d68c3102f45caeed7b33ad13099c3aeb",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "27b672715c7fe2b73ad992b1c440d0e6b5170f5bd5696f47aef2ab75b29ada4f",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "150b42c54eb8beec263f0dc216966db8edf6c2656035b6487934a61272747c1b",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d35e97662a2e8671d85cae7f64cfb9ce272412263442c24bae31098b1264c4d2",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "12acd6f7fd59891d0ea87bd69e16bf31fb95d930ef2425477d94cbc037ce7760",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "6f44c6c3867fe1bdf03f76f077acf73d292d31316a32995b02754fe4a045b4ac",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "0a9a9ce13530fb7d870706e728c5d893825546401f9e387a4e861df697e5347d",
+          "sourceIds": [
+            "TT3-HUU_BAT-PHUC_DUC-CLAUSE",
+            "TT3-HUU_BAT-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:tat_ach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật độc thủ ở cung Tật Ách thì gặp tai ách có người cứu giúp.",
+          "Sách ghi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Tật Ách; câu nguồn nói Hữu Bật độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tật Ách; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "89592a4873d237e96a4beba37171457c062e6023608b8c06813472dcef8ee4dd",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "eb1c7256a1030a28631552415059e49992c18a19169c8ac547459dd102576b27",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "62319cbee2b0681c68d3131c27bbfafa666d6711c46835ab99937fae3edbab29",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d4b184abdeae14ea2bb5ffde6cbba1ba048a87a106894a1c92abff4d2f6c0f24",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "73e7e55a9df99715503630b368ee69bd9b86b18a60ea1f8ef4c00e8356dd1044",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "515dd9d0a5ea89438351de9dbe52e348111bf7f393440aba0a0d53e45279f026",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "b8ee4322b73563c314d30c30d28f2df0b33e573c66e4a8390abe32480e77e62c",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "fa86ef5751b17c20d75ce98fc69004d52383dc0f9e5e02f150522881b4c92ddd",
+          "sourceIds": [
+            "TT3-HUU_BAT-TAT_ACH-CLAUSE",
+            "TT3-HUU_BAT-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Thiên Di chủ ra ngoài gặp quý nhân phù trì mà phát đạt, không nên ở yên một chỗ.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài có tranh giành với người."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế ra ngoài có tranh giành; khi không có các sao này tại bản cung thì giữ vế ra ngoài thông đạt, được quý nhân giúp.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phù trì” là nâng đỡ, giúp sức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Thiên Di; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5b6779187ad63bbede04a671b89f54b618a34e2a1f28010aa563b81e77913bb3",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7544a9532a9c767e1d6012648850c334e1eb12cab74ff9b11251c7218638261d",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "18a6988757c7e6d45ae44cd4f7bfc23d4f92b93ed2639f89331819f079da1cff",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d6eb287d8084419d9f07820a51a4c6a6eb37590f45855527b5ae45dc720cb34b",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d5c102e857af1bccbb699a7f0a374127e9f2961d988132822578a6169213a84e",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e71cbbd0af83e99969dbee3cf8294f6a29eeaca8a0745b89bd65317781e4ee84",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f6f05abcb4932efd22a20d9d0f3afecc8ce5fb0f2d590ce8e1d78c1d1d34fa8f",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "7a0dd4e18de670dfb1406f493e263f61cb41e539524dd1c4d8a2476d8c8c4c20",
+          "sourceIds": [
+            "TT3-HUU_BAT-THIEN_DI-CLAUSE",
+            "TT3-HUU_BAT-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:huu_bat:tu_tuc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "huu_bat",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hữu Bật ở cung Tử Tức thì sách ghi “ba người”.",
+          "Sách ghi thêm cát tinh thì có con quý; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa."
+        ],
+        "conditionVi": "Hữu Bật tọa thủ tại cung Tử Tức.",
+        "exclusionVi": "Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế số con giảm một nửa; khi không có các sao này tại bản cung thì giữ vế ba người con.",
+        "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất; còn vế thêm cát tinh có con quý chưa xác định tập cát tinh.",
+        "detailVi": "“Quý tử” là con hiển đạt.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hữu Bật nằm ngay trong cung Tử Tức; Hữu Bật chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hữu Bật thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, câu về Hữu Bật.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hữu Bật ở cung Tử Tức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "dc8b7e76ab694c595f673c78d9611a17d1d441fd8a036f0e68e7edf721f0860a",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "08642e465f992cbbdcc40e95b39ebc73f35a59e327766b74fb3730e759a0f9ed",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5d5a5227a500c29064f29c97a615ff5c2d84fa8343f4488523c0e2e807ce789f",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "93edeab76eeebfa9d7256a759393321f484616defcbaf68e94e72151499ca857",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3b104be279612e30b86af2626cac519407b7541745c43b353c3135f980757033",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ed6289d7c790e865b44f760f46ec8e356447ab9a9c020c1aaa2c2f319ff3668b",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "67bbf6de9e13f1b5ab8e8e61f8bea03eb4871c67985694bb0de771a220611f88",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "3337c90123057a92b3870af757ba79ed445046e7974b10f7f808c00455905154",
+          "sourceIds": [
+            "TT3-HUU_BAT-TU_TUC-CLAUSE",
+            "TT3-HUU_BAT-TU_TUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:dien_trach:2",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào.",
+          "Câu nguồn còn nêu thêm trường hợp hội cát tinh thì thừa kế tổ nghiệp, vinh xương (chưa mã hóa vì chưa xác định tập cát tinh) và trường hợp gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì điền sản ít tụ (tách thành đơn vị bất lợi riêng)."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Điền Trạch và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung (hay cung đối diện chưa xác định).",
+        "exclusionVi": "Khi cung Điền Trạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận tự gây dựng bị loại trừ và chuyển sang vế bất lợi điền sản ít tụ.",
+        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải khẳng định chắc chắn về tài sản hay nhà đất.",
+        "detailVi": "Giữ tách biệt vế thuận tự gây dựng điền sản với vế hội cát tinh (chưa mã hóa) và vế gia sát tinh bất lợi trong cùng câu nguồn cung Điền Trạch.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn nằm ngay trong cung Điền Trạch; Lộc Tồn chiếu hay hội về không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải vế thuận của Lộc Tồn ở cung Điền Trạch trong quyển 2; vế hội cát tinh được nêu minh bạch là chưa mã hóa và vế gia sát tinh được tách thành đơn vị riêng."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "ac841f7eabec643e31d38c5fc7e98f93e7ee9be45d33b2bd1f3765fd329e4689",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "13c48fdaa8f1241db640be753fc42034314bdf32c57282a8e9915241fbc69e72",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "925ad427b7a0f2236d2ca23447be57181ea70a687974e067f7001afaf13f87d5",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "98e92f6ad52aee976fdbaf30aba2b593198485d646750379757555b89ae5123d",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7dd12b7c5616bb098680fca179a6793e4981b098d6e63061d4ebe7029ecbf2b8",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "efce100ac7210f06f04b31efa5fe494e4b9804c8096eb98025ee8dc26ea716c7",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d74b1f48fc4a2d7515317ea311d371c813723ae98034c17947bd8898742cebd4",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "196e8bc7ea2300c4dc053d0394999495627145304f8ccbc52c97a7b05dccbdf7",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:phu_mau:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì sớm phá tài sản của cha, lại có hình thương, không tự lập được gia kế."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Phụ Mẫu.",
+        "exclusionVi": "Khi cung Phụ Mẫu gia thêm Địa Không, Địa Kiếp, Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế bất lợi (sớm hao tổn tài sản của cha, hình thương); khi không có các sao này tại bản cung thì giữ vế bình hòa.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Gia kế” là cơ nghiệp, kế sinh nhai của gia đình.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phụ Mẫu; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d0fbbc715cd3c479f953de73153881cd98c4e9b69f08b922e24f45f3c05fcb1f",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "1a6b066e11c394da812a23918725444d89b63151f0940de1cbb336cc7cd331e0",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "4977f2e65a3e379f865cd8b2132dab4634241e38867c63a0a00fa571b2fe133c",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d6eb287d8084419d9f07820a51a4c6a6eb37590f45855527b5ae45dc720cb34b",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "b6fc9059ee612433075a23aff0de3d9485c70c972f239d145c372432508ab059",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e99fea7c9725d62c40372092ad2ed107d6a87b3511266f5494b968cd797c325c",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5f0a26aac7cce98f0f313c6f3a00de01869d6a22431d2345a740b0cd83d01a2a",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8f2d1eed732f3a19f5b67b90bdca33229122ce37c887ddf6023710fc47e89c21",
+          "sourceIds": [
+            "TT3-LOC_TON-PHU_MAU-CLAUSE",
+            "TT3-LOC_TON-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:phuc_duc:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Phúc Đức chủ suốt đời phúc dày, sống yên tĩnh.",
+          "Sách ghi thêm cát tinh thì có vui, có phúc; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thân và tâm không được yên."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Phúc Đức.",
+        "exclusionVi": "Khi cung Phúc Đức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế thân tâm không yên; khi không có các sao này tại bản cung thì giữ vế bình hòa.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh có vui có phúc nên vế đó chưa xác định được trên lá số; vế bất lợi gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phúc hậu” là phúc dày, được hưởng nhiều điều tốt.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Phúc Đức; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Phúc Đức trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "57c062895c1a3216d002943f43634dc0ded2847fa06e4a408126c4b73060136d",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3cb4d461f05b3d3a348e693dc9242deb2e3b268847f6a22420cecc3840a17d12",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1a8ade5815cd3d59fddc53ad69c121b3bd2f2adb2b8a5987edafeea33c27d5e2",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "a195e6cf028181657ef370822bf5e1565893d0d0b2ff9b9c81d80ca3eea1bc2e",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ca03b14473ab0531c023da1d0748db32564a9d4ba59e6b6bba6eece418efa845",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "aa6356685f9b3724dfaf99d6875537f37c9eb0f1a085ee2bbb1cfbdebd19ea7f",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7f7025f7783199b95dc617894891e28fda361683444e3b85f99adaecbaac9e00",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "df1d6526ff794cda6a8040c2be473c1f1a6fb427770d5820eeb5644dbfc29245",
+          "sourceIds": [
+            "TT3-LOC_TON-PHUC_DUC-CLAUSE",
+            "TT3-LOC_TON-PHUC_DUC-CONTEXT",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "loc_ton",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp tại bản cung hoặc trong tam phương tứ chính của cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bất lợi (giao thiệp với người nhiều điều bất mãn, không vừa ý). Nếu các sát tinh này chỉ xuất hiện ở cung đối diện hoặc hai cung tam hợp mà không có tại bản cung thì giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.",
+        "detailVi": "“Y lộc toại tâm” chỉ cơm áo, bổng lộc được toại nguyện, vừa lòng; vế bất lợi “dữ nhân đa bất túc ý” chỉ sự không vừa ý trong quan hệ với người ngoài.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Thiên Di; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế thuận về y lộc lẫn vế bất lợi khi hội sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "bb5ff25dab31585a683c5024b1e168331be7eaadcd7c0fbf5ac5acd551257b5c",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "49c141fd6cdd9c0526f13fad928db089afe2a43ffe8dd5bdc08a8006f596e634",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "69bc8258825c6d4383c4c34a76d02b6b863eb7fe046dd2a543f955f937e01b1e",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "cbb6ed442be96e48deae35349e14a3a070ad20368db6c3f93c0fdbcf58baeedc",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3de118062bf5d78963e438d6e08b4214ef5e9ea3ac29057bec0f06ad601f7c3d",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2c89c2899c97030511f9ec948b834e5e5037970b9375885e09836b0e65bbfaaf",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9d6df5db623595998d338b0fe924dc887d75f8e30fdf5b0f6d8f621b2193e669",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e9131785422b12686a355ee6aef0bba93ee9c2e13d8120545d9b8cb4086f07b0",
+          "sourceIds": [
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:dien_trach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Điền Trạch chủ có tổ nghiệp.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thoái tổ, ruộng đất ít; gặp cát tinh thì nhiều."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế hao tán điền sản; khi không có các sao này tại bản cung thì giữ vế giữ vững tổ nghiệp, gia tăng điền sản.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế hội cát tinh thì nhiều nên vế đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tổ nghiệp” là ruộng đất, nhà cửa do tổ tiên để lại.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Điền Trạch; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Điền Trạch trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "609ef5fa04659d3d011847143d8916b2166e39d95bb92b298435c3ec6d42ec14",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9a19b6fd683e0d57ee4e7c76149fe046bd07cbb2859341f3b0bf1cedb4ef9ddf",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a1a77dbeffa61725744d14c8e994699dbba8203bdd557bd51aeb7e42903a7b28",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "a79f7a0ec69615200b4c47f7b9cfc4035eed64dd6bae6a7fdcd0fa258a42df85",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "255fe8b3620a3a72a67c9662e58ac78e4fe6a470bfc711008798c555241a30b2",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "30e0b475cdd8aacb64e7ebaa9fadfe4916fa32bf427ef244add16718e65f9f4b",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d48295de6a30622d1ef232b4bfb8483dfb4684d0f9df60a8cb295ac10d8ac35c",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "9b04865245d6db531f3c8150ca971b3dfb5f4ff1b635038ab5fbc1557a342535",
+          "sourceIds": [
+            "TT3-TA_PHU-DIEN_TRACH-CLAUSE",
+            "TT3-TA_PHU-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:huynh_de:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Huynh Đệ thì sách ghi “có ba người”.",
+          "Sách ghi cùng Thiên Đồng, Văn Xương, Văn Khúc thì bốn, năm người; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hai người; có Địa Không, Địa Kiếp thì kém sức, bất hòa."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Huynh Đệ.",
+        "exclusionVi": "Khi cung Huynh Đệ gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít anh em (khoảng hai người); khi không có các sao này tại bản cung thì giữ vế đông anh em, hòa thuận.",
+        "cautionVi": "Số anh chị em trong sách là cách nói của sách cổ, không phải lời đoán cho một người cụ thể. Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; tuy nhiên vế cùng Thiên Đồng, Văn Xương, Văn Khúc (phạm vi đồng cung hay hội chiếu) và vế bất lợi có Địa Không, Địa Kiếp (phạm vi chữ “có”) vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện.",
+        "detailVi": "“Bất hòa” là không hòa thuận.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Huynh Đệ; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Huynh Đệ trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu. Có nhắc tới trường hợp có Không Kiếp (hữu Không Kiếp) trong đoạn nguồn và giữ nguyên ghi chú minh bạch."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4194c5a56646bb4206d81a27d582c5e4eeb3bb44431a0a8397acd63ad79c746f",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3095ff77613ca036107b3ee26a9d58e07ee73d04544c9e46db1c9741b028af43",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9f01d74bf81754a79c738382a0ec05343d20f5c4681f461dd820599ed958d775",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "72d0c288a15b883de4d5a60a966663c1e3f8d968a5f656449a99e90e6131d863",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "14d754e69a75f484fb60778e112e2678ac0ea81da62967426f54bec6b2fe5337",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "f23906d20e8bf3db8c88b8c0626f8e585c16f2a473a7b36adb925cffe12e870a",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1b3599ebe31bfab2a3f1d80418cd1e3c3048a7b7e3a710e0e76ad941c985d031",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "cb86c3461bad50a7ac566f4ec05aa54b3aea41b8844bd4bbe80017d62fbf1666",
+          "sourceIds": [
+            "TT3-TA_PHU-HUYNH_DE-CLAUSE",
+            "TT3-TA_PHU-HUYNH_DE-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:phu_mau:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Phụ Mẫu thì không hình khắc.",
+          "Sách ghi cùng Liêm Trinh thì sớm hình khắc; thêm Văn Xương mà tương sinh thì không hình khắc; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì hình thương, thoái tổ, sống dưới hai họ thì được kéo dài sự sống."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Phụ Mẫu; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế bất lợi đối với cha mẹ.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất; riêng vế bất lợi cùng Liêm Trinh sớm hình khắc (phạm vi chữ “cùng”) và vế thêm Văn Xương tương sinh không hình khắc vẫn chưa xác định được trên lá số nên vế nền không được xem là vô điều kiện. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Phụ Mẫu; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "80d91650cb32892a01f85adc7973425a51aa65ce094fc90dd78b2c687d7ef296",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9b1e66007906a4c409a42cbe72dec7ec9d8ac4ccaea969fb5a2d72451ab21ca3",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ce00c5f68c9cb3e3813eb51ee7aa176b7deb46f10b5676e5985669dee26aa3d8",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "5746a8deb2ccde595332cdd99d4b308b9b573926c73441ee4fe78945852a03f0",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "e6f39278d2e8cacd2d2fe02f9ef31bb139d2b45d11e4d2f9987a9c695fd6e0d7",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "e2229a5e5dd6577d73b5bd01e156c5cde3cf8549209c2f4772be0476a2613310",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f1162bb33180f76e07f2e8c58918856412bb0320944705bd34e11b6009ac1846",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "ea9358ce5407a4d2caa30583d66c814d86509f54bae95a0cdd0ffc4ba7c5c6f5",
+          "sourceIds": [
+            "TT3-TA_PHU-PHU_MAU-CLAUSE",
+            "TT3-TA_PHU-PHU_MAU-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:tat_ach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù độc thủ ở cung Tật Ách thì bình hòa.",
+          "Sách ghi thêm cát tinh thì ít tai ách; gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì thường có tai ách."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Tật Ách; câu nguồn nói Tả Phù độc thủ.",
+        "exclusionVi": "Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ. Vế gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung xét theo chiều bất lợi.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác), và vế thêm cát tinh ít tai ách chưa xác định tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Bình hòa” là yên ổn, không có gì nặng nề.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Tật Ách; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "92d71991b0407986d7c23d13ca978a874297027884167b26ab06cf7fd43c63fa",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "2ff64173dc272920841413f6cc3e6101d92c1fdc88ad9ebbf194579985da2caf",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "62319cbee2b0681c68d3131c27bbfafa666d6711c46835ab99937fae3edbab29",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "478e12d4fd927350d9e2c689550699b6f250bf6c9b82f3e7b5380686fa15d152",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3b1c6498d39b09c6390c777670158c5706cab9ac264b2403d04b72d5fbb823bc",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5d46b5ac1de9bcbad897f4e69d2ed525b6e996840fd4f972a760f260b16331bc",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a61ef90cfc89fe8f83f83f67e10d584a1a2a2435ec1cbfdfd0f64b687bb0e749",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "58a309a8eaadfce0b1789a10dd79aa268a648563c57e376a522e633000445684",
+          "sourceIds": [
+            "TT3-TA_PHU-TAT_ACH-CLAUSE",
+            "TT3-TA_PHU-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:ta_phu:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "ta_phu",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Tả Phù ở cung Thiên Di chủ trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì người dưới không đủ, nhiều thị phi."
+        ],
+        "conditionVi": "Tả Phù tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế người dưới không đủ, nhiều thị phi; khi không có các sao này tại bản cung thì giữ vế ra ngoài thông đạt.",
+        "cautionVi": "Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phù trì” là nâng đỡ, giúp sức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Tả Phù nằm ngay trong cung Thiên Di; Tả Phù chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Tả Phù thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Tả Phù.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Tả Phù ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "f815a8e224ba6d3ad61f5d036d98368e20f44222aa6d91c9d7a81af8dd66fed0",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ba74b778bd4a4ffd3f641ebb2a03d7529926610c0af260f1617693188e0c93c8",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "68e22a5ff1fd5d7e77f2e9f1e167546711fe04feab6893dc3030b55fdbac0548",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d6eb287d8084419d9f07820a51a4c6a6eb37590f45855527b5ae45dc720cb34b",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "d5c102e857af1bccbb699a7f0a374127e9f2961d988132822578a6169213a84e",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "98511037847f59124f9d278470f67261a7ff9b8d47497e6d19a6985a2bdf8862",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0839d63436605c541e8ed3a418e84197a520b7e33a47769c630f835edc917522",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "3048441836b997066134990d3af6f204e8b88833e4d6897236b1858c9379abb4",
+          "sourceIds": [
+            "TT3-TA_PHU-THIEN_DI-CLAUSE",
+            "TT3-TA_PHU-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "van_khuc",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Khúc ở cung Thiên Di chủ ở ngoài gần quý nhân.",
+          "Sách ghi thêm cát tinh thì được tiền của; thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh ngay tại bản cung thì xét theo vế ít được toại chí; khi không có các sao này tại bản cung thì giữ vế ra ngoài gần quý nhân.",
+        "cautionVi": "Sách gốc không liệt kê tên các sao cát tinh trong vế thêm cát tinh được tiền của nên vế thuận đó chưa xác định được trên lá số; vế bất lợi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh xét tại bản cung theo quy ước đề xuất. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Toại chí” là đạt được điều mình mong muốn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Thiên Di; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Khúc ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "651d32cda6d4dec691b6594c6780b861fab92c84de5d06555ee3f0ceb1c44209",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "133bfdea8e50efc98ab6bcad05349be1a44dd9d51554722133941c47fcbcbedd",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5b06481abc652eeafb47e11c9a8ccd8f4067d8fdc6c05b620a1f2fc1c01efdb4",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "62b0e2e3615acd1e799ef9d639957acf502993663ba5b6dd104539e34e2bcffa",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "c88deef3a9b09c5342fc48c68f12b6edd3a80b6550fd63c4cd4d79968e640ce0",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "823c923763c954dee0298347f0a97c73f4de49e28de288a470d3b81c33c91c0c",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a1a7764629c498e4ae1d02cc38ce3ce3c91c209c021503be69ba38e2bb654bf1",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "f883b1c2ae8aba8f7f623239f81f16cd39072d96758e7b336fa23b0a607127e7",
+          "sourceIds": [
+            "TT3-VAN_KHUC-THIEN_DI-CLAUSE",
+            "TT3-VAN_KHUC-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:tat_ach:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương độc thủ ở cung Tật Ách thì ít tai ách.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì nhiều tai ách; cùng các cát tinh thì một đời không tai ách."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Tật Ách; câu nguồn nói Văn Xương độc thủ.",
+        "exclusionVi": "Vế đơn thủ chỉ áp dụng khi cung Tật Ách không có chính tinh đồng cung. Khi gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế bệnh tật bất lợi.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất không có chính tinh và không có sao phụ khác trong danh sách đối chiếu tại bản cung (vẫn còn phương án chặt hơn là không có bất kỳ sao nào khác). Vế thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp xét tại bản cung theo quy ước đề xuất; riêng vế cùng các cát tinh thì một đời không tai ách vẫn chưa xác định phạm vi chữ “cùng” và tập cát tinh. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể.",
+        "detailVi": "“Tai ách” là tai nạn, rủi ro, ốm đau theo cách nói chung của sách cổ.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Tật Ách; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Tật Ách trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8864ccc98bcf42593c1077beeb4d8234ab6ac26322e90237ee633cbeea53ff01",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "06c07b73c74e88e31ab9a25e6076ebf2c2be4845590a5814dabee950822ddbfa",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "62b588391cf38758dad86caff70f180a3d995d605d80f85a7c36a58995f91975",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "944fabc2feaef4edd8079ca3c3893d29a5e4ca4a29dc0bfa04c0dbf51a268b9a",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "73e7e55a9df99715503630b368ee69bd9b86b18a60ea1f8ef4c00e8356dd1044",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3ee81efa41743cdf8cb920b5eacd8f64b8a4c2141338a5be6653780a6752206f",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0e9dbaab49674e1b41d2260b943b921747ca1f08ab7bb8d9095be5a59617a783",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e005c6776b7a18cbeb1448ca769895ad95cc85a36812298ef64d61efe9469c35",
+          "sourceIds": [
+            "TT3-VAN_XUONG-TAT_ACH-CLAUSE",
+            "TT3-VAN_XUONG-TAT_ACH-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:thien_di:1",
+      "scope": "STAR_PLACEMENT",
+      "anchors": {
+        "hostStarId": "van_xuong",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "editorialVersion": "supporting-toan-thu-supctx-w7.1",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương ở cung Thiên Di chủ ra ngoài gặp quý nhân mà phát đạt; sách ghi thêm “tiểu nhân bất túc”.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì ở ngoài kém yên ổn."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế ra ngoài kém yên ổn; khi không có các sao này tại bản cung thì giữ vế ra ngoài gặp quý nhân phát đạt.",
+        "cautionVi": "Chữ “tiểu nhân bất túc” có thể hiểu là kẻ tiểu nhân không làm hại được, hoặc là có điều không vừa ý từ kẻ tiểu nhân; sách không nói rõ. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Quý nhân” là người có địa vị, giúp đỡ mình.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Thiên Di; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế tốt lẫn vế xấu."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "8eb85ce56ecb80c9ea4606f64d3d549d7ab8abd78fae77cc225b06f0f5070ea5",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "f0e8053e4be754334755764789a670301761fee9ee30f1ac7f8fc137b04618ed",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "1534589dcb0f8c4f6a88aa206528e656ac3d58d0fa6ac1ae740bc1df5c1780a7",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "423d91d9297bedfd322a3b9ee303b1ca199f7a00c6bb12eac542c8b737df45a6",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5f4badf1aaf921b767214aeb4068e3c785538ef657ddcf87508384fe9c885a76",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "09a650a381e1fff1a691de8928c8cf79e8e434bf9417621fa226c3bdb1339b32",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d2476fdedb4ed4a5d5fa8bf236ee381823c94186125c765971c13129c9865972",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "f0c27263e4ce2147d5598a928acb19be4d7663888551dd5e3cc2064583bde2b6",
+          "sourceIds": [
+            "TT3-VAN_XUONG-THIEN_DI-CLAUSE",
+            "TT3-VAN_XUONG-THIEN_DI-CONTEXT",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "servedUnder": {
+        "decisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "adoptionRecordSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8"
+      }
+    }
+  ]
+}

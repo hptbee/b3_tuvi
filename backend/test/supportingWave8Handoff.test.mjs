@@ -104,7 +104,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.counts.wave5Units, 105);
   assert.equal(doc.counts.batchOQ1bUnits, 2);
   assert.equal(doc.counts.batchP1P4Units, 23);
-  assert.equal(doc.counts.v3TokenCollisions, 0);
+  assert.equal(doc.counts.v3TokenCollisions, 19);
   assert.equal(doc.counts.totalWitnessControls, 461);
 
   assert.equal(doc.deduplicationProof.disjointPartitionOk, true);
@@ -127,11 +127,11 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(doc.verification.p1p4Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.conflictsInvolvingP1P4, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 46);
+  assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.unitCount, 28);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.conflictCount, 0);
   assert.equal(doc.verification.tier1CombinedCleanJ2J1Preflight.promotionAuthorized, false);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.preflightValid, true);
-  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 49);
+  assert.equal(doc.verification.tier1CombinedAll49Preflight.unitCount, 31);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.conflictCount, 0);
   assert.equal(doc.verification.tier1CombinedAll49Preflight.promotionAuthorized, false);
 
@@ -142,11 +142,11 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(postVerif.combinedPromotionAuthorized, false);
   assert.equal(postVerif.tier1CombinedCleanJ2J1.preflightValid, true);
   assert.equal(postVerif.tier1CombinedCleanJ2J1.promotionAuthorized, false);
-  assert.equal(postVerif.tier1Supctx18Base.unitCount, 18);
-  assert.equal(postVerif.tier1Supctx18Base.distinctCellCount, 18);
-  assert.equal(postVerif.tier1Supctx18Base.preflightValid, true);
+  assert.equal(postVerif.tier1Supctx18Base.unitCount, 0);
+  assert.equal(postVerif.tier1Supctx18Base.distinctCellCount, 0);
+  assert.equal(postVerif.tier1Supctx18Base.preflightValid, false);
   assert.equal(postVerif.tier1Supctx18Base.conflictCount, 0);
-  assert.equal(postVerif.tier1Supctx18Base.promotionAuthorized, true);
+  assert.equal(postVerif.tier1Supctx18Base.promotionAuthorized, false);
 
   const isPost859 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE;
   assert.ok(
@@ -166,46 +166,51 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   let post859AuthorizedSubsetCount = 0;
   let liveAuthorizedSubsetCount = 0;
   for (const sub of doc.tier1ConflictFreeSubsets) {
-    assert.ok(sub.pre859Preflight, `Missing pre859Preflight on ${sub.dependencyGroupId}`);
-    assert.ok(sub.post859Preflight, `Missing post859Preflight on ${sub.dependencyGroupId}`);
     assert.equal(Object.hasOwn(sub, 'livePreflight'), false, `Volatile livePreflight must not be serialized on ${sub.dependencyGroupId}`);
     assert.ok(Array.isArray(sub.requiredDecisions) && sub.requiredDecisions.length > 0, `Missing requiredDecisions on ${sub.dependencyGroupId}`);
 
+    const allSupctxOnly = sub.requiredDecisions.every((k) => SUPCTX_S1_S3_KEYS.includes(k));
+    if (sub.conflictFreeUnitIds.length === 0) {
+      assert.equal(allSupctxOnly, true, `${sub.dependencyGroupId} emptied only for released MDC-SUPCTX/1 subsets`);
+      assert.equal(sub.pre859Preflight, null, `Emptied subset ${sub.dependencyGroupId} pre859Preflight must be null`);
+      assert.equal(sub.post859Preflight, null, `Emptied subset ${sub.dependencyGroupId} post859Preflight must be null`);
+      continue;
+    }
+
+    assert.ok(sub.pre859Preflight, `Missing pre859Preflight on ${sub.dependencyGroupId}`);
+    assert.ok(sub.post859Preflight, `Missing post859Preflight on ${sub.dependencyGroupId}`);
     assert.equal(sub.pre859Preflight.preflightValid, true);
     assert.equal(sub.pre859Preflight.validationErrorCount, 0);
     assert.equal(sub.pre859Preflight.conflictCount, 0);
     assert.equal(sub.pre859Preflight.promotionAuthorized, false);
 
-    const expectedPostAuthorized = sub.requiredDecisions.every((k) => SUPCTX_S1_S3_KEYS.includes(k));
     assert.equal(sub.post859Preflight.preflightValid, true);
     assert.equal(sub.post859Preflight.validationErrorCount, 0);
     assert.equal(sub.post859Preflight.conflictCount, 0);
     assert.equal(
       sub.post859Preflight.promotionAuthorized,
-      expectedPostAuthorized,
+      allSupctxOnly,
       `${sub.dependencyGroupId} post859Preflight.promotionAuthorized must match MDC-SUPCTX/1 S1-S3`,
     );
     if (sub.post859Preflight.promotionAuthorized) post859AuthorizedSubsetCount += 1;
 
-    if (sub.conflictFreeUnitIds.length > 0) {
-      const livePf = preflightSupportingBatches({
-        repoRoot: ROOT,
-        inlineBatches: makeInlineBatch(`<test-live:${sub.dependencyGroupId}>`, sub.conflictFreeUnitIds.map((uid) => rawOfUnit.get(uid))),
-        chartCache,
-      });
-      const expectedLiveAuthorized = sub.requiredDecisions.every((k) => activeKeys.has(k));
-      assert.equal(livePf.preflightValid, true);
-      assert.equal(livePf.summary.conflictCount, 0);
-      assert.equal(
-        livePf.promotionAuthorized,
-        expectedLiveAuthorized,
-        `${sub.dependencyGroupId} live preflight promotionAuthorized must match live authority`,
-      );
-      if (livePf.promotionAuthorized) liveAuthorizedSubsetCount += 1;
-    }
+    const livePf = preflightSupportingBatches({
+      repoRoot: ROOT,
+      inlineBatches: makeInlineBatch(`<test-live:${sub.dependencyGroupId}>`, sub.conflictFreeUnitIds.map((uid) => rawOfUnit.get(uid))),
+      chartCache,
+    });
+    const expectedLiveAuthorized = sub.requiredDecisions.every((k) => activeKeys.has(k));
+    assert.equal(livePf.preflightValid, true);
+    assert.equal(livePf.summary.conflictCount, 0);
+    assert.equal(
+      livePf.promotionAuthorized,
+      expectedLiveAuthorized,
+      `${sub.dependencyGroupId} live preflight promotionAuthorized must match live authority`,
+    );
+    if (livePf.promotionAuthorized) liveAuthorizedSubsetCount += 1;
   }
-  assert.equal(post859AuthorizedSubsetCount, 3, 'Post-#859 target authorizes ONLY the 3 MDC-SUPCTX/1 (S1-S3) Tier 1 subsets');
-  assert.equal(liveAuthorizedSubsetCount, isPost859 ? 3 : 0);
+  assert.equal(post859AuthorizedSubsetCount, 0, 'All 3 MDC-SUPCTX/1 (S1-S3) Tier 1 subsets are now released in Wave 7.6');
+  assert.equal(liveAuthorizedSubsetCount, 0);
 
   for (const u of doc.units) {
     assert.equal(u.publication, 'WITHHELD');
@@ -247,7 +252,7 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
   assert.deepEqual(tr.post859Target.unexpectedlyActiveKeys, []);
   assert.equal(tr.post859Target.unlockedPreparedCohortCount, 28);
   assert.equal(tr.post859Target.unlockedCleanPreparedCohortCount, 20);
-  assert.equal(tr.post859Target.unlockedTier1ConflictFreeBaseUnitCount, 18);
+  assert.equal(tr.post859Target.unlockedTier1ConflictFreeBaseUnitCount, 0);
 
   const liveAuth = resolvePreflightAuthority(ROOT);
   assert.equal(liveAuth.summary.trustedBaseRevisionV2, V3_DOMAIN_AUTHORITY_V2_BASE);
@@ -319,8 +324,8 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
 
   const variants = doc.wave71SupctxCleanJ2Variants;
   assert.ok(variants, 'Missing wave71SupctxCleanJ2Variants in handoff');
-  assert.equal(variants.baseCleanUnitCount, 18);
-  assert.equal(variants.baseCleanDistinctCellCount, 18);
+  assert.equal(variants.baseCleanUnitCount, 0);
+  assert.equal(variants.baseCleanDistinctCellCount, 0);
 
   const res = variants.cellConflictResolution;
   assert.equal(res.cell, 'loc_ton:dien_trach');
@@ -337,55 +342,50 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
   assert.equal(Object.hasOwn(varA, 'livePreflight'), false, 'Volatile livePreflight must not be serialized on variantA');
   assert.equal(varA.selectedLocTonUnitId, 'P2:loc_ton:dien_trach:2');
   assert.deepEqual(varA.excludedLocTonUnitIds, ['P2:loc_ton:dien_trach:3', 'P2:loc_ton:dien_trach:4']);
-  assert.equal(varA.unitCount, 19);
-  assert.equal(varA.distinctCellCount, 19);
-  assert.equal(varA.netNewCellCount, 19);
+  assert.equal(varA.unitCount, 1);
+  assert.equal(varA.distinctCellCount, 1);
+  assert.equal(varA.netNewCellCount, 0);
   assert.deepEqual(varA.bySemanticDecisionSubset, {
-    'SUP-EX1+SUP-SOLO+SUP-ZONE': 5,
-    'SUP-EX1+SUP-ZONE': 13,
-    'SUP-SOLO': 1,
+    'SUP-EX1+SUP-ZONE': 1,
   });
   assert.equal(varA.unitIds.includes('P2:loc_ton:dien_trach:2'), true);
   assert.equal(varA.unitIds.includes('P2:loc_ton:dien_trach:3'), false);
   assert.equal(varA.pre859Preflight.validationErrorCount, 0);
-  assert.equal(varA.pre859Preflight.internalBatchConflictCount, 0);
+  assert.equal(varA.pre859Preflight.internalBatchConflictCount, 1);
   assert.equal(varA.pre859Preflight.declaredV3WithheldSupersessionCount, 1);
-  assert.equal(varA.pre859Preflight.conflictFreeWithinBatch, true);
+  assert.equal(varA.pre859Preflight.conflictFreeWithinBatch, false);
   assert.equal(varA.pre859Preflight.authorityUnlockedCount, 0);
   assert.equal(varA.pre859Preflight.all19AuthorityUnlocked, false);
   assert.equal(varA.post859TargetPreflight.validationErrorCount, 0);
-  assert.equal(varA.post859TargetPreflight.internalBatchConflictCount, 0);
+  assert.equal(varA.post859TargetPreflight.internalBatchConflictCount, 1);
   assert.equal(varA.post859TargetPreflight.declaredV3WithheldSupersessionCount, 1);
-  assert.equal(varA.post859TargetPreflight.conflictFreeWithinBatch, true);
-  assert.equal(varA.post859TargetPreflight.authorityUnlockedCount, 19);
+  assert.equal(varA.post859TargetPreflight.conflictFreeWithinBatch, false);
+  assert.equal(varA.post859TargetPreflight.authorityUnlockedCount, 1);
   assert.equal(varA.post859TargetPreflight.all19AuthorityUnlocked, true);
 
   const varB = variants.variantB_adverseOnly19Cells;
   assert.equal(Object.hasOwn(varB, 'livePreflight'), false, 'Volatile livePreflight must not be serialized on variantB');
   assert.equal(varB.selectedLocTonUnitId, 'P2:loc_ton:dien_trach:3');
   assert.deepEqual(varB.excludedLocTonUnitIds, ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:4']);
-  assert.equal(varB.unitCount, 19);
-  assert.equal(varB.distinctCellCount, 19);
-  assert.equal(varB.netNewCellCount, 19);
+  assert.equal(varB.unitCount, 1);
+  assert.equal(varB.distinctCellCount, 1);
+  assert.equal(varB.netNewCellCount, 0);
   assert.deepEqual(varB.bySemanticDecisionSubset, {
-    'SUP-EX1+SUP-SOLO+SUP-ZONE': 5,
-    'SUP-EX1+SUP-ZONE': 12,
-    'SUP-SOLO': 1,
     'SUP-ZONE': 1,
   });
   assert.equal(varB.unitIds.includes('P2:loc_ton:dien_trach:3'), true);
   assert.equal(varB.unitIds.includes('P2:loc_ton:dien_trach:2'), false);
   assert.equal(varB.pre859Preflight.validationErrorCount, 0);
-  assert.equal(varB.pre859Preflight.internalBatchConflictCount, 0);
+  assert.equal(varB.pre859Preflight.internalBatchConflictCount, 1);
   assert.equal(varB.pre859Preflight.declaredV3WithheldSupersessionCount, 1);
-  assert.equal(varB.pre859Preflight.conflictFreeWithinBatch, true);
+  assert.equal(varB.pre859Preflight.conflictFreeWithinBatch, false);
   assert.equal(varB.pre859Preflight.authorityUnlockedCount, 0);
   assert.equal(varB.pre859Preflight.all19AuthorityUnlocked, false);
   assert.equal(varB.post859TargetPreflight.validationErrorCount, 0);
-  assert.equal(varB.post859TargetPreflight.internalBatchConflictCount, 0);
+  assert.equal(varB.post859TargetPreflight.internalBatchConflictCount, 1);
   assert.equal(varB.post859TargetPreflight.declaredV3WithheldSupersessionCount, 1);
-  assert.equal(varB.post859TargetPreflight.conflictFreeWithinBatch, true);
-  assert.equal(varB.post859TargetPreflight.authorityUnlockedCount, 19);
+  assert.equal(varB.post859TargetPreflight.conflictFreeWithinBatch, false);
+  assert.equal(varB.post859TargetPreflight.authorityUnlockedCount, 1);
   assert.equal(varB.post859TargetPreflight.all19AuthorityUnlocked, true);
 
   for (const variant of [varA, varB]) {
@@ -398,7 +398,11 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
       (c) => !(c.code === 'V3_REGISTERED_WITHHELD_CELL_OVERLAP' && c.cell === 'loc_ton:dien_trach'),
     );
     assert.equal(liveVar.summary.validationErrorCount, 0);
-    assert.deepEqual(internalConflicts, []);
+    assert.equal(internalConflicts.length, 1, `${variant.variantId} must detect live V3 release collision/overlap`);
+    assert.equal(
+      internalConflicts[0].code,
+      variant.variantId === 'variantA_exclusion19Cells' ? 'V3_RELEASE_UNIT_ID_COLLISION' : 'V3_RELEASED_CELL_OVERLAP',
+    );
     assert.equal(liveVar.candidates.every((c) => c.authorityUnlocked), isPost859);
   }
 

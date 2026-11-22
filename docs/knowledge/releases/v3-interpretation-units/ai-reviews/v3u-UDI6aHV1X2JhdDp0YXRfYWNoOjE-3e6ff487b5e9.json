@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE",
+  "reviewedDigest": "3e6ff487b5e9e1cb42b28aaa9ef3e80e1f2f3bc5e3c7d0fa9200f312753010a7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:53:28Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "P2:huu_bat:tat_ach:1 (+r1) passes all 7 rubric dimensions: solo condition explicitly discloses major-star exclusion and all 12 supporting stars plus stricter no-other-star alternative; 6-malefic exclusion and opposite-palace unresolved zone match AST; mixed polarity is preserved with explicit non-medical-diagnosis/non-certainty disclaimer, UNRESOLVED provenance/rights, and zero Han/internal tokens.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (3597d271-90cd-479c-a5f6-187538033c37) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDp0YXRfYWNoOjE.json at digest 3e6ff487b5e9e1cb42b28aaa9ef3e80e1f2f3bc5e3c7d0fa9200f312753010a7 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

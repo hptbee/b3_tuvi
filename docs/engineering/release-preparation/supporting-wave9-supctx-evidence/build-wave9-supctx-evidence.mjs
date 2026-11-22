@@ -768,16 +768,18 @@ export function buildWave9Evidence({ now = Date.now(), cachedAuthorities = null 
 
     const cell = cand.cell ?? `${cand.starId}:${cand.palace}`;
     const existingV3 = v3ByCell.get(cell) ?? [];
-    for (const r of existingV3) {
-      assertCondition(r.publication !== 'released', `Forbidden released V3 collision on ${unitId}`);
-    }
     if (cell === 'loc_ton:dien_trach') {
+      const withheld1 = existingV3.find((r) => r.unitId === 'P2:loc_ton:dien_trach:1' && r.publication === 'withheld');
+      const released2 = existingV3.find((r) => r.unitId === 'P2:loc_ton:dien_trach:2' && r.publication === 'released');
       assertCondition(
-        existingV3.length === 1 && existingV3[0].unitId === 'P2:loc_ton:dien_trach:1' && existingV3[0].publication === 'withheld',
-        `Expected withheld sibling P2:loc_ton:dien_trach:1 overlap on ${unitId}`,
+        existingV3.length === 2 && Boolean(withheld1) && Boolean(released2),
+        `Expected withheld P2:loc_ton:dien_trach:1 and Wave 7.6 released P2:loc_ton:dien_trach:2 on ${unitId}`,
       );
     } else {
-      assertCondition(existingV3.length === 0, `Expected brand-new cell ${cell} to have 0 V3 records`);
+      assertCondition(
+        existingV3.length === 1 && existingV3[0].unitId === unitId && existingV3[0].publication === 'released',
+        `Expected Wave 7.6 released unit ${unitId} in v3-release.v1.json for cell ${cell}`,
+      );
     }
 
     // Audit legacy controls
@@ -970,12 +972,12 @@ export function buildWave9Evidence({ now = Date.now(), cachedAuthorities = null 
         totalCandidates: (v3Release.candidates ?? []).length,
         releasedCount: v3ReleasedCount,
         withheldCount: v3WithheldCount,
-        releasedCollisions: 0,
+        wave76ReleasedCohortMatches: 19,
+        excludedMutuallyExclusiveAlternativeCount: 1,
+        excludedMutuallyExclusiveAlternativeUnitId: 'P2:loc_ton:dien_trach:3',
         withheldCellOverlaps: 1,
         withheldOverlapUnitId: 'P2:loc_ton:dien_trach:1',
-        netNewUnregisteredCells: 18,
-        withheldSuccessorCell: 1,
-        totalNetNewCells: 19,
+        releasedCellsCovered: 19,
         totalVerifiedCohorts: 20,
       },
     },

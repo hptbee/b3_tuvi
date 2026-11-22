@@ -156,34 +156,38 @@ describe('Wave 9 MDC-SUPCTX/1 (S1-S3) release-evidence & canonical witness packa
     }
   });
 
-  it('has zero released V3 collisions (18 brand-new cells + 1 withheld P2:loc_ton:dien_trach:1 overlap) and 6 released general stars', () => {
+  it('reconciles Wave 9 cohorts against post-Wave-7.6 v3-release.v1.json (19 released units across 19 cells + P2:loc_ton:dien_trach:1 withheld, :3 excluded) and 6 released general stars', () => {
     const v3Release = readJson(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'));
     const v3ByCell = new Map();
     for (const rec of v3Release.candidates ?? []) {
       const decoded = decodeV3RecordCell(rec);
       if (!v3ByCell.has(decoded.cell)) v3ByCell.set(decoded.cell, []);
-      v3ByCell.get(decoded.cell).push({ ...decoded, candidateId: rec.candidateId, publication: rec.publication });
+      v3ByCell.get(decoded.cell).push({
+        candidateId: rec.candidateId,
+        unitId: decoded.unitId,
+        publication: rec.publication,
+        palace: decoded.palace,
+        starId: decoded.starId,
+      });
     }
 
     const distinctCells = new Set();
     for (const entry of pkg.candidatesVerification) {
       distinctCells.add(entry.cell);
       const records = v3ByCell.get(entry.cell) ?? [];
-      for (const r of records) {
-        assert.notEqual(r.publication, 'released', `Released collision on ${entry.cell}`);
-      }
+      assert.equal(entry.v3Overlap.cellInV3, true);
       if (entry.cell === 'loc_ton:dien_trach') {
-        assert.equal(records.length, 1);
-        assert.equal(records[0].unitId, 'P2:loc_ton:dien_trach:1');
-        assert.equal(records[0].publication, 'withheld');
-        assert.equal(entry.v3Overlap.cellInV3, true);
-        assert.equal(entry.v3Overlap.existingRecords.length, 1);
-        assert.equal(entry.v3Overlap.existingRecords[0].unitId, 'P2:loc_ton:dien_trach:1');
-        assert.equal(entry.v3Overlap.existingRecords[0].publication, 'withheld');
+        assert.equal(records.length, 2);
+        const withheld1 = records.find((r) => r.unitId === 'P2:loc_ton:dien_trach:1');
+        const released2 = records.find((r) => r.unitId === 'P2:loc_ton:dien_trach:2');
+        assert.equal(withheld1?.publication, 'withheld');
+        assert.equal(released2?.publication, 'released');
+        assert.deepEqual(entry.v3Overlap.existingRecords, records);
       } else {
-        assert.equal(records.length, 0, `Expected brand-new cell ${entry.cell} to be absent from v3-release.v1.json`);
-        assert.equal(entry.v3Overlap.cellInV3, false);
-        assert.deepEqual(entry.v3Overlap.existingRecords, []);
+        assert.equal(records.length, 1, `Expected Wave 7.6 released record for ${entry.cell}`);
+        assert.equal(records[0].unitId, entry.unitId);
+        assert.equal(records[0].publication, 'released');
+        assert.deepEqual(entry.v3Overlap.existingRecords, records);
       }
     }
     assert.equal(distinctCells.size, 19);
@@ -279,36 +283,52 @@ describe('Wave 9 MDC-SUPCTX/1 (S1-S3) release-evidence & canonical witness packa
     assert.equal(pkg.remaining110Accounting.unlockableUnderSupctxS1S3Alone, 0);
   });
 
-  it('replays conflictFree18NewCells, variantA_exclusion19Cells, and variantB_adverseOnly19Cells through preflightSupportingBatches', () => {
+  it('replays conflictFree18NewCells, variantA_exclusion19Cells, and variantB_adverseOnly19Cells through preflightSupportingBatches against post-Wave-7.6 v3-release.v1.json', () => {
     const r18 = preflightSupportingBatches({
       repoRoot: REPO_ROOT,
       inlineBatches: pkg.anti1PatchHandoff.conflictFree18NewCells.batchSlices,
     });
     assert.equal(r18.validationOk, true);
     assert.deepEqual(r18.errors, []);
-    assert.equal(r18.hasConflicts, false);
-    assert.deepEqual(r18.conflicts, []);
-    assert.equal(r18.preflightValid, true);
-    assert.equal(r18.promotionAuthorized, true);
+    assert.equal(r18.hasConflicts, true);
+    assert.equal(r18.conflicts.length, 18);
+    assert.deepEqual([...new Set(r18.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
+    assert.equal(r18.preflightValid, false);
+    assert.equal(r18.summary.contractDecisionsUnlockedCount, 18);
     assert.equal(r18.summary.releaseEligiblePostAuthorityCount, 18);
 
-    for (const [label, variant] of [
-      ['variantA_exclusion19Cells', pkg.anti1PatchHandoff.variantA_exclusion19Cells],
-      ['variantB_adverseOnly19Cells', pkg.anti1PatchHandoff.variantB_adverseOnly19Cells],
-    ]) {
-      const res = preflightSupportingBatches({
-        repoRoot: REPO_ROOT,
-        inlineBatches: variant.batchSlices,
-      });
-      assert.equal(res.validationOk, true, `${label} must pass candidate validation`);
-      assert.deepEqual(res.errors, [], `${label} must have 0 validation errors`);
-      assert.equal(res.summary.contractDecisionsUnlockedCount, 19);
-      assert.equal(res.summary.releaseEligiblePostAuthorityCount, 19);
-      assert.equal(res.conflicts.length, 1, `${label} must report only the single withheld supersession notice`);
-      assert.equal(res.conflicts[0].code, 'V3_REGISTERED_WITHHELD_CELL_OVERLAP');
-      assert.equal(res.conflicts[0].cell, 'loc_ton:dien_trach');
-      assert.match(res.conflicts[0].detail, /P2:loc_ton:dien_trach:1/);
-      assert.match(res.conflicts[0].detail, /declared supersedes/);
-    }
+    const rVarA = preflightSupportingBatches({
+      repoRoot: REPO_ROOT,
+      inlineBatches: pkg.anti1PatchHandoff.variantA_exclusion19Cells.batchSlices,
+    });
+    assert.equal(rVarA.validationOk, true);
+    assert.deepEqual(rVarA.errors, []);
+    assert.equal(rVarA.hasConflicts, true);
+    assert.equal(rVarA.summary.contractDecisionsUnlockedCount, 19);
+    assert.equal(rVarA.summary.releaseEligiblePostAuthorityCount, 19);
+    assert.equal(rVarA.conflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length, 19);
+    const varAWithheld = rVarA.conflicts.filter((c) => c.code === 'V3_REGISTERED_WITHHELD_CELL_OVERLAP');
+    assert.equal(varAWithheld.length, 1);
+    assert.equal(varAWithheld[0].cell, 'loc_ton:dien_trach');
+    assert.match(varAWithheld[0].detail, /P2:loc_ton:dien_trach:1/);
+    assert.match(varAWithheld[0].detail, /declared supersedes/);
+
+    const rVarB = preflightSupportingBatches({
+      repoRoot: REPO_ROOT,
+      inlineBatches: pkg.anti1PatchHandoff.variantB_adverseOnly19Cells.batchSlices,
+    });
+    assert.equal(rVarB.validationOk, true);
+    assert.deepEqual(rVarB.errors, []);
+    assert.equal(rVarB.hasConflicts, true);
+    assert.equal(rVarB.summary.contractDecisionsUnlockedCount, 19);
+    assert.equal(rVarB.summary.releaseEligiblePostAuthorityCount, 19);
+    assert.equal(rVarB.conflicts.filter((c) => c.code === 'V3_RELEASE_UNIT_ID_COLLISION').length, 18);
+    const varBWithheld = rVarB.conflicts.filter((c) => c.code === 'V3_REGISTERED_WITHHELD_CELL_OVERLAP');
+    assert.equal(varBWithheld.length, 1);
+    assert.equal(varBWithheld[0].cell, 'loc_ton:dien_trach');
+    const varBReleasedCell = rVarB.conflicts.filter((c) => c.code === 'V3_RELEASED_CELL_OVERLAP');
+    assert.equal(varBReleasedCell.length, 1);
+    assert.equal(varBReleasedCell[0].cell, 'loc_ton:dien_trach');
+    assert.match(varBReleasedCell[0].detail, /P2:loc_ton:dien_trach:2/);
   });
 });

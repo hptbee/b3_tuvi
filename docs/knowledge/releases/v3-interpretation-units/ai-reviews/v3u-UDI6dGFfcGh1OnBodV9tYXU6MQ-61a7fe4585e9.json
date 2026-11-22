@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ",
+  "reviewedDigest": "61a7fe4585e9ad01f41012c631f0cb198b65a0bad0f86f70426c65d6d92665d3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:35Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi glosses the term \"Nhị tính\", whereas paragraphs[1] and exclusionVi translate 二姓 directly as \"hai họ\" without pairing \"nhị tính\" in parentheses; the gloss itself is accurate and causes no meaning distortion.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Round-2 editorial review PASS for P2:ta_phu:phu_mau:1 (+r1) with one LOW terminology-alignment note. Content digest, clause/context citations, and sentenceMap hashes verify cleanly. Solo condition disclosures explicitly state major-star exclusion, list all 12 supporting stars (Văn Xương, Văn Khúc, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), explain SUP_SOLO_OTHER_MINOR_PRESENT unresolved semantics and the stricter no-other-star reading, match the 4-star exclusion/zone rules under SUP-EX1/SUP-SOLO/SUP-ZONE, and disclose both open limbs ('廉貞同早刑' and '加文昌相生無刑') as unresolved. Mandatory P-D notice is intact verbatim in relationNoticeVi, both favourable and adverse polarities are preserved at full strength without certain predictions, no Han chars/internal IDs/rights claims appear in publicContent, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (0dcf4c61-27b6-4a7c-ac4a-43bb8a8e3355) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OnBodV9tYXU6MQ.json at digest 61a7fe4585e9ad01f41012c631f0cb198b65a0bad0f86f70426c65d6d92665d3 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

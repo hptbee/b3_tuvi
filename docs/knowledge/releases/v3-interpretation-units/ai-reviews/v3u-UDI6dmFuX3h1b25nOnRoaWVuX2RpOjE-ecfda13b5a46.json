@@ -1,0 +1,86 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE",
+  "reviewedDigest": "ecfda13b5a46762b85f6b313896d8c9f5c93b58543685e6103ec6563836cdd4c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:39:49Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs faithfully translates J2:702 (\"文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠安寧。\"), though exclusionVi summarizes the base reading as \"giữ vế ra ngoài gặp quý nhân phát đạt\" without echoing the accompanying \"tiểu nhân bất túc\" clause.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi asserts \"khi không có các sao này tại bản cung thì giữ vế ra ngoài gặp quý nhân phát đạt\", contradicting definition.exclusion ($.items[1]: opposite(thien_di, kinh_duong|da_la|hoa_tinh|linh_tinh|dia_khong|dia_kiep) AND unresolved(\"SUP_ZONE_OPPOSITE_ONLY\")), under which opposite-palace presence yields UNRESOLVED rather than keeping the base reading. It also presents \"ngay tại bản cung\" without disclosing that scoping the malefic exclusion to bản cung is a proposed convention not stated in J2:702.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs preserves both the favourable limb (\"gặp quý nhân mà phát đạt\") and the cautionary/adverse clauses (\"tiểu nhân bất túc\", \"kém yên ổn\") with polarity \"mixed\"; exclusionVi briefly omits \"tiểu nhân bất túc\" when referring back to the base limb.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese is accurate and natural; \"tiểu nhân bất túc\" in paragraphs[0] is kept as a classical term and immediately explained in cautionVi."
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While cautionVi neutrally explains the two interpretations of \"tiểu nhân bất túc\", it completely omits disclosing the open zone convention (MDC-SUPCTX/1#SUP-ZONE and unresolved(\"SUP_ZONE_OPPOSITE_ONLY\") in definition.exclusion), failing to acknowledge that bản cung scoping is a proposed convention with opposite-palace presence unresolved.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "No claim beyond J2:702; non-certainty disclaimer is present and no medical, mortality, fertility, or certain personal prediction appears."
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "J2:702 LF SHA-256 (a00f59f62b91b7d7a37793cf1e3709818d4e5ac9fc4381ca307c33293987e82c) and context span match derived-juan2.txt; attribution is accurate; zero Han characters, internal IDs, or rights/auth/review claims appear in publicContent; sourceAuthentication and rights remain UNRESOLVED."
+        }
+      ]
+    }
+  },
+  "summary": "Rejected: J2:702 wording, polarity, and the \"tiểu nhân bất túc\" ambiguity disclosure are accurate, but exclusionVi overstates keeping the base limb solely when malefics are absent from bản cung (conflicting with SUP_ZONE_OPPOSITE_ONLY) and cautionVi omits disclosing the proposed bản cung zone convention and unresolved opposite-palace gap.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (54bed28f-3d94-434d-8c95-7005ce74c174) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6dmFuX3h1b25nOnRoaWVuX2RpOjE.json at digest ecfda13b5a46762b85f6b313896d8c9f5c93b58543685e6103ec6563836cdd4c under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

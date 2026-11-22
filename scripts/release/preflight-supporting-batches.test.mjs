@@ -120,6 +120,42 @@ function makeValidWave5Candidate(overrides = {}) {
   return structuredClone({ ...base, ...overrides });
 }
 
+function makeUnreleasedWave5Candidate(overrides = {}) {
+  const cand = makeValidWave5Candidate({
+    unitId: 'P2:van_khuc:menh:99',
+    starId: 'van_khuc',
+    palace: 'menh',
+    ...overrides,
+  });
+  cand.conditionsAndExceptions.p2Unit = {
+    unitId: cand.unitId,
+    starId: cand.starId,
+    palace: cand.palace,
+    encodeStatus: 'READY_PENDING_DECISION',
+    requiredDecisions: [DK.SUP_EX1, DK.SUP_ZONE],
+    predicate: {
+      op: 'and',
+      items: [
+        { op: 'star_present', target: cand.palace, starId: cand.starId },
+        {
+          op: 'supctx_zone_tail',
+          target: cand.palace,
+          hostStarId: cand.starId,
+          verb: 'gia',
+          tailStars: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'],
+        },
+      ],
+    },
+  };
+  cand.witnesses = {
+    engineCastControls: {
+      positive: { input: { name: 'c', day: 1, month: 4, year: 1990, hour: 0, gender: 'nam' } },
+      negative: { input: { name: 'c', day: 5, month: 1, year: 1984, hour: 0, gender: 'nam' } },
+    },
+  };
+  return cand;
+}
+
 function makeWave5Batch(candidates) {
   return {
     schema: WAVE5_BATCH_SCHEMA,
@@ -190,7 +226,7 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
 });
 
 test('Wave 5 b3.supporting-wave5-release-batch/1 schema passes preflight cleanly and supports multi-line span SHA-256 digests', () => {
-  const cand1 = makeValidWave5Candidate();
+  const cand1 = makeUnreleasedWave5Candidate();
   const spanLines = `${J2_LINES[701]}\n${J2_LINES[702]}`;
   const cand2 = makeValidWave5Candidate({
     unitId: 'P2:ta_phu:quan_loc:99',
@@ -282,13 +318,13 @@ test('Forged, mock, boolean, plain-object, Set, unfrozen, and SIMULATED_ADOPTION
   const withGenuine = preflightSupportingBatches({
     repoRoot: ROOT,
     authority: realAuth.capability,
-    inlineBatches: [{ label: 'genuine.json', document: makeWave5Batch([makeValidWave5Candidate()]) }],
+    inlineBatches: [{ label: 'genuine.json', document: makeWave5Batch([makeUnreleasedWave5Candidate()]) }],
   });
   assert.equal(withGenuine.preflightValid, true);
   assert.equal(withGenuine.promotionAuthorized, true);
 
-  const unadoptedCand = makeValidWave5Candidate({ unitId: 'P2:van_xuong:thien_di:98' });
-  unadoptedCand.conditionsAndExceptions.p2Unit.unitId = 'P2:van_xuong:thien_di:98';
+  const unadoptedCand = makeUnreleasedWave5Candidate({ unitId: 'P2:van_khuc:menh:98' });
+  unadoptedCand.conditionsAndExceptions.p2Unit.unitId = 'P2:van_khuc:menh:98';
   unadoptedCand.conditionsAndExceptions.p2Unit.requiredDecisions = [DK.SUP_XIANGSHENG, DK.SUP_EX1, DK.SUP_ZONE];
   const withUnadopted = preflightSupportingBatches({
     repoRoot: ROOT,
@@ -553,13 +589,25 @@ test('CLI supports --json, exits 2 on --require-active-authority under live AUTH
   assert.match(ioMock.getErr(), /FORGED_OR_INVALID_AUTHORITY_REJECTED/);
 });
 
-test('All Wave 5 release batches A-K (89 cohorts) pass preflight with 0 errors/conflicts, and A-M (99 cohorts) have 0 validation errors with exact overlap detection', () => {
+test('All Wave 5 release batches C-K (71 cohorts) pass preflight with 0 errors/conflicts, A-K (89 cohorts) detect the 18 Wave 7.6 released collisions, and A-M (99 cohorts) have 0 validation errors with exact overlap detection', () => {
   const batchesDir = path.join(ROOT, 'docs/engineering/release-preparation/supporting-wave5-batches');
   const allBatchDirs = fs.readdirSync(batchesDir).filter((d) => /^batch-[a-m]-/.test(d)).sort();
   assert.equal(allBatchDirs.length, 13);
   const allBatchPaths = allBatchDirs.map((d) => path.join('docs/engineering/release-preparation/supporting-wave5-batches', d, 'batch.v1.json'));
 
   const cache = createChartCastCache();
+  const resCK = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: allBatchPaths.slice(2, 11),
+    chartCache: cache,
+  });
+  assert.equal(resCK.summary.candidateCount, 71);
+  assert.deepEqual(resCK.errors, []);
+  assert.deepEqual(resCK.conflicts, []);
+  assert.equal(resCK.preflightValid, true);
+  assert.equal(resCK.promotionAuthorized, false);
+  assert.equal(resCK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+
   const resAK = preflightSupportingBatches({
     repoRoot: ROOT,
     inputs: allBatchPaths.slice(0, 11),
@@ -567,10 +615,11 @@ test('All Wave 5 release batches A-K (89 cohorts) pass preflight with 0 errors/c
   });
   assert.equal(resAK.summary.candidateCount, 89);
   assert.deepEqual(resAK.errors, []);
-  assert.deepEqual(resAK.conflicts, []);
-  assert.equal(resAK.preflightValid, true);
-  assert.equal(resAK.promotionAuthorized, false);
-  assert.equal(resAK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(resAK.validationOk, true);
+  assert.equal(resAK.hasConflicts, true);
+  assert.equal(resAK.preflightValid, false);
+  assert.equal(resAK.conflicts.length, 18);
+  assert.deepEqual([...new Set(resAK.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
 
   const resAM = preflightSupportingBatches({
     repoRoot: ROOT,

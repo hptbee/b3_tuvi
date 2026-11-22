@@ -108,6 +108,15 @@ function collectSeedInputs() {
             gender: Number(match[5]),
         });
     }
+    // Positive ENGINE_CAST witness controls for Wave 7.1 SUP-SOLO supporting contextual units:
+    for (const supSoloInput of [
+        { day: 1, month: 2, year: 1992, hour: 6, gender: 1 },   // P2:huu_bat:phu_mau:1
+        { day: 5, month: 1, year: 1992, hour: 18, gender: 1 },  // P2:huu_bat:tat_ach:1
+        { day: 1, month: 4, year: 1990, hour: 22, gender: -1 }, // P2:ta_phu:phu_mau:1
+        { day: 1, month: 6, year: 1987, hour: 10, gender: 1 },  // P2:ta_phu:tat_ach:1
+    ]) {
+        addInput(supSoloInput);
+    }
     return [...unique.values()];
 }
 
@@ -264,11 +273,11 @@ test('createV3Interpreter.warm() is idempotent, lazy-free, and fails closed once
     }
 });
 
-test('full 218/218 released V3 units serve on real ENGINE_CAST charts (215 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
+test('full 237/237 released V3 units serve on real ENGINE_CAST charts (234 served + 3 contract-held not_evaluable; 0/11 WITHHELD served)', () => {
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.warm(), true);
-    assert.equal(defaultV3Release.releasedCount(), 218);
-    assert.equal(releasedCandidates.length, 218);
+    assert.equal(defaultV3Release.releasedCount(), 237);
+    assert.equal(releasedCandidates.length, 237);
     assert.equal(withheldCandidates.length, 11);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
@@ -333,7 +342,7 @@ test('full 218/218 released V3 units serve on real ENGINE_CAST charts (215 serve
         .map((c) => unitIdOf(c.candidateId))
         .filter((id) => !servedUnits.has(id))
         .sort();
-    assert.equal(servedUnits.size, 215, `expected 215 served units; missing ${remainingOutsideHeld().join(', ')}`);
+    assert.equal(servedUnits.size, 234, `expected 234 served units; missing ${remainingOutsideHeld().join(', ')}`);
     assert.deepEqual(unservedReleased, [...EXPECTED_HELD_UNITS]);
 
     // Verify all 3 remaining released units honestly evaluate to not_evaluable on positive host charts

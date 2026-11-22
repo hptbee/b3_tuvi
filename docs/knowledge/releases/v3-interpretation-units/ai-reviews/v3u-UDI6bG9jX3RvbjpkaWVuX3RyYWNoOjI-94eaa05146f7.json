@@ -1,0 +1,109 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+  "reviewedDigest": "94eaa05146f78f6667d03e9d498d3b1cc274715b489edbd6c8e15c2c636bd9b1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-22T02:19:22Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] states \"(tách thành đơn vị bất lợi riêng)\", sourceDisclosureVi states \"vế gia sát tinh được tách thành đơn vị riêng\", and exclusionVi states \"chuyển sang vế bất lợi điền sản ít tụ\". Neither J2:783 (\"祿存田園多旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。\") nor the cited batch selection supports this: SUPCTX-W7-BATCH-M and lineage.unit.notes bind P2:loc_ton:dien_trach:2 as the sole selected regime under LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES, so no separate adverse unit (:3) is selected or served in V3.",
+          "locator": "publicContent.paragraphs[1]; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] and the classical limb paraphrases in paragraphs[1] accurately reflect J2:783 without verbatim Han copying; rendering \"田宅少\" as \"điền sản ít tụ\" adds the verb \"tụ\" while preserving the adverse sense.",
+          "locator": "publicContent.paragraphs; TT3-LOC_TON-DIEN_TRACH-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi restricts the six-malefic exclusion to \"ngay tại bản cung\" and completely omits definition.exclusion.$.items[1] (presence of any of the six malefics in the opposite palace triggering unresolved SUP_ZONE_OPPOSITE_ONLY) as well as the hai cung tam hợp non-exclusion boundary under MDC-SUPCTX/1#SUP-ZONE. Meanwhile, conditionVi uses the ambiguous parenthetical \"(hay cung đối diện chưa xác định)\" after \"không có ... tại bản cung\", which reads like a disjunctive positive condition rather than withholding the reading as unresolved when an adverse star sits in the opposite palace.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "J2:783 writes bare \"加羊陀火鈴空劫\" without specifying \"ngay tại bản cung\". Narrowing the exclusion to host presence while keeping opposite-palace presence unresolved and tam hợp non-excluding is a project convention (MDC-SUPCTX/1#SUP-EX1, #SUP-ZONE), yet none of conditionVi, exclusionVi, or cautionVi discloses that this zone boundary is a project convention rather than explicit source wording.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        },
+        {
+          "severity": "INFO",
+          "text": "definition.condition (star_present loc_ton at dien_trach) and definition.exclusion (host/opposite branches over the six source malefics kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, without hoa_ky) match J2:783 (羊陀火鈴空劫) and SUPCTX-W7-UNITS, superseding withheld P2:loc_ton:dien_trach:1.",
+          "locator": "definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] preserves the favourable polarity and strength of \"田園多旺自置\" (\"điền sản tự gây dựng, dồi dào\"), and paragraphs[1] retains both the favourable \"會吉星\" inheritance limb and the unfavourable \"加羊陀火鈴空劫田宅少\" limb without softening or amplification. exclusionVi abbreviates the base to \"vế thuận tự gây dựng\" (omitting \"dồi dào\"), which does not alter polarity.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Diacritics, grammar outside conditionVi, and classical terminology (tọa thủ, hội cát tinh, tổ nghiệp, vinh xương, sát tinh, bản cung) are accurate, with zero Han characters or raw internal IDs (J2:*, EX-1, MDC-*, snake_case tokens). However, conditionVi parenthetical \"(hay cung đối diện chưa xác định)\" is syntactically awkward/ambiguous, paragraphs[1] and sourceExplanationVi embed technical jargon (\"chưa mã hóa\", \"đơn vị bất lợi riêng\"), and sourceExplanationVi repeats unit-split notes rather than glossing classical terms.",
+          "locator": "publicContent.conditionVi; publicContent.paragraphs[1]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "cautionVi carries only a generic non-certainty disclaimer and omits both: (a) the project zone convention (MDC-SUPCTX/1#SUP-EX1, #SUP-ZONE) limiting malefic exclusion to bản cung while keeping opposite-palace presence unresolved (SUP_ZONE_OPPOSITE_ONLY) and hai cung tam hợp non-excluding/open; and (b) explicit disclosure in cautionVi that the \"會吉星承祖業榮昌\" branch is unencoded and unresolved on the chart. exclusionVi also fails to mention the opposite-palace unresolved and tam hợp scope boundaries.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Claiming \"(tách thành đơn vị bất lợi riêng)\", \"vế gia sát tinh được tách thành đơn vị riêng\", and \"chuyển sang vế bất lợi điền sản ít tụ\" misstates the actual V3 coverage gap on malefic-excluded charts: under LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES (SUPCTX-W7-BATCH-M), only :2 is selected and :3 is not registered/served.",
+          "locator": "publicContent.paragraphs[1]; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "No scientific, medical, mortality, fertility, or certain personal predictions appear, and cautionVi properly disclaims certainty about property or real estate. However, asserting that the malefic adverse limb is separated into its own unit (\"tách thành đơn vị bất lợi riêng\", \"được tách thành đơn vị riêng\") and transitions there on exclusion (\"chuyển sang vế bất lợi điền sản ít tụ\") asserts a unit split unsupported by J2:783 and contradicted by the single-regime selection in SUPCTX-W7-BATCH-M (LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES).",
+          "locator": "publicContent.paragraphs[1]; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn. All five citations in citations[] verified against on-disk SHA-256 hashes (including derived-juan2.txt lines 783 and 765-788), no rights/authentication claims appear in publicContent, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected for P2:loc_ton:dien_trach:2 (digest 94eaa05146f7...). While citation hashes verify cleanly against derived-juan2.txt J2:783, polarity of both the favourable base and unfavourable malefic limb is preserved, and no Han characters, raw internal IDs, or certain predictions appear, publicContent fails four rubric dimensions: (1) exclusionVi omits definition.exclusion.$.items[1] (opposite-palace SUP_ZONE_OPPOSITE_ONLY unresolved branch) and the hai cung tam hợp zone boundary, while conditionVi states \"(hay cung đối diện chưa xác định)\" ambiguously; (2) conditionVi, exclusionVi, and cautionVi fail to disclose that narrowing bare 加 to bản cung is a project convention under MDC-SUPCTX/1#SUP-EX1/#SUP-ZONE (and cautionVi also omits the unencoded 會吉星 gap); and (3) paragraphs[1], exclusionVi, and sourceDisclosureVi assert that the adverse malefic limb is split into a separate unit (\"tách thành đơn vị bất lợi riêng\" / \"chuyển sang vế bất lợi...\"), which is unsupported by J2:783 and contradicted by the single-regime selection in SUPCTX-W7-BATCH-M (LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES).",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session (research subagent, session 2c931599-d479-40cc-afca-dfa3dafee7ec) under carbon-high-editorial (gemini-4-carbon-high)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

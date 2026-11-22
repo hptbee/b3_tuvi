@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+  "reviewedDigest": "06dcdb3f7a14b18efc0a0d2715a6340c2aae7f46f1643e97435a255857ea54e0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-22T02:27:26Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All prior unit-split claims ('tách thành đơn vị bất lợi riêng', 'được tách thành đơn vị riêng', 'chuyển sang vế bất lợi điền sản ít tụ') and the added verb 'tụ' in 'ít tụ' have been removed. paragraphs[0] faithfully paraphrases J2:783 base '祿存田園多旺自置' ('điền sản tự gây dựng, dồi dào') and paragraphs[1] renders both '會吉星承祖業榮昌' and '加羊陀火鈴空劫田宅少' ('điền sản ít') without verbatim Han copying. sourceExplanationVi accurately glosses 'tự trí', 'tổ nghiệp', and 'vinh xương'.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "paragraphs[1] compresses both remaining J2:783 limbs into 'Cả hai vế này chưa được mã hóa thành điều kiện tự động', whereas definition.exclusion does automatically evaluate the six malefics to exclude the base (or hold opposite-palace presence unresolved); however, exclusionVi immediately clarifies this by stating the six malefics at Điền Trạch exclude the base while 'vế bất lợi điền sản ít chưa có mục luận tự động riêng'.",
+          "locator": "publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi cleanly states 'Lộc Tồn tọa thủ tại cung Điền Trạch.' matching definition.condition (removing the prior ambiguous parenthetical). exclusionVi accurately mirrors definition.exclusion: host-palace presence of Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, or Địa Kiếp (explicitly excluding Hóa Kỵ) excludes the favourable base, opposite-palace-only presence holds the result unresolved (SUP_ZONE_OPPOSITE_ONLY), and two-tam-hợp-only presence does not exclude under the adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE conventions, which both exclusionVi and cautionVi explicitly disclose as adopted project zone conventions rather than explicit source wording for bare '加'.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable base '田園多旺自置' ('điền sản tự gây dựng, dồi dào'), favourable '會吉星承祖業榮昌' ('thừa kế tổ nghiệp và vinh xương'), and unfavourable '加羊陀火鈴空劫田宅少' ('điền sản ít') all preserve exact classical polarity and strength without softening, omission, or amplification.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All publicContent fields use natural, grammatically sound, properly accented Vietnamese with clean classical glosses in sourceExplanationVi, zero Han characters, zero raw internal IDs or policy tokens, and zero markup or control characters.",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "Minor technical phrasing ('chưa được mã hóa thành điều kiện tự động' / 'chưa được mã hóa') remains in prose explanations, though without exposing raw internal identifiers.",
+          "locator": "publicContent.paragraphs[1]; publicContent.cautionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "All prior coverage-gap omissions are resolved: exclusionVi and cautionVi neutrally disclose (a) that bare 'gia' is scoped by adopted project zone convention with host exclusion, opposite-palace unresolved, and open/non-excluding two-tam-hợp scope; (b) that the '會吉星承祖業榮昌' limb is unencoded so the base is not unconditional; and (c) that the adverse 'điền sản ít' limb has no separate automatic reading unit ('chưa có mục luận tự động riêng'), correcting the prior false unit-split claim.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; publicContent.paragraphs[1]"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Prior unsupported unit-split and transition assertions are completely eliminated, cautionVi explicitly disclaims certainty about real estate or assets, and no medical, mortality, fertility, or scientific claims appear.",
+          "locator": "publicContent.cautionVi; publicContent.paragraphs"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn. All five citations in citations[] (including derived-juan2.txt J2:783 and J2:765-788), contentDigest 06dcdb3f7a14..., and all eight editorialDefinition.sentenceMap hashes verified against on-disk bytes; no rights or authentication claims appear in publicContent, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; citations; definition"
+        }
+      ]
+    }
+  },
+  "summary": "Approved for P2:loc_ton:dien_trach:2 (+r1, digest 06dcdb3f7a14b18efc0a0d2715a6340c2aae7f46f1643e97435a255857ea54e0). All prior Round-1 rejection findings (94eaa05146f7) are genuinely resolved without introducing new defects: the unsupported unit-split claims and added 'tụ' verb are removed; conditionVi cleanly states host placement; exclusionVi and cautionVi accurately align with definition.exclusion (six malefics excluding Hóa Kỵ, host exclusion, opposite-palace SUP_ZONE_OPPOSITE_ONLY unresolved, and two-tam-hợp non-excluding) while explicitly disclosing the adopted project zone convention for bare 'gia', the unencoded '會吉星' limb, and the lack of a separate automatic reading for 'điền sản ít'. All citation SHA-256 hashes, sentenceMap hashes, and contentDigest verify cleanly; base and adverse polarities are preserved; no Han characters, internal IDs, or certain predictions appear in publicContent; and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity subagent editorial review session (research subagent, session 369cac46-16ad-430c-a4ba-ab2da73b9eae) under carbon-high-editorial (gemini-4-carbon-high)",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

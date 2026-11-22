@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "374c4f75152056e83e3ac5c507dea907ecdb74f453e16360c84f0b92aa62216d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:33Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Round-2 editorial review PASS for P2:ta_phu:dien_trach:1 (+r1). Content digest, clause/context citations, and sentenceMap hashes verify cleanly. Over-amplified wording was removed so 'hội cát tinh thì nhiều' faithfully reflects '會吉星多', and both exclusionVi and cautionVi explicitly disclose that '會吉星' is unencoded and unresolved on the chart while accurately describing the 6-star exclusion and SUP-EX1/SUP-ZONE zone rules. Base 'có tổ nghiệp' and adverse 'thoái tổ, ruộng đất ít' limbs preserve exact polarity, no Han chars/internal IDs/certain predictions appear in publicContent, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (0dcf4c61-27b6-4a7c-ac4a-43bb8a8e3355) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OmRpZW5fdHJhY2g6MQ.json at digest 374c4f75152056e83e3ac5c507dea907ecdb74f453e16360c84f0b92aa62216d under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

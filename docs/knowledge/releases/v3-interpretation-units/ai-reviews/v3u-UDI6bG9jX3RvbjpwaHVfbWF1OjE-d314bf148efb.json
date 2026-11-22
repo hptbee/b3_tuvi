@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE",
+  "reviewedDigest": "d314bf148efb4ea3acf9ef80b93ba4aa73c55fb8a353416ddefbef30f5a1c6d5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:31Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Round-2 editorial review PASS for P2:loc_ton:phu_mau:1 (+r1). Content digest, clause/context citations, and all 8 sentenceMap hashes verify cleanly. conditionVi, exclusionVi, and cautionVi faithfully reflect loc_ton in phu_mau and the 6-star exclusion/zone convention (bản cung exclusion, opposite-only unresolved, tam hợp not excluded with open scope disclosed). Base favourable ('không hình khắc') and adverse ('sớm phá tài sản của cha, có hình thương, không tự lập được gia kế') polarities are preserved in full, mandatory P-D notice is intact verbatim in relationNoticeVi, no Han characters/internal IDs/certain predictions appear in publicContent, and sourceAuthentication/rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (0dcf4c61-27b6-4a7c-ac4a-43bb8a8e3355) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6bG9jX3RvbjpwaHVfbWF1OjE.json at digest d314bf148efb4ea3acf9ef80b93ba4aa73c55fb8a353416ddefbef30f5a1c6d5 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

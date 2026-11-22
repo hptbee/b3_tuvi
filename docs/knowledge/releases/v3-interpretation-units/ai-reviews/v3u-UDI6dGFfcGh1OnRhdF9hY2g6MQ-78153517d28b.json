@@ -1,0 +1,76 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ",
+  "reviewedDigest": "78153517d28b447572f8e625f217831f7cece1d92e4c61dde1c42d8cb9d35eb0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:50Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs, sourceExplanationVi ('bình hòa'), attributionVi, and sourceDisclosureVi faithfully paraphrase J2:680 (TT3-TA_PHU-TAT_ACH-CLAUSE; SHA-256 verified against derived-juan2.txt).",
+          "locator": "publicContent.paragraphs; TT3-TA_PHU-TAT_ACH-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "definition.exclusion encodes an opposite-palace UNRESOLVED branch ($.items[1]: opposite(tat_ach, 6 malefics) + SUP_ZONE_OPPOSITE_ONLY), but exclusionVi describes the malefic exclusion only 'tại bản cung' and neither exclusionVi nor cautionVi mentions the opposite-palace UNRESOLVED rule.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "definition.condition requires absence of 12 specific minor stars (otherwise SUP_SOLO_OTHER_MINOR_PRESENT UNRESOLVED) in addition to no main star, yet exclusionVi states only 'Chỉ xét vế đơn thủ khi cung Tật Ách không có chính tinh đồng cung' and cautionVi hides the 12 minor stars behind an undisclosed 'danh sách đối chiếu' without naming them or stating that their presence yields UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi uses 'đơn thủ' while paragraphs, conditionVi, and cautionVi use 'độc thủ'.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "While cautionVi discloses the stricter NO_OTHER_STAR alternative and the undefined 'cát tinh' set for '加吉星災少', publicContent fails to disclose the SUP_ZONE_OPPOSITE_ONLY opposite-palace UNRESOLVED gap and leaves the 12-star SUP_SOLO_OTHER_MINOR_PRESENT comparison list unspecified ('danh sách đối chiếu'). Minor LOW note: cautionVi refers to 'quy ước đề xuất' and omits noting the zone convention for the malefic tail.",
+          "locator": "publicContent.cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected for P2:ta_phu:tat_ach:1. J2:680 citations hashes match, paragraphs and polarity preserve both 'bình hòa' and 'thường có tai ách', and cautionVi avoids medical diagnosis; however, exclusionVi/cautionVi omit the exclusion AST's opposite-palace UNRESOLVED arm (SUP_ZONE_OPPOSITE_ONLY) and leave the 12-minor-star SUP-SOLO condition undisclosed behind 'danh sách đối chiếu' while exclusionVi mentions only no main star.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (ad47aed4-d1fc-4a79-896c-0f3026d10836) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OnRhdF9hY2g6MQ.json at digest 78153517d28b447572f8e625f217831f7cece1d92e4c61dde1c42d8cb9d35eb0 under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

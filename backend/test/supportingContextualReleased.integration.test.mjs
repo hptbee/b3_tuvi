@@ -83,8 +83,8 @@ async function host(t) {
     };
 }
 
-test('committed state: fifteen supporting contextual units are released at their approved digests (including Wave A approvals); zero rejected/withheld', () => {
-    assert.equal(RELEASED.length, 15);
+test('committed state: thirty-four supporting contextual units are released at their approved digests (including Wave 7.6 SUPCTX); zero rejected/withheld', () => {
+    assert.equal(RELEASED.length, 34);
     for (const unitId of RELEASED) {
         const c = candidate(unitId), r = record(unitId), entry = ledger.entries.find(e => e.starId === tokenOf(unitId));
         assert.equal(c.publication, 'released', unitId); assert.equal(c.contentDigest, r.contentDigest, unitId);

@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox",
+  "reviewedDigest": "29c3f53f97cf6179183f92b381edf41ab3558b4eaa4783e81ca598ded4b09f2d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:59Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "exclusionVi labels the favourable base limb ('終身福厚安靜處世' / 'suốt đời phúc dày, sống yên tĩnh') as 'vế bình hòa', creating wording mismatch with paragraphs[0], sourceExplanationVi, and sourceDisclosureVi.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "cautionVi explicitly discloses that the six-malefic exclusion is evaluated at bản cung 'theo quy ước đề xuất' and that the auspicious-star set ('cát tinh') is unresolved, though conditionVi/exclusionVi do not explicitly name 'cung đối diện chưa xác định' for the AST's SUP_ZONE_OPPOSITE_ONLY branch.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "exclusionVi mislabels the strongly favourable base limb ('終身福厚安靜處世': 'suốt đời phúc dày, sống yên tĩnh', glossed in sourceExplanationVi as 'được hưởng nhiều điều tốt') as 'vế bình hòa' (neutral), softening its favourable polarity and strength and contradicting sourceDisclosureVi ('vế tốt lẫn vế xấu').",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi defines 'Phúc hậu' even though paragraphs[0] translates 福厚 directly as 'phúc dày' without using the term 'phúc hậu'.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Citation records in b3.ai-review-bundle/1 use sha256 with hashMethod LF_SPAN_NO_TERMINAL_LF rather than a boolean lfSha256Matches key; SHA-256 of citations[3].original matches clauseSha256 and locator.lfSpanSha256, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "citations[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected: paragraphs faithfully render J2:809 and cautionVi discloses the proposed bản cung convention and unresolved cát tinh set, but exclusionVi weakens the favourable base limb ('suốt đời phúc dày, sống yên tĩnh') into 'vế bình hòa' (neutral), failing polarity_preservation.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (cf0b7592-39cd-40bd-8236-cecb1715c827) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6bG9jX3RvbjpwaHVjX2R1Yzox.json at digest 29c3f53f97cf6179183f92b381edf41ab3558b4eaa4783e81ca598ded4b09f2d under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE",
+  "reviewedDigest": "7143c7030bf11bddd8564ada4c9c1cf41141e0972d5b06c0db8354c524e9c21d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:52:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved (+r1): contentDigest and sentenceMap hashes match the revised unit; citations match J2:704 and context J2:687-711; Round-1 defects resolved by aligning the base limb to 'trong lúc đi lại, bôn ba có quý nhân phù trì, phát phúc', explaining 'phù trì' and 'người dưới không đủ', and accurately stating the 4-star (Kình, Đà, Hỏa, Linh) bản cung exclusion, opposite-only unresolved status, and open tam hợp scope; zero Han chars, internal tokens, rights/auth claims, or certain predictions; sourceAuthentication and rights remain UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (9848a4a7-a1c5-44d9-bda7-e3767444346b) inspected read-only +r1 bundle .b3/ai-review/v3/v3u-UDI6dGFfcGh1OnRoaWVuX2RpOjE.json at digest 7143c7030bf11bddd8564ada4c9c1cf41141e0972d5b06c0db8354c524e9c21d under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

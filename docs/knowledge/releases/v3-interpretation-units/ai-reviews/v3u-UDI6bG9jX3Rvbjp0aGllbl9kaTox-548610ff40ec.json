@@ -1,0 +1,77 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+  "reviewedDigest": "548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-21T19:38:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both paragraphs, sourceExplanationVi, attributionVi, and sourceDisclosureVi faithfully paraphrase J2:706 (TT3-LOC_TON-THIEN_DI-CLAUSE; SHA-256 verified against derived-juan2.txt) without invention or verbatim copying.",
+          "locator": "publicContent.paragraphs; TT3-LOC_TON-THIEN_DI-CLAUSE"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and exclusionVi match the condition AST (loc_ton in thien_di) and the two-branch exclusion AST (host presence of the six malefics excludes; tam_phuong_tu_chinh presence outside host triggers SUP_ZONE_HOI_OUTSIDE_HOST UNRESOLVED; absence from all four palaces allows match). Note: 'tại bản cung hoặc trong tam phương tứ chính' in conditionVi is slightly pleonastic since bản cung is part of tam phương tứ chính, but unambiguous.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Both favourable ('cơm áo, bổng lộc được như ý') and unfavourable ('khi giao thiệp với người ngoài nhiều điều không vừa ý') limbs are preserved under polarity 'mixed'. Minor note: exclusionVi adds 'bất mãn' alongside 'không vừa ý' to gloss 多不足意, slightly sharper than paragraphs[1], though sourceExplanationVi and paragraphs keep exact 'không vừa ý'.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "exclusionVi explicitly discloses that malefics present only in the opposite palace or two tam hợp palaces keep the unit in an unresolved state, matching SUP_ZONE_HOI_OUTSIDE_HOST.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Attribution to Toàn Thư quyển 2 is accurate, publicContent contains zero Han characters, zero internal IDs, and zero rights/authentication/review claims; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; definition"
+        }
+      ]
+    }
+  },
+  "summary": "Approved for P2:loc_ton:thien_di:1. J2:706 citation hashes match derived-juan2.txt, both favourable and adverse limbs are faithfully preserved, and conditionVi/exclusionVi accurately reflect host star_present and tam_phuong_tu_chinh / SUP_ZONE_HOI_OUTSIDE_HOST semantics with zero Han characters, internal IDs, or personal predictions.",
+  "provenanceEvidence": "Independent Antigravity research subagent session (ad47aed4-d1fc-4a79-896c-0f3026d10836) inspected read-only bundle .b3/ai-review/v3/v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox.json at digest 548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba under b3-release-policy/3 and rubric b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}
