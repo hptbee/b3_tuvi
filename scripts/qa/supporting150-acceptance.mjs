@@ -11,7 +11,7 @@ class AcceptanceError extends Error {}
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const artifactPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
-const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const suite = (...files) => ['--test', '--test-reporter=tap', ...files.map(file => `backend/test/${file}.test.mjs`)];
 const checks = {
     artifact: ['backend/scripts/buildV3Release.mjs', '--check'],
