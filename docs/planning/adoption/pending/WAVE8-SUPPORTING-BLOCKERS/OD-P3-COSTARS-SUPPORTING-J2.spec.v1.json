@@ -49,12 +49,14 @@
         "j2SpanLfSha256": "e53a876f2d4cd3bcb93cce9bb5a57c7b85e2364a54254b6c6f9ca61ccc962f57",
         "j2SpanText": "火星晚年功名遂心，早年成敗，會紫微貪狼吉，陷地不美。",
         "declaredBlockerIds": [
+          "OD-D7-TEMPORAL-PROSE-01",
           "OD-P3-COSTARS",
           "OD-SUPBR-EXT-01"
         ],
         "declaredBlockedOperands": [
           "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-          "COSTAR_MAJOR_TU_VI_THAM_LANG"
+          "COSTAR_MAJOR_TU_VI_THAM_LANG",
+          "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
         ]
       },
       {
@@ -498,9 +500,6 @@
         "declaredBlockerIds": [
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
-          "OD-P3-COSTARS",
-          "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI",
           "OD-P3-COSTARS"
         ],
         "declaredBlockedOperands": [
@@ -524,9 +523,6 @@
         "j2SpanLfSha256": "2cc1246a1f3b72ec826f137e526ba50b646136c2fcc7cdd2b7dc8d8c22a01315",
         "j2SpanText": "羊陀入廟加吉星，遲娶免刑或久和，陷地早克，加日月巨機火鈴武殺，主生離。",
         "declaredBlockerIds": [
-          "MDC-SUPCTX/1#SUP-ZONE",
-          "MDC-SUPSET/1#SUP-JI",
-          "OD-P3-COSTARS",
           "MDC-SUPCTX/1#SUP-ZONE",
           "MDC-SUPSET/1#SUP-JI",
           "OD-P3-COSTARS"

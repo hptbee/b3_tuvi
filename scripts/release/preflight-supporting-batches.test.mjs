@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSimulatedAdoption } from '../../backend/src/knowledge/semantics/domainContracts/simulation.js';
 import { DK, SUPPORTING_REACHABLE_DECISION_KEYS } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
+import { evaluateSupportingPendingUnit } from '../../backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { SECTION_SCOPE_NOTICES, J2_604_NOTICE } from '../../backend/src/knowledge/v3Release/sectionScopeNotices.js';
 import {
   ANTI1_REVIEW_PACKAGE_SCHEMA,
@@ -13,10 +14,12 @@ import {
   PREFLIGHT_SCHEMA,
   WAVE5_BATCH_SCHEMA,
   buildAnti1ReviewPackage,
+  classifyPostAuthorityEligibility,
   createChartCastCache,
   preflightSupportingBatches,
   resolvePreflightAuthority,
   runPreflightCli,
+  summarizeAnti1ReviewPostAuthorityEligibility,
 } from './preflight-supporting-batches.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -117,6 +120,42 @@ function makeValidWave5Candidate(overrides = {}) {
   return structuredClone({ ...base, ...overrides });
 }
 
+function makeUnreleasedWave5Candidate(overrides = {}) {
+  const cand = makeValidWave5Candidate({
+    unitId: 'P2:van_khuc:menh:99',
+    starId: 'van_khuc',
+    palace: 'menh',
+    ...overrides,
+  });
+  cand.conditionsAndExceptions.p2Unit = {
+    unitId: cand.unitId,
+    starId: cand.starId,
+    palace: cand.palace,
+    encodeStatus: 'READY_PENDING_DECISION',
+    requiredDecisions: [DK.SUP_EX1, DK.SUP_ZONE],
+    predicate: {
+      op: 'and',
+      items: [
+        { op: 'star_present', target: cand.palace, starId: cand.starId },
+        {
+          op: 'supctx_zone_tail',
+          target: cand.palace,
+          hostStarId: cand.starId,
+          verb: 'gia',
+          tailStars: ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'],
+        },
+      ],
+    },
+  };
+  cand.witnesses = {
+    engineCastControls: {
+      positive: { input: { name: 'c', day: 1, month: 4, year: 1990, hour: 0, gender: 'nam' } },
+      negative: { input: { name: 'c', day: 5, month: 1, year: 1984, hour: 0, gender: 'nam' } },
+    },
+  };
+  return cand;
+}
+
 function makeWave5Batch(candidates) {
   return {
     schema: WAVE5_BATCH_SCHEMA,
@@ -187,7 +226,7 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
 });
 
 test('Wave 5 b3.supporting-wave5-release-batch/1 schema passes preflight cleanly and supports multi-line span SHA-256 digests', () => {
-  const cand1 = makeValidWave5Candidate();
+  const cand1 = makeUnreleasedWave5Candidate();
   const spanLines = `${J2_LINES[701]}\n${J2_LINES[702]}`;
   const cand2 = makeValidWave5Candidate({
     unitId: 'P2:ta_phu:quan_loc:99',
@@ -279,13 +318,13 @@ test('Forged, mock, boolean, plain-object, Set, unfrozen, and SIMULATED_ADOPTION
   const withGenuine = preflightSupportingBatches({
     repoRoot: ROOT,
     authority: realAuth.capability,
-    inlineBatches: [{ label: 'genuine.json', document: makeWave5Batch([makeValidWave5Candidate()]) }],
+    inlineBatches: [{ label: 'genuine.json', document: makeWave5Batch([makeUnreleasedWave5Candidate()]) }],
   });
   assert.equal(withGenuine.preflightValid, true);
   assert.equal(withGenuine.promotionAuthorized, true);
 
-  const unadoptedCand = makeValidWave5Candidate({ unitId: 'P2:van_xuong:thien_di:98' });
-  unadoptedCand.conditionsAndExceptions.p2Unit.unitId = 'P2:van_xuong:thien_di:98';
+  const unadoptedCand = makeUnreleasedWave5Candidate({ unitId: 'P2:van_khuc:menh:98' });
+  unadoptedCand.conditionsAndExceptions.p2Unit.unitId = 'P2:van_khuc:menh:98';
   unadoptedCand.conditionsAndExceptions.p2Unit.requiredDecisions = [DK.SUP_XIANGSHENG, DK.SUP_EX1, DK.SUP_ZONE];
   const withUnadopted = preflightSupportingBatches({
     repoRoot: ROOT,
@@ -550,13 +589,25 @@ test('CLI supports --json, exits 2 on --require-active-authority under live AUTH
   assert.match(ioMock.getErr(), /FORGED_OR_INVALID_AUTHORITY_REJECTED/);
 });
 
-test('All Wave 5 release batches A-K (89 cohorts) pass preflight with 0 errors/conflicts, and A-M (99 cohorts) have 0 validation errors with exact overlap detection', () => {
+test('All Wave 5 release batches C-K (71 cohorts) pass preflight with 0 errors/conflicts, A-K (89 cohorts) detect the 18 Wave 7.6 released collisions, and A-M (99 cohorts) have 0 validation errors with exact overlap detection', () => {
   const batchesDir = path.join(ROOT, 'docs/engineering/release-preparation/supporting-wave5-batches');
   const allBatchDirs = fs.readdirSync(batchesDir).filter((d) => /^batch-[a-m]-/.test(d)).sort();
   assert.equal(allBatchDirs.length, 13);
   const allBatchPaths = allBatchDirs.map((d) => path.join('docs/engineering/release-preparation/supporting-wave5-batches', d, 'batch.v1.json'));
 
   const cache = createChartCastCache();
+  const resCK = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: allBatchPaths.slice(2, 11),
+    chartCache: cache,
+  });
+  assert.equal(resCK.summary.candidateCount, 71);
+  assert.deepEqual(resCK.errors, []);
+  assert.deepEqual(resCK.conflicts, []);
+  assert.equal(resCK.preflightValid, true);
+  assert.equal(resCK.promotionAuthorized, false);
+  assert.equal(resCK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+
   const resAK = preflightSupportingBatches({
     repoRoot: ROOT,
     inputs: allBatchPaths.slice(0, 11),
@@ -564,10 +615,11 @@ test('All Wave 5 release batches A-K (89 cohorts) pass preflight with 0 errors/c
   });
   assert.equal(resAK.summary.candidateCount, 89);
   assert.deepEqual(resAK.errors, []);
-  assert.deepEqual(resAK.conflicts, []);
-  assert.equal(resAK.preflightValid, true);
-  assert.equal(resAK.promotionAuthorized, false);
-  assert.equal(resAK.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(resAK.validationOk, true);
+  assert.equal(resAK.hasConflicts, true);
+  assert.equal(resAK.preflightValid, false);
+  assert.equal(resAK.conflicts.length, 18);
+  assert.deepEqual([...new Set(resAK.conflicts.map((c) => c.code))], ['V3_RELEASE_UNIT_ID_COLLISION']);
 
   const resAM = preflightSupportingBatches({
     repoRoot: ROOT,
@@ -628,3 +680,138 @@ test('Hardened INTERNAL_CODE_RE rejects CSI-D-056, CLM-01, DE-P2-01, B3-ADJ-v1-0
   }
 });
 
+test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, hoa_tinh:quan_loc:1 extended blockers, and post-authority classification', () => {
+  const batchAPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-a-supctx-ready-1/batch.v1.json';
+  const batchBPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-b-supctx-ready-2/batch.v1.json';
+  const batchMPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json';
+  const batchFPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json';
+  const wave14Path = 'docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json';
+  const wave15Path = 'docs/engineering/release-preparation/supporting-wave15-prepared-cohorts/wave15-prepared-cohorts.json';
+
+  // Defect 1: P2:linh_tinh:tai_bach:1 short-circuits notSoloMajor -> NO_MATCH (NOT_SOLO) under active SUP-SOLO
+  const bfDoc = JSON.parse(fs.readFileSync(path.join(ROOT, batchFPath), 'utf8'));
+  const w14Doc = JSON.parse(fs.readFileSync(path.join(ROOT, wave14Path), 'utf8'));
+  const linhBf = bfDoc.candidates.find((c) => c.unitId === 'P2:linh_tinh:tai_bach:1');
+  const linhW14 = w14Doc.cohorts.find((c) => c.unitId === 'P2:linh_tinh:tai_bach:1');
+  assert.ok(linhBf, 'Expected P2:linh_tinh:tai_bach:1 in batch-f');
+  assert.ok(linhW14, 'Expected P2:linh_tinh:tai_bach:1 in wave14');
+
+  const cache = createChartCastCache();
+  const soloOnly = new Set([DK.SUP_SOLO]);
+  const soloPlusBr = new Set([DK.SUP_SOLO, DK.SUP_BR]);
+
+  for (const [label, p2Unit, ctrls] of [
+    ['batch-f', linhBf.conditionsAndExceptions.p2Unit, linhBf.witnesses.engineCastControls],
+    ['wave14', linhW14.p2Unit, linhW14.engineCastControls],
+  ]) {
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.notSoloMajor).chart, active: soloOnly }),
+      { status: 'NO_MATCH', reasons: ['NOT_SOLO'] },
+      `${label}: notSoloMajor must short-circuit to NO_MATCH under active SUP-SOLO`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.soloUnresolved).chart, active: soloOnly }),
+      { status: 'UNRESOLVED', reasons: ['BRIGHTNESS_NO_J2_TABLE:LINH_TINH'], key: 'BRIGHTNESS_NO_J2_TABLE' },
+      `${label}: soloUnresolved must stay UNRESOLVED under active SUP-SOLO`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.soloUnresolved).chart, active: soloPlusBr }),
+      { status: 'UNRESOLVED', reasons: ['BRIGHTNESS_NO_J2_TABLE:LINH_TINH'], key: 'BRIGHTNESS_NO_J2_TABLE' },
+      `${label}: soloUnresolved must stay UNRESOLVED even under SUP-SOLO + SUP-BR`,
+    );
+    assert.deepEqual(
+      evaluateSupportingPendingUnit({ p2Unit, chart: cache.cast(ctrls.negative).chart, active: soloOnly }),
+      { status: 'NO_MATCH', reasons: ['HOST_ABSENT:linh_tinh@tai_bach'] },
+      `${label}: negative must evaluate NO_MATCH`,
+    );
+  }
+
+  // Defect 2 & Defect 3: P2:hoa_tinh:quan_loc:1 extended blockers + post-authority classification under live #859 authority
+  const pfCleanAndF = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: [batchAPath, batchBPath, batchMPath, batchFPath],
+    chartCache: cache,
+  });
+  assert.deepEqual(pfCleanAndF.authority.activeSupportingDecisions, [
+    DK.SUP_EX1,
+    DK.SUP_SOLO,
+    DK.SUP_ZONE,
+  ]);
+  assert.equal(pfCleanAndF.summary.contractDecisionsUnlockedCount, 28);
+  assert.equal(pfCleanAndF.summary.authorityUnlockedCount, 28);
+  assert.equal(pfCleanAndF.summary.releaseEligiblePostAuthorityCount, 20);
+
+  const fCandidates = pfCleanAndF.candidates.filter((c) => c.inputPath === batchFPath);
+  assert.equal(fCandidates.length, 10);
+  for (const c of fCandidates) {
+    assert.ok(c.extraRegistrationBlockers.length > 0, `${c.unitId} in batch-f must declare extraRegistrationBlockers`);
+    assert.equal(c.releaseEligiblePostAuthority, false, `${c.unitId} in batch-f must remain fail-closed (not releaseEligiblePostAuthority)`);
+  }
+  const hoaBfPreflight = fCandidates.find((c) => c.unitId === 'P2:hoa_tinh:quan_loc:1');
+  assert.deepEqual(hoaBfPreflight.extraRegistrationBlockers, [
+    'OD-D7-TEMPORAL-PROSE-01',
+    'OD-P3-COSTARS',
+    'OD-SUPBR-EXT-01',
+  ]);
+  assert.ok(hoaBfPreflight.extraBlockedOperands.includes('TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN'));
+
+  const pfW15 = preflightSupportingBatches({ repoRoot: ROOT, inputs: [wave15Path], chartCache: cache });
+  assert.equal(pfW15.preflightValid, true);
+  assert.equal(pfW15.summary.contractDecisionsUnlockedCount, 2);
+  assert.equal(pfW15.summary.authorityUnlockedCount, 2);
+  assert.equal(pfW15.summary.releaseEligiblePostAuthorityCount, 0);
+  const hoaW15Preflight = pfW15.candidates.find((c) => c.unitId === 'P2:hoa_tinh:quan_loc:1');
+  assert.deepEqual(hoaW15Preflight.extraRegistrationBlockers, [
+    'OD-D7-TEMPORAL-PROSE-01',
+    'OD-P3-COSTARS',
+    'OD-SUPBR-EXT-01',
+  ]);
+  assert.ok(hoaW15Preflight.extraBlockedOperands.includes('TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN'));
+
+  const wave7Clean20 = pfCleanAndF.candidates.filter((c) =>
+    c.inputPath === batchAPath
+    || c.inputPath === batchBPath
+    || (c.inputPath === batchMPath && (c.unitId === 'P2:loc_ton:dien_trach:2' || c.unitId === 'P2:loc_ton:dien_trach:3')),
+  );
+  assert.equal(wave7Clean20.length, 20);
+
+  let cleanUnlocked = 0;
+  let cleanReleaseEligible = 0;
+  for (const c of wave7Clean20) {
+    const cls = classifyPostAuthorityEligibility({
+      effectiveRequiredDecisions: c.effectiveRequiredDecisions,
+      missingDecisions: [],
+      hasUnresolvedLeaf: c.hasUnresolvedLeaf,
+      extraBlockedOperands: c.extraBlockedOperands,
+      extraRegistrationBlockers: c.extraRegistrationBlockers,
+    });
+    if (cls.contractDecisionsUnlocked) cleanUnlocked += 1;
+    if (cls.releaseEligiblePostAuthority) cleanReleaseEligible += 1;
+  }
+  assert.equal(cleanUnlocked, 20);
+  assert.equal(cleanReleaseEligible, 20);
+
+  let fUnlocked = 0;
+  let fReleaseEligible = 0;
+  for (const c of fCandidates) {
+    const cls = classifyPostAuthorityEligibility({
+      effectiveRequiredDecisions: c.effectiveRequiredDecisions,
+      missingDecisions: [],
+      hasUnresolvedLeaf: c.hasUnresolvedLeaf,
+      extraBlockedOperands: c.extraBlockedOperands,
+      extraRegistrationBlockers: c.extraRegistrationBlockers,
+    });
+    if (cls.contractDecisionsUnlocked) fUnlocked += 1;
+    if (cls.releaseEligiblePostAuthority) fReleaseEligible += 1;
+  }
+  assert.equal(fUnlocked, 10);
+  assert.equal(fReleaseEligible, 0);
+
+  const pkgBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfCleanAndF);
+  assert.equal(pkgBreakdown.contractDecisionsUnlockedCount, 28);
+  assert.equal(pkgBreakdown.authorityUnlockedCount, 28);
+  assert.equal(pkgBreakdown.releaseEligiblePostAuthorityCount, 20);
+  const pkgFull = buildAnti1ReviewPackage(pfCleanAndF);
+  assert.equal(pkgFull.counts.authorityUnlockedCandidates, 28);
+  assert.equal(pkgFull.packageSha256, buildAnti1ReviewPackage({ repoRoot: ROOT, inputs: [batchAPath, batchBPath, batchMPath, batchFPath], chartCache: cache }).packageSha256);
+});

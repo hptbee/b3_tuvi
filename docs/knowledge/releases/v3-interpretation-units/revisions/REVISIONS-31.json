@@ -1542,6 +1542,116 @@
         }
       ],
       "rationale": "Sửa exclusionVi và cautionVi theo kết quả kiểm duyệt vòng 1: giữ kèm vế \"tiểu nhân bất túc\" khi nhắc vế nền và công bố rõ quy ước vùng với trạng thái chưa xác định khi sáu sao ở cung đối diện."
+    },
+    {
+      "starId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
+      "baseDigest": "94eaa05146f78f6667d03e9d498d3b1cc274715b489edbd6c8e15c2c636bd9b1",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI-94eaa05146f7.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào.",
+          "Câu sách còn nêu thêm hai vế khác: hội cát tinh thì thừa kế tổ nghiệp và vinh xương; gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì điền sản ít. Cả hai vế này chưa được mã hóa thành điều kiện tự động nên được nêu rõ nguyên ý để đối chiếu."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Khi tại cung Điền Trạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp (không tính Hóa Kỵ) thì vế nền thuận lợi tự gây dựng bị loại trừ; vế bất lợi điền sản ít chưa có mục luận tự động riêng. Khi một hoặc nhiều trong sáu sát tinh này chỉ nằm ở cung đối diện thì kết quả giữ trạng thái chưa xác định; khi chỉ nằm ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không loại trừ vế nền theo quy ước vùng đã thông qua của dự án.",
+        "cautionVi": "Lời sách cổ chỉ mang tính tham khảo theo truyền thống, không phải khẳng định chắc chắn về nhà đất hay tài sản. Nguồn chỉ viết chung chữ “gia” mà không chỉ rõ bản cung hay cung chiếu; việc giới hạn loại trừ tại bản cung, giữ trạng thái chưa xác định khi sát tinh chỉ ở cung đối diện và không loại trừ khi chỉ ở hai cung tam hợp là quy ước vùng đã thông qua của dự án (phạm vi tam hợp còn bỏ ngỏ được nêu minh bạch). Ngoài ra, vế hội cát tinh thừa kế tổ nghiệp vinh xương chưa được mã hóa thành điều kiện tự động nên vế nền không được xem là vô điều kiện.",
+        "detailVi": "“Tự trí” là tự tay gây dựng điền sản; “tổ nghiệp” là sản nghiệp của ông bà, cha mẹ để lại; “vinh xương” là hưng thịnh, vẻ vang.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn nằm ngay trong cung Điền Trạch; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải câu Lộc Tồn ở cung Điền Trạch trong quyển 2; giữ đủ cả ba vế của câu (vế nền tự gây dựng điền sản dồi dào, vế hội cát tinh thừa kế tổ nghiệp vinh xương và vế gia sáu sát tinh khiến điền sản ít), đồng thời nêu rõ các vế chưa được mã hóa."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e5c5d5aa8fb84c883a09221d4042be54c19430202a07b807d08f150532cd98d5",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5d6ea5b04f60d54143635d5b72c8d3d773f09631ad3ddcf35dc16426166aa556",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "e05dbeccf21e60653c6049dbfe254fdebde10a0b8c7deacfccd2f298eda4e7f2",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "458bbc197712656e2a7e6bc3167c28054a44b3294fa0646a936fd983d012fa0e",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "61c7ad54166b2b1e67387cf65c762c8be3b10d09e1f7a9372c965ce8ab082048",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "27ed54595be9ad5399546c7d1bc059f2ea4794710327cd5a319254c1cc8e7ceb",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "d74b1f48fc4a2d7515317ea311d371c813723ae98034c17947bd8898742cebd4",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "96ec2101e6cf954258cb7cb399dea04b095c9079ce11c1fed1507ad232e5f6eb",
+          "sourceIds": [
+            "TT3-LOC_TON-DIEN_TRACH-CLAUSE",
+            "TT3-LOC_TON-DIEN_TRACH-CONTEXT",
+            "SUPCTX-W7-BATCH-M",
+            "SUPCTX-W7-UNITS",
+            "DECISION-RECORD:SUPCTX"
+          ]
+        }
+      ],
+      "rationale": "Sửa conditionVi, exclusionVi, cautionVi, paragraphs, detailVi và sourceDisclosureVi theo kết quả kiểm duyệt vòng 1 (94eaa05146f7): bỏ nhận định tách đơn vị bất lợi riêng, trình bày rõ quy ước vùng bản cung/cung đối diện chưa xác định/hai cung tam hợp và vế hội cát tinh chưa mã hóa."
     }
   ]
 }

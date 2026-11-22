@@ -183,7 +183,7 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
   }
 
   const rev31 = JSON.parse(read(REVISIONS_31_REL));
-  assert.equal(rev31.revisions.length, 14);
+  assert.equal(rev31.revisions.length, 15);
   const rev31Tokens = new Set(rev31.revisions.map((r) => r.starId));
 
   for (const baseRec of derivedRecords) {

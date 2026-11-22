@@ -11,7 +11,7 @@
   "inputs": {
     "v3Release": {
       "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "lfSha256": "2ca7029ba07d82b74f0b1fe620564dc507a19c7f6b11ce5996310c4697862201"
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
     },
     "batchManifests": [
       {
@@ -36,7 +36,7 @@
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
-        "lfSha256": "a5e75949d9c67493b7f62def26183a35a7d413d48575c9134a5f495dd6b46c11"
+        "lfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856"
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-g-supbr-ext-gated/batch.v1.json",
@@ -56,15 +56,15 @@
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
-        "lfSha256": "55b9004aaff71979c4b279846c3c753777c2bc175bb71c7566389d3bd914d6e3"
+        "lfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7"
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
-        "lfSha256": "a7c1e908ddbec33234d8448725c394e67634bf895eb25502add4626534a7c641"
+        "lfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb"
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-m-v3-sibling-successors/batch.v1.json",
-        "lfSha256": "876476a8f17dbd6ee1388477272ca5809a84bd4f71c708b3699cb2f992544ff3"
+        "lfSha256": "8c184d47129343f59eb2de67b42df43e9e92dea0ef52164462d70610dd3a5dc3"
       },
       {
         "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json",
@@ -110,7 +110,7 @@
       },
       {
         "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
-        "lfSha256": "f640086a2995cc68f6e7099d307017fbedf87bd3ea660efdb0d68c245eb100c0"
+        "lfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f"
       },
       {
         "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-SUP-J3-COMPOUND-PALACE-01.spec.v1.json",
@@ -213,6 +213,27 @@
       "validationErrorCount": 0,
       "conflictCount": 0,
       "promotionAuthorized": false
+    },
+    "post859Verification": {
+      "v2BaseRevision": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "combinedAuthorityUnlockedCount": 28,
+      "combinedPromotionAuthorized": false,
+      "tier1CombinedCleanJ2J1": {
+        "unitCount": 28,
+        "distinctCellCount": 28,
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "tier1Supctx18Base": {
+        "unitCount": 0,
+        "distinctCellCount": 0,
+        "preflightValid": false,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      }
     },
     "conflictsInvolvingP1P4": 0,
     "knownWave5Conflicts": [
@@ -435,13 +456,25 @@
   "tier1ConflictFreeSubsets": [
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:van_khuc:phu_mau:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -450,13 +483,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:da_la:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -465,6 +510,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -472,7 +522,13 @@
         "P2:da_la:tai_bach:1",
         "P2:van_khuc:no_boc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -481,13 +537,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:da_la:phuc_duc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -496,6 +564,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -503,7 +576,13 @@
         "P2:da_la:no_boc:1",
         "P2:kinh_duong:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -512,13 +591,23 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:kinh_duong:dien_trach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -527,6 +616,9 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
       "unitCount": 4,
       "conflictFreeUnitCount": 4,
       "excludedConflictUnitIds": [],
@@ -536,7 +628,13 @@
         "P2:kinh_duong:quan_loc:1",
         "P2:kinh_duong:tai_bach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -545,6 +643,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 5,
       "conflictFreeUnitCount": 0,
       "excludedConflictUnitIds": [
@@ -555,10 +658,16 @@
         "P2:van_xuong:tat_ach:1"
       ],
       "conflictFreeUnitIds": [],
-      "livePreflight": null
+      "pre859Preflight": null,
+      "post859Preflight": null
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPGRP/1#SUP-GRP|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 2,
       "excludedConflictUnitIds": [],
@@ -566,7 +675,13 @@
         "P2:van_khuc:huynh_de:1",
         "P2:van_xuong:huynh_de:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -575,6 +690,11 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 2,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [
@@ -583,7 +703,13 @@
       "conflictFreeUnitIds": [
         "P2:van_xuong:dien_trach:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -592,6 +718,10 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
       "unitCount": 14,
       "conflictFreeUnitCount": 0,
       "excludedConflictUnitIds": [
@@ -611,10 +741,16 @@
         "P2:van_xuong:thien_di:1"
       ],
       "conflictFreeUnitIds": [],
-      "livePreflight": null
+      "pre859Preflight": null,
+      "post859Preflight": null
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 3,
       "conflictFreeUnitCount": 3,
       "excludedConflictUnitIds": [],
@@ -623,7 +759,13 @@
         "P2:hoa_tinh:phu_mau:1",
         "P2:hoa_tinh:thien_di:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -632,16 +774,24 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-SOLO|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 0,
       "excludedConflictUnitIds": [
         "P2:da_la:quan_loc:1"
       ],
       "conflictFreeUnitIds": [],
-      "livePreflight": null
+      "pre859Preflight": null,
+      "post859Preflight": null
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 6,
       "conflictFreeUnitCount": 6,
       "excludedConflictUnitIds": [],
@@ -653,7 +803,13 @@
         "P2:loc_ton:tat_ach:1",
         "P2:loc_ton:tu_tuc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -662,6 +818,9 @@
     },
     {
       "dependencyGroupId": "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPGRP/1#SUP-GRP|",
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
       "unitCount": 4,
       "conflictFreeUnitCount": 4,
       "excludedConflictUnitIds": [],
@@ -671,7 +830,13 @@
         "P2:thien_khoc:menh:1",
         "P2:thien_khoc:phu_mau:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -680,13 +845,25 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:van_khuc:phuc_duc:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -695,13 +872,23 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:thien_ma:phu_the:2"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -710,13 +897,24 @@
     },
     {
       "dependencyGroupId": "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|",
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
       "unitCount": 1,
       "conflictFreeUnitCount": 1,
       "excludedConflictUnitIds": [],
       "conflictFreeUnitIds": [
         "P2:thien_ma:phu_the:1"
       ],
-      "livePreflight": {
+      "pre859Preflight": {
+        "preflightValid": true,
+        "validationErrorCount": 0,
+        "conflictCount": 0,
+        "promotionAuthorized": false
+      },
+      "post859Preflight": {
         "preflightValid": true,
         "validationErrorCount": 0,
         "conflictCount": 0,
@@ -724,6 +922,272 @@
       }
     }
   ],
+  "wave71SupctxCleanJ2Variants": {
+    "description": "Clean J2 Wave 7.1 MDC-SUPCTX/1 (S1-S3) subsets (19 net-new cells each) resolving the loc_ton:dien_trach mutual exclusion.",
+    "baseCleanUnitCount": 0,
+    "baseCleanDistinctCellCount": 0,
+    "cellConflictResolution": {
+      "cell": "loc_ton:dien_trach",
+      "mutualExclusionGroup": "LOC_TON_DIEN_TRACH_J2_783_ALTERNATIVES",
+      "supersedesHeldV3UnitId": "P2:loc_ton:dien_trach:1",
+      "wave71Alternatives": [
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:3"
+      ],
+      "deferredTier1TrioAlternative": "P2:loc_ton:dien_trach:4",
+      "mutuallyExclusive": true,
+      "rule": "Select at most one of P2:loc_ton:dien_trach:2 (Option A, exclusion) or P2:loc_ton:dien_trach:3 (Option B, adverse_only) in Wave 7.1; keep the unselected alternative excluded and keep HELD P2:loc_ton:dien_trach:1 HOLD_DO_NOT_SUBMIT."
+    },
+    "variantA_exclusion19Cells": {
+      "variantId": "variantA_exclusion19Cells",
+      "selectedLocTonUnitId": "P2:loc_ton:dien_trach:2",
+      "excludedLocTonUnitIds": [
+        "P2:loc_ton:dien_trach:3",
+        "P2:loc_ton:dien_trach:4"
+      ],
+      "supersedesV3WithheldUnitId": "P2:loc_ton:dien_trach:1",
+      "unitCount": 1,
+      "distinctCellCount": 1,
+      "netNewCellCount": 0,
+      "declaredEffectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "bySemanticDecisionSubset": {
+        "SUP-EX1+SUP-ZONE": 1
+      },
+      "semanticSubsetUnitIds": {
+        "SUP-EX1+SUP-ZONE": [
+          "P2:loc_ton:dien_trach:2"
+        ]
+      },
+      "unitIds": [
+        "P2:loc_ton:dien_trach:2"
+      ],
+      "cells": [
+        "loc_ton:dien_trach"
+      ],
+      "pre859Preflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 1,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:2"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": false,
+        "authorityUnlockedCount": 0,
+        "all19AuthorityUnlocked": false,
+        "rawPreflightConflictCount": 2,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      },
+      "post859TargetPreflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 1,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:2"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": false,
+        "authorityUnlockedCount": 1,
+        "all19AuthorityUnlocked": true,
+        "rawPreflightConflictCount": 2,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      }
+    },
+    "variantB_adverseOnly19Cells": {
+      "variantId": "variantB_adverseOnly19Cells",
+      "selectedLocTonUnitId": "P2:loc_ton:dien_trach:3",
+      "excludedLocTonUnitIds": [
+        "P2:loc_ton:dien_trach:2",
+        "P2:loc_ton:dien_trach:4"
+      ],
+      "supersedesV3WithheldUnitId": "P2:loc_ton:dien_trach:1",
+      "unitCount": 1,
+      "distinctCellCount": 1,
+      "netNewCellCount": 0,
+      "declaredEffectiveRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "bySemanticDecisionSubset": {
+        "SUP-ZONE": 1
+      },
+      "semanticSubsetUnitIds": {
+        "SUP-ZONE": [
+          "P2:loc_ton:dien_trach:3"
+        ]
+      },
+      "unitIds": [
+        "P2:loc_ton:dien_trach:3"
+      ],
+      "cells": [
+        "loc_ton:dien_trach"
+      ],
+      "pre859Preflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 1,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:3"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": false,
+        "authorityUnlockedCount": 0,
+        "all19AuthorityUnlocked": false,
+        "rawPreflightConflictCount": 2,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      },
+      "post859TargetPreflight": {
+        "authorityAvailable": true,
+        "validationErrorCount": 0,
+        "internalBatchConflictCount": 1,
+        "declaredV3WithheldSupersessionCount": 1,
+        "declaredV3WithheldSupersessions": [
+          {
+            "code": "V3_REGISTERED_WITHHELD_CELL_OVERLAP",
+            "cell": "loc_ton:dien_trach",
+            "unitIds": [
+              "P2:loc_ton:dien_trach:1",
+              "P2:loc_ton:dien_trach:3"
+            ]
+          }
+        ],
+        "conflictFreeWithinBatch": false,
+        "authorityUnlockedCount": 1,
+        "all19AuthorityUnlocked": true,
+        "rawPreflightConflictCount": 2,
+        "rawPreflightValid": false,
+        "rawPromotionAuthorized": false
+      }
+    }
+  },
+  "authorityTransitionReadiness": {
+    "pre859Baseline": {
+      "label": "PRE_859_BASELINE",
+      "v2BaseRevision": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "authorityAvailable": true,
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "trustedBaseRevisionV2": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "activeTotalDecisionCount": 17,
+      "activeSupportingKeys": [],
+      "inactiveExpectedKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "unexpectedlyActiveKeys": [],
+      "allExpectedInertKeysStayBlocked": true,
+      "unlockedPreparedCohortCount": 0,
+      "unlockedCleanPreparedCohortCount": 0,
+      "unlockedTier1ConflictFreeBaseUnitCount": 0
+    },
+    "post859Target": {
+      "label": "POST_859_TARGET",
+      "v2BaseRevision": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "authorityAvailable": true,
+      "mode": "OWNER_ADOPTION_V1_V2",
+      "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "activeTotalDecisionCount": 20,
+      "activeSupportingKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "inactiveExpectedKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "unexpectedlyActiveKeys": [],
+      "allExpectedInertKeysStayBlocked": true,
+      "unlockedPreparedCohortCount": 28,
+      "unlockedCleanPreparedCohortCount": 20,
+      "unlockedTier1ConflictFreeBaseUnitCount": 0
+    },
+    "transitionDelta": {
+      "fromV2Base": "d539bf6e1f1c0464b448273265ad5457e93b8864",
+      "toV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "activatedContract": "MDC-SUPCTX/1",
+      "activatedStatements": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "newlyActivatedKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "deferredStatementsInSameContract": [
+        "S4"
+      ],
+      "remainingInertKeys": [
+        "MDC-D2/1#D2-DIGEST",
+        "MDC-D2/1#D2-STRUCT",
+        "MDC-D2/1#D2-UNIT",
+        "MDC-D4/1#D4-A",
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA"
+      ],
+      "remainingInertContracts": [
+        "MDC-SUPCTX/1#SUP-XIANGSHENG (S4)",
+        "MDC-SUPBR/1",
+        "MDC-SUPGRP/1",
+        "MDC-SUPSET/1",
+        "MDC-D2/1",
+        "MDC-D4/1",
+        "MDC-D7/1"
+      ],
+      "governanceInvariant": "Advancing V3_DOMAIN_AUTHORITY_V2_BASE unlocks MDC-SUPCTX/1 (S1-S3) evaluation only; zero V3 units are registered or released until separate cohort registration and independent Gemini review."
+    }
+  },
   "dependencyGroups": {
     "TIER_1_CLEAN_POST_ADOPTION|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|": [
       "P2:van_khuc:phu_mau:1"
@@ -813,25 +1277,22 @@
     "TIER_1_LOCATOR_OR_PLATE_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|": [
       "P2:thien_ma:phu_the:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS": [
       "P2:van_khuc:quan_loc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01": [
       "P2:van_khuc:tai_bach:1",
       "P2:van_khuc:tat_ach:1",
       "P2:van_khuc:tu_tuc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO|OD-SUP-VERB-HAO-01": [
       "P2:kinh_duong:phuc_duc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-THAN-01+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:kinh_duong:menh:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01": [
       "P2:van_khuc:menh:1"
-    ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR|": [
-      "P2:van_khuc:dien_trach:1"
     ],
     "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR|MDC-D3/1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA+OD-SUP-QUANTITY-01+OD-SUP-VERB-HAO-01": [
       "P2:da_la:tu_tuc:1",
@@ -845,16 +1306,25 @@
       "P2:da_la:huynh_de:1",
       "P2:kinh_duong:huynh_de:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|": [
-      "P2:ta_phu:phuc_duc:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR|OD-SUP-VERB-HAO-01": [
+      "P2:van_khuc:dien_trach:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01": [
       "P2:ta_phu:tu_tuc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|": [
-      "P2:huu_bat:no_boc:1",
-      "P2:ta_phu:no_boc:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01": [
+      "P2:ta_phu:phuc_duc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01": [
+      "P2:huu_bat:no_boc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
+      "P2:ta_phu:no_boc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01": [
       "P2:van_xuong:no_boc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01": [
       "P2:loc_ton:phu_the:1"
     ],
     "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPGRP/1#SUP-GRP+MDC-SUPSET/1#SUP-JI|": [
@@ -867,63 +1337,87 @@
       "P2:ta_phu:phu_the:1",
       "P2:ta_phu:tai_bach:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01": [
+      "P2:van_khuc:phu_the:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01": [
       "P2:linh_tinh:thien_di:1",
       "P2:loc_ton:no_boc:1",
       "P2:loc_ton:tai_bach:1",
-      "P2:van_khuc:phu_the:1",
-      "P2:van_xuong:phu_mau:1",
       "P2:van_xuong:tu_tuc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|": [
-      "P2:huu_bat:quan_loc:1",
-      "P2:ta_phu:quan_loc:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01": [
+      "P2:van_xuong:phu_mau:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
+      "P2:huu_bat:quan_loc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS+OD-SUPBR-EXT-01": [
       "P2:van_xuong:phu_the:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|": [
-      "P2:hoa_tinh:no_boc:1",
-      "P2:hoa_tinh:tai_bach:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01": [
+      "P2:ta_phu:quan_loc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:linh_tinh:no_boc:1",
-      "P2:linh_tinh:quan_loc:1",
       "P2:linh_tinh:tu_tuc:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01": [
+      "P2:hoa_tinh:no_boc:1",
+      "P2:hoa_tinh:tai_bach:1",
+      "P2:linh_tinh:quan_loc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO|OD-SUPBR-EXT-01": [
       "P2:linh_tinh:tai_bach:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01": [
       "P2:linh_tinh:huynh_de:1"
     ],
     "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPGRP/1#SUP-GRP+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01": [
       "P2:hoa_tinh:phu_the:1",
       "P2:linh_tinh:phu_the:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:huu_bat:menh:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|": [
-      "P2:dia_khong:menh:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:linh_tinh:menh:1"
     ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|OD-SUP-THAN-01+OD-SUP-VERB-HAO-01": [
+      "P2:dia_khong:menh:1"
+    ],
     "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|": [
-      "P2:dia_kiep:menh:1",
+      "P2:dia_kiep:menh:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-D3-TUHOA+OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
+      "P2:van_xuong:quan_loc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:hoa_tinh:huynh_de:1",
-      "P2:kinh_duong:phu_mau:1",
-      "P2:linh_tinh:dien_trach:1",
       "P2:loc_ton:menh:1",
       "P2:ta_phu:menh:1",
-      "P2:van_xuong:menh:1",
-      "P2:van_xuong:phuc_duc:1",
-      "P2:van_xuong:quan_loc:1",
       "P2:van_xuong:tai_bach:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|": [
-      "P2:hoa_tinh:tu_tuc:1",
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01": [
+      "P2:kinh_duong:phu_mau:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
+      "P2:van_xuong:menh:1",
+      "P2:van_xuong:phuc_duc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01": [
+      "P2:linh_tinh:dien_trach:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01": [
       "P2:loc_ton:huynh_de:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
+      "P2:hoa_tinh:tu_tuc:1"
+    ],
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01": [
       "P2:hoa_tinh:menh:1"
     ],
-    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE|": [
+    "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE|OD-D7-TEMPORAL-PROSE-01+OD-P3-COSTARS+OD-SUPBR-EXT-01": [
       "P2:hoa_tinh:quan_loc:1"
     ],
     "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE|OD-SUP-THAN-01#Q1b+SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY": [
@@ -2142,7 +2636,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|OD-SUP-THAN-01+OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2176,7 +2670,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-THAN-01",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "ESSAY_BEFORE_J2_553_SCOPE",
         "QUANTITY_THRESHOLD",
@@ -2504,7 +3001,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2534,7 +3031,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
         "LIEM_SAT_PHA_LINH_COHOST",
@@ -2555,7 +3056,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2588,7 +3089,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BIRTH_REGION_DONG_NAM_XI_BEI",
         "BIRTH_YEAR_TRIAD_J2_480",
@@ -2612,7 +3117,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2643,7 +3148,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
       ],
@@ -2770,7 +3277,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE|OD-D7-TEMPORAL-PROSE-01+OD-P3-COSTARS+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2797,10 +3304,15 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-        "COSTAR_MAJOR_TU_VI_THAM_LANG"
+        "COSTAR_MAJOR_TU_VI_THAM_LANG",
+        "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
       ],
       "hasUnresolvedLeaf": true,
       "conflictFlags": [],
@@ -2817,7 +3329,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2848,7 +3360,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
       ],
@@ -2918,7 +3432,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -2949,7 +3463,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
         "TAIL_VERB_PHUNG_DONG"
@@ -3016,7 +3533,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3051,7 +3568,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "ESSAY_BEFORE_J2_553_SCOPE",
         "HAO_KY_IDENTITY",
@@ -3073,7 +3593,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3102,7 +3622,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "HAO_KY_COMPOUND"
       ],
@@ -3273,7 +3795,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3301,7 +3823,11 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
@@ -3686,7 +4212,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-THAN-01+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3722,7 +4248,12 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-THAN-01",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BIRTH_YEAR_BRANCH_SI_MU",
         "COSTAR_RELATION_SCOPE",
@@ -3791,7 +4322,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3821,7 +4352,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "QUANTITY_THRESHOLD"
       ],
@@ -3895,7 +4428,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-SOLO|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -3925,7 +4458,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "TAIL_VERB_DAC_DONG"
       ],
@@ -4197,7 +4732,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4227,7 +4762,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
@@ -4249,7 +4786,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4277,7 +4814,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
@@ -4299,7 +4838,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI+MDC-SUPSET/1#SUP-SISHA|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4333,7 +4872,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BIRTH_REGION_DONG_NAM_XI_BEI",
         "BIRTH_YEAR_TRIAD_YIN_WU_XU",
@@ -4357,7 +4900,7 @@
       "batchId": "batch-h-supset-ext-gated-1",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4388,7 +4931,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
         "HAO_KY_IDENTITY"
@@ -4514,7 +5060,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4545,7 +5091,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
@@ -4565,7 +5113,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4581,8 +5129,8 @@
       "registeredInV3Release": false,
       "interpretationAllowed": false,
       "editorialDigestSha256": "191e353f7d14d47057179d9614a6e292e260ba15409071137dc1bdf7adf6e028",
-      "p2UnitDigestSha256": "1b443c1b15815c365b4651f4db0288540d331c1634f140a51a0432cedae78414",
-      "candidateDigestSha256": "1ee394c3ee065aca54b919871854c8cb1443d4883cdb842d31c1c3b3c2b8ff61",
+      "p2UnitDigestSha256": "455dcc30f27b1c4110c343e3c5e0886fe165fa09abe9e64bba4998d722837369",
+      "candidateDigestSha256": "a0d318a2ec64221b77e51e42d03bb5bb1498588ef106bd61f00c5d1a83098305",
       "effectiveRequiredDecisions": [
         "MDC-SUPCTX/1#SUP-SOLO"
       ],
@@ -4592,7 +5140,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
       ],
@@ -4601,8 +5151,8 @@
       "witnessControlCount": 3,
       "witnessStatusesOffline": {
         "negative": "NO_MATCH",
-        "soloUnresolved": "UNRESOLVED",
-        "unresolvedHostMatch": "UNRESOLVED"
+        "notSoloMajor": "NO_MATCH",
+        "soloUnresolved": "UNRESOLVED"
       }
     },
     {
@@ -4612,7 +5162,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4643,7 +5193,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "TAIL_VERB_HUU_DONG"
       ],
@@ -4663,7 +5215,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4694,7 +5246,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
         "DUI_GONG_JI_DUO_THRESHOLD"
@@ -4871,7 +5426,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-SHA+MDC-SUPSET/1#SUP-SISHA|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4902,7 +5457,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "XIANG_SHENG_OPERAND"
       ],
@@ -4923,7 +5480,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -4956,7 +5513,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "ESSAY_BEFORE_J2_553_SCOPE",
@@ -4979,7 +5540,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5010,7 +5571,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "HAO_KY_COMPOUND"
       ],
@@ -5077,7 +5640,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-XIANGSHENG+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5106,7 +5669,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "TRIET_LO_KHONG_VONG",
         "WUKE_BASE_SEPARATION",
@@ -5225,7 +5790,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5256,7 +5821,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
         "HAO_KY_COMPOUND"
@@ -5519,7 +6086,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5552,7 +6119,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "ESSAY_BEFORE_J2_553_SCOPE",
@@ -5575,7 +6146,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5604,7 +6175,10 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "HAO_KY_IDENTITY",
         "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
@@ -5729,7 +6303,7 @@
       "batchId": "batch-i-supset-ext-gated-2",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5761,7 +6335,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807"
       ],
@@ -5781,7 +6357,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -5809,7 +6385,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
       ],
@@ -6041,7 +6619,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6073,7 +6651,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "COHOST_TU_VI_THIEN_PHU_VS_SOLO",
         "PHA_SAT_TOKEN"
@@ -6475,7 +7056,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6502,7 +7083,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPBR/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "TAIL_VERB_COU_UNRESOLVED",
         "TAIL_VERB_DONG_UNRESOLVED"
@@ -6576,7 +7159,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6609,7 +7192,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "ESSAY_BEFORE_J2_553_SCOPE",
         "HAO_KY_IDENTITY",
@@ -6735,7 +7320,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6766,7 +7351,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "HAO_KY_IDENTITY",
@@ -6844,7 +7432,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6876,7 +7464,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE"
       ],
@@ -6903,7 +7493,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6934,7 +7524,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "HAO_KY_IDENTITY"
       ],
@@ -6956,7 +7548,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -6987,7 +7579,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "CLAUSE_ATTACHMENT_OPEN"
       ],
@@ -7058,7 +7652,7 @@
       "batchId": "batch-g-supbr-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPBR/1#SUP-BR+MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7089,7 +7683,9 @@
         "MDC-SUPBR/1",
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "ODD_TOKEN_LUO_TUO"
       ],
@@ -7215,7 +7811,7 @@
       "batchId": "batch-n-pre553-menh-ext-6",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7248,7 +7844,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:VAN_XUONG",
         "ESSAY_BEFORE_J2_553_SCOPE",
@@ -7272,7 +7871,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-SOLO+MDC-SUPCTX/1#SUP-ZONE|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7301,7 +7900,9 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
       ],
@@ -7323,7 +7924,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7354,7 +7955,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
       ],
@@ -7375,7 +7978,7 @@
       "batchId": "batch-f-supctx-ext-gated",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE|OD-P3-COSTARS+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7403,7 +8006,10 @@
       "allRequiredContractsIncludingBlockers": [
         "MDC-SUPCTX/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "VAN_XUONG_XIAN_NO_J2_REFERENT"
@@ -7425,7 +8031,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7455,7 +8061,10 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "TAIL_VERB_NGO_UNRESOLVED",
         "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
@@ -7477,7 +8086,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-D3-TUHOA+OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7507,7 +8116,12 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-D3-TUHOA",
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "QUYEN_LOC_IDENTITY",
@@ -7531,7 +8145,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-P3-COSTARS+OD-SUP-VERB-HAO-01+OD-SUPBR-EXT-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7561,7 +8175,11 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ],
       "extraBlockedOperands": [
         "COSTAR_RELATION_SCOPE",
         "KONG_IDENTITY_OPEN",
@@ -7679,7 +8297,7 @@
       "batchId": "batch-j-supset-ext-gated-3",
       "sourceLayer": "PREPARED_COHORT",
       "tier": "TIER_2_EXTENDED_BLOCKER_GATED",
-      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|",
+      "dependencyGroupId": "TIER_2_EXTENDED_BLOCKER_GATED|MDC-SUPCTX/1#SUP-EX1+MDC-SUPCTX/1#SUP-ZONE+MDC-SUPSET/1#SUP-JI|OD-SUP-VERB-HAO-01",
       "sourceProvenance": {
         "sourceId": "ziwei-quanshu-iztro-transcription",
         "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
@@ -7710,7 +8328,9 @@
         "MDC-SUPCTX/1",
         "MDC-SUPSET/1"
       ],
-      "extendedBlockers": [],
+      "extendedBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ],
       "extraBlockedOperands": [
         "QUANTIFIER_GENG_DUO",
         "TAIL_VERB_HUU_UNRESOLVED"
@@ -7724,5 +8344,5 @@
       }
     }
   ],
-  "packageSha256": "1229f07693c061b8e303bde5fb4984329b0de8dd6d4b37ccdabd6adcd05def9e"
+  "packageSha256": "c0830f99d3933e9fed7d69ac9fc32af42a373e3826262fd12dbdb1a7b8a9a10d"
 }

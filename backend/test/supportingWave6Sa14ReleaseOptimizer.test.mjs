@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../src/knowledge/stars/starContent.js';
@@ -22,21 +21,21 @@ const REPORT_REL = 'docs/engineering/release-preparation/supporting-wave6-expans
 const EXPECTED_16_SUBSETS = Object.freeze([
   // [mask, unlockedCohorts, unlockedCells, cleanCohorts, cleanCells, policyCleanCohorts, policyCleanNetNewCells, orBranchCohorts, orBranchNetNewCells, allHostFailClosedCohorts]
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [1, 30, 29, 20, 19, 20, 19, 1, 1, 9],
+  [1, 30, 29, 20, 19, 20, 0, 1, 1, 9],
   [2, 5, 5, 4, 4, 4, 4, 0, 0, 1],
-  [3, 45, 44, 28, 27, 28, 27, 3, 3, 14],
+  [3, 45, 44, 28, 27, 28, 8, 3, 3, 14],
   [4, 4, 4, 4, 4, 4, 4, 0, 0, 0],
-  [5, 40, 39, 26, 25, 26, 25, 1, 1, 13],
+  [5, 40, 39, 26, 25, 26, 6, 1, 1, 13],
   [6, 9, 9, 8, 8, 8, 8, 0, 0, 1],
-  [7, 55, 54, 34, 33, 34, 33, 3, 3, 18],
+  [7, 55, 54, 34, 33, 34, 14, 3, 3, 18],
   [8, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  [9, 72, 69, 33, 30, 31, 29, 3, 3, 36],
+  [9, 72, 69, 33, 30, 31, 10, 3, 3, 36],
   [10, 5, 5, 4, 4, 4, 4, 0, 0, 1],
-  [11, 93, 90, 46, 43, 43, 41, 5, 5, 42],
+  [11, 93, 90, 46, 43, 43, 22, 5, 5, 42],
   [12, 4, 4, 4, 4, 4, 4, 0, 0, 0],
-  [13, 84, 79, 39, 36, 37, 35, 3, 3, 42],
+  [13, 84, 79, 39, 36, 37, 16, 3, 3, 42],
   [14, 9, 9, 8, 8, 8, 8, 0, 0, 1],
-  [15, 105, 100, 52, 49, 49, 47, 5, 5, 48],
+  [15, 105, 100, 52, 49, 49, 28, 5, 5, 48],
 ]);
 
 test('computeSupportingReleaseOptimization deterministically evaluates all 14 batches (105 cohorts / 100 cells) and matches committed JSON artifact byte-for-byte', () => {
@@ -56,8 +55,8 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   // Verify V3 baseline counts
   assert.equal(result.v3ReleaseBaseline.totalInventoryCells, 948);
   assert.equal(result.v3ReleaseBaseline.supportingStarCount, 79);
-  assert.equal(result.v3ReleaseBaseline.releasedSupportingCellCount, 14);
-  assert.equal(result.v3ReleaseBaseline.releasedSupportingUnitCount, 15);
+  assert.equal(result.v3ReleaseBaseline.releasedSupportingCellCount, 33);
+  assert.equal(result.v3ReleaseBaseline.releasedSupportingUnitCount, 34);
   assert.equal(result.v3ReleaseBaseline.withheldSupportingCellCount, 1);
   assert.deepEqual(result.v3ReleaseBaseline.withheldSupportingCells, ['loc_ton:dien_trach']);
   assert.equal(
@@ -82,14 +81,14 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   assert.equal(result.summary.batchCount, 14);
   assert.equal(result.summary.totalPreparedCohorts, 105);
   assert.equal(result.summary.totalDistinctPreparedCells, 100);
-  assert.equal(result.summary.netNewPreparedCellsOverV3Released, 99);
+  assert.equal(result.summary.netNewPreparedCellsOverV3Released, 80);
   assert.equal(result.summary.singleCohortRequiringAll4ContractsCount, 0);
   assert.equal(result.summary.supsetAloneUnlockedCohortCount, 0);
   assert.equal(result.summary.cleanNoUnresolvedCohorts, 52);
   assert.equal(result.summary.cleanNoUnresolvedDistinctCells, 49);
   assert.equal(result.summary.policyEligibleCleanCohorts, 49);
   assert.equal(result.summary.policyEligibleCleanDistinctCells, 47);
-  assert.equal(result.summary.policyEligibleCleanNetNewCells, 47);
+  assert.equal(result.summary.policyEligibleCleanNetNewCells, 28);
   assert.equal(result.summary.nonJ2LocatorGatedCleanCohorts, 3);
   assert.equal(result.summary.nonJ2LocatorGatedCleanDistinctCells, 2);
   assert.equal(result.summary.nonJ2LocatorGatedCleanNetNewCells, 2);
@@ -106,7 +105,9 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   assert.equal(result.summary.preflightValidationErrorCount, 0);
   assert.equal(result.summary.allWitnessesVerifiedEngineCast, true);
   assert.equal(result.summary.allEditorialEightFieldsVerified, true);
-  assert.deepEqual(result.summary.waveProgressionReleasedCells, [14, 33, 41, 55, 61, 63, 113]);
+  assert.deepEqual(result.summary.waveProgressionReleasedCells, [33, 33, 41, 55, 61, 63, 113]);
+
+  const activeSupporting = new Set(result.authority?.activeSupportingDecisions ?? []);
 
   // Verify every cohort requires 1..3 contracts (0 require all 4)
   for (const c of result.cohorts) {
@@ -116,7 +117,8 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
     assert.equal(c.registeredInV3Release, false);
     assert.equal(c.interpretationAllowed, false);
     assert.equal(c.promotionAuthorized, false);
-    assert.equal(c.liveAuthorityStatus, 'UNRESOLVED');
+    const allDecisionsActive = c.effectiveRequiredDecisions.length > 0 && c.effectiveRequiredDecisions.every((d) => activeSupporting.has(d));
+    assert.equal(c.liveAuthorityStatus, allDecisionsActive ? 'EVALUATED_UNDER_ACTIVE_AUTHORITY' : 'UNRESOLVED');
     assert.equal(c.offlineWitnessConsistent, true);
     assert.equal(c.editorialEightFieldsVerified, true);
   }
@@ -125,21 +127,17 @@ test('computeSupportingReleaseOptimization deterministically evaluates all 14 ba
   const rawCommitted = fs.readFileSync(path.join(ROOT, ARTIFACT_REL), 'utf8');
   assert.equal(rawCommitted.includes('\r\n'), false, 'optimized-release-waves.v1.json must use LF-only line endings');
   assert.equal(rawCommitted.endsWith('\n'), true, 'optimized-release-waves.v1.json must end with a trailing newline');
-  // SA-14 records a historical V3 input, while the optimizer reads the current one.
-  // Verify the historical bytes independently; compare every other field to live output.
   const committed = JSON.parse(rawCommitted);
-  const historical = execFileSync('git', ['show', '44800b3285c63ea6795ba9c40c4e77f60150b6a2:backend/src/knowledge/v3Release/v3-release.v1.json'], { cwd: ROOT, maxBuffer: 4 * 1024 * 1024 }).toString('utf8').replaceAll('\r\n', '\n');
-  assert.equal(crypto.createHash('sha256').update(historical).digest('hex'), committed.v3ReleaseBaseline.v3ReleaseLfSha256);
   const current = fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8').replaceAll('\r\n', '\n');
   assert.equal(crypto.createHash('sha256').update(current).digest('hex'), result.v3ReleaseBaseline.v3ReleaseLfSha256);
   for (const snapshot of [committed, result]) {
     const { optimizerSha256, ...payload } = snapshot;
     assert.equal(crypto.createHash('sha256').update(canonicalJson(payload)).digest('hex'), optimizerSha256);
   }
-  assert.deepEqual({ ...committed, optimizerSha256: result.optimizerSha256, v3ReleaseBaseline: { ...committed.v3ReleaseBaseline, v3ReleaseLfSha256: result.v3ReleaseBaseline.v3ReleaseLfSha256 } }, result);
+  assert.deepEqual(committed, result);
 });
 
-test('All 16 contract subsets (mask 0..15) and Wave 6.1..6.6 progression (14 -> 33 -> 41 -> 55 -> 61 -> 63 -> 113) match exact specification', () => {
+test('All 16 contract subsets (mask 0..15) and Wave 6.1..6.6 progression (33 -> 33 -> 41 -> 55 -> 61 -> 63 -> 113) match exact specification', () => {
   const result = computeSupportingReleaseOptimization({ repoRoot: ROOT });
 
   assert.equal(result.contractSubsets16.length, 16);
@@ -172,12 +170,12 @@ test('All 16 contract subsets (mask 0..15) and Wave 6.1..6.6 progression (14 -> 
   assert.equal(result.releaseWaves.length, 6);
   const [w1, w2, w3, w4, w5, w6] = result.releaseWaves;
 
-  // Wave 6.1: MDC-SUPCTX/1 alone (4 keys) -> 20 clean cohorts, +19 net-new cells (14 -> 33)
+  // Wave 6.1: MDC-SUPCTX/1 alone (4 keys) -> 20 clean cohorts (already released in Wave 7.6), +0 net-new cells (33 -> 33)
   assert.equal(w1.waveId, 'WAVE_6_1');
   assert.equal(w1.cumulativeDecisionKeyCount, 4);
   assert.equal(w1.waveCohortCount, 20);
-  assert.equal(w1.startingReleasedSupportingCells, 14);
-  assert.equal(w1.netNewReleasedCellsDelta, 19);
+  assert.equal(w1.startingReleasedSupportingCells, 33);
+  assert.equal(w1.netNewReleasedCellsDelta, 0);
   assert.equal(w1.endingReleasedSupportingCells, 33);
   assert.ok(w1.unitIds.includes('P2:loc_ton:dien_trach:2'));
   assert.ok(w1.unitIds.includes('P2:loc_ton:dien_trach:3'));

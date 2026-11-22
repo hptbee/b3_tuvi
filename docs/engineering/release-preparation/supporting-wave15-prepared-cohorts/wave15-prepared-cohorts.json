@@ -182,7 +182,12 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:loc_ton:phu_the:1",
@@ -387,7 +392,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:ta_phu:tu_tuc:1",
@@ -612,7 +620,11 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_xuong:tu_tuc:1",
@@ -776,7 +788,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:linh_tinh:tu_tuc:1",
@@ -1031,7 +1046,11 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:loc_ton:tai_bach:1",
@@ -1253,7 +1272,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:huu_bat:no_boc:1",
@@ -1518,7 +1540,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:loc_ton:no_boc:1",
@@ -1747,7 +1772,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:hoa_tinh:quan_loc:1",
@@ -1768,7 +1796,8 @@
       ],
       "extraBlockedOperands": [
         "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
-        "COSTAR_MAJOR_TU_VI_THAM_LANG"
+        "COSTAR_MAJOR_TU_VI_THAM_LANG",
+        "TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN"
       ],
       "odH5TuTucNoticeRequired": false,
       "j2_604NoticeRequired": false,
@@ -1907,7 +1936,12 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUPBR-EXT-01"
+      ]
     },
     {
       "unitId": "P2:ta_phu:phuc_duc:1",
@@ -2124,7 +2158,10 @@
             }
           ]
         }
-      }
+      },
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:van_khuc:menh:1",
@@ -2382,7 +2419,10 @@
           ]
         }
       },
-      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "extraRegistrationBlockers": [
+        "OD-SUP-VERB-HAO-01"
+      ]
     },
     {
       "unitId": "P2:loc_ton:menh:1",
@@ -2656,7 +2696,12 @@
         "widerArmCategory": "SUPSET_JI_WIDER_ARM_UNRESOLVED",
         "disclosedVi": "Lộc Tồn thuộc nhánh mở rộng (wider arm) nên không tự tính chính Lộc Tồn (và sao đồng cung nếu có) vào tập cát tinh bổ trợ."
       },
-      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      "j2FileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "extraRegistrationBlockers": [
+        "OD-P3-COSTARS",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01"
+      ]
     }
   ]
 }

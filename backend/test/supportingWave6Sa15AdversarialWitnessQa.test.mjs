@@ -497,9 +497,9 @@ test('SA-15 Test 2: All 105 Batches A-N candidates x offline ENGINE_CAST witness
   assert.equal(branchOrPositiveMatchUnitIds.size, 5, 'Expected exactly 5 branch-scoped OR positive-match cohorts');
   assert.equal(positiveMatchUnitIds.size, 57, 'Expected 52 + 5 = 57 positive-match cohorts under MDC-SUP-ALL');
   assert.equal(statusTallies.MATCH, 83, 'Expected 83 MATCH evaluations across 379 origin controls');
-  assert.equal(statusTallies.NO_MATCH, 148, 'Expected 148 NO_MATCH evaluations across 379 origin controls');
+  assert.equal(statusTallies.NO_MATCH, 149, 'Expected 149 NO_MATCH evaluations across 379 origin controls');
   assert.equal(statusTallies.EXCLUDED, 42, 'Expected 42 EXCLUDED evaluations across 379 origin controls');
-  assert.equal(statusTallies.UNRESOLVED, 106, 'Expected 106 UNRESOLVED evaluations across 379 origin controls');
+  assert.equal(statusTallies.UNRESOLVED, 105, 'Expected 105 UNRESOLVED evaluations across 379 origin controls');
 
   // 2B. Verify all 8 supplemental SUPGRP solo-counterpart negative controls (379 + 8 = 387 controls).
   const supgrpOrigin = JSON.parse(fs.readFileSync(SUPGRP_ORIGIN_PATH, 'utf8'));
@@ -1509,9 +1509,9 @@ test('SA-15 Test 11: adversarial-witness-qa-report.v1.json and ADVERSARIAL_WITNE
   assert.equal(report.summary.allHostFailClosedExtBlockedCohorts, 48);
   assert.deepEqual(report.summary.originControlStatusesUnderAll4Contracts, {
     MATCH: 83,
-    NO_MATCH: 148,
+    NO_MATCH: 149,
     EXCLUDED: 42,
-    UNRESOLVED: 106,
+    UNRESOLVED: 105,
   });
   assert.equal(report.summary.liveAuthorityActiveSupportingDecisions, 0);
   assert.equal(report.summary.liveAuthorityUnresolvedOriginControls, 387);

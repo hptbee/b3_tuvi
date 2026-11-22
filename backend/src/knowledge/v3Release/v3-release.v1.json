@@ -4,11 +4,11 @@
   "policy": "b3-release-policy/3",
   "contentVersion": "v3-interpretation-units/1",
   "derivedFrom": {
-    "packetSha256": "eacfb923f3221146b1fe140b9fb3280addd4f07d23a758e64bb36b41429e9ead",
-    "aiLedgerSha256": "0f32b04f0a02373acffe757870ec5533e2172ce353f439d146b5c86b124bc2e2",
+    "packetSha256": "fc8155edec62203cad6eb41655dcedd40606f92c556103775bbf479faca64d73",
+    "aiLedgerSha256": "ccc9b58fdc98bb3c8f191d95f91fdbcab33b58a7bf972a4c0e403ce127efddfe",
     "aiReviewersSha256": "8ee8fb173ad286d1a2bd6dc03356ba633a8f96c46904c63b258b7d8a3444471a",
     "reviewersSha256": "478b01c7ef04177d1114dcd0a5345e15bd57f7178879a1b5b1db75e236d644b3",
-    "reportsSha256": "8bee89b482236cb7e5046af0b17c1d33267907a04c9561006239d79b46171115"
+    "reportsSha256": "990ce04aa98615b95c2f6ee20944532e6535088ae8eed4c682b5881f5a0a3c1b"
   },
   "candidates": [
     {
@@ -5921,23 +5921,23 @@
     {
       "candidateId": "v3u-UDI6bG9jX3RvbjpkaWVuX3RyYWNoOjI",
       "publication": "released",
-      "contentDigest": "b007b568319a92c9abbeb19fa2a1f8f208c9b2623e5d6f3c448da782bc0bba42",
+      "contentDigest": "06dcdb3f7a14b18efc0a0d2715a6340c2aae7f46f1643e97435a255857ea54e0",
       "publicContent": {
         "starId": "loc_ton",
         "palace": "dien_trach",
         "cohostStarIds": [],
         "polarity": "favourable",
         "paragraphs": [
-          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào.",
-          "Câu nguồn còn nêu thêm trường hợp hội cát tinh thì thừa kế tổ nghiệp, vinh xương (chưa mã hóa vì chưa xác định tập cát tinh) và trường hợp gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì điền sản ít tụ (tách thành đơn vị bất lợi riêng)."
+          "Theo Toàn Thư, Lộc Tồn tọa thủ ở cung Điền Trạch chủ về điền sản tự gây dựng, dồi dào.",
+          "Câu sách còn nêu thêm hai vế khác: hội cát tinh thì thừa kế tổ nghiệp và vinh xương; gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì điền sản ít. Cả hai vế này chưa được mã hóa thành điều kiện tự động nên được nêu rõ nguyên ý để đối chiếu."
         ],
-        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Điền Trạch và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung (hay cung đối diện chưa xác định).",
-        "exclusionVi": "Khi cung Điền Trạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận tự gây dựng bị loại trừ và chuyển sang vế bất lợi điền sản ít tụ.",
-        "cautionVi": "Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải khẳng định chắc chắn về tài sản hay nhà đất.",
-        "sourceExplanationVi": "Giữ tách biệt vế thuận tự gây dựng điền sản với vế hội cát tinh (chưa mã hóa) và vế gia sát tinh bất lợi trong cùng câu nguồn cung Điền Trạch.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn nằm ngay trong cung Điền Trạch; Lộc Tồn chiếu hay hội về không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Điền Trạch.",
+        "exclusionVi": "Khi tại cung Điền Trạch có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp (không tính Hóa Kỵ) thì vế nền thuận lợi tự gây dựng bị loại trừ; vế bất lợi điền sản ít chưa có mục luận tự động riêng. Khi một hoặc nhiều trong sáu sát tinh này chỉ nằm ở cung đối diện thì kết quả giữ trạng thái chưa xác định; khi chỉ nằm ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không loại trừ vế nền theo quy ước vùng đã thông qua của dự án.",
+        "cautionVi": "Lời sách cổ chỉ mang tính tham khảo theo truyền thống, không phải khẳng định chắc chắn về nhà đất hay tài sản. Nguồn chỉ viết chung chữ “gia” mà không chỉ rõ bản cung hay cung chiếu; việc giới hạn loại trừ tại bản cung, giữ trạng thái chưa xác định khi sát tinh chỉ ở cung đối diện và không loại trừ khi chỉ ở hai cung tam hợp là quy ước vùng đã thông qua của dự án (phạm vi tam hợp còn bỏ ngỏ được nêu minh bạch). Ngoài ra, vế hội cát tinh thừa kế tổ nghiệp vinh xương chưa được mã hóa thành điều kiện tự động nên vế nền không được xem là vô điều kiện.",
+        "sourceExplanationVi": "“Tự trí” là tự tay gây dựng điền sản; “tổ nghiệp” là sản nghiệp của ông bà, cha mẹ để lại; “vinh xương” là hưng thịnh, vẻ vang.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lộc Tồn nằm ngay trong cung Điền Trạch; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Lộc Tồn.",
-        "sourceDisclosureVi": "Diễn giải vế thuận của Lộc Tồn ở cung Điền Trạch trong quyển 2; vế hội cát tinh được nêu minh bạch là chưa mã hóa và vế gia sát tinh được tách thành đơn vị riêng."
+        "sourceDisclosureVi": "Diễn giải câu Lộc Tồn ở cung Điền Trạch trong quyển 2; giữ đủ cả ba vế của câu (vế nền tự gây dựng điền sản dồi dào, vế hội cát tinh thừa kế tổ nghiệp vinh xương và vế gia sáu sát tinh khiến điền sản ít), đồng thời nêu rõ các vế chưa được mã hóa."
       },
       "provenance": {
         "sourceAuthentication": "unverified",
