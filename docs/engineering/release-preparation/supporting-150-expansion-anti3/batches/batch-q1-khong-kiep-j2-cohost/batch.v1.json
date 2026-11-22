@@ -1,0 +1,2148 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-q1-khong-kiep-j2-cohost",
+  "campaign": "supporting-150-expansion-anti3",
+  "ownerAnti": "Anti 3",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "candidateCount": 12,
+  "distinctCellCount": 12,
+  "candidates": [
+    {
+      "unitId": "P2:dia_khong:huynh_de:1",
+      "starId": "dia_khong",
+      "palace": "huynh_de",
+      "cell": "dia_khong:huynh_de",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 554,
+        "endLine": 554,
+        "lineSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "clause": "加羊陀火鈴空劫克害有則欠和。",
+        "clauseSha256": "ba5ea4e14919ec1e8475e8a75d928d419cd1da980291d79ae0a4e31620f7a647",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi chính tinh tại cung này gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận chủ về hình khắc hoặc có anh em nhưng tình cảm kém hòa hợp.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Huynh Đệ; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Huynh Đệ, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Huynh Đệ.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Huynh Đệ; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Huynh Đệ; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Huynh Đệ trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "3d5352bfafbb33b1388319ec5d82c29a427d480aad6ea68993f85ebb81bbd6d2",
+        "conditionVi": "434580fe4c0375990e45d491d9d820ff8b2d718df92d34a235923faeefae0b97",
+        "exclusionVi": "42240a84db1230a3076f409b08f2b61f48af54b261407cf73de6b450a2f4c4b6",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "f7c79b98bcd6b7902bacea99ff5455606ad889bbffabac22ca884253725bcda1",
+        "attributionVi": "cb94f77f803c259f5f2fa063a512ac8733754394b844ce4fe787fb378e86c6a6",
+        "sourceDisclosureVi": "ae1a1d2e697f532a29b8911d19bb74af5f2d9aa3c967dbc966b5b5052b1eef38"
+      },
+      "paragraphSha256List": [
+        "640e5c9b335c9d50b37a223a5956bfb127ecb4c6595af98c0b0d93a79ca9cb29",
+        "48e15cbe0a5f10a17bbc1e7368f1759412406b24a816c01e2279a27332783d2c"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:huynh_de:1",
+          "starId": "dia_khong",
+          "palace": "huynh_de",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "huynh_de",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:HUYNH_DE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Huynh Đệ, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:HUYNH_DE"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@huynh_de"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:huynh_de:1",
+      "starId": "dia_kiep",
+      "palace": "huynh_de",
+      "cell": "dia_kiep:huynh_de",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "huynh_de",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 554,
+        "endLine": 554,
+        "lineSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "clause": "加羊陀火鈴空劫克害有則欠和。",
+        "clauseSha256": "ba5ea4e14919ec1e8475e8a75d928d419cd1da980291d79ae0a4e31620f7a647",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi chính tinh tại cung này gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận chủ về hình khắc hoặc có anh em nhưng tình cảm kém hòa hợp.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Huynh Đệ; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Huynh Đệ, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Huynh Đệ.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Huynh Đệ; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Huynh Đệ; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Huynh Đệ trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "75b7711a826a06121043cb6b779f133a533a3299a6783801c2b0d753601bcf27",
+        "conditionVi": "434580fe4c0375990e45d491d9d820ff8b2d718df92d34a235923faeefae0b97",
+        "exclusionVi": "42240a84db1230a3076f409b08f2b61f48af54b261407cf73de6b450a2f4c4b6",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "8494c42d167a8e5ab128820447acaa0e096226ff66d473a27778a98f9890994e",
+        "attributionVi": "cb94f77f803c259f5f2fa063a512ac8733754394b844ce4fe787fb378e86c6a6",
+        "sourceDisclosureVi": "ae1a1d2e697f532a29b8911d19bb74af5f2d9aa3c967dbc966b5b5052b1eef38"
+      },
+      "paragraphSha256List": [
+        "640e5c9b335c9d50b37a223a5956bfb127ecb4c6595af98c0b0d93a79ca9cb29",
+        "fe4b86b12f8a787634781fadee26061e2cdfa89c0adfbdd26eb22c841772a5bb"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:huynh_de:1",
+          "starId": "dia_kiep",
+          "palace": "huynh_de",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "huynh_de",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:HUYNH_DE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Huynh Đệ, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:HUYNH_DE"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 2,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@huynh_de"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:tat_ach:1",
+      "starId": "dia_khong",
+      "palace": "tat_ach",
+      "cell": "dia_khong:tat_ach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 665,
+        "endLine": 665,
+        "lineSha256": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+        "clause": "加空劫主疢疾心氣疾。",
+        "clauseSha256": "85bc11c294b2b51a89c5d06c0935e9f11537199f040dedef0858eee1f8672f3a",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách), câu về Tử Vi và chư tinh mở đầu cung Tật Ách chép rằng khi gia thêm cặp Địa Không – Địa Kiếp thì sách cổ nêu dấu hiệu bất lợi về chứng nóng sốt và tâm khí theo quan niệm truyền thống.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Tật Ách; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Tật Ách, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Tật Ách.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Tật Ách; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Tật Ách; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Tật Ách trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "d3b98b56a18b46e57f18281c15bfeb72aeaf5a070c809ce55cad2db36ab5fc62",
+        "conditionVi": "00d9f26dc9f6f8118664f3badd6eb8bb1b92b7201e54b64198c6f1e33222211a",
+        "exclusionVi": "4b3dab7de80276aba2b9617b1a4a72546bab2e4ebfa11e6b4322f5b67eb60648",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "804f5164e89af597a19c95cd7069ff41d3cb8ed581c3bd426faa5b46e09f77a0",
+        "attributionVi": "e921127742898e3f45ced44586b48dcb96fb43c711dbe1bc1d994f441be820b7",
+        "sourceDisclosureVi": "01aa0cd729a8229d80df1fdc9572c1e53e46d36fd0108cebd52277433990b6e0"
+      },
+      "paragraphSha256List": [
+        "f3cdbefc53b97df23940167fee52baa18e28fa5a8e48f7267b770a9e79222cdc",
+        "0f7544512b3347cf67c73da396902c500beb9fd4855f9e7aa716813150ced972"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:tat_ach:1",
+          "starId": "dia_khong",
+          "palace": "tat_ach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tat_ach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:TAT_ACH"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Tật Ách, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 4,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:TAT_ACH"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 4,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@tat_ach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:tat_ach:1",
+      "starId": "dia_kiep",
+      "palace": "tat_ach",
+      "cell": "dia_kiep:tat_ach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 665,
+        "endLine": 665,
+        "lineSha256": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+        "clause": "加空劫主疢疾心氣疾。",
+        "clauseSha256": "85bc11c294b2b51a89c5d06c0935e9f11537199f040dedef0858eee1f8672f3a",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Tật Ách), câu về Tử Vi và chư tinh mở đầu cung Tật Ách chép rằng khi gia thêm cặp Địa Không – Địa Kiếp thì sách cổ nêu dấu hiệu bất lợi về chứng nóng sốt và tâm khí theo quan niệm truyền thống.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Tật Ách; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Tật Ách, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Tật Ách.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Tật Ách; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Tật Ách; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Tật Ách trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "618d5721b517667d7c7fc414892c5e8826bdfea9362c29db6aa4cf06767c5a64",
+        "conditionVi": "00d9f26dc9f6f8118664f3badd6eb8bb1b92b7201e54b64198c6f1e33222211a",
+        "exclusionVi": "4b3dab7de80276aba2b9617b1a4a72546bab2e4ebfa11e6b4322f5b67eb60648",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "f02ef1e40f18b844a43cac4eeb9061f6213752d05294995b1a67ba2ec57711a9",
+        "attributionVi": "e921127742898e3f45ced44586b48dcb96fb43c711dbe1bc1d994f441be820b7",
+        "sourceDisclosureVi": "01aa0cd729a8229d80df1fdc9572c1e53e46d36fd0108cebd52277433990b6e0"
+      },
+      "paragraphSha256List": [
+        "f3cdbefc53b97df23940167fee52baa18e28fa5a8e48f7267b770a9e79222cdc",
+        "861183c76a87abb76a2827f1d220359749179f9477d6ed29373eefc61ca8fc96"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:tat_ach:1",
+          "starId": "dia_kiep",
+          "palace": "tat_ach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tat_ach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:TAT_ACH"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Tật Ách, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 4,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:TAT_ACH"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 8,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@tat_ach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:thien_di:1",
+      "starId": "dia_khong",
+      "palace": "thien_di",
+      "cell": "dia_khong:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 688,
+        "endLine": 688,
+        "lineSha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+        "clause": "加羊陀火鈴空劫在外不安靜。",
+        "clauseSha256": "b0bd89ef0773f07e5abd7b34971a04d7e48a61aeda50cc7136e9aa1efbc427ac",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di), khi các chính tinh tại cung này gia thêm lục sát gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận ở ngoài kém phần yên tĩnh.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Thiên Di; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Thiên Di, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Thiên Di.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Thiên Di; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Thiên Di; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Thiên Di trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "5b9841176fd339d95f476a481340fe27ef57c42b06af51063f5f1ee9a0e1e71b",
+        "conditionVi": "da2037a2814b17542e18cdca2892d7aa33a5dedaabc7739162d5bc51014e5cd4",
+        "exclusionVi": "3171ae5d84280418a0b94b96bf9a815dcd0faeeb5b22378809e862c9a777de54",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "b9c027a051eccbb1ecb6091c491f5b77dded96b989dd54b54ef4efcd6c9c79ea",
+        "attributionVi": "ea95eccc3e2588baf48c947daa76ef700d13b4b61aa389caa144c319bf780284",
+        "sourceDisclosureVi": "4a5f69a85edf97028adf2d88aa969ab9bcf46cfebb15019ecb70d7e3958a427e"
+      },
+      "paragraphSha256List": [
+        "52de6ebd15531740488bdf4e5f1063387d563aff749323808efb3a6dc3147f2d",
+        "3cf5307d927900f781f498fcef69d98dc549b3ac7c052a03a3a2c801ae5af0a8"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:thien_di:1",
+          "starId": "dia_khong",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "thien_di",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:THIEN_DI"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Thiên Di, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 5,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:THIEN_DI"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 5,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:thien_di:1",
+      "starId": "dia_kiep",
+      "palace": "thien_di",
+      "cell": "dia_kiep:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 688,
+        "endLine": 688,
+        "lineSha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+        "clause": "加羊陀火鈴空劫在外不安靜。",
+        "clauseSha256": "b0bd89ef0773f07e5abd7b34971a04d7e48a61aeda50cc7136e9aa1efbc427ac",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Thiên Di), khi các chính tinh tại cung này gia thêm lục sát gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận ở ngoài kém phần yên tĩnh.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Thiên Di; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Thiên Di, trong mạch câu về Tử Vi, Thiên Phủ, Thiên Tướng hoặc Phá Quân tại cung Thiên Di.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Thiên Di; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Thiên Di; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Thiên Di trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "c901e942f4bf3935e2cf6bb4fc94d91dce47c57acc7ec612e4118fd966d9fc17",
+        "conditionVi": "da2037a2814b17542e18cdca2892d7aa33a5dedaabc7739162d5bc51014e5cd4",
+        "exclusionVi": "3171ae5d84280418a0b94b96bf9a815dcd0faeeb5b22378809e862c9a777de54",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "0d4b4b1e982e7f62199f88eb5aff66a1054c74a3a5bc7735d085e25eae876de0",
+        "attributionVi": "ea95eccc3e2588baf48c947daa76ef700d13b4b61aa389caa144c319bf780284",
+        "sourceDisclosureVi": "4a5f69a85edf97028adf2d88aa969ab9bcf46cfebb15019ecb70d7e3958a427e"
+      },
+      "paragraphSha256List": [
+        "52de6ebd15531740488bdf4e5f1063387d563aff749323808efb3a6dc3147f2d",
+        "ab401d163b5274bbbac02a4eefec2dd0d3af4a80491cdcaf0991c9b53679adb4"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:thien_di:1",
+          "starId": "dia_kiep",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "thien_di",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:THIEN_DI"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Thiên Di, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 5,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:THIEN_DI"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 8,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:no_boc:1",
+      "starId": "dia_khong",
+      "palace": "no_boc",
+      "cell": "dia_khong:no_boc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 713,
+        "endLine": 713,
+        "lineSha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+        "clause": "加空劫招怨逃走。",
+        "clauseSha256": "b380621eca42085c82188e5921e5913cfac94abdfcdc2657c3597ee20639d2d5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi chính tinh tại cung này gia thêm cặp Địa Không – Địa Kiếp thì sách cổ luận chủ về người dưới quyền hay bạn bè dễ sinh oán trách hoặc bỏ đi.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Tử Vi, Phá Quân hoặc Thiên Tướng tại cung Nô Bộc; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Nô Bộc, trong mạch câu về Tử Vi, Phá Quân hoặc Thiên Tướng tại cung Nô Bộc.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Nô Bộc; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Nô Bộc; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Nô Bộc trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "d13313fac543f922ec0eea92f9774c0014ad064c3f5b421a267aee55ddc22785",
+        "conditionVi": "868751e8e60910fc96eb66981e489d61846e7a2100744eba0c5995a88abf392a",
+        "exclusionVi": "9cc4348fa045aa0b4f0deea2c0267bab70d3498971419424c11c93e56bebf135",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "eb65a9c245f2d1d08a000d27ff1e8c733620b6d43625f54375df665bc5b96892",
+        "attributionVi": "96144b49fc3df4991961cabc578b45ce9016fb478417f1b4780bbb8fd20fdab9",
+        "sourceDisclosureVi": "84d67778f7be42542ee6fe58fa98f13eea3002f37d5de0dfc2ab3b1992bf6292"
+      },
+      "paragraphSha256List": [
+        "f4be376cdb2c739967251a1dc70b39ecb6a2378aebb03533f6ddd8b7f0c5177a",
+        "78bc5a6554d834a82599e1567b5fc52afa429af92e7135b1525ef2d98d7841fb"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:no_boc:1",
+          "starId": "dia_khong",
+          "palace": "no_boc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "no_boc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:NO_BOC"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Nô Bộc, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 6,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:NO_BOC"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 6,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@no_boc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:no_boc:1",
+      "starId": "dia_kiep",
+      "palace": "no_boc",
+      "cell": "dia_kiep:no_boc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 713,
+        "endLine": 713,
+        "lineSha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+        "clause": "加空劫招怨逃走。",
+        "clauseSha256": "b380621eca42085c82188e5921e5913cfac94abdfcdc2657c3597ee20639d2d5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Nô Bộc), khi chính tinh tại cung này gia thêm cặp Địa Không – Địa Kiếp thì sách cổ luận chủ về người dưới quyền hay bạn bè dễ sinh oán trách hoặc bỏ đi.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Tử Vi, Phá Quân hoặc Thiên Tướng tại cung Nô Bộc; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Nô Bộc, trong mạch câu về Tử Vi, Phá Quân hoặc Thiên Tướng tại cung Nô Bộc.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Nô Bộc; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Nô Bộc; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Nô Bộc trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "5dc59441420eb87421a3bb72382f7a2f429585d956c090459976882631025f49",
+        "conditionVi": "868751e8e60910fc96eb66981e489d61846e7a2100744eba0c5995a88abf392a",
+        "exclusionVi": "9cc4348fa045aa0b4f0deea2c0267bab70d3498971419424c11c93e56bebf135",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "0225d34987741e8927c855cec569c42c18594064b4d0e8581c0b78658b17f895",
+        "attributionVi": "96144b49fc3df4991961cabc578b45ce9016fb478417f1b4780bbb8fd20fdab9",
+        "sourceDisclosureVi": "84d67778f7be42542ee6fe58fa98f13eea3002f37d5de0dfc2ab3b1992bf6292"
+      },
+      "paragraphSha256List": [
+        "f4be376cdb2c739967251a1dc70b39ecb6a2378aebb03533f6ddd8b7f0c5177a",
+        "d399c1aaa55f16aa1e47d534fdfab7865c162baba9a425675d38afd3c77c12c8"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:no_boc:1",
+          "starId": "dia_kiep",
+          "palace": "no_boc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "no_boc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:NO_BOC"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Nô Bộc, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 6,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:NO_BOC"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 6,
+              "gender": 1
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@no_boc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:quan_loc:1",
+      "starId": "dia_khong",
+      "palace": "quan_loc",
+      "cell": "dia_khong:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 745,
+        "endLine": 745,
+        "lineSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+        "clause": "見空劫平常。",
+        "clauseSha256": "10af71229d34c3e40b2b778a2c716d998b3f1ee262dedb15f31554bf289113b3",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Thiên Phủ hoặc tổ hợp chính tinh đồng độ nêu trong câu gặp cặp Địa Không – Địa Kiếp thì sách cổ luận sự nghiệp ở mức bình thường, giảm vẻ toàn mỹ.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Thiên Phủ, Tử Vi, Liêm Trinh hoặc Vũ Khúc tại cung Quan Lộc; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Quan Lộc, trong mạch câu về Thiên Phủ, Tử Vi, Liêm Trinh hoặc Vũ Khúc tại cung Quan Lộc.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Quan Lộc; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Quan Lộc; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Quan Lộc trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "17ad9e37e5c2012155391e7e5af131c241d43b3db962e77b17a1276c4690c403",
+        "conditionVi": "b240baa30a3950c6003877f323a9714eaf134244892afe3ac360d9f5a7270932",
+        "exclusionVi": "76d3f9fa450fcc7327b8fc99c46c414687cae6ac12883382ef64cfcdb07d725d",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "67b55dbd09b1d4a04f39890a210a6c27bc9ac490766cbe039f2d2c9a84aa9e60",
+        "attributionVi": "0b0f0f258a0613c504b0f8db8e093c9e5e15351a024c04adf55e95dc78110862",
+        "sourceDisclosureVi": "1ae0e73e35345725fa609ed85351a2d1ab9c4895b8f17c0f40482b8cebe1c3f2"
+      },
+      "paragraphSha256List": [
+        "2d89ba9c9b2b7e17d73de0a30509ff7786ba2eeb50ba35a3e2ba191b388439d3",
+        "95b08ae49a8402895ba4629f1199ee5afaae506404d7f0f3ee132344b027b9ba"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:quan_loc:1",
+          "starId": "dia_khong",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "quan_loc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:QUAN_LOC"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Quan Lộc, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 7,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:QUAN_LOC"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 7,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@quan_loc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:quan_loc:1",
+      "starId": "dia_kiep",
+      "palace": "quan_loc",
+      "cell": "dia_kiep:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 745,
+        "endLine": 745,
+        "lineSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+        "clause": "見空劫平常。",
+        "clauseSha256": "10af71229d34c3e40b2b778a2c716d998b3f1ee262dedb15f31554bf289113b3",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Quan Lộc), khi Thiên Phủ hoặc tổ hợp chính tinh đồng độ nêu trong câu gặp cặp Địa Không – Địa Kiếp thì sách cổ luận sự nghiệp ở mức bình thường, giảm vẻ toàn mỹ.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Thiên Phủ, Tử Vi, Liêm Trinh hoặc Vũ Khúc tại cung Quan Lộc; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Quan Lộc, trong mạch câu về Thiên Phủ, Tử Vi, Liêm Trinh hoặc Vũ Khúc tại cung Quan Lộc.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Quan Lộc; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Quan Lộc; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Quan Lộc trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "74cdf701afe1bc1ff59529844d51daee429e523364ba5e11576a2f4ed351c1f9",
+        "conditionVi": "b240baa30a3950c6003877f323a9714eaf134244892afe3ac360d9f5a7270932",
+        "exclusionVi": "76d3f9fa450fcc7327b8fc99c46c414687cae6ac12883382ef64cfcdb07d725d",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "4029baa7a14ce3afdfb997da7fea559704e6d8510b1a43c1dd672448ac9d4aa3",
+        "attributionVi": "0b0f0f258a0613c504b0f8db8e093c9e5e15351a024c04adf55e95dc78110862",
+        "sourceDisclosureVi": "1ae0e73e35345725fa609ed85351a2d1ab9c4895b8f17c0f40482b8cebe1c3f2"
+      },
+      "paragraphSha256List": [
+        "2d89ba9c9b2b7e17d73de0a30509ff7786ba2eeb50ba35a3e2ba191b388439d3",
+        "76844892c1b9469412001b0d65c2d5dbff578baf5f643bccb1f76dd53c01dd3d"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:quan_loc:1",
+          "starId": "dia_kiep",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "quan_loc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:QUAN_LOC"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Quan Lộc, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 7,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:QUAN_LOC"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 6,
+              "gender": 1
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@quan_loc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:dien_trach:1",
+      "starId": "dia_khong",
+      "palace": "dien_trach",
+      "cell": "dia_khong:dien_trach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 766,
+        "endLine": 766,
+        "lineSha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+        "clause": "加羊陀火鈴空劫，有置有去，",
+        "clauseSha256": "2d9358f16ebcb9c9ef602a5b36e200d81a41ca714dda40691ae8308ba009e241",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), khi Tử Vi ở cung này gia thêm lục sát gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận nhà đất có tạo lập được rồi cũng có lúc hao tán, mất đi.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Không cùng đi với Tử Vi tại cung Điền Trạch; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Điền Trạch, trong mạch câu về Tử Vi tại cung Điền Trạch.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Điền Trạch; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Không và sao cặp đôi nằm ngay tại cung Điền Trạch; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Điền Trạch trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "05cda8dd8eec39c40d536831f42f39fd92d909ab1915675e898db31b59e7cd38",
+        "conditionVi": "719935b71cbd533cdd156ee59ae80839a3c190bec87e78bd9a5be1f11fca0ec1",
+        "exclusionVi": "9d1d3a7eb6a010df9d6180c68f9d689279a631e31329d50009fd214348a29713",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "f48310c4f6a6a35f3b5ee5c33cfbf5928c3b3ef08bbf9ee97333a5de8d3cbdf5",
+        "attributionVi": "21f7c5bb27e2c515a9981bf6b16526f0693ce74ce6d9568a8931a96b245394e6",
+        "sourceDisclosureVi": "527a88613c265d8cb9ed8ff3478d499b02286761f9620b9dd449c5d29617eb17"
+      },
+      "paragraphSha256List": [
+        "8154ec9751f0cb1a21c3a5e6c4167585eae006887e58d0a83d2aafb1b0204906",
+        "09192b50d297e19aca7afa7def24a4de46012a2ef6beee9e7561f959ae976d4a"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:dien_trach:1",
+          "starId": "dia_khong",
+          "palace": "dien_trach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "dien_trach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:DIEN_TRACH"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Điền Trạch, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 8,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:DIEN_TRACH"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 8,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@dien_trach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:dien_trach:1",
+      "starId": "dia_kiep",
+      "palace": "dien_trach",
+      "cell": "dia_kiep:dien_trach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 766,
+        "endLine": 766,
+        "lineSha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+        "clause": "加羊陀火鈴空劫，有置有去，",
+        "clauseSha256": "2d9358f16ebcb9c9ef602a5b36e200d81a41ca714dda40691ae8308ba009e241",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Điền Trạch), khi Tử Vi ở cung này gia thêm lục sát gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh và cặp Địa Không – Địa Kiếp thì sách cổ luận nhà đất có tạo lập được rồi cũng có lúc hao tán, mất đi.",
+          "Câu nguồn nêu điều kiện cặp sao Địa Kiếp cùng đi với Tử Vi tại cung Điền Trạch; khi chưa có quyết nghị mở khóa tổ hợp chính tinh đồng cung, đơn vị giữ trạng thái chưa xác định."
+        ],
+        "conditionVi": "Cả Địa Không và Địa Kiếp đồng thời tọa thủ tại cung Điền Trạch, trong mạch câu về Tử Vi tại cung Điền Trạch.",
+        "exclusionVi": "Chỉ xét cặp Địa Không – Địa Kiếp tại cung Điền Trạch; khi thiếu sao còn lại thì không khớp điều kiện cặp sao, còn điều kiện chính tinh đi kèm giữ trạng thái chưa xác định.",
+        "cautionVi": "Đây là lời sách cổ phản ánh cách luận truyền thống trong Tử Vi Đẩu Số Toàn Thư, không phải dự đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "Địa Không an theo giờ sinh thuộc cặp Không – Kiếp, hoàn toàn tách biệt với Thiên Không an theo chi năm sinh.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Địa Kiếp và sao cặp đôi nằm ngay tại cung Điền Trạch; chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch.",
+        "sourceDisclosureVi": "Diễn giải trung thực vế bất lợi khi gia cặp Không Kiếp tại cung Điền Trạch trong quyển 2, giữ nguyên điều kiện chính tinh đi kèm ở trạng thái chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "c27e336ed8f06a7885f9ba2b1ed340837a28112559d5cb5c1bb612ea3974cac2",
+        "conditionVi": "719935b71cbd533cdd156ee59ae80839a3c190bec87e78bd9a5be1f11fca0ec1",
+        "exclusionVi": "9d1d3a7eb6a010df9d6180c68f9d689279a631e31329d50009fd214348a29713",
+        "cautionVi": "8c9986aa1b33469acafb7a1f18a9dee2034885225ce0acd9c615674b39f0613b",
+        "detailVi": "2233097797062a5684ed79db6018cc9ce21c4855ce80f2de265ba95f552337c6",
+        "relationNoticeVi": "63aa9c90f00fc8d44e68f80b6c38dac4671fc7dee85a7362ca377004272ab1b3",
+        "attributionVi": "21f7c5bb27e2c515a9981bf6b16526f0693ce74ce6d9568a8931a96b245394e6",
+        "sourceDisclosureVi": "527a88613c265d8cb9ed8ff3478d499b02286761f9620b9dd449c5d29617eb17"
+      },
+      "paragraphSha256List": [
+        "8154ec9751f0cb1a21c3a5e6c4167585eae006887e58d0a83d2aafb1b0204906",
+        "51ed4575206cc49c68f1ab3f901bb911f9374c2ff303dfcc10e9ff7201bb2947"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:dien_trach:1",
+          "starId": "dia_kiep",
+          "palace": "dien_trach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_SUPGRP_SUPCTX_AND_COSTAR_MAJOR_RULING",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "dien_trach",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+                "reason": "COSTAR_MAJOR_AND_TAIL_SCOPE:DIEN_TRACH"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_MAJOR_AND_TAIL_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét điều kiện cặp Địa Không – Địa Kiếp tại cung Điền Trạch, không tự tính lặp hai sao chủ Địa Không và Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 8,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_MAJOR_AND_TAIL_SCOPE:DIEN_TRACH"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 4,
+              "gender": 1
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@dien_trach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ],
+  "packageSha256": "2207131399cb29baff06638090ac1c78e52396acc8f929b18f000b76f65f5945"
+}
