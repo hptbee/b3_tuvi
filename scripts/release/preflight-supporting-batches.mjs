@@ -555,6 +555,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
 
   let locatorLabel = loaded.relPath;
   let verifiedLineSha256 = null;
+  let pinnedLocatorText = null;
 
   if (norm.lineSpan) {
     const { startLine, endLine } = norm.lineSpan;
@@ -566,6 +567,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const spanText = loaded.lines.slice(startLine - 1, endLine).join('\n');
       const actualSha = sha256Lf(spanText);
+      pinnedLocatorText = spanText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${startLine}-${endLine}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -586,6 +588,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const lineText = loaded.lines[norm.line - 1];
       const actualSha = sha256Lf(lineText);
+      pinnedLocatorText = lineText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${norm.line}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -606,6 +609,11 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     }
   } else if (norm.fileSha256 === null) {
     addError('SOURCE_DIGEST_MISSING', `Candidate must bind a verified line, span, fileSha256, or verbatim clause in ${loaded.relPath}`);
+  }
+
+  if (pinnedLocatorText !== null && typeof norm.clause === 'string' && norm.clause.trim()
+    && !pinnedLocatorText.includes(lf(norm.clause).trim())) {
+    addError('SOURCE_CLAUSE_NOT_IN_LOCATOR', `Verbatim clause not found inside ${locatorLabel}`);
   }
 
   if (norm.clauseSha256 !== null) {
