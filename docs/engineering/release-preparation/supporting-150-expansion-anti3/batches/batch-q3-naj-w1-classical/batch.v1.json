@@ -1,0 +1,1637 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-q3-naj-w1-classical",
+  "campaign": "supporting-150-expansion-anti3",
+  "ownerAnti": "Anti 3",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1",
+    "MDC-SUPSET/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPSET/1#SUP-SHA",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "candidateCount": 10,
+  "distinctCellCount": 10,
+  "candidates": [
+    {
+      "unitId": "P2:dia_khong:phu_mau:1",
+      "starId": "dia_khong",
+      "palace": "phu_mau",
+      "cell": "dia_khong:phu_mau",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "odH5PhuMauNoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Không tọa thủ tại cung Phụ Mẫu. Điều kiện quy mô ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ theo quyển 5 bản Minh.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Phụ Mẫu làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh, Hóa Kỵ và lời cảnh báo chung cung Phụ Mẫu được bảo toàn ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu văn bản và không đưa ra kết luận về gia đạo hay số phận cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Không tại cung Phụ Mẫu; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Không nằm ngay tại cung Phụ Mẫu; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Không tại cung Phụ Mẫu, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "1011b59a125e476f447b5be1a6d036635e511653b455f383062d550c0031ae40",
+        "exclusionVi": "fb57fe9ff642230548fa66a90f4d8f83df08f5f8121fa724ab4efb9e1b8f2e08",
+        "cautionVi": "3ffe82802e0f6d22173f8b0c0cad9363f9b845927c57c2412dd2ad21bfd00278",
+        "detailVi": "84b59a113e6e8cc96b32bf9bf385e59bde5e93da999bfbe29f3244037ee6869c",
+        "relationNoticeVi": "2d5f4aa9928fc592379086f57d71d21b49ab906e4ac6bc652b7d019a8ed2c860",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "b418c155babd9a39f40e78c172f7b79b1e9ec694e0b616c13f2bae91ba58c5da"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:phu_mau:1",
+          "starId": "dia_khong",
+          "palace": "phu_mau",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_mau",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phụ Mẫu, không tự tính lặp bản thân sao chủ Địa Không."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 10,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 10,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@phu_mau"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:phu_mau:1",
+      "starId": "dia_kiep",
+      "palace": "phu_mau",
+      "cell": "dia_kiep:phu_mau",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "odH5PhuMauNoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Phụ Mẫu. Điều kiện quy mô ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ theo quyển 5 bản Minh.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Phụ Mẫu làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh, Hóa Kỵ và lời cảnh báo chung cung Phụ Mẫu được bảo toàn ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu văn bản và không đưa ra kết luận về gia đạo hay số phận cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Kiếp tại cung Phụ Mẫu; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Kiếp nằm ngay tại cung Phụ Mẫu; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Kiếp tại cung Phụ Mẫu, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "402582c10b3112876571a51925c04cf4b0af76f500b5888c8dcdb2f8cc675bd1",
+        "exclusionVi": "fb57fe9ff642230548fa66a90f4d8f83df08f5f8121fa724ab4efb9e1b8f2e08",
+        "cautionVi": "3ffe82802e0f6d22173f8b0c0cad9363f9b845927c57c2412dd2ad21bfd00278",
+        "detailVi": "4ab836d258e8d7588c7102985151d6ca6788b112a94cfd08a4af99941d34696a",
+        "relationNoticeVi": "e5285adee9e7d05fee657f0f74372bf6a688ceeaa04314ddd74e052bcc9c33c1",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "c5ca35ef20a3ecd7eb98faf7a91aa5b7f3750e8ec0f6f1a979735a34dfad422a"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:phu_mau:1",
+          "starId": "dia_kiep",
+          "palace": "phu_mau",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_mau",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phụ Mẫu, không tự tính lặp bản thân sao chủ Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 4,
+              "month": 10,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@phu_mau"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:phu_the:1",
+      "starId": "dia_khong",
+      "palace": "phu_the",
+      "cell": "dia_khong:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Không tọa thủ tại cung Phu Thê. Điều kiện liên hoàn ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có cặp Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Phu Thê làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh và Hóa Kỵ vẫn ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu lịch sử và không đưa ra kết luận về hôn nhân cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Không tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Không nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Không tại cung Phu Thê, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "a36cceb98c69f4cc79670b3a18d54a7ba6f99abeab68d0379181a6d7bb07e79c",
+        "exclusionVi": "f8ece4a8bc14e3b8337dd9d2eb0a88d79a3286b1bd1cc1c7c245e1e79089ebc4",
+        "cautionVi": "44437883d17cb65ebf5fb6f2cb520cf9172ae54b76b7dee33bc52d776e01e6a1",
+        "detailVi": "d9db98ac5ba4e5c4b5504860dd599d4c2bbec69eaee9fc33086c7b72c2c6c9e8",
+        "relationNoticeVi": "1d99e4776868821a080946e10285fd8e1a67fe1c07534c412bb48a5e8ae09143",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "8b6cdff0258f26fd1ddc3ced9fd8e538625e83dc4121e4f14858025ff3299ad3"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:phu_the:1",
+          "starId": "dia_khong",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phu Thê, không tự tính lặp bản thân sao chủ Địa Không."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@phu_the"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:phu_the:1",
+      "starId": "dia_kiep",
+      "palace": "phu_the",
+      "cell": "dia_kiep:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Phu Thê. Điều kiện liên hoàn ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có cặp Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Phu Thê làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh và Hóa Kỵ vẫn ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu lịch sử và không đưa ra kết luận về hôn nhân cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Kiếp tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Kiếp nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Kiếp tại cung Phu Thê, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "9480b6b96b8cd4e71b6438295b6f55fa209bb4f190382db31ef4e7b0c428b69e",
+        "exclusionVi": "f8ece4a8bc14e3b8337dd9d2eb0a88d79a3286b1bd1cc1c7c245e1e79089ebc4",
+        "cautionVi": "44437883d17cb65ebf5fb6f2cb520cf9172ae54b76b7dee33bc52d776e01e6a1",
+        "detailVi": "6cebc481a86a001e6acf44c1082b9ec42c47934cb2eb08bfa2f2915f1255cb31",
+        "relationNoticeVi": "fa5f2a758ee6ce542e110081a19960753b2c6b1717b7e619efaabfdcdae42cca",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "18e0924c7141795b4892fa8c768f8ea40a2462bb900eea39be00f638e6b82e33"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:phu_the:1",
+          "starId": "dia_kiep",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_the",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phu Thê, không tự tính lặp bản thân sao chủ Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 3,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@phu_the"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_khong:tu_tuc:1",
+      "starId": "dia_khong",
+      "palace": "tu_tuc",
+      "cell": "dia_khong:tu_tuc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_khong",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [
+          "dia_kiep"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "odH5TuTucNoticeRequired": true,
+      "j2_604NoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Không tọa thủ tại cung Tử Tức. Điều kiện liên hoàn ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có cặp Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Tử Tức làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh, Hóa Kỵ và lời cảnh báo chung cung Tử Tức được bảo toàn đầy đủ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu văn bản cổ và không dùng để dự báo về đường con cái của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Không tại cung Tử Tức; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Không nằm ngay tại cung Tử Tức; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Không xem ở mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Không tại cung Tử Tức, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "67e2fe96643d0bcfbb7a215d7e39e7747b0e5d085fee47e085ceeafa89032422",
+        "exclusionVi": "2f3772f504788533d6428a261a19cc6721f48da0326fb1e2f38f448b243c27e9",
+        "cautionVi": "13845d51e293e445dec19a9395c53efe075a1f6b30011ef8f10901d423fcb48f",
+        "detailVi": "7c969498f2904a18e934e4d5cc113699b76d8e8b9d9f8659520aed65fc230333",
+        "relationNoticeVi": "98939a754a4d57bcccad5fe6d1f3f451d9ad362a57f2ffaac898517c47f99747",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "3807d5463e61e83f459c61fb19c1abd88201d0e43c3220edc66f5f86f7784494"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_khong:tu_tuc:1",
+          "starId": "dia_khong",
+          "palace": "tu_tuc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "dia_khong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tu_tuc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_khong"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_khong",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tử Tức, không tự tính lặp bản thân sao chủ Địa Không."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 2,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 2,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_khong@tu_tuc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dia_kiep:tu_tuc:1",
+      "starId": "dia_kiep",
+      "palace": "tu_tuc",
+      "cell": "dia_kiep:tu_tuc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dia_kiep",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [
+          "dia_khong"
+        ],
+        "cohostMode": "PAIRED_KONG_JIE_COHOST_CLAUSE"
+      },
+      "odH5TuTucNoticeRequired": true,
+      "j2_604NoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "line": 14,
+        "endLine": 15,
+        "lineSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "clause": "父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮",
+        "clauseSha256": "f205656e8895520691c2a8a6003a8cf334883104c3e3e6b27c0d1de5a5645b7c",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5 thượng, bản khắc cổ đời Minh), nếu cả ba cung Phụ Mẫu, Phu Thê và Tử Tức đều gặp cặp Kiếp – Không cùng sát tinh và Hóa Kỵ thì cổ thư luận dễ xu hướng xuất gia, bằng không thì vất vả cô độc nghèo túng."
+        ],
+        "conditionVi": "Địa Kiếp tọa thủ tại cung Tử Tức. Điều kiện liên hoàn ba cung Phụ Mẫu – Phu Thê – Tử Tức cùng có cặp Địa Không – Địa Kiếp, sát tinh và Hóa Kỵ.",
+        "exclusionVi": "Chỉ xét nhánh đồng cung Địa Không – Địa Kiếp tại cung Tử Tức làm điều kiện mở đầu; điều kiện liên hoàn ba cung, sát tinh, Hóa Kỵ và lời cảnh báo chung cung Tử Tức được bảo toàn đầy đủ ở trạng thái chưa xác định.",
+        "cautionVi": "Đây là diễn đạt truyền thống trong cổ bản đời Minh, mang tính tư liệu văn bản cổ và không dùng để dự báo về đường con cái của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Địa Kiếp tại cung Tử Tức; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Địa Kiếp nằm ngay tại cung Tử Tức; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Địa Kiếp xem ở mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 thượng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Địa Kiếp tại cung Tử Tức, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "61a7c0adaa2278afc2864b05738937a6a7e550c686cb0c6303f1ba60f0994bee",
+        "conditionVi": "1821bce450d073d2755fec29c5a1ea6f028181648a8b5693ce03e643ef37bd0b",
+        "exclusionVi": "2f3772f504788533d6428a261a19cc6721f48da0326fb1e2f38f448b243c27e9",
+        "cautionVi": "13845d51e293e445dec19a9395c53efe075a1f6b30011ef8f10901d423fcb48f",
+        "detailVi": "b9981b0dd2b97b52a5cc4cf4b8fe79ef84b24d0593c80477a7c62fb8101777a0",
+        "relationNoticeVi": "8adaa756ddbb3a6ada4c8f17627c8aeff0a280662c826a2d02484d6598a3f60c",
+        "attributionVi": "129372799019fa0d4d3fbafbb65abe3638f5bd219f810b5b26331337d33cdafe",
+        "sourceDisclosureVi": "bb2b665cf6fb5fba9c54127c4e71d944c28d3a0ed26a8b94bd31a36a714f935d"
+      },
+      "paragraphSha256List": [
+        "7dfad1c4541e36ab9d19b7e265101973fde6e3be16c610ed90cd0d2a217ed416"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dia_kiep:tu_tuc:1",
+          "starId": "dia_kiep",
+          "palace": "tu_tuc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "dia_kiep"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "tu_tuc",
+                "stars": [
+                  "dia_khong",
+                  "dia_kiep"
+                ],
+                "hostStarId": "dia_kiep"
+              },
+              {
+                "op": "unresolved",
+                "key": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+                "reason": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+          "TAIL_VERB_OU_YOU"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dia_kiep",
+          "cohostStarIds": [
+            "dia_khong",
+            "dia_kiep"
+          ],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tử Tức, không tự tính lặp bản thân sao chủ Địa Kiếp."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "cohostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 9,
+              "month": 2,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3"
+            ]
+          },
+          "soloNegative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 10,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dia_kiep@tu_tuc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "cohostUnresolved": "UNRESOLVED",
+          "soloNegative": "NO_MATCH",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:luc_si:menh:1",
+      "starId": "luc_si",
+      "palace": "menh",
+      "cell": "luc_si:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+        "fileLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+        "line": 133,
+        "endLine": 133,
+        "lineSha256": "0f9ec743a826ef8fdcc4b6700919d8e26f465e7d77c4474058cc6d1c830c4d63",
+        "clause": "擎羊逢力士李廣難封",
+        "clauseSha256": "89beb7fe8319f2c2ea31feff985bfa9b20d3f1de409ad24919fe1ebbf3185cd7",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (quyển 5, mục Định Phú Quý Bần Tiện, bản khắc cổ đời Minh), câu “Kình Dương phùng Lực Sĩ, Lý Quảng nan phong” nêu rằng Lực Sĩ gặp Kình Dương (như người tuổi Giáp Mệnh Mão, Bính Mệnh Ngọ, Canh Mệnh Dậu, Nhâm Mệnh Tý) thì dẫu lập công cũng khó được phong thưởng hiển đạt; bản chú còn ghi thêm gặp nhiều cát tinh thì ở mức bình thường, gia thêm sát tinh mới chuyển hung."
+        ],
+        "conditionVi": "Lực Sĩ tọa thủ tại cung Mệnh. Câu phú nêu đồng thời Lực Sĩ gặp Kình Dương, phân vị can sinh và cung Mệnh tại Tứ Chính (Mão, Ngọ, Dậu, Tý).",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện đồng cung Kình Dương – Lực Sĩ và phân vị Tứ Chính theo can năm sinh.",
+        "cautionVi": "Điển tích “Lý Quảng nan phong” là ước lệ văn học cổ về công danh trắc trở, không cấu thành kết luận nghề nghiệp hay địa vị đối với một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Lực Sĩ tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Lực Sĩ nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Lực Sĩ xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Lực Sĩ tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "e5bf02522dbac7bcd24856a9e519372058a09ca6b560550485565c04c94ea748",
+        "conditionVi": "c5edad3a6e0e7f758174c8ae1ccb7905a085380e424c1472deab7a414d766362",
+        "exclusionVi": "1d1979ad5adfdb59ad0b2959dbba72cfacbbf212914139bca574b132cb12ecf6",
+        "cautionVi": "afca690d385df4451830edd4f27a067436b59371789b75bb7138164d626aa84b",
+        "detailVi": "e90c516079401a8d7ef7e5dec59c174d004a14c487d85a3611bbf20581c05dcb",
+        "relationNoticeVi": "751442187df45777bf5863cc42158afe32d1dd7d08ded88c4ee60170e811db82",
+        "attributionVi": "e64806361f39a8d676f2a22ee75eca143c6d8d9b2f7d7f98cd2c8cd12bc3b4bc",
+        "sourceDisclosureVi": "bcb92a47671587f7b5bd624cd14119d52b144e525c155b8c89d33449796c68b0"
+      },
+      "paragraphSha256List": [
+        "5d681988c221e2ba7230b96c2cf006504c783d7796174d9f73ef4c0e024d1c34"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:luc_si:menh:1",
+          "starId": "luc_si",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "luc_si"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_KINH_DUONG_AND_NATAL_STEM_SCOPE",
+                "reason": "COSTAR_KINH_DUONG_AND_NATAL_STEM_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_KINH_DUONG_AT_MAOWUYOUZI",
+          "STEM_JIA_BING_GENG_REN"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "luc_si",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Lực Sĩ."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 10,
+              "gender": -1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_KINH_DUONG_AND_NATAL_STEM_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:luc_si@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:bach_ho:menh:1",
+      "starId": "bach_ho",
+      "palace": "menh",
+      "cell": "bach_ho:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 228,
+        "endLine": 229,
+        "lineSha256": "cce0cabe4177bc609a18bd1745ddabb4b85b6a6b5945b46cd2341ba5420bf19c",
+        "clause": "羊鈴合於命宮遇白虎須當\n8 刑戮",
+        "clauseSha256": "36150ec8b1cdae6709039af77a6c5da2a0fe068f977fcd59a099909a99467064",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Cốt Tủy Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Dương Linh hợp ư Mệnh cung ngộ Bạch Hổ tu đương hình lục” luận rằng khi Kình Dương và Linh Tinh hợp về cung Mệnh lại gặp Bạch Hổ thì sách cổ cảnh báo họa hình tù sát phạt theo quan niệm thời xưa."
+        ],
+        "conditionVi": "Bạch Hổ tọa thủ tại cung Mệnh. Câu phú nêu Kình Dương và Linh Tinh hội hợp tại cung Mệnh cùng gặp Bạch Hổ, cần phân định ranh giới Bạch Hổ bản mệnh hay lưu niên.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về tổ hợp Kình Dương – Linh Tinh hội Mệnh và ranh giới tầng sao Bạch Hổ.",
+        "cautionVi": "“Hình lục” là thuật ngữ hình phạt thời phong kiến trong bài phú cổ, mang tính tư liệu văn bản lịch sử và không dự báo hình phạt hay tai nạn cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bạch Hổ tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Bạch Hổ nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bạch Hổ xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Cốt Tủy Phú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Bạch Hổ tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "091d9dc23eee413ec4a46673e21427b442e819bf80cf1c4933f6f9e2b7815322",
+        "conditionVi": "f86aafef0c57fb9861f7729609687854adc63bfe8f0ffd03c57098489470d6a5",
+        "exclusionVi": "9bf69566db5770da3beb06cce0d82e6a4177c0a6e70e63ccc2a57431223bca08",
+        "cautionVi": "6731ec4dc72cca1536aa4a072e8e26aaa7e014f01ab16ff62e5a7e00ea4d9c38",
+        "detailVi": "494e21f845fa0fbea577748d9106a6153020ce9f66cb9cfb968e8e3322a7c184",
+        "relationNoticeVi": "da31a7206455c52abb8f627b52c4ec4ed4ced3c26095e21649ad14c858baf324",
+        "attributionVi": "a065c0ebcc8d958b39d161aa0238b050a8e25bb53ec3a6c8742e8235d094c9c5",
+        "sourceDisclosureVi": "c8e83d41b0f99176f625f7b1b75d6ac9974cda98b952623987db644b783fc763"
+      },
+      "paragraphSha256List": [
+        "609a9a40171b2560aa48e85a5aeabab0b602b5a0b5c8c7a0088cc2edf1158dec"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:bach_ho:menh:1",
+          "starId": "bach_ho",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "bach_ho"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_YANG_LING_AND_BACH_HO_LAYER_SCOPE",
+                "reason": "COSTAR_YANG_LING_AND_BACH_HO_LAYER_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_KINH_DUONG_LINH_TINH_MEETING",
+          "NATAL_VS_LIU_NIAN_BACH_HO"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "bach_ho",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Bạch Hổ."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 22,
+              "gender": 1
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_YANG_LING_AND_BACH_HO_LAYER_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:bach_ho@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:quan_phu_1ee7:thien_di:1",
+      "starId": "quan_phu_1ee7",
+      "palace": "thien_di",
+      "cell": "quan_phu_1ee7:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 226,
+        "endLine": 227,
+        "lineSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+        "clause": "官府加刑殺於遷移離鄉\n6 遭配",
+        "clauseSha256": "a2223c8342064f6138c8893879fc6c6a557a808ad16ef386ffa08db2bdb43375",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Cốt Tủy Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Quan Phủ gia Hình Sát ư Thiên Di, ly hương tao phối” luận rằng sao Quan Phủ tại cung Thiên Di gia thêm Thiên Hình và sát tinh thì cổ thư cảnh báo dễ phải lìa quê hương hoặc vướng việc lưu đày theo bối cảnh xã hội xưa."
+        ],
+        "conditionVi": "Quan Phủ (vòng Bác Sĩ) tọa thủ tại cung Thiên Di. Câu phú nêu Quan Phủ cùng Thiên Hình và sát tinh tại cung Thiên Di; cần phân định hai sao Quan Phủ đồng âm (vòng Bác Sĩ vs vòng Thái Tuế) và tầng lưu niên.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định vai trò Quan Phủ vòng Bác Sĩ và tổ hợp Thiên Hình – sát tinh đi kèm.",
+        "cautionVi": "“Ly hương tao phối” là cách nói về án lưu đày thời cổ đại trong Cốt Tủy Phú, mang tính đối chiếu văn bản cổ và không dự báo pháp lý hay di cư cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Quan Phủ (vòng Bác Sĩ) tại cung Thiên Di; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Quan Phủ (vòng Bác Sĩ) nằm ngay tại cung Thiên Di; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Quan Phủ (vòng Bác Sĩ) xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Cốt Tủy Phú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, ghi nhận song song cho Quan Phủ vòng Bác Sĩ).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Quan Phủ (vòng Bác Sĩ) tại cung Thiên Di, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "118ac382a2d957c5892a5b3ea953e303561c57f904a548558e6cf8e8ee9800c3",
+        "conditionVi": "0248cb931b5311121bb7c04900e332b455c5f93daa9ebdbe308a08b42bb1f70a",
+        "exclusionVi": "b08084174c548d6e74b58019b826f7272949d9dddb06aaefdd66026e3026ac6b",
+        "cautionVi": "ae491aa7000228578189699086c47f742072bcd0eb346b2c8493606f4cf88566",
+        "detailVi": "fce6ca331d4dd7fd448d8bd8a522bdfb1a31b81249688190a3c2f291a62bd812",
+        "relationNoticeVi": "cd7ca763c082d8fb6b84c7633370023d51c35e7d8129852d1887a7605f3aeb6f",
+        "attributionVi": "45aa2ba54d5856c71fb45d6f6f660079dfa9f935dfa263aaaf51290a12cacbdf",
+        "sourceDisclosureVi": "f30a24f70e981c5ce5bdd021ca4d3dd9da3bb96a5f644c992b53fdf00bf2326c"
+      },
+      "paragraphSha256List": [
+        "04f0a1785a8e2216f381d6883cf03bafd048c45f3b5fc40fc6e93d4020942827"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:quan_phu_1ee7:thien_di:1",
+          "starId": "quan_phu_1ee7",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "quan_phu_1ee7"
+              },
+              {
+                "op": "unresolved",
+                "key": "QUAN_PHU_IDENTITY_AND_HINH_SAT_SCOPE",
+                "reason": "QUAN_PHU_IDENTITY_AND_HINH_SAT_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_THIEN_HINH_AND_SHA_SET",
+          "QUAN_PHU_STAR_RING_IDENTITY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "quan_phu_1ee7",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Thiên Di, không tự tính lặp bản thân sao chủ Quan Phủ (vòng Bác Sĩ)."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": -1
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "QUAN_PHU_IDENTITY_AND_HINH_SAT_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:quan_phu_1ee7@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:quan_phu_f9:thien_di:1",
+      "starId": "quan_phu_f9",
+      "palace": "thien_di",
+      "cell": "quan_phu_f9:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "line": 77,
+        "endLine": 77,
+        "lineSha256": "9e69b9bde58b471bcd84756fbe4c92357eca3ab388e6749ed912af1402787809",
+        "clause": "七殺羊刄二官符離鄉遭配",
+        "clauseSha256": "a8e1b6fb0727b9bcbc8ecaf13fb58867c9b409335cda7ea4ba08bd0517f1b8e5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 lời chú), câu “Thất Sát Dương Nhẫn nhị Quan Phủ ly hương tao phối” giải thích rằng khi Thất Sát, Kình Dương gặp đồng thời Quan Phủ bản mệnh và Quan Phủ lưu niên tại Thiên Di (hoặc vận hạn qua Thiên Di) thì cổ thư luận dễ lìa quê hoặc vướng hình phạt lưu đày."
+        ],
+        "conditionVi": "Quan Phủ (vòng Thái Tuế) tọa thủ tại cung Thiên Di. Lời chú nêu rõ hai tầng Quan Phủ (bản mệnh và lưu niên) cùng Thất Sát – Kình Dương và hành hạn qua cung Thiên Di.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về đồng thời hai tầng Quan Phủ bản mệnh – lưu niên và tổ hợp Thất Sát – Kình Dương.",
+        "cautionVi": "Đây là lời chú cổ giải thích câu phú thời phong kiến, mang tính tư liệu lịch sử và không cấu thành kết luận pháp lý hay định cư về một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Quan Phủ (vòng Thái Tuế) tại cung Thiên Di; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Quan Phủ (vòng Thái Tuế) nằm ngay tại cung Thiên Di; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Quan Phủ (vòng Thái Tuế) xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5 lời chú).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Quan Phủ (vòng Thái Tuế) tại cung Thiên Di, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "fieldSha256Map": {
+        "paragraphs": "155c1d620102ed3f4977a565debf303f253c362c96a319c49e399b05d6d3fcb5",
+        "conditionVi": "630f71c6838320110eb03b6eb01d89042ddd34cc27fd0754d75e6510522f12b7",
+        "exclusionVi": "3af6bc91e9047fcb5457840d54ff0ed5f964483615faddfcfac3bc1297079f09",
+        "cautionVi": "d0ea81a9674fb12f46ad41c591f16dbf724f80632d85353ae124c81f6449e937",
+        "detailVi": "65f90a50ae680bd34f83c02d65812ef20c41873932943d6d5413889f0844aa4d",
+        "relationNoticeVi": "b4f55ce783274ca109d6a2143e05ede16b7ed2a8ee96723d36da047d83ab711f",
+        "attributionVi": "72a2e32a581b92019e0e260c10d1334e3de05ea65f4e01ce3ae1feb68ea65c20",
+        "sourceDisclosureVi": "6cc94a138fbd9c8bfd5d259e9205ebe4b3ec57995fcd4a537e27074da06db401"
+      },
+      "paragraphSha256List": [
+        "fa0009a205fb3cec16dd6bd1ff063b5c5d2ca54f00110b6fb47a784b3254716a"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:quan_phu_f9:thien_di:1",
+          "starId": "quan_phu_f9",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "quan_phu_f9"
+              },
+              {
+                "op": "unresolved",
+                "key": "COSTAR_SAT_NHAN_AND_DUAL_QUAN_PHU_SCOPE",
+                "reason": "COSTAR_SAT_NHAN_AND_DUAL_QUAN_PHU_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_THAT_SAT_KINH_DUONG",
+          "NATAL_AND_ANNUAL_QUAN_PHU_PAIR"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "quan_phu_f9",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Thiên Di, không tự tính lặp bản thân sao chủ Quan Phủ (vòng Thái Tuế)."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 18,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "COSTAR_SAT_NHAN_AND_DUAL_QUAN_PHU_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "Q",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:quan_phu_f9@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ],
+  "packageSha256": "8c8484343073bd4f4e6c8ed0f744d0a8b988835d94cfe7645447adbab7299e3f"
+}
