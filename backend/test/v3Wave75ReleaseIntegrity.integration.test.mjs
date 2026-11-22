@@ -39,6 +39,7 @@ import {
 import { normalizeContextualInterpretations } from '../../frontend/src/tuvi/contextualInterpretations.js';
 import { normalizeV3PublicInterpretations } from '../../frontend/src/tuvi/v3PublicInterpretations.js';
 import { m2VuKhucCases } from './fixtures/m2VuKhucFixtures.mjs';
+import { supportingPublishedWitnesses } from './fixtures/supportingPublishedWitnesses.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (rel) => JSON.parse(fs.readFileSync(ROOT + rel, 'utf8'));
@@ -98,6 +99,8 @@ function collectSeedInputs() {
     };
 
     for (const c of m2VuKhucCases) addInput(c?.input);
+    const wave9 = readJson('docs/engineering/release-preparation/supporting-wave9-supctx-evidence/wave9-supctx-evidence.v1.json');
+    for (const witness of supportingPublishedWitnesses(artifact, wave9).values()) addInput(witness);
     const httpCasesSrc = fs.readFileSync(ROOT + 'frontend/src/components/ChartReadings.http.integration.test.jsx', 'utf8');
     for (const match of httpCasesSrc.matchAll(/birth\((\d+),(\d+),(\d+),(\d+),(-?1)\)/g)) {
         addInput({
