@@ -3,6 +3,7 @@
 // Read-only, deterministic, fail-closed validator for Wave 5 supporting batches and prepared cohorts.
 // Never mutates v3-release.v1.json, never fabricates Owner authority, and never marks candidates RELEASED.
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +27,9 @@ import {
 import { VALID_FUNCTIONAL_PALACES } from '../../backend/src/knowledge/semantics/domainContracts/supGrp.js';
 import { personalPredictionHits } from '../../backend/src/knowledge/semantics/personalPrediction.js';
 import { canonicalJson } from '../../backend/src/knowledge/stars/starContent.js';
+import { validateChartInput } from '../../backend/src/engine/chartInput.js';
 import { normalizedChartCastOf } from '../../backend/src/routes/contextualRoutes.js';
+import { deriveV3Release, readV3Inputs, readV3Text, v3CheckProblems, V3_LIBRARY, V3_PATHS } from '../../backend/scripts/buildV3Release.mjs';
 
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = path.resolve(MODULE_DIR, '../..');
@@ -328,6 +331,8 @@ function parseLineSpan(rawSpan) {
   return null;
 }
 
+const canonicalQBatchId = /^batch-q(?:1-khong-kiep-j2-cohost|2-j2-j3-palace-clauses|3-naj-w1-classical|4-j1-fawei-w1-fixed)$/;
+
 function normalizeCandidate(raw, doc, inputMeta, index) {
   const isWave5 = doc.schema === WAVE5_BATCH_SCHEMA || Array.isArray(doc.candidates);
   const p2Unit = raw?.conditionsAndExceptions?.p2Unit ?? raw?.p2Unit ?? null;
@@ -413,7 +418,12 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     isWave5,
     inputPath: inputMeta.path,
     schema: doc.schema ?? null,
+    campaign: doc.campaign ?? null,
     raw,
+    canonicalQ: doc.campaign === 'supporting-150-expansion-anti3'
+      || canonicalQBatchId.test(doc.batchId)
+      || (inputMeta.path.includes('supporting-150-expansion-anti3/batches/')
+          && canonicalQBatchId.test(path.basename(path.dirname(inputMeta.path)))),
     unitId,
     starId,
     palace,
@@ -629,6 +639,31 @@ function validateEditorialFields(norm, addError) {
   if (!isPlainObject(ed)) {
     addError('EDITORIAL_MISSING', 'Missing 8-field Vietnamese editorial object');
     return;
+  }
+
+  // A package's editorial byte pins check integrity, never approval. Keep
+  // legacy cohorts readable while requiring both pins for the Q1–Q4 format.
+  const fieldPins = norm.raw?.fieldSha256Map;
+  const paragraphPins = norm.raw?.paragraphSha256List;
+  if (norm.canonicalQ) {
+    if (!isPlainObject(fieldPins) || !Array.isArray(paragraphPins)) {
+      addError('EDITORIAL_DIGEST_PINS_MISSING', 'Expected fieldSha256Map and paragraphSha256List');
+    } else {
+      const fields = ['paragraphs', ...EDITORIAL_SCALAR_FIELDS];
+      if (Object.keys(fieldPins).length !== fields.length) {
+        addError('EDITORIAL_FIELD_DIGEST_KEYS_INVALID', 'Expected exactly the eight editorial field digests');
+      }
+      for (const field of fields) {
+        const value = field === 'paragraphs' && Array.isArray(ed[field]) ? canonicalJson(ed[field]) : ed[field];
+        if (typeof value !== 'string' || fieldPins[field] !== sha256Lf(value)) {
+          addError('EDITORIAL_FIELD_DIGEST_MISMATCH', `Editorial digest mismatch for ${field}`);
+        }
+      }
+      if (!Array.isArray(ed.paragraphs) || paragraphPins.length !== ed.paragraphs.length
+        || ed.paragraphs.some((paragraph, i) => typeof paragraph !== 'string' || paragraphPins[i] !== sha256Lf(paragraph))) {
+        addError('EDITORIAL_PARAGRAPH_DIGEST_MISMATCH', 'Paragraph digests must bind every paragraph in order');
+      }
+    }
   }
 
   if (!Array.isArray(ed.paragraphs) || ed.paragraphs.length === 0) {
@@ -852,7 +887,17 @@ function validateSemanticsAndWitnesses(norm, liveActive, chartCache, addError) {
 
   for (const ctrlKey of Object.keys(norm.engineCastControls).sort(cmpStr)) {
     const ctrl = norm.engineCastControls[ctrlKey];
-    const cast = chartCache.cast(ctrl);
+    let castInput = ctrl;
+    if (norm.canonicalQ) {
+      const input = ctrl?.input ?? ctrl;
+      const parsed = validateChartInput(input);
+      if (![1, -1].includes(input?.gender) || !parsed.ok) {
+        addError('WITNESS_PUBLIC_INPUT_INVALID', `Control "${ctrlKey}" fails the public chart input contract`);
+        continue;
+      }
+      castInput = parsed.value;
+    }
+    const cast = chartCache.cast(castInput);
     const chart = cast?.chart;
     if (!chart?.ok) {
       addError('WITNESS_CHART_CAST_FAILED', `Failed to cast witness control "${ctrlKey}"`);
@@ -1629,10 +1674,55 @@ export function summarizeAnti1ReviewPostAuthorityEligibility(preflightOrOptions 
   });
 }
 
+function evidenceGate(pass, code, nextAction) {
+  return pass ? { status: 'PASS' } : { status: 'BLOCKED', code, nextAction };
+}
+
+/** Explain which candidate gates were substantiated without granting release authority. */
+export function explainCandidateReleaseQa(preflight, artifactProblems) {
+  return preflight.candidates.map((row) => {
+    const sourceErrors = row.validationErrors.some((error) => /^(SOURCE_|CLAUSE_|RIGHTS_|CLASS_D_|OD_SRC_)/.test(error.code));
+    const witnessErrors = row.validationErrors.some((error) => /WITNESS|LIVE_AUTHORITY_DID_NOT_FAIL_CLOSED/.test(error.code));
+    const editorialErrors = row.validationErrors.some((error) => /^EDITORIAL_/.test(error.code));
+    const identityConflict = row.blockers.some((code) => code.startsWith('CONFLICT:')
+      || /INVALID_UNIT_ID|P2_UNIT_IDENTITY_MISMATCH|INVALID_FUNCTIONAL_PALACE/.test(code));
+    const checks = {
+      sourceIntegrity: evidenceGate(row.sourceProvenanceSummary && !sourceErrors, 'SOURCE_INTEGRITY_UNVERIFIED', 'Reproduce the pinned source locator and exact bytes.'),
+      sourceAuthenticationAndRights: evidenceGate(false, 'SOURCE_AND_RIGHTS_NOT_AUTHORIZED_BY_PREFLIGHT', 'Resolve source authentication and rights through the approved release process.'),
+      domainAuthority: evidenceGate(preflight.authority.authorityAvailable && row.contractDecisionsUnlocked, 'REQUIRED_DOMAIN_AUTHORITY_MISSING', 'Verify active authority for each required decision.'),
+      semanticApplicability: evidenceGate(row.preflightOk && row.releaseEligiblePostAuthority, 'SEMANTIC_APPLICABILITY_UNRESOLVED', 'Resolve the listed predicate and registration blockers.'),
+      candidateAndRegistryIdentity: evidenceGate(!identityConflict && Array.isArray(artifactProblems) && artifactProblems.length === 0, 'REGISTRY_IDENTITY_UNVERIFIED', 'Resolve candidate conflicts and verify the canonical V3 artifact.'),
+      canonicalWitnesses: evidenceGate(!witnessErrors && row.offlineWitnessConsistency.consistent, 'WITNESS_VALIDITY_UNVERIFIED', 'Run the canonical chart controls and resolve failed expectations.'),
+      editorialReview: evidenceGate(false, editorialErrors ? 'EDITORIAL_INTEGRITY_INVALID' : 'INDEPENDENT_EDITORIAL_APPROVAL_UNVERIFIED', 'Resolve editorial errors and obtain an authorized review of the exact final record.'),
+      publicationEligibility: evidenceGate(false, 'CANDIDATE_PUBLICATION_WITHHELD', 'Run the canonical V3 policy before any authorized registration or publication.'),
+      runtimeAuthorization: { status: 'NOT_RUN', code: 'RUNTIME_AUTHORIZATION_NOT_VERIFIED', nextAction: 'Check the canonical runtime only after authorized publication.' },
+      actualServing: { status: 'NOT_RUN', code: 'PUBLIC_CHART_ROUTE_NOT_EXERCISED', nextAction: 'Run a real chart witness through the public route after authorized publication.' },
+    };
+    // Offline witnesses are structural checks. They do not prove that all
+    // canonical controls were checked under live authority and the API contract.
+    if (checks.canonicalWitnesses.status === 'PASS') {
+      checks.canonicalWitnesses = { status: 'PARTIAL', code: 'STRUCTURAL_WITNESSES_ONLY', nextAction: 'Verify canonical controls under the live authority and public input contract.' };
+    }
+    return { unitId: row.unitId, cell: row.cell, eligible: false, blockers: row.blockers, checks };
+  });
+}
+
+function canonicalArtifactProblems(repoRoot) {
+  try {
+    const now = Date.now();
+    const inputs = readV3Inputs(V3_LIBRARY, repoRoot);
+    const { artifact } = deriveV3Release(inputs, { now });
+    return v3CheckProblems(inputs, artifact, readV3Text(repoRoot, V3_PATHS.artifact), { root: repoRoot, now });
+  } catch {
+    return ['V3_ARTIFACT_VERIFICATION_FAILED'];
+  }
+}
+
 export function parsePreflightCliArgs(argv = []) {
   const inputs = [];
   let json = false;
   let requireActiveAuthority = false;
+  let releaseQa = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -1640,6 +1730,8 @@ export function parsePreflightCliArgs(argv = []) {
       json = true;
     } else if (arg === '--require-active-authority') {
       requireActiveAuthority = true;
+    } else if (arg === '--release-qa') {
+      releaseQa = true;
     } else if (arg === '--input') {
       const next = argv[i + 1];
       if (!next || next.startsWith('--')) {
@@ -1655,7 +1747,7 @@ export function parsePreflightCliArgs(argv = []) {
       throw new Error(`FORGED_OR_INVALID_AUTHORITY_REJECTED: forbidden CLI flag "${arg}"`);
     } else {
       throw new Error(
-        `CLI_USAGE_ERROR: unknown argument "${arg}". Usage: node scripts/release/preflight-supporting-batches.mjs [--input <path>...] [--json] [--require-active-authority]`,
+        `CLI_USAGE_ERROR: unknown argument "${arg}". Usage: node scripts/release/preflight-supporting-batches.mjs [--input <path>...] [--json] [--require-active-authority] [--release-qa]`,
       );
     }
   }
@@ -1664,6 +1756,7 @@ export function parsePreflightCliArgs(argv = []) {
     inputs: inputs.length > 0 ? Object.freeze(inputs) : DEFAULT_FAST_LANE_INPUTS,
     json,
     requireActiveAuthority,
+    ...(releaseQa ? { releaseQa } : {}),
   });
 }
 
@@ -1674,6 +1767,29 @@ export function runPreflightCli(argv = process.argv.slice(2), { repoRoot = DEFAU
   } catch (err) {
     stderr.write(`${err.message}\n`);
     return 1;
+  }
+
+  if (parsed.releaseQa) {
+    const git = (...args) => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8' }).trim();
+    const report = { schema: 'b3.supporting-candidate-release-qa/1', eligibleCount: 0 };
+    try {
+      report.headSha = git('rev-parse', 'HEAD');
+      report.workingTreeDirty = git('status', '--porcelain', '--untracked-files=all') !== '';
+      report.artifactProblems = canonicalArtifactProblems(repoRoot);
+      const preflight = preflightSupportingBatches({ repoRoot, inputs: [...parsed.inputs], reloadAuthority: true });
+      report.errors = preflight.errors;
+      report.conflicts = preflight.conflicts;
+      report.candidates = explainCandidateReleaseQa(preflight, report.artifactProblems);
+      report.candidateCount = preflight.summary.candidateCount;
+      report.distinctCellCount = preflight.summary.distinctCellCount;
+      report.activeSupportingDecisions = preflight.authority.activeSupportingDecisions;
+      stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+      return report.artifactProblems.length || !preflight.preflightValid ? 1 : 2;
+    } catch {
+      report.errors = [{ code: 'RELEASE_QA_INPUTS_UNAVAILABLE', unitId: null, nextAction: 'Check the Git revision, canonical artifact, authority and candidate inputs.' }];
+      stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+      return 1;
+    }
   }
 
   const preflight = preflightSupportingBatches({ repoRoot, inputs: [...parsed.inputs] });
