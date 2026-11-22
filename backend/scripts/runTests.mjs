@@ -425,6 +425,7 @@ export const integrationTests = [
     'test/publicApiSecurity.integration.test.mjs',
     'test/httpSecuritySmoke.integration.test.mjs',
     'test/numerologyRateCapacity.integration.test.mjs',
+    'test/numerologyProxyMultiInstance.integration.test.mjs',
     'test/apiPrivacy.integration.test.mjs',
     'test/timeContext.integration.test.mjs',
     'test/conditionalFoundation.integration.test.mjs',

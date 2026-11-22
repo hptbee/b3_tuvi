@@ -240,10 +240,29 @@ it('draws pinnacle edges, the challenge timeline, and the selected birth-grid li
   expect(screen.getByRole('table', { name: 'Nguồn của từng chữ số' })).toBeVisible();
   expect(document.querySelector('.num-dual.is-both')).toBeTruthy();
   await user.click(screen.getByRole('button', { name: /1 – 5 – 9/ }));
+  expect(screen.getByRole('status', { name: '' })).toHaveTextContent('Đang xem tuyến 1–5–9');
   expect(document.querySelector('.num-line-overlay')).toHaveAttribute('preserveAspectRatio', 'none');
   expect(document.querySelector('.num-line-overlay polyline')).toHaveClass('is-present');
   await user.click(screen.getByRole('button', { name: /1 – 2 – 3/ }));
   expect(document.querySelector('.num-line-overlay polyline')).toHaveClass('is-partial');
+});
+
+it('associates a server date error with each date input and clears it on edit', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 400, json: async () => ({ error: {
+    message: 'Ngày sinh không hợp lệ', fields: [{ path: 'birthDate', message: 'Ngày dương lịch không tồn tại' }]
+  } }) })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await screen.findByRole('alert');
+  for (const label of ['Ngày', 'Tháng', 'Năm']) {
+    expect(screen.getByRole('spinbutton', { name: label, exact: true })).toHaveAccessibleDescription('Ngày dương lịch không tồn tại');
+  }
+  const day = screen.getByRole('spinbutton', { name: 'Ngày', exact: true });
+  expect(day).toHaveFocus();
+  await user.clear(day);
+  expect(day).not.toHaveAttribute('aria-describedby');
 });
 
 it('discloses the advanced-indicator sources and application-specific conventions', async () => {
@@ -281,12 +300,38 @@ it('shows field errors and focuses the submitted name field', async () => {
   render(<NumerologyPage />);
   await fillDate(user);
   const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  let descriptionAtFocus = '';
+  name.addEventListener('focus', () => {
+    descriptionAtFocus = (name.getAttribute('aria-describedby') || '').split(' ').map(id => document.getElementById(id)?.textContent || '').join(' ');
+  });
   await user.type(name, '漢');
   await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Tên chứa ký tự chưa hỗ trợ');
   expect(name).toHaveFocus();
   expect(name).toHaveAttribute('aria-invalid', 'true');
+  expect(descriptionAtFocus).toContain('Chỉ hỗ trợ tên Latin/tiếng Việt');
   expect(screen.queryByRole('button', { name: 'Thử lại' })).not.toBeInTheDocument();
+});
+
+it('does not move focus to a stale field error after the user edits the pending input', async () => {
+  let resolveResponse;
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(resolve => { resolveResponse = resolve; })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  await user.type(name, '漢');
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await user.clear(name);
+  await user.type(name, 'An');
+  const day = screen.getByRole('spinbutton', { name: 'Ngày', exact: true });
+  await user.click(day);
+  await act(async () => resolveResponse({ ok: false, status: 400, json: async () => ({ error: {
+    message: 'Tên chứa ký tự chưa hỗ trợ', fields: [{ path: 'fullName', message: 'Chỉ hỗ trợ tên Latin/tiếng Việt' }]
+  } }) }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Tên chứa ký tự chưa hỗ trợ');
+  expect(day).toHaveFocus();
+  expect(name).not.toHaveAttribute('aria-invalid', 'true');
 });
 
 it('sends a hidden-only raw name and displays the backend rejection', async () => {

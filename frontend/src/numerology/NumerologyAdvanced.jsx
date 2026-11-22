@@ -70,7 +70,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
           </button>
         </li>)}</ul>
         <p className="num-disclaimer">{birthGrid.lineLayer?.disclaimer}</p>
-        <p className="num-disclaimer">{selectedLine ? `Đang xem tuyến ${selectedLine.digits.join('–')}: ${STATES[selectedLine.state]}. ${selectedLine.state === 'present' ? selectedLine.note || '' : 'Tuyến chưa đủ số nên không gắn tên mũi tên. Ô trống không phải điểm yếu.'}` : 'Chọn một tuyến để vẽ tuyến đó trên lưới. Tuyến đủ số là nét liền, một phần là nét đứt, không có số là nét chấm.'}</p>
+        <p className="num-disclaimer" role="status" aria-atomic="true">{selectedLine ? `Đang xem tuyến ${selectedLine.digits.join('–')}: ${STATES[selectedLine.state]}. ${selectedLine.state === 'present' ? selectedLine.note || '' : 'Tuyến chưa đủ số nên không gắn tên mũi tên. Ô trống không phải điểm yếu.'}` : 'Chọn một tuyến để vẽ tuyến đó trên lưới. Tuyến đủ số là nét liền, một phần là nét đứt, không có số là nét chấm.'}</p>
       </div></div>
     </section>
 
