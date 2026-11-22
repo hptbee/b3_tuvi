@@ -7,10 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { getStarById } from '../../backend/src/engine/starCatalog.js';
 import { unitIdOf } from '../../backend/src/knowledge/v3Release/v3Content.js';
 
+class AcceptanceError extends Error {}
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const artifactPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
-const suite = (...files) => ['--test', ...files.map(file => `backend/test/${file}.test.mjs`)];
+const suite = (...files) => ['--test', '--test-reporter=tap', ...files.map(file => `backend/test/${file}.test.mjs`)];
 const checks = {
     artifact: ['backend/scripts/buildV3Release.mjs', '--check'],
     candidateFixtures: suite('anti3Supporting150PartitionAndWitnesses', 'anti3Supporting150BatchesQ1Q2', 'anti3Supporting150BatchesQ3Q4AndHandoff'),
@@ -26,27 +28,30 @@ function inventory(bytes) {
     const seen = new Set();
     for (const item of candidates) {
         const id = unitIdOf(item.candidateId);
-        if (seen.has(id)) throw Error(`DUPLICATE_RELEASE_UNIT:${id}`);
+        if (seen.has(id)) throw new AcceptanceError(`DUPLICATE_RELEASE_UNIT:${id}`);
         seen.add(id);
         if (item.publication === 'released') {
             const { starId, palace } = item.publicContent;
             const star = getStarById(starId);
-            if (!star || typeof palace !== 'string') throw Error(`INVALID_RELEASE_CELL:${id}`);
+            if (!star || typeof palace !== 'string') throw new AcceptanceError(`INVALID_RELEASE_CELL:${id}`);
             if (star.category === 'phu_tinh') supporting.add(`${starId}:${palace}`);
             released.set(id, item.contentDigest);
-        } else if (item.publication !== 'withheld') throw Error(`UNKNOWN_PUBLICATION:${id}`);
+        } else if (item.publication !== 'withheld') throw new AcceptanceError(`UNKNOWN_PUBLICATION:${id}`);
     }
     return { released, supporting, units: candidates.length };
 }
 
 function main(args) {
     if (args.length !== 1 || args.some(arg => !arg.startsWith('--compare=') || arg.length === 10)) {
-        throw Error('Usage: node scripts/qa/supporting150-acceptance.mjs --compare=<known-good Git ref>');
+        throw new AcceptanceError('Usage: node scripts/qa/supporting150-acceptance.mjs --compare=<known-good Git ref>');
     }
     const sha = git('rev-parse', 'HEAD');
-    const clean = () => git('rev-parse', 'HEAD') === sha && !git('status', '--porcelain', '--untracked-files=no');
-    if (!clean()) throw Error('Use a checkout with clean tracked files for exact revision evidence');
+    const clean = () => git('rev-parse', 'HEAD') === sha && !git('status', '--porcelain', '--untracked-files=normal');
+    if (!clean()) throw new AcceptanceError('Use a checkout with clean files for exact revision evidence');
     const base = git('rev-parse', '--verify', '--end-of-options', `${args[0].slice(10)}^{commit}`);
+    if (spawnSync('git', ['merge-base', '--is-ancestor', base, sha], { cwd: root, stdio: 'ignore' }).status !== 0) {
+        throw new AcceptanceError('The comparison revision must be an ancestor of HEAD');
+    }
     const bytes = readFileSync(resolve(root, artifactPath));
     const current = inventory(bytes);
     const previous = inventory(git('show', `${base}:${artifactPath}`));
@@ -65,9 +70,11 @@ function main(args) {
     };
     for (const [name, command] of Object.entries(checks)) {
         const started = Date.now();
-        const result = spawnSync(process.execPath, command, { cwd: root, stdio: 'ignore', timeout: 300_000 });
+        const result = spawnSync(process.execPath, command, { cwd: root, stdio: ['ignore', command[0] === '--test' ? 'pipe' : 'ignore', 'ignore'], encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 300_000 });
+        const skipMatches = [...(result.stdout ?? '').matchAll(/^# skipped (\d+)$/gm)];
+        const skipped = skipMatches.length ? Number(skipMatches.at(-1)[1]) : null;
         report.checks[name] = {
-            status: result.status === 0 ? 'PASS' : 'FAIL', command: ['node', ...command],
+            status: result.status !== 0 ? 'FAIL' : skipped > 0 ? 'PARTIAL' : 'PASS', skipped, command: ['node', ...command],
             exitCode: result.status, signal: result.signal, error: result.error?.code ?? null, durationMs: Date.now() - started
         };
     }
@@ -80,6 +87,6 @@ function main(args) {
 
 try { main(process.argv.slice(2)); }
 catch (error) {
-    console.error(JSON.stringify({ status: 'FAIL', error: error.code ?? error.message }));
+    console.error(JSON.stringify({ status: 'FAIL', error: error instanceof AcceptanceError ? error.message : error.code ?? 'ACCEPTANCE_INPUT_ERROR' }));
     process.exitCode = 1;
 }
