@@ -8,6 +8,7 @@ import {fork} from 'node:child_process';
 import http from 'node:http';
 import {fileURLToPath,URL as NodeURL} from 'node:url';
 import {readFileSync} from 'node:fs';
+import {supportingPublishedWitnesses} from '../../../backend/test/fixtures/supportingPublishedWitnesses.mjs';
 import TuViWorkspace from './TuViWorkspace';
 import {committedReleasedCount,committedUnservedIds} from '../test/v3CommittedArtifact';
 import {openAdvancedTools} from '../test/uxControls';
@@ -378,27 +379,13 @@ const palaceCases=[
  ['Wave 4-7.2 P2:tham_lang:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:tham_lang:no_boc:1"],false,'released','tham_lang','no_boc'],
  ['Wave 4-7.2 P2:liem_trinh:no_boc:1 (positive)',birth(1,3,1980,4,1),["P2:liem_trinh:no_boc:1"],false,'released','liem_trinh','no_boc'],
 ];
-// Supporting-star contextual units released after two independent approvals each (engine-cast positives of their engine-controls.json:
-// v3-p2-supporting-giai-than, thien-khong-menh, tue-cai-tuong-menh, luu-ha-pha-toai-context; Phá Toái :1 as its governed r2 successor, witnessed by the successor's all-three ENGINE_CAST chart). The chart
-// batch carries main-star selections only; a supporting selection is served by the single-selection route (StarQuickView fallback,
-// rendered in SupportingCampaign / SupportingBatchFallback http tests), so these witnesses are checked against that route below.
-const supportingCases=[
- ['Giải Thần at Điền Trạch',birth(1,1,1993,4,1),'P2:giai_than:dien_trach:1','giai_than','dien_trach'],
- ['Giải Thần at Tài Bạch',birth(1,1,1993,14,1),'P2:giai_than:tai_bach:1','giai_than','tai_bach'],
- ['Thiên Không + Đào Hoa at Mệnh',birth(10,3,1986,0,1),'P2:thien_khong:menh:1','thien_khong','menh'],
- ['Thái Tuế + Hoa Cái at Mệnh',birth(10,3,1985,4,1),'P2:thai_tue:menh:1','thai_tue','menh'],
- ['female Tướng Quân at Mệnh',birth(10,3,1985,16,-1),'P2:tuong_quan:menh:1','tuong_quan','menh'],
- ['male Lưu Hà at Mệnh',birth(10,3,1984,12,1),'P2:luu_ha:menh:1','luu_ha','menh'],
- ['female Lưu Hà at Mệnh',birth(10,3,1984,12,-1),'P2:luu_ha:menh:2','luu_ha','menh'],
- ['Phá Toái + Lưu Hà + Phá Quân at Mệnh',birth(15,3,2004,12,1),'P2:pha_toai:menh:1','pha_toai','menh'],
- ['P2:hoa_tinh:phuc_duc:1 (hoa_tinh at phuc_duc)',birth(15,1,1990,7,1),'P2:hoa_tinh:phuc_duc:1','hoa_tinh','phuc_duc'],
- ['P2:kiep_sat:menh:1 (kiep_sat at menh)',birth(10,3,1975,12,1),'P2:kiep_sat:menh:1','kiep_sat','menh'],
- ['P2:linh_tinh:phu_mau:1 (linh_tinh at phu_mau)',birth(15,1,1990,3,1),'P2:linh_tinh:phu_mau:1','linh_tinh','phu_mau'],
- ['P2:da_la:phu_mau:1 (da_la at phu_mau)',birth(22,3,2023,10,1),'P2:da_la:phu_mau:1','da_la','phu_mau'],
- ['P2:da_la:tat_ach:1 (da_la at tat_ach)',birth(15,6,1990,12,1),'P2:da_la:tat_ach:1','da_la','tat_ach'],
- ['P2:dia_kiep:menh:2 (dia_kiep at menh)',birth(3,11,1992,0,-1),'P2:dia_kiep:menh:2','dia_kiep','menh'],
- ['P2:kiep_sat:tat_ach:1 (kiep_sat at tat_ach)',birth(7,7,1990,6,1),'P2:kiep_sat:tat_ach:1','kiep_sat','tat_ach'],
-];
+// Supporting selections use the single-selection route. The chart batch
+// intentionally carries only major-star selections.
+const wave9=JSON.parse(readFileSync(new NodeURL('../../../docs/engineering/release-preparation/supporting-wave9-supctx-evidence/wave9-supctx-evidence.v1.json',import.meta.url),'utf8'));
+const supportingCases=[...supportingPublishedWitnesses(artifact,wave9)].map(([id,input])=>{
+ const [,starId,palaceId]=id.split(':');
+ return [id,birth(input.day,input.month,input.year,input.hour,input.gender),id,starId,palaceId];
+});
 // Released & authority-authorized units that intentionally fail closed (`not_evaluable`) on every real cast chart under current rules:
 // - M3:menh:that_sat:02: stays UNRESOLVED due to LIVE_PEER M3:menh:that_sat:03a (W2-2-027; v3WaveABCServed.integration.test.mjs).
 // - M3:menh:thai_duong:02a: D-1 (M/入廟) and D8A-SOLO never co-satisfy on real casts (v3DualAuthorityThaiDuong.test.mjs).

@@ -409,6 +409,7 @@ export const integrationTests = [
     'test/v3Wave74RuntimeReliability.integration.test.mjs',
     'test/v3ChartReadingsParityAndPerf.test.mjs',
     'test/v3Wave75ReleaseIntegrity.integration.test.mjs',
+    'test/supporting150PublicAcceptance.integration.test.mjs',
     'test/interpretationV3P2Integration.integration.test.mjs',
     'test/interpretationV3Wave1.integration.test.mjs',
     'test/interpretationV3Wave2.integration.test.mjs',
