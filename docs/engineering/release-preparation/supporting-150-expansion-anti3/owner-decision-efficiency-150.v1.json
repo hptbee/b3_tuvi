@@ -1,0 +1,143 @@
+{
+  "schema": "b3.owner-decision-efficiency-150/1",
+  "campaign": "supporting-150-expansion-anti3",
+  "status": "INERT_PLANNING_GUIDE_NO_ADOPTION",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "originMainBaseline": {
+    "supportingReleasedCells": 33,
+    "supportingReleasedUnits": 34,
+    "supportingWithheldUnits": 1,
+    "activeSupportingDecisionKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-ZONE",
+      "MDC-SUPCTX/1#SUP-SOLO"
+    ],
+    "activeAuthorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7"
+  },
+  "targetThreshold": 150,
+  "totalClassicalPipelineCells": 178,
+  "reserveMarginAbove150": 28,
+  "rankingMethod": "CUMULATIVE_NET_NEW_CELLS_PER_OWNER_ACTION",
+  "stages": [
+    {
+      "stageOrder": 1,
+      "decisionBundle": "MDC-SUPBR/1 (`S1`: SUP-BR)",
+      "pendingPackagePath": "docs/planning/adoption/pending/MDC-SUPBR/README.md",
+      "waveQueueBucket": "WAVE_7_2_SUPBR_CLEAN_J2 (+ dual-gated SUPBR units)",
+      "netNewCellsUnlocked": 8,
+      "cumulativeProjectedCells": 41,
+      "cumulativeDeltaFromBaseline": 8,
+      "immediateEditorialEligible": true,
+      "notes": "First wave beyond Wave 7.6 (33/948); uses existing supbr-j2-wave3 v1 profile."
+    },
+    {
+      "stageOrder": 2,
+      "decisionBundle": "NAJ W1 Plate Sign-off (`HW-02`, `HW-06`: `thien_ma:phu_the`, `van_khuc:phuc_duc`)",
+      "pendingPackagePath": "docs/planning/adoption/pending/OWNER_DECISION_MASTER_INDEX.md",
+      "waveQueueBucket": "WAVE_7_5_NON_J2_LOCATOR_GATED",
+      "netNewCellsUnlocked": 2,
+      "cumulativeProjectedCells": 43,
+      "cumulativeDeltaFromBaseline": 10,
+      "immediateEditorialEligible": false,
+      "notes": "Requires woodblock plate sign-off alongside MDC-SUP* authority."
+    },
+    {
+      "stageOrder": 3,
+      "decisionBundle": "MDC-SUPSET/1 (`S1-S3`: SUP-JI, SUP-SISHA, SUP-SHA)",
+      "pendingPackagePath": "docs/planning/adoption/pending/MDC-SUPSET/README.md",
+      "waveQueueBucket": "WAVE_7_3_SUPSET_CLEAN_J2 (+ Tier 2 Batch F-J/P1/P3)",
+      "netNewCellsUnlocked": 14,
+      "cumulativeProjectedCells": 57,
+      "cumulativeDeltaFromBaseline": 24,
+      "immediateEditorialEligible": true,
+      "notes": "Root prerequisite MDC-SUPCTX/1#SUP-ZONE is already active at 048371b3; mandatory host & cohost self-exclusion preserved."
+    },
+    {
+      "stageOrder": 4,
+      "decisionBundle": "MDC-SUPGRP/1 (`S1`: SUP-GRP CO_HOST_ONLY)",
+      "pendingPackagePath": "docs/planning/adoption/pending/MDC-SUPGRP/README.md",
+      "waveQueueBucket": "WAVE_7_4_SUPGRP_CLEAN_J1_J2 (+ Batch K/L)",
+      "netNewCellsUnlocked": 6,
+      "cumulativeProjectedCells": 63,
+      "cumulativeDeltaFromBaseline": 30,
+      "immediateEditorialEligible": true,
+      "notes": "Completes the 4 Tier-1 clean/locator supporting contracts (all 30 net-new Tier-1 cells across 31 cohorts); excludes OD-SUP-KV-01 Point 2 & DZ1485."
+    },
+    {
+      "stageOrder": 5,
+      "decisionBundle": "Wave 5/8 Extended Blockers Bundle (`SUP-EXT-BLOCKERS`: `OD-SUPBR-EXT-01`, `OD-SUP-VERB-HAO-01`, `OD-SUP-THAN-01`, `OD-P3-COSTARS`)",
+      "pendingPackagePath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/README.md",
+      "waveQueueBucket": "Tier 2 OR-partial (5) + Extended-blocker-gated Anti 2 prepared (59) + Q1b (2)",
+      "netNewCellsUnlocked": 64,
+      "cumulativeProjectedCells": 127,
+      "cumulativeDeltaFromBaseline": 94,
+      "immediateEditorialEligible": false,
+      "notes": "Reconciles 5 non-J2 brightness stars, tail verbs (you/feng/hao_ji), J3 compound palaces, Batch P1-P3 & Batch O Q1b."
+    },
+    {
+      "stageOrder": 6,
+      "decisionBundle": "MDC-D7/1 (`S1`: D7-LN1) + `DAU-QUAN-NATAL-VS-ANNUAL` Boundary Ruling",
+      "pendingPackagePath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/DAU-QUAN-NATAL-VS-ANNUAL-D7.spec.v1.json",
+      "waveQueueBucket": "CAT3E_ANTI2_TIER3_TEMPORAL_D7_11 (batch-p4-dau-quan-j2-temporal)",
+      "netNewCellsUnlocked": 11,
+      "cumulativeProjectedCells": 138,
+      "cumulativeDeltaFromBaseline": 105,
+      "immediateEditorialEligible": false,
+      "notes": "Unblocks all 11 remaining prepared Anti 2 non-Menh Dau Quan cells (138/948); preserves canonical natal default formula."
+    },
+    {
+      "stageOrder": 7,
+      "decisionBundle": "Anti 3 Batch Q1 Ruling (`COSTAR_MAJOR_AND_TAIL_SCOPE`: Dia Khong / Dia Kiep J2 Co-Host Clauses)",
+      "pendingPackagePath": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/README.md",
+      "waveQueueBucket": "CAT5A_ANTI3_BATCH_Q1_12",
+      "netNewCellsUnlocked": 12,
+      "cumulativeProjectedCells": 150,
+      "cumulativeDeltaFromBaseline": 117,
+      "immediateEditorialEligible": false,
+      "notes": "Single 12-cell classical family crossing 138 -> 150 / 948 (reaches the exact 150-cell strategic threshold).",
+      "batchSha256": "2207131399cb29baff06638090ac1c78e52396acc8f929b18f000b76f65f5945"
+    },
+    {
+      "stageOrder": 8,
+      "decisionBundle": "Anti 3 Batch Q2 Rulings (`J2` / `J3` Co-Star, `Tài Trạch`, Brightness & Temporal Boundaries)",
+      "pendingPackagePath": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q2-j2-j3-palace-clauses/README.md",
+      "waveQueueBucket": "CAT5B_ANTI3_BATCH_Q2_10",
+      "netNewCellsUnlocked": 10,
+      "cumulativeProjectedCells": 160,
+      "cumulativeDeltaFromBaseline": 127,
+      "immediateEditorialEligible": false,
+      "notes": "Lifts pipeline 150 -> 160 / 948 (+10 reserve above 150).",
+      "batchSha256": "006527bb5a1e06d48950c8c12bf412082515bba6f682efaeacbb69efc6d83e10"
+    },
+    {
+      "stageOrder": 9,
+      "decisionBundle": "Anti 3 Batch Q3 Ming `NAJ W1` Rulings (`Juan 5a`, `Tong Yuan`, `Gu Sui Fu`)",
+      "pendingPackagePath": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q3-naj-w1-classical/README.md",
+      "waveQueueBucket": "CAT5C_ANTI3_BATCH_Q3_10",
+      "netNewCellsUnlocked": 10,
+      "cumulativeProjectedCells": 170,
+      "cumulativeDeltaFromBaseline": 137,
+      "immediateEditorialEligible": false,
+      "notes": "Lifts pipeline 160 -> 170 / 948 (+20 reserve above 150).",
+      "batchSha256": "8c8484343073bd4f4e6c8ed0f744d0a8b988835d94cfe7645447adbab7299e3f"
+    },
+    {
+      "stageOrder": 10,
+      "decisionBundle": "Anti 3 Batch Q4 `J1` / `WS1` / `WS2` / `W1` & Fixed-Seat Rulings",
+      "pendingPackagePath": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q4-j1-fawei-w1-fixed/README.md",
+      "waveQueueBucket": "CAT5D_ANTI3_BATCH_Q4_8",
+      "netNewCellsUnlocked": 8,
+      "cumulativeProjectedCells": 178,
+      "cumulativeDeltaFromBaseline": 145,
+      "immediateEditorialEligible": false,
+      "notes": "Completes the 178-cell classical pipeline (+28 reserve above 150); includes classical WS1 Replace for thien_ma:menh and fixed-seat thien_su:tat_ach / thien_thuong:no_boc.",
+      "batchSha256": "6128cd822880568f2adc9ccba5861adb70686c528a40ccf3de783732d5a8fee4"
+    }
+  ],
+  "oneClickConsolidationNote": "Owner Wave 5 7-contract package (OD-WAVE5-ALL-01) activates stages 1-4 (MDC-SUPBR/1, MDC-SUPGRP/1, MDC-SUPSET/1, MDC-D7/1) alongside MDC-SUPCTX/1 S4; stages 5-10 require extended classical rulings before editorial review and release under b3-release-policy/3.",
+  "packageSha256": "b23abc40227a416eb2d4010ef3cf605cd57397f20a0baa80ddec24485bb5355b"
+}
