@@ -19,6 +19,7 @@ import {
   preflightSupportingBatches,
   resolvePreflightAuthority,
   runPreflightCli,
+  summarizeAnti1ReviewPostAuthorityEligibility,
 } from './preflight-supporting-batches.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -756,4 +757,12 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
   }
   assert.equal(fUnlocked, 10);
   assert.equal(fReleaseEligible, 0);
+
+  const pkgBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfCleanAndF);
+  assert.equal(pkgBreakdown.contractDecisionsUnlockedCount, 28);
+  assert.equal(pkgBreakdown.authorityUnlockedCount, 28);
+  assert.equal(pkgBreakdown.releaseEligiblePostAuthorityCount, 20);
+  const pkgFull = buildAnti1ReviewPackage(pfCleanAndF);
+  assert.equal(pkgFull.counts.authorityUnlockedCandidates, 28);
+  assert.equal(pkgFull.packageSha256, buildAnti1ReviewPackage({ repoRoot: ROOT, inputs: [batchAPath, batchBPath, batchMPath, batchFPath], chartCache: cache }).packageSha256);
 });

@@ -3,7 +3,7 @@
 ## 1. Executive Summary
 
 - **Workstream:** Anti 2 Wave 6 Swarm — **SA-15: Independent Chart Witness and Adversarial QA Engineer** (`anti2/w6-sa15`)
-- **Schema & Machine-Verifiable Artifact:** [adversarial-witness-qa-report.v1.json](./adversarial-witness-qa-report.v1.json) (`b3.wave6-sa15-adversarial-witness-qa-report/1`, LF-normalized SHA-256: `d5b7442555db4e583defa5a23a5b5dd62ea8d408b5c321cf00c2652643a44b04`)
+- **Schema & Machine-Verifiable Artifact:** [adversarial-witness-qa-report.v1.json](./adversarial-witness-qa-report.v1.json) (`b3.wave6-sa15-adversarial-witness-qa-report/1`, LF-normalized SHA-256: `9e5357ac6754e3c8a56f07a3013623e8a8cd7591ddd98ca6c97bb64273f0cce8`)
 - **Verification Suite:** [supportingWave6Sa15AdversarialWitnessQa.test.mjs](../../../../../backend/test/supportingWave6Sa15AdversarialWitnessQa.test.mjs)
 - **Baseline Commit:** `44800b3285c63ea6795ba9c40c4e77f60150b6a2`
 - **Governance & Publication Lock:**
@@ -41,7 +41,7 @@
   - [backend/src/knowledge/v3Release/v3-release.v1.json](../../../../../backend/src/knowledge/v3Release/v3-release.v1.json): `b4c57ef22cf528d54c9b2e5e62f3cb0495479a5cf26a8b8c9bc8fb3f22b41664` (`215` candidates: `204 RELEASED / 11 WITHHELD`)
   - [backend/src/knowledge/stars/supporting-star-release.v1.json](../../../../../backend/src/knowledge/stars/supporting-star-release.v1.json): `01d3b955a8116ec20dc05752fa86f233e9301e6271cd743bf9f11a98dc46e835` (`79/79 RELEASED`)
   - [backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json](../../../../../backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json): `7b1bc8e06ca8ba62e8870745d8b10fb1db04f47395709e0f2367c6371861c3d8` (`0` supporting contracts adopted)
-  - [docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json](../../supporting-wave5-batches/dependency-queue.v1.json): `8f09c6eaadd42c40edc639d47754afa325917cd50df46a952f7d18be0ed88f5a`
+  - [docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json](../../supporting-wave5-batches/dependency-queue.v1.json): `08602cf95d98cbc6679b5f3a44bafb4d9550a67da36333b0d50ac9d028e9fc55`
   - [docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json](../../../../planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json): `3a39b664dbde0b191cf38ba19ceca1a129375303ec867d20816fb3cc81974347`
 - **Deterministic Anti 1 Review Package Digests (`buildAnti1ReviewPackage`):**
   - Tier-1 Clean Batches A..D (`4` batches, `34` candidates across `34` cells): `c19a791d3e1d126a7786f3e855aaf1f1388a0a58d5a7592ca5be68c680cfbed3`

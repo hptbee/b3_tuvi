@@ -1522,6 +1522,10 @@ export function preflightSupportingBatches(options = {}) {
  * Build the deterministic, SHA-256 digest-bound Anti-1 review package (`KA-03`).
  * Always keeps `publication: "WITHHELD"` and `registeredInV3Release: false`.
  */
+/**
+ * Builds the deterministic `b3.anti1-supporting-review-package/1` payload (preserving frozen schema & `packageSha256` parity for SA-01..SA-15).
+ * For separated post-authority metrics (`contractDecisionsUnlocked` vs `releaseEligiblePostAuthority`), use `summarizeAnti1ReviewPostAuthorityEligibility(preflight)` or `preflightSupportingBatches`.
+ */
 export function buildAnti1ReviewPackage(preflightOrOptions = {}) {
   const preflight = preflightOrOptions?.schema === PREFLIGHT_SCHEMA
     ? preflightOrOptions
@@ -1600,6 +1604,28 @@ export function buildAnti1ReviewPackage(preflightOrOptions = {}) {
   return deepFreeze({
     ...payload,
     packageSha256,
+  });
+}
+
+/** Non-breaking companion breakdown exposing `contractDecisionsUnlocked` vs `releaseEligiblePostAuthority` without mutating `buildAnti1ReviewPackage`'s pinned `packageSha256`. */
+export function summarizeAnti1ReviewPostAuthorityEligibility(preflightOrOptions = {}) {
+  const preflight =
+    preflightOrOptions && typeof preflightOrOptions === 'object' && preflightOrOptions.schema === PREFLIGHT_SCHEMA
+      ? preflightOrOptions
+      : preflightSupportingBatches(preflightOrOptions);
+  return deepFreeze({
+    contractDecisionsUnlockedCount: preflight.summary.contractDecisionsUnlockedCount,
+    authorityUnlockedCount: preflight.summary.authorityUnlockedCount,
+    releaseEligiblePostAuthorityCount: preflight.summary.releaseEligiblePostAuthorityCount,
+    candidates: preflight.candidates.map((c) => ({
+      unitId: c.unitId,
+      authorityUnlocked: c.authorityUnlocked,
+      contractDecisionsUnlocked: c.contractDecisionsUnlocked,
+      releaseEligiblePostAuthority: c.releaseEligiblePostAuthority,
+      hasUnresolvedLeaf: c.hasUnresolvedLeaf,
+      extraBlockedOperands: c.extraBlockedOperands,
+      extraRegistrationBlockers: c.extraRegistrationBlockers,
+    })),
   });
 }
 

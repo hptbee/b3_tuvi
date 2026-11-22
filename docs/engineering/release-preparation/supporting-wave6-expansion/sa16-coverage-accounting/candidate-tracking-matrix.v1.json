@@ -42,7 +42,7 @@
     },
     "wave5DependencyQueueArtifact": {
       "path": "docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json",
-      "lfSha256": "8f09c6eaadd42c40edc639d47754afa325917cd50df46a952f7d18be0ed88f5a",
+      "lfSha256": "08602cf95d98cbc6679b5f3a44bafb4d9550a67da36333b0d50ac9d028e9fc55",
       "priorBatchesCount": 13,
       "priorCandidatesCount": 99,
       "priorDistinctCellsCount": 94
@@ -4639,7 +4639,9 @@
           "HAO_KY_IDENTITY"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUP-VERB-HAO-01"
         ]
@@ -4738,7 +4740,11 @@
           "TAIL_VERB_DONG_UNRESOLVED"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-P3-COSTARS",
           "OD-SUP-VERB-HAO-01",
@@ -4839,7 +4845,9 @@
           "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
         ],
         "orBranchPartialMatch": true,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUPBR-EXT-01"
         ]
@@ -5036,7 +5044,9 @@
           "XIANGSHENG_NON_YIN_BRANCHES"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUP-VERB-HAO-01"
         ]
@@ -5135,7 +5145,10 @@
           "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUP-VERB-HAO-01",
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUP-VERB-HAO-01",
           "OD-SUPBR-EXT-01"
@@ -5232,7 +5245,9 @@
           "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUPBR-EXT-01"
         ]
@@ -5331,7 +5346,9 @@
           "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-SUPBR-EXT-01"
         ]
@@ -5429,7 +5446,10 @@
           "VAN_XUONG_XIAN_NO_J2_REFERENT"
         ],
         "orBranchPartialMatch": false,
-        "extraRegistrationBlockers": [],
+        "extraRegistrationBlockers": [
+          "OD-P3-COSTARS",
+          "OD-SUPBR-EXT-01"
+        ],
         "extendedDecisionPackages": [
           "OD-P3-COSTARS",
           "OD-SUPBR-EXT-01"

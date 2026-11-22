@@ -74,7 +74,7 @@ Every digest below is the lowercase hex SHA-256 of the UTF-8 file content normal
 | **`SUP-EXT-BLOCKERS`** | `OD-SUP-THAN-01` (`11` cells) & `W1` Leads (`13` leads) Audit | `docs/planning/adoption/pending/SUP-EXT-BLOCKERS/than-and-w1-leads-audit.v1.json` | `fa9dbd9b8291331c5259125fcb5b240e4ee9b70c452b99a6757f2e71ce239c77` |
 | **`SUP-EXT-BLOCKERS`** | Wave 5 Extended `Mệnh` Cohorts (`6` units / `18` controls) | `docs/engineering/release-preparation/supporting-wave5-ext-menh-cohorts/wave5-ext-menh-cohorts.json` | `a10f026074e42830f1b2c8d96fd84da441d23d5eef7977b094b854199faa03ce` |
 | **`SUP-EXT-BLOCKERS`** | Wave 5 Batch N Release Manifest (`6` units) | `docs/engineering/release-preparation/supporting-wave5-batches/batch-n-pre553-menh-ext-6/batch.v1.json` | `c69e17e73adbd81dca91e926b1a1f81a13ea5bab58047b5b00299441cecf543a` |
-| **`SUP-EXT-BLOCKERS`** | Wave 5 99-Cohort Dependency Queue (`13` batches A–M) | `docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json` | `8f09c6eaadd42c40edc639d47754afa325917cd50df46a952f7d18be0ed88f5a` |
+| **`SUP-EXT-BLOCKERS`** | Wave 5 99-Cohort Dependency Queue (`13` batches A–M) | `docs/engineering/release-preparation/supporting-wave5-batches/dependency-queue.v1.json` | `08602cf95d98cbc6679b5f3a44bafb4d9550a67da36333b0d50ac9d028e9fc55` |
 
 ### 2.3 Pending Layer 2–4 Contracts (`MDC-D2/1`, `MDC-D4/1`, `MDC-D7/1`) & `D-3`
 
