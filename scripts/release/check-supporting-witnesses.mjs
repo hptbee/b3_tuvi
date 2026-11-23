@@ -19,7 +19,7 @@ import {
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const historicalBase = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
 const simulation = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
-const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const readFrom = (baseRoot, file) => JSON.parse(fs.readFileSync(path.join(baseRoot, file), 'utf8'));
 const runRoute = createContextualRoutes({ releasedCount: () => 1, interpret: chart => chart });
 
 function routeChart(input) {
@@ -34,15 +34,16 @@ function routeChart(input) {
 }
 const controlInput = control => control?.input ?? control;
 
-export function checkSupportingWitnesses() {
-    const live = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
-    const historical = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, historicalBase);
+export function checkSupportingWitnesses({ repoRoot = root } = {}) {
+    const read = file => readFrom(repoRoot, file);
+    const live = loadPublishedDomainAuthority(repoRoot, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
+    const historical = loadPublishedDomainAuthority(repoRoot, Date.now(), V3_DOMAIN_AUTHORITY_BASE, historicalBase);
     if (inspectAuthority(live)?.trustedBaseRevisionV2 !== V3_DOMAIN_AUTHORITY_V2_BASE ||
         inspectAuthority(historical)?.trustedBaseRevisionV2 !== historicalBase) {
         throw new Error('Cannot load exact current and historical published authority');
     }
     const liveKeys = activeDecisions(live), historicalKeys = activeDecisions(historical);
-    const qBatches = readSupportingQBatches(root);
+    const qBatches = readSupportingQBatches(repoRoot);
     const qExpectations = read(Q_EXPECTATIONS_PATH);
     const effectiveSupportingKeys = [...simulation].filter(key => liveKeys.has(key)).sort();
     if (!isDeepStrictEqual(qExpectations, buildSupportingQLiveExpectations(qBatches)) ||
@@ -157,12 +158,16 @@ export function checkSupportingWitnesses() {
     }
     for (const { batch } of qBatches) {
         for (const unit of batch.candidates) {
+            const p2Unit = predicateOf(unit);
+            const reqKeys = p2Unit?.requiredDecisions ?? [];
+            const allReqActive = reqKeys.length > 0 && reqKeys.every(key => liveKeys.has(key));
             for (const [control, witness] of Object.entries(unit.witnesses.engineCastControls)) {
                 newBatch++;
                 const override = qOverrides.get(`${unit.unitId}::${control}`);
-                replay(unit, control, witness, { predicate: predicateOf(unit), expectedStatus: witness.expectedStatus,
+                replay(unit, control, witness, { predicate: p2Unit, expectedStatus: witness.expectedStatus,
                     expectedReasons: witness.expectedReasons, historicalStatus: 'UNRESOLVED',
-                    liveStatus: override?.status ?? unit.witnesses.liveAuthorityStatus, liveReasons: override?.reasons });
+                    liveStatus: override?.status ?? unit.witnesses.liveAuthorityStatus,
+                    liveReasons: override?.reasons ?? (allReqActive ? witness.expectedReasons : undefined) });
             }
         }
     }
@@ -171,7 +176,7 @@ export function checkSupportingWitnesses() {
     compare('NEW_BATCH_COUNT', 99, newBatch);
     compare('STATUS_FLIP_INVENTORY', [...flipAudit.keys()].sort(), reproducedFlips.sort());
     compare('SAME_STATUS_SHIFT_INVENTORY', [...shiftAudit.keys()].sort(), reproducedShifts.sort());
-    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim();
     return { sha, remediated, newBatch, legacyRejected, reproducedFlips, reproducedShifts,
         qLiveOverrides: qExpectations.overrides.length, statuses, diagnostics };
 }

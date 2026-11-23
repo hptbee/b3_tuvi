@@ -19,7 +19,7 @@ export const supportingPredicateOf = candidate => candidate?.conditionsAndExcept
 export function readSupportingQBatches(root) {
     return Q_BATCH_IDS.map(id => {
         const batchPath = `${SUPPORTING_EVIDENCE_DIR}/batches/batch-${id}/batch.v1.json`;
-        const raw = fs.readFileSync(path.join(root, batchPath), 'utf8');
+        const raw = fs.readFileSync(path.join(root, batchPath), 'utf8').replace(/\r\n?/g, '\n');
         return { batchPath, sha256: sha256Hex(raw), batch: JSON.parse(raw) };
     });
 }

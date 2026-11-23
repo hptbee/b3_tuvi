@@ -25,6 +25,7 @@ import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
 import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
+import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT } from '../domainContracts/supBr.js';
 import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
 
 // The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
@@ -288,6 +289,49 @@ function p2Intrinsic(handle, info, ctx) {
     });
 }
 
+let cachedSupBrProfile = null;
+function defaultSupBrProfile() {
+    if (!cachedSupBrProfile) cachedSupBrProfile = loadSupportingBrightnessProfile();
+    return cachedSupBrProfile;
+}
+
+/**
+ * Pure leaf hook adapter for MDC-SUPBR/1#SUP-BR brightness leaves inside p2PendingOutcome.
+ * Fails closed unless DK.SUP_BR is active and unit binds J2; zero effect on inactive/major paths.
+ */
+export function createSupBrHook({ unit = null, active = new Set(), profile = null } = {}) {
+    return (node, _side, _path, env) => {
+        if (node.op !== 'brightness') return undefined;
+        const resolvedProfile = profile ?? defaultSupBrProfile();
+        const palace = (env?.normalized?.palaces ?? []).find((p) => p.functionId === node.target) ?? null;
+        const detailBase = { contract: SUPBR_CONTRACT, decision: 'SUP-BR', op: 'brightness', star: node.star, target: node.target, grades: node.grades };
+        if (!palace) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
+        }
+        const present = (palace.stars ?? []).some((s) => s.starId === node.star);
+        const res = evaluateSupBrLeaf({
+            starId: node.star,
+            branchId: palace.branchId,
+            grades: node.grades,
+            rawToken: node.rawToken ?? null,
+            profile: resolvedProfile,
+            active,
+            unit,
+            starPresentAtTarget: present,
+        });
+        if (res.status === 'MATCH' || res.status === 'NO_MATCH') {
+            return {
+                status: res.status,
+                detail: { ...res.detail, ...detailBase, reasons: [], attribution: res.detail.evaluatedGrade },
+            };
+        }
+        return {
+            status: 'UNRESOLVED',
+            detail: { ...res.detail, ...detailBase },
+        };
+    };
+}
+
 /**
  * The decision logic of p2Intrinsic over injected evaluations (pure; exported for tests). It grants nothing: its inputs are the
  * results of the capability-checked evaluator, and `ctx.active` is the capability's active set.
@@ -310,16 +354,22 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const failures = [];
     const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
     if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
-    // Palace brightness only through MDC-P2BR/1 (never ctx.d1Hook, the Menh-scoped D-1 hook: gate above).
+    // Palace brightness only through MDC-P2BR/1 or supporting brightness through MDC-SUPBR/1 (never ctx.d1Hook).
     const brLeaves = [];
     const collect = (t) => { if (!t || typeof t !== 'object') return; if (t.op === 'brightness') brLeaves.push(t); (t.items ?? []).forEach(collect); if (t.item) collect(t.item); };
     collect(unit.condition); collect(unit.exclusion);
-    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN);
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), supBr = pending.includes(DK.SUP_BR);
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
-    const d1 = br && brLeaves.length
+    if (supBr && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
+    if (br && supBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
+    const d1 = br && brLeaves.length && !supBr
         ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn } }) : createProfileNotBoundHook())
         : null;
+    const supBrHook = supBr && brLeaves.length && !br
+        ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })
+        : null;
+    const brHook = d1 ?? supBrHook;
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
     let base, merge = null, hoaGuards = [];
@@ -327,10 +377,10 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         const lexical = lexicalGuardKinds(unit.statement.clause);
         const guards = { huaX: info.hoaLexicalAlternative === true, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
         hoaGuards = hoaGuardReasons(unit, guards);
-        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), d1)));
+        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), brHook)));
         merge = mergeProfiles(runs, ctx.natalStem, slots);
         base = merge.merged;
-    } else base = overlay(d1);
+    } else base = overlay(brHook);
     const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
     finishDecisions(meta, pending);
     meta.details.p2Pending = pending;
@@ -348,7 +398,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         meta.reasons = [...new Set([...meta.reasons, ...failures])];
         return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
     }
-    const d1Rows = contractRows(base).filter((r) => (r.contract.contract === D1_CONTRACT || r.contract.contract === P2BR_CONTRACT) && r.contract.attribution);
+    const d1Rows = contractRows(base).filter((r) => (r.contract.contract === D1_CONTRACT || r.contract.contract === P2BR_CONTRACT || r.contract.contract === SUPBR_CONTRACT) && r.contract.attribution);
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
     meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;
