@@ -4,6 +4,8 @@ import test from 'node:test';
 import { createApp } from '../src/app.js';
 import { getStarById } from '../src/engine/starCatalog.js';
 import { normalizedChartOf } from '../src/routes/contextualRoutes.js';
+import { defaultV3Release } from '../src/knowledge/v3Release/v3Runtime.js';
+import { expectedOn } from './fixtures/b3Utc7References.mjs';
 import { unitIdOf, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 import { V3_COMMITTED_RELEASED_DIGESTS } from './fixtures/v3CommittedRelease.mjs';
 import { supportingPublishedWitnesses } from './fixtures/supportingPublishedWitnesses.mjs';
@@ -68,6 +70,40 @@ test('committed public routes serve every released supporting cell and isolate p
         assert.ok(data.interpretations[0].sourceDisclosureVi.trim(), unit);
     }
     t.diagnostic(`${supporting.length} released supporting units served across ${releasedCells.size} distinct cells`);
+
+    // Calendar operand from the independent DE441 fixture. For lunar month 10,
+    // the Mệnh month walk reaches Hợi and then walks back by the hour. Địa
+    // Kiếp walks forward from Hợi. B3 keeps both Tí clock hours on the civil date.
+    const kiepInput = birth(3, 11, 1992, 0, -1);
+    const kiepSelection = { starId: 'dia_kiep', palaceId: 'menh' };
+    const kiepRecord = byToken.get(tokenOf('P2:dia_kiep:menh:2'));
+    const expectedLunar = expectedOn('1992-11-03');
+    assert.equal(expectedLunar.certainty, 'DECIDED');
+    assert.deepEqual(expectedLunar.lunar, { year: 1992, month: 10, day: 9, leap: false });
+    assert.equal(kiepRecord.contentDigest, V3_COMMITTED_RELEASED_DIGESTS[kiepRecord.candidateId]);
+    for (const [hour, menhBranch, kiepBranch, availability] of [
+        [22, 1, 11, 'no_applicable'], [23, 12, 12, 'released'], [0, 12, 12, 'released'],
+    ]) {
+        const input = { ...kiepInput, hour, name: privateName };
+        const chart = normalizedChartOf(input);
+        const { lunarYear, lunarMonth, lunarDay, isLeapMonth } = chart.lunar;
+        assert.deepEqual({
+            year: lunarYear, month: lunarMonth, day: lunarDay, leap: isLeapMonth,
+        }, expectedLunar.lunar);
+        assert.equal(chart.palaces.find(palace => palace.isMenh).branchId, menhBranch);
+        assert.deepEqual(chart.palaces.flatMap(palace => palace.stars
+            .filter(star => star.starId === 'dia_kiep').map(() => palace.branchId)), [kiepBranch]);
+        const response = await post({ input, selection: kiepSelection });
+        assert.equal(response.availability, availability);
+        assert.deepEqual(response.selection, kiepSelection);
+        assert.deepEqual(response.interpretations, availability === 'released' ? [dto(kiepRecord)] : []);
+        const trace = defaultV3Release.interpretIdentified(input, kiepSelection);
+        assert.equal(trace.traceStatus, 'COMPLETE');
+        assert.deepEqual(trace.undetermined, []);
+        assert.deepEqual(trace.response, response);
+        assert.deepEqual(trace.served.map(row => [row.unitId, row.contentDigest]), availability === 'released'
+            ? [['P2:dia_kiep:menh:2', kiepRecord.contentDigest]] : []);
+    }
 
     const batches = ['batch-q1-khong-kiep-j2-cohost', 'batch-q2-j2-j3-palace-clauses',
         'batch-q3-naj-w1-classical', 'batch-q4-j1-fawei-w1-fixed'];
