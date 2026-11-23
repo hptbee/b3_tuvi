@@ -1,0 +1,2438 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "wave10PackageSchema": "b3.supporting-wave10-tier1-package/1",
+  "batchId": "tier1-supgrp-batch-k",
+  "tier": "TIER_1_IMMEDIATE_POST_ADOPTION",
+  "status": "PENDING_OWNER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+  "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+  "authorityBaseline": {
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingDecisions": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "requiredContracts": [
+    "MDC-SUPGRP/1",
+    "MDC-SUPCTX/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPGRP/1#SUP-GRP",
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "newlyRequiredDecisionKeys": [
+    "MDC-SUPGRP/1#SUP-GRP"
+  ],
+  "subgroupBreakdown": {
+    "K1_KHOC_HU_PAIR_CLEAN_J1": 4,
+    "K2_XUONG_KHUC_PAIR_CLEAN_J2": 2,
+    "K3_W1_PLATE_GATED_EXCLUDED_COUNT": 1
+  },
+  "targetCoverageProjection": {
+    "standaloneNetNewCells": 6,
+    "projectedAfterSupBrAndSupSet": 61
+  },
+  "sourceManifestPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json",
+      "lfSha256": "668f2fea5a77e578b16724d7d5bb5c7670f1d8129499ea062f714ea5bd3fc5f7"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+      "lfSha256": "35838cd280da4597ddf5fa000a1d324f8149b905fea5b8092079896a79fe3789"
+    }
+  ],
+  "separatedPlateGatedUnits": [
+    {
+      "unitId": "P2:van_khuc:phuc_duc:1",
+      "cell": "van_khuc:phuc_duc",
+      "subgroup": "K3_W1_PLATE_AND_RESTORATION_SCOPE_GATED_EXCLUDED",
+      "gateReasons": [
+        "NAJ_W1_HUMAN_PLATE_HW02_V2_F0025",
+        "W1_V2_F0025_PRIMARY_RESTORATION",
+        "W1_BRIGHTNESS_TABLE_CROSS_CHECK",
+        "SUPCTX_W1_RESTORATION_SCOPE",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourceManifest": "docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json"
+    }
+  ],
+  "candidateCount": 6,
+  "distinctCellCount": 6,
+  "verifiedWitnessControlCount": 30,
+  "activationDiffSummary": {
+    "preAdoptionLiveAuthority": {
+      "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "positiveMatchUnitCount": 0,
+      "allUnitsFailClosedUnresolved": true
+    },
+    "simulatedScenarios": {
+      "withSupGrpAdopted": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "positiveMatchUnitCount": 6,
+        "unitsWithRemainingUnresolvedControl": 2
+      }
+    }
+  },
+  "candidates": [
+    {
+      "unitId": "P2:thien_hu:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5faHU6bWVuaDox",
+      "starId": "thien_hu",
+      "palace": "menh",
+      "cell": "thien_hu:menh",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+      "originCohortFileSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "thien_hu",
+        "palace": "menh",
+        "cohostStarIds": [
+          "thien_khoc"
+        ],
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "FATE",
+          "TEMPERAMENT"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J1_QA",
+        "originSourceTag": "TOAN_THU_WIKISOURCE_J1",
+        "sourceFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "sourceFileSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "primaryLocator": "J1:KHOC_HU#L3",
+        "lineNumber": 3,
+        "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "clause": "哭虛為惡曜，臨命最非常。",
+        "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+        "secondaryCatalogFile": "docs/knowledge/research/phutinh-sources-wave4/sources.authored.json",
+        "secondaryCatalogFileSha256": "4a4fa5047919df7aed3f9e56baeb1d7da3562b85047d4b415e4c63182f9280c4",
+        "upstreamCatalogLocator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN1_QA",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Hư cùng Thiên Khốc là hai sao bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về nhiều biến động, trắc trở và lo âu trong đời."
+        ],
+        "conditionVi": "Thiên Hư và Thiên Khốc đồng thời tọa thủ tại cung Mệnh trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Mệnh theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Thiên Hư và Thiên Khốc cùng nằm ngay trong cung Mệnh; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "valence": "UNFAVOURABLE",
+        "publicPolarity": "unfavourable",
+        "baseSegments": [
+          "哭虛為惡曜，臨命最非常。"
+        ],
+        "exclusionSegments": [],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Hư cùng Thiên Khốc là hai sao bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về nhiều biến động, trắc trở và lo âu trong đời.",
+          "viSha256": "10a206aea6522b1f9b5c6ff21826d56787b923ae44ac7448944ece1777b03f76",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "107327889e89778e3147d5977b0e5a695b606488cdea6381bc4398f411e230ed",
+        "conditionVi": "dc312b6e07e53f28634ab751d0d00f4e5bd3b9347fc0e36439db3e28fadfd71d",
+        "exclusionVi": "9c6bd15d25db06fe4b9486168a7901fbc28b463449b04d3e1da3a0f56f90885f",
+        "cautionVi": "074311a85311a7882b02aaa5e8072efd86c73fbde5017cf666d3fc0ef511bc58",
+        "detailVi": "c41488c11b4b3c4b329780b81fe600794e9932ef00da825f49737a5068df5b53",
+        "relationNoticeVi": "21caaacac62ea124c3773a6e92b9a3c3376b0b61fda1e3ba4273fb54757e0b99",
+        "attributionVi": "ce5233c6a8bac3c158afa8801db2d462d56851574a028148ecfc0837c55ef58c",
+        "sourceDisclosureVi": "93d91ca9fc8440359e33848d2bd191890173c4a125662119f6c30ee6c5b5b091"
+      },
+      "paragraphSha256List": [
+        "10a206aea6522b1f9b5c6ff21826d56787b923ae44ac7448944ece1777b03f76"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:thien_hu:menh:1",
+          "starId": "thien_hu",
+          "palace": "menh",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "thien_hu"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "menh",
+                "stars": [
+                  "thien_khoc",
+                  "thien_hu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "882627d18078285abaaf1e499f06102ddedaf4b66e959af75f18598179fa4cb6",
+        "engineCastControls": {
+          "bothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 1,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hu@menh"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 12,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hu@menh"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 6,
+              "year": 1984,
+              "hour": 0,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "soloThienHu": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 13,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "bothAbsent": "NO_MATCH",
+          "negative": "NO_MATCH",
+          "positive": "MATCH",
+          "soloThienHu": "NO_MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "bothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negative": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positive": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "soloThienHu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "bothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_hu@menh"
+              ]
+            },
+            "negative": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_hu@menh"
+              ]
+            },
+            "positive": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "soloThienHu": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_hu:phu_mau:1",
+      "candidateToken": "v3u-UDI6dGhpZW5faHU6cGh1X21hdTox",
+      "starId": "thien_hu",
+      "palace": "phu_mau",
+      "cell": "thien_hu:phu_mau",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+      "originCohortFileSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "thien_hu",
+        "palace": "phu_mau",
+        "cohostStarIds": [
+          "thien_khoc"
+        ],
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "KIN",
+          "PROPERTY"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J1_QA",
+        "originSourceTag": "TOAN_THU_WIKISOURCE_J1",
+        "sourceFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "sourceFileSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "primaryLocator": "J1:KHOC_HU#L3",
+        "lineNumber": 3,
+        "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "clause": "加臨父母內，破蕩賣田莊。",
+        "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+        "secondaryCatalogFile": "docs/knowledge/research/phutinh-sources-wave4/sources.authored.json",
+        "secondaryCatalogFileSha256": "4a4fa5047919df7aed3f9e56baeb1d7da3562b85047d4b415e4c63182f9280c4",
+        "upstreamCatalogLocator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN1_QA",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang."
+        ],
+        "conditionVi": "Thiên Hư và Thiên Khốc đồng thời tọa thủ tại cung Phụ Mẫu trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Phụ Mẫu theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Phụ Mẫu.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ áp dụng khi cả Thiên Hư và Thiên Khốc cùng nằm ngay trong cung Phụ Mẫu; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái về gia sản cha mẹ."
+      },
+      "clausePolarity": {
+        "valence": "UNFAVOURABLE",
+        "publicPolarity": "unfavourable",
+        "baseSegments": [
+          "加臨父母內，破蕩賣田莊。"
+        ],
+        "exclusionSegments": [],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang.",
+          "viSha256": "437910281f76005bdfb915b5a632e0926978823b25824966f7eac4d63c3ab9a4",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "8fbc700e45715b6e22c242372b98516ea30dcab6b84082ddd7d971b5be5a72f5",
+        "conditionVi": "9838b9fc05134ccbb5f3f64b8a0323bf0ee27fb80d5975497da9301c60e5ed89",
+        "exclusionVi": "9c6bd15d25db06fe4b9486168a7901fbc28b463449b04d3e1da3a0f56f90885f",
+        "cautionVi": "074311a85311a7882b02aaa5e8072efd86c73fbde5017cf666d3fc0ef511bc58",
+        "detailVi": "90e040ce58e52afc5acfc75ec0e4fa085aad02a32ae6a4bd381d149396735d6c",
+        "relationNoticeVi": "e895c3415b0713eea94dfeeb38ef298a4583c6e9f1104a4efe9b24a29c237d18",
+        "attributionVi": "ce5233c6a8bac3c158afa8801db2d462d56851574a028148ecfc0837c55ef58c",
+        "sourceDisclosureVi": "908ada0649f65930ed0f1e5db46a33e555745487181ce46d5b89734e721e57dc"
+      },
+      "paragraphSha256List": [
+        "437910281f76005bdfb915b5a632e0926978823b25824966f7eac4d63c3ab9a4"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": true,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:thien_hu:phu_mau:1",
+          "starId": "thien_hu",
+          "palace": "phu_mau",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "thien_hu"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_mau",
+                "stars": [
+                  "thien_khoc",
+                  "thien_hu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "8fa7767486529dbf804a4b56b78b78a56441558f78bd2073a47d3b9e23879f85",
+        "engineCastControls": {
+          "bothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 1,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hu@phu_mau"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 14,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hu@phu_mau"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 5,
+              "year": 1984,
+              "hour": 0,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "soloThienHu": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 15,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "bothAbsent": "NO_MATCH",
+          "negative": "NO_MATCH",
+          "positive": "MATCH",
+          "soloThienHu": "NO_MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "bothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negative": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positive": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "soloThienHu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "bothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_hu@phu_mau"
+              ]
+            },
+            "negative": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_hu@phu_mau"
+              ]
+            },
+            "positive": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "soloThienHu": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_khoc:menh:1",
+      "candidateToken": "v3u-UDI6dGhpZW5fa2hvYzptZW5oOjE",
+      "starId": "thien_khoc",
+      "palace": "menh",
+      "cell": "thien_khoc:menh",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+      "originCohortFileSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "thien_khoc",
+        "palace": "menh",
+        "cohostStarIds": [
+          "thien_hu"
+        ],
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "FATE",
+          "TEMPERAMENT"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J1_QA",
+        "originSourceTag": "TOAN_THU_WIKISOURCE_J1",
+        "sourceFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "sourceFileSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "primaryLocator": "J1:KHOC_HU#L3",
+        "lineNumber": 3,
+        "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "clause": "哭虛為惡曜，臨命最非常。",
+        "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+        "secondaryCatalogFile": "docs/knowledge/research/phutinh-sources-wave4/sources.authored.json",
+        "secondaryCatalogFileSha256": "4a4fa5047919df7aed3f9e56baeb1d7da3562b85047d4b415e4c63182f9280c4",
+        "upstreamCatalogLocator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN1_QA",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Khốc và Thiên Hư là hai sao thuộc nhóm bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về cuộc đời nhiều trắc trở, biến động lớn và nỗi ưu phiền."
+        ],
+        "conditionVi": "Thiên Khốc và Thiên Hư đồng thời tọa thủ tại cung Mệnh trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Mệnh theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi cả Thiên Khốc và Thiên Hư cùng nằm ngay trong cung Mệnh; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "valence": "UNFAVOURABLE",
+        "publicPolarity": "unfavourable",
+        "baseSegments": [
+          "哭虛為惡曜，臨命最非常。"
+        ],
+        "exclusionSegments": [],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), Thiên Khốc và Thiên Hư là hai sao thuộc nhóm bất lợi; khi cả hai cùng tọa thủ tại cung Mệnh thì chủ về cuộc đời nhiều trắc trở, biến động lớn và nỗi ưu phiền.",
+          "viSha256": "2848c254b17d22a4917acf56c6dd8844177e5a827d71e85a1dce95725907e24c",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "d434f6cc9b7ab385c18904aba6afc085fea8af8cc0504a7a79f5952305a5650b",
+        "conditionVi": "eb54a3cbab33a7e2a339f9c697fbf47fe0c15814e06b18505b5a5897d3655a3f",
+        "exclusionVi": "9c6bd15d25db06fe4b9486168a7901fbc28b463449b04d3e1da3a0f56f90885f",
+        "cautionVi": "074311a85311a7882b02aaa5e8072efd86c73fbde5017cf666d3fc0ef511bc58",
+        "detailVi": "c41488c11b4b3c4b329780b81fe600794e9932ef00da825f49737a5068df5b53",
+        "relationNoticeVi": "a70b3e502a19d8abaca415c51e3b7ef5ea2182f61656bd48c8318a853ef38c72",
+        "attributionVi": "ce5233c6a8bac3c158afa8801db2d462d56851574a028148ecfc0837c55ef58c",
+        "sourceDisclosureVi": "93d91ca9fc8440359e33848d2bd191890173c4a125662119f6c30ee6c5b5b091"
+      },
+      "paragraphSha256List": [
+        "2848c254b17d22a4917acf56c6dd8844177e5a827d71e85a1dce95725907e24c"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:thien_khoc:menh:1",
+          "starId": "thien_khoc",
+          "palace": "menh",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "thien_khoc"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "menh",
+                "stars": [
+                  "thien_khoc",
+                  "thien_hu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "6447550a0711a3ce6697d260a769f871e7aef8b050f83d34774d9e911227a4bd",
+        "engineCastControls": {
+          "bothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 1,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_khoc@menh"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 12,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 6,
+              "year": 1984,
+              "hour": 0,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "soloThienHu": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 13,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_khoc@menh"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "bothAbsent": "NO_MATCH",
+          "negative": "NO_MATCH",
+          "positive": "MATCH",
+          "soloThienHu": "NO_MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "bothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negative": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positive": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "soloThienHu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "bothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_khoc@menh"
+              ]
+            },
+            "negative": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            },
+            "positive": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "soloThienHu": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_khoc@menh"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "unitId": "P2:thien_khoc:phu_mau:1",
+      "candidateToken": "v3u-UDI6dGhpZW5fa2hvYzpwaHVfbWF1OjE",
+      "starId": "thien_khoc",
+      "palace": "phu_mau",
+      "cell": "thien_khoc:phu_mau",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json",
+      "originCohortFileSha256": "adea62bd41f7bf07541b29460e7c773383fd2383e9306facfdeba7267be87a92",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "thien_khoc",
+        "palace": "phu_mau",
+        "cohostStarIds": [
+          "thien_hu"
+        ],
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "KIN",
+          "PROPERTY"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J1_QA",
+        "originSourceTag": "TOAN_THU_WIKISOURCE_J1",
+        "sourceFile": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "sourceFileSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "primaryLocator": "J1:KHOC_HU#L3",
+        "lineNumber": 3,
+        "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+        "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+        "clause": "加臨父母內，破蕩賣田莊。",
+        "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+        "secondaryCatalogFile": "docs/knowledge/research/phutinh-sources-wave4/sources.authored.json",
+        "secondaryCatalogFileSha256": "4a4fa5047919df7aed3f9e56baeb1d7da3562b85047d4b415e4c63182f9280c4",
+        "upstreamCatalogLocator": "https://zh.wikisource.org/wiki/紫微斗數全書 (卷一〈諸星問答論·問天哭天虛二星所主若何〉)",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN1_QA",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "thien_khoc",
+          "thien_hu"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Khốc và Thiên Hư cùng tọa thủ tại cung Phụ Mẫu thì chủ về gia sản cha mẹ dễ suy hao, tán tài hoặc phải bán bớt điền trang."
+        ],
+        "conditionVi": "Thiên Khốc và Thiên Hư đồng thời tọa thủ tại cung Phụ Mẫu trên lá số.",
+        "exclusionVi": "Không áp dụng nếu chỉ có một trong hai sao Thiên Khốc hoặc Thiên Hư tại cung này; các điều kiện hạn vận và vị trí Sửu Mão Thân ở các câu sau được tách riêng.",
+        "cautionVi": "Đây là lời thơ phú cổ theo Tử Vi Đẩu Số Toàn Thư quyển 1 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về vận mệnh hay gia sản.",
+        "detailVi": "Đây là lời luận đồng cung cho cặp sao Khốc–Hư ở cung Phụ Mẫu theo bài phú quyển 1; chỉ kích hoạt khi cả hai sao cùng hiện diện tại cung Phụ Mẫu.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ áp dụng khi cả Thiên Khốc và Thiên Hư cùng nằm ngay trong cung Phụ Mẫu; nếu chỉ có một sao đơn lẻ thì không kích hoạt lời luận cặp sao này.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, bài phú về Thiên Khốc – Thiên Hư.",
+        "sourceDisclosureVi": "Diễn giải sát một vế bất lợi từ bài phú Khốc Hư (Toàn Thư quyển 1) dưới hình thức luận giải cặp sao đồng cung; không làm nhẹ sắc thái về gia sản cha mẹ."
+      },
+      "clausePolarity": {
+        "valence": "UNFAVOURABLE",
+        "publicPolarity": "unfavourable",
+        "baseSegments": [
+          "加臨父母內，破蕩賣田莊。"
+        ],
+        "exclusionSegments": [],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Khốc và Thiên Hư cùng tọa thủ tại cung Phụ Mẫu thì chủ về gia sản cha mẹ dễ suy hao, tán tài hoặc phải bán bớt điền trang.",
+          "viSha256": "adf51e22efdec0f436787cd4dfcb9e62a1fb2bd2265f157d0d052c268595b431",
+          "sourceLine": "J1:KHOC_HU"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "94b93bd2c4e4a75895f24c158d03268c24b3f8d3f4bcc68b69d2f26488410093",
+        "conditionVi": "5822394b8d810ddbb3f3dc827ebf810e4f51d56bf8cb504d663d86e72ed9d40d",
+        "exclusionVi": "9c6bd15d25db06fe4b9486168a7901fbc28b463449b04d3e1da3a0f56f90885f",
+        "cautionVi": "074311a85311a7882b02aaa5e8072efd86c73fbde5017cf666d3fc0ef511bc58",
+        "detailVi": "90e040ce58e52afc5acfc75ec0e4fa085aad02a32ae6a4bd381d149396735d6c",
+        "relationNoticeVi": "92967099821bcd7f339c54cb7ab8780506ee6dab1be3902012e2a34105ace5ea",
+        "attributionVi": "ce5233c6a8bac3c158afa8801db2d462d56851574a028148ecfc0837c55ef58c",
+        "sourceDisclosureVi": "908ada0649f65930ed0f1e5db46a33e555745487181ce46d5b89734e721e57dc"
+      },
+      "paragraphSha256List": [
+        "adf51e22efdec0f436787cd4dfcb9e62a1fb2bd2265f157d0d052c268595b431"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": true,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:thien_khoc:phu_mau:1",
+          "starId": "thien_khoc",
+          "palace": "phu_mau",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "thien_khoc"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "phu_mau",
+                "stars": [
+                  "thien_khoc",
+                  "thien_hu"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "3c6f3d9d5353c93c6b91617edfb81c34fb31bcd80d97af9bf717140a9a0fd4ce",
+        "engineCastControls": {
+          "bothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 1,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_khoc@phu_mau"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negative": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 1,
+              "year": 1984,
+              "hour": 14,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positive": {
+            "input": {
+              "name": "c",
+              "day": 5,
+              "month": 5,
+              "year": 1984,
+              "hour": 0,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "soloThienHu": {
+            "input": {
+              "name": "c",
+              "day": 1,
+              "month": 1,
+              "year": 1984,
+              "hour": 15,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_khoc@phu_mau"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "bothAbsent": "NO_MATCH",
+          "negative": "NO_MATCH",
+          "positive": "MATCH",
+          "soloThienHu": "NO_MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "bothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negative": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positive": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "soloThienHu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "bothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_khoc@phu_mau"
+              ]
+            },
+            "negative": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            },
+            "positive": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "soloThienHu": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:thien_khoc@phu_mau"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:huynh_de:1",
+      "candidateToken": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+      "starId": "van_khuc",
+      "palace": "huynh_de",
+      "cell": "van_khuc:huynh_de",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7cea82a5a8b35443173f10c8969e8db95aa539b75a4a1e4495982ac369a58018",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "van_khuc",
+        "palace": "huynh_de",
+        "cohostStarIds": [
+          "van_xuong"
+        ],
+        "pairStars": [
+          "van_xuong",
+          "van_khuc"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "KIN"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:568",
+        "lineNumber": 568,
+        "lineText": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+        "lineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "clause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+        "clauseSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "van_xuong",
+          "van_khuc"
+        ],
+        "schoolDisagreement": "NONE_RECORDED_IN_BOUND_TEXT",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ và không gặp sát tinh quấy nhiễu thì chủ về gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người).",
+          "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh."
+        ],
+        "conditionVi": "Văn Xương và Văn Khúc phải đồng thời cùng tọa thủ ngay tại cung Huynh Đệ, đồng thời bản cung và tam phương tứ chính không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp.",
+        "exclusionVi": "Nếu tại cung Huynh Đệ có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay bản cung thì vế nền khoảng ba anh chị em bị loại trừ; nếu sát tinh nêu trên chỉ ở cung đối diện thì giữ trạng thái chưa xác định. Nhánh chuyển sang miếu vượng không khắc hay hãm địa cô đơn khi gặp tứ sát hiện chưa tự động phân định vì bảng miếu hãm cho Văn Xương chưa được chuẩn hóa đầy đủ.",
+        "cautionVi": "Con số khoảng ba anh chị em là ước lệ biểu tượng trong sách cổ Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về nhân thân hay gia đình của một người cụ thể. Về cấu trúc an sao, khi Văn Xương và Văn Khúc đồng cung tại Sửu hoặc Mùi thì Địa Không và Địa Kiếp luôn nằm ở hai cung Dần, Thân kề bên chứ không lọt vào bản cung hay tam phương tứ chính.",
+        "detailVi": "Câu sách gốc luận chung cho cặp Văn Xương – Văn Khúc đồng cung ở Huynh Đệ: vế nền thuận lợi khi không có sát tinh; gặp tứ sát thì phân hóa theo miếu vượng hay hãm địa; gặp Địa Không, Địa Kiếp thì suy giảm hoàn toàn.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Văn Xương và Văn Khúc đồng thời tọa thủ ngay trong cung Huynh Đệ; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi mở cung Huynh Đệ từ biểu tượng một sao thì vẫn giữ nguyên phạm vi đồng cung bắt buộc đủ cả hai sao; ý nghĩa đơn lẻ thuộc kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Văn Xương – Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải sát vế nền của câu Văn Xương – Văn Khúc tại cung Huynh Đệ trong quyển 2 dưới hình thức luận giải cặp sao đồng cung bắt buộc cả Văn Xương lẫn Văn Khúc cùng ở một cung; giữ minh bạch vế loại trừ khi gặp tứ sát và Không Kiếp, không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "文昌文曲諸宮皆有三人"
+        ],
+        "exclusionSegments": [
+          "見羊陀火鈴，廟旺不克，陷宮孤單",
+          "加空劫全無"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ và không gặp sát tinh quấy nhiễu thì chủ về gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người).",
+          "viSha256": "982087cfac596277768dd33db1fec5e3a2be518a1dbdab1d12920b12f341e901",
+          "sourceLine": "J2:568",
+          "sourceClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh.",
+          "viSha256": "a6f8d9799cced20be5a156a5cd343bea170e73f7e449b3fd0169788c158b34ef",
+          "sourceLine": "J2:568",
+          "sourceClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "1f26e0a51c8284aa4c3522a7eb77321b75f5bc31cce5e9a3b98908215fc55e6e",
+        "conditionVi": "ec22fb6d57d95e1b09379ca5692320e30490f6aeee280ebdc4ce998e0b87d359",
+        "exclusionVi": "0f50e54cd47d4cf9d7db50d4b14727148bb4e142ba2fa7f1791c122ca3559e6b",
+        "cautionVi": "2d317c90d9a551a9722c02d2177097f9a23c14a1351913a52e019a8df8c6119e",
+        "detailVi": "0c1f8b9c6c632170dbc05bb9b3ef9388189312d537a1a4e72521ae7b9d190e4f",
+        "relationNoticeVi": "270d9644f7003315371d3c5eab16bf0eb690568db52206b552bf12a2439e17aa",
+        "attributionVi": "f583509b1000f9046b619b456ed17d3b710414c7a408ca2212371e4aef071bad",
+        "sourceDisclosureVi": "0be381b328046d72e3ad2223f751be5467df4ef0c2ea63bf6e443656cf736fa1"
+      },
+      "paragraphSha256List": [
+        "982087cfac596277768dd33db1fec5e3a2be518a1dbdab1d12920b12f341e901",
+        "a6f8d9799cced20be5a156a5cd343bea170e73f7e449b3fd0169788c158b34ef"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_AND_SUPCTX_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [
+          "MITIGATION_BRANCH_OUTSIDE_SUPBR: When Kinh Duong, Da La, Hoa Tinh, or Linh Tinh appear in Huynh De, unit excludes to protect against false positive; the fallback distinction (廟旺不克 vs 陷宮孤單) awaits Van Xuong SUPBR coverage.",
+          "GEOMETRIC_THEOREM_KHONG_KIEP_GIAP: Across all 2,880 Xuong-Khuc co-host charts (Suu at Dau hour, Mui at Mao hour), Dia Khong and Dia Kiep always occupy adjacent Dan/Than palaces (0/2,880 in self or tam phuong tu chinh).",
+          "GEOMETRIC_THEOREM_MAL4_TAM_ONLY: Across 378 Huynh De co-host charts over 60 years, 0/378 have Kinh/Da/Hoa/Linh solely in tam hop without also hitting host or opposite palace."
+        ],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:van_khuc:huynh_de:1",
+          "starId": "van_khuc",
+          "palace": "huynh_de",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_AND_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "huynh_de",
+                "stars": [
+                  "van_xuong",
+                  "van_khuc"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "huynh_de",
+                "hostStarId": "van_khuc",
+                "verb": "kien",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "a9b59dbb673c3411f5d8508b1477f2840046ffc885128e7df3503bfa906a55d8",
+        "engineCastControls": {
+          "exclusionMalefic4InHost": {
+            "input": {
+              "name": "c",
+              "day": 21,
+              "month": 11,
+              "year": 1987,
+              "hour": 5,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "EXCLUDED",
+            "expectedReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 4,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:van_khuc@huynh_de"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 1,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:van_khuc@huynh_de"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 3,
+              "year": 1986,
+              "hour": 9,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "oppositeMalefic4Unresolved": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 17,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positiveMui": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 11,
+              "year": 1986,
+              "hour": 5,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positiveSuu": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 11,
+              "year": 1986,
+              "hour": 17,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "exclusionMalefic4InHost": "EXCLUDED",
+          "negativeBothAbsent": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeSoloHost": "NO_MATCH",
+          "oppositeMalefic4Unresolved": "UNRESOLVED",
+          "positiveMui": "MATCH",
+          "positiveSuu": "MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "exclusionMalefic4InHost": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativeBothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativePartnerOnly": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativeSoloHost": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "oppositeMalefic4Unresolved": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positiveMui": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positiveSuu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "exclusionMalefic4InHost": {
+              "status": "EXCLUDED",
+              "reasons": [
+                "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+              ]
+            },
+            "negativeBothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:van_khuc@huynh_de"
+              ]
+            },
+            "negativePartnerOnly": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:van_khuc@huynh_de"
+              ]
+            },
+            "negativeSoloHost": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            },
+            "oppositeMalefic4Unresolved": {
+              "status": "UNRESOLVED",
+              "reasons": [
+                "OPPOSITE_ONLY"
+              ]
+            },
+            "positiveMui": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "positiveSuu": {
+              "status": "MATCH",
+              "reasons": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:huynh_de:1",
+      "candidateToken": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+      "starId": "van_xuong",
+      "palace": "huynh_de",
+      "cell": "van_xuong:huynh_de",
+      "originCohortFile": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "originCohortFileSha256": "7cea82a5a8b35443173f10c8969e8db95aa539b75a4a1e4495982ac369a58018",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "requiredContracts": [
+        "MDC-SUPCTX/1",
+        "MDC-SUPGRP/1"
+      ],
+      "requiredDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "effectiveMinimalDecisionKeys": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "anchors": {
+        "layer": "P2_CONTEXTUAL_STAR_IN_PALACE",
+        "starId": "van_xuong",
+        "palace": "huynh_de",
+        "cohostStarIds": [
+          "van_khuc"
+        ],
+        "pairStars": [
+          "van_xuong",
+          "van_khuc"
+        ],
+        "targetAnchor": "FUNCTIONAL_PALACE_HOST",
+        "governsIsNeverOccupies": true,
+        "thanAnchorUsed": false,
+        "domains": [
+          "KIN"
+        ]
+      },
+      "sourceProvenance": {
+        "sourceFamily": "TOAN_THU_J2",
+        "originSourceTag": "J2",
+        "sourceFile": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "primaryLocator": "J2:568",
+        "lineNumber": 568,
+        "lineText": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+        "lineSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "clause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+        "clauseSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "tradition": "CLASSICAL_TOAN_THU",
+        "workVi": "Tử Vi Đẩu Số Toàn Thư",
+        "editionScope": "QUANSHU_QING_JUAN2_DERIVED",
+        "attributionMode": "JOINT_PAIR_COHOST_ONLY",
+        "pairStars": [
+          "van_xuong",
+          "van_khuc"
+        ],
+        "schoolDisagreement": "VAN_XUONG_BRIGHTNESS_OUTSIDE_J2_TABLE_DISCLOSED_FAIL_CLOSED_UNDER_OD_SUPBR_EXT_01",
+        "modernCopyrightedSynthesisUsed": false
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ và không gặp sát tinh quấy nhiễu thì chủ về gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người).",
+          "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh."
+        ],
+        "conditionVi": "Văn Xương và Văn Khúc phải đồng thời cùng tọa thủ ngay tại cung Huynh Đệ, đồng thời bản cung và tam phương tứ chính không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp.",
+        "exclusionVi": "Nếu tại cung Huynh Đệ có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ở ngay bản cung thì vế nền khoảng ba anh chị em bị loại trừ; nếu sát tinh nêu trên chỉ ở cung đối diện thì giữ trạng thái chưa xác định. Nhánh chuyển sang miếu vượng không khắc hay hãm địa cô đơn khi gặp tứ sát hiện chưa tự động phân định vì bảng miếu hãm cho Văn Xương chưa được chuẩn hóa đầy đủ.",
+        "cautionVi": "Con số khoảng ba anh chị em là ước lệ biểu tượng trong sách cổ Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về nhân thân hay gia đình của một người cụ thể. Về cấu trúc an sao, khi Văn Xương và Văn Khúc đồng cung tại Sửu hoặc Mùi thì Địa Không và Địa Kiếp luôn nằm ở hai cung Dần, Thân kề bên chứ không lọt vào bản cung hay tam phương tứ chính.",
+        "detailVi": "Câu sách gốc luận chung cho cặp Văn Xương – Văn Khúc đồng cung ở Huynh Đệ: vế nền thuận lợi khi không có sát tinh; gặp tứ sát thì phân hóa theo miếu vượng hay hãm địa; gặp Địa Không, Địa Kiếp thì suy giảm hoàn toàn.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Văn Xương và Văn Khúc đồng thời tọa thủ ngay trong cung Huynh Đệ; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi mở cung Huynh Đệ từ biểu tượng một sao thì vẫn giữ nguyên phạm vi đồng cung bắt buộc đủ cả hai sao; ý nghĩa đơn lẻ thuộc kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Văn Xương – Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải sát vế nền của câu Văn Xương – Văn Khúc tại cung Huynh Đệ trong quyển 2 dưới hình thức luận giải cặp sao đồng cung bắt buộc cả Văn Xương lẫn Văn Khúc cùng ở một cung; giữ minh bạch vế loại trừ khi gặp tứ sát và Không Kiếp, không làm nhẹ sắc thái cổ văn."
+      },
+      "clausePolarity": {
+        "valence": "FAVOURABLE",
+        "publicPolarity": "favourable",
+        "baseSegments": [
+          "文昌文曲諸宮皆有三人"
+        ],
+        "exclusionSegments": [
+          "見羊陀火鈴，廟旺不克，陷宮孤單",
+          "加空劫全無"
+        ],
+        "preservesClassicalPolarity": true,
+        "numericalScoringUsed": false
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ và không gặp sát tinh quấy nhiễu thì chủ về gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người).",
+          "viSha256": "982087cfac596277768dd33db1fec5e3a2be518a1dbdab1d12920b12f341e901",
+          "sourceLine": "J2:568",
+          "sourceClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。"
+        },
+        {
+          "sentenceIndex": 2,
+          "vi": "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh.",
+          "viSha256": "a6f8d9799cced20be5a156a5cd343bea170e73f7e449b3fd0169788c158b34ef",
+          "sourceLine": "J2:568",
+          "sourceClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "1f26e0a51c8284aa4c3522a7eb77321b75f5bc31cce5e9a3b98908215fc55e6e",
+        "conditionVi": "ec22fb6d57d95e1b09379ca5692320e30490f6aeee280ebdc4ce998e0b87d359",
+        "exclusionVi": "0f50e54cd47d4cf9d7db50d4b14727148bb4e142ba2fa7f1791c122ca3559e6b",
+        "cautionVi": "2d317c90d9a551a9722c02d2177097f9a23c14a1351913a52e019a8df8c6119e",
+        "detailVi": "0c1f8b9c6c632170dbc05bb9b3ef9388189312d537a1a4e72521ae7b9d190e4f",
+        "relationNoticeVi": "270d9644f7003315371d3c5eab16bf0eb690568db52206b552bf12a2439e17aa",
+        "attributionVi": "f583509b1000f9046b619b456ed17d3b710414c7a408ca2212371e4aef071bad",
+        "sourceDisclosureVi": "0be381b328046d72e3ad2223f751be5467df4ef0c2ea63bf6e443656cf736fa1"
+      },
+      "paragraphSha256List": [
+        "982087cfac596277768dd33db1fec5e3a2be518a1dbdab1d12920b12f341e901",
+        "a6f8d9799cced20be5a156a5cd343bea170e73f7e449b3fd0169788c158b34ef"
+      ],
+      "conditionsAndExceptions": {
+        "encodeStatus": "READY_PENDING_DECISION",
+        "gate": "PENDING_SUPGRP_AND_SUPCTX_ADOPTION",
+        "requiredContracts": [
+          "MDC-SUPCTX/1",
+          "MDC-SUPGRP/1"
+        ],
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "extraBlockedOperands": [],
+        "extraRegistrationBlockers": [],
+        "extendedBlockerSpecs": [],
+        "selfExclusionApplied": false,
+        "disclosedUnresolvedSubBranches": [
+          "MITIGATION_BRANCH_OUTSIDE_SUPBR: When Kinh Duong, Da La, Hoa Tinh, or Linh Tinh appear in Huynh De, unit excludes to protect against false positive; the fallback distinction (廟旺不克 vs 陷宮孤單) awaits Van Xuong SUPBR coverage.",
+          "GEOMETRIC_THEOREM_KHONG_KIEP_GIAP: Across all 2,880 Xuong-Khuc co-host charts (Suu at Dau hour, Mui at Mao hour), Dia Khong and Dia Kiep always occupy adjacent Dan/Than palaces (0/2,880 in self or tam phuong tu chinh).",
+          "GEOMETRIC_THEOREM_MAL4_TAM_ONLY: Across 378 Huynh De co-host charts over 60 years, 0/378 have Kinh/Da/Hoa/Linh solely in tam hop without also hitting host or opposite palace."
+        ],
+        "sectionScopeNotice": {
+          "odH5PhuMauRequired": false,
+          "odH5TuTucRequired": false,
+          "j2_604Required": false,
+          "sectionNoticeProblem": null,
+          "j2_604NoticeProblem": null
+        },
+        "p2Unit": {
+          "unitId": "P2:van_xuong:huynh_de:1",
+          "starId": "van_xuong",
+          "palace": "huynh_de",
+          "encodeStatus": "READY_PENDING_DECISION",
+          "gate": "PENDING_SUPGRP_AND_SUPCTX_ADOPTION",
+          "requiredDecisions": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "huynh_de",
+                "starId": "van_xuong"
+              },
+              {
+                "op": "supgrp_cohost",
+                "target": "huynh_de",
+                "stars": [
+                  "van_xuong",
+                  "van_khuc"
+                ]
+              },
+              {
+                "op": "supctx_zone_tail",
+                "target": "huynh_de",
+                "hostStarId": "van_xuong",
+                "verb": "kien",
+                "tailStars": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "witnesses": {
+        "sourceRemediationArtifact": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+        "candidateDigestSha256InRemediation": "3c71256a8a2fffe43ff122143a11167ec5a837c91e64224d5e6af86b9a126ecc",
+        "engineCastControls": {
+          "exclusionMalefic4InHost": {
+            "input": {
+              "name": "c",
+              "day": 24,
+              "month": 10,
+              "year": 1984,
+              "hour": 17,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "EXCLUDED",
+            "expectedReasons": [
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativeBothAbsent": {
+            "input": {
+              "name": "c",
+              "day": 4,
+              "month": 1,
+              "year": 1984,
+              "hour": 3,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:van_xuong@huynh_de"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativePartnerOnly": {
+            "input": {
+              "name": "c",
+              "day": 10,
+              "month": 3,
+              "year": 1986,
+              "hour": 9,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:van_xuong@huynh_de"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "negativeSoloHost": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 1,
+              "gender": -1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "COHOST_PAIR_INCOMPLETE"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "oppositeMalefic4Unresolved": {
+            "input": {
+              "name": "c",
+              "day": 13,
+              "month": 11,
+              "year": 1985,
+              "hour": 17,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "OPPOSITE_ONLY"
+            ],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positiveMui": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 11,
+              "year": 1986,
+              "hour": 5,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          },
+          "positiveSuu": {
+            "input": {
+              "name": "c",
+              "day": 3,
+              "month": 11,
+              "year": 1986,
+              "hour": 17,
+              "gender": 1
+            },
+            "validateChartInputOk": true,
+            "calculationIdentity": {
+              "luuHaTable": "t1-tan-bien-8-31"
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": true,
+            "expectedStatus": "MATCH",
+            "expectedReasons": [],
+            "remediationMode": "DIRECT_NUMERIC_GENDER_CAST"
+          }
+        },
+        "expectedStatuses": {
+          "exclusionMalefic4InHost": "EXCLUDED",
+          "negativeBothAbsent": "NO_MATCH",
+          "negativePartnerOnly": "NO_MATCH",
+          "negativeSoloHost": "NO_MATCH",
+          "oppositeMalefic4Unresolved": "UNRESOLVED",
+          "positiveMui": "MATCH",
+          "positiveSuu": "MATCH"
+        }
+      },
+      "releaseEligibility": {
+        "eligibleNow": false,
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "editorialReviewStatus": "REVIEW_NOT_PERFORMED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rightsStatus": "UNRESOLVED",
+        "liveAuthorityEvaluation": "FAIL_CLOSED_UNRESOLVED",
+        "gateCategory": "GATED_ON_MDC_SUP_ADOPTION_AND_EDITORIAL_REVIEW",
+        "blockingGates": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "ELIGIBLE_AI_EDITORIAL_REVIEW",
+          "ANTI1_CANONICAL_V3_REGISTRATION"
+        ]
+      },
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+      "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+      "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+      "preAdoptionEvaluation": {
+        "authorityMode": "LIVE_AUTHORITY_V2_CLOSED_FOR_PENDING",
+        "trustedBaseRevisionV2": "048371b397227c5c585fb26be3c106e1a71eddd7",
+        "allUnresolved": true,
+        "positiveMatchCount": 0,
+        "byControl": {
+          "exclusionMalefic4InHost": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativeBothAbsent": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativePartnerOnly": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "negativeSoloHost": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "oppositeMalefic4Unresolved": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positiveMui": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          },
+          "positiveSuu": {
+            "status": "UNRESOLVED",
+            "reasons": [
+              "P2_DECISION_NOT_ACTIVE:MDC-SUPGRP/1#SUP-GRP"
+            ]
+          }
+        }
+      },
+      "simulatedPostAdoptionEvaluation": {
+        "simulatedOnly": true,
+        "authorityGranted": false,
+        "scenarios": {
+          "withSupGrpAdopted": {
+            "exclusionMalefic4InHost": {
+              "status": "EXCLUDED",
+              "reasons": [
+                "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+              ]
+            },
+            "negativeBothAbsent": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:van_xuong@huynh_de"
+              ]
+            },
+            "negativePartnerOnly": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "HOST_ABSENT:van_xuong@huynh_de"
+              ]
+            },
+            "negativeSoloHost": {
+              "status": "NO_MATCH",
+              "reasons": [
+                "COHOST_PAIR_INCOMPLETE"
+              ]
+            },
+            "oppositeMalefic4Unresolved": {
+              "status": "UNRESOLVED",
+              "reasons": [
+                "OPPOSITE_ONLY"
+              ]
+            },
+            "positiveMui": {
+              "status": "MATCH",
+              "reasons": []
+            },
+            "positiveSuu": {
+              "status": "MATCH",
+              "reasons": []
+            }
+          }
+        }
+      }
+    }
+  ],
+  "packageSha256": "c62d78bb3fe354748d2fb47fcab2e4ac757ecfb43ed5e914d1ec45f9f1684155"
+}

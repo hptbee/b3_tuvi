@@ -1,0 +1,683 @@
+{
+  "schema": "b3.supporting-wave10-corrected-roadmap/1",
+  "status": "INERT_PLANNING_AND_READINESS_LEDGER",
+  "publication": "WITHHELD",
+  "promotionAuthorized": false,
+  "authorityContext": {
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingDecisions": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "inactiveTier1Keys": [
+      "MDC-SUPBR/1#SUP-BR",
+      "MDC-SUPSET/1#SUP-JI",
+      "MDC-SUPSET/1#SUP-SISHA",
+      "MDC-SUPSET/1#SUP-SHA",
+      "MDC-SUPGRP/1#SUP-GRP"
+    ],
+    "deadlockedScope002Key": "MDC-SUPCTX/1#SUP-XIANGSHENG"
+  },
+  "reconciledOwnerPathSummary": {
+    "ownerPathSchema": "b3.supporting-150-owner-path/1",
+    "recordedSourcePolicyEligibleTier1Cells": 28,
+    "tier1ConditionalCeiling": 61,
+    "pipelineCeiling": 178,
+    "releasedSupportingCells": 33,
+    "netNewPreparedAndPlannedCells": 145
+  },
+  "topologicalCorrectionsOverOptimizerV1": [
+    {
+      "id": "TOPO-FIX-01-STAGE2-SUPSET",
+      "finding": "owner-decision-efficiency-150.v1.json ordered Stage 2 (HW-02/HW-06 plates -> 43) before Stage 3 (MDC-SUPSET/1), omitting that both thien_ma:phu_the and van_khuc:phuc_duc depend on MDC-SUPSET/1#SUP-JI (and van_khuc:phuc_duc also requires SUP-BR + W1 scope).",
+      "correction": "Order clean pure-J2 Tier-1 packages (SUPBR 33->41, SUPSET 41->55 [+10 standalone without SUPBR], SUPGRP 55->61) cleanly before HW-02/HW-06 plate verification (61->63)."
+    },
+    {
+      "id": "TOPO-FIX-02-S4-XIANGSHENG-DEADLOCK",
+      "finding": "AUTHORITY_V2.scope-002.json already registered contractId \"MDC-SUPCTX/1\" with [\"SUP-EX1\",\"SUP-ZONE\",\"SUP-SOLO\"] (omitting SUP-XIANGSHENG). In backend/src/knowledge/semantics/domainContracts/authorityV2.js, parseV2ScopeExtension() rejects duplicate contractIds across extensions and only one immutable v2 adoption record path exists per contractId.",
+      "correction": "Staged scope-003.staged.json strictly omits MDC-SUPCTX/1 so Tier-1 contracts (SUPBR, SUPSET, SUPGRP) are cleanly adoptable today; SUP-XIANGSHENG requires either a new contract ID (Option A: MDC-SUPCTX-S4/1) or an Owner-authorized loader widening amendment (Option B)."
+    },
+    {
+      "id": "TOPO-FIX-03-D7-LN1-NON-UNLOCK",
+      "finding": "Per DAU-QUAN-NATAL-VS-ANNUAL-D7.spec.v1.json (d7Ln1NonUnlockLock), MDC-D7/1#D7-LN1 unlocks only the LUU_THAI_TUE viewing-year pointer and unlocks 0/11 Batch P4 Dau Quan cells without separate DAU-QUAN-NATAL-VS-ANNUAL, NGUYET_HAN, and P2:dau_quan:quan_loc:1 OD-SRC-TB-01 resolution.",
+      "correction": "Documented explicitly alongside Stage 6 (127->138) with dual classical J2:764 vs Tan Bien T1-3.51 boundary."
+    }
+  ],
+  "stagedScopeTemplates": {
+    "scope003": {
+      "path": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "lfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb"
+    },
+    "supsetExtension": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset-extension.staged.json",
+      "lfSha256": "846ab0526e3c473852363cf399d004d5dbcc6926951e829277871d11ff92137f"
+    },
+    "supgrpExtension": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp-extension.staged.json",
+      "lfSha256": "abceea855ef7eb275bf894b0d622aa9d5ce3b07d9931f5d4c5eb2603551ba244"
+    }
+  },
+  "pendingContractDigests": {
+    "MDC-SUPBR/1": {
+      "docPath": "docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md",
+      "docLfSha256": "0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0",
+      "specId": "SUP-BR-DFR/1",
+      "specPath": "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+      "specLfSha256": "c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4"
+    },
+    "MDC-SUPSET/1": {
+      "docPath": "docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md",
+      "docLfSha256": "b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3",
+      "specId": "SUP-SET-DFR/1",
+      "specPath": "docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json",
+      "specLfSha256": "cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464"
+    },
+    "MDC-SUPGRP/1": {
+      "docPath": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+      "docLfSha256": "1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d",
+      "specId": "SUP-GRP-DFR/1",
+      "specPath": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+      "specLfSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86"
+    },
+    "MDC-SUPCTX/1": {
+      "docPath": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+      "docLfSha256": "bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c",
+      "specId": "SUP-CTX-DFR/1",
+      "specPath": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+      "specLfSha256": "7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4"
+    }
+  },
+  "missingExtendedBlockerSpecs": {
+    "COSTAR_MAJOR_AND_TAIL_SCOPE": {
+      "stage": 7,
+      "cellsAffected": 12,
+      "status": "SPEC_MISSING_AWAITING_CONTRACT",
+      "notes": "Anti 3 Batch Q1 (138 -> 150); predicates currently fail closed with unresolved leaf."
+    },
+    "SUPCTX_W1_RESTORATION_SCOPE": {
+      "stage": 4,
+      "cellsAffected": 1,
+      "status": "PLATE_AND_SCOPE_BLOCKED",
+      "unitIds": [
+        "P2:van_khuc:phuc_duc:1"
+      ],
+      "notes": "Enforced in explainCandidateReleaseQa via nestedRegistrationBlockers."
+    },
+    "W1_BRIGHTNESS_TABLE_CROSS_CHECK": {
+      "stage": 4,
+      "cellsAffected": 1,
+      "status": "PLATE_AND_SCOPE_BLOCKED",
+      "unitIds": [
+        "P2:van_khuc:phuc_duc:1"
+      ]
+    },
+    "W1_V2_F0025_PRIMARY_RESTORATION": {
+      "stage": 4,
+      "cellsAffected": 1,
+      "status": "HUMAN_PLATE_HW02_REQUIRED",
+      "unitIds": [
+        "P2:van_khuc:phuc_duc:1"
+      ]
+    },
+    "NON_J2_LOCATOR_GATED": {
+      "stage": 4,
+      "cellsAffected": 2,
+      "status": "HUMAN_PLATE_HW06_REQUIRED",
+      "unitIds": [
+        "P2:thien_ma:phu_the:1",
+        "P2:thien_ma:phu_the:2"
+      ]
+    },
+    "SUPCTX_S4_XIANGSHENG_SCOPE": {
+      "stage": 5,
+      "cellsAffected": "part of 64 extended cells",
+      "status": "ARCHITECTURAL_SCOPE002_DEADLOCK",
+      "options": [
+        "Option A: MDC-SUPCTX-S4/1",
+        "Option B: AUTHORITY_V2 additive widening"
+      ]
+    },
+    "D7_LN1_NON_UNLOCK_AND_DAU_QUAN_ANNUAL": {
+      "stage": 6,
+      "cellsAffected": 11,
+      "status": "SEPARATE_TEMPORAL_CONTRACT_REQUIRED",
+      "d7SpecPath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/DAU-QUAN-NATAL-VS-ANNUAL-D7.spec.v1.json",
+      "d7SpecLfSha256": "7d53f83d4a0c79580efe8720241ce7871d9624bb085492705bd660c1c5d8a7b1"
+    },
+    "OD_SRC_TB_01_SA09_GROUP2": {
+      "stage": 6,
+      "cellsAffected": 1,
+      "status": "TAN_BIEN_LOCAL_REPRODUCTION_BOUNDARY",
+      "unitIds": [
+        "P2:dau_quan:quan_loc:1"
+      ],
+      "notes": "Toàn Thư J2:764 temporal vs Tân Biên T1-3.51 metadata-only separation."
+    },
+    "WAVE8_AND_Q2_Q4_RESIDUAL_SPECS": {
+      "stage": "5,8,9,10",
+      "cellsAffected": 92,
+      "status": "CONTRACT_SPEC_AND_RULING_PENDING",
+      "referencedPendingDocs": [
+        "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+        "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/README.md"
+      ]
+    }
+  },
+  "pipelineGovernanceTotals": {
+    "RELEASED_BASELINE_CELLS": 33,
+    "TECHNICALLY_PREPARED": 178,
+    "AUTHORITY_BLOCKED": 145,
+    "SOURCE_OR_RIGHTS_BLOCKED": 145,
+    "REVIEW_BLOCKED": 145,
+    "REGISTRATION_READY": 0,
+    "RELEASED": 33,
+    "RUNTIME_AUTHORIZED": 33,
+    "SERVED": 33
+  },
+  "stages": [
+    {
+      "correctedOrder": 1,
+      "optimizerLegacyStageNumber": 1,
+      "name": "Tier 1A: MDC-SUPBR/1 Clean J2 Brightness Wave (Batch C)",
+      "netNewCells": 8,
+      "cumulativeCells": 41,
+      "cells": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "plateOrExtendedBlockers": [],
+      "turnkeyBatchPackage": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supbr-batch-c.v1.json",
+      "stagedScopeTemplate": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "topologicalNotes": "Uses already-pinned supbr-j2-wave3 v1 profile; zero human plate gates.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 8,
+        "AUTHORITY_BLOCKED": 8,
+        "SOURCE_OR_RIGHTS_BLOCKED": 8,
+        "REVIEW_BLOCKED": 8,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 2,
+      "optimizerLegacyStageNumber": 3,
+      "name": "Tier 1B: MDC-SUPSET/1 Pure-J2 Clean Wave (Batches D + E clean DE-1/DE-2)",
+      "netNewCells": 14,
+      "cumulativeCells": 55,
+      "standaloneWithoutPriorSupBrNetNewCells": 10,
+      "cells": [
+        "da_la:dien_trach",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:thien_di",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "kinh_duong:thien_di",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "plateOrExtendedBlockers": [],
+      "turnkeyBatchPackage": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supset-batch-de.v1.json",
+      "stagedScopeTemplate": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "topologicalNotes": "Fixes optimizer Stage 2 topological inversion: pure-J2 Batch D/E has 0 plate gates and unlocks 10 DE-1 cells standalone or all 14 (DE-1 + DE-2) once SUP-BR is active, BEFORE HW-02/HW-06.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 14,
+        "AUTHORITY_BLOCKED": 14,
+        "SOURCE_OR_RIGHTS_BLOCKED": 14,
+        "REVIEW_BLOCKED": 14,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 3,
+      "optimizerLegacyStageNumber": 4,
+      "name": "Tier 1C: MDC-SUPGRP/1 Clean Pair Wave (Batch K K1/K2)",
+      "netNewCells": 6,
+      "cumulativeCells": 61,
+      "cells": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau",
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "plateOrExtendedBlockers": [],
+      "turnkeyBatchPackage": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supgrp-batch-k.v1.json",
+      "stagedScopeTemplate": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "topologicalNotes": "Independent of SUPBR and SUPSET; yields +6 clean cells (K1 Khốc-Hư + K2 Xương-Khúc). Matches owner-path Option 1 conditionalCeiling = 61 (28 recordedSourcePolicyEligible additions).",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 6,
+        "AUTHORITY_BLOCKED": 6,
+        "SOURCE_OR_RIGHTS_BLOCKED": 6,
+        "REVIEW_BLOCKED": 6,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 4,
+      "optimizerLegacyStageNumber": 2,
+      "name": "Tier 1D: NAJ W1 Human Plate Verification & W1 Scope (`HW-02`, `HW-06`: DE-3 & K3)",
+      "netNewCells": 2,
+      "cumulativeCells": 63,
+      "cells": [
+        "thien_ma:phu_the",
+        "van_khuc:phuc_duc"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "plateOrExtendedBlockers": [
+        "NON_J2_LOCATOR_GATED",
+        "SUPCTX_W1_RESTORATION_SCOPE",
+        "W1_BRIGHTNESS_TABLE_CROSS_CHECK",
+        "W1_V2_F0025_PRIMARY_RESTORATION"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Requires BOTH Tier-1 domain decisions (SUPSET + SUPBR) AND human paleographic verification of NAJ W1 plates HW-02 (v2_f0025) & HW-06 (v2_f0006) plus W1 restoration scope rulings.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 2,
+        "AUTHORITY_BLOCKED": 2,
+        "SOURCE_OR_RIGHTS_BLOCKED": 2,
+        "REVIEW_BLOCKED": 2,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 5,
+      "optimizerLegacyStageNumber": 5,
+      "name": "Extended Blockers Wave (Batches F–J, L, M partial, N, O + `SUP-XIANGSHENG` & Q1b)",
+      "netNewCells": 64,
+      "cumulativeCells": 127,
+      "cells": [
+        "da_la:huynh_de",
+        "da_la:phu_the",
+        "da_la:tu_tuc",
+        "dia_khong:menh",
+        "dia_khong:phuc_duc",
+        "dia_khong:tai_bach",
+        "dia_kiep:phuc_duc",
+        "dia_kiep:tai_bach",
+        "hoa_tinh:huynh_de",
+        "hoa_tinh:menh",
+        "hoa_tinh:no_boc",
+        "hoa_tinh:phu_the",
+        "hoa_tinh:quan_loc",
+        "hoa_tinh:tai_bach",
+        "hoa_tinh:tu_tuc",
+        "huu_bat:menh",
+        "huu_bat:no_boc",
+        "huu_bat:phu_the",
+        "huu_bat:quan_loc",
+        "huu_bat:tai_bach",
+        "kinh_duong:huynh_de",
+        "kinh_duong:menh",
+        "kinh_duong:phu_mau",
+        "kinh_duong:phu_the",
+        "kinh_duong:phuc_duc",
+        "kinh_duong:tu_tuc",
+        "linh_tinh:dien_trach",
+        "linh_tinh:huynh_de",
+        "linh_tinh:menh",
+        "linh_tinh:no_boc",
+        "linh_tinh:phu_the",
+        "linh_tinh:quan_loc",
+        "linh_tinh:tai_bach",
+        "linh_tinh:thien_di",
+        "linh_tinh:tu_tuc",
+        "loc_ton:huynh_de",
+        "loc_ton:menh",
+        "loc_ton:no_boc",
+        "loc_ton:phu_the",
+        "loc_ton:tai_bach",
+        "ta_phu:menh",
+        "ta_phu:no_boc",
+        "ta_phu:phu_the",
+        "ta_phu:phuc_duc",
+        "ta_phu:quan_loc",
+        "ta_phu:tai_bach",
+        "ta_phu:tu_tuc",
+        "thien_dieu:menh",
+        "thien_hinh:menh",
+        "van_khuc:dien_trach",
+        "van_khuc:menh",
+        "van_khuc:phu_the",
+        "van_khuc:quan_loc",
+        "van_khuc:tai_bach",
+        "van_khuc:tat_ach",
+        "van_khuc:tu_tuc",
+        "van_xuong:menh",
+        "van_xuong:no_boc",
+        "van_xuong:phu_mau",
+        "van_xuong:phu_the",
+        "van_xuong:phuc_duc",
+        "van_xuong:quan_loc",
+        "van_xuong:tai_bach",
+        "van_xuong:tu_tuc"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "plateOrExtendedBlockers": [
+        "MDC-D3/1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-D3-TUHOA",
+        "OD-D7-TEMPORAL-PROSE-01",
+        "OD-P3-COSTARS",
+        "OD-SUP-J3-COMPOUND-PALACE-01",
+        "OD-SUP-QUANTITY-01",
+        "OD-SUP-THAN-01",
+        "OD-SUP-THAN-01#Q1b",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUPBR-EXT-01",
+        "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY",
+        "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Includes MDC-SUPCTX/1#SUP-XIANGSHENG (blocked by AUTHORITY_V2 scope-002 duplicate-contract rule in parseV2ScopeExtension unless Option A MDC-SUPCTX-S4/1 or Option B loader amendment is adopted) plus OD-SUPBR-EXT-01, OD-SUP-VERB-HAO-01, OD-SUP-THAN-01#Q1a/#Q1b, OD-P3-COSTARS, and OD-SUP-J3-COMPOUND-PALACE-01.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 64,
+        "AUTHORITY_BLOCKED": 64,
+        "SOURCE_OR_RIGHTS_BLOCKED": 64,
+        "REVIEW_BLOCKED": 64,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 6,
+      "optimizerLegacyStageNumber": 6,
+      "name": "Temporal Đẩu Quân Wave (`MDC-D7/1#D7-LN1` + `DAU-QUAN-NATAL-VS-ANNUAL` + `OD-SRC-TB-01` audit)",
+      "netNewCells": 11,
+      "cumulativeCells": 138,
+      "cells": [
+        "dau_quan:dien_trach",
+        "dau_quan:huynh_de",
+        "dau_quan:no_boc",
+        "dau_quan:phu_mau",
+        "dau_quan:phu_the",
+        "dau_quan:phuc_duc",
+        "dau_quan:quan_loc",
+        "dau_quan:tai_bach",
+        "dau_quan:tat_ach",
+        "dau_quan:thien_di",
+        "dau_quan:tu_tuc"
+      ],
+      "requiredDecisions": [
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "plateOrExtendedBlockers": [
+        "MDC-D2/1",
+        "MDC-D3/1",
+        "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "OD-SRC-TB-01",
+        "OD-SUP-EXING-EX-01",
+        "OD-SUP-NATAL-HOST-SENSITIVITY",
+        "OD-SUP-VERB-HAO-01",
+        "OD-SUP-XIONG-EX-01"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "d7Ln1NonUnlockLock": "Adopting MDC-D7/1#D7-LN1 unlocks ONLY the LUU_THAI_TUE viewing-year pointer (zero palace rotation). It does NOT unlock temporal Dau Quan transit evaluation or NGUYET_HAN; all 11 Batch P4 units remain UNRESOLVED/WITHHELD.",
+      "topologicalNotes": "d7Ln1NonUnlockLock: adopting MDC-D7/1#D7-LN1 alone unlocks 0/11 cells; unlocking requires separate DAU-QUAN-NATAL-VS-ANNUAL temporal transit boundary + NGUYET_HAN governance + OD-SRC-TB-01 handling on P2:dau_quan:quan_loc:1 SA-09 Group 2.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 11,
+        "AUTHORITY_BLOCKED": 11,
+        "SOURCE_OR_RIGHTS_BLOCKED": 11,
+        "REVIEW_BLOCKED": 11,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 7,
+      "optimizerLegacyStageNumber": 7,
+      "name": "Anti 3 Batch Q1: Địa Không / Địa Kiếp J2 Co-Host Wave (Reaches 150/948 Target)",
+      "netNewCells": 12,
+      "cumulativeCells": 150,
+      "cells": [
+        "dia_khong:dien_trach",
+        "dia_khong:huynh_de",
+        "dia_khong:no_boc",
+        "dia_khong:quan_loc",
+        "dia_khong:tat_ach",
+        "dia_khong:thien_di",
+        "dia_kiep:dien_trach",
+        "dia_kiep:huynh_de",
+        "dia_kiep:no_boc",
+        "dia_kiep:quan_loc",
+        "dia_kiep:tat_ach",
+        "dia_kiep:thien_di"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "plateOrExtendedBlockers": [
+        "COSTAR_MAJOR_AND_TAIL_SCOPE"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Canonical numeric witnesses & fail-closed AST merged in #874 and #882; requires MDC-SUPGRP/1 plus new contract/spec for COSTAR_MAJOR_AND_TAIL_SCOPE.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 12,
+        "AUTHORITY_BLOCKED": 12,
+        "SOURCE_OR_RIGHTS_BLOCKED": 12,
+        "REVIEW_BLOCKED": 12,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 8,
+      "optimizerLegacyStageNumber": 8,
+      "name": "Anti 3 Batch Q2: J2/J3 Co-Star, Tài Trạch, Brightness & Temporal Wave",
+      "netNewCells": 10,
+      "cumulativeCells": 160,
+      "cells": [
+        "bach_ho:phu_mau",
+        "dai_hao:dien_trach",
+        "hoa_tinh:tat_ach",
+        "huu_bat:dien_trach",
+        "kiep_sat:tu_tuc",
+        "linh_tinh:tat_ach",
+        "thai_tue:phuc_duc",
+        "thai_tue:thien_di",
+        "thien_khoi:quan_loc",
+        "thien_viet:quan_loc"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "plateOrExtendedBlockers": [
+        "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+        "COMPOUND_PALACE_TOKEN_TAI_TRACH",
+        "CORRUPT_PAIR_TOKEN_YANG_LING_VS_YANG_TUO",
+        "COSTAR_CU_CO_AND_HOA_LOC",
+        "COSTAR_JI_VS_XIONG",
+        "COSTAR_KINH_DUONG",
+        "COSTAR_MAJOR_PHA_QUAN",
+        "COSTAR_MAJOR_THIEN_CO",
+        "COSTAR_MAJOR_TU_PHU_VU",
+        "COSTAR_MAJOR_TU_VI_MIAO_WANG",
+        "COSTAR_SIX_AUSPICIOUS_SET",
+        "HAO_KY_IDENTITY",
+        "HOST_THAI_AM_XIAN_SHIHUI",
+        "SECTION_PREAMBLE_SHA_JI_IDENTITY",
+        "TAIL_VERB_JIA_CONFLICT",
+        "TEMPORAL_LIU_NIAN_BACH_HO",
+        "TEMPORAL_SUI_JUN_VS_NATAL_THAI_TUE",
+        "TEMPORAL_THAI_TUE_VS_NATAL"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Reserve +10 cells beyond 150; requires J3 compound-palace & non-J2 brightness rulings.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 10,
+        "AUTHORITY_BLOCKED": 10,
+        "SOURCE_OR_RIGHTS_BLOCKED": 10,
+        "REVIEW_BLOCKED": 10,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 9,
+      "optimizerLegacyStageNumber": 9,
+      "name": "Anti 3 Batch Q3: NAJ W1 Juan 5a / Tong Yuan / Gu Sui Fu Classical Wave",
+      "netNewCells": 10,
+      "cumulativeCells": 170,
+      "cells": [
+        "bach_ho:menh",
+        "dia_khong:phu_mau",
+        "dia_khong:phu_the",
+        "dia_khong:tu_tuc",
+        "dia_kiep:phu_mau",
+        "dia_kiep:phu_the",
+        "dia_kiep:tu_tuc",
+        "luc_si:menh",
+        "quan_phu_1ee7:thien_di",
+        "quan_phu_f9:thien_di"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "plateOrExtendedBlockers": [
+        "COSTAR_KINH_DUONG_AT_MAOWUYOUZI",
+        "COSTAR_KINH_DUONG_LINH_TINH_MEETING",
+        "COSTAR_THAT_SAT_KINH_DUONG",
+        "COSTAR_THIEN_HINH_AND_SHA_SET",
+        "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3",
+        "NATAL_AND_ANNUAL_QUAN_PHU_PAIR",
+        "NATAL_VS_LIU_NIAN_BACH_HO",
+        "QUAN_PHU_STAR_RING_IDENTITY",
+        "STEM_JIA_BING_GENG_REN",
+        "TAIL_VERB_OU_YOU"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Reserve +20 cells beyond 150; preserves Quan Phủ ring split (quan_phu_1ee7 vs quan_phu_f9).",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 10,
+        "AUTHORITY_BLOCKED": 10,
+        "SOURCE_OR_RIGHTS_BLOCKED": 10,
+        "REVIEW_BLOCKED": 10,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    },
+    {
+      "correctedOrder": 10,
+      "optimizerLegacyStageNumber": 10,
+      "name": "Anti 3 Batch Q4: J1 / WS1 / WS2 / W1 & Fixed-Seat Wave (178 Pipeline Ceiling)",
+      "netNewCells": 8,
+      "cumulativeCells": 178,
+      "cells": [
+        "quan_phu_f9:menh",
+        "thien_hinh:huynh_de",
+        "thien_hinh:phu_mau",
+        "thien_hinh:tu_tuc",
+        "thien_hy:phu_the",
+        "thien_ma:menh",
+        "thien_su:tat_ach",
+        "thien_thuong:no_boc"
+      ],
+      "requiredDecisions": [
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "plateOrExtendedBlockers": [
+        "COSTAR_HAO_AND_XUNG_BOUNDARY",
+        "COSTAR_LOC_TON_TU_PHU_XUONG_KHUC",
+        "COSTAR_SAT_TINH_AND_CONJUNCTION_HINH_SAT",
+        "COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE",
+        "FIXED_SEAT_CLAMP_AND_SHEN_SUI_JIA",
+        "OD_SUP_THAN_01_KIN_CLAUSE_SCOPE",
+        "OD_SUP_THAN_01_Q1B_SHEN_MING",
+        "OPPOSITE_HONG_HY_AGE_THRESHOLD_30_50",
+        "PALACE_PAIR_PARENTS_SIBLINGS_SPLIT",
+        "W1_FOLIO_UNCERTAIN_VARIANT_TEXT"
+      ],
+      "turnkeyBatchPackage": null,
+      "stagedScopeTemplate": null,
+      "topologicalNotes": "Completes the 178-cell pipeline (+28 reserve above 150), including WS1 thien_ma:menh and fixed-seat thien_su:tat_ach / thien_thuong:no_boc.",
+      "governanceStateCounts": {
+        "TECHNICALLY_PREPARED": 8,
+        "AUTHORITY_BLOCKED": 8,
+        "SOURCE_OR_RIGHTS_BLOCKED": 8,
+        "REVIEW_BLOCKED": 8,
+        "REGISTRATION_READY": 0,
+        "RELEASED": 0,
+        "RUNTIME_AUTHORIZED": 0,
+        "SERVED": 0
+      }
+    }
+  ],
+  "packageSha256": "45142896e1869af7fe597cbbd6b945154e7294557650d04fa8914994d8a563ed"
+}
