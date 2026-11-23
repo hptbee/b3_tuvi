@@ -6,15 +6,18 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { validateChartInput } from '../../backend/src/engine/chartInput.js';
 import { createContextualRoutes, normalizedChartCastOf } from '../../backend/src/routes/contextualRoutes.js';
-import { activeDecisions } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
+import { activeDecisions, inspectAuthority } from '../../backend/src/knowledge/semantics/domainContracts/authority.js';
 import { SUPPORTING_REACHABLE_DECISION_KEYS } from '../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { evaluateSupportingPendingUnit } from '../../backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE } from '../../backend/src/knowledge/v3Release/v3Runtime.js';
 
+import {
+    buildSupportingQLiveExpectations, readSupportingQBatches, supportingPredicateOf as predicateOf,
+    Q_EXPECTATIONS_PATH, SUPPORTING_EVIDENCE_DIR as evidenceDir
+} from './supporting-q-live-expectations.mjs';
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const evidenceDir = 'docs/engineering/release-preparation/supporting-150-expansion-anti3';
 const historicalBase = 'd539bf6e1f1c0464b448273265ad5457e93b8864';
-const qBatches = ['q1-khong-kiep-j2-cohost', 'q2-j2-j3-palace-clauses', 'q3-naj-w1-classical', 'q4-j1-fawei-w1-fixed'];
 const simulation = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const runRoute = createContextualRoutes({ releasedCount: () => 1, interpret: chart => chart });
@@ -29,14 +32,26 @@ function routeChart(input) {
     runRoute({ method: 'POST', path: '/', body: input }, response, () => {});
     return result;
 }
-const predicateOf = candidate => candidate?.conditionsAndExceptions?.p2Unit ?? candidate?.p2Unit;
 const controlInput = control => control?.input ?? control;
 
 export function checkSupportingWitnesses() {
     const live = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE);
     const historical = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, historicalBase);
-    if (!live || !historical) throw new Error('Cannot load current and historical published authority');
+    if (inspectAuthority(live)?.trustedBaseRevisionV2 !== V3_DOMAIN_AUTHORITY_V2_BASE ||
+        inspectAuthority(historical)?.trustedBaseRevisionV2 !== historicalBase) {
+        throw new Error('Cannot load exact current and historical published authority');
+    }
     const liveKeys = activeDecisions(live), historicalKeys = activeDecisions(historical);
+    const qBatches = readSupportingQBatches(root);
+    const qExpectations = read(Q_EXPECTATIONS_PATH);
+    const effectiveSupportingKeys = [...simulation].filter(key => liveKeys.has(key)).sort();
+    if (!isDeepStrictEqual(qExpectations, buildSupportingQLiveExpectations(qBatches)) ||
+        qExpectations.authorityV1Base !== V3_DOMAIN_AUTHORITY_BASE ||
+        qExpectations.authorityV2Base !== V3_DOMAIN_AUTHORITY_V2_BASE ||
+        !isDeepStrictEqual(qExpectations.activeSupportingDecisions, effectiveSupportingKeys)) {
+        throw new Error('Q live control expectations do not match the frozen batches or published authority');
+    }
+    const qOverrides = new Map(qExpectations.overrides.map(row => [`${row.unitId}::${row.control}`, row]));
     const legacy = read(`${evidenceDir}/remaining-110-canonical-witnesses-and-remediation.v1.json`);
     const diagnostics = [];
     const diagnosticsOf = (unitId, control) => (code, expected, actual) => {
@@ -89,6 +104,7 @@ export function checkSupportingWitnesses() {
                 expected: options.liveStatus, actual: liveStatus, reasons: live.reasons,
                 input: { day, month, year, hour, gender } });
         }
+        if (options.liveReasons) compare('LIVE_REASONS', options.liveReasons, live.reasons);
         if (p2Unit.requiredDecisions?.some(key => !liveKeys.has(key))) compare('UNAUTHORIZED_LIVE_STATUS', 'UNRESOLVED', liveStatus);
     };
     for (const unit of legacy.units) {
@@ -139,13 +155,14 @@ export function checkSupportingWitnesses() {
                 expectedReasons: witness.expectedReasonsUnderTargetSupporting, historicalStatus: witness.pre859AuthorityStatus, liveStatus: witness.live859AuthorityStatus });
         }
     }
-    for (const batchId of qBatches) {
-        const batch = read(`${evidenceDir}/batches/batch-${batchId}/batch.v1.json`);
+    for (const { batch } of qBatches) {
         for (const unit of batch.candidates) {
             for (const [control, witness] of Object.entries(unit.witnesses.engineCastControls)) {
                 newBatch++;
+                const override = qOverrides.get(`${unit.unitId}::${control}`);
                 replay(unit, control, witness, { predicate: predicateOf(unit), expectedStatus: witness.expectedStatus,
-                    expectedReasons: witness.expectedReasons, historicalStatus: 'UNRESOLVED', liveStatus: unit.witnesses.liveAuthorityStatus });
+                    expectedReasons: witness.expectedReasons, historicalStatus: 'UNRESOLVED',
+                    liveStatus: override?.status ?? unit.witnesses.liveAuthorityStatus, liveReasons: override?.reasons });
             }
         }
     }
@@ -155,7 +172,8 @@ export function checkSupportingWitnesses() {
     compare('STATUS_FLIP_INVENTORY', [...flipAudit.keys()].sort(), reproducedFlips.sort());
     compare('SAME_STATUS_SHIFT_INVENTORY', [...shiftAudit.keys()].sort(), reproducedShifts.sort());
     const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-    return { sha, remediated, newBatch, legacyRejected, reproducedFlips, reproducedShifts, statuses, diagnostics };
+    return { sha, remediated, newBatch, legacyRejected, reproducedFlips, reproducedShifts,
+        qLiveOverrides: qExpectations.overrides.length, statuses, diagnostics };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

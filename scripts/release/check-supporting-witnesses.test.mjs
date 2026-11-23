@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { checkSupportingWitnesses } from './check-supporting-witnesses.mjs';
+
+import { buildSupportingQLiveExpectations, readSupportingQBatches } from './supporting-q-live-expectations.mjs';
 
 test('frozen Supporting-Star witnesses replay through validated chart inputs and published authority', () => {
     const report = checkSupportingWitnesses();
@@ -12,13 +15,26 @@ test('frozen Supporting-Star witnesses replay through validated chart inputs and
     for (const status of ['MATCH', 'NO_MATCH', 'EXCLUDED', 'UNRESOLVED']) {
         assert.ok(report.statuses[status] > 0, `No ${status} witness was exercised`);
     }
-    // The frozen Q manifest uses a unit-level live label even for negative
-    // controls. Keep those discrepancies visible and reject all other drift.
-    assert.equal(report.diagnostics.length, 15);
-    assert.ok(report.diagnostics.every(row =>
-        row.code === 'LIVE_STATUS' && row.expected === 'UNRESOLVED' && row.actual === 'NO_MATCH'));
-    const absent = report.diagnostics.find(row => row.unitId === 'P2:hoa_tinh:tat_ach:1' && row.control === 'negative');
-    assert.deepEqual(absent.input, { day: 1, month: 1, year: 1978, hour: 0, gender: 1 });
-    assert.ok(absent.reasons.includes('HOST_ABSENT:hoa_tinh@tat_ach'));
+    assert.equal(report.qLiveOverrides, 15);
+    assert.deepEqual(report.diagnostics, []);
+});
 
+test('live Q expectations distinguish an absent host, an absent co-host and an unresolved source', () => {
+    const root = fileURLToPath(new URL('../../', import.meta.url));
+    const batches = readSupportingQBatches(root);
+    const { overrides } = buildSupportingQLiveExpectations(batches);
+    const absent = overrides.find(row => row.unitId === 'P2:hoa_tinh:tat_ach:1');
+    assert.deepEqual(absent, {
+        unitId: 'P2:hoa_tinh:tat_ach:1', control: 'negative', status: 'NO_MATCH',
+        reasons: ['HOST_ABSENT:hoa_tinh@tat_ach']
+    });
+    const cohostAbsent = overrides.find(row => row.unitId === 'P2:thien_su:tat_ach:1');
+    assert.deepEqual(cohostAbsent, {
+        unitId: 'P2:thien_su:tat_ach:1', control: 'negativeNoKinh', status: 'NO_MATCH',
+        reasons: ['HOST_ABSENT:kinh_duong@tat_ach']
+    });
+
+    const unit = batches.flatMap(({ batch }) => batch.candidates).find(row => row.unitId === absent.unitId);
+    unit.witnesses.engineCastControls.negative.expectedReasons = ['UNRESOLVED_OPERAND'];
+    assert.throws(() => buildSupportingQLiveExpectations(batches), /Unsupported active Q control/);
 });
