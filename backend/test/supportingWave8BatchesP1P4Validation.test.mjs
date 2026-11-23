@@ -10,7 +10,7 @@ import { SUPGRP_NEVER_COHOST_PAIRS } from '../src/knowledge/semantics/domainCont
 import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { personalPredictionHits } from '../src/knowledge/semantics/personalPrediction.js';
 import { j2_604NoticeProblem, sectionNoticeProblem } from '../src/knowledge/v3Release/sectionScopeNotices.js';
-import { digestOf, rightsWordingIn, tokenOf, validEditorial } from '../src/knowledge/v3Release/v3Content.js';
+import { digestOf, rightsWordingIn, tokenOf, unitIdOf, validEditorial } from '../src/knowledge/v3Release/v3Content.js';
 import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { UNVERIFIED_SOURCE_NOTE } from '../../frontend/src/tuvi/publicProvenance.js';
 import { CONTEXT_STAR_NAMES } from '../../frontend/src/tuvi/publicStarIdentities.js';
@@ -27,6 +27,7 @@ const BATCH_P4_REL = 'docs/engineering/release-preparation/supporting-thirty-cam
 const P1_P4_RELS = Object.freeze([BATCH_P1_REL, BATCH_P2_REL, BATCH_P3_REL, BATCH_P4_REL]);
 
 const WAVE5_BATCH_DIR = 'docs/engineering/release-preparation/supporting-wave5-batches';
+const V3_RELEASE_REL = 'backend/src/knowledge/v3Release/v3-release.v1.json';
 const J2_REL = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
 const J3_REL = 'docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt';
 const COLLATIONS_REL = 'docs/engineering/classical-source-research/historical-editions-witness-v1/primary-passage-collations.json';
@@ -438,8 +439,9 @@ test('Cross-batch preflightSupportingBatches across all 14 Wave 5 + 4 P1-P4 batc
   assert.equal(pf.summary.candidateCount, 128);
   assert.equal(pf.summary.distinctCellCount, 123);
 
-  const p1P4UnitIds = new Set(loadP1P4Docs().flatMap(({ doc }) => doc.candidates.map((c) => c.unitId)));
-  const p1P4Cells = new Set(loadP1P4Docs().flatMap(({ doc }) => doc.candidates.map((c) => c.cell)));
+  const p1P4Candidates = loadP1P4Docs().flatMap(({ doc }) => doc.candidates);
+  const p1P4UnitIds = new Set(p1P4Candidates.map((c) => c.unitId));
+  const p1P4Cells = new Set(p1P4Candidates.map((c) => c.cell));
   assert.equal(p1P4UnitIds.size, 23);
   assert.equal(p1P4Cells.size, 23);
 
@@ -450,12 +452,32 @@ test('Cross-batch preflightSupportingBatches across all 14 Wave 5 + 4 P1-P4 batc
     }
   }
 
-  assert.equal(pf.conflicts.length, 8);
-  const conflictCells = new Set(pf.conflicts.map((c) => c.cell));
-  assert.deepEqual([...conflictCells].sort(), [
-    'dia_kiep:menh',
-    'huu_bat:tai_bach',
-    'loc_ton:dien_trach',
-    'ta_phu:tai_bach',
-  ]);
+  const frozenWave5Conflicts = [
+    ['MUTUALLY_EXCLUSIVE_CANDIDATE_CONFLICT', 'loc_ton:dien_trach', ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:3', 'P2:loc_ton:dien_trach:4']],
+    ['NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT', 'huu_bat:tai_bach', ['P2:huu_bat:tai_bach:1', 'P2:huu_bat:tai_bach:2']],
+    ['NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT', 'loc_ton:dien_trach', ['P2:loc_ton:dien_trach:2', 'P2:loc_ton:dien_trach:4']],
+    ['NON_DISJOINT_SAME_CELL_SOURCE_CONFLICT', 'ta_phu:tai_bach', ['P2:ta_phu:tai_bach:1', 'P2:ta_phu:tai_bach:2']],
+  ];
+  const registry = readJson(V3_RELEASE_REL).candidates.map((row) => {
+    const unitId = unitIdOf(row.candidateId);
+    const [prefix, first, second] = unitId.split(':');
+    const cell = row.publicContent
+      ? `${row.publicContent.starId}:${row.publicContent.palace}`
+      : prefix === 'M3' ? `${second}:${first}` : `${first}:${second}`;
+    return { unitId, cell, publication: row.publication };
+  });
+  const liveRegistryConflicts = wave5Rels.flatMap((rel) => readJson(rel).candidates.flatMap((candidate) =>
+    registry.filter((row) => row.unitId === candidate.unitId || row.cell === candidate.cell).map((row) => {
+      if (row.unitId === candidate.unitId) {
+        return ['V3_RELEASE_UNIT_ID_COLLISION', row.cell, [row.unitId]];
+      }
+      const code = row.publication === 'released'
+        ? 'V3_RELEASED_CELL_OVERLAP' : 'V3_REGISTERED_WITHHELD_CELL_OVERLAP';
+      return [code, row.cell, [candidate.unitId, row.unitId].sort()];
+    }),
+  ));
+  assert.deepEqual(
+    pf.conflicts.map(({ code, cell, unitIds }) => JSON.stringify([code, cell, unitIds])).sort(),
+    [...frozenWave5Conflicts, ...liveRegistryConflicts].map((row) => JSON.stringify(row)).sort(),
+  );
 });
