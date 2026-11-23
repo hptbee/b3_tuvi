@@ -35,6 +35,8 @@ import {
   simulateP3PilotReleaseEligibility
 } from '../src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
 
+import { expectedOn } from './fixtures/b3Utc7References.mjs';
+
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const readJson = (relPath) =>
   JSON.parse(readFileSync(join(ROOT, relPath), 'utf8').replaceAll('\r\n', '\n'));
@@ -277,6 +279,44 @@ test('P3 pilot simulated post-adoption eligibility: requires all 3 keys (MDC-D2/
   assert.equal(neg1Sim.runtimeEligible, true);
   assert.equal(neg1Sim.availability, 'no_applicable');
   assert.equal(neg1Sim.servedProse, null);
+});
+
+test('P3 pilot simulation does not evaluate uncertain, invalid or unsupported birth input', () => {
+  const bundle = buildP3PilotReviewBundle({ repoRoot: ROOT });
+  const options = {
+    repoRoot: ROOT,
+    simulatedActiveKeys: REQUIRED_PILOT_SERVED_UNDER_KEYS,
+    simulatedReview: { decision: 'approved', reviewedDigest: bundle.contentDigest }
+  };
+
+  // In the nominal lunar chart, Liêm Trinh, Tham Lang and Đà La occupy Hợi in Mệnh.
+  // B3 applies its wider predicted-era margin to the Meeus-only witness on this span.
+  const iso = '2073-08-15';
+  assert.deepEqual(expectedOn(iso).lunar, { year: 2073, month: 7, day: 12, leap: false });
+  const expected = readJson('docs/engineering/calendar/b3-calendar-v1-expected.json');
+  const span = expected.uncertainSpans.find(({ from, to }) => from <= iso && iso <= to);
+  assert.equal(span?.certainty, 'BOUNDARY_UNCERTAIN');
+  assert.equal(span.reason, 'NEW_MOON_NEAR_LOCAL_MIDNIGHT');
+  const uncertain = { day: 15, month: 8, year: 2073, hour: 18, gender: 1 };
+
+  for (const [birthInput, reason, ok] of [
+    [uncertain, 'CALENDAR_BOUNDARY_UNCERTAIN', true],
+    [{ ...uncertain, day: 29, month: 2, year: 1965 }, 'INVALID_BIRTH_INPUT', false],
+    [{ ...uncertain, day: 31, month: 12, year: 1959 }, 'INVALID_BIRTH_INPUT', false],
+    [{ ...uncertain, day: 15, month: 3, year: 1960, hour: 24 }, 'INVALID_BIRTH_INPUT', false],
+    [null, 'INVALID_BIRTH_INPUT', false]
+  ]) {
+    const result = simulateP3PilotReleaseEligibility({ ...options, birthInput });
+    assert.equal(result.ok, ok);
+    assert.equal(result.simulationOnly, true);
+    assert.equal(result.status, 'NOT_EVALUABLE');
+    assert.equal(result.chartStatus, 'NOT_EVALUABLE');
+    assert.equal(result.availability, 'not_evaluable');
+    assert.equal(result.runtimeEligible, false);
+    assert.deepEqual(result.reasonCodes, [reason]);
+    assert.equal(result.publication, 'WITHHELD_IN_LIVE_RUNTIME');
+    assert.equal(result.servedProse, null);
+  }
 });
 
 test('P3 pilot tamper and hostile-input resistance: detects tampered digests, omitted adverse limbs, Han characters, and authority-spoofing options', () => {

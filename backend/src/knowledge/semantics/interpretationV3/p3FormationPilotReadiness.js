@@ -5,9 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isProxy } from 'node:util/types';
-import { solarToLunar } from '../../../engine/lunar.js';
-import { calculateTuVi } from '../../../engine/tuviRules.mjs';
-import { hourBranchIndex } from '../../../engine/hourBranch.js';
+import { castLocalChart } from './natalCast.js';
 import { normalizeChart } from '../../../engine/normalizeChart.js';
 import { resolveStar } from '../../../engine/starCatalog.js';
 import { CUNG_CHUC, DIA_CHI } from '../../../engine/constants.js';
@@ -281,20 +279,10 @@ function readLfText(repoRoot, relPath) {
 }
 
 function castRealEngineChart(birthInput) {
-  const { day = 15, month, year, hour, gender } = birthInput;
-  const lunar = solarToLunar(day, month, year);
-  const tuviInfo = calculateTuVi(
-    lunar.canIndex,
-    lunar.chiIndex,
-    lunar.lunarDay,
-    lunar.lunarMonth,
-    hourBranchIndex(hour),
-    gender,
-    lunar.isLeapMonth
-  );
-  const chart = normalizeChart({ tuviInfo, lunarInfo: lunar });
+  const { day = 15, month, year, hour, gender } = birthInput ?? {};
+  const { normalizedChart: chart, calendar } = castLocalChart({ day, month, year, hour, gender });
   const prepared = prepareFormationChart({ chart, provenance: { kind: 'ENGINE_CAST' } });
-  return { lunar, tuviInfo, chart, prepared };
+  return { chart, prepared, calendar };
 }
 
 function castSyntheticCohostControl() {
@@ -871,10 +859,35 @@ export function simulateP3PilotReleaseEligibility(options = {}) {
   }
 
   // Evaluate against requested birthInput (defaults to Positive Witness 1 if omitted).
-  const birthInput = check.value.birthInput || PILOT_WITNESS_SPECS[0].birthInput;
+  const { birthInput = PILOT_WITNESS_SPECS[0].birthInput } = check.value;
+  let cast;
+  let castProblem;
+  try {
+    cast = castRealEngineChart(birthInput);
+    if (cast.calendar.certainty !== 'COMPUTED') castProblem = 'CALENDAR_BOUNDARY_UNCERTAIN';
+    else if (!cast.prepared.valid) castProblem = 'CHART_CAST_FAILED';
+  } catch (error) {
+    castProblem = error?.message === 'INVALID_BIRTH_INPUT' ? 'INVALID_BIRTH_INPUT' : 'CHART_CAST_FAILED';
+  }
+  if (castProblem) {
+    return deepFreeze({
+      schema: P3_PILOT_READINESS_SCHEMA,
+      simulationOnly: true,
+      ok: castProblem === 'CALENDAR_BOUNDARY_UNCERTAIN',
+      status: 'NOT_EVALUABLE',
+      runtimeEligible: false,
+      authoritySatisfied: true,
+      editorialSatisfied: true,
+      chartStatus: 'NOT_EVALUABLE',
+      availability: 'not_evaluable',
+      reasonCodes: [castProblem],
+      publication: 'WITHHELD_IN_LIVE_RUNTIME',
+      servedProse: null
+    });
+  }
+
   const fd28 = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === PILOT_DEFINITION_ID);
   const sources = loadFormationSources(repoRoot, [fd28]);
-  const cast = castRealEngineChart(birthInput);
   const evalRes = evaluateFormation(PILOT_DEFINITION_ID, cast.prepared.handle, {
     definitions: [fd28],
     conventions: TRUSTED_FORMATION_CONVENTIONS,
