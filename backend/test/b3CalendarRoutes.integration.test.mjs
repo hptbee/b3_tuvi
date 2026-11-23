@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createApp } from '../src/app.js';
+import { expectedOn } from './fixtures/b3Utc7References.mjs';
 
 const EXPECTED = JSON.parse(readFileSync(new URL('../../docs/engineering/calendar/b3-calendar-v1-expected.json', import.meta.url), 'utf8'));
 const RANGE_MESSAGE = 'Ngày sinh dương lịch phải từ 01/01/1960 đến 31/12/2199';
@@ -119,4 +120,90 @@ test('the response is deterministic and stateless across calendar cases', async 
         const a = await post('/api/charts/generate', birth(iso)), b = await post('/api/charts/generate', birth(iso));
         assert.deepEqual(a.json, b.json);
     }
+});
+
+
+const generate = '/api/charts/generate';
+
+function assertOracleCalendar(chart, iso) {
+    const { lunar, certainty } = expectedOn(iso);
+    const { lunarInfo, normalizedChart, calendar } = chart;
+    const expectedDate = {
+        lunarYear: lunar.year, lunarMonth: lunar.month, lunarDay: lunar.day, isLeapMonth: lunar.leap
+    };
+    for (const [field, value] of Object.entries(expectedDate)) {
+        assert.equal(lunarInfo[field], value, `${iso} response ${field}`);
+        assert.equal(normalizedChart.lunar[field], value, `${iso} cast ${field}`);
+    }
+    assert.deepEqual(calendar, certainty === 'UNDECIDED'
+        ? { convention: 'b3-vietnamese-utc7/v1', certainty: 'BOUNDARY_UNCERTAIN', reason: 'NEW_MOON_NEAR_LOCAL_MIDNIGHT' }
+        : { convention: 'b3-vietnamese-utc7/v1', certainty: 'COMPUTED', reason: null }, iso);
+}
+
+function assertStarBranches(chart, expected, label) {
+    for (const [starId, branch] of Object.entries(expected)) {
+        const branches = chart.palaces.flatMap(palace =>
+            palace.stars.filter(star => star.starId === starId).map(() => palace.branchId));
+        assert.deepEqual(branches, [branch], `${label} ${starId}`);
+    }
+}
+
+test('published astronomy and documented placement rules reach the public chart at civil, lunar and leap-month boundaries', async () => {
+    // Lunar dates come from the DE441 oracle. Placement months and year identities below are derived
+    // from ENGINE_CALENDAR_CONVENTIONS.md sections 1 and 3, not from the route or legacy converter.
+    const cases = [
+        { iso: '1965-01-31', hour: 23, gender: 1, placementMonth: 12, yearIdentity: ['Giáp', 'Thìn'] },
+        { iso: '1965-02-01', hour: 0, gender: 1, placementMonth: 1, yearIdentity: ['Ất', 'Tị'] },
+        { iso: '1985-03-06', hour: 23, gender: -1, placementMonth: 2, yearIdentity: ['Ất', 'Sửu'] },
+        { iso: '1985-04-03', hour: 23, gender: -1, placementMonth: 2, yearIdentity: ['Ất', 'Sửu'] },
+        { iso: '1985-04-04', hour: 0, gender: -1, placementMonth: 3, yearIdentity: ['Ất', 'Sửu'] },
+        { iso: '1985-04-20', hour: 0, gender: 1, placementMonth: 3, yearIdentity: ['Ất', 'Sửu'] },
+        { iso: '2000-02-29', hour: 23, gender: 1, placementMonth: 1, yearIdentity: ['Canh', 'Thìn'] },
+        { iso: '2054-05-07', hour: 23, gender: 1, placementMonth: 3, yearIdentity: ['Giáp', 'Tuất'] },
+        { iso: '2054-05-08', hour: 0, gender: 1, placementMonth: 4, yearIdentity: ['Giáp', 'Tuất'] }
+    ];
+    // CALCULATION_AUDIT.md P-1 and S-5. Tí leaves Mệnh and Thân at the branch for the placement month.
+    // Tả Phù walks forward from Thìn and Hữu Bật backwards from Tuất, starting at month 1.
+    const monthBranches = {
+        1: { menhThan: 3, ta_phu: 5, huu_bat: 11 },
+        2: { menhThan: 4, ta_phu: 6, huu_bat: 10 },
+        3: { menhThan: 5, ta_phu: 7, huu_bat: 9 },
+        4: { menhThan: 6, ta_phu: 8, huu_bat: 8 },
+        12: { menhThan: 2, ta_phu: 4, huu_bat: 12 }
+    };
+    for (const { iso, hour, gender, placementMonth, yearIdentity } of cases) {
+        const { status, json } = await post(generate, birth(iso, { hour, gender }));
+        assert.equal(status, 200, iso);
+        assertOracleCalendar(json, iso);
+        assert.deepEqual([json.lunarInfo.canName, json.lunarInfo.chiName], yearIdentity, iso);
+        assert.equal(json.tuviInfo.anSaoMonth, placementMonth, iso);
+        const { menhThan, ...stars } = monthBranches[placementMonth];
+        assert.deepEqual([json.tuviInfo.menh, json.tuviInfo.than], [menhThan, menhThan], iso);
+        assertStarBranches(json.normalizedChart, stars, iso);
+    }
+});
+
+test('every clock hour maps to its documented Tí-to-Hợi branch on the same leap-month civil date', async () => {
+    const iso = '1985-04-04';
+    // Hours in branch order. The 23:00 and 00:00 requests deliberately share the same civil date.
+    const hoursByBranch = [[0, 23], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10],
+        [11, 12], [13, 14], [15, 16], [17, 18], [19, 20], [21, 22]];
+    // CALCULATION_AUDIT.md S-6. In Tí, Văn Xương starts at Tuất and Văn Khúc starts at Thìn.
+    const xuong = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 12];
+    const khuc = [5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4];
+    for (const [index, hours] of hoursByBranch.entries()) {
+        const charts = [];
+        for (const hour of hours) {
+            const { status, json } = await post(generate, birth(iso, { hour, gender: -1 }));
+            assert.equal(status, 200, `hour ${hour}`);
+            assertOracleCalendar(json, iso);
+            assert.equal(json.normalizedChart.input.hour, hour);
+            assert.equal(json.tuviInfo.anSaoMonth, 3);
+            assertStarBranches(json.normalizedChart, { van_xuong: xuong[index], van_khuc: khuc[index] }, `hour ${hour}`);
+            charts.push(json.tuviInfo);
+        }
+        assert.deepEqual(charts[0], charts[1], `placement agrees within branch ${index + 1}`);
+    }
+    for (const hour of [-1, 23.5, 24]) assert.equal((await post(generate, birth(iso, { hour }))).status, 400, `hour ${hour}`);
+    assert.equal((await post(generate, birth('2100-02-29'))).status, 400, '2100 is not a Gregorian leap year');
 });
