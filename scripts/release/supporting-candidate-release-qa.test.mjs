@@ -43,6 +43,12 @@ for (const [failure, change, code] of [
   ['removed editorial pins', (c) => { delete c.fieldSha256Map; delete c.paragraphSha256List; }, 'EDITORIAL_DIGEST_PINS_MISSING'],
   ['invalid source digest', (c) => { c.sourceProvenance.fileLfSha256 = 'f'.repeat(64); }, 'SOURCE_FILE_SHA256_MISMATCH'],
   ['invalid source locator', (c) => { c.sourceProvenance.filePath = 'missing-source.txt'; }, 'SOURCE_FILE_MISSING'],
+  ['reversed explicit span', ({ sourceProvenance: source }) => {
+    source.lineSpan = { startLine: source.line + 1, endLine: source.line };
+  }, 'SOURCE_SPAN_INVALID'],
+  ['reversed shorthand span', ({ sourceProvenance: source }) => {
+    source.endLine = source.line - 1;
+  }, 'SOURCE_SPAN_INVALID'],
   ['invalid witness gender', (c) => { c.witnesses.engineCastControls.negative.input.gender = 0; }, 'WITNESS_PUBLIC_INPUT_INVALID'],
   ['invalid witness date', (c) => { c.witnesses.engineCastControls.negative.input.month = 13; }, 'WITNESS_PUBLIC_INPUT_INVALID'],
   ['impossible witness geometry', (c) => { c.witnesses.engineCastControls.negative.branchId = 13; }, 'WITNESS_GEOMETRY_MISMATCH'],
@@ -54,6 +60,14 @@ for (const [failure, change, code] of [
     assert.equal(explainCandidateReleaseQa(report, [])[0].eligible, false);
   });
 }
+
+test('equal shorthand endpoints preserve a supported line alias', () => {
+  const report = run(({ sourceProvenance: source }) => {
+    source.lineNumber = source.line;
+    delete source.line;
+  });
+  assert.equal(report.preflightValid, true, JSON.stringify(report.errors));
+});
 
 test('duplicate candidate identity blocks registration', () => {
   const report = run((candidate, document) => document.candidates.push(structuredClone(candidate)));
