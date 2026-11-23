@@ -315,7 +315,7 @@ function parseLineSpan(rawSpan) {
   if (isPlainObject(rawSpan)) {
     const startLine = rawSpan.startLine ?? rawSpan.start ?? rawSpan.fromLine;
     const endLine = rawSpan.endLine ?? rawSpan.end ?? rawSpan.toLine ?? startLine;
-    if (Number.isInteger(startLine) && Number.isInteger(endLine) && startLine >= 1 && endLine >= startLine) {
+    if (Number.isSafeInteger(startLine) && Number.isSafeInteger(endLine) && startLine >= 1 && endLine >= startLine) {
       return { startLine, endLine, sha256: rawSpan.lfSha256 ?? rawSpan.sha256 ?? null };
     }
     return null;
@@ -325,7 +325,9 @@ function parseLineSpan(rawSpan) {
     if (m) {
       const startLine = Number(m[1]);
       const endLine = m[2] ? Number(m[2]) : startLine;
-      if (endLine >= startLine) return { startLine, endLine, sha256: null };
+      if (Number.isSafeInteger(startLine) && Number.isSafeInteger(endLine) && endLine >= startLine) {
+        return { startLine, endLine, sha256: null };
+      }
     }
   }
   return null;
@@ -351,12 +353,11 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
 
   const line = sp.line ?? sp.lineNumber ?? sp.j2Line ?? sp.j3Line ?? sp.w1Line
     ?? raw?.j2Line ?? raw?.j3Line ?? raw?.w1Line ?? raw?.w1LineNumber ?? null;
-  const parsedSpan = parseLineSpan(
-    sp.lineSpan ?? sp.span ?? raw?.lineSpan
-      ?? (Number.isInteger(sp.line) && Number.isInteger(sp.endLine) && sp.endLine > sp.line
-        ? { startLine: sp.line, endLine: sp.endLine, sha256: sp.lfSpanSha256 ?? null }
-        : null),
-  );
+  const rawSpan = sp.lineSpan ?? sp.span ?? raw?.lineSpan
+    ?? (sp.endLine != null && sp.endLine !== line
+      ? { startLine: line, endLine: sp.endLine, sha256: sp.lfSpanSha256 ?? null }
+      : null);
+  const parsedSpan = parseLineSpan(rawSpan);
   const lineSha256 = sp.lfSpanSha256 ?? sp.lineSha256 ?? sp.spanSha256 ?? sp.lfSha256 ?? sp.j2LineSha256 ?? sp.j3LineSha256 ?? sp.w1LineSha256
     ?? parsedSpan?.sha256 ?? raw?.j2LineSha256 ?? raw?.j3LineSha256 ?? raw?.w1LineSha256 ?? raw?.sourceLineSha256 ?? raw?.lineSha256 ?? null;
   const fileSha256 = sp.fileLfSha256 ?? sp.fileSha256 ?? sp.sourceFileSha256 ?? sp.j2FileSha256 ?? sp.w1FileSha256
@@ -435,6 +436,7 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     resolvedSourcePath,
     line,
     lineSpan: parsedSpan,
+    invalidLineSpan: rawSpan !== null && parsedSpan === null,
     lineSha256,
     fileSha256,
     clause,
@@ -555,8 +557,11 @@ function validateSourceAndRights(norm, sourceCache, addError) {
 
   let locatorLabel = loaded.relPath;
   let verifiedLineSha256 = null;
+  let pinnedLocatorText = null;
 
-  if (norm.lineSpan) {
+  if (norm.invalidLineSpan) {
+    addError('SOURCE_SPAN_INVALID', `Invalid source span in ${loaded.relPath}`);
+  } else if (norm.lineSpan) {
     const { startLine, endLine } = norm.lineSpan;
     if (startLine < 1 || endLine > loaded.lines.length) {
       addError(
@@ -566,6 +571,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const spanText = loaded.lines.slice(startLine - 1, endLine).join('\n');
       const actualSha = sha256Lf(spanText);
+      pinnedLocatorText = spanText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${startLine}-${endLine}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -586,6 +592,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const lineText = loaded.lines[norm.line - 1];
       const actualSha = sha256Lf(lineText);
+      pinnedLocatorText = lineText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${norm.line}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -606,6 +613,11 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     }
   } else if (norm.fileSha256 === null) {
     addError('SOURCE_DIGEST_MISSING', `Candidate must bind a verified line, span, fileSha256, or verbatim clause in ${loaded.relPath}`);
+  }
+
+  if (pinnedLocatorText !== null && typeof norm.clause === 'string' && norm.clause.trim()
+    && !pinnedLocatorText.includes(lf(norm.clause).trim())) {
+    addError('SOURCE_CLAUSE_NOT_IN_LOCATOR', `Verbatim clause not found inside ${locatorLabel}`);
   }
 
   if (norm.clauseSha256 !== null) {
