@@ -1,0 +1,900 @@
+{
+  "schema": "b3.q1-costar-major-and-tail-scope-spec/1",
+  "decisionId": "OD-Q1-COSTAR-01",
+  "specKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "generatedFromBaseline": {
+    "roadmapStage": "Stage 7 (138 -> 150/948, +12 cells)",
+    "authorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "supZoneActiveOnMain": true,
+    "supGrpActiveOnMain": false,
+    "costarMajorAndTailScopeAdoptedOnMain": false
+  },
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publication": "WITHHELD",
+    "registrationStatus": "NOT_REGISTERED",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "runtimeAuthoritySimulated": false,
+    "note": "Purely analytical specification. Unlocks 0 units on its own and requires explicit Owner adoption plus MDC-SUPGRP/1 adoption and governed editorial/witness alignment."
+  },
+  "pinnedInputs": {
+    "derivedJuan2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lineCount": 850
+    },
+    "batchQ1Manifest": {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+      "fileLfSha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770",
+      "batchId": "batch-q1-khong-kiep-j2-cohost",
+      "candidateCount": 12,
+      "distinctCellCount": 12,
+      "controlCount": 36
+    },
+    "correctedRoadmap": {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/supporting-150-corrected-roadmap.v1.json",
+      "fileLfSha256": "deb3e5f2114696e3da7a44348098e212de4bd1ab5cc8e2e5a90c54610b38885c"
+    }
+  },
+  "structuralSplitSummary": {
+    "totalQ1Units": 12,
+    "totalQ1Cells": 12,
+    "pureKongJieSubgroupQ1a": {
+      "unitCount": 6,
+      "cellCount": 6,
+      "palaces": [
+        "tat_ach",
+        "no_boc",
+        "quan_loc"
+      ],
+      "lines": [
+        665,
+        713,
+        745
+      ],
+      "clauses": [
+        "J2:665 加空劫主疢疾心氣疾。",
+        "J2:713 加空劫招怨逃走。",
+        "J2:745 見空劫平常。"
+      ],
+      "requiresSupSisha": false,
+      "note": "Only depends on MDC-SUPGRP/1#SUP-GRP + MDC-SUPCTX/1#SUP-ZONE (already active on main for 見/加) + Q1-C1 (major-star subject binding)."
+    },
+    "compoundSixMaleficsSubgroupQ1b": {
+      "unitCount": 6,
+      "cellCount": 6,
+      "palaces": [
+        "huynh_de",
+        "thien_di",
+        "dien_trach"
+      ],
+      "lines": [
+        554,
+        688,
+        766
+      ],
+      "clauses": [
+        "J2:554 加羊陀火鈴空劫克害有則欠和。",
+        "J2:688 加羊陀火鈴空劫在外不安靜。",
+        "J2:766 加羊陀火鈴空劫，有置有去，"
+      ],
+      "requiresAdditionalTailRuleQ1C2": true,
+      "requiresEditorialAndPredicateAlignment": true,
+      "note": "Classical tail explicitly lists all 6 malefic stars (羊陀火鈴空劫). Current batch-q1 p2Unit.predicate omits supset_sisha while editorial.paragraphs[0] translates all 6 malefics."
+    },
+    "empiricalReachability": {
+      "allSixPalacesReachableWithEntryHeadMajorPlusKongJie": true,
+      "testedPalaces": 6,
+      "allSixEmpiricalWitnessesCleanOfSisha": true
+    }
+  },
+  "decisionComponents": {
+    "Q1-C1": {
+      "title": "Major-Star Subject Binding for J2 Co-Occurring Địa Không / Địa Kiếp Tails",
+      "question": "In derived-juan2.txt palace lines opening with an entry-head major star (紫微 on J2:554/665/688/713/766; 天府 on J2:745) and ending with an adverse 空劫 tail, which major-star host occupancy condition must be satisfied before emitting a P2 supporting reading for Địa Không / Địa Kiếp?",
+      "options": [
+        {
+          "optionId": "Q1-C1-A",
+          "label": "Entry-Head Major Star Only (Strict Clause-Head Attribution)",
+          "rule": "Bind strictly to the opening entry-head major star of the line (tu_vi on J2:554/665/688/713/766; thien_phu on J2:745). Co-occupying major stars named in middle sub-clauses (e.g. 天府同, 天相同, 破軍同) are NOT merged into the final tail host predicate.",
+          "engineeringImpact": "Requires updating batch-q1 predicates to encode the exact entryHeadMajorStarId check AND aligning Q1 editorial cohostMajorNote wording (removing Thiên Phủ/Thiên Tướng/Phá Quân/Liêm Trinh/Vũ Khúc disjunctions on lines where they were intermediate sub-clauses). Note: several existing Q1 cohostUnresolved fixtures (tat_ach, thien_di, no_boc, quan_loc, dien_trach) lack entryHeadMajorStarId and would evaluate NO_MATCH unless refreshed alongside empirical entryHeadMajor witnesses."
+        },
+        {
+          "optionId": "Q1-C1-B",
+          "label": "Union of Entry-Head + Explicit Inline-Preceding Major Stars",
+          "rule": "Bind to the union of the line opening entry-head major star and explicitly named inline co-occurring major stars on lines where inline sub-clauses list additional majors (requires per-line classical commentary verification for Điền Trạch J2:766 single-star tu_vi vs Huynh/Tật/Di/Nô/Quan multi-major lists).",
+          "engineeringImpact": "Requires per-line allowlisted major-star disjunction predicates (star_in_palace_any_of) verified line-by-line against primary Ming/Qing editions before editorial review."
+        },
+        {
+          "optionId": "Q1-C1-C",
+          "label": "Recommended Safe Default (INERT / Fail-Closed UNRESOLVED Until Primary Edition Audit)",
+          "rule": "Do not infer implicit major-star scoping in supporting-star single-host units without primary woodblock punctuation/indentation verification distinguishing verse-wide tails from single-subclause tails.",
+          "recommendedDefault": true,
+          "engineeringImpact": "Zero activation; keeps all 12 Batch Q1 units strictly WITHHELD/UNRESOLVED with exit code and live status unchanged."
+        }
+      ]
+    },
+    "Q1-C2": {
+      "title": "Pure 空劫 (Q1a) vs Compound 羊陀火鈴空劫 (Q1b) Tail Threshold",
+      "question": "How should compound J2 tails reading 加羊陀火鈴空劫 (lines 554, 688, 766; 6 cells) be evaluated relative to pure 加空劫 / 見空劫 lines (lines 665, 713, 745; 6 cells)?",
+      "options": [
+        {
+          "optionId": "Q1-C2-SPLIT-Q1A",
+          "label": "Clean Split: Govern Only Pure 空劫 Q1a (6 Cells) First; Keep Compound Q1b Fail-Closed",
+          "rule": "Exclude 6 compound 羊陀火鈴空劫 units (huynh_de, thien_di, dien_trach) from Batch Q1 initial activation so Q1a (tat_ach, no_boc, quan_loc = 6 cells) depends only on SUP-GRP + SUP-ZONE + Q1-C1, without inventing an unruled 6-star conjunction/disjunction semantics.",
+          "recommendedWhenActivating": true,
+          "engineeringImpact": "Requires splitting batch-q1-khong-kiep-j2-cohost into Q1a (6 cells, 3 lines) vs Q1b (6 cells, 3 lines) when an Owner decision activates Q1-C1."
+        },
+        {
+          "optionId": "Q1-C2-ALL-6",
+          "label": "Conjunctive All-6-Malefic Match (SUP-GRP 空劫 + All 4 SUP-SISHA Stars Co-Present)",
+          "rule": "Require dia_khong + dia_kiep AND all 4 Tứ Sát stars (kinh_duong, da_la, hoa_tinh, linh_tinh) in the host palace (or governed zone) matching current Q1 editorial \"và\" wording.",
+          "engineeringImpact": "Must verify chart reachability for all 6 malefic stars + entry-head major star simultaneously; adds supset_sisha conjunction to Q1b predicates."
+        },
+        {
+          "optionId": "Q1-C2-KONGJIE-PLUS-ANY-SISHA",
+          "label": "Paired 空劫 + Any-One-Or-More Tứ Sát Intersection",
+          "rule": "Require dia_khong + dia_kiep co-present plus >= 1 Tứ Sát member matching disjunctive readings of 加羊陀火鈴空劫.",
+          "engineeringImpact": "Requires explicit editorial rewrite of Q1b paragraphs/conditionVi to replace conjunctive \"và\" wording before fresh digest-bound review."
+        },
+        {
+          "optionId": "Q1-C2-HOLD",
+          "label": "Fail-Closed Default (Keep Both Q1a and Q1b UNRESOLVED Until Q1-C1 + Q1-C2 Owner Ruling)",
+          "rule": "Preserve full COSTAR_MAJOR_AND_TAIL_SCOPE hold across all 12 Batch Q1 units.",
+          "recommendedDefault": true,
+          "engineeringImpact": "Zero runtime or batch mutation."
+        }
+      ]
+    }
+  },
+  "clauseAndWitnessAudits": [
+    {
+      "palace": "huynh_de",
+      "palaceNameVi": "Huynh Đệ",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 553,
+        "headingText": "兄弟宮 ​",
+        "line": 554,
+        "lineLfSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+        "fullLineText": "紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三人，或各胞生，加羊陀火鈴空劫克害有則欠和。",
+        "clause": "加羊陀火鈴空劫克害有則欠和。",
+        "clauseLfSha256": "ba5ea4e14919ec1e8475e8a75d928d419cd1da980291d79ae0a4e31620f7a647"
+      },
+      "tailClassification": {
+        "tailClass": "COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+        "verbHan": "加",
+        "entryHeadMajorStarId": "tu_vi",
+        "inlinePrecedingMajors": [
+          "thien_phu",
+          "thien_tuong",
+          "pha_quan"
+        ]
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 1,
+            "month": 1,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "hi_than",
+            "thien_khoi",
+            "thien_ma",
+            "thien_y",
+            "tam_thai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "dia_khong",
+            "dia_kiep",
+            "thien_hu",
+            "thien_dieu"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 1,
+            "month": 1,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "hi_than",
+            "thien_khoi",
+            "thien_ma",
+            "thien_y",
+            "tam_thai",
+            "duong_phu",
+            "thien_phuc",
+            "tue_pha",
+            "dia_khong",
+            "dia_kiep",
+            "thien_hu",
+            "thien_dieu"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": true
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:huynh_de:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:huynh_de",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:huynh_de:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:huynh_de",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        }
+      ]
+    },
+    {
+      "palace": "tat_ach",
+      "palaceNameVi": "Tật Ách",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 663,
+        "headingText": "疾厄宮 ​",
+        "line": 665,
+        "lineLfSha256": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+        "fullLineText": "紫微災少，天府同亦少，天相同皮胎勞，如加破軍血氣不和，同羊鈴主有暗疾，加空劫主疢疾心氣疾。",
+        "clause": "加空劫主疢疾心氣疾。",
+        "clauseLfSha256": "85bc11c294b2b51a89c5d06c0935e9f11537199f040dedef0858eee1f8672f3a"
+      },
+      "tailClassification": {
+        "tailClass": "PURE_KONG_JIE",
+        "verbHan": "加",
+        "entryHeadMajorStarId": "tu_vi",
+        "inlinePrecedingMajors": [
+          "thien_phu",
+          "thien_tuong",
+          "pha_quan"
+        ]
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 14,
+            "month": 4,
+            "year": 1978,
+            "hour": 12,
+            "gender": 1
+          },
+          "branchId": 6,
+          "branchName": "Tị",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "loc_ton",
+            "bac_si",
+            "truc_phu",
+            "dia_khong",
+            "dia_kiep",
+            "thien_su",
+            "luu_ha",
+            "pha_toai"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 9,
+            "month": 4,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": false,
+          "majorStarsInHost": [
+            "thien_dong"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "an_quang",
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "thien_hinh",
+            "thien_su",
+            "kiep_sat"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": false
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:tat_ach:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:tat_ach",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:tat_ach:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:tat_ach",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        }
+      ]
+    },
+    {
+      "palace": "thien_di",
+      "palaceNameVi": "Thiên Di",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 687,
+        "headingText": "遷移宮 ​",
+        "line": 688,
+        "lineLfSha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+        "fullLineText": "紫微同左右出外貴人扶持發福，天府同出入通達，天相同在外發財，破軍同貴人見愛，小人不足，加羊陀火鈴空劫在外不安靜。",
+        "clause": "加羊陀火鈴空劫在外不安靜。",
+        "clauseLfSha256": "b0bd89ef0773f07e5abd7b34971a04d7e48a61aeda50cc7136e9aa1efbc427ac"
+      },
+      "tailClassification": {
+        "tailClass": "COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+        "verbHan": "加",
+        "entryHeadMajorStarId": "tu_vi",
+        "inlinePrecedingMajors": [
+          "thien_phu",
+          "thien_tuong",
+          "pha_quan"
+        ]
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 14,
+            "month": 5,
+            "year": 1978,
+            "hour": 12,
+            "gender": 1
+          },
+          "branchId": 6,
+          "branchName": "Tị",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "loc_ton",
+            "bac_si",
+            "thien_tai",
+            "thien_tho",
+            "truc_phu",
+            "dia_khong",
+            "dia_kiep",
+            "luu_ha",
+            "pha_toai"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 9,
+            "month": 5,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": false,
+          "majorStarsInHost": [
+            "thien_dong"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "thien_giai",
+            "an_quang",
+            "thien_tai",
+            "thien_tho",
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "kiep_sat"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": false
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:thien_di:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:thien_di",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:thien_di:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:thien_di",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        }
+      ]
+    },
+    {
+      "palace": "no_boc",
+      "palaceNameVi": "Nô Bộc",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 712,
+        "headingText": "奴仆宮 ​",
+        "line": 713,
+        "lineLfSha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+        "fullLineText": "紫微成行得力，旺主生財，加擎羊火鈴陀羅欠力，破軍同先難後有招，天相同得力，加空劫招怨逃走。",
+        "clause": "加空劫招怨逃走。",
+        "clauseLfSha256": "b380621eca42085c82188e5921e5913cfac94abdfcdc2657c3597ee20639d2d5"
+      },
+      "tailClassification": {
+        "tailClass": "PURE_KONG_JIE",
+        "verbHan": "加",
+        "entryHeadMajorStarId": "tu_vi",
+        "inlinePrecedingMajors": [
+          "pha_quan",
+          "thien_tuong"
+        ]
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 18,
+            "month": 6,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "dia_giai",
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "thien_thuong",
+            "kiep_sat"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 9,
+            "month": 6,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": false,
+          "majorStarsInHost": [
+            "thien_dong"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "dia_giai",
+            "tam_thai",
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "thien_thuong",
+            "kiep_sat"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": false
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:no_boc:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:no_boc",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:no_boc:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:no_boc",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        }
+      ]
+    },
+    {
+      "palace": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 737,
+        "headingText": "官祿宮 ​",
+        "line": 745,
+        "lineLfSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+        "fullLineText": "天府入廟文武皆吉，無羊陀火鈴空耗全美，紫微同文武聲名，廉貞武曲同權貴，見空劫平常。",
+        "clause": "見空劫平常。",
+        "clauseLfSha256": "10af71229d34c3e40b2b778a2c716d998b3f1ee262dedb15f31554bf289113b3"
+      },
+      "tailClassification": {
+        "tailClass": "PURE_KONG_JIE",
+        "verbHan": "見",
+        "entryHeadMajorStarId": "thien_phu",
+        "inlinePrecedingMajors": [
+          "tu_vi",
+          "liem_trinh",
+          "vu_khuc"
+        ]
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 14,
+            "month": 7,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "thien_phu"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "kiep_sat"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 9,
+            "month": 7,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": false,
+          "majorStarsInHost": [],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "kiep_sat"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": false
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:quan_loc:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:quan_loc",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:quan_loc:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:quan_loc",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": null,
+          "existingControlCount": 3
+        }
+      ]
+    },
+    {
+      "palace": "dien_trach",
+      "palaceNameVi": "Điền Trạch",
+      "source": {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "headingLine": 765,
+        "headingText": "田宅宮 ​",
+        "line": 766,
+        "lineLfSha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+        "fullLineText": "紫微茂盛自置旺相，加羊陀火鈴空劫，有置有去，破軍同退祖，天相同有見成家業，得左右昌曲。",
+        "clause": "加羊陀火鈴空劫，有置有去，",
+        "clauseLfSha256": "2d9358f16ebcb9c9ef602a5b36e200d81a41ca714dda40691ae8308ba009e241"
+      },
+      "tailClassification": {
+        "tailClass": "COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+        "verbHan": "加",
+        "entryHeadMajorStarId": "tu_vi",
+        "inlinePrecedingMajors": []
+      },
+      "empiricalEntryHeadWitness": {
+        "chart": {
+          "input": {
+            "name": "Q1",
+            "day": 22,
+            "month": 8,
+            "year": 1979,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": true,
+          "majorStarsInHost": [
+            "tu_vi",
+            "that_sat"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "hi_than",
+            "quan_phu_f9",
+            "long_tri",
+            "bat_toa",
+            "duong_phu",
+            "dia_khong",
+            "dia_kiep",
+            "thien_khoc"
+          ]
+        },
+        "provesEntryHeadMajorPlusKongJieReachable": true,
+        "cleanFromSishaForCompoundSplitCheck": true
+      },
+      "existingBatchCohostUnresolvedInspection": {
+        "chart": {
+          "input": {
+            "name": "Q",
+            "day": 4,
+            "month": 8,
+            "year": 1978,
+            "hour": 0,
+            "gender": 1
+          },
+          "branchId": 12,
+          "branchName": "Hợi",
+          "hasDiaKhong": true,
+          "hasDiaKiep": true,
+          "hasEntryHeadMajor": false,
+          "majorStarsInHost": [
+            "thien_dong"
+          ],
+          "sishaInHost": [],
+          "supportingAndMinorInHost": [
+            "nguyet_duc",
+            "phi_liem",
+            "tu_phu",
+            "dia_khong",
+            "dia_kiep",
+            "kiep_sat"
+          ]
+        },
+        "entryHeadMajorPresentOnExistingWitness": false
+      },
+      "units": [
+        {
+          "unitId": "P2:dia_khong:dien_trach:1",
+          "starId": "dia_khong",
+          "cell": "dia_khong:dien_trach",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        },
+        {
+          "unitId": "P2:dia_kiep:dien_trach:1",
+          "starId": "dia_kiep",
+          "cell": "dia_kiep:dien_trach",
+          "publication": "WITHHELD",
+          "registrationStatus": "NOT_REGISTERED",
+          "requiredDecisionsInP2Unit": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicateUnresolvedKey": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "existingControlCount": 3
+        }
+      ]
+    }
+  ],
+  "packageSha256": "63e3ad665e0f7520fdd9e6d5d7cfc22ef09b358d58c4ffa5188c73fe9cd0d5f9"
+}
