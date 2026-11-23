@@ -16,6 +16,16 @@ test('uses published authority to expose candidate-level blockers and conditiona
     assert.deepEqual(report.options.map(option => [option.conditionalCeiling, option.reachesTargetInInventory]),
         [[61, false], [150, true], [157, true]]);
     assert.equal(report.options[1].cellsWithoutRecordedPositiveControl, 80);
+    assert.equal(report.options[0].recordedSourcePolicyEligibleCellCount, 28);
+    assert.deepEqual(report.stages.slice(0, 4).map(stage => stage.cellsWithRecordedSourcePolicyEligibleAlternative.length),
+        [8, 0, 14, 6]);
+    for (const index of [0, 2, 3]) {
+        for (const candidate of report.stages[index].cells.flatMap(cell => cell.candidateAlternatives)) {
+            assert.equal(candidate.recordedQueueSourcePolicyEligible, true);
+            assert.equal(candidate.sourceAuthentication, 'UNRESOLVED');
+            assert.equal(candidate.rights, 'UNRESOLVED');
+        }
+    }
     assert.deepEqual(report.options[0].inactiveDecisionsAcrossAlternatives, [
         'MDC-SUPBR/1#SUP-BR', 'MDC-SUPGRP/1#SUP-GRP', 'MDC-SUPSET/1#SUP-JI'
     ]);
