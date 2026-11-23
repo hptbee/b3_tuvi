@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {getStarById} from '../../backend/src/engine/starCatalog.js';
 const root=new URL('../../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
 const basePath='docs/knowledge/research/chinhtinh-remaining-cells/remaining-cells.json';
 const base=read(basePath),successor=read('docs/knowledge/research/chinhtinh-remaining-cells-2/successor-rows.json');
@@ -25,7 +26,6 @@ function effective(s){
   const norm=x=>x.replace(/[…\s]/g,'');assert(norm(j2[r.j2Line-1]??'').includes(norm(r.verbatim)),'source span mismatch');
   rows.set(r.cell,r);
  }
- const releasedCells=new Set([...released.keys()].map(cellOf));
  for(const r of rows.values()){
   if(r.outcome==='RELEASED')assert(released.has(r.unitId),`${r.cell}: released identity mismatch`);
   // A later governed artifact can release a historical BLOCKED row (e.g. the R15 correction).
@@ -35,7 +35,10 @@ function effective(s){
 }
 test('current source matrix applies validated successors without changing frozen history',()=>{
  for(const file of ['chinhtinh-remaining-cells/validate-remaining-cells.mjs','chinhtinh-remaining-cells-2/validate-successor-rows.mjs'])execFileSync(process.execPath,[fileURLToPath(new URL('docs/knowledge/research/'+file,root))],{stdio:'pipe'});
- const rows=effective(successor),releasedCells=new Set(artifact.candidates.filter(c=>c.publication==='released').map(c=>cellOf(Buffer.from(c.candidateId.slice(4),'base64url').toString())));
+ const rows=effective(successor);
+ const releasedCells=new Set(artifact.candidates
+  .filter(c=>c.publication==='released'&&getStarById(c.publicContent.starId)?.category==='chinh_tinh')
+  .map(c=>`${c.publicContent.palace}:${c.publicContent.starId}`));
  assert.equal(rows.filter(r=>!releasedCells.has(r.cell)).length,168-releasedCells.size);
  assert.equal(rows.find(r=>r.cell==='huynh_de:that_sat').outcome,'RELEASED');
  assert.equal(base.cells.find(r=>r.cell==='huynh_de:that_sat').outcome,'BLOCKED');
