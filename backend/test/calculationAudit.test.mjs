@@ -1,13 +1,15 @@
 // Calculation audit: independent-oracle checks.
 // Every expected value below is derived from a written rule (an an-sao mnemonic or the
-// sexagenary cycle) or from the independent tables in placementReference.json. Nothing is
-// derived from calculateTuVi output. See docs/engineering/quality/CALCULATION_AUDIT.md.
+// sexagenary cycle) or independent calendar references. Nothing is derived from engine output. See docs/engineering/quality/CALCULATION_AUDIT.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { solarToLunar } from '../src/engine/lunar.js';
 import { validateChartInput } from '../src/engine/chartInput.js';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
+import { getAdjacentPalaces, getOppositePalace, getPalaceByFunction, getTamHopPalaces } from '../src/engine/chartQuery.js';
+import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
+import { expectedOn } from './fixtures/b3Utc7References.mjs';
 import { evaluateNormalizedFormulas } from '../src/engine/combinationMatch.js';
 import { nhiHop, branchIndexRelations } from '../src/engine/palaceRelation.js';
 import placementReference from '../src/data/placementReference.json' with { type: 'json' };
@@ -329,6 +331,119 @@ test('FIX E-08 L2 (Calendar V4): validateChartInput accepts exactly 1960-01-01..
     assert.equal(validateChartInput({ day: 31, month: 1, year: 1200, hour: 5, gender: 1 }, { legacyConverterRange: true }).ok, false);
     assert.equal(validateChartInput.length, 1);
 });
+
+// Function-ring order is counted toward Huynh Đệ (W1-K lines 77–79 and WS2 lines 78–80,
+// as cited in TEMPORAL_STRUCTURE_V1.md). Thân overlays one of these functions.
+const FUNCTIONS_FROM_MENH_BACKWARD = [
+    'menh', 'huynh_de', 'phu_the', 'tu_tuc', 'tai_bach', 'tat_ach',
+    'thien_di', 'no_boc', 'quan_loc', 'dien_trach', 'phuc_duc', 'phu_mau',
+];
+const TRANG_SINH_STAGES = [
+    'Trường Sinh', 'Mộc Dục', 'Quan Đới', 'Lâm Quan', 'Đế Vượng', 'Suy',
+    'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng',
+];
+const BRANCH_HOUR_BY_CLOCK = [
+    1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 1,
+];
+
+// F01 source-audit civil dates; vary the clock and sex rather than reusing saved engine charts.
+// The calendar operand comes from the independent DE441 UTC+7 fixture helper.
+// Leap month day 15 and the 23:00 civil day are B3 policy conformance checks.
+for (const iso of [
+    '1990-02-01', '1991-02-18', '1992-02-06', '1993-03-10',
+    '1994-02-09', '1994-02-10', '2023-04-04', '2023-04-05',
+]) {
+    test(`A10 normalized chart for ${iso}: source-rule stars, 12 functional rotations and both cycle directions`, () => {
+        const ref = expectedOn(iso);
+        assert.equal(ref.certainty, 'DECIDED');
+        const birth = ref.lunar;
+        const yearIndex = ((birth.year - 4) % 60 + 60) % 60;
+        const { can, chi } = YEARS[yearIndex];
+        const placementMonth = birth.leap && birth.day >= 15 ? birth.month % 12 + 1 : birth.month;
+        const [year, month, day] = iso.split('-').map(Number);
+        const observedMenh = new Set(), observedThan = new Set();
+
+        for (let hour = 0; hour <= 23; hour++) {
+            const branchHour = BRANCH_HOUR_BY_CLOCK[hour];
+            const { menh, than } = oracleMenhThan(placementMonth, branchHour);
+            const cuc = oracleCuc(can, menh);
+            // T1 §§8.6–8.7 and F01 supporting audit. This is a narrow placement reference;
+            // it deliberately omits disputed Thiên Quý and unverified brightness.
+            const expectedStars = {
+                ...oracleMajors(birth.day, cuc),
+                'Tả Phù': w(B('Thìn') + placementMonth - 1),
+                'Hữu Bật': w(B('Tuất') - placementMonth + 1),
+                'Văn Xương': w(B('Tuất') - branchHour + 1),
+                'Văn Khúc': w(B('Thìn') + branchHour - 1),
+                'Địa Không': w(B('Hợi') - branchHour + 1),
+                'Địa Kiếp': w(B('Hợi') + branchHour - 1),
+                'Lộc Tồn': LOC_TON[can],
+                'Thiên Thương': w(menh - 7),
+                'Thiên Sứ': w(menh - 5),
+            };
+
+            for (const gender of [1, -1]) {
+                const label = `${iso} hour=${hour} gender=${gender}`;
+                const parsed = validateChartInput({ year, month, day, hour, gender });
+                assert.equal(parsed.ok, true, label);
+                const cast = normalizedChartCastOf(parsed.value);
+                assert.ok(cast?.chart.ok, label);
+                const { chart } = cast;
+                if (hour === 23 && gender === -1) assert.deepEqual(normalizedChartCastOf(parsed.value), cast, label);
+                assert.deepEqual(chart.lunar, {
+                    lunarYear: birth.year, lunarMonth: birth.month, lunarDay: birth.day, isLeapMonth: birth.leap,
+                    canName: CAN[can], chiName: CHI[chi - 1], canIndex: can, chiIndex: chi,
+                }, label);
+                assert.equal(chart.anSaoMonth, placementMonth, label);
+                assert.deepEqual(chart.cuc, { number: cuc, name: CUC_LABEL[cuc] }, label);
+                assert.equal(chart.menhPalaceId, String(menh), label);
+                assert.equal(chart.thanPalaceId, String(than), label);
+                assert.equal(chart.palaces.length, 12, label);
+                assert.deepEqual(chart.palaces.filter(palace => palace.isMenh).map(palace => palace.branchId), [menh], label);
+                assert.deepEqual(chart.palaces.filter(palace => palace.isThan).map(palace => palace.branchId), [than], label);
+                observedMenh.add(chart.menhPalaceId);
+                observedThan.add(chart.thanPalaceId);
+
+                const direction = isThuan(can, gender) ? 1 : -1;
+                const palaceByBranch = new Map(chart.palaces.map(palace => [palace.branchId, palace]));
+                for (const [step, functionId] of FUNCTIONS_FROM_MENH_BACKWARD.entries()) {
+                    const branch = w(menh - step);
+                    const palace = getPalaceByFunction(chart, functionId);
+                    const context = `${label} ${functionId}`;
+                    assert.equal(palace?.branchId, branch, context);
+                    assert.equal(palace.id, String(branch), context);
+                    assert.deepEqual(getTamHopPalaces(chart, palace.id).map(p => p.branchId).sort((a, b) => a - b),
+                        GROUPS[groupOf(branch)].filter(partner => partner !== branch).sort((a, b) => a - b), context);
+                    assert.equal(getOppositePalace(chart, palace.id)?.branchId, w(branch + 6), context);
+                    assert.deepEqual(getAdjacentPalaces(chart, palace.id).map(p => p.branchId), [w(branch - 1), w(branch + 1)], context);
+                    assert.equal(palaceByBranch.get(w(menh + direction * step)).daiHan, cuc + step * 10, context);
+                    assert.equal(palaceByBranch.get(w(TRANG_SINH_START[cuc] + direction * step)).trangSinh,
+                        TRANG_SINH_STAGES[step], context);
+                }
+
+                // F01 supporting audit: the two Quan identities occupy different source rings.
+                // Thiên Không follows natal Thái Tuế and Địa Không follows the birth hour.
+                const distinctIdentities = {
+                    quan_phu_f9: w(chi + 4),
+                    quan_phu_1ee7: w(LOC_TON[can] + direction * 11),
+                    thien_khong: w(chi + 1),
+                    dia_khong: expectedStars['Địa Không'],
+                };
+                for (const [starId, branch] of Object.entries(distinctIdentities)) {
+                    assert.deepEqual(chart.byStarId[starId]?.map(star => star.palaceId), [String(branch)], `${label} ${starId}`);
+                }
+                const stars = chart.palaces.flatMap(palace => palace.stars);
+                assert.equal(stars.filter(star => star.list === 'major').length, 14, label);
+                for (const [name, branch] of Object.entries(expectedStars)) {
+                    assert.deepEqual(stars.filter(star => star.canonicalName === name).map(star => star.palaceId),
+                        [String(branch)], `${label} ${name}`);
+                }
+            }
+        }
+        assert.equal(observedMenh.size, 12);
+        assert.equal(observedThan.size, 12);
+    });
+}
 
 // Engineering invariant from PUBLIC_API_CONTRACT_V1 §1 (stateless calculation), not a new placement oracle.
 // A later call or a caller editing an earlier mutable result must not alter another birth's chart.
