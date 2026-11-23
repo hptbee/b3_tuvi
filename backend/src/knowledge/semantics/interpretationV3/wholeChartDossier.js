@@ -10,8 +10,8 @@ import {inspectV3Chart,evaluateV3Batch} from './applicability.js';
 import {loadNatalRelationCorpus} from './natalRelationCorpus.js';
 import {inspectNatalOperands} from './natalRelationUnit.js';
 const pins=JSON.parse(readFileSync(new URL('./p5-runtime-pins.v1.json',import.meta.url)));
-// P5 synthesis re-bound to the OD-CALC-LH-01 engine inputs; the frozen P5 packet is unchanged (successor README).
-export const P5_SYNTHESIS_PATH='docs/knowledge/research/v3-p5-ref001-input-rebind-lh/chart-synthesis.json';
+// P5 synthesis binds the normalization successor. Both predecessor packets remain frozen.
+export const P5_SYNTHESIS_PATH='docs/knowledge/research/v3-p5-ref001-normalization-rebind/chart-synthesis.json';
 const path=P5_SYNTHESIS_PATH;
 const registries=new WeakMap(),origins=new WeakMap();
 const freeze=v=>{if(v&&typeof v==='object'&&!Object.isFrozen(v)){Object.values(v).forEach(freeze);Object.freeze(v);}return v;};
