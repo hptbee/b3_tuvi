@@ -1,6 +1,7 @@
 // Calculation audit: independent-oracle checks.
 // Every expected value below is derived from a written rule (an an-sao mnemonic or the
-// sexagenary cycle) or independent calendar references. Nothing is derived from engine output. See docs/engineering/quality/CALCULATION_AUDIT.md.
+// sexagenary cycle), independent calendar references, or placementReference.json.
+// Nothing is derived from engine output. See docs/engineering/quality/CALCULATION_AUDIT.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateTuVi } from '../src/engine/tuviRules.mjs';
@@ -338,6 +339,7 @@ const FUNCTIONS_FROM_MENH_BACKWARD = [
     'menh', 'huynh_de', 'phu_the', 'tu_tuc', 'tai_bach', 'tat_ach',
     'thien_di', 'no_boc', 'quan_loc', 'dien_trach', 'phuc_duc', 'phu_mau',
 ];
+// Full stage order from the modern §41 witness in the F01 source audit.
 const TRANG_SINH_STAGES = [
     'Trường Sinh', 'Mộc Dục', 'Quan Đới', 'Lâm Quan', 'Đế Vượng', 'Suy',
     'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng',
