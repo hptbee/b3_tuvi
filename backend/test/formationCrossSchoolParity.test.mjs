@@ -135,6 +135,88 @@ test('1. compareTuHoaBySchool: unanimous stem agreement (Giáp) vs disputed stem
     assert.equal(nhamRes.reasonCodes.includes('TU_HOA_PROFILE_DISPUTED'), true);
 });
 
+test('real Canh, Tân and Nhâm charts retain source disagreements even when both carriers occupy one branch', () => {
+    // Literal carrier readings from MATRIX.md in docs/knowledge/research/v3-d3-tuhoa-authority.
+    // Those witness readings are provisional. They establish the disagreement, regardless of geometry.
+    const profiles = ['quanshu-ming-w1-ai', 'quanshu-qing-ws2', 't1-tan-bien-8-23', 'iztro-nanpai-2f00e2ab', 'RUNTIME_ENGINE'];
+    const canhKhoa = ['thien_dong', 'thai_am', 'thai_am', 'thai_am', 'thai_am'];
+    const canhKy = ['thien_tuong', 'thien_dong', 'thien_dong', 'thien_dong', 'thien_dong'];
+    const tanQuyen = ['thai_duong', 'thai_duong', 'thien_luong', 'thai_duong', 'thai_duong'];
+    const nhamKhoa = ['thien_phu', 'thien_phu', 'ta_phu', 'ta_phu', 'ta_phu'];
+    const cases = [
+        { year: 1990, day: 1, hour: 0, gender: 1, slots: [['hoa_khoa', canhKhoa, false], ['hoa_ky', canhKy, false]] },
+        { year: 1990, day: 1, hour: 18, gender: 1, slots: [['hoa_khoa', canhKhoa, true], ['hoa_ky', canhKy, false]] },
+        { year: 1991, day: 1, hour: 0, gender: -1, slots: [['hoa_quyen', tanQuyen, false]] },
+        { year: 1991, day: 1, hour: 16, gender: -1, slots: [['hoa_quyen', tanQuyen, true]] },
+        { year: 1992, day: 1, hour: 0, gender: 1, slots: [['hoa_khoa', nhamKhoa, false]] },
+        { year: 1992, day: 11, hour: 18, gender: 1, slots: [['hoa_khoa', nhamKhoa, true]] },
+    ];
+    const wrap = branch => ((branch % 12 + 12) % 12) + 1;
+
+    for (const { slots, ...birth } of cases) {
+        const chart = castB3Chart({ ...birth, month: 6 });
+        const observedTuVi = chart.palaces.find(palace => palace.stars.some(star => star.starId === 'tu_vi')).branchId - 1;
+        // Documented major-star offsets and month placement (see anti3Wave6IndependentMathOracle).
+        // Tử Vi is an observed seed here. These formulas check the relative carrier geometry.
+        const expectedBranches = {
+            thai_am: wrap(5 - observedTuVi),
+            thien_dong: wrap(observedTuVi - 5),
+            thien_tuong: wrap(8 - observedTuVi),
+            thai_duong: wrap(observedTuVi - 3),
+            thien_luong: wrap(9 - observedTuVi),
+            thien_phu: wrap(4 - observedTuVi),
+            ta_phu: wrap(4 + chart.lunar.lunarMonth - 1),
+        };
+        const result = compareTuHoaBySchool(chart);
+        assert.equal(result.chartRuntimeCastingStatus, 'CONSISTENT_WITH_RUNTIME_ENGINE');
+        assert.equal(result.status, 'UNRESOLVED');
+        assert.equal(result.publication, 'WITHHELD');
+        assert.equal(result.interpretationAllowed, false);
+        assert.equal(result.winnerProfileId, null);
+
+        for (const [slotId, carriers, coLocated] of slots) {
+            const slot = result.slots.find(row => row.slot === slotId);
+            const distinct = [...new Set(carriers)];
+            assert.deepEqual(slot.carriersByPinnedProfile, Object.fromEntries(profiles.map((profile, i) => [profile, carriers[i]])));
+            assert.equal(slot.d3Status, 'UNRESOLVED');
+            assert.deepEqual(slot.reasonCodes, ['TU_HOA_PROFILE_DISPUTED']);
+            for (const carrier of distinct) {
+                assert.deepEqual(slot.placementsByCarrier[carrier].map(palace => palace.branchId), [expectedBranches[carrier]]);
+            }
+            assert.equal(expectedBranches[distinct[0]] === expectedBranches[distinct[1]], coLocated);
+        }
+    }
+});
+
+test('Tứ Hóa runtime consistency uses actual palace occupancy instead of detached marker associations or stale indexes', () => {
+    const chart = castB3Chart({ year: 1984, month: 6, day: 15, hour: 6, gender: 1 });
+    const markerId = 'hoa_loc';
+    const carrierId = 'liem_trinh';
+    const carrierPalace = chart.palaces.find(palace => palace.stars.some(star => star.starId === carrierId));
+    const differentPalace = chart.palaces.find(palace => palace.id !== carrierPalace.id);
+    assert.equal(compareTuHoaBySchool(chart).status, 'DETERMINATE_UNANIMOUS');
+
+    const indexedElsewhere = structuredClone(chart);
+    indexedElsewhere.byStarId[carrierId][0].palaceId = differentPalace.id;
+    const slot = compareTuHoaBySchool(indexedElsewhere).slots.find(row => row.slot === markerId);
+    assert.deepEqual(slot.placementsByCarrier[carrierId].map(palace => palace.branchId), [carrierPalace.branchId]);
+
+    const displaced = structuredClone(chart);
+    const from = displaced.palaces.find(palace => palace.id === carrierPalace.id);
+    const to = displaced.palaces.find(palace => palace.id === differentPalace.id);
+    const [marker] = from.stars.splice(from.stars.findIndex(star => star.starId === markerId), 1);
+    assert.equal(marker.association.sourceStarId, carrierId);
+    marker.palaceId = to.id;
+    to.stars.push(marker);
+    displaced.byStarId[markerId][0].palaceId = to.id;
+    const result = compareTuHoaBySchool(displaced);
+    assert.equal(result.chartRuntimeCastingStatus, 'RUNTIME_CASTING_INCONSISTENT_OR_UNRESOLVED');
+    assert.equal(result.status, 'UNRESOLVED');
+    assert.deepEqual(result.reasonCodes, ['TU_HOA_RUNTIME_CASTING_INCONSISTENT']);
+    assert.equal(result.publication, 'WITHHELD');
+    assert.equal(result.interpretationAllowed, false);
+});
+
 test('2. compareBrightnessBySchool: single-cell contested pairs and full 12-palace chart brightness matrix held by D-1', () => {
     const chart = castB3Chart({ year: 1984, month: 6, day: 15, hour: 12, gender: 1 });
 
