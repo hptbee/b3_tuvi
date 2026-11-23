@@ -21,11 +21,11 @@ export function build() {
     return serialize(successor);
 }
 
+export function validate(committed = readFileSync(output, 'utf8')) {
+    if (committed.replaceAll('\r\n', '\n') !== build()) throw Error('STALE_P5_SUCCESSOR');
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const content = build();
-    if (process.argv.includes('--check')) {
-        if (readFileSync(output, 'utf8').replaceAll('\r\n', '\n') !== content) throw Error('STALE_P5_SUCCESSOR');
-    } else {
-        writeFileSync(output, content);
-    }
+    if (process.argv.includes('--write')) writeFileSync(output, build());
+    else validate();
 }
