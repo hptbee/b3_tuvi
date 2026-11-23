@@ -1,0 +1,20 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "Staged (INERT) canonical 6-key AUTHORITY_V2 scope extension template for MDC-SUPGRP/1 (SUP-GRP, CO_HOST_ONLY). Assign the next free scope-NNN filename and pin in V2_SCOPE_EXTENSIONS only on explicit Owner instruction.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "<OWNER_DECISION_ID: e.g. OD-SUPGRP-01>",
+    "url": "<OWNER_COMMENT_URL: https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N>",
+    "verbatim": "<OWNER_VERBATIM: the owner's comment text, copied exactly>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPGRP/1",
+      "decisions": [
+        "SUP-GRP"
+      ]
+    }
+  ]
+}
