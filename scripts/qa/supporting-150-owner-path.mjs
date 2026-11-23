@@ -91,6 +91,8 @@ export function buildSupporting150OwnerPath() {
             activeDecisionsAcrossAlternatives: sortedUnique(candidates.flatMap(unit => unit.activeRequiredDecisions)),
             inactiveDecisionsAcrossAlternatives: sortedUnique(candidates.flatMap(unit => unit.inactiveRequiredDecisions)),
             recordedExtendedBlockersAcrossAlternatives: sortedUnique(candidates.flatMap(unit => unit.recordedExtendedBlockers)),
+            cellsWithRecordedSourcePolicyEligibleAlternative: cells.filter(cell =>
+                cell.candidateAlternatives.some(unit => unit.recordedQueueSourcePolicyEligible === true)).map(cell => cell.cell),
             cellsWithLocatorGatedCandidates: cells.filter(cell => cell.candidateAlternatives.some(unit => unit.recordedQueueLocatorGate)).map(cell => cell.cell),
             cellsWithoutRecordedLineLocator: cells.filter(cell => cell.candidateAlternatives.every(unit =>
                 !unit.sourceLocator.file || !Number.isInteger(unit.sourceLocator.startLine))).map(cell => cell.cell),
@@ -114,6 +116,8 @@ export function buildSupporting150OwnerPath() {
             conditionalCeiling: ceiling,
             reachesTargetInInventory: ceiling >= TARGET,
             inactiveDecisionsAcrossAlternatives: sortedUnique(included.flatMap(stage => stage.inactiveDecisionsAcrossAlternatives)),
+            recordedSourcePolicyEligibleCellCount: included.reduce((sum, stage) =>
+                sum + stage.cellsWithRecordedSourcePolicyEligibleAlternative.length, 0),
             cellsWithoutRecordedPositiveControl: included.reduce((sum, stage) => sum + stage.cellsWithoutRecordedPositiveControl.length, 0),
         };
     };
@@ -149,7 +153,7 @@ export function buildSupporting150OwnerPath() {
             'Decision unions are review worklists across alternatives. Determine active prerequisites for each selected candidate.',
             'Omitting a stage leaves any shared dependencies of the selected stages in force.',
             'Recorded offline controls establish predicate behavior in the recorded setting. Run current witness replay and preflight for the selected candidate and obtain a positive and an exclusion or negative control.',
-            'Verify the exact source locator and digest, authenticate the source, and apply the rights policy to the selected clause. Resolve recorded locator and plate gates before claiming source eligibility.',
+            'Verify the exact source locator and digest and apply the governing source and rights policy. Preserve required disclosures for unverified sources and resolve any candidate-specific locator or human plate gates.',
             'Use the governed WITHHELD registration process for a conflict-free candidate that meets the registration requirements. Verify the exact registered digest.',
             'Obtain independent editorial approval and satisfy the canonical release gates before publication. Confirm runtime authorization and serving separately.',
         ],
