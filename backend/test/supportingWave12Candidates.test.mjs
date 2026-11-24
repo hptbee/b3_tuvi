@@ -78,6 +78,15 @@ describe('Wave 12 Track B — Supporting-Star Contextual Candidate Production (B
     assert.deepEqual(diskR1C, built.r1cPkg);
     assert.equal(diskR1C.trackASourceCommit, TRACK_A_DISCOVERY_COMMIT);
     assert.equal(diskR1C.trackADiscoveryPackageSha256, TRACK_A_DISCOVERY_PACKAGE_SHA256);
+    for (const c of diskR1C.candidates) {
+      assert.match(c.trackAIngestionProvenance.discoveryId, /^W12-SRC-\d{2}$/);
+    }
+    const daoHoaMenh = diskR1C.candidates.find((c) => c.unitId === 'P2:dao_hoa:menh:1');
+    assert.ok(daoHoaMenh);
+    assert.equal(daoHoaMenh.trackAIngestionProvenance.discoveryId, 'W12-SRC-12');
+    assert.equal(daoHoaMenh.sourceProvenance.line, 99);
+    assert.equal(daoHoaMenh.sourceProvenance.endLine, 100);
+    assert.equal(daoHoaMenh.sourceProvenance.clause.includes('紫微與貪狼同垣'), true);
 
     for (const [doc, expectedCount] of [
       [diskR1A, 10],

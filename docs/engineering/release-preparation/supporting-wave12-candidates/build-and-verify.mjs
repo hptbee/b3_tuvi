@@ -737,7 +737,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'benh_phu',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-041',
+    trackADiscoveryId: 'W12-SRC-04',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_K_REL,
     startLine: 159,
@@ -764,7 +764,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'hi_than',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-040',
+    trackADiscoveryId: 'W12-SRC-18',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_K_REL,
     startLine: 158,
@@ -791,7 +791,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'phi_liem',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-039',
+    trackADiscoveryId: 'W12-SRC-20',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_K_REL,
     startLine: 157,
@@ -818,7 +818,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'phuc_binh',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-042',
+    trackADiscoveryId: 'W12-SRC-21',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_K_REL,
     startLine: 158,
@@ -845,7 +845,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'tau_thu',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-038',
+    trackADiscoveryId: 'W12-SRC-26',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_K_REL,
     startLine: 157,
@@ -872,34 +872,34 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'dao_hoa',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-001',
+    trackADiscoveryId: 'W12-SRC-12',
     sourceId: 'NAJ_W1',
     filePath: W1_DINGJU_C_REL,
     startLine: 99,
-    endLine: 99,
-    clause: '7 輔弼夾帝為上品桃花犯主為至淫',
+    endLine: 100,
+    clause: '7 輔弼夾帝為上品桃花犯主為至淫\n8 〔假如身命紫微與貪狼同垣男女邪淫奸詐巧計施机[若?]得輔弼夾帝貪狼受制則不拘此論〕',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['COSTAR_TU_VI_FAN_ZHU_AT_MENH', 'TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY'],
-    unresolvedKey: 'W1_C99_TAO_HOA_PHAM_CHU_AT_MENH_SCOPE',
+    extraBlocked: ['COSTAR_TU_VI_FAN_ZHU_AT_MENH', 'TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY', 'W1_INLINE_GLOSS_ZIWEI_TANLANG_TONGYUAN_SCOPE'],
+    unresolvedKey: 'W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Theo Định Cục và Thái Vi Phú trong bản khắc cổ đời Minh, câu “Đào Hoa phạm chủ vi chí dâm” luận rằng khi sao Đào Hoa xâm phạm Đế tinh (Tử Vi) tại cung chủ Mệnh thì cổ thư luận là rất nặng về phóng túng sắc dục.',
+      'Theo Định Cục và Thái Vi Phú trong bản khắc cổ đời Minh, câu “Đào Hoa phạm chủ vi chí dâm” kèm lời tiểu chú ngay dòng sau luận rằng khi sao Đào Hoa xâm phạm Đế tinh (được tiểu chú bản Minh giải thích là Tử Vi đồng cung Tham Lang tại Thân Mệnh) thì cổ thư luận là nặng về tà dâm, gian trá xảo kế, trừ khi được Phụ Bật giáp Đế khiến Tham Lang chịu chế phục thì không câu nệ lời luận này.',
     ],
     paragraphs: [
-      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” luận rằng trái với cách Tả Hữu giáp Tử Vi là thượng phẩm, khi Đào Hoa phạm vào ngôi chủ (Đế tọa tại Mệnh) thì sách cổ luận là nặng về đam mê sắc dục.',
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” đi kèm lời tiểu chú ngay sau câu phú (“Giả như Thân Mệnh Tử Vi dữ Tham Lang đồng viên, nam nữ tà dâm gian trá xảo kế thi cơ; nhược đắc Phụ Bật giáp Đế, Tham Lang thụ chế tắc bất câu thử luận”): tiểu chú bản Minh giải thích trực tiếp “Đào Hoa phạm chủ” là trường hợp Tử Vi đồng cung Tham Lang tại Thân hoặc Mệnh (nếu được Tả Phụ – Hữu Bật giáp Đế chế phục Tham Lang thì không câu nệ lời luận ấy), trong khi bản Thái Vi Phú chỉ chép câu phú chính mà không kèm tiểu chú.',
     ],
-    conditionExtra: 'Câu phú nêu cách “Đào Hoa phạm chủ” đối lập với “Phụ Bật giáp Đế”, đòi hỏi xác định đồng độ với Tử Vi tại cung Mệnh và phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa (Tham Lang, Liêm Trinh).',
-    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa và điều kiện đồng cung với Tử Vi tại cung Mệnh.',
-    cautionVi: '“Chí dâm” là lối dùng từ nặng tính giáo huấn của bài phú cổ thời Minh, chỉ ghi nhận nguyên trạng để khảo cứu văn bản và không dùng để đánh giá nhân cách cá nhân.',
-    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú).',
+    conditionExtra: 'Lời tiểu chú đi kèm ngay sau câu phú trong bản khắc cổ đời Minh chú giải trực tiếp “Đào Hoa phạm chủ” là Tử Vi đồng cung Tham Lang tại Thân hoặc Mệnh (được giải trừ khi Phụ Bật giáp Đế chế phục Tham Lang), nên cần quyết nghị phân định rõ giữa chính tinh Tham Lang (hóa Đào Hoa) với phụ tinh Đào Hoa năm sinh đồng độ Tử Vi tại cung Mệnh.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về lời tiểu chú bản Minh (quy chiếu “Đào Hoa phạm chủ” vào Tử Vi đồng cung Tham Lang và điều kiện Phụ Bật giáp Đế chế phục) so với việc áp dụng câu phú cho phụ tinh Đào Hoa năm sinh tại cung Mệnh.',
+    cautionVi: '“Chí dâm” là lối dùng từ nặng tính giáo huấn của bài phú cổ thời Minh, chỉ ghi nhận nguyên trạng cùng lời tiểu chú để khảo cứu văn bản và không dùng để đánh giá nhân cách cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục kèm lời tiểu chú và Thái Vi Phú).',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 12, gender: 1, branchId: 7, branchName: 'Ngọ' },
     negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
   },
   {
     starId: 'dao_hoa',
     palace: 'phu_the',
-    trackADiscoveryId: 'W12-SUP-025',
+    trackADiscoveryId: 'W12-SRC-13',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -928,7 +928,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'dao_hoa',
     palace: 'tu_tuc',
-    trackADiscoveryId: 'W12-SUP-026',
+    trackADiscoveryId: 'W12-SRC-15',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -958,7 +958,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'dao_hoa',
     palace: 'tai_bach',
-    trackADiscoveryId: 'W12-SUP-027',
+    trackADiscoveryId: 'W12-SRC-14',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -987,7 +987,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'dao_hoa',
     palace: 'dien_trach',
-    trackADiscoveryId: 'W12-SUP-028',
+    trackADiscoveryId: 'W12-SRC-11',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -1016,7 +1016,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_hinh',
     palace: 'phu_the',
-    trackADiscoveryId: 'W12-SUP-029',
+    trackADiscoveryId: 'W12-SRC-30',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -1045,7 +1045,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_hinh',
     palace: 'tai_bach',
-    trackADiscoveryId: 'W12-SUP-030',
+    trackADiscoveryId: 'W12-SRC-32',
     sourceId: 'TOAN_THU_J3',
     filePath: J3_REL,
     startLine: 99,
@@ -1074,7 +1074,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'tieu_hao',
     palace: 'quan_loc',
-    trackADiscoveryId: 'W12-SUP-004',
+    trackADiscoveryId: 'W12-SRC-41',
     sourceId: 'NAJ_W1',
     filePath: W1_GUSUI_G_REL,
     startLine: 223,
@@ -1101,7 +1101,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'tieu_hao',
     palace: 'thien_di',
-    trackADiscoveryId: 'W12-SUP-016',
+    trackADiscoveryId: 'W12-SRC-42',
     sourceId: 'TOAN_THU_QING_QA',
     filePath: QA_THAT_SAT_REL,
     startLine: 3,
@@ -1128,7 +1128,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_ma',
     palace: 'quan_loc',
-    trackADiscoveryId: 'W12-SUP-008',
+    trackADiscoveryId: 'W12-SRC-36',
     sourceId: 'TOAN_THU_QING_QA',
     filePath: QA_ZIWEI_REL,
     startLine: 3,
@@ -1155,7 +1155,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_ma',
     palace: 'tai_bach',
-    trackADiscoveryId: 'W12-SUP-013',
+    trackADiscoveryId: 'W12-SRC-37',
     sourceId: 'TOAN_THU_QING_QA',
     filePath: QA_VU_KHUC_REL,
     startLine: 3,
@@ -1182,7 +1182,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_dieu',
     palace: 'phu_the',
-    trackADiscoveryId: 'W12-SUP-007',
+    trackADiscoveryId: 'W12-SRC-28',
     sourceId: 'TOAN_THU_J1_FAWEI',
     filePath: JUAN1_FAWEI_REL,
     startLine: 14,
@@ -1209,7 +1209,7 @@ export const R1C_SPECS = Object.freeze([
   {
     starId: 'thien_hy',
     palace: 'menh',
-    trackADiscoveryId: 'W12-SUP-037',
+    trackADiscoveryId: 'W12-SRC-35',
     sourceId: 'NAJ_W1',
     filePath: W1_JUAN3_F79_C_REL,
     startLine: 8,
@@ -1583,6 +1583,12 @@ export function buildWave12SupportingBatches({ cachedAuthority = null, chartCach
   );
 
   // 3) Verify every candidate's star display name, editorial policy guards, and control evaluations
+  for (const r1cCand of r1cCandidates) {
+    assertCondition(
+      /^W12-SRC-\d{2}$/.test(r1cCand.trackAIngestionProvenance?.discoveryId ?? ''),
+      `Invalid trackAIngestionProvenance.discoveryId on ${r1cCand.unitId}: ${r1cCand.trackAIngestionProvenance?.discoveryId}`,
+    );
+  }
   const allTargetActive = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
   for (const cand of allCandidates) {
     const starMeta = getStarById(cand.starId);

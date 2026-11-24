@@ -10,7 +10,7 @@
 - **Batch Digests:**
   - [`batch-r1-qing-qa-palace-clauses.v1.json`](batch-r1-qing-qa-palace-clauses.v1.json) (`10` cells / `10` units, Phase 1): `packageSha256 = 72b63071a45681858ec688769706efa7e148b91c735f18e3978126f97f012bfa`
   - [`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) (`10` cells / `10` units, Phase 1): `packageSha256 = 8954b5ff9236ad91c1354ed0c926b28d979bfa835a312bc651dca2312f0ed683`
-  - [`batch-r1-track-a-phase2-expansion.v1.json`](batch-r1-track-a-phase2-expansion.v1.json) (`18` cells / `18` units, Phase 2 ingested from Track A `8e7eb92a`): `packageSha256 = f4bb10ebf565f7e763a136f0e984354ae903a78927dc9b9670cafe1d2631ab1a`
+  - [`batch-r1-track-a-phase2-expansion.v1.json`](batch-r1-track-a-phase2-expansion.v1.json) (`18` cells / `18` units, Phase 2 ingested from Track A `8e7eb92a`): `packageSha256 = a05be0fc975a4c9f50de2e46c1800bdd9f7302da1c9052751db04b7550ac51ff`
 
 ## Batch R1A — `batch-r1-qing-qa-palace-clauses.v1.json` (10 Net-New Cells)
 
@@ -51,7 +51,7 @@
 | 3 | `P2:phi_liem:menh:1` | `phi_liem:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L157 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 4 | `P2:phuc_binh:menh:1` | `phuc_binh:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L158 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 5 | `P2:tau_thu:menh:1` | `tau_thu:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L157 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
-| 6 | `P2:dao_hoa:menh:1` | `dao_hoa:menh` | `NAJ_W1` | [w1_dingju_C.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 6 | `P2:dao_hoa:menh:1` | `dao_hoa:menh` | `NAJ_W1` | [w1_dingju_C.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt) L99-100 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 7 | `P2:dao_hoa:phu_the:1` | `dao_hoa:phu_the` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 8 | `P2:dao_hoa:tu_tuc:1` | `dao_hoa:tu_tuc` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 9 | `P2:dao_hoa:tai_bach:1` | `dao_hoa:tai_bach` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |

@@ -35,7 +35,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-041"
+        "discoveryId": "W12-SRC-04"
       },
       "anchors": {
         "hostStarId": "benh_phu",
@@ -204,7 +204,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-040"
+        "discoveryId": "W12-SRC-18"
       },
       "anchors": {
         "hostStarId": "hi_than",
@@ -373,7 +373,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-039"
+        "discoveryId": "W12-SRC-20"
       },
       "anchors": {
         "hostStarId": "phi_liem",
@@ -542,7 +542,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-042"
+        "discoveryId": "W12-SRC-21"
       },
       "anchors": {
         "hostStarId": "phuc_binh",
@@ -711,7 +711,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-038"
+        "discoveryId": "W12-SRC-26"
       },
       "anchors": {
         "hostStarId": "tau_thu",
@@ -880,7 +880,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-001"
+        "discoveryId": "W12-SRC-12"
       },
       "anchors": {
         "hostStarId": "dao_hoa",
@@ -895,10 +895,11 @@
         "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
         "fileLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
         "line": 99,
-        "endLine": 99,
-        "lineSha256": "126e9818105923725cd7bce43dda7d34b6cc550bfb0c7bfefb06ad978e84c44e",
-        "clause": "7 輔弼夾帝為上品桃花犯主為至淫",
-        "clauseSha256": "126e9818105923725cd7bce43dda7d34b6cc550bfb0c7bfefb06ad978e84c44e",
+        "endLine": 100,
+        "lineSpan": "99-100",
+        "lineSha256": "3de8bf59933f3cef89c19a1f73b4e02bacb2033932e9a61555e25ccd4f3826de",
+        "clause": "7 輔弼夾帝為上品桃花犯主為至淫\n8 〔假如身命紫微與貪狼同垣男女邪淫奸詐巧計施机[若?]得輔弼夾帝貪狼受制則不拘此論〕",
+        "clauseSha256": "3de8bf59933f3cef89c19a1f73b4e02bacb2033932e9a61555e25ccd4f3826de",
         "sourceAuthentication": "UNRESOLVED",
         "rights": "UNRESOLVED"
       },
@@ -909,43 +910,43 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” luận rằng trái với cách Tả Hữu giáp Tử Vi là thượng phẩm, khi Đào Hoa phạm vào ngôi chủ (Đế tọa tại Mệnh) thì sách cổ luận là nặng về đam mê sắc dục."
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” đi kèm lời tiểu chú ngay sau câu phú (“Giả như Thân Mệnh Tử Vi dữ Tham Lang đồng viên, nam nữ tà dâm gian trá xảo kế thi cơ; nhược đắc Phụ Bật giáp Đế, Tham Lang thụ chế tắc bất câu thử luận”): tiểu chú bản Minh giải thích trực tiếp “Đào Hoa phạm chủ” là trường hợp Tử Vi đồng cung Tham Lang tại Thân hoặc Mệnh (nếu được Tả Phụ – Hữu Bật giáp Đế chế phục Tham Lang thì không câu nệ lời luận ấy), trong khi bản Thái Vi Phú chỉ chép câu phú chính mà không kèm tiểu chú."
         ],
-        "conditionVi": "Đào Hoa tọa thủ tại cung Mệnh. Câu phú nêu cách “Đào Hoa phạm chủ” đối lập với “Phụ Bật giáp Đế”, đòi hỏi xác định đồng độ với Tử Vi tại cung Mệnh và phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa (Tham Lang, Liêm Trinh).",
-        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa và điều kiện đồng cung với Tử Vi tại cung Mệnh.",
-        "cautionVi": "“Chí dâm” là lối dùng từ nặng tính giáo huấn của bài phú cổ thời Minh, chỉ ghi nhận nguyên trạng để khảo cứu văn bản và không dùng để đánh giá nhân cách cá nhân.",
+        "conditionVi": "Đào Hoa tọa thủ tại cung Mệnh. Lời tiểu chú đi kèm ngay sau câu phú trong bản khắc cổ đời Minh chú giải trực tiếp “Đào Hoa phạm chủ” là Tử Vi đồng cung Tham Lang tại Thân hoặc Mệnh (được giải trừ khi Phụ Bật giáp Đế chế phục Tham Lang), nên cần quyết nghị phân định rõ giữa chính tinh Tham Lang (hóa Đào Hoa) với phụ tinh Đào Hoa năm sinh đồng độ Tử Vi tại cung Mệnh.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về lời tiểu chú bản Minh (quy chiếu “Đào Hoa phạm chủ” vào Tử Vi đồng cung Tham Lang và điều kiện Phụ Bật giáp Đế chế phục) so với việc áp dụng câu phú cho phụ tinh Đào Hoa năm sinh tại cung Mệnh.",
+        "cautionVi": "“Chí dâm” là lối dùng từ nặng tính giáo huấn của bài phú cổ thời Minh, chỉ ghi nhận nguyên trạng cùng lời tiểu chú để khảo cứu văn bản và không dùng để đánh giá nhân cách cá nhân.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đào Hoa tại cung Mệnh; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Đào Hoa nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đào Hoa xem ở mục kiến thức chung về sao.",
-        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú).",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục kèm lời tiểu chú và Thái Vi Phú).",
         "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đào Hoa tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
       },
       "clausePolarity": {
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Theo Định Cục và Thái Vi Phú trong bản khắc cổ đời Minh, câu “Đào Hoa phạm chủ vi chí dâm” luận rằng khi sao Đào Hoa xâm phạm Đế tinh (Tử Vi) tại cung chủ Mệnh thì cổ thư luận là rất nặng về phóng túng sắc dục."
+          "Theo Định Cục và Thái Vi Phú trong bản khắc cổ đời Minh, câu “Đào Hoa phạm chủ vi chí dâm” kèm lời tiểu chú ngay dòng sau luận rằng khi sao Đào Hoa xâm phạm Đế tinh (được tiểu chú bản Minh giải thích là Tử Vi đồng cung Tham Lang tại Thân Mệnh) thì cổ thư luận là nặng về tà dâm, gian trá xảo kế, trừ khi được Phụ Bật giáp Đế khiến Tham Lang chịu chế phục thì không câu nệ lời luận này."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” luận rằng trái với cách Tả Hữu giáp Tử Vi là thượng phẩm, khi Đào Hoa phạm vào ngôi chủ (Đế tọa tại Mệnh) thì sách cổ luận là nặng về đam mê sắc dục.",
-          "sourceLocator": "NAJ_W1:w1_dingju_C.txt:99",
-          "sourceClause": "7 輔弼夾帝為上品桃花犯主為至淫"
+          "vi": "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” đi kèm lời tiểu chú ngay sau câu phú (“Giả như Thân Mệnh Tử Vi dữ Tham Lang đồng viên, nam nữ tà dâm gian trá xảo kế thi cơ; nhược đắc Phụ Bật giáp Đế, Tham Lang thụ chế tắc bất câu thử luận”): tiểu chú bản Minh giải thích trực tiếp “Đào Hoa phạm chủ” là trường hợp Tử Vi đồng cung Tham Lang tại Thân hoặc Mệnh (nếu được Tả Phụ – Hữu Bật giáp Đế chế phục Tham Lang thì không câu nệ lời luận ấy), trong khi bản Thái Vi Phú chỉ chép câu phú chính mà không kèm tiểu chú.",
+          "sourceLocator": "NAJ_W1:w1_dingju_C.txt:99-100",
+          "sourceClause": "7 輔弼夾帝為上品桃花犯主為至淫\n8 〔假如身命紫微與貪狼同垣男女邪淫奸詐巧計施机[若?]得輔弼夾帝貪狼受制則不拘此論〕"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "60442605ce9771d55d62511530ac4315e54f1bf6952d199aa4b7bfe17c1af6e9",
-        "conditionVi": "116d4b39649743fdc5289d7d006ac25c8db7bdf751f87f2718c0623855b4657a",
-        "exclusionVi": "d811939763160ea45741390d4c85c0cb1c8d3e7b995211d5b8616839af657c05",
-        "cautionVi": "3b2a5a73e2b52d10a754e7b56619208f157c320cdba8f73d714fb84fbb35772f",
+        "paragraphs": "82e541a6142355bd3545f6485bf19f8621eb46de8935194fa2271c63308435ea",
+        "conditionVi": "e0ee430bbeb0eb3b421af44a61aac5ad8580e681c86771031114e5dd5c3d02b7",
+        "exclusionVi": "92ccab132e2b0ccff2c435ca5ccd014fb551a38c0ab5e5fae3a107265044b898",
+        "cautionVi": "46c88cf9fd281326b01c95ed47f2a43e47f7cd37cd607b3baf46a59e6780fcfd",
         "detailVi": "d421149e2a9123e02fff732f3fe46f82b3c0e70b6cc0798d939bffb6ca928e51",
         "relationNoticeVi": "b98a44c1ab6f907001541209d11c606807d52ad50a8509b891d7da49a16c8e79",
-        "attributionVi": "4ca095b610ca6adf47af24f11ea3eca522d90e16be2044042b83fcb70e1f7cd6",
+        "attributionVi": "2278ff6a6bbd22ec131813bf82cbdd1126bfa43776a8561e40c52c96059bf0bd",
         "sourceDisclosureVi": "2799d7435d70a457aa4781c0b204b3605ca3c9db5ebdde37ff029ee058530164"
       },
       "paragraphSha256List": [
-        "2767f24e50ad828934c09b81a03116437ada0498f50b06ba64d5adeebf2d9d60"
+        "51abbb118a43a7caa82e931ed1cc27b7a32605790f7195dddab738771b336871"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -967,15 +968,16 @@
               },
               {
                 "op": "unresolved",
-                "key": "W1_C99_TAO_HOA_PHAM_CHU_AT_MENH_SCOPE",
-                "reason": "W1_C99_TAO_HOA_PHAM_CHU_AT_MENH_SCOPE"
+                "key": "W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE",
+                "reason": "W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE"
               }
             ]
           }
         },
         "extraBlockedOperands": [
           "COSTAR_TU_VI_FAN_ZHU_AT_MENH",
-          "TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY"
+          "TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY",
+          "W1_INLINE_GLOSS_ZIWEI_TANLANG_TONGYUAN_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -1002,7 +1004,7 @@
             "hostPresent": true,
             "expectedStatus": "UNRESOLVED",
             "expectedReasons": [
-              "W1_C99_TAO_HOA_PHAM_CHU_AT_MENH_SCOPE"
+              "W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE"
             ]
           },
           "negative": {
@@ -1049,7 +1051,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-025"
+        "discoveryId": "W12-SRC-13"
       },
       "anchors": {
         "hostStarId": "dao_hoa",
@@ -1220,7 +1222,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-026"
+        "discoveryId": "W12-SRC-15"
       },
       "anchors": {
         "hostStarId": "dao_hoa",
@@ -1393,7 +1395,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-027"
+        "discoveryId": "W12-SRC-14"
       },
       "anchors": {
         "hostStarId": "dao_hoa",
@@ -1564,7 +1566,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-028"
+        "discoveryId": "W12-SRC-11"
       },
       "anchors": {
         "hostStarId": "dao_hoa",
@@ -1735,7 +1737,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-029"
+        "discoveryId": "W12-SRC-30"
       },
       "anchors": {
         "hostStarId": "thien_hinh",
@@ -1906,7 +1908,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-030"
+        "discoveryId": "W12-SRC-32"
       },
       "anchors": {
         "hostStarId": "thien_hinh",
@@ -2077,7 +2079,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-004"
+        "discoveryId": "W12-SRC-41"
       },
       "anchors": {
         "hostStarId": "tieu_hao",
@@ -2246,7 +2248,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-016"
+        "discoveryId": "W12-SRC-42"
       },
       "anchors": {
         "hostStarId": "tieu_hao",
@@ -2415,7 +2417,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-008"
+        "discoveryId": "W12-SRC-36"
       },
       "anchors": {
         "hostStarId": "thien_ma",
@@ -2584,7 +2586,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-013"
+        "discoveryId": "W12-SRC-37"
       },
       "anchors": {
         "hostStarId": "thien_ma",
@@ -2753,7 +2755,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-007"
+        "discoveryId": "W12-SRC-28"
       },
       "anchors": {
         "hostStarId": "thien_dieu",
@@ -2921,7 +2923,7 @@
       "trackAIngestionProvenance": {
         "trackACommit": "8e7eb92a945042f0f5c5a269f62502d3481753dd",
         "trackADiscoveryPackageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
-        "discoveryId": "W12-SUP-037"
+        "discoveryId": "W12-SRC-35"
       },
       "anchors": {
         "hostStarId": "thien_hy",
@@ -3082,5 +3084,5 @@
       }
     }
   ],
-  "packageSha256": "f4bb10ebf565f7e763a136f0e984354ae903a78927dc9b9670cafe1d2631ab1a"
+  "packageSha256": "a05be0fc975a4c9f50de2e46c1800bdd9f7302da1c9052751db04b7550ac51ff"
 }
