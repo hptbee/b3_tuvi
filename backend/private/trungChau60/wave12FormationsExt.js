@@ -1194,6 +1194,13 @@ function inspectWave12ChartCalendarCertainty(chart) {
             reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
         };
     }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return {
+            ok: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+        };
+    }
     if (isPlainRecord(chart.input)) {
         const { day, month, year } = chart.input;
         const hasDateInput =

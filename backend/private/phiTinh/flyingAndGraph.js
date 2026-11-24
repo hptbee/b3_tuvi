@@ -313,6 +313,9 @@ function resolveChartCalendarUncertaintyReason(chart, options = null) {
     ) {
         return 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
     }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return 'CALENDAR_CERTAINTY_NOT_COMPUTED';
+    }
     if (isPlainRecord(chart.input)) {
         const { day, month, year } = chart.input;
         const hasDateInput =
@@ -1831,16 +1834,23 @@ export function detectPhiHoaStructuralPatterns(rawGraph) {
             proseAllowed: false,
         });
     }
-    if (graph.ok === false || graph.status === 'BLOCKED') {
-        const preservedStatus = graph.status === 'UNRESOLVED' ? 'UNRESOLVED' : 'BLOCKED';
-        const preservedReason =
-            preservedStatus === 'UNRESOLVED' && typeof graph.reasonCode === 'string' && graph.reasonCode.length > 0
-                ? graph.reasonCode
-                : 'INVALID_PHI_HOA_GRAPH';
+    if (
+        graph.ok === false ||
+        graph.status === 'BLOCKED' ||
+        graph.status === 'NOT_EVALUABLE' ||
+        (graph.status === 'UNRESOLVED' && graph.edges.length === 0)
+    ) {
+        const isCleanUpstreamUnresolved =
+            graph.ok === false &&
+            graph.status === 'UNRESOLVED' &&
+            Array.isArray(graph.edges) &&
+            graph.edges.length === 0 &&
+            typeof graph.reasonCode === 'string' &&
+            graph.reasonCode.length > 0;
         return deepFreeze({
             ok: false,
-            status: preservedStatus,
-            reasonCode: preservedReason,
+            status: isCleanUpstreamUnresolved ? 'UNRESOLVED' : 'BLOCKED',
+            reasonCode: isCleanUpstreamUnresolved ? graph.reasonCode : 'INVALID_PHI_HOA_GRAPH',
             publication: 'WITHHELD',
             interpretationAllowed: false,
             proseAllowed: false,

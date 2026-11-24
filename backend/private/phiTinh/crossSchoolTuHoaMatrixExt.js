@@ -836,6 +836,9 @@ function resolveStemQuery(rawStemInput) {
     ) {
       return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
+    if (rawStemInput.input !== undefined && rawStemInput.input !== null && !isPlainRecord(rawStemInput.input)) {
+      return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
     if (isPlainRecord(rawStemInput.input)) {
       const inpCheck = inspectDateTupleCalendarCertainty(rawStemInput.input, {
         invalidCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
@@ -971,6 +974,9 @@ function resolveEngineCastChart(rawInput) {
     return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
   }
   if (val.calendar !== undefined && val.calendar !== null && !isPlainRecord(val.calendar)) {
+    return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+  }
+  if (val.input !== undefined && val.input !== null && !isPlainRecord(val.input)) {
     return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
   }
   if (isPlainRecord(val.input)) {

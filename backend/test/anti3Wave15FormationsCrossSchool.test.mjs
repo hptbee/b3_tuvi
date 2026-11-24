@@ -10,7 +10,7 @@
 //    `bridgeDigest` drift on all 7 Wave-12 M6/M7 cohort charts.
 // 3. Empirical Anti 2 PRs `#917`/`#918` check on merged `9c8bb9b1`, `48/63` unique encoded
 //    combinations (`0` overlap, `15` unencoded honestly preserved), `12/12` Wave-12 digests,
-//    `23/23` primary source span hashes, `12/12` geometric orbit invariants, and `57` real
+//    `24/24` primary source span hashes, `12/12` geometric orbit invariants, and `57` real
 //    `ENGINE_CAST` witnesses (`43` Wave-12 + `14` Wave-14).
 // 4. 10-stem cross-school `Tứ Hóa` matrix (`5` agreed / `5` extended disputed / `3` primary B3
 //    `D-3` disputed, `21/40` partial Khâm Thiên, `winnerProfileId: null`, `AI_NO_DECISION`),
@@ -70,6 +70,7 @@ import {
     evaluateV1LeafInExtContext,
     inspectFormationChartV3Ext,
     prepareFormationChartV3Ext,
+    verifyExt01ThanAnchorIntegration,
 } from '../private/formationsV3Ext/index.js';
 import { buildM6EvidenceBridgeSync } from '../private/integrationHub/m6EvidenceBridge.js';
 import { DEFAULT_WAVE12_AUDIT_COHORT } from '../private/integrationHub/m6m7ConsistencyAuditor.js';
@@ -364,6 +365,7 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
             assert.equal(batchRes.results[0].reasonCodes[0], 'CALENDAR_CERTAINTY_NOT_COMPUTED');
 
             const catRes = evaluateCatalogV3Ext(prepExt.handle);
+            assert.equal(catRes.results.length, TRUSTED_FORMATION_DEFINITIONS.length);
             assert.equal(catRes.results.every((r) => r.status === 'NOT_EVALUABLE' && r.reasonCodes[0] === 'CALENDAR_CERTAINTY_NOT_COMPUTED'), true);
 
             const probeRes = evaluateFormationV3ExtSpecProbe(
@@ -384,7 +386,15 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
             assert.equal(tpbSingle.applicability.reasonCodes.includes('CALENDAR_CERTAINTY_NOT_COMPUTED'), true);
 
             const tpbCatalog = evaluateCatalogThanhPhaBienV3Ext(prepExt.handle);
-            assert.equal(tpbCatalog.results.every((r) => r.compositeState === 'UNRESOLVED'), true);
+            assert.equal(tpbCatalog.valid, false);
+            assert.equal(tpbCatalog.status, 'NOT_EVALUABLE');
+            assert.equal(tpbCatalog.results.length, 0);
+            assert.equal(tpbCatalog.errors?.[0]?.code, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+            const ext01Than = verifyExt01ThanAnchorIntegration(chart);
+            assert.equal(ext01Than.valid, false);
+            assert.equal(ext01Than.status, 'UNRESOLVED');
+            assert.equal(ext01Than.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
 
             // Layer 3: phiTinh (including DEF-W15-PT-02 detectPhiHoaStructuralPatterns status preservation)
             for (const ptRes of [
@@ -785,16 +795,16 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
         assert.equal(lai120.length, 120);
         assert.equal(lai120.every((s) => s.ok === true), true);
         assert.equal(lai120.every((s) => s.laiNhanBranchId >= 3 && s.laiNhanBranchId <= 12), true);
+        const tanStates = lai120.filter((s) => s.birthYearStemName === 'Tân');
+        const nhamStates = lai120.filter((s) => s.birthYearStemName === 'Nhâm');
+        assert.equal(tanStates.length, 12);
+        assert.equal(nhamStates.length, 12);
         assert.equal(
-            lai120
-                .filter((s) => s.birthYearStemName === 'Tân')
-                .every((s) => JSON.stringify(s.naive12BranchHits) === '[2,4]' && s.laiNhanBranchId === 4),
+            tanStates.every((s) => JSON.stringify(s.naive12BranchHits) === '[2,4]' && s.laiNhanBranchId === 4),
             true,
         );
         assert.equal(
-            lai120
-                .filter((s) => s.birthYearStemName === 'Nhâm')
-                .every((s) => JSON.stringify(s.naive12BranchHits) === '[1,3]' && s.laiNhanBranchId === 3),
+            nhamStates.every((s) => JSON.stringify(s.naive12BranchHits) === '[1,3]' && s.laiNhanBranchId === 3),
             true,
         );
         assert.equal(lai120.filter((s) => s.cucPolarity === 'NOI_CUC').length, 60);
@@ -862,5 +872,163 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
                 assert.equal(/[ \t]+$/u.test(line), false, `Trailing whitespace in ${rel}:${idx + 1}`);
             });
         }
+    });
+
+    it('7. adversarial review regressions F1-F7: TPB catalog errors, EXT-01 Than calendar/getter guard, non-plain prototypes, raw one_per_palace, graph status strictness, non-plain chart.input, and temporal viewDate authority', () => {
+        const monthChart = castLocalChart(MONTH_UNCERTAIN_INPUT).normalizedChart;
+        const yearChart = castLocalChart(YEAR_UNCERTAIN_INPUT).normalizedChart;
+        const computedChart = castLocalChart(COMPUTED_WITNESS_INPUT).normalizedChart;
+
+        // F1: non-vacuous evaluateCatalogThanhPhaBienV3Ext assertions on both month and year uncertain handles
+        const prepMonth = prepareFormationChartV3Ext({ chart: monthChart, provenance: { kind: 'ENGINE_CAST' } });
+        const prepYear = prepareFormationChartV3Ext({ chart: yearChart, provenance: { kind: 'ENGINE_CAST' } });
+        const tpbCatMonth = evaluateCatalogThanhPhaBienV3Ext(prepMonth.handle);
+        assert.equal(tpbCatMonth.valid, false);
+        assert.equal(tpbCatMonth.status, 'NOT_EVALUABLE');
+        assert.equal(tpbCatMonth.results.length, 0);
+        assert.equal(tpbCatMonth.errors?.[0]?.code, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+        const tpbCatYear = evaluateCatalogThanhPhaBienV3Ext(prepYear.handle);
+        assert.equal(tpbCatYear.valid, false);
+        assert.equal(tpbCatYear.status, 'NOT_EVALUABLE');
+        assert.equal(tpbCatYear.results.length, 0);
+        assert.equal(tpbCatYear.errors?.[0]?.code, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+        // F2: verifyExt01ThanAnchorIntegration fails closed on 1967-07-07 & 2117-02-01 and never invokes nested getters
+        const ext01Month = verifyExt01ThanAnchorIntegration(monthChart);
+        assert.equal(ext01Month.valid, false);
+        assert.equal(ext01Month.status, 'UNRESOLVED');
+        assert.equal(ext01Month.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+        const ext01Year = verifyExt01ThanAnchorIntegration(yearChart);
+        assert.equal(ext01Year.valid, false);
+        assert.equal(ext01Year.status, 'UNRESOLVED');
+        assert.equal(ext01Year.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+        let nestedGetterCalls = 0;
+        const nestedGetterChart = structuredClone(computedChart);
+        Object.defineProperty(nestedGetterChart.input, 'year', {
+            enumerable: true,
+            get() {
+                nestedGetterCalls += 1;
+                throw new Error('NESTED_INPUT_GETTER_MUST_NOT_RUN');
+            },
+        });
+        const ext01Hostile = verifyExt01ThanAnchorIntegration(nestedGetterChart);
+        assert.equal(ext01Hostile.valid, false);
+        assert.equal(ext01Hostile.status, 'NOT_EVALUABLE');
+        assert.equal(ext01Hostile.reasonCode, 'CHART_INVALID');
+        assert.equal(nestedGetterCalls, 0);
+
+        // F3: non-plain prototype instances (Date, Map, Set, class instance) on chart.calendar and chart.input fail closed
+        const probeGates = createSpecProbeGates({
+            d1BrightnessActive: true,
+            d3TuHoaActive: true,
+            sp01MarkerActive: true,
+            d7TemporalAdopted: true,
+        });
+        class CustomCalendarBox {}
+        for (const nonPlainObj of [new Date(0), new Map(), new Set(), new CustomCalendarBox()]) {
+            const cCal = structuredClone(computedChart);
+            delete cCal.input;
+            cCal.calendar = nonPlainObj;
+            const resCal = evaluateTuHoaOnStarLeaf(
+                { op: 'tu_hoa_on_star', target: 'menh', huaId: 'hoa_loc', sourceStarId: null },
+                { chart: cCal, provenance: { kind: 'ENGINE_CAST' }, known: () => true, markersKnown: true },
+                {},
+                probeGates,
+            );
+            assert.equal(resCal.status, 'UNRESOLVED');
+            assert.equal(resCal.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+            const cInp = structuredClone(computedChart);
+            cInp.input = nonPlainObj;
+            const resInp = evaluateTuHoaOnStarLeaf(
+                { op: 'tu_hoa_on_star', target: 'menh', huaId: 'hoa_loc', sourceStarId: null },
+                { chart: cInp, provenance: { kind: 'ENGINE_CAST' }, known: () => true, markersKnown: true },
+                {},
+                probeGates,
+            );
+            assert.equal(resInp.status, 'UNRESOLVED');
+            assert.equal(resInp.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+        }
+
+        // F4: raw evaluateOnePerPalaceLeaf without provenance fails closed on 1967-07-07 and 2117-02-01 instead of NO_MATCH
+        const oppLeaf = { op: 'one_per_palace', palaces: ['menh', 'menh'], starIds: ['tu_vi', 'thien_phu'] };
+        const rawOppMonth = evaluateOnePerPalaceLeaf(oppLeaf, monthChart);
+        assert.equal(rawOppMonth.status, 'UNRESOLVED');
+        assert.equal(rawOppMonth.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+        const rawOppYear = evaluateOnePerPalaceLeaf(oppLeaf, yearChart);
+        assert.equal(rawOppYear.status, 'UNRESOLVED');
+        assert.equal(rawOppYear.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+        // F5: detectPhiHoaStructuralPatterns strict UNRESOLVED graph validation
+        const omittedOkUnresolved = detectPhiHoaStructuralPatterns({ status: 'UNRESOLVED', edges: [] });
+        assert.equal(omittedOkUnresolved.ok, false);
+        assert.equal(omittedOkUnresolved.status, 'BLOCKED');
+        assert.equal(omittedOkUnresolved.reasonCode, 'INVALID_PHI_HOA_GRAPH');
+
+        const missingReasonUnresolved = detectPhiHoaStructuralPatterns({ ok: false, status: 'UNRESOLVED', edges: [] });
+        assert.equal(missingReasonUnresolved.ok, false);
+        assert.equal(missingReasonUnresolved.status, 'BLOCKED');
+        assert.equal(missingReasonUnresolved.reasonCode, 'INVALID_PHI_HOA_GRAPH');
+
+        const nonEmptyUnresolved = detectPhiHoaStructuralPatterns({
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            edges: [{ sourceBranchId: 1, hoaType: 'LOC', edgeStatus: 'UNRESOLVED' }],
+        });
+        assert.equal(nonEmptyUnresolved.ok, false);
+        assert.equal(nonEmptyUnresolved.status, 'BLOCKED');
+        assert.equal(nonEmptyUnresolved.reasonCode, 'INVALID_PHI_HOA_GRAPH');
+
+        // F6: non-plain JSON chart.input ('1967-07-07', [], 42) fails closed across all 9 trungChau60 & phiTinh modules
+        for (const badInput of ['1967-07-07', ['1967-07-07'], 42]) {
+            const badInpChart = structuredClone(computedChart);
+            badInpChart.input = badInput;
+
+            assert.equal(evaluateWave12Formation(badInpChart, 'WF12-01').state, 'UNRESOLVED');
+            assert.equal(evaluateWave12Formation(badInpChart, 'WF12-01').reasonCodes[0], 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(
+                evaluateTrungChauFormationState(badInpChart, 'menh', { variant: 'VUONG_DINH_CHI' }).reasonCodes[0],
+                'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            );
+            assert.equal(identifyChartOrbit(badInpChart).reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(evaluateTrungChauVcdVirtualLayer(badInpChart, 'menh').errorCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(inspectCrossSchoolTuHoaStemMatrix(badInpChart).reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(compareChartTuHoaPlacementsAcrossProfiles(badInpChart).reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(resolvePalaceStems(badInpChart.lunar.canIndex, badInpChart).reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(
+                buildPhiHoaGraph(badInpChart, {
+                    mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+                    tuHoaProfileId: 'RUNTIME_ENGINE',
+                }).reasonCode,
+                'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            );
+            assert.equal(verifyTuHoaPhiTinhCrossSchoolMatrix(badInpChart).reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+            assert.equal(lookupSixtyStarSystem(badInpChart, 1), null);
+        }
+
+        // F7: natalCalendarCertainty dynamic propagation & validateTemporalPhiTinhAuthority viewDate uncertainty guard
+        const dvMonth = evaluateDaiVanAndTrangSinhProfile(MONTH_UNCERTAIN_INPUT);
+        assert.equal(dvMonth.natalCalendarCertainty, 'BOUNDARY_UNCERTAIN');
+
+        const authViewMonth = validateTemporalPhiTinhAuthority({
+            input: { year: 1962, month: 6, day: 15, hour: 8, gender: 1 },
+            viewDate: { year: 1967, month: 7, day: 7 },
+        });
+        assert.equal(authViewMonth.ok, false);
+        assert.equal(authViewMonth.status, 'UNRESOLVED');
+        assert.equal(authViewMonth.reasonCode, 'CALENDAR_CERTAINTY_NOT_COMPUTED');
+
+        const authViewYear = validateTemporalPhiTinhAuthority({
+            input: COMPUTED_WITNESS_INPUT,
+            viewDate: { year: 2117, month: 2, day: 1 },
+        });
+        assert.equal(authViewYear.ok, false);
+        assert.equal(authViewYear.status, 'UNRESOLVED');
+        assert.equal(authViewYear.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
     });
 });

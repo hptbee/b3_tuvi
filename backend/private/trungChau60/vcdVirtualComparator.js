@@ -126,6 +126,13 @@ function inspectVcdChartCalendarCertainty(safeChart) {
       codes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'D5_NOT_ADOPTED'],
     };
   }
+  if (safeChart.input !== undefined && safeChart.input !== null && !isPlainRecord(safeChart.input)) {
+    return {
+      ok: false,
+      errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+      codes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR', 'D5_NOT_ADOPTED'],
+    };
+  }
   if (isPlainRecord(safeChart.input)) {
     const { day, month, year } = safeChart.input;
     const hasDateInput =

@@ -412,6 +412,9 @@ function prepareSafeChart(rawChart) {
     ) {
         return fail('CALENDAR_CERTAINTY_NOT_COMPUTED', mainStarInventory(chart), 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'UNRESOLVED');
     }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return fail('NOT_EVALUABLE_CALENDAR', mainStarInventory(chart), 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'UNRESOLVED');
+    }
     if (isPlainRecord(chart.input)) {
         const { day, month, year } = chart.input;
         const hasDateInput =

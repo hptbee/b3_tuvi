@@ -56,6 +56,7 @@ import {
     evaluateV1LeafInExtContext,
     inspectFormationChartV3Ext,
     prepareFormationChartV3Ext,
+    verifyExt01ThanAnchorIntegration,
 } from '../../../../backend/private/formationsV3Ext/index.js';
 import {
     buildM6EvidenceBridgeSync,
@@ -392,6 +393,11 @@ function evaluateAllLayer2And3EntrypointsOnAmbiguousDate(birthInput, viewDate, e
     );
     const tpbSingleRes = evaluateFormationThanhPhaBienV3Ext(firstTrustedId, prepExt.handle);
     const tpbCatalogRes = evaluateCatalogThanhPhaBienV3Ext(prepExt.handle);
+    const ext01ThanRes = verifyExt01ThanAnchorIntegration(chart);
+    const rawOnePerPalaceRes = evaluateOnePerPalaceLeaf(
+        { op: 'one_per_palace', palaces: ['menh', 'tai_bach'], starIds: ['tu_vi', 'vu_khuc'] },
+        chart,
+    );
 
     const formationsV3ExtChecks = {
         prepareAndInspectCertainty:
@@ -414,7 +420,11 @@ function evaluateAllLayer2And3EntrypointsOnAmbiguousDate(birthInput, viewDate, e
             v1StarsInExtRes,
             v1TuHoaInExtRes,
             onePerPalaceRes,
-        ].every((r) => r.status === 'UNRESOLVED' && r.reasonCode === expectedPrimaryCode),
+            rawOnePerPalaceRes,
+        ].every((r) => r.status === 'UNRESOLVED' && r.reasonCode === expectedPrimaryCode) &&
+            ext01ThanRes.valid === false &&
+            ext01ThanRes.status === 'UNRESOLVED' &&
+            ext01ThanRes.reasonCode === expectedPrimaryCode,
         evaluateTreeV3Ext:
             treeExtRes.status === 'UNRESOLVED' &&
             treeExtRes.blocked?.[0]?.reasonCode === expectedPrimaryCode &&
@@ -424,8 +434,10 @@ function evaluateAllLayer2And3EntrypointsOnAmbiguousDate(birthInput, viewDate, e
             formExtRes.status === 'NOT_EVALUABLE' &&
             formExtRes.reasonCodes[0] === expectedPrimaryCode &&
             batchExtRes.valid === true &&
+            batchExtRes.results.length === 1 &&
             batchExtRes.results.every((r) => r.status === 'NOT_EVALUABLE' && r.reasonCodes[0] === expectedPrimaryCode) &&
             catalogExtRes.valid === true &&
+            catalogExtRes.results.length === TRUSTED_FORMATION_DEFINITIONS.length &&
             catalogExtRes.results.every((r) => r.status === 'NOT_EVALUABLE' && r.reasonCodes[0] === expectedPrimaryCode),
         evaluateFormationV3ExtSpecProbe:
             specProbeRes.status === 'NOT_EVALUABLE' &&
@@ -436,9 +448,10 @@ function evaluateAllLayer2And3EntrypointsOnAmbiguousDate(birthInput, viewDate, e
             tpbSingleRes.compositeState === 'UNRESOLVED' &&
             tpbSingleRes.applicability.status === 'UNRESOLVED_PREREQUISITE' &&
             tpbSingleRes.applicability.reasonCodes.includes(expectedPrimaryCode) &&
-            tpbCatalogRes.results.every(
-                (r) => r.compositeState === 'UNRESOLVED' && r.applicability.reasonCodes.includes(expectedPrimaryCode),
-            ),
+            tpbCatalogRes.valid === false &&
+            tpbCatalogRes.status === 'NOT_EVALUABLE' &&
+            tpbCatalogRes.results.length === 0 &&
+            tpbCatalogRes.errors?.[0]?.code === expectedPrimaryCode,
     };
 
     // Layer 3 — phiTinh
@@ -689,8 +702,12 @@ function buildDimension2Anti2Unencoded15Audit() {
             throw new Error(`MISSING_FORMATION_DISPOSITION:${comboId}`);
         }
         const blockedLeaves = pSpec?.astMapping?.blockedLeaves ?? (comboId === 'combo_41' ? ['D-1', 'D-2'] : []);
-        const newPrimarySpanLandedInWave14 = false;
-        const readyForEncodingWithoutInvention = false;
+        const newPrimarySpanLandedInWave14 = anti2PrChecks.some((c) => c.comboFormationMentionsCount > 0);
+        const readyForEncodingWithoutInvention =
+            rEntry.decision === 'READY_TO_ENCODE' &&
+            disposition === 'COMPLETE_EXECUTABLE' &&
+            blockedLeaves.length === 0 &&
+            (comboId !== 'combo_41' || !combo41DigestMismatchStillOpen);
         return {
             combinationId: comboId,
             legacyName: rEntry.combinationName,
@@ -908,12 +925,14 @@ function buildDimension4CrossSchoolTuHoaAnd120LaiNhanAudit() {
     // Exhaustive 120 Lai Nhân Cung states
     const states = enumerateAll120LaiNhanStates();
     const zeroTiSuuStates = states.every((s) => s.laiNhanBranchId >= 3 && s.laiNhanBranchId <= 12);
-    const tanCollisionFixed = states
-        .filter((s) => s.birthYearStemName === 'Tân')
-        .every((s) => JSON.stringify(s.naive12BranchHits) === '[2,4]' && s.laiNhanBranchId === 4);
-    const nhamCollisionFixed = states
-        .filter((s) => s.birthYearStemName === 'Nhâm')
-        .every((s) => JSON.stringify(s.naive12BranchHits) === '[1,3]' && s.laiNhanBranchId === 3);
+    const tanStates = states.filter((s) => s.birthYearStemName === 'Tân');
+    const nhamStates = states.filter((s) => s.birthYearStemName === 'Nhâm');
+    const tanCollisionFixed =
+        tanStates.length === 12 &&
+        tanStates.every((s) => JSON.stringify(s.naive12BranchHits) === '[2,4]' && s.laiNhanBranchId === 4);
+    const nhamCollisionFixed =
+        nhamStates.length === 12 &&
+        nhamStates.every((s) => JSON.stringify(s.naive12BranchHits) === '[1,3]' && s.laiNhanBranchId === 3);
     const noiCount = states.filter((s) => s.cucPolarity === 'NOI_CUC').length;
     const ngoaiCount = states.filter((s) => s.cucPolarity === 'NGOAI_CUC').length;
     const tuChinhCount = states.filter((s) => s.isTuChinhVi === true).length;

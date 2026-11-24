@@ -1597,6 +1597,9 @@ function resolveChartFromChartOrBirthInput(rawInput) {
   if (val.calendar !== undefined && val.calendar !== null && !isPlainRecord(val.calendar)) {
     return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
   }
+  if (val.input !== undefined && val.input !== null && !isPlainRecord(val.input)) {
+    return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+  }
   if (isPlainRecord(val.input)) {
     const { day, month, year } = val.input;
     const hasDateInput =

@@ -124,6 +124,57 @@ function setDataProp(target, key, value) {
     });
 }
 
+function isPlainRecordObj(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || Array.isArray(obj)) return false;
+    try {
+        const proto = Object.getPrototypeOf(obj);
+        return proto === Object.prototype || proto === null;
+    } catch {
+        return false;
+    }
+}
+
+function hasDeepHostileChartGraph(root, maxDepth = 16, maxNodes = 8192) {
+    const seen = new WeakSet();
+    let nodes = 0;
+    const visit = (val, depth) => {
+        if (val === null || val === undefined) return false;
+        const t = typeof val;
+        if (t === 'string' || t === 'number' || t === 'boolean') return false;
+        if (t !== 'object') return true;
+        if (types.isProxy(val)) return true;
+        if (seen.has(val)) return true;
+        if (depth < 0 || ++nodes > maxNodes) return true;
+        seen.add(val);
+        if (Array.isArray(val)) {
+            try {
+                if (Object.getOwnPropertySymbols(val).length > 0) return true;
+                for (let i = 0; i < val.length; i += 1) {
+                    const desc = Object.getOwnPropertyDescriptor(val, i);
+                    if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+                    if (visit(desc.value, depth - 1)) return true;
+                }
+                return false;
+            } catch {
+                return true;
+            }
+        }
+        if (!isPlainRecordObj(val) || hasAnyAccessorOrForbiddenKey(val)) return true;
+        try {
+            if (Object.getOwnPropertySymbols(val).length > 0) return true;
+            for (const k of Object.getOwnPropertyNames(val)) {
+                const desc = Object.getOwnPropertyDescriptor(val, k);
+                if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+                if (visit(desc.value, depth - 1)) return true;
+            }
+            return false;
+        } catch {
+            return true;
+        }
+    };
+    return visit(root, maxDepth);
+}
+
 function hasAnyAccessorOrForbiddenKey(obj) {
     if (obj === null || typeof obj !== 'object' || types.isProxy(obj)) return true;
     try {
@@ -540,9 +591,7 @@ function checkChartCalendarCertainty(chart, provenance) {
     }
     if (inpProp.present && inpProp.value !== undefined && inpProp.value !== null) {
         if (
-            typeof inpProp.value !== 'object' ||
-            types.isProxy(inpProp.value) ||
-            Array.isArray(inpProp.value) ||
+            !isPlainRecordObj(inpProp.value) ||
             hasAnyAccessorOrForbiddenKey(inpProp.value)
         ) {
             return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
@@ -570,9 +619,7 @@ function checkChartCalendarCertainty(chart, provenance) {
     }
     if (calProp.present && calProp.value !== undefined && calProp.value !== null) {
         if (
-            typeof calProp.value !== 'object' ||
-            types.isProxy(calProp.value) ||
-            Array.isArray(calProp.value) ||
+            !isPlainRecordObj(calProp.value) ||
             hasAnyAccessorOrForbiddenKey(calProp.value)
         ) {
             return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
@@ -1639,16 +1686,27 @@ export function verifyExt01ThanAnchorIntegration(chart) {
 
     const inspected = inspectFormationChart(chart);
     let candidateChart = inspected ? inspected.chart : chart;
+    let candidateProvenance = inspected ? inspected.provenance : null;
     if (!inspected && candidateChart && typeof candidateChart === 'object' && !types.isProxy(candidateChart) && !Array.isArray(candidateChart)) {
         if (hasAnyAccessorOrForbiddenKey(candidateChart)) {
             return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
         }
+        const provProp = safeOwn(candidateChart, 'provenance');
+        if (!provProp.ok) {
+            return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+        }
+        if (provProp.present && provProp.value && isPlainRecordObj(provProp.value) && !hasAnyAccessorOrForbiddenKey(provProp.value)) {
+            candidateProvenance = provProp.value;
+        }
         const nestedChart = safeOwn(candidateChart, 'chart');
-        if (nestedChart.ok && nestedChart.present && nestedChart.value && typeof nestedChart.value === 'object') {
+        if (!nestedChart.ok) {
+            return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+        }
+        if (nestedChart.present && nestedChart.value && typeof nestedChart.value === 'object') {
             candidateChart = nestedChart.value;
         }
     }
-    if (!candidateChart || typeof candidateChart !== 'object' || types.isProxy(candidateChart) || Array.isArray(candidateChart) || hasAnyAccessorOrForbiddenKey(candidateChart)) {
+    if (!isPlainRecordObj(candidateChart) || hasDeepHostileChartGraph(candidateChart)) {
         return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
     }
 
@@ -1660,6 +1718,11 @@ export function verifyExt01ThanAnchorIntegration(chart) {
     }
     if (!safeChart || safeChart.ok !== true || !Array.isArray(safeChart.palaces) || safeChart.palaces.length !== 12) {
         return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+    }
+
+    const calCert = checkChartCalendarCertainty(safeChart, candidateProvenance);
+    if (!calCert.ok) {
+        return failClosed('UNRESOLVED', calCert.reasonCode);
     }
 
     const thanPalaces = safeChart.palaces.filter((p) => p?.isThan === true);

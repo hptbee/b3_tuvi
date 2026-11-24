@@ -348,6 +348,9 @@ export function resolvePalaceStems(birthYearStemIndex, chart = null, options = {
       return failClosed('BLOCKED', 'INVALID_CHART_INPUT', { palaces: [] });
     }
 
+    if (safeChart.input !== undefined && safeChart.input !== null && !isPlainRecord(safeChart.input)) {
+      return failClosed('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', { palaces: [] });
+    }
     if (isPlainRecord(safeChart.input)) {
       const { day, month, year } = safeChart.input;
       const hasDateInput =

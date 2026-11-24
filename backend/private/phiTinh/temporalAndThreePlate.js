@@ -285,6 +285,9 @@ export function lookupSixtyStarSystem(rawChart, branchId, rawSixtySystems = unde
   ) {
     return null;
   }
+  if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+    return null;
+  }
   if (isPlainRecord(chart.input)) {
     const { day, month, year } = chart.input;
     const hasDateInput =
@@ -404,6 +407,7 @@ function validateNatalInput(rawInput) {
         reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
         input: snap.value,
         chartDigest: digest,
+        natalCalendarCertainty: natalConv.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
       };
     }
     if (natalConv.calendar?.certainty !== 'COMPUTED') {
@@ -413,6 +417,7 @@ function validateNatalInput(rawInput) {
         reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
         input: snap.value,
         chartDigest: digest,
+        natalCalendarCertainty: natalConv.calendar?.certainty ?? 'NOT_COMPUTED',
       };
     }
     return { ok: true, input: snap.value, chart, digest };
@@ -692,7 +697,10 @@ export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefin
   if (!natalRes.ok) {
     return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
       ...(natalRes.chartDigest
-        ? { chartDigest: natalRes.chartDigest, natalCalendarCertainty: 'BOUNDARY_UNCERTAIN' }
+        ? {
+            chartDigest: natalRes.chartDigest,
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
+          }
         : {}),
     });
   }
@@ -867,7 +875,7 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
       ...(natalRes.chartDigest
         ? {
             chartDigest: natalRes.chartDigest,
-            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
           }
         : {}),
     });
@@ -1129,7 +1137,7 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
       ...(natalRes.chartDigest
         ? {
             chartDigest: natalRes.chartDigest,
-            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
             d5BorrowingHold: D5_BORROWING_HOLD,
             inertThreePlateOverlay: null,
           }
@@ -1519,6 +1527,18 @@ export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
     }
     if (!viewRes.ok) {
       return closedFailure('BLOCKED', viewRes.reasonCode, {
+        d7Adopted: false,
+        d3NonNatalAuthorized: false,
+      });
+    }
+    if (viewRes.yearUncertain) {
+      return closedFailure('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', {
+        d7Adopted: false,
+        d3NonNatalAuthorized: false,
+      });
+    }
+    if (viewRes.monthUncertain) {
+      return closedFailure('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', {
         d7Adopted: false,
         d3NonNatalAuthorized: false,
       });
