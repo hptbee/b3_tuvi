@@ -1,0 +1,3185 @@
+{
+  "schema": "b3.supporting-wave12-source-discoveries/1",
+  "wave": "WAVE_12",
+  "track": "TRACK_A_P0_CLASSICAL_SOURCE_EXPANSION",
+  "status": "INERT_SOURCE_DISCOVERY_NO_REGISTRATION_NO_REVIEW_NO_RELEASE",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsAndAuthDisclaimer": "All discovered excerpts, editions, and URLs record verifiable textual witnesses retrieved via search_web and cross-checked against committed Ming/Qing research files where available. Neither historical edition authentication nor redistribution/adaptation licensing is cleared here; sourceAuthentication and rights remain strictly UNRESOLVED.",
+  "baselinePins": {
+    "partition948": {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/ownership-and-948-cell-partition.v1.json",
+      "lfSha256": "8a134bd6a244b0a2250da764c6c98e289c3944ddd5e1c5f0a004bb37b0997ddf"
+    },
+    "sourcesJson": {
+      "path": "docs/knowledge/sources.json",
+      "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+    },
+    "rightsMatrix": {
+      "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b"
+    },
+    "corroboratingRepoFiles": [
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "lfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+        "lfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6"
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198"
+      },
+      {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+      }
+    ]
+  },
+  "summary": {
+    "totalDistinctNetNewCells": 44,
+    "distinctSupportingStarsCount": 19,
+    "distinctFunctionalPalacesCount": 9,
+    "byPartitionCategory": {
+      "CAT7A_TAN_BIEN_OR_PDF_BARRED_274": 37,
+      "CAT7F_EXHAUSTED_NO_SOURCE_473": 7
+    },
+    "bySourceId": {
+      "TOAN_THU_WIKISOURCE_J1": 30,
+      "TOAN_THU_WIKISOURCE_J2_ANXING": 8,
+      "TOAN_THU_WIKISOURCE_J3": 6
+    },
+    "byPolarity": {
+      "UNFAVOURABLE": 24,
+      "FAVOURABLE": 8,
+      "DISPUTED": 10,
+      "MIXED": 2
+    },
+    "corroboratedByMingW1OrQingJ3Count": 21,
+    "liveVerifiedEngineCastWitnessCount": 44,
+    "overlapWith178PipelineCount": 0,
+    "overlapWith23BarredOrQuarantinedCount": 0,
+    "excludedFalseFriendsAndContaminatedLeadsCount": 7
+  },
+  "sourcesCatalog": [
+    {
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "underlyingWorkEntryId": "QS-WORK",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "observedRevisionId": 7913704,
+      "retrievalMethod": "search_web",
+      "chaptersUsed": [
+        "太微賦",
+        "形性賦",
+        "斗數骨髓賦",
+        "重補斗數彀率",
+        "斗數準繩",
+        "斗數發微論",
+        "定富貴貧賤十等論",
+        "諸星問答論（問紫微、問武曲、問太陰、問巨門、問七殺、問天姚）"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "licenseObservation": "Site footer states CC BY-SA 4.0 and GFDL for contributor transcription/punctuation/markup (RIGHTS_MATRIX WS-CONTRIB); base print edition behind the Wikisource transcription is unauthenticated and lacks a PD template."
+    },
+    {
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "underlyingWorkEntryId": "QS-WORK",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "observedRevisionId": 1963110,
+      "retrievalMethod": "search_web",
+      "chaptersUsed": [
+        "安紅鸞天喜訣",
+        "安十二宮太歲殺祿訣（博士十二神）"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "licenseObservation": "Revision 1963110 (2020-09-04) predates the June 7, 2023 Wikimedia Terms of Use update (edits potentially under CC BY-SA 3.0 + GFDL as well as current 4.0 footer; RIGHTS_MATRIX WS-CONTRIB). Base print edition unauthenticated."
+    },
+    {
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "underlyingWorkEntryId": "QS-WORK",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "observedRevisionId": 2268626,
+      "retrievalMethod": "search_web",
+      "chaptersUsed": [
+        "論男女命同異"
+      ],
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "licenseObservation": "Revision 2268626 (2023-03-15) predates June 7, 2023 Wikimedia Terms of Use update (CC BY-SA 3.0/4.0 + GFDL contributor layer; RIGHTS_MATRIX WS-CONTRIB). Collated against Ming NAJ W1 子060-0001 w1_juan5a_I.txt:66-71 and derived-juan3.txt:99."
+    }
+  ],
+  "excludedFalseFriendsAndContaminatedLeads": [
+    {
+      "exclusionId": "EX-FF-01",
+      "category": "CLASSICAL_EPITHET_FALSE_FRIEND",
+      "workOrUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80#問七殺星所主若何",
+      "observedPhrase": "實成敗之孤辰……在子息，而子息孤單；居夫婦而鴛衾半冷",
+      "affectedStarsOrCells": [
+        "co_than:phu_mau",
+        "co_than:dien_trach",
+        "co_than:tu_tuc",
+        "co_than:phu_the"
+      ],
+      "reasonForExclusion": "In 〈問七殺〉, 孤辰 (\"solitary star of success and failure\") is an epithet of major star Thất Sát (七殺), not supporting star Cô Thần (孤辰). Those 4 cells remain quarantined in CAT7C_RETRACTED_QUARANTINED_5."
+    },
+    {
+      "exclusionId": "EX-FF-02",
+      "category": "CLASSICAL_EPITHET_FALSE_FRIEND",
+      "workOrUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80#女命骨髓賦",
+      "observedPhrase": "武曲之宿為寡宿",
+      "affectedStarsOrCells": [
+        "qua_tu:menh",
+        "qua_tu:phu_the"
+      ],
+      "reasonForExclusion": "In 〈女命骨髓賦〉, 寡宿 characterizes major star Vũ Khúc (武曲) in female charts rather than supporting star Quả Tú (寡宿) placed by year-branch seasonal triad."
+    },
+    {
+      "exclusionId": "EX-FF-03",
+      "category": "FORMATION_METAPHOR_FALSE_FRIEND",
+      "workOrUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C#定貧賤局",
+      "observedPhrase": "兩重華蓋〔謂祿存化祿坐命遇空刼是也〕",
+      "affectedStarsOrCells": [
+        "hoa_cai:menh"
+      ],
+      "reasonForExclusion": "The classical inline gloss explicitly defines 兩重華蓋 as Lộc Tồn + Hóa Lộc at Mệnh encountering Không/Kiếp, not supporting star Hoa Cái (華蓋)."
+    },
+    {
+      "exclusionId": "EX-FF-04",
+      "category": "AMBIGUOUS_GENERIC_TOKEN_DEFERRED",
+      "workOrUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "observedPhrase": "〈形性賦〉機刑殺蔭孤星論嗣續之宮；〈斗數準繩〉專在擎囚耗殺；〈卷三·納音〉遇遷移耗殺同為不美",
+      "affectedStarsOrCells": [
+        "qua_tu:tu_tuc",
+        "kiep_sat:phu_the",
+        "kiep_sat:thien_di"
+      ],
+      "reasonForExclusion": "Bare 孤星 lacks literal 寡宿 (and overlaps Thất Sát / Thiên Lương epithets while co_than:tu_tuc is quarantined in CAT7C), and bare 殺 in 擎囚耗殺 / 耗殺 denotes 七殺 or generic malefics rather than literal 劫殺 (kiep_sat). Excluded from net-new cell claims to avoid overclaiming."
+    },
+    {
+      "exclusionId": "EX-CONTAM-01",
+      "category": "DIFFERENT_STAR_SYSTEM_DAOZANG_DZ1485",
+      "workOrUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "observedPhrase": "《續道藏》本《紫微斗數》三卷（十八飛星體系：三台、八座、龍池、鳳閣、天哭等）",
+      "affectedStarsOrCells": [
+        "tam_thai:*",
+        "bat_toa:*",
+        "long_tri:*",
+        "phuong_cac:*",
+        "thien_khoc:*"
+      ],
+      "reasonForExclusion": "Per MDC-SUPGRP/1 and SOURCE_INVENTORY.md, Wanli Xu Daozang DZ1485 3-juan 紫微斗數 belongs to the 18-flying-star system with incompatible placement formulas and star identities; strictly barred from Quanshu contextual attribution."
+    },
+    {
+      "exclusionId": "EX-CONTAM-02",
+      "category": "MODERN_HYBRID_COMMERCIAL_EDITION_CONTAMINATION",
+      "workOrUrl": "https://www.shixingji.club/doc/124.html",
+      "observedPhrase": "《紫微斗數捷覽》卷三〈論身命十二宮吉凶星訣便覽〉（含心一堂 2016 點校本補入卷五鏈條）",
+      "affectedStarsOrCells": [
+        "thien_khoi:thien_di",
+        "thien_viet:thien_di"
+      ],
+      "reasonForExclusion": "Per toyo-bunko-jielan-research-v2, online Jielan copies (shixingji.club -> qiankunyoushu.com) reproduce modern punctuation and a supplemented 卷五 matching SunZhun/Heart-One Hall (心一堂, 2016, ISBN 9789888317127). Recorded strictly as bibliographic provenance triage, never scraped as unverified verbatim primary text."
+    },
+    {
+      "exclusionId": "EX-CONTAM-03",
+      "category": "MODERN_COPYRIGHTED_OR_OWNER_DEFERRED_SECONDARY",
+      "workOrUrl": "https://tuvisonkhiem.vn/thu-vien/sach/tu-vi-dau-so-tan-bien/",
+      "observedPhrase": "Vân Đằng Thái Thứ Lang《Tử Vi Đẩu Số Tân Biên》(OD-SRC-TB-01) & 王亭之《中州派紫微斗數講義》",
+      "affectedStarsOrCells": [
+        "CAT7A_TAN_BIEN_OR_PDF_BARRED_274"
+      ],
+      "reasonForExclusion": "New Tân Biên prose extraction is barred under OD-SRC-TB-01 and modern copyrighted Hong Kong/Taiwanese lectures (Vương Đình Chi, ISBN 9571300292 / 9571300306) are never copied verbatim; cross-school differences are documented solely in analytical metadata."
+    }
+  ],
+  "discoveries": [
+    {
+      "discoveryId": "W12-SRC-01",
+      "suggestedUnitId": "P2:bach_ho:phu_the:1",
+      "cell": "bach_ho:phu_the",
+      "starId": "bach_ho",
+      "starNameVi": "Bạch Hổ",
+      "starNameHan": "白虎",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問太陰星所主若何",
+      "locator": "卷一·諸星問答論·問太陰（又作妻宿若逢白虎喪門弔客妻亦慎之句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "男女得之，皆為母星，又作妻宿。在父母，如陷地失輝，遇流年白虎太歲，主母有災。此雖純和之星，但失輝受制則不吉。若逢白虎、喪門、弔客，妻亦慎之。",
+      "excerptLfSha256": "c65e5a54788647a9309753949d414e4e7c2f8ac251a4599802bde0bf8faa4787",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thái Âm) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thái Âm vừa là mẫu tinh vừa làm thê túc (sao chủ về vợ); nếu thất huy thụ chế mà gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách dặn về phần người vợ cũng phải hết sức cẩn trọng.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Bạch Hổ hội cùng Thái Âm thất huy (cùng Tang Môn, Điếu Khách) trong mạch luận về thê túc / cung Phu Thê.",
+      "unresolvedOperands": [
+        "OPEN:QISU-STAR-SYMBOL-VS-PHU-THE-PALACE (nguyên văn gọi Thái Âm là thê túc, cần quyết định của Owner xem điều kiện áp cho Thái Âm tại Phu Thê hay Thái Âm bất kỳ gặp Bạch Hổ)",
+        "OPEN:BAIHO-SANGMEN-DIAOKE-COMBINATOR (cần đủ cả ba sao hay một trong ba sao)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "contradictoryOrVariantReadings": "Không được tự ý đồng nhất biểu tượng thê túc của Thái Âm với mọi trường hợp cung Phu Thê không có Thái Âm.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-02",
+      "suggestedUnitId": "P2:bach_ho:thien_di:1",
+      "cell": "bach_ho:thien_di",
+      "starId": "bach_ho",
+      "starNameVi": "Bạch Hổ",
+      "starNameHan": "白虎",
+      "palaceId": "thien_di",
+      "palaceNameVi": "Thiên Di",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問巨門所主若何",
+      "locator": "卷一·諸星問答論·問巨門（對宮遇火鈴白虎無帝壓制決配千里句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "對宮遇火鈴、白虎，無帝壓制，決配千里。",
+      "excerptLfSha256": "5e480ce1f7e0ea590318deb079d001921bb5829bdf61dae03b0983b57216ee02",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Cự Môn) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Cự Môn thủ Mệnh mà cung đối diện (tức cung Thiên Di) gặp Hỏa Tinh, Linh Tinh và Bạch Hổ, lại không có Đế tinh (Tử Vi) chế áp thì sách chép là bị lưu đày xa ngàn dặm.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Bạch Hổ đi cùng Hỏa Tinh, Linh Tinh tại cung Thiên Di xung chiếu Cự Môn ở cung Mệnh và vắng Tử Vi chế hóa.",
+      "unresolvedOperands": [
+        "OPEN:HUOLING-BOTH-OR-EITHER (Hỏa Linh cần cả hai sao hay một trong hai đi với Bạch Hổ)",
+        "OPEN:WUDI-YAZHI-ZONE (Tử Vi chế áp tính đồng cung hay tam phương tứ chính)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Nếu có Tử Vi hội hợp chế áp thì thoát khỏi hung tượng quyết phối thiên lý nêu trong câu.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 22,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "thien_di",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-03",
+      "suggestedUnitId": "P2:bat_toa:menh:1",
+      "cell": "bat_toa:menh",
+      "starId": "bat_toa",
+      "starNameVi": "Bát Tọa",
+      "starNameHan": "八座",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "定富貴貧賤十等論",
+      "locator": "卷一·定富貴貧賤十等論（聰明論・武職論三台八座坐命拱照句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "聰明論：如文昌、文曲、天相、天府、武曲、破軍、三台、八座、左輔、右弼，三合拱照，主人極聰明。武職論：如武曲、七殺，坐命廟旺宮又得三台、八座，加化權祿，及天魁、天鉞並拱，主為武職。",
+      "excerptLfSha256": "b54ed165a1372027ab5c421246928dfe3296ec1839ccbdf84c6f50f51590d318",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Bát Tọa đi đôi với Tam Thai cùng Xương Khúc, Phụ Bật tam hợp củng chiếu cung Mệnh thì sách chép là bậc cực kỳ thông minh; khi Vũ Khúc, Thất Sát tọa Mệnh miếu vượng đắc Tam Thai, Bát Tọa thêm Quyền Lộc, Khôi Việt củng họp thì chủ làm quan võ.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Bát Tọa đồng độ hoặc tam hợp củng chiếu cung Mệnh cùng Tam Thai và các cát tinh quy định trong Thông Minh Luận hoặc Võ Chức Luận.",
+      "unresolvedOperands": [
+        "OPEN:PAIR-TAM-THAI-BAT-TOA-DEPENDENCY (theo OD-SUP-PAIR-01 không tự suy nghĩa đơn lẻ ngoài câu ghép cặp)",
+        "OPEN:COHOST-AND-BRIGHTNESS-PREREQUISITES"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Chưa thấy vế hung riêng cho Bát Tọa tại Mệnh trong quyển 1 Toàn Thư; toàn bộ ngữ liệu đều đặt Bát Tọa đi cặp cùng Tam Thai.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 8,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 9,
+        "verifiedBranchChi": "Thân",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-04",
+      "suggestedUnitId": "P2:bat_toa:quan_loc:1",
+      "cell": "bat_toa:quan_loc",
+      "starId": "bat_toa",
+      "starNameVi": "Bát Tọa",
+      "starNameHan": "八座",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問紫微所主若何",
+      "locator": "卷一·諸星問答論·問紫微（若居官祿身命則三台八座矣句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。如魁鉞三台星會吉星，則三台八座矣。",
+      "excerptLfSha256": "bfbde83342f56b36e74eb109ecfc9bd89c66d64f4cee06e55c1d54b697583f47",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, trong mạch Tử Vi cư Quan Lộc, Thân, Mệnh có Tả Hữu hộ vệ và Khôi Việt, Tam Thai hội cát tinh thì sách kết luận là đạt tới hàng tam thai bát tọa; cần phân định rõ giữa tên sao Bát Tọa và danh hiệu quan chức tam thai bát tọa.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Xét trong tổ hợp Tử Vi tại Quan Lộc hội Khôi Việt, Tam Thai, Bát Tọa và cát tinh (bắt buộc qua cổng phân định danh xưng sao hay chức quan).",
+      "unresolvedOperands": [
+        "OPEN:BAT-TOA-STAR-VS-COURT-RANK-METAPHOR (cụm tắc tam thai bát tọa hỹ là tên sao Bát Tọa đồng hội hay ẩn dụ chức vị)",
+        "OPEN:GUANLU-SHEN-MING-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Nếu giải theo nghĩa chức quan thuần túy thì câu chỉ gọi tên trực tiếp sao Tam Thai ở vế điều kiện và dùng tam thai bát tọa ở vế kết quả.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 16,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 9,
+        "verifiedBranchChi": "Thân",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-05",
+      "suggestedUnitId": "P2:benh_phu:menh:1",
+      "cell": "benh_phu:menh",
+      "starId": "benh_phu",
+      "starNameVi": "Bệnh Phù",
+      "starNameHan": "病符",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（病符帶疾耗退祖生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 159,
+          "lineEnd": 159,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d",
+          "verbatimSpan": "8 病符主病　官府主官符",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R glosses Bệnh Phù chủ bệnh."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 229,
+          "lineEnd": 230,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "779feae2b33c159c8bad258308804c6c9ddd24b98cfc87f98f86a78418e90852",
+          "verbatimSpan": "8 刑戮官府發於吉曜流殺怕逢破軍羊鈴憑太歲以引行病\n9 符官符皆作禍奏書博士與流祿盡作吉祥力士將軍同青",
+          "note": "Ming NAJ W1 Thái Vi Phú corroborates Bệnh Phù và Quan Phù đều gây họa."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư, đối chiếu bản Minh Nội Các Văn Khố quyển 3 và Thái Vi Phú quyển 1, Bệnh Phù tọa thủ cung Mệnh thì sách chép là mang tật bệnh (bệnh phù đái tật / chủ bệnh), cùng Quan Phù theo Thái Tuế dẫn hành đều gây tai họa; riêng mục Vấn Thiên Lương quyển 1 cho biết nếu có Thiên Lương chế hóa thì Bệnh Phù, Quan Phù xâm phạm cũng không luận là tai ương.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Bệnh Phù tọa thủ cung Mệnh (cần phân định Bệnh Phù vòng Bác Sĩ trong khẩu quyết quyển 2 và Bệnh Phù vòng Thái Tuế trong Thái Vi Phú).",
+      "unresolvedOperands": [
+        "OPEN:BENH-PHU-BOSHI-VS-THAI-TUE-RING (khẩu quyết quyển 2 đặt Bệnh Phù ở vị trí thứ 9 vòng Bác Sĩ, còn bảng sao B3 đặt benh_phu ở vị trí thứ 12 vòng Thái Tuế và đồng nhất tên gọi)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Có sự khác biệt hệ thống an sao giữa Bệnh Phù vòng Bác Sĩ của Toàn Thư quyển 2 và Bệnh Phù vòng Thái Tuế trong hệ Nam phái Việt Nam; đồng thời gặp Thiên Lương thì được giải trừ tai họa.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 8,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 9,
+        "verifiedBranchChi": "Thân",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-06",
+      "suggestedUnitId": "P2:dai_hao:menh:1",
+      "cell": "dai_hao:menh",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（病符帶疾耗退祖生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 155,
+          "lineEnd": 155,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "1ce32f65c58b9dae73498339d44c5a277811d5821d86d43f56110679f05ceee4",
+          "verbatimSpan": "4 青龍屬水主喜氣　大小耗屬火小耗錢財大耗退祖",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R explicitly names Đại Hao thoái tổ."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư (gọi là Thiên Hao ở câu đầu và Hao thoái tổ ở câu đoán) đối chiếu bản Minh Nội Các Văn Khố quyển 3, Đại Hao thuộc Hỏa tọa thủ cung Mệnh thì sách chép là thoái tổ (hao tán cơ nghiệp tổ tiên để lại).",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Đại Hao (vòng Bác Sĩ khởi từ Lộc Tồn) tọa thủ cung Mệnh.",
+      "unresolvedOperands": [
+        "OPEN:SHENGNIAN-ZUOSHOU-MENH-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Cả khẩu quyết quyển 2 Wikisource và bảng sao bản Minh quyển 3 đều khớp từng chữ về tính chất Đại Hao thoái tổ.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-07",
+      "suggestedUnitId": "P2:dai_hao:phu_mau:1",
+      "cell": "dai_hao:phu_mau",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "phu_mau",
+      "palaceNameVi": "Phụ Mẫu",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "形性賦",
+      "locator": "卷一·形性賦（陀耗囚之星守父母之纏句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "機刑殺蔭孤星論嗣續之宮，加惡星忌耗，不為奇特。陀耗囚之星守父母之纏，決然破祖刑傷。",
+      "excerptLfSha256": "c485e21f3d998138921a184cd60543db4a39cbbeb38b575cc5abb9b3e6cebe66",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Hình Tính Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, các sao Đà, Hao, Tù trấn giữ tại cung Phụ Mẫu thì sách chép chữ quyết nhiên là phá tán tổ nghiệp và chịu sự hình thương nơi cha mẹ.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hao đi cùng Đà La, Liêm Trinh (Tù tinh) tọa thủ tại cung Phụ Mẫu.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (chữ Hao chỉ Đại Hao, Tiểu Hao hay Phá Quân)",
+        "OPEN:TUOHAOQIU-COMBINATOR-AND-VS-OR (Đà, Hao, Tù cần hội đủ cả ba hay từng sao đồng độ tại Phụ Mẫu)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Chưa ghi nhận dị văn trái chiều trong hệ Toàn Thư; nghĩa phá tổ hình thương nhất quán với tính thoái tổ của Đại Hao ở quyển 2 và quyển 3.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 8,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "phu_mau",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-08",
+      "suggestedUnitId": "P2:dai_hao:phu_the:1",
+      "cell": "dai_hao:phu_the",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "斗數準繩",
+      "locator": "卷一·斗數準繩（專在擎囚耗殺妻妾亦然句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "若言子息有無，專在擎囚耗殺，逢之則喜，妻妾亦然。",
+      "excerptLfSha256": "0ea9f9f651c0f04119d0fa047703fd74186a6a583a51361930aef659eab6eb64",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Đẩu Số Chuẩn Thằng ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi xét việc có hay không nơi Tử Tức và Thê Thiếp (cung Phu Thê), sách nêu trọng tâm ở bốn sao Kình, Tù, Hao, Sát và bản Wikisource in nguyên văn là gặp thì mừng (phùng chi tắc hỷ); tuy nhiên bốn sao Kình Dương, Liêm Trinh, Hao, Sát vốn là hung tinh chủ hình khắc hao tán trong toàn bộ Toàn Thư nên câu này mang nghi vấn khảo văn nghiêm trọng.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hao xuất hiện tại cung Phu Thê trong mạch xét Kình, Tù, Hao, Sát (bắt buộc khóa khảo văn trước khi diễn giải).",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (Đại Hao, Tiểu Hao hay Phá Quân)",
+        "OPEN:ZHUNSHENG-XI-VS-JI-COLLATION (chữ hỷ 喜 trên bản Wikisource có thể là chữ kỵ 忌/hại 害 hoặc thiếu chữ bất 不 trong bản khắc cổ)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Nguyên văn Wikisource in phùng chi tắc hỷ, trái ngược trực tiếp với tính chất hung khắc của nhóm Kình, Tù, Hao, Sát ở các thiên khác trong Toàn Thư.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-09",
+      "suggestedUnitId": "P2:dai_hao:quan_loc:1",
+      "cell": "dai_hao:quan_loc",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "重補斗數彀率",
+      "locator": "卷一·重補斗數彀率（大耗會廉貞於官祿句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "大耗會廉貞於官祿枷杻囚徒，官符會刑殺於遷移離鄉遠配。",
+      "excerptLfSha256": "0c95b2c40e177fc400031a69596187eb355d84c5c1e6830c9c440c27f4b89f15",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 223,
+          "lineEnd": 223,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "15aa53346c02464188f33dd98ee27bed062ab62da59d44a2efe77ad64afb507e",
+          "verbatimSpan": "2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終",
+          "note": "Ming NAJ W1 Thái Vi Phú corroborates Hao at Lộc Vị (Quan Lộc / Lộc Tồn seat) leading to begging along the road."
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 465,
+          "lineEnd": 465,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "b1ffbf6e48e4b29e9932cffa6fb6ff8e9e8885954519ceaf0b7ea0e7bbd10a4b",
+          "verbatimSpan": "破耗羊鈴官祿位到處乞求 又貪狼在子午卯酉者，看貪狼內註。",
+          "note": "Qing Toàn Thư quyển 3 Phá Quân đồng viên corroborates Hao at Quan Lộc Vị."
+        }
+      ],
+      "meaningVi": "Theo Trùng Bổ Đẩu Số Cấu Suất ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Đại Hao hội cùng Liêm Trinh tại cung Quan Lộc thì sách chép là vướng gông cùm, tù ngục; đối chiếu Thái Vi Phú cũng chép sao Hao cư Lộc vị thì dọc đường ăn xin.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Đại Hao hội cùng Liêm Trinh tại cung Quan Lộc.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (Đại Hao thuộc vòng Bác Sĩ hay Tuế Phá/Đại Hao vòng Thái Tuế, hoặc Phá Quân hao tinh)",
+        "OPEN:HUI-ZONE-SCOPE (chữ hội tại Quan Lộc tính đồng cung hay tam phương tứ chính)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Thái Vi Phú chép Hình Sát đồng Liêm Trinh tại Quan Lộc, còn Trùng Bổ Đẩu Số Cấu Suất chép đích danh Đại Hao hội Liêm Trinh tại Quan Lộc.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 4,
+        "verifiedBranchChi": "Mão",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-10",
+      "suggestedUnitId": "P2:dai_hao:thien_di:1",
+      "cell": "dai_hao:thien_di",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "thien_di",
+      "palaceNameVi": "Thiên Di",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問七殺星所主若何",
+      "locator": "卷一·諸星問答論·問七殺（會囚耗於遷移死於道路句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "會刑囚於田宅、父母，刑傷父母，產業難留。逢刑忌殺於遷移、疾厄，終身殘疾，縱使一身孤獨，也應壽年不長。與囚於身命，折肱傷股，又主癆傷。會囚耗於遷移，死於道路。",
+      "excerptLfSha256": "a79656fcb421b76df96a8b233f1f144f4b1f5f11f3762f099da7ef88ab61b476",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 552,
+          "lineEnd": 552,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "0e0a2b7873f3b0d047d710245e03c6a4618bd884e0c9df60e050ba615d0df577",
+          "verbatimSpan": "納音墓庫看何宮 如水生人墓辰遇財官或祿存尤妙，遇遷移耗殺同為不美。",
+          "note": "Qing Toàn Thư quyển 3 Nạp Âm mộ khố corroborates Hao + Sát at Thiên Di as unfavourable."
+        }
+      ],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thất Sát) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thất Sát hội cùng Tù tinh (Liêm Trinh) và sao Hao tại cung Thiên Di thì sách chép lời rất nặng là bỏ mạng nơi đường sá; quyển 3 mục Nạp Âm cũng chép mộ khố gặp Hao, Sát đồng độ ở Thiên Di là không đẹp.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hao (diện Đại Hao) hội cùng Thất Sát và Liêm Trinh tại cung Thiên Di.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (Đại Hao, Tiểu Hao hay Phá Quân)",
+        "OPEN:HUI-ZONE-SCOPE (hội tại Thiên Di tính đồng cung hay tam phương)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên mức độ hung hiểm của cổ thư (tử ư đạo lộ) dưới dạng dẫn nguồn cổ điển theo OD-INTERP-01/02, không dự đoán sinh tử chắc chắn.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "thien_di",
+        "verifiedBranchId": 4,
+        "verifiedBranchChi": "Mão",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-11",
+      "suggestedUnitId": "P2:dai_hao:tu_tuc:1",
+      "cell": "dai_hao:tu_tuc",
+      "starId": "dai_hao",
+      "starNameVi": "Đại Hao",
+      "starNameHan": "大耗（天耗）",
+      "palaceId": "tu_tuc",
+      "palaceNameVi": "Tử Tức",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "形性賦",
+      "locator": "卷一·形性賦（機刑殺蔭孤星論嗣續之宮加惡星忌耗句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "機刑殺蔭孤星論嗣續之宮，加惡星忌耗，不為奇特。陀耗囚之星守父母之纏，決然破祖刑傷。",
+      "excerptLfSha256": "c485e21f3d998138921a184cd60543db4a39cbbeb38b575cc5abb9b3e6cebe66",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Hình Tính Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi bàn về cung Tử Tức (tự tục chi cung) có Cơ, Hình, Sát, Ấm, Cô tinh mà lại thêm ác tinh, Hóa Kỵ và sao Hao thì sách chép là không được kỳ đặc, tốt đẹp; tuy nhiên Đẩu Số Chuẩn Thằng cùng quyển lại có câu chép gặp Kình, Tù, Hao, Sát ở Tử Tức hay Thê Thiếp thì mừng (nghi vấn chữ hỷ/kỵ hoặc khắc hại).",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hao gia hội cùng ác tinh, Hóa Kỵ và nhóm Cơ, Hình, Sát, Ấm tại cung Tử Tức.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (Đại Hao hay Tiểu Hao / Phá Quân)",
+        "OPEN:ZHUNSHENG-XI-TEXTUAL-CRUX (mâu thuẫn văn bản giữa Hình Tính Phú chép bất vi kỳ đặc và Đẩu Số Chuẩn Thằng chép phùng chi tắc hỷ)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Hình Tính Phú đánh giá thêm Kỵ, Hao ở Tử Tức là xấu (không kỳ đặc), trong khi Đẩu Số Chuẩn Thằng lại in chữ phùng chi tắc hỷ (nghi lỗi khắc in hoặc ngữ cảnh đặc biệt chưa rõ).",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "tu_tuc",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-12",
+      "suggestedUnitId": "P2:dao_hoa:dien_trach:1",
+      "cell": "dao_hoa:dien_trach",
+      "starId": "dao_hoa",
+      "starNameVi": "Đào Hoa",
+      "starNameHan": "桃花",
+      "palaceId": "dien_trach",
+      "palaceNameVi": "Điền Trạch",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（四看子媳財帛田宅若桃花刑殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 68,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "ffba89341004a332726d54cd31a9a5254c20e45e0caad6a628e8ed9e50151b9d",
+          "verbatimSpan": "3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "Ming NAJ W1 子060-0001 卷五 frame 32R."
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, xét cung Điền Trạch của nữ mệnh gặp Đào Hoa, Hình, Sát cùng Bại, Tuyệt, Không Vong: bản Wikisource và bản Thanh luận là hung, trái lại bản Minh Nội Các Văn Khố luận là cần gặp Bại, Tuyệt, Không Vong thì tốt.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Đào Hoa (cùng Hình, Sát và Bại, Tuyệt, Không Vong) tại cung Điền Trạch của nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT",
+        "OPEN:TAOHUA-STAR-IDENTITY",
+        "OPEN:FEMALE-CHART-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên bất đồng giữa bản Minh (vi cát) và bản Thanh/Wikisource (vi hung).",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "dien_trach",
+        "verifiedBranchId": 1,
+        "verifiedBranchChi": "Tí",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-13",
+      "suggestedUnitId": "P2:dao_hoa:menh:1",
+      "cell": "dao_hoa:menh",
+      "starId": "dao_hoa",
+      "starNameVi": "Đào Hoa",
+      "starNameHan": "桃花",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "太微賦",
+      "locator": "卷一·太微賦（輔弼夾帝為上品桃花犯主為至淫句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "輔弼夾帝為上品，桃花犯主為至淫。",
+      "excerptLfSha256": "7563aac744d427344f0924f08cded7e4c7bec809bcffa1267f1ccc70074b80c3",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Thái Vi Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Tả Phụ Hữu Bật giáp Đế (Tử Vi) là bậc thượng phẩm, ngược lại Đào Hoa phạm Chủ (Tử Vi tại Mệnh) thì sách chép là chí dâm; bài ca trong mục Vấn Tử Vi cùng quyển cũng chép nữ mệnh hội Đế tòa gặp cát tinh thì thờ bậc quý nhân, nhược bằng hội Đào Hoa thì phiêu đãng rơi vào chốn phong trần.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Đào Hoa xâm phạm hoặc đồng hội với Tử Vi tại cung Mệnh (cần chốt danh xưng Đào Hoa là sao Đào Hoa vòng Tướng Tinh hay nhóm sao đào hoa như Tham Lang, Liêm Trinh).",
+      "unresolvedOperands": [
+        "OPEN:TAOHUA-STAR-IDENTITY (chữ Đào Hoa chỉ riêng phụ tinh Đào Hoa hay bao gồm Tham Lang, Liêm Trinh, Hồng Loan, Thiên Diêu)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Trung Châu phái và một số học giả hiện đại thường giải Đào Hoa phạm Chủ là Tham Lang/Liêm Trinh hoặc tứ đại đào hoa chứ không chỉ riêng phụ tinh Đào Hoa.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 1,
+        "verifiedBranchChi": "Tí",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-14",
+      "suggestedUnitId": "P2:dao_hoa:phu_the:1",
+      "cell": "dao_hoa:phu_the",
+      "starId": "dao_hoa",
+      "starNameVi": "Đào Hoa",
+      "starNameHan": "桃花",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（三看夫君若桃花刑殺要敗絕空亡句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99 matches Wikisource 卷三 reading 為兇 (hung)."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 66,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "5f2789f438ec9681c97da39fb95cf5a983bc020a752575ba8c46399272c6d987",
+          "verbatimSpan": "1 女命先看身命吉凶如貪狼七殺擎羊則不美次看福德\n2 宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳\n3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "CRITICAL MING VARIANT: NAJ W1 子060-0001 卷五 frame 32R reads 為吉 (cát) when Đào Hoa Hình Sát meet Bại Tuyệt Không Vong, and 不佳 when諸吉廟旺 meet Bại Tuyệt Không Vong!"
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, luận nữ mệnh thứ ba xét cung Phu Quân (Phu Thê): bản Wikisource và bản Thanh in rằng Đào Hoa, Hình, Sát gặp đất Bại, Tuyệt, Không Vong là hung, còn các cát tinh miếu vượng thì tốt; trái lại bản in Minh Nội Các Văn Khố (quyển 5 tờ 32R) chép ngược hẳn là Đào Hoa, Hình, Sát rất cần gặp Bại, Tuyệt, Không Vong mới thành cát (vì Không Vong triệt tiêu tính dâm/hình sát), còn các cát tinh miếu vượng mà gặp Bại, Tuyệt, Không Vong thì lại không đẹp.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Đào Hoa (cùng Hình, Sát và trạng thái Bại, Tuyệt, Không Vong) tại cung Phu Thê trong lá số nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT (dị văn đối nghịch trực tiếp giữa bản Minh chép vi cát và bản Thanh/Wikisource chép vi hung)",
+        "OPEN:TAOHUA-STAR-IDENTITY",
+        "OPEN:FEMALE-CHART-SCOPE (nguyên văn đặt trong mục luận nữ mệnh)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Mâu thuẫn văn bản cốt lõi giữa Minh bản Nội Các Văn Khố (vi cát / bất giai) và Thanh bản / Wikisource (vi hung / tắc giai); bắt buộc giữ hiển thị cả hai bản truyền thừa cho tới khi Owner quyết định.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 20,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 1,
+        "verifiedBranchChi": "Tí",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-15",
+      "suggestedUnitId": "P2:dao_hoa:tai_bach:1",
+      "cell": "dao_hoa:tai_bach",
+      "starId": "dao_hoa",
+      "starNameVi": "Đào Hoa",
+      "starNameHan": "桃花",
+      "palaceId": "tai_bach",
+      "palaceNameVi": "Tài Bạch",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（四看子媳財帛田宅若桃花刑殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 68,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "ffba89341004a332726d54cd31a9a5254c20e45e0caad6a628e8ed9e50151b9d",
+          "verbatimSpan": "3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "Ming NAJ W1 子060-0001 卷五 frame 32R."
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, khi xét cung Tài Bạch của nữ mệnh có Đào Hoa, Hình, Sát đi với Bại, Tuyệt, Không Vong thì bản Wikisource/Thanh chép là hung, còn bản Minh Nội Các Văn Khố chép Đào Hoa, Hình, Sát cần gặp Bại, Tuyệt, Không Vong để thành cát.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Đào Hoa (cùng Hình, Sát và Bại, Tuyệt, Không Vong) tại cung Tài Bạch của nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT",
+        "OPEN:TAOHUA-STAR-IDENTITY",
+        "OPEN:FEMALE-CHART-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Đối lập trực tiếp giữa chữ vi cát (bản Minh) và chữ vi hung (bản Thanh/Wikisource).",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 16,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tai_bach",
+        "verifiedBranchId": 1,
+        "verifiedBranchChi": "Tí",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-16",
+      "suggestedUnitId": "P2:dao_hoa:tu_tuc:1",
+      "cell": "dao_hoa:tu_tuc",
+      "starId": "dao_hoa",
+      "starNameVi": "Đào Hoa",
+      "starNameHan": "桃花",
+      "palaceId": "tu_tuc",
+      "palaceNameVi": "Tử Tức",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（四看子媳財帛田宅若桃花刑殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 67,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "d4a01e57b28c452ef0fdffdd122ed7ba26582258503e2686e668d71f8b20d1aa",
+          "verbatimSpan": "2 宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳\n3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "Ming NAJ W1 子060-0001 卷五 frame 32R reads 為吉 vs Qing 為凶."
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, luận nữ mệnh thứ tư xét cung Tử Tức (cùng Tài Bạch, Điền Trạch): nếu có Đào Hoa, Hình, Sát gặp Bại, Tuyệt, Không Vong thì bản Thanh và Wikisource chép là hung, trong khi bản Minh Nội Các Văn Khố chép cần gặp Bại, Tuyệt, Không Vong mới hóa cát.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Đào Hoa (cùng Hình, Sát và Bại, Tuyệt, Không Vong) tại cung Tử Tức trong lá số nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT",
+        "OPEN:TAOHUA-STAR-IDENTITY",
+        "OPEN:FEMALE-CHART-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên đối chiếu hai chiều giữa bản Minh (vi cát) và bản Thanh/Wikisource (vi hung).",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tu_tuc",
+        "verifiedBranchId": 1,
+        "verifiedBranchChi": "Tí",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-17",
+      "suggestedUnitId": "P2:dieu_khach:menh:1",
+      "cell": "dieu_khach:menh",
+      "starId": "dieu_khach",
+      "starNameVi": "Điếu Khách",
+      "starNameHan": "弔客（吊客）",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "斗數骨髓賦",
+      "locator": "卷一·斗數骨髓賦（運身命限忌相逢吊客喪門又相遇句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "巨門忌星皆不吉，運身命限忌相逢。更兼太歲官符至，官非口舌決不空。吊客喪門又相遇，管教災病兩相攻。",
+      "excerptLfSha256": "6496207fea5838071c125e5fce4e065a85653f162c88a2dcd2192907bb119c82",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 169,
+          "lineEnd": 170,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+          "verbatimSpan": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕",
+          "note": "Ming NAJ W1 子060-0001 卷二 inline commentary explicitly glosses Điếu Khách + Tang Môn."
+        }
+      ],
+      "meaningVi": "Theo Đẩu Số Cốt Tủy Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư và lời chú bản Minh Nội Các Văn Khố, tại Mệnh, Thân hoặc vận hạn mà gặp Cự Môn, Hóa Kỵ kiêm Thái Tuế, Quan Phù lại thêm Điếu Khách, Tang Môn tương ngộ thì sách chép là tai họa và bệnh tật hai bề dồn dập; lời chú bản Minh nêu rõ Điếu Khách, Tang Môn vốn chủ hình hiếu tang phục.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Điếu Khách hội cùng Tang Môn (luôn xung chiếu hoặc tam phương với Tang Môn trên vòng Thái Tuế) và Cự Môn, Hóa Kỵ tại Mệnh/Thân.",
+      "unresolvedOperands": [
+        "OPEN:YUN-SHEN-MING-XIAN-SCOPE",
+        "OPEN:GEOMETRIC-OPPOSITION-TANG-DIEU (trên lá số chuẩn Tang Môn và Điếu Khách cách nhau 4 cung tức tam hợp, không bao giờ đồng cung, nên chữ tương ngộ bắt buộc hiểu theo tam phương hội chiếu)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-D7/1#D7-LN1"
+      ],
+      "contradictoryOrVariantReadings": "Bản Minh ghi chú nếu vắng Thất Sát, Hình, Nhẫn thì phần hình hiếu còn có thể miễn giảm nhưng phần tai bệnh vẫn nặng.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-18",
+      "suggestedUnitId": "P2:dieu_khach:phu_the:1",
+      "cell": "dieu_khach:phu_the",
+      "starId": "dieu_khach",
+      "starNameVi": "Điếu Khách",
+      "starNameHan": "弔客（吊客）",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問太陰星所主若何",
+      "locator": "卷一·諸星問答論·問太陰（又作妻宿若逢白虎喪門弔客妻亦慎之句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "男女得之，皆為母星，又作妻宿。在父母，如陷地失輝，遇流年白虎太歲，主母有災。此雖純和之星，但失輝受制則不吉。若逢白虎、喪門、弔客，妻亦慎之。",
+      "excerptLfSha256": "c65e5a54788647a9309753949d414e4e7c2f8ac251a4599802bde0bf8faa4787",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thái Âm) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Thái Âm (thê túc) thất huy thụ chế lại gặp Điếu Khách cùng Bạch Hổ, Tang Môn thì sách nhắc nhở chuyện người vợ phải thận trọng.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Điếu Khách gặp Thái Âm thất huy (cùng Bạch Hổ, Tang Môn) trong mạch luận thê túc / cung Phu Thê.",
+      "unresolvedOperands": [
+        "OPEN:QISU-STAR-SYMBOL-VS-PHU-THE-PALACE",
+        "OPEN:BAIHO-SANGMEN-DIAOKE-COMBINATOR"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "contradictoryOrVariantReadings": "Giữ đúng ranh giới giữa sao chủ thê túc (Thái Âm) và cung chức năng Phu Thê cho tới khi có quyết định miền.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-19",
+      "suggestedUnitId": "P2:hi_than:menh:1",
+      "cell": "hi_than:menh",
+      "starId": "hi_than",
+      "starNameVi": "Hỉ Thần",
+      "starNameHan": "喜神",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（蜚廉主弧喜神延生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 158,
+          "lineEnd": 158,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "c008abb78c16814f3788fafcbfa2e7b1fe345a90cf211e894bc411ece05838bd",
+          "verbatimSpan": "7 喜神屬火主喜氣　伏兵屬火主口舌",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R glosses Hỷ Thần thuộc Hỏa chủ hỷ khí."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư và bảng tính chất sao quyển 3 bản Minh Nội Các Văn Khố, Hỷ Thần thuộc Hỏa tọa thủ cung Mệnh chủ về hỷ khí, tin vui và sự duyên dài/kéo dài điều lành (hỷ thần diên).",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Hỷ Thần (vòng Bác Sĩ) tọa thủ cung Mệnh.",
+      "unresolvedOperands": [
+        "OPEN:YAN-NUANCE-PROLONGATION-VS-DELAY (chữ diên 延 trong khẩu quyết quyển 2 đi kèm chủ hỷ khí của bản Minh quyển 3; một số phái hậu thế diễn thêm nghĩa kéo dài/chậm trễ)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Bản Minh quyển 3 ghi rõ Hỷ Thần thuộc Hỏa chủ hỷ khí (thuần cát); cách hiểu chữ diên là dây dưa chậm trễ là suy diễn hậu kỳ chưa thấy trong chú giải bản Minh.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 10,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-20",
+      "suggestedUnitId": "P2:hong_loan:menh:1",
+      "cell": "hong_loan:menh",
+      "starId": "hong_loan",
+      "starNameVi": "Hồng Loan",
+      "starNameHan": "紅鸞",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問天姚星所主若何",
+      "locator": "卷一·諸星問答論·問天姚（天姚守身命加紅鸞愈淫句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "天姚守身命，心性陰毒，多疑恐、善顏色、風流多婢、主淫。或紫微吉星加，剛柔相濟，主風騷，加紅鸞愈淫，加刑刃主夭。",
+      "excerptLfSha256": "d319751d0b63a45edde59079d0e13866a709fc78d9411a38845e5380d6ed64f8",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thiên Diêu) và Đẩu Số Phát Vi Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thiên Diêu thủ Mệnh Thân dù có Tử Vi và cát tinh giúp cương nhu tương tế (chủ phong lưu), hễ thêm Hồng Loan thì sách chép là càng thêm dâm dật; gặp Tham Lang thì dâm bôn. Đối chiếu khẩu quyết An Hồng Loan Thiên Hỷ ở quyển 2, Hồng Loan tọa thủ lúc trẻ dưới ba mươi tuổi là cát diệu chủ hỷ sự hôn nhân lạ đẹp, nhưng sau năm mươi tuổi lại không hợp, người già gặp sách chép chủ tang vợ.",
+      "polarity": "MIXED",
+      "applicabilityConditions": "Hồng Loan tọa thủ hoặc gia hội tại cung Mệnh/Thân (tính chất cát hung phân hóa mạnh theo sao đi kèm là cát tinh hay Thiên Diêu/Tham Lang, và theo lứa tuổi trước ba mươi hay sau năm mươi).",
+      "unresolvedOperands": [
+        "OPEN:MENH-THAN-LOCUS-SPLIT (văn bản gộp Thân Mệnh)",
+        "OPEN:AGE-HORIZON-30-50-GATE (ranh giới niên thiếu trước 30 tuổi cát và lão niên sau 50 tuổi hung thuộc phạm vi thời vận D-7)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-D7/1#D7-LN1"
+      ],
+      "contradictoryOrVariantReadings": "Khẩu quyết quyển 2 nhấn mạnh mặt cát hỷ hôn nhân khi còn trẻ và mặt tang ngẫu khi về già; quyển 1 nhấn mạnh mặt tình cảm phóng túng khi đi cùng Thiên Diêu hoặc Tham Lang.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 16,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 5,
+        "verifiedBranchChi": "Thìn",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-21",
+      "suggestedUnitId": "P2:phi_liem:menh:1",
+      "cell": "phi_liem:menh",
+      "starId": "phi_liem",
+      "starNameVi": "Phi Liêm",
+      "starNameHan": "蜚廉（飛廉）",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（蜚廉主弧喜神延生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 157,
+          "lineEnd": 157,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "fefe0b4dc0c275397e7cfe5c8e8f1bed75eb09e5e31efa2adaa5ad7b443104ea",
+          "verbatimSpan": "6 奏書屬金主福祿　飛廉屬火主孤",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R writes 飛廉屬火主孤, confirming Wikisource 弧 is a graphic variant/typo for 孤 (cô độc)."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư, đối chiếu bản Minh Nội Các Văn Khố quyển 3 (chép Phi Liêm thuộc Hỏa chủ cô), sao Phi Liêm (vòng Bác Sĩ) tọa thủ cung Mệnh thì sách chép là chủ sự cô đơn, lẻ loi.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Phi Liêm (vòng Bác Sĩ khởi từ Lộc Tồn; phân biệt với Phi Liêm theo chi năm ở một số phái Việt Nam) tọa thủ cung Mệnh.",
+      "unresolvedOperands": [
+        "OPEN:PHI-LIEM-RING-IDENTITY (trong B3 Tử Vi, phi_liem là sao vòng Bác Sĩ, khớp trực tiếp với khẩu quyết Bác Sĩ thập nhị thần của Toàn Thư; cần ghi chú khác biệt với Bạch Hổ/Phi Liêm chi năm của một số tài liệu Việt ngữ)",
+        "OPEN:GLYPH-HU-VS-GU (Wikisource in chữ hồ 弧, bản Minh W1 in rõ chữ cô 孤)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Bản Minh Nội Các Văn Khố xác nhận chữ đúng là chủ cô (cô độc), giải tỏa chữ hồ trên bản Wikisource.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 7,
+        "verifiedBranchChi": "Ngọ",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-22",
+      "suggestedUnitId": "P2:phuc_binh:menh:1",
+      "cell": "phuc_binh:menh",
+      "starId": "phuc_binh",
+      "starNameVi": "Phục Binh",
+      "starNameHan": "伏兵",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（伏兵宮府口舌纏生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 158,
+          "lineEnd": 158,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "c008abb78c16814f3788fafcbfa2e7b1fe345a90cf211e894bc411ece05838bd",
+          "verbatimSpan": "7 喜神屬火主喜氣　伏兵屬火主口舌",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R explicitly glosses Phục Binh thuộc Hỏa chủ khẩu thiệt."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư và bảng tính chất sao quyển 3 bản Minh Nội Các Văn Khố, Phục Binh thuộc Hỏa tọa thủ cung Mệnh thì sách chép là chủ khẩu thiệt, thị phi rắc rối dây dưa.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Phục Binh (vòng Bác Sĩ khởi từ Lộc Tồn) tọa thủ cung Mệnh.",
+      "unresolvedOperands": [
+        "OPEN:SHENGNIAN-ZUOSHOU-MENH-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Bản Minh quyển 3 tách riêng Phục Binh thuộc Hỏa chủ khẩu thiệt và Quan Phủ chủ quan phù, xác nhận nghĩa độc lập của Phục Binh không lệ thuộc vào Quan Phủ.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 11,
+        "verifiedBranchChi": "Tuất",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-23",
+      "suggestedUnitId": "P2:tam_thai:menh:1",
+      "cell": "tam_thai:menh",
+      "starId": "tam_thai",
+      "starNameVi": "Tam Thai",
+      "starNameHan": "三台（三臺）",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "定富貴貧賤十等論",
+      "locator": "卷一·定富貴貧賤十等論（聰明論・武職論三台八座坐命拱照句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "聰明論：如文昌、文曲、天相、天府、武曲、破軍、三台、八座、左輔、右弼，三合拱照，主人極聰明。武職論：如武曲、七殺，坐命廟旺宮又得三台、八座，加化權祿，及天魁、天鉞並拱，主為武職。",
+      "excerptLfSha256": "b54ed165a1372027ab5c421246928dfe3296ec1839ccbdf84c6f50f51590d318",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Tam Thai cùng Bát Tọa, Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật và các chính tinh tam hợp củng chiếu về Mệnh thì sách chép là người rất thông minh; nếu Vũ Khúc, Thất Sát tọa Mệnh ở cung miếu vượng lại được Tam Thai, Bát Tọa thêm Hóa Quyền, Hóa Lộc và Khôi Việt cùng củng thì chủ về võ chức hiển đạt.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Tam Thai đồng độ hoặc tam hợp củng chiếu cung Mệnh cùng Bát Tọa và tổ hợp cát tinh / Vũ Khúc Thất Sát miếu vượng.",
+      "unresolvedOperands": [
+        "OPEN:PAIR-TAM-THAI-BAT-TOA-DEPENDENCY (cần cả cặp Tam Thai Bát Tọa theo OD-SUP-PAIR-01 hay từng sao độc lập)",
+        "OPEN:COHOST-AND-BRIGHTNESS-PREREQUISITES (phụ thuộc miếu vượng của Vũ Khúc Thất Sát và Tứ Hóa)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Hình Tính Phú ở cùng quyển 1 cũng tương hợp khi chép Thiên Khôi Thiên Việt đầy đủ uy nghi, trùng hợp Tam Thai thì thành khuôn mẫu mười phân vẹn mười.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 12,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 7,
+        "verifiedBranchChi": "Ngọ",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-24",
+      "suggestedUnitId": "P2:tam_thai:quan_loc:1",
+      "cell": "tam_thai:quan_loc",
+      "starId": "tam_thai",
+      "starNameVi": "Tam Thai",
+      "starNameHan": "三台（三臺）",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問紫微所主若何",
+      "locator": "卷一·諸星問答論·問紫微（若居官祿身命魁鉞三台星會吉星句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。如魁鉞三台星會吉星，則三台八座矣。",
+      "excerptLfSha256": "bfbde83342f56b36e74eb109ecfc9bd89c66d64f4cee06e55c1d54b697583f47",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Tử Vi cư tại Quan Lộc hoặc Thân, Mệnh có Tả Hữu thủ vệ, lại được Thiên Khôi, Thiên Việt và sao Tam Thai hội cùng cát tinh thì sách chép là thành bậc tam thai bát tọa (ngôi vị quyền quý cao trọng).",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Tam Thai hội cùng Tử Vi, Khôi Việt và cát tinh tại cung Quan Lộc (hoặc Thân, Mệnh).",
+      "unresolvedOperands": [
+        "OPEN:GUANLU-SHEN-MING-SCOPE (câu gốc gộp ba cung Quan Lộc, Thân, Mệnh)",
+        "OPEN:JI-STAR-SET-DEFINITION (tập hợp cát tinh hội chiếu cần MDC-SUPSET/1#SUP-JI)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Trong câu này cụm chữ tắc tam thai bát tọa hỹ vừa gợi tên cặp sao Tam Thai Bát Tọa vừa mang nghĩa ẩn dụ phẩm trật tam công bát tọa nơi triều đình.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 20,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 7,
+        "verifiedBranchChi": "Ngọ",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-25",
+      "suggestedUnitId": "P2:tang_mon:menh:1",
+      "cell": "tang_mon:menh",
+      "starId": "tang_mon",
+      "starNameVi": "Tang Môn",
+      "starNameHan": "喪門",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "斗數骨髓賦",
+      "locator": "卷一·斗數骨髓賦（運身命限忌相逢吊客喪門又相遇句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "巨門忌星皆不吉，運身命限忌相逢。更兼太歲官符至，官非口舌決不空。吊客喪門又相遇，管教災病兩相攻。",
+      "excerptLfSha256": "6496207fea5838071c125e5fce4e065a85653f162c88a2dcd2192907bb119c82",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 169,
+          "lineEnd": 170,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+          "verbatimSpan": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕",
+          "note": "Ming NAJ W1 子060-0001 卷二 Cốt Tủy Phú chú giải adds explicit note: Tang Môn Điếu Khách vốn chủ hình hiếu tang phục, không gặp Thất Sát Hình Nhẫn còn có thể tránh tang nhưng tai bệnh ắt có."
+        }
+      ],
+      "meaningVi": "Theo Đẩu Số Cốt Tủy Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư (đối chiếu chú giải bản Minh Nội Các Văn Khố), Cự Môn và Hóa Kỵ vốn không lành, cung Mệnh, Thân hoặc vận hạn rất kỵ gặp phải; nếu lại kiêm Thái Tuế, Quan Phù kéo đến chủ quan phi khẩu thiệt, thêm Điếu Khách, Tang Môn cùng hội thì sách chép là tai ương và bệnh tật cùng lúc tấn công (chú bản Minh ghi Tang Môn Điếu Khách vốn chủ hình hiếu, nếu không gặp Thất Sát, Hình, Nhẫn thì họa hình hiếu còn có thể tránh nhưng phần tai bệnh vẫn chép là khó khỏi).",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Tang Môn hội cùng Điếu Khách, Cự Môn, Hóa Kỵ, Thái Tuế, Quan Phù tại cung Mệnh/Thân hoặc vận hạn.",
+      "unresolvedOperands": [
+        "OPEN:YUN-SHEN-MING-XIAN-SCOPE (câu phú gộp Vận, Thân, Mệnh, Hạn; phần vận hạn khóa dưới MDC-D7/1)",
+        "OPEN:COMPOUND-MALEFIC-CHAIN (mức độ bắt buộc hội đủ Cự Môn, Hóa Kỵ, Thái Tuế, Quan Phù cùng Tang Môn Điếu Khách)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-D7/1#D7-LN1"
+      ],
+      "contradictoryOrVariantReadings": "Chú giải bản Minh làm rõ mức giảm nhẹ: không gặp Thất Sát và Hình Nhẫn thì có thể tránh tang chế (hình hiếu), song vẫn vướng tai bệnh.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 22,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 2,
+        "verifiedBranchChi": "Sửu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-26",
+      "suggestedUnitId": "P2:tang_mon:phu_the:1",
+      "cell": "tang_mon:phu_the",
+      "starId": "tang_mon",
+      "starNameVi": "Tang Môn",
+      "starNameHan": "喪門",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問太陰星所主若何",
+      "locator": "卷一·諸星問答論·問太陰（又作妻宿若逢白虎喪門弔客妻亦慎之句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "男女得之，皆為母星，又作妻宿。在父母，如陷地失輝，遇流年白虎太歲，主母有災。此雖純和之星，但失輝受制則不吉。若逢白虎、喪門、弔客，妻亦慎之。",
+      "excerptLfSha256": "c65e5a54788647a9309753949d414e4e7c2f8ac251a4599802bde0bf8faa4787",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thái Âm) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thái Âm đóng vai trò thê túc khi thất huy bị chế khắc mà gặp Tang Môn cùng Bạch Hổ, Điếu Khách thì sách cảnh báo phương diện người vợ cần đặc biệt đề phòng tai ách.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Tang Môn gặp Thái Âm thất huy (cùng Bạch Hổ, Điếu Khách) theo mạch luận thê túc / cung Phu Thê.",
+      "unresolvedOperands": [
+        "OPEN:QISU-STAR-SYMBOL-VS-PHU-THE-PALACE",
+        "OPEN:BAIHO-SANGMEN-DIAOKE-COMBINATOR"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "contradictoryOrVariantReadings": "Khi Thái Âm sáng sủa, không thất huy thụ chế thì vẫn giữ bản chất thuần hòa.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 2,
+        "verifiedBranchChi": "Sửu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-27",
+      "suggestedUnitId": "P2:tau_thu:menh:1",
+      "cell": "tau_thu:menh",
+      "starId": "tau_thu",
+      "starNameVi": "Tấu Thư",
+      "starNameHan": "奏書",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（將軍威武奏書福生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 157,
+          "lineEnd": 157,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "fefe0b4dc0c275397e7cfe5c8e8f1bed75eb09e5e31efa2adaa5ad7b443104ea",
+          "verbatimSpan": "6 奏書屬金主福祿　飛廉屬火主孤",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R glosses Tấu Thư thuộc Kim chủ phúc lộc."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 230,
+          "lineEnd": 230,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "cffb61326083d9bf187cca18b6da91c9ac4f3cd78e777a97681faf89b2a1d4ac",
+          "verbatimSpan": "9 符官符皆作禍奏書博士與流祿盡作吉祥力士將軍同青",
+          "note": "Ming NAJ W1 Thái Vi Phú corroborates Tấu Thư, Bác Sĩ, Lưu Lộc đều làm điều cát tường."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư, đối chiếu bản Minh Nội Các Văn Khố quyển 3 và Thái Vi Phú quyển 1, Tấu Thư thuộc Kim tọa thủ cung Mệnh chủ về phúc lộc, đi cùng Bác Sĩ, Lưu Lộc đều làm nên sự cát tường; mục Vấn Thiên Lương quyển 1 còn ghi hội Tấu Thư thì có vinh hiển bất ngờ.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Tấu Thư (vòng Bác Sĩ) tọa thủ cung Mệnh (Lưu ý: mục Luận Tiểu Nhi Mệnh ở bản Minh quyển 5 có câu riêng cho trẻ nhỏ khi Quan Phủ Tấu Thư gặp ác diệu, đã tách biệt với phạm vi người lớn).",
+      "unresolvedOperands": [
+        "OPEN:SHENGNIAN-ZUOSHOU-MENH-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Trong Thái Vi Phú và bảng sao quyển 3 bản Minh, Tấu Thư nhất quán là cát tinh chủ phúc lộc; chỉ khi luận mệnh trẻ sơ sinh gặp ác diệu mới có vế hung riêng.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 10,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-28",
+      "suggestedUnitId": "P2:thai_tue:phu_mau:1",
+      "cell": "thai_tue:phu_mau",
+      "starId": "thai_tue",
+      "starNameVi": "Thái Tuế",
+      "starNameHan": "太歲",
+      "palaceId": "phu_mau",
+      "palaceNameVi": "Phụ Mẫu",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問太陰星所主若何",
+      "locator": "卷一·諸星問答論·問太陰（在父母如陷地失輝遇流年白虎太歲主母有災句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "男女得之，皆為母星，又作妻宿。在父母，如陷地失輝，遇流年白虎太歲，主母有災。此雖純和之星，但失輝受制則不吉。若逢白虎、喪門、弔客，妻亦慎之。",
+      "excerptLfSha256": "c65e5a54788647a9309753949d414e4e7c2f8ac251a4599802bde0bf8faa4787",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thái Âm) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thái Âm vốn là mẫu tinh; khi đóng tại cung Phụ Mẫu ở đất hãm thất huy mà gặp Bạch Hổ, Thái Tuế (nguyên văn ghi lưu niên Bạch Hổ Thái Tuế) thì sách chép là chủ người mẹ gặp tai ương.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Thái Tuế gặp Thái Âm hãm địa và Bạch Hổ tại cung Phụ Mẫu (bắt buộc qua cổng phân định sao Thái Tuế lưu niên và Thái Tuế bản mệnh theo D-7).",
+      "unresolvedOperands": [
+        "OPEN:LIUNIAN-VS-NATAL-THAI-TUE (nguyên văn viết lưu niên Bạch Hổ Thái Tuế, khóa chặt dưới MDC-D7/1)",
+        "OPEN:TAIYIN-HAM-BRIGHTNESS-TABLE (phụ thuộc bảng miếu hãm của Thái Âm)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-D7/1#D7-LN1",
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "contradictoryOrVariantReadings": "Khi Thái Âm miếu vượng đắc huy và không bị chế khắc thì sách gọi là sao thuần hòa, cát lợi cho mẹ và vợ.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_mau",
+        "verifiedBranchId": 12,
+        "verifiedBranchChi": "Hợi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-29",
+      "suggestedUnitId": "P2:thien_dieu:phu_the:1",
+      "cell": "thien_dieu:phu_the",
+      "starId": "thien_dieu",
+      "starNameVi": "Thiên Diêu",
+      "starNameHan": "天姚（玄媼）",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "斗數發微論",
+      "locator": "卷一·斗數發微論（玄媼三宮則邪淫而耽酒即天姚星句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "淫奔大行，紅鸞差逢貪宿。命身相剋，則心亂而不閑。玄媼三宮，則邪淫而耽酒（即天姚星）。殺臨三位，定然妻子不和。巨到二宮，必是兄弟無義。",
+      "excerptLfSha256": "b32bfd643e2397ca65696caf93ecac9df82e0745e7cdcf8c7802cf805d1aa11a",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Đẩu Số Phát Vi Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Huyền Ảo (chú thích gốc ghi rõ tức là sao Thiên Diêu) lâm vào tam cung thì sách chép là tà dâm và mê đắm rượu chè; câu kế tiếp đối xứng chép Sát lâm tam vị (cung thứ ba là Phu Thê) thì vợ chồng bất hòa, Cự đến nhị cung (Huynh Đệ) thì anh em vô nghĩa.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Thiên Diêu lâm vào vị trí tam cung (cần chốt tam cung là cung thứ ba Phu Thê theo lối đối câu nhị cung/tam vị hay tam phương của Mệnh).",
+      "unresolvedOperands": [
+        "OPEN:SANGONG-LOCUS-PHU-THE-VS-TAM-PHUONG (tam cung chỉ cung số 3 Phu Thê song hành với tam vị thê tử / nhị cung huynh đệ, hay chỉ tam phương hội chiếu Mệnh Thân)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Vấn Thiên Diêu ở cùng quyển 1 cho thấy nếu Thiên Diêu hội Tử Vi và cát tinh thì cương nhu tương tế, chủ phong lưu tao nhã chứ không thuần hung.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 22,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 12,
+        "verifiedBranchChi": "Hợi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-30",
+      "suggestedUnitId": "P2:thien_hinh:dien_trach:1",
+      "cell": "thien_hinh:dien_trach",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "dien_trach",
+      "palaceNameVi": "Điền Trạch",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問七殺星所主若何",
+      "locator": "卷一·諸星問答論·問七殺（會刑囚於田宅父母刑傷父母產業難留句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "會刑囚於田宅、父母，刑傷父母，產業難留。逢刑忌殺於遷移、疾厄，終身殘疾，縱使一身孤獨，也應壽年不長。與囚於身命，折肱傷股，又主癆傷。會囚耗於遷移，死於道路。",
+      "excerptLfSha256": "a79656fcb421b76df96a8b233f1f144f4b1f5f11f3762f099da7ef88ab61b476",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thất Sát) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thất Sát hội cùng sao Hình và Tù tinh (Liêm Trinh) tại cung Điền Trạch hoặc Phụ Mẫu thì sách chép là hình thương cha mẹ và sản nghiệp, nhà đất khó giữ gìn.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Thiên Hình hội cùng Thất Sát và Liêm Trinh tại cung Điền Trạch.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG",
+        "OPEN:DIEN-TRACH-PHU-MAU-COMPOUND-CLAUSE (câu gộp hai cung Điền Trạch, Phụ Mẫu với hai hệ quả tương ứng là sản nghiệp nan lưu và hình thương phụ mẫu)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Chưa thấy dị văn đảo chiều trong hệ Toàn Thư quyển 1.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 16,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "dien_trach",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-31",
+      "suggestedUnitId": "P2:thien_hinh:phu_the:1",
+      "cell": "thien_hinh:phu_the",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（三看夫君若桃花刑殺要敗絕空亡句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 67,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "d4a01e57b28c452ef0fdffdd122ed7ba26582258503e2686e668d71f8b20d1aa",
+          "verbatimSpan": "2 宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳\n3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "Ming NAJ W1 子060-0001 卷五 frame 32R."
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, xét cung Phu Thê (Phu Quân) của nữ mệnh khi có sao Hình đi cùng Đào Hoa, Sát và gặp Bại, Tuyệt, Không Vong: bản Wikisource/Thanh chép là hung, còn bản Minh Nội Các Văn Khố chép cần gặp Bại, Tuyệt, Không Vong để chế hóa tính hình sát thành cát.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hình (Thiên Hình) đi cùng Đào Hoa, Sát và Bại, Tuyệt, Không Vong tại cung Phu Thê của nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG",
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT",
+        "OPEN:FEMALE-CHART-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "contradictoryOrVariantReadings": "Đối lập văn bản giữa Minh bản Nội Các Văn Khố (vi cát) và Thanh bản / Wikisource (vi hung).",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-32",
+      "suggestedUnitId": "P2:thien_hinh:quan_loc:1",
+      "cell": "thien_hinh:quan_loc",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "太微賦",
+      "locator": "卷一·太微賦（刑殺同廉貞於官祿句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "刑殺同廉貞於官祿，枷杻難逃，官符加刑殺於遷移，離鄉遭配。",
+      "excerptLfSha256": "5a579b64d8ed653eb908361587f3f0852a041d822bc56bd91268c2d9d894899b",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 226,
+          "lineEnd": 227,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+          "verbatimSpan": "5 室刑殺同廉貞於官祿枷杻難逃官府加刑殺於遷移離鄉\n6 遭配善福守於空位天竺生涯輔弼単守命宮離宗庶出七",
+          "note": "Ming NAJ W1 子060-0001 卷一 frame 7R corroborates exact 官祿 clause."
+        }
+      ],
+      "meaningVi": "Theo Thái Vi Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, sao Hình đi cùng Sát và đồng độ với Liêm Trinh tại cung Quan Lộc thì sách chép là khó thoát cảnh gông cùm, hình ngục.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hình hội hoặc đồng độ cùng Sát và Liêm Trinh ngay tại cung Quan Lộc.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG (chữ Hình chỉ Thiên Hình hay Kình Dương hóa khí viết Hình)",
+        "OPEN:SHA-OPERAND-THAT-SAT-VS-SISHA (chữ Sát chỉ Thất Sát hay nhóm Tứ Sát/Lục Sát)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPSET/1#SUP-SHA",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Trùng Bổ Đẩu Số Cấu Suất ở cùng quyển 1 chép dị văn Đại Hao hội Liêm Trinh tại Quan Lộc chủ gông cùm tù tội; hai câu bổ sung nhau chứ không xóa bỏ vế Hình Sát.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 18,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-33",
+      "suggestedUnitId": "P2:thien_hinh:tai_bach:1",
+      "cell": "thien_hinh:tai_bach",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "tai_bach",
+      "palaceNameVi": "Tài Bạch",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J3",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷三（維基文庫轉錄本，對勘內閣文庫明刊本 W1 卷五〈論男女命同異〉）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+      "chapter": "論男女命同異",
+      "locator": "卷三·論男女命同異（四看子媳財帛田宅若桃花刑殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "女命先看身命吉凶，如貪狼七殺擎羊則不美。次看福德宮吉凶，若七殺單居福德必為娼婢。三看夫君，四看子媳財帛田宅。若桃花刑殺要敗絕空亡為凶，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。",
+      "excerptLfSha256": "df5b8e2c1b6a3834bf971d2afa1857ab802507c8584c35782266449899ed014c",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 99,
+          "lineEnd": 99,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "verbatimSpan": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "note": "Committed Qing J3 line 99."
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineStart": 68,
+          "lineEnd": 69,
+          "fileLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "spanLfSha256": "ffba89341004a332726d54cd31a9a5254c20e45e0caad6a628e8ed9e50151b9d",
+          "verbatimSpan": "3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "note": "Ming NAJ W1 子060-0001 卷五 frame 32R."
+        }
+      ],
+      "meaningVi": "Theo thiên Luận Nam Nữ Mệnh Đồng Dị ở quyển 3 Tử Vi Đẩu Số Toàn Thư, xét cung Tài Bạch của nữ mệnh khi sao Hình đi cùng Đào Hoa, Sát gặp Bại, Tuyệt, Không Vong: bản Wikisource/Thanh luận là hung, còn bản Minh Nội Các Văn Khố luận là cần gặp Bại, Tuyệt, Không Vong mới thành cát.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hình (Thiên Hình) đi cùng Đào Hoa, Sát và Bại, Tuyệt, Không Vong tại cung Tài Bạch của nữ mệnh.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG",
+        "OPEN:W1-WEIJi-VS-QING-WEIXIONG-TEXTUAL-SPLIT",
+        "OPEN:FEMALE-CHART-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên hai bản văn Minh (vi cát) và Thanh/Wikisource (vi hung) theo chính sách bảo toàn bất đồng học phái/ấn bản.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tai_bach",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-34",
+      "suggestedUnitId": "P2:thien_hinh:tat_ach:1",
+      "cell": "thien_hinh:tat_ach",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "tat_ach",
+      "palaceNameVi": "Tật Ách",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問七殺星所主若何",
+      "locator": "卷一·諸星問答論·問七殺（逢刑忌殺於遷移疾厄終身殘疾句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "會刑囚於田宅、父母，刑傷父母，產業難留。逢刑忌殺於遷移、疾厄，終身殘疾，縱使一身孤獨，也應壽年不長。與囚於身命，折肱傷股，又主癆傷。會囚耗於遷移，死於道路。",
+      "excerptLfSha256": "a79656fcb421b76df96a8b233f1f144f4b1f5f11f3762f099da7ef88ab61b476",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thất Sát) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thất Sát gặp Hình, Kỵ, Sát tại cung Thiên Di hoặc Tật Ách thì sách chép là mang tật nguyền suốt đời, sống cô độc và tuổi thọ không dài; mục Vấn Cự Môn cùng quyển cũng chép Cự Môn ở Tật Ách gặp Hình, Kỵ thì có tai họa về mắt.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Thiên Hình hội cùng Thất Sát, Hóa Kỵ (hoặc Cự Môn, Hóa Kỵ) tại cung Tật Ách.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG",
+        "OPEN:THIEN-DI-TAT-ACH-COMPOUND-LOCUS"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "contradictoryOrVariantReadings": "Trình bày trung thực nguyên văn cổ thư về tật nguyền và thọ yểu theo OD-INTERP-01/02, tuyệt đối không dùng làm chẩn đoán y khoa hay khẳng định tuổi thọ cá nhân.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tat_ach",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-35",
+      "suggestedUnitId": "P2:thien_hinh:thien_di:1",
+      "cell": "thien_hinh:thien_di",
+      "starId": "thien_hinh",
+      "starNameVi": "Thiên Hình",
+      "starNameHan": "天刑（刑）",
+      "palaceId": "thien_di",
+      "palaceNameVi": "Thiên Di",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "太微賦",
+      "locator": "卷一·太微賦（官符加刑殺於遷移句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "刑殺同廉貞於官祿，枷杻難逃，官符加刑殺於遷移，離鄉遭配。",
+      "excerptLfSha256": "5a579b64d8ed653eb908361587f3f0852a041d822bc56bd91268c2d9d894899b",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 226,
+          "lineEnd": 227,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+          "verbatimSpan": "5 室刑殺同廉貞於官祿枷杻難逃官府加刑殺於遷移離鄉\n6 遭配善福守於空位天竺生涯輔弼単守命宮離宗庶出七",
+          "note": "Ming NAJ W1 子060-0001 卷一 frame 7R reads 官府 (Quan Phủ) where Wikisource reads 官符 (Quan Phù)."
+        }
+      ],
+      "meaningVi": "Theo Thái Vi Phú và Trùng Bổ Đẩu Số Cấu Suất ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Quan Phù (bản Minh chép Quan Phủ) thêm Hình, Sát tại cung Thiên Di thì sách chép là lìa quê hương, vướng cảnh lưu đày xa xứ.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Thiên Hình đi cùng Quan Phù/Quan Phủ và Sát tại cung Thiên Di.",
+      "unresolvedOperands": [
+        "OPEN:XING-OPERAND-THIEN-HINH-VS-KINH-DUONG",
+        "OPEN:GUANFU-GLYPH-QUAN-PHU-F9-VS-1EE7 (Wikisource chép Quan Phù, bản Minh NAJ W1 chép Quan Phủ)",
+        "OPEN:JIA-HUI-ZONE-SCOPE (chữ gia/hội tính riêng bản cung Thiên Di hay cả tam phương tứ chính)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "contradictoryOrVariantReadings": "Bản Minh Nội Các Văn Khố chép Quan Phủ thêm Hình Sát lưu đày rời quê; Trùng Bổ Đẩu Số Cấu Suất chép Quan Phù hội Hình Sát lưu đày nơi xa.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 22,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "thien_di",
+        "verifiedBranchId": 8,
+        "verifiedBranchChi": "Mùi",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-36",
+      "suggestedUnitId": "P2:thien_hy:menh:1",
+      "cell": "thien_hy:menh",
+      "starId": "thien_hy",
+      "starNameVi": "Thiên Hỷ",
+      "starNameHan": "天喜",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安紅鸞天喜訣",
+      "locator": "卷二·安紅鸞天喜訣（對宮天喜不差移年少婚姻喜事奇句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "卯上起子逆數之，數到當生太歲支，坐守此宮紅鸞位，對宮天喜不差移，年少婚姻喜事奇，老人必主喪其妻，三十年前為吉曜，五十年後不相宜。",
+      "excerptLfSha256": "05d14b1a0a54a434bcfd625406c40a603e9647561fd57e9b42c968f4c135723e",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo khẩu quyết An Hồng Loan Thiên Hỷ ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư (phần an sao nằm ngoài dải J2:553-847), từ cung Mão khởi Tý đếm nghịch đến chi năm sinh là vị trí Hồng Loan, cung đối diện là Thiên Hỷ không sai chạy; sách chép tuổi trẻ gặp thì chủ chuyện hôn nhân, hỷ sự kỳ đẹp, trước ba mươi tuổi là cát diệu, nhưng sau năm mươi tuổi lại không thích hợp, người già gặp chủ nỗi buồn mất vợ.",
+      "polarity": "MIXED",
+      "applicabilityConditions": "Thiên Hỷ tọa thủ cung Mệnh hoặc xung chiếu Hồng Loan tại trục Mệnh - Thiên Di (phân hóa cát hung theo độ tuổi trước 30 và sau 50).",
+      "unresolvedOperands": [
+        "OPEN:PAIR-HONG-LOAN-THIEN-HY-SHARED-VERSE (khẩu quyết viết chung cho trục Hồng Loan - Thiên Hỷ theo OD-SUP-PAIR-01)",
+        "OPEN:AGE-HORIZON-30-50-GATE (mốc 30 tuổi và 50 tuổi thuộc phạm vi thời vận D-7)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP",
+        "MDC-D7/1#D7-LN1"
+      ],
+      "contradictoryOrVariantReadings": "Giữ trọn vẹn cả hai vế cát (niên thiếu hôn nhân hỷ sự kỳ) và hung (lão nhân tất chủ tang kỳ thê) theo OD-INTERP-01/02, không lược bỏ vế xấu.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 11,
+        "verifiedBranchChi": "Tuất",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-37",
+      "suggestedUnitId": "P2:thien_ma:quan_loc:1",
+      "cell": "thien_ma:quan_loc",
+      "starId": "thien_ma",
+      "starNameVi": "Thiên Mã",
+      "starNameHan": "天馬（馬）",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問紫微所主若何",
+      "locator": "卷一·諸星問答論·問紫微（若居官祿身命天相祿馬交馳句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。如魁鉞三台星會吉星，則三台八座矣。",
+      "excerptLfSha256": "bfbde83342f56b36e74eb109ecfc9bd89c66d64f4cee06e55c1d54b697583f47",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Tử Vi cư tại Quan Lộc (hoặc Thân, Mệnh) có Tả Hữu thủ vệ, được Thiên Tướng và Lộc Mã giao trì, không rơi vào Không Vong lại ngồi ở Sinh hương (Tứ Sinh: Dần, Thân, Tỵ, Hợi) thì sách chép là có thể luận vào bậc quý hiển.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Thiên Mã tạo cách Lộc Mã giao trì (cùng Lộc Tồn hoặc Hóa Lộc) hội Tử Vi, Thiên Tướng, Tả Hữu tại cung Quan Lộc ở đất Tứ Sinh và không gặp Không Vong.",
+      "unresolvedOperands": [
+        "OPEN:LUMA-JIAOCHI-LOC-TON-VS-HOA-LOC (Lộc trong Lộc Mã giao trì tính Lộc Tồn hay cả Hóa Lộc)",
+        "OPEN:KONGWANG-STAR-SET (Không Vong tính Địa Không Địa Kiếp hay Tuần Không Triệt Không)",
+        "OPEN:GUANLU-SHEN-MING-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Nếu rơi vào Không Vong thì điều kiện quý luận trong nguyên văn không còn thỏa mãn.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 22,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 6,
+        "verifiedBranchChi": "Tị",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-38",
+      "suggestedUnitId": "P2:thien_ma:tai_bach:1",
+      "cell": "thien_ma:tai_bach",
+      "starId": "thien_ma",
+      "starNameVi": "Thiên Mã",
+      "starNameHan": "天馬（馬）",
+      "palaceId": "tai_bach",
+      "palaceNameVi": "Tài Bạch",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問武曲星所主為何",
+      "locator": "卷一·諸星問答論·問武曲（乃財帛宮主與祿馬交馳發財於遠郡句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "武曲北斗第六星，屬金，乃財帛宮主。與祿馬交馳，發財於遠郡。",
+      "excerptLfSha256": "9f088ae9f2e9b99509db92fd7c03f9d8232b12817cf8dd9494b4fc1458217c05",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Vũ Khúc) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Vũ Khúc thuộc Kim là Tài Bạch cung chủ; khi đi cùng Lộc Mã giao trì thì sách chép là phát tài ở quận xa, xứ xa.",
+      "polarity": "FAVOURABLE",
+      "applicabilityConditions": "Thiên Mã tạo thành Lộc Mã giao trì đi cùng Vũ Khúc (cần phân biệt rõ Vũ Khúc với tư cách Tài Bạch cung chủ đóng ở bất kỳ cung nào hay Vũ Khúc và Thiên Mã thực sự đóng tại cung Tài Bạch).",
+      "unresolvedOperands": [
+        "OPEN:CAIBO-GONGZHU-VS-TAI-BACH-PALACE (theo quy tắc governs-is-never-occupies, Tài Bạch cung chủ là tính chất của Vũ Khúc, cần quyết định trước khi áp riêng cho cung Tài Bạch)",
+        "OPEN:LUMA-JIAOCHI-LOC-TON-VS-HOA-LOC"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "contradictoryOrVariantReadings": "Không được đồng nhất danh hiệu Tài Bạch cung chủ của Vũ Khúc với việc sao bắt buộc tọa thủ cung Tài Bạch nếu chưa có quyết định phạm vi.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tai_bach",
+        "verifiedBranchId": 6,
+        "verifiedBranchChi": "Tị",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-39",
+      "suggestedUnitId": "P2:tieu_hao:menh:1",
+      "cell": "tieu_hao:menh",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "menh",
+      "palaceNameVi": "Mệnh",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷二（維基文庫〈安星訣〉前段轉錄本，不在 derived-juan2.txt J2:553-847 範圍內）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+      "chapter": "安十二宮太歲殺祿訣",
+      "locator": "卷二·安十二宮太歲殺祿訣（青龍喜氣小耗錢生年坐守十二殺句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "博士聰明力士權，青龍喜氣小耗錢，將軍威武奏書福，蜚廉主弧喜神延，病符帶疾耗退祖，伏兵宮府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "excerptLfSha256": "86a16bc980dd7a8ffed47b22be34a94d3d7a9c663f7366ec113ab5a2c563bff0",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineStart": 155,
+          "lineEnd": 155,
+          "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "spanLfSha256": "1ce32f65c58b9dae73498339d44c5a277811d5821d86d43f56110679f05ceee4",
+          "verbatimSpan": "4 青龍屬水主喜氣　大小耗屬火小耗錢財大耗退祖",
+          "note": "Ming NAJ W1 子060-0001 卷三 frame 84R explicitly glosses Tiểu Hao = tiền tài (hao tán tiền bạc) vs Đại Hao = thoái tổ."
+        }
+      ],
+      "meaningVi": "Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết (vòng Bác Sĩ theo Lộc Tồn) ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư, đối chiếu bảng tính chất sao quyển 3 bản Minh Nội Các Văn Khố, Tiểu Hao thuộc Hỏa tọa thủ cung sinh niên/Mệnh chủ việc hao tốn tiền bạc (tiểu hao tiền); mục Vấn Thiên Lương ở quyển 1 cũng chép Tiểu Hao, Đại Hao giao ngộ thì làm việc gì cũng khó thành.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Tiểu Hao (vòng Bác Sĩ khởi từ Lộc Tồn) tọa thủ cung Mệnh.",
+      "unresolvedOperands": [
+        "OPEN:SHENGNIAN-ZUOSHOU-MENH-SCOPE (cụm sinh niên tọa thủ thập nhị sát áp cho cung Mệnh an sao theo năm sinh hay mọi cung)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "contradictoryOrVariantReadings": "Khẩu quyết chỉ ghi ngắn gọn ba chữ tiểu hao tiền (hao hụt tiền bạc nhỏ), nhẹ hơn mức thoái tổ của Đại Hao.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "menh",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-40",
+      "suggestedUnitId": "P2:tieu_hao:phu_mau:1",
+      "cell": "tieu_hao:phu_mau",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "phu_mau",
+      "palaceNameVi": "Phụ Mẫu",
+      "partitionCategory": "CAT7F_EXHAUSTED_NO_SOURCE_473",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "形性賦",
+      "locator": "卷一·形性賦（陀耗囚之星守父母之纏句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "機刑殺蔭孤星論嗣續之宮，加惡星忌耗，不為奇特。陀耗囚之星守父母之纏，決然破祖刑傷。",
+      "excerptLfSha256": "c485e21f3d998138921a184cd60543db4a39cbbeb38b575cc5abb9b3e6cebe66",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Hình Tính Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, nhóm sao Đà, Hao, Tù tọa thủ tại cung Phụ Mẫu thì sách chép là phá tổ nghiệp và chủ hình thương đối với bậc sinh thành.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hao (trong diện đối chiếu Tiểu Hao / Song Hao) cùng Đà La, Liêm Trinh thủ cung Phụ Mẫu.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (chữ Hao chỉ Tiểu Hao, Đại Hao hay Phá Quân)",
+        "OPEN:TUOHAOQIU-COMBINATOR-AND-VS-OR"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Chưa thấy câu phú đối lập trong Toàn Thư; cần quyết định của Owner về việc tách riêng Tiểu Hao hay chỉ áp cho Song Hao / Phá Quân.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 8,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_mau",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-41",
+      "suggestedUnitId": "P2:tieu_hao:phu_the:1",
+      "cell": "tieu_hao:phu_the",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "phu_the",
+      "palaceNameVi": "Phu Thê",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "斗數準繩",
+      "locator": "卷一·斗數準繩（專在擎囚耗殺妻妾亦然句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "若言子息有無，專在擎囚耗殺，逢之則喜，妻妾亦然。",
+      "excerptLfSha256": "0ea9f9f651c0f04119d0fa047703fd74186a6a583a51361930aef659eab6eb64",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Đẩu Số Chuẩn Thằng ở quyển 1 Tử Vi Đẩu Số Toàn Thư, luận về Tử Tức cũng như Thê Thiếp (cung Phu Thê) đều xét nhóm Kình, Tù, Hao, Sát; bản Wikisource chép gặp thì mừng nhưng ngữ nghĩa đối chọi với hệ thống hung tinh của Toàn Thư nên phải giữ nguyên trạng thái tranh chấp văn bản.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hao (diện Tiểu Hao / Song Hao) tại cung Phu Thê, chờ đối chiếu bản in gốc cho chữ phùng chi tắc hỷ.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY",
+        "OPEN:ZHUNSHENG-XI-VS-JI-COLLATION"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên nghi vấn khảo văn giữa mặt chữ phùng chi tắc hỷ của Đẩu Số Chuẩn Thằng và tính chất hao tổn hôn nhân của sao Hao.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "phu_the",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-42",
+      "suggestedUnitId": "P2:tieu_hao:quan_loc:1",
+      "cell": "tieu_hao:quan_loc",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "quan_loc",
+      "palaceNameVi": "Quan Lộc",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "太微賦",
+      "locator": "卷一·太微賦（耗居祿位沿途乞食句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "祿存守於田財，堆金積玉。財蔭坐於遷移，巨商高賈。耗居祿位，沿途乞食。",
+      "excerptLfSha256": "c99ca59fd4315e94613b679ab36fe9cb414bf50d48378a2f742abc9a4e8adf7d",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineStart": 223,
+          "lineEnd": 223,
+          "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "spanLfSha256": "15aa53346c02464188f33dd98ee27bed062ab62da59d44a2efe77ad64afb507e",
+          "verbatimSpan": "2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終",
+          "note": "Ming NAJ W1 子060-0001 卷一 frame 7R verbatim match."
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 465,
+          "lineEnd": 465,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "b1ffbf6e48e4b29e9932cffa6fb6ff8e9e8885954519ceaf0b7ea0e7bbd10a4b",
+          "verbatimSpan": "破耗羊鈴官祿位到處乞求 又貪狼在子午卯酉者，看貪狼內註。",
+          "note": "Qing Toàn Thư quyển 3 names 官祿位 explicitly."
+        }
+      ],
+      "meaningVi": "Theo Thái Vi Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, sao Hao đóng tại Lộc vị (cung Quan Lộc hoặc vị trí Lộc) thì sách chép là cảnh dọc đường ăn xin, túng thiếu; quyển 3 cũng chép Phá, Hao, Dương, Linh ở cung Quan Lộc thì đi khắp nơi cầu cạnh.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hao cư tại Lộc vị / cung Quan Lộc (cần chốt phạm vi danh xưng Hao và Lộc vị).",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY (chữ Hao chỉ Tiểu Hao, Đại Hao trong cặp Song Hao vòng Bác Sĩ, hay Phá Quân)",
+        "OPEN:LUWEI-LOCUS-QUAN-LOC-VS-LOC-TON (Lộc vị chỉ cung Quan Lộc hay cung có Lộc Tồn tọa thủ)"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Một số chú giải hiểu Hao là Phá Quân và Lộc vị là cung Quan Lộc; các bản khác xếp chung Song Hao (Đại Hao, Tiểu Hao) vào nhóm sao Hao.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 2,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "quan_loc",
+        "verifiedBranchId": 4,
+        "verifiedBranchChi": "Mão",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-43",
+      "suggestedUnitId": "P2:tieu_hao:thien_di:1",
+      "cell": "tieu_hao:thien_di",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "thien_di",
+      "palaceNameVi": "Thiên Di",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "諸星問答論·問七殺星所主若何",
+      "locator": "卷一·諸星問答論·問七殺（會囚耗於遷移死於道路句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "會刑囚於田宅、父母，刑傷父母，產業難留。逢刑忌殺於遷移、疾厄，終身殘疾，縱使一身孤獨，也應壽年不長。與囚於身命，折肱傷股，又主癆傷。會囚耗於遷移，死於道路。",
+      "excerptLfSha256": "a79656fcb421b76df96a8b233f1f144f4b1f5f11f3762f099da7ef88ab61b476",
+      "corroboratingWitnesses": [
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lineStart": 552,
+          "lineEnd": 552,
+          "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "spanLfSha256": "0e0a2b7873f3b0d047d710245e03c6a4618bd884e0c9df60e050ba615d0df577",
+          "verbatimSpan": "納音墓庫看何宮 如水生人墓辰遇財官或祿存尤妙，遇遷移耗殺同為不美。",
+          "note": "Qing Toàn Thư quyển 3 Nạp Âm mộ khố corroborates Hao + Sát at Thiên Di."
+        }
+      ],
+      "meaningVi": "Theo Chư Tinh Vấn Đáp Luận (mục Vấn Thất Sát) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, Thất Sát hội cùng Tù tinh và sao Hao tại cung Thiên Di thì cổ thư chép là gặp nạn nặng nơi đường xa; quyển 3 cũng coi Hao, Sát đi cùng tại Thiên Di là bất mỹ.",
+      "polarity": "UNFAVOURABLE",
+      "applicabilityConditions": "Sao Hao (diện Tiểu Hao / Song Hao) hội cùng Thất Sát và Liêm Trinh tại cung Thiên Di.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY",
+        "OPEN:HUI-ZONE-SCOPE"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Cần chốt phạm vi chữ Hao giữa Song Hao (Đại Hao, Tiểu Hao) và Phá Quân trước khi biên dịch điều kiện chạy.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 6,
+          "gender": -1
+        },
+        "verifiedFunctionPalaceId": "thien_di",
+        "verifiedBranchId": 4,
+        "verifiedBranchChi": "Mão",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "discoveryId": "W12-SRC-44",
+      "suggestedUnitId": "P2:tieu_hao:tu_tuc:1",
+      "cell": "tieu_hao:tu_tuc",
+      "starId": "tieu_hao",
+      "starNameVi": "Tiểu Hao",
+      "starNameHan": "小耗",
+      "palaceId": "tu_tuc",
+      "palaceNameVi": "Tử Tức",
+      "partitionCategory": "CAT7A_TAN_BIEN_OR_PDF_BARRED_274",
+      "sourceId": "TOAN_THU_WIKISOURCE_J1",
+      "parentSourceId": "ziwei-quanshu-tradition",
+      "rightsEntryId": "WS-CONTRIB",
+      "editionTitle": "紫微斗數全書/卷一（維基文庫轉錄本）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "pinnedRevisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+      "chapter": "形性賦",
+      "locator": "卷一·形性賦（機刑殺蔭孤星論嗣續之宮加惡星忌耗句）",
+      "retrievalMethod": "search_web",
+      "verbatimExcerptZh": "機刑殺蔭孤星論嗣續之宮，加惡星忌耗，不為奇特。陀耗囚之星守父母之纏，決然破祖刑傷。",
+      "excerptLfSha256": "c485e21f3d998138921a184cd60543db4a39cbbeb38b575cc5abb9b3e6cebe66",
+      "corroboratingWitnesses": [],
+      "meaningVi": "Theo Hình Tính Phú ở quyển 1 Tử Vi Đẩu Số Toàn Thư, xét cung Tử Tức mà gặp Cơ, Hình, Sát, Ấm, Cô tinh lại gia thêm ác tinh, Kỵ và sao Hao thì sách chép là không tốt đẹp; đối chiếu Đẩu Số Chuẩn Thằng cùng quyển có dị điểm khi in câu gặp Kình, Tù, Hao, Sát thì mừng.",
+      "polarity": "DISPUTED",
+      "applicabilityConditions": "Sao Hao (trong diện Tiểu Hao / Song Hao) hội cùng ác tinh và Kỵ tại cung Tử Tức.",
+      "unresolvedOperands": [
+        "OPEN:P2-HAO-IDENTITY",
+        "OPEN:ZHUNSHENG-XI-TEXTUAL-CRUX"
+      ],
+      "candidateRequiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "contradictoryOrVariantReadings": "Giữ nguyên hai vế mâu thuẫn giữa Hình Tính Phú (bất vi kỳ đặc) và Đẩu Số Chuẩn Thằng (phùng chi tắc hỷ) để chờ khảo dị bản khắc.",
+      "schoolAttribution": {
+        "primaryTraditionId": "ziwei-quanshu-tradition",
+        "primaryTraditionLabelVi": "Hệ Tử Vi Đẩu Số Toàn Thư (đối chiếu truyền bản Wikisource và bản in Minh Nội Các Văn Khố nơi có chứng cứ)",
+        "isolationRule": "DO_NOT_MERGE_WITH_TAN_BIEN_OR_COPYRIGHTED_TRUNG_CHAU_LECTURES"
+      },
+      "natalReachabilityWitness": {
+        "witnessType": "ENGINE_CAST",
+        "input": {
+          "name": "W12",
+          "day": 1,
+          "month": 1,
+          "year": 1984,
+          "hour": 0,
+          "gender": 1
+        },
+        "verifiedFunctionPalaceId": "tu_tuc",
+        "verifiedBranchId": 10,
+        "verifiedBranchChi": "Dậu",
+        "hostStarPresent": true
+      },
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "editorialReviewStatus": "NOT_SUBMITTED_SOURCE_DISCOVERY_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "packageSha256": "e4dca48ad7086a4de815d016e25f945e230f19c9f458a43c43aedca2450a689d"
+}

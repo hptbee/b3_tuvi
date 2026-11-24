@@ -1,0 +1,1372 @@
+{
+  "schema": "b3.supporting-wave12-source-rights-triage/1",
+  "wave": "WAVE_12",
+  "track": "TRACK_A_P1_SOURCE_AUTHENTICATION_AND_RIGHTS_TRIAGE",
+  "status": "INERT_EVIDENCE_DRIVEN_TRIAGE_NO_LEGAL_OR_RELEASE_CLEARANCE",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "impersonatesRightsHolderOrPaleographer": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "releaseAuthorized": false,
+  "notLegalAdvice": "This artifact synthesizes verifiable repository hashes, edition transmission chains, observed platform terms, and provenance gaps without making legal conclusions, clearing copyright, or impersonating paleographers or rights holders.",
+  "pinnedEvidenceInputs": [
+    {
+      "path": "docs/knowledge/sources.json",
+      "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+    },
+    {
+      "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1-28-editorial-and-source-readiness-audit.v1.json",
+      "lfSha256": "c288bd5a8ecb888c2329202ae6395ac5041354136223b752281d45a6146606b9"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+      "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9"
+    },
+    {
+      "path": "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json",
+      "lfSha256": "445e7d3f18d9a78f46cb9a9ee82b58b8d96671810da7318765a0153f70d01feb"
+    },
+    {
+      "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+      "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3"
+    },
+    {
+      "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+      "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-supporting-source-discoveries.v1.json",
+      "packageSha256": "e4dca48ad7086a4de815d016e25f945e230f19c9f458a43c43aedca2450a689d",
+      "lfSha256": "5e255fead8e10dfec941743cae87b13f799e2127b82a08cc50ccc1df23ad0d1a"
+    }
+  ],
+  "antiDoubleCountingLock": {
+    "tier1Clean28CellsDisjointFromStage4": true,
+    "tier1Clean28CellsDisjointFromWave12Discoveries": true,
+    "stage4CellsDisjointFromWave12Discoveries": true,
+    "tier1Clean28Count": 28,
+    "stage4PlateGatedUnitCount": 3,
+    "stage4PlateGatedCellCount": 2,
+    "wave12NewlyDiscoveredCellCount": 44,
+    "totalDistinctCellsTriagedAcrossCohorts": 74
+  },
+  "summaryCounts": {
+    "tier1Clean28ByRightsEntry": {
+      "IZ-TRANSCRIPTION": 24,
+      "WS-CONTRIB": 4
+    },
+    "stage4PlateGatedUnits": 3,
+    "wave12NewlyDiscoveredCellsByStream": {
+      "TOAN_THU_WIKISOURCE_J1": 30,
+      "TOAN_THU_WIKISOURCE_J2_ANXING": 8,
+      "TOAN_THU_WIKISOURCE_J3": 6
+    },
+    "comparativeBoundarySourcesCount": 6,
+    "authenticatedSourcesCount": 0,
+    "clearedRightsCount": 0
+  },
+  "ownerAndHumanDecisionGates": [
+    {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "actor": "OWNER_AND_LEGAL",
+      "affects": "24 Tier-1 J2 cells + existing J2/J3 pipeline transcriptions",
+      "decisionNeeded": "Resolve whether bounded classical Quanshu spans transcribed via SylarLong/iztro (2f00e2ab0c80) are acceptable for public repo distribution given root MIT LICENSE vs page footer \"© 2025 iztro.com All rights reserved\" (RIGHTS_MATRIX IZ-TRANSCRIPTION)."
+    },
+    {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "actor": "OWNER_AND_LEGAL",
+      "affects": "4 Tier-1 Khốc/Hư J1 Q&A cells + 44 Wave 12 newly discovered J1/J2-Anxing/J3 cells",
+      "decisionNeeded": "Decide CC BY-SA 4.0 (and pre-2023 CC BY-SA 3.0 / GFDL on J2 rev 1963110 & J3 rev 2268626) attribution notice placement, share-alike boundary for segregated classical excerpts vs original Vietnamese prose, and reconciliation of sources.json \"Không chép nguyên văn\" note on ziwei-quanshu-tradition (RIGHTS_MATRIX WS-CONTRIB & QS-WORK)."
+    },
+    {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "actor": "HUMAN_PALEOGRAPHER_AND_OWNER",
+      "affects": "Stage 4 Tier-1D units P2:van_khuc:phuc_duc:1 (HW-02) and P2:thien_ma:phu_the:1,:2 (HW-06)",
+      "decisionNeeded": "Inspect NAJ 子060-0001 frames v2_f0025.jpg and v2_f0006.jpg directly to sign off glyph readings (setting expertVerified) and record NAJ attribution addendum (「国立公文書館所蔵」)."
+    },
+    {
+      "gateId": "GATE-EDITION-VARIANT-04",
+      "actor": "OWNER",
+      "affects": "Wave 12 J3 〈論男女命同異〉 6 cells + J1 〈斗數準繩〉 2 Song Hao cells",
+      "decisionNeeded": "Rule on edition display/precedence where Ming NAJ W1 (為吉 / 不佳) reverses Qing J3 & Wikisource (為凶 / 則佳), and where 〈斗數準繩〉 prints 逢之則喜 on 擎囚耗殺."
+    }
+  ],
+  "tier1Clean28Triage": [
+    {
+      "unitId": "P2:da_la:menh:1",
+      "cell": "da_la:menh",
+      "starId": "da_la",
+      "palaceId": "menh",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:1",
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palaceId": "tai_bach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:dien_trach:1",
+      "cell": "kinh_duong:dien_trach",
+      "starId": "kinh_duong",
+      "palaceId": "dien_trach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:no_boc:1",
+      "cell": "kinh_duong:no_boc",
+      "starId": "kinh_duong",
+      "palaceId": "no_boc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:quan_loc:1",
+      "cell": "kinh_duong:quan_loc",
+      "starId": "kinh_duong",
+      "palaceId": "quan_loc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:tai_bach:1",
+      "cell": "kinh_duong:tai_bach",
+      "starId": "kinh_duong",
+      "palaceId": "tai_bach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:1",
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palaceId": "no_boc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_khuc:phu_mau:1",
+      "cell": "van_khuc:phu_mau",
+      "starId": "van_khuc",
+      "palaceId": "phu_mau",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:da_la:dien_trach:1",
+      "cell": "da_la:dien_trach",
+      "starId": "da_la",
+      "palaceId": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:dien_trach:1",
+      "cell": "hoa_tinh:dien_trach",
+      "starId": "hoa_tinh",
+      "palaceId": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:phu_mau:1",
+      "cell": "hoa_tinh:phu_mau",
+      "starId": "hoa_tinh",
+      "palaceId": "phu_mau",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:thien_di:1",
+      "cell": "hoa_tinh:thien_di",
+      "starId": "hoa_tinh",
+      "palaceId": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:tat_ach:1",
+      "cell": "kinh_duong:tat_ach",
+      "starId": "kinh_duong",
+      "palaceId": "tat_ach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:linh_tinh:phuc_duc:1",
+      "cell": "linh_tinh:phuc_duc",
+      "starId": "linh_tinh",
+      "palaceId": "phuc_duc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:loc_ton:quan_loc:1",
+      "cell": "loc_ton:quan_loc",
+      "starId": "loc_ton",
+      "palaceId": "quan_loc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:loc_ton:tat_ach:1",
+      "cell": "loc_ton:tat_ach",
+      "starId": "loc_ton",
+      "palaceId": "tat_ach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:da_la:no_boc:1",
+      "cell": "da_la:no_boc",
+      "starId": "da_la",
+      "palaceId": "no_boc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:1",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palaceId": "phuc_duc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:da_la:thien_di:1",
+      "cell": "da_la:thien_di",
+      "starId": "da_la",
+      "palaceId": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:kinh_duong:thien_di:1",
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palaceId": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:loc_ton:tu_tuc:1",
+      "cell": "loc_ton:tu_tuc",
+      "starId": "loc_ton",
+      "palaceId": "tu_tuc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_xuong:dien_trach:1",
+      "cell": "van_xuong:dien_trach",
+      "starId": "van_xuong",
+      "palaceId": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_hu:menh:1",
+      "cell": "thien_hu:menh",
+      "starId": "thien_hu",
+      "palaceId": "menh",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceId": "TOAN_THU_J1_QA",
+      "committedTextPath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Quanshu juan 1 Chư Tinh Vấn Đáp Luận Khốc/Hư entry (QS-WORK) -> Chinese Wikisource 紫微斗數全書/卷一 rev 7913704 -> repo qing-ku-xu.txt (sha256 5b944e50...27b).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: Wikisource 卷一 rev 7913704 carries no PD scan link or base woodblock colophon.",
+        "NO_PAGE_LEVEL_FACSIMILE_PIN: text is contributor-keyed wikitext without linked scan frames."
+      ],
+      "rightsEvidenceSummary": "Wikimedia Terms of Use & zh.wikisource footer license contributor transcription/punctuation under CC BY-SA 4.0 and GFDL (EV-WS1-RENDER sha256 77f24993...07ec; EV-WMF-TOU sha256 c96ef93b...8832), requiring revision URL attribution and share-alike evaluation if adapted.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_SCOPE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_hu:phu_mau:1",
+      "cell": "thien_hu:phu_mau",
+      "starId": "thien_hu",
+      "palaceId": "phu_mau",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceId": "TOAN_THU_J1_QA",
+      "committedTextPath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Quanshu juan 1 Chư Tinh Vấn Đáp Luận Khốc/Hư entry (QS-WORK) -> Chinese Wikisource 紫微斗數全書/卷一 rev 7913704 -> repo qing-ku-xu.txt (sha256 5b944e50...27b).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: Wikisource 卷一 rev 7913704 carries no PD scan link or base woodblock colophon.",
+        "NO_PAGE_LEVEL_FACSIMILE_PIN: text is contributor-keyed wikitext without linked scan frames."
+      ],
+      "rightsEvidenceSummary": "Wikimedia Terms of Use & zh.wikisource footer license contributor transcription/punctuation under CC BY-SA 4.0 and GFDL (EV-WS1-RENDER sha256 77f24993...07ec; EV-WMF-TOU sha256 c96ef93b...8832), requiring revision URL attribution and share-alike evaluation if adapted.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_SCOPE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_khoc:menh:1",
+      "cell": "thien_khoc:menh",
+      "starId": "thien_khoc",
+      "palaceId": "menh",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceId": "TOAN_THU_J1_QA",
+      "committedTextPath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Quanshu juan 1 Chư Tinh Vấn Đáp Luận Khốc/Hư entry (QS-WORK) -> Chinese Wikisource 紫微斗數全書/卷一 rev 7913704 -> repo qing-ku-xu.txt (sha256 5b944e50...27b).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: Wikisource 卷一 rev 7913704 carries no PD scan link or base woodblock colophon.",
+        "NO_PAGE_LEVEL_FACSIMILE_PIN: text is contributor-keyed wikitext without linked scan frames."
+      ],
+      "rightsEvidenceSummary": "Wikimedia Terms of Use & zh.wikisource footer license contributor transcription/punctuation under CC BY-SA 4.0 and GFDL (EV-WS1-RENDER sha256 77f24993...07ec; EV-WMF-TOU sha256 c96ef93b...8832), requiring revision URL attribution and share-alike evaluation if adapted.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_SCOPE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_khoc:phu_mau:1",
+      "cell": "thien_khoc:phu_mau",
+      "starId": "thien_khoc",
+      "palaceId": "phu_mau",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceId": "TOAN_THU_J1_QA",
+      "committedTextPath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Quanshu juan 1 Chư Tinh Vấn Đáp Luận Khốc/Hư entry (QS-WORK) -> Chinese Wikisource 紫微斗數全書/卷一 rev 7913704 -> repo qing-ku-xu.txt (sha256 5b944e50...27b).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: Wikisource 卷一 rev 7913704 carries no PD scan link or base woodblock colophon.",
+        "NO_PAGE_LEVEL_FACSIMILE_PIN: text is contributor-keyed wikitext without linked scan frames."
+      ],
+      "rightsEvidenceSummary": "Wikimedia Terms of Use & zh.wikisource footer license contributor transcription/punctuation under CC BY-SA 4.0 and GFDL (EV-WS1-RENDER sha256 77f24993...07ec; EV-WMF-TOU sha256 c96ef93b...8832), requiring revision URL attribution and share-alike evaluation if adapted.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_SCOPE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_khuc:huynh_de:1",
+      "cell": "van_khuc:huynh_de",
+      "starId": "van_khuc",
+      "palaceId": "huynh_de",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_xuong:huynh_de:1",
+      "cell": "van_xuong:huynh_de",
+      "starId": "van_xuong",
+      "palaceId": "huynh_de",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "sourceId": "TOAN_THU_J2",
+      "committedTextPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Underlying Ming/Qing Quanshu juan 2 palace verses (QS-WORK) -> SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...443a) -> repo derived-juan2.txt (sha256 b824c61e...d4a7).",
+      "provenanceGaps": [
+        "UNIDENTIFIED_BASE_PRINT_EDITION: iztro ancientBook-2.html does not identify which physical Qing/modern typeset print it transcribed.",
+        "UNCOLLATED_PUNCTUATION_LAYER: modern punctuation and character normalization in iztro HTML are not collated page-by-page against an authenticated woodblock print (except where separately cross-checked against NAJ W1)."
+      ],
+      "rightsEvidenceSummary": "Root repository LICENSE grants permissive MIT (\"software and associated documentation files\", sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved\" (sha256 438d8a20...443a). Bounded classical spans + original Vietnamese analysis only.",
+      "humanReviewFlags": [
+        "OWNER_IZTRO_MIT_VS_FOOTER_ACCEPTANCE",
+        "DOMAIN_CONTRACT_ADOPTION_REQUIRED"
+      ],
+      "requiredDomainDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "sourcePolicyStatus": "POLICY_ELIGIBLE_UPON_OWNER_ADOPTION_RIGHTS_AND_AUTH_UNRESOLVED",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    }
+  ],
+  "stage4PlateGatedTriage": [
+    {
+      "unitId": "P2:thien_ma:phu_the:1",
+      "cell": "thien_ma:phu_the",
+      "starId": "thien_ma",
+      "palaceId": "phu_the",
+      "sourceId": "TOAN_THU_J3",
+      "committedTextPath": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "verifiedDiskLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "spanLfSha256": "ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "NAJ-IMAGES",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Quanshu 卷三 verse (derived-juan3.txt:518) + Ming NAJ W1 冊2 frame v2_f0006.jpg (sha256 prefix 470fa0ebc8bfa336, w1_juan4_restorations_wave13.txt:52) — gated on human paleographic sign-off HW-06 and non-J2 locator policy.",
+      "provenanceGaps": [
+        "HUMAN_PALEOGRAPHIC_SIGNOFF_PENDING: expertVerified remains false on external NAJ IIIF plate crop (HW-02 / HW-06).",
+        "NON_J2_LOCATOR_SCOPE_GATED: requires explicit Owner authorization for J3 / W1 Juan 4 restoration locators."
+      ],
+      "rightsEvidenceSummary": "NAJ Digital Archive catalogue metadata is CC0 1.0 (EV-NAJ-ITEM-1078787 sha256 79445143...ba3b) and digitised material images allow free commercial/non-commercial reproduction and redistribution without application (EV-NAJ-SECONDARY-USE sha256 ad98ef4a...dd1e), with recommended credit 「国立公文書館所蔵」; source-identity.json remains frozen until Owner addendum.",
+      "humanReviewFlags": [
+        "HUMAN_PLATE_VERIFICATION_HW_06",
+        "OWNER_NON_J2_LOCATOR_AUTHORIZATION",
+        "OWNER_NAJ_ATTRIBUTION_ADDENDUM"
+      ],
+      "sourcePolicyStatus": "BLOCKED_ON_HUMAN_PLATE_SIGNOFF_AND_OWNER_SCOPE_GATE",
+      "expertVerified": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:thien_ma:phu_the:2",
+      "cell": "thien_ma:phu_the",
+      "starId": "thien_ma",
+      "palaceId": "phu_the",
+      "sourceId": "NAJ_W1_JUAN4_RESTORATION",
+      "committedTextPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+      "verifiedDiskLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+      "spanLfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "NAJ-IMAGES",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Quanshu 卷三 verse (derived-juan3.txt:518) + Ming NAJ W1 冊2 frame v2_f0006.jpg (sha256 prefix 470fa0ebc8bfa336, w1_juan4_restorations_wave13.txt:52) — gated on human paleographic sign-off HW-06 and non-J2 locator policy.",
+      "provenanceGaps": [
+        "HUMAN_PALEOGRAPHIC_SIGNOFF_PENDING: expertVerified remains false on external NAJ IIIF plate crop (HW-02 / HW-06).",
+        "NON_J2_LOCATOR_SCOPE_GATED: requires explicit Owner authorization for J3 / W1 Juan 4 restoration locators."
+      ],
+      "rightsEvidenceSummary": "NAJ Digital Archive catalogue metadata is CC0 1.0 (EV-NAJ-ITEM-1078787 sha256 79445143...ba3b) and digitised material images allow free commercial/non-commercial reproduction and redistribution without application (EV-NAJ-SECONDARY-USE sha256 ad98ef4a...dd1e), with recommended credit 「国立公文書館所蔵」; source-identity.json remains frozen until Owner addendum.",
+      "humanReviewFlags": [
+        "HUMAN_PLATE_VERIFICATION_HW_06",
+        "OWNER_NON_J2_LOCATOR_AUTHORIZATION",
+        "OWNER_NAJ_ATTRIBUTION_ADDENDUM"
+      ],
+      "sourcePolicyStatus": "BLOCKED_ON_HUMAN_PLATE_SIGNOFF_AND_OWNER_SCOPE_GATE",
+      "expertVerified": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "unitId": "P2:van_khuc:phuc_duc:1",
+      "cell": "van_khuc:phuc_duc",
+      "starId": "van_khuc",
+      "palaceId": "phuc_duc",
+      "sourceId": "W1_NAJ",
+      "committedTextPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+      "verifiedDiskLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+      "spanLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "NAJ-OBJECT",
+        "NAJ-IMAGES",
+        "NAJ-METADATA",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "NAJ 内閣文庫 Ming print 新鋟希夷陳先生紫微斗數全書 (子060-0001) 冊2 frame v2_f0025.jpg (sha256 prefix 63a473e8936c6ead) vs Qing J2:806-807 lacuna — gated on human paleographic sign-off HW-02.",
+      "provenanceGaps": [
+        "HUMAN_PALEOGRAPHIC_SIGNOFF_PENDING: expertVerified remains false on external NAJ IIIF plate crop (HW-02 / HW-06).",
+        "NON_J2_LOCATOR_SCOPE_GATED: requires explicit Owner authorization for J3 / W1 Juan 4 restoration locators."
+      ],
+      "rightsEvidenceSummary": "NAJ Digital Archive catalogue metadata is CC0 1.0 (EV-NAJ-ITEM-1078787 sha256 79445143...ba3b) and digitised material images allow free commercial/non-commercial reproduction and redistribution without application (EV-NAJ-SECONDARY-USE sha256 ad98ef4a...dd1e), with recommended credit 「国立公文書館所蔵」; source-identity.json remains frozen until Owner addendum.",
+      "humanReviewFlags": [
+        "HUMAN_PLATE_VERIFICATION_HW_02",
+        "OWNER_NON_J2_LOCATOR_AUTHORIZATION",
+        "OWNER_NAJ_ATTRIBUTION_ADDENDUM"
+      ],
+      "sourcePolicyStatus": "BLOCKED_ON_HUMAN_PLATE_SIGNOFF_AND_OWNER_SCOPE_GATE",
+      "expertVerified": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    }
+  ],
+  "wave12SourceStreamsTriage": [
+    {
+      "streamId": "TOAN_THU_WIKISOURCE_J1",
+      "coveredWave12CellCount": 30,
+      "coveredCells": [
+        "bach_ho:phu_the",
+        "bach_ho:thien_di",
+        "bat_toa:menh",
+        "bat_toa:quan_loc",
+        "dai_hao:phu_mau",
+        "dai_hao:phu_the",
+        "dai_hao:quan_loc",
+        "dai_hao:thien_di",
+        "dai_hao:tu_tuc",
+        "dao_hoa:menh",
+        "dieu_khach:menh",
+        "dieu_khach:phu_the",
+        "hong_loan:menh",
+        "tam_thai:menh",
+        "tam_thai:quan_loc",
+        "tang_mon:menh",
+        "tang_mon:phu_the",
+        "thai_tue:phu_mau",
+        "thien_dieu:phu_the",
+        "thien_hinh:dien_trach",
+        "thien_hinh:quan_loc",
+        "thien_hinh:tat_ach",
+        "thien_hinh:thien_di",
+        "thien_ma:quan_loc",
+        "thien_ma:tai_bach",
+        "tieu_hao:phu_mau",
+        "tieu_hao:phu_the",
+        "tieu_hao:quan_loc",
+        "tieu_hao:thien_di",
+        "tieu_hao:tu_tuc"
+      ],
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Classical 紫微斗數全書 卷一 fu verses, treatises, and star Q&A (QS-WORK, Luo Hongxian preface dated Jiajing Gengxu 1550; attribution debated per Chen Chao-Yin 2021 sha256 17d0089c...e63e) -> Chinese Wikisource 紫微斗數全書/卷一 (oldid=7913704, MediaWiki sha1 b13e1db3...e206). Cross-collated against NAJ Ming W1 w1_gusui_G.txt and Qing derived-juan3.txt on overlapping verses.",
+      "corroboratingBibliographicEvidence": [
+        "RIGHTS_MATRIX EV-WS1-RENDER (oldid=7913704, sha256 77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec)",
+        "NAJ Ming W1 子060-0001 w1_gusui_G.txt lines 169-170, 223, 226 (corroborating Thái Vi Phú & Cốt Tủy Phú clauses, exposing 官府 vs 官符 glyph variant)",
+        "Chen Chao-Yin (2021) 成大中文學報 75:33-74 (7502.pdf sha256 17d0089c...e63e) on Ming/Qing Quanshu edition lineage"
+      ],
+      "provenanceGaps": [
+        "UNIDENTIFIED_WIKISOURCE_EXEMPLAR: Wikisource 卷一 does not name the modern or Qing print exemplar transcribed by contributors and carries no scan-backed proofread layer.",
+        "VARIANT_DIVERGENCE_WITH_MING_W1: minor lexical differences (e.g. 官符 vs W1 官府; Đẩu Số Chuẩn Thằng 逢之則喜 crux) require edition-priority ruling."
+      ],
+      "rightsEvidenceSummary": "Wikisource contributor transcription/punctuation is offered under CC BY-SA 4.0 and GFDL (EV-WS-COPYRIGHT sha256 03342144...ffd0; EV-WMF-TOU sha256 c96ef93b...8832). Public GitHub repo (EV-GH-REPO: visibility=public, license=null) requires Owner decision on CC BY-SA attribution notice and share-alike boundary between segregated classical excerpts and original Vietnamese prose.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_DECISION",
+        "OWNER_RECONCILE_SOURCES_JSON_KHONG_CHEP_NGUYEN_VAN_NOTE",
+        "HUMAN_TEXTUAL_COLLATION_ON_ZHUNSHENG_XI_CRUX"
+      ],
+      "sourcePolicyStatus": "DISCOVERED_INERT_AWAITING_OWNER_SOURCE_AND_CONTRACT_RULING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "streamId": "TOAN_THU_WIKISOURCE_J2_ANXING",
+      "coveredWave12CellCount": 8,
+      "coveredCells": [
+        "benh_phu:menh",
+        "dai_hao:menh",
+        "hi_than:menh",
+        "phi_liem:menh",
+        "phuc_binh:menh",
+        "tau_thu:menh",
+        "thien_hy:menh",
+        "tieu_hao:menh"
+      ],
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "NAJ-OBJECT",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Classical 紫微斗數全書 卷二 pre-palace placement verses 〈安紅鸞天喜訣〉 & 〈安十二宮太歲殺祿訣〉 (omitted from derived-juan2.txt J2:553-847 palace section) -> Chinese Wikisource 紫微斗數全書/卷二 (oldid=1963110, 2020-09-04, MediaWiki sha1 0e567caa...b400), corroborated star-by-star against Ming NAJ W1 子060-0001 卷三 frame 84R (w1_juan3_K.txt:153-161).",
+      "corroboratingBibliographicEvidence": [
+        "RIGHTS_MATRIX EV-WS2-RENDER (oldid=1963110, sha256 747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f)",
+        "Ming NAJ W1 子060-0001 w1_juan3_K.txt lines 153-161 (confirming 飛廉屬火主孤 for Wikisource 蜚廉主弧, 小耗錢財大耗退祖, 奏書屬金主福祿, 喜神屬火主喜氣, 伏兵屬火主口舌, 病符主病)"
+      ],
+      "provenanceGaps": [
+        "PRE_2023_WMF_TOU_REVISION: oldid=1963110 was edited 2020-09-04 under the 2014-2023 Wikimedia Terms of Use (CC BY-SA 3.0 + GFDL at contribution time vs current 4.0 site footer).",
+        "RING_SYSTEM_MAPPING_BENH_PHU: Quanshu 卷二 places 病符 inside the Lộc Tồn / Bác Sĩ 12-star verse whereas Vietnamese Nam Phái places benh_phu in the Thái Tuế ring."
+      ],
+      "rightsEvidenceSummary": "Governed by RIGHTS_MATRIX WS-CONTRIB (CC BY-SA 3.0/4.0 + GFDL contributor layer); Ming W1 corroborating witness is governed by NAJ-OBJECT / NAJ-IMAGES / NAJ-METADATA.",
+      "humanReviewFlags": [
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_DECISION",
+        "OWNER_BOSHI_RING_MENH_SCOPE_AND_BENH_PHU_RING_IDENTITY"
+      ],
+      "sourcePolicyStatus": "DISCOVERED_INERT_AWAITING_OWNER_SOURCE_AND_CONTRACT_RULING",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    },
+    {
+      "streamId": "TOAN_THU_WIKISOURCE_J3",
+      "coveredWave12CellCount": 6,
+      "coveredCells": [
+        "dao_hoa:dien_trach",
+        "dao_hoa:phu_the",
+        "dao_hoa:tai_bach",
+        "dao_hoa:tu_tuc",
+        "thien_hinh:phu_the",
+        "thien_hinh:tai_bach"
+      ],
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "IZ-TRANSCRIPTION",
+        "NAJ-OBJECT",
+        "NAJ-IMAGES",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionAndTransmissionChain": "Classical 紫微斗數全書 卷三 〈論男女命同異〉 -> Chinese Wikisource 紫微斗數全書/卷三 (oldid=2268626, 2023-03-15, MediaWiki sha1 c66d7a54...f4a3), cross-collated against Qing derived-juan3.txt:99 and Ming NAJ W1 子060-0001 卷五 frame 32R (w1_juan5a_I.txt:66-71).",
+      "corroboratingBibliographicEvidence": [
+        "RIGHTS_MATRIX EV-WS3-RENDER (oldid=2268626, sha256 4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4)",
+        "Qing derived-juan3.txt line 99 (lfSha256 bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b, reading 若桃花刑殺要敗絕空亡為兇)",
+        "Ming NAJ W1 w1_juan5a_I.txt lines 66-71 (lfSha256 5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198, reading 若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳)"
+      ],
+      "provenanceGaps": [
+        "POLARITY_REVERSING_EDITION_SPLIT: Ming NAJ W1 reads 為吉 / 不佳 whereas Qing J3 & Wikisource read 為凶(兇) / 則佳 on the exact same clause.",
+        "PRE_2023_WMF_TOU_REVISION: oldid=2268626 (2023-03-15) predates the June 7, 2023 Wikimedia ToU update."
+      ],
+      "rightsEvidenceSummary": "Wikisource layer governed by WS-CONTRIB (CC BY-SA 3.0/4.0 + GFDL); Qing J3 governed by IZ-TRANSCRIPTION; Ming W1 governed by NAJ-OBJECT / NAJ-IMAGES.",
+      "humanReviewFlags": [
+        "OWNER_MING_W1_VS_QING_J3_EDITION_PRECEDENCE_DECISION",
+        "OWNER_WIKISOURCE_CC_BY_SA_ATTRIBUTION_AND_SHAREALIKE_DECISION"
+      ],
+      "sourcePolicyStatus": "DISCOVERED_INERT_DISPUTED_MING_VS_QING_VARIANT",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "releaseAuthorized": false
+    }
+  ],
+  "comparativeBoundarySourcesTriage": [
+    {
+      "boundarySourceId": "SHIDIANGUJI_SDZJ0170_BAOHETANG",
+      "title": "識典古籍 SDZJ0170《紫微斗數全書》（題明・葆和堂本粗校 OCR）",
+      "url": "https://www.shidianguji.com/book/SDZJ0170",
+      "editionAndTransmission": "4-juan structure matching Qing Quanshu (NOT 7-juan NAJ Ming W1); platform labels text as 粗校 (rough unverified OCR) with inaccessible/blurred underlying scan verification in WAVE2_RESEARCH_2026-11-13.md.",
+      "rightsAndTermsObservation": "Platform Terms of Use & modern rough-OCR layer unverified; zero verbatim text copied into Wave 12 discoveries.",
+      "triageDisposition": "BOUNDARY_REFERENCE_ONLY_NOT_USED_AS_PRIMARY_WITNESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "boundarySourceId": "TOYO_BUNKO_VII_3_157_QUANJI",
+      "title": "東洋文庫漢籍分類目錄 VII-3-157（106001887）《紫微斗數全集》不分卷一冊（鈔本）",
+      "url": "https://kanseki.toyobunko.or.jp/",
+      "editionAndTransmission": "Resolved in toyo-bunko-jielan-research-v2 (REC-TB-02): manuscript copy (鈔本), 1 volume, hasImage=false; physical identity link to Chen Chao-Yin (2021) p. 60 Row 3 remains unverified.",
+      "rightsAndTermsObservation": "Toyo Bunko site notice states 無断利用禁止 (unauthorized reproduction prohibited); metadata cited only.",
+      "triageDisposition": "CATALOG_METADATA_ONLY_NO_FULLTEXT_ACCESS",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "boundarySourceId": "HEART_ONE_HALL_2016_JIELAN_WEB_CHAIN",
+      "title": "《紫微斗數捷覽》心一堂 2016 點校合刊本（ISBN 9789888317127）及衍生網頁（shixingji.club / qiankunyoushu.com）",
+      "url": "https://www.shixingji.club/doc/124.html",
+      "editionAndTransmission": "Modern punctuated 2-volume commercial edition by SunZhun/Heart-One Hall (Hong Kong, 2016) supplementing a 卷五 from another collection; mirrored downstream on shixingji.club and qiankunyoushu.com (contains 《天魁》：利見大人 / 《天鉞》：得朋之助 under 遷移).",
+      "rightsAndTermsObservation": "Modern editorial punctuation, collation, and supplemented compilation carry active commercial publisher claims (ISBN 9789888317127).",
+      "triageDisposition": "QUARANTINED_FROM_VERBATIM_INGESTION_NEEDS_PHYSICAL_FACSIMILE_INSPECTION",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "boundarySourceId": "DESTINY_TO_122653_QUANJI_J3_FORUM_TRANSCRIPTION",
+      "title": "DestinyNet 命理網 2009 工作轉錄帖《紫微斗數全集卷三》（post 1135494）",
+      "url": "https://destiny.to/ubbthreads/ubbthreads.php/topics/122653",
+      "editionAndTransmission": "2009 forum transcription by user ILOVELIYU of〈論身命十二宮吉凶星訣便覽〉; lacks facsimile images or verifiable woodblock colophon.",
+      "rightsAndTermsObservation": "Forum user contribution + site terms unverified; not used for any of the 44 Wave 12 cell claims.",
+      "triageDisposition": "SECONDARY_WORKING_LEAD_EXCLUDED_FROM_CANONICAL_DISCOVERIES",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "boundarySourceId": "WIKISOURCE_DZ1485_XU_DAOZANG",
+      "title": "明萬曆《續道藏》本《紫微斗數》三卷（DZ1485，十八飛星體系）",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "editionAndTransmission": "Ming Wanli Daoist Canon 3-juan text belonging to the 18-flying-star (十八飛星) system rather than the Chen Xiyi Quanshu 14-major-star system.",
+      "rightsAndTermsObservation": "Wikisource CC BY-SA 4.0 / GFDL contributor layer, but doctrinally incompatible star formulas.",
+      "triageDisposition": "HARD_BARRED_BY_DOMAIN_SYSTEM_MISMATCH",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    {
+      "boundarySourceId": "TAN_BIEN_AND_TRUNG_CHAU_MODERN_SECONDARY",
+      "title": "Vân Đằng Thái Thứ Lang《Tử Vi Đẩu Số Tân Biên》(T1) & 王亭之《中州派紫微斗數講義》",
+      "url": "https://tuvisonkhiem.vn/thu-vien/sach/tu-vi-dau-so-tan-bien/",
+      "editionAndTransmission": "Mid-20th-century Vietnamese textbook (1956 cover / 1981 Đại Nam / 2012 NXB Thời đại / 2014 InDesign PDF) and late-20th-century Hong Kong/Taiwanese Zhongzhou lectures (OCLC 25352777 / 25352894).",
+      "rightsAndTermsObservation": "Governed by RIGHTS_MATRIX T1-WORK / T1-PDF2014 / T1-ED2012 / T1-IA2017 (\"Không chép nguyên văn\", OD-SRC-TB-01) and modern copyright on Vương Đình Chi publications.",
+      "triageDisposition": "BARRED_FROM_VERBATIM_EXTRACTION_METADATA_COMPARISON_ONLY",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    }
+  ],
+  "packageSha256": "30a53a792164f86a5962cff9bd140a3a1f3f9fc514599f6884c2c6d3c28713a1"
+}
