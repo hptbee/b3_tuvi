@@ -1,15 +1,16 @@
-# Wave 12 Supporting-Star Contextual Candidate Batches (`R1A` & `R1B`)
+# Wave 12 Supporting-Star Contextual Candidate Batches (`R1A`, `R1B` & `R1C / R2`)
 
-> **Governance Lock (`INERT` / `WITHHELD`):** All 20 candidates across [`batch-r1-qing-qa-palace-clauses.v1.json`](batch-r1-qing-qa-palace-clauses.v1.json) and [`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) are strictly `publication: "WITHHELD"`, `registrationStatus: "NOT_REGISTERED"`, `registeredInV3Release: false`, `interpretationAllowed: false`, `sourceAuthentication: "UNRESOLVED"`, and `rights: "UNRESOLVED"`. No candidate is registered in `v3-release.v1.json` or served on public interpretation routes.
+> **Governance Lock (`INERT` / `WITHHELD`):** All 38 candidates across [`batch-r1-qing-qa-palace-clauses.v1.json`](batch-r1-qing-qa-palace-clauses.v1.json), [`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json), and [`batch-r1-track-a-phase2-expansion.v1.json`](batch-r1-track-a-phase2-expansion.v1.json) are strictly `publication: "WITHHELD"`, `registrationStatus: "NOT_REGISTERED"`, `registeredInV3Release: false`, `interpretationAllowed: false`, `sourceAuthentication: "UNRESOLVED"`, and `rights: "UNRESOLVED"`. No candidate is registered in `v3-release.v1.json` or served on public interpretation routes.
 
 ## Pipeline Accounting & Disjointness Proof
 
 - **Baseline classical supporting pipeline:** `178` cells (33 released on `main` + 105 Anti 2 prepared + 40 Anti 3 `Q1..Q4` cells in [`ownership-and-948-cell-partition.v1.json`](../supporting-150-expansion-anti3/ownership-and-948-cell-partition.v1.json)).
 - **Quarantined / Barred / Mathematically Unreachable cells excluded:** `43` cells (`OD-SUP-KV-01` Point 2 12 cells, pediatric `Xiaoer` 4 cells, P0 retracted 5 cells, and fixed-seat unreachable `thien_thuong` / `thien_su` non-`no_boc` / non-`tat_ach` 22 cells), plus strict compliance with `OD-SRC-TB-01` (zero Tân Biên / external PDF text) and Wave 13/14 classical homonym guardrails (`GR-01`..`GR-07`).
-- **Wave 12 net-new classical cells produced:** `20` distinct net-new cells (`0` overlap with the 178 existing cells; lifts classical supporting pipeline from `178` to `198 / 948`).
+- **Wave 12 net-new classical cells produced:** `38` distinct net-new cells (`0` overlap with the 178 existing cells; lifts classical supporting pipeline from `178` to `216 / 948`).
 - **Batch Digests:**
-  - [`batch-r1-qing-qa-palace-clauses.v1.json`](batch-r1-qing-qa-palace-clauses.v1.json) (`10` cells / `10` units): `packageSha256 = bb6125e81d2857651a3a7d60ed9b60d9a1401a9217729cd9ea47db5a1e59fe7a`
-  - [`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) (`10` cells / `10` units): `packageSha256 = fb8c60e5a324940ec51a7be061c9af92533ffbf1388277f2feea50cd6f11251e`
+  - [`batch-r1-qing-qa-palace-clauses.v1.json`](batch-r1-qing-qa-palace-clauses.v1.json) (`10` cells / `10` units, Phase 1): `packageSha256 = 72b63071a45681858ec688769706efa7e148b91c735f18e3978126f97f012bfa`
+  - [`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) (`10` cells / `10` units, Phase 1): `packageSha256 = 8954b5ff9236ad91c1354ed0c926b28d979bfa835a312bc651dca2312f0ed683`
+  - [`batch-r1-track-a-phase2-expansion.v1.json`](batch-r1-track-a-phase2-expansion.v1.json) (`18` cells / `18` units, Phase 2 ingested from Track A `8e7eb92a`): `packageSha256 = f4bb10ebf565f7e763a136f0e984354ae903a78927dc9b9670cafe1d2631ab1a`
 
 ## Batch R1A — `batch-r1-qing-qa-palace-clauses.v1.json` (10 Net-New Cells)
 
@@ -40,6 +41,29 @@
 | 8 | `P2:tieu_hao:menh:1` | `tieu_hao:menh` | `TOAN_THU_J2` | [derived-juan2.txt](../../../../docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt) L528 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 9 | `P2:dai_hao:quan_loc:1` | `dai_hao:quan_loc` | `NAJ_W1` | [w1_tongyuan_H.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt) L84 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 | 10 | `P2:dai_hao:thien_di:1` | `dai_hao:thien_di` | `NAJ_W1` | [w1_tongyuan_H.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt) L47 | `MDC-SUPCTX/1#SUP-ZONE, MDC-SUPSET/1#SUP-SHA` | `WITHHELD` |
+
+## Batch R1C / R2 — `batch-r1-track-a-phase2-expansion.v1.json` (18 Net-New Cells, Phase 2 Track A Ingestion)
+
+| # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `P2:benh_phu:menh:1` | `benh_phu:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L159 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 2 | `P2:hi_than:menh:1` | `hi_than:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L158 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 3 | `P2:phi_liem:menh:1` | `phi_liem:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L157 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 4 | `P2:phuc_binh:menh:1` | `phuc_binh:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L158 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 5 | `P2:tau_thu:menh:1` | `tau_thu:menh` | `NAJ_W1` | [w1_juan3_K.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt) L157 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 6 | `P2:dao_hoa:menh:1` | `dao_hoa:menh` | `NAJ_W1` | [w1_dingju_C.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 7 | `P2:dao_hoa:phu_the:1` | `dao_hoa:phu_the` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 8 | `P2:dao_hoa:tu_tuc:1` | `dao_hoa:tu_tuc` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 9 | `P2:dao_hoa:tai_bach:1` | `dao_hoa:tai_bach` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 10 | `P2:dao_hoa:dien_trach:1` | `dao_hoa:dien_trach` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 11 | `P2:thien_hinh:phu_the:1` | `thien_hinh:phu_the` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 12 | `P2:thien_hinh:tai_bach:1` | `thien_hinh:tai_bach` | `TOAN_THU_J3` | [derived-juan3.txt](../../../../docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt) L99 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 13 | `P2:tieu_hao:quan_loc:1` | `tieu_hao:quan_loc` | `NAJ_W1` | [w1_gusui_G.txt](../../../../docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt) L223 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 14 | `P2:tieu_hao:thien_di:1` | `tieu_hao:thien_di` | `TOAN_THU_QING_QA` | [qa-that_sat-excerpt.txt](../../../../docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt) L3 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 15 | `P2:thien_ma:quan_loc:1` | `thien_ma:quan_loc` | `TOAN_THU_QING_QA` | [qa-ziwei-excerpt.txt](../../../../docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt) L3 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 16 | `P2:thien_ma:tai_bach:1` | `thien_ma:tai_bach` | `TOAN_THU_QING_QA` | [qa-vu_khuc-excerpt.txt](../../../../docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt) L3 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 17 | `P2:thien_dieu:phu_the:1` | `thien_dieu:phu_the` | `TOAN_THU_J1_FAWEI` | [juan1-fawei-excerpt.txt](../../../../docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt) L14 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
+| 18 | `P2:thien_hy:menh:1` | `thien_hy:menh` | `NAJ_W1` | [w1_juan3_f79_C.txt](../../../../docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt) L8-9 | `MDC-SUPCTX/1#SUP-ZONE` | `WITHHELD` |
 
 ## Deterministic Build & Verification
 

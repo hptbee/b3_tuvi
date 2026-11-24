@@ -1,18 +1,25 @@
 #!/usr/bin/env node
 /**
- * Deterministic generator & verifier for Wave 12 Supporting-Star Contextual Candidate Production (Track B):
+ * Deterministic generator & verifier for Wave 12 Supporting-Star Contextual Candidate Production (Track B — Phase 1 + Phase 2):
  *   - Batch R1A (`batch-r1-qing-qa-palace-clauses.v1.json`, 10 distinct net-new cells / 10 units):
  *       TOAN_THU_QING_QA (Chu Tinh Van Dap Luan: Thai Am, Cu Mon, Liem Trinh, That Sat, Thien Dieu)
  *       supporting-star x functional-palace clauses outside the 178-cell pipeline.
  *   - Batch R1B (`batch-r1-w1-j2-palace-and-ring-clauses.v1.json`, 10 distinct net-new cells / 10 units):
  *       Ming NAJ W1 (Thai Vi Phu, Cot Tuy Phu, Thap Tu Tinh, Thong Nguyen) & TOAN_THU_J2
  *       supporting-star x functional-palace clauses outside the 178-cell pipeline.
+ *   - Batch R1C / R2 (`batch-r1-track-a-phase2-expansion.v1.json`, 18 distinct net-new cells / 18 units):
+ *       Phase 2 ingestion from Track A (`8e7eb92a945042f0f5c5a269f62502d3481753dd`,
+ *       `wave12-supporting-source-discoveries.v1.json`) backed by disk-verified committed primary classical texts
+ *       (`w1_juan3_K.txt`, `w1_dingju_C.txt`, `w1_gusui_G.txt`, `w1_juan3_f79_C.txt`, `derived-juan3.txt`,
+ *       `qa-that_sat-excerpt.txt`, `qa-ziwei-excerpt.txt`, `qa-vu_khuc-excerpt.txt`, `juan1-fawei-excerpt.txt`)
+ *       and preserving Ming `W1` vs Qing `J3`/Wikisource textual & polarity variant disclosures.
  *
- * Total net-new cells added in Track B: 20 distinct classical cells (lifting classical pipeline 178 -> 198 / 948),
- * with 0 overlap against the 178 existing pipeline cells and 0 overlap against all 43 barred/quarantined/unreachable cells.
+ * Total net-new cells added in Track B: 38 distinct classical cells (lifting classical pipeline 178 -> 216 / 948),
+ * with 0 overlap against the 178 existing pipeline cells and 0 overlap against all 43 barred/quarantined/unreachable cells
+ * and Wave 13/14 classical homonym guardrails (`GR-01`..`GR-07`).
  * Strictly INERT & WITHHELD: publication="WITHHELD", registrationStatus="NOT_REGISTERED",
  * registeredInV3Release=false, interpretationAllowed=false, sourceAuthentication="UNRESOLVED", rights="UNRESOLVED".
- * All witnesses use numeric gender (1 | -1) validated via validateChartInput + normalizedChartCastOf.
+ * All 76 witnesses use numeric gender (1 | -1) validated via validateChartInput + normalizedChartCastOf.
  */
 
 import crypto from 'node:crypto';
@@ -21,10 +28,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { validateChartInput } from '../../../../backend/src/engine/chartInput.js';
+import { getStarById } from '../../../../backend/src/engine/starCatalog.js';
 import { DK, SUPPORTING_REACHABLE_DECISION_KEYS } from '../../../../backend/src/knowledge/semantics/domainContracts/contracts.js';
 import { evaluateSupportingPendingUnit } from '../../../../backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js';
+import { personalPredictionHits } from '../../../../backend/src/knowledge/semantics/personalPrediction.js';
 import { canonicalJson } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { J2_604_NOTICE, SECTION_SCOPE_NOTICES } from '../../../../backend/src/knowledge/v3Release/sectionScopeNotices.js';
+import { rightsWordingIn, validPublicEditorial } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import { V3_DOMAIN_AUTHORITY_V2_BASE, loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { createChartCastCache, preflightSupportingBatches } from '../../../../scripts/release/preflight-supporting-batches.mjs';
 
@@ -35,7 +45,11 @@ export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const CANDIDATES_DIR = __dirname;
 export const R1A_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r1-qing-qa-palace-clauses.v1.json');
 export const R1B_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r1-w1-j2-palace-and-ring-clauses.v1.json');
+export const R1C_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r1-track-a-phase2-expansion.v1.json');
 export const README_PATH = path.join(CANDIDATES_DIR, 'README.md');
+export const TRACK_A_DISCOVERY_COMMIT = '8e7eb92a945042f0f5c5a269f62502d3481753dd';
+export const TRACK_A_DISCOVERY_PACKAGE_SHA256 = '7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f';
+
 export const PARTITION_PATH = path.join(
   REPO_ROOT,
   'docs/engineering/release-preparation/supporting-150-expansion-anti3/ownership-and-948-cell-partition.v1.json',
@@ -60,23 +74,37 @@ export const Q4_BATCH_PATH = path.join(
 const QA_AM_REL = 'docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt';
 const QA_CU_MON_REL = 'docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt';
 const QA_LIEM_TRINH_REL = 'docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt';
+const QA_VU_KHUC_REL = 'docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt';
 const QA_THAT_SAT_REL = 'docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt';
+const QA_ZIWEI_REL = 'docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt';
+const JUAN1_FAWEI_REL = 'docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt';
 const QING_DIEU_REL = 'docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt';
+const W1_DINGJU_C_REL = 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt';
 const W1_GUSUI_G_REL = 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt';
+const W1_JUAN3_K_REL = 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt';
+const W1_JUAN3_F79_C_REL = 'docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt';
 const W1_SHISI_A_REL = 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt';
 const W1_TONGYUAN_H_REL = 'docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt';
 const J2_REL = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
+const J3_REL = 'docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt';
 
 export const ALL_SOURCE_FILES = Object.freeze([
   QA_AM_REL,
   QA_CU_MON_REL,
   QA_LIEM_TRINH_REL,
+  QA_VU_KHUC_REL,
   QA_THAT_SAT_REL,
+  QA_ZIWEI_REL,
+  JUAN1_FAWEI_REL,
   QING_DIEU_REL,
+  W1_DINGJU_C_REL,
   W1_GUSUI_G_REL,
+  W1_JUAN3_K_REL,
+  W1_JUAN3_F79_C_REL,
   W1_SHISI_A_REL,
   W1_TONGYUAN_H_REL,
   J2_REL,
+  J3_REL,
 ]);
 
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
@@ -107,11 +135,20 @@ const STAR_NAME_VI = Object.freeze({
   bach_ho: 'Bạch Hổ',
   tang_mon: 'Tang Môn',
   dieu_khach: 'Điếu Khách',
-  quan_phu_f9: 'Quan Phủ (vòng Thái Tuế)',
+  quan_phu_f9: 'Quan Phù (vòng Thái Tuế)',
   hong_loan: 'Hồng Loan',
+  thien_hy: 'Thiên Hỷ',
   thien_hinh: 'Thiên Hình',
+  thien_dieu: 'Thiên Diêu',
+  thien_ma: 'Thiên Mã',
+  dao_hoa: 'Đào Hoa',
   dai_hao: 'Đại Hao',
   tieu_hao: 'Tiểu Hao',
+  benh_phu: 'Bệnh Phù',
+  hi_than: 'Hỉ Thần',
+  phi_liem: 'Phi Liêm',
+  phuc_binh: 'Phục Binh',
+  tau_thu: 'Tấu Thư',
 });
 
 const SCHOOL_PROFILES = Object.freeze({
@@ -119,6 +156,11 @@ const SCHOOL_PROFILES = Object.freeze({
     profileId: 'toan-thu-qing-qa-host',
     schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (Chư Tinh Vấn Đáp Luận, bản đời Thanh)',
     editionId: 'toan-thu-qing-qa-v1',
+  }),
+  TOAN_THU_J1_FAWEI: Object.freeze({
+    profileId: 'toan-thu-juan1-fawei-host',
+    schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (Phát Vi Luận, quyển 1)',
+    editionId: 'toan-thu-juan1-fawei-v1',
   }),
   NAJ_W1: Object.freeze({
     profileId: 'toan-thu-naj-w1-ming',
@@ -129,6 +171,11 @@ const SCHOOL_PROFILES = Object.freeze({
     profileId: 'toan-thu-juan2-host',
     schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (quyển 2)',
     editionId: 'derived-juan2-foundational-v1',
+  }),
+  TOAN_THU_J3: Object.freeze({
+    profileId: 'toan-thu-juan3-host',
+    schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (quyển 3, đối chiếu dị bản Minh – Thanh)',
+    editionId: 'derived-juan3-foundational-v1',
   }),
 });
 
@@ -169,18 +216,22 @@ export const R1A_SPECS = Object.freeze([
     endLine: 5,
     clause: '此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI', 'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE'],
+    extraBlocked: [
+      'HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI',
+      'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE',
+      'UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE',
+    ],
     unresolvedKey: 'THAI_AM_WIFE_STAR_SHIHUI_AND_BACH_HO_TANG_DIEU_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu.',
+      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê).',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc; tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện thê thất.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc (sao chủ về người vợ, không gọi trực tiếp tên cung Phu Thê trong câu); tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện người vợ.',
     ],
-    conditionExtra: 'Câu nguồn đặt trong mạch Thái Âm làm sao chủ về thê thất khi mất sáng bị chế khắc và hội gặp nhóm Bạch Hổ, Tang Môn, Điếu Khách.',
-    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị tách vế Thái Âm làm thê túc bị mất sáng chế khắc và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách tại cung Phu Thê.',
+    conditionExtra: 'Câu nguồn đặt trong mạch Thái Âm làm thê túc (chưa nêu trực tiếp tên cung Phu Thê) khi mất sáng bị chế khắc và hội gặp nhóm Bạch Hổ, Tang Môn, Điếu Khách.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc ánh xạ mệnh đề Thái Âm làm thê túc sang cung Phu Thê, điều kiện Thái Âm mất sáng chế khắc và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách.',
     cautionVi: 'Đây là lời nhắc truyền thống trong đoạn hỏi–đáp về Thái Âm, mang tính đối chiếu cổ thư và không đưa ra kết luận về gia đạo của một cá nhân.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Thái Âm.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 18, gender: 1, branchId: 2, branchName: 'Sửu' },
@@ -195,18 +246,22 @@ export const R1A_SPECS = Object.freeze([
     endLine: 5,
     clause: '此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI', 'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE'],
+    extraBlocked: [
+      'HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI',
+      'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE',
+      'UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE',
+    ],
     unresolvedKey: 'THAI_AM_WIFE_STAR_SHIHUI_AND_BACH_HO_TANG_DIEU_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu.',
+      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê).',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc, sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu), sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng.',
     ],
-    conditionExtra: 'Câu nguồn gắn Tang Môn với nhóm Bạch Hổ – Tang Môn – Điếu Khách trong ngữ cảnh Thái Âm làm thê túc bị mất sáng chịu chế khắc.',
-    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện Thái Âm mất sáng chịu chế khắc và phạm vi phối hợp Tang Môn cùng Bạch Hổ, Điếu Khách tại cung Phu Thê.',
+    conditionExtra: 'Câu nguồn gắn Tang Môn với nhóm Bạch Hổ – Tang Môn – Điếu Khách trong ngữ cảnh Thái Âm làm thê túc bị mất sáng chịu chế khắc mà chưa nêu trực tiếp tên cung Phu Thê.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về ranh giới giữa mệnh đề Thái Âm làm thê túc với cung Phu Thê, điều kiện Thái Âm mất sáng chịu chế khắc và phạm vi phối hợp Tang Môn cùng Bạch Hổ, Điếu Khách.',
     cautionVi: 'Đây là lời dặn theo lối cổ văn trong phần hỏi–đáp sao Thái Âm, chỉ dùng làm tư liệu nghiên cứu văn bản cổ và không suy đoán tai họa chắc chắn cho người phối ngẫu.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Thái Âm.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 6, gender: 1, branchId: 8, branchName: 'Mùi' },
@@ -221,18 +276,22 @@ export const R1A_SPECS = Object.freeze([
     endLine: 5,
     clause: '此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI', 'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE'],
+    extraBlocked: [
+      'HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI',
+      'MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE',
+      'UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE',
+    ],
     unresolvedKey: 'THAI_AM_WIFE_STAR_SHIHUI_AND_BACH_HO_TANG_DIEU_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu.',
+      'Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê).',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc; khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu); khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ.',
     ],
-    conditionExtra: 'Câu nguồn nêu Điếu Khách đi cùng Bạch Hổ, Tang Môn trong mạch Thái Âm làm thê túc bị thất huy thụ chế.',
-    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định điều kiện Thái Âm thất huy thụ chế và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách tại cung Phu Thê.',
+    conditionExtra: 'Câu nguồn nêu Điếu Khách đi cùng Bạch Hổ, Tang Môn trong mạch Thái Âm làm thê túc bị thất huy thụ chế mà không ghi trực tiếp tên cung Phu Thê.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định ranh giới giữa Thái Âm làm thê túc với cung Phu Thê, điều kiện Thái Âm thất huy thụ chế và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách.',
     cautionVi: 'Đây là cách diễn đạt truyền thống trong phần hỏi–đáp sao Thái Âm, mang tính tư liệu lịch sử và không cấu thành lời đoán chắc chắn về gia đạo của một cá nhân.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Thái Âm.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 14, gender: 1, branchId: 4, branchName: 'Mão' },
@@ -247,18 +306,22 @@ export const R1A_SPECS = Object.freeze([
     endLine: 5,
     clause: '對宮遇火鈴、白虎，無帝壓製，決配千裏。',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['COSTAR_HOA_TINH_LINH_TINH', 'HOST_CU_MON_OPPOSITE_PALACE_AND_NO_TU_VI_SUPPRESSION'],
+    extraBlocked: [
+      'COSTAR_HOA_TINH_LINH_TINH',
+      'HOST_CU_MON_OPPOSITE_PALACE_AND_NO_TU_VI_SUPPRESSION',
+      'OPEN_DUIGONG_JUMEN_ANY_PALACE_VS_MENH_THIEN_DI',
+    ],
     unresolvedKey: 'CU_MON_OPPOSITE_THIEN_DI_HOA_LINH_BACH_HO_NO_TU_VI_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Trong mục hỏi–đáp về Cự Môn, nếu đối cung (Thiên Di) gặp Hỏa Tinh, Linh Tinh và Bạch Hổ mà không có Tử Vi chế phục thì sách cổ cảnh báo họa lưu đày đi xa ngàn dặm theo bối cảnh cổ đại.',
+      'Trong mục hỏi–đáp về Cự Môn (đặt sau câu bàn chung về mười hai cung khi thiếu miếu lạc chiếu lâm), nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh và Bạch Hổ mà không có Tử Vi chế phục thì sách cổ cảnh báo họa lưu đày đi xa ngàn dặm theo bối cảnh cổ đại.',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), khi luận Cự Môn mà đối cung (tức cung Thiên Di đối diện Mệnh) gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), trong mạch bàn chung về Cự Môn ở mười hai cung khi thiếu miếu lạc chiếu lâm, sách chép rằng nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa (văn bản viết “đối cung” của Cự Môn chứ không ghi trực tiếp tên cung Thiên Di).',
     ],
-    conditionExtra: 'Câu nguồn đặt trong bài hỏi–đáp về Cự Môn, xét đối cung gặp đồng thời Hỏa Tinh, Linh Tinh, Bạch Hổ và thiếu Tử Vi chế phục.',
-    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện Cự Môn ở bản cung, tổ hợp Hỏa Tinh – Linh Tinh – Bạch Hổ ở đối cung Thiên Di và điều kiện vắng Tử Vi chế ngự.',
+    conditionExtra: 'Câu nguồn đặt trong đoạn tổng luận Cự Môn ở mười hai cung, chỉ nêu “đối cung” của Cự Môn gặp Hỏa Tinh, Linh Tinh, Bạch Hổ và vắng Tử Vi chế phục mà không chỉ định trực tiếp Cự Môn thủ Mệnh hay tên cung Thiên Di.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc giới hạn chữ “đối cung” của Cự Môn vào trục Mệnh – Thiên Di hay áp dụng cho đối cung bất kỳ trong mười hai cung, cùng điều kiện Hỏa Tinh – Linh Tinh – Bạch Hổ và vắng Tử Vi chế ngự.',
     cautionVi: '“Quyết phối thiên lý” là thuật ngữ chỉ hình phạt lưu đày thời phong kiến trong cổ thư, mang tính tư liệu văn bản cổ và không phải lời dự báo pháp lý hay di chuyển cá nhân.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Cự Môn.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 10, gender: 1, branchId: 2, branchName: 'Sửu' },
@@ -273,18 +336,23 @@ export const R1A_SPECS = Object.freeze([
     endLine: 3,
     clause: '在官祿有威權，在身命為次桃花。若居旺宮，則賭博迷花而致訟。限逢巨門於陷地，則是非起於官司。逢財星耗合祖業必破，遇刑忌則膿血不免。遇白虎則刑杖難逃，',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['HOST_LIEM_TRINH_QUAN_LOC_SHEN_MING_SCOPE', 'NATAL_VS_LIU_NIAN_BACH_HO'],
+    extraBlocked: [
+      'HOST_LIEM_TRINH_QUAN_LOC_SHEN_MING_SCOPE',
+      'NATAL_VS_LIU_NIAN_BACH_HO',
+      'UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE',
+      'XIAN_FENG_TEMPORAL_SCOPE',
+    ],
     unresolvedKey: 'LIEM_TRINH_QUAN_LOC_SHEN_MING_AND_BACH_HO_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Trong mục hỏi–đáp về Liêm Trinh (vốn chỉ hợp vị trí Quan Lộc và Thân Mệnh), khi gặp Bạch Hổ thì sách cổ cảnh báo khó tránh khỏi họa hình trượng quan tụng theo quan niệm xưa.',
+      'Trong mục hỏi–đáp về Liêm Trinh, vế “ngộ Bạch Hổ tắc hình trượng nan đào” nằm trong chuỗi câu luận chung về Liêm Trinh và vận hạn gặp các sao (không lặp lại trực tiếp chữ Quan Lộc ngay tại vế này), cảnh báo họa hình trượng kiện tụng theo quan niệm xưa.',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), đoạn luận Liêm Trinh ở cung Quan Lộc và Thân Mệnh chép rằng nếu gặp Bạch Hổ thì khó tránh nạn hình trượng kiện tụng theo cách nói cổ thư.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sau câu nêu Liêm Trinh ở Quan Lộc có uy quyền và ở Thân Mệnh là thứ đào hoa, văn bản chuyển sang chuỗi câu luận chung và vận hạn (“hạn phùng Cự Môn... ngộ Bạch Hổ tắc hình trượng nan đào... hạn phùng chí thử”) rồi kết lại rằng sao này chỉ hợp vị trí Quan Lộc và Thân Mệnh; bản thân vế “ngộ Bạch Hổ tắc hình trượng nan đào” không nêu trực tiếp tên cung Quan Lộc ngay trong vế câu.',
     ],
-    conditionExtra: 'Vế câu nằm trong mạch Liêm Trinh đóng tại cung Quan Lộc hoặc Thân Mệnh và gặp sao Bạch Hổ, cần phân định tầng Bạch Hổ bản mệnh hay lưu niên.',
-    exclusionVi: 'Chỉ xét điểm vào Bạch Hổ tại cung Quan Lộc; điều kiện đồng hội với Liêm Trinh và việc tách bạch phạm vi Quan Lộc – Thân Mệnh cùng tầng sao Bạch Hổ giữ trạng thái chưa xác định.',
+    conditionExtra: 'Vế “ngộ Bạch Hổ tắc hình trượng nan đào” nằm trong chuỗi câu luận chung / hành hạn của bài hỏi–đáp Liêm Trinh (đoạn cuối mới tổng kết chỉ hợp vị trí Quan Lộc, Thân Mệnh), chưa ghi trực tiếp tên cung Quan Lộc ngay tại vế này.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng chuỗi câu luận chung và hành hạn của Liêm Trinh vào cung Quan Lộc, cũng như phân định tầng Bạch Hổ bản mệnh hay lưu niên.',
     cautionVi: '“Hình trượng nan đào” là lối diễn đạt về hình phạt công đường thời phong kiến trong cổ thư, mang tính tư liệu văn bản và không cấu thành kết luận pháp lý cho một cá nhân.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Liêm Trinh.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 6, gender: 1, branchId: 2, branchName: 'Sửu' },
@@ -299,18 +367,22 @@ export const R1A_SPECS = Object.freeze([
     endLine: 3,
     clause: '不臨廟旺，更犯官符，故曰化囚為殺。',
     requiredDecisions: [DK.SUP_ZONE],
-    extraBlocked: ['HOST_LIEM_TRINH_NOT_MIAO_WANG_QUAN_LOC_SCOPE', 'NATAL_VS_LIU_NIAN_QUAN_PHU'],
+    extraBlocked: [
+      'HOST_LIEM_TRINH_NOT_MIAO_WANG_QUAN_LOC_SCOPE',
+      'NATAL_VS_LIU_NIAN_QUAN_PHU',
+      'UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE',
+    ],
     unresolvedKey: 'LIEM_TRINH_NOT_MIAO_WANG_AND_QUAN_PHU_QUAN_LOC_SCOPE',
     valence: 'UNFAVOURABLE',
     positiveClausesVi: [],
     adverseClausesVi: [
-      'Khi Liêm Trinh không ở đất miếu vượng mà lại phạm thêm Quan Phủ (Quan Phù) thì sách cổ gọi là hóa tù vi sát, tăng tính khắc nghiệt và kiện tụng.',
+      'Ở phần định nghĩa tổng quát mở đầu bài hỏi–đáp về Liêm Trinh (chưa nêu tên cung ngay trong câu), sách chép khi Liêm Trinh không lâm miếu vượng mà lại phạm thêm Quan Phù thì gọi là hóa tù vi sát, tăng tính khắc nghiệt và kiện tụng.',
     ],
     paragraphs: [
-      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sách giải thích rằng Liêm Trinh vốn chủ quyền lệnh ở cung Quan Lộc và Thân Mệnh, nhưng nếu không lâm miếu vượng mà lại phạm sao Quan Phủ (Quan Phù) thì gọi là “hóa tù vi sát”, dễ phát sinh họa kiện tụng khó lường.',
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), ngay ở phần định nghĩa mở đầu bài luận chung về Liêm Trinh (năm câu trước chỗ nhắc đến cung Quan Lộc, và câu kết đoạn mới nêu Liêm Trinh chỉ hợp vị trí Quan Lộc, Thân Mệnh), sách chép rằng nếu Liêm Trinh không lâm miếu vượng mà lại phạm sao Quan Phù (vòng Thái Tuế) thì gọi là “hóa tù vi sát”; bản thân câu này là mệnh đề tổng quát về Liêm Trinh chứ không ghi trực tiếp tên cung Quan Lộc ngay trong vế câu.',
     ],
-    conditionExtra: 'Câu nguồn đặt trong mạch Liêm Trinh không đắc miếu vượng lại gặp Quan Phủ (vòng Thái Tuế) tại vị trí Quan Lộc / Thân Mệnh.',
-    exclusionVi: 'Chỉ xét điểm vào Quan Phủ (vòng Thái Tuế) tại cung Quan Lộc; điều kiện Liêm Trinh thất hãm và phân biệt phạm vi Quan Lộc – Thân Mệnh cùng tầng lưu niên giữ trạng thái chưa xác định.',
+    conditionExtra: 'Câu nguồn là mệnh đề định nghĩa tổng quát mở đầu bài hỏi–đáp Liêm Trinh khi không đắc miếu vượng lại phạm Quan Phù (vòng Thái Tuế), không nêu trực tiếp tên cung Quan Lộc ngay trong câu.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng mệnh đề tổng quát mở đầu bài Liêm Trinh (“bất lâm miếu vượng, cánh phạm Quan Phù”) vào riêng cung Quan Lộc, cùng điều kiện Liêm Trinh thất hãm và tầng lưu niên của Quan Phù.',
     cautionVi: 'Cách nói “hóa tù vi sát” phản ánh thuật ngữ tượng sao trong cổ thư đời Thanh, không phải lời kết luận về kiện tụng hay sự nghiệp của một cá nhân.',
     attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Liêm Trinh.',
     hostUnresolved: { day: 1, month: 1, year: 1978, hour: 14, gender: 1, branchId: 10, branchName: 'Dậu' },
@@ -661,6 +733,510 @@ export const R1B_SPECS = Object.freeze([
   },
 ]);
 
+export const R1C_SPECS = Object.freeze([
+  {
+    starId: 'benh_phu',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-041',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_K_REL,
+    startLine: 159,
+    endLine: 159,
+    clause: '8 病符主病　官府主官符',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['BENH_PHU_BOSHI_BSARRAY8_VS_TAISUI_HOMONYM_SCOPE', 'ANXING_SHEN_MING_ZUOSHOU_SCOPE'],
+    unresolvedKey: 'W1_K159_BENH_PHU_RING_IDENTITY_AND_MENH_ZUOSHOU_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo khẩu quyết phân định các sao trong bản khắc cổ đời Minh (đối chiếu An Thập Nhị Cung Thái Tuế Sát Lộc Quyết quyển 2 khởi từ Lộc Tồn), Bệnh Phù tọa thủ chủ về tật bệnh.',
+    ],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 mục phân thuộc chư tinh, đối chiếu khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở quyển 2), sách chép “Bệnh Phù chủ bệnh” (bản quyển 2 viết “Bệnh Phù đái tật... sinh niên tọa thủ thập nhị sát” ở vị trí thứ chín của vòng Bác Sĩ khởi từ Lộc Tồn, trùng khớp với sao Bệnh Phù trong vòng Bác Sĩ của bộ máy an sao hiện hành; còn câu “Bệnh Phù Quan Phù giai tác họa” trong Thái Vi Phú quyển 1 nói về sao Bệnh Phù đồng âm đi theo hệ Thái Tuế, nơi vị trí thứ mười hai của vòng Thái Tuế trong bộ máy hiện hành là Trực Phù).',
+    ],
+    conditionExtra: 'Trong bộ máy an sao hiện hành, Bệnh Phù nằm ở vị trí thứ chín vòng Lộc Tồn / Bác Sĩ (khớp trực tiếp với khẩu quyết quyển 2), trong khi Thái Vi Phú quyển 1 còn nhắc một sao Bệnh Phù đồng âm đi cùng Quan Phù theo hệ Thái Tuế.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về phạm vi áp dụng khẩu quyết mười hai sao vòng Bác Sĩ làm lời luận đơn tinh tại cung Mệnh và tách biệt với sao Bệnh Phù đồng âm thuộc hệ Thái Tuế trong Thái Vi Phú.',
+    cautionVi: 'Đây là khẩu quyết định tính chất sao trong cổ thư, mang tính tư liệu văn bản cổ và không cấu thành chẩn đoán y khoa đối với một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3, đối chiếu khẩu quyết quyển 2 và Thái Vi Phú quyển 1).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 4, gender: 1, branchId: 11, branchName: 'Tuất' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+  {
+    starId: 'hi_than',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-040',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_K_REL,
+    startLine: 158,
+    endLine: 158,
+    clause: '7 喜神屬火主喜氣　伏兵屬火主口舌',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['ANXING_SHEN_MING_ZUOSHOU_SCOPE', 'HI_THAN_YAN_GLOSS_SCOPE'],
+    unresolvedKey: 'W1_K158_HI_THAN_MENH_ZUOSHOU_AND_YAN_GLOSS_SCOPE',
+    valence: 'FAVOURABLE',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh quyển 3 (đối chiếu An Thập Nhị Cung Thái Tuế Sát Lộc Quyết quyển 2), Hỉ Thần thuộc hành Hỏa, tọa thủ chủ về hỷ khí và sự vui mừng kéo dài.',
+    ],
+    adverseClausesVi: [],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 mục phân thuộc chư tinh, đối chiếu khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2), sách chép “Hỉ Thần thuộc Hỏa chủ hỷ khí” (khẩu quyết quyển 2 viết “Hỉ Thần diên” trong mạch tọa thủ mười hai sao), luận chủ về tin vui và khí tượng cát khánh.',
+    ],
+    conditionExtra: 'Câu nguồn nằm trong mục định tính chất sao quyển 3 và bài khẩu quyết mười hai sao tọa thủ đầu quyển 2.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng trực tiếp khẩu quyết mười hai sao vòng Bác Sĩ / Thái Tuế làm lời luận đơn tinh tại cung Mệnh.',
+    cautionVi: 'Đây là khẩu quyết cổ thư nêu tượng cát khánh của sao Hỉ Thần, không phải lời khẳng định sự kiện may mắn cụ thể cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3, đối chiếu khẩu quyết đầu quyển 2).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 2, gender: 1, branchId: 12, branchName: 'Hợi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+  {
+    starId: 'phi_liem',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-039',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_K_REL,
+    startLine: 157,
+    endLine: 157,
+    clause: '6 奏書屬金主福祿　飛廉屬火主孤',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['ANXING_SHEN_MING_ZUOSHOU_SCOPE', 'PHI_LIEM_GU_VS_HU_VARIANT_COLLATION'],
+    unresolvedKey: 'W1_K157_PHI_LIEM_MENH_ZUOSHOU_AND_GU_VARIANT_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo bản khắc cổ đời Minh quyển 3 (và bản quyển 2), Phi Liêm thuộc hành Hỏa, tọa thủ chủ về sự cô đơn lẻ loi (đối chiếu bản Wikisource quyển 2 in chữ “hồ” là biến thể tự dạng của chữ “cô”).',
+    ],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 mục phân thuộc chư tinh và quyển 2), sách chép rõ “Phi Liêm thuộc Hỏa chủ cô” (chủ về sự cô độc); đối chiếu khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết trên bản Wikisource quyển 2 có dị bản in chữ “hồ” do tự dạng gần giống chữ “cô”.',
+    ],
+    conditionExtra: 'Câu nguồn thuộc bảng tính chất sao quyển 3 / quyển 2 kết hợp với khẩu quyết tọa thủ mười hai sao và có dị bản tự dạng giữa bản khắc đời Minh với bản Wikisource.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về phạm vi áp dụng khẩu quyết tọa thủ mười hai sao tại cung Mệnh và chốt khảo văn chữ “cô”.',
+    cautionVi: 'Đây là lời sách cổ mô tả tính chất tượng sao Phi Liêm, mang tính tư liệu văn bản và không đưa ra kết luận về hoàn cảnh gia đình của một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3, đối chiếu quyển 2).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+    negative: { day: 1, month: 1, year: 1978, hour: 2, gender: 1, branchId: 12, branchName: 'Hợi' },
+  },
+  {
+    starId: 'phuc_binh',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-042',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_K_REL,
+    startLine: 158,
+    endLine: 158,
+    clause: '7 喜神屬火主喜氣　伏兵屬火主口舌',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['ANXING_SHEN_MING_ZUOSHOU_SCOPE', 'COSTAR_QUAN_PHU_KOU_SHE_PAIR_SCOPE'],
+    unresolvedKey: 'W1_K158_PHUC_BINH_MENH_ZUOSHOU_AND_KOUSHE_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo bản khắc cổ đời Minh quyển 3 (đối chiếu An Thập Nhị Cung Thái Tuế Sát Lộc Quyết quyển 2), Phục Binh thuộc hành Hỏa, tọa thủ chủ về khẩu thiệt thị phi dây dưa.',
+    ],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 mục phân thuộc chư tinh, đối chiếu khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết đầu quyển 2), sách chép “Phục Binh thuộc Hỏa chủ khẩu thiệt” (khẩu quyết quyển 2 viết “Phục Binh Quan Phủ khẩu thiệt triền”), luận chủ về lời qua tiếng lại và thị phi rắc rối.',
+    ],
+    conditionExtra: 'Khẩu quyết quyển 2 ghép Phục Binh với Quan Phủ trong câu “khẩu thiệt triền”, còn bảng phân thuộc quyển 3 tách riêng vế “Phục Binh thuộc Hỏa chủ khẩu thiệt”.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng khẩu quyết tọa thủ mười hai sao tại cung Mệnh và tách vế ghép Phục Binh – Quan Phủ.',
+    cautionVi: 'Đây là khẩu quyết truyền thống nêu tính chất tượng sao Phục Binh trong cổ thư, không phải lời dự đoán chắc chắn về tranh chấp cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3, đối chiếu khẩu quyết đầu quyển 2).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 8, gender: 1, branchId: 9, branchName: 'Thân' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+  {
+    starId: 'tau_thu',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-038',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_K_REL,
+    startLine: 157,
+    endLine: 157,
+    clause: '6 奏書屬金主福祿　飛廉屬火主孤',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['ANXING_SHEN_MING_ZUOSHOU_SCOPE', 'TAIWEI_TAUTHU_BACSI_LIULU_SCOPE'],
+    unresolvedKey: 'W1_K157_TAU_THU_MENH_ZUOSHOU_AND_PHUC_LOC_SCOPE',
+    valence: 'FAVOURABLE',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh quyển 3 (đối chiếu Thái Vi Phú quyển 1 và khẩu quyết đầu quyển 2), Tấu Thư thuộc hành Kim, tọa thủ chủ về phúc lộc và cùng Bác Sĩ, Lưu Lộc đều làm điều cát tường.',
+    ],
+    adverseClausesVi: [],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 mục phân thuộc chư tinh, đối chiếu Thái Vi Phú quyển 1 và khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết đầu quyển 2), sách chép “Tấu Thư thuộc Kim chủ phúc lộc” (Thái Vi Phú viết “Tấu Thư Bác Sĩ dữ Lưu Lộc tận tác cát tường”), luận chủ về phúc lộc tốt lành.',
+    ],
+    conditionExtra: 'Câu nguồn kết hợp bảng phân thuộc chư tinh quyển 3, câu phú Thái Vi Phú quyển 1 và bài khẩu quyết tọa thủ mười hai sao đầu quyển 2.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về phạm vi áp dụng khẩu quyết tọa thủ mười hai sao tại cung Mệnh và phân biệt với mục Phi Thiên Tam Sát ở tầng lưu niên.',
+    cautionVi: 'Đây là khẩu quyết cổ thư mô tả tượng cát của sao Tấu Thư, mang tính tư liệu học thuật và không phải lời cam kết phúc lộc chắc chắn cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 và Thái Vi Phú quyển 1).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 2, gender: -1, branchId: 12, branchName: 'Hợi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+  {
+    starId: 'dao_hoa',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-001',
+    sourceId: 'NAJ_W1',
+    filePath: W1_DINGJU_C_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '7 輔弼夾帝為上品桃花犯主為至淫',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['COSTAR_TU_VI_FAN_ZHU_AT_MENH', 'TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY'],
+    unresolvedKey: 'W1_C99_TAO_HOA_PHAM_CHU_AT_MENH_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo Định Cục và Thái Vi Phú trong bản khắc cổ đời Minh, câu “Đào Hoa phạm chủ vi chí dâm” luận rằng khi sao Đào Hoa xâm phạm Đế tinh (Tử Vi) tại cung chủ Mệnh thì cổ thư luận là rất nặng về phóng túng sắc dục.',
+    ],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú), câu đối “Phụ Bật giáp Đế vi thượng phẩm, Đào Hoa phạm chủ vi chí dâm” luận rằng trái với cách Tả Hữu giáp Tử Vi là thượng phẩm, khi Đào Hoa phạm vào ngôi chủ (Đế tọa tại Mệnh) thì sách cổ luận là nặng về đam mê sắc dục.',
+    ],
+    conditionExtra: 'Câu phú nêu cách “Đào Hoa phạm chủ” đối lập với “Phụ Bật giáp Đế”, đòi hỏi xác định đồng độ với Tử Vi tại cung Mệnh và phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa (Tham Lang, Liêm Trinh).',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định sao Đào Hoa năm sinh với chính tinh hóa Đào Hoa và điều kiện đồng cung với Tử Vi tại cung Mệnh.',
+    cautionVi: '“Chí dâm” là lối dùng từ nặng tính giáo huấn của bài phú cổ thời Minh, chỉ ghi nhận nguyên trạng để khảo cứu văn bản và không dùng để đánh giá nhân cách cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1 Định Cục và Thái Vi Phú).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 12, gender: 1, branchId: 7, branchName: 'Ngọ' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+  {
+    starId: 'dao_hoa',
+    palace: 'phu_the',
+    trackADiscoveryId: 'W12-SUP-025',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_DAO_HOA_PHU_THE_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Trong bản khắc cổ đời Minh (quyển 5 thượng), câu này chép rằng nếu Đào Hoa, Hình, Sát rơi vào đất Bại, Tuyệt, Không Vong thì lại luận là cát lợi (vì giảm tính phóng túng).',
+    ],
+    adverseClausesVi: [
+      'Trong bản đời Thanh (quyển 3, mục Luận nam nữ mệnh đồng dị), khi xét nữ mệnh từ Thân Mệnh, Phúc Đức đến Phu Quân (Phu Thê), Tử Tức, Tài Bạch, Điền Trạch, bản Thanh chép nếu Đào Hoa, Hình, Sát gặp Bại, Tuyệt, Không Vong là hung, còn bản Minh chép nếu chư cát miếu vượng rơi vào Bại, Tuyệt, Không Vong thì không đẹp.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), khi luận nữ mệnh qua các cung Thân Mệnh, Phúc Đức, Phu Quân (Phu Thê), Tử Tức, Tài Bạch và Điền Trạch, văn bản ghi nhận sự đối lập giữa hai hệ bản in: bản đời Thanh chép Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong là hung và chư cát miếu vượng là tốt; ngược lại bản khắc cổ đời Minh chép Đào Hoa, Hình, Sát cần rơi vào Bại, Tuyệt, Không Vong mới là cát, còn chư cát miếu vượng rơi vào đó thì bất giai.',
+    ],
+    conditionExtra: 'Câu nguồn áp dụng cho nữ mệnh trên chuỗi cung được liệt kê (trong đó có cung Phu Thê) và tồn tại dị bản đảo ngược cát – hung trực tiếp giữa bản Minh Nội Các Văn Khố và bản Thanh.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị của Owner về dị bản Minh – Thanh (Đào Hoa Hình Sát gặp Bại Tuyệt Không Vong là cát hay hung) và quy ước tách chuỗi cung nữ mệnh.',
+    cautionVi: 'Đây là đoạn văn bản cổ có dị bản đảo chiều giữa hai bản in Minh – Thanh, được giữ nguyên cả hai chiều để phục vụ khảo chứng học thuật, không dùng để kết luận hôn nhân cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 8, gender: 1, branchId: 7, branchName: 'Ngọ' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 11, branchName: 'Tuất' },
+  },
+  {
+    starId: 'dao_hoa',
+    palace: 'tu_tuc',
+    trackADiscoveryId: 'W12-SUP-026',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_DAO_HOA_TU_TUC_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh (quyển 5 thượng), khi xét đến cung Tử Tức trong chuỗi cung nữ mệnh, Đào Hoa cùng Hình, Sát gặp đất Bại, Tuyệt, Không Vong được chép là cát.',
+    ],
+    adverseClausesVi: [
+      'Theo bản đời Thanh (quyển 3), khi xét đến cung Tử Tức trong chuỗi cung nữ mệnh, Đào Hoa cùng Hình, Sát gặp Bại, Tuyệt, Không Vong được chép là hung.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), trong mạch xét nữ mệnh đến bậc thứ tư gồm Tử Tức (Tử Tức, Tài Bạch, Điền Trạch), câu bàn về Đào Hoa, Hình, Sát gặp đất Bại, Tuyệt, Không Vong có hai chiều ghi chép: bản đời Thanh chép là hung và chư cát miếu vượng là tốt, trong khi bản khắc đời Minh chép Đào Hoa, Hình, Sát cần rơi vào Bại, Tuyệt, Không Vong mới là cát.',
+    ],
+    conditionExtra: 'Câu nguồn ghép cung Tử Tức trong chuỗi cung nữ mệnh và có sự phân kỳ trực tiếp giữa bản Minh và bản Thanh về điều kiện Bại, Tuyệt, Không Vong.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị chọn bản văn Minh hay Thanh và quy ước tách cung Tử Tức từ chuỗi cung nữ mệnh; lời cảnh báo chung cung Tử Tức được hiển thị đầy đủ kèm theo.',
+    cautionVi: 'Đây là tư liệu đối chiếu dị bản cổ thư giữa đời Minh và đời Thanh, không dùng để suy đoán hay kết luận về đường con cái của một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    relationExtra: `${SECTION_SCOPE_NOTICES.tu_tuc.text} ${J2_604_NOTICE.text}`,
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 6, gender: 1, branchId: 7, branchName: 'Ngọ' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 10, branchName: 'Dậu' },
+  },
+  {
+    starId: 'dao_hoa',
+    palace: 'tai_bach',
+    trackADiscoveryId: 'W12-SUP-027',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_DAO_HOA_TAI_BACH_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh (quyển 5 thượng), trong chuỗi cung nữ mệnh gồm Tài Bạch, Đào Hoa cùng Hình, Sát rơi vào đất Bại, Tuyệt, Không Vong được chép là cát.',
+    ],
+    adverseClausesVi: [
+      'Theo bản đời Thanh (quyển 3), trong chuỗi cung nữ mệnh gồm Tài Bạch, Đào Hoa cùng Hình, Sát gặp Bại, Tuyệt, Không Vong được chép là hung.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), khi luận nữ mệnh tới nhóm cung Tử Tức, Tài Bạch, Điền Trạch, câu về Đào Hoa, Hình, Sát gặp đất Bại, Tuyệt, Không Vong ghi nhận dị bản đối lập: bản đời Thanh luận là hung (còn chư cát miếu vượng là tốt), trái lại bản khắc cổ đời Minh luận Đào Hoa, Hình, Sát cần ở Bại, Tuyệt, Không Vong mới là cát.',
+    ],
+    conditionExtra: 'Câu nguồn nêu cung Tài Bạch trong nhóm cung thứ tư của nữ mệnh và gắn với dị bản Minh – Thanh về điều kiện Bại, Tuyệt, Không Vong.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về dị bản Minh – Thanh và quy ước tách riêng cung Tài Bạch từ câu tổng luận nữ mệnh.',
+    cautionVi: 'Đây là tư liệu khảo chứng hai hệ văn bản cổ Minh – Thanh, không phải lời dự đoán tài chính chắc chắn cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 4, gender: 1, branchId: 7, branchName: 'Ngọ' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 9, branchName: 'Thân' },
+  },
+  {
+    starId: 'dao_hoa',
+    palace: 'dien_trach',
+    trackADiscoveryId: 'W12-SUP-028',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_DAO_HOA_DIEN_TRACH_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh (quyển 5 thượng), trong chuỗi cung nữ mệnh gồm Điền Trạch, Đào Hoa cùng Hình, Sát rơi vào đất Bại, Tuyệt, Không Vong được chép là cát.',
+    ],
+    adverseClausesVi: [
+      'Theo bản đời Thanh (quyển 3), trong chuỗi cung nữ mệnh gồm Điền Trạch, Đào Hoa cùng Hình, Sát gặp Bại, Tuyệt, Không Vong được chép là hung.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), khi xét nữ mệnh đến nhóm cung Tử Tức, Tài Bạch và Điền Trạch, sách ghi nhận hai chiều văn bản khác nhau về Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong: bản Thanh chép là hung, còn bản khắc cổ đời Minh chép Đào Hoa, Hình, Sát cần gặp Bại, Tuyệt, Không Vong mới là cát.',
+    ],
+    conditionExtra: 'Câu nguồn đặt cung Điền Trạch trong chuỗi cung tổng luận nữ mệnh và phụ thuộc việc phân định dị bản giữa bản Minh và bản Thanh.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về dị bản Minh – Thanh và phạm vi tách cung Điền Trạch từ chuỗi cung nữ mệnh.',
+    cautionVi: 'Đây là tư liệu đối chiếu văn bản cổ giữa hai bản in Minh – Thanh, không dùng để đưa ra kết luận về nhà đất hay tài sản của một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 18, gender: 1, branchId: 7, branchName: 'Ngọ' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 4, branchName: 'Mão' },
+  },
+  {
+    starId: 'thien_hinh',
+    palace: 'phu_the',
+    trackADiscoveryId: 'W12-SUP-029',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_THIEN_HINH_PHU_THE_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh (quyển 5 thượng), khi xét cung Phu Thê trong chuỗi cung nữ mệnh, cụm Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong được chép là cát.',
+    ],
+    adverseClausesVi: [
+      'Theo bản đời Thanh (quyển 3), khi xét cung Phu Thê trong chuỗi cung nữ mệnh, cụm Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong được chép là hung.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), khi xét nữ mệnh tới cung Phu Quân (Phu Thê) cùng nhóm Tử Tức, Tài Bạch, Điền Trạch, cụm “Đào Hoa Hình Sát” gặp Bại, Tuyệt, Không Vong có hai dị bản đối lập: bản đời Thanh luận là hung, còn bản khắc đời Minh luận là cát.',
+    ],
+    conditionExtra: 'Câu nguồn nêu chữ “Hình” trong cụm “Đào Hoa Hình Sát” trên chuỗi cung nữ mệnh (gồm cung Phu Thê) và gắn với dị bản Minh – Thanh.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về dị bản Minh – Thanh, định danh chữ “Hình” trong cụm “Đào Hoa Hình Sát” và phạm vi tách cung Phu Thê.',
+    cautionVi: 'Đây là tư liệu khảo chứng dị bản cổ thư giữa đời Minh và đời Thanh, không dùng để đưa ra kết luận về hôn nhân của một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 6, gender: 1, branchId: 8, branchName: 'Mùi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 11, branchName: 'Tuất' },
+  },
+  {
+    starId: 'thien_hinh',
+    palace: 'tai_bach',
+    trackADiscoveryId: 'W12-SUP-030',
+    sourceId: 'TOAN_THU_J3',
+    filePath: J3_REL,
+    startLine: 99,
+    endLine: 99,
+    clause: '三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['FEMALE_CHART_MULTI_PALACE_SCOPE', 'MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT'],
+    unresolvedKey: 'J3_99_W1_I68_THIEN_HINH_TAI_BACH_MING_QING_POLARITY_SPLIT_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bản khắc cổ đời Minh (quyển 5 thượng), khi xét đến cung Tài Bạch trong chuỗi cung nữ mệnh, cụm Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong được chép là cát.',
+    ],
+    adverseClausesVi: [
+      'Theo bản đời Thanh (quyển 3), khi xét đến cung Tài Bạch trong chuỗi cung nữ mệnh, cụm Đào Hoa, Hình, Sát ở đất Bại, Tuyệt, Không Vong được chép là hung.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (quyển 3, mục Luận nam nữ mệnh đồng dị, đối chiếu bản khắc cổ đời Minh quyển 5 thượng), khi xét nữ mệnh tới nhóm cung Tử Tức, Tài Bạch, Điền Trạch, chữ “Hình” trong cụm “Đào Hoa Hình Sát” gặp Bại, Tuyệt, Không Vong được bản đời Thanh chép là hung, nhưng bản khắc cổ đời Minh lại chép là cát.',
+    ],
+    conditionExtra: 'Câu nguồn đặt chữ “Hình” trong cụm “Đào Hoa Hình Sát” trên chuỗi cung nữ mệnh (gồm cung Tài Bạch) và có dị bản đảo ngược cát – hung giữa bản Minh và bản Thanh.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về dị bản Minh – Thanh, định danh chữ “Hình” và quy ước tách cung Tài Bạch từ chuỗi cung nữ mệnh.',
+    cautionVi: 'Đây là tư liệu đối chiếu văn bản học giữa bản khắc đời Minh và bản in đời Thanh, không dùng làm dự đoán tài chính cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 3 (đối chiếu bản khắc cổ đời Minh quyển 5 thượng, mục Luận nam nữ mệnh đồng dị).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 2, gender: 1, branchId: 8, branchName: 'Mùi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 9, branchName: 'Thân' },
+  },
+  {
+    starId: 'tieu_hao',
+    palace: 'quan_loc',
+    trackADiscoveryId: 'W12-SUP-004',
+    sourceId: 'NAJ_W1',
+    filePath: W1_GUSUI_G_REL,
+    startLine: 223,
+    endLine: 223,
+    clause: '2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY', 'LU_WEI_QUAN_LOC_VS_LOC_TON_SEAT_SCOPE'],
+    unresolvedKey: 'W1_G223_TIEU_HAO_LU_WEI_QUAN_LOC_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo Thái Vi Phú trong bản khắc cổ đời Minh (đối chiếu câu “Phá Hao Dương Linh Quan Lộc vị đáo xứ khất cầu” ở quyển 3), câu “Hao cư Lộc vị, duyên đồ khất thực” luận rằng sao Hao đóng ở Lộc vị (cung Quan Lộc) thì công việc sinh kế bấp bênh, phải cầu cạnh vất vả.',
+    ],
+    paragraphs: [
+      'Theo Thái Vi Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1, đối chiếu quyển 3), câu “Hao cư Lộc vị, duyên đồ khất thực” (quyển 3 viết rõ “Quan Lộc vị, đáo xứ khất cầu”) luận rằng khi sao Hao đóng tại Lộc vị (cung Quan Lộc) thì sách cổ ví cảnh mưu sinh công danh chật vật, phải bôn ba cầu cạnh.',
+    ],
+    conditionExtra: 'Chữ “Hao” tại “Lộc vị” có thể quy chiếu Tiểu Hao, Đại Hao hoặc hóa khí Hao của Phá Quân, còn “Lộc vị” cần xác nhận giữa cung Quan Lộc và vị trí Lộc Tồn.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định Tiểu Hao trong chữ “Hao” và quy ước “Lộc vị” là cung Quan Lộc.',
+    cautionVi: '“Duyên đồ khất thực” là hình ảnh ước lệ trong bài phú cổ về sự túng thiếu trắc trở, không phải lời dự đoán nghề nghiệp chắc chắn cho một cá nhân.',
+    attributionVi: 'Theo Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1, đối chiếu quyển 3).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 2, gender: 1, branchId: 4, branchName: 'Mão' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 5, branchName: 'Thìn' },
+  },
+  {
+    starId: 'tieu_hao',
+    palace: 'thien_di',
+    trackADiscoveryId: 'W12-SUP-016',
+    sourceId: 'TOAN_THU_QING_QA',
+    filePath: QA_THAT_SAT_REL,
+    startLine: 3,
+    endLine: 3,
+    clause: '會囚耗於遷移，死於道路。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['COSTAR_THAT_SAT_AND_LIEM_TRINH_TU_TINH', 'HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY'],
+    unresolvedKey: 'QA_THAT_SAT_TU_HAO_AT_THIEN_DI_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo mục hỏi–đáp về Thất Sát (đối chiếu mục Nạp Âm mộ khố quyển 3 “ngộ Thiên Di Hao Sát đồng vi bất mỹ”), khi Thất Sát hội cùng Tù tinh (Liêm Trinh) và sao Hao tại cung Thiên Di thì cổ thư cảnh báo hiểm họa nặng nề nơi đường xa.',
+    ],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thất Sát, đối chiếu quyển 3 mục Nạp Âm mộ khố), câu “Hội Tù Hao ư Thiên Di” luận rằng khi Thất Sát hội cùng Tù tinh (Liêm Trinh) và sao Hao tại cung Thiên Di (hoặc cung Thiên Di có Hao và sát tinh đồng độ) thì sách cổ cảnh báo sự bất lợi và hiểm trở lớn khi đi xa.',
+    ],
+    conditionExtra: 'Câu nguồn đặt trong bài hỏi–đáp về Thất Sát hội Tù tinh (Liêm Trinh) và chữ “Hao” tại cung Thiên Di, cần phân định Tiểu Hao, Đại Hao hay Phá Quân.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định Tiểu Hao trong chữ “Hao” và điều kiện đồng hội Thất Sát – Liêm Trinh tại cung Thiên Di.',
+    cautionVi: 'Cách nói nặng nề của cổ thư về tai ương nơi đường bộ phản ánh văn phong cảnh báo thời xưa, chỉ dùng để đối chiếu văn bản cổ và không dùng để dự báo sinh mệnh hay tai nạn cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, phần hỏi–đáp sao Thất Sát, đối chiếu quyển 3).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 6, gender: 1, branchId: 4, branchName: 'Mão' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 7, branchName: 'Ngọ' },
+  },
+  {
+    starId: 'thien_ma',
+    palace: 'quan_loc',
+    trackADiscoveryId: 'W12-SUP-008',
+    sourceId: 'TOAN_THU_QING_QA',
+    filePath: QA_ZIWEI_REL,
+    startLine: 3,
+    endLine: 3,
+    clause: '若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['COSTAR_TU_VI_TA_HUU_THIEN_TUONG_LOC_MA', 'QUAN_LOC_SHEN_MING_AND_SHENG_XIANG_KONG_WANG_SCOPE'],
+    unresolvedKey: 'QA_ZIWEI_QUAN_LOC_SHEN_MING_LOC_MA_JIAO_CHI_SCOPE',
+    valence: 'FAVOURABLE',
+    positiveClausesVi: [
+      'Theo mục hỏi–đáp về Tử Vi, khi ở cung Quan Lộc (hoặc Thân, Mệnh) có Tả Hữu thủ vệ, lại được Thiên Tướng và Lộc Mã giao trì, không rơi vào Không Vong và tọa ở Sinh hương (Dần, Thân, Tị, Hợi) thì sách cổ luận là bậc quý hiển.',
+    ],
+    adverseClausesVi: [],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Tử Vi), khi xét ba cung Quan Lộc, Thân, Mệnh có Tả Phù – Hữu Bật thủ vệ, lại gặp Thiên Tướng cùng cách Lộc Mã giao trì (Lộc Tồn / Hóa Lộc hội Thiên Mã), không rơi vào Không Vong và đóng tại đất Sinh hương (Tứ Sinh: Dần, Thân, Tị, Hợi) thì sách cổ luận là cách quý hiển.',
+    ],
+    conditionExtra: 'Câu nguồn ghép ba cung Quan Lộc – Thân – Mệnh trong bài hỏi–đáp về Tử Vi và đòi hỏi tổ hợp Tả Hữu, Thiên Tướng, Lộc Mã giao trì, không phạm Không Vong tại đất Tứ Sinh.',
+    exclusionVi: 'Chỉ xét điểm vào Thiên Mã tại cung Quan Lộc; phần tách cung Quan Lộc khỏi cụm Quan Lộc – Thân – Mệnh và tổ hợp Tử Vi, Tả Hữu, Thiên Tướng, Lộc Tồn, Hóa Lộc, Không Vong giữ trạng thái chưa xác định.',
+    cautionVi: 'Đây là lời luận cách cục tổng hợp trong phần hỏi–đáp về Tử Vi, mang tính tư liệu học thuật và không phải lời khẳng định địa vị chắc chắn cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Tử Vi.',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 10, gender: 1, branchId: 12, branchName: 'Hợi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 5, branchName: 'Thìn' },
+  },
+  {
+    starId: 'thien_ma',
+    palace: 'tai_bach',
+    trackADiscoveryId: 'W12-SUP-013',
+    sourceId: 'TOAN_THU_QING_QA',
+    filePath: QA_VU_KHUC_REL,
+    startLine: 3,
+    endLine: 3,
+    clause: '武曲北鬥第六星，屬金，乃財帛宮主。與天府同宮有壽，其施權於十二宮分，其臨地有廟、旺、陷宮。主於人，性剛果決，有喜有怒，可福可災。若陷囚會於震宮，必為破主淹留之舉。與祿馬交馳，發財於遠郡。',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['CAI_BO_GONG_ZHU_GOVERNS_VS_OCCUPIES_TAI_BACH', 'COSTAR_VU_KHUC_AND_LOC_MA_JIAO_CHI'],
+    unresolvedKey: 'QA_VU_KHUC_TAI_BACH_GOVERNS_VS_OCCUPIES_LOC_MA_SCOPE',
+    valence: 'FAVOURABLE',
+    positiveClausesVi: [
+      'Theo mục hỏi–đáp về Vũ Khúc (vốn là Tài Bạch cung chủ), khi gặp cách Lộc Mã giao trì thì sách cổ luận chủ về phát tài ở quận xa, phương xa.',
+    ],
+    adverseClausesVi: [],
+    paragraphs: [
+      'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Vũ Khúc), sách mở đầu rằng Vũ Khúc thuộc Kim, là chủ cung Tài Bạch, khi hội hợp với cách Lộc Mã giao trì (Lộc Tồn hoặc Hóa Lộc đi cùng Thiên Mã) thì cổ thư luận là phát tài ở nơi quận xa.',
+    ],
+    conditionExtra: 'Câu nguồn đặt dưới mệnh đề Vũ Khúc là “Tài Bạch cung chủ” kết hợp với “Lộc Mã giao trì”; theo nguyên tắc “chủ cung không đồng nghĩa tọa thủ”, cần quyết nghị trước khi áp riêng cho cung Tài Bạch.',
+    exclusionVi: 'Giữ trạng thái chưa xác định để tuân thủ nghiêm ngặt ranh giới giữa tính chất “Tài Bạch cung chủ” của Vũ Khúc với trường hợp tọa thủ thực tế tại cung Tài Bạch cùng điều kiện Lộc Mã giao trì.',
+    cautionVi: '“Phát tài ư viễn quận” là cách diễn đạt truyền thống trong cổ thư về việc cầu tài ở phương xa, không phải lời cam kết lợi nhuận tài chính cho một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Vũ Khúc.',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 18, gender: 1, branchId: 12, branchName: 'Hợi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 9, branchName: 'Thân' },
+  },
+  {
+    starId: 'thien_dieu',
+    palace: 'phu_the',
+    trackADiscoveryId: 'W12-SUP-007',
+    sourceId: 'TOAN_THU_J1_FAWEI',
+    filePath: JUAN1_FAWEI_REL,
+    startLine: 14,
+    endLine: 14,
+    clause: '命身相克，則心亂而不閑。玄媼三宮，則邪淫而耽酒。(即天姚星)',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['SAN_GONG_THIRD_PALACE_PHU_THE_VS_THREE_PALACES_REFERENT'],
+    unresolvedKey: 'FAWEI_14_XUAN_AO_SAN_GONG_PHU_THE_REFERENT_SCOPE',
+    valence: 'UNFAVOURABLE',
+    positiveClausesVi: [],
+    adverseClausesVi: [
+      'Theo Phát Vi Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư, câu “Huyền Ảo tam cung, tắc tà dâm nhi đam tửu (tức Thiên Diêu tinh)” luận rằng khi sao Huyền Ảo (chú rõ là sao Thiên Diêu) lâm vào “tam cung” thì sách cổ luận dễ sa vào đam mê tửu sắc.',
+    ],
+    paragraphs: [
+      'Theo Phát Vi Luận trong Tử Vi Đẩu Số Toàn Thư (quyển 1), câu “Huyền Ảo tam cung, tắc tà dâm nhi đam tửu (tức Thiên Diêu tinh)” đặt song hành với các câu “Sát lâm tam vị, định nhiên thê tử bất hòa; Cự đáo nhị cung, tất thị huynh đệ vô nghĩa”, giải thích rằng Huyền Ảo chính là sao Thiên Diêu, khi lâm vào “tam cung” (vị trí cung thứ ba là Phu Thê theo lối đếm Mệnh – Huynh – Thê, hoặc ba cung cường/tam hợp) thì sách cổ luận chủ về đam mê tửu sắc.',
+    ],
+    conditionExtra: 'Thuật ngữ “tam cung” trong Phát Vi Luận đối xứng với “tam vị” (thê tử) và “nhị cung” (huynh đệ), nhưng cần quyết nghị xác nhận “tam cung” chỉ cung thứ ba (Phu Thê) hay ba cung Mệnh – Thân – Phúc / Tam Hợp.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị giải nghĩa phạm vi “tam cung” trong câu “Huyền Ảo tam cung” của Phát Vi Luận.',
+    cautionVi: 'Đây là lời biền văn cổ trong Phát Vi Luận dùng để khảo cứu thuật ngữ “Huyền Ảo tam cung”, không dùng để phán xét đời sống hôn nhân hay phẩm hạnh cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư, quyển 1, mục Phát Vi Luận.',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 22, gender: 1, branchId: 12, branchName: 'Hợi' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 11, branchName: 'Tuất' },
+  },
+  {
+    starId: 'thien_hy',
+    palace: 'menh',
+    trackADiscoveryId: 'W12-SUP-037',
+    sourceId: 'NAJ_W1',
+    filePath: W1_JUAN3_F79_C_REL,
+    startLine: 8,
+    endLine: 9,
+    clause: '1 對宮天喜不差移\u3000年少婚姻喜事奇\u3000老人必主[喪/喜]其[妻?]\n2 三十年前為吉曜\u3000五十年後不相宜',
+    requiredDecisions: [DK.SUP_ZONE],
+    extraBlocked: ['AGE_THRESHOLD_30_50_TEMPORAL_SCOPE', 'OPPOSITE_HONG_LOAN_THIEN_HY_AXIS_AND_W1_GLYPH_VARIANT'],
+    unresolvedKey: 'W1_F79_THIEN_HY_MENH_OPPOSITE_AXIS_AND_AGE_30_50_SCOPE',
+    valence: 'MIXED',
+    positiveClausesVi: [
+      'Theo bài quyết An Hồng Loan Thiên Hỷ ở bản khắc cổ đời Minh quyển 3 (tờ 79, đối chiếu bản quyển 2), trục Hồng Loan tọa thủ – đối cung Thiên Hỷ khi tuổi trẻ chủ về tin vui hôn nhân kỳ ngộ, trước ba mươi tuổi được xem là cát diệu.',
+    ],
+    adverseClausesVi: [
+      'Cùng bài quyết chép rằng sau năm mươi tuổi thì không còn thích hợp; ở cuối dòng đầu bản quyển 2 in “lão nhân tất chủ tang kỳ thê”, còn bản khắc đời Minh tờ 79 có vết mờ giữa chữ “tang” hoặc “hỷ” và chữ “thê”.',
+    ],
+    paragraphs: [
+      'Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 tờ 79, đối chiếu khẩu quyết An Hồng Loan Thiên Hỷ ở quyển 2), bài thơ bốn câu về trục Hồng Loan – Thiên Hỷ nêu rằng tuổi trẻ gặp thì chủ hỷ sự hôn nhân, trước ba mươi tuổi là cát diệu, nhưng sau năm mươi tuổi lại không hợp; hai chữ cuối câu đầu trên bản khắc đời Minh bị mờ ở mép gáy sách (phân vân giữa chữ tang/hỷ và chữ thê, còn bản quyển 2 in là “tang kỳ thê”).',
+    ],
+    conditionExtra: 'Bài thơ viết chung cho trục Hồng Loan tọa thủ – Thiên Hỷ đối chiếu, gắn với mốc tuổi trước ba mươi / sau năm mươi và có chữ mờ trên bản khắc gỗ tờ 79.',
+    exclusionVi: 'Giữ trạng thái chưa xác định cho đến khi có quyết nghị về phạm vi áp dụng bài thơ chung của trục Hồng Loan – Thiên Hỷ tại cung Mệnh, mốc tuổi thời vận và giám định chữ mờ trên tờ 79.',
+    cautionVi: 'Đây là khẩu quyết cổ gắn với mốc tuổi ước lệ và dị bản chữ khắc mờ, tuyệt đối không dùng để suy đoán tuổi thọ hay biến cố hôn nhân của một cá nhân.',
+    attributionVi: 'Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 3 tờ 79, đối chiếu khẩu quyết quyển 2).',
+    hostUnresolved: { day: 1, month: 1, year: 1978, hour: 16, gender: 1, branchId: 5, branchName: 'Thìn' },
+    negative: { day: 1, month: 1, year: 1978, hour: 0, gender: 1, branchId: 1, branchName: 'Tí' },
+  },
+]);
+
 function buildEditorialWithHashes(editorial) {
   const fieldSha256Map = {
     paragraphs: sha256Lf(canonicalJson(editorial.paragraphs)),
@@ -776,6 +1352,15 @@ function buildWave12Candidate(spec, fileCache) {
     registrationStatus: 'NOT_REGISTERED',
     registeredInV3Release: false,
     interpretationAllowed: false,
+    ...(spec.trackADiscoveryId
+      ? {
+          trackAIngestionProvenance: {
+            trackACommit: TRACK_A_DISCOVERY_COMMIT,
+            trackADiscoveryPackageSha256: TRACK_A_DISCOVERY_PACKAGE_SHA256,
+            discoveryId: spec.trackADiscoveryId,
+          },
+        }
+      : {}),
     anchors: {
       hostStarId: spec.starId,
       functionPalaceId: spec.palace,
@@ -892,6 +1477,32 @@ export function verifyZeroOverlapWith178AndQuarantines(candidates) {
   };
 }
 
+function makeBatchPackage(batchId, candidates, extraMeta = {}) {
+  const reqDecisions = [...new Set(candidates.flatMap((c) => c.conditionsAndExceptions.p2Unit.requiredDecisions))].sort(cmpStr);
+  const reqContracts = [...new Set(reqDecisions.map((d) => d.split('#')[0]))].sort(cmpStr);
+  const base = {
+    schema: 'b3.supporting-wave5-release-batch/1',
+    batchId,
+    campaign: 'supporting-150-expansion-anti3',
+    wave: 'supporting-wave12-candidates',
+    ownerTrack: 'Track B (sup-candidate-author)',
+    ...extraMeta,
+    tier: 'TIER_2_EXT_BLOCKER_GATED',
+    status: 'PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT',
+    publication: 'WITHHELD',
+    registeredInV3Release: false,
+    interpretationAllowed: false,
+    sourceAuthentication: 'UNRESOLVED',
+    rights: 'UNRESOLVED',
+    requiredContracts: reqContracts,
+    requiredDecisionKeys: reqDecisions,
+    candidateCount: candidates.length,
+    distinctCellCount: new Set(candidates.map((c) => c.cell)).size,
+    candidates,
+  };
+  return { ...base, packageSha256: sha256Lf(canonicalJson(base)) };
+}
+
 export function buildWave12SupportingBatches({ cachedAuthority = null, chartCache = null } = {}) {
   const fileCache = new Map();
   for (const rel of ALL_SOURCE_FILES) {
@@ -901,62 +1512,25 @@ export function buildWave12SupportingBatches({ cachedAuthority = null, chartCach
 
   const r1aCandidates = R1A_SPECS.map((s) => buildWave12Candidate(s, fileCache));
   const r1bCandidates = R1B_SPECS.map((s) => buildWave12Candidate(s, fileCache));
-  const allCandidates = [...r1aCandidates, ...r1bCandidates];
+  const r1cCandidates = R1C_SPECS.map((s) => buildWave12Candidate(s, fileCache));
+  const allCandidates = [...r1aCandidates, ...r1bCandidates, ...r1cCandidates];
 
   const overlapProof = verifyZeroOverlapWith178AndQuarantines(allCandidates);
-  assertCondition(overlapProof.netNewWave12CellCount === 20, `Expected 20 net-new Wave 12 cells, got ${overlapProof.netNewWave12CellCount}`);
+  assertCondition(overlapProof.netNewWave12CellCount === 38, `Expected 38 net-new Wave 12 cells, got ${overlapProof.netNewWave12CellCount}`);
 
-  const r1aReqDecisions = [...new Set(r1aCandidates.flatMap((c) => c.conditionsAndExceptions.p2Unit.requiredDecisions))].sort(cmpStr);
-  const r1aReqContracts = [...new Set(r1aReqDecisions.map((d) => d.split('#')[0]))].sort(cmpStr);
-  const r1aBase = {
-    schema: 'b3.supporting-wave5-release-batch/1',
-    batchId: 'batch-r1-qing-qa-palace-clauses',
-    campaign: 'supporting-150-expansion-anti3',
-    wave: 'supporting-wave12-candidates',
-    ownerTrack: 'Track B (sup-candidate-author)',
-    tier: 'TIER_2_EXT_BLOCKER_GATED',
-    status: 'PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT',
-    publication: 'WITHHELD',
-    registeredInV3Release: false,
-    interpretationAllowed: false,
-    sourceAuthentication: 'UNRESOLVED',
-    rights: 'UNRESOLVED',
-    requiredContracts: r1aReqContracts,
-    requiredDecisionKeys: r1aReqDecisions,
-    candidateCount: r1aCandidates.length,
-    distinctCellCount: new Set(r1aCandidates.map((c) => c.cell)).size,
-    candidates: r1aCandidates,
-  };
-  const r1aPkg = { ...r1aBase, packageSha256: sha256Lf(canonicalJson(r1aBase)) };
-
-  const r1bReqDecisions = [...new Set(r1bCandidates.flatMap((c) => c.conditionsAndExceptions.p2Unit.requiredDecisions))].sort(cmpStr);
-  const r1bReqContracts = [...new Set(r1bReqDecisions.map((d) => d.split('#')[0]))].sort(cmpStr);
-  const r1bBase = {
-    schema: 'b3.supporting-wave5-release-batch/1',
-    batchId: 'batch-r1-w1-j2-palace-and-ring-clauses',
-    campaign: 'supporting-150-expansion-anti3',
-    wave: 'supporting-wave12-candidates',
-    ownerTrack: 'Track B (sup-candidate-author)',
-    tier: 'TIER_2_EXT_BLOCKER_GATED',
-    status: 'PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT',
-    publication: 'WITHHELD',
-    registeredInV3Release: false,
-    interpretationAllowed: false,
-    sourceAuthentication: 'UNRESOLVED',
-    rights: 'UNRESOLVED',
-    requiredContracts: r1bReqContracts,
-    requiredDecisionKeys: r1bReqDecisions,
-    candidateCount: r1bCandidates.length,
-    distinctCellCount: new Set(r1bCandidates.map((c) => c.cell)).size,
-    candidates: r1bCandidates,
-  };
-  const r1bPkg = { ...r1bBase, packageSha256: sha256Lf(canonicalJson(r1bBase)) };
+  const r1aPkg = makeBatchPackage('batch-r1-qing-qa-palace-clauses', r1aCandidates, { phase: 'PHASE_1_COMMITTED_CORPUS' });
+  const r1bPkg = makeBatchPackage('batch-r1-w1-j2-palace-and-ring-clauses', r1bCandidates, { phase: 'PHASE_1_COMMITTED_CORPUS' });
+  const r1cPkg = makeBatchPackage('batch-r1-track-a-phase2-expansion', r1cCandidates, {
+    phase: 'PHASE_2_TRACK_A_INGESTION',
+    trackASourceCommit: TRACK_A_DISCOVERY_COMMIT,
+    trackADiscoveryPackageSha256: TRACK_A_DISCOVERY_PACKAGE_SHA256,
+  });
 
   const authority = cachedAuthority ?? loadPublishedDomainAuthority(REPO_ROOT, Date.now());
   assertCondition(V3_DOMAIN_AUTHORITY_V2_BASE === '048371b397227c5c585fb26be3c106e1a71eddd7', 'Unexpected V2 authority base');
   const cache = chartCache ?? createChartCastCache();
 
-  // 1) Preflight R1A + R1B together
+  // 1) Preflight R1A + R1B + R1C together (38 net-new cells)
   const preflight = preflightSupportingBatches({
     repoRoot: REPO_ROOT,
     authority,
@@ -965,20 +1539,21 @@ export function buildWave12SupportingBatches({ cachedAuthority = null, chartCach
     inlineBatches: [
       { label: 'batch-r1-qing-qa-palace-clauses', document: r1aPkg },
       { label: 'batch-r1-w1-j2-palace-and-ring-clauses', document: r1bPkg },
+      { label: 'batch-r1-track-a-phase2-expansion', document: r1cPkg },
     ],
   });
   assertCondition(
     preflight.preflightValid === true,
-    `R1A+R1B preflight failed: ${JSON.stringify({ errors: preflight.errors, conflicts: preflight.conflicts })}`,
+    `R1A+R1B+R1C preflight failed: ${JSON.stringify({ errors: preflight.errors, conflicts: preflight.conflicts })}`,
   );
-  assertCondition(preflight.errors.length === 0, `R1A+R1B errors: ${JSON.stringify(preflight.errors)}`);
-  assertCondition(preflight.conflicts.length === 0, `R1A+R1B conflicts: ${JSON.stringify(preflight.conflicts)}`);
+  assertCondition(preflight.errors.length === 0, `R1A+R1B+R1C errors: ${JSON.stringify(preflight.errors)}`);
+  assertCondition(preflight.conflicts.length === 0, `R1A+R1B+R1C conflicts: ${JSON.stringify(preflight.conflicts)}`);
   assertCondition(
-    preflight.summary.candidateCount === 20 && preflight.summary.distinctCellCount === 20,
-    `Expected 20 candidates / 20 distinct cells, got ${JSON.stringify(preflight.summary)}`,
+    preflight.summary.candidateCount === 38 && preflight.summary.distinctCellCount === 38,
+    `Expected 38 candidates / 38 distinct cells, got ${JSON.stringify(preflight.summary)}`,
   );
 
-  // 2) Preflight R1A + R1B combined with Q1..Q4 (all 60 expansion classical cells together)
+  // 2) Preflight R1A + R1B + R1C combined with Q1..Q4 (all 78 expansion classical cells together)
   const q1Doc = JSON.parse(lf(fs.readFileSync(Q1_BATCH_PATH, 'utf8')));
   const q2Doc = JSON.parse(lf(fs.readFileSync(Q2_BATCH_PATH, 'utf8')));
   const q3Doc = JSON.parse(lf(fs.readFileSync(Q3_BATCH_PATH, 'utf8')));
@@ -995,20 +1570,44 @@ export function buildWave12SupportingBatches({ cachedAuthority = null, chartCach
       { label: 'batch-q4-j1-fawei-w1-fixed', document: q4Doc },
       { label: 'batch-r1-qing-qa-palace-clauses', document: r1aPkg },
       { label: 'batch-r1-w1-j2-palace-and-ring-clauses', document: r1bPkg },
+      { label: 'batch-r1-track-a-phase2-expansion', document: r1cPkg },
     ],
   });
   assertCondition(
     combinedPreflight.preflightValid === true && combinedPreflight.errors.length === 0 && combinedPreflight.conflicts.length === 0,
-    `Combined Q1..Q4 + R1A..R1B preflight failed: ${JSON.stringify({ errors: combinedPreflight.errors, conflicts: combinedPreflight.conflicts })}`,
+    `Combined Q1..Q4 + R1A..R1C preflight failed: ${JSON.stringify({ errors: combinedPreflight.errors, conflicts: combinedPreflight.conflicts })}`,
   );
   assertCondition(
-    combinedPreflight.summary.candidateCount === 60 && combinedPreflight.summary.distinctCellCount === 60,
-    `Expected 60 combined classical cells across Q1..Q4 + R1A..R1B, got ${JSON.stringify(combinedPreflight.summary)}`,
+    combinedPreflight.summary.candidateCount === 78 && combinedPreflight.summary.distinctCellCount === 78,
+    `Expected 78 combined classical cells across Q1..Q4 + R1A..R1C, got ${JSON.stringify(combinedPreflight.summary)}`,
   );
 
-  // 3) Verify every control evaluates to its exact expectedStatus and reasons under all reachable supporting decisions
+  // 3) Verify every candidate's star display name, editorial policy guards, and control evaluations
   const allTargetActive = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
   for (const cand of allCandidates) {
+    const starMeta = getStarById(cand.starId);
+    assertCondition(
+      Boolean(starMeta?.displayName) && cand.editorial.conditionVi.includes(starMeta.displayName),
+      `conditionVi on ${cand.unitId} must include canonical star displayName "${starMeta?.displayName}"`,
+    );
+    assertCondition(validPublicEditorial(cand.editorial) === true, `validPublicEditorial failed on ${cand.unitId}`);
+    assertCondition(rightsWordingIn(cand.editorial) === false, `rightsWordingIn hit on ${cand.unitId}`);
+    for (const textVal of [
+      ...cand.editorial.paragraphs,
+      cand.editorial.conditionVi,
+      cand.editorial.exclusionVi,
+      cand.editorial.cautionVi,
+      cand.editorial.detailVi,
+      cand.editorial.relationNoticeVi,
+      cand.editorial.attributionVi,
+      cand.editorial.sourceDisclosureVi,
+    ]) {
+      assertCondition(
+        personalPredictionHits(textVal).length === 0,
+        `personalPredictionHits on ${cand.unitId}: ${JSON.stringify(personalPredictionHits(textVal))}`,
+      );
+    }
+
     for (const [ctrlKey, ctrl] of Object.entries(cand.witnesses.engineCastControls)) {
       const cast = cache.cast(ctrl.input);
       assertCondition(Boolean(cast?.chart?.ok), `Failed to cast control ${cand.unitId}.${ctrlKey}`);
@@ -1028,26 +1627,20 @@ export function buildWave12SupportingBatches({ cachedAuthority = null, chartCach
     }
   }
 
-  return { r1aPkg, r1bPkg, preflight, combinedPreflight, overlapProof };
+  return { r1aPkg, r1bPkg, r1cPkg, preflight, combinedPreflight, overlapProof };
 }
 
-export function buildReadmeMarkdown(r1aPkg, r1bPkg, overlapProof) {
-  const rowsA = r1aPkg.candidates
-    .map(
-      (c, i) =>
-        `| ${i + 1} | \`${c.unitId}\` | \`${c.cell}\` | \`${c.sourceProvenance.sourceId}\` | [${path.basename(c.sourceProvenance.filePath)}](../../../../${c.sourceProvenance.filePath}) L${c.sourceProvenance.line}${c.sourceProvenance.endLine !== c.sourceProvenance.line ? `-${c.sourceProvenance.endLine}` : ''} | \`${c.conditionsAndExceptions.p2Unit.requiredDecisions.join(', ')}\` | \`WITHHELD\` |`,
-    )
-    .join('\n');
-  const rowsB = r1bPkg.candidates
-    .map(
-      (c, i) =>
-        `| ${i + 1} | \`${c.unitId}\` | \`${c.cell}\` | \`${c.sourceProvenance.sourceId}\` | [${path.basename(c.sourceProvenance.filePath)}](../../../../${c.sourceProvenance.filePath}) L${c.sourceProvenance.line}${c.sourceProvenance.endLine !== c.sourceProvenance.line ? `-${c.sourceProvenance.endLine}` : ''} | \`${c.conditionsAndExceptions.p2Unit.requiredDecisions.join(', ')}\` | \`WITHHELD\` |`,
-    )
-    .join('\n');
+export function buildReadmeMarkdown(r1aPkg, r1bPkg, r1cPkg, overlapProof) {
+  const formatRow = (c, i) =>
+    `| ${i + 1} | \`${c.unitId}\` | \`${c.cell}\` | \`${c.sourceProvenance.sourceId}\` | [${path.basename(c.sourceProvenance.filePath)}](../../../../${c.sourceProvenance.filePath}) L${c.sourceProvenance.line}${c.sourceProvenance.endLine !== c.sourceProvenance.line ? `-${c.sourceProvenance.endLine}` : ''} | \`${c.conditionsAndExceptions.p2Unit.requiredDecisions.join(', ')}\` | \`WITHHELD\` |`;
 
-  return `# Wave 12 Supporting-Star Contextual Candidate Batches (\`R1A\` & \`R1B\`)
+  const rowsA = r1aPkg.candidates.map(formatRow).join('\n');
+  const rowsB = r1bPkg.candidates.map(formatRow).join('\n');
+  const rowsC = r1cPkg.candidates.map(formatRow).join('\n');
 
-> **Governance Lock (\`INERT\` / \`WITHHELD\`):** All 20 candidates across [\`batch-r1-qing-qa-palace-clauses.v1.json\`](batch-r1-qing-qa-palace-clauses.v1.json) and [\`batch-r1-w1-j2-palace-and-ring-clauses.v1.json\`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) are strictly \`publication: "WITHHELD"\`, \`registrationStatus: "NOT_REGISTERED"\`, \`registeredInV3Release: false\`, \`interpretationAllowed: false\`, \`sourceAuthentication: "UNRESOLVED"\`, and \`rights: "UNRESOLVED"\`. No candidate is registered in \`v3-release.v1.json\` or served on public interpretation routes.
+  return `# Wave 12 Supporting-Star Contextual Candidate Batches (\`R1A\`, \`R1B\` & \`R1C / R2\`)
+
+> **Governance Lock (\`INERT\` / \`WITHHELD\`):** All 38 candidates across [\`batch-r1-qing-qa-palace-clauses.v1.json\`](batch-r1-qing-qa-palace-clauses.v1.json), [\`batch-r1-w1-j2-palace-and-ring-clauses.v1.json\`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json), and [\`batch-r1-track-a-phase2-expansion.v1.json\`](batch-r1-track-a-phase2-expansion.v1.json) are strictly \`publication: "WITHHELD"\`, \`registrationStatus: "NOT_REGISTERED"\`, \`registeredInV3Release: false\`, \`interpretationAllowed: false\`, \`sourceAuthentication: "UNRESOLVED"\`, and \`rights: "UNRESOLVED"\`. No candidate is registered in \`v3-release.v1.json\` or served on public interpretation routes.
 
 ## Pipeline Accounting & Disjointness Proof
 
@@ -1055,8 +1648,9 @@ export function buildReadmeMarkdown(r1aPkg, r1bPkg, overlapProof) {
 - **Quarantined / Barred / Mathematically Unreachable cells excluded:** \`${overlapProof.barredOrQuarantinedCount}\` cells (\`OD-SUP-KV-01\` Point 2 12 cells, pediatric \`Xiaoer\` 4 cells, P0 retracted 5 cells, and fixed-seat unreachable \`thien_thuong\` / \`thien_su\` non-\`no_boc\` / non-\`tat_ach\` 22 cells), plus strict compliance with \`OD-SRC-TB-01\` (zero Tân Biên / external PDF text) and Wave 13/14 classical homonym guardrails (\`GR-01\`..\`GR-07\`).
 - **Wave 12 net-new classical cells produced:** \`${overlapProof.netNewWave12CellCount}\` distinct net-new cells (\`0\` overlap with the 178 existing cells; lifts classical supporting pipeline from \`178\` to \`${overlapProof.cumulativePipelineCellCount} / 948\`).
 - **Batch Digests:**
-  - [\`batch-r1-qing-qa-palace-clauses.v1.json\`](batch-r1-qing-qa-palace-clauses.v1.json) (\`10\` cells / \`10\` units): \`packageSha256 = ${r1aPkg.packageSha256}\`
-  - [\`batch-r1-w1-j2-palace-and-ring-clauses.v1.json\`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) (\`10\` cells / \`10\` units): \`packageSha256 = ${r1bPkg.packageSha256}\`
+  - [\`batch-r1-qing-qa-palace-clauses.v1.json\`](batch-r1-qing-qa-palace-clauses.v1.json) (\`10\` cells / \`10\` units, Phase 1): \`packageSha256 = ${r1aPkg.packageSha256}\`
+  - [\`batch-r1-w1-j2-palace-and-ring-clauses.v1.json\`](batch-r1-w1-j2-palace-and-ring-clauses.v1.json) (\`10\` cells / \`10\` units, Phase 1): \`packageSha256 = ${r1bPkg.packageSha256}\`
+  - [\`batch-r1-track-a-phase2-expansion.v1.json\`](batch-r1-track-a-phase2-expansion.v1.json) (\`18\` cells / \`18\` units, Phase 2 ingested from Track A \`${TRACK_A_DISCOVERY_COMMIT.slice(0, 8)}\`): \`packageSha256 = ${r1cPkg.packageSha256}\`
 
 ## Batch R1A — \`batch-r1-qing-qa-palace-clauses.v1.json\` (10 Net-New Cells)
 
@@ -1069,6 +1663,12 @@ ${rowsA}
 | # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 ${rowsB}
+
+## Batch R1C / R2 — \`batch-r1-track-a-phase2-expansion.v1.json\` (18 Net-New Cells, Phase 2 Track A Ingestion)
+
+| # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${rowsC}
 
 ## Deterministic Build & Verification
 
@@ -1094,15 +1694,17 @@ function main() {
     process.exit(2);
   }
 
-  const { r1aPkg, r1bPkg, overlapProof } = buildWave12SupportingBatches();
+  const { r1aPkg, r1bPkg, r1cPkg, overlapProof } = buildWave12SupportingBatches();
   const r1aText = serializeJson(r1aPkg);
   const r1bText = serializeJson(r1bPkg);
-  const readmeText = lf(buildReadmeMarkdown(r1aPkg, r1bPkg, overlapProof));
+  const r1cText = serializeJson(r1cPkg);
+  const readmeText = lf(buildReadmeMarkdown(r1aPkg, r1bPkg, r1cPkg, overlapProof));
 
   if (doWrite) {
     fs.mkdirSync(CANDIDATES_DIR, { recursive: true });
     fs.writeFileSync(R1A_BATCH_PATH, r1aText, 'utf8');
     fs.writeFileSync(R1B_BATCH_PATH, r1bText, 'utf8');
+    fs.writeFileSync(R1C_BATCH_PATH, r1cText, 'utf8');
     fs.writeFileSync(README_PATH, readmeText, 'utf8');
     const selfText = lf(fs.readFileSync(__filename, 'utf8'));
     fs.writeFileSync(__filename, selfText, 'utf8');
@@ -1112,6 +1714,7 @@ function main() {
     }
     console.log(`WROTE ${path.relative(REPO_ROOT, R1A_BATCH_PATH)} (10 cells, sha=${r1aPkg.packageSha256})`);
     console.log(`WROTE ${path.relative(REPO_ROOT, R1B_BATCH_PATH)} (10 cells, sha=${r1bPkg.packageSha256})`);
+    console.log(`WROTE ${path.relative(REPO_ROOT, R1C_BATCH_PATH)} (18 cells, sha=${r1cPkg.packageSha256})`);
     console.log(`WROTE ${path.relative(REPO_ROOT, README_PATH)}`);
   }
 
@@ -1119,6 +1722,7 @@ function main() {
     for (const [p, expected] of [
       [R1A_BATCH_PATH, r1aText],
       [R1B_BATCH_PATH, r1bText],
+      [R1C_BATCH_PATH, r1cText],
       [README_PATH, readmeText],
     ]) {
       const raw = fs.readFileSync(p);
@@ -1128,8 +1732,8 @@ function main() {
     const selfRaw = fs.readFileSync(__filename);
     assertCondition(!selfRaw.includes(0x0d), `CRLF found in ${__filename}`);
     console.log(
-      `PASS Wave 12 supporting candidates check: 20/20 net-new cells (178 -> 198 / 948), preflightValid=true, 0 errors, 0 conflicts `
-      + `(r1aSha=${r1aPkg.packageSha256.slice(0, 12)}, r1bSha=${r1bPkg.packageSha256.slice(0, 12)})`,
+      `PASS Wave 12 supporting candidates check: 38/38 net-new cells (178 -> 216 / 948), preflightValid=true, 0 errors, 0 conflicts `
+      + `(r1aSha=${r1aPkg.packageSha256.slice(0, 12)}, r1bSha=${r1bPkg.packageSha256.slice(0, 12)}, r1cSha=${r1cPkg.packageSha256.slice(0, 12)})`,
     );
   }
 }

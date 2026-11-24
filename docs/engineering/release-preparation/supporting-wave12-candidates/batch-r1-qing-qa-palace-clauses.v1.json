@@ -4,6 +4,7 @@
   "campaign": "supporting-150-expansion-anti3",
   "wave": "supporting-wave12-candidates",
   "ownerTrack": "Track B (sup-candidate-author)",
+  "phase": "PHASE_1_COMMITTED_CORPUS",
   "tier": "TIER_2_EXT_BLOCKER_GATED",
   "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
   "publication": "WITHHELD",
@@ -221,10 +222,10 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc; tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện thê thất."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc (sao chủ về người vợ, không gọi trực tiếp tên cung Phu Thê trong câu); tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện người vợ."
         ],
-        "conditionVi": "Bạch Hổ tọa thủ tại cung Phu Thê. Câu nguồn đặt trong mạch Thái Âm làm sao chủ về thê thất khi mất sáng bị chế khắc và hội gặp nhóm Bạch Hổ, Tang Môn, Điếu Khách.",
-        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị tách vế Thái Âm làm thê túc bị mất sáng chế khắc và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách tại cung Phu Thê.",
+        "conditionVi": "Bạch Hổ tọa thủ tại cung Phu Thê. Câu nguồn đặt trong mạch Thái Âm làm thê túc (chưa nêu trực tiếp tên cung Phu Thê) khi mất sáng bị chế khắc và hội gặp nhóm Bạch Hổ, Tang Môn, Điếu Khách.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc ánh xạ mệnh đề Thái Âm làm thê túc sang cung Phu Thê, điều kiện Thái Âm mất sáng chế khắc và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách.",
         "cautionVi": "Đây là lời nhắc truyền thống trong đoạn hỏi–đáp về Thái Âm, mang tính đối chiếu cổ thư và không đưa ra kết luận về gia đạo của một cá nhân.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bạch Hổ tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Bạch Hổ nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bạch Hổ xem ở mục kiến thức chung về sao.",
@@ -235,21 +236,21 @@
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu."
+          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê)."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc; tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện thê thất.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách nêu Thái Âm vừa là mẫu tinh vừa làm thê túc (sao chủ về người vợ, không gọi trực tiếp tên cung Phu Thê trong câu); tuy vốn là sao thuần hòa nhưng nếu mất sáng và bị chế khắc thì không cát lợi, khi gặp thêm Bạch Hổ, Tang Môn, Điếu Khách thì cần thận trọng về phương diện người vợ.",
           "sourceLocator": "TOAN_THU_QING_QA:qa-am-excerpt.txt:5",
           "sourceClause": "此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "b7c73bad813d755bb926d9b8133980e914c71cb916488c4308cbc712ded38684",
-        "conditionVi": "0876cc57d6b803fa8da584db3b15657d8421ff6d6f28729594a4e0bbfc51e660",
-        "exclusionVi": "d8e9b9b47c518d6977ae92a18548ff77bcbfbc2b8dd58ef4a87c152594150779",
+        "paragraphs": "f95dd3283cab1d693dd1a16e55aab04fd70c1d0e001d37ab463ad6fc3159a8a1",
+        "conditionVi": "cc0c7b290a6f335428bd0a03e6b6100668d7ffe871d45ddb44113b7919c9f22f",
+        "exclusionVi": "8c8f8149e71633f81f7e6a4ef9530dd89fcab5a4d0e36618b41f60d4a37c9c15",
         "cautionVi": "d3e26407563ff6103b1c9c20a2699d21d800436392de08f9ace39b2eaa5b586a",
         "detailVi": "462df47eaf96cd4f626aa1b4385144c202ece082c38c94783082630a6771eca0",
         "relationNoticeVi": "9845cac25e10bd9faf6aee4f01006c96d2c5a12ace5ca297f385172eb08bd545",
@@ -257,7 +258,7 @@
         "sourceDisclosureVi": "b9b720c32b6da51ef9f1264128301e5d8e664db8c5706dec317c761a14658dd8"
       },
       "paragraphSha256List": [
-        "0d37e25bb9452917ccc638e07022d117cba62f6a6270f4b2c2956adf906b1900"
+        "62427e8e0e8563e060c707acbd4e2f52e48ae30cc108c1747dde74bcd227a3ec"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -287,7 +288,8 @@
         },
         "extraBlockedOperands": [
           "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
-          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE"
+          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+          "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -385,10 +387,10 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc, sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu), sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng."
         ],
-        "conditionVi": "Tang Môn tọa thủ tại cung Phu Thê. Câu nguồn gắn Tang Môn với nhóm Bạch Hổ – Tang Môn – Điếu Khách trong ngữ cảnh Thái Âm làm thê túc bị mất sáng chịu chế khắc.",
-        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện Thái Âm mất sáng chịu chế khắc và phạm vi phối hợp Tang Môn cùng Bạch Hổ, Điếu Khách tại cung Phu Thê.",
+        "conditionVi": "Tang Môn tọa thủ tại cung Phu Thê. Câu nguồn gắn Tang Môn với nhóm Bạch Hổ – Tang Môn – Điếu Khách trong ngữ cảnh Thái Âm làm thê túc bị mất sáng chịu chế khắc mà chưa nêu trực tiếp tên cung Phu Thê.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về ranh giới giữa mệnh đề Thái Âm làm thê túc với cung Phu Thê, điều kiện Thái Âm mất sáng chịu chế khắc và phạm vi phối hợp Tang Môn cùng Bạch Hổ, Điếu Khách.",
         "cautionVi": "Đây là lời dặn theo lối cổ văn trong phần hỏi–đáp sao Thái Âm, chỉ dùng làm tư liệu nghiên cứu văn bản cổ và không suy đoán tai họa chắc chắn cho người phối ngẫu.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tang Môn tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Tang Môn nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tang Môn xem ở mục kiến thức chung về sao.",
@@ -399,21 +401,21 @@
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu."
+          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê)."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc, sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), trong mạch Thái Âm làm thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu), sách chép rằng sao này tuy thuần hòa nhưng khi mất sáng bị chế khắc thì không tốt, nếu gặp Bạch Hổ, Tang Môn, Điếu Khách thì phương diện người vợ cần hết sức thận trọng.",
           "sourceLocator": "TOAN_THU_QING_QA:qa-am-excerpt.txt:5",
           "sourceClause": "此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "89cbb226d41f3b30a402e74bc825a315b37797a4da926d1c7d233a096e6443a9",
-        "conditionVi": "59269c850e0fe7dc474bffc4f9d729a6b9b5d098ce9cb906b22e1f6e1b0bb00e",
-        "exclusionVi": "bcd918029acdcce2e4efe84d8f3b1f1a8d4b66e986faa9cffd6843a8d2b7426e",
+        "paragraphs": "37475fa2dff9520eb428e28f042f2fe79ec7447edf40c358720588c982430248",
+        "conditionVi": "8adc31fc1f94d003aba31882bfb7ea7dd9cc8b57bec1a1359fbdc6692a981791",
+        "exclusionVi": "67753d05c85166bb9354bcc5a2a49ac0bcd7728b0a372c6dc905b802941da347",
         "cautionVi": "9bf14a2125ea6c84a2bcc9fbfb7c6c82c708661d09e51153314a9832550b73d9",
         "detailVi": "86cc1c8b83e5cc4dc382df87908066cfa50ee839527675c1eb8fd491ead2a57d",
         "relationNoticeVi": "79302f79e68d204c16b96a024862399a0d41e96c1ad85801832729c3f8040384",
@@ -421,7 +423,7 @@
         "sourceDisclosureVi": "ecae071262f238a5085dbaba27d8d3f130873059d5cb8dea674dbedcbbe6e5d4"
       },
       "paragraphSha256List": [
-        "23b20f70efde6442c55ef069ad0fc065d01ff287ae7bef8d96ae479ed10e9c83"
+        "b8ce7c32370325192d57d0ca3cb445d344e10dc8c25fbea7432efeb1a95c7bfd"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -451,7 +453,8 @@
         },
         "extraBlockedOperands": [
           "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
-          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE"
+          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+          "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -549,10 +552,10 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc; khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu); khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ."
         ],
-        "conditionVi": "Điếu Khách tọa thủ tại cung Phu Thê. Câu nguồn nêu Điếu Khách đi cùng Bạch Hổ, Tang Môn trong mạch Thái Âm làm thê túc bị thất huy thụ chế.",
-        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định điều kiện Thái Âm thất huy thụ chế và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách tại cung Phu Thê.",
+        "conditionVi": "Điếu Khách tọa thủ tại cung Phu Thê. Câu nguồn nêu Điếu Khách đi cùng Bạch Hổ, Tang Môn trong mạch Thái Âm làm thê túc bị thất huy thụ chế mà không ghi trực tiếp tên cung Phu Thê.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định ranh giới giữa Thái Âm làm thê túc với cung Phu Thê, điều kiện Thái Âm thất huy thụ chế và phạm vi hội nhóm Bạch Hổ – Tang Môn – Điếu Khách.",
         "cautionVi": "Đây là cách diễn đạt truyền thống trong phần hỏi–đáp sao Thái Âm, mang tính tư liệu lịch sử và không cấu thành lời đoán chắc chắn về gia đạo của một cá nhân.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Điếu Khách tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Điếu Khách nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Điếu Khách xem ở mục kiến thức chung về sao.",
@@ -563,21 +566,21 @@
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người phối ngẫu."
+          "Khi Thái Âm đóng vai trò sao thê túc bị mất sáng hoặc chịu chế khắc là điều bất lợi; nếu lại gặp Bạch Hổ, Tang Môn, Điếu Khách thì sách cổ dặn cần thận trọng về phương diện người vợ (văn bản gọi Thái Âm là thê túc chứ không nêu trực tiếp tên cung Phu Thê)."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc; khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Thái Âm), sách ghi Thái Âm vừa là mẫu tinh vừa là thê túc (sao chủ về người vợ, không nêu trực tiếp tên cung Phu Thê trong câu); khi Thái Âm mất sáng bị chế khắc lại gặp Bạch Hổ, Tang Môn và Điếu Khách thì cổ thư lưu ý phải thận trọng về phía người vợ.",
           "sourceLocator": "TOAN_THU_QING_QA:qa-am-excerpt.txt:5",
           "sourceClause": "此雖純和之星，但失輝受製則不吉。若逢白虎、喪門、吊客，妻亦慎之。"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "3834c7b125f3027aadfb47082b785d117bf2490b4c0ece4f5e86f10274e7e802",
-        "conditionVi": "2504e2e857909b52f640a0d23fd82ba221ded2ce5c8049792a0a4306f5f18cf0",
-        "exclusionVi": "de026d10740038e658e0bae57a2bcbedf9869d73a5c8c6b57405d11129656666",
+        "paragraphs": "7554475812e56764cf61edbda5589d3de7ba10e77681168dec94aca147d5816a",
+        "conditionVi": "48da450e75f795696bf783b46dbb9fd835aa433221a6c37489c69873c90135e2",
+        "exclusionVi": "7bb9e33d070ac3e5dbb54b23cfa432fe70f5c077627200e153794e3311042ad4",
         "cautionVi": "8bc560934d3d244c9ecc0fa0ecb3372f4610366ea4b9c6d0e33f5dbdf7aa0279",
         "detailVi": "996c21a5eb2f1e9da2cddd58dee75cb9cad4649e706b1455a1e5690b4bbd98bb",
         "relationNoticeVi": "ff79a54a5601f5b988a9650f7c27b4bafc24b6663f0e71eada1032a191ad26d2",
@@ -585,7 +588,7 @@
         "sourceDisclosureVi": "1e2cbf7af6d17e9b876b4689cc2fec761aabf1f1f5f1ec7cc26c26451a475dd6"
       },
       "paragraphSha256List": [
-        "473ba9062d4edabff17c40cd26b102d77249f03aeee1827adf7cc66f3d344989"
+        "97ecc513142b4d3b931877b058664209b7ac40a573836e2e081be473781f8b86"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -615,7 +618,8 @@
         },
         "extraBlockedOperands": [
           "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
-          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE"
+          "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+          "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -713,10 +717,10 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), khi luận Cự Môn mà đối cung (tức cung Thiên Di đối diện Mệnh) gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), trong mạch bàn chung về Cự Môn ở mười hai cung khi thiếu miếu lạc chiếu lâm, sách chép rằng nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa (văn bản viết “đối cung” của Cự Môn chứ không ghi trực tiếp tên cung Thiên Di)."
         ],
-        "conditionVi": "Bạch Hổ tọa thủ tại cung Thiên Di. Câu nguồn đặt trong bài hỏi–đáp về Cự Môn, xét đối cung gặp đồng thời Hỏa Tinh, Linh Tinh, Bạch Hổ và thiếu Tử Vi chế phục.",
-        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện Cự Môn ở bản cung, tổ hợp Hỏa Tinh – Linh Tinh – Bạch Hổ ở đối cung Thiên Di và điều kiện vắng Tử Vi chế ngự.",
+        "conditionVi": "Bạch Hổ tọa thủ tại cung Thiên Di. Câu nguồn đặt trong đoạn tổng luận Cự Môn ở mười hai cung, chỉ nêu “đối cung” của Cự Môn gặp Hỏa Tinh, Linh Tinh, Bạch Hổ và vắng Tử Vi chế phục mà không chỉ định trực tiếp Cự Môn thủ Mệnh hay tên cung Thiên Di.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc giới hạn chữ “đối cung” của Cự Môn vào trục Mệnh – Thiên Di hay áp dụng cho đối cung bất kỳ trong mười hai cung, cùng điều kiện Hỏa Tinh – Linh Tinh – Bạch Hổ và vắng Tử Vi chế ngự.",
         "cautionVi": "“Quyết phối thiên lý” là thuật ngữ chỉ hình phạt lưu đày thời phong kiến trong cổ thư, mang tính tư liệu văn bản cổ và không phải lời dự báo pháp lý hay di chuyển cá nhân.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bạch Hổ tại cung Thiên Di; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Bạch Hổ nằm ngay tại cung Thiên Di; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bạch Hổ xem ở mục kiến thức chung về sao.",
@@ -727,21 +731,21 @@
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Trong mục hỏi–đáp về Cự Môn, nếu đối cung (Thiên Di) gặp Hỏa Tinh, Linh Tinh và Bạch Hổ mà không có Tử Vi chế phục thì sách cổ cảnh báo họa lưu đày đi xa ngàn dặm theo bối cảnh cổ đại."
+          "Trong mục hỏi–đáp về Cự Môn (đặt sau câu bàn chung về mười hai cung khi thiếu miếu lạc chiếu lâm), nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh và Bạch Hổ mà không có Tử Vi chế phục thì sách cổ cảnh báo họa lưu đày đi xa ngàn dặm theo bối cảnh cổ đại."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), khi luận Cự Môn mà đối cung (tức cung Thiên Di đối diện Mệnh) gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Cự Môn), trong mạch bàn chung về Cự Môn ở mười hai cung khi thiếu miếu lạc chiếu lâm, sách chép rằng nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh cùng Bạch Hổ, lại không có Đế tinh (Tử Vi) chế ngự thì cổ thư luận chủ về cảnh bị lưu đày đi xa ngàn dặm theo hình luật thời xưa (văn bản viết “đối cung” của Cự Môn chứ không ghi trực tiếp tên cung Thiên Di).",
           "sourceLocator": "TOAN_THU_QING_QA:qa-cu_mon-excerpt.txt:5",
           "sourceClause": "對宮遇火鈴、白虎，無帝壓製，決配千裏。"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "2f479ceca2fa6061d4cc202bebcb3a57626da61bdf8a4e940c629f9a2ec0d7e2",
-        "conditionVi": "305c49d585e14c0b97ca8ee407a83df4162ea389667b003b1b3e2e7d6d5a17d8",
-        "exclusionVi": "aa49701521629196a23d91f34bee831a73e5c6f0869502c3098b516fafa25a27",
+        "paragraphs": "ec8ee6f3e40a59e4c4d4d373026ac7895d36ed3485d5e694a2209a1414039269",
+        "conditionVi": "c04cf1ab1e5ac646d134dc299af748f327980d725f82c1782f74060689c2cc5d",
+        "exclusionVi": "b325941c3115480e4582ac302cffdcf986aa82570d2e9bd8ed2ea6c168b8fcaa",
         "cautionVi": "c8dcf6cffd3117e02cae88bc6cb862eec3454453e3c16478c6878960021b8abb",
         "detailVi": "d43af20a5fd0b236c2033560abefdc0903f22b0023fea8ce15b483fe0dc3a51c",
         "relationNoticeVi": "6c33a160da7c45715179fb07772ae2cbc8b279af9679a60087a1ad68a2bd9ed2",
@@ -749,7 +753,7 @@
         "sourceDisclosureVi": "03601eb79d24eb73c9a37a13b0aa5b10bce3328039c71bda25d0c394c3e957a8"
       },
       "paragraphSha256List": [
-        "c01c2f756d1c5e27e50798c8f1aa6b2587cf17fbf661336f7b7f9807d8bbbab0"
+        "71e77e95ed6b5fe4a6797643b427d7922b9689ca97020c33b712db1f0d3f4a45"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -779,7 +783,8 @@
         },
         "extraBlockedOperands": [
           "COSTAR_HOA_TINH_LINH_TINH",
-          "HOST_CU_MON_OPPOSITE_PALACE_AND_NO_TU_VI_SUPPRESSION"
+          "HOST_CU_MON_OPPOSITE_PALACE_AND_NO_TU_VI_SUPPRESSION",
+          "OPEN_DUIGONG_JUMEN_ANY_PALACE_VS_MENH_THIEN_DI"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -877,10 +882,10 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), đoạn luận Liêm Trinh ở cung Quan Lộc và Thân Mệnh chép rằng nếu gặp Bạch Hổ thì khó tránh nạn hình trượng kiện tụng theo cách nói cổ thư."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sau câu nêu Liêm Trinh ở Quan Lộc có uy quyền và ở Thân Mệnh là thứ đào hoa, văn bản chuyển sang chuỗi câu luận chung và vận hạn (“hạn phùng Cự Môn... ngộ Bạch Hổ tắc hình trượng nan đào... hạn phùng chí thử”) rồi kết lại rằng sao này chỉ hợp vị trí Quan Lộc và Thân Mệnh; bản thân vế “ngộ Bạch Hổ tắc hình trượng nan đào” không nêu trực tiếp tên cung Quan Lộc ngay trong vế câu."
         ],
-        "conditionVi": "Bạch Hổ tọa thủ tại cung Quan Lộc. Vế câu nằm trong mạch Liêm Trinh đóng tại cung Quan Lộc hoặc Thân Mệnh và gặp sao Bạch Hổ, cần phân định tầng Bạch Hổ bản mệnh hay lưu niên.",
-        "exclusionVi": "Chỉ xét điểm vào Bạch Hổ tại cung Quan Lộc; điều kiện đồng hội với Liêm Trinh và việc tách bạch phạm vi Quan Lộc – Thân Mệnh cùng tầng sao Bạch Hổ giữ trạng thái chưa xác định.",
+        "conditionVi": "Bạch Hổ tọa thủ tại cung Quan Lộc. Vế “ngộ Bạch Hổ tắc hình trượng nan đào” nằm trong chuỗi câu luận chung / hành hạn của bài hỏi–đáp Liêm Trinh (đoạn cuối mới tổng kết chỉ hợp vị trí Quan Lộc, Thân Mệnh), chưa ghi trực tiếp tên cung Quan Lộc ngay tại vế này.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng chuỗi câu luận chung và hành hạn của Liêm Trinh vào cung Quan Lộc, cũng như phân định tầng Bạch Hổ bản mệnh hay lưu niên.",
         "cautionVi": "“Hình trượng nan đào” là lối diễn đạt về hình phạt công đường thời phong kiến trong cổ thư, mang tính tư liệu văn bản và không cấu thành kết luận pháp lý cho một cá nhân.",
         "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bạch Hổ tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
         "relationNoticeVi": "Lời luận chỉ áp dụng khi Bạch Hổ nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bạch Hổ xem ở mục kiến thức chung về sao.",
@@ -891,21 +896,21 @@
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Trong mục hỏi–đáp về Liêm Trinh (vốn chỉ hợp vị trí Quan Lộc và Thân Mệnh), khi gặp Bạch Hổ thì sách cổ cảnh báo khó tránh khỏi họa hình trượng quan tụng theo quan niệm xưa."
+          "Trong mục hỏi–đáp về Liêm Trinh, vế “ngộ Bạch Hổ tắc hình trượng nan đào” nằm trong chuỗi câu luận chung về Liêm Trinh và vận hạn gặp các sao (không lặp lại trực tiếp chữ Quan Lộc ngay tại vế này), cảnh báo họa hình trượng kiện tụng theo quan niệm xưa."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), đoạn luận Liêm Trinh ở cung Quan Lộc và Thân Mệnh chép rằng nếu gặp Bạch Hổ thì khó tránh nạn hình trượng kiện tụng theo cách nói cổ thư.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sau câu nêu Liêm Trinh ở Quan Lộc có uy quyền và ở Thân Mệnh là thứ đào hoa, văn bản chuyển sang chuỗi câu luận chung và vận hạn (“hạn phùng Cự Môn... ngộ Bạch Hổ tắc hình trượng nan đào... hạn phùng chí thử”) rồi kết lại rằng sao này chỉ hợp vị trí Quan Lộc và Thân Mệnh; bản thân vế “ngộ Bạch Hổ tắc hình trượng nan đào” không nêu trực tiếp tên cung Quan Lộc ngay trong vế câu.",
           "sourceLocator": "TOAN_THU_QING_QA:qa-liem_trinh-excerpt.txt:3",
           "sourceClause": "在官祿有威權，在身命為次桃花。若居旺宮，則賭博迷花而致訟。限逢巨門於陷地，則是非起於官司。逢財星耗合祖業必破，遇刑忌則膿血不免。遇白虎則刑杖難逃，"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "f0a6c49a0b7e5f7ab82f15dfc049c73ea75fc4557280c16a7e913b4b7459b37e",
-        "conditionVi": "0708f62e223d6bc5388ecebb4bfda174fe28ba6f981072ccceeb1f979d225777",
-        "exclusionVi": "dbe41bdc4d172888059a83f8a3aad70cc32e525684cac592210f77c6666f8770",
+        "paragraphs": "620b221f22680cc4a42b252280e8dbd48c5db2d81c1ad346e1c1808e5f3a46c9",
+        "conditionVi": "f87f5872ca0b7d7520c4e24d3bcbccbbf7f06e243c50d471001433ee3249ef07",
+        "exclusionVi": "dca29b11af528c59a9ab296093a79d598e43eefd49db86c9f07f96c10ee44d9f",
         "cautionVi": "42daa088d2d1d8858672a19999bb525d498a780c84c1fc8667f3fc014fa17480",
         "detailVi": "d68af620e23528596bb7e88243dc26e49e6ce953efe34c9624d165e814abe2f2",
         "relationNoticeVi": "bc7c147bf0c3f5e8d9f95158a37a3d0545255499772d965772d5bcdbb8c0c9fa",
@@ -913,7 +918,7 @@
         "sourceDisclosureVi": "378ac4bea6aaa01ca04537ff5c9a2a328177aafbee1c5b1778d3d33d5e92e480"
       },
       "paragraphSha256List": [
-        "f097de8493d770827122351d2c26139d9be4d6a81af4d3d2b2cc336a25e51d1d"
+        "19069bd0fa261c6f90807ba931cb541ccccd8662f1e7441a3ab3501817c65489"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -943,7 +948,9 @@
         },
         "extraBlockedOperands": [
           "HOST_LIEM_TRINH_QUAN_LOC_SHEN_MING_SCOPE",
-          "NATAL_VS_LIU_NIAN_BACH_HO"
+          "NATAL_VS_LIU_NIAN_BACH_HO",
+          "UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE",
+          "XIAN_FENG_TEMPORAL_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -1041,43 +1048,43 @@
       },
       "editorial": {
         "paragraphs": [
-          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sách giải thích rằng Liêm Trinh vốn chủ quyền lệnh ở cung Quan Lộc và Thân Mệnh, nhưng nếu không lâm miếu vượng mà lại phạm sao Quan Phủ (Quan Phù) thì gọi là “hóa tù vi sát”, dễ phát sinh họa kiện tụng khó lường."
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), ngay ở phần định nghĩa mở đầu bài luận chung về Liêm Trinh (năm câu trước chỗ nhắc đến cung Quan Lộc, và câu kết đoạn mới nêu Liêm Trinh chỉ hợp vị trí Quan Lộc, Thân Mệnh), sách chép rằng nếu Liêm Trinh không lâm miếu vượng mà lại phạm sao Quan Phù (vòng Thái Tuế) thì gọi là “hóa tù vi sát”; bản thân câu này là mệnh đề tổng quát về Liêm Trinh chứ không ghi trực tiếp tên cung Quan Lộc ngay trong vế câu."
         ],
-        "conditionVi": "Quan Phủ (vòng Thái Tuế) tọa thủ tại cung Quan Lộc. Câu nguồn đặt trong mạch Liêm Trinh không đắc miếu vượng lại gặp Quan Phủ (vòng Thái Tuế) tại vị trí Quan Lộc / Thân Mệnh.",
-        "exclusionVi": "Chỉ xét điểm vào Quan Phủ (vòng Thái Tuế) tại cung Quan Lộc; điều kiện Liêm Trinh thất hãm và phân biệt phạm vi Quan Lộc – Thân Mệnh cùng tầng lưu niên giữ trạng thái chưa xác định.",
+        "conditionVi": "Quan Phù (vòng Thái Tuế) tọa thủ tại cung Quan Lộc. Câu nguồn là mệnh đề định nghĩa tổng quát mở đầu bài hỏi–đáp Liêm Trinh khi không đắc miếu vượng lại phạm Quan Phù (vòng Thái Tuế), không nêu trực tiếp tên cung Quan Lộc ngay trong câu.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc áp dụng mệnh đề tổng quát mở đầu bài Liêm Trinh (“bất lâm miếu vượng, cánh phạm Quan Phù”) vào riêng cung Quan Lộc, cùng điều kiện Liêm Trinh thất hãm và tầng lưu niên của Quan Phù.",
         "cautionVi": "Cách nói “hóa tù vi sát” phản ánh thuật ngữ tượng sao trong cổ thư đời Thanh, không phải lời kết luận về kiện tụng hay sự nghiệp của một cá nhân.",
-        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Quan Phủ (vòng Thái Tuế) tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
-        "relationNoticeVi": "Lời luận chỉ áp dụng khi Quan Phủ (vòng Thái Tuế) nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Quan Phủ (vòng Thái Tuế) xem ở mục kiến thức chung về sao.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Quan Phù (vòng Thái Tuế) tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Quan Phù (vòng Thái Tuế) nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Quan Phù (vòng Thái Tuế) xem ở mục kiến thức chung về sao.",
         "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi–đáp sao Liêm Trinh.",
-        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Quan Phủ (vòng Thái Tuế) tại cung Quan Lộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Quan Phù (vòng Thái Tuế) tại cung Quan Lộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
       },
       "clausePolarity": {
         "overallValence": "UNFAVOURABLE",
         "positiveClausesVi": [],
         "adverseClausesVi": [
-          "Khi Liêm Trinh không ở đất miếu vượng mà lại phạm thêm Quan Phủ (Quan Phù) thì sách cổ gọi là hóa tù vi sát, tăng tính khắc nghiệt và kiện tụng."
+          "Ở phần định nghĩa tổng quát mở đầu bài hỏi–đáp về Liêm Trinh (chưa nêu tên cung ngay trong câu), sách chép khi Liêm Trinh không lâm miếu vượng mà lại phạm thêm Quan Phù thì gọi là hóa tù vi sát, tăng tính khắc nghiệt và kiện tụng."
         ]
       },
       "sentenceMap": [
         {
           "sentenceIndex": 1,
-          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), sách giải thích rằng Liêm Trinh vốn chủ quyền lệnh ở cung Quan Lộc và Thân Mệnh, nhưng nếu không lâm miếu vượng mà lại phạm sao Quan Phủ (Quan Phù) thì gọi là “hóa tù vi sát”, dễ phát sinh họa kiện tụng khó lường.",
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi–đáp về sao Liêm Trinh), ngay ở phần định nghĩa mở đầu bài luận chung về Liêm Trinh (năm câu trước chỗ nhắc đến cung Quan Lộc, và câu kết đoạn mới nêu Liêm Trinh chỉ hợp vị trí Quan Lộc, Thân Mệnh), sách chép rằng nếu Liêm Trinh không lâm miếu vượng mà lại phạm sao Quan Phù (vòng Thái Tuế) thì gọi là “hóa tù vi sát”; bản thân câu này là mệnh đề tổng quát về Liêm Trinh chứ không ghi trực tiếp tên cung Quan Lộc ngay trong vế câu.",
           "sourceLocator": "TOAN_THU_QING_QA:qa-liem_trinh-excerpt.txt:3",
           "sourceClause": "不臨廟旺，更犯官符，故曰化囚為殺。"
         }
       ],
       "fieldSha256Map": {
-        "paragraphs": "020640bb1ac76dc287add83055e13e710d8ff51938cfd2abc0145485d9b6305a",
-        "conditionVi": "e193a4220bc42a96c904cd3f91c11c239ef29fb57aa444d5d9ce033b8948088e",
-        "exclusionVi": "43bb25afb6d28a3cdd661ccd323dafefe5dd71c456d4c8e649c0f48303f1a55d",
+        "paragraphs": "9cf2c21d36f37bdacb40f9642d599eb4616aeabebc77f665bd750e8b2a6c66c5",
+        "conditionVi": "3355d283e43b3ba49ea15324edcb9d574d20a50f616bb19b113389aba469fd1b",
+        "exclusionVi": "bb1c0c2919430287ec60776f1f3e0f0ce76abfc7bede05415ad0fc017b6f21c3",
         "cautionVi": "f90381d65ae1a13e13e6dfebd76621596352aa02e9da7c9b2069c33d5e1cce87",
-        "detailVi": "55104951b80dfe96eb5638156826ad69c590865ff390f492c8048cbcf3794140",
-        "relationNoticeVi": "4e3f71d1edad107426f2b865f9de5393d660dca57cd12df4870de49bc3064460",
+        "detailVi": "adc74db856a30d28552ff8dd38b917b53e7274284a6811bce72a127ee23a577c",
+        "relationNoticeVi": "5f3e985b1e6f94e960e0e4e0e59a2dbbf6d4b27173adc494509f189863bd342d",
         "attributionVi": "1f6a45ba94a7f485a6a6fae82f3a394af32d4ebc4d0f08b74a6c25487dc4d8dd",
-        "sourceDisclosureVi": "57a0f0852a962592c43f8755e4655ca9be1d3677579414da868f893aebd99f05"
+        "sourceDisclosureVi": "55fcfa0c1566f7638505c50242d57340b4347b731d8400c768afa9dd834b23ef"
       },
       "paragraphSha256List": [
-        "5f09d4f0e9fd0197873c972b7f6fb59173fc4ff24d0a70c65557298e62baef84"
+        "9962b996f6b17e41c133fa83bad90a9124a80340d39b489fe11091be9df1cf4a"
       ],
       "conditionsAndExceptions": {
         "p2Unit": {
@@ -1107,7 +1114,8 @@
         },
         "extraBlockedOperands": [
           "HOST_LIEM_TRINH_NOT_MIAO_WANG_QUAN_LOC_SCOPE",
-          "NATAL_VS_LIU_NIAN_QUAN_PHU"
+          "NATAL_VS_LIU_NIAN_QUAN_PHU",
+          "UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE"
         ],
         "selfExclusionApplied": true,
         "selfExclusionDisclosure": {
@@ -1115,7 +1123,7 @@
           "cohostStarIds": [],
           "applicable": true,
           "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
-          "disclosedVi": "Khi xét các sao đi kèm tại cung Quan Lộc, không tự tính lặp bản thân sao chủ Quan Phủ (vòng Thái Tuế)."
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Quan Lộc, không tự tính lặp bản thân sao chủ Quan Phù (vòng Thái Tuế)."
         }
       },
       "witnesses": {
@@ -1665,5 +1673,5 @@
       }
     }
   ],
-  "packageSha256": "bb6125e81d2857651a3a7d60ed9b60d9a1401a9217729cd9ea47db5a1e59fe7a"
+  "packageSha256": "72b63071a45681858ec688769706efa7e148b91c735f18e3978126f97f012bfa"
 }
