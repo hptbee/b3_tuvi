@@ -1030,5 +1030,34 @@ describe('Anti 3 Wave 15 — Formation & Cross-School Stabilization (Workstream 
         assert.equal(authViewYear.ok, false);
         assert.equal(authViewYear.status, 'UNRESOLVED');
         assert.equal(authViewYear.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+        // F8: cyclic { handle: self } and deep { handle: ... } chains fail closed cleanly in evaluateOnePerPalaceLeaf without RangeError
+        const cyclicHandle = {};
+        cyclicHandle.handle = cyclicHandle;
+        const cyclicOppRes = evaluateOnePerPalaceLeaf(oppLeaf, cyclicHandle);
+        assert.equal(cyclicOppRes.status, 'UNRESOLVED');
+        assert.equal(cyclicOppRes.reasonCode, 'CIRCULAR_INPUT');
+
+        let deepHandle = { chart: monthChart };
+        for (let i = 0; i < 12; i += 1) {
+            deepHandle = { handle: deepHandle };
+        }
+        const deepOppRes = evaluateOnePerPalaceLeaf(oppLeaf, deepHandle);
+        assert.equal(deepOppRes.status, 'UNRESOLVED');
+
+        // F9: valid non-cyclic DAG chart sharing a frozen sub-object reference succeeds in verifyExt01ThanAnchorIntegration, while true cycles fail closed
+        const sharedDagChart = structuredClone(computedChart);
+        const sharedSubMeta = Object.freeze({ tag: 'shared-non-cyclic-sub-object' });
+        sharedDagChart.palaces[0].sharedMeta = sharedSubMeta;
+        sharedDagChart.palaces[1].sharedMeta = sharedSubMeta;
+        const dagThanRes = verifyExt01ThanAnchorIntegration(sharedDagChart);
+        assert.equal(dagThanRes.valid, true);
+
+        const cyclicChart = structuredClone(computedChart);
+        cyclicChart.self = cyclicChart;
+        const cyclicThanRes = verifyExt01ThanAnchorIntegration(cyclicChart);
+        assert.equal(cyclicThanRes.valid, false);
+        assert.equal(cyclicThanRes.status, 'NOT_EVALUABLE');
+        assert.equal(cyclicThanRes.reasonCode, 'CHART_INVALID');
     });
 });

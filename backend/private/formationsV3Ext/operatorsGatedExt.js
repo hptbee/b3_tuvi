@@ -146,8 +146,8 @@ function hasDeepHostileChartGraph(root, maxDepth = 16, maxNodes = 8192) {
         if (seen.has(val)) return true;
         if (depth < 0 || ++nodes > maxNodes) return true;
         seen.add(val);
-        if (Array.isArray(val)) {
-            try {
+        try {
+            if (Array.isArray(val)) {
                 if (Object.getOwnPropertySymbols(val).length > 0) return true;
                 for (let i = 0; i < val.length; i += 1) {
                     const desc = Object.getOwnPropertyDescriptor(val, i);
@@ -155,12 +155,8 @@ function hasDeepHostileChartGraph(root, maxDepth = 16, maxNodes = 8192) {
                     if (visit(desc.value, depth - 1)) return true;
                 }
                 return false;
-            } catch {
-                return true;
             }
-        }
-        if (!isPlainRecordObj(val) || hasAnyAccessorOrForbiddenKey(val)) return true;
-        try {
+            if (!isPlainRecordObj(val) || hasAnyAccessorOrForbiddenKey(val)) return true;
             if (Object.getOwnPropertySymbols(val).length > 0) return true;
             for (const k of Object.getOwnPropertyNames(val)) {
                 const desc = Object.getOwnPropertyDescriptor(val, k);
@@ -170,6 +166,8 @@ function hasDeepHostileChartGraph(root, maxDepth = 16, maxNodes = 8192) {
             return false;
         } catch {
             return true;
+        } finally {
+            seen.delete(val);
         }
     };
     return visit(root, maxDepth);

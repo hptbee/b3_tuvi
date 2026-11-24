@@ -298,9 +298,15 @@ function inspectPreparedExtRecordCalendar(rec) {
     return inspectChartObjectCalendarCertainty(rec?.chart, rec?.provenance, rec?.birthContext);
 }
 
-function inspectRawOrPreparedCalendarV3Ext(chartOrHandle) {
+function inspectRawOrPreparedCalendarV3Ext(chartOrHandle, depth = 0, seen = new Set()) {
     if (chartOrHandle === null || typeof chartOrHandle !== 'object' || types.isProxy(chartOrHandle) || Array.isArray(chartOrHandle)) {
         return { ok: true, reasonCode: null };
+    }
+    if (seen.has(chartOrHandle)) {
+        return { ok: false, reasonCode: 'CIRCULAR_INPUT' };
+    }
+    if (depth > 4) {
+        return { ok: false, reasonCode: 'UNPREPARED_CHART' };
     }
     const extRec = formationChartRecordV3Ext(chartOrHandle);
     if (extRec) {
@@ -313,20 +319,25 @@ function inspectRawOrPreparedCalendarV3Ext(chartOrHandle) {
     if (hasHostileOwnProps(chartOrHandle)) {
         return { ok: true, reasonCode: null };
     }
-    const hProp = safeProp(chartOrHandle, 'handle');
-    if (hProp.ok && hProp.present && hProp.value && typeof hProp.value === 'object' && !types.isProxy(hProp.value)) {
-        const nestedCheck = inspectRawOrPreparedCalendarV3Ext(hProp.value);
-        if (!nestedCheck.ok) return nestedCheck;
+    seen.add(chartOrHandle);
+    try {
+        const hProp = safeProp(chartOrHandle, 'handle');
+        if (hProp.ok && hProp.present && hProp.value && typeof hProp.value === 'object' && !types.isProxy(hProp.value)) {
+            const nestedCheck = inspectRawOrPreparedCalendarV3Ext(hProp.value, depth + 1, seen);
+            if (!nestedCheck.ok) return nestedCheck;
+        }
+        const cProp = safeProp(chartOrHandle, 'chart');
+        const pProp = safeProp(chartOrHandle, 'provenance');
+        const bProp = safeProp(chartOrHandle, 'birthContext');
+        if (cProp.ok && cProp.present && cProp.value && typeof cProp.value === 'object') {
+            const prov = pProp.ok && isPlainRecordObj(pProp.value) && !hasHostileOwnProps(pProp.value) ? pProp.value : null;
+            const bc = bProp.ok && isPlainRecordObj(bProp.value) && !hasHostileOwnProps(bProp.value) ? bProp.value : null;
+            return inspectChartObjectCalendarCertainty(cProp.value, prov, bc);
+        }
+        return inspectChartObjectCalendarCertainty(chartOrHandle, null, null);
+    } finally {
+        seen.delete(chartOrHandle);
     }
-    const cProp = safeProp(chartOrHandle, 'chart');
-    const pProp = safeProp(chartOrHandle, 'provenance');
-    const bProp = safeProp(chartOrHandle, 'birthContext');
-    if (cProp.ok && cProp.present && cProp.value && typeof cProp.value === 'object') {
-        const prov = pProp.ok && isPlainRecordObj(pProp.value) && !hasHostileOwnProps(pProp.value) ? pProp.value : null;
-        const bc = bProp.ok && isPlainRecordObj(bProp.value) && !hasHostileOwnProps(bProp.value) ? bProp.value : null;
-        return inspectChartObjectCalendarCertainty(cProp.value, prov, bc);
-    }
-    return inspectChartObjectCalendarCertainty(chartOrHandle, null, null);
 }
 
 function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEFAULT_V1_SCHOOL_PROFILE_ID) {
