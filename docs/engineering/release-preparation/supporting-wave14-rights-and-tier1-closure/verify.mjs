@@ -49,6 +49,13 @@ export function verifyWave14RightsAndTier1Closure() {
     assertCondition(!raw.includes(0x0d), `CRLF found in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-1) === 0x0a, `Missing trailing LF in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-2) !== 0x0a, `Extra trailing blank line in ${path.relative(REPO_ROOT, fp)}`);
+    if (fp !== __filename) {
+      const txt = raw.toString('utf8');
+      assertCondition(
+        !/(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/]Users[\\/]/.test(txt),
+        `Absolute local path leaked in ${path.relative(REPO_ROOT, fp)}`,
+      );
+    }
   }
 
   for (const md of [README_PATH, RIGHTS_MD_PATH, TIER1_MD_PATH]) {
@@ -58,8 +65,6 @@ export function verifyWave14RightsAndTier1Closure() {
 
   const rightsRaw = fs.readFileSync(RIGHTS_JSON_PATH, 'utf8');
   const tier1Raw = fs.readFileSync(TIER1_JSON_PATH, 'utf8');
-  assertCondition(!/[A-Z]:\\|\\Users\\/.test(rightsRaw), 'Absolute local Windows path leaked in rights closure JSON');
-  assertCondition(!/[A-Z]:\\|\\Users\\/.test(tier1Raw), 'Absolute local Windows path leaked in tier1 closure JSON');
 
   const rightsDoc = JSON.parse(rightsRaw);
   const tier1Doc = JSON.parse(tier1Raw);
@@ -78,7 +83,14 @@ export function verifyWave14RightsAndTier1Closure() {
     assertCondition(doc.rights === 'UNRESOLVED', `${label} rights must stay UNRESOLVED`);
   }
 
-  // Verify Workstream A pinned on-disk evidence hashes
+  // Verify Workstream A pinned on-disk evidence hashes + verifiedRepoBaseline v3-release hash
+  const v3Art = rightsDoc.verifiedRepoBaseline.v3ReleaseArtifact;
+  const v3ReleaseFull = path.join(REPO_ROOT, v3Art.path);
+  assertCondition(fs.existsSync(v3ReleaseFull), `Missing v3ReleaseArtifact path: ${v3Art.path}`);
+  assertCondition(
+    sha256Lf(fs.readFileSync(v3ReleaseFull, 'utf8')) === v3Art.lfSha256,
+    'WS-A verifiedRepoBaseline.v3ReleaseArtifact.lfSha256 mismatch',
+  );
   assertCondition(Array.isArray(rightsDoc.pinnedEvidenceCatalog) && rightsDoc.pinnedEvidenceCatalog.length >= 15, 'Expected >=15 pinned evidence items in WS-A');
   for (const item of rightsDoc.pinnedEvidenceCatalog) {
     const full = path.join(REPO_ROOT, item.path);
@@ -90,9 +102,10 @@ export function verifyWave14RightsAndTier1Closure() {
   assertCondition(rightsDoc.governanceLock.authenticatedSourcesCount === 0, 'WS-A authenticatedSourcesCount must be 0');
   assertCondition(rightsDoc.governanceLock.clearedRightsCount === 0, 'WS-A clearedRightsCount must be 0');
 
-  // Verify Workstream B pinned input hashes & 24+4=28 unit counts
+  // Verify Workstream B pinned input hashes & 24+4=28 unit counts + exact line-span hashes
   for (const [k, info] of Object.entries(tier1Doc.verifiedInputs)) {
-    if (!info?.path || !info?.lfSha256 || info.path.startsWith('scratch/')) continue;
+    if (info?.scratchPath) continue;
+    assertCondition(Boolean(info?.path && info?.lfSha256), `Malformed WS-B verifiedInputs entry ${k}`);
     const full = path.join(REPO_ROOT, info.path);
     assertCondition(fs.existsSync(full), `Missing WS-B verified input ${k}: ${info.path}`);
     const actual = sha256Lf(fs.readFileSync(full, 'utf8'));
@@ -105,6 +118,30 @@ export function verifyWave14RightsAndTier1Closure() {
   assertCondition(Array.isArray(p2Units) && p2Units.length === 4, `Expected 4 Batch K1 units, got ${p2Units?.length}`);
   const cellSet = new Set([...p1Units, ...p2Units].map((u) => u.cell));
   assertCondition(cellSet.size === 28, `Expected 28 distinct Tier-1 cells, got ${cellSet.size}`);
+
+  const fileLineCache = new Map();
+  const getLines = (relPath) => {
+    if (!fileLineCache.has(relPath)) {
+      const full = path.join(REPO_ROOT, relPath);
+      assertCondition(fs.existsSync(full), `Missing source file: ${relPath}`);
+      fileLineCache.set(relPath, lf(fs.readFileSync(full, 'utf8')).split('\n'));
+    }
+    return fileLineCache.get(relPath);
+  };
+  for (const u of p1Units) {
+    const v = u.derivedJuan2Verification;
+    const lines = getLines(v.path);
+    const span = lines.slice(v.line - 1, v.endLine).join('\n');
+    assertCondition(sha256Lf(span) === v.lfSpanSha256, `J2 span hash mismatch for ${u.unitId} (${v.path}:${v.line}-${v.endLine})`);
+  }
+  for (const u of p2Units) {
+    const v = u.qingKuXuVerification;
+    const lines = getLines(v.path);
+    const lineText = lines[v.lineNumber - 1];
+    assertCondition(sha256Lf(lineText) === v.lineSha256, `qing-ku-xu line hash mismatch for ${u.unitId}`);
+    assertCondition(lineText.includes(v.clause), `qing-ku-xu clause missing on line ${v.lineNumber} for ${u.unitId}`);
+    assertCondition(sha256Lf(v.clause) === v.clauseSha256, `qing-ku-xu clause hash mismatch for ${u.unitId}`);
+  }
 
   return {
     rightsPackageSha256: rightsDoc.packageSha256,

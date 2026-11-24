@@ -31,7 +31,7 @@
 ### 2.2 `GATE-RIGHTS-WIKISOURCE-02` (`WS-CONTRIB` -> `57 -> 61` Batch K1 Khốc–Hư + `43` W12 + `8` W13)
 
 - **Observed Terms:** Pinned revisions `oldid=7913704` (`sha1: b13e1db3...e206`), `1963110` (`sha1: 0e567caa...b400`, pre-2023 ToU), `2268626` (pre-2023 ToU). Contributions licensed under **CC BY-SA 4.0 (pre-2023 edits 3.0) + GFDL** (`EV-WMF-TOU` `c96ef93b...8832`; `EV-WS-COPYRIGHT` `03342144...ffd0`).
-- **Observed Repo Gaps:** `LICENSE_AND_ATTRIBUTION.md` (`6456a014...0aff`) omits full license text; [`sources.json`](../../../knowledge/sources.json) L21 (`15749672...3671`) still states `"Không chép nguyên văn."` on `ziwei-quanshu-tradition`.
+- **Observed Repo Gaps:** `LICENSE_AND_ATTRIBUTION.md` (`6456a014...0aff`) omits full license notice and license URLs; [`sources.json`](../../../knowledge/sources.json) L21 (`15749672...3671`) still states `"Không chép nguyên văn."` on `ziwei-quanshu-tradition`.
 - **Draft Options:**
   - **`WS-OPT-A` (Recommended for `57 -> 61`):** Add segregated full CC BY-SA 3.0/4.0 + GFDL attribution notice for bounded excerpts and amend `sources.json` L21 to distinguish bounded pinned Wikisource excerpts from public Vietnamese paraphrases (legal question on share-alike scope remains explicit).
   - **`WS-OPT-B`:** Dual-mark WS-backed Vietnamese interpretation units under CC BY-SA 4.0.
@@ -49,5 +49,5 @@
 | Alternative | Rights Tradeoff | Coverage & Technical Reality | Recommendation |
 | :--- | :--- | :--- | :--- |
 | **`ALT-A`: Wikisource `WS2` (`1963110`)** | Drops iztro footer conflict but shifts to CC BY-SA 3.0/4.0 + GFDL share-alike | Committed `ws2-1963110.txt` covers **`0/24`** Tier-1 J2 clauses; `DC-W2-WS2` has `4` material `地空/天空` divergences; re-hashing V3 digests triggers fresh Gemini reviews | **Not recommended** as near-term drop-in replacement for `33 -> 57` |
-| **`ALT-B`: Ming NAJ `W1` (`子060-0001`)** | Cleanest rights (CC0 + NAJ free secondary use, no share-alike) & scholarly authority | Only `45` lines of `卷之四` committed (`0/28` Tier-1 J2 clauses on disk); requires ~26-folio transcription + human `expertVerified=true` + edition-split re-audits | **Best long-term scholarly target**, not a near-term blocker remover for `33 -> 57` |
+| **`ALT-B`: Ming NAJ `W1` (`子060-0001`)** | Cleanest rights (CC0 + NAJ free secondary use, no share-alike) & scholarly authority | Only `44` lines of `卷之四` committed (`0/24` Tier-1 J2 clauses and `0/4` Batch K1 clauses on disk); requires ~26-folio transcription + human `expertVerified=true` + edition-split re-audits | **Best long-term scholarly target**, not a near-term blocker remover for `33 -> 57` |
 | **`ALT-C`: Locator+Hash-Only + Original VI Prose** | Removes raw transcription strings from new files | `v3-release.v1.json` already omits raw transcriptions; retroactively redacting existing files breaks `OPTIONS.md` `D1-D8`, leaves Git history public (`D10`), and leaves paraphrase legality open | Apply **forward-only** where desired; do not break frozen verification anchors |

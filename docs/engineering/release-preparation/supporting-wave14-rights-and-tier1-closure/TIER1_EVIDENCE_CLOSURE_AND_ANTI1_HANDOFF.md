@@ -22,7 +22,7 @@
 | Severity | Unit ID | Exact Finding | Recommended Anti 1 Fix |
 | :--- | :--- | :--- | :--- |
 | **HIGH** | `P2:van_khuc:no_boc:1` | Predicate requires `brightness ∈ {入廟, 陷地}`, contradicting `detailVi` (falsely claims 7 unstated branches apply the malefic limb — predicate returns `NO_MATCH` even with 6 malefics) and `exclusionVi` (promises switch to an unregistered adverse limb when `入廟 + malefics` evaluates `EXCLUDED`). | Apply **`SPLIT_REGIME_CANDIDATES`** (`:miao_clean`, `:xian`, `:gia_luc_sat` `adverse_only`) or align `detailVi`/`exclusionVi` strictly to the encoded AST. |
-| **HIGH** | `P2:da_la:tai_bach:1` | `exclusionVi` promises switching to an unregistered adverse unit when `入廟 + 空劫` evaluates `EXCLUDED`. | Apply **`SPLIT_REGIME_CANDIDATES`** (`:miao_clean`, `:xian`, `:gia_kong_jie` `adverse_only`) to close the `EXCLUDED` dark hole. |
+| **MODERATE** | `P2:da_la:tai_bach:1` | `exclusionVi` promises switching to an unregistered adverse unit when `入廟 + 空劫` evaluates `EXCLUDED`. | Apply **`SPLIT_REGIME_CANDIDATES`** (`:miao_clean`, `:xian`, `:gia_kong_jie` `adverse_only`) to close the `EXCLUDED` dark hole. |
 | **MODERATE** | `P2:loc_ton:tat_ach:1` | `detailVi` misglosses `延生` as lifelong illness (contradicting all 11 other `延生`/`延壽` loci in J2, esp. `J2:683–684` *đái tật diên sinh*); `paragraphs[1]` softens `四肢必傷殘` (`OD-INTERP-02`) to `"dễ bị thương tật"`; `exceptions[1].disclosureVi` misreads `玫` (*mai*) as `"mân"`. | Restore traditional strength `"tứ chi tất gặp thương tật"` (non-certain classical framing), correct `延生` gloss (*mang tật nhưng vẫn kéo dài tuổi thọ*), and fix `玫` transliteration to `"mai"`. |
 | **MINOR** | `P2:da_la:menh:1` | `sourceDisclosureVi` mislabels 4×7-char quatrain (`J2:472`) as `"câu thơ lục ngôn"`. | Correct to `"câu thơ thất ngôn"`. |
 | **MINOR** | `P2:thien_hu:phu_mau:1` | `paragraphs[0]` omits `"bán"` (`賣田莊`) present in sibling `P2:thien_khoc:phu_mau:1`. | Align wording with sibling `P2:thien_khoc:phu_mau:1` (`"phá tán bán điền trang"`). |
@@ -32,7 +32,7 @@
 Recommend **`SPLIT_REGIME_CANDIDATES`** for all 4 units at post-adoption V3 registration:
 1. **`P2:da_la:phuc_duc:1`** (`J2:812`): Split into 4 atomic regimes (eliminates 3 orphaned `requiredDecisions` caused by `入廟 ∨ 陷地` tautology across all 8 reachable Đà La branches).
 2. **`P2:kinh_duong:thien_di:1`** (`J2:707`): Split into 3 atomic regimes (eliminates Boolean absorption dropping `SUP-JI`/`SUP-ZONE`).
-3. **`P2:van_khuc:no_boc:1`** (`J2:727`): Split into 3 atomic regimes (`:miao_clean`, `:xian`, `:gia_luc_sat` `adverse_only`), resolving the HIGH `detailVi`/`exclusionVi` defects.
+3. **`P2:van_khuc:no_boc:1`** (`J2:728`): Split into 3 atomic regimes (`:miao_clean`, `:xian`, `:gia_luc_sat` `adverse_only`), resolving the HIGH `detailVi`/`exclusionVi` defects.
 4. **`P2:da_la:tai_bach:1`** (`J2:658`): Split into 3 atomic regimes (`:miao_clean`, `:xian`, `:gia_kong_jie` `adverse_only`), closing the `EXCLUDED` dark hole.
 
 ---
