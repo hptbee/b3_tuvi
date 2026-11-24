@@ -348,7 +348,7 @@ function closedFailure(status, reasonCode, extra = {}) {
 function validateNatalInput(rawInput) {
   const snap = snapshotData(rawInput, { nodes: 32, depth: 3, keys: 10, string: 64 });
   if (!snap.ok || !exactKeys(snap.value, ['day', 'month', 'year', 'hour', 'gender'])) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   const { day, month, year, hour, gender } = snap.value;
   if (
@@ -357,17 +357,27 @@ function validateNatalInput(rawInput) {
     hour < 0 ||
     hour > 23
   ) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   try {
     const cast = castLocalChart(snap.value);
     const chart = cast?.normalizedChart;
     if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-      return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+      return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
     }
-    return { ok: true, input: snap.value, chart, digest: chartDigest(chart) };
+    const digest = chartDigest(chart);
+    if (isB3LunarYearUncertain({ day, month, year })) {
+      return {
+        ok: false,
+        status: 'UNRESOLVED',
+        reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+        input: snap.value,
+        chartDigest: digest,
+      };
+    }
+    return { ok: true, input: snap.value, chart, digest };
   } catch {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
 }
 
@@ -638,7 +648,11 @@ export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefin
 
   const natalRes = validateNatalInput(rawInput);
   if (!natalRes.ok) {
-    return closedFailure('BLOCKED', natalRes.reasonCode);
+    return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
+      ...(natalRes.chartDigest
+        ? { chartDigest: natalRes.chartDigest, natalCalendarCertainty: 'BOUNDARY_UNCERTAIN' }
+        : {}),
+    });
   }
   const { input, chart, digest } = natalRes;
   const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
@@ -807,7 +821,14 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
   }
   const natalRes = validateNatalInput(rawInput);
   if (!natalRes.ok) {
-    return closedFailure('BLOCKED', natalRes.reasonCode);
+    return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
+      ...(natalRes.chartDigest
+        ? {
+            chartDigest: natalRes.chartDigest,
+            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+          }
+        : {}),
+    });
   }
   const viewRes = validateViewingDate(rawViewDate);
   if (!viewRes.ok) {
@@ -1052,7 +1073,16 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
 
   const natalRes = validateNatalInput(rawInput);
   if (!natalRes.ok) {
-    return closedFailure('BLOCKED', natalRes.reasonCode);
+    return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
+      ...(natalRes.chartDigest
+        ? {
+            chartDigest: natalRes.chartDigest,
+            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+            d5BorrowingHold: D5_BORROWING_HOLD,
+            inertThreePlateOverlay: null,
+          }
+        : {}),
+    });
   }
   const viewRes = validateViewingDate(rawViewDate);
   if (!viewRes.ok) {
@@ -1418,7 +1448,7 @@ export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
     const natalRes = validateNatalInput(rawInput);
     const viewRes = validateViewingDate(rawViewDate);
     if (!natalRes.ok) {
-      return closedFailure('BLOCKED', natalRes.reasonCode, {
+      return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
         d7Adopted: false,
         d3NonNatalAuthorized: false,
       });

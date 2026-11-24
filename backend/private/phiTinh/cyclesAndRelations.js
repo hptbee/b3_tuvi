@@ -1,7 +1,9 @@
 // Pure Layer-3 Phi Tinh Tu Hoa structural cycle and palace-relation analyzers.
 // Strictly structural and fail-closed: zero prose, zero numeric scoring, zero runtime publication.
 import { types } from 'node:util';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { getStarById } from '../../src/engine/starCatalog.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { D3_CONTRACT, createD3Hook } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
 import { castLocalChart, chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
@@ -368,6 +370,14 @@ function normalizeSingleEdge(rawEdge) {
     return { ok: false, reasonCode: 'MALFORMED_EDGE_STAR_ID' };
   }
   const starId = hasStarId ? rawEdge.starId : hasCarrierId ? rawEdge.carrierStarId : null;
+  if (starId !== null) {
+    const catStar = getStarById(starId);
+    if (!catStar || (catStar.category !== 'chinh_tinh' && catStar.category !== 'phu_tinh')) {
+      return { ok: false, reasonCode: 'MALFORMED_EDGE_STAR_ID' };
+    }
+  } else if (edgeStatus === 'RESOLVED') {
+    return { ok: false, reasonCode: 'MALFORMED_EDGE_STAR_ID' };
+  }
 
   const rawFromFn = rawEdge.fromFunctionId ?? rawEdge.sourceFunction ?? rawEdge.sourcePalaceId ?? null;
   const rawToFn = rawEdge.toFunctionId ?? rawEdge.targetFunction ?? rawEdge.targetPalaceId ?? null;
@@ -1386,7 +1396,7 @@ const CROSS_SCHOOL_TU_HOA_TABLE = deepFreeze({
     Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
     Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
     Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
-    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'thien_phu', hoa_ky: 'vu_khuc' },
     Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
   },
   vn_tan_bien: {
@@ -1396,9 +1406,9 @@ const CROSS_SCHOOL_TU_HOA_TABLE = deepFreeze({
     Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
     Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'huu_bat', hoa_ky: 'thien_co' },
     Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
-    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thien_dong', hoa_ky: 'thai_am' },
-    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
-    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'thien_phu', hoa_ky: 'vu_khuc' },
+    Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thai_am', hoa_ky: 'thien_dong' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thien_luong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'ta_phu', hoa_ky: 'vu_khuc' },
     Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_am', hoa_ky: 'tham_lang' },
   },
   trung_chau: {
@@ -1406,12 +1416,12 @@ const CROSS_SCHOOL_TU_HOA_TABLE = deepFreeze({
     Ất: { hoa_loc: 'thien_co', hoa_quyen: 'thien_luong', hoa_khoa: 'tu_vi', hoa_ky: 'thai_am' },
     Bính: { hoa_loc: 'thien_dong', hoa_quyen: 'thien_co', hoa_khoa: 'van_xuong', hoa_ky: 'liem_trinh' },
     Đinh: { hoa_loc: 'thai_am', hoa_quyen: 'thien_dong', hoa_khoa: 'thien_co', hoa_ky: 'cu_mon' },
-    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'thai_am', hoa_ky: 'thien_co' },
+    Mậu: { hoa_loc: 'tham_lang', hoa_quyen: 'thai_am', hoa_khoa: 'thai_duong', hoa_ky: 'thien_co' },
     Kỷ: { hoa_loc: 'vu_khuc', hoa_quyen: 'tham_lang', hoa_khoa: 'thien_luong', hoa_ky: 'van_khuc' },
     Canh: { hoa_loc: 'thai_duong', hoa_quyen: 'vu_khuc', hoa_khoa: 'thien_dong', hoa_ky: 'thai_am' },
-    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thien_luong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
+    Tân: { hoa_loc: 'cu_mon', hoa_quyen: 'thai_duong', hoa_khoa: 'van_khuc', hoa_ky: 'van_xuong' },
     Nhâm: { hoa_loc: 'thien_luong', hoa_quyen: 'tu_vi', hoa_khoa: 'thien_phu', hoa_ky: 'vu_khuc' },
-    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'pha_quan', hoa_ky: 'tham_lang' },
+    Quý: { hoa_loc: 'pha_quan', hoa_quyen: 'cu_mon', hoa_khoa: 'thai_duong', hoa_ky: 'tham_lang' },
   },
   bac_phai_kham_thien: {
     Giáp: { hoa_loc: 'liem_trinh', hoa_quyen: 'pha_quan', hoa_khoa: 'vu_khuc', hoa_ky: 'thai_duong' },
@@ -1433,10 +1443,10 @@ const DISPUTED_STEM_METADATA = deepFreeze({
     candidatesBySlot: {
       hoa_loc: ['tham_lang'],
       hoa_quyen: ['thai_am'],
-      hoa_khoa: ['huu_bat', 'thai_am'],
+      hoa_khoa: ['huu_bat', 'thai_duong'],
       hoa_ky: ['thien_co'],
     },
-    divergenceLabel: 'Hữu Bật vs Thái Âm Khoa',
+    divergenceLabel: 'Hữu Bật vs Thái Dương Khoa',
   },
   Canh: {
     disputedSlots: ['hoa_khoa', 'hoa_ky'],
@@ -1444,39 +1454,39 @@ const DISPUTED_STEM_METADATA = deepFreeze({
       hoa_loc: ['thai_duong'],
       hoa_quyen: ['vu_khuc'],
       hoa_khoa: ['thai_am', 'thien_dong', 'thien_phu'],
-      hoa_ky: ['thien_dong', 'thai_am'],
+      hoa_ky: ['thai_am', 'thien_dong', 'thien_tuong'],
     },
-    divergenceLabel: 'Thái Âm/Đồng vs Thiên Đồng/Thái Âm Khoa/Kỵ',
+    divergenceLabel: 'GYWYT vs GYWTX vs GYWFT vs GYWTY Khoa/Kỵ',
   },
   Tân: {
-    disputedSlots: ['hoa_khoa', 'hoa_quyen'],
+    disputedSlots: ['hoa_quyen'],
     candidatesBySlot: {
       hoa_loc: ['cu_mon'],
       hoa_quyen: ['thai_duong', 'thien_luong'],
       hoa_khoa: ['van_khuc'],
       hoa_ky: ['van_xuong'],
     },
-    divergenceLabel: 'Văn Khúc Khoa',
+    divergenceLabel: 'Thái Dương vs Thiên Lương Quyền',
   },
   Nhâm: {
     disputedSlots: ['hoa_khoa'],
     candidatesBySlot: {
       hoa_loc: ['thien_luong'],
       hoa_quyen: ['tu_vi'],
-      hoa_khoa: ['thien_phu', 'ta_phu'],
+      hoa_khoa: ['ta_phu', 'thien_phu'],
       hoa_ky: ['vu_khuc'],
     },
-    divergenceLabel: 'Thiên Phủ vs Tả Phụ Khoa',
+    divergenceLabel: 'Thiên Phủ vs Tả Phù Khoa',
   },
   Quý: {
     disputedSlots: ['hoa_khoa'],
     candidatesBySlot: {
       hoa_loc: ['pha_quan'],
       hoa_quyen: ['cu_mon'],
-      hoa_khoa: ['thai_am', 'pha_quan'],
+      hoa_khoa: ['thai_am', 'thai_duong'],
       hoa_ky: ['tham_lang'],
     },
-    divergenceLabel: 'Thái Âm vs Phá Quân Khoa',
+    divergenceLabel: 'Thái Âm vs Thái Dương Khoa',
   },
 });
 
@@ -1492,10 +1502,10 @@ function classifyEarthlyBranchGroup(branchId) {
   return 'UNKNOWN';
 }
 
-function buildBlockedCrossSchoolMatrixReport(reasonCode) {
+function buildBlockedCrossSchoolMatrixReport(reasonCode, status = 'BLOCKED') {
   return deepFreeze({
     ok: false,
-    status: 'BLOCKED',
+    status,
     reasonCode,
     ...GOVERNANCE_LOCKS,
     proseAllowed: false,
@@ -1513,19 +1523,27 @@ function buildBlockedCrossSchoolMatrixReport(reasonCode) {
 
 function resolveChartFromChartOrBirthInput(rawInput) {
   if (rawInput === null || rawInput === undefined || typeof rawInput !== 'object' || Array.isArray(rawInput)) {
-    return { ok: false, reasonCode: 'INVALID_CHART_OR_BIRTH_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_OR_BIRTH_INPUT' };
   }
   if (types.isProxy(rawInput)) {
-    return { ok: false, reasonCode: 'UNSAFE_INPUT_ACCESSOR_OR_PROXY' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'UNSAFE_INPUT_ACCESSOR_OR_PROXY' };
   }
   const snap = snapshotData(rawInput, SNAPSHOT_LIMITS);
   if (!snap.ok || !isPlainRecord(snap.value)) {
-    return { ok: false, reasonCode: 'UNSAFE_OR_MALFORMED_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'UNSAFE_OR_MALFORMED_CHART_INPUT' };
   }
   const val = snap.value;
   const spoofErr = checkGovernanceAndSpoofingGuards(val);
   if (spoofErr) {
-    return { ok: false, reasonCode: spoofErr };
+    return { ok: false, status: 'BLOCKED', reasonCode: spoofErr };
+  }
+  if (
+    val.lunarYearUncertain === true ||
+    val.provenance?.lunarYearUncertain === true ||
+    val.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+    val.lunar?.yearBoundaryUncertain === true
+  ) {
+    return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
   }
 
   const isBirthInput =
@@ -1545,22 +1563,36 @@ function resolveChartFromChartOrBirthInput(rawInput) {
       val.hour < 0 ||
       val.hour > 23
     ) {
-      return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+      return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    if (isB3LunarYearUncertain({ day: val.day, month: val.month, year: val.year })) {
+      return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     try {
       const cast = castLocalChart(val);
       const chart = cast?.normalizedChart;
       if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-        return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
       }
       return { ok: true, chart, digest: chartDigest(chart) };
     } catch {
-      return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+      return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
     }
   }
 
   if (val.ok === false || !Array.isArray(val.palaces) || val.palaces.length !== 12) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+  }
+  if (isPlainRecord(val.input)) {
+    const { day, month, year } = val.input;
+    if (
+      Number.isSafeInteger(day) &&
+      Number.isSafeInteger(month) &&
+      Number.isSafeInteger(year) &&
+      isB3LunarYearUncertain({ day, month, year })
+    ) {
+      return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
   }
   try {
     return { ok: true, chart: val, digest: chartDigest(val) };
@@ -1631,7 +1663,7 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
 
   const chartRes = resolveChartFromChartOrBirthInput(chartOrBirthInput);
   if (!chartRes.ok) {
-    return buildBlockedCrossSchoolMatrixReport(chartRes.reasonCode);
+    return buildBlockedCrossSchoolMatrixReport(chartRes.reasonCode, chartRes.status ?? 'BLOCKED');
   }
   const { chart, digest } = chartRes;
 
@@ -1646,7 +1678,10 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
 
   const graph = buildPhiHoaGraph(chart, { mode, tuHoaProfileId });
   if (!graph.ok) {
-    return buildBlockedCrossSchoolMatrixReport(graph.reasonCode);
+    return buildBlockedCrossSchoolMatrixReport(
+      graph.reasonCode,
+      graph.status === 'UNRESOLVED' ? 'UNRESOLVED' : 'BLOCKED',
+    );
   }
 
   const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: MAX_CHAIN_DEPTH });
@@ -1673,10 +1708,20 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
       bac_phai_kham_thien: { ...CROSS_SCHOOL_TU_HOA_TABLE.bac_phai_kham_thien[stemName] },
     };
 
+    for (const sch of CROSS_SCHOOL_IDS) {
+      if (new Set(Object.values(schoolsRow[sch])).size !== 4) {
+        return buildBlockedCrossSchoolMatrixReport('DUPLICATE_CARRIER_IN_CROSS_SCHOOL_ROW');
+      }
+    }
+
     const slotAgreement = {};
+    const computedDisputedSlots = [];
     for (const slot of TU_HOA_SLOTS) {
       const distinct = new Set(CROSS_SCHOOL_IDS.map((sch) => schoolsRow[sch][slot]));
       slotAgreement[slot] = distinct.size === 1;
+      if (distinct.size > 1) {
+        computedDisputedSlots.push(slot);
+      }
     }
     const allFourSchoolsIdentical = Object.values(slotAgreement).every(Boolean);
     const unanimousAcrossFourSchools = isConsensus && allFourSchoolsIdentical;
@@ -1685,6 +1730,12 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
     }
 
     const disputedMeta = isDisputed ? DISPUTED_STEM_METADATA[stemName] : null;
+    if (
+      (isDisputed && JSON.stringify(computedDisputedSlots) !== JSON.stringify(disputedMeta.disputedSlots)) ||
+      (!isDisputed && computedDisputedSlots.length > 0)
+    ) {
+      return buildBlockedCrossSchoolMatrixReport('CROSS_SCHOOL_DISPUTED_SLOT_MISMATCH');
+    }
     const row = {
       stemIndex,
       stemName,
@@ -1773,8 +1824,13 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
   const chartPalaceStems = resolvePalaceStems(chart.lunar.canIndex, chart);
   const chartLaiNhan = identifyLaiNhanCung(chart.lunar.canIndex, chart);
   if (!chartPalaceStems.ok || !chartLaiNhan.ok) {
+    const failStatus =
+      chartPalaceStems.status === 'UNRESOLVED' || chartLaiNhan.status === 'UNRESOLVED'
+        ? 'UNRESOLVED'
+        : 'BLOCKED';
     return buildBlockedCrossSchoolMatrixReport(
       chartPalaceStems.reasonCode ?? chartLaiNhan.reasonCode ?? 'LAI_NHAN_VERIFICATION_FAILED',
+      failStatus,
     );
   }
 
