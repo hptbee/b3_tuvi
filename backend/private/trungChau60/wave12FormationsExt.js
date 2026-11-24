@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER, resolvePalace } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
 import { normalizeChi, wrapIndex } from '../../src/engine/starNames.js';
@@ -613,7 +614,7 @@ const RAW_FORMATION_DEFINITIONS = [
         linkedSystemIds: ['SYS_18_thai_am_辰戌', 'SYS_19_thai_duong_辰戌', 'SYS_27_thai_am_卯酉', 'SYS_31_cu_mon_巳亥', 'SYS_45_thai_am_thai_duong_丑未'],
         linkedAxisCodes: ['AXIS_07'],
         entryHeadScope: {
-            anchorScope: ['menh', 'chart_global'],
+            anchorScope: ['menh'],
             corePredicate: 'Sun in fallen branches {Thân/Dậu/Tuất/Hợi/Tý/Sửu} & Moon in fallen branches {Dần/Mão/Thìn/Tỵ/Ngọ/Mùi}, plus Cự Môn in Mệnh TPTC for Tàng Huy (W1 C:53)',
             entrySourceNote: 'Distinguishes W1 C:83 (Sun 酉..丑, Moon 卯..未) vs W1 G:135 (Sun 申..子, Moon 寅..午), and separates impossible W1 D:138 examples (日亥月巳, 日子月午) from valid TuVi=1..5,12 Phản Bối orbits.',
         },
@@ -1228,9 +1229,16 @@ function validateAndIndexWave12Chart(chart) {
         if (carrierBranches.length !== 1 || carrierBranches[0] !== matches[0].branchId) {
             return { ok: false, reasonCode: 'TU_HOA_RUNTIME_CASTING_INCONSISTENT', blockingContracts: ['D-3'] };
         }
-        const assocSource = matches[0].star.association?.sourceStarId ?? expectedCarrier;
-        const assocStatus = matches[0].star.association?.status ?? 'same_palace';
-        syntheticCarriers.push({ starId: slot, sourceStarId: assocSource, status: assocStatus });
+        const assoc = matches[0].star.association;
+        if (
+            !isPlainRecord(assoc)
+            || assoc.type !== 'tu_hoa'
+            || assoc.status !== 'same_palace'
+            || typeof assoc.sourceStarId !== 'string'
+        ) {
+            return { ok: false, reasonCode: 'TU_HOA_RUNTIME_CASTING_INCONSISTENT', blockingContracts: ['D-3'] };
+        }
+        syntheticCarriers.push({ starId: slot, sourceStarId: assoc.sourceStarId, status: assoc.status });
     }
     const castingErr = runtimeCastingProblem({ canIndex, carriers: syntheticCarriers });
     if (castingErr !== null) {
@@ -1248,8 +1256,9 @@ function validateAndIndexWave12Chart(chart) {
     const hourRaw = chart.input?.hour;
     let dayNight = 'UNKNOWN';
     if (Number.isFinite(hourRaw) && hourRaw >= 0 && hourRaw < 24) {
-        // Traditional Day hours: Mão..Thân (05:00..16:59); Night hours: Dậu..Dần.
-        dayNight = (hourRaw >= 5 && hourRaw < 17) ? 'DAY' : 'NIGHT';
+        // Canonical hour-branch check: hb 4..9 = Mão..Thân (DAY); hb 1..3 & 10..12 (incl. hour 23 = Tý) = NIGHT.
+        const hb = hourBranchIndex(Math.floor(hourRaw));
+        dayNight = (hb >= 4 && hb <= 9) ? 'DAY' : 'NIGHT';
     }
 
     return {
@@ -1326,12 +1335,11 @@ function getD3DisputedCarriers(canIndex, starFilterSet) {
     return diffs;
 }
 
-function evaluateSingleProfile(def, indexed, profileId) {
+function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAnchor = null) {
     const key = def.formationKey;
-    const menhZ = buildPalaceZone(indexed, indexed.menhPalace);
+    const menhZ = buildPalaceZone(indexed, anchorPalace);
     const targetLucSat = LUC_SAT_IDS.filter((id) => menhZ.targetIds.has(id));
     const tptcLucSat = LUC_SAT_IDS.filter((id) => menhZ.tptcIds.has(id));
-    const tptcTuSat = TU_SAT_IDS.filter((id) => menhZ.tptcIds.has(id));
     const tamHoaTptc = TAM_HOA_IDS.filter((id) => menhZ.tptcIds.has(id));
     const lucCatTptc = LUC_CAT_IDS.filter((id) => menhZ.tptcIds.has(id));
     const hasTaHuuBoth = menhZ.tptcIds.has('ta_phu') && menhZ.tptcIds.has('huu_bat');
@@ -1441,10 +1449,21 @@ function evaluateSingleProfile(def, indexed, profileId) {
             res.state = 'PHA_CACH_CONDITIONAL';
         }
     } else if (key === 'WF12-03') {
-        const sunMaoMenh = menhZ.b === 4 && menhZ.targetIds.has('thai_duong');
-        const quanZ = indexed.quanPalace ? buildPalaceZone(indexed, indexed.quanPalace) : null;
-        const sunMaoQuan = quanZ && quanZ.b === 4 && quanZ.targetIds.has('thai_duong');
-        const activeZ = sunMaoMenh ? menhZ : (profileId !== 'LUC_BAN_TRIEU' && sunMaoQuan ? quanZ : null);
+        let activeZ = null;
+        if (explicitAnchor === 'quan_loc') {
+            if (profileId === 'LUC_BAN_TRIEU') {
+                res.reasonCodes.push('LUC_BAN_TRIEU_MENH_ANCHOR_ONLY');
+                return res;
+            }
+            activeZ = (menhZ.b === 4 && menhZ.targetIds.has('thai_duong')) ? menhZ : null;
+        } else if (explicitAnchor === 'menh') {
+            activeZ = (menhZ.b === 4 && menhZ.targetIds.has('thai_duong')) ? menhZ : null;
+        } else {
+            const sunMaoMenh = menhZ.b === 4 && menhZ.targetIds.has('thai_duong');
+            const quanZ = indexed.quanPalace ? buildPalaceZone(indexed, indexed.quanPalace) : null;
+            const sunMaoQuan = quanZ && quanZ.b === 4 && quanZ.targetIds.has('thai_duong');
+            activeZ = sunMaoMenh ? menhZ : (profileId !== 'LUC_BAN_TRIEU' && sunMaoQuan ? quanZ : null);
+        }
         if (!activeZ) {
             res.reasonCodes.push('CORE_THAI_DUONG_AT_MAO_NOT_PRESENT');
             return res;
@@ -1461,7 +1480,12 @@ function evaluateSingleProfile(def, indexed, profileId) {
             if (activeZ.tptcIds.has('hoa_ky')) res.activeBreakers.push('BRK_02_HOA_KY');
             res.tailClausesTriggered.push('TAIL_W1_F142_HINH_KY_TU_SAT');
         }
-        if (indexed.dayNight !== 'DAY') {
+        if (indexed.dayNight === 'UNKNOWN') {
+            res.reasonCodes.push('BIRTH_HOUR_DAY_NIGHT_UNKNOWN');
+            res.state = 'UNRESOLVED';
+            return res;
+        }
+        if (indexed.dayNight === 'NIGHT') {
             res.activeBreakers.push('BRK_07_NIGHT_BIRTH_MISALIGNMENT');
             res.tailClausesTriggered.push('TAIL_W1_D110_DAY_BIRTH_REQUIRED');
         }
@@ -1796,6 +1820,13 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
     if (typeof schoolProfile !== 'string' || !VALID_PROFILES_AND_COMPARATIVE.has(schoolProfile)) {
         return makeInvalidEvalResult(def.formationKey, def.combinationId, ['UNKNOWN_SCHOOL_PROFILE']);
     }
+    const rawTargetAnchor = opts.targetAnchor;
+    if (rawTargetAnchor !== undefined) {
+        if (typeof rawTargetAnchor !== 'string' || !def.entryHeadScope.anchorScope.includes(rawTargetAnchor)) {
+            return makeInvalidEvalResult(def.formationKey, def.combinationId, ['INVALID_TARGET_ANCHOR']);
+        }
+    }
+    const targetAnchor = rawTargetAnchor ?? def.entryHeadScope.anchorScope[0];
 
     const snappedChart = snapshotData(rawChart, INPUT_SNAPSHOT_LIMITS);
     if (!snappedChart.ok || !isPlainRecord(snappedChart.value)) {
@@ -1806,10 +1837,18 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
         return makeInvalidEvalResult(def.formationKey, def.combinationId, [indexed.reasonCode], indexed.blockingContracts);
     }
 
+    const anchorPalace = targetAnchor === 'than'
+        ? indexed.thanPalace
+        : (targetAnchor === 'quan_loc' ? indexed.quanPalace : indexed.menhPalace);
+    if (!anchorPalace) {
+        return makeInvalidEvalResult(def.formationKey, def.combinationId, ['TARGET_ANCHOR_PALACE_UNRESOLVED']);
+    }
+
     const menhSystem = identifyPalaceStarSystem(indexed.chart, 'menh');
+    const targetSystem = targetAnchor === 'menh' ? menhSystem : identifyPalaceStarSystem(indexed.chart, anchorPalace.branchId);
     const byProfile = {};
     for (const pid of WAVE12_SCHOOL_COMPARISON_PROFILES) {
-        byProfile[pid] = evaluateSingleProfile(def, indexed, pid);
+        byProfile[pid] = evaluateSingleProfile(def, indexed, pid, anchorPalace, rawTargetAnchor ?? null);
     }
 
     const profileStates = WAVE12_SCHOOL_COMPARISON_PROFILES.map((pid) => byProfile[pid].state);
@@ -1843,6 +1882,9 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
         definitionDigest: def.definitionDigest,
         sourceDigests: def.sourceDigests,
         schoolProfile,
+        targetAnchor,
+        targetBranchId: anchorPalace.branchId,
+        targetSystemId: targetSystem?.systemId ?? null,
         menhBranchId: indexed.menhPalace.branchId,
         menhSystemId: menhSystem?.systemId ?? null,
         state: chosen.state,

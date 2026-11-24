@@ -303,3 +303,52 @@ test('Track F Wave-12 public HTTP route isolation: zero private formation prose 
         await new Promise((resolveClose) => server.close(resolveClose));
     }
 });
+
+test('Track F Wave-12 regressions: strict targetAnchor validation, strict tu_hoa association, and UNKNOWN/23h hour handling', () => {
+    const tpvtChart = castEngineChart({ year: 1970, month: 2, day: 7, hour: 20, gender: 1 });
+
+    // 1. Invalid or out-of-scope targetAnchor fails closed to UNRESOLVED
+    for (const badAnchor of ['NONEXISTENT_ANCHOR', 'tat_ach', 123, null]) {
+        const res = evaluateWave12Formation(tpvtChart, 'WF12-01', { targetAnchor: badAnchor });
+        assert.equal(res.state, 'UNRESOLVED');
+        assert.equal(res.reasonCodes.includes('INVALID_TARGET_ANCHOR'), true);
+        assert.equal(res.interpretationAllowed, false);
+    }
+
+    // Valid secondary anchor evaluation (e.g., 'than' on WF12-02 / 'quan_loc' on WF12-11)
+    const resThan = evaluateWave12Formation(tpvtChart, 'WF12-02', { targetAnchor: 'than' });
+    assert.equal(resThan.targetAnchor, 'than');
+    assert.equal(resThan.targetBranchId, tpvtChart.palaces.find((p) => p.isThan === true).branchId);
+    const resQuan = evaluateWave12Formation(tpvtChart, 'WF12-11', { targetAnchor: 'quan_loc' });
+    assert.equal(resQuan.targetAnchor, 'quan_loc');
+    assert.equal(resQuan.targetBranchId, tpvtChart.palaces.find((p) => p.functionId === 'quan_loc').branchId);
+
+    // 2. Stripped star.association on tu_hoa stars fails closed (no fabricated carrier fallback)
+    const strippedChart = structuredClone(tpvtChart);
+    for (const p of strippedChart.palaces) {
+        for (const s of p.stars) {
+            if (s.category === 'tu_hoa') delete s.association;
+        }
+    }
+    const resStripped = evaluateWave12Formation(strippedChart, 'WF12-01');
+    assert.equal(resStripped.state, 'UNRESOLVED');
+    assert.equal(resStripped.reasonCodes.includes('TU_HOA_RUNTIME_CASTING_INCONSISTENT'), true);
+    assert.equal(resStripped.blockingContracts.includes('D-3'), true);
+
+    // 3. WF12-03 with omitted/unknown birth hour fails closed with BIRTH_HOUR_DAY_NIGHT_UNKNOWN (not BRK_07 night)
+    const loiMonDay = castEngineChart({ year: 1972, month: 9, day: 17, hour: 12, gender: 1 });
+    const unknownHourChart = structuredClone(loiMonDay);
+    delete unknownHourChart.input.hour;
+    const resUnknownHour = evaluateWave12Formation(unknownHourChart, 'WF12-03', { schoolProfile: 'NAM_PHAI_W1' });
+    assert.equal(resUnknownHour.state, 'UNRESOLVED');
+    assert.equal(resUnknownHour.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN'), true);
+    assert.equal(resUnknownHour.activeBreakers.includes('BRK_07_NIGHT_BIRTH_MISALIGNMENT'), false);
+
+    // Hour 23 (Tý) maps canonically to NIGHT (D-1 gated UNRESOLVED, not DAY)
+    const hour23Chart = structuredClone(loiMonDay);
+    hour23Chart.input.hour = 23;
+    const resHour23 = evaluateWave12Formation(hour23Chart, 'WF12-03', { schoolProfile: 'NAM_PHAI_W1' });
+    assert.equal(resHour23.state, 'UNRESOLVED');
+    assert.equal(resHour23.activeBreakers.includes('BRK_07_NIGHT_BIRTH_MISALIGNMENT'), true);
+    assert.equal(resHour23.blockingContracts.includes('D-1'), true);
+});
