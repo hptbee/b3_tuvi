@@ -646,10 +646,12 @@
       "actualState": "PHA_CACH_BROKEN",
       "entryHeadMatched": true,
       "tailClausesTriggered": [
-        "TAIL_W1_F71_ADDED_SAT_EXCLUSION"
+        "TAIL_W1_F71_ADDED_SAT_EXCLUSION",
+        "TAIL_TRANS_01_KHONG_KIEP_ON_SAT"
       ],
       "activeBreakers": [
-        "BRK_01_TU_SAT"
+        "BRK_01_TU_SAT",
+        "BRK_03_KHONG_KIEP"
       ],
       "transformations": [],
       "rescues": [],
@@ -1074,30 +1076,25 @@
       "witnessId": "W12-06-COND",
       "formationKey": "WF12-06",
       "combinationId": "combo_15",
-      "kind": "CONDITIONAL_BINH_STEM",
+      "kind": "CONDITIONAL_MISSING_TAM_HOA",
       "schoolProfile": "NAM_PHAI_W1",
       "birth": {
-        "year": 1976,
-        "month": 2,
-        "day": 5,
-        "hour": 4,
+        "year": 1979,
+        "month": 6,
+        "day": 7,
+        "hour": 12,
         "gender": 1
       },
-      "canIndex": 2,
-      "chiIndex": 5,
+      "canIndex": 5,
+      "chiIndex": 8,
       "menhBranchId": 1,
       "menhSystemId": "SYS_12_cu_mon_子午",
       "actualState": "PHA_CACH_CONDITIONAL",
       "entryHeadMatched": true,
       "tailClausesTriggered": [
-        "TAIL_W1_E77_BINH_MAU_CHU_KHON",
-        "TAIL_W2_292_SAT_KY_BREAK",
-        "BINH_MAU_STEM"
+        "MISSING_TAM_HOA_EMERGENCE"
       ],
-      "activeBreakers": [
-        "BRK_07_BINH_MAU_STEM_ADVERSE",
-        "BRK_01_LUC_SAT"
-      ],
+      "activeBreakers": [],
       "transformations": [],
       "rescues": [],
       "blockingContracts": [],
@@ -1268,6 +1265,7 @@
         "TAIL_W1_F68_KHOA_FALLEN_IN_SAT_OR_KY"
       ],
       "activeBreakers": [
+        "BRK_01_LUC_SAT",
         "BRK_02_HOA_KY"
       ],
       "transformations": [],
@@ -1338,11 +1336,11 @@
       "rescues": [],
       "blockingContracts": [],
       "crossSchoolByProfile": {
-        "NAM_PHAI_W1": "THANH_CACH",
+        "NAM_PHAI_W1": "UNRESOLVED",
         "LUC_BAN_TRIEU": "THANH_CACH",
         "VUONG_DINH_CHI": "THANH_CACH"
       },
-      "unanimousAcrossProfiles": true,
+      "unanimousAcrossProfiles": false,
       "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d"
     },
     {
@@ -1897,11 +1895,11 @@
   "batchAnchorCounts": {
     "THANH_CACH": 2,
     "BIEN_CACH": 0,
-    "PHA_CACH_CONDITIONAL": 2,
+    "PHA_CACH_CONDITIONAL": 1,
     "PHA_CACH_BROKEN": 0,
     "CUU_GIAI_RESTORED": 0,
     "KHONG_THANH_CACH": 8,
-    "UNRESOLVED": 0
+    "UNRESOLVED": 1
   },
-  "packageSha256": "bba6c22fb62d5939c99777bd5192a8a83533ec02659827e7da48b7eb9a51666c"
+  "packageSha256": "17d7152276ee40f4a6288af5ad12a0e5f71ef81482555d8aa27e0b17603ecce5"
 }

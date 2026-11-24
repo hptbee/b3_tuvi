@@ -96,7 +96,7 @@ const WITNESS_SPECS = [
 
     // WF12-06 (combo_15 Thạch Trung Ẩn Ngọc)
     { witnessId: 'W12-06-POS', formationKey: 'WF12-06', kind: 'POSITIVE', schoolProfile: 'LUC_BAN_TRIEU', birth: { year: 1973, month: 4, day: 7, hour: 20, gender: 1 }, expectedState: 'THANH_CACH' },
-    { witnessId: 'W12-06-COND', formationKey: 'WF12-06', kind: 'CONDITIONAL_BINH_STEM', schoolProfile: 'NAM_PHAI_W1', birth: { year: 1976, month: 2, day: 5, hour: 4, gender: 1 }, expectedState: 'PHA_CACH_CONDITIONAL' },
+    { witnessId: 'W12-06-COND', formationKey: 'WF12-06', kind: 'CONDITIONAL_MISSING_TAM_HOA', schoolProfile: 'NAM_PHAI_W1', birth: { year: 1979, month: 6, day: 7, hour: 12, gender: 1 }, expectedState: 'PHA_CACH_CONDITIONAL' },
     { witnessId: 'W12-06-BRK', formationKey: 'WF12-06', kind: 'BREAKER_PHA_CACH', schoolProfile: 'VUONG_DINH_CHI', birth: { year: 1975, month: 9, day: 7, hour: 5, gender: 1 }, expectedState: 'PHA_CACH_BROKEN' },
     { witnessId: 'W12-06-NEG', formationKey: 'WF12-06', kind: 'NEGATIVE_NON_MATCH', schoolProfile: 'LUC_BAN_TRIEU', birth: { year: 1970, month: 2, day: 7, hour: 20, gender: 1 }, expectedState: 'KHONG_THANH_CACH' },
 

@@ -4,6 +4,7 @@
 // publication strictly WITHHELD, interpretationAllowed strictly false, fail-closed on unadopted contracts.
 
 import { DIA_CHI } from '../../src/engine/constants.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { PALACE_FUNCTION_ORDER, resolvePalace } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
 import { normalizeChi, wrapIndex } from '../../src/engine/starNames.js';
@@ -120,6 +121,10 @@ const CHART_SPOOF_KEYS = new Set([
     'expertVerified',
     'interpretationAllowed',
     'publication',
+    'editorialRelease',
+    'publicExposure',
+    'sourceAuthentication',
+    'rights',
     'releasePermission',
 ]);
 
@@ -414,7 +419,17 @@ function resolveTargetPalace(chart, targetSelector) {
     }
     if (trimmed === 'than' || trimmed === 'THÂN') {
         const thanHits = chart.palaces.filter((p) => p.isThan === true);
-        if (thanHits.length === 1) return thanHits[0];
+        if (thanHits.length > 1) return null;
+        if (thanHits.length === 1) {
+            if (
+                chart.thanPalaceId !== undefined
+                && chart.thanPalaceId !== null
+                && String(thanHits[0].id ?? thanHits[0].branchId) !== String(chart.thanPalaceId)
+            ) {
+                return null;
+            }
+            return thanHits[0];
+        }
         if (chart.thanPalaceId != null) {
             const byId = chart.palaces.find((p) => String(p.id) === String(chart.thanPalaceId));
             return byId ?? null;
@@ -446,7 +461,18 @@ function validateAndIndexChart(chart) {
             return { ok: false, reasonCode: 'CALLER_AUTHORITY_BYPASS_REJECTED', blockingContracts: [] };
         }
     }
-    if (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') {
+    if (
+        (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
+        || chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
+        || chart.lunar?.yearBoundaryUncertain === true
+        || (
+            isPlainRecord(chart.input)
+            && Number.isInteger(chart.input.year)
+            && Number.isInteger(chart.input.month)
+            && Number.isInteger(chart.input.day)
+            && isB3LunarYearUncertain(chart.input)
+        )
+    ) {
         return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', blockingContracts: [] };
     }
     if (!Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
@@ -1117,13 +1143,15 @@ export function evaluateTrungChauFormationState(rawChart, rawTargetPalaceOrBranc
     }
 
     // TRANS_03: Mã Đầu Đới Tiễn / Đới Kiếm at Ngọ (branchId=7) with Kình Dương + Đồng/Tham + Bính/Mậu stem + Tam Hóa.
+    // Must not transform when BRK_02 (Thiên Hình on target / Hình-Kỵ) or other Lục Sát in TPTC (resulting in >=2 TPTC Sát) co-occur.
     if (
         zc.b === 7
         && zc.targetIds.has('kinh_duong')
+        && tptcLucSat.length === 1
         && (indexed.canIndex === 2 || indexed.canIndex === 4)
         && (zc.tptcIds.has('thien_dong') || zc.tptcIds.has('tham_lang'))
         && tamHoaInTptc.length > 0
-        && !['da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep', 'hoa_ky'].some((id) => zc.targetIds.has(id))
+        && !zc.targetIds.has('thien_hinh')
         && !zc.tptcIds.has('hoa_ky')
     ) {
         transformations.push({
@@ -1161,9 +1189,16 @@ export function evaluateTrungChauFormationState(rawChart, rawTargetPalaceOrBranc
             reasonCodes.push('T1_347_GIAI_THAN_ADVERSE_IN_TAI_DIEN_NO_RESCUE');
         } else {
             // RST_01: W1 E:101 Thất Sát contained by Tử Vi / Thiên Tướng + Lộc Tồn in zone.
+            // Irreversible breaks excluded: Không/Kiếp on target or both in TPTC, W1 E:100 Liêm+Sát+Kỵ on target, and BRK_04/BRK_05.
+            const hasDualKhongKiepTptc = zc.tptcIds.has('dia_khong') && zc.tptcIds.has('dia_kiep');
+            const hasIrreversibleLiemSatKy = zc.targetIds.has('liem_trinh') && zc.targetIds.has('hoa_ky');
             const canApplyRst01 = zc.targetIds.has('that_sat')
                 && !zc.targetIds.has('dia_khong')
                 && !zc.targetIds.has('dia_kiep')
+                && !hasDualKhongKiepTptc
+                && !hasIrreversibleLiemSatKy
+                && !hasKyDirectOrOpp
+                && !(zc.tptcIds.has('hoa_ky') && zc.tptcIds.has('dia_khong'))
                 && (zc.tptcIds.has('tu_vi') || zc.tptcIds.has('thien_tuong'))
                 && zc.tptcIds.has('loc_ton');
             if (canApplyRst01) {

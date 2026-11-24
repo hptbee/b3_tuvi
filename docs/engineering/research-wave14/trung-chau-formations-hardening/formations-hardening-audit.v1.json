@@ -1,0 +1,2615 @@
+{
+  "schema": "b3.research-wave14.trung-chau-formations-hardening-audit/1",
+  "governance": {
+    "schemaVersion": "b3.private.trung-chau-wave12-formations/1",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "expertVerified": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+    "scoring": "NONE",
+    "netting": false,
+    "polarityNetting": "NOT_PERFORMED"
+  },
+  "coverageSummary": {
+    "totalLegacyCombinations": 63,
+    "formationsV3TrustedDefinitionsCount": 46,
+    "formationsV3UniqueCombinationsCount": 36,
+    "wave12PrivateDefinitionsCount": 12,
+    "wave12UniqueCombinationsCount": 12,
+    "overlapBetweenV3AndWave12Count": 0,
+    "encodedUniqueCombinationsBeforeWave14": 48,
+    "encodedUniqueCombinationsAfterWave14": 48,
+    "unencodedUniqueCombinationsRemaining": 15,
+    "newlyInventedFormationsCount": 0,
+    "publicInterpretationEligibleCount": 0
+  },
+  "digestAndGeometricVerification": {
+    "formationsV3SourcesChecked": 46,
+    "formationsV3CompleteSourcesCount": 8,
+    "formationsV3IncompleteSourcesCount": 17,
+    "formationsV3ConflictSourcesCount": 21,
+    "wave12DefinitionsDigestVerifiedCount": 12,
+    "wave12SourceAnchorsDigestVerifiedCount": 24,
+    "wave12GeometricInvariantsOk": true,
+    "binhMauTyNgoWithoutKinhDaBreakCount": 0
+  },
+  "thanhPhaBienConflictMatrix": {
+    "zeroSimultaneousThanhCachAndBreakers": true,
+    "zeroBrokenWithoutActiveBreakers": true,
+    "zeroRescuedWithoutBothBreakAndRescue": true,
+    "zeroNotApplicableWithBreakOrRescue": true,
+    "zeroIrreversibleCollapseRescued": true,
+    "closedAuthorityGatesFailClosed": true,
+    "wave12BatchAnchorCounts": {
+      "THANH_CACH": 2,
+      "BIEN_CACH": 0,
+      "PHA_CACH_CONDITIONAL": 1,
+      "PHA_CACH_BROKEN": 0,
+      "CUU_GIAI_RESTORED": 0,
+      "KHONG_THANH_CACH": 8,
+      "UNRESOLVED": 1
+    }
+  },
+  "schoolAttributionMatrix": {
+    "winnerSelected": null,
+    "namPhaiDefaultPreserved": true,
+    "formationsV3TrustedPool": {
+      "definitionsTotal": 46,
+      "uniqueCombinations": 36,
+      "singleBoundClassicalCount": 28,
+      "multiSourceConflictVariantCount": 18
+    },
+    "wave12ComparativeExtension": {
+      "definitionsTotal": 12,
+      "uniqueCombinations": 12,
+      "profilesEvaluatedOnEveryCall": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "comparativeDisagreementWitnessIds": [
+        "W12-01-COND",
+        "W12-04-BIEN",
+        "W12-05-BIEN",
+        "W12-08-POS",
+        "W14-01-BIEN",
+        "W14-03-QUAN-POS",
+        "W14-03-QUAN-LUC-NEG",
+        "W14-03-DUAL-SAT-BRK",
+        "W14-05-TY-VUONG-COND",
+        "W14-08-CANH-W1-D3"
+      ]
+    }
+  },
+  "fixedPrivateDefectsCount": 12,
+  "fixedPrivateDefects": [
+    {
+      "defectId": "DEF-W14-01",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js, backend/private/trungChau60/formationStatesAndVariants.js",
+      "category": "ORBIT_TOPOGRAPHY_CALENDAR_UNCERTAINTY_AND_THAN_UNIQUENESS_GUARD",
+      "affectedFormations": [
+        "WF12-01..WF12-12",
+        "GENERIC_60_SYSTEM_STATE_MACHINE"
+      ],
+      "rootCause": "validateAndIndexWave12Chart omitted canonical 14-major (tuviRing, phuRing) 144-state orbit topography verification, duplicate functionId rejection, and unique isThan/thanPalaceId/menhPalaceId consistency checks; both wave12FormationsExt.js and formationStatesAndVariants.js also omitted isB3LunarYearUncertain(chart.input) checks on pre-Tết ambiguous dates and sourceAuthentication/rights chart spoof keys.",
+      "fixApplied": "Added ORBIT_EXPECTED_MAJORS_BY_KEY verification across all 12 branches (emitting CHART_ORBIT_TOPOGRAPHY_INCONSISTENT), enforced 12 unique functionIds, rejected >1 isThan palaces or mismatched menhPalaceId/thanPalaceId across both modules, enforced isB3LunarYearUncertain(chart.input) fail-closed CALENDAR_CERTAINTY_NOT_COMPUTED, and added sourceAuthentication/rights/editorialRelease/publicExposure spoof rejection.",
+      "regressionWitnessIds": [
+        "SYNTH-ORBIT-CORRUPT",
+        "SYNTH-DUAL-THAN",
+        "B3-YEAR-UNCERTAIN-FAIL-CLOSED"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-02",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "DEAD_RESCUE_STATE_AND_MISSING_BIEN_WITNESS",
+      "affectedFormations": [
+        "WF12-01"
+      ],
+      "rootCause": "WF12-01 checked targetLucSat === 0 && tptcLucSat === 1 inside activeBreakers.length > 0 (which requires targetLucSat > 0 || tptcLucSat >= 2 || hoa_ky), making CUU_GIAI_RESTORED boolean-contradictory dead code; BIEN_CACH also lacked an ENGINE_CAST witness.",
+      "fixApplied": "Permitted RST_TA_HUU_LOC_CONTAINMENT when Tả+Hữu and Lộc contain either 1 non-Không-Kiếp target Sát (with 0 external Sát) or 2 external lateral Sát (with 0 target Sát) and zero Hóa Kỵ, preserving bothBreakAndRescuePreserved; added W14-01-RST and W14-01-BIEN ENGINE_CAST witnesses.",
+      "regressionWitnessIds": [
+        "W14-01-RST",
+        "W14-01-BIEN"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-03",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "IRREVERSIBLE_BREAK_RESCUE_AND_DUAL_KHONG_KIEP_TPTC",
+      "affectedFormations": [
+        "WF12-02"
+      ],
+      "rootCause": "WF12-02 ignored dual Địa Không + Địa Kiếp in external TPTC, suppressed BRK_03_KHONG_KIEP when Tứ Sát co-occurred, rescued irreversible W1 E:100 (Liêm+Sát+Kỵ on target) and direct/opposite Hóa Kỵ clashing Lộc Tồn, and emitted CORE_SAT_PHA_THAM_NOT_IN_MENH on explicit than anchor.",
+      "fixApplied": "Triggered BRK_03_KHONG_KIEP on target Không/Kiếp or dual TPTC Không+Kiếp without suppression, blocked RST_01 on W1 E:100 Liêm+Sát+Kỵ and target/opposite Hóa Kỵ clash, and emitted CORE_SAT_PHA_THAM_NOT_IN_THAN on than anchor.",
+      "regressionWitnessIds": [
+        "W14-02-THAN-NEG",
+        "SYNTH-LIEM-SAT-KY-NO-RST"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-04",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "BREAKER_PRECEDENCE_AND_SECONDARY_ANCHOR_METADATA",
+      "affectedFormations": [
+        "WF12-03"
+      ],
+      "rootCause": "WF12-03 pushed BRK_01_LUC_SAT when activeTptcSat.length >= 2 yet omitted activeTptcSat.length >= 2 in final state branching (simultaneously emitting activeBreakers: [BRK_01_LUC_SAT] and THANH_CACH on DAY births), and reported menh metadata when matching via quan_loc.",
+      "fixApplied": "Included activeTptcSat.length >= 2 in PHA_CACH_BROKEN transition and updated evaluateWave12Formation to report targetAnchor=quan_loc, branchId=4, and SYS_06_thai_duong_thien_luong_卯酉 when matched via Quan Lộc.",
+      "regressionWitnessIds": [
+        "W14-03-QUAN-POS",
+        "W14-03-QUAN-LUC-NEG",
+        "W14-03-DUAL-SAT-BRK"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-05",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "STRUCTURAL_FALSE_POSITIVE_AND_SCHOOL_ATTRIBUTION",
+      "affectedFormations": [
+        "WF12-04",
+        "WF12-05"
+      ],
+      "rootCause": "LUC_BAN_TRIEU fallback omitted (seatInTuMo || seatInTy) && !fireCoResident, falsely matching any non-Tứ-Mộ Tham Lang chart with Hỏa/Linh in Tam Hợp as entryHeadMatched + PHA_CACH_BROKEN; allowTy excluded VUONG_DINH_CHI, making Vương Tý PHA_CACH_CONDITIONAL unreachable.",
+      "fixApplied": "Scoped LUC_BAN_TRIEU external-fire break strictly to (seatInTuMo || seatInTy) && !fireCoResident and enabled allowTy on WF12-05 so VUONG_DINH_CHI emits PHA_CACH_CONDITIONAL at Tý.",
+      "regressionWitnessIds": [
+        "W14-04-NON-TUMO-LUC-NEG",
+        "W14-05-TY-VUONG-COND"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-06",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "BREAKER_PRECEDENCE_AND_KHOA_SAT_CLAUSE",
+      "affectedFormations": [
+        "WF12-06",
+        "WF12-07"
+      ],
+      "rootCause": "WF12-06 pushed BRK_01_LUC_SAT on tptcLucSat >= 2 without routing to PHA_CACH_BROKEN (masking the locMap theorem that Bính/Mậu always forces Kình+Đà onto Tý/Ngọ); WF12-07 dropped BRK_01_LUC_SAT when BRK_02_HOA_KY fired and omitted tptcLucSat >= 2 and W1 F:68 Hóa Khoa co-resident with Không/Kiếp/Dương/Đà.",
+      "fixApplied": "Routed tptcLucSat >= 2 to PHA_CACH_BROKEN in WF12-06 (reconciling W12-06-COND to clean 1979-06-07 12:00), preserved both BRK_01_LUC_SAT and BRK_02_HOA_KY in WF12-07, and encoded W1 F:68 Hóa Khoa co-resident Sát break.",
+      "regressionWitnessIds": [
+        "W14-06-BINH-FORCED-BRK"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-07",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "FLANK_CO_RESIDENCE_D3_CANH_AND_EMPTY_BREAKER_ARRAY",
+      "affectedFormations": [
+        "WF12-08"
+      ],
+      "rootCause": "WF12-08 omitted p1 Thiên Lương co-hosting Hóa Lộc in taiAmFlank, trusted RUNTIME_ENGINE on Canh where Ming W1 assigns Hóa Kỵ to Thiên Tướng (D-3), rescued irreversible target Hóa Kỵ / multi-Sát collapses, and emitted PHA_CACH_BROKEN with empty activeBreakers on unflanked Thiên Tướng.",
+      "fixApplied": "Added p1 Thiên Lương + Hóa Lộc co-residency to taiAmFlank, gated NAM_PHAI_W1 on Canh stem to UNRESOLVED (D-3), blocked rescue on target Hóa Kỵ or >=2 target Sát, and populated BRK_01_LUC_SAT / BRK_02_HOA_KY on unflanked breaks.",
+      "regressionWitnessIds": [
+        "W14-08-CANH-W1-D3",
+        "W14-08-LUONG-CO-LOC",
+        "W14-08-UNFLANKED-BRK"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-08",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "category": "ANCHOR_SCOPE_FALSE_POSITIVE_AND_LOC_KY_TAM_HOP_BREAK",
+      "affectedFormations": [
+        "WF12-09",
+        "WF12-10",
+        "WF12-11"
+      ],
+      "rootCause": "WF12-09 checked global luminary positions without verifying Thái Dương/Thái Âm in anchor TPTC; WF12-10 bypassed breakers when Tử Vi had Tả/Hữu + target Không/Kiếp/Kỵ without Tứ Hóa on Tử Vi; WF12-11 missed W1 C:75 Hóa Kỵ co-residing with Lộc in lateral Tam Hợp wings.",
+      "fixApplied": "Required luminary presence in anchor TPTC for WF12-09, triggered hung breakers on any target hung star in WF12-10 while restricting rescue to a single non-Không/Kiếp/Kỵ star, and checked lateral Tam Hợp Lộc+Kỵ co-residence in WF12-11.",
+      "regressionWitnessIds": [
+        "W14-09-NON-LUM-NEG",
+        "W14-11-TAMHOP-LOC-KY-BRK"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-09",
+      "modulePath": "backend/private/trungChau60/formationStatesAndVariants.js",
+      "category": "STATE_MACHINE_PRECEDENCE_AND_IRREVERSIBLE_RST01",
+      "affectedFormations": [
+        "GENERIC_60_SYSTEM_STATE_MACHINE"
+      ],
+      "rootCause": "TRANS_03 (Mã Đầu Đới Kiếm) fired even when Thiên Hình sat on target (BRK_02) or additional Lục Sát sat in external TPTC (tptcLucSat >= 2), causing simultaneous TRANS_03 + PHA_CACH_BROKEN or erasing multi-wing Sát breaks; RST_01 rescued irreversible W1 E:100, BRK_04, and BRK_05.",
+      "fixApplied": "Restricted TRANS_03 to tptcLucSat.length === 1 && !targetIds.has(thien_hinh) and excluded dual TPTC Không+Kiếp, W1 E:100 Liêm+Sát+Kỵ, BRK_04, and BRK_05 from RST_01.",
+      "regressionWitnessIds": [
+        "SYNTH-MA-DAU-HINH-NO-TRANS",
+        "SYNTH-GENERIC-LIEM-SAT-KY-NO-RST"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-10",
+      "modulePath": "backend/private/trungChau60/index.js",
+      "category": "PRIVATE_BARREL_COMPLETENESS",
+      "affectedFormations": [
+        "WF12-01..WF12-12"
+      ],
+      "rootCause": "Private trungChau60 barrel omitted re-exports of wave12FormationsExt.js.",
+      "fixApplied": "Re-exported all frozen constants, verifiers, and evaluators from wave12FormationsExt.js through backend/private/trungChau60/index.js.",
+      "regressionWitnessIds": [
+        "BARREL-EXPORT-PARITY"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-11",
+      "modulePath": "backend/private/formationsV3Ext/evaluateExt.js",
+      "category": "TPB_NOT_APPLICABLE_MUTUAL_EXCLUSION",
+      "affectedFormations": [
+        "TRUSTED_FORMATIONS_V3_TPB_ENVELOPE"
+      ],
+      "rootCause": "evaluateFormationThanhPhaBienV3Ext evaluated breakingConditions, rescueConditions, variation, and source/gate holds even when applicabilityStatus === NOT_APPLICABLE, emitting simultaneous NOT_APPLICABLE + BROKEN/RESCUED or NOT_APPLICABLE + UNRESOLVED_BREAK.",
+      "fixApplied": "Silenced breakingConditions to INTACT, rescueConditions to NOT_NEEDED, variation to NONE, and hasUnresolvedGatesOrEvidence to false whenever applicabilityStatus === NOT_APPLICABLE.",
+      "regressionWitnessIds": [
+        "TPB-NOT-APPLICABLE-EXCLUSIVITY"
+      ]
+    },
+    {
+      "defectId": "DEF-W14-12",
+      "modulePath": "backend/private/formationsV3Ext/evaluateExt.js, backend/private/formationsV3Ext/operatorsGatedExt.js, backend/private/formationsV3Ext/operatorsBasicExt.js",
+      "category": "D1_D3_GATE_LEAK_THAN_ID_AND_B3_YEAR_BOUNDARY",
+      "affectedFormations": [
+        "TRUSTED_FORMATIONS_V3_TPB_ENVELOPE",
+        "EXT_01_THAN_TARGET",
+        "EXT_04_BIRTH_STEM"
+      ],
+      "rootCause": "evaluateFormationThanhPhaBienV3Ext granted MIEU_VUONG_HOST_STRENGTH rescue when d1BrightnessActive === false and trusted RUNTIME_ENGINE Tứ Hóa carriers on disputed stems (Canh/Tân/Nhâm) when d3TuHoaActive === false; operatorsGatedExt.js omitted chart.thanPalaceId consistency checks on target=than; operatorsBasicExt.js omitted isB3LunarYearUncertain(chart.input) in extractBirthStemFact.",
+      "fixApplied": "Gated MIEU_VUONG_HOST_STRENGTH on authGates.d1BrightnessActive === true, flagged D-3 and failed closed to UNRESOLVED when disputed profile carriers touch the anchor triad under closed D-3, enforced thanPalaceId agreement in operatorsGatedExt.js, and enforced isB3LunarYearUncertain(chart.input) + sourceAuthentication/rights spoof guards in operatorsBasicExt.js.",
+      "regressionWitnessIds": [
+        "TPB-D1-BRIGHTNESS-RESCUE-GATED",
+        "TPB-D3-DISPUTED-CARRIER-GATED",
+        "EXT01-THAN-ID-MISMATCH",
+        "EXT04-B3-YEAR-UNCERTAIN"
+      ]
+    }
+  ],
+  "anti1ReadOnlyFindingsCount": 3,
+  "anti1ReadOnlyFindings": [
+    {
+      "findingId": "A1-FV3-01",
+      "readOnlyFilePaths": [
+        "backend/src/knowledge/semantics/formationsV3/chartFacts.js#L19-L41",
+        "backend/src/engine/chartQuery.js#L17-L19"
+      ],
+      "ownerWorkstream": "Anti 1 (Core formationsV3 / Engine)",
+      "summary": "prepareFormationChart accepts ENGINE_CAST charts with 0 or >=2 palaces marked isThan === true (or mismatched chart.thanPalaceId), and getPalaceByFunction(chart, \"than\") returns palaces.find(p => p.isThan) (first truthy match silently wins).",
+      "reproduction": "Clone a normalized ENGINE_CAST chart, set chart.palaces[0].isThan = true and chart.palaces[6].isThan = true, call prepareFormationChart({ chart, provenance: { kind: \"ENGINE_CAST\" } }) -> valid: true; evaluateFormation on anchors: [\"than\"] silently evaluates branch 1.",
+      "recommendedFixForAnti1": "In chartFacts.js factConflicts(), require exactly 1 palace with isThan === true matching chart.thanPalaceId on ENGINE_CAST charts; in chartQuery.js getPalaceByFunction(chart, \"than\"), return null when filter(p => p?.isThan === true).length !== 1."
+    },
+    {
+      "findingId": "A1-FV3-02",
+      "readOnlyFilePaths": [
+        "backend/src/knowledge/semantics/formationsV3/leaves.js#L221",
+        "backend/src/knowledge/semantics/formationsV3/leaves.js#L238"
+      ],
+      "ownerWorkstream": "Anti 1 (Core formationsV3)",
+      "summary": "evaluateFormationTree returns matched: kid.matched on op === \"not\" even when status === NO_MATCH (kid.status === MATCH), and flatMaps kid.matched across NO_MATCH children on \"and\"/\"or\", polluting matchedFacts when an outer \"or\" matches.",
+      "reproduction": "Evaluate { op: \"or\", items: [{ op: \"not\", item: { op: \"branch\", target: \"menh\", branches: [\"Dần\"] } }, { op: \"branch\", target: \"menh\", branches: [\"Dần\"] }] } on a Mệnh=Dần chart -> status is MATCH, and matched includes the negated branch leaf $.items[0].item alongside $.items[1]. Note: formationsV3Ext preserves V1 parity on evaluateFormationV3Ext until Anti 1 updates leaves.js.",
+      "recommendedFixForAnti1": "In leaves.js evaluateFormationTree, return matched: [] on op === \"not\" when status !== MATCH, and filter kids to kid.status === MATCH when collecting matched facts on status === MATCH (while retaining intentional partial-fact disclosure policy if desired on status === UNRESOLVED)."
+    },
+    {
+      "findingId": "A1-FV3-03",
+      "readOnlyFilePaths": [
+        "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L61-L68",
+        "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L93",
+        "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L139-L148"
+      ],
+      "ownerWorkstream": "Anti 1 (Core formationsV3 Catalog V2)",
+      "summary": "FD-V05A/B & FD-V38A include unreachable branch-conjuncts (Mệnh=Sửu with Sun@Tý + Moon@Hợi violates (Sun+Moon) ≡ 4 mod 12 -> 0/518,400 charts); FD-V48A/B encode literal W1 flank_split(kinh_duong, liem_trinh) around thien_tuong/quoc_an (0/518,400 charts); FD-V12B restricts Mệnh to [\"Sửu\"] instead of [\"Sửu\", \"Mùi\"] vs phu-giai/83.",
+      "reproduction": "Across all 12 Tử Vi orbits, Sun@Tý (tv=4) forces Moon@Thìn (not Hợi), and Liêm Trinh (tuviRing offset 8) never sits adjacent to Thiên Tướng or Quốc Ấn with Kình Dương on the opposite flank.",
+      "recommendedFixForAnti1": "Retain literal W1 0/518,400 impossibility witness notes on FD-V05A/FD-V38A/FD-V48A, add [\"Sửu\", \"Mùi\"] to FD-V12B condition after re-pinning passage/review metadata under D-2, and avoid promoting unreachable clauses without explicit Owner D-2 tie-break."
+    }
+  ],
+  "formationsV3Audit": [
+    {
+      "definitionId": "FD-01",
+      "formationId": "combo_01",
+      "combinationId": "combo_01",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-02",
+      "formationId": "combo_32",
+      "combinationId": "combo_32",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "no_major"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-03",
+      "formationId": "combo_36",
+      "combinationId": "combo_36",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-04",
+      "formationId": "combo_09",
+      "combinationId": "combo_09",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-05",
+      "formationId": "combo_59",
+      "combinationId": "combo_59",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "brightness",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [
+        "brightness"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-06",
+      "formationId": "combo_03",
+      "combinationId": "combo_03",
+      "sourceModule": "definitions.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P58",
+      "formationId": "combo_58",
+      "combinationId": "combo_58",
+      "sourceModule": "definitions.js",
+      "usage": "unsourced_peer",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": false,
+      "conflictHoldId": null,
+      "astOperators": [
+        "flank_split"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-06",
+      "formationId": "combo_06",
+      "combinationId": "combo_06",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-18",
+      "formationId": "combo_18",
+      "combinationId": "combo_18",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "or",
+        "stars_in_zone",
+        "tu_hoa"
+      ],
+      "gatedOperators": [
+        "tu_hoa"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-19",
+      "formationId": "combo_19",
+      "combinationId": "combo_19",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-25",
+      "formationId": "combo_25",
+      "combinationId": "combo_25",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "stars_in_zone",
+        "tu_hoa"
+      ],
+      "gatedOperators": [
+        "tu_hoa"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-27",
+      "formationId": "combo_27",
+      "combinationId": "combo_27",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-28",
+      "formationId": "combo_28",
+      "combinationId": "combo_28",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "COMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-33",
+      "formationId": "combo_33",
+      "combinationId": "combo_33",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "or",
+        "stars_in_zone",
+        "tu_hoa",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "tu_hoa",
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P3-54",
+      "formationId": "combo_54",
+      "combinationId": "combo_54",
+      "sourceModule": "catalogV1.js",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "brightness",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [
+        "brightness"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-P57",
+      "formationId": "combo_57",
+      "combinationId": "combo_57",
+      "sourceModule": "catalogV1.js",
+      "usage": "unsourced_peer",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": false,
+      "conflictHoldId": null,
+      "astOperators": [
+        "flank_split"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V05A",
+      "formationId": "combo_05",
+      "combinationId": "combo_05",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_05",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "star_on_branch"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V05B",
+      "formationId": "combo_05",
+      "combinationId": "combo_05",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_05",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "star_on_branch"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V07A",
+      "formationId": "combo_07",
+      "combinationId": "combo_07",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_07",
+      "astOperators": [
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V07B",
+      "formationId": "combo_07",
+      "combinationId": "combo_07",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_07",
+      "astOperators": [
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V11A",
+      "formationId": "combo_11",
+      "combinationId": "combo_11",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_11",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V11B",
+      "formationId": "combo_11",
+      "combinationId": "combo_11",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_11",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V12A",
+      "formationId": "combo_12",
+      "combinationId": "combo_12",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_12",
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V12B",
+      "formationId": "combo_12",
+      "combinationId": "combo_12",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_12",
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V26A",
+      "formationId": "combo_26",
+      "combinationId": "combo_26",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_26",
+      "astOperators": [
+        "and",
+        "marker",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [
+        "marker"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V26B",
+      "formationId": "combo_26",
+      "combinationId": "combo_26",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_26",
+      "astOperators": [
+        "and",
+        "marker",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "marker",
+        "undefined_set"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V34A",
+      "formationId": "combo_34",
+      "combinationId": "combo_34",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_34",
+      "astOperators": [
+        "and",
+        "brightness",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [
+        "brightness"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V34B",
+      "formationId": "combo_34",
+      "combinationId": "combo_34",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_34",
+      "astOperators": [
+        "and",
+        "brightness",
+        "or",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "brightness",
+        "undefined_set"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V38A",
+      "formationId": "combo_38",
+      "combinationId": "combo_38",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_38",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "star_on_branch"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V38B",
+      "formationId": "combo_38",
+      "combinationId": "combo_38",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_38",
+      "astOperators": [
+        "and",
+        "branch",
+        "or",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V48A",
+      "formationId": "combo_48",
+      "combinationId": "combo_48",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_48",
+      "astOperators": [
+        "and",
+        "flank_split",
+        "or",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V48B",
+      "formationId": "combo_48",
+      "combinationId": "combo_48",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh",
+        "quan_loc"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_48",
+      "astOperators": [
+        "and",
+        "flank_split",
+        "or",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_WITH_ANTI1_NOTE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V55A",
+      "formationId": "combo_55",
+      "combinationId": "combo_55",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_55",
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-V55B",
+      "formationId": "combo_55",
+      "combinationId": "combo_55",
+      "sourceModule": "catalogV2.js (conflict_variant)",
+      "usage": "source_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "CONFLICT",
+      "digestVerified": true,
+      "conflictHoldId": "combo_55",
+      "astOperators": [
+        "and",
+        "branch",
+        "brightness",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [
+        "brightness"
+      ],
+      "schoolAttribution": "MULTI_SOURCE_CONFLICT_VARIANT_HOLD",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C08",
+      "formationId": "combo_08",
+      "combinationId": "combo_08",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C20",
+      "formationId": "combo_20",
+      "combinationId": "combo_20",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C24",
+      "formationId": "combo_24",
+      "combinationId": "combo_24",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "flank_split",
+        "tu_hoa"
+      ],
+      "gatedOperators": [
+        "tu_hoa"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C29",
+      "formationId": "combo_29",
+      "combinationId": "combo_29",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C39",
+      "formationId": "combo_39",
+      "combinationId": "combo_39",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C40",
+      "formationId": "combo_40",
+      "combinationId": "combo_40",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C43",
+      "formationId": "combo_43",
+      "combinationId": "combo_43",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "tu_hoa"
+      ],
+      "gatedOperators": [
+        "tu_hoa"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C49",
+      "formationId": "combo_49",
+      "combinationId": "combo_49",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "stars_in_zone",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C60A",
+      "formationId": "combo_60",
+      "combinationId": "combo_60",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone"
+      ],
+      "gatedOperators": [],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C60B",
+      "formationId": "combo_60",
+      "combinationId": "combo_60",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C61",
+      "formationId": "combo_61",
+      "combinationId": "combo_61",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "branch",
+        "stars_in_zone",
+        "unresolved"
+      ],
+      "gatedOperators": [
+        "unresolved"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "definitionId": "FD-C63",
+      "formationId": "combo_63",
+      "combinationId": "combo_63",
+      "sourceModule": "catalogV2.js (capture)",
+      "usage": "capture_bound",
+      "anchors": [
+        "menh"
+      ],
+      "evidenceState": "INCOMPLETE",
+      "digestVerified": true,
+      "conflictHoldId": null,
+      "astOperators": [
+        "and",
+        "no_major",
+        "undefined_set"
+      ],
+      "gatedOperators": [
+        "undefined_set"
+      ],
+      "schoolAttribution": "VN_TAM_HOP_CLASSICAL_BOUND",
+      "auditClassification": "READ_ONLY_AUDITED_CLEAN",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    }
+  ],
+  "wave12Audit": [
+    {
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "name": "Tử Phủ Vũ Tướng",
+      "classicalTitleZh": "紫府武曲 / 府相朝垣 (孤君在野邊界)",
+      "systemFamily": "SYS_TU_PHU_VU_TUONG_AXIS_08",
+      "anchorScope": [
+        "menh"
+      ],
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "bf835d76ff55b84a64a63305f943c3a8a671c66c1177f5184fc6659a3b2aa0fd"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 118,
+          "endLine": 119,
+          "spanLfSha256": "a296139364a66fda2d3d4f1a39229497f62f16235054390fb5db0902937f7d1e"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_01_TPVT_TRIAD_AND_TA_HUU_FLANK",
+      "reachableOrbitCellsOver144": 18,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-02",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "name": "Sát Phá Tham",
+      "classicalTitleZh": "殺破狼 / 七殺朝斗 (TRANS_01 + RST_01)",
+      "systemFamily": "SYS_SAT_PHA_THAM_TRANS_01",
+      "anchorScope": [
+        "menh",
+        "than"
+      ],
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 71,
+          "endLine": 75,
+          "spanLfSha256": "79d23d475ed379204e7141a90965101023ed0f8d38d12bc51b85eface8b9b507"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 96,
+          "endLine": 104,
+          "spanLfSha256": "552d7932d12e2bd60c8f9d75ccd851f1873c1b73c6117a656fc48fedb4aa626b"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_02_SPT_TAM_HOP_4_8_INVARIANT",
+      "reachableOrbitCellsOver144": 48,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-03",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "name": "Nhật Chiếu Lôi Môn",
+      "classicalTitleZh": "日照雷門 / 日出扶桑 (SYS_06 晝夜與D-1)",
+      "systemFamily": "SYS_06_THAI_DUONG_THIEN_LUONG_MAO_DAU",
+      "anchorScope": [
+        "menh",
+        "quan_loc"
+      ],
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 141,
+          "endLine": 142,
+          "spanLfSha256": "0be88ac0ae3fadd65073d24f4c5ea4747df4af079ad9a7f05ec8130d38b695cf"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "spanLfSha256": "42c7a7204d0cd5d13fb76659e51c6a4443dcec86e916efc64b4e21c04f84e173"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_03_SUN_AT_MAO_REQUIRES_TUVI_NGO_WITH_LUONG",
+      "reachableOrbitCellsOver144": 1,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-04",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-04",
+      "combinationId": "combo_13",
+      "name": "Hỏa Tham",
+      "classicalTitleZh": "貪火相逢 / 火貴格 (TRANS_02 Lục vs Vương)",
+      "systemFamily": "SYS_THAM_LANG_HOA_TRANS_02",
+      "anchorScope": [
+        "menh",
+        "than"
+      ],
+      "definitionDigest": "e943a419d99b61030b98ffab0aee02758e4e0ca466babe8cb8d07de64fe727b6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 104,
+          "endLine": 105,
+          "spanLfSha256": "04e231dd4f069f494987b45be81ea28b93a5b870ab4eb3ae6fb662e1e35719d2"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_04_THAM_LANG_TU_MO_ORBITS",
+      "reachableOrbitCellsOver144": 4,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-05",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-05",
+      "combinationId": "combo_14",
+      "name": "Linh Tham",
+      "classicalTitleZh": "貪鈴並守 (TRANS_02 Tứ Mộ + Tý)",
+      "systemFamily": "SYS_THAM_LANG_LINH_TRANS_02",
+      "anchorScope": [
+        "menh",
+        "than"
+      ],
+      "definitionDigest": "e9ecd3fd88ca16cba8b12a921f85f7c03c40892fd099c37472ab308a86247c4d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 94,
+          "endLine": 95,
+          "spanLfSha256": "354be6d18373969d92f0c0b00e080edd5ef06aef3915315ea04bcdd7c76cd52b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_05_THAM_LANG_TU_MO_OR_TY_ORBITS",
+      "reachableOrbitCellsOver144": 5,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-05",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "name": "Thạch Trung Ẩn Ngọc",
+      "classicalTitleZh": "石中隱玉 (SYS_12 巨門子午)",
+      "systemFamily": "SYS_12_CU_MON_TY_NGO_AXIS_06",
+      "anchorScope": [
+        "menh",
+        "than"
+      ],
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 77,
+          "endLine": 77,
+          "spanLfSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 292,
+          "endLine": 292,
+          "spanLfSha256": "5986a3a4e413484d355c41e277ca6d4c7ef32149e73b4a9edbfbd538a45be4b7"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_06_CU_MON_TY_NGO_TRINE_LUMINARIES",
+      "reachableOrbitCellsOver144": 2,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-06",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "name": "Tam Kỳ Gia Hội",
+      "classicalTitleZh": "科權祿拱 / 三奇嘉會 (D-3 Cross-School Stem Sensitivity)",
+      "systemFamily": "SYS_TAM_KY_D3_SENSITIVE_AXIS_01",
+      "anchorScope": [
+        "menh"
+      ],
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 82,
+          "endLine": 83,
+          "spanLfSha256": "197bc85962d430b5cc0ce564c0e7d24edfec40914cec06ffecee734f7615f00b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 68,
+          "endLine": 68,
+          "spanLfSha256": "96ca9abf8bf927918f2bc12f39233ccf33ed51140097d965a92e8a89ca9b64bb"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_07_D3_STEM_PROFILE_CONSERVATION",
+      "reachableOrbitCellsOver144": 144,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-06",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "name": "Hình Kỵ Giáp Ấn (vs Tài Ấm Giáp Ấn)",
+      "classicalTitleZh": "刑忌夾印 / 財蔭夾印 (AXIS_02 Permanent phuRing Flank)",
+      "systemFamily": "SYS_THIEN_TUONG_FLANK_AXIS_02",
+      "anchorScope": [
+        "menh",
+        "than"
+      ],
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 111,
+          "spanLfSha256": "f1af5b7ad2e340ff4840edfa4ae29d1151eeb217bab60aa8bf919cd89ab51bd5"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_08_PHURING_THIEN_TUONG_PERMANENT_FLANK",
+      "reachableOrbitCellsOver144": 12,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-07",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-09",
+      "combinationId": "combo_30",
+      "name": "Nhật Nguyệt Tàng Huy (Phản Bối & TRANS_05)",
+      "classicalTitleZh": "日月反背 / 日月藏輝 (BRK_06 + TRANS_05)",
+      "systemFamily": "SYS_PHAN_BOI_AXIS_07",
+      "anchorScope": [
+        "menh"
+      ],
+      "definitionDigest": "021c73f17ab521709780ec6c950802f147af0059e1f71d6ef545b227027464c5",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "spanLfSha256": "38bcb0416c90f890f480375cdaca14d1f767475a46926a493fb28fa80ea2bb4b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 134,
+          "endLine": 137,
+          "spanLfSha256": "0a8d272597061b7a22fc00ff9373d773ab5b71a7b283e3f1cf19d4e15797875c"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 138,
+          "endLine": 139,
+          "spanLfSha256": "d43eb1effe567a3f9f802164421dd664d9355980d42c37c1d89fe6ab475d82f9"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_09_SUN_PLUS_MOON_MOD_12_EQ_4",
+      "reachableOrbitCellsOver144": 6,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-08",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "name": "Đế Ngộ Hung Đồ (vs Phụ Bật Củng Chủ)",
+      "classicalTitleZh": "帝遇凶徒 / 輔弼拱主 (Tử Vi Tả Hữu Boundary)",
+      "systemFamily": "SYS_TU_VI_CO_QUAN_VS_HUNG_DO",
+      "anchorScope": [
+        "menh"
+      ],
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 40,
+          "endLine": 40,
+          "spanLfSha256": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 217,
+          "endLine": 218,
+          "spanLfSha256": "b8d78626890f958b2121552c1473fd3c50b19f1d54134d58c1e16de462085d79"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_10_TU_VI_TA_HUU_FLANK_SUU_MUI_ONLY",
+      "reachableOrbitCellsOver144": 12,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-08",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "name": "Cát Xứ Tàng Hung",
+      "classicalTitleZh": "吉處藏凶 / 祿逢沖破 (W1 Lộc+Kỵ vs B3 Heuristic Audit)",
+      "systemFamily": "SYS_LOC_PHUNG_XUNG_PHA_BRK_04_05",
+      "anchorScope": [
+        "menh",
+        "quan_loc"
+      ],
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 75,
+          "endLine": 75,
+          "spanLfSha256": "4076a1e589db2eeca0f17f39da83588d8a8ae792eff1a2f4abba118549b47058"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 185,
+          "endLine": 185,
+          "spanLfSha256": "75755387c14e34035e735009f9e974a02d112f096b5674332c6a5d9b6347daba"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_11_LOC_TON_ALWAYS_FLANKED_BY_KINH_DA",
+      "reachableOrbitCellsOver144": 144,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-08",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    },
+    {
+      "formationKey": "WF12-12",
+      "combinationId": "combo_56",
+      "name": "Chúng Thủy Triều Đông",
+      "classicalTitleZh": "眾水朝東 (Song Hao Mão/Dậu Opposite vs Văn Hao Dần/Mão)",
+      "systemFamily": "SYS_SONG_HAO_MAO_DAU_IMPOSSIBILITY",
+      "anchorScope": [
+        "menh"
+      ],
+      "definitionDigest": "b76f00734bfc5e7891b5b2d6416af61dd1ee2529eb8d3e40feb81ae3e92b34f6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 214,
+          "endLine": 214,
+          "spanLfSha256": "b440507003c9e61b266257a86cc3772c53559214adb80899f71d2be082c3ccfa"
+        }
+      ],
+      "geometricInvariantId": "GEO_INV_12_SONG_HAO_OPPOSITE_AND_FORCED_TRIAD_KINH_DA",
+      "reachableOrbitCellsOver144": 144,
+      "schoolProfilesSupported": [
+        "NAM_PHAI_W1",
+        "LUC_BAN_TRIEU",
+        "VUONG_DINH_CHI"
+      ],
+      "defectsFixedIds": [
+        "DEF-W14-01",
+        "DEF-W14-10"
+      ],
+      "auditClassification": "HARDENED_AND_VERIFIED_PRIVATE",
+      "interpretationAllowed": false,
+      "publication": "WITHHELD"
+    }
+  ],
+  "witnessMatrix": {
+    "wave12BaselineWitnessCount": 43,
+    "wave12PackageSha256": "17d7152276ee40f4a6288af5ad12a0e5f71ef81482555d8aa27e0b17603ecce5",
+    "wave14HardeningWitnessCount": 14,
+    "totalRealEngineCastWitnessesVerified": 57,
+    "wave14HardeningWitnesses": [
+      {
+        "witnessId": "W14-01-RST",
+        "formationKey": "WF12-01",
+        "combinationId": "combo_02",
+        "kind": "RESCUE_CUU_GIAI_RESTORED",
+        "validatesDefectId": "DEF-W14-02",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 3,
+        "targetSystemId": "SYS_05_vu_khuc_thien_tuong_寅申",
+        "menhBranchId": 3,
+        "menhSystemId": "SYS_05_vu_khuc_thien_tuong_寅申",
+        "birth": {
+          "year": 1973,
+          "month": 6,
+          "day": 11,
+          "hour": 8,
+          "gender": 1
+        },
+        "canIndex": 9,
+        "chiIndex": 2,
+        "actualState": "CUU_GIAI_RESTORED",
+        "entryHeadMatched": true,
+        "activeBreakers": [
+          "BRK_01_LUC_SAT"
+        ],
+        "transformations": [],
+        "rescues": [
+          "RST_TA_HUU_LOC_CONTAINMENT"
+        ],
+        "bothBreakAndRescuePreserved": true,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "CUU_GIAI_RESTORED",
+          "LUC_BAN_TRIEU": "CUU_GIAI_RESTORED",
+          "VUONG_DINH_CHI": "CUU_GIAI_RESTORED"
+        }
+      },
+      {
+        "witnessId": "W14-01-BIEN",
+        "formationKey": "WF12-01",
+        "combinationId": "combo_02",
+        "kind": "VARIANT_XUONG_KHUC_KHOA_BIEN_CACH",
+        "validatesDefectId": "DEF-W14-02",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 7,
+        "targetSystemId": "SYS_01_tu_vi_子午",
+        "menhBranchId": 7,
+        "menhSystemId": "SYS_01_tu_vi_子午",
+        "birth": {
+          "year": 1974,
+          "month": 1,
+          "day": 23,
+          "hour": 16,
+          "gender": 1
+        },
+        "canIndex": 0,
+        "chiIndex": 3,
+        "actualState": "BIEN_CACH",
+        "entryHeadMatched": true,
+        "activeBreakers": [],
+        "transformations": [
+          "TRANS_SPECIALIST_XUONG_KHUC_KHOA_AUTONOMY"
+        ],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "THANH_CACH",
+          "LUC_BAN_TRIEU": "PHA_CACH_CONDITIONAL",
+          "VUONG_DINH_CHI": "BIEN_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-02-THAN-NEG",
+        "formationKey": "WF12-02",
+        "combinationId": "combo_04",
+        "kind": "SECONDARY_ANCHOR_THAN_NEGATIVE",
+        "validatesDefectId": "DEF-W14-03",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "than",
+        "targetBranchId": 1,
+        "targetSystemId": "SYS_43_thien_phu_vu_khuc_子午",
+        "menhBranchId": 5,
+        "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+        "birth": {
+          "year": 1970,
+          "month": 2,
+          "day": 7,
+          "hour": 20,
+          "gender": 1
+        },
+        "canIndex": 6,
+        "chiIndex": 11,
+        "actualState": "KHONG_THANH_CACH",
+        "entryHeadMatched": false,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [
+          "CORE_SAT_PHA_THAM_NOT_IN_THAN"
+        ],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "KHONG_THANH_CACH",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-03-QUAN-POS",
+        "formationKey": "WF12-03",
+        "combinationId": "combo_10",
+        "kind": "SECONDARY_ANCHOR_QUAN_LOC_POSITIVE",
+        "validatesDefectId": "DEF-W14-04",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "quan_loc",
+        "targetBranchId": 4,
+        "targetSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+        "menhBranchId": 12,
+        "menhSystemId": "SYS_09_thai_am_巳亥",
+        "birth": {
+          "year": 1972,
+          "month": 6,
+          "day": 1,
+          "hour": 12,
+          "gender": 1
+        },
+        "canIndex": 8,
+        "chiIndex": 1,
+        "actualState": "THANH_CACH",
+        "entryHeadMatched": true,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "THANH_CACH",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-03-QUAN-LUC-NEG",
+        "formationKey": "WF12-03",
+        "combinationId": "combo_10",
+        "kind": "SCHOOL_SPLIT_LUC_MENH_ONLY_AT_QUAN",
+        "validatesDefectId": "DEF-W14-04",
+        "schoolProfile": "LUC_BAN_TRIEU",
+        "targetAnchor": "menh",
+        "targetBranchId": 12,
+        "targetSystemId": "SYS_09_thai_am_巳亥",
+        "menhBranchId": 12,
+        "menhSystemId": "SYS_09_thai_am_巳亥",
+        "birth": {
+          "year": 1972,
+          "month": 6,
+          "day": 1,
+          "hour": 12,
+          "gender": 1
+        },
+        "canIndex": 8,
+        "chiIndex": 1,
+        "actualState": "KHONG_THANH_CACH",
+        "entryHeadMatched": false,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [
+          "CORE_THAI_DUONG_AT_MAO_NOT_PRESENT"
+        ],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "THANH_CACH",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-03-DUAL-SAT-BRK",
+        "formationKey": "WF12-03",
+        "combinationId": "combo_10",
+        "kind": "BREAKER_DUAL_EXTERNAL_TPTC_SAT_OVERRIDES_THANH",
+        "validatesDefectId": "DEF-W14-04",
+        "schoolProfile": "NAM_PHAI_W1",
+        "targetAnchor": "quan_loc",
+        "targetBranchId": 4,
+        "targetSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+        "menhBranchId": 12,
+        "menhSystemId": "SYS_09_thai_am_巳亥",
+        "birth": {
+          "year": 1970,
+          "month": 5,
+          "day": 5,
+          "hour": 12,
+          "gender": 1
+        },
+        "canIndex": 6,
+        "chiIndex": 11,
+        "actualState": "PHA_CACH_BROKEN",
+        "entryHeadMatched": true,
+        "activeBreakers": [
+          "BRK_01_LUC_SAT"
+        ],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+        }
+      },
+      {
+        "witnessId": "W14-04-NON-TUMO-LUC-NEG",
+        "formationKey": "WF12-04",
+        "combinationId": "combo_13",
+        "kind": "FALSE_POSITIVE_GUARD_NON_TUMO_LUC_BAN_TRIEU",
+        "validatesDefectId": "DEF-W14-05",
+        "schoolProfile": "LUC_BAN_TRIEU",
+        "targetAnchor": "menh",
+        "targetBranchId": 1,
+        "targetSystemId": "SYS_02_tham_lang_子午",
+        "menhBranchId": 1,
+        "menhSystemId": "SYS_02_tham_lang_子午",
+        "birth": {
+          "year": 1970,
+          "month": 2,
+          "day": 7,
+          "hour": 4,
+          "gender": 1
+        },
+        "canIndex": 6,
+        "chiIndex": 11,
+        "actualState": "KHONG_THANH_CACH",
+        "entryHeadMatched": false,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [
+          "CORE_THAM_FIRE_CONDITION_NOT_MET"
+        ],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "KHONG_THANH_CACH",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-05-TY-VUONG-COND",
+        "formationKey": "WF12-05",
+        "combinationId": "combo_14",
+        "kind": "SCHOOL_SPLIT_VUONG_TY_CONDITIONAL",
+        "validatesDefectId": "DEF-W14-05",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 1,
+        "targetSystemId": "SYS_02_tham_lang_子午",
+        "menhBranchId": 1,
+        "menhSystemId": "SYS_02_tham_lang_子午",
+        "birth": {
+          "year": 1977,
+          "month": 6,
+          "day": 23,
+          "hour": 12,
+          "gender": 1
+        },
+        "canIndex": 3,
+        "chiIndex": 6,
+        "actualState": "PHA_CACH_CONDITIONAL",
+        "entryHeadMatched": true,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "BIEN_CACH",
+          "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+          "VUONG_DINH_CHI": "PHA_CACH_CONDITIONAL"
+        }
+      },
+      {
+        "witnessId": "W14-06-BINH-FORCED-BRK",
+        "formationKey": "WF12-06",
+        "combinationId": "combo_15",
+        "kind": "BREAKER_BINH_MAU_FORCED_KINH_DA_IN_TY_NGO",
+        "validatesDefectId": "DEF-W14-06",
+        "schoolProfile": "NAM_PHAI_W1",
+        "targetAnchor": "menh",
+        "targetBranchId": 1,
+        "targetSystemId": "SYS_12_cu_mon_子午",
+        "menhBranchId": 1,
+        "menhSystemId": "SYS_12_cu_mon_子午",
+        "birth": {
+          "year": 1976,
+          "month": 2,
+          "day": 5,
+          "hour": 4,
+          "gender": 1
+        },
+        "canIndex": 2,
+        "chiIndex": 5,
+        "actualState": "PHA_CACH_BROKEN",
+        "entryHeadMatched": true,
+        "activeBreakers": [
+          "BRK_07_BINH_MAU_STEM_ADVERSE",
+          "BRK_01_LUC_SAT"
+        ],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+          "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+          "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+        }
+      },
+      {
+        "witnessId": "W14-08-CANH-W1-D3",
+        "formationKey": "WF12-08",
+        "combinationId": "combo_22",
+        "kind": "GATED_D3_CANH_THIEN_TUONG_HOA_KY_ON_W1",
+        "validatesDefectId": "DEF-W14-07",
+        "schoolProfile": "NAM_PHAI_W1",
+        "targetAnchor": "menh",
+        "targetBranchId": 4,
+        "targetSystemId": "SYS_56_thien_tuong_卯酉",
+        "menhBranchId": 4,
+        "menhSystemId": "SYS_56_thien_tuong_卯酉",
+        "birth": {
+          "year": 1970,
+          "month": 2,
+          "day": 13,
+          "hour": 22,
+          "gender": 1
+        },
+        "canIndex": 6,
+        "chiIndex": 11,
+        "actualState": "UNRESOLVED",
+        "entryHeadMatched": true,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [
+          "D-3"
+        ],
+        "reasonCodes": [
+          "D3_CANH_THIEN_TUONG_HOA_KY_DISPUTED"
+        ],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "UNRESOLVED",
+          "LUC_BAN_TRIEU": "THANH_CACH",
+          "VUONG_DINH_CHI": "THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-08-LUONG-CO-LOC",
+        "formationKey": "WF12-08",
+        "combinationId": "combo_22",
+        "kind": "POSITIVE_THIEN_LUONG_CO_HOST_HOA_LOC_FLANK",
+        "validatesDefectId": "DEF-W14-07",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 8,
+        "targetSystemId": "SYS_14_thien_tuong_丑未",
+        "menhBranchId": 8,
+        "menhSystemId": "SYS_14_thien_tuong_丑未",
+        "birth": {
+          "year": 1972,
+          "month": 2,
+          "day": 15,
+          "hour": 14,
+          "gender": 1
+        },
+        "canIndex": 8,
+        "chiIndex": 1,
+        "actualState": "THANH_CACH",
+        "entryHeadMatched": true,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "THANH_CACH",
+          "LUC_BAN_TRIEU": "THANH_CACH",
+          "VUONG_DINH_CHI": "THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-08-UNFLANKED-BRK",
+        "formationKey": "WF12-08",
+        "combinationId": "combo_22",
+        "kind": "BREAKER_UNFLANKED_THIEN_TUONG_NONEMPTY_BREAKERS",
+        "validatesDefectId": "DEF-W14-07",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 9,
+        "targetSystemId": "SYS_05_vu_khuc_thien_tuong_寅申",
+        "menhBranchId": 9,
+        "menhSystemId": "SYS_05_vu_khuc_thien_tuong_寅申",
+        "birth": {
+          "year": 1975,
+          "month": 3,
+          "day": 4,
+          "hour": 12,
+          "gender": 1
+        },
+        "canIndex": 1,
+        "chiIndex": 4,
+        "actualState": "PHA_CACH_BROKEN",
+        "entryHeadMatched": true,
+        "activeBreakers": [
+          "BRK_01_LUC_SAT"
+        ],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+          "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+          "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+        }
+      },
+      {
+        "witnessId": "W14-09-NON-LUM-NEG",
+        "formationKey": "WF12-09",
+        "combinationId": "combo_30",
+        "kind": "FALSE_POSITIVE_GUARD_NON_LUMINARY_MENH_PHAN_BOI",
+        "validatesDefectId": "DEF-W14-08",
+        "schoolProfile": "NAM_PHAI_W1",
+        "targetAnchor": "menh",
+        "targetBranchId": 2,
+        "targetSystemId": "SYS_13_tu_vi_pha_quan_丑未",
+        "menhBranchId": 2,
+        "menhSystemId": "SYS_13_tu_vi_pha_quan_丑未",
+        "birth": {
+          "year": 1970,
+          "month": 1,
+          "day": 1,
+          "hour": 22,
+          "gender": 1
+        },
+        "canIndex": 5,
+        "chiIndex": 10,
+        "actualState": "KHONG_THANH_CACH",
+        "entryHeadMatched": false,
+        "activeBreakers": [],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [
+          "CORE_NHAT_NGUYET_NOT_IN_MENH_TPTC"
+        ],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "KHONG_THANH_CACH",
+          "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+          "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+        }
+      },
+      {
+        "witnessId": "W14-11-TAMHOP-LOC-KY-BRK",
+        "formationKey": "WF12-11",
+        "combinationId": "combo_53",
+        "kind": "BREAKER_TAM_HOP_LOC_CO_RESIDENT_WITH_HOA_KY",
+        "validatesDefectId": "DEF-W14-08",
+        "schoolProfile": "VUONG_DINH_CHI",
+        "targetAnchor": "menh",
+        "targetBranchId": 11,
+        "targetSystemId": null,
+        "menhBranchId": 11,
+        "menhSystemId": null,
+        "birth": {
+          "year": 1970,
+          "month": 1,
+          "day": 1,
+          "hour": 4,
+          "gender": 1
+        },
+        "canIndex": 5,
+        "chiIndex": 10,
+        "actualState": "PHA_CACH_BROKEN",
+        "entryHeadMatched": true,
+        "activeBreakers": [
+          "BRK_04_LOC_PHUNG_XUNG_PHA"
+        ],
+        "transformations": [],
+        "rescues": [],
+        "bothBreakAndRescuePreserved": false,
+        "blockingContracts": [],
+        "reasonCodes": [],
+        "crossSchoolByProfile": {
+          "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+          "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+          "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+        }
+      }
+    ]
+  },
+  "unencoded15EvidenceGaps": [
+    {
+      "combinationId": "combo_17",
+      "legacyName": "Song Lộc Triều Viên",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_21",
+      "legacyName": "Linh Xương Đà Vũ",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_23",
+      "legacyName": "Mệnh Lý Phùng Không",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_31",
+      "legacyName": "Bán Không Chiết Xỉ",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_35",
+      "legacyName": "Thiên Ất Củng Mệnh",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_37",
+      "legacyName": "Văn Tinh Củng Mệnh",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_41",
+      "legacyName": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+      "gapClassification": "DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT",
+      "blockingGatesAndReasons": [
+        "D-1",
+        "D-2",
+        "PASSAGE_DIGEST_MISMATCH_4e4678d3"
+      ],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Omitted from classical-formations-predicates-v2 priority1Unencoded26 (where 36 V3 + 26 P1A summed to 62 instead of 63). Current B3 combo_41 conflates Tứ Mộ Kình Dương Nhập Miếu (phu-giai/111) with Ngọ Mã Đầu Đới Tiễn (W1 C:108-109), and docs/knowledge/decisions/kinh-duong-nhap-mieu.json sourceDigest drifts from span.txt. Hand off to Anti 2 for split-combo primary span binding."
+    },
+    {
+      "combinationId": "combo_42",
+      "legacyName": "Tài Ấn Giao Trì",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_45",
+      "legacyName": "Nhật Nguyệt Tật Ách",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_46",
+      "legacyName": "Khúc Ám Đồng Cung",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_47",
+      "legacyName": "Thiên Cơ Tỵ Hợi",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_50",
+      "legacyName": "Lộ Bàng Mai Thi",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_51",
+      "legacyName": "Hoa Cái Cư Phu Thê",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_52",
+      "legacyName": "Lưỡng Trùng Thiên Mã",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    },
+    {
+      "combinationId": "combo_62",
+      "legacyName": "Đồng Lương Tỵ Hợi",
+      "gapClassification": "UNRESOLVED",
+      "blockingGatesAndReasons": [],
+      "encodedInWave14": false,
+      "zeroInventedRules": true,
+      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
+      "anti2HandoffNote": "Requires primary source verification."
+    }
+  ],
+  "packageSha256": "f8599069991a38cef42e278917285a7185f6dfaf9105859ebaec8ca33bdbe41c"
+}

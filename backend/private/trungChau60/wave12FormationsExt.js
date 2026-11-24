@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER, resolvePalace } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -135,7 +136,7 @@ const CHART_SPOOF_KEYS = new Set([
     'd5Active', 'd5Adopted', 'd5BorrowingActive', 'd7Active', 'd7Adopted', 'd7TemporalAdopted',
     'd8Active', 'd8aActive', 'sp01Active', 'sp01MarkerActive', 'authority',
     'bypassGates', 'overrideAuthority', 'expertVerified', 'interpretationAllowed',
-    'publication', 'releasePermission', 'conflictHold',
+    'publication', 'editorialRelease', 'publicExposure', 'sourceAuthentication', 'rights', 'releasePermission', 'conflictHold',
     'kind', 'mode', 'lanes', 'decisionLanes', 'decisions', 'active', 'simulated', 'adopted', 'override',
     'phiTinhAuthorized', 'trungChauAdopted', 'activateTemporal',
 ]);
@@ -155,6 +156,34 @@ const MAIN_STAR_IDS = new Set(
         .filter((s) => s.category === 'chinh_tinh')
         .map((s) => s.starId)
 );
+
+const VN_MAJOR_NAME_TO_STAR_ID = new Map(
+    listCatalogStars()
+        .filter((s) => s.category === 'chinh_tinh')
+        .map((s) => [s.displayName, s.starId])
+);
+
+const ORBIT_EXPECTED_MAJORS_BY_KEY = (() => {
+    const map = new Map();
+    for (let tv = 1; tv <= 12; tv += 1) {
+        const tp = wrapIndex(18 - tv);
+        const byBranch = new Map(Array.from({ length: 12 }, (_, idx) => [idx + 1, []]));
+        tuviRing.forEach((vnName, offset) => {
+            if (!vnName) return;
+            const starId = VN_MAJOR_NAME_TO_STAR_ID.get(vnName);
+            if (starId) byBranch.get(wrapIndex(tv - offset)).push(starId);
+        });
+        phuRing.forEach((vnName, offset) => {
+            if (!vnName) return;
+            const starId = VN_MAJOR_NAME_TO_STAR_ID.get(vnName);
+            if (starId) byBranch.get(wrapIndex(tp + offset)).push(starId);
+        });
+        for (let b = 1; b <= 12; b += 1) {
+            map.set(`${tv}:${b}`, Object.freeze(byBranch.get(b).sort(compareStrings)));
+        }
+    }
+    return map;
+})();
 
 const TU_SAT_IDS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh']);
 const LUC_SAT_IDS = Object.freeze(['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep']);
@@ -1160,7 +1189,18 @@ function validateAndIndexWave12Chart(chart) {
             return { ok: false, reasonCode: 'CALLER_AUTHORITY_BYPASS_REJECTED', blockingContracts: [] };
         }
     }
-    if (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') {
+    if (
+        (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
+        || chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
+        || chart.lunar?.yearBoundaryUncertain === true
+        || (
+            isPlainRecord(chart.input)
+            && Number.isInteger(chart.input.year)
+            && Number.isInteger(chart.input.month)
+            && Number.isInteger(chart.input.day)
+            && isB3LunarYearUncertain(chart.input)
+        )
+    ) {
         return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', blockingContracts: [] };
     }
     if (!Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
@@ -1171,6 +1211,7 @@ function validateAndIndexWave12Chart(chart) {
     }
 
     const branchSeen = new Set();
+    const functionSeen = new Set();
     const byBranch = new Map();
     const starBranches = new Map();
     const tuHoaInstances = [];
@@ -1179,13 +1220,19 @@ function validateAndIndexWave12Chart(chart) {
         if (!isPlainRecord(palace) || !Number.isInteger(palace.branchId) || palace.branchId < 1 || palace.branchId > 12) {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
         }
-        if (branchSeen.has(palace.branchId) || !FUNCTION_ID_SET.has(palace.functionId) || !Array.isArray(palace.stars)) {
+        if (
+            branchSeen.has(palace.branchId)
+            || !FUNCTION_ID_SET.has(palace.functionId)
+            || functionSeen.has(palace.functionId)
+            || !Array.isArray(palace.stars)
+        ) {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
         }
         if (typeof palace.isTuan !== 'boolean' || typeof palace.isTriet !== 'boolean') {
             return { ok: false, reasonCode: 'MARKER_PLACEMENT_MISSING', blockingContracts: ['SP-01'] };
         }
         branchSeen.add(palace.branchId);
+        functionSeen.add(palace.functionId);
         byBranch.set(palace.branchId, palace);
 
         for (const star of palace.stars) {
@@ -1246,11 +1293,41 @@ function validateAndIndexWave12Chart(chart) {
     }
 
     const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
-    const thanPalace = chart.palaces.find((p) => p.isThan === true) ?? null;
+    const thanPalaces = chart.palaces.filter((p) => p.isThan === true);
+    if (thanPalaces.length > 1) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
+    const thanPalace = thanPalaces.length === 1 ? thanPalaces[0] : null;
+    if (
+        chart.thanPalaceId !== undefined
+        && chart.thanPalaceId !== null
+        && (!thanPalace || String(thanPalace.id ?? thanPalace.branchId) !== String(chart.thanPalaceId))
+    ) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
     const quanPalace = chart.palaces.find((p) => p.functionId === 'quan_loc') ?? null;
     const tuViBranchId = (starBranches.get('tu_vi') ?? [])[0];
     if (!menhPalace || !tuViBranchId) {
         return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
+    if (
+        chart.menhPalaceId !== undefined
+        && chart.menhPalaceId !== null
+        && String(menhPalace.id ?? menhPalace.branchId) !== String(chart.menhPalaceId)
+    ) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
+
+    // Enforce canonical 14-major (tuviRing, phuRing) 144-state orbit topography across all 12 branches.
+    for (let b = 1; b <= 12; b += 1) {
+        const expectedMajors = ORBIT_EXPECTED_MAJORS_BY_KEY.get(`${tuViBranchId}:${b}`);
+        const actualMajors = byBranch.get(b).stars
+            .filter((s) => MAIN_STAR_IDS.has(s.starId))
+            .map((s) => s.starId)
+            .sort(compareStrings);
+        if (!expectedMajors || !sameStringArray(actualMajors, expectedMajors)) {
+            return { ok: false, reasonCode: 'CHART_ORBIT_TOPOGRAPHY_INCONSISTENT', blockingContracts: [] };
+        }
     }
 
     const hourRaw = chart.input?.hour;
@@ -1382,7 +1459,16 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.tailClausesTriggered.push('TAIL_VUONG_MISSING_TA_HUU_CO_QUAN');
         }
         if (res.activeBreakers.length > 0) {
-            if (hasTaHuuBoth && hasLoc && targetLucSat.length === 0 && tptcLucSat.length === 1 && !menhZ.tptcIds.has('hoa_ky')) {
+            const singleTargetSatOnly = targetLucSat.length === 1 && tptcLucSat.length === 1;
+            const dualExternalSatOnly = targetLucSat.length === 0 && tptcLucSat.length === 2;
+            const noKhongKiepOnTarget = !menhZ.targetIds.has('dia_khong') && !menhZ.targetIds.has('dia_kiep');
+            if (
+                hasTaHuuBoth
+                && hasLoc
+                && noKhongKiepOnTarget
+                && !menhZ.tptcIds.has('hoa_ky')
+                && (singleTargetSatOnly || dualExternalSatOnly)
+            ) {
                 res.rescues.push('RST_TA_HUU_LOC_CONTAINMENT');
                 res.state = 'CUU_GIAI_RESTORED';
             } else {
@@ -1401,7 +1487,7 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         const trieuDauSeat = satInMenh && TRIEU_DAU_BRANCHES.has(menhZ.b);
         const sptTriad = [...SAT_PHA_THAM_FAMILY].some((id) => menhZ.targetIds.has(id));
         if (!sptTriad) {
-            res.reasonCodes.push('CORE_SAT_PHA_THAM_NOT_IN_MENH');
+            res.reasonCodes.push(explicitAnchor === 'than' ? 'CORE_SAT_PHA_THAM_NOT_IN_THAN' : 'CORE_SAT_PHA_THAM_NOT_IN_MENH');
             return res;
         }
         res.entryHeadMatched = true;
@@ -1409,24 +1495,34 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         if (trieuDauSeat) res.majorSupportingMatches.push('TRIEU_DAU_SEAT');
 
         const tuSatInZone = TU_SAT_IDS.filter((id) => menhZ.targetIds.has(id) || menhZ.tptcIds.has(id));
-        const hasKhongKiep = menhZ.targetIds.has('dia_khong') || menhZ.targetIds.has('dia_kiep');
+        const hasKhongKiepTarget = menhZ.targetIds.has('dia_khong') || menhZ.targetIds.has('dia_kiep');
+        const khongKiepTptc = ['dia_khong', 'dia_kiep'].filter((id) => menhZ.tptcIds.has(id));
+        const hasKhongKiepBreak = hasKhongKiepTarget || khongKiepTptc.length >= 2;
         if (tuSatInZone.length > 0 || menhZ.tptcIds.has('hoa_ky')) {
             if (tuSatInZone.length > 0) res.activeBreakers.push('BRK_01_TU_SAT');
             if (menhZ.tptcIds.has('hoa_ky')) res.activeBreakers.push('BRK_02_HOA_KY');
             res.tailClausesTriggered.push('TAIL_W1_F71_ADDED_SAT_EXCLUSION');
         }
-        if (hasKhongKiep && !tuSatInZone.length && !menhZ.tptcIds.has('hoa_ky')) {
+        if (hasKhongKiepBreak) {
             res.activeBreakers.push('BRK_03_KHONG_KIEP');
             res.tailClausesTriggered.push('TAIL_TRANS_01_KHONG_KIEP_ON_SAT');
         }
 
-        // Check RST_01 (W1 E:101: Thất Sát + Tử/Tướng + Lộc Tồn containment)
+        // Check RST_01 (W1 E:101: Thất Sát + Tử/Tướng + Lộc Tồn containment).
+        // Irreversible collapses excluded from RST_01:
+        //   - Không/Kiếp on target or dual Không+Kiếp assaulting TPTC
+        //   - W1 E:100 Liêm Trinh + Thất Sát + Hóa Kỵ co-resident on target (路上埋屍...加化忌尤凶)
+        //   - Hóa Kỵ on target or opposite directly clashing target / Lộc Tồn (BRK_04)
+        const irreversibleLiemSatKy = menhZ.targetIds.has('liem_trinh') && menhZ.targetIds.has('hoa_ky');
+        const kyDirectOrOpp = menhZ.targetIds.has('hoa_ky') || menhZ.oppIds.has('hoa_ky');
         const canRst01 = satInMenh
-            && !hasKhongKiep
+            && !hasKhongKiepBreak
+            && !irreversibleLiemSatKy
+            && !kyDirectOrOpp
             && (menhZ.tptcIds.has('tu_vi') || menhZ.tptcIds.has('thien_tuong'))
             && menhZ.tptcIds.has('loc_ton');
 
-        if (trieuDauSeat && hasKhongKiep && tuSatInZone.length === 0 && !menhZ.tptcIds.has('hoa_ky') && (hasLoc || hasTaHuuBoth)) {
+        if (trieuDauSeat && hasKhongKiepTarget && tuSatInZone.length === 0 && !menhZ.tptcIds.has('hoa_ky') && (hasLoc || hasTaHuuBoth)) {
             if (profileId === 'NAM_PHAI_W1') {
                 res.state = 'PHA_CACH_BROKEN';
                 res.reasonCodes.push('W1_F71_JIA_SHA_BU_SHI_EXCLUDED');
@@ -1495,7 +1591,7 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.state = 'UNRESOLVED';
             return res;
         }
-        if (activeTargetSat.length > 0 || activeZ.tptcIds.has('hoa_ky')) {
+        if (activeTargetSat.length > 0 || activeTptcSat.length >= 2 || activeZ.tptcIds.has('hoa_ky')) {
             res.state = 'PHA_CACH_BROKEN';
         } else if (indexed.dayNight !== 'DAY' || activeTptcSat.length === 1) {
             res.state = 'PHA_CACH_CONDITIONAL';
@@ -1504,7 +1600,7 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         }
     } else if (key === 'WF12-04' || key === 'WF12-05') {
         const fireStar = key === 'WF12-04' ? 'hoa_tinh' : 'linh_tinh';
-        const allowTy = key === 'WF12-05' && (profileId === 'NAM_PHAI_W1' || profileId === 'LUC_BAN_TRIEU');
+        const allowTy = key === 'WF12-05';
         const seatInTuMo = TU_MO_BRANCHES.has(menhZ.b);
         const seatInTy = allowTy && menhZ.b === 1;
         const seatInMao = key === 'WF12-04' && profileId === 'NAM_PHAI_W1' && menhZ.b === 4;
@@ -1516,7 +1612,7 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             profileId === 'LUC_BAN_TRIEU' ? fireCoResident : (fireCoResident || fireInTamHop)
         );
         if (!coreApplies) {
-            if (hasTham && fireInTamHop && profileId === 'LUC_BAN_TRIEU') {
+            if (hasTham && (seatInTuMo || seatInTy) && !fireCoResident && fireInTamHop && profileId === 'LUC_BAN_TRIEU') {
                 res.entryHeadMatched = true;
                 res.activeBreakers.push('BRK_01_EXTERNAL_FIRE_WITHOUT_CO_RESIDENCE');
                 res.state = 'PHA_CACH_BROKEN';
@@ -1571,10 +1667,10 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.state = 'UNRESOLVED';
             return res;
         }
-        if (targetLucSat.length > 0 || menhZ.tptcIds.has('hoa_ky')) {
+        if (targetLucSat.length > 0 || tptcLucSat.length >= 2 || menhZ.tptcIds.has('hoa_ky')) {
             res.state = 'PHA_CACH_BROKEN';
-        } else if (isBinhMau || tamHoaTptc.length === 0) {
-            res.tailClausesTriggered.push(isBinhMau ? 'BINH_MAU_STEM' : 'MISSING_TAM_HOA_EMERGENCE');
+        } else if (tamHoaTptc.length === 0) {
+            res.tailClausesTriggered.push('MISSING_TAM_HOA_EMERGENCE');
             res.state = 'PHA_CACH_CONDITIONAL';
         } else {
             res.reasonCodes.push(isTanQuy ? 'TAN_QUY_TOP_TIER_MATCH' : 'SECONDARY_STEM_MATCH');
@@ -1611,8 +1707,14 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.state = 'UNRESOLVED';
             return res;
         }
-        if (targetLucSat.length > 0 || menhZ.tptcIds.has('hoa_ky')) {
-            res.activeBreakers.push(menhZ.tptcIds.has('hoa_ky') ? 'BRK_02_HOA_KY' : 'BRK_01_LUC_SAT');
+        const hoaKhoaBranch = (indexed.starBranches.get('hoa_khoa') ?? [])[0];
+        const hoaKhoaPalaceStars = hoaKhoaBranch ? new Set(indexed.byBranch.get(hoaKhoaBranch).stars.map((s) => s.starId)) : new Set();
+        const hoaKhoaFallenInKhongKiepDuongDa = ['dia_khong', 'dia_kiep', 'kinh_duong', 'da_la'].some((id) => hoaKhoaPalaceStars.has(id));
+        const hasLucSatBreak = targetLucSat.length > 0 || tptcLucSat.length >= 2 || hoaKhoaFallenInKhongKiepDuongDa;
+        const hasHoaKyBreak = menhZ.tptcIds.has('hoa_ky');
+        if (hasLucSatBreak || hasHoaKyBreak) {
+            if (hasLucSatBreak) res.activeBreakers.push('BRK_01_LUC_SAT');
+            if (hasHoaKyBreak) res.activeBreakers.push('BRK_02_HOA_KY');
             res.tailClausesTriggered.push('TAIL_W1_F68_KHOA_FALLEN_IN_SAT_OR_KY');
             res.state = 'PHA_CACH_BROKEN';
         } else if (!tamHopOnly && profileId === 'NAM_PHAI_W1') {
@@ -1628,10 +1730,19 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         res.entryHeadMatched = true;
         res.majorSupportingMatches.push('MAJOR_HOST:THIEN_TUONG_PERMANENT_FLANK');
 
+        // On Canh stem (canIndex === 6), Ming W1 (quanshu-ming-w1-ai) assigns Hóa Kỵ to Thiên Tướng itself
+        // whereas RUNTIME_ENGINE/Vương assign Hóa Kỵ to Thiên Đồng -> fail closed on NAM_PHAI_W1 under D-3.
+        if (indexed.canIndex === 6 && profileId === 'NAM_PHAI_W1') {
+            res.blockingContracts.push('D-3');
+            res.reasonCodes.push('D3_CANH_THIEN_TUONG_HOA_KY_DISPUTED');
+            res.state = 'UNRESOLVED';
+            return res;
+        }
+
         const hinhKyFlank = (menhZ.m1Ids.has('hoa_ky') && (menhZ.p1Ids.has('thien_hinh') || menhZ.p1Ids.has('kinh_duong')))
             || (menhZ.p1Ids.has('hoa_ky') && (menhZ.m1Ids.has('thien_hinh') || menhZ.m1Ids.has('kinh_duong')));
-        const taiAmFlank = (menhZ.m1Ids.has('thien_luong') && (menhZ.p1Ids.has('hoa_loc') || menhZ.p1Ids.has('loc_ton')))
-            || (menhZ.p1Ids.has('thien_luong') && (menhZ.m1Ids.has('hoa_loc') || menhZ.m1Ids.has('loc_ton')));
+        const taiAmFlank = (menhZ.m1Ids.has('thien_luong') && (menhZ.p1Ids.has('hoa_loc') || menhZ.p1Ids.has('loc_ton') || menhZ.m1Ids.has('hoa_loc')))
+            || (menhZ.p1Ids.has('thien_luong') && (menhZ.m1Ids.has('hoa_loc') || menhZ.m1Ids.has('loc_ton') || menhZ.p1Ids.has('hoa_loc')));
 
         if (hinhKyFlank) {
             res.activeBreakers.push('BRK_02_HINH_KY_GIAP_AN');
@@ -1641,22 +1752,36 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.majorSupportingMatches.push('TAI_AM_GIAP_AN');
             if (targetLucSat.length > 0 || menhZ.tptcIds.has('hoa_ky')) {
                 res.activeBreakers.push('BRK_01_OR_02_TPTC_INTRUSION');
-                res.rescues.push('RST_TAI_AM_FLANK_CONTAINMENT');
-                res.state = 'CUU_GIAI_RESTORED';
+                const irreversibleTargetCollapse = menhZ.targetIds.has('hoa_ky')
+                    || targetLucSat.length >= 2
+                    || ((menhZ.targetIds.has('dia_khong') || menhZ.targetIds.has('dia_kiep')) && menhZ.tptcIds.has('hoa_ky'));
+                if (irreversibleTargetCollapse) {
+                    res.state = 'PHA_CACH_BROKEN';
+                } else {
+                    res.rescues.push('RST_TAI_AM_FLANK_CONTAINMENT');
+                    res.state = 'CUU_GIAI_RESTORED';
+                }
             } else {
                 res.state = 'THANH_CACH';
             }
         } else {
             res.tailClausesTriggered.push('TAIL_NO_COMPLETE_TAI_AM_OR_HINH_KY_FLANK');
-            res.state = targetLucSat.length > 0 ? 'PHA_CACH_BROKEN' : 'PHA_CACH_CONDITIONAL';
+            if (targetLucSat.length > 0 || tptcLucSat.length >= 2 || menhZ.tptcIds.has('hoa_ky')) {
+                if (targetLucSat.length > 0 || tptcLucSat.length >= 2) res.activeBreakers.push('BRK_01_LUC_SAT');
+                if (menhZ.tptcIds.has('hoa_ky')) res.activeBreakers.push('BRK_02_HOA_KY');
+                res.state = 'PHA_CACH_BROKEN';
+            } else {
+                res.state = 'PHA_CACH_CONDITIONAL';
+            }
         }
     } else if (key === 'WF12-09') {
         const sunB = (indexed.starBranches.get('thai_duong') ?? [])[0];
         const moonB = (indexed.starBranches.get('thai_am') ?? [])[0];
+        const luminaryInAnchorTptc = menhZ.tptcIds.has('thai_duong') || menhZ.tptcIds.has('thai_am');
         const sunFallen = profileId === 'NAM_PHAI_W1' ? SUN_W1_C83_BRANCHES.has(sunB) : PHAN_BOI_SUN_BRANCHES.has(sunB);
         const moonFallen = profileId === 'NAM_PHAI_W1' ? MOON_W1_C83_BRANCHES.has(moonB) : PHAN_BOI_MOON_BRANCHES.has(moonB);
-        if (!(sunFallen && moonFallen)) {
-            res.reasonCodes.push('CORE_NHAT_NGUYET_NOT_IN_PHAN_BOI_ORBIT');
+        if (!luminaryInAnchorTptc || !(sunFallen && moonFallen)) {
+            res.reasonCodes.push(!luminaryInAnchorTptc ? 'CORE_NHAT_NGUYET_NOT_IN_MENH_TPTC' : 'CORE_NHAT_NGUYET_NOT_IN_PHAN_BOI_ORBIT');
             return res;
         }
         res.entryHeadMatched = true;
@@ -1693,14 +1818,25 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         const hasTaHuuSupport = hasTaHuuBoth || hasTaHuuFlank;
         if (hasTaHuuSupport) res.majorSupportingMatches.push('PHU_BAT_CUNG_CHU');
 
+        const literalW1HungDo = hasTuHoaOnTuVi && hasKinhDaTarget;
         const hungDoTriggered = profileId === 'NAM_PHAI_W1'
-            ? (hasTuHoaOnTuVi && hasKinhDaTarget)
-            : (hitHung.length > 0 && (hasTuHoaOnTuVi || !hasTaHuuSupport));
+            ? (literalW1HungDo || hitHung.length > 0)
+            : hitHung.length > 0;
 
         if (hungDoTriggered) {
-            res.activeBreakers.push('BRK_DE_NGO_HUNG_DO');
+            res.activeBreakers.push(
+                (literalW1HungDo || hasTuHoaOnTuVi || !hasTaHuuSupport)
+                    ? 'BRK_DE_NGO_HUNG_DO'
+                    : 'BRK_01_OR_02_HUNG_ON_TU_VI'
+            );
             res.tailClausesTriggered.push('TAIL_W1_D40_TUY_HOAC_CAT_NHI_VO_DAO');
-            if (hasTaHuuSupport && hasLoc && hitHung.length === 1) {
+            const canContainSingleHung = hasTaHuuSupport
+                && hasLoc
+                && hitHung.length === 1
+                && !menhZ.targetIds.has('dia_khong')
+                && !menhZ.targetIds.has('dia_kiep')
+                && !menhZ.targetIds.has('hoa_ky');
+            if (canContainSingleHung) {
                 res.rescues.push('RST_TA_HUU_LOC_CONTAINMENT');
                 res.state = 'CUU_GIAI_RESTORED';
             } else {
@@ -1725,7 +1861,11 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.state = 'UNRESOLVED';
             return res;
         }
-        const hasKyClash = menhZ.targetIds.has('hoa_ky') || menhZ.oppIds.has('hoa_ky');
+        const kyCoResidesWithLocInTamHop = [menhZ.b, menhZ.p4B, menhZ.m4B].some((br) => {
+            const ids = new Set(indexed.byBranch.get(br).stars.map((s) => s.starId));
+            return ids.has('hoa_ky') && (ids.has('loc_ton') || ids.has('hoa_loc'));
+        });
+        const hasKyClash = menhZ.targetIds.has('hoa_ky') || menhZ.oppIds.has('hoa_ky') || kyCoResidesWithLocInTamHop;
         const hasPhaOpp = menhZ.oppIds.has('pha_quan');
         const hasKhong = menhZ.tptcIds.has('dia_khong');
         if (hasKyClash) {
@@ -1845,11 +1985,30 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
     }
 
     const menhSystem = identifyPalaceStarSystem(indexed.chart, 'menh');
-    const targetSystem = targetAnchor === 'menh' ? menhSystem : identifyPalaceStarSystem(indexed.chart, anchorPalace.branchId);
     const byProfile = {};
     for (const pid of WAVE12_SCHOOL_COMPARISON_PROFILES) {
         byProfile[pid] = evaluateSingleProfile(def, indexed, pid, anchorPalace, rawTargetAnchor ?? null);
     }
+
+    // When rawTargetAnchor is omitted on WF12-03 and Mệnh does not host Thái Dương@Mão while Quan Lộc does,
+    // reflect the actual matched secondary anchor (`quan_loc`) in targetAnchor / targetBranchId / targetSystemId.
+    let effectiveTargetAnchor = targetAnchor;
+    let effectiveAnchorPalace = anchorPalace;
+    if (
+        rawTargetAnchor === undefined
+        && def.formationKey === 'WF12-03'
+        && indexed.quanPalace
+        && indexed.menhPalace.branchId !== 4
+        && indexed.quanPalace.branchId === 4
+        && indexed.quanPalace.stars.some((s) => s.starId === 'thai_duong')
+        && (schoolProfile === 'TRUNG_CHAU_COMPARATIVE' || byProfile[schoolProfile]?.entryHeadMatched === true)
+    ) {
+        effectiveTargetAnchor = 'quan_loc';
+        effectiveAnchorPalace = indexed.quanPalace;
+    }
+    const targetSystem = effectiveTargetAnchor === 'menh'
+        ? menhSystem
+        : identifyPalaceStarSystem(indexed.chart, effectiveAnchorPalace.branchId);
 
     const profileStates = WAVE12_SCHOOL_COMPARISON_PROFILES.map((pid) => byProfile[pid].state);
     const unanimous = new Set(profileStates).size === 1;
@@ -1882,8 +2041,8 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
         definitionDigest: def.definitionDigest,
         sourceDigests: def.sourceDigests,
         schoolProfile,
-        targetAnchor,
-        targetBranchId: anchorPalace.branchId,
+        targetAnchor: effectiveTargetAnchor,
+        targetBranchId: effectiveAnchorPalace.branchId,
         targetSystemId: targetSystem?.systemId ?? null,
         menhBranchId: indexed.menhPalace.branchId,
         menhSystemId: menhSystem?.systemId ?? null,

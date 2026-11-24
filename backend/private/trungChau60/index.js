@@ -35,3 +35,17 @@ export {
     compareAll12PalacesVcdVirtual,
     evaluateTrungChauVcdVirtualLayer,
 } from './vcdVirtualComparator.js';
+
+export {
+    WAVE12_FORMATIONS_SCHEMA,
+    WAVE12_FORMATION_CATALOG,
+    WAVE12_FORMATION_IDS,
+    WAVE12_FORMATION_STATES,
+    WAVE12_GOVERNANCE_LOCKS,
+    WAVE12_SCHOOL_COMPARISON_PROFILES,
+    computeWave12LiveCoverageSnapshot,
+    evaluateAllWave12Formations,
+    evaluateWave12Formation,
+    verifyWave12GeometricInvariants,
+    verifyWave12SourceAndDefinitionDigests,
+} from './wave12FormationsExt.js';

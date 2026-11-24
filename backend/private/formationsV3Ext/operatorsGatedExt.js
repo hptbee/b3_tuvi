@@ -61,6 +61,11 @@ const SPOOF_AUTHORITY_KEYS = Object.freeze([
     'd3NonNatalAuthorized',
     'd7Adopted',
     'proseAllowed',
+    'sourceAuthentication',
+    'rights',
+    'editorialRelease',
+    'publication',
+    'publicExposure',
 ]);
 
 export { TARGET_IDS_EXT, V1_LEAF_OPS };
@@ -490,7 +495,9 @@ function resolveTargetPalaceExt(chart, target) {
     if (typeof target !== 'string' || !TARGET_SET_EXT.has(target)) return null;
     if (target === 'than') {
         const thans = (chart.palaces ?? []).filter((p) => p?.isThan === true);
-        return thans.length === 1 ? thans[0] : null;
+        if (thans.length !== 1) return null;
+        if (chart.thanPalaceId != null && String(thans[0].id ?? thans[0].branchId) !== String(chart.thanPalaceId)) return null;
+        return thans[0];
     }
     return getPalaceByFunction(chart, target) ?? null;
 }
@@ -1375,10 +1382,13 @@ export function evaluateV1LeafInExtContext(node, extChartData, assignment, gates
         });
     }
 
-    // EXT-01 strict uniqueness guard on 'than': reject ambiguous >=2 isThan palaces fail-closed.
+    // EXT-01 strict uniqueness & thanPalaceId consistency guard on 'than'.
     if (target === 'than') {
         const thans = (normChart.chart.palaces ?? []).filter((p) => p?.isThan === true);
-        if (thans.length !== 1 && op !== 'undefined_set' && op !== 'unresolved') {
+        const thanIdMismatch = thans.length === 1
+            && normChart.chart.thanPalaceId != null
+            && String(thans[0].id ?? thans[0].branchId) !== String(normChart.chart.thanPalaceId);
+        if ((thans.length !== 1 || thanIdMismatch) && op !== 'undefined_set' && op !== 'unresolved') {
             if (op === 'brightness' || op === 'marker' || op === 'tu_hoa') {
                 const probeGates = resolveExtGates(gates);
                 const probeOn = probeGates.probeVerified === true && (
