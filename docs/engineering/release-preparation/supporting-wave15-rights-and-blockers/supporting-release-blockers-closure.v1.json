@@ -1,0 +1,1740 @@
+{
+  "schema": "b3.anti2-w15-ws-b-supporting-blockers-and-handoff/1",
+  "wave": "WAVE_15",
+  "workstream": "ANTI2_WAVE15_WORKSTREAM_B_SUPPORTING_BLOCKERS_AND_ANTI1_HANDOFF",
+  "status": "INERT_READ_ONLY_BLOCKER_AUDIT_AND_HANDOFF",
+  "baselineMainSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+  "mergedPrContext": "#915-#924 (including PR #917, PR #918, PR #920 @ b568cebc)",
+  "repoFilesModified": false,
+  "claimedReleasedDelta": 0,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "governanceDisclaimer": "Read-only programmatic blocker audit and Anti 1 / Owner handoff brief. Zero canonical files modified, zero units claimed released, zero rights cleared, zero sources authenticated.",
+  "verifiedMatrixInvariant": {
+    "releasedCells": 33,
+    "releasedUnits": 34,
+    "unreleasedPipelineCells": 208,
+    "unreleasedPipelineActiveUnits": 211,
+    "totalPipelineCells": 241,
+    "barredQuarantinedUnreachableCells": 43,
+    "remainingNonPipelineMatrixCells": 664,
+    "totalMatrixCells": 948,
+    "liveV3ReleaseSupportingCellParityVerified": true
+  },
+  "verifiedInputPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/supporting-241-cell-release-readiness-queue.v1.json",
+      "lfSha256": "924a85db0fb1636c7075fda0fbc85f3fcfc63d1117947f2dc18a377b8606cbc4",
+      "lineCount": 12269
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/wave13-25-cell-remediation-and-enriched-witnesses.v1.json",
+      "lfSha256": "f1e58b2930d9c441cdb2c79f12a7fe446d703d1f02b3218baceb792ae17986fa",
+      "lineCount": 8758
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/tier1-28-independent-evidence-closure.v1.json",
+      "lfSha256": "81b6ebbaadd3d898ec81f4294a773ebdbefd105a3022046f2a2e399db2ae9a10",
+      "lineCount": 2922
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/source-rights-authentication-closure.v1.json",
+      "lfSha256": "615f927b2d1024ff4664356cf01aab7e1e00ca314de8db7f3cdaeac27af3abde",
+      "lineCount": 816
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-tier1-batches/tier1-24-pure-j2-staged-batches.v1.json",
+      "lfSha256": "4751dfc015f1ffaae1b15d267fc90b760b85b86982c33f1c164f22fc3ce8d47a",
+      "lineCount": 12644
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/tier1-28-editorial-remediated.v1.json",
+      "lfSha256": "5d385ee704dda4dce4c62eae0c507f6f6ccea7aaafa1f253812fa7f461940b5e",
+      "lineCount": 12860
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+      "lfSha256": "099c26e00bb0132f25b331fe1d824fc069b6cd14221b4c0449be18ed0db255a4",
+      "lineCount": 3165
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+      "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+      "lineCount": 1819
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-source-rights-triage.v1.json",
+      "lfSha256": "d729c3262139405ae1efa03f8727e7830ea606760123b2c4fbf5087145c2de01",
+      "lineCount": 1372
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+      "lfSha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770",
+      "lineCount": 2149
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q2-j2-j3-palace-clauses/batch.v1.json",
+      "lfSha256": "e7522d3db9515745e28fe9ee697d7244fb733d2f303bfdad713c1c987bb19852",
+      "lineCount": 1438
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q4-j1-fawei-w1-fixed/batch.v1.json",
+      "lfSha256": "d500148e16c07252dd1df9fcce29ed659646d64d5417959b8bdec0086b38690e",
+      "lineCount": 1134
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-candidates/batch-r1-w1-j2-palace-and-ring-clauses.v1.json",
+      "lfSha256": "542f79941c545a4a73ee495e129c98b3638d345472ec85b2396d3176e49aa6b8",
+      "lineCount": 1675
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-candidates/batch-r1-track-a-phase2-expansion.v1.json",
+      "lfSha256": "a635d2b438ac804a3b58ae1fa41c9e669a3b2ecf5526211087d9bcc1181c304e",
+      "lineCount": 3089
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave13-candidates/batch-r2a-w1-palace-and-axis.v1.json",
+      "lfSha256": "ed3984aa657e6c816af46cb11561ba0385b8f3bba3ee80a301adde8a8919ee43",
+      "lineCount": 1230
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave13-candidates/batch-r2c-dai-hao-palaces.v1.json",
+      "lfSha256": "6dae41ddbd9ef22111876673286e892323787d7218c9ed7bc10f364ec54220b0",
+      "lineCount": 1053
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave13-candidates/batch-r2d-tieu-hao-palaces.v1.json",
+      "lfSha256": "8d9b7e984bd8ac789bde64572c5d9751d9240630c94e219930df71d2cf8a33d4",
+      "lineCount": 1222
+    },
+    {
+      "path": "docs/planning/adoption/pending/Q1-COSTAR-MAJOR-TAIL/COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json",
+      "lfSha256": "2c796fbc670a5a459ab15766264d14c404e29b00dac2b953683caf7ba7c6a4dd",
+      "lineCount": 901
+    },
+    {
+      "path": "docs/planning/adoption/pending/MDC-SUPCTX-S4/supctx-s4-deadlock-resolution.spec.v1.json",
+      "lfSha256": "abd1bb60c0f3664c37e28982464ed21cf69ccb136c80f72194242d9925a435ab",
+      "lineCount": 227
+    },
+    {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+      "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6",
+      "lineCount": 189
+    },
+    {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
+      "lfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f",
+      "lineCount": 1136
+    },
+    {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-SUPBR-EXT-01-BATCH-P2-ADDENDUM.v1.json",
+      "lfSha256": "8cacbbf53ec06ca8e78e5495e5c698e5c01bf860d7777bfa3f1f7cdf1469a957",
+      "lineCount": 184
+    },
+    {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-SUP-J3-COMPOUND-PALACE-01.spec.v1.json",
+      "lfSha256": "98d14f7e6919eedbca0662e6b0d8d5421d61f4237da0d7eebecebf190e70bca6",
+      "lineCount": 301
+    },
+    {
+      "path": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "lfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb",
+      "lineCount": 35
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lineCount": 850
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "lineCount": 6
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "lineCount": 570
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+      "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+      "lineCount": 45
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "lineCount": 205
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+      "lfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+      "lineCount": 129
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+      "lfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+      "lineCount": 41
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt",
+      "lfSha256": "d77f1e9344638b547a92b05b0e85cc7cc17bfbcb60f6522fd6a88221ead710cf",
+      "lineCount": 22
+    },
+    {
+      "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+      "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+      "lineCount": 18
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3Inputs.js",
+      "lfSha256": "f23e8b90b9f749e45513849983c2102728dfe85cd8f1264604dc48f9250653ee",
+      "lineCount": 1981
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "lineCount": 6235
+    },
+    {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "lfSha256": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+      "lineCount": 280
+    }
+  ],
+  "priority1_pr920VsPr917CrossCheckAndSurgicalPatches": {
+    "pr920CandidateCount": 24,
+    "editorialIdenticalToWave12Count": 24,
+    "allFourPureJ2Pr917ProseDefectsStillPresentInPr920": true,
+    "surgicalPureJ2Patches": [
+      {
+        "unitId": "P2:van_khuc:no_boc:1",
+        "cell": "van_khuc:no_boc",
+        "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+        "defectSeverityInPr917": "HIGH_PREDICATE_PROSE_CONTRADICTION",
+        "stillPresentInPr920": true,
+        "rootCauseInPr920": "PR #920 copied editorial verbatim from Wave 12 AND set normalizedExplicitUnionPredicate === p2Unit.predicate (only miao + xian; excludes malefic_tail). In perControlRegimeMatrix, miaoWithMalefic evaluates EXCLUDED (DOES_NOT_APPLY) at top level even though sub-regime van_khuc:no_boc:malefic_tail evaluates MATCH; and on the 7 non-miao/non-xian branches, top-level predicate returns NO_MATCH even when malefics occupy the host palace.",
+        "optionA_surgicalProsePatchForSingleUnitPredicate": {
+          "summary": "Align detailVi and exclusionVi strictly to the current single-unit p2Unit.predicate (miao clean OR xian) before carbon-high-editorial submission.",
+          "fieldsChanged": [
+            "exclusionVi",
+            "detailVi"
+          ],
+          "before": {
+            "exclusionVi": "Khi Văn Khúc nhập miếu tại cung Nô Bộc mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận đắc lực bị loại trừ và chuyển sang vế bất lợi tôi tớ oán chủ bỏ đi; nếu các sao này chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi sát tinh gia thêm.",
+            "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) hay hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng cho cung Nô Bộc; chỉ vế gia sáu sát tinh tại bản cung mới áp dụng nếu rơi vào nhóm sao này."
+          },
+          "after": {
+            "exclusionVi": "Khi Văn Khúc nhập miếu tại cung Nô Bộc mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận đắc lực bị loại trừ (bản ghi đơn vị hiện tại dừng áp dụng vế thuận và chưa đăng ký đơn vị tách riêng cho vế bất lợi tôi tớ oán chủ bỏ đi); nếu các sao này chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi sát tinh gia thêm.",
+            "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) hay hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng cho cung Nô Bộc và phạm vi đánh giá hiện tại của đơn vị này chỉ áp dụng tại các chi nhập miếu (Tị, Dậu, Sửu) hoặc hãm cung (Ngọ, Tuất); các chi còn lại hiện không khớp đơn vị này."
+          },
+          "beforeFieldSha256": {
+            "exclusionVi": "dedb65e1b6d4491ebe7008c23317faecc1a2e60ba0e25258e5caec57063cb72d",
+            "detailVi": "b003bd6b586de6e3eca1753288a03b53d68266bf170499e95dbe8cf0d95afa01"
+          },
+          "afterFieldSha256": {
+            "exclusionVi": "480568cd05bc76cee79373e0de7eb5e0a33646c5b7a03b1dedf387c3d1e7d780",
+            "detailVi": "30989adfb31c6d2f961092ad76e3c8a9410aac7b811094649875b13215252eea"
+          },
+          "programmaticValidation": {
+            "validPublicEditorial": true,
+            "rightsWordingHit": false,
+            "personalPredictionHitCount": 0,
+            "hanCharLeak": false,
+            "snakeCaseLeak": false,
+            "sectionNoticeOk": true,
+            "sourceSpanLength": 24
+          }
+        },
+        "optionB_structuralSubRegimeSplit": {
+          "summary": "Promote multiRegimeBundleSpec.regimes[2] (van_khuc:no_boc:malefic_tail, covering all 12 branches with 6 malefics in host) to a dedicated sibling unit P2:van_khuc:no_boc:2 so miaoWithMalefic and non-miao/non-xian+malefic charts serve the classical adverse clause (加羊陀火鈴空劫怨主逃走) instead of returning EXCLUDED/NO_MATCH.",
+          "targetRegimeId": "van_khuc:no_boc:malefic_tail"
+        }
+      },
+      {
+        "unitId": "P2:da_la:tai_bach:1",
+        "cell": "da_la:tai_bach",
+        "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+        "defectSeverityInPr917": "MODERATE_PREDICATE_PROSE_GAP",
+        "stillPresentInPr920": true,
+        "rootCauseInPr920": "PR #920 copied editorial verbatim from Wave 12 AND kept normalizedExplicitUnionPredicate === p2Unit.predicate (xian OR miao-without-KongJie). On control \"negative\" (miao+KongJie), sub-regime da_la:tai_bach:khong_kiep evaluates MATCH, yet bundledStatus and normalizedStatus BOTH evaluate EXCLUDED (DOES_NOT_APPLY), contradicting exclusionVi (\"chuyển sang vế bất lợi\").",
+        "optionA_surgicalProsePatchForSingleUnitPredicate": {
+          "summary": "Amend exclusionVi so it discloses exclusion without promising an unregistered adverse sibling switch.",
+          "fieldsChanged": [
+            "exclusionVi"
+          ],
+          "before": {
+            "exclusionVi": "Khi Đà La nhập miếu tại bản cung mà có thêm Địa Không hoặc Địa Kiếp ngay trong cung Tài Bạch thì vế thuận sinh tài bị loại trừ và chuyển sang vế bất lợi tiền tài đến rồi đi; nếu Địa Không hoặc Địa Kiếp chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi việc gia thêm Không Kiếp."
+          },
+          "after": {
+            "exclusionVi": "Khi Đà La nhập miếu tại bản cung mà có thêm Địa Không hoặc Địa Kiếp ngay trong cung Tài Bạch thì vế thuận sinh tài bị loại trừ (đơn vị hiện tại dừng áp dụng vế thuận và chưa tách đơn vị riêng cho vế bất lợi tiền tài đến rồi đi); nếu Địa Không hoặc Địa Kiếp chỉ ở cung đối diện thì giữ chưa xác định. Vế bất lợi ở hãm cung không bị loại trừ bởi việc gia thêm Không Kiếp."
+          },
+          "beforeFieldSha256": {
+            "exclusionVi": "ea6132d917dc8d055b3a1d22e3407f3ab97c6482381a33428b91f4c74d0e494a"
+          },
+          "afterFieldSha256": {
+            "exclusionVi": "6a30a9bc5684a3a272282ee0dd5e87e04c597c962b33a5573da9d80684824a1f"
+          },
+          "programmaticValidation": {
+            "validPublicEditorial": true,
+            "rightsWordingHit": false,
+            "personalPredictionHitCount": 0,
+            "hanCharLeak": false,
+            "snakeCaseLeak": false,
+            "sectionNoticeOk": true,
+            "sourceSpanLength": 24
+          }
+        },
+        "optionB_structuralSubRegimeSplit": {
+          "summary": "Promote multiRegimeBundleSpec.regimes[2] (da_la:tai_bach:khong_kiep) to sibling unit P2:da_la:tai_bach:2 so miao+KongJie serves 加空劫東來西去.",
+          "targetRegimeId": "da_la:tai_bach:khong_kiep"
+        }
+      },
+      {
+        "unitId": "P2:loc_ton:tat_ach:1",
+        "cell": "loc_ton:tat_ach",
+        "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+        "defectSeverityInPr917": "MODERATE_CLASSICAL_GLOSS_AND_SEVERITY_DEFECT",
+        "stillPresentInPr920": true,
+        "rootCauseInPr920": "PR #920 copied Wave 12 editorial and exceptions[1] verbatim: (1) misglosses 延生 as lifelong illness instead of classical đái tật diên sinh (prolonging life while bearing a hidden affliction, matching J2:683-684); (2) softens 四肢必傷殘 (\"必\") to \"dễ bị thương tật\" (OD-INTERP-01/02 requires preserving classical force with source attribution); (3) internal exceptions[1].disclosureVi misreads 玫 (U+73AB, Sino-Vietnamese \"mai\") as \"mân\" (珉).",
+        "optionA_surgicalProsePatchForSingleUnitPredicate": {
+          "summary": "Correct paragraphs[1], detailVi, and internal conditionsAndExceptions.exceptions[1].disclosureVi while preserving OD-INTERP-01/02 medical non-certainty caution.",
+          "fieldsChanged": [
+            "paragraphs[1]",
+            "detailVi",
+            "conditionsAndExceptions.exceptions[1].disclosureVi"
+          ],
+          "before": {
+            "paragraphs[1]": "Sách ghi thêm cát tinh thì tai ách ít; thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì chân tay dễ bị thương tật; thêm Địa Không, Địa Kiếp thì mang bệnh kín kéo dài suốt đời.",
+            "detailVi": "“Ám tật” là bệnh tật kín đáo, khó chữa hoặc kéo dài; “diên sinh” ở đây chỉ việc mang bệnh kéo dài theo đời sống.",
+            "conditionsAndExceptions.exceptions[1].disclosureVi": "Chữ “mân” trong đoạn thêm Địa Không, Địa Kiếp dễ là lỗi chép từ chữ “trí” hoặc “sinh” ám tật; vế tăng nặng này được giữ nguyên và công khai độ bất định văn bản."
+          },
+          "after": {
+            "paragraphs[1]": "Sách ghi thêm cát tinh thì tai ách ít; thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì sách luận chân tay ắt bị thương tàn; thêm Địa Không, Địa Kiếp thì sách luận mang bệnh kín mà giữ được tuổi thọ (đái tật diên sinh).",
+            "detailVi": "“Ám tật” là bệnh tật kín đáo, khó phát hiện hoặc khó trị; “diên sinh” trong các câu cung Tật Ách của Toàn Thư quyển 2 chỉ việc mang một tật kín nhưng vẫn kéo dài đời sống, giữ được tuổi thọ (đái tật diên sinh), không đồng nghĩa với khẳng định y khoa.",
+            "conditionsAndExceptions.exceptions[1].disclosureVi": "Chữ “mai” (U+73AB) trong bản chép ở đoạn thêm Địa Không, Địa Kiếp có khả năng là lỗi chép từ chữ “trí” (gây nên) hoặc chữ “đái” (mang lấy) ám tật; vế tăng nặng này được giữ nguyên và công khai độ bất định văn bản."
+          },
+          "beforeFieldSha256": {
+            "paragraphs": "9a1e0333d0be6257cdc8ea9ef5bb4e5ad64b92c9812c7bcaa5df6c6c56b1c258",
+            "detailVi": "3d8067f3246af2f9c2be82ef12db13789bcd39f064725dd20d7ca116c14dc197",
+            "exceptions[1].disclosureVi": "896228a84c3121467b01c37877488db571f1deefdb49969481300e91a03b6b65"
+          },
+          "afterFieldSha256": {
+            "paragraphs": "a387f4c2013e7902266d1db6e35a25f3a6c37ab651abddae48cd3a28b1986b4b",
+            "detailVi": "74103f0c56b7d3fed27b56a4e19cbcefa2193803d6dc336fea58223bb4b1c7ed",
+            "exceptions[1].disclosureVi": "1143868f5abaf939c595a0aa217a3e49a31622bb80ccf6eee2ae67e632b122d7"
+          },
+          "programmaticValidation": {
+            "validPublicEditorial": true,
+            "rightsWordingHit": false,
+            "personalPredictionHitCount": 0,
+            "hanCharLeak": false,
+            "snakeCaseLeak": false,
+            "sectionNoticeOk": true,
+            "sourceSpanLength": 33
+          }
+        }
+      },
+      {
+        "unitId": "P2:da_la:menh:1",
+        "cell": "da_la:menh",
+        "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+        "defectSeverityInPr917": "MINOR_FACTUAL_EDITORIAL_DEFECT",
+        "stillPresentInPr920": true,
+        "rootCauseInPr920": "PR #920 copied Wave 12 sourceDisclosureVi verbatim, mislabeling the 4x7-character heptasyllabic quatrain (J2:472, thất ngôn tứ tuyệt) as \"câu thơ lục ngôn\".",
+        "optionA_surgicalProsePatchForSingleUnitPredicate": {
+          "summary": "Replace \"câu thơ lục ngôn\" with \"bài thơ thất ngôn\" in sourceDisclosureVi.",
+          "fieldsChanged": [
+            "sourceDisclosureVi"
+          ],
+          "before": {
+            "sourceDisclosureVi": "Diễn giải câu thơ lục ngôn về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; giữ tách biệt với đoạn văn tổng quát về Đà La ở cung Mệnh."
+          },
+          "after": {
+            "sourceDisclosureVi": "Diễn giải bài thơ thất ngôn về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; giữ tách biệt với đoạn văn tổng quát về Đà La ở cung Mệnh."
+          },
+          "beforeFieldSha256": {
+            "sourceDisclosureVi": "a78edb5085da55588de86f5aebc618a8df300c5d7ec4b8655115b482b8e95b77"
+          },
+          "afterFieldSha256": {
+            "sourceDisclosureVi": "763627bfd32001f66b212127fb96d9b2cb2f57c78d83c5008ec90950c6662b73"
+          },
+          "programmaticValidation": {
+            "validPublicEditorial": true,
+            "rightsWordingHit": false,
+            "personalPredictionHitCount": 0,
+            "hanCharLeak": false,
+            "snakeCaseLeak": false,
+            "sectionNoticeOk": true,
+            "sourceSpanLength": 32
+          }
+        }
+      }
+    ],
+    "bundledMultiRegimeNormalizationAudit": [
+      {
+        "unitId": "P2:da_la:phuc_duc:1",
+        "cell": "da_la:phuc_duc",
+        "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+        "bundlingModeInPr920": "BUNDLED_PROSE_WITH_BOOLEAN_OR_ABSORPTION_AND_NORMALIZED_REGIME_SPLIT",
+        "regimeCount": 4,
+        "regimeIds": [
+          "da_la:phuc_duc:doc_thu",
+          "da_la:phuc_duc:miao",
+          "da_la:phuc_duc:xian",
+          "da_la:phuc_duc:gia_cat"
+        ],
+        "orphanedInCollapsedAstButUsedInSubRegimes": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "normalizedExplicitUnionZeroOrphanedKeys": true,
+        "legacyP2UnitPredicateStillCollapsedOrUnchanged": "LEGACY_P2UNIT_PREDICATE_STILL_COLLAPSED_DIFFERENT_FROM_NORMALIZED",
+        "residualSemanticRiskAfterPr920": "Even though PR #920 added multiRegimeBundleSpec.normalizedExplicitUnionPredicate (eliminating unused decision keys in decisionKeyAudit) and perControlRegimeMatrix, (a) conditionsAndExceptions.p2Unit.predicate was NOT replaced with normalizedExplicitUnionPredicate, and (b) Boolean OR absorption still forces top-level MATCH on widerArmUnresolved controls whenever brightness=miao or xian matches (absorbing the UNRESOLVED gia_cat sub-regime). Recommend registering the sub-regimes as explicit sibling units (or revising conditionVi/exclusionVi if shipped bundled)."
+      },
+      {
+        "unitId": "P2:kinh_duong:thien_di:1",
+        "cell": "kinh_duong:thien_di",
+        "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+        "bundlingModeInPr920": "BUNDLED_PROSE_WITH_BOOLEAN_OR_ABSORPTION_AND_NORMALIZED_REGIME_SPLIT",
+        "regimeCount": 3,
+        "regimeIds": [
+          "kinh_duong:thien_di:miao",
+          "kinh_duong:thien_di:miao_gia_cat",
+          "kinh_duong:thien_di:xian"
+        ],
+        "orphanedInCollapsedAstButUsedInSubRegimes": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "normalizedExplicitUnionZeroOrphanedKeys": true,
+        "legacyP2UnitPredicateStillCollapsedOrUnchanged": "LEGACY_P2UNIT_PREDICATE_STILL_COLLAPSED_DIFFERENT_FROM_NORMALIZED",
+        "residualSemanticRiskAfterPr920": "Even though PR #920 added multiRegimeBundleSpec.normalizedExplicitUnionPredicate (eliminating unused decision keys in decisionKeyAudit) and perControlRegimeMatrix, (a) conditionsAndExceptions.p2Unit.predicate was NOT replaced with normalizedExplicitUnionPredicate, and (b) Boolean OR absorption still forces top-level MATCH on widerArmUnresolved controls whenever brightness=miao or xian matches (absorbing the UNRESOLVED gia_cat sub-regime). Recommend registering the sub-regimes as explicit sibling units (or revising conditionVi/exclusionVi if shipped bundled)."
+      },
+      {
+        "unitId": "P2:van_khuc:no_boc:1",
+        "cell": "van_khuc:no_boc",
+        "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+        "bundlingModeInPr920": "BUNDLED_PROSE_WITH_DIRECT_PREDICATE_CLOSURE_AND_REGIME_SPLIT",
+        "regimeCount": 3,
+        "regimeIds": [
+          "van_khuc:no_boc:miao",
+          "van_khuc:no_boc:xian",
+          "van_khuc:no_boc:malefic_tail"
+        ],
+        "orphanedInCollapsedAstButUsedInSubRegimes": [],
+        "normalizedExplicitUnionZeroOrphanedKeys": true,
+        "legacyP2UnitPredicateStillCollapsedOrUnchanged": "UNCHANGED_EQUALS_NORMALIZED",
+        "residualSemanticRiskAfterPr920": "PR #920 added 3 explicit sub-regimes (including the adverse tail sub-regime), BUT normalizedExplicitUnionPredicate still omits the 3rd adverse sub-regime (so normalizedExplicitUnionPredicate === p2Unit.predicate). Thus top-level evaluation returns EXCLUDED on miao+malefic/KongJie and NO_MATCH on non-miao/non-xian+malefic, still contradicting Wave 12 prose unless Option A (prose patch) or Option B (registering the 3rd sub-regime as sibling :2) is applied."
+      },
+      {
+        "unitId": "P2:da_la:tai_bach:1",
+        "cell": "da_la:tai_bach",
+        "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+        "bundlingModeInPr920": "BUNDLED_PROSE_WITH_DIRECT_PREDICATE_CLOSURE_AND_REGIME_SPLIT",
+        "regimeCount": 3,
+        "regimeIds": [
+          "da_la:tai_bach:xian",
+          "da_la:tai_bach:miao",
+          "da_la:tai_bach:khong_kiep"
+        ],
+        "orphanedInCollapsedAstButUsedInSubRegimes": [],
+        "normalizedExplicitUnionZeroOrphanedKeys": true,
+        "legacyP2UnitPredicateStillCollapsedOrUnchanged": "UNCHANGED_EQUALS_NORMALIZED",
+        "residualSemanticRiskAfterPr920": "PR #920 added 3 explicit sub-regimes (including the adverse tail sub-regime), BUT normalizedExplicitUnionPredicate still omits the 3rd adverse sub-regime (so normalizedExplicitUnionPredicate === p2Unit.predicate). Thus top-level evaluation returns EXCLUDED on miao+malefic/KongJie and NO_MATCH on non-miao/non-xian+malefic, still contradicting Wave 12 prose unless Option A (prose patch) or Option B (registering the 3rd sub-regime as sibling :2) is applied."
+      }
+    ]
+  },
+  "priority2_wikisourceBatchK1_57to61": {
+    "transitionRange": "57 -> 61 / 948 (+4 cells / +4 units)",
+    "cells": [
+      "thien_khoc:menh",
+      "thien_hu:menh",
+      "thien_khoc:phu_mau",
+      "thien_hu:phu_mau"
+    ],
+    "unitIds": [
+      "P2:thien_khoc:menh:1",
+      "P2:thien_hu:menh:1",
+      "P2:thien_khoc:phu_mau:1",
+      "P2:thien_hu:phu_mau:1"
+    ],
+    "postPr920CompletedPrerequisite": {
+      "gate": "v3Inputs.js:90 namedStars() supgrp_cohost.stars extraction",
+      "status": "DONE_ON_MAIN",
+      "mergedCommitSha": "b568cebc",
+      "mergedPr": "#920",
+      "liveVerificationResult": {
+        "file": "backend/src/knowledge/v3Release/v3Inputs.js",
+        "line": 90,
+        "inputPredicateOp": "supgrp_cohost",
+        "extractedNamedStars": [
+          "thien_hu",
+          "thien_khoc"
+        ],
+        "passesCohostStarIdsCheck": true
+      }
+    },
+    "verifiedSourceWitness": {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "lineNumber": 3,
+      "lineText": "哭虛為惡曜，臨命最非常。加臨父母內，破蕩賣田莊。若教身命陷，窮獨帶刑傷。",
+      "lineLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+      "menhClause": "哭虛為惡曜，臨命最非常。",
+      "menhClauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+      "phuMauClause": "加臨父母內，破蕩賣田莊。",
+      "phuMauClauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+      "ws1Corroboration": "zh.wikisource.org oldid=7913704 L525-527 (EXACT_AFTER_SIMP_TRAD_AND_LINE_WRAP, 83/83 chars, 0 punctuation diffs, verified in PR #917)",
+      "controlsVerifiedPerUnit": 4,
+      "totalControlsVerified": 16
+    },
+    "remainingBlockers": [
+      {
+        "blockerId": "K1-BLK-01",
+        "gate": "OD-SUP-TIER1-01 (AUTHORITY_V2.scope-003 + base-move PR)",
+        "owner": "Owner + Anti 1",
+        "status": "AWAITING_OWNER_ADOPTION",
+        "detail": "Activates MDC-SUPGRP/1#SUP-GRP in live authority v2 (reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56, PR #728), plus V3_DECISION_FOR_BLOCKER entry at v3Inputs.js:121 and V3_V2_SCOPE_EXTENSIONS wiring."
+      },
+      {
+        "blockerId": "K1-BLK-02",
+        "gate": "J1 / WS-CONTRIB cohort verifier in v3Inputs.js",
+        "owner": "Anti 1",
+        "status": "ENGINEERING_PENDING",
+        "detail": "Existing supporting verifiers (e.g. verifyToanThuSupCtxW7Candidate at v3Inputs.js:680) hard-pin derived-juan2.txt and cohostStarIds: []. Add dedicated J1/SUPGRP cohort verifier pinning qing-ku-xu.txt (5b944e50...), line 3 (4068c3e1...), reciprocal cohostStarIds, and servedUnder MDC-SUPGRP/1#SUP-GRP."
+      },
+      {
+        "blockerId": "K1-BLK-03",
+        "gate": "GATE-RIGHTS-WIKISOURCE-02",
+        "owner": "Owner + Legal",
+        "status": "OPEN_RIGHTS_GATE",
+        "detail": "(a) Place segregated CC BY-SA 3.0/4.0 + GFDL attribution notice for zh.wikisource.org oldid=7913704 adjacent to qing-ku-xu.txt and rule on share-alike boundary with original Vietnamese prose (repo license currently null); (b) reconcile docs/knowledge/sources.json:21 (\"Không chép nguyên văn.\") with Wikisource edition provenance policy; (c) preserve sourceAuthentication/rights UNRESOLVED and zero rights wording in public fields."
+      },
+      {
+        "blockerId": "K1-BLK-04",
+        "gate": "Pre-editorial prose fix (\"bán\" for 賣田莊) on P2:thien_hu:phu_mau:1",
+        "owner": "Anti 1 (patch ready below)",
+        "status": "PATCH_READY_FROM_ANTI2",
+        "detail": "Align P2:thien_hu:phu_mau:1 paragraphs[0] with reciprocal sibling P2:thien_khoc:phu_mau:1 by restoring explicit \"bán\" (賣田莊).",
+        "surgicalPatch": {
+          "unitId": "P2:thien_hu:phu_mau:1",
+          "field": "paragraphs[0]",
+          "siblingReference": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Khốc và Thiên Hư cùng tọa thủ tại cung Phụ Mẫu thì chủ về gia sản cha mẹ dễ suy hao, tán tài hoặc phải bán bớt điền trang.",
+          "before": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang.",
+          "after": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán hoặc phải bán điền trang.",
+          "beforeParagraphsSha256": "437910281f76005bdfb915b5a632e0926978823b25824966f7eac4d63c3ab9a4",
+          "afterParagraphsSha256": "bcd2391cdd552533979c6cba618a63b78afd07b821bff93eee30ef7d22ba03d2",
+          "programmaticValidation": {
+            "validPublicEditorial": true,
+            "rightsWordingHit": false,
+            "personalPredictionHitCount": 0,
+            "hanCharLeak": false,
+            "snakeCaseLeak": false,
+            "sectionNoticeOk": true,
+            "sourceSpanLength": 12
+          }
+        }
+      }
+    ]
+  },
+  "priority3_najPlateGatedHw02Hw06_61to63": {
+    "transitionRange": "61 -> 63 / 948 (+2 cells / +3 units)",
+    "artifactPath": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+    "restorationTranscriptPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+    "restorationTranscriptLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+    "editorialOverlayStatus": "ALL_3_UNITS_PASS_PRECHECK_WITH_WAVE11_ADDITIVE_OVERLAY (expertVerified: false)",
+    "totalVerifiedWitnessControls": 17,
+    "liveAuthorityStatus": "0/17 MATCH, 17/17 UNRESOLVED (fail-closed)",
+    "cells": [
+      {
+        "gateId": "HW-02",
+        "cell": "van_khuc:phuc_duc",
+        "unitIds": [
+          "P2:van_khuc:phuc_duc:1"
+        ],
+        "restorationSpan": {
+          "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+          "line": 13,
+          "lineText": "1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+          "lineLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+          "clause": "文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+          "clauseSha256": "d228bd03e3dca99334a739d7b8a260dc7324f92c0383bedd731ecfe43848e64c",
+          "j2OmissionLocus": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:806-807",
+          "j2OmissionLfSha256": "749a705ea1c568376b08caeb967d04e9dbc206ef9ec54d7d9637e2752a2b633d"
+        },
+        "externalPlateRef": {
+          "ref": "stream-b/naj_w1/v2_f0025.jpg",
+          "cropRef": "crop_v2_f0025_vankhuc.jpg",
+          "inGitRepo": false,
+          "expertVerified": false
+        },
+        "predicateAndLockReadiness": {
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "criticalNonJ2Lock": "Under explicit source=\"W1_NAJ\", ALL brightness controls fail-closed UNRESOLVED (PROFILE_NOT_BOUND) because MDC-SUPBR/1 binds only TOAN_THU_J2 — and w1_juan3_K.txt (Ming W1 brightness table) diverges from J2 on van_khuc (Tí=廟 in W1 vs 得地 in J2)!"
+        },
+        "remainingBlockers": [
+          "GATE-PLATE-NAJ-03 human paleographic sign-off on NAJ 子060-0001 冊2 v2_f0025 L (external plate not in git)",
+          "OD-SUP-TIER1-01 (scope-003) adoption",
+          "New W1_NAJ brightness profile & non-J2 locator binding contract (cannot silently fall back to J2 brightness table due to documented Ming-vs-Qing van_khuc divergence)",
+          "NAJ attribution addendum + v3Inputs.js W1_NAJ cohort verifier"
+        ]
+      },
+      {
+        "gateId": "HW-06",
+        "cell": "thien_ma:phu_the",
+        "unitIds": [
+          "P2:thien_ma:phu_the:1",
+          "P2:thien_ma:phu_the:2"
+        ],
+        "restorationSpans": {
+          "unit1_J3": {
+            "unitId": "P2:thien_ma:phu_the:1",
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "line": 518,
+            "clause": "天馬四生妻宮富貴還當封贈",
+            "clauseLfSha256": "ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179",
+            "pairedJ2Context": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:516",
+            "pairedJ2LfSha256": "7277c2d612b600c0c484efe0511af0123bbe3c4f042c1c81fbdbd5af725dc5c3",
+            "requiredDecisions": [
+              "MDC-SUPSET/1#SUP-SHA",
+              "MDC-SUPSET/1#SUP-SISHA",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "simulatedEvalParity": "5/5 controls match expected status with explicit source=\"TOAN_THU_J3\" (no brightness predicate needed)"
+          },
+          "unit2_W1": {
+            "unitId": "P2:thien_ma:phu_the:2",
+            "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "line": 35,
+            "lineText": "6 天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+            "lineLfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613",
+            "clause": "天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+            "clauseSha256": "0babac1dcae030370c037769865b55cff5177b8b91898cf45b6fe442763f130c",
+            "j2FusedHeadingLocus": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:598",
+            "j2FusedHeadingLfSha256": "dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1",
+            "lexicalVariant": "妻才 (W1) vs 妻財 (WS2/DJ2)",
+            "requiredDecisions": [
+              "MDC-SUPSET/1#SUP-JI",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ]
+          }
+        },
+        "externalPlateRef": {
+          "ref": "stream-b/naj_w1/v2_f0006.jpg",
+          "sha256Prefix": "470fa0ebc8bfa336",
+          "inGitRepo": false,
+          "expertVerified": false
+        },
+        "remainingBlockers": [
+          "GATE-PLATE-NAJ-03 human paleographic sign-off on NAJ 子060-0001 冊2 v2_f0006 L cols 5-6 confirming separation of 天馬 from 天魁天鉞 heading (external plate not in git)",
+          "OD-SUP-TIER1-01 (scope-003) adoption",
+          "Non-J2 locator verifier in v3Inputs.js for TOAN_THU_J3 (derived-juan3.txt:518) and NAJ_W1_JUAN4_RESTORATION (w1_juan4_restorations_wave13.txt:35) + NAJ attribution addendum",
+          "Co-existence / deduplication policy if both :1 (J3+J2) and :2 (W1) are served on cell thien_ma:phu_the"
+        ]
+      }
+    ]
+  },
+  "priority4_extendedJ2AndBatchQ1_63to139": {
+    "transitionRange": "63 -> 139 / 948 (+76 cells / +78 units)",
+    "composition": {
+      "BATCH_Q1_KHONG_KIEP_J2_12": {
+        "cells": 12,
+        "units": 12
+      },
+      "CAT3C_PARTIAL_EXT_5": {
+        "cells": 5,
+        "units": 5
+      },
+      "CAT3D_EXT_BLOCKERS_59": {
+        "cells": 59,
+        "units": 61,
+        "multiUnitCells": [
+          "huu_bat:tai_bach",
+          "ta_phu:tai_bach"
+        ]
+      },
+      "total": {
+        "cells": 76,
+        "units": 78
+      }
+    },
+    "ownerActionsDistributionAcross76Cells": {
+      "OD-SUP-TIER1-01 (scope-003)": 76,
+      "OD-SUP-QUANTITY-01": 8,
+      "OD-P3-COSTARS": 18,
+      "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)": 12,
+      "OD-SUPBR-EXT-01": 31,
+      "OD-SUP-VERB-HAO-01": 40,
+      "OD-SUP-J3-COMPOUND-PALACE-01": 4,
+      "GEOMETRIC_DIA_KIEP_INVARIANT": 2,
+      "OD-SUP-THAN-01": 4,
+      "OD-SUPCTX-S4-01": 4,
+      "MDC-D3/1": 3,
+      "GATE-RIGHTS-WIKISOURCE-02": 2,
+      "MDC-D7/1": 2,
+      "THIEN_HINH_MIAO_REVERSAL": 1
+    },
+    "stagedSpecsAudit": [
+      {
+        "decisionId": "OD-Q1-COSTAR-01",
+        "specPath": "docs/planning/adoption/pending/Q1-COSTAR-MAJOR-TAIL/COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json",
+        "lfSha256": "2c796fbc670a5a459ab15766264d14c404e29b00dac2b953683caf7ba7c6a4dd",
+        "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+        "directCells": 12,
+        "structuralSplit": {
+          "q1aPureKongJieCells": 6,
+          "q1bCompoundSixMaleficsCells": 6
+        },
+        "geometricCaveatForQ1C2All6": "Option Q1-C2-ALL-6 (requiring all 4 Tứ Sát + Không/Kiếp in the SAME host palace) is MATHEMATICALLY IMPOSSIBLE under tuviRules.mjs:139-148 because kinh_duong = locPos + 1 and da_la = locPos - 1 (always distance 2, never co-occupying a palace). Only Q1-C2-SPLIT-Q1A (6 pure 空劫 cells first) or disjunctive Q1-C2-KONGJIE-PLUS-ANY-SISHA is geometrically realizable for same-palace co-occupancy."
+      },
+      {
+        "decisionId": "OD-SUP-VERB-HAO-01 + OD-SUPBR-EXT-01 (+ OD-SUP-THAN-01 + OD-SUP-QUANTITY-01)",
+        "specPath": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+        "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6",
+        "status": "DRAFT_PENDING_OWNER_ADOPTION_INERT",
+        "addendumPath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-SUPBR-EXT-01-BATCH-P2-ADDENDUM.v1.json",
+        "addendumLfSha256": "8cacbbf53ec06ca8e78e5495e5c698e5c01bf860d7777bfa3f1f7cdf1469a957",
+        "p3CellsTouchingVerbHao": 40,
+        "p3CellsTouchingSupbrExt": 31,
+        "pairedDirectUnlockCells": 33,
+        "needsPromotionFromDraftToStagedAdoptionRecord": true
+      },
+      {
+        "decisionId": "OD-P3-COSTARS",
+        "specPath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
+        "lfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f",
+        "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+        "p3CellsTouching": 18,
+        "directCellsUnlocked": 13,
+        "downstreamCellsEnabled": 35
+      },
+      {
+        "decisionId": "OD-SUPCTX-S4-01 (MDC-SUPCTX-S4/1 — SUP-XIANGSHENG)",
+        "specPath": "docs/planning/adoption/pending/MDC-SUPCTX-S4/supctx-s4-deadlock-resolution.spec.v1.json",
+        "lfSha256": "abd1bb60c0f3664c37e28982464ed21cf69ccb136c80f72194242d9925a435ab",
+        "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+        "p3CellsTouching": 4,
+        "deadlockNote": "Resolves MDC-SUPCTX/1 immutable-hash deadlock via clean append-only sibling contract MDC-SUPCTX-S4/1."
+      },
+      {
+        "decisionId": "OD-SUP-J3-COMPOUND-PALACE-01",
+        "specPath": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-SUP-J3-COMPOUND-PALACE-01.spec.v1.json",
+        "lfSha256": "98d14f7e6919eedbca0662e6b0d8d5421d61f4237da0d7eebecebf190e70bca6",
+        "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+        "p3CellsTouching": 4
+      }
+    ],
+    "batchQ1SourceAndWitnessAudit": {
+      "totalCells": 12,
+      "totalPalaces": 6,
+      "allSixPalacesEmpiricalWitnessReachable": true,
+      "existingFixturesMissingEntryHeadMajorCount": 5,
+      "existingFixturesMissingEntryHeadPalaces": [
+        "tat_ach",
+        "thien_di",
+        "no_boc",
+        "quan_loc",
+        "dien_trach"
+      ],
+      "palaceRows": [
+        {
+          "palace": "huynh_de",
+          "j2Line": 554,
+          "j2LineLfSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+          "clause": "加羊陀火鈴空劫克害有則欠和。",
+          "subgroup": "Q1b_COMPOUND_SIX_MALEFICS",
+          "entryHeadMajorStarId": "tu_vi",
+          "inlinePrecedingMajors": [
+            "thien_phu",
+            "thien_tuong",
+            "pha_quan"
+          ],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": true,
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "cells": [
+            "dia_khong:huynh_de",
+            "dia_kiep:huynh_de"
+          ]
+        },
+        {
+          "palace": "tat_ach",
+          "j2Line": 665,
+          "j2LineLfSha256": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+          "clause": "加空劫主疢疾心氣疾。",
+          "subgroup": "Q1a_PURE_KONG_JIE",
+          "entryHeadMajorStarId": "tu_vi",
+          "inlinePrecedingMajors": [
+            "thien_phu",
+            "thien_tuong",
+            "pha_quan"
+          ],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": false,
+          "editorialVsPredicateGap": null,
+          "cells": [
+            "dia_khong:tat_ach",
+            "dia_kiep:tat_ach"
+          ]
+        },
+        {
+          "palace": "thien_di",
+          "j2Line": 688,
+          "j2LineLfSha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+          "clause": "加羊陀火鈴空劫在外不安靜。",
+          "subgroup": "Q1b_COMPOUND_SIX_MALEFICS",
+          "entryHeadMajorStarId": "tu_vi",
+          "inlinePrecedingMajors": [
+            "thien_phu",
+            "thien_tuong",
+            "pha_quan"
+          ],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": false,
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "cells": [
+            "dia_khong:thien_di",
+            "dia_kiep:thien_di"
+          ]
+        },
+        {
+          "palace": "no_boc",
+          "j2Line": 713,
+          "j2LineLfSha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+          "clause": "加空劫招怨逃走。",
+          "subgroup": "Q1a_PURE_KONG_JIE",
+          "entryHeadMajorStarId": "tu_vi",
+          "inlinePrecedingMajors": [
+            "pha_quan",
+            "thien_tuong"
+          ],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": false,
+          "editorialVsPredicateGap": null,
+          "cells": [
+            "dia_khong:no_boc",
+            "dia_kiep:no_boc"
+          ]
+        },
+        {
+          "palace": "quan_loc",
+          "j2Line": 745,
+          "j2LineLfSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+          "clause": "見空劫平常。",
+          "subgroup": "Q1a_PURE_KONG_JIE",
+          "entryHeadMajorStarId": "thien_phu",
+          "inlinePrecedingMajors": [
+            "tu_vi",
+            "liem_trinh",
+            "vu_khuc"
+          ],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": false,
+          "editorialVsPredicateGap": null,
+          "cells": [
+            "dia_khong:quan_loc",
+            "dia_kiep:quan_loc"
+          ]
+        },
+        {
+          "palace": "dien_trach",
+          "j2Line": 766,
+          "j2LineLfSha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+          "clause": "加羊陀火鈴空劫，有置有去，",
+          "subgroup": "Q1b_COMPOUND_SIX_MALEFICS",
+          "entryHeadMajorStarId": "tu_vi",
+          "inlinePrecedingMajors": [],
+          "empiricalEntryHeadWitnessReachable": true,
+          "existingBatchWitnessHasEntryHeadMajor": false,
+          "editorialVsPredicateGap": {
+            "editorialMentionsSixMaleficsConjunctive": true,
+            "p2PredicateEncodesSisha": false,
+            "note": "Editorial paragraphs[0] explicitly translates all 6 malefic stars (Kình/Đà/Hỏa/Linh + Không/Kiếp), whereas p2Unit.predicate only checks star_present + supgrp_cohost + unresolved(COSTAR_MAJOR_AND_TAIL_SCOPE)."
+          },
+          "cells": [
+            "dia_khong:dien_trach",
+            "dia_kiep:dien_trach"
+          ]
+        }
+      ]
+    },
+    "cat3cAndCat3dConcreteDefectAndOverlayAudit": {
+      "sourceAuditPath": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+      "defectSummary": {
+        "supBrDecisionNotUsedTrapUnitCount": 2,
+        "collapsedUnresolvedUnusedKeyUnitCount": 27,
+        "unresolvedLeafSchemaDivergenceUnitCount": 66,
+        "j2_655NonDisjointConflictCellCount": 2,
+        "witnessFlippedOrShiftedUnitCount": 14,
+        "misnamedHostAbsentControlCount": 1,
+        "editorialPrecheckDefectUnitCount": 11,
+        "postOverlayEditorialPassCount": 66
+      },
+      "editorialOverlayReadyFor11Cells": [
+        "linh_tinh:dien_trach",
+        "ta_phu:phuc_duc",
+        "ta_phu:quan_loc",
+        "van_xuong:no_boc",
+        "van_xuong:phu_mau",
+        "dia_khong:menh",
+        "kinh_duong:phu_mau",
+        "loc_ton:huynh_de",
+        "ta_phu:no_boc",
+        "van_khuc:phu_the",
+        "van_xuong:tai_bach"
+      ],
+      "regimeSplitRequiredCells": [
+        "thien_hinh:menh"
+      ],
+      "temporalBoundaryCellsInP3": [
+        "hoa_tinh:quan_loc",
+        "van_xuong:menh"
+      ],
+      "nonIzRightsCellsInP3": [
+        {
+          "cell": "thien_dieu:menh",
+          "sourceRightsStatus": "WS_CONTRIB_GATE_02",
+          "ownerActionsRequired": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01"
+          ]
+        },
+        {
+          "cell": "thien_hinh:menh",
+          "sourceRightsStatus": "MIXED_EDITION_VARIANT",
+          "ownerActionsRequired": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01",
+            "THIEN_HINH_MIAO_REVERSAL"
+          ]
+        }
+      ]
+    },
+    "actionableSplitNowVsOwner": {
+      "closableNowByAnti2AndAnti1WithoutOwnerAdoption": [
+        "Apply the already-verified Wave 12 additive editorial overlay to the 11 CAT3C/3D NEEDS_OVERLAY_APPLICATION units (66/66 CAT3C+3D units then PASS_PRECHECK).",
+        "Refresh the 5/6 Batch Q1 palaces (10 units: tat_ach, thien_di, no_boc, quan_loc, dien_trach) cohostUnresolved fixtures with the verified empiricalEntryHeadWitnesses already mined in COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json.",
+        "Fix the 2 P2_DECISION_NOT_USED:MDC-SUPBR/1#SUP-BR trap units (P2:kinh_duong:menh:1, P2:van_khuc:menh:1), 27 collapsed-unresolved unused-key units, 66 unresolved-leaf schema divergences, 14 shifted witnesses, 1 misnamed hostAbsent control, and 2 J2:655 non-disjoint cells (ta_phu:tai_bach, huu_bat:tai_bach) surfaced in wave12-pipeline-remediation-audit.v1.json.",
+        "Promote draft specs (SUP-EXT-BLOCKERS) into adoption-ready staged packages with Carbon adversarial review + exact LF SHA-256 pins (matching OD-SUP-TIER1-01 rigor)."
+      ],
+      "strictlyRequiresOwnerAdoptionOrExternalGate": [
+        "Owner adoption of OD-SUP-TIER1-01 (scope-003) prerequisite (affects all 76 P3 cells).",
+        "Owner rulings on OD-Q1-COSTAR-01 (12 cells), OD-SUP-VERB-HAO-01 + OD-SUPBR-EXT-01 (33 paired direct / 40+31 total P3), OD-P3-COSTARS (18 P3), OD-SUP-QUANTITY-01 (8 P3), OD-SUPCTX-S4-01 (4 P3), OD-SUP-THAN-01 (4 P3), OD-SUP-J3-COMPOUND-PALACE-01 (4 P3), MDC-D3/1 (3 P3), MDC-D7/1 (2 P3: hoa_tinh:quan_loc, van_xuong:menh), THIEN_HINH_MIAO_REVERSAL (1 P3: thien_hinh:menh), and GATE-RIGHTS-WIKISOURCE-02 (2 P3: thien_dieu:menh, thien_hinh:menh)."
+      ]
+    }
+  },
+  "priority5_haoIdentityResolutionBrief_GATE05": {
+    "gateId": "GATE-P2-HAO-IDENTITY-05",
+    "reusedDiscoveryId": "W14-WSC-FIND-01",
+    "mathematicalProofVerified": {
+      "engineFile": "backend/src/engine/tuviRules.mjs",
+      "lines": "139-148",
+      "formula": "bac_si_dai_hao / tieu_hao = locPos ± 3 (mod 12); loc_ton = locPos; kinh_duong = locPos + 1; da_la = locPos - 1",
+      "exhaustive12BranchAngularDistances": {
+        "distHaoToLocTon": [
+          3
+        ],
+        "distHaoToKinhDuong": [
+          2,
+          4
+        ],
+        "distHaoToDaLa": [
+          2,
+          4
+        ]
+      },
+      "consequences": [
+        "Natal Bác Sĩ dai_hao/tieu_hao can NEVER co-occupy (dist=0), oppose (dist=6), or form tam hợp (dist=4) with loc_ton (strictly dist=3 square).",
+        "Natal Bác Sĩ dai_hao/tieu_hao can NEVER co-occupy (dist=0) or oppose (dist=6) with kinh_duong or da_la (strictly dist ∈ {2, 4}; only tam hợp ±4 is reachable).",
+        "Thái Tuế-ring tue_pha (classically also named Đại Hao in Toàn Thư/Tam Hợp lineages) CAN co-occupy with loc_ton (verified 2004-03-01 h18 g1 at tai_bach/Dần) AND with da_la + liem_trinh (verified 2018-03-09 h22 g1 at phu_mau/Thìn)."
+      ]
+    },
+    "affectedScopeCounts": {
+      "daiHaoAndTieuHaoGate05Cells": 20,
+      "breakdown": {
+        "PURE_J2_WAVE13_R2CD_11": 11,
+        "WS1_PHU_MAU_2": 2,
+        "DOWNSTREAM_Q2_R1B_R1C_7": 7
+      },
+      "additionalCrossReferencedNonHaoCellTaggedGate05": {
+        "cell": "thien_su:tat_ach",
+        "unitId": "P2:thien_su:tat_ach:1",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "reason": "Shares W1_SHISI:149 (疾厄擎羊冲耗使) with dai_hao/tieu_hao:tat_ach; total queue entries naming GATE-P2-HAO-IDENTITY-05 = 21."
+      },
+      "twoOtherHaoCellsOutsideGate05": {
+        "cells": [
+          "dai_hao:menh",
+          "tieu_hao:menh"
+        ],
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "source": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:528 (如遇羊陀耗使空劫)",
+        "note": "Currently tagged OD-P3-COSTARS + OD-SUP-THAN-01 (HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE) — Owner should confirm they inherit the same GATE-P2-HAO-IDENTITY-05 ruling since J2:528 also pairs 羊陀 with 耗使!"
+      }
+    },
+    "fourCoreImpossibleClausesRequiringExplicitOwnerRuling": {
+      "J2:656": {
+        "locator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:656",
+        "clause": "祿存富足倉箱堆金積玉，加吉美不待勞而財自加，羊陀火鈴空劫耗忌先無後有。",
+        "lfSha256": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1",
+        "affectedCells": [
+          "dai_hao:tai_bach",
+          "tieu_hao:tai_bach"
+        ],
+        "impossiblePairUnderBacSi": "dai_hao/tieu_hao + loc_ton (always 90° square, dist=3; not even tam hợp!)",
+        "editorialImpact": "Sole basis for overallValence=\"MIXED\" (先無後有) on dai_hao:tai_bach & tieu_hao:tai_bach; under Bác Sĩ-ring Hao, only the J2:648 adverse arm is reachable!",
+        "tuePhaComparativeWitness": {
+          "input": {
+            "name": "W14",
+            "day": 1,
+            "month": 3,
+            "year": 2004,
+            "hour": 18,
+            "gender": 1
+          },
+          "palace": "tai_bach",
+          "branchName": "Dần",
+          "verifiedStars": [
+            "that_sat",
+            "loc_ton",
+            "bac_si",
+            "phuong_cac",
+            "thien_ma",
+            "thien_y",
+            "giai_than",
+            "thien_tai",
+            "tue_pha",
+            "dia_khong",
+            "thien_hu",
+            "thien_dieu"
+          ]
+        }
+      },
+      "J2:731": {
+        "locator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:731",
+        "clause": "祿存奴仆多，加吉星衛主起家，見羊陀火鈴耗忌欠力。",
+        "lfSha256": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1",
+        "affectedCells": [
+          "dai_hao:no_boc",
+          "tieu_hao:no_boc"
+        ],
+        "impossiblePairUnderBacSi": "dai_hao/tieu_hao + loc_ton (and kinh_duong/da_la in host palace)",
+        "editorialImpact": "J2:731 (祿存奴仆多...見羊陀火鈴耗忌欠力) cannot co-occupy with Bác Sĩ Hao (only J2:729 左輔 arm is host-reachable with Bác Sĩ Hao)."
+      },
+      "J2:628": {
+        "locator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt:628",
+        "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+        "lfSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4",
+        "affectedCells": [
+          "dai_hao:tu_tuc",
+          "tieu_hao:tu_tuc"
+        ],
+        "impossiblePairUnderBacSi": "dai_hao/tieu_hao + kinh_duong/da_la in 本宮 (dist ∈ {2,4}, NEVER 0; only tam hợp ±4 reachable)",
+        "editorialImpact": "Entire clause opens with 羊陀陷宮...見耗殺忌，在本宮絕嗣 — same-palace 本宮 co-occupancy of 羊/陀 + Bác Sĩ Hao is mathematically empty!"
+      },
+      "J1:86": {
+        "locator": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt:3",
+        "clause": "陀耗囚之星守父母之纏，決然破祖刑傷。",
+        "lfSha256": "ad3c5a28b5726c6232b09d18ed9167a79d0d100542cb14385ae92e80d4816c9b",
+        "affectedCells": [
+          "dai_hao:phu_mau",
+          "tieu_hao:phu_mau"
+        ],
+        "impossiblePairUnderBacSi": "dai_hao/tieu_hao + da_la in host palace (dist ∈ {2,4}, NEVER 0)",
+        "editorialImpact": "陀耗囚之星守父母之纏 requires Đà La + Hao + Liêm Trinh guarding Phụ Mẫu — unreachable in-palace under Bác Sĩ Hao, YET reachable under Thái Tuế-ring tue_pha (verified 2018-03-09 h22 g1)!",
+        "tuePhaComparativeWitness": {
+          "input": {
+            "name": "W14",
+            "day": 9,
+            "month": 3,
+            "year": 2018,
+            "hour": 22,
+            "gender": 1
+          },
+          "palace": "phu_mau",
+          "branchName": "Thìn",
+          "verifiedStars": [
+            "thien_phu",
+            "liem_trinh",
+            "ta_phu",
+            "da_la",
+            "quan_phu_1ee7",
+            "tue_pha",
+            "linh_tinh",
+            "thien_hu",
+            "thien_la"
+          ]
+        }
+      }
+    },
+    "recommendedOwnerDecisionOptions": [
+      {
+        "optionId": "HAO-OPT-A_RECOMMENDED_STRICT_SPLIT",
+        "title": "Keep natal Bác Sĩ ring (dai_hao/tieu_hao) for geometrically clean clauses; split/rebind impossible Lộc/Kình/Đà clauses explicitly",
+        "rules": [
+          "For the 9 cleanly evaluable natal Bác Sĩ cells (phu_the ×2, phuc_duc ×2, tieu_hao:dien_trach, dai_hao:dien_trach, tieu_hao:thien_di, dai_hao:thien_di, tieu_hao:quan_loc), allow Bác Sĩ dai_hao/tieu_hao (subject to Phá Quân 化耗 disambiguation where noted).",
+          "For dai_hao/tieu_hao:tai_bach & no_boc, decouple J2:648/J2:729 (clean Bác Sĩ Hao) from J2:656/J2:731 (Lộc Tồn arms); update tai_bach valence from MIXED to UNFAVOURABLE if J2:656 is split off.",
+          "For the 4 impossible clauses (J2:656, J2:731, J2:628, J1:86) + W1:149/W1:84, explicitly choose one of: (i) bind to Thái Tuế-ring tue_pha (new tue_pha cells), (ii) allow tam hợp (±4) for Kình/Đà where text says 見 rather than 守/在本宮, or (iii) quarantine as UNREACHABLE_NATAL_BAC_SI."
+        ]
+      },
+      {
+        "optionId": "HAO-OPT-B_TUE_PHA_CLASSICAL_BINDING",
+        "title": "Bind all classical 大耗/耗 clauses to Thái Tuế-ring tue_pha (separate from Bác Sĩ ring)",
+        "tradeoff": "Makes J2:656, J2:731, J2:628, J1:86 all geometrically reachable, but departs from Bác Sĩ-ring star IDs (dai_hao/tieu_hao) and requires re-anchoring affected units to tue_pha."
+      },
+      {
+        "optionId": "HAO-OPT-C_FAIL_CLOSED_HOLD",
+        "title": "Default fail-closed: keep all 20 (+1) GATE-P2-HAO-IDENTITY-05 cells UNRESOLVED until Owner selects Option A or B.",
+        "recommendedDefault": true
+      }
+    ],
+    "all20AffectedHaoCellsClassified": [
+      {
+        "cell": "dai_hao:no_boc",
+        "unitId": "P2:dai_hao:no_boc:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 729,
+        "clause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+        "bacSiEvaluability": "MIXED_SPLIT_REQUIRED: J2:729 (Tả Phù + Hao) cleanly evaluable under Bác Sĩ Hao; J2:731 (Lộc Tồn + 羊陀火鈴耗忌) MATHEMATICALLY UNREACHABLE in-palace under Bác Sĩ Hao",
+        "impossibleClauseRefs": [
+          "J2:731"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:731: bind to tue_pha vs triad/opposite vs drop J2:731 from Bác Sĩ Hao and keep only J2:729."
+      },
+      {
+        "cell": "dai_hao:phu_the",
+        "unitId": "P2:dai_hao:phu_the:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 579,
+        "clause": "太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，\n太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO (major-star co-hosts Thái Dương/Thái Âm/Thiên Phủ/Phá Quân/Liêm Trinh freely co-occupy with Bác Sĩ Hao; malefic tail disjunctive/zone-scoped)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Ruling on Hao star identity (dai_hao vs tieu_hao vs both) + co-host major-star combinator; NO Lộc-Tồn-ring geometric contradiction."
+      },
+      {
+        "cell": "dai_hao:phuc_duc",
+        "unitId": "P2:dai_hao:phuc_duc:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 798,
+        "clause": "天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO (major-star co-hosts Thái Dương/Thái Âm/Thiên Phủ/Phá Quân/Liêm Trinh freely co-occupy with Bác Sĩ Hao; malefic tail disjunctive/zone-scoped)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Ruling on Hao star identity (dai_hao vs tieu_hao vs both) + co-host major-star combinator; NO Lộc-Tồn-ring geometric contradiction."
+      },
+      {
+        "cell": "dai_hao:tai_bach",
+        "unitId": "P2:dai_hao:tai_bach:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 648,
+        "clause": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。",
+        "bacSiEvaluability": "MIXED_SPLIT_REQUIRED: J2:648 (Thiên Tướng/Tử/Vũ/Liêm) cleanly evaluable under Bác Sĩ Hao; J2:656 (Lộc Tồn + Hao 先無後有) MATHEMATICALLY UNREACHABLE under Bác Sĩ Hao",
+        "impossibleClauseRefs": [
+          "J2:656"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:656: bind to tue_pha vs exclude J2:656 from Bác Sĩ Hao (switching dai_hao/tieu_hao:tai_bach valence from MIXED to UNFAVOURABLE) vs mark UNREACHABLE_NATAL_BAC_SI."
+      },
+      {
+        "cell": "dai_hao:tu_tuc",
+        "unitId": "P2:dai_hao:tu_tuc:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 628,
+        "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+        "bacSiEvaluability": "ENTIRE_CLAUSE_HOST_IMPOSSIBLE_UNDER_NATAL_BAC_SI_HAO: J2:628 (羊陀...見耗殺忌在本宮絕嗣) cannot co-occupy 羊/陀 + Bác Sĩ Hao in 本宮",
+        "impossibleClauseRefs": [
+          "J2:628"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:628: tue_pha in-palace vs tam hợp (±4) interpretation of 見耗 vs UNREACHABLE_NATAL_BAC_SI."
+      },
+      {
+        "cell": "tieu_hao:no_boc",
+        "unitId": "P2:tieu_hao:no_boc:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 729,
+        "clause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+        "bacSiEvaluability": "MIXED_SPLIT_REQUIRED: J2:729 (Tả Phù + Hao) cleanly evaluable under Bác Sĩ Hao; J2:731 (Lộc Tồn + 羊陀火鈴耗忌) MATHEMATICALLY UNREACHABLE in-palace under Bác Sĩ Hao",
+        "impossibleClauseRefs": [
+          "J2:731"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:731: bind to tue_pha vs triad/opposite vs drop J2:731 from Bác Sĩ Hao and keep only J2:729."
+      },
+      {
+        "cell": "tieu_hao:phu_the",
+        "unitId": "P2:tieu_hao:phu_the:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 579,
+        "clause": "太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，\n太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO (major-star co-hosts Thái Dương/Thái Âm/Thiên Phủ/Phá Quân/Liêm Trinh freely co-occupy with Bác Sĩ Hao; malefic tail disjunctive/zone-scoped)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Ruling on Hao star identity (dai_hao vs tieu_hao vs both) + co-host major-star combinator; NO Lộc-Tồn-ring geometric contradiction."
+      },
+      {
+        "cell": "tieu_hao:phuc_duc",
+        "unitId": "P2:tieu_hao:phuc_duc:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 798,
+        "clause": "天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO (major-star co-hosts Thái Dương/Thái Âm/Thiên Phủ/Phá Quân/Liêm Trinh freely co-occupy with Bác Sĩ Hao; malefic tail disjunctive/zone-scoped)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Ruling on Hao star identity (dai_hao vs tieu_hao vs both) + co-host major-star combinator; NO Lộc-Tồn-ring geometric contradiction."
+      },
+      {
+        "cell": "tieu_hao:tai_bach",
+        "unitId": "P2:tieu_hao:tai_bach:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 648,
+        "clause": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。",
+        "bacSiEvaluability": "MIXED_SPLIT_REQUIRED: J2:648 (Thiên Tướng/Tử/Vũ/Liêm) cleanly evaluable under Bác Sĩ Hao; J2:656 (Lộc Tồn + Hao 先無後有) MATHEMATICALLY UNREACHABLE under Bác Sĩ Hao",
+        "impossibleClauseRefs": [
+          "J2:656"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:656: bind to tue_pha vs exclude J2:656 from Bác Sĩ Hao (switching dai_hao/tieu_hao:tai_bach valence from MIXED to UNFAVOURABLE) vs mark UNREACHABLE_NATAL_BAC_SI."
+      },
+      {
+        "cell": "tieu_hao:tu_tuc",
+        "unitId": "P2:tieu_hao:tu_tuc:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 628,
+        "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+        "bacSiEvaluability": "ENTIRE_CLAUSE_HOST_IMPOSSIBLE_UNDER_NATAL_BAC_SI_HAO: J2:628 (羊陀...見耗殺忌在本宮絕嗣) cannot co-occupy 羊/陀 + Bác Sĩ Hao in 本宮",
+        "impossibleClauseRefs": [
+          "J2:628"
+        ],
+        "rulingNeeded": "Explicit ruling on J2:628: tue_pha in-palace vs tam hợp (±4) interpretation of 見耗 vs UNREACHABLE_NATAL_BAC_SI."
+      },
+      {
+        "cell": "dai_hao:dien_trach",
+        "unitId": "P2:dai_hao:dien_trach:1",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 769,
+        "clause": "破軍大耗同破蕩家產，有也不耐久，",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO_GEOMETRY (no Lộc Tồn / Kình / Đà same-palace requirement; blocked on Hao identity / Phá Quân 化耗 / plate / rights gates)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Resolve Bác Sĩ Hao vs Phá Quân (化耗) identity + source-specific gates (OD-P3-COSTARS / GATE-PLATE-NAJ-03 / GATE-RIGHTS-WIKISOURCE-02 / 祿位 scope)."
+      },
+      {
+        "cell": "tieu_hao:dien_trach",
+        "unitId": "P2:tieu_hao:dien_trach:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "PURE_J2_WAVE13_R2CD_11",
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "sourceLine": 779,
+        "clause": "破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO (major-star co-hosts Thái Dương/Thái Âm/Thiên Phủ/Phá Quân/Liêm Trinh freely co-occupy with Bác Sĩ Hao; malefic tail disjunctive/zone-scoped)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Ruling on Hao star identity (dai_hao vs tieu_hao vs both) + co-host major-star combinator; NO Lộc-Tồn-ring geometric contradiction."
+      },
+      {
+        "cell": "tieu_hao:thien_di",
+        "unitId": "P2:tieu_hao:thien_di:1",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "sourceLine": 3,
+        "clause": "會囚耗於遷移，死於道路。",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO_GEOMETRY (no Lộc Tồn / Kình / Đà same-palace requirement; blocked on Hao identity / Phá Quân 化耗 / plate / rights gates)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Resolve Bác Sĩ Hao vs Phá Quân (化耗) identity + source-specific gates (OD-P3-COSTARS / GATE-PLATE-NAJ-03 / GATE-RIGHTS-WIKISOURCE-02 / 祿位 scope)."
+      },
+      {
+        "cell": "dai_hao:phu_mau",
+        "unitId": "P2:dai_hao:phu_mau:1",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "subgroup": "WS1_PHU_MAU_2",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "sourcePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "sourceLine": 3,
+        "clause": "陀耗囚之星守父母之纏，決然破祖刑傷。",
+        "bacSiEvaluability": "ENTIRE_CLAUSE_HOST_IMPOSSIBLE_UNDER_NATAL_BAC_SI_HAO: J1:86 (陀耗囚守父母) cannot co-occupy Đà La + Bác Sĩ Hao in Phụ Mẫu (but CAN under Thái Tuế-ring tue_pha)",
+        "impossibleClauseRefs": [
+          "J1:86"
+        ],
+        "rulingNeeded": "Explicit ruling on J1:86: rebind to tue_pha (verified 2018-03-09 h22 g1) vs tam hợp vs UNREACHABLE_NATAL_BAC_SI (+ GATE-RIGHTS-WIKISOURCE-02)."
+      },
+      {
+        "cell": "tieu_hao:phu_mau",
+        "unitId": "P2:tieu_hao:phu_mau:1",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "subgroup": "WS1_PHU_MAU_2",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "sourcePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "sourceLine": 3,
+        "clause": "陀耗囚之星守父母之纏，決然破祖刑傷。",
+        "bacSiEvaluability": "ENTIRE_CLAUSE_HOST_IMPOSSIBLE_UNDER_NATAL_BAC_SI_HAO: J1:86 (陀耗囚守父母) cannot co-occupy Đà La + Bác Sĩ Hao in Phụ Mẫu (but CAN under Thái Tuế-ring tue_pha)",
+        "impossibleClauseRefs": [
+          "J1:86"
+        ],
+        "rulingNeeded": "Explicit ruling on J1:86: rebind to tue_pha (verified 2018-03-09 h22 g1) vs tam hợp vs UNREACHABLE_NATAL_BAC_SI (+ GATE-RIGHTS-WIKISOURCE-02)."
+      },
+      {
+        "cell": "dai_hao:quan_loc",
+        "unitId": "P2:dai_hao:quan_loc:1",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "NAJ_W1",
+        "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "sourceLine": 84,
+        "clause": "2 破耗羊陀官祿位到處乞求",
+        "bacSiEvaluability": "HOST_IMPOSSIBLE_WITH_YANG_TUO_UNDER_NATAL_BAC_SI_HAO: W1_TONGYUAN L84 (破耗羊陀官祿位) pairs 耗 with 羊陀 in Quan Lộc — same angular-distance block (±2/±4) if interpreted as same-palace Bác Sĩ Hao",
+        "impossibleClauseRefs": [
+          "W1_TONGYUAN:84 (analogous to J2:628/J1:86)"
+        ],
+        "rulingNeeded": "Clarify whether 破耗 means Phá Quân (化耗) + 羊陀 (cleanly co-occupiable!) OR Bác Sĩ Hao + 羊陀 in tam hợp vs tue_pha (+ GATE-PLATE-NAJ-03)."
+      },
+      {
+        "cell": "dai_hao:tat_ach",
+        "unitId": "P2:dai_hao:tat_ach:1",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "NAJ_W1",
+        "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+        "sourceLine": 149,
+        "clause": "疾厄擎羊冲耗使　折傷肢躰不和平",
+        "bacSiEvaluability": "XUNG_OPPOSITE_OR_COSTAR_DEPENDENT: W1_SHISI L149 (疾厄擎羊冲耗使) uses verb 冲 (xung/oppose); note dist(kinh_duong, bac_si_hao) ∈ {2,4}, NEVER 6 (opposite) and NEVER 0 (same palace)!",
+        "impossibleClauseRefs": [
+          "W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)"
+        ],
+        "rulingNeeded": "CRITICAL GEOMETRIC COROLLARY: Neither same-palace (dist=0) nor opposite 冲 (dist=6) is reachable between natal Kình Dương and Bác Sĩ Hao! Requires tue_pha or temporal Hao or tam-hợp ruling (+ GATE-PLATE-NAJ-03)."
+      },
+      {
+        "cell": "tieu_hao:quan_loc",
+        "unitId": "P2:tieu_hao:quan_loc:1",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "NAJ_W1",
+        "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "sourceLine": 223,
+        "clause": "2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO_GEOMETRY (no Lộc Tồn / Kình / Đà same-palace requirement; blocked on Hao identity / Phá Quân 化耗 / plate / rights gates)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Resolve Bác Sĩ Hao vs Phá Quân (化耗) identity + source-specific gates (OD-P3-COSTARS / GATE-PLATE-NAJ-03 / GATE-RIGHTS-WIKISOURCE-02 / 祿位 scope)."
+      },
+      {
+        "cell": "tieu_hao:tat_ach",
+        "unitId": "P2:tieu_hao:tat_ach:1",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "NAJ_W1",
+        "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+        "sourceLine": 149,
+        "clause": "疾厄擎羊冲耗使　折傷肢躰不和平",
+        "bacSiEvaluability": "XUNG_OPPOSITE_OR_COSTAR_DEPENDENT: W1_SHISI L149 (疾厄擎羊冲耗使) uses verb 冲 (xung/oppose); note dist(kinh_duong, bac_si_hao) ∈ {2,4}, NEVER 6 (opposite) and NEVER 0 (same palace)!",
+        "impossibleClauseRefs": [
+          "W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)"
+        ],
+        "rulingNeeded": "CRITICAL GEOMETRIC COROLLARY: Neither same-palace (dist=0) nor opposite 冲 (dist=6) is reachable between natal Kình Dương and Bác Sĩ Hao! Requires tue_pha or temporal Hao or tam-hợp ruling (+ GATE-PLATE-NAJ-03)."
+      },
+      {
+        "cell": "dai_hao:thien_di",
+        "unitId": "P2:dai_hao:thien_di:1",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "subgroup": "DOWNSTREAM_Q2_R1B_R1C_7",
+        "sourceId": "NAJ_W1",
+        "sourcePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "sourceLine": 47,
+        "clause": "2 納音墓庫看何宮〔如水生人庫辰遇財官或祿存尤妙遇 / 遷移耗殺同不美〕",
+        "bacSiEvaluability": "CLEANLY_EVALUABLE_UNDER_NATAL_BAC_SI_HAO_GEOMETRY (no Lộc Tồn / Kình / Đà same-palace requirement; blocked on Hao identity / Phá Quân 化耗 / plate / rights gates)",
+        "impossibleClauseRefs": [],
+        "rulingNeeded": "Resolve Bác Sĩ Hao vs Phá Quân (化耗) identity + source-specific gates (OD-P3-COSTARS / GATE-PLATE-NAJ-03 / GATE-RIGHTS-WIKISOURCE-02 / 祿位 scope)."
+      }
+    ]
+  },
+  "priority6_editionVariantsAndLaVong_GATE04_GATE06": {
+    "editionVariants_GATE_04": {
+      "gateId": "GATE-EDITION-VARIANT-04",
+      "domainContractMandate": "Per docs/tuvi/INTERPRETATION_DOMAIN_CONTRACT.md and AGENTS.md: school/edition disagreements MUST stay visible until Owner decides; NEVER silently suppress Ming W1 or Qing J3 polarity, and NEVER net opposite polarities into a neutral average.",
+      "totalTaggedCellsIn241Queue": 10,
+      "groupA_sixR1CPolarityReversalCells": {
+        "count": 6,
+        "cells": [
+          "dao_hoa:phu_the",
+          "dao_hoa:tu_tuc",
+          "dao_hoa:tai_bach",
+          "dao_hoa:dien_trach",
+          "thien_hinh:phu_the",
+          "thien_hinh:tai_bach"
+        ],
+        "unitIds": [
+          "P2:dao_hoa:phu_the:1",
+          "P2:dao_hoa:tu_tuc:1",
+          "P2:dao_hoa:tai_bach:1",
+          "P2:dao_hoa:dien_trach:1",
+          "P2:thien_hinh:phu_the:1",
+          "P2:thien_hinh:tai_bach:1"
+        ],
+        "qingJ3Witness": {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "line": 99,
+          "clause": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+          "lfSha256": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495",
+          "polarityReading": "若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳 (Đào Hoa / Hình / Sát at Bại–Tuyệt–Không Vong = INAUSPICIOUS 為兇; Auspicious stars Miao/Wang = GOOD 則佳)"
+        },
+        "mingW1Witness": {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lines": "67-69",
+          "clause": "2 宮吉凶若七殺单居福德必為娼婢三看夫君四看子媳\n3 財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不\n4 佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴",
+          "lfSha256": "d4a01e57b28c452ef0fdffdd122ed7ba26582258503e2686e668d71f8b20d1aa",
+          "polarityReading": "若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳 (Đào Hoa / Hình / Sát at Bại–Tuyệt–Không Vong = AUSPICIOUS 為吉; Auspicious stars Miao/Wang = NOT GOOD 不佳)"
+        },
+        "exactTextualReversal": "Direct double polarity inversion: 為吉/不佳 (Ming NAJ W1 卷五上 f32R) <-> 為兇/則佳 (Qing J3 derived-juan3.txt:99).",
+        "ownerDisplayOptions": [
+          {
+            "optionId": "EDVAR-OPT-A_RECOMMENDED_DUAL_EDITION_VISIBLE",
+            "title": "Preserve both Ming W1 and Qing J3 readings explicitly side-by-side in attributed units (or paired edition-tagged units :j3 and :w1)",
+            "complianceWithDomainContract": "FULL — preserves classical disagreement transparently without choosing a winner or netting polarity."
+          },
+          {
+            "optionId": "EDVAR-OPT-B_PRIMARY_EDITION_WITH_MANDATORY_DISCLOSURE",
+            "title": "Designate one edition as primary executable limb with mandatory inline contrary-edition disclosure in cautionVi/detailVi",
+            "complianceWithDomainContract": "CONDITIONAL — requires explicit Owner ruling choosing primary edition and verifying contrary polarity is never hidden."
+          },
+          {
+            "optionId": "EDVAR-OPT-C_FAIL_CLOSED_HOLD",
+            "title": "Keep all 6 polarity-reversal cells UNRESOLVED/WITHHELD until Owner ruling + compound female-palace scope ruling.",
+            "recommendedDefault": true
+          }
+        ]
+      },
+      "groupB_fourVariantNotedCells": {
+        "count": 4,
+        "cells": [
+          {
+            "cell": "thien_dieu:phu_the",
+            "unitId": "P2:thien_dieu:phu_the:1",
+            "cohortId": "BATCH_R1C_TRACK_A_18",
+            "source": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt:14",
+            "clause": "命身相克，則心亂而不閑。玄媼三宮，則邪淫而耽酒。(即天姚星)",
+            "lfSha256": "2abb1e6bc19a30cdb8b3b1653c0d8d54e4d8cce0501439934783fd4b8e5729db",
+            "variantNature": "Terminology & palace-scope variant: 玄媼三宮 glossed as Thiên Diêu + ambiguous \"three palaces\" (三宮) mapping across editions."
+          },
+          {
+            "cell": "thien_hinh:tu_tuc",
+            "unitId": "P2:thien_hinh:tu_tuc:1",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "source": "docs/knowledge/research/knowledge-first-batch-9/juan1-fawei-excerpt.txt:16",
+            "clause": "刑殺守子宮，子難奉老。諸兇照財帛，聚散無常。",
+            "lfSha256": "63ca3bd382890401aa65a73d4c5435a9e5ff698292fbc3a66b1afe499a490433",
+            "variantNature": "Palace-identity ambiguity: 子宮 (Tử Tức palace vs branch Tí) + 刑殺 compound scope (Thiên Hình alone vs Thiên Hình + Sát)."
+          },
+          {
+            "cell": "hong_loan:phu_the",
+            "unitId": "P2:hong_loan:phu_the:1",
+            "cohortId": "BATCH_R2A_W1_AXIS_7",
+            "source": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt:11-12",
+            "clause": "卯上起子逆数之，数到当生太岁支，坐守此宫红鸾位，对宫天喜不差移，\n年少婚姻喜事奇，老人必主丧其妻，三十年前为吉曜，五十年后不相宜。 ",
+            "lfSha256": "4989eb116b5a395ebfc915293fe1a51145f0c37e0af8962a04e0cb4bd1e054ec",
+            "variantNature": "Cross-edition glyph damage & temporal age brackets (30/50 years): WS2:136-137 reads 老人必主丧其妻 vs Ming W1 f79R damaged glyph [喪/喜]其[妻?] (plus minor trailing-space fix noted in W14-WSC-FIND-05)."
+          },
+          {
+            "cell": "thien_hy:phu_the",
+            "unitId": "P2:thien_hy:phu_the:1",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "source": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt:8-9",
+            "clause": "1 對宮天喜不差移　年少婚姻喜事奇　老人必主[喪/喜]其[妻?]\n2 三十年前為吉曜　五十年後不相宜",
+            "lfSha256": "56553e787113a4eaf486ad18262ba79860e7f5906a1a779a5b80b32fd019127c",
+            "variantNature": "Ming W1 f79R gutter damage [喪/喜]其[妻?] (directly inverting 喪 vs 喜!) requiring GATE-PLATE-NAJ-03 paleographer inspection + MDC-D7/1 age-bracket scope."
+          }
+        ]
+      },
+      "additionalCrossReferencedEditionVariantsOutside10QueueTags": [
+        {
+          "cell": "thien_hinh:menh",
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "blocker": "THIEN_HINH_MIAO_REVERSAL (Ming vs Qing Miao/Xian brightness reversal on Thiên Hình)"
+        },
+        {
+          "clause": "J1 〈斗數準繩〉 逢之則喜 vs 逢之則害 (ws-toan-thu-wave13-excerpts.txt:5)",
+          "note": "Flagged in wave12-source-rights-triage.v1.json GATE-EDITION-VARIANT-04 alongside 擎羊耗殺."
+        }
+      ]
+    },
+    "laVongDisputes_GATE_06": {
+      "gateId": "GATE-BRANCH-LOCUS-LAVONG-06",
+      "reusedDiscoveryId": "W14-WSC-FIND-02",
+      "affectedCells": [
+        "thien_la:menh",
+        "dia_vong:menh"
+      ],
+      "affectedUnitIds": [
+        "P2:thien_la:menh:1",
+        "P2:dia_vong:menh:1"
+      ],
+      "cohortId": "BATCH_R2A_W1_AXIS_7",
+      "sourceWitnesses": {
+        "primaryMingW1": {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "lines": "18-19",
+          "text": "9 丑未巨機為值福失陷[此?]月福須輕卯酉不喜逢羊刄辰戌\n10 紫破朝羅網辰休戌囚貪貞陷午宮陰巨不堪稱申宮貪",
+          "lfSha256": "8a77b8ec547dd60dd1bf8962520fc78930c306a36d02891f40350bcda8941851"
+        },
+        "corroboratingQingJ2": {
+          "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+          "line": 14,
+          "text": "      天罗地网遇擎羊，二限冲兮祸患戕，若是命中主星弱，定教一疾梦黄泉。",
+          "lfSha256": "f6786448d2c01bb0bad34cdd20f469261a8e30c25339de8e3dd85e6765a35751"
+        }
+      },
+      "mathematicalGeometryProof": {
+        "engineFile": "backend/src/engine/tuviRules.mjs",
+        "lines": "127-133",
+        "formula": "pha_quan = fixChi(4 - tuViPos)",
+        "coOccupancyBranchesOnly": [
+          2,
+          8
+        ],
+        "coOccupancyBranchNames": [
+          "Sửu",
+          "Mùi"
+        ],
+        "thinTuatAxisBehavior": "When tu_vi is at Thìn (5), pha_quan is strictly at Tuất (11); when tu_vi is at Tuất (11), pha_quan is strictly at Thìn (5) — ALWAYS opposite (diff = 6), NEVER co-occupying Thìn or Tuất.",
+        "verifiedOppositeAxisWitnessesFromWave14": {
+          "thinAxisWithKinhDuong": "1985-03-01 / 1985 Ất witnesses (tu_vi@Thìn + pha_quan@Tuất and vice versa)",
+          "tuatAxisWithKinhDuong": "1981-03-06 h10 g1 (dia_vong + pha_quan + kinh_duong at menh/Tuất; tu_vi + thien_la at opposite thien_di/Thìn)"
+        }
+      },
+      "exactBranchLocusPredicateSemanticsSpec": {
+        "coreDistinction": "Fixed Earthly Branch locus (Thìn = 5 ↔ Thiên La; Tuất = 11 ↔ Địa Võng) vs star entity occupancy (star_present thien_la / dia_vong — in tuviRules.mjs, thien_la is fixed at Thìn=5 and dia_vong is fixed at Tuất=11, so branch_is(menh, 5) ⇔ star_present(menh, thien_la) and branch_is(menh, 11) ⇔ star_present(menh, dia_vong) in natal charts).",
+        "recommendedPostAdoptionPredicateShape": {
+          "P2:thien_la:menh:1 (辰休 — Thìn hưu)": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "thien_la"
+              },
+              {
+                "op": "palace_branch_in",
+                "target": "menh",
+                "branches": [
+                  5
+                ]
+              },
+              {
+                "op": "or",
+                "note": "Strict opposite-axis 朝 across Thìn–Tuất (NEVER same-palace co-occupancy of tu_vi + pha_quan!)",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "tu_vi"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "pha_quan"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "pha_quan"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "tu_vi"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "P2:dia_vong:menh:1 (戌囚 — Tuất tù)": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dia_vong"
+              },
+              {
+                "op": "palace_branch_in",
+                "target": "menh",
+                "branches": [
+                  11
+                ]
+              },
+              {
+                "op": "or",
+                "note": "Strict opposite-axis 朝 across Tuất–Thìn (NEVER same-palace co-occupancy of tu_vi + pha_quan!)",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "tu_vi"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "pha_quan"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "pha_quan"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "tu_vi"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "mandatoryPreEditorialFixesIdentified": [
+          "POLISH-GEOM-01: Remove geometrically impossible phrase \"hoặc đồng độ\" from paragraphs[0] & conditionVi on BOTH thien_la:menh and dia_vong:menh (replace with strict opposite-axis \"đối chiếu qua trục Thìn – Tuất\").",
+          "POLISH-PROV-02: Split corroborating J2:1124 (天羅地網遇擎羊，二限沖兮禍患戕 — temporal MDC-D7/1) out of the natal W1 辰休戌囚 unit so natal W1 units do not remain blocked on MDC-D7/1!",
+          "POLISH-ANCHOR-01: Populate concrete cohostStarIds when split into post-adoption executable units (and clear GATE-PLATE-NAJ-03 on w1_dingju_C.txt:18-19)."
+        ]
+      }
+    }
+  },
+  "priority7_evidenceReadinessProgressionLedger": {
+    "strictInvariantNote": "EVIDENCE-READY !== RELEASE-AUTHORIZED. Every milestone below tracks technical/editorial/evidence readiness ONLY. Actual public release requires: (1) Owner adoption + separate base-move PR, (2) rights/paleographic gate closure where applicable, (3) governed V3 registration, (4) fresh digest-bound b3-release-policy/3 AI editorial review (gemini-4-carbon-high / gemini-4-hydrogen-high), and (5) full regression verification. Claimed released delta in this audit = 0.",
+    "matrixInvariant": {
+      "totalMatrixCells": 948,
+      "releasedBaselineCellsOnMain": 33,
+      "releasedBaselineUnitsOnMain": 34,
+      "unreleasedPipelineCells": 208,
+      "unreleasedPipelineActiveUnits": 211,
+      "totalPipelineCells": 241,
+      "barredQuarantinedUnreachableCells": 43,
+      "remainingNonPipelineMatrixCells": 664,
+      "sumCheck": true
+    },
+    "evidenceReadinessStages": [
+      {
+        "stage": "S0_CURRENT_MAIN_BASELINE",
+        "claimedReleasedCells": 33,
+        "evidenceReadyNonReleasedCells": 20,
+        "cumulativeEvidenceReadyOf241": 53,
+        "detail": "33 cells RELEASED on main (9c8bb9b1). Of the 24 pure-J2 P0 units staged in PR #920, 20 are fully editorial-clean + witness-verified; 4 still carry PR #917 pre-editorial prose defects (van_khuc:no_boc, da_la:tai_bach, loc_ton:tat_ach, da_la:menh) and 2 of the 4 bundled units still carry legacy collapsed predicates."
+      },
+      {
+        "stage": "S1_APPLY_PR920_SURGICAL_PROSE_PATCHES_AND_NORMALIZATION",
+        "deltaEvidenceReadyCells": 4,
+        "cumulativeEvidenceReadyOf241": 57,
+        "claimedReleasedCells": 33,
+        "actor": "Anti 1 (patches supplied in this artifact)",
+        "detail": "Closes the 4 remaining PR #917 prose defects in PR #920 (+4 -> 24/24 P0 pure-J2 units 100% submission-ready pending OD-SUP-TIER1-01 adoption + official Gemini editorial review)."
+      },
+      {
+        "stage": "S2_CLOSE_BATCH_K1_PROSE_AND_J1_VERIFIER",
+        "deltaEvidenceReadyCells": 4,
+        "cumulativeEvidenceReadyOf241": 61,
+        "claimedReleasedCells": 33,
+        "actor": "Anti 1 (technical + \"bán\" patch) -> still gated on OD-SUP-TIER1-01 + GATE-RIGHTS-WIKISOURCE-02",
+        "detail": "With v3Inputs.js:90 namedStars() already DONE at b568cebc, applying the \"bán\" patch on P2:thien_hu:phu_mau:1 and adding the J1/WS-CONTRIB verifier makes all 4 Batch K1 Khốc–Hư cells 100% evidence/code-ready (rights/adoption still required before release)."
+      },
+      {
+        "stage": "S3_CLOSE_P3_OVERLAYS_Q1_FIXTURES_AND_CAT3CD_DEFECTS",
+        "deltaEvidenceReadyCells": 75,
+        "cumulativeEvidenceReadyOf241": 136,
+        "claimedReleasedCells": 33,
+        "actor": "Anti 1 + Anti 2 (no Owner adoption needed to close technical/evidence defects; Owner adoption still required to unlock runtime)",
+        "detail": "Applying Wave 12 editorial overlays (11 cells), refreshing 5/6 Q1 empiricalEntryHead witnesses (10 cells), and fixing CAT3C/3D structural/witness defects (wave12-pipeline-remediation-audit) brings 75/76 P3 cells (all except thien_hinh:menh which needs THIEN_HINH_MIAO_REVERSAL + GATE-RIGHTS-WIKISOURCE-02) to full evidence/witness readiness. Still gated on OD-SUP-TIER1-01 + P3 domain specs (OD-Q1-COSTAR-01, OD-SUP-VERB-HAO-01, OD-SUPBR-EXT-01, OD-P3-COSTARS, MDC-SUPCTX-S4/1, etc.)."
+      },
+      {
+        "stage": "S4_CLOSE_HAO_IDENTITY_AND_LAVONG_DECISION_BRIEFS",
+        "deltaEvidenceReadyCells": 13,
+        "cumulativeEvidenceReadyOf241": 149,
+        "claimedReleasedCells": 33,
+        "actor": "Owner ruling on GATE-P2-HAO-IDENTITY-05 (11 pure-J2 R2C/R2D + 2 WS1 phu_mau) & GATE-BRANCH-LOCUS-LAVONG-06 (2 R2A; plate-gated)",
+        "detail": "With W14-WSC-FIND-01 & W14-WSC-FIND-02 decision briefs delivered here, the 11 pure-J2 Wave 13 Hao cells + 2 WS1 phu_mau Hao cells (13 cells) have complete geometric/witness classification ready for Owner ruling (plus 7 downstream Q2/R1B/R1C Hao cells & 2 R2A La Võng cells that also carry plate/edition/temporal gates)."
+      },
+      {
+        "stage": "S5_HUMAN_PALEOGRAPHER_AND_EDITION_VARIANT_CLOSURE",
+        "deltaEvidenceReadyCells": 43,
+        "cumulativeEvidenceReadyOf241": 192,
+        "claimedReleasedCells": 33,
+        "actor": "Human Paleographer (GATE-PLATE-NAJ-03: 2 HW-02/06 + 35 P4 W1 = 37 cells) + Owner (GATE-EDITION-VARIANT-04: 6 R1C polarity-reversal cells)",
+        "detail": "Clears human plate verification across HW-02/HW-06 (61 -> 63) and 35 P4 NAJ W1 cells, plus Owner display policy on 6 R1C Ming-vs-Qing polarity-reversal cells."
+      },
+      {
+        "stage": "S6_REMAINING_P4_WS_RING_AND_P5_TEMPORAL_D7",
+        "deltaEvidenceReadyCells": 49,
+        "cumulativeEvidenceReadyOf241": 241,
+        "claimedReleasedCells": 33,
+        "actor": "Owner + Engineering (GATE-RIGHTS-WIKISOURCE-02 remaining P4 + MDC-D3/1 + OD-SUP-RING-HOMONYM-01 + OD-SUP-THAN-01 + MDC-D7/1 temporal engine for 11 P5 + 18 cross-tier temporal cells = 29 temporal cells)",
+        "detail": "Brings the remaining P4 classical expansion + P5 temporal D7 Dau Quan cells to complete 241/241 pipeline coverage (still strictly separated from release-authorized until governed adoption + official Gemini editorial review)."
+      }
+    ]
+  },
+  "packageSha256": "6124b8faa64537c5e7dc9d1dc44d3f6d7b2150c1df52a4a66eed38b73b04211c"
+}
