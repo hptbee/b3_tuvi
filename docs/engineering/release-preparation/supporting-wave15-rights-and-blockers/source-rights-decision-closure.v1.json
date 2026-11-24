@@ -1,0 +1,3313 @@
+{
+  "schema": "b3.anti2-wave15-workstream-a-rights-closure/1",
+  "wave": "ANTI2_WAVE_15",
+  "workstream": "WORKSTREAM_A_SOURCE_AND_RIGHTS_DECISION_CLOSURE",
+  "builtAt": "2026-11-24",
+  "repoHeadSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+  "repoMutated": false,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "releaseAuthorized": false,
+  "authenticatedSourcesCount": 0,
+  "clearedRightsCount": 0,
+  "newEditorialApprovalsClaimed": 0,
+  "governanceLock": {
+    "status": "DECISION_READY_CLOSURE_PACKAGE_NOT_YET_AUTHORIZED_BY_OWNER",
+    "notLegalAdvice": "Compiles programmatically verified repository hashes, line spans, edition transmission chains, observed license/platform terms, and INERT Owner/Legal/Human-Paleographer decision templates. Reaches no legal conclusion, grants no copyright clearance, authenticates no historical print edition, and performs no human paleographic sign-off or official Gemini editorial review.",
+    "impersonatesOwnerOrLegalOrPaleographer": false,
+    "reusesWithoutDuplicating": [
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/source-rights-authentication-closure.v1.json",
+        "lfSha256": "615f927b2d1024ff4664356cf01aab7e1e00ca314de8db7f3cdaeac27af3abde",
+        "lineCount": 815,
+        "byteLengthLf": 70749,
+        "pr": "#917",
+        "packageSha256": "1025bb1fe79eca16167cf4dcc8c0702b1f7b8f004e72ff978900f810626adcd2",
+        "advancementNote": "Wave 14 established gate evidence and options; Wave 15 advances all 3 gates to executable Owner/Legal/Paleographer closure packages, full 8-edition provenance matrix, upstream iztro inquiry checklist, sources.json L21 draft diff spec, exact 30-cell WS checklist, and complete 37-cell / 22-locus NAJ W1 human paleographer worksheet."
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave14-authority-readiness/OWNER_APPROVAL_READY_PACKAGE.md",
+        "lfSha256": "6e092ee80dd9ac9bfeb38cb3fc49cc5fb09393657d017a920547cbfc12fd7591",
+        "lineCount": 156,
+        "byteLengthLf": 27060,
+        "pr": "#916"
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/supporting-241-cell-release-readiness-queue.v1.json",
+        "lfSha256": "924a85db0fb1636c7075fda0fbc85f3fcfc63d1117947f2dc18a377b8606cbc4",
+        "lineCount": 12268,
+        "byteLengthLf": 429575,
+        "pr": "#918",
+        "packageSha256": "ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a"
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave14-tier1-batches/tier1-24-pure-j2-staged-batches.v1.json",
+        "lfSha256": "4751dfc015f1ffaae1b15d267fc90b760b85b86982c33f1c164f22fc3ce8d47a",
+        "lineCount": 12643,
+        "byteLengthLf": 536050,
+        "pr": "#920"
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-source-rights-triage.v1.json",
+        "lfSha256": "d729c3262139405ae1efa03f8727e7830ea606760123b2c4fbf5087145c2de01",
+        "lineCount": 1371,
+        "byteLengthLf": 81132,
+        "packageSha256": "bf8ff318d00f1835ca658b7cabf677d1236f25af3ff1f29e2b9d52691d961bdb"
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave13-source-expansion/wave13-source-rights-triage.v1.json",
+        "lfSha256": "af56dcf135093394d7d1bff6832b491327eae4d6abc62665b9e8e6c951f822c6",
+        "lineCount": 66,
+        "byteLengthLf": 2585,
+        "packageSha256": "ea2ae0be04bb2e212535c04fe921976668b6d3abc67c33a2f5f9b49c23cbf5a8"
+      }
+    ]
+  },
+  "fiveWayStatusSeparation": {
+    "enforcedAcrossAllEditionsAndGates": true,
+    "dimensions": [
+      {
+        "index": 1,
+        "id": "reproducibleTranscription",
+        "statusAcrossPackage": "VERIFIED_ON_DISK_AND_PINNED_UPSTREAM_DIGESTS",
+        "definition": "Exact file LF SHA-256, line counts, clause span LF SHA-256, MediaWiki SHA-1, and Git commit blob pins verified programmatically against HEAD 9c8bb9b1."
+      },
+      {
+        "index": 2,
+        "id": "verifiedTextualEvidence",
+        "statusAcrossPackage": "CROSS_COLLATED_WITH_OPEN_VARIANT_AND_PLATE_GATES",
+        "definition": "Cross-edition textual collation across Ming NAJ W1, Qing/Wikisource WS1-WS3, and iztro derived-juan2/3; known copyist corruptions, omissions, and polarity splits explicitly documented."
+      },
+      {
+        "index": 3,
+        "id": "historicalSourceAuthentication",
+        "statusAcrossPackage": "UNRESOLVED",
+        "authenticatedCount": 0,
+        "definition": "Bibliographic and paleographic authentication of physical exemplar, print-block dating, and historical authorship. Remains strictly UNRESOLVED across all 248 V3 records and all 208 unreleased supporting cells."
+      },
+      {
+        "index": 4,
+        "id": "licenseRightsClearance",
+        "statusAcrossPackage": "UNRESOLVED",
+        "clearedCount": 0,
+        "definition": "Legal clearance for public GitHub distribution (EV-GH-REPO visibility=public, license=null) and product derivation. Remains strictly UNRESOLVED across all 248 V3 records and all 208 unreleased supporting cells."
+      },
+      {
+        "index": 5,
+        "id": "editorialApproval",
+        "statusAcrossPackage": "ZERO_NEW_CLAIMED",
+        "newApprovalsClaimed": 0,
+        "definition": "Independent digest-bound Gemini editorial verification under b3-release-policy/3 (gemini-4-carbon-high / gemini-4-hydrogen-high default tier, or gemini-4-carbon-medium escalation tier). Closing a rights or plate gate NEVER substitutes for editorial approval or releases any unit."
+      }
+    ]
+  },
+  "verifiedRepoBaselinePostPR924": {
+    "repoHeadSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+    "v3ReleaseArtifact": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "lineCount": 6234,
+      "byteLengthLf": 1178946,
+      "totalCandidates": 248,
+      "releasedCandidates": 237,
+      "withheldCandidates": 11,
+      "releasedMajorUnits": 203,
+      "releasedMajorCells": 155,
+      "releasedSupportingUnits": 34,
+      "releasedSupportingCells": 33,
+      "releasedByAttributionFamily": {
+        "toanThuJuan2Lineage": 226,
+        "toanThuProsePlusNajW1AiCheck": 1,
+        "toanThuProsePlusNajW1AiCheckUnit": {
+          "candidateId": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ",
+          "cell": "thien_dong:menh"
+        },
+        "tanBienT1": 10,
+        "tanBienT1CellsCount": 9,
+        "tanBienT1Units": [
+          {
+            "candidateId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+            "cell": "giai_than:dien_trach"
+          },
+          {
+            "candidateId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
+            "cell": "giai_than:tai_bach"
+          },
+          {
+            "candidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+            "cell": "thien_khong:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+            "cell": "thai_tue:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+            "cell": "tuong_quan:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+            "cell": "luu_ha:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+            "cell": "luu_ha:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+            "cell": "pha_toai:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+            "cell": "kiep_sat:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+            "cell": "kiep_sat:tat_ach"
+          }
+        ]
+      }
+    },
+    "aiReleaseLedger": {
+      "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+      "lfSha256": "ccc9b58fdc98bb3c8f191d95f91fdbcab33b58a7bf972a4c0e403ce127efddfe",
+      "lineCount": 10182,
+      "byteLengthLf": 462425,
+      "totalEntries": 248,
+      "sourceAuthenticationUnresolvedCount": 248,
+      "rightsUnresolvedCount": 248
+    },
+    "supporting241PipelineByRightsStatus": {
+      "releasedBaselineCells": 33,
+      "unreleasedCandidateCells": 208,
+      "izJ2PrecedentCells": 131,
+      "wsContribGate02Cells": 30,
+      "wsContribGate02Breakdown": {
+        "batchK1Tier1": 4,
+        "downstreamWsCohorts": 26
+      },
+      "najW1PlateGate03Cells": 37,
+      "najW1PlateGate03Breakdown": {
+        "stage4Tier1D": 2,
+        "q3NajW1": 10,
+        "q4J1FaweiW1": 3,
+        "r1bW1J2": 8,
+        "r1cTrackA": 8,
+        "r2aW1Axis": 6,
+        "noteOnMixedOverlap": "thien_hy:phu_the in BATCH_Q4_J1_FAWEI_W1_8 carries sourceRightsStatus=MIXED_EDITION_VARIANT and sourceIds=[NAJ_W1] with GATE-PLATE-NAJ-03 (36 NAJ_W1_PLATE_GATE_03 + 1 MIXED_EDITION_VARIANT NAJ_W1 = 37 total plate-gated cells)."
+      },
+      "mixedEditionVariantTotalCells": 11
+    },
+    "coreGovernancePinnedFiles": [
+      {
+        "path": "docs/knowledge/sources.json",
+        "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+        "lineCount": 368,
+        "byteLengthLf": 18750
+      },
+      {
+        "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+        "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+        "lineCount": 1044,
+        "byteLengthLf": 59500
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+        "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+        "lineCount": 39,
+        "byteLengthLf": 5147
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+        "lfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+        "lineCount": 155,
+        "byteLengthLf": 15347
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+        "lfSha256": "82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "lineCount": 735,
+        "byteLengthLf": 31748
+      },
+      {
+        "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+        "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+        "lineCount": 169,
+        "byteLengthLf": 6910
+      },
+      {
+        "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+        "lfSha256": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331",
+        "lineCount": 335,
+        "byteLengthLf": 14725
+      },
+      {
+        "path": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+        "lfSha256": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+        "lineCount": 374,
+        "byteLengthLf": 15650
+      },
+      {
+        "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+        "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+        "lineCount": 19,
+        "byteLengthLf": 712
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+        "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+        "lineCount": 1818,
+        "byteLengthLf": 71622
+      },
+      {
+        "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+        "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+        "lineCount": 1224,
+        "byteLengthLf": 63724
+      },
+      {
+        "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+        "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a",
+        "lineCount": 980,
+        "byteLengthLf": 57954
+      },
+      {
+        "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md",
+        "lfSha256": "fa209fffb473dcd829f5f6761c42ff772950deeb0f44c4c41a82cfd23f473cc0",
+        "lineCount": 121,
+        "byteLengthLf": 22053
+      }
+    ]
+  },
+  "editionProvenanceAndLineageMatrix": [
+    {
+      "editionKey": "NAJ_W1_Z060_0001",
+      "displayName": "National Archives of Japan (内閣文庫) 子060-0001 — 《新鋟希夷陳先生紫微斗數全書》(Ming 7-Juan Woodblock)",
+      "witnessClass": "PRIMARY_INSTITUTIONAL_DIGITIZATION_WITNESS",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "NAJ-OBJECT",
+        "NAJ-IMAGES",
+        "NAJ-METADATA",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionProvenance": {
+        "institution": "National Archives of Japan (国立公文書館 / 内閣文庫 漢書 子の部, ex-紅葉山文庫)",
+        "callNumber": "子060-0001 (cover slip 漢15856, 冊數 2(2), 函號 子60 1)",
+        "titleLeafAndImprint": "Title leaf v1_f0002: 陳希夷先生著 / 紫微斗數全書 / 南陽堂較梓; 卷之一 opening v1_f0005: 江西負鼎子潘希尹補輯 / 閩關西後裔楊一宇叅閱 / 書林葆和堂葉□□梓行; 7 juan across 2 bound volumes (冊1: 129 IIIF frames img/4468520; 冊2: 137 IIIF frames img/4469314).",
+        "catalogueUrl": "https://www.digital.archives.go.jp/file/1078787",
+        "luoPrefacePresent": false,
+        "printYearVerified": false,
+        "nonIndependentDerivativeWarning": "Internet Archive item IA-20260506_20260506_1217 (853,249,683 bytes) is a derivative re-upload of the exact same NAJ digitization (same Kodak grey scale & X-Rite ColorChecker); NEVER count as an independent witness and NEVER cite IA instead of NAJ-IIIF."
+      },
+      "committedFilesOnDisk": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+          "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+          "lineCount": 44,
+          "byteLengthLf": 4207
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "lfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+          "lineCount": 128,
+          "byteLengthLf": 9507
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "lfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+          "lineCount": 189,
+          "byteLengthLf": 13539
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+          "lineCount": 254,
+          "byteLengthLf": 17653
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+          "lineCount": 227,
+          "byteLengthLf": 16054
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+          "lineCount": 204,
+          "byteLengthLf": 12517
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+          "lfSha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47",
+          "lineCount": 217,
+          "byteLengthLf": 11459
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "lfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+          "lineCount": 177,
+          "byteLengthLf": 10072
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_B.txt",
+          "lfSha256": "5de1f92f894955a62680ccd6622f89ce5de7c881e8fb5250541a088542d486da",
+          "lineCount": 173,
+          "byteLengthLf": 9770
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "lfSha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e",
+          "lineCount": 201,
+          "byteLengthLf": 11870
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "lfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+          "lineCount": 223,
+          "byteLengthLf": 13831
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "lfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+          "lineCount": 110,
+          "byteLengthLf": 6767
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+          "lfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+          "lineCount": 40,
+          "byteLengthLf": 2970
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-3-1/source-conflicts/w1_frames_75_76R_B.txt",
+          "lfSha256": "5a216a81ab4a9566eecf9b74689be2a52cb7686e57cb8333812e1ea46d73c4e2",
+          "lineCount": 80,
+          "byteLengthLf": 5578
+        }
+      ],
+      "supportingMetadataOnDisk": [
+        {
+          "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+          "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+          "lineCount": 169,
+          "byteLengthLf": 6910
+        },
+        {
+          "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+          "lfSha256": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331",
+          "lineCount": 335,
+          "byteLengthLf": 14725
+        },
+        {
+          "path": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+          "lfSha256": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+          "lineCount": 374,
+          "byteLengthLf": 15650
+        }
+      ],
+      "redistributionTermsObserved": {
+        "metadataLicense": "CC0 1.0 Universal (EV-NAJ-ITEM-1078787 sha256 794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b)",
+        "imageSecondaryUse": "Commercial & non-commercial reproduction, modification, and redistribution freely permitted without application (EV-NAJ-SECONDARY-USE sha256 ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e; no share-alike; non-versioned page with standard third-party non-copyright carve-out).",
+        "rawPlateJpegsInGit": false
+      },
+      "attributionRequirements": "Recommended by NAJ secondary-use terms (proposed mandatory B3 policy): 「国立公文書館所蔵」 + title, call number 子060-0001, catalogue URI https://www.digital.archives.go.jp/file/1078787, and explicit disclosure when excerpted/transcribed (modified from original archival images).",
+      "dependentCohorts": {
+        "releasedV3Units": 1,
+        "releasedV3Detail": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ (M3:menh:thien_dong:04a — AI plate check only, expertVerified=false)",
+        "supportingPipelineCells": 37,
+        "supportingPipelineUnits": 38,
+        "supportingBreakdown": {
+          "TIER1D_PLATE_GATED_HW02_HW06_2": 2,
+          "BATCH_Q3_NAJ_W1_10": 10,
+          "BATCH_Q4_J1_FAWEI_W1_8": 3,
+          "BATCH_R1B_W1_J2_10": 8,
+          "BATCH_R1C_TRACK_A_18": 8,
+          "BATCH_R2A_W1_AXIS_7": 6
+        },
+        "chinhTinhCorrectionPlatesNote": "6 additional Chính Tinh W1 plate gates (v2_f0003, v2_f0015, v2_f0017, v2_f0019, v2_f0024, v2_f0031-32/v2_f0044) documented in NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md."
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_14_W1_TXT_FILES_AND_33_NAJ_IIIF_REGIONS",
+        "verifiedTextualEvidence": "AI_VISUAL_READINGS_ONLY_PENDING_HUMAN_PALEOGRAPHER_EXPERT_VERIFIED",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "WS1_REV_7913704",
+      "displayName": "Chinese Wikisource 《紫微斗數全書/卷一》 oldid=7913704",
+      "witnessClass": "SECONDARY_WIKISOURCE_DIGITAL_TRANSCRIPTION",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionProvenance": {
+        "pageTitle": "紫微斗數全書/卷一",
+        "pageId": 342316,
+        "oldid": 7913704,
+        "parentid": 2665454,
+        "revisionTimestamp": "2026-08-07T05:47:26Z",
+        "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+        "fetchedWikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+        "fetchedWikitextLines": 874,
+        "fetchedWikitextBytes": 67698,
+        "renderedHtmlSha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+        "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+        "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history",
+        "basePrintEditionIdentified": false,
+        "luoPrefacePresent": true,
+        "luoPrefaceNote": "Carries === 羅序 === (L5-8, 嘉靖庚戌 1550) — pseudepigraphic per Chen Chao-Yin (2021). Tagged times=清朝; no Page: scans or PD-* template."
+      },
+      "committedFilesOnDisk": [
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+          "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+          "lineCount": 50,
+          "byteLengthLf": 6465,
+          "note": "33 excerpted wikitext lines (1,749 chars) + @@ headers = 51 physical lines"
+        },
+        {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "lineCount": 5,
+          "byteLengthLf": 305
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+          "lfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+          "lineCount": 7,
+          "byteLengthLf": 487
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+          "lfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+          "lineCount": 10,
+          "byteLengthLf": 664
+        },
+        {
+          "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+          "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+          "lineCount": 17,
+          "byteLengthLf": 1416
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+          "lfSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+          "lineCount": 5,
+          "byteLengthLf": 1984
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+          "lfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+          "lineCount": 5,
+          "byteLengthLf": 1401
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+          "lfSha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2",
+          "lineCount": 17,
+          "byteLengthLf": 2772
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+          "lfSha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+          "lineCount": 5,
+          "byteLengthLf": 1158
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+          "lfSha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f",
+          "lineCount": 5,
+          "byteLengthLf": 882
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+          "lfSha256": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0",
+          "lineCount": 5,
+          "byteLengthLf": 1254
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+          "lfSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+          "lineCount": 8,
+          "byteLengthLf": 1917
+        }
+      ],
+      "redistributionTermsObserved": {
+        "contributorLicense": "CC BY-SA 4.0 + GFDL (EV-WMF-TOU sha256 c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832; EV-WS-COPYRIGHT sha256 03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0). Earlier ancestor edits pre-2023-06-07 may carry CC BY-SA 3.0 + GFDL.",
+        "shareAlikeTrigger": "Modifications/additions to contributor text require CC BY-SA 4.0 or later; whether original Vietnamese prose derived from punctuation triggers share-alike is an open LEGAL question."
+      },
+      "attributionRequirements": "Hyperlink/URL to revision 7913704 + page history URL + explicit CC BY-SA 4.0 (earlier edits 3.0) & GFDL license notice and license URLs.",
+      "dependentCohorts": {
+        "releasedV3Units": 0,
+        "supportingWsGate02Cells": 28,
+        "supportingWsGate02Breakdown": {
+          "TIER1_BATCH_K1_WS_4": 4,
+          "downstreamJ1AndQaCells": 24
+        },
+        "mixedEditionVariantAdditionalCells": [
+          "thien_hinh:menh",
+          "thien_dieu:phu_the",
+          "thien_hinh:tu_tuc"
+        ],
+        "wave12NewlyDiscoveredJ1Cells": 29,
+        "wave13J1AndQaCells": 6
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_AND_MEDIAWIKI_SHA1_MATCH",
+        "verifiedTextualEvidence": "CROSS_COLLATED_WITH_DC_IZQA_WS1_AND_W13_CRUX_01_RESOLVED",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "WS2_REV_1963110",
+      "displayName": "Chinese Wikisource 《紫微斗數全書/卷二》 oldid=1963110",
+      "witnessClass": "SECONDARY_WIKISOURCE_DIGITAL_TRANSCRIPTION",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionProvenance": {
+        "pageTitle": "紫微斗數全書/卷二",
+        "pageId": 342317,
+        "oldid": 1963110,
+        "parentid": 1958547,
+        "revisionTimestamp": "2020-09-04T14:06:27Z",
+        "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+        "fetchedWikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+        "fetchedWikitextLines": 1661,
+        "fetchedWikitextBytes": 106736,
+        "renderedHtmlSha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+        "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+        "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history",
+        "basePrintEditionIdentified": false,
+        "pre2023TouNotice": "Revision timestamp 2020-09-04 predates June 7, 2023 WMF ToU update; edits may be licensed under CC BY-SA 3.0 + GFDL (rendered footer displays CC BY-SA 4.0).",
+        "lineageNote": "Reorganized Qing/modern 3-juan structure moving W1 卷四 十二宮訣 into 卷二. Shares simplified digital ancestor with iztro derived-juan2.txt (DC-W2-WS2: 25,445 vs 21,655 Han chars; 4 material 天空 [WS2] vs 地空 [iztro] divergences)."
+      },
+      "committedFilesOnDisk": [
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+          "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+          "lineCount": 160,
+          "byteLengthLf": 11364,
+          "note": "133 excerpted wikitext lines (5,986 chars) + @@ headers = 161 physical lines; covers 0/24 Tier-1 J2 supporting clauses"
+        },
+        {
+          "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+          "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+          "lineCount": 17,
+          "byteLengthLf": 1416,
+          "note": "Lines 16-17 excerpt WS2 oldid=1963110 for dau_quan:menh and hong_loan:phu_the"
+        }
+      ],
+      "redistributionTermsObserved": {
+        "contributorLicense": "CC BY-SA 3.0 / 4.0 + GFDL (pre-2023-06-07 revision under 2014-2023 WMF ToU; current rendered footer displays CC BY-SA 4.0).",
+        "shareAlikeTrigger": "Same CC BY-SA share-alike boundary question as WS1."
+      },
+      "attributionRequirements": "Hyperlink/URL to revision 1963110 + page history URL + explicit CC BY-SA 3.0/4.0 & GFDL license notice and license URLs.",
+      "dependentCohorts": {
+        "releasedV3Units": 0,
+        "supportingWsGate02Cells": 2,
+        "supportingWsGate02List": [
+          "dau_quan:menh",
+          "thien_thuong:no_boc"
+        ],
+        "mixedEditionVariantAdditionalCells": [
+          "hong_loan:phu_the"
+        ],
+        "wave12AnxingDiscoveryCells": 8,
+        "reproducibilityV3RowsBacked": "121 supporting-row citations + SR-C-01/SR-C-02 (WS2 L173-179) across WS1+WS2 qing-excerpts"
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_AND_MEDIAWIKI_SHA1_MATCH",
+        "verifiedTextualEvidence": "CROSS_COLLATED_DC_W2_WS2_4_DIKONG_TIANKONG_DIVERGENCES",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "WS3_REV_2268626",
+      "displayName": "Chinese Wikisource 《紫微斗數全書/卷三》 oldid=2268626",
+      "witnessClass": "SECONDARY_WIKISOURCE_DIGITAL_TRANSCRIPTION",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionProvenance": {
+        "pageTitle": "紫微斗數全書/卷三",
+        "pageId": 342318,
+        "oldid": 2268626,
+        "parentid": 2184808,
+        "revisionTimestamp": "2023-03-15T10:18:42Z",
+        "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+        "fetchedWikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+        "fetchedWikitextLines": 671,
+        "fetchedWikitextBytes": 36720,
+        "renderedHtmlSha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+        "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+        "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history",
+        "basePrintEditionIdentified": false,
+        "pre2023TouNotice": "Revision timestamp 2023-03-15 predates June 7, 2023 WMF ToU update (possible CC BY-SA 3.0 + GFDL).",
+        "lineageNote": "Corresponds to truncated W1 卷五 (stops before 6 closing palaces). Exhibits polarity-reversing split against Ming NAJ W1 v2_f0032R on 〈論男女命同異〉 (為凶/則佳 vs W1 為吉/不佳 — GATE-EDITION-VARIANT-04) and 6 disputed 迭 vs 叠 pairs in DC-IZ3-WS3."
+      },
+      "committedFilesOnDisk": [],
+      "committedFilesNote": "No verbatim WS3 excerpt file committed in qing-excerpts/ (per LICENSE_AND_ATTRIBUTION.md L13); downstream J3 text on disk is iztro-derived derived-juan3.txt (OpenCC s2tw mirror, DC-IZ3-WS3).",
+      "redistributionTermsObserved": {
+        "contributorLicense": "CC BY-SA 3.0 / 4.0 + GFDL (pre-2023-06-07 revision; current footer displays CC BY-SA 4.0).",
+        "shareAlikeTrigger": "Applies if WS3 wikitext is copied directly; currently referenced by MediaWiki oldid + SHA-1 + collation metadata only."
+      },
+      "attributionRequirements": "Hyperlink/URL to revision 2268626 + page history URL + explicit CC BY-SA 3.0/4.0 & GFDL notice whenever excerpted.",
+      "dependentCohorts": {
+        "releasedV3Units": 0,
+        "wave12R1cPolaritySplitCells": 6,
+        "wave12R1cCellList": [
+          "dao_hoa:dien_trach",
+          "dao_hoa:phu_the",
+          "dao_hoa:tai_bach",
+          "dao_hoa:tu_tuc",
+          "thien_hinh:phu_the",
+          "thien_hinh:tai_bach"
+        ],
+        "collationReferenceFor": "derived-juan3.txt (DC-IZ3-WS3)"
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_MEDIAWIKI_SHA1_NO_VERBATIM_EXCERPT_COMMITTED",
+        "verifiedTextualEvidence": "CROSS_COLLATED_WITH_OPEN_POLARITY_REVERSAL_GATE_04",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "IZTRO_DERIVED_JUAN2_JUAN3",
+      "displayName": "SylarLong/iztro Pinned Transcription (ancientBook-2.html -> derived-juan2.txt & derived-juan3.txt)",
+      "witnessClass": "SECONDARY_MODERN_SOFTWARE_DOCS_TRANSCRIPTION",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "IZ-SOFTWARE",
+        "REPO-DISTRIBUTION"
+      ],
+      "editionProvenance": {
+        "upstreamRepo": "https://github.com/SylarLong/iztro",
+        "pinnedCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "upstreamPath": "docs/zh_TW/learn/ancientBook-2.html",
+        "sourcesJsonEditionId": "iztro-juan2-2f00e2ab0c80",
+        "upstreamHtmlSha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+        "upstreamLicenseSha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+        "upstreamReadmeSha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522",
+        "basePrintEditionIdentified": false,
+        "bookVerified": false,
+        "expertVerified": false,
+        "lineageNote": "OpenCC s2tw conversion from simplified digital ancestor shared with WS2/WS3 (DC-W2-WS2: 21,655 Han chars vs WS2 25,445; omits 4,206 Han chars; 4 material 地空 vs 天空 divergences; post-Ming corruptions at J2:559, 598, 718, 790, 806-807)."
+      },
+      "committedFilesOnDisk": [
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "lineCount": 850,
+          "byteLengthLf": 75117,
+          "canonicalRole": "Primary pinned derived-juan2.txt witness",
+          "byteIdenticalDuplicateCopiesInRepo": [
+            "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+            "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/derived-juan2.txt",
+            "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/derived-juan2.txt",
+            "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/derived-juan2.txt"
+          ]
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "lineCount": 570,
+          "byteLengthLf": 36510,
+          "canonicalRole": "Primary pinned derived-juan3.txt witness (HW-06:1 L518 + Batch Q2/P3/R1C J3 spans)"
+        }
+      ],
+      "redistributionTermsObserved": {
+        "conflictSummary": "DIRECT FACIAL CONFLICT: Root MIT LICENSE covers \"this software and associated documentation files\" (Copyright (c) 2023 All Contributors, sha256 e6c7b6e3...48b36), whereas ancientBook-2.html page footer states \"© 2025 iztro.com All rights reserved.\" (sha256 438d8a20...443a).",
+        "runtimeExclusion": "Public v3-release.v1.json ships original Vietnamese prose + provenance notices ONLY; zero raw HTML/JS/transcription dumps shipped to runtime."
+      },
+      "attributionRequirements": "If MIT governs: preserve full MIT copyright & permission notice + commit pin 2f00e2ab0c80. If footer governs: UNKNOWN (written permission required). Dual-notice disclosure proposed under IZTRO-OPT-A.",
+      "dependentCohorts": {
+        "releasedV3Units": 226,
+        "releasedV3Breakdown": {
+          "majorUnits": 202,
+          "supportingUnits": 24
+        },
+        "unreleasedSupportingCells": 131,
+        "unreleasedSupportingBreakdown": {
+          "P0_TIER1_PURE_J2": 24,
+          "P3_EXTENDED_J2_COHORT": 76,
+          "WAVE13_HAO_J2": 11,
+          "P5_TEMPORAL_D7_DAU_QUAN": 11,
+          "P4_Q2_R1B_R1C_J2_J3": 9
+        },
+        "sharedStage4Unit": "P2:thien_ma:phu_the:1 (derived-juan3.txt:518 + derived-juan2.txt:516)"
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_AND_GIT_BLOB_PINNED",
+        "verifiedTextualEvidence": "PARTIALLY_COLLATED_WITH_KNOWN_POST_MING_DRIFT",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "T1_TAN_BIEN_VAN_DANG",
+      "displayName": "T1 — 《Tử Vi Đẩu Số Tân Biên》 by Vân Đằng Thái Thứ Lang (Mid-20th-Century Vietnamese Work)",
+      "witnessClass": "SECONDARY_MODERN_VIETNAMESE_AUTHORED_WORK",
+      "rightsMatrixEntryIds": [
+        "T1-WORK",
+        "T1-ED2012",
+        "T1-PDF2014",
+        "T1-IA2017",
+        "REPO-DISTRIBUTION"
+      ],
+      "nomenclatureDisambiguation": "CRITICAL: \"Vân Đằng\" (Vân Đằng Thái Thứ Lang) is the pen name of the author of T1 (Tử Vi Đẩu Số Tân Biên), NOT V1. V1 is Vũ Tài Lục (Tử Vi Đẩu Số Toàn Thư translation/commentary). Never conflate T1 and V1.",
+      "editionProvenance": {
+        "sourcesJsonId": "thai-thu-lang-tan-bien",
+        "author": "Vân Đằng Thái Thứ Lang (pseudonym; legal identity, death date, and estate unestablished)",
+        "registeredWorkingPdf": "tan-bien-retypeset-277-cover-1956 (277 pp., Adobe InDesign CC 2014 PDF sha256 941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458, 2,202,452 bytes; cover \"SÀI GÒN - 1956\" unauthenticated; NOT committed in repo)",
+        "libraryCatalogRecords": [
+          "Harvard MARC OCLC 41683818 (1981 Đại Nam reprint, 352 pp., notes Saigon: Tín-Đức Thư-xã, 1956)",
+          "EMIC 605898 / HCMC 477358 (2012 NXB Thời đại, Hà Nội, 427 pp., VV 3328/2012, physicalCopyInspected=false)",
+          "IA multipart scan TuViDdauSoTanBien-VDThaiThuLang-DV (2017 upload, no licenseurl)"
+        ],
+        "originalEditionAuthenticated": false
+      },
+      "committedFilesOnDisk": [],
+      "committedArtifactsNote": "Full PDF and text layer are NOT committed. Legacy research tree holds 988 inventoried T1 quotation occurrences (OPTIONS.md) + 3 small PNG glyph crops in docs/knowledge/research/visual-collation/ (RIGHTS_MATRIX T1-PDF2014). Standing rule in sources.json L55: \"Không chép nguyên văn.\"",
+      "redistributionTermsObserved": {
+        "authorRights": "UNKNOWN (modern 20th-century Vietnamese work; pseudonym only; no license observed).",
+        "pdfHostFooter": "EV-TVTH-HOME (sha256 da7e4875d0d90626f51e0f2b7a7376b5171a1a82a271990056645465ec3b6528): \"Copyright @ 2022 by https://tuvithuchanh.com\".",
+        "permittedHandling": "Metadata, locator, and hash pointers ONLY in new files; no new verbatim T1 text."
+      },
+      "attributionRequirements": "UNKNOWN as a license term (no license observed); scholarly attribution to Vân Đằng Thái Thứ Lang + working 277-page PDF section/page does NOT authorize verbatim copying.",
+      "dependentCohorts": {
+        "releasedV3Units": 10,
+        "releasedV3SupportingCells": 9,
+        "releasedV3UnitList": [
+          {
+            "candidateId": "v3u-UDI6Z2lhaV90aGFuOmRpZW5fdHJhY2g6MQ",
+            "cell": "giai_than:dien_trach"
+          },
+          {
+            "candidateId": "v3u-UDI6Z2lhaV90aGFuOnRhaV9iYWNoOjE",
+            "cell": "giai_than:tai_bach"
+          },
+          {
+            "candidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+            "cell": "thien_khong:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+            "cell": "thai_tue:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+            "cell": "tuong_quan:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6MQ",
+            "cell": "luu_ha:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6bHV1X2hhOm1lbmg6Mg",
+            "cell": "luu_ha:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6cGhhX3RvYWk6bWVuaDox",
+            "cell": "pha_toai:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+            "cell": "kiep_sat:menh"
+          },
+          {
+            "candidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+            "cell": "kiep_sat:tat_ach"
+          }
+        ],
+        "engineTableDependencies": [
+          "backend/src/data/starStatus.json (14 major stars)",
+          "OD-CALC-LH-01 Lưu Hà §8.31 table"
+        ],
+        "unreleasedSupporting208Cells": 0
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "EXTERNAL_PDF_SHA256_PINNED_NOT_COMMITTED",
+        "verifiedTextualEvidence": "WORKING_TEXT_READ_IN_V1_PACKET_ORIGINAL_1956_UNCOLLATED",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "V1_VU_TAI_LUC_TOAN_THU",
+      "displayName": "V1 — 《Tử Vi Đẩu Số Toàn Thư》 Translated & Annotated by Vũ Tài Lục (Modern Vietnamese Translation/Commentary)",
+      "witnessClass": "SECONDARY_MODERN_VIETNAMESE_TRANSLATION_AND_COMMENTARY",
+      "rightsMatrixEntryIds": [
+        "V1-TRANSLATION",
+        "V1-ED1973",
+        "V1-PDF",
+        "REPO-DISTRIBUTION"
+      ],
+      "nomenclatureDisambiguation": "V1 is Vũ Tài Lục (Tử Vi Đẩu Số Toàn Thư, translating a Taiwanese Trúc Lâm Ấn Thư Cục Chinese print), NOT Vân Đằng Thái Thứ Lang (who is T1 Tân Biên). Do not conflate V1 with T1, with Quách Ngọc Bội (Toàn Tập), or with Vũ Tài Lục’s own monograph Tử Vi Tinh Điển (OCLC 881383270).",
+      "editionProvenance": {
+        "sourcesJsonId": "vu-tai-luc-toan-thu",
+        "translator": "Vũ Tài Lục (modern Vietnamese translation & commentary; dates/heirs unverified)",
+        "workingPdfNotCommitted": "170-page VNI-encoded PDF served by docsach.edu.vn (sha256 38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b; title page \"NGÂN – HÀ THƯ – XÃ XUẤT – BẢN\", no year; NOT committed in repo)",
+        "libraryCatalogRecords": [
+          "TALIS MARC OL21822991M (Saigon: Ngân Hà, 1973)",
+          "Harvard MARC OCLC 45574480 (Ngân hà thư xã, [n.d.], 341 pp.)",
+          "Dependent edition V2: Đan Long / NXB Thời Đại (Google Books 1hHYEAAAQBAJ, 600 pp., matches V1 verbatim in 6/6 checked snippets — NOT independent)"
+        ],
+        "originalEditionAuthenticated": false
+      },
+      "committedFilesOnDisk": [],
+      "committedArtifactsNote": "Full PDF NOT committed. Legacy research tree holds 849 inventoried V1 occurrences including 139 high-exposure PROJECT_WORDING occurrences flagged for independent paraphrase review (RIGHTS_MATRIX V1-TRANSLATION). Standing rule in sources.json L38: \"Không chép nguyên văn. Bản scan trên mạng không được dùng làm ấn bản đã kiểm.\"",
+      "redistributionTermsObserved": {
+        "translatorRights": "UNKNOWN (modern translation & commentary carry independent copyright layer distinct from underlying classical Quanshu text).",
+        "pdfHostFooter": "EV-DOCSACH-HOME (sha256 2bae6360d22542d6629cdc66abeb6ccc70c897c564c9bde583d27d5f061053e9): \"© 2024 DocSach.edu.vn. All rights reserved.\"",
+        "permittedHandling": "Metadata, locator, and hash pointers ONLY; never count V1/V2 as independent primary witness."
+      },
+      "attributionRequirements": "UNKNOWN as a license term; attribution does not authorize verbatim reuse or close translation paraphrase.",
+      "dependentCohorts": {
+        "releasedV3Units": 0,
+        "unreleasedSupporting208Cells": 0,
+        "legacyResearchAuditExposure": "849 inventoried occurrences / 139 PROJECT_WORDING items requiring independent paraphrase audit under RIGHTS_MATRIX V1-TRANSLATION"
+      },
+      "fiveWayStatus": {
+        "reproducibleTranscription": "EXTERNAL_PDF_SHA256_PINNED_NOT_COMMITTED",
+        "verifiedTextualEvidence": "WORKING_TEXT_READ_NON_INDEPENDENT_OF_TAIWAN_QING_RECENSION",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    },
+    {
+      "editionKey": "W2_AND_DZ1485_CONTROL_LINEAGES",
+      "displayName": "W2 (Late 3-Juan Qing/Modern Digital Quanshu Recension Umbrella) & DZ (1607 萬曆續道藏 DZ1485 《紫微斗數》)",
+      "witnessClass": "RECENSION_FAMILY_UMBRELLA_AND_CLASSICAL_CONTROL_TREATISE",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "IZ-TRANSCRIPTION"
+      ],
+      "subLineages": [
+        {
+          "id": "W2_QING_MODERN_3JUAN_RECENSION",
+          "description": "B3 umbrella label W2 denotes the reorganized 3-juan Qing/modern digital Quanshu transmission (WS1-WS3 + OpenCC s2tw mirrors derived-juan2.txt & derived-juan3.txt) originating via post-1904 Shanghai lithographs (廣益書局 / 校經山房 / 錦章圖書局) and 1958+ Taiwan reprints (竹林 / 集文), carrying the pseudonymous 1550 Luo Hongxian preface.",
+          "committedRepoFiles": [
+            {
+              "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+              "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+              "lineCount": 1224,
+              "byteLengthLf": 63724
+            },
+            {
+              "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+              "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+              "lineCount": 850,
+              "byteLengthLf": 75117
+            },
+            {
+              "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+              "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+              "lineCount": 570,
+              "byteLengthLf": 36510
+            }
+          ],
+          "redistributionAndAttribution": "Governed by the specific modern witness layer copied: IZ-TRANSCRIPTION (GATE-RIGHTS-IZTRO-01) for derived-juan2/3, or WS-CONTRIB (GATE-RIGHTS-WIKISOURCE-02) for WS1-WS3.",
+          "dependentCohorts": "All cohorts listed under IZTRO_DERIVED_JUAN2_JUAN3 and WS1/WS2/WS3 above."
+        },
+        {
+          "id": "DZ_1607_DAOZANG_DZ1485",
+          "description": "Ming Wanli 35 (1607) 《紫微斗數》(3 juan, 萬曆續道藏 DZ1485, 張國祥). Distinct Bazi-hybrid + 十八飛星 treatise (NOT 紫微斗數全書; no Luo preface; 5 occurrences of 天空, 0 of 地空). Toyo Bunko holding 103019720 callNumber III-13-7 (hasImage=false); Chinese Wikisource root 《紫微斗數》 rev=11135824 (2026-10-19T19:11:52Z, external wikitext sha256 223de663bfa45e5421a07f5af8b718d1c725e9ceda1f84e3480e100104e9cf78, external plaintext sha256 d573d930a5e3848586d3c55fa75059b64a9f3d2bb9abb7b593ad4da9ff811c73).",
+          "committedRepoFiles": [],
+          "committedMetadataRef": {
+            "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+            "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+            "lineCount": 1224,
+            "byteLengthLf": 63724
+          },
+          "redistributionAndAttribution": "Zero DZ1485 text committed in repo. If ever excerpted from Wikisource rev=11135824, CC BY-SA 4.0 + GFDL attribution/share-alike applies.",
+          "dependentCohorts": "0 V3 released units and 0 supporting pipeline cells (explicitly EXCLUDED from P2 interpretation by OD-SUP-PAIR-01 & MDC-SUPGRP/1; bibliographic/chronological control only)."
+        }
+      ],
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_PINNED_METADATA_AND_W2_FILES_ON_DISK",
+        "verifiedTextualEvidence": "CROSS_COLLATED_DZ1485_CONFIRMED_DISTINCT_TREATISE",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      }
+    }
+  ],
+  "gateClosurePackages": {
+    "GATE-RIGHTS-IZTRO-01": {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "title": "SylarLong/iztro Pinned Transcription (ancientBook-2.html -> derived-juan2.txt / derived-juan3.txt) MIT vs Page-Footer Rights Closure Package",
+      "status": "AWAITING_OWNER_AND_LEGAL_DECISION",
+      "requiredActor": "OWNER_AND_LEGAL",
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK",
+        "verifiedTextualEvidence": "PARTIALLY_COLLATED_WITH_KNOWN_POST_MING_DRIFT",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      },
+      "impactedScope": {
+        "immediateTier1PureJ2Cells": 24,
+        "tier1MilestoneTransition": "33 -> 57 / 948 supporting cells (after OD-SUP-TIER1-01 adoption + Gemini b3-release-policy/3 approval)",
+        "totalUnreleasedSupportingIzJ2Cells": 131,
+        "existingReleasedV3J2UnitsRegularized": 226,
+        "wave13HaoCells": 11,
+        "stage4SharedUnit": "P2:thien_ma:phu_the:1 (derived-juan3.txt:518 + derived-juan2.txt:516)",
+        "pinnedCommittedFiles": [
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "lineCount": 850,
+            "byteLengthLf": 75117
+          },
+          {
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+            "lineCount": 570,
+            "byteLengthLf": 36510
+          }
+        ]
+      },
+      "pinnedUpstreamConflictEvidence": {
+        "ancientBook2Html": {
+          "evidenceId": "EV-IZTRO-ANCIENTBOOK2",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+          "sha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+          "quotedConflictTerm": "© 2025 iztro.com All rights reserved."
+        },
+        "rootMitLicense": {
+          "evidenceId": "EV-IZTRO-LICENSE",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+          "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+          "quotedGrantTerm": "Copyright (c) 2023 All Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files"
+        },
+        "rootReadme": {
+          "evidenceId": "EV-IZTRO-README",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/README.md",
+          "sha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522"
+        }
+      },
+      "draftOwnerDecisionOptions": [
+        {
+          "optionId": "IZTRO-OPT-A",
+          "status": "DRAFT — NOT YET AUTHORIZED BY OWNER",
+          "disposition": "Owner Risk-Accepted Root MIT Precedence + Dual-Notice Attribution + Forward-Only No-New-Mirror Policy",
+          "immediateEffect": "Unblocks GATE-RIGHTS-IZTRO-01 immediately for 24 pure-J2 Tier-1 cells (33 -> 57 post-adoption/Gemini) + 107 downstream J2 cells + 226 existing V3 J2 units with zero frozen-file churn.",
+          "conditions": [
+            "Preserve full MIT copyright/permission notice alongside explicit disclosure of the conflicting page footer (\"© 2025 iztro.com All rights reserved.\").",
+            "Prohibit committing any new raw iztro HTML/JS or expanded iztro text mirrors forward-only.",
+            "Keep sourceAuthentication=\"UNRESOLVED\" and rights=\"UNRESOLVED\" (Owner risk-acceptance disposition only, not legal clearance)."
+          ]
+        },
+        {
+          "optionId": "IZTRO-OPT-B1",
+          "status": "DRAFT — NOT YET AUTHORIZED BY OWNER",
+          "disposition": "Seek Written Upstream Clarification from SylarLong/iztro Maintainer Confirming MIT Coverage of docs/zh_TW/learn/ancientBook-*.html",
+          "immediateEffect": "Holds formal rights-closure until maintainer written reply is archived with SHA-256 + URL; can optionally run in parallel with IZTRO-OPT-A or pause new J2 registrations pending reply."
+        },
+        {
+          "optionId": "IZTRO-OPT-B2",
+          "status": "DRAFT — NOT YET AUTHORIZED BY OWNER",
+          "disposition": "Migrate J2/J3 Citations Off iztro onto Alternative Witness (Sub-option B2-WS2: Wikisource oldid=1963110 OR Sub-option B2-NAJ: Human-Verified NAJ W1 子060-0001 卷之四)",
+          "immediateEffect": "B2-WS2 shifts 100% of units onto GATE-RIGHTS-WIKISOURCE-02 (CC BY-SA share-alike + 0/24 current on-disk coverage + 4 地空/天空 divergences). B2-NAJ yields cleanest long-term rights/authority (CC0 + NAJ free secondary use) but requires transcribing ~26 卷之四 folios + human expertVerified=true + fresh Gemini reviews on any re-hashed V3 digests."
+        },
+        {
+          "optionId": "IZTRO-OPT-C",
+          "status": "DRAFT — NOT YET AUTHORIZED BY OWNER",
+          "disposition": "Locator + Hash + Offset Replacement (OPTIONS.md Option c) + Original Vietnamese Paraphrase Only",
+          "immediateEffect": "Strips committed raw transcription text from HEAD via frozenOverrides (OPTIONS.md D1-D8 engineering rework); prior commits remain in public Git history (D10) and offline clause verification degrades."
+        }
+      ],
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-RIGHTS-IZTRO-01 (Draft)\nGate: GATE-RIGHTS-IZTRO-01\nBaseline HEAD: 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def\nSelected Option: [IZTRO-OPT-A | IZTRO-OPT-B1 | IZTRO-OPT-B2-WS2 | IZTRO-OPT-B2-NAJ | IZTRO-OPT-C]\nPinned Evidence: EV-IZTRO-ANCIENTBOOK2 sha256=438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a; EV-IZTRO-LICENSE sha256=e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36; EV-IZTRO-README sha256=fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522; derived-juan2.txt lfSha256=b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; derived-juan3.txt lfSha256=bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b.\nScope: 24 Tier-1 pure-J2 supporting cells (33 -> 57 post-adoption/Gemini), 107 additional IZ_J2_PRECEDENT unreleased supporting cells (131 total unreleased), 226 existing released J2 V3 units, and HW-06:1 J3/J2 reference.\nConditions: Preserve dual MIT + footer-conflict notice in LICENSE_AND_ATTRIBUTION addendum; zero new raw iztro mirrors; runtime serves original Vietnamese prose only.\nExplicit Non-Claims: historicalSourceAuthentication remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (Owner engineering/risk disposition, not legal advice); 0 units released without domain adoption + independent Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER GITHUB HANDLE / ISSUE OR PR COMMENT PERMALINK] on [YYYY-MM-DD].",
+      "upstreamInquiryChecklistForSylarLongIztro": {
+        "status": "DRAFT_INQUIRY_CHECKLIST_NOT_YET_SENT",
+        "targetRepository": "https://github.com/SylarLong/iztro",
+        "pinnedCommit": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb",
+        "targetFile": "docs/zh_TW/learn/ancientBook-2.html",
+        "conflictToClarify": "Root LICENSE (MIT, Copyright (c) 2023 All Contributors, covering \"software and associated documentation files\") vs page footer \"© 2025 iztro.com All rights reserved.\"",
+        "checklistItems": [
+          {
+            "id": "IZ-INQ-01",
+            "question": "Does the root MIT LICENSE in SylarLong/iztro cover the classical text pages under docs/zh_TW/learn/ancientBook-*.html as \"associated documentation files\", or does the \"© 2025 iztro.com All rights reserved.\" footer intentionally carve them out of MIT?"
+          },
+          {
+            "id": "IZ-INQ-02",
+            "question": "Is \"© 2025 iztro.com All rights reserved.\" an automatically injected website template footer (e.g., VitePress/Docusaurus chrome) rather than a separate copyright claim over the classical 紫微斗數全書 text?"
+          },
+          {
+            "id": "IZ-INQ-03",
+            "question": "Which upstream digital or printed edition of 紫微斗數全書 was used to produce docs/zh_TW/learn/ancientBook-2.html and ancientBook-3.html (and was OpenCC s2tw conversion applied to a Wikisource or other digital text)?"
+          },
+          {
+            "id": "IZ-INQ-04",
+            "question": "Do you confirm permission (under MIT or an explicit written statement) for an external public research repository to retain bounded classical-text research excerpts (no website HTML/JS/CSS) and publish independent Vietnamese interpretations citing SylarLong/iztro@2f00e2ab0c80?"
+          },
+          {
+            "id": "IZ-INQ-05",
+            "question": "What exact attribution line (copyright holder, license link, commit/URL) do you require if MIT applies?"
+          },
+          {
+            "id": "IZ-INQ-06",
+            "verificationProtocol": "Capture maintainer GitHub response permalink (verifying repo owner/maintainer badge), save exact retrieved response SHA-256 + UTC timestamp, and pin in an Owner-authorized addendum without mutating frozen research files."
+          }
+        ],
+        "draftGithubIssueBody": "DRAFT — NOT YET SENT BY OWNER\n\nTitle: Licensing clarification for classical text pages (`docs/zh_TW/learn/ancientBook-*.html`)\n\nHello @SylarLong and iztro maintainers,\n\nWe reference bounded classical 紫微斗數全書 passages from commit `2f00e2ab0c80b1632e55bc362f2ae26e121245cb` (`docs/zh_TW/learn/ancientBook-2.html`) strictly as research/provenance anchors (no site HTML/JS/CSS or library code is copied; our application serves original Vietnamese prose).\n\nCould you clarify two points so we follow your intended licensing accurately?\n1. Root `LICENSE` is MIT covering \"this software and associated documentation files\", while the rendered HTML page footer carries `© 2025 iztro.com All rights reserved.` Is the footer simply site-template chrome, and do the `ancientBook-*.html` classical text transcriptions fall under the root MIT license?\n2. If known, what base digital/print edition of 紫微斗數全書 was used to prepare `ancientBook-2.html`?\n\nThank you for maintaining iztro!"
+      },
+      "draftLicenseAndAttributionAddendum": {
+        "status": "INERT_DRAFT_SPEC_DO_NOT_APPLY_WITHOUT_OWNER_AUTHORIZATION",
+        "targetFile": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md (or companion docs/knowledge/research/juan2-palace/IZTRO_ATTRIBUTION_ADDENDUM.md)",
+        "currentLicenseAndAttributionLfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+        "draftMarkdownBlock": "<!-- DRAFT — NOT YET AUTHORIZED BY OWNER -->\n## Addendum: SylarLong/iztro Pinned Classical Text Witness (`IZ-TRANSCRIPTION`)\n\n- **Pinned upstream object:** `SylarLong/iztro` commit `2f00e2ab0c80b1632e55bc362f2ae26e121245cb`, `docs/zh_TW/learn/ancientBook-2.html` (`sha256: 438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a`).\n- **Committed derivative research texts:** `docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt` (`lfSha256: b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7`, 850 lines) and `docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt` (`lfSha256: bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b`, 570 lines).\n- **Observed MIT License Notice (`EV-IZTRO-LICENSE`, `sha256: e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36`):**\n  > MIT License — Copyright (c) 2023 All Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to inclusion of the copyright notice and permission notice in all copies or substantial portions.\n- **Observed Facial Conflict Disclosure:** `docs/zh_TW/learn/ancientBook-2.html` separately displays page footer `\"© 2025 iztro.com All rights reserved.\"`. No legal clearance is claimed here; `sourceAuthentication` and `rights` remain `UNRESOLVED` pending Owner/Legal disposition (`OD-RIGHTS-IZTRO-01`).\n- **Segregation Boundary:** No iztro HTML/JS/CSS or runtime code is vendored or served; `backend/src/knowledge/v3Release/v3-release.v1.json` serves independent original Vietnamese prose and provenance disclosures only."
+      }
+    },
+    "GATE-RIGHTS-WIKISOURCE-02": {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "title": "Chinese Wikisource Pinned Revisions (7913704 / 1963110 / 2268626) CC BY-SA 3.0/4.0 + GFDL Closure Package & sources.json L21 Amendment",
+      "status": "AWAITING_OWNER_AND_LEGAL_DECISION",
+      "requiredActor": "OWNER_AND_LEGAL",
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_AND_MEDIAWIKI_SHA1_MATCH",
+        "verifiedTextualEvidence": "CROSS_COLLATED_WITH_OPEN_GATE_04_AND_DC_IZQA_WS1",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      },
+      "draftSourcesJsonLine21AmendmentSpec": {
+        "status": "INERT_DRAFT_SPEC_NOT_YET_AUTHORIZED_BY_OWNER",
+        "targetFile": "docs/knowledge/sources.json",
+        "currentFileLfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+        "targetSourceId": "ziwei-quanshu-tradition",
+        "targetLineNumber": 21,
+        "verifiedCurrentLine21Text": "      \"copyrightNotes\": \"Không chép nguyên văn.\"",
+        "verifiedCurrentLine21Sha256": "2fc2c2e8b4e0df2f0f98e5e4f989ae12c03cdc470d81342f0423934d2d56c84f",
+        "verifiedCurrentObjectLines7To22Sha256": "42daa808220c4af1683f7c162640f5adcf456ffd26b4146c9fd3a9c0acddace0",
+        "proposedDraftReplacementLine21": "      \"copyrightNotes\": \"Không chép nguyên văn từ các sách Việt ngữ hiện đại (T1/V1/H1). Đối với cổ thư chữ Hán 紫微斗數全書, các đoạn trích nghiên cứu giới hạn từ bản phiên chép Wikisource (oldid=7913704/1963110/2268626) được tách biệt hoàn toàn trong thư mục nghiên cứu kèm thông báo CC BY-SA 4.0 (bản sửa trước 2023-06-07 có thể áp dụng CC BY-SA 3.0) + GFDL và URL lịch sử trang; không sao chép vào runtime; sourceAuthentication và rights vẫn giữ UNRESOLVED.\"",
+        "optionalDraftEditionsAppendSpec": [
+          {
+            "editionId": "wikisource-quanshu-j1-7913704",
+            "sourceId": "ziwei-quanshu-tradition",
+            "documentType": "pinned_wikisource_revision",
+            "documentUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history",
+            "revisionTimestamp": "2026-08-07T05:47:26Z",
+            "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+            "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+            "observedLicense": "CC BY-SA 4.0 + GFDL (earlier edits may be CC BY-SA 3.0 + GFDL)",
+            "authenticated": false,
+            "originalEditionAuthenticated": false,
+            "bookVerified": false,
+            "expertVerified": false
+          },
+          {
+            "editionId": "wikisource-quanshu-j2-1963110",
+            "sourceId": "ziwei-quanshu-tradition",
+            "documentType": "pinned_wikisource_revision",
+            "documentUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history",
+            "revisionTimestamp": "2020-09-04T14:06:27Z",
+            "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+            "wikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+            "observedLicense": "CC BY-SA 3.0 / 4.0 + GFDL (pre-2023-06-07 ToU)",
+            "authenticated": false,
+            "originalEditionAuthenticated": false,
+            "bookVerified": false,
+            "expertVerified": false
+          },
+          {
+            "editionId": "wikisource-quanshu-j3-2268626",
+            "sourceId": "ziwei-quanshu-tradition",
+            "documentType": "pinned_wikisource_revision",
+            "documentUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history",
+            "revisionTimestamp": "2023-03-15T10:18:42Z",
+            "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+            "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+            "observedLicense": "CC BY-SA 3.0 / 4.0 + GFDL (pre-2023-06-07 ToU)",
+            "authenticated": false,
+            "originalEditionAuthenticated": false,
+            "bookVerified": false,
+            "expertVerified": false
+          }
+        ],
+        "guardrailNote": "Do NOT alter line 38 (vu-tai-luc-toan-thu), line 55 (thai-thu-lang-tan-bien), or line 80 (nguyen-phat-loc-ham-so); modern Vietnamese sources remain strictly \"Không chép nguyên văn.\""
+      },
+      "segregatedAttributionNoticeBlockDraft": {
+        "status": "INERT_DRAFT_NOTICE_NOT_YET_AUTHORIZED_BY_OWNER",
+        "targetLocations": [
+          "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+          "docs/knowledge/research/supporting-stars-c2/evidence/ (companion NOTICE.md for qing-ku-xu.txt)",
+          "docs/knowledge/research/supporting-wave13-classical-excerpts/ (companion NOTICE.md for ws-toan-thu-wave13-excerpts.txt)",
+          "docs/engineering/release-preparation/supporting-five-foundation/evidence/ (companion NOTICE.md for qing-hinh.txt & qing-dieu.txt)"
+        ],
+        "pinnedRevisions": [
+          {
+            "chapter": "紫微斗數全書/卷一",
+            "oldid": 7913704,
+            "timestamp": "2026-08-07T05:47:26Z",
+            "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+            "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+            "renderedSha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+            "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history"
+          },
+          {
+            "chapter": "紫微斗數全書/卷二",
+            "oldid": 1963110,
+            "timestamp": "2020-09-04T14:06:27Z",
+            "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+            "wikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+            "renderedSha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+            "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history"
+          },
+          {
+            "chapter": "紫微斗數全書/卷三",
+            "oldid": 2268626,
+            "timestamp": "2023-03-15T10:18:42Z",
+            "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+            "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+            "renderedSha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+            "revisionUrl": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+            "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history"
+          }
+        ],
+        "readyToCopyAttributionBlock": "<!-- DRAFT — NOT YET AUTHORIZED BY OWNER -->\nSegregated Classical Research Excerpts — Chinese Wikisource Attribution & License Notice:\nSource: 紫微斗數全書 — 卷一 (oldid=7913704, 2026-08-07T05:47:26Z, MediaWiki sha1 b13e1db340af484c5d740ddd6f47d9dc0cdae206), 卷二 (oldid=1963110, 2020-09-04T14:06:27Z, MediaWiki sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400), 卷三 (oldid=2268626, 2023-03-15T10:18:42Z, MediaWiki sha1 c66d7a54e31beb557e106c27f4a3d5d93cd7371f), from Chinese Wikisource (https://zh.wikisource.org/), by the Wikisource contributors listed in each page's revision history:\n- 卷一: https://zh.wikisource.org/w/index.php?oldid=7913704 | History: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history\n- 卷二: https://zh.wikisource.org/w/index.php?oldid=1963110 | History: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history\n- 卷三: https://zh.wikisource.org/w/index.php?oldid=2268626 | History: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history\nLicense: Contributor text, punctuation, headings, and wiki markup are licensed under Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/) and GNU Free Documentation License (https://www.gnu.org/copyleft/fdl.html). Edits made prior to June 7, 2023 (including rev 1963110 and rev 2268626) were contributed under earlier Wikimedia Terms of Use and may be licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) and GFDL. No PD-* template was observed on these revisions; underlying base print edition is unidentified and unauthenticated.\nSegregation: Verbatim excerpts are strictly segregated in research directories and are NOT shipped to runtime JSON.",
+        "shareAlikeBoundaryQuestionsForLegalReview": [
+          {
+            "id": "WS-LEG-01",
+            "question": "Does a contributor transcription and modern punctuation of a classical pre-modern Chinese treatise (with no observed PD-* template and an unidentified base print edition) create copyrightable expression under applicable law, thereby making CC BY-SA 3.0/4.0 conditions legally binding?"
+          },
+          {
+            "id": "WS-LEG-02",
+            "question": "In a public GitHub repository with no root LICENSE file (EV-GH-REPO visibility=public, license=null), is strict directory segregation plus full CC BY-SA 3.0/4.0 + GFDL notice sufficient to avoid \"Adaptation\" / ShareAlike taint on surrounding codebase and original Vietnamese prose (WS-OPT-A)?"
+          },
+          {
+            "id": "WS-LEG-03",
+            "question": "If original Vietnamese interpretive prose is authored while reading Wikisource contributor punctuation (without copying verbatim Chinese wikitext), could a court treat that Vietnamese prose as an adaptation requiring CC BY-SA 4.0 licensing of those specific runtime units (WS-OPT-B safe harbor)?"
+          },
+          {
+            "id": "WS-LEG-04",
+            "question": "For pre-2023-06-07 revisions (WS2 rev=1963110, WS3 rev=2268626), does upward compatibility from CC BY-SA 3.0 to CC BY-SA 4.0 fully satisfy downstream licensing when both 3.0 and 4.0 URLs are preserved in the attribution block?"
+          },
+          {
+            "id": "WS-LEG-05",
+            "question": "Because Wikimedia ToU warns that imported third-party text may carry additional upstream restrictions and no import/talk notice was observed, what residual risk exists if a Wikisource contributor imported text from a modern Taiwanese typeset edition?"
+          }
+        ]
+      },
+      "cohortChecklist30Total": {
+        "totalCells": 30,
+        "tier1BatchK1Count": 4,
+        "downstreamWsCohortCount": 26,
+        "tier1MilestoneTransition": "57 -> 61 / 948 supporting cells (Batch K1 Khốc-Hư after OD-SUP-TIER1-01 + GATE-RIGHTS-WIKISOURCE-02 + J1 verifier + Gemini approval)",
+        "cellsByCohortCount": {
+          "TIER1_BATCH_K1_WS_4": 4,
+          "CAT3D_EXT_BLOCKERS_59": 1,
+          "BATCH_R2B_QING_TAIZUO_DAUQUAN_5": 5,
+          "BATCH_R1A_QING_QA_10": 10,
+          "BATCH_Q4_J1_FAWEI_W1_8": 4,
+          "BATCH_R1C_TRACK_A_18": 3,
+          "BATCH_R2C_DAI_HAO_6": 1,
+          "BATCH_R2D_TIEU_HAO_7": 1,
+          "BATCH_Q2_J2_J3_10": 1
+        },
+        "cells": [
+          {
+            "cell": "thien_hu:menh",
+            "unitIds": [
+              "P2:thien_hu:menh:1"
+            ],
+            "priorityTier": "P1_NEAR_TERM_57_TO_61",
+            "cohortId": "TIER1_BATCH_K1_WS_4",
+            "group": "TIER1_BATCH_K1",
+            "sourceIds": [
+              "TOAN_THU_J1_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "committedFileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+            "extraBlockingGates": [
+              "GATE-RIGHTS-WIKISOURCE-02"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_hu:phu_mau",
+            "unitIds": [
+              "P2:thien_hu:phu_mau:1"
+            ],
+            "priorityTier": "P1_NEAR_TERM_57_TO_61",
+            "cohortId": "TIER1_BATCH_K1_WS_4",
+            "group": "TIER1_BATCH_K1",
+            "sourceIds": [
+              "TOAN_THU_J1_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "committedFileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+            "extraBlockingGates": [
+              "GATE-RIGHTS-WIKISOURCE-02"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_khoc:menh",
+            "unitIds": [
+              "P2:thien_khoc:menh:1"
+            ],
+            "priorityTier": "P1_NEAR_TERM_57_TO_61",
+            "cohortId": "TIER1_BATCH_K1_WS_4",
+            "group": "TIER1_BATCH_K1",
+            "sourceIds": [
+              "TOAN_THU_J1_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "committedFileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+            "extraBlockingGates": [
+              "GATE-RIGHTS-WIKISOURCE-02"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_khoc:phu_mau",
+            "unitIds": [
+              "P2:thien_khoc:phu_mau:1"
+            ],
+            "priorityTier": "P1_NEAR_TERM_57_TO_61",
+            "cohortId": "TIER1_BATCH_K1_WS_4",
+            "group": "TIER1_BATCH_K1",
+            "sourceIds": [
+              "TOAN_THU_J1_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "committedFileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+            "extraBlockingGates": [
+              "GATE-RIGHTS-WIKISOURCE-02"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_dieu:menh",
+            "unitIds": [
+              "P2:thien_dieu:menh:1"
+            ],
+            "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+            "cohortId": "CAT3D_EXT_BLOCKERS_59",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "toan-thu-qing-qa-iztro-digital"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+            "committedFileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+            "lineStart": 3,
+            "lineEnd": 6,
+            "spanLfSha256": "4efec789d5baa3e27e8e761263ce1f45b27dcf3d00332df986d620b596ee97a3",
+            "extraBlockingGates": [
+              "OD-SUP-THAN-01#Q1b",
+              "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE",
+              "SUPPORTING_TOAN_THU_QA_SOURCE_FAMILY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bat_toa:menh",
+            "unitIds": [
+              "P2:bat_toa:menh:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WIKISOURCE_J1"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "committedFileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineStart": 9,
+            "lineEnd": 9,
+            "spanLfSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+            "extraBlockingGates": [
+              "COHOST_AND_BRIGHTNESS_PREREQUISITES",
+              "PAIR_TAM_THAI_BAT_TOA_DEPENDENCY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "tam_thai:menh",
+            "unitIds": [
+              "P2:tam_thai:menh:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WIKISOURCE_J1"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "committedFileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineStart": 9,
+            "lineEnd": 9,
+            "spanLfSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+            "extraBlockingGates": [
+              "COHOST_AND_BRIGHTNESS_PREREQUISITES",
+              "PAIR_TAM_THAI_BAT_TOA_DEPENDENCY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bach_ho:phu_the",
+            "unitIds": [
+              "P2:bach_ho:phu_the:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "committedFileLfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+            "extraBlockingGates": [
+              "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
+              "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+              "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bach_ho:thien_di",
+            "unitIds": [
+              "P2:bach_ho:thien_di:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+            "committedFileLfSha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "fbaf63d895ab9b613bf0495f40463ef6739be4e0196d23ed9e3c2818a0904244",
+            "extraBlockingGates": [
+              "COSTAR_HOA_TINH_LINH_TINH",
+              "HOST_CU_MON_OPPOSITE_PALACE_AND_NO_TU_VI_SUPPRESSION",
+              "OPEN_DUIGONG_JUMEN_ANY_PALACE_VS_MENH_THIEN_DI"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "dieu_khach:phu_the",
+            "unitIds": [
+              "P2:dieu_khach:phu_the:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "committedFileLfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+            "extraBlockingGates": [
+              "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
+              "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+              "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "hong_loan:menh",
+            "unitIds": [
+              "P2:hong_loan:menh:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+            "committedFileLfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+            "lineStart": 3,
+            "lineEnd": 6,
+            "spanLfSha256": "4efec789d5baa3e27e8e761263ce1f45b27dcf3d00332df986d620b596ee97a3",
+            "extraBlockingGates": [
+              "COSTAR_THIEN_DIEU_AT_SHEN_MING",
+              "OD_SUP_THAN_01_SHEN_MING_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "tam_thai:quan_loc",
+            "unitIds": [
+              "P2:tam_thai:quan_loc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+            "committedFileLfSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4",
+            "extraBlockingGates": [
+              "KUIYUE_SANTAI_HUI_JIXING_COMBINATOR",
+              "ZIWEI_COHOST_AND_QUAN_LOC_SHEN_MING_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "tang_mon:phu_the",
+            "unitIds": [
+              "P2:tang_mon:phu_the:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "committedFileLfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+            "extraBlockingGates": [
+              "HOST_THAI_AM_WIFE_STAR_SHIHUI_SHOUZHI",
+              "MOURNING_TRIAD_BACH_HO_TANG_DIEU_SCOPE",
+              "UNSTATED_PALACE_WIFE_STAR_VS_PHU_THE_PALACE_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_hinh:dien_trach",
+            "unitIds": [
+              "P2:thien_hinh:dien_trach:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "committedFileLfSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc",
+            "extraBlockingGates": [
+              "COMPOUND_PALACE_DIEN_TRACH_PHU_MAU",
+              "COSTAR_THAT_SAT_LIEM_TRINH_AND_HINH_IDENTITY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_ma:menh",
+            "unitIds": [
+              "P2:thien_ma:menh:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_J1_WS1"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+            "committedFileLfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+            "lineStart": 12,
+            "lineEnd": 12,
+            "spanLfSha256": "9a20553986b857f340b5841768cecfa239dbcb91dc4f0097a823f185e6dad520",
+            "extraBlockingGates": [
+              "COSTAR_LOC_TON_TU_PHU_XUONG_KHUC",
+              "OD_SUP_THAN_01_Q1B_SHEN_MING"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_ma:quan_loc",
+            "unitIds": [
+              "P2:thien_ma:quan_loc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1C_TRACK_A_18",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+            "committedFileLfSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4",
+            "extraBlockingGates": [
+              "COSTAR_TU_VI_TA_HUU_THIEN_TUONG_LOC_MA",
+              "QUAN_LOC_SHEN_MING_AND_SHENG_XIANG_KONG_WANG_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_ma:tai_bach",
+            "unitIds": [
+              "P2:thien_ma:tai_bach:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1C_TRACK_A_18",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+            "committedFileLfSha256": "24208b1dd0e89e506a59d963979569def85c81e04b96c59ae98517ff52ead2f0",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "da317dc05d90789e7c9cec5d979fec3be122e8c80a0b43c7df9aecda8363ba33",
+            "extraBlockingGates": [
+              "CAI_BO_GONG_ZHU_GOVERNS_VS_OCCUPIES_TAI_BACH",
+              "COSTAR_VU_KHUC_AND_LOC_MA_JIAO_CHI"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "tieu_hao:thien_di",
+            "unitIds": [
+              "P2:tieu_hao:thien_di:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1C_TRACK_A_18",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+            "committedFileLfSha256": "cba30372363c78feb47803cfb042e16906e0c492dc331e610c61ec6b18241ae6",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "27e1c9b3b3562251197db8c6cf286a24a59da9ef76ed7bdf2ebd375b8f874ecc",
+            "extraBlockingGates": [
+              "COSTAR_THAT_SAT_AND_LIEM_TRINH_TU_TINH",
+              "HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_hinh:huynh_de",
+            "unitIds": [
+              "P2:thien_hinh:huynh_de:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+            "committedFileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69",
+            "extraBlockingGates": [
+              "OD_SUP_THAN_01_KIN_CLAUSE_SCOPE",
+              "PALACE_PAIR_PARENTS_SIBLINGS_SPLIT"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_hinh:phu_mau",
+            "unitIds": [
+              "P2:thien_hinh:phu_mau:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+            "committedFileLfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "5038ef9cbaa6454ed7c639838fd9dbe71d60ca967cf65009d04de53c5ffc9e69",
+            "extraBlockingGates": [
+              "OD_SUP_THAN_01_KIN_CLAUSE_SCOPE",
+              "PALACE_PAIR_PARENTS_SIBLINGS_SPLIT"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bat_toa:tu_tuc",
+            "unitIds": [
+              "P2:bat_toa:tu_tuc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+            "committedFileLfSha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "92dcbc950149a575b8e03b8f0a3a24cd8d49ab0eeb36cae44bbe3c063987de71",
+            "extraBlockingGates": [
+              "BAT_TOA_SOLO_VS_PAIR_AND_MING_COLLATION",
+              "THAI_DUONG_COHOST_AND_MIAOWANG_PREREQUISITE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "dai_hao:phu_mau",
+            "unitIds": [
+              "P2:dai_hao:phu_mau:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2C_DAI_HAO_6",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WIKISOURCE_J1"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "committedFileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "ad3c5a28b5726c6232b09d18ed9167a79d0d100542cb14385ae92e80d4816c9b",
+            "extraBlockingGates": [
+              "COHOST_DA_LA_AND_LIEM_TRINH_TU_TINH",
+              "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_hinh:tat_ach",
+            "unitIds": [
+              "P2:thien_hinh:tat_ach:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+            "committedFileLfSha256": "4c503875b071325bc67685b88b38bc166796b03c5456542060d4b1bbb0c2716c",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "5491cfa6e5aaa75a674ea1ffb1af386e3dacfb42aa5bc4b97c1f9081cfa6027a",
+            "extraBlockingGates": [
+              "COSTAR_CU_MON_AND_HOA_KY",
+              "HINH_STAR_VS_KINH_DUONG_HOA_HINH_IDENTITY"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "tieu_hao:phu_mau",
+            "unitIds": [
+              "P2:tieu_hao:phu_mau:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2D_TIEU_HAO_7",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WIKISOURCE_J1"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "committedFileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "ad3c5a28b5726c6232b09d18ed9167a79d0d100542cb14385ae92e80d4816c9b",
+            "extraBlockingGates": [
+              "COHOST_DA_LA_AND_LIEM_TRINH_TU_TINH",
+              "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bach_ho:phu_mau",
+            "unitIds": [
+              "P2:bach_ho:phu_mau:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_Q2_J2_J3_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "committedFileLfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+            "extraBlockingGates": [
+              "HOST_THAI_AM_XIAN_SHIHUI",
+              "TEMPORAL_LIU_NIAN_BACH_HO"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "bach_ho:quan_loc",
+            "unitIds": [
+              "P2:bach_ho:quan_loc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+            "committedFileLfSha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "f46a46152d917d98dcb929a93cf484be9718f3dd83ddfc66cdeafd0f823bbcc5",
+            "extraBlockingGates": [
+              "HOST_LIEM_TRINH_QUAN_LOC_SHEN_MING_SCOPE",
+              "NATAL_VS_LIU_NIAN_BACH_HO",
+              "UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE",
+              "XIAN_FENG_TEMPORAL_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "dau_quan:menh",
+            "unitIds": [
+              "P2:dau_quan:menh:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WIKISOURCE_J2"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷二",
+            "wikisourceOldid": 1963110,
+            "pre2023TouEditRisk": true,
+            "committedFilePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "committedFileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineStart": 16,
+            "lineEnd": 17,
+            "spanLfSha256": "503e9b678de22016bf326153763972de0b58faf8dfba1183751a166ebae5adc5",
+            "extraBlockingGates": [
+              "D7_TEMPORAL_DAU_QUAN_OVERPASS_SCOPE",
+              "GENERAL_TRANSIT_RULE_AT_END_OF_MENH_SECTION"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "quan_phu_f9:quan_loc",
+            "unitIds": [
+              "P2:quan_phu_f9:quan_loc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt",
+            "committedFileLfSha256": "a1f7d6123d4f72973ca9d0974ff3370757d8319620c2d0fa2123473b48fbcf6f",
+            "lineStart": 3,
+            "lineEnd": 3,
+            "spanLfSha256": "f46a46152d917d98dcb929a93cf484be9718f3dd83ddfc66cdeafd0f823bbcc5",
+            "extraBlockingGates": [
+              "HOST_LIEM_TRINH_NOT_MIAO_WANG_QUAN_LOC_SCOPE",
+              "NATAL_VS_LIU_NIAN_QUAN_PHU",
+              "UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thai_tue:phu_mau",
+            "unitIds": [
+              "P2:thai_tue:phu_mau:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_R1A_QING_QA_10",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_QING_QA"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷一",
+            "wikisourceOldid": 7913704,
+            "pre2023TouEditRisk": false,
+            "committedFilePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+            "committedFileLfSha256": "d1ff5b49e6eb8730c2f4a5d52485ca05e0b6c1674b47ef3e59cfc738abf94efb",
+            "lineStart": 5,
+            "lineEnd": 5,
+            "spanLfSha256": "46f29ed057308c743c9e9ef3b6b038036b78548b6b3e441254570d859060a8ec",
+            "extraBlockingGates": [
+              "HOST_THAI_AM_XIAN_SHIHUI",
+              "TEMPORAL_LIU_NIAN_THAI_TUE"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          },
+          {
+            "cell": "thien_thuong:no_boc",
+            "unitIds": [
+              "P2:thien_thuong:no_boc:1"
+            ],
+            "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+            "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+            "group": "DOWNSTREAM_WS_COHORT",
+            "sourceIds": [
+              "TOAN_THU_WS2"
+            ],
+            "wikisourceChapter": "紫微斗數全書/卷二",
+            "wikisourceOldid": 1963110,
+            "pre2023TouEditRisk": true,
+            "committedFilePath": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "committedFileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+            "lineStart": 37,
+            "lineEnd": 37,
+            "spanLfSha256": "7d4baeee5f1bf12e3405cd302b25b8ef399e6a9cd6e68e61d9ed0fe9842349d3",
+            "extraBlockingGates": [
+              "FIXED_SEAT_CLAMP_AND_SHEN_SUI_JIA"
+            ],
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "editorialApprovalStatus": "REVIEW_NOT_PERFORMED"
+          }
+        ],
+        "additionalMixedEditionVariantCrossReference": {
+          "count": 10,
+          "note": "Ten additional MIXED_EDITION_VARIANT cells (1 CAT3D thien_hinh:menh, 2 J1_FAWEI thien_dieu:phu_the & thien_hinh:tu_tuc, 6 R1C J3 polarity-split cells, 1 R2A WS2 hong_loan:phu_the) also reference Wikisource/Qing-QA/J3 witnesses alongside GATE-EDITION-VARIANT-04.",
+          "cells": [
+            {
+              "cell": "thien_hinh:menh",
+              "unitIds": [
+                "P2:thien_hinh:menh:1"
+              ],
+              "cohortId": "CAT3D_EXT_BLOCKERS_59",
+              "sourceIds": [
+                "toan-thu-qing-qa-iztro-digital"
+              ],
+              "ownerActionsRequired": [
+                "OD-SUP-TIER1-01 (scope-003)",
+                "GATE-RIGHTS-WIKISOURCE-02",
+                "OD-SUP-THAN-01",
+                "THIEN_HINH_MIAO_REVERSAL"
+              ]
+            },
+            {
+              "cell": "thien_dieu:phu_the",
+              "unitIds": [
+                "P2:thien_dieu:phu_the:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J1_FAWEI"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "thien_hinh:tu_tuc",
+              "unitIds": [
+                "P2:thien_hinh:tu_tuc:1"
+              ],
+              "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+              "sourceIds": [
+                "TOAN_THU_J1_FAWEI"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04",
+                "OD-P3-COSTARS",
+                "OD-SUP-TIER1-01 (scope-003)"
+              ]
+            },
+            {
+              "cell": "dao_hoa:dien_trach",
+              "unitIds": [
+                "P2:dao_hoa:dien_trach:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "dao_hoa:phu_the",
+              "unitIds": [
+                "P2:dao_hoa:phu_the:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "dao_hoa:tai_bach",
+              "unitIds": [
+                "P2:dao_hoa:tai_bach:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "dao_hoa:tu_tuc",
+              "unitIds": [
+                "P2:dao_hoa:tu_tuc:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "thien_hinh:phu_the",
+              "unitIds": [
+                "P2:thien_hinh:phu_the:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "thien_hinh:tai_bach",
+              "unitIds": [
+                "P2:thien_hinh:tai_bach:1"
+              ],
+              "cohortId": "BATCH_R1C_TRACK_A_18",
+              "sourceIds": [
+                "TOAN_THU_J3"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04"
+              ]
+            },
+            {
+              "cell": "hong_loan:phu_the",
+              "unitIds": [
+                "P2:hong_loan:phu_the:1"
+              ],
+              "cohortId": "BATCH_R2A_W1_AXIS_7",
+              "sourceIds": [
+                "TOAN_THU_WIKISOURCE_J2"
+              ],
+              "ownerActionsRequired": [
+                "GATE-EDITION-VARIANT-04",
+                "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+              ]
+            }
+          ]
+        }
+      },
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-RIGHTS-WIKISOURCE-02 (Draft)\nGate: GATE-RIGHTS-WIKISOURCE-02\nBaseline HEAD: 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def\nSelected Option: [WS-OPT-A (Segregated CC BY-SA Notice + sources.json L21 Amendment) | WS-OPT-B (Dual-Mark WS-Backed VI Units CC BY-SA 4.0) | WS-OPT-C (Locator+Hash-Only Fallback)]\nPinned Evidence: EV-WS1-RENDER oldid=7913704 sha256=77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec (MediaWiki sha1=b13e1db340af484c5d740ddd6f47d9dc0cdae206); EV-WS2-RENDER oldid=1963110 sha256=747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f (sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400); EV-WS3-RENDER oldid=2268626 sha256=4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4 (sha1=c66d7a54e31beb557e106c27f4a3d5d93cd7371f); EV-WMF-TOU sha256=c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832; EV-WS-COPYRIGHT sha256=03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0; docs/knowledge/sources.json lfSha256=15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671 (L21); qing-ku-xu.txt lfSha256=5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b.\nScope: 30 WS_CONTRIB_GATE_02 cells (4 Tier-1 Batch K1 Khốc-Hư + 26 downstream WS cells), plus 10 MIXED_EDITION_VARIANT cross-referenced cells, qing-excerpts/ notice upgrade, and sources.json L21 scoping.\nExplicit Non-Claims: historicalSourceAuthentication remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (not legal advice); 0 units released without domain adoption + J1/WS verifier + independent Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER GITHUB HANDLE / ISSUE OR PR COMMENT PERMALINK] on [YYYY-MM-DD]."
+    },
+    "GATE-PLATE-NAJ-03": {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "title": "National Archives of Japan 子060-0001 Human Paleographer Verification Worksheet (37 Plate-Gated Cells / 22 Loci) & NAJ Terms Addendum",
+      "status": "AWAITING_HUMAN_PALEOGRAPHER_AND_OWNER",
+      "requiredActor": "HUMAN_PALEOGRAPHER_AND_OWNER",
+      "fiveWayStatus": {
+        "reproducibleTranscription": "VERIFIED_ON_DISK_14_W1_TXT_FILES_AND_HASH_PINNED_PLATES",
+        "verifiedTextualEvidence": "AI_VISUAL_READINGS_ONLY_PENDING_HUMAN_EXPERT_VERIFIED",
+        "historicalSourceAuthentication": "UNRESOLVED",
+        "licenseRightsClearance": "UNRESOLVED",
+        "editorialApproval": "ZERO_NEW_CLAIMED"
+      },
+      "mandatoryNajAttributionPolicyDraft": {
+        "status": "INERT_DRAFT_POLICY_NOT_YET_AUTHORIZED_BY_OWNER",
+        "requiredShortCredit": "「国立公文書館所蔵」",
+        "recommendedFullCitation": "「国立公文書館所蔵」（出典：「新鋟希夷陳先生紫微斗数全書」子060-0001、国立公文書館デジタルアーカイブ、https://www.digital.archives.go.jp/file/1078787、参照 2026-10-19；目録メタデータ CC0 1.0；画像二次利用条件 https://www.digital.archives.go.jp/secondary-use、sha256 ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e。切り出し画像・翻刻は原資料を加工・参照したものであり国立公文書館の作成物ではありません。）",
+        "prohibitedDerivativeCitation": "NEVER cite Internet Archive re-upload IA-20260506_20260506_1217 in place of NAJ-IIIF (same digitization; IA terms unchecked)."
+      },
+      "ownerAddendumSpecForFrozenSourceIdentityJson": {
+        "status": "INERT_DRAFT_ADDENDUM_SPEC_NOT_YET_AUTHORIZED_BY_OWNER",
+        "frozenTargetFile": "docs/knowledge/research/evidence-integration/source-identity.json",
+        "frozenTargetLfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+        "frozenLinesToPreserveUnmodified": {
+          "line28": "  \"catalogueMetadataLicence\": \"CC0 (metadata only)\",",
+          "line30": "  \"imageReuseTermsChecked\": false,"
+        },
+        "rationale": "source-identity.json is a frozen historical evidence packet carrying \"imageReuseTermsChecked\": false (L30). Rather than mutating the frozen file, record an additive Owner-authorized addendum JSON file binding EV-NAJ-SECONDARY-USE and EV-NAJ-ITEM-1078787.",
+        "proposedAddendumPath": "docs/knowledge/research/evidence-integration/source-identity.naj-terms-addendum.v1.json",
+        "proposedAddendumDraftObject": {
+          "schema": "b3.source-identity-addendum/1",
+          "status": "DRAFT_NOT_YET_AUTHORIZED_BY_OWNER",
+          "supplementsFrozenFile": "docs/knowledge/research/evidence-integration/source-identity.json",
+          "supplementsFrozenFileLfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+          "fieldUpdatedByAddendum": "physicalCopy.imageReuseTermsChecked",
+          "priorFrozenValue": false,
+          "observedAddendumValue": true,
+          "observedTermsEvidence": [
+            {
+              "evidenceId": "EV-NAJ-SECONDARY-USE",
+              "url": "https://www.digital.archives.go.jp/secondary-use",
+              "retrievedAt": "2026-10-19T09:15:34Z",
+              "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+              "quotedTerm": "営利・非営利を問わず、自由に複製・改変・再配布が可能です。また、二次利用に関する申請や手続きは不要です。"
+            },
+            {
+              "evidenceId": "EV-NAJ-ITEM-1078787",
+              "url": "https://www.digital.archives.go.jp/file/1078787",
+              "retrievedAt": "2026-10-19T09:15:36Z",
+              "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+              "quotedTerm": "請求番号 子０６０－０００１ … 利用制限の区分 公開 … 二次利用の可否 メタデータの利用条件: CC0"
+            }
+          ],
+          "mandatoryCreditPolicy": "「国立公文書館所蔵」",
+          "explicitNonClaims": {
+            "printYearVerified": false,
+            "historicalSourceAuthentication": "UNRESOLVED",
+            "licenseRightsClearance": "UNRESOLVED",
+            "expertVerified": false
+          },
+          "ownerAuthorizationPlaceholder": {
+            "decisionId": "OD-PLATE-NAJ-03",
+            "ownerInstructionUrl": null,
+            "authorizedAtUtc": null
+          }
+        }
+      },
+      "humanPaleographerVerificationWorksheet": {
+        "status": "PENDING_HUMAN_PALEOGRAPHER_INSPECTION",
+        "totalPlateGatedCells": 37,
+        "totalPlateGatedUnits": 38,
+        "totalUniqueLociToInspect": 22,
+        "expertVerifiedCount": 0,
+        "cohortBreakdown": {
+          "TIER1D_HW02_HW06": {
+            "cells": 2,
+            "units": 3,
+            "loci": 2
+          },
+          "BATCH_Q3_NAJ_W1_10": {
+            "cells": 10,
+            "units": 10
+          },
+          "BATCH_Q4_J1_FAWEI_W1_8": {
+            "cells": 3,
+            "units": 3
+          },
+          "BATCH_R1B_W1_J2_10": {
+            "cells": 8,
+            "units": 8
+          },
+          "BATCH_R1C_TRACK_A_18": {
+            "cells": 8,
+            "units": 8
+          },
+          "BATCH_R2A_W1_AXIS_7": {
+            "cells": 6,
+            "units": 6
+          }
+        },
+        "instructionsForHumanPaleographer": [
+          "Open the linked NAJ Digital Archive IIIF viewer (冊1: https://www.digital.archives.go.jp/img/4468520 ; 冊2: https://www.digital.archives.go.jp/img/4469314) directly at each specified frame.",
+          "Read every woodblock column glyph directly from the high-resolution archival image WITHOUT relying solely on AI OCR.",
+          "Compare character-by-character against transcriptionLinesToVerify and confirm the committed file LF SHA-256 and spanLfSha256.",
+          "Record verbatim glyph variants, illegible/damaged characters, interlinear commentary boundaries (〔...〕), and heading breaks.",
+          "Sign with real name, credentials, conflict-of-interest disclosure, and UTC timestamp to transition a specific locus to expertVerified: true. Note: human glyph sign-off verifies transcription accuracy only; it does NOT authenticate print year or Luo Hongxian authorship."
+        ],
+        "loci": [
+          {
+            "locusId": "NAJ-W1-LOCUS-01-HW02",
+            "gateRef": "HW-02 / W1-J4-PHUCDUC-VANKHUC",
+            "priority": "STAGE_4_TIER1D_IMMEDIATE_61_TO_63",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0025_L",
+            "frameHeader": "== 冊2 frame v2_f0025 L (卷之四 福德宮 — 文曲 solo entry) ==",
+            "externalPlateRefs": [
+              {
+                "ref": "stream-b/naj_w1/v2_f0025.jpg",
+                "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+                "bytes": 602337,
+                "inGitRepo": false
+              },
+              {
+                "ref": "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg",
+                "sha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+                "bytes": 254138,
+                "inGitRepo": false
+              }
+            ],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineStart": 13,
+            "lineEnd": 13,
+            "transcriptionLinesToVerify": "1 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+            "spanLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+            "dependentCells": [
+              {
+                "batch": "TIER1D_HW02",
+                "cell": "van_khuc:phuc_duc",
+                "unitId": "P2:van_khuc:phuc_duc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Confirm standalone 文曲 heading exists on 冊2 v2_f0025 L between 文昌 and 左輔 in 卷之四 福德宮 (absent in WS2:1613-1614 / derived-juan2.txt:806-807).",
+              "Verify every glyph: 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜 (especially 廟旺, 福壽雙全, 也 vs 俱)."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-02-HW06",
+            "gateRef": "HW-06 / W1-J4-PHUTHE-THIENMA",
+            "priority": "STAGE_4_TIER1D_IMMEDIATE_61_TO_63",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0006_L",
+            "frameHeader": "== 冊2 frame v2_f0006 L cols 5-6 (卷之四 妻妾宮 — separate headings) ==",
+            "externalPlateRefs": [
+              {
+                "ref": "stream-b/naj_w1/v2_f0006.jpg",
+                "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+                "bytes": 612031,
+                "inGitRepo": false
+              }
+            ],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineStart": 34,
+            "lineEnd": 35,
+            "transcriptionLinesToVerify": "5 天魁天鉞多主夫婦美麗\n6 天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+            "spanLfSha256": "4f1c3dfe2a30142cf42408c701ca4b8ad28a64f7b167fd4da9e4b374411d8588",
+            "targetClauseLine35LfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613",
+            "crossGateNote": "P2:thien_ma:phu_the:1 also cites derived-juan3.txt:518 (spanLfSha256 ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179) and derived-juan2.txt:516 (spanLfSha256 7277c2d612b600c0c484efe0511af0123bbe3c4f042c1c81fbdbd5af725dc5c3), so :1 additionally depends on GATE-RIGHTS-IZTRO-01 unless re-bound solely to NAJ W1 / WS3.",
+            "dependentCells": [
+              {
+                "batch": "TIER1D_HW06",
+                "cell": "thien_ma:phu_the",
+                "unitId": "P2:thien_ma:phu_the:1"
+              },
+              {
+                "batch": "TIER1D_HW06",
+                "cell": "thien_ma:phu_the",
+                "unitId": "P2:thien_ma:phu_the:2"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Confirm separate column/heading break between col 5 (天魁天鉞多主夫婦美麗) and col 6 (天馬坐妻宮必主得妻才加吉星同主貴美夫婦), disproving the fused heading in derived-juan2.txt:598 / WS2:1368.",
+              "Confirm lexical glyph 妻才 (W1) vs 妻財 (Qing WS2/DJ2) and confirm 同主貴美夫婦."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-03",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0029_L",
+            "frameHeaderLine": 5,
+            "frameHeader": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+            "committedTranscriptionLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+            "lineStart": 14,
+            "lineEnd": 15,
+            "transcriptionLinesToVerify": "9 于后又看父母妻子三宮俱有刼空殺忌則僧之命否則\n10 孤獨貧窮若命宮無正曜者財官二宮有吉星拱照富貴",
+            "spanLfSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+            "dependentCells": [
+              {
+                "batch": "Q3",
+                "cell": "dia_khong:phu_mau",
+                "unitId": "P2:dia_khong:phu_mau:1"
+              },
+              {
+                "batch": "Q3",
+                "cell": "dia_kiep:phu_mau",
+                "unitId": "P2:dia_kiep:phu_mau:1"
+              },
+              {
+                "batch": "Q3",
+                "cell": "dia_khong:phu_the",
+                "unitId": "P2:dia_khong:phu_the:1"
+              },
+              {
+                "batch": "Q3",
+                "cell": "dia_kiep:phu_the",
+                "unitId": "P2:dia_kiep:phu_the:1"
+              },
+              {
+                "batch": "Q3",
+                "cell": "dia_khong:tu_tuc",
+                "unitId": "P2:dia_khong:tu_tuc:1"
+              },
+              {
+                "batch": "Q3",
+                "cell": "dia_kiep:tu_tuc",
+                "unitId": "P2:dia_kiep:tu_tuc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0029_L directly against committed lines 14-15 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-04",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0058_R",
+            "frameHeaderLine": 130,
+            "frameHeader": "== 冊2 frame 58 R (margin: 紫微斗數全書 卷之五 二十九) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "committedTranscriptionLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+            "lineStart": 133,
+            "lineEnd": 133,
+            "transcriptionLinesToVerify": "3 擎羊逢力士李廣難封〔甲生人命卯丙人命午庚人命酉壬人命子方論吉多平常加殺凶〕",
+            "spanLfSha256": "0f9ec743a826ef8fdcc4b6700919d8e26f465e7d77c4474058cc6d1c830c4d63",
+            "dependentCells": [
+              {
+                "batch": "Q3",
+                "cell": "luc_si:menh",
+                "unitId": "P2:luc_si:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0058_R directly against committed lines 133-133 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-05",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0007_R",
+            "frameHeaderLine": 221,
+            "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 228,
+            "lineEnd": 229,
+            "transcriptionLinesToVerify": "7 殺臨於身命加惡殺必定死亡羊鈴合於命宮遇白虎須當\n8 刑戮官府發於吉曜流殺怕逢破軍羊鈴憑太歲以引行病",
+            "spanLfSha256": "cce0cabe4177bc609a18bd1745ddabb4b85b6a6b5945b46cd2341ba5420bf19c",
+            "dependentCells": [
+              {
+                "batch": "Q3",
+                "cell": "bach_ho:menh",
+                "unitId": "P2:bach_ho:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0007_R directly against committed lines 228-229 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-06",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0007_R",
+            "frameHeaderLine": 221,
+            "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 226,
+            "lineEnd": 227,
+            "transcriptionLinesToVerify": "5 室刑殺同廉貞於官祿枷杻難逃官府加刑殺於遷移離鄉\n6 遭配善福守於空位天竺生涯輔弼単守命宮離宗庶出七",
+            "spanLfSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+            "dependentCells": [
+              {
+                "batch": "Q3",
+                "cell": "quan_phu_1ee7:thien_di",
+                "unitId": "P2:quan_phu_1ee7:thien_di:1"
+              },
+              {
+                "batch": "R1B",
+                "cell": "thien_hinh:thien_di",
+                "unitId": "P2:thien_hinh:thien_di:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0007_R directly against committed lines 226-227 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-07",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0063_L",
+            "frameHeaderLine": 70,
+            "frameHeader": "== 冊2 frame 63 L (margin: 紫微斗數全書 卷之五 三十五) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+            "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+            "lineStart": 77,
+            "lineEnd": 77,
+            "transcriptionLinesToVerify": "7 七殺羊刄二官符離鄉遭配〔當生及流年官符是也又行 / 歲限在遷移宮〕",
+            "spanLfSha256": "9e69b9bde58b471bcd84756fbe4c92357eca3ab388e6749ed912af1402787809",
+            "dependentCells": [
+              {
+                "batch": "Q3",
+                "cell": "quan_phu_f9:thien_di",
+                "unitId": "P2:quan_phu_f9:thien_di:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0063_L directly against committed lines 77-77 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-08",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0079_R",
+            "frameHeaderLine": 7,
+            "frameHeader": "== 冊1 frame 79 R (margin: 紫微斗數全書 卷之三 [六?] folio number uncertain) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+            "committedTranscriptionLfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+            "lineStart": 8,
+            "lineEnd": 9,
+            "transcriptionLinesToVerify": "1 對宮天喜不差移　年少婚姻喜事奇　老人必主[喪/喜]其[妻?]\n2 三十年前為吉曜　五十年後不相宜",
+            "spanLfSha256": "56553e787113a4eaf486ad18262ba79860e7f5906a1a779a5b80b32fd019127c",
+            "dependentCells": [
+              {
+                "batch": "Q4",
+                "cell": "thien_hy:phu_the",
+                "unitId": "P2:thien_hy:phu_the:1"
+              },
+              {
+                "batch": "R1C",
+                "cell": "thien_hy:menh",
+                "unitId": "P2:thien_hy:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0079_R directly against committed lines 8-9 of docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-09",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0046_L",
+            "frameHeaderLine": 23,
+            "frameHeader": "== 冊1 frame 46 L (margin: 紫微斗數全書 卷之二, leaf 八 a?) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 27,
+            "lineEnd": 28,
+            "transcriptionLinesToVerify": "4 官符太歲公冶有縲絏之憂\n5 〔身命宮二星坐守及二限又遇官符等殺依此断〕",
+            "spanLfSha256": "fa8c760c1503283a18104df43289cfd75972f92cdddb48c0018460b97785aaf4",
+            "dependentCells": [
+              {
+                "batch": "Q4",
+                "cell": "quan_phu_f9:menh",
+                "unitId": "P2:quan_phu_f9:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0046_L directly against committed lines 27-28 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-10",
+            "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0066_L",
+            "frameHeaderLine": 144,
+            "frameHeader": "== 冊1 frame 66 L (margin: 紫微斗數全書 卷之二 二十八) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+            "committedTranscriptionLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+            "lineStart": 149,
+            "lineEnd": 149,
+            "transcriptionLinesToVerify": "5 曰　疾厄擎羊冲耗使　折傷肢躰不和平",
+            "spanLfSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+            "dependentCells": [
+              {
+                "batch": "Q4",
+                "cell": "thien_su:tat_ach",
+                "unitId": "P2:thien_su:tat_ach:1"
+              },
+              {
+                "batch": "R1B",
+                "cell": "dai_hao:tat_ach",
+                "unitId": "P2:dai_hao:tat_ach:1"
+              },
+              {
+                "batch": "R1B",
+                "cell": "tieu_hao:tat_ach",
+                "unitId": "P2:tieu_hao:tat_ach:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0066_L directly against committed lines 149-149 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-11",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0007_R",
+            "frameHeaderLine": 221,
+            "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 226,
+            "lineEnd": 226,
+            "transcriptionLinesToVerify": "5 室刑殺同廉貞於官祿枷杻難逃官府加刑殺於遷移離鄉",
+            "spanLfSha256": "e6d9dfc907728cb4833d61e756dc01ff5d2fd7b4e6beb5aebc7c88c850363b3b",
+            "dependentCells": [
+              {
+                "batch": "R1B",
+                "cell": "thien_hinh:quan_loc",
+                "unitId": "P2:thien_hinh:quan_loc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0007_R directly against committed lines 226-226 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-12",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0052_R",
+            "frameHeaderLine": 160,
+            "frameHeader": "== 冊1 frame 52 R (margin: 紫微斗數全書 卷之二, leaf 十三) ==",
+            "externalPlateRefs": [
+              {
+                "ref": "stream-b/naj_w1/v1_f0052.jpg",
+                "sha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+                "bytes": 619390,
+                "inGitRepo": false
+              }
+            ],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 169,
+            "lineEnd": 170,
+            "transcriptionLinesToVerify": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕",
+            "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+            "dependentCells": [
+              {
+                "batch": "R1B",
+                "cell": "tang_mon:menh",
+                "unitId": "P2:tang_mon:menh:1"
+              },
+              {
+                "batch": "R1B",
+                "cell": "dieu_khach:menh",
+                "unitId": "P2:dieu_khach:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0052_R directly against committed lines 169-170 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-13",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0064_R",
+            "frameHeaderLine": 82,
+            "frameHeader": "== 冊2 frame 64 R (margin: 紫微斗數全書 卷之五 三十五) ==",
+            "externalPlateRefs": [
+              {
+                "ref": "stream-b/naj_w1/v2_f0064.jpg",
+                "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+                "bytes": 583431,
+                "inGitRepo": false
+              }
+            ],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+            "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+            "lineStart": 84,
+            "lineEnd": 84,
+            "transcriptionLinesToVerify": "2 破耗羊陀官祿位到處乞求",
+            "spanLfSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513",
+            "dependentCells": [
+              {
+                "batch": "R1B",
+                "cell": "dai_hao:quan_loc",
+                "unitId": "P2:dai_hao:quan_loc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0064_R directly against committed lines 84-84 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-14",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0062_L",
+            "frameHeaderLine": 45,
+            "frameHeader": "== 冊2 frame 62 L (margin: 紫微斗數全書 卷之五 三十四) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+            "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+            "lineStart": 47,
+            "lineEnd": 47,
+            "transcriptionLinesToVerify": "2 納音墓庫看何宮〔如水生人庫辰遇財官或祿存尤妙遇 / 遷移耗殺同不美〕",
+            "spanLfSha256": "b488c41e30ac0f49433dbbff0304bfb375bd8752812eb7d0007e04db73f3b822",
+            "dependentCells": [
+              {
+                "batch": "R1B",
+                "cell": "dai_hao:thien_di",
+                "unitId": "P2:dai_hao:thien_di:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0062_L directly against committed lines 47-47 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-15",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0084_R",
+            "frameHeaderLine": 151,
+            "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+            "lineStart": 159,
+            "lineEnd": 159,
+            "transcriptionLinesToVerify": "8 病符主病　官府主官符",
+            "spanLfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d",
+            "dependentCells": [
+              {
+                "batch": "R1C",
+                "cell": "benh_phu:menh",
+                "unitId": "P2:benh_phu:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0084_R directly against committed lines 159-159 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-16",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0084_R",
+            "frameHeaderLine": 151,
+            "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+            "lineStart": 158,
+            "lineEnd": 158,
+            "transcriptionLinesToVerify": "7 喜神屬火主喜氣　伏兵屬火主口舌",
+            "spanLfSha256": "c008abb78c16814f3788fafcbfa2e7b1fe345a90cf211e894bc411ece05838bd",
+            "dependentCells": [
+              {
+                "batch": "R1C",
+                "cell": "hi_than:menh",
+                "unitId": "P2:hi_than:menh:1"
+              },
+              {
+                "batch": "R1C",
+                "cell": "phuc_binh:menh",
+                "unitId": "P2:phuc_binh:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0084_R directly against committed lines 158-158 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-17",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0084_R",
+            "frameHeaderLine": 151,
+            "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+            "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+            "lineStart": 157,
+            "lineEnd": 157,
+            "transcriptionLinesToVerify": "6 奏書屬金主福祿　飛廉屬火主孤",
+            "spanLfSha256": "fefe0b4dc0c275397e7cfe5c8e8f1bed75eb09e5e31efa2adaa5ad7b443104ea",
+            "dependentCells": [
+              {
+                "batch": "R1C",
+                "cell": "phi_liem:menh",
+                "unitId": "P2:phi_liem:menh:1"
+              },
+              {
+                "batch": "R1C",
+                "cell": "tau_thu:menh",
+                "unitId": "P2:tau_thu:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0084_R directly against committed lines 157-157 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-18",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0056_R",
+            "frameHeaderLine": 92,
+            "frameHeader": "== 冊1 frame 56 R (margin: 紫微斗數全書 卷之二, leaf 二十八?) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "committedTranscriptionLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "lineStart": 99,
+            "lineEnd": 100,
+            "transcriptionLinesToVerify": "7 輔弼夾帝為上品桃花犯主為至淫\n8 〔假如身命紫微與貪狼同垣男女邪淫奸詐巧計施机[若?]得輔弼夾帝貪狼受制則不拘此論〕",
+            "spanLfSha256": "3de8bf59933f3cef89c19a1f73b4e02bacb2033932e9a61555e25ccd4f3826de",
+            "dependentCells": [
+              {
+                "batch": "R1C",
+                "cell": "dao_hoa:menh",
+                "unitId": "P2:dao_hoa:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0056_R directly against committed lines 99-100 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-19",
+            "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+            "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0007_R",
+            "frameHeaderLine": 221,
+            "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+            "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+            "lineStart": 223,
+            "lineEnd": 223,
+            "transcriptionLinesToVerify": "2 財蔭坐於遷移巨商高賈耗居祿位沿途乞食貪會旺宮終",
+            "spanLfSha256": "15aa53346c02464188f33dd98ee27bed062ab62da59d44a2efe77ad64afb507e",
+            "dependentCells": [
+              {
+                "batch": "R1C",
+                "cell": "tieu_hao:quan_loc",
+                "unitId": "P2:tieu_hao:quan_loc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0007_R directly against committed lines 223-223 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-20",
+            "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+            "priority": "P4_WAVE13_W1_AXIS",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0071_R",
+            "frameHeaderLine": 9,
+            "frameHeader": "== 冊1 frame 71 R (margin: 紫微斗數全書 卷之二, leaf no. illegible) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "committedTranscriptionLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "lineStart": 18,
+            "lineEnd": 19,
+            "transcriptionLinesToVerify": "9 丑未巨機為值福失陷[此?]月福須輕卯酉不喜逢羊刄辰戌\n10 紫破朝羅網辰休戌囚貪貞陷午宮陰巨不堪稱申宮貪",
+            "spanLfSha256": "8a77b8ec547dd60dd1bf8962520fc78930c306a36d02891f40350bcda8941851",
+            "dependentCells": [
+              {
+                "batch": "R2A",
+                "cell": "thien_la:menh",
+                "unitId": "P2:thien_la:menh:1"
+              },
+              {
+                "batch": "R2A",
+                "cell": "dia_vong:menh",
+                "unitId": "P2:dia_vong:menh:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0071_R directly against committed lines 18-19 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-21",
+            "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+            "priority": "P4_WAVE13_W1_AXIS",
+            "najVolume": 2,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+            "frameId": "v2_f0056_R",
+            "frameHeaderLine": 82,
+            "frameHeader": "== 冊2 frame 56 R (margin: 紫微斗數全書 卷之五 二十七) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "committedTranscriptionLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+            "lineStart": 84,
+            "lineEnd": 85,
+            "transcriptionLinesToVerify": "2 巨机酉上化吉者縱有財官也不終〔如值孤貧多有壽巨冨即夭亡加化忌尤\n3 〔凶若太歲坐遷移財官化祿科權橫發〕",
+            "spanLfSha256": "cd1c4709fc85d813474c5e8b3e865175a3463f0b6c69586ea5a738d03a66cfef",
+            "dependentCells": [
+              {
+                "batch": "R2A",
+                "cell": "thai_tue:tai_bach",
+                "unitId": "P2:thai_tue:tai_bach:1"
+              },
+              {
+                "batch": "R2A",
+                "cell": "thai_tue:quan_loc",
+                "unitId": "P2:thai_tue:quan_loc:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v2_f0056_R directly against committed lines 84-85 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          },
+          {
+            "locusId": "NAJ-W1-LOCUS-22",
+            "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+            "priority": "P4_WAVE13_W1_AXIS",
+            "najVolume": 1,
+            "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+            "frameId": "v1_f0043_R",
+            "frameHeaderLine": 98,
+            "frameHeader": "== 冊1 frame 43 R (margin: 紫微斗數全書 卷之二 四) ==",
+            "externalPlateRefs": [],
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+            "committedTranscriptionLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+            "lineStart": 99,
+            "lineEnd": 99,
+            "transcriptionLinesToVerify": "1 〔如身命坐魁對宮天鉞身命坐鉞對宮天魁是謂坐貴向／貴更會吉化其貴必然矣〕",
+            "spanLfSha256": "5fd1942de2c75bcf279e5dcd917c97519dd0dc29badbce65dc3ce723f84b042e",
+            "dependentCells": [
+              {
+                "batch": "R2A",
+                "cell": "thien_khoi:thien_di",
+                "unitId": "P2:thien_khoi:thien_di:1"
+              },
+              {
+                "batch": "R2A",
+                "cell": "thien_viet:thien_di",
+                "unitId": "P2:thien_viet:thien_di:1"
+              }
+            ],
+            "specificPaleographicChecks": [
+              "Verify woodblock column glyphs on NAJ 子060-0001 v1_f0043_R directly against committed lines 99-99 of docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt.",
+              "Confirm any bracketed uncertain glyphs ([...]) or interlinear small-note markers (〔...〕) and record verbatim variants."
+            ],
+            "expertVerified": false,
+            "signOffTemplate": {
+              "verifierName": null,
+              "verifierCredentials": null,
+              "verifiedAtUtc": null,
+              "glyphVerdict": "PENDING_HUMAN_INSPECTION",
+              "correctionsOrUncertainGlyphs": [],
+              "expertVerified": false
+            }
+          }
+        ],
+        "adjacentChinhTinhDispositionPlatesCrossRef": {
+          "sourceDoc": {
+            "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md",
+            "lfSha256": "fa209fffb473dcd829f5f6761c42ff772950deeb0f44c4c41a82cfd23f473cc0",
+            "lineCount": 121,
+            "byteLengthLf": 22053
+          },
+          "platesCount": 6,
+          "gates": [
+            "HQ-01 / W1-J4-QUANLOC-THIENDONG (v2_f0019.jpg)",
+            "W1-J4-NOBOC-LIEMTRINH (v2_f0017.jpg)",
+            "W1-J4-PHUCDUC-TUVI (v2_f0024.jpg)",
+            "W1-J4-THIENDI-HUYNHDE (v2_f0015.jpg, v2_f0003.jpg)",
+            "HW-07 / W1-J5-FEMALE-POLARITY (v2_f0031.jpg, v2_f0032.jpg, v2_f0029.jpg)",
+            "HW-01 / HW31-B-03 (v2_f0044.jpg, v1_f0076) & W1-XINGQIU (v1_f0056.jpg, v1_f0072.jpg)"
+          ]
+        }
+      },
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-PLATE-NAJ-03 (Draft)\nGate: GATE-PLATE-NAJ-03\nBaseline HEAD: 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def\nSelected Option: [NAJ-OPT-A (Human Plate Sign-Off + NAJ Attribution Addendum + Non-J2 Scope) | NAJ-OPT-B (NAJ Attribution Addendum Now; Hold Plate-Gated Units WITHHELD Until Human Paleographer Completes Worksheet)]\nPinned Evidence: EV-NAJ-SECONDARY-USE sha256=ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e; EV-NAJ-ITEM-1078787 sha256=794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b; source-identity.json lfSha256=f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666; w1_juan4_restorations_wave13.txt lfSha256=4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd; v2_f0025.jpg sha256=63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87; v2_f0006.jpg sha256=470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48.\nMandatory Attribution Policy: 「国立公文書館所蔵」 + 「新鋟希夷陳先生紫微斗数全書」（子060-0001）、https://www.digital.archives.go.jp/file/1078787 (never cite IA-20260506_20260506_1217).\nScope: Additive NAJ terms addendum for frozen source-identity.json + 37 plate-gated supporting cells (2 Stage 4 Tier-1D HW-02/HW-06 [3 units] + 35 P4 W1 cells across Q3/Q4/R1B/R1C/R2A across 22 verification loci).\nHuman Paleographer Sign-Off Record (required per locus before expertVerified=true): [VERIFIER NAME / CREDENTIALS / DATE / COMPLETED LOCUS IDS].\nExplicit Non-Claims: historicalSourceAuthentication (printYearVerified=false, authorship unresolved) remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (not legal advice); 0 units released without domain adoption + human expertVerified=true + independent Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER GITHUB HANDLE / ISSUE OR PR COMMENT PERMALINK] on [YYYY-MM-DD]."
+    }
+  },
+  "historicalAuthenticationPrerequisites": {
+    "currentStatus": "UNRESOLVED",
+    "authenticatedSourcesCount": 0,
+    "policyRule": "No source in B3 Tử Vi may move from sourceAuthentication: \"UNRESOLVED\" to \"AUTHENTICATED\" on the basis of AI visual reading, Git/MediaWiki hash stability, or web availability alone. All five prerequisite gates below must be satisfied and documented by qualified human specialists + explicit Owner adoption.",
+    "prerequisiteChecklist": [
+      {
+        "stepId": "AUTH-PREREQ-01",
+        "name": "Physical Exemplar & Institutional Shelfmark Verification",
+        "requirements": [
+          "Verify holding institution, exact collection/shelfmark (e.g., NAJ 内閣文庫 子060-0001 / 漢15856; Toyo Bunko VII-3-157 106001887; NLK 1129884 / 1143448), physical format (刊本 woodblock vs 鈔本 manuscript vs 石印本 lithograph vs 鉛活字本 lead type), and volume/leaf completeness.",
+          "For modern digital transcriptions (WS1-WS3, iztro), identify the specific physical Qing/Republican/Taiwanese print exemplar behind the transcription; unidentified base prints CANNOT be authenticated.",
+          "Enforce anti-double-counting: derivative re-uploads of the same digitization (e.g., IA-20260506_20260506_1217 vs NAJ 子060-0001; V2 Đan Long vs V1 Vũ Tài Lục; iztro vs WS2/WS3) count as ONE physical witness (or zero independent witnesses), never two."
+        ]
+      },
+      {
+        "stepId": "AUTH-PREREQ-02",
+        "name": "Print-Block, Paper/Ink & Colophon Dating Protocol",
+        "requirements": [
+          "Establish print date via dated colophon, preface/postface dating, imperial taboo strokes (避諱), woodblock frame dimensions (框廓/行款/魚尾), and Jianyang/Jinling commercial publisher chronology (e.g., Lucille Chia 2002 pp. 297-298 on Jianyang 葉氏 葆和堂 / 南陽堂; NLK 51899613 corroborating 金陵唐謙 active 1592).",
+          "For NAJ 子060-0001, transition printYearVerified from false to true ONLY after specialist rare-book bibliographic dating of the undated 葆和堂 / 南陽堂 imprint and reconciliation of the two blank/unread glyphs after 葉 in 書林葆和堂葉□□梓行.",
+          "For modern Vietnamese books (T1 Tân Biên, V1 Vũ Tài Lục), physically inspect earliest extant Saigon/library prints (e.g., 1956 Tín Đức Thư Xã / 1981 Đại Nam OCLC 41683818 / 2012 NXB Thời đại VV 3328/2012; 1973 Ngân Hà Thư Xã) and collate against working digital PDFs before asserting print fidelity."
+        ]
+      },
+      {
+        "stepId": "AUTH-PREREQ-03",
+        "name": "Luo Hongxian 1550 Pseudepigraphy & Authorship Disclosure Protocol",
+        "pinnedScholarship": {
+          "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+          "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+          "lineCount": 19,
+          "byteLengthLf": 712,
+          "citation": "陳昭吟 (Chen Chao-Yin), 〈道經中署名羅洪先之著作考辨〉, 《成大中文學報》75 (2021-12), pp. 33-74 (relevant pp. 57-62)",
+          "observedPdfSha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e"
+        },
+        "requirements": [
+          "Never authenticate or assert as historical fact that Chen Tuan (陳希夷) authored 紫微斗數全書 or that Luo Hongxian (羅洪先) compiled/prefaced it in Jiajing 29 (嘉靖庚戌, 1550).",
+          "Explicitly disclose that Chen (2021) demonstrates: (a) none of the 43 prefaces in 《羅洪先集》(38) + 《補編》(5) include 〈紫微斗數全書序〉; (b) in 1550 Luo remained in Jiangxi and explicitly declined immortality arts in his 6th-month letter; and (c) Ming witnesses (1607 續道藏 DZ1485, NAJ 葆和堂/南陽堂 子060-0001, and Tang Qian 全集 Rows 1-4) lack the 1550 Luo preface, which appears in post-1904 Shanghai lithographs (廣益書局 / 校經山房) and modern reprints.",
+          "Record the internal citation tension in Chen (2021) p. 36 fn. 7 vs pp. 60-62 Table Rows 3-4 as open until physical Tang Qian 全集 / Toyo Bunko VII-3-157 (106001887 鈔本) leaves are inspected."
+        ]
+      },
+      {
+        "stepId": "AUTH-PREREQ-04",
+        "name": "Multi-Witness Archival Collation & Variant-Preservation Protocol",
+        "requirements": [
+          "Collate target passages across at least two truly independent physical witness lineages where extant (e.g., NAJ W1 葆和堂 7-juan vs physical Tang Qian 全集 / Qing 6-juan woodblock NLK 1129884 / Shanghai lithograph NLK 1303038693 / 1581 金陵王氏洛川 捷覽).",
+          "Document every textual split, copyist corruption, and polarity reversal (including GATE-EDITION-VARIANT-04 W1 為吉/不佳 vs Qing 為凶/則佳; DC-W2-WS2 4 地空/天空 divergences; DC-IZQA-WS1 諸兇 vs 諸吉; DC-IZ3-WS3 6 迭 vs 叠 pairs) transparently under OD-INTERP-01 without silently harmonizing editions."
+        ]
+      },
+      {
+        "stepId": "AUTH-PREREQ-05",
+        "name": "Human Specialist Sign-Off, Conflict-of-Interest Disclosure & Immutable Audit Binding",
+        "requirements": [
+          "Use the structured templates in docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/ (panel-constitution, conflict-of-interest-disclosure, domain-adjudication, owner-decision).",
+          "Bind every human bibliographer/paleographer sign-off to exact LF SHA-256 digests of transcribed passages and archival image/microfilm identifiers.",
+          "AI visual readings, programmatic SHA-256 verification, and LLM editorial reviews NEVER satisfy historicalSourceAuthentication."
+        ]
+      }
+    ]
+  },
+  "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+}

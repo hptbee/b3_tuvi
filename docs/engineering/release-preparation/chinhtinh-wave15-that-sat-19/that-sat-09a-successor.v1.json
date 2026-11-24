@@ -1,0 +1,1996 @@
+{
+  "schema": "b3.wave15-that-sat-09a-successor/1",
+  "status": "PROPOSED_INERT_NON_MUTATING_PATH_A",
+  "activationAuthorized": false,
+  "targetUnitId": "M3:menh:that_sat:09a",
+  "frozenPacketRef": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+  "frozenPacketLfSha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230",
+  "frozenClauseSha256": "ceadc4a40932a0c65c099e07f859cc4406d65ec88cfa39ec36bee6a9f9f7ed76",
+  "conventionSelection": {
+    "mode": "CONJUNCTIVE_ZONE",
+    "adoptedNewConventionsCount": 0,
+    "adoptedNewConventions": [],
+    "disjunctiveComparisonNote": "CONJUNCTIVE_ZONE (hoa_quyen AND (hoa_loc OR loc_ton) in tam phuong tu chinh) preserves DSP-65 conjunctive semantics and keeps M3:menh:that_sat:19 APPLIES_UNDER_CONVENTION on clean_mieu_thin_mau_witness_positive (which carries hoa_loc@tai_bach without hoa_quyen). DISJUNCTIVE_ZONE is documented in disposition for comparison."
+  },
+  "delta": {
+    "conditionPath": "$.items[3].items[2]",
+    "zonePalaces": [
+      "menh",
+      "thien_di",
+      "tai_bach",
+      "quan_loc"
+    ],
+    "zoneArm": {
+      "op": "and",
+      "items": [
+        {
+          "op": "or",
+          "items": [
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "hoa_quyen"
+            },
+            {
+              "op": "star_present",
+              "target": "thien_di",
+              "starId": "hoa_quyen"
+            },
+            {
+              "op": "star_present",
+              "target": "tai_bach",
+              "starId": "hoa_quyen"
+            },
+            {
+              "op": "star_present",
+              "target": "quan_loc",
+              "starId": "hoa_quyen"
+            }
+          ]
+        },
+        {
+          "op": "or",
+          "items": [
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "thien_di",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "quan_loc",
+                  "starId": "hoa_loc"
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "loc_ton"
+                },
+                {
+                  "op": "star_present",
+                  "target": "thien_di",
+                  "starId": "loc_ton"
+                },
+                {
+                  "op": "star_present",
+                  "target": "tai_bach",
+                  "starId": "loc_ton"
+                },
+                {
+                  "op": "star_present",
+                  "target": "quan_loc",
+                  "starId": "loc_ton"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "unresolved",
+          "operand": "formation"
+        }
+      ]
+    },
+    "updatedCondition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "native_sex",
+          "sex": "female"
+        },
+        {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "that_sat"
+        },
+        {
+          "op": "brightness",
+          "target": "menh",
+          "star": "that_sat",
+          "grades": [
+            "M"
+          ]
+        },
+        {
+          "op": "or",
+          "items": [
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_quyen"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "loc_ton"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_loc"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "loc_ton"
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "thien_di",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "quan_loc",
+                      "starId": "hoa_quyen"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "thien_di",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "tai_bach",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "quan_loc",
+                          "starId": "hoa_loc"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "thien_di",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "tai_bach",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "quan_loc",
+                          "starId": "loc_ton"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "updatedSourceBoundAlternative": {
+      "convention": "SCH.BRIGHTNESS",
+      "alternative": "SEAT_LABEL_SOURCE_BOUND (D-1 alternative, generated; school rule, not a decisive convention)",
+      "rewrite": "SOURCE_TABLE (the host entry's own J2 Mệnh table, word by word; 閑 set rule; no-referent and out-of-vocabulary words UNRESOLVED)",
+      "side": "both",
+      "path": "$",
+      "condition": {
+        "op": "and",
+        "items": [
+          {
+            "op": "native_sex",
+            "sex": "female"
+          },
+          {
+            "op": "star_present",
+            "target": "menh",
+            "starId": "that_sat"
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "branch",
+                "target": "menh",
+                "branchIds": [
+                  2,
+                  3,
+                  8,
+                  9,
+                  11
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "branch",
+                    "target": "menh",
+                    "branchIds": [
+                      5
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "brightness"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "or",
+            "items": [
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "star_present",
+                    "target": "menh",
+                    "starId": "hoa_quyen"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "menh",
+                    "starId": "hoa_loc"
+                  },
+                  {
+                    "op": "star_present",
+                    "target": "menh",
+                    "starId": "loc_ton"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "hoa_quyen"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "hoa_loc"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "loc_ton"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "items": [
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "star_present",
+                        "target": "menh",
+                        "starId": "hoa_quyen"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "thien_di",
+                        "starId": "hoa_quyen"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "tai_bach",
+                        "starId": "hoa_quyen"
+                      },
+                      {
+                        "op": "star_present",
+                        "target": "quan_loc",
+                        "starId": "hoa_quyen"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "or",
+                    "items": [
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "menh",
+                            "starId": "hoa_loc"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "thien_di",
+                            "starId": "hoa_loc"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "tai_bach",
+                            "starId": "hoa_loc"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "quan_loc",
+                            "starId": "hoa_loc"
+                          }
+                        ]
+                      },
+                      {
+                        "op": "or",
+                        "items": [
+                          {
+                            "op": "star_present",
+                            "target": "menh",
+                            "starId": "loc_ton"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "thien_di",
+                            "starId": "loc_ton"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "tai_bach",
+                            "starId": "loc_ton"
+                          },
+                          {
+                            "op": "star_present",
+                            "target": "quan_loc",
+                            "starId": "loc_ton"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "unresolved",
+                    "operand": "formation"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusion": null,
+      "sourceBoundReasons": [
+        "入廟: OVERLAY_PENDING_QBR01A"
+      ]
+    },
+    "addedNodes": [
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2]",
+        "op": "and",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[3]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[3]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[0]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[1]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[2]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[3]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[2]",
+        "op": "unresolved",
+        "origin": "PROJECT_CONVENTION",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ],
+        "unresolvedReason": "CONVENTION_OPEN"
+      }
+    ],
+    "addedConventions": [
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[2]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[3]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[2]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[3]"
+      }
+    ]
+  },
+  "mergedUnitPreview": {
+    "unitId": "M3:menh:that_sat:09a",
+    "source": "M3_AUTHORED",
+    "coverage": "RESEARCH_ONLY",
+    "cellId": "menh:that_sat",
+    "starId": "that_sat",
+    "palace": "menh",
+    "supporting": false,
+    "kind": "GRADE_MEETING",
+    "layer": "PROSE",
+    "planClauseId": "M3B1-that_sat-09",
+    "split": "a",
+    "locator": {
+      "source": "J2",
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "line": 349,
+      "lfLineSha256": "3ca08569ca718031c697fe29628d9341bf9cd06f3986d9cf2627f8b453617195"
+    },
+    "clause": "女人入廟加權祿，旺夫益子",
+    "clauseSha256": "ceadc4a40932a0c65c099e07f859cc4406d65ec88cfa39ec36bee6a9f9f7ed76",
+    "planClause": {
+      "segments": [
+        [
+          173,
+          199
+        ]
+      ],
+      "text": "女人入廟加權祿，旺夫益子，陷地遇羊火，則以傷克下賤論",
+      "clauseSha256": "362603ff19a04d9aec9c6fafad1d75af4f6396f03c167288b49cf19877b59039"
+    },
+    "gloss": "A woman, in a temple seat, with Quyền and Lộc added: prospers husband and children.",
+    "glossVi": "Đàn bà nhập miếu, gia Quyền Lộc: vượng phu ích tử.",
+    "valence": "FAVOURABLE",
+    "valenceBasis": "SOURCE_WORDING (旺夫益子)",
+    "domains": [
+      "MARRIAGE",
+      "CHILDREN"
+    ],
+    "kinRole": "SPOUSE_AND_CHILDREN",
+    "timing": "NATAL",
+    "nature": "TRADITIONAL_SYMBOLIC",
+    "condition": {
+      "op": "and",
+      "items": [
+        {
+          "op": "native_sex",
+          "sex": "female"
+        },
+        {
+          "op": "star_present",
+          "target": "menh",
+          "starId": "that_sat"
+        },
+        {
+          "op": "brightness",
+          "target": "menh",
+          "star": "that_sat",
+          "grades": [
+            "M"
+          ]
+        },
+        {
+          "op": "or",
+          "items": [
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_quyen"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "loc_ton"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_loc"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "loc_ton"
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "items": [
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "thien_di",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "tai_bach",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "quan_loc",
+                      "starId": "hoa_quyen"
+                    }
+                  ]
+                },
+                {
+                  "op": "or",
+                  "items": [
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "thien_di",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "tai_bach",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "quan_loc",
+                          "starId": "hoa_loc"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "thien_di",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "tai_bach",
+                          "starId": "loc_ton"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "quan_loc",
+                          "starId": "loc_ton"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "unresolved",
+                  "operand": "formation"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exclusion": null,
+    "conventions": [
+      {
+        "id": "SCH.BRIGHTNESS",
+        "side": "condition",
+        "path": "$.items[2]"
+      },
+      {
+        "id": "DSP-65",
+        "side": "condition",
+        "path": "$.items[3]"
+      },
+      {
+        "id": "B3-ADJ-v1-016",
+        "side": "condition",
+        "path": "$.items[3]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[2]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[3]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[0]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[1]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[2]"
+      },
+      {
+        "id": "SCH.TU_HOA",
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[3]"
+      }
+    ],
+    "alternatives": [
+      {
+        "convention": "DSP-65",
+        "alternative": "DISJUNCTIVE",
+        "rewrite": "QUORUM_HOST_ANY (權 or 祿, DSP-12 practice)",
+        "side": "condition",
+        "path": "$.items[3]",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "native_sex",
+              "sex": "female"
+            },
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "that_sat"
+            },
+            {
+              "op": "brightness",
+              "target": "menh",
+              "star": "that_sat",
+              "grades": [
+                "M"
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_quyen"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "hoa_loc"
+                },
+                {
+                  "op": "star_present",
+                  "target": "menh",
+                  "starId": "loc_ton"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "convention": "SCH.BRIGHTNESS",
+        "alternative": "SEAT_LABEL_SOURCE_BOUND (D-1 alternative, generated; school rule, not a decisive convention)",
+        "rewrite": "SOURCE_TABLE (the host entry's own J2 Mệnh table, word by word; 閑 set rule; no-referent and out-of-vocabulary words UNRESOLVED)",
+        "side": "both",
+        "path": "$",
+        "condition": {
+          "op": "and",
+          "items": [
+            {
+              "op": "native_sex",
+              "sex": "female"
+            },
+            {
+              "op": "star_present",
+              "target": "menh",
+              "starId": "that_sat"
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "branch",
+                  "target": "menh",
+                  "branchIds": [
+                    2,
+                    3,
+                    8,
+                    9,
+                    11
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "branch",
+                      "target": "menh",
+                      "branchIds": [
+                        5
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "operand": "brightness"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "items": [
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_quyen"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "hoa_loc"
+                    },
+                    {
+                      "op": "star_present",
+                      "target": "menh",
+                      "starId": "loc_ton"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "hoa_quyen"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "hoa_loc"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "loc_ton"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "operand": "formation"
+                    }
+                  ]
+                },
+                {
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "star_present",
+                          "target": "menh",
+                          "starId": "hoa_quyen"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "thien_di",
+                          "starId": "hoa_quyen"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "tai_bach",
+                          "starId": "hoa_quyen"
+                        },
+                        {
+                          "op": "star_present",
+                          "target": "quan_loc",
+                          "starId": "hoa_quyen"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "items": [
+                        {
+                          "op": "or",
+                          "items": [
+                            {
+                              "op": "star_present",
+                              "target": "menh",
+                              "starId": "hoa_loc"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "thien_di",
+                              "starId": "hoa_loc"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "tai_bach",
+                              "starId": "hoa_loc"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "quan_loc",
+                              "starId": "hoa_loc"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "or",
+                          "items": [
+                            {
+                              "op": "star_present",
+                              "target": "menh",
+                              "starId": "loc_ton"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "thien_di",
+                              "starId": "loc_ton"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "tai_bach",
+                              "starId": "loc_ton"
+                            },
+                            {
+                              "op": "star_present",
+                              "target": "quan_loc",
+                              "starId": "loc_ton"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "operand": "formation"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "exclusion": null,
+        "sourceBoundReasons": [
+          "入廟: OVERLAY_PENDING_QBR01A"
+        ]
+      }
+    ],
+    "notComputable": [
+      "SCH.BRIGHTNESS (profile or table not approved: D-1)",
+      "SCH.TU_HOA (D-3: transformed-operand guard, TU_HOA_BINDING_UNRESOLVED)",
+      "M3W2B-EX-DOMAIN/LITERAL_EX4 (every adverse own-entry counter-clause as an arm; NOT_COMPUTABLE_YET: see exclusionRule.notIncluded)"
+    ],
+    "inadmissible": [],
+    "nodes": [
+      {
+        "side": "condition",
+        "path": "$",
+        "op": "and",
+        "origin": "SOURCE_STATED",
+        "conventions": []
+      },
+      {
+        "side": "condition",
+        "path": "$.items[0]",
+        "op": "native_sex",
+        "origin": "SOURCE_STATED",
+        "conventions": []
+      },
+      {
+        "side": "condition",
+        "path": "$.items[1]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": []
+      },
+      {
+        "side": "condition",
+        "path": "$.items[2]",
+        "op": "brightness",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.BRIGHTNESS"
+        ],
+        "sourceWord": "入廟"
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3]",
+        "op": "or",
+        "origin": "PROJECT_CONVENTION",
+        "conventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[0]",
+        "op": "and",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1]",
+        "op": "and",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[1].items[1]",
+        "op": "unresolved",
+        "origin": "PROJECT_CONVENTION",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ],
+        "unresolvedReason": "CONVENTION_OPEN"
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2]",
+        "op": "and",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[0].items[3]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[0]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[1]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[2]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[0].items[3]",
+        "op": "star_present",
+        "origin": "SCHOOL_RULE",
+        "conventions": [
+          "SCH.TU_HOA"
+        ],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1]",
+        "op": "or",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[0]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[1]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[2]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[1].items[1].items[3]",
+        "op": "star_present",
+        "origin": "SOURCE_STATED",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ]
+      },
+      {
+        "side": "condition",
+        "path": "$.items[3].items[2].items[2]",
+        "op": "unresolved",
+        "origin": "PROJECT_CONVENTION",
+        "conventions": [],
+        "withinConventions": [
+          "DSP-65",
+          "B3-ADJ-v1-016"
+        ],
+        "unresolvedReason": "CONVENTION_OPEN"
+      }
+    ],
+    "disputes": [],
+    "tuHoaDependent": true,
+    "expected": {
+      "result": "UNRESOLVED",
+      "decisive": [],
+      "witness": "positive"
+    },
+    "exclusionRule": {
+      "convention": "M3W2B-EX-DOMAIN",
+      "kind": "EX-1",
+      "catalog": "TS_SENT_09",
+      "included": [],
+      "notIncluded": [
+        {
+          "ref": "M3:menh:that_sat:09b",
+          "line": 349,
+          "reason": "domains KIN/STATUS/MORALITY do not overlap MARRIAGE/CHILDREN"
+        }
+      ]
+    },
+    "notes": "女人 is written (SOURCE_STATED sex gate). 權祿 follows DSP-65 (Quyền carrier and a 祿 star; 祿 Hóa Lộc or Lộc Tồn; intersection); DISJUNCTIVE recorded. Bare 加: host presence.",
+    "witnesses": [
+      {
+        "kind": "ENGINE_CAST",
+        "id": "positive",
+        "role": "POSITIVE",
+        "cast": {
+          "year": 2004,
+          "month": 9,
+          "day": 27,
+          "hour": 8,
+          "gender": -1
+        },
+        "requiredFacts": {
+          "palaces": [
+            {
+              "palace": "menh",
+              "branch": "Tị",
+              "main": [
+                "that_sat",
+                "tu_vi"
+              ],
+              "has": [],
+              "lacks": []
+            }
+          ],
+          "birthStem": "Giáp",
+          "sex": "female"
+        },
+        "observed": {
+          "birthStem": "Giáp",
+          "yearBranch": "Thân",
+          "sex": "female",
+          "menhBranch": "Tị",
+          "menhMain": [
+            "that_sat",
+            "tu_vi"
+          ],
+          "menhOther": [
+            "dai_hao",
+            "dau_quan",
+            "kiep_sat",
+            "phuc_duc",
+            "thien_duc",
+            "thien_tru",
+            "van_tinh"
+          ],
+          "thanPalace": "tai_bach",
+          "thanBranch": "Sửu",
+          "menhZone": [
+            "menh@Tị:dai_hao+dau_quan+kiep_sat+phuc_duc+that_sat+thien_duc+thien_tru+tu_vi+van_tinh",
+            "quan_loc@Dậu:dao_hoa+hoa_loc+hoa_quyen+liem_trinh+luu_ha+pha_quan+pha_toai+tau_thu+thien_khong+thien_phuc+thien_tho+thieu_duong",
+            "tai_bach@Sửu:da_la+hoa_khoa+luc_si+nguyet_duc+tham_lang+thien_hy+thien_khoi+thien_tai+tu_phu+vu_khuc",
+            "thien_di@Hợi:co_than+ta_phu+thien_phu+thieu_am+tieu_hao"
+          ]
+        },
+        "expected": "UNRESOLVED",
+        "decisive": [],
+        "alternativeResults": {
+          "DSP-65/DISJUNCTIVE@condition:$.items[3]": "UNRESOLVED",
+          "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
+        },
+        "tuHoaProfileResults": {
+          "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
+          "quanshu-qing-ws2": "DOES_NOT_APPLY",
+          "t1-tan-bien-8-23": "DOES_NOT_APPLY",
+          "iztro-nanpai-2f00e2ab": "DOES_NOT_APPLY",
+          "RUNTIME_ENGINE": "DOES_NOT_APPLY"
+        },
+        "tuHoaAgreement": "ALL_PROFILES_AGREE",
+        "leafStatus": {
+          "native_sex@$.items[0]": "MATCH",
+          "star_present@$.items[1]": "MATCH"
+        },
+        "why": "Every stated determinate operand holds (native_sex, star_present); result from the encoded tree: UNRESOLVED."
+      },
+      {
+        "kind": "ENGINE_CAST",
+        "id": "negative_vary_native_sex",
+        "role": "NEGATIVE",
+        "cast": {
+          "year": 1987,
+          "month": 1,
+          "day": 14,
+          "hour": 14,
+          "gender": 1
+        },
+        "requiredFacts": {
+          "palaces": [
+            {
+              "palace": "menh",
+              "branch": "Ngọ",
+              "main": [
+                "that_sat"
+              ],
+              "has": [],
+              "lacks": []
+            }
+          ],
+          "birthStem": "Bính",
+          "sex": "male"
+        },
+        "observed": {
+          "birthStem": "Bính",
+          "yearBranch": "Dần",
+          "sex": "male",
+          "menhBranch": "Ngọ",
+          "menhMain": [
+            "that_sat"
+          ],
+          "menhOther": [
+            "dia_giai",
+            "dia_kiep",
+            "kinh_duong",
+            "long_tri",
+            "luc_si",
+            "quan_phu_f9"
+          ],
+          "thanPalace": "phuc_duc",
+          "thanBranch": "Thân",
+          "menhZone": [
+            "menh@Ngọ:dia_giai+dia_kiep+kinh_duong+long_tri+luc_si+quan_phu_f9+that_sat",
+            "quan_loc@Tuất:bach_ho+dau_quan+dia_vong+duong_phu+hoa_cai+pha_quan+tau_thu+thien_quy+thien_tho",
+            "tai_bach@Dần:dai_hao+thai_tue+tham_lang",
+            "thien_di@Tí:dieu_khach+hi_than+thien_dieu+thien_phu+thien_phuc+thien_tru+thien_y+vu_khuc"
+          ]
+        },
+        "expected": "DOES_NOT_APPLY",
+        "decisive": [],
+        "alternativeResults": {
+          "DSP-65/DISJUNCTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
+          "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
+        },
+        "tuHoaProfileResults": {
+          "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
+          "quanshu-qing-ws2": "DOES_NOT_APPLY",
+          "t1-tan-bien-8-23": "DOES_NOT_APPLY",
+          "iztro-nanpai-2f00e2ab": "DOES_NOT_APPLY",
+          "RUNTIME_ENGINE": "DOES_NOT_APPLY"
+        },
+        "tuHoaAgreement": "ALL_PROFILES_AGREE",
+        "leafStatus": {
+          "native_sex@$.items[0]": "NO_MATCH",
+          "star_present@$.items[1]": "MATCH"
+        },
+        "why": "Host in Mệnh; only the native_sex operand fails: DOES_NOT_APPLY."
+      },
+      {
+        "kind": "ENGINE_CAST",
+        "id": "negative_host_in_zone",
+        "role": "NEGATIVE",
+        "cast": {
+          "year": 1988,
+          "month": 12,
+          "day": 2,
+          "hour": 3,
+          "gender": -1
+        },
+        "requiredFacts": {
+          "palaces": [
+            {
+              "palace": "menh",
+              "branch": "Dậu",
+              "main": [
+                "tham_lang",
+                "tu_vi"
+              ],
+              "has": [],
+              "lacks": [
+                "that_sat"
+              ]
+            }
+          ],
+          "birthStem": "Mậu",
+          "sex": "female"
+        },
+        "observed": {
+          "birthStem": "Mậu",
+          "yearBranch": "Thìn",
+          "sex": "female",
+          "menhBranch": "Dậu",
+          "menhMain": [
+            "tham_lang",
+            "tu_vi"
+          ],
+          "menhOther": [
+            "benh_phu",
+            "dao_hoa",
+            "dau_quan",
+            "dia_khong",
+            "hoa_loc",
+            "nguyet_duc",
+            "tu_phu"
+          ],
+          "thanPalace": "quan_loc",
+          "thanBranch": "Sửu",
+          "menhZone": [
+            "menh@Dậu:benh_phu+dao_hoa+dau_quan+dia_khong+hoa_loc+nguyet_duc+tham_lang+tu_phu+tu_vi",
+            "quan_loc@Sửu:dia_kiep+hoa_khoa+huu_bat+liem_trinh+pha_toai+phuc_duc+qua_tu+quoc_an+ta_phu+that_sat+thien_duc+thien_khoi+thien_tai+tuong_quan",
+            "tai_bach@Tị:bac_si+co_than+kiep_sat+loc_ton+luu_ha+pha_quan+thien_giai+thien_hy+thien_khong+thien_tho+thieu_duong+vu_khuc",
+            "thien_di@Mão:thanh_long+thien_phuc+thien_quan+truc_phu"
+          ]
+        },
+        "expected": "DOES_NOT_APPLY",
+        "decisive": [],
+        "alternativeResults": {
+          "DSP-65/DISJUNCTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
+          "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
+        },
+        "tuHoaProfileResults": {
+          "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
+          "quanshu-qing-ws2": "DOES_NOT_APPLY",
+          "t1-tan-bien-8-23": "DOES_NOT_APPLY",
+          "iztro-nanpai-2f00e2ab": "DOES_NOT_APPLY",
+          "RUNTIME_ENGINE": "DOES_NOT_APPLY"
+        },
+        "tuHoaAgreement": "ALL_PROFILES_AGREE",
+        "leafStatus": {
+          "native_sex@$.items[0]": "MATCH",
+          "star_present@$.items[1]": "NO_MATCH"
+        },
+        "why": "The host is in the Mệnh zone but not in Mệnh: the anchor fails, DOES_NOT_APPLY."
+      },
+      {
+        "kind": "ENGINE_CAST",
+        "id": "negative_host_absent",
+        "role": "NEGATIVE",
+        "cast": {
+          "year": 2027,
+          "month": 6,
+          "day": 1,
+          "hour": 0,
+          "gender": -1
+        },
+        "requiredFacts": {
+          "palaces": [
+            {
+              "palace": "menh",
+              "branch": "Tị",
+              "main": [
+                "thien_tuong"
+              ],
+              "has": [],
+              "lacks": [
+                "that_sat"
+              ]
+            }
+          ],
+          "birthStem": "Đinh",
+          "sex": "female"
+        },
+        "observed": {
+          "birthStem": "Đinh",
+          "yearBranch": "Mùi",
+          "sex": "female",
+          "menhBranch": "Tị",
+          "menhMain": [
+            "thien_tuong"
+          ],
+          "menhOther": [
+            "bat_toa",
+            "da_la",
+            "dieu_khach",
+            "quan_phu_1ee7",
+            "thien_ma",
+            "thien_tru"
+          ],
+          "thanPalace": "menh",
+          "thanBranch": "Tị",
+          "menhZone": [
+            "menh@Tị:bat_toa+da_la+dieu_khach+quan_phu_1ee7+thien_ma+thien_tru+thien_tuong",
+            "quan_loc@Dậu:hoa_tinh+tam_thai+tang_mon+thien_viet+tieu_hao+van_tinh",
+            "tai_bach@Sửu:hi_than+pha_toai+thien_hu+thien_phu+tue_pha",
+            "thien_di@Hợi:an_quang+dia_khong+dia_kiep+duong_phu+long_tri+pha_quan+quan_phu_f9+tau_thu+thien_giai+thien_khoc+thien_khoi+thien_phuc+vu_khuc"
+          ]
+        },
+        "expected": "DOES_NOT_APPLY",
+        "decisive": [],
+        "alternativeResults": {
+          "DSP-65/DISJUNCTIVE@condition:$.items[3]": "DOES_NOT_APPLY",
+          "SCH.BRIGHTNESS/SEAT_LABEL_SOURCE_BOUND@both:$": "DOES_NOT_APPLY"
+        },
+        "tuHoaProfileResults": {
+          "quanshu-ming-w1-ai": "DOES_NOT_APPLY",
+          "quanshu-qing-ws2": "DOES_NOT_APPLY",
+          "t1-tan-bien-8-23": "DOES_NOT_APPLY",
+          "iztro-nanpai-2f00e2ab": "DOES_NOT_APPLY",
+          "RUNTIME_ENGINE": "DOES_NOT_APPLY"
+        },
+        "tuHoaAgreement": "ALL_PROFILES_AGREE",
+        "leafStatus": {
+          "native_sex@$.items[0]": "MATCH",
+          "star_present@$.items[1]": "NO_MATCH"
+        },
+        "why": "The host is not in Mệnh: DOES_NOT_APPLY."
+      }
+    ],
+    "encodeStatus": "READY_PENDING_DECISION",
+    "blockers": [
+      "B3-ADJ-v1-016",
+      "D-1 (SCH.BRIGHTNESS)",
+      "D-3 (SCH.TU_HOA)",
+      "D-8 (M3W2B-EX-DOMAIN arm selection)",
+      "DSP-65"
+    ],
+    "status": {
+      "sourceFidelity": "NOT_REVIEWED",
+      "editorialRelease": "WITHHELD",
+      "traditionalValidation": "NONE",
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED"
+    },
+    "publication": "WITHHELD",
+    "relations": [
+      {
+        "with": "M3:menh:that_sat:09b",
+        "peerEffect": "NONE",
+        "relationStatus": "COMPATIBLE_NO_RELATION"
+      }
+    ]
+  }
+}

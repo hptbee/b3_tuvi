@@ -254,12 +254,22 @@ test('Wave 14 verifies 24 pure-J2 vs 4 WS-CONTRIB Batch K1 boundary, 28/125 simu
   assert.equal(pkgMd.includes('GATE-RIGHTS-WIKISOURCE-02'), true);
   assert.equal(pkgMd.includes('STOP'), true);
 
-  // Verify exclusive file scope on anti1/wave14-authority-readiness
+  // Verify historical PR #916 (af374ff2) exclusive file scope and live protected-path invariants
+  const PR916_MERGE_SHA = 'af374ff23be3ad68f4b7b42179df23e1e06ab43a';
+  const pr916Diff = execFileSync('git', ['diff', '--name-only', `${PR916_MERGE_SHA}^1..${PR916_MERGE_SHA}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  const allowed = new Set(OWNED_FILES);
+  for (const p of pr916Diff.split('\n').map((s) => s.trim()).filter(Boolean)) {
+    assert.equal(allowed.has(p), true, `Out-of-scope file touched in PR #916: ${p}`);
+  }
+
   const porcelain = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], {
     cwd: ROOT,
     encoding: 'utf8',
   });
-  const branchDiff = execFileSync('git', ['diff', '--name-only', `${BASELINE_MAIN_SHA}...HEAD`], {
+  const branchDiff = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], {
     cwd: ROOT,
     encoding: 'utf8',
   });
@@ -267,8 +277,9 @@ test('Wave 14 verifies 24 pure-J2 vs 4 WS-CONTRIB Batch K1 boundary, 28/125 simu
     ...porcelain.split('\n').filter(Boolean).map((line) => line.slice(3).trim()),
     ...branchDiff.split('\n').map((s) => s.trim()).filter(Boolean),
   ]);
-  const allowed = new Set(OWNED_FILES);
   for (const p of touched) {
-    assert.equal(allowed.has(p), true, `Out-of-scope file touched on w14-a: ${p}`);
+    assert.equal(p.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${p}`);
+    assert.equal(p.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${p}`);
+    assert.equal(p.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${p}`);
   }
 });

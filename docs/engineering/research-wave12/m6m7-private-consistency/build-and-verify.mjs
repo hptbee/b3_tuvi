@@ -200,8 +200,9 @@ export function buildWave12ConsistencyReport() {
         {
             gapCode: KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
             ownerScope: 'ANTI1_SHARED_RUNTIME',
-            remediationStatus: 'PRIVATE_MIRROR_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH',
+            remediationStatus: 'REMEDIATED_IN_WAVE15_SHARED_RUNTIME',
             privateLayerRemediated: true,
+            sharedRuntimeRemediated: true,
             handoffPatchPath: 'docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch',
             severity: 'MEDIUM',
             domain: 'M6_M7_AUTHORITY_CONTRACT',
@@ -212,8 +213,8 @@ export function buildWave12ConsistencyReport() {
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT))
                 .map((c) => c.caseId),
-            description: 'Shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary check MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge.',
-            mitigationInWave12: 'Private m6EvidenceBridge now enforces defensive canonical mirror d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false; Anti 1 shared-runtime fix is packaged and verified in anti1-shared-synthesis-m6m7.patch.',
+            description: 'Remediated in Wave 14 (private mirror) and Wave 15 (shared runtime): shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary now reference canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) matching d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (d7Adopted === false).',
+            mitigationInWave12: '0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js enforce canonical d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false.',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT,
@@ -255,8 +256,9 @@ export function buildWave12ConsistencyReport() {
         {
             gapCode: KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
             ownerScope: 'ANTI1_SHARED_RUNTIME',
-            remediationStatus: 'PRIVATE_BRIDGE_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH',
+            remediationStatus: 'REMEDIATED_IN_WAVE15_SHARED_RUNTIME',
             privateLayerRemediated: true,
+            sharedRuntimeRemediated: true,
             handoffPatchPath: 'docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch',
             severity: 'MEDIUM',
             domain: 'M6_COUNTERVAILING_PRESERVATION',
@@ -267,8 +269,8 @@ export function buildWave12ConsistencyReport() {
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY))
                 .map((c) => c.caseId),
-            description: 'Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing only builds Tam Phuong Tu Chinh pairs for Menh, omitting non-Menh TPTC and chart-wide countervailing pairs until Anti 1 applies the Wave 14 handoff patch.',
-            mitigationInWave12: 'Private m6EvidenceBridge now exposes full 12-palace tamPhuongTuChinhCountervailingByPalace and chartWideCountervailingPairs (netting: false, winner: null, bothSidesKept: true, numericScore: null, 0 dropped adverse units); Anti 1 shared-runtime fix is packaged in anti1-shared-synthesis-m6m7.patch.',
+            description: 'Remediated in Wave 14 (private bridge) and Wave 15 (shared runtime): shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing and private m6EvidenceBridge both expose full 12-palace tamPhuongTuChinhByPalace, nonMenhTptcCountervailingPalaces, bySection.chartWideAll12Palaces, and chartWideCountervailingPairs while keeping legacy Mệnh-section countervailingPairs backward-compatible.',
+            mitigationInWave12: '0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js preserve 12-palace TPTC and chart-wide countervailing pairs (netting: false, winner: null, bothSidesKept: true, numericScoring: FORBIDDEN, 0 dropped adverse units).',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT,

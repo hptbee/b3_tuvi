@@ -10,7 +10,8 @@
  *      with zero touches to `backend/private/**`, active authority pins, or release ledgers.
  *   3. Zero activation of D-2, D-4, D-5, or D-7, zero lifting of WITHHELD, and presence of both
  *      canonical `DK.D7_LN1` (`MDC-D7/1#D7-LN1`) and 12-palace/chart-wide countervailing fixes.
- *   4. `git apply --check` succeeds cleanly against the current repository HEAD.
+ *   4. `git apply --check` (pre-apply) or `git apply --reverse --check` (already applied)
+ *      succeeds cleanly against the current repository working tree / HEAD.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -150,15 +151,26 @@ export function verifyAnti1HandoffPatch({
     }
 
     let gitApplyClean = false;
+    let patchState = null;
     try {
         execFileSync('git', ['apply', '--check', patchPath], {
             cwd: repoRoot,
             stdio: ['ignore', 'pipe', 'pipe'],
         });
         gitApplyClean = true;
-    } catch (err) {
-        const stderr = err?.stderr ? String(err.stderr).trim() : (err?.message ?? 'UNKNOWN_GIT_APPLY_ERROR');
-        errors.push(`GIT_APPLY_CHECK_FAILED:${stderr}`);
+        patchState = 'PRE_APPLY_CLEAN';
+    } catch (forwardErr) {
+        try {
+            execFileSync('git', ['apply', '--reverse', '--check', patchPath], {
+                cwd: repoRoot,
+                stdio: ['ignore', 'pipe', 'pipe'],
+            });
+            gitApplyClean = true;
+            patchState = 'ALREADY_APPLIED';
+        } catch {
+            const stderr = forwardErr?.stderr ? String(forwardErr.stderr).trim() : (forwardErr?.message ?? 'UNKNOWN_GIT_APPLY_ERROR');
+            errors.push(`GIT_APPLY_CHECK_FAILED:${stderr}`);
+        }
     }
 
     return {
@@ -166,6 +178,7 @@ export function verifyAnti1HandoffPatch({
         patchPath: path.relative(repoRoot, patchPath).replace(/\\/g, '/'),
         targets: parsed.targets,
         gitApplyClean,
+        patchState,
         zeroHoldActivationVerified: !errors.some((e) => e.startsWith('FORBIDDEN_GOVERNANCE_RELAXATION:')),
         lfOnlyVerified: !patchText.includes('\r'),
         errors,
@@ -180,7 +193,7 @@ function main() {
     }
     console.log(
         `Anti 1 M6/M7 handoff patch verification PASSED `
-        + `(${result.targets.length} scoped files, git apply --check clean, LF-only, zero D-2/D-4/D-5/D-7 activation): `
+        + `(${result.targets.length} scoped files, patchState=${result.patchState}, LF-only, zero D-2/D-4/D-5/D-7 activation): `
         + result.targets.join(', ')
     );
 }

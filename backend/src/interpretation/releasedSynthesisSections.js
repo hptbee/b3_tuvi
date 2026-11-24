@@ -2,6 +2,8 @@
 // Pure reference builders over the evidence releasedSynthesis.js already collected from the runtime-authorized loader:
 // they add no unit, no reading and no conclusion. Labels are fixed Vietnamese headings, never generated text.
 import { fileURLToPath } from 'node:url';
+import { PALACE_FUNCTION_ORDER } from '../engine/palaceCatalog.js';
+import { DK } from '../knowledge/semantics/domainContracts/contracts.js';
 
 export const GAP_TEXT_VI = 'Chưa có luận giải được phát hành.';
 
@@ -590,6 +592,34 @@ export function buildEvidenceAttribution(evidenceIndex, sectionUnitIds = {}) {
  * Surfaces both favourable and unfavourable/mixed polarities without netting or numerical scoring, plus unresolved/unreleased notices.
  */
 export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQuan, tamPhuongTuChinh, active = null) {
+    const palaceList = Array.isArray(palaces) ? palaces : [];
+    const byFnLocal = Object.fromEntries(palaceList.filter((p) => p?.functionId).map((p) => [p.functionId, p]));
+    const allServedCitedUnits = palaceList.flatMap((p) => (p?.evidence ?? []).map((e) => citedUnitOf(e, p.functionId)));
+    const chartWideAll12Palaces = buildSectionCountervailingPairs('chartWideAll12Palaces', allServedCitedUnits);
+    const chartWideCountervailingPairs = chartWideAll12Palaces.countervailingPairs;
+    const tamPhuongTuChinhByPalace = Object.fromEntries(PALACE_FUNCTION_ORDER.map((fn) => {
+        const p = byFnLocal[fn];
+        const tptc = p?.tamPhuongTuChinhLinkage ?? (p ? buildTamPhuongTuChinhLinkage(byFnLocal, fn) : null);
+        const cp = tptc?.countervailingPolarity ?? buildSectionCountervailingPairs(`tamPhuongTuChinh:${fn}`, []);
+        return [fn, {
+            focalFunctionId: fn,
+            framePalaceIds: Array.isArray(tptc?.framePalaceIds) ? [...tptc.framePalaceIds] : [fn],
+            citedUnitIds: Array.isArray(tptc?.citedUnitIds) ? [...tptc.citedUnitIds] : [],
+            hasCountervailingPolarity: Boolean(cp.hasCountervailingPolarity),
+            hasStrictOppositePolarity: Boolean(cp.hasStrictOppositePolarity),
+            polaritiesPresent: [...(cp.polaritiesPresent ?? [])],
+            byPolarity: cp.byPolarity,
+            countervailingPairs: cp.countervailingPairs,
+            netting: false,
+            polarityNetting: 'FORBIDDEN',
+            numericScoring: 'FORBIDDEN',
+            bothSidesKept: true,
+            winner: null,
+        }];
+    }));
+    const nonMenhTptcCountervailingPalaces = PALACE_FUNCTION_ORDER.filter(
+        (fn) => fn !== 'menh' && tamPhuongTuChinhByPalace[fn]?.hasCountervailingPolarity
+    );
     const mtcPairs = buildSectionCountervailingPairs('menhThanCuc', menhThanCuc?.citedUnits ?? []);
     const ptqFrameUnits = (phucTaiQuan?.palaces ?? []).flatMap((p) => p.citedUnits ?? []);
     const ptqPairs = buildSectionCountervailingPairs('phucTaiQuan', ptqFrameUnits);
@@ -598,13 +628,14 @@ export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQu
         menhThanCuc: mtcPairs,
         phucTaiQuan: ptqPairs,
         tamPhuongTuChinh: tptcPairs,
+        chartWideAll12Palaces,
     };
     const countervailingPairs = [
         ...mtcPairs.countervailingPairs,
         ...ptqPairs.countervailingPairs,
         ...tptcPairs.countervailingPairs,
     ];
-    const palaceCountervailingGroups = (palaces ?? []).flatMap((p) => p.groups?.countervailing ?? []);
+    const palaceCountervailingGroups = palaceList.flatMap((p) => p.groups?.countervailing ?? []);
     const unresolvedConditions = (palaces ?? []).flatMap((p) => (p.groups?.unresolved ?? []).map((u) => ({
         palace: p.functionId,
         functionId: p.functionId,
@@ -620,8 +651,15 @@ export function buildUnresolvedAndCountervailing(palaces, menhThanCuc, phucTaiQu
     }));
     const temporalBoundary = buildTemporalBoundaryDisclosure({ activeAuthorityKeys: active });
     return {
-        hasCountervailingPairs: countervailingPairs.length > 0 || palaceCountervailingGroups.length > 0,
+        hasCountervailingPairs: countervailingPairs.length > 0
+            || palaceCountervailingGroups.length > 0
+            || nonMenhTptcCountervailingPalaces.length > 0
+            || chartWideCountervailingPairs.length > 0,
         countervailingPairs,
+        chartWideCountervailing: chartWideAll12Palaces,
+        chartWideCountervailingPairs,
+        tamPhuongTuChinhByPalace,
+        nonMenhTptcCountervailingPalaces,
         bySection,
         palaceCountervailingGroups,
         unresolvedConditions,
@@ -685,8 +723,8 @@ export function buildTemporalBoundaryDisclosure(options = {}) {
     const keySet = normalizeAuthorityKeySet(options);
     return {
         schema: TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA,
-        d7AuthorityKey: 'MDC-D7/1#D7',
-        d7Adopted: Boolean(keySet && keySet.has('MDC-D7/1#D7')),
+        d7AuthorityKey: DK.D7_LN1,
+        d7Adopted: Boolean(keySet && keySet.has(DK.D7_LN1)),
         temporalProseAllowed: false,
         activeCapabilities: ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY'],
         withheldCapabilities: ['DAI_HAN_PROSE', 'TIEU_HAN_PROSE', 'LUU_NIEN_PROSE', 'TEMPORAL_EVENT_PREDICTION'],
@@ -708,7 +746,7 @@ export function buildFourLayerIsolationSummary({ sections = null, evidenceUnits 
     );
     const d7Adopted = Boolean(
         keySet && (
-            keySet.has('MDC-D7/1#D7')
+            keySet.has(DK.D7_LN1)
             || keySet.has('MDC-D7/1')
         )
     );

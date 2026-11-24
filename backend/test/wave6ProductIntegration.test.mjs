@@ -194,7 +194,7 @@ test('2. buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary enfo
     assert.deepEqual(syn.wholeChart.temporalBoundary, tb);
     assert.equal(tb.schema, TEMPORAL_BOUNDARY_DISCLOSURE_SCHEMA);
     assert.equal(tb.schema, 'b3.m7-temporal-boundary-disclosure/1');
-    assert.equal(tb.d7AuthorityKey, 'MDC-D7/1#D7');
+    assert.equal(tb.d7AuthorityKey, 'MDC-D7/1#D7-LN1');
     assert.equal(tb.d7Adopted, false);
     assert.equal(tb.temporalProseAllowed, false);
     assert.deepEqual(tb.activeCapabilities, ['PURE_STRUCTURAL_LIMIT_ANCHORS_ONLY']);
@@ -208,9 +208,9 @@ test('2. buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary enfo
     assert.ok(tb.disclosureVi.includes('MDC-D7/1'));
     assert.equal(/[㐀-鿿豈-﫿]/.test(tb.disclosureVi), false, 'disclosureVi must be pure Vietnamese without Han characters');
 
-    // Even when MDC-D7/1#D7 is in activeAuthorityKeys, temporalProseAllowed remains false
+    // Even when MDC-D7/1#D7-LN1 is in activeAuthorityKeys, temporalProseAllowed remains false
     const tbAdopted = buildTemporalBoundaryDisclosure({
-        activeAuthorityKeys: new Set(['MDC-D7/1#D7']),
+        activeAuthorityKeys: new Set(['MDC-D7/1#D7-LN1']),
     });
     assert.equal(tbAdopted.d7Adopted, true);
     assert.equal(tbAdopted.temporalProseAllowed, false);
@@ -258,7 +258,7 @@ test('2. buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary enfo
             'MDC-D2/1#D2-STRUCT',
             'MDC-D2/1#D2-DIGEST',
             'MDC-D2/1#D2-UNIT',
-            'MDC-D7/1#D7',
+            'MDC-D7/1#D7-LN1',
             'MDC-D4/1#D4-A',
         ]),
     });

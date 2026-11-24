@@ -1,0 +1,2032 @@
+{
+  "schema": "b3.wave15.ws-d.cross-school-tuhoa-primary-evidence-dossier/1",
+  "workstream": "Anti 2 Wave 15 Workstream D — Cross-School Tứ Hóa Primary Evidence Analyst",
+  "baselineHeadCommit": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+  "generatedAt": "2026-11-24T23:10:00+07:00",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "narrativeOutputAllowed": false,
+    "runtimeActivated": false,
+    "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "defaultChartCastingUnchanged": true,
+    "repoFilesModified": false,
+    "webSearchAuthenticatedClaim": false
+  },
+  "claimClassificationTaxonomy": [
+    "primary",
+    "secondary-scholarly",
+    "repo-evidence",
+    "prior-verified",
+    "unverified",
+    "conflicting"
+  ],
+  "runtimeAndArtifactIntegrityPins": {
+    "tuHoaMapPath": "backend/src/data/tuHoaMap.json",
+    "tuHoaMapLfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+    "profilesV1Path": "backend/src/knowledge/tuHoa/profiles.v1.json",
+    "profilesV1LfSha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
+    "d3ProfileSetSha256": "c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea",
+    "tuhoaAuthorityJsonLfSha256": "a1235b2528da8de6a830ec8ae807112a4e25f223db7422368695da66b46ee144",
+    "wave12MatrixFileLfSha256": "4aed76f387749d9361174073b5a30d05f292b4aa006ebc288859348b826aa15c",
+    "wave12MatrixArtifactSha256": "3179ba921a2dd53580f8215d475e659218e31e77fec98e754ddec72d50e5d827",
+    "wave14AuditFileLfSha256": "0bfb6783baf7dffdd5604130eea17dae4dfaeedea346cf68cb3e0b6b5bec1bba",
+    "wave14AuditArtifactSha256": "0908ee05ca1319e41eb5b71a61795616b79008e75ab8b493eaa9c9128bfe6777",
+    "tuhoaAuthorityLocatorParityCount": "14/14 EXACT_MATCH"
+  },
+  "summaryCounts": {
+    "totalStems": 10,
+    "totalCells": 40,
+    "consensusStemsAllProfiles": 5,
+    "primaryB3D3DisputedStems": 3,
+    "primaryB3D3DisputedCells": 4,
+    "secondaryCrossSchoolDisputedStems": 2,
+    "secondaryCrossSchoolDisputedCells": 2,
+    "extendedCrossSchoolDisputedStemsTotal": 5,
+    "extendedCrossSchoolDisputedCellsTotal": 6,
+    "totalProfilesAudited": 10,
+    "b3PinnedProfiles": 5,
+    "extendedComparativeProfiles": 5,
+    "complete40CellProfiles": 9,
+    "partialKhamThienAttestedCells": 21,
+    "partialKhamThienUnresolvedCells": 19,
+    "partialKhamThienUnresolvedOnConsensus5Stems": 9,
+    "partialKhamThienUnresolvedOnPrimaryD3Stems": 7,
+    "partialKhamThienUnresolvedOnSecondaryDisputedStems": 3,
+    "partialKhamThienUnresolvedOnUnanimousSlots": 17,
+    "partialKhamThienUnresolvedOnDisputedSlots": 2,
+    "verifiedOnDiskSpansCount": 36,
+    "najW1ReferencedPlatesCount": 10
+  },
+  "verifiedOnDiskSpans": {
+    "w1_juan3_K_heading": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 51,
+      "endLine": 51,
+      "lineSpan": "51-51",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "a53aea1225228d031d019f9d019ec0f7beef5df5229896bd3185ab6b3926bcab",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 heading 論生年干挨次而化 (f76L c7)"
+    },
+    "w1_juan3_K_verse": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 52,
+      "endLine": 57,
+      "lineSpan": "52-57",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "12396f93ab33d093ad958964a651d305c27c20d1ef3d076b98db091419986da2",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 10-stem Tứ Hóa verse 甲..癸 (f76L c7-10, f77R c1)"
+    },
+    "w1_juan3_K_line53_mau_ky": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 53,
+      "endLine": 53,
+      "lineSpan": "53-53",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "97b7b4422d06e929ce16f0881383f6a5d3b5fe31c585ad0dffb7deb7a42689eb",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 Đinh/Mậu/Kỷ row: 戊貪月弼機為主 & [己/巳]武貪梁曲最平"
+    },
+    "w1_juan3_K_line54_canh_tan_nham": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 54,
+      "endLine": 54,
+      "lineSpan": "54-54",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "e246678c61b29b557ab04beb427b68225b24149e6a7ce1e4b0d00d3b352c7d5e",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 Canh/Tân/Nhâm row: 庚日武同相為首, 辛巨陽曲昌至臨, 壬梁紫府武宿是"
+    },
+    "w1_juan3_K_line57_quy": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 57,
+      "endLine": 57,
+      "lineSpan": "57-57",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "e03289311b324fac990c890af6b45e628c02501c2a7b27c10c4108e32e34a2ff",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 Quý row: 癸破巨陰貪狼停"
+    },
+    "w1_juan3_K_gloss": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 58,
+      "endLine": 58,
+      "lineSpan": "58-58",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "8256ba055eddb8b9c5787ec08bc43d9f298fb1795388ed3079d2d68d66aaebbb",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 worked slot-order gloss fixing 祿權科忌 on 甲"
+    },
+    "w1_juan3_K_18stars_note": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 142,
+      "endLine": 143,
+      "lineSpan": "142-143",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "89bd718fe6931a499bc22e8474797be5d95ca43531ace27bf8df135267f0b0c0",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 卷三 f83L c3-4: 自紫微至輔弼一十八星俱南北斗正曜"
+    },
+    "w1_juan3_K_ky_note": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "startLine": 211,
+      "endLine": 211,
+      "lineSpan": "211-211",
+      "fileLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "spanLfSha256": "6d715dc7469ad90f60fddd2cec4531b46b9f2f13f7ccf613ccf9f71c0de174a8",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "Ming W1 transcriber note documenting 16 [己/巳] glyph ambiguities across 卷三"
+    },
+    "w1_juan5b_J_xu_list": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+      "startLine": 177,
+      "endLine": 181,
+      "lineSpan": "177-181",
+      "fileLfSha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47",
+      "spanLfSha256": "2af63b1d75a4b16fd7fc553cad50fcc773070922a4bc94c0a7340a79aa783280",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 卷五 戌 不入廟化凶 list (冊2 f44R c4-8): 貪狼癸, 天同庚, 天機戊, 巨門丁, 太陽甲, 廉貞丙, 武曲壬"
+    },
+    "w1_juan5b_J_wei_you_lists": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5b_J.txt",
+      "startLine": 132,
+      "endLine": 165,
+      "lineSpan": "132-165",
+      "fileLfSha256": "977254af62570984acae0a38ef3078d650956e452b4d575a4700dc78f5f01a47",
+      "spanLfSha256": "180a2651ab9dfe8820b101bc622bd112e865a48f97285eff9452de9441e1f606",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 卷五 未/酉 lists (太陰庚壬發福 L133; 天同丁庚多灾 L135; 天府甲庚壬/天相甲庚不宜 L164-165)"
+    },
+    "w1_gusui_F_thai_duong_khoa": {
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+      "startLine": 67,
+      "endLine": 68,
+      "lineSpan": "67-68",
+      "fileLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+      "spanLfSha256": "17b879dbdad6546450e61355e4a137d703df64e7ee23dbdf28db8ea537178dc1",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Ming W1 骨髓賦註解 (冊1 f41L c6-7): 苗而不秀科名陷於凶神〔…太陽在戌化科太陰在卯…〕"
+    },
+    "ws2_1963110_heading": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "startLine": 21,
+      "endLine": 21,
+      "lineSpan": "21-21",
+      "fileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "spanLfSha256": "52235cd9fe64c68eec6c0ec252dbb79c99ad2f52c74a5445cdd4d2dfb85e61a5",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Qing WS2 heading 论生年干 挟火而化 (rev 1963110 L76)"
+    },
+    "ws2_1963110_verse": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "startLine": 22,
+      "endLine": 27,
+      "lineSpan": "22-27",
+      "fileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "spanLfSha256": "83eb7c2e8a888342daf4849a2551ad3591b614b9453673c2baafad7c33cd323e",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Qing WS2 10-stem verse (rev 1963110 L78, L80, L82): 戊贪月弼机, 己武贪梁曲, 庚日武阴同, 辛巨阳曲昌, 壬梁紫府武, 癸破巨阴贪"
+    },
+    "ws2_1963110_gloss": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "startLine": 29,
+      "endLine": 29,
+      "lineSpan": "29-29",
+      "fileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "spanLfSha256": "55409050c0bd36477fb0a9689b1ea409d88a36d3d6c67416840af0908effad23",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Qing WS2 slot-order gloss on 甲 (rev 1963110 L84)"
+    },
+    "ws2_1963110_trang_sinh": {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "startLine": 48,
+      "endLine": 49,
+      "lineSpan": "48-49",
+      "fileLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "spanLfSha256": "e474c5d699bab96bcebfac9ff7817274cf0be9bc903752d97aa214d18e1e5bc2",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "Qing WS2 安長生…男命顺数、女命逆数 (rev 1963110 L130)"
+    },
+    "derived_juan3_xu_list": {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "startLine": 236,
+      "endLine": 237,
+      "lineSpan": "236-237",
+      "fileLfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "spanLfSha256": "b8904870cafc9eb0331632246df0cdea68978e27c1375be27bf1f96e1f63dce2",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "Qing (iztro 卷三) 戌 不入廟化兇 list matching Ming W1 戌 list 7/7"
+    },
+    "derived_juan2_18stars": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+      "startLine": 83,
+      "endLine": 85,
+      "lineSpan": "83-85",
+      "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "spanLfSha256": "6e21b5cb16c2928212175ec85aef7625191da554fdee5433f624cba167f011b7",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "Qing (iztro 卷二) 自紫微至輔弼一十八星俱南北鬥正曜"
+    },
+    "t1_tan_bien_8_23_table": {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+      "startLine": 18,
+      "endLine": 27,
+      "lineSpan": "18-27",
+      "fileLfSha256": "c44b78eebe208ed7d3d97df429d7a638ef3eb7ea19ce8a06f66bafe5c15526e9",
+      "spanLfSha256": "9b4245754535d2160fdd509b2bf8989aa5a2a51e3d7e3db74e1fbba92c241244",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "primary",
+      "role": "T1 Tân Biên §8.23 p.14 working PDF table Giáp..Quý (Tân Quyền=Thiên Lương L25, Nhâm Khoa=Tả Phụ L26)"
+    },
+    "t1_source_rules_image_check": {
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/SOURCE_RULES.md",
+      "startLine": 41,
+      "endLine": 41,
+      "lineSpan": "41-41",
+      "fileLfSha256": "ad0055c4f117b3efcd316d63ce98722c3875f4b2082e1d12c770c45bd1ac0bcc",
+      "spanLfSha256": "76edbc6122727936b859c80c742c129175c5a4033b1bc9b3219157000989d86e",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "prior-verified",
+      "role": "Prior audit visual inspection of T1 working PDF p.14 confirming Tân Quyền prints Thiên Lương"
+    },
+    "iztro_doc_table": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2529,
+      "endLine": 2533,
+      "lineSpan": "2529-2533",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "spanLfSha256": "b62e42313a4cf15cbb8df9801b8ce73608505a8c4c7f16de2105eeea8233dcc6",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "iztro doc 安四化星訣 10-stem rows"
+    },
+    "iztro_doc_label": {
+      "path": "docs/knowledge/research/fortune/modern-minor/review-context.txt",
+      "startLine": 2535,
+      "endLine": 2535,
+      "lineSpan": "2535-2535",
+      "fileLfSha256": "084984efdc46adbc115fc35707f80d1dfd28d114ac26645f3c8dd561f1b1cf09",
+      "spanLfSha256": "e0fd9de0527f8c23c89d74cf5640d1e7c72794e0287b8ffc6c7cb1a4781d5c79",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "iztro doc self-label 四化各派有所不同，以上為南派四化"
+    },
+    "iztro_code_mutagen": {
+      "path": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/data/heavenlyStems.ts",
+      "startLine": 27,
+      "endLine": 84,
+      "lineSpan": "27-84",
+      "fileLfSha256": "f50a96b4fda42f834b2ff7aea36533a38bd5bcee94b74d5ecc1deb22ee07279c",
+      "spanLfSha256": "6f715afd308611fcc8cb32c183e8a948a1a651e6380846a695b51b72803f8bb8",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "iztro heavenlyStems mutagen arrays (40/40 equal RUNTIME_ENGINE)"
+    },
+    "conflict_dossier_t07": {
+      "path": "docs/knowledge/research/knowledge-wave-3-1/source-conflicts/CONFLICT_DOSSIER.md",
+      "startLine": 157,
+      "endLine": 179,
+      "lineSpan": "157-179",
+      "fileLfSha256": "a622207c55e20c7ad36b07258f732eb45d6d64ea316b9210eebd17b3b622be27",
+      "spanLfSha256": "fa67e4498ae33fdaf3255c9a8b6220910e87421c8fd3de10006c97e8c4371b3c",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "prior-verified",
+      "role": "Wave-3.1 T07 Ming 卷三 vs 卷五 internal Canh contradiction analysis (39/95 vs 35/95; clean 戌 list 7/7 vs 6/7)"
+    },
+    "r2_tuhoa_findings": {
+      "path": "docs/knowledge/research/targeted-closure-v1/r2-tuhoa/FINDINGS.json",
+      "startLine": 22,
+      "endLine": 85,
+      "lineSpan": "22-85",
+      "fileLfSha256": "e40e409440acdcf2d418a04636102296bbbe664f87bcdae09ea1f324c89cae5f",
+      "spanLfSha256": "7b92797dde2bdc3cb6b97d3c302926b82a4866cd21d1353118493052a3cc8aed",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "prior-verified",
+      "role": "R2 Vietnamese manual evidence index: N-IA-T1-DV (non-independent 2014 re-output), N-VN-TL, N-VN-HTHC, N-VN-LQL"
+    },
+    "csd_trung_chau_and_bac_phai": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 154,
+      "endLine": 205,
+      "lineSpan": "154-205",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "2be7f17dc8e1a266b0ef1a54d48d7330892ccd016afc87ac3bf2b23d04c91cfc",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD school profiles for Trung Châu Phái (TSV-02/DR-T20) and Bắc Phái Khâm Thiên"
+    },
+    "csd_kham_thien_xuong_khuc": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 693,
+      "endLine": 696,
+      "lineSpan": "693-696",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "189a295a4992eb297fb9f4a48e59e8b5262a5e008d893a4b6b82aa7afb89cdce",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD:694 Khâm Thiên Xương/Khúc Tứ Hóa attestation (Bính/Tân/Kỷ)"
+    },
+    "csd_kham_thien_ta_huu": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 754,
+      "endLine": 761,
+      "lineSpan": "754-761",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "0bf9ec6922c67a5f709e410b39e627b0f3975c5829fd64f790ef93c5e4b80db4",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD:755 Trung Châu Tả/Hữu objection & CSD:759 Khâm Thiên Mậu Hữu Bật / Nhâm Tả Phù attestation"
+    },
+    "csd_kham_thien_co_nguyet": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 1493,
+      "endLine": 1496,
+      "lineSpan": "1493-1496",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "b45b3acdb04726e153d548eb8b3c669dfb81a8b4ec20cd4bafd559b0786147a7",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD:1494 Khâm Thiên Ất Cơ-Lương-Âm & Đinh Tam Kỳ attestation"
+    },
+    "csd_kham_thien_sat_pha_tham": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 1544,
+      "endLine": 1547,
+      "lineSpan": "1544-1547",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "21b8781d08a4ae74b814eb11e3f5abbaceb2368aaafff61dda5596b6cc1fe172",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD:1545 Khâm Thiên Giáp/Kỷ/Quý Sát-Phá-Tham Tứ Hóa attestation"
+    },
+    "csd_kham_thien_nhat_nguyet": {
+      "path": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json",
+      "startLine": 1605,
+      "endLine": 1608,
+      "lineSpan": "1605-1608",
+      "fileLfSha256": "01d966dfc4dd1766f4462b254a4a8a3b4e0b772ae01609d9c321b176422d66fa",
+      "spanLfSha256": "594c2b915bf5f912cc003254ebe2e4c630ebea0e9b0a830cad4003a9a7afaf43",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "CSD:1606 Khâm Thiên Sun/Moon Tứ Hóa attestation (Giáp/Canh/Tân/Ất/Đinh/Mậu/Quý)"
+    },
+    "shb_variants_catalog": {
+      "path": "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/engine-comparison-matrix.json",
+      "startLine": 831,
+      "endLine": 1091,
+      "lineSpan": "831-1091",
+      "fileLfSha256": "c26c288f03cb30e8c55f0918f0625f8cff0e0f05982531efc01e0d18d5e747e4",
+      "spanLfSha256": "0a6449d9d4f10cc8656d8d6276f959d3e7c01ad68c1793f1a281867f2d0108b0",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "External software 16 SHB_ARR_* Tứ Hóa catalog incl. SHB_ARR_WTYYANGJ and SHB_ARR_GPJYT2"
+    },
+    "runtime_trang_sinh_rule": {
+      "path": "backend/src/engine/tuviRules.mjs",
+      "startLine": 112,
+      "endLine": 138,
+      "lineSpan": "112-138",
+      "fileLfSha256": "38b34638d584f491fe7fc5fb24f1e32d2d85eb8cee2c6d48db88ed4621a597ec",
+      "spanLfSha256": "1b8dd14355b9c2a4a100d1c6f3b1fe4bb7cd9c2fbe15eae67fcb4fbcad8c23bb",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "B3 runtime isThuan (Yang Male / Yin Female cw; Yin Male / Yang Female ccw) governing Đại Hạn and Tràng Sinh"
+    },
+    "runtime_tu_hoa_map": {
+      "path": "backend/src/data/tuHoaMap.json",
+      "startLine": 1,
+      "endLine": 62,
+      "lineSpan": "1-62",
+      "fileLfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+      "spanLfSha256": "d7a2039aa86ce0c9c85ef2994e600e161d57186aceb0902497e9f3e036e2f5cc",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "Untouched B3 default casting table tuHoaMap.json"
+    },
+    "profiles_v1_registry": {
+      "path": "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "startLine": 1,
+      "endLine": 629,
+      "lineSpan": "1-629",
+      "fileLfSha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
+      "spanLfSha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "repo-evidence",
+      "role": "Untouched B3 D-3 5-profile registry (profileSetSha256 c7e0aaed...)"
+    },
+    "wave12_partial_profile": {
+      "path": "docs/engineering/research-wave12/tuhoa-phitinh-cross-school/cross-school-tuhoa-matrix.v1.json",
+      "startLine": 805,
+      "endLine": 896,
+      "lineSpan": "805-896",
+      "fileLfSha256": "4aed76f387749d9361174073b5a30d05f292b4aa006ebc288859348b826aa15c",
+      "spanLfSha256": "13bc78451bcf764df252846c3618b140729a8565cbe4db97a0c45cb330b61d64",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "prior-verified",
+      "role": "Wave-12 bac-phai-kham-thien-attested-partial 21/40 attested + 19/40 UNRESOLVED_OR_GATED declaration"
+    },
+    "wave14_hardening_dim1": {
+      "path": "docs/engineering/research-wave14/phi-tinh-cross-school-hardening/phi-tinh-hardening-audit.v1.json",
+      "startLine": 100,
+      "endLine": 483,
+      "lineSpan": "100-483",
+      "fileLfSha256": "0bfb6783baf7dffdd5604130eea17dae4dfaeedea346cf68cb3e0b6b5bec1bba",
+      "spanLfSha256": "cd56e2e1640ba7ffd4d97c23f426c3390c082683953b7365a3dd81dc8913c29e",
+      "spanConvention": "B3_INCLUSIVE_LF_WITH_TRAILING_NEWLINE",
+      "claimClass": "prior-verified",
+      "role": "Wave-14 PR #922 Dimension 1 verified 10-profile cross-school matrix & digests"
+    }
+  },
+  "referencedNajW1Plates": [
+    {
+      "plateId": "W1-W2D-03",
+      "relativePath": "stream-w2-d/v1_f0076.jpg",
+      "sha256": "1f024907e1be478e3af04478a65e9a60f0de6b28edf40f479bad52fa1025fdae",
+      "bytes": 607139,
+      "expertVerified": false,
+      "role": "卷之三 f76L c7-10: 挨次而化, 庚日武同相為首, 辛巨陽曲昌至臨, 壬梁紫府武宿是"
+    },
+    {
+      "plateId": "W1-W2D-04",
+      "relativePath": "stream-w2-d/v1_f0077.jpg",
+      "sha256": "e8062652cbb9965a89b2d73d54569a89747fa2ca69ef20ac5a9b3b96d46a093f",
+      "bytes": 613461,
+      "expertVerified": false,
+      "role": "卷之三 f77R c1-3: 癸破巨陰貪狼停 & 甲 worked slot-order gloss (祿權科忌)"
+    },
+    {
+      "plateId": "W1-W2D-05",
+      "relativePath": "stream-w2-d/v1_f0078.jpg",
+      "sha256": "c818af515a5c439ea3441c083d567058753f312a98e1c2352277b2ceac215b5d",
+      "bytes": 599446,
+      "expertVerified": false,
+      "role": "卷之三 f78L c6: 安長生〔男命順 / 女命逆〕 (HW3-B-03)"
+    },
+    {
+      "plateId": "W1-W2D-07",
+      "relativePath": "stream-w2-d/v1_f0080.jpg",
+      "sha256": "2274bdebf1a7458a49f18a94ba2bc634958ac0fcec38f063aa5f06ff3b15e72b",
+      "bytes": 586986,
+      "expertVerified": false,
+      "role": "卷之三 f80R c8-10: 安大限訣 adjacent-palace box"
+    },
+    {
+      "plateId": "W1-W3-P14",
+      "relativePath": "stream-w3-w1/v2_f0044.jpg",
+      "sha256": "e3566840ad031a7d86f2c15aab0f54cba6242b9bc9fdf130fbcc975a6a5efe50",
+      "bytes": 587132,
+      "expertVerified": false,
+      "role": "卷之五 f44R c4-8: 戌不入廟化凶 — literally carves 天同庚生人不宜 (HW-01 / HW31-B-03)"
+    },
+    {
+      "plateId": "STREAM-B-V2F0064",
+      "relativePath": "stream-b/naj_w1/v2_f0064.jpg",
+      "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+      "bytes": 583431,
+      "expertVerified": false,
+      "role": "卷之六 Chart 1 孔仲尼命 (庚戌 陽男): plots GYWTX (天同科/天相忌) & 長生 cw"
+    },
+    {
+      "plateId": "W1-W2D-13",
+      "relativePath": "stream-w2-d/v2_f0065.jpg",
+      "sha256": "06c1cc3c94e78945b87e64852c7ff8c45d7442da5c212d1d4165cf09357195fa",
+      "bytes": 594954,
+      "expertVerified": false,
+      "role": "卷之六 Chart 2 子路之命 (癸丑 陰男) & Chart 3 顏亞聖命 (辛酉 陰男): plots 辛太陽權 & 長生 ccw"
+    },
+    {
+      "plateId": "W1-W2D-14",
+      "relativePath": "stream-w2-d/v2_f0066.jpg",
+      "sha256": "4bea5cc5807dfbb6dd9d1ea8729607730ac26d3eb5021f47cbe601e6c3ace61a",
+      "bytes": 600543,
+      "expertVerified": false,
+      "role": "卷之六 Chart 4 孟軻之命 ([丙/庚?]申, plots GYWTX) & Chart 5 端木賜命 (乙卯 陰男, diagram shift & faint 酉 忌 circle, 長生 ccw)"
+    },
+    {
+      "plateId": "W1-W2D-15",
+      "relativePath": "stream-w2-d/v2_f0067.jpg",
+      "sha256": "7496efe3ec002e677e829702609492f2038671b19598cdccb1b3f5c1bb33238b",
+      "bytes": 613852,
+      "expertVerified": false,
+      "role": "卷之六 Chart 6 子羔之命 (壬子 陽男, plots 壬天府科) & Chart 7 冉求之命 (乙卯 陰男, 長生 ccw)"
+    },
+    {
+      "plateId": "W1-W2D-16",
+      "relativePath": "stream-w2-d/v2_f0068.jpg",
+      "sha256": "987076c7bec7f122545fce2c558021c1857faabd524800cd989c3e633837b60f",
+      "bytes": 603383,
+      "expertVerified": false,
+      "role": "卷之六 Chart 8 子產之命 (癸丑 陰男) & Chart 9 蘇丞相命 (辛未 陰男, plots 辛太陽權 & 長生 ccw)"
+    }
+  ],
+  "dossiers": {
+    "dossier1_primaryD3DisputedStems": {
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "stems": {
+        "Canh": {
+          "stemIndex": 6,
+          "stemHan": "庚",
+          "disputedSlots": [
+            "hoa_khoa",
+            "hoa_ky"
+          ],
+          "agreedSlots": {
+            "hoa_loc": "thai_duong",
+            "hoa_quyen": "vu_khuc"
+          },
+          "trackingIds": [
+            "HW-01",
+            "HWF-13",
+            "HW31-B-03",
+            "R2-ESC-01",
+            "TSV-02",
+            "DR-T20"
+          ],
+          "winnerProfileId": null,
+          "decisionOutcome": "AI_NO_DECISION",
+          "fourCompletePermutations": [
+            {
+              "code": "GYWYT",
+              "mnemonicHan": "庚日武陰同 / 庚陽武陰同",
+              "tuple": [
+                "thai_duong",
+                "vu_khuc",
+                "thai_am",
+                "thien_dong"
+              ],
+              "profiles": [
+                "quanshu-qing-ws2",
+                "t1-tan-bien-8-23",
+                "iztro-nanpai-2f00e2ab",
+                "RUNTIME_ENGINE",
+                "bac-phai-phi-tinh-18-star-ref"
+              ],
+              "witnesses": [
+                {
+                  "witness": "Qing WS2 (rev 1963110 L80)",
+                  "spanKey": "ws2_1963110_verse",
+                  "raw": "庚日武阴同为首",
+                  "claimClass": "primary",
+                  "note": "Same Toàn Thư family as W1; unauthenticated digital transcription."
+                },
+                {
+                  "witness": "Ming W1 卷五 戌 list (冊2 f44R c5)",
+                  "spanKey": "w1_juan5b_J_xu_list",
+                  "raw": "天同庚生人不宜",
+                  "claimClass": "primary",
+                  "note": "All 7 star-stem pairs in 戌 不入廟化凶 map 1-to-1 to natal 化忌 under GYWYT (7/7), directly matching v2_f0044.jpg (sha256 e3566840...)."
+                },
+                {
+                  "witness": "Qing derived-juan3 戌 list",
+                  "spanKey": "derived_juan3_xu_list",
+                  "raw": "天同庚生人不宜",
+                  "claimClass": "repo-evidence",
+                  "note": "Identical 7-pair 戌 list."
+                },
+                {
+                  "witness": "T1 Tân Biên §8.23 (2014 PDF)",
+                  "spanKey": "t1_tan_bien_8_23_table",
+                  "raw": "Canh | Thái Dương | Vũ Khúc | Thái Âm | Thiên Đồng",
+                  "claimClass": "primary",
+                  "note": "Digital working edition (941b1045...); also shared by 2017 IA dv01."
+                },
+                {
+                  "witness": "iztro@2f00e2ab & B3 RUNTIME_ENGINE",
+                  "spanKey": "iztro_code_mutagen",
+                  "raw": "taiyangMaj, wuquMaj, taiyinMaj, tiantongMaj",
+                  "claimClass": "repo-evidence",
+                  "note": "Self-labelled 南派四化; runtime table untouched."
+                },
+                {
+                  "witness": "Bắc Phái Khâm Thiên (secondary consensus)",
+                  "spanKey": "csd_trung_chau_and_bac_phai",
+                  "raw": "Reported GYWYT in Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du; partial B3 profile attests Canh:hoa_loc=thai_duong only (CSD:1606) and holds Khoa/Kỵ UNRESOLVED_OR_GATED.",
+                  "claimClass": "secondary-scholarly",
+                  "note": "Zero silent promotion into primary attestation."
+                }
+              ]
+            },
+            {
+              "code": "GYWTX",
+              "mnemonicHan": "庚日武同相為首",
+              "tuple": [
+                "thai_duong",
+                "vu_khuc",
+                "thien_dong",
+                "thien_tuong"
+              ],
+              "profiles": [
+                "quanshu-ming-w1-ai"
+              ],
+              "witnesses": [
+                {
+                  "witness": "Ming NAJ W1 卷三 定年干 (冊1 f76L c10)",
+                  "spanKey": "w1_juan3_K_line54_canh_tan_nham",
+                  "raw": "庚日武同相為首",
+                  "claimClass": "primary",
+                  "note": "Visually confirmed on v1_f0076.jpg (sha256 1f024907...); AI-only, awaiting human HW-01 / HWF-13."
+                },
+                {
+                  "witness": "Ming NAJ W1 卷六 worked charts 1 & 4",
+                  "spanKey": "w1_juan3_K_verse",
+                  "raw": "孔仲尼命 (v2_f0064 L, 庚戌) & 孟軻之命 (v2_f0066 R, [丙/庚?]申) plot 天同(科) & 天相(忌)",
+                  "claimClass": "primary",
+                  "note": "Proves the 卷六 chart compiler actively applied 卷三 GYWTX, deepening the internal W1 split against 卷五 戌 (v2_f0044 R c5)."
+                },
+                {
+                  "witness": "External SHB catalog",
+                  "spanKey": "shb_variants_catalog",
+                  "raw": "SHB_ARR_GYWTX [太阳,武曲,天同,天相]",
+                  "claimClass": "repo-evidence",
+                  "note": "External software catalog code matching W1 verse."
+                }
+              ]
+            },
+            {
+              "code": "GYWFT",
+              "mnemonicHan": "庚陽武府同",
+              "tuple": [
+                "thai_duong",
+                "vu_khuc",
+                "thien_phu",
+                "thien_dong"
+              ],
+              "profiles": [
+                "trung-chau-vuong-dinh-chi-gywft"
+              ],
+              "witnesses": [
+                {
+                  "witness": "Trung Châu Phái — Vương Đình Chi",
+                  "spanKey": "csd_trung_chau_and_bac_phai",
+                  "raw": "庚=陽武府同 (Thiên Phủ Khoa / Thiên Đồng Kỵ)",
+                  "claimClass": "secondary-scholarly",
+                  "note": "Widely corroborated across secondary Trung Châu bibliography (Vương Đình Chi 初級/深造講義) and SHB_ARR_GYWFT (engine-comparison-matrix.json:932-946); primary print not yet acquired in B3 (TSV-02 / DR-T20)."
+                }
+              ]
+            },
+            {
+              "code": "GYWTY",
+              "mnemonicHan": "庚陽武同陰 (Nhật Vũ Đồng Âm)",
+              "tuple": [
+                "thai_duong",
+                "vu_khuc",
+                "thien_dong",
+                "thai_am"
+              ],
+              "profiles": [
+                "vn-thien-luong-canh",
+                "trung-chau-luc-ban-trieu-gywty"
+              ],
+              "witnesses": [
+                {
+                  "witness": "VN Thiên Lương lineage (N-VN-TL, N-VN-HTHC, N-VN-LQL)",
+                  "spanKey": "r2_tuhoa_findings",
+                  "raw": "Nhật Vũ Đồng Âm (Canh Khoa=Thiên Đồng, Canh Kỵ=Thái Âm); TL p.196-197 explicitly cites GYWYT as competing view and argues for GYWTY.",
+                  "claimClass": "prior-verified",
+                  "note": "Counted as ONE Vietnamese lineage (TL + followers HTHC, LQL); AI visual read of IA digital copies; 1986 Dainam print bwb_S0-EGG-090 restricted."
+                },
+                {
+                  "witness": "Secondary Trung Châu / SHB catalog",
+                  "spanKey": "shb_variants_catalog",
+                  "raw": "SHB_ARR_GYWTY [太阳,武曲,天同,太阴]",
+                  "claimClass": "conflicting",
+                  "note": "Secondary web summaries of Lục Bân Triệu often report GYWYT (全集) rather than GYWTY; primary print collation of Lục Bân Triệu 紫微斗數講義 needed."
+                }
+              ]
+            }
+          ],
+          "externalUnadoptedFootnote": {
+            "code": "SHB_ARR_GYWFX",
+            "tuple": [
+              "thai_duong",
+              "vu_khuc",
+              "thien_phu",
+              "thien_tuong"
+            ],
+            "spanKey": "shb_variants_catalog",
+            "claimClass": "unverified",
+            "note": "Present only in external software catalog (engine-comparison-matrix.json:948-962); zero committed primary or school witness in B3."
+          },
+          "w1Juan5XuDiscrepancyInvestigation": {
+            "claimClass": "primary",
+            "summary": "Exact internal contradiction inside Ming NAJ W1 (子060-0001) between 卷三/卷六 and 卷五.",
+            "juan3AndJuan6Position": "v1_f0076 L c10 (w1_juan3_K.txt:54) literally carves 庚日武同相為首 (thien_dong Khoa / thien_tuong Kỵ = GYWTX), and 卷之六 worked charts 孔仲尼命 (v2_f0064 L) and 孟軻之命 (v2_f0066 R) actively plot 天同(科) and 天相(忌).",
+            "juan5XuPosition": "v2_f0044 R c4-8 (w1_juan5b_J.txt:177-181) lists 7 single-stem adverse entries under 戌年太歲併小限不入廟化凶: 貪狼癸, 天同庚, 天機戊, 巨門丁, 太陽甲, 廉貞丙, 武曲壬. Every entry maps 1-to-1 to that stem's natal 化忌 star under GYWYT (7/7 = Qing WS2 / T1 / iztro / GYWFT), whereas under W1's own GYWTX verse 天同 is NEVER a 化忌 star (6/7 fit; 天同庚 unexplained).",
+            "explicitCheckAgainstGywty": "Crucially, W1 卷五 戌 does NOT pair 太陰 with 庚 as 化凶 — instead it pairs 天同 with 庚 (w1_juan5b_J.txt:178), and in 未 入廟化吉 (w1_juan5b_J.txt:133) writes 太陰庚壬人發福生財 (favourable on 庚 & 壬). Thus W1 卷五 戌 supports GYWYT (thien_dong Kỵ / thai_am Khoa), NOT GYWTY (thien_dong Khoa / thai_am Kỵ) and NOT GYWTX (thien_dong Khoa / thien_tuong Kỵ).",
+            "additionalJuan5DataPoints": [
+              "T07 aggregate across all 12 branch 化凶 lists (CONFLICT_DOSSIER.md:166): 39/95 pairs are 化忌 under Qing GYWYT vs 35/95 under Ming GYWTX (both far above 5.7% chance; only the clean 戌 list discriminates decisively).",
+              "天同 + 庚 appears adverse 5 times in 卷五 (w1_juan5b_J.txt:61, 96, 135, 152, 178), with L178 (戌) being the only clean single-stem pair.",
+              "天相 + 庚 appears adverse once at 酉 (w1_juan5b_J.txt:165 天相甲庚生人不宜) inside a mixed list also containing non-化忌 天府甲庚壬 (L164).",
+              "太陰 + 庚 appears adverse once at 卯 (w1_juan5b_J.txt:83 太陰甲乙生人財破災害庚生人亦不宜) and favourable at 未 (L133 太陰庚壬人發福生財)."
+            ],
+            "unresolvedGate": "Both v1_f0076.jpg and v2_f0044.jpg are staged and visually AI-read, awaiting human paleographic sign-off (HW-01 / HWF-13 / HW31-B-03) and an independent second Ming print."
+          }
+        },
+        "Tan": {
+          "stemIndex": 7,
+          "stemHan": "辛",
+          "disputedSlots": [
+            "hoa_quyen"
+          ],
+          "unanimousSlotsVerified": {
+            "hoa_loc": {
+              "carrier": "cu_mon",
+              "status": "UNANIMOUS_ACROSS_ALL_9_COMPLETE_PROFILES"
+            },
+            "hoa_khoa": {
+              "carrier": "van_khuc",
+              "status": "UNANIMOUS_10_OF_10_PROFILES",
+              "note": "Confirmed unanimous across ALL 10 profiles including bac-phai-kham-thien-attested-partial (CSD:694). Wave-14 DEF-PT-W14-01 fixed prior metadata error in cyclesAndRelations.js. External software footnote SHB_ARR_XJYWC (vu_khuc) has zero committed classical/school witness."
+            },
+            "hoa_ky": {
+              "carrier": "van_xuong",
+              "status": "UNANIMOUS_10_OF_10_PROFILES"
+            }
+          },
+          "trackingIds": [
+            "HW-09",
+            "A2-ESC-01"
+          ],
+          "winnerProfileId": null,
+          "decisionOutcome": "AI_NO_DECISION",
+          "competingCarriersAtHoaQuyen": [
+            {
+              "carrierStarId": "thien_luong",
+              "profiles": [
+                "t1-tan-bien-8-23"
+              ],
+              "claimClass": "primary",
+              "witnesses": [
+                {
+                  "witness": "T1 Tân Biên §8.23 p.14 working PDF (2014 InDesign re-typeset)",
+                  "spanKey": "t1_tan_bien_8_23_table",
+                  "raw": "Tân | Cự Môn | Thiên Lương | Văn Khúc | Văn Xương",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "Prior visual image & font-code verification of T1 working PDF p.14",
+                  "spanKey": "t1_source_rules_image_check",
+                  "raw": "Two prior reviewers visually verified p.14 page image; font codes spell Thiên Lương (not an OCR error).",
+                  "claimClass": "prior-verified"
+                },
+                {
+                  "witness": "Internet Archive tan-bien-archive-2017-multipart (dv01.pdf)",
+                  "spanKey": "r2_tuhoa_findings",
+                  "raw": "EXCLUDED AS NON-INDEPENDENT (N-IA-T1-DV): born-digital MinionPro/Cairo re-output of the same 2014 InDesign typesetting; §8.23 token sha256 75d13498... identical.",
+                  "claimClass": "prior-verified"
+                }
+              ],
+              "structuralAnomalyNote": "T1 §8.23 is the ONLY table in any profile where Thiên Lương receives Hóa Quyền TWICE (Ất Quyền and Tân Quyền) and Thái Dương receives Hóa Quyền ZERO times across all 10 stems (A2 E-DISTINCT)."
+            },
+            {
+              "carrierStarId": "thai_duong",
+              "profiles": [
+                "quanshu-ming-w1-ai",
+                "quanshu-qing-ws2",
+                "iztro-nanpai-2f00e2ab",
+                "RUNTIME_ENGINE",
+                "vn-thien-luong-canh",
+                "trung-chau-vuong-dinh-chi-gywft",
+                "trung-chau-luc-ban-trieu-gywty",
+                "bac-phai-kham-thien-attested-partial",
+                "bac-phai-phi-tinh-18-star-ref"
+              ],
+              "claimClass": "primary",
+              "witnesses": [
+                {
+                  "witness": "Ming NAJ W1 卷三 f76L c10 + 卷六 worked charts 3 & 9",
+                  "spanKey": "w1_juan3_K_line54_canh_tan_nham",
+                  "raw": "辛巨陽曲昌至臨; 顏亞聖命 (v2_f0065 L, 辛酉) & 蘇丞相命 (v2_f0068 L, 辛未) plot 太陽(權)",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "Qing WS2 rev 1963110 L80",
+                  "spanKey": "ws2_1963110_verse",
+                  "raw": "辛巨阳曲昌至临",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "VN Thiên Lương lineage (N-VN-TL, N-VN-HTHC, N-VN-LQL)",
+                  "spanKey": "r2_tuhoa_findings",
+                  "raw": "All three VN manuals attest Tân Quyền = Thái Dương (retracting old premise P3).",
+                  "claimClass": "prior-verified"
+                },
+                {
+                  "witness": "Bắc Phái Khâm Thiên (CSD:1606) & Trung Châu (secondary) & iztro / RUNTIME_ENGINE",
+                  "spanKey": "csd_kham_thien_nhat_nguyet",
+                  "raw": "Unanimous Thái Dương (9/10 profiles, including partial Khâm Thiên).",
+                  "claimClass": "repo-evidence"
+                }
+              ]
+            }
+          ],
+          "exactPhysicalPrintCollationRequired": {
+            "hypothesis": "2014 InDesign re-typeset error vs genuine 1956 Vân Đằng Thái Thứ Lang Nam Phái printing reading",
+            "excludedWitnesses": [
+              "tan-bien-retypeset-277-cover-1956 (PDF sha256 941b1045..., CreationDate 2014-11-03 InDesign CC 2014 — already checked)",
+              "tan-bien-archive-2017-multipart dv01.pdf (IA sha1 46a7a330... — proven non-independent derivative of 2014 typesetting by N-IA-T1-DV)"
+            ],
+            "targetPhysicalEditionsForCollation": [
+              {
+                "editionId": "tan-bien-nxb-thoi-dai-2012",
+                "bibliographicDetails": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, Hà Nội: NXB Thời Đại, 2012, 427 pp.",
+                "libraryHolding": "Thư viện Khoa học Tổng hợp TP.HCM, GSL_KHO 8, call number VV 3328/2012 (catalog record 477358 / EMIC 605898)",
+                "requiredCheck": "Human inspection & photographic verification of §8.23 Tứ Hóa table Tân row (Quyền column)."
+              },
+              {
+                "editionId": "tan-bien-saigon-1956-original",
+                "bibliographicDetails": "Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, Sài Gòn, 1956 original print (or pre-1975 Sài Gòn reprint)",
+                "libraryHolding": "Authenticated physical library or collector copy (not yet acquired in B3)",
+                "requiredCheck": "Human inspection of §8.23 Tân Quyền cell to determine whether Thái Thứ Lang originally printed Thiên Lương or Thái Dương."
+              }
+            ],
+            "secondaryWebFinding": {
+              "claimClass": "secondary-scholarly",
+              "note": "Modern Vietnamese online references summarizing Thái Thứ Lang / Nam Phái overwhelmingly cite Tân Quyền = Thái Dương, consistent with a 2014 typesetting slip hypothesis, but web summaries cannot authenticate the 1956 print."
+            }
+          }
+        },
+        "Nham": {
+          "stemIndex": 8,
+          "stemHan": "壬",
+          "disputedSlots": [
+            "hoa_khoa"
+          ],
+          "agreedSlots": {
+            "hoa_loc": "thien_luong",
+            "hoa_quyen": "tu_vi",
+            "hoa_ky": "vu_khuc"
+          },
+          "trackingIds": [
+            "A2-ESC-02",
+            "R2-NOTE-TL-PRINT",
+            "L-08"
+          ],
+          "winnerProfileId": null,
+          "decisionOutcome": "AI_NO_DECISION",
+          "traditionLevelSplit": [
+            {
+              "carrierStarId": "thien_phu",
+              "mnemonicHan": "壬梁紫府武",
+              "profiles": [
+                "quanshu-ming-w1-ai",
+                "quanshu-qing-ws2",
+                "trung-chau-vuong-dinh-chi-gywft",
+                "trung-chau-luc-ban-trieu-gywty"
+              ],
+              "claimClass": "primary",
+              "witnesses": [
+                {
+                  "witness": "Ming NAJ W1 卷三 f76L c10 + 卷六 Chart 6 子羔之命",
+                  "spanKey": "w1_juan3_K_line54_canh_tan_nham",
+                  "raw": "壬梁紫府武宿是 (v1_f0076.jpg 府 clear); 子羔之命 (v2_f0067 R, 壬子) plots 天府(科)",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "Qing WS2 rev 1963110 L82",
+                  "spanKey": "ws2_1963110_verse",
+                  "raw": "壬梁紫府武宿是",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "Trung Châu Phái (Vương Đình Chi; secondary scholarship)",
+                  "spanKey": "csd_kham_thien_ta_huu",
+                  "raw": "Assigns Thiên Phủ (天府化科); rejects auxiliary Tả/Hữu Tứ Hóa.",
+                  "claimClass": "secondary-scholarly"
+                },
+                {
+                  "witness": "VN Thiên Lương internal prose & LQL table",
+                  "spanKey": "r2_tuhoa_findings",
+                  "raw": "TL p.209 prose writes Phủ and N-VN-LQL p.7 table writes Phủ (splitting internally against TL p.195 table Phụ).",
+                  "claimClass": "prior-verified"
+                }
+              ]
+            },
+            {
+              "carrierStarId": "ta_phu",
+              "mnemonicHan": "壬梁紫左武",
+              "profiles": [
+                "t1-tan-bien-8-23",
+                "iztro-nanpai-2f00e2ab",
+                "RUNTIME_ENGINE",
+                "vn-thien-luong-canh",
+                "bac-phai-kham-thien-attested-partial",
+                "bac-phai-phi-tinh-18-star-ref"
+              ],
+              "claimClass": "primary",
+              "witnesses": [
+                {
+                  "witness": "T1 Tân Biên §8.23 p.14",
+                  "spanKey": "t1_tan_bien_8_23_table",
+                  "raw": "Nhâm | Thiên Lương | Tử Vi | Tả Phụ | Vũ Khúc (spelling Tả Phụ normalized to ta_phu)",
+                  "claimClass": "primary"
+                },
+                {
+                  "witness": "iztro@2f00e2ab & B3 RUNTIME_ENGINE",
+                  "spanKey": "iztro_code_mutagen",
+                  "raw": "tianliangMaj, ziweiMaj, zuofuMin, wuquMaj",
+                  "claimClass": "repo-evidence"
+                },
+                {
+                  "witness": "VN HTHC (p.364-365) & TL p.195 table",
+                  "spanKey": "r2_tuhoa_findings",
+                  "raw": "HTHC prints and glosses Tả Phụ as Khoa; TL p.195 table prints Phụ (conflicting with TL p.209 prose Phủ).",
+                  "claimClass": "prior-verified"
+                },
+                {
+                  "witness": "Bắc Phái Khâm Thiên (CSD:759 + secondary Khâm Thiên consensus)",
+                  "spanKey": "csd_kham_thien_ta_huu",
+                  "raw": "Explicitly attests Nhâm = Tả Phù Hóa Khoa inside the 18-star Khâm Thiên core.",
+                  "claimClass": "repo-evidence"
+                }
+              ]
+            }
+          ],
+          "structuralSignificanceInBacPhaiVsTrungChau": {
+            "claimClass": "repo-evidence",
+            "bacPhai18CoreMechanism": "In Bắc Phái Khâm Thiên (KHAM_THIEN_18_CORE_STAR_IDS = 14 major stars + ta_phu, huu_bat, van_xuong, van_khuc), assigning Nhâm:hoa_khoa = ta_phu is structurally load-bearing: it pairs symmetrically with Mậu:hoa_khoa = huu_bat so BOTH auxiliary wing stars (Tả Phù / Hữu Bật) actively carry Hóa Khoa in natal and palace-stem Phi Hóa / Tự Hóa.",
+            "bacPhaiZeroTuHoaStars": "Conversely, under the standard Bắc Phái Khâm Thiên / RUNTIME_ENGINE 10-stem table, THREE of the 14 major stars NEVER receive any Tứ Hóa on any stem: Thiên Phủ (thien_phu), Thiên Tướng (thien_tuong), and Thất Sát (that_sat).",
+            "trungChauInversion": "In Trung Châu Vương Đình Chi's theoretical system, the structural symmetry inverts: auxiliary Tả Phù & Hữu Bật carry ZERO Tứ Hóa, while South Dipper sovereign Thiên Phủ carries Hóa Khoa on Nhâm (and in Vương Đình Chi's GYWFT, also on Canh).",
+            "homophonyHypothesisStatus": "The Chinese phonological hypothesis (府 fǔ vs 輔 fǔ) remains unverified speculation (tuhoa-authority MATRIX L-08); Ming 卷五 provides no decisive internal test because 天府+壬 is favourable at 未 (w1_juan5b_J.txt:132) and adverse at 酉 (w1_juan5b_J.txt:164)."
+          }
+        }
+      }
+    },
+    "dossier2_secondaryCrossSchoolDisputedStems": {
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "trackingIds": [
+        "TSV-02",
+        "DR-T20",
+        "LN-4"
+      ],
+      "stems": {
+        "Mau": {
+          "stemIndex": 4,
+          "stemHan": "戊",
+          "disputedSlots": [
+            "hoa_khoa"
+          ],
+          "agreedSlots": {
+            "hoa_loc": "tham_lang",
+            "hoa_quyen": "thai_am",
+            "hoa_ky": "thien_co"
+          },
+          "b3PinnedStatus": "UNANIMOUS_ACROSS_ALL_5_B3_PROFILES (huu_bat)",
+          "extendedCrossSchoolStatus": "DISPUTED_PROFILE_DEPENDENT",
+          "winnerProfileId": null,
+          "decisionOutcome": "AI_NO_DECISION",
+          "variants": [
+            {
+              "carrierStarId": "huu_bat",
+              "mnemonicHan": "戊貪月弼機 / 戊貪陰右機",
+              "profiles": [
+                "quanshu-ming-w1-ai",
+                "quanshu-qing-ws2",
+                "t1-tan-bien-8-23",
+                "iztro-nanpai-2f00e2ab",
+                "RUNTIME_ENGINE",
+                "vn-thien-luong-canh",
+                "trung-chau-luc-ban-trieu-gywty",
+                "bac-phai-kham-thien-attested-partial",
+                "bac-phai-phi-tinh-18-star-ref"
+              ],
+              "claimClass": "primary",
+              "witnessNotes": [
+                "Ming W1 (w1_juan3_K.txt:53) and Qing WS2 (ws2-1963110.txt:25) both print bare 弼 (戊貪月弼機為主 / 戊贪月弼机为主), expanded to 右弼 (huu_bat) by universal convention (EXP-弼).",
+                "T1 Tân Biên §8.23 (t1-calculation-spans.txt:22), iztro (heavenlyStems.ts:54 youbiMin), RUNTIME_ENGINE, VN Thiên Lương (N-VN-HTHC orderCheck), and Bắc Phái Khâm Thiên (CSD:759) all attest Hữu Bật.",
+                "SHB_ARR_WTYYOUJ (engine-comparison-matrix.json:868-882) encodes this standard row."
+              ]
+            },
+            {
+              "carrierStarId": "thai_duong",
+              "mnemonicHan": "戊貪陰陽機",
+              "profiles": [
+                "trung-chau-vuong-dinh-chi-gywft"
+              ],
+              "claimClass": "conflicting",
+              "scholarlyAttributionAnalysis": {
+                "theoreticalRationale": "Secondary Trung Châu doctrinal summaries attribute Mậu:hoa_khoa = Thái Dương to Vương Đình Chi (Đàm Tích Vĩnh) on two theoretical grounds: (1) auxiliary stars Tả Phù / Hữu Bật should not receive Tứ Hóa, reserving Tứ Hóa for principal/literary stars, and (2) classical Toàn Thư commentary contains the otherwise-uncomputable verse 太陽在戌化科 (w1_gusui_F.txt:67-68; WS3:613), which requires Thái Dương to carry Hóa Khoa on some stem.",
+                "conflictingSecondaryEvidence": "CRITICAL EPISTEMIC DISCLOSURE: Secondary Chinese-language summaries of Vương Đình Chi & Trung Châu CONFLICT with each other — some cite 戊貪陰陽機 (Thái Dương Khoa) as Vương Đình Chi's Trung Châu doctrine while other secondary summaries of Vương Đình Chi cite 戊貪陰右機 (Hữu Bật Khoa, with Canh=天府科 and Nhâm=天府科). This matches B3 CSD:166 (\"戊=貪陰陽機 vs 貪陰右機 edition split\").",
+                "externalCatalogAnchor": "Encoded in external software catalog as SHB_ARR_WTYYANGJ (engine-comparison-matrix.json:884-898).",
+                "primaryBooksNeededToResolve": [
+                  "Vương Đình Chi (王亭之 / 談錫永), 《中州派紫微斗數初級講義》 (Trung Châu Phái Tử Vi Đẩu Số Sơ Cấp Giảng Nghĩa)",
+                  "Vương Đình Chi (王亭之), 《中州派紫微斗數深造講義》 (Trung Châu Phái Tử Vi Đẩu Số Thâm Tạo Giảng Nghĩa)",
+                  "Lục Bân Triệu (陸斌兆), 《紫微斗數講義》 (Vương Đình Chi補註 edition)"
+                ]
+              }
+            }
+          ]
+        },
+        "Quy": {
+          "stemIndex": 9,
+          "stemHan": "癸",
+          "disputedSlots": [
+            "hoa_khoa"
+          ],
+          "agreedSlots": {
+            "hoa_loc": "pha_quan",
+            "hoa_quyen": "cu_mon",
+            "hoa_ky": "tham_lang"
+          },
+          "b3PinnedStatus": "UNANIMOUS_ACROSS_ALL_5_B3_PROFILES (thai_am)",
+          "extendedCrossSchoolStatus": "DISPUTED_PROFILE_DEPENDENT",
+          "winnerProfileId": null,
+          "decisionOutcome": "AI_NO_DECISION",
+          "variants": [
+            {
+              "carrierStarId": "thai_am",
+              "mnemonicHan": "癸破巨陰貪",
+              "profiles": [
+                "quanshu-ming-w1-ai",
+                "quanshu-qing-ws2",
+                "t1-tan-bien-8-23",
+                "iztro-nanpai-2f00e2ab",
+                "RUNTIME_ENGINE",
+                "vn-thien-luong-canh",
+                "trung-chau-vuong-dinh-chi-gywft",
+                "bac-phai-kham-thien-attested-partial",
+                "bac-phai-phi-tinh-18-star-ref"
+              ],
+              "claimClass": "primary",
+              "witnessNotes": [
+                "Unanimous across Ming W1 (w1_juan3_K.txt:57 + 卷六 子路 v2_f0065 R & 子產 v2_f0068 R), Qing WS2 (ws2-1963110.txt:27), T1 §8.23 (t1-calculation-spans.txt:27), iztro (heavenlyStems.ts:83 taiyinMaj), RUNTIME_ENGINE, Bắc Phái Khâm Thiên (CSD:1606), and SHB_ARR_GPJYT1 (engine-comparison-matrix.json:1060-1074)."
+              ]
+            },
+            {
+              "carrierStarId": "thai_duong",
+              "mnemonicHan": "癸破巨陽貪",
+              "profiles": [
+                "trung-chau-luc-ban-trieu-gywty"
+              ],
+              "claimClass": "conflicting",
+              "onDiskCitationChain": [
+                "docs/engineering/classical-source-research/external-ziwei-deep-comparison-v2/engine-comparison-matrix.json:1076-1090 (SHB_ARR_GPJYT2: [破军,巨门,太阳,贪狼])",
+                "docs/engineering/classical-source-research/layer3-tuhoa-phitinh-test-vectors-v2/tuhoa-phitinh-executable-vectors.json:153,775",
+                "docs/engineering/classical-source-research/tu-hoa-phi-tinh-temporal-v1/tu-hoa-phi-tinh-methodology.json:578",
+                "docs/engineering/research-wave12/tuhoa-phitinh-cross-school/cross-school-tuhoa-matrix.v1.json:711-804,2274"
+              ],
+              "scholarlyAttributionAnalysis": {
+                "claimClass": "conflicting",
+                "finding": "On-disk B3 comparative profiles attach SHB_ARR_GPJYT2 (Quý Khoa = Thái Dương) to profile trung-chau-luc-ban-trieu-gywty as a secondary Trung Châu/SHB variant. However, bibliographic web verification shows mainstream secondary summaries of Lục Bân Triệu (陸斌兆《紫微斗數講義》) actually report 癸破巨陰貪 (Thái Âm Khoa) and describe 癸破巨陽貪 as either a copyist/transmission slip (陰↔陽) or a minority/sub-school variant (sometimes rationalized to satisfy 太陽在戌化科).",
+                "governanceAction": "Keep SHB_ARR_GPJYT2 visibly preserved inside comparative research profile trung-chau-luc-ban-trieu-gywty (ensuring fail-closed cross-school sensitivity), while explicitly flagging the attribution to Lục Bân Triệu as conflicting/unverified until a primary copy of 陸斌兆《紫微斗數講義》 is inspected (TSV-02 / DR-T20)."
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dossier3_bacPhaiKhamThienPartialAudit": {
+      "blockerCode": "BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED",
+      "profileIdAudited": "bac-phai-kham-thien-attested-partial",
+      "comparatorProfileId": "bac-phai-phi-tinh-18-star-ref",
+      "contentSha256": "ce71a5e3b01b8402f65c4657cf3838c719f74c3001cdda9d0d6f11cea50903db",
+      "crossArtifactParityVerified": {
+        "wave12MatrixVsLayer3Vectors": "40/40 EXACT_MATCH",
+        "privatePhiTinhJsModulesChecked": [
+          "backend/private/phiTinh/crossSchoolTuHoaMatrixExt.js",
+          "backend/private/phiTinh/flyingAndGraph.js"
+        ],
+        "zeroSilentPromotionEnforced": true
+      },
+      "counts": {
+        "totalCells": 40,
+        "b3AttestedCells": 21,
+        "unresolvedOrGatedCells": 19,
+        "unresolvedBreakdownByStemGroup": {
+          "onConsensus5Stems_GiapAtBinhDinhKy": 9,
+          "onPrimaryB3D3DisputedStems_CanhTanNham": 7,
+          "onSecondaryCrossSchoolDisputedStems_MauQuy": 3
+        },
+        "unresolvedBreakdownBySlotDisputeStatus": {
+          "onUnanimousSlotsAcross9CompleteProfiles": 17,
+          "onCrossSchoolDisputedSlots_CanhKhoaAndCanhKyOnly": 2
+        },
+        "attestedBreakdownBySlotDisputeStatus": {
+          "onUnanimousSlots": 17,
+          "onCrossSchoolDisputedSlots": 4,
+          "attestedDisputedSlotsList": [
+            "Mậu:hoa_khoa=huu_bat",
+            "Tân:hoa_quyen=thai_duong",
+            "Nhâm:hoa_khoa=ta_phu",
+            "Quý:hoa_khoa=thai_am"
+          ]
+        },
+        "reconciliationWithWave14TenWayCounts": "Across all 10 profiles (9 complete + 1 partial): 17 ten-way unanimous (all 17 attested unanimous slots) + 6 disputed (4 attested disputed slots + 2 unresolved disputed slots Canh:hoa_khoa/ky) + 17 unresolved (all 17 unresolved unanimous slots) = 40 cells."
+      },
+      "attestedCells21": [
+        {
+          "cellKey": "Giáp:hoa_loc",
+          "stemIndex": 0,
+          "stem": "Giáp",
+          "slot": "hoa_loc",
+          "attestedCarrierStarId": "liem_trinh",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham Giáp/Kỷ/Quý Tứ Hóa (Liêm Lộc/Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Giáp:hoa_quyen",
+          "stemIndex": 0,
+          "stem": "Giáp",
+          "slot": "hoa_quyen",
+          "attestedCarrierStarId": "pha_quan",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham Giáp/Kỷ/Quý Tứ Hóa (Phá Lộc/Quyền)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Giáp:hoa_ky",
+          "stemIndex": 0,
+          "stem": "Giáp",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "thai_duong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Giáp Sun Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Ất:hoa_loc",
+          "stemIndex": 1,
+          "stem": "Ất",
+          "slot": "hoa_loc",
+          "attestedCarrierStarId": "thien_co",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1494",
+          "repoAttestationBasis": "Cơ Nguyệt Đồng Lương (Ất produces Cơ Lộc-Lương Quyền-Âm Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Ất:hoa_quyen",
+          "stemIndex": 1,
+          "stem": "Ất",
+          "slot": "hoa_quyen",
+          "attestedCarrierStarId": "thien_luong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1494",
+          "repoAttestationBasis": "Cơ Nguyệt Đồng Lương (Ất produces Cơ Lộc-Lương Quyền-Âm Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Ất:hoa_ky",
+          "stemIndex": 1,
+          "stem": "Ất",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "thai_am",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1494",
+          "repoAttestationBasis": "Cơ Nguyệt Đồng Lương (Ất Cơ Lộc-Lương Quyền-Âm Kỵ) & CSD:1606 (Ất Moon Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Bính:hoa_khoa",
+          "stemIndex": 2,
+          "stem": "Bính",
+          "slot": "hoa_khoa",
+          "attestedCarrierStarId": "van_xuong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:694",
+          "repoAttestationBasis": "Xương/Khúc 18-star core (丙 Xương Khoa)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Bính:hoa_ky",
+          "stemIndex": 2,
+          "stem": "Bính",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "liem_trinh",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham (Liêm Lộc/Kỵ; Bính Liêm Kỵ paired with Giáp Liêm Lộc)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Đinh:hoa_loc",
+          "stemIndex": 3,
+          "stem": "Đinh",
+          "slot": "hoa_loc",
+          "attestedCarrierStarId": "thai_am",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Đinh Moon Lộc); CSD:1494 notes Đinh Tam Kỳ inside Cơ-Âm-Đồng without naming Quyền vs Khoa slots",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Mậu:hoa_quyen",
+          "stemIndex": 4,
+          "stem": "Mậu",
+          "slot": "hoa_quyen",
+          "attestedCarrierStarId": "thai_am",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Mậu Moon Quyền)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Mậu:hoa_khoa",
+          "stemIndex": 4,
+          "stem": "Mậu",
+          "slot": "hoa_khoa",
+          "attestedCarrierStarId": "huu_bat",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "slotDisputeScope": "SECONDARY_CROSS_SCHOOL_DISPUTED_SLOT",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:759",
+          "repoAttestationBasis": "Tả/Hữu 18-star core (戊 Hữu Bật Hóa Khoa)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Kỷ:hoa_quyen",
+          "stemIndex": 5,
+          "stem": "Kỷ",
+          "slot": "hoa_quyen",
+          "attestedCarrierStarId": "tham_lang",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham Giáp/Kỷ/Quý Tứ Hóa (Tham Quyền/Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Kỷ:hoa_ky",
+          "stemIndex": 5,
+          "stem": "Kỷ",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "van_khuc",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "CONSENSUS_5_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:694",
+          "repoAttestationBasis": "Xương/Khúc 18-star core (己 Khúc Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Canh:hoa_loc",
+          "stemIndex": 6,
+          "stem": "Canh",
+          "slot": "hoa_loc",
+          "attestedCarrierStarId": "thai_duong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Canh Sun Lộc)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Tân:hoa_quyen",
+          "stemIndex": 7,
+          "stem": "Tân",
+          "slot": "hoa_quyen",
+          "attestedCarrierStarId": "thai_duong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "slotDisputeScope": "PRIMARY_B3_D3_DISPUTED_SLOT",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Tân Sun Quyền)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Tân:hoa_khoa",
+          "stemIndex": 7,
+          "stem": "Tân",
+          "slot": "hoa_khoa",
+          "attestedCarrierStarId": "van_khuc",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:694",
+          "repoAttestationBasis": "Xương/Khúc 18-star core (辛 Khúc Khoa/Xương Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Tân:hoa_ky",
+          "stemIndex": 7,
+          "stem": "Tân",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "van_xuong",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:694",
+          "repoAttestationBasis": "Xương/Khúc 18-star core (辛 Khúc Khoa/Xương Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Nhâm:hoa_khoa",
+          "stemIndex": 8,
+          "stem": "Nhâm",
+          "slot": "hoa_khoa",
+          "attestedCarrierStarId": "ta_phu",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "slotDisputeScope": "PRIMARY_B3_D3_DISPUTED_SLOT",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:759",
+          "repoAttestationBasis": "Tả/Hữu 18-star core (壬 Tả Phù Hóa Khoa)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Quý:hoa_loc",
+          "stemIndex": 9,
+          "stem": "Quý",
+          "slot": "hoa_loc",
+          "attestedCarrierStarId": "pha_quan",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham Giáp/Kỷ/Quý Tứ Hóa (Phá Lộc/Quyền)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Quý:hoa_khoa",
+          "stemIndex": 9,
+          "stem": "Quý",
+          "slot": "hoa_khoa",
+          "attestedCarrierStarId": "thai_am",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "slotDisputeScope": "SECONDARY_CROSS_SCHOOL_DISPUTED_SLOT",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1606",
+          "repoAttestationBasis": "Nhật Nguyệt Tứ Hóa (Quý Moon Khoa)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        },
+        {
+          "cellKey": "Quý:hoa_ky",
+          "stemIndex": 9,
+          "stem": "Quý",
+          "slot": "hoa_ky",
+          "attestedCarrierStarId": "tham_lang",
+          "matchesSecondaryRef18": true,
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "repoAttestationLocator": "docs/engineering/classical-source-research/cross-school-comparative-v1/cross-school-disputes.json:1545",
+          "repoAttestationBasis": "Sát-Phá-Tham Giáp/Kỷ/Quý Tứ Hóa (Tham Quyền/Kỵ)",
+          "claimClass": "repo-evidence",
+          "primaryCorpusStatus": "NOT_INGESTED_SECONDARY_DOCTRINE_SUMMARY_ONLY"
+        }
+      ],
+      "unresolvedCells19": [
+        {
+          "cellKey": "Giáp:hoa_khoa",
+          "stemIndex": 0,
+          "stem": "Giáp",
+          "slot": "hoa_khoa",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "vu_khuc",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Ất:hoa_khoa",
+          "stemIndex": 1,
+          "stem": "Ất",
+          "slot": "hoa_khoa",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "tu_vi",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Bính:hoa_loc",
+          "stemIndex": 2,
+          "stem": "Bính",
+          "slot": "hoa_loc",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_dong",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Bính:hoa_quyen",
+          "stemIndex": 2,
+          "stem": "Bính",
+          "slot": "hoa_quyen",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_co",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Đinh:hoa_quyen",
+          "stemIndex": 3,
+          "stem": "Đinh",
+          "slot": "hoa_quyen",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_dong",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire primary printed Khâm Thiên Tứ Hóa table to explicitly attest Đinh Quyền=Thiên Đồng and Đinh Khoa=Thiên Cơ (CSD:1494 names Đinh Tam Kỳ inside Cơ-Âm-Đồng without specifying individual Quyền/Khoa slot bindings)."
+        },
+        {
+          "cellKey": "Đinh:hoa_khoa",
+          "stemIndex": 3,
+          "stem": "Đinh",
+          "slot": "hoa_khoa",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_co",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire primary printed Khâm Thiên Tứ Hóa table to explicitly attest Đinh Quyền=Thiên Đồng and Đinh Khoa=Thiên Cơ (CSD:1494 names Đinh Tam Kỳ inside Cơ-Âm-Đồng without specifying individual Quyền/Khoa slot bindings)."
+        },
+        {
+          "cellKey": "Đinh:hoa_ky",
+          "stemIndex": 3,
+          "stem": "Đinh",
+          "slot": "hoa_ky",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "cu_mon",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Mậu:hoa_loc",
+          "stemIndex": 4,
+          "stem": "Mậu",
+          "slot": "hoa_loc",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "tham_lang",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Mậu:hoa_ky",
+          "stemIndex": 4,
+          "stem": "Mậu",
+          "slot": "hoa_ky",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_co",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Kỷ:hoa_loc",
+          "stemIndex": 5,
+          "stem": "Kỷ",
+          "slot": "hoa_loc",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "vu_khuc",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Kỷ:hoa_khoa",
+          "stemIndex": 5,
+          "stem": "Kỷ",
+          "slot": "hoa_khoa",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "CONSENSUS_5_STEM",
+          "liesOnConsensus5Stem": true,
+          "liesOnDisputedStem": false,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_luong",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Canh:hoa_quyen",
+          "stemIndex": 6,
+          "stem": "Canh",
+          "slot": "hoa_quyen",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "vu_khuc",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Canh:hoa_khoa",
+          "stemIndex": 6,
+          "stem": "Canh",
+          "slot": "hoa_khoa",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "PRIMARY_B3_D3_DISPUTED_SLOT",
+          "secondaryScholarlyReportedCarrier": "thai_am",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "CRITICAL: Acquire and inspect primary printed Khâm Thiên Tứ Hóa table (Thái Minh Hoành 華山欽天四化紫微斗數飛星秘儀 or Từ Tăng Sinh 紫微斗數命運分析 or Lương Nhược Du 飛星紫微斗數) to verify Canh Khoa=Thái Âm / Canh Kỵ=Thiên Đồng against competing GYWFT/GYWTY/GYWTX permutations."
+        },
+        {
+          "cellKey": "Canh:hoa_ky",
+          "stemIndex": 6,
+          "stem": "Canh",
+          "slot": "hoa_ky",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "PRIMARY_B3_D3_DISPUTED_SLOT",
+          "secondaryScholarlyReportedCarrier": "thien_dong",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "CRITICAL: Acquire and inspect primary printed Khâm Thiên Tứ Hóa table (Thái Minh Hoành 華山欽天四化紫微斗數飛星秘儀 or Từ Tăng Sinh 紫微斗數命運分析 or Lương Nhược Du 飛星紫微斗數) to verify Canh Khoa=Thái Âm / Canh Kỵ=Thiên Đồng against competing GYWFT/GYWTY/GYWTX permutations."
+        },
+        {
+          "cellKey": "Tân:hoa_loc",
+          "stemIndex": 7,
+          "stem": "Tân",
+          "slot": "hoa_loc",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "cu_mon",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Nhâm:hoa_loc",
+          "stemIndex": 8,
+          "stem": "Nhâm",
+          "slot": "hoa_loc",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "thien_luong",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Nhâm:hoa_quyen",
+          "stemIndex": 8,
+          "stem": "Nhâm",
+          "slot": "hoa_quyen",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "tu_vi",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Nhâm:hoa_ky",
+          "stemIndex": 8,
+          "stem": "Nhâm",
+          "slot": "hoa_ky",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "PRIMARY_B3_D3_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "vu_khuc",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        },
+        {
+          "cellKey": "Quý:hoa_quyen",
+          "stemIndex": 9,
+          "stem": "Quý",
+          "slot": "hoa_quyen",
+          "partialProfileStatus": "UNRESOLVED_OR_GATED",
+          "stemGroup": "SECONDARY_CROSS_SCHOOL_DISPUTED_STEM",
+          "liesOnConsensus5Stem": false,
+          "liesOnDisputedStem": true,
+          "slotDisputeScope": "UNANIMOUS_SLOT_ACROSS_9_COMPLETE_PROFILES",
+          "secondaryScholarlyReportedCarrier": "cu_mon",
+          "secondaryScholarlyAttribution": "Taiwanese Khâm Thiên / Phi Tinh lineage consensus reported in secondary literature (Thái Minh Hoành 蔡明宏 / Từ Tăng Sinh 徐曾生 / Lương Nhược Du 梁若瑜); identical to bac-phai-phi-tinh-18-star-ref & RUNTIME_ENGINE.",
+          "secondaryReportClaimClass": "secondary-scholarly",
+          "promotedToPrimaryAttestation": false,
+          "requiredPrimaryIngestionAction": "Acquire and verify primary printed Khâm Thiên Tứ Hóa 10-stem table (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du) to attest cell without relying on cross-school unanimity or secondary summaries."
+        }
+      ],
+      "secondaryScholarlySummaryOfKhamThienTable": {
+        "claimClass": "secondary-scholarly",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "promotedToPrimaryAttestation": false,
+        "reportedTableRule": "Secondary literature on Taiwanese Khâm Thiên Tứ Hóa / Phi Tinh (Thái Minh Hoành 蔡明宏, Từ Tăng Sinh 徐曾生, Lương Nhược Du 梁若瑜, Chu Thanh Hà lineage) uniformly reports the standard 18-star table identical to bac-phai-phi-tinh-18-star-ref and RUNTIME_ENGINE: 甲廉破武陽, 乙機梁紫陰, 丙同機昌廉, 丁陰同機巨, 戊貪陰右機, 己武貪梁曲, 庚陽武陰同, 辛巨陽曲昌, 壬梁紫左武, 癸破巨陰貪.",
+        "structuralInvariantsIn18StarCore": {
+          "coreStarCount": 18,
+          "starsReceivingTuHoa": 15,
+          "starsWithZeroTuHoaInKhamThien": [
+            "thien_phu",
+            "thien_tuong",
+            "that_sat"
+          ],
+          "auxiliaryStarsCarryingTuHoa": [
+            "ta_phu (Nhâm Khoa)",
+            "huu_bat (Mậu Khoa)",
+            "van_xuong (Bính Khoa, Tân Kỵ)",
+            "van_khuc (Tân Khoa, Kỷ Kỵ)"
+          ]
+        }
+      },
+      "requiredPrimaryBibliographicCorpusForIngestion": {
+        "rightsClass": "Class D — Modern copyrighted Taiwanese publications (rights: UNRESOLVED; structural table attestation only, zero prose copying)",
+        "zeroSilentPromotionRule": "None of the 19 UNRESOLVED_OR_GATED cells may be promoted from secondary web summaries or 9-profile unanimity; all 19 (and primary upgrade of the 21 CSD secondary summaries) require direct inspection of acquired primary printed editions.",
+        "targetWorks": [
+          {
+            "author": "Thái Minh Hoành (蔡明宏)",
+            "titles": [
+              "《華山欽天四化紫微斗數飛星秘儀（一）》 (Hoa Sơn Khâm Thiên Tứ Hóa Tử Vi Đẩu Số Phi Tinh Bí Nghi, Tập 1)",
+              "《欽天紫微：皇天大可汗》 (Khâm Thiên Tử Vi: Hoàng Thiên Đại Khả Hãn, 2 vols.)"
+            ],
+            "publisher": "Tử Vân Từ Hàng (紫雲慈航, Taiwan)",
+            "claimClass": "secondary-scholarly",
+            "ingestionScope": "Verify 10-stem Tứ Hóa table (all 40 cells, esp. Canh GYWYT, Mậu Hữu Bật, Nhâm Tả Phù, Quý Thái Âm) and 18-star core exclusion of Thiên Phủ / Thiên Tướng / Thất Sát from Tứ Hóa."
+          },
+          {
+            "author": "Từ Tăng Sinh (徐曾生)",
+            "titles": [
+              "《紫微斗數命運分析》 (Tử Vi Đẩu Số Mệnh Vận Phân Tích, 1st ed. 2010)",
+              "《紫微斗數命運分析：格局篇》 (2010) / 《實例篇》 (2016)"
+            ],
+            "publisher": "Tiến Nguyên Thư Cục (進源書局, Taiwan)",
+            "claimClass": "secondary-scholarly",
+            "ingestionScope": "Independent Khâm Thiên / Phi Tinh textbook check of 10-stem Tứ Hóa table and Lai Nhân Cung / Tự Hóa rules."
+          },
+          {
+            "author": "Lương Nhược Du (梁若瑜)",
+            "titles": [
+              "《飛星紫微斗數：十二宮六七二象》 (Phi Tinh Tử Vi Đẩu Số: Thập Nhị Cung Lục Thất Nhị Tượng)",
+              "《飛星紫微斗數：生命解碼（周師手法）》 (2012)",
+              "《飛星紫微斗數：道藏飛祕的邏輯與功法》"
+            ],
+            "publisher": "Thụy Thành Thư Cục (瑞成書局, Taiwan)",
+            "claimClass": "secondary-scholarly",
+            "ingestionScope": "Independent Chu Thanh Hà (周清河) Phi Tinh lineage verification of 10-stem Tứ Hóa table and Phi Hóa mechanics."
+          }
+        ]
+      }
+    },
+    "dossier4_historicalEditionPaleographyAndTrangSinh": {
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "atHoaKhoaReconciliation": {
+        "cellKey": "Ất:hoa_khoa",
+        "carrierStarId": "tu_vi",
+        "status": "UNANIMOUS_ACROSS_ALL_9_COMPLETE_PROFILES_AND_SHB",
+        "claimClass": "primary",
+        "tableWitnesses": [
+          {
+            "witness": "Ming W1 卷三 f76L c8",
+            "spanKey": "w1_juan3_K_verse",
+            "raw": "乙機梁紫月交侵"
+          },
+          {
+            "witness": "Qing WS2 rev 1963110 L78",
+            "spanKey": "ws2_1963110_verse",
+            "raw": "乙机梁紫月交侵"
+          },
+          {
+            "witness": "T1 Tân Biên §8.23 p.14",
+            "spanKey": "t1_tan_bien_8_23_table",
+            "raw": "Ất | Thiên Cơ | Thiên Lương | Tử Vi | Thái Âm"
+          },
+          {
+            "witness": "iztro / RUNTIME_ENGINE / VN TL / Trung Châu / Bắc Phái ref",
+            "spanKey": "iztro_code_mutagen",
+            "raw": "ziweiMaj (tu_vi)"
+          }
+        ],
+        "w1WorkedChartAnomalyExplained": {
+          "plate": "stream-w2-d/v2_f0066.jpg",
+          "plateSha256": "4bea5cc5807dfbb6dd9d1ea8729607730ac26d3eb5021f47cbe601e6c3ace61a",
+          "chart": "卷之六 Chart 5 端木賜命 (乙卯 陰男 土五局)",
+          "finding": "On v2_f0066 L, the diagram DOES plot 乙: 天機(祿), 天梁(權), 紫微(科) — confirming Ất:hoa_khoa = tu_vi. The anomaly is a woodblock diagram shift (命垣 placed in 丑 and 大限 in 戌 vs prose 三十五歲大限入亥) plus a faint/ambiguous (忌) circle near 文昌/太陰 in the 酉 cell. This is a carver/layout defect awaiting human paleography, NOT an alternate Ất stem table."
+        }
+      },
+      "kyStemGlyphReconciliation": {
+        "stem": "Kỷ",
+        "stemHan": "己",
+        "status": "UNANIMOUS_ACROSS_ALL_9_COMPLETE_PROFILES",
+        "claimClass": "primary",
+        "mingW1Ambiguity": {
+          "spanKey": "w1_juan3_K_line53_mau_ky",
+          "raw": "[己/巳]武貪梁曲最平",
+          "transcriberNoteSpanKey": "w1_juan3_K_ky_note",
+          "explanation": "In the Ming NAJ W1 woodblock print, 己/巳/已 are paleographically indistinguishable across 16 occurrences in 卷三 (w1_juan3_K.txt:211). At L53 (f76L c9), position 6 in the 10-stem verse sequence (甲乙丙丁戊[己]庚辛壬癸) uniquely fixes the stem as 己 (Kỷ)."
+        },
+        "qingWs2Corroboration": {
+          "spanKey": "ws2_1963110_verse",
+          "raw": "己武贪梁曲最平 (rev 1963110 L80)",
+          "explanation": "Explicitly prints 己, corroborated by T1 §8.23 (t1-calculation-spans.txt:23), iztro (review-context.txt:2531), and all 9 complete profiles with zero carrier divergence (vu_khuc, tham_lang, thien_luong, van_khuc)."
+        }
+      },
+      "hw3B03TrangSinhDirectionReconciliation": {
+        "trackingId": "HW3-B-03",
+        "disputeCode": "TRANG_SINH_DIRECTION_DISPUTED",
+        "claimClass": "primary",
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "classicalTextRuleGenderOnly": {
+          "mingW1Plate": "stream-w2-d/v1_f0078.jpg",
+          "mingW1PlateSha256": "c818af515a5c439ea3441c083d567058753f312a98e1c2352277b2ceac215b5d",
+          "mingW1Text": "78L c6: ○安長生沐浴冠帶臨官帝旺衰病死墓絕胎養〔男命順 / 女命逆〕",
+          "qingWs2SpanKey": "ws2_1963110_trang_sinh",
+          "qingWs2Text": "ws2-1963110.txt:49 (rev 1963110 L130): 安长生…男命顺数、女命逆数。",
+          "semantics": "Male always clockwise (順), female always counter-clockwise (逆), independent of birth-year Yin/Yang stem polarity."
+        },
+        "internalW1Juan6AndModernRule": {
+          "juan6WorkedChartsProvingReversal": [
+            {
+              "chart": "Chart 2 子路之命",
+              "stemBranch": "癸丑 (陰男)",
+              "plate": "stream-w2-d/v2_f0065.jpg",
+              "observedDirection": "ccw (逆)"
+            },
+            {
+              "chart": "Chart 3 顏亞聖命",
+              "stemBranch": "辛酉 (陰男)",
+              "plate": "stream-w2-d/v2_f0065.jpg",
+              "observedDirection": "ccw (逆)"
+            },
+            {
+              "chart": "Chart 5 端木賜命",
+              "stemBranch": "乙卯 (陰男)",
+              "plate": "stream-w2-d/v2_f0066.jpg",
+              "observedDirection": "ccw (逆)"
+            },
+            {
+              "chart": "Chart 7 冉求之命",
+              "stemBranch": "乙卯 (陰男)",
+              "plate": "stream-w2-d/v2_f0067.jpg",
+              "observedDirection": "ccw (逆)"
+            },
+            {
+              "chart": "Chart 8 子產之命",
+              "stemBranch": "癸丑 (陰男)",
+              "plate": "stream-w2-d/v2_f0068.jpg",
+              "observedDirection": "ccw (逆)"
+            },
+            {
+              "chart": "Chart 9 蘇丞相命",
+              "stemBranch": "辛未 (陰男)",
+              "plate": "stream-w2-d/v2_f0068.jpg",
+              "observedDirection": "ccw (逆)"
+            }
+          ],
+          "yangMaleControlsInJuan6": "Charts 1 (孔仲尼 庚戌), 4 (孟軻 庚申), 6 (子羔 壬子) are 陽男 and run clockwise (順), consistent with both rules.",
+          "b3RuntimeSpanKey": "runtime_trang_sinh_rule",
+          "b3RuntimeFormula": "backend/src/engine/tuviRules.mjs:112,136-137 — isThuan = (gender === 1 && isDuong) || (gender === -1 && !isDuong); boxes[fixChi(isThuan ? tsStart[cucId] + i : tsStart[cucId] - i)].trangSinh = tsArray[i]",
+          "divergenceGeometry": "12/12 palace agreement on Yang Male & Yin Female; only 2/12 coincidence (Tràng Sinh at offset 0 and Bệnh at offset 6) on Yin Male & Yang Female (10/12 palaces reverse)."
+        },
+        "conclusion": "NAJ W1 is internally self-contradictory on Tràng Sinh direction: its 卷之三 gloss (v1_f0078 L c6) prints gender-only 男命順/女命逆 (echoed by Qing WS2 L130), whereas all 6/6 陰男 worked charts in its own 卷之六 run counter-clockwise (陽男陰女順 / 陰男陽女逆), matching B3 runtime tuviRules.mjs. Awaits human plate sign-off on HW3-B-03."
+      }
+    },
+    "anti3AndAnti1HandoffTable": [
+      {
+        "itemId": "HO-W15D-01",
+        "topic": "Canh (庚) 4-Permutation Collation & W1 卷三/卷六 vs 卷五 戌 Internal Contradiction",
+        "trackingIds": [
+          "HW-01",
+          "HWF-13",
+          "HW31-B-03",
+          "R2-ESC-01"
+        ],
+        "onDiskStatus": "CLOSED_ON_DISK_WITH_AI_PLATE_INSPECTION",
+        "remainingGate": "HUMAN_PALEOGRAPHIC_SIGN_OFF + OWNER_D3_RULING",
+        "targetOwnerOrAgent": [
+          "Owner / Human Paleographer",
+          "Anti 3 (keep all 4 permutations fail-closed; no silent winner)"
+        ],
+        "concreteNextAction": "Human sign-off on staged NAJ W1 plates v1_f0076.jpg (GYWTX), v2_f0064/0066.jpg (卷六 GYWTX), and v2_f0044.jpg (卷五 戌 天同庚 = GYWYT); physical check of 1986 Dainam Thiên Lương print (bwb_S0-EGG-090); Owner D-3 decision on Canh."
+      },
+      {
+        "itemId": "HO-W15D-02",
+        "topic": "Tân (辛) Quyền T1 §8.23 Single-Witness Anomaly & Tân Khoa Unanimity (10/10)",
+        "trackingIds": [
+          "HW-09",
+          "A2-ESC-01",
+          "DEF-PT-W14-01"
+        ],
+        "onDiskStatus": "CLOSED_ON_DISK_FOR_WORKING_PDF_AND_IA_EXCLUSION",
+        "remainingGate": "PHYSICAL_PRINT_INSPECTION + OWNER_D3_RULING",
+        "targetOwnerOrAgent": [
+          "READER_VN / Owner",
+          "Anti 3 (keep Tân:hoa_khoa unanimous 10/10, Tân:hoa_quyen disputed)"
+        ],
+        "concreteNextAction": "Inspect physical NXB Thời Đại 2012 copy (Thư viện KHTH TP.HCM VV 3328/2012) or authenticated 1956 Sài Gòn print at §8.23 Tân Quyền (IA dv01 excluded as 2014 re-output); Owner D-3 ruling."
+      },
+      {
+        "itemId": "HO-W15D-03",
+        "topic": "Nhâm (壬) Khoa Thiên Phủ vs Tả Phù Tradition Split & 18-Core Structural Role",
+        "trackingIds": [
+          "A2-ESC-02",
+          "R2-NOTE-TL-PRINT",
+          "L-08"
+        ],
+        "onDiskStatus": "CLOSED_ON_DISK_ACROSS_ALL_COMMITTED_WITNESSES",
+        "remainingGate": "OWNER_D3_RULING + PHYSICAL_TL_COLLATION",
+        "targetOwnerOrAgent": [
+          "Owner",
+          "Anti 1 (preserve MDC-D3/1#L-10 unanimity guard)",
+          "Anti 3 (preserve 18-core symmetry note)"
+        ],
+        "concreteNextAction": "Owner D-3 policy decision between Toàn Thư/Trung Châu (Thiên Phủ) and T1/iztro/Bắc Phái/RUNTIME_ENGINE (Tả Phù); collate Thiên Lương 1986 print for p.195 Phụ vs p.209 Phủ."
+      },
+      {
+        "itemId": "HO-W15D-04",
+        "topic": "Mậu (戊) & Quý (癸) Secondary Trung Châu / SHB Splits (Vương Đình Chi & Lục Bân Triệu)",
+        "trackingIds": [
+          "TSV-02",
+          "DR-T20",
+          "LN-4"
+        ],
+        "onDiskStatus": "SECONDARY_CONFLICTS_DOCUMENTED_ON_DISK",
+        "remainingGate": "PRIMARY_BOOK_ACQUISITION_AND_INSPECTION",
+        "targetOwnerOrAgent": [
+          "Anti 2 / Owner (acquisition)",
+          "Anti 3 (preserve secondary-dispute flags without promoting to B3 D-3)"
+        ],
+        "concreteNextAction": "Inspect physical primary editions of Vương Đình Chi (初級/深造講義) and Lục Bân Triệu (紫微斗數講義) to resolve conflicting secondary claims on Mậu (Thái Dương vs Hữu Bật) and Quý (Thái Âm vs SHB_ARR_GPJYT2 Thái Dương)."
+      },
+      {
+        "itemId": "HO-W15D-05",
+        "topic": "Bắc Phái Khâm Thiên 21/40 Attested vs 19/40 UNRESOLVED_OR_GATED Audit",
+        "trackingIds": [
+          "BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED"
+        ],
+        "onDiskStatus": "PROGRAMMATIC_40_CELL_AUDIT_CLOSED_ON_DISK",
+        "remainingGate": "PRIMARY_KHAM_THIEN_CORPUS_INGESTION",
+        "targetOwnerOrAgent": [
+          "Anti 2 / Owner (acquisition)",
+          "Anti 3 (keep 19/40 UNRESOLVED_OR_GATED; zero silent promotion)"
+        ],
+        "concreteNextAction": "Acquire primary printed Taiwanese Khâm Thiên / Phi Tinh editions (Thái Minh Hoành / Từ Tăng Sinh / Lương Nhược Du; Class D copyrighted — structural table verification only) to attest the 19 gated cells (9 consensus-stem, 7 D-3-stem [only 2 disputed slots: Canh Khoa/Kỵ], 3 secondary-stem) and upgrade the 21 CSD secondary references."
+      },
+      {
+        "itemId": "HO-W15D-06",
+        "topic": "Ất:hoa_khoa (v2_f0066 L Anomaly), Kỷ [己/巳] Glyph, and HW3-B-03 Tràng Sinh Contradiction",
+        "trackingIds": [
+          "HW3-B-03"
+        ],
+        "onDiskStatus": "CLOSED_ON_DISK_WITH_EXACT_SPANS_AND_PLATES",
+        "remainingGate": "HUMAN_PALEOGRAPHIC_SIGN_OFF (HW3-B-03 & v2_f0066 L)",
+        "targetOwnerOrAgent": [
+          "Owner / Human Paleographer",
+          "Anti 1 (no runtime change; tuviRules.mjs already matches W1 卷六 陰男 reversal)"
+        ],
+        "concreteNextAction": "Human sign-off on v1_f0078.jpg vs v2_f0065..0068.jpg (HW3-B-03) and v2_f0066.jpg (端木賜命 酉 忌 circle); Kỷ [己/巳] closed by WS2 L80 corroboration."
+      },
+      {
+        "itemId": "HO-W15D-07",
+        "topic": "Anti 1 Non-Blocking Public Representation Note (normalizeChart.js palace.canIndex / stemName)",
+        "trackingIds": [
+          "PR-922-ANTI1-NOTE"
+        ],
+        "onDiskStatus": "VERIFIED_ZERO_DEFECTS_IN_BACKEND_SRC",
+        "remainingGate": "OPTIONAL_FUTURE_ANTI1_ENHANCEMENT",
+        "targetOwnerOrAgent": [
+          "Anti 1 (backend/src/** owner)"
+        ],
+        "concreteNextAction": "No immediate defect in backend/src/knowledge/tuHoa/** or tuHoaMap.json. If future Anti 1 work exposes palace stems publicly, emit integer palace.canIndex (0..9) and full palace.stemName alongside fullCanChi in normalizeChart.js:120-167 to eliminate 1-char prefix ambiguity."
+      }
+    ]
+  },
+  "packageSha256": "5bd8be2df25ff89eb4ea38fd08c45c88c199416978656b9c870da8f5ee553468"
+}
