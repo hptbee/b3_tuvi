@@ -1,7 +1,7 @@
 // Pure Layer-3 Phi Tinh Tu Hoa structural cycle and palace-relation analyzers.
 // Strictly structural and fail-closed: zero prose, zero numeric scoring, zero runtime publication.
 import { types } from 'node:util';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
@@ -1539,9 +1539,12 @@ function resolveChartFromChartOrBirthInput(rawInput) {
   }
   if (
     val.lunarYearUncertain === true ||
+    val.calendarBoundaryUncertain === true ||
     val.provenance?.lunarYearUncertain === true ||
-    val.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
-    val.lunar?.yearBoundaryUncertain === true
+    val.provenance?.calendarBoundaryUncertain === true ||
+    val.lunar?.yearBoundaryUncertain === true ||
+    val.lunar?.lunarYearUncertain === true ||
+    val.lunar?.calendarBoundaryUncertain === true
   ) {
     return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
   }
@@ -1568,13 +1571,21 @@ function resolveChartFromChartOrBirthInput(rawInput) {
     if (isB3LunarYearUncertain({ day: val.day, month: val.month, year: val.year })) {
       return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
+    const b3Birth = convertB3({ day: val.day, month: val.month, year: val.year });
+    if (!b3Birth.ok) {
+      return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
+    }
+    if (b3Birth.calendar?.certainty !== 'COMPUTED') {
+      return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
     try {
       const cast = castLocalChart(val);
       const chart = cast?.normalizedChart;
       if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
       }
-      return { ok: true, chart, digest: chartDigest(chart) };
+      const { calendar: _cal, ...digestChart } = chart;
+      return { ok: true, chart, digest: chartDigest(digestChart) };
     } catch {
       return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_INPUT' };
     }
@@ -1583,19 +1594,42 @@ function resolveChartFromChartOrBirthInput(rawInput) {
   if (val.ok === false || !Array.isArray(val.palaces) || val.palaces.length !== 12) {
     return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
+  if (val.calendar !== undefined && val.calendar !== null && !isPlainRecord(val.calendar)) {
+    return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+  }
   if (isPlainRecord(val.input)) {
     const { day, month, year } = val.input;
-    if (
-      Number.isSafeInteger(day) &&
-      Number.isSafeInteger(month) &&
-      Number.isSafeInteger(year) &&
-      isB3LunarYearUncertain({ day, month, year })
-    ) {
-      return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    const hasDateInput =
+      (day !== undefined && day !== null) ||
+      (month !== undefined && month !== null) ||
+      (year !== undefined && year !== null);
+    if (hasDateInput) {
+      if (
+        Number.isSafeInteger(day) &&
+        Number.isSafeInteger(month) &&
+        Number.isSafeInteger(year) &&
+        isB3LunarYearUncertain({ day, month, year })
+      ) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+      }
+      const b3Chart = convertB3({ day, month, year });
+      if (!b3Chart.ok || b3Chart.calendar?.certainty !== 'COMPUTED') {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+      }
     }
   }
+  if (val.calendar?.certainty === 'BOUNDARY_UNCERTAIN') {
+    return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+  }
+  if (
+    (val.calendarCertainty !== undefined && val.calendarCertainty !== 'COMPUTED') ||
+    (isPlainRecord(val.calendar) && val.calendar.certainty !== undefined && val.calendar.certainty !== 'COMPUTED')
+  ) {
+    return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+  }
   try {
-    return { ok: true, chart: val, digest: chartDigest(val) };
+    const { calendar: _valCal, ...digestVal } = val;
+    return { ok: true, chart: val, digest: chartDigest(digestVal) };
   } catch {
     return { ok: true, chart: val, digest: null };
   }

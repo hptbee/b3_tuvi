@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER, resolvePalace } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -1180,6 +1180,70 @@ export function computeWave12LiveCoverageSnapshot() {
     });
 }
 
+function inspectWave12ChartCalendarCertainty(chart) {
+    if (
+        chart.lunarYearUncertain === true
+        || chart.calendarBoundaryUncertain === true
+        || chart.lunar?.yearBoundaryUncertain === true
+        || chart.lunar?.lunarYearUncertain === true
+        || chart.lunar?.calendarBoundaryUncertain === true
+    ) {
+        return {
+            ok: false,
+            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+            reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+        };
+    }
+    if (isPlainRecord(chart.input)) {
+        const { day, month, year } = chart.input;
+        const hasDateInput =
+            (day !== undefined && day !== null)
+            || (month !== undefined && month !== null)
+            || (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(day)
+                && Number.isSafeInteger(month)
+                && Number.isSafeInteger(year)
+                && isB3LunarYearUncertain({ day, month, year })
+            ) {
+                return {
+                    ok: false,
+                    reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                    reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+                };
+            }
+            const b3 = convertB3({ day, month, year });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return {
+                    ok: false,
+                    reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+                    reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+                };
+            }
+        }
+    }
+    if (
+        (chart.calendar !== undefined && chart.calendar !== null && !isPlainRecord(chart.calendar))
+        || (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
+        || (isPlainRecord(chart.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        if (isPlainRecord(chart.calendar) && chart.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
+            return {
+                ok: false,
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+            };
+        }
+        return {
+            ok: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+        };
+    }
+    return { ok: true };
+}
+
 function validateAndIndexWave12Chart(chart) {
     if (!isPlainRecord(chart) || chart.ok === false) {
         return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
@@ -1189,19 +1253,14 @@ function validateAndIndexWave12Chart(chart) {
             return { ok: false, reasonCode: 'CALLER_AUTHORITY_BYPASS_REJECTED', blockingContracts: [] };
         }
     }
-    if (
-        (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
-        || chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
-        || chart.lunar?.yearBoundaryUncertain === true
-        || (
-            isPlainRecord(chart.input)
-            && Number.isInteger(chart.input.year)
-            && Number.isInteger(chart.input.month)
-            && Number.isInteger(chart.input.day)
-            && isB3LunarYearUncertain(chart.input)
-        )
-    ) {
-        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', blockingContracts: [] };
+    const calCheck = inspectWave12ChartCalendarCertainty(chart);
+    if (!calCheck.ok) {
+        return {
+            ok: false,
+            reasonCode: calCheck.reasonCode,
+            reasonCodes: calCheck.reasonCodes,
+            blockingContracts: [],
+        };
     }
     if (!Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
@@ -1969,7 +2028,12 @@ export function evaluateWave12Formation(rawChart, rawFormationKey, rawOptions = 
     }
     const indexed = validateAndIndexWave12Chart(snappedChart.value);
     if (!indexed.ok) {
-        return makeInvalidEvalResult(def.formationKey, def.combinationId, [indexed.reasonCode], indexed.blockingContracts);
+        return makeInvalidEvalResult(
+            def.formationKey,
+            def.combinationId,
+            indexed.reasonCodes ?? [indexed.reasonCode],
+            indexed.blockingContracts
+        );
     }
 
     const anchorPalace = targetAnchor === 'than'
@@ -2098,9 +2162,25 @@ export function evaluateAllWave12Formations(rawChart, rawOptions = {}) {
         }
     }
 
+    const batchOk = results.every(
+        (r) =>
+            !r.reasonCodes.includes('INVALID_CHART_STRUCTURE')
+            && !r.reasonCodes.includes('INVALID_CHART_SNAPSHOT')
+            && !r.reasonCodes.includes('CALLER_AUTHORITY_BYPASS_REJECTED')
+            && !r.reasonCodes.includes('CALENDAR_CERTAINTY_NOT_COMPUTED')
+            && !r.reasonCodes.includes('LUNAR_YEAR_BOUNDARY_UNCERTAIN')
+            && !r.reasonCodes.includes('NOT_EVALUABLE_CALENDAR')
+    );
+
     return deepFreeze({
         schema: 'b3.private.trung-chau-wave12-batch/1',
-        ok: results.every((r) => !r.reasonCodes.includes('INVALID_CHART_STRUCTURE') && !r.reasonCodes.includes('INVALID_CHART_SNAPSHOT') && !r.reasonCodes.includes('CALLER_AUTHORITY_BYPASS_REJECTED')),
+        ok: batchOk,
+        ...(!batchOk
+            ? {
+                reasonCode: results[0]?.reasonCodes?.[0] ?? null,
+                reasonCodes: results[0]?.reasonCodes ?? [],
+            }
+            : {}),
         totalEvaluated: results.length,
         countsByState,
         results,

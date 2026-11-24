@@ -3,6 +3,7 @@
 // zero automatic catalog promotion, publication strictly WITHHELD, interpretationAllowed strictly false.
 
 import { types } from 'node:util';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { evaluateRule } from '../../src/engine/ruleEngine.js';
 import { formulaByName, resolveRuntime } from '../../src/data/formulaV1.mjs';
 import { listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -200,17 +201,81 @@ function buildLeafGatesFromResolvedAuthority(authGates, tuHoaProfileId = null) {
     });
 }
 
+function inspectPreparedExtRecordCalendar(rec) {
+    const factCert = rec?.extFacts?.calendarCertainty;
+    if (factCert && factCert.evaluable === false) {
+        return {
+            ok: false,
+            reasonCode: factCert.reasonCode ?? 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
+    const chart = rec?.chart;
+    const prov = rec?.provenance;
+    if (
+        prov?.lunarYearUncertain === true ||
+        prov?.calendarBoundaryUncertain === true ||
+        chart?.lunarYearUncertain === true ||
+        chart?.calendarBoundaryUncertain === true ||
+        chart?.lunar?.yearBoundaryUncertain === true ||
+        chart?.lunar?.lunarYearUncertain === true ||
+        chart?.lunar?.calendarBoundaryUncertain === true
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    if (chart?.input && typeof chart.input === 'object') {
+        const { day, month, year } = chart.input;
+        const hasDateInput =
+            (day !== undefined && day !== null) ||
+            (month !== undefined && month !== null) ||
+            (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(year) &&
+                Number.isSafeInteger(month) &&
+                Number.isSafeInteger(day) &&
+                isB3LunarYearUncertain({ year, month, day })
+            ) {
+                return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+            }
+            const b3 = convertB3({ year, month, day });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
+        }
+    }
+    if (
+        (chart?.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') ||
+        (chart?.calendar && typeof chart.calendar === 'object' && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        return {
+            ok: false,
+            reasonCode: chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
+                ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+                : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
+    return { ok: true, reasonCode: null };
+}
+
 function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEFAULT_V1_SCHOOL_PROFILE_ID) {
     if (chartOrHandle === null || typeof chartOrHandle !== 'object' || types.isProxy(chartOrHandle) || Array.isArray(chartOrHandle)) {
         return { ok: false, reasonCode: 'UNPREPARED_CHART', record: null };
     }
+
+    const finalizeExtHandle = (handle, rec) => {
+        const calCheck = inspectPreparedExtRecordCalendar(rec);
+        if (!calCheck.ok) {
+            return { ok: false, reasonCode: calCheck.reasonCode, record: null };
+        }
+        return { ok: true, handle, record: rec };
+    };
 
     const directExtRec = formationChartRecordV3Ext(chartOrHandle);
     if (directExtRec) {
         if (!directExtRec.valid) {
             return { ok: false, reasonCode: directExtRec.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
         }
-        return { ok: true, handle: chartOrHandle, record: directExtRec };
+        return finalizeExtHandle(chartOrHandle, directExtRec);
     }
 
     const directV1Rec = formationChartRecord(chartOrHandle);
@@ -227,7 +292,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
         if (!prepared.valid || !rec || !rec.valid) {
             return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
         }
-        return { ok: true, handle: prepared.handle, record: rec };
+        return finalizeExtHandle(prepared.handle, rec);
     }
 
     if (hasHostileOwnProps(chartOrHandle)) {
@@ -241,7 +306,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
             if (!nestedExt.valid) {
                 return { ok: false, reasonCode: nestedExt.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
             }
-            return { ok: true, handle: hProp.value, record: nestedExt };
+            return finalizeExtHandle(hProp.value, nestedExt);
         }
         const nestedV1 = formationChartRecord(hProp.value);
         if (nestedV1) {
@@ -265,7 +330,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
             if (!prepared.valid || !rec || !rec.valid) {
                 return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
             }
-            return { ok: true, handle: prepared.handle, record: rec };
+            return finalizeExtHandle(prepared.handle, rec);
         }
     }
 
@@ -301,7 +366,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
     if (!prepared.valid || !rec || !rec.valid) {
         return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
     }
-    return { ok: true, handle: prepared.handle, record: rec };
+    return finalizeExtHandle(prepared.handle, rec);
 }
 
 /**
@@ -341,6 +406,11 @@ export function evaluateOnePerPalaceLeaf(node, extChartHandle, assignment = {}, 
     if (usesTuHoa && resolvedGates.d3TuHoaActive !== true) {
         const operand = clean.starIds.filter((s) => HUA_SLOT_SET.has(s)).join('+');
         return deepFreeze(blockedNodeResult(safePath, 'one_per_palace', operand, 'BLOCKED_OPERAND:tu_hoa', clean.palaces[0]));
+    }
+
+    const oppChartEnv = normalizeChartHandleForExt(extChartHandle);
+    if (!oppChartEnv.ok && oppChartEnv.reasonCode !== 'UNPREPARED_CHART') {
+        return deepFreeze(blockedNodeResult(safePath, 'one_per_palace', 'calendar', oppChartEnv.reasonCode, clean.palaces[0]));
     }
 
     const resolvedBranches = [];
