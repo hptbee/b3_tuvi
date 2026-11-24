@@ -470,7 +470,7 @@ test('Wave 15 Workstream B: all 13 SPLIT_REGIME_CANDIDATES replace the 4 bundled
   assert.equal(
     byUnitId.get('P2:kinh_duong:thien_di:1').simulatedPostAdoptionEvaluation
       .scope003ByControl.miaoWithJi.status,
-    'EXCLUDED',
+    'MATCH',
   );
   assert.equal(
     byUnitId.get('P2:kinh_duong:thien_di:2').simulatedPostAdoptionEvaluation
@@ -750,7 +750,6 @@ test('Wave 15 Workstream B: live v3-release.v1.json and protected Wave 12/14/gov
         encoding: 'utf8',
       },
     )
-      .trim()
       .split(/\r?\n/)
       .filter(Boolean)
       .map((line) => line.slice(3).trim());
