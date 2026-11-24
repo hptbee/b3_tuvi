@@ -1,0 +1,1378 @@
+{
+  "schema": "b3.wave12-m6m7-private-consistency-report/1",
+  "auditorSchema": "b3.private-m6m7-consistency-auditor/1",
+  "governance": {
+    "schemaVersion": "b3.private-m6m7-consistency-auditor/1",
+    "audience": "PRIVATE_INTERNAL_AUDIT_ONLY",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "numericScoring": "FORBIDDEN",
+    "polarityNetting": "FORBIDDEN",
+    "crossSourceMerge": "FORBIDDEN",
+    "claimKind": "PERIOD_POSITION_NOT_EVENT",
+    "datedEvents": "FORBIDDEN",
+    "d2HoldRelaxed": false,
+    "d4HoldRelaxed": false,
+    "d5HoldRelaxed": false,
+    "d7HoldRelaxed": false,
+    "promotedToCatalog": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "liveV3Artifact": {
+    "artifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "artifactLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+    "totalRegisteredCandidates": 248,
+    "releasedCount": 237,
+    "withheldCount": 11,
+    "distinctReleasedCellCount": 188,
+    "liveActiveDecisionCount": 20,
+    "liveActiveDecisions": [
+      "MDC-D1-D6/1#D1",
+      "MDC-D1-D6/1#DN-COMBINED",
+      "MDC-D3/1#L-10",
+      "MDC-D8/1#D8-REG",
+      "MDC-D8A/1#D8A-SOLO",
+      "MDC-P2BR/1#P2-BR",
+      "MDC-P2BR/1#P2-BR-DN",
+      "MDC-P2BR/1#P2-D6-LABELS",
+      "MDC-P2SETS/1#P2-HAO",
+      "MDC-P2SETS/1#P2-J2-604",
+      "MDC-P2SETS/1#P2-JI",
+      "MDC-P2SETS/1#P2-KIAN",
+      "MDC-P2SETS/1#P2-KONG",
+      "MDC-P2SETS/1#P2-RECIPROCAL",
+      "MDC-P2SETS/1#P2-SHA",
+      "MDC-P2SETS/1#P2-SISHA",
+      "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "staticIsolation": {
+    "scannedBackendSrcFileCount": 275,
+    "scannedFrontendSrcFileCount": 194,
+    "privateImportOrAuditorRefHits": [],
+    "auditorBannedPatternHits": [],
+    "staticIsolationPassed": true
+  },
+  "unifiedEvidenceV2CrossCheck": {
+    "sampleCaseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+    "unifiedEvidenceSchema": "b3.private-unified-evidence/2",
+    "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
+    "resultDigest": "b46ca4db40de1e0e05b37391b70e666997b7519cd3ff31cc68f36e82cf0fe8d5",
+    "claimCounts": {
+      "M3": 640,
+      "M3_ARCHIVE": 25,
+      "M5": 7,
+      "M6_LEGACY": 132
+    },
+    "vcdPalaceIds": [
+      "menh",
+      "dien_trach"
+    ],
+    "holds": {
+      "D2": "NOT_ADOPTED",
+      "D4": "NOT_ADOPTED",
+      "D5": "NOT_ADOPTED"
+    },
+    "publication": "WITHHELD",
+    "method": "NONE",
+    "interpretation": null,
+    "route": null
+  },
+  "cohortSummary": {
+    "cohortSize": 7,
+    "allInvariantsPassed": true,
+    "totalInvariantViolations": 0,
+    "distinctServedUnitCount": 24,
+    "distinctServedPalaceCount": 9,
+    "allAdverseUnitsPreserved": true,
+    "allHoldsPreserved": true,
+    "zeroDatedEventProblems": true,
+    "allTemporalPositionsAligned": true,
+    "gapFrequency": {
+      "GAP_COUNTERVAILING_SCOPE_ASYMMETRY": 3,
+      "GAP_D7_AUTHORITY_KEY_DRIFT": 7,
+      "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT": 7,
+      "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT": 1,
+      "GAP_TEMPORAL_PILOT_PROJECTION_DROPS": 7
+    },
+    "distinctGapCodesFound": [
+      "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+      "GAP_D7_AUTHORITY_KEY_DRIFT",
+      "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+      "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
+      "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+    ]
+  },
+  "cohortAuditDigest": "8ee1e3d7a081cd714e797f9d250f82701150f556d4aa7acf34d211d911c01f4a",
+  "gapCatalog": [
+    {
+      "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+      "severity": "MEDIUM",
+      "domain": "M6_M7_AUTHORITY_CONTRACT",
+      "affectedModules": [
+        "backend/src/interpretation/releasedSynthesisSections.js",
+        "backend/src/knowledge/semantics/domainContracts/d7Temporal.js"
+      ],
+      "observedInCases": [
+        "W12-C01-SAME-PALACE-COUNTERVAILING",
+        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+        "W12-C03-MENH-THAN-COLOCATED",
+        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+        "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+        "W12-C06-1990-LEAP-DAYS-1-TO-14",
+        "W12-C07-PRE-TET-BOUNDARY-VIEW"
+      ],
+      "description": "buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary check MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+      "mitigationInWave12": "Detected and surfaced explicitly by m6m7ConsistencyAuditor while keeping D-7 strictly NOT_ADOPTED."
+    },
+    {
+      "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+      "severity": "HIGH",
+      "domain": "M6_AUTHORITY_SYNC",
+      "affectedModules": [
+        "backend/private/integrationHub/m6EvidenceBridge.js",
+        "backend/private/integrationHub/wholeChartPipeline.js",
+        "backend/src/knowledge/v3Release/v3Runtime.js"
+      ],
+      "observedInCases": [
+        "W12-C01-SAME-PALACE-COUNTERVAILING",
+        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+        "W12-C03-MENH-THAN-COLOCATED",
+        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+        "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+        "W12-C06-1990-LEAP-DAYS-1-TO-14",
+        "W12-C07-PRE-TET-BOUNDARY-VIEW"
+      ],
+      "description": "Live defaultV3Release has 20 active owner-adopted decisions (D-1, D-3 natal, D-8, D-8a, P2BR, P2SETS, SUPCTX), while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and reports d1/d3Natal/d8/d8a as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) stay NOT_ADOPTED in both.",
+      "mitigationInWave12": "Auditor separates genuine active holds (D-2/D-4/D-5/D-7) from stale default-hub authority drift without relaxing any hold."
+    },
+    {
+      "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+      "severity": "MEDIUM",
+      "domain": "M7_TEMPORAL_PROJECTION",
+      "affectedModules": [
+        "backend/private/integrationHub/temporalPilot.js",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js"
+      ],
+      "observedInCases": [
+        "W12-C01-SAME-PALACE-COUNTERVAILING",
+        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+        "W12-C03-MENH-THAN-COLOCATED",
+        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+        "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+        "W12-C06-1990-LEAP-DAYS-1-TO-14",
+        "W12-C07-PRE-TET-BOUNDARY-VIEW"
+      ],
+      "description": "temporalPilot drops selectedBranchId/startAge/endAge on direct Dai Van wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation candidate summaries.",
+      "mitigationInWave12": "Auditor cross-verifies capabilityAtEvaluatedAge against temporalEvaluation and reconstructs verified branch/palace mappings in verifiedPositions."
+    },
+    {
+      "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+      "severity": "MEDIUM",
+      "domain": "M6_COUNTERVAILING_PRESERVATION",
+      "affectedModules": [
+        "backend/src/interpretation/releasedSynthesis.js",
+        "backend/src/interpretation/releasedSynthesisSections.js"
+      ],
+      "observedInCases": [
+        "W12-C01-SAME-PALACE-COUNTERVAILING",
+        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD"
+      ],
+      "description": "Palace-level countervailingGroups requires strict same-palace favourable+unfavourable coexistence, and wave5ControlledSynthesis.unresolvedAndCountervailing only builds Tam Phuong Tu Chinh pairs for Menh, omitting non-Menh TPTC and chart-wide countervailing pairs.",
+      "mitigationInWave12": "Auditor verifies 100% adverse-unit retention and constructs full 12-palace TPTC and chart-wide countervailing views with zero netting or scoring."
+    },
+    {
+      "gapCode": "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
+      "severity": "LOW",
+      "domain": "M7_TEMPORAL_UNCERTAINTY",
+      "affectedModules": [
+        "backend/private/integrationHub/temporalPilot.js",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js"
+      ],
+      "observedInCases": [
+        "W12-C06-1990-LEAP-DAYS-1-TO-14"
+      ],
+      "description": "For natal leap-month days 1..14 (e.g. 1990-06-25, lunar day 3), classical Dai Van fails closed with status BLOCKED in temporalPilot vs UNSUPPORTED_CONVENTION in temporalEvaluation.",
+      "mitigationInWave12": "Both fail closed with null branch; auditor records vocabulary alignment note under calendar uncertainty disclosures."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "W12-C01-SAME-PALACE-COUNTERVAILING",
+      "label": "Same-palace countervailing + supporting/major co-host + Nham disputed stem",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "1835e85f5af457a6e265c5c5e3060ad6a2729762e73a82dfcc6d0a9223290fc5",
+      "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
+      "synthesisDigest": "f93a26ff95e62697b56ebd98bef10ffa0dfd5c093d57ed02af3c58dc4b310be4",
+      "bridgeDigest": "3ee6498d06cd5b7a2c219357f5eda0be59ca95ab2412888bc7f795a3a64e9f00",
+      "input": {
+        "day": 15,
+        "month": 8,
+        "year": 1982,
+        "hour": 16,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 5,
+      "polarityCounts": {
+        "favourable": 2,
+        "unfavourable": 2,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 1,
+      "chartWideCountervailingPairCount": 6,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "startAge": 44,
+          "endAge": 53
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "decadeStem": "Quý"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+          "severity": "MEDIUM",
+          "domain": "M6_COUNTERVAILING_PRESERVATION",
+          "summary": "Palace-level countervailingGroups and Menh-only wave5 section countervailing omit non-Menh Tam Phuong Tu Chinh or chart-wide favourable-vs-adverse pairs.",
+          "evidence": {
+            "palaceLevelGroupCount": 1,
+            "wave5SectionPairCount": 10,
+            "nonMenhTptcCountervailingPalaces": [
+              "phuc_duc",
+              "quan_loc",
+              "thien_di",
+              "tai_bach",
+              "phu_the"
+            ],
+            "chartWideCountervailingPairCount": 6
+          }
+        },
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+      "label": "Cross-palace countervailing (8 served units) + Menh VCD + non-Menh TPTC countervailing",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "d81e4ff9fcdb6a14ca3e909c5b4bc9628274f484e2c5e8738206e0c75f62a7aa",
+      "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
+      "synthesisDigest": "0aaf817204263d95d1033bad7d88f301e1a9d190bd1a6429e9849cd8dfcefd27",
+      "bridgeDigest": "47a275acfb07cf05315a218b782ee8029148eef6885d4597d15c164e13421f7a",
+      "input": {
+        "day": 3,
+        "month": 11,
+        "year": 1992,
+        "hour": 0,
+        "gender": -1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 8,
+      "polarityCounts": {
+        "favourable": 1,
+        "unfavourable": 6,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 7,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "natalFunctionId": "tai_bach",
+          "startAge": 34,
+          "endAge": 43
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 9,
+          "branchName": "Thân",
+          "natalFunctionId": "tu_tuc",
+          "decadeStem": "Mậu"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+          "severity": "MEDIUM",
+          "domain": "M6_COUNTERVAILING_PRESERVATION",
+          "summary": "Palace-level countervailingGroups and Menh-only wave5 section countervailing omit non-Menh Tam Phuong Tu Chinh or chart-wide favourable-vs-adverse pairs.",
+          "evidence": {
+            "palaceLevelGroupCount": 0,
+            "wave5SectionPairCount": 6,
+            "nonMenhTptcCountervailingPalaces": [
+              "phuc_duc",
+              "quan_loc",
+              "tai_bach"
+            ],
+            "chartWideCountervailingPairCount": 7
+          }
+        },
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C03-MENH-THAN-COLOCATED",
+      "label": "Menh and Than co-located in same palace with released readings",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "99e57b3f7ffd290d42f75c023f5075bc2b27a5d7dbee5dab0ad5fb40418f0fa2",
+      "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
+      "synthesisDigest": "a82017abddd074cf6c8a48eb282cb49d1cbbbbee022cced40796c73dcb822375",
+      "bridgeDigest": "f219ff5e496507e8505e74137259bd20888ccbe89cc2a4b1aaa7b989ada702ff",
+      "input": {
+        "day": 15,
+        "month": 11,
+        "year": 1982,
+        "hour": 0,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 3,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 3,
+        "mixed": 0,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "startAge": 44,
+          "endAge": 53
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "decadeStem": "Quý"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+      "label": "Full Phuc-Tai-Quan triad covered (3/3 triad palaces with released units)",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "70c2e89a52ef176de463dd89476c9e3a59625b1262ff168c5b86be2e0db6da5e",
+      "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
+      "synthesisDigest": "eaab7aba8cb58868f29ad593c4f6ea1706f2a4a55fabf97b465204e67b04c855",
+      "bridgeDigest": "7c949b01ef1d92b65771cf6dcd412fe26d0c370803a9f3c063089ed27fdd9786",
+      "input": {
+        "day": 15,
+        "month": 11,
+        "year": 1996,
+        "hour": 0,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 5,
+      "polarityCounts": {
+        "favourable": 2,
+        "unfavourable": 2,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 6,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 3,
+          "branchName": "Dần",
+          "natalFunctionId": "dien_trach",
+          "startAge": 23,
+          "endAge": 32
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 2,
+          "branchName": "Sửu",
+          "natalFunctionId": "phuc_duc",
+          "decadeStem": "Tân"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+          "severity": "MEDIUM",
+          "domain": "M6_COUNTERVAILING_PRESERVATION",
+          "summary": "Palace-level countervailingGroups and Menh-only wave5 section countervailing omit non-Menh Tam Phuong Tu Chinh or chart-wide favourable-vs-adverse pairs.",
+          "evidence": {
+            "palaceLevelGroupCount": 0,
+            "wave5SectionPairCount": 3,
+            "nonMenhTptcCountervailingPalaces": [
+              "phuc_duc",
+              "quan_loc",
+              "thien_di",
+              "tai_bach",
+              "phu_the"
+            ],
+            "chartWideCountervailingPairCount": 6
+          }
+        },
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+      "label": "1984 UTC+7 vs UTC+8 sensitive calendar window",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "21c33d6ceb80d62b8d591b5e3ce11606e0620069f55aec3756b73e5003fb32d2",
+      "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
+      "synthesisDigest": "6fe8488d36c137e4ddc4832652184d1367c3be0a5ff1bf381971dc030253f298",
+      "bridgeDigest": "d8fce9a1b36245c73950927a7808a9d5fec5f86b93fbb56b159f56a896eb796f",
+      "input": {
+        "day": 10,
+        "month": 6,
+        "year": 1984,
+        "hour": 14,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 3,
+      "polarityCounts": {
+        "favourable": 3,
+        "unfavourable": 0,
+        "mixed": 0,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "startAge": 36,
+          "endAge": 45
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 3,
+          "branchName": "Dần",
+          "natalFunctionId": "dien_trach",
+          "decadeStem": "Bính"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
+      "label": "1990 leap month day 3 (DV-1 blocked window) + 4 VCD palaces + Canh disputed stem",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "60532c2a9318660f4c1de6aa7aec0352b8574e6ab66d006532a7b0614ebf0081",
+      "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
+      "synthesisDigest": "1f3d67417e616c09d4029601c539b5ebdf561d24de62c455a427e6c93310a349",
+      "bridgeDigest": "2961cbe35710b1f34e6891b8466603c620fd4648362878673c3ee24176ba074d",
+      "input": {
+        "day": 25,
+        "month": 6,
+        "year": 1990,
+        "hour": 12,
+        "gender": -1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 2,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 1,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "branchName": null,
+          "natalFunctionId": null,
+          "startAge": null,
+          "endAge": null
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 10,
+          "branchName": "Dậu",
+          "natalFunctionId": "tu_tuc",
+          "decadeStem": "Ất"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "quan_loc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "thien_di",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": false,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 3
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
+          "severity": "LOW",
+          "domain": "M7_TEMPORAL_UNCERTAINTY",
+          "summary": "Natal leap-month days 1..14 classical Dai Van block uses status BLOCKED in temporalPilot vs UNSUPPORTED_CONVENTION in temporalEvaluation (both fail closed with null branch).",
+          "evidence": {
+            "natalLunarMonth": 5,
+            "natalLunarDay": 3,
+            "natalIsLeapMonth": true,
+            "pilotDv1Status": "BLOCKED",
+            "tevalDv1Status": "UNSUPPORTED_CONVENTION"
+          }
+        }
+      ],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
+      "label": "Pre-Tet boundary viewDate (2026-02-16 lunar 2025 At Ty vs 2026-02-17 Binh Ngo)",
+      "ok": true,
+      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
+      "auditDigest": "54a7a59330857c514d8e0d43e18765dc10000b494f98fa8fedf1d48b688eb8d9",
+      "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
+      "synthesisDigest": "6ed104e3e271ac80fd710581a5cb229e7ef33b3f8587f5bc15a9ca6c6a4a0cfb",
+      "bridgeDigest": "c923ffad77f8671521bec8ea54b687b55d005c732b52a5fe1cf622b8acae6521",
+      "input": {
+        "day": 7,
+        "month": 6,
+        "year": 1988,
+        "hour": 6,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 16,
+        "month": 2,
+        "year": 2026
+      },
+      "servedUnitCount": 2,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 0,
+        "mixed": 1,
+        "neutral": 1,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "quan_loc",
+          "startAge": 32,
+          "endAge": 41
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 6,
+          "branchName": "Tị",
+          "natalFunctionId": "dien_trach",
+          "decadeStem": "Đinh"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 12,
+          "branchName": "Hợi",
+          "natalFunctionId": "tu_tuc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 6,
+          "branchName": "Tị",
+          "natalFunctionId": "dien_trach",
+          "viewingLunarYear": 2025,
+          "viewingYearStem": "Ất",
+          "viewingYearBranch": "Tị"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [
+        "GAP_D7_AUTHORITY_KEY_DRIFT",
+        "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+        "GAP_TEMPORAL_PILOT_PROJECTION_DROPS"
+      ],
+      "detectedGaps": [
+        {
+          "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+          "severity": "HIGH",
+          "domain": "M6_AUTHORITY_SYNC",
+          "summary": "Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.",
+          "evidence": {
+            "liveV3ActiveDecisionCount": 20,
+            "hubAuthorityMode": "CLOSED_DEFAULT",
+            "driftedDomains": [
+              {
+                "domainKey": "d1",
+                "v3DecisionKey": "MDC-D1-D6/1#D1",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d3Natal",
+                "v3DecisionKey": "MDC-D3/1#L-10",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8",
+                "v3DecisionKey": "MDC-D8/1#D8-REG",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              },
+              {
+                "domainKey": "d8a",
+                "v3DecisionKey": "MDC-D8A/1#D8A-SOLO",
+                "v3Active": true,
+                "hubStatus": "NOT_ADOPTED"
+              }
+            ],
+            "genuineHoldsStillClosed": true
+          }
+        },
+        {
+          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+          "severity": "MEDIUM",
+          "domain": "M6_M7_AUTHORITY_CONTRACT",
+          "summary": "releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.",
+          "evidence": {
+            "temporalBoundaryKey": "MDC-D7/1#D7",
+            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
+            "domainD7Key": "MDC-D7/1#D7-LN1",
+            "canonicalD7Key": "MDC-D7/1#D7-LN1"
+          }
+        },
+        {
+          "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+          "severity": "MEDIUM",
+          "domain": "M7_TEMPORAL_PROJECTION",
+          "summary": "temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.",
+          "evidence": {
+            "dv1SelectedBranchIdDropped": true,
+            "dv4SelectedBranchIdDropped": true,
+            "dv4StartEndAgesDropped": true,
+            "droppedNatalFunctionCandidateCount": 4
+          }
+        }
+      ],
+      "invariantViolations": []
+    }
+  ],
+  "reportDigest": "b60980dd811078faf5cceead20be2158bf6ccfe004595c7d60a674bd8f97a71d"
+}
