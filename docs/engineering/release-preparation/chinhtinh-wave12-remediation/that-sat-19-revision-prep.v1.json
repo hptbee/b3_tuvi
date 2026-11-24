@@ -1,0 +1,353 @@
+{
+  "schema": "b3.that-sat-19-revision-prep/1",
+  "status": "READY_FOR_REVISIONS_32_STAGING_AND_ISOLATED_AI_REVIEW",
+  "publication": "WITHHELD",
+  "activationAuthorized": false,
+  "note": "Inert revision specification for M3:menh:that_sat:19. Does NOT mutate v3-release.v1.json, ai-release-ledger.json, or v3Inputs.js. Coordinator stages REVISIONS-32.json and dispatches a fresh isolated gemini-4-carbon-high editorial reviewer.",
+  "targetUnit": {
+    "unitId": "M3:menh:that_sat:19",
+    "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+    "baseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+    "baseEditorialVersion": "1ae97bdbf202f62567c2b19c5f6e02a85cb70f600ec6a3789934dc207eec15b5",
+    "sourceRevision": "7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+    "servedUnder": {
+      "decisions": [
+        "MDC-D8A/1#D8A-SOLO"
+      ],
+      "adoptionRecordSha256": "b00cd033e9d4902738f9ec75039814543cb68f480bded20842f685ff95405d21"
+    },
+    "commissionedRejection": {
+      "id": "PP1-THAT-SAT-MENH-19",
+      "reportPath": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1.json",
+      "reportSha256": "1f16c29e4c5039468d9a26c8a72321a815a3bed83fa84e537d244cf00c4d0440",
+      "reviewedDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e"
+    }
+  },
+  "findingsResolved": [
+    {
+      "dimension": "disputes_and_gaps",
+      "severity": "HIGH",
+      "resolution": "Discloses J2:349 female clauses (that_sat:09a 女人入廟加權祿，旺夫益子 and that_sat:09b 陷地遇羊火，則以傷克下賤論) neutrally at full strength in relationNoticeVi, notes Miếu seats Dần/Thân/Thìn/Tuất where 09a applies or is unresolved, notes absence of 陷 seat in J2:350-355, and states open precedence between generic verse J2:361 and conditioned prose J2:349."
+    },
+    {
+      "dimension": "conditional_applicability",
+      "severity": "MEDIUM",
+      "resolution": "Updates exclusionVi to explain that while J2:361 itself carries no brightness or Tứ Hóa filter, J2:349 in the same section sets Miếu + Quyền/Lộc conditions on solo Miếu seats (Dần/Thân/Thìn/Tuất) for the contrary favourable kin reading and Hãm + Kình/Hỏa for the adverse reading, with precedence left open."
+    },
+    {
+      "dimension": "unsupported_assertions",
+      "severity": "MEDIUM",
+      "resolution": "Removes \"Theo sách, đây là lời có cả mặt tốt và mặt xấu.\" and attributes the MIXED polarity classification explicitly to Trang while preserving J2:361 \"sầu phùng\" (sợ gặp) adverse framing."
+    },
+    {
+      "dimension": "polarity_preservation / vietnamese_accuracy",
+      "severity": "LOW",
+      "resolution": "Replaces \"ngại gặp\" with \"sợ gặp\" for 愁逢 in paragraphs[0], and \"vợ lẽ, tì thiếp\" with \"làm vợ lẽ, làm tì nữ, người hầu\" for 偏房為使婢 in relationNoticeVi."
+    }
+  ],
+  "revisionsEntry": {
+    "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+    "baseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+    "revision": 1,
+    "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1.json",
+    "editorial": {
+      "paragraphs": [
+        "Toàn Thư chép trong bài phú về Thất Sát cho nữ mệnh: “nữ mệnh sầu phùng Thất Sát tinh, tác sự quả đoán hựu thông minh, khí cao chí đại vô nam nữ, bất miễn hình phu lịch khổ tân”. Nghĩa là nữ mệnh sợ gặp Thất Sát: làm việc quả quyết lại thông minh, khí cao chí lớn, nhưng không có con trai con gái, khó tránh hình khắc chồng và trải nhiều cay đắng. Trang xếp lời này là lời có cả mặt tốt và mặt xấu (mặt tốt là làm việc quả quyết, thông minh, khí cao chí lớn; mặt bất lợi là không con trai con gái, hình khắc chồng và trải nhiều cay đắng), còn chữ mở đầu của bài phú trong sách là “sầu phùng” (sợ gặp), nghiêng về chiều bất lợi."
+      ],
+      "conditionVi": "Lời này áp dụng khi cả ba điều sau cùng đúng: lá số là nữ; Thất Sát ở cung Mệnh; và Thất Sát là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+      "exclusionVi": "Bản thân bài phú này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa. Tuy vậy, trong cùng mục sao Thất Sát, đoạn văn xuôi đầu mục có câu dành cho nữ mệnh đặt điều kiện về độ sáng và Quyền, Lộc với kết luận ngược chiều về chuyện chồng con (nhập miếu thêm Quyền, Lộc thì vượng phu ích tử; ở hãm địa gặp Kình Dương, Hỏa Tinh thì luận là thương khắc, hạ tiện). Vì các vị trí Thất Sát đứng một mình tại Dần, Thân, Thìn, Tuất đều ở hạng miếu theo bảng vị trí của mục này, nên bài phú trên không phải là lời kết luận không có điều kiện kèm theo trên các lá số đó; sách không nói rõ bài phú chung hay câu văn xuôi có điều kiện được ưu tiên (chi tiết nêu trong phần liên hệ).",
+      "cautionVi": "Các lời về con cái, hôn nhân và gian khổ là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời dự đoán chắc chắn về con cái, hôn nhân hay đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thất Sát đứng một mình ở Mệnh là cách đọc thống nhất của trang: khi ấy mọi cách hiểu về phạm vi của bài phú đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu cho kết quả khác nhau.",
+      "detailVi": "Bài phú này là bài đầu trong phần “Thất Sát nhập nữ mệnh cát hung quyết”, quyển 2. “Vô nam nữ” ở đây chỉ con cái của người có lá số, không phải tên sao. Sách không nói bài phú dành riêng cho trường hợp Thất Sát đứng một mình hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp không gây tranh cãi.",
+      "relationNoticeVi": "Trong cùng mục sao Thất Sát, đoạn văn xuôi đầu mục còn có hai vế dành cho nữ mệnh với kết luận trái chiều tùy độ sáng và sao đi kèm: thứ nhất, nữ mệnh có Thất Sát nhập miếu, thêm Quyền và Lộc (Hóa Quyền, Hóa Lộc hoặc Lộc Tồn; sách không nói rõ phải đồng cung hay hội chiếu) thì vượng phu ích tử (làm chồng hưng vượng, có lợi cho con cái); theo bảng vị trí của mục này, Thất Sát đứng một mình ở Dần, Thân, Thìn, Tuất (cùng các cung đồng cung Sửu, Mùi) là nhập miếu, nên ở các lá số nữ có Thất Sát đứng một mình tại Dần, Thân, Thìn, Tuất mà có thêm Quyền, Lộc, câu văn xuôi này đưa ra kết luận thuận lợi ngược hẳn với lời “không có con trai con gái, khó tránh hình khắc chồng” của bài phú trên. Thứ hai, vế bất lợi ngay liền đó viết: ở hãm địa mà gặp Kình Dương, Hỏa Tinh thì luận là thương khắc, hạ tiện (tổn thương, hình khắc, địa vị thấp kém); bảng các cung của mục Thất Sát không ghi vị trí nào là hãm địa nên điều kiện hãm địa của vế này chưa xác định được trên lá số, nhưng lời cảnh báo bất lợi vẫn được nêu đầy đủ. Sách không nêu quy tắc nào để xếp bài phú chung hay câu văn xuôi có điều kiện đứng trên, nên mối ưu tiên giữa hai lời này vẫn để ngỏ. Bài phú kế tiếp trong cùng phần viết: Thất Sát là cô tinh, gặp Tham Lang, lại hợp với Hỏa Tinh, Đà La thì không phải là quý; đàn bà có cách này tính không tốt, chỉ hợp làm vợ lẽ, làm tì nữ, người hầu. Các lời khác trong mục Thất Sát (đoạn văn xuôi mở đầu, bảng các cung và các bài phú cho nam mệnh) đều có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+      "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thất Sát, bài phú cho nữ mệnh.",
+      "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+    },
+    "sentenceMap": [
+      {
+        "field": "paragraphs",
+        "sha256": "fd9cb9e40333efc92021946007256ccfdb431e000c378f61d096b4840e5392ef",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "conditionVi",
+        "sha256": "37efc520103d888b380ea9a970bc04fff3ad5092a9aef4f0fa80515106d6b40a",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "exclusionVi",
+        "sha256": "8dc537670ce4584872de7bc4d758c432f3b308b315bd0c18a1cc61e02e22f269",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "cautionVi",
+        "sha256": "ecbc3b5f14b712937a6ddd4d2e404f0dc0fcd7b0d092af9ebcc8073eb985bfd8",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "detailVi",
+        "sha256": "e7a224d14fd968a5735f2df72d15164a8a7ca21789160df016c5ab0afbf00671",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "relationNoticeVi",
+        "sha256": "da04bc392d4bba0caff1cbb3cefbe15489ca6e53c048f7d2d8338860931aaa45",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "attributionVi",
+        "sha256": "279061515a9ff10dd2787bfc6c2874dd661a3d0a3374483f6d5bab541e70c4bf",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      },
+      {
+        "field": "sourceDisclosureVi",
+        "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+        "sourceIds": [
+          "D8A-ADOPTION",
+          "D8A-CONTRACT",
+          "EDITORIAL-POLICY",
+          "J2-360",
+          "J2-361",
+          "J2-362",
+          "W2B-EVIDENCE",
+          "W2B-UNITS"
+        ]
+      }
+    ],
+    "rationale": "OD-PP-1 rejection remediation (pp1): disclose J2:349 female clauses (that_sat:09a 入廟加權祿旺夫益子 and that_sat:09b 陷地遇羊火傷克下賤) at full strength with open precedence against J2:361; update exclusionVi so it does not mislead on solo Miếu seats (Dần/Thân/Thìn/Tuất); replace \"Theo sách, đây là lời có cả mặt tốt và mặt xấu.\" with explicit page grading attribution (\"Trang xếp lời này...\") alongside J2:361 \"sầu phùng\" framing; polish \"ngại gặp\" -> \"sợ gặp\" and \"tì thiếp\" -> \"tì nữ, người hầu\"."
+  },
+  "verification": {
+    "validPublicEditorial": true,
+    "validPublicContent": true,
+    "rightsWordingInPublicContent": false,
+    "privateTokensInPublicContent": false,
+    "inMemoryRevisionCheck": {
+      "stagedFilePreview": "docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json",
+      "revisionProblem": null,
+      "baseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+      "newContentDigest": "768ed7dfca1549eafc7af3335622dc5f247bde11d2a723d819a4ffa6cac0b529",
+      "newEditorialVersion": "684d1e4f8b30b1bc01f21f338bf570b0c5cfff8072fae9185021548ac54b111e",
+      "sourceRevisionUnchanged": true,
+      "supersededBaseTracked": true,
+      "withheldBeforeFreshReviewReasons": [
+        "AI_LEDGER_ENTRY_STALE",
+        "AI_NO_DECISION"
+      ]
+    },
+    "liveEngineCastWitnesses": [
+      {
+        "id": "positive_female_solo_mieu_thin",
+        "role": "POSITIVE_MIEU_SEAT",
+        "cast": {
+          "year": 1978,
+          "month": 12,
+          "day": 28,
+          "hour": 16,
+          "gender": -1
+        },
+        "observedMenh": {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "stars": [
+            "that_sat",
+            "luc_si",
+            "phuong_cac",
+            "giai_than",
+            "da_la",
+            "dieu_khach",
+            "qua_tu",
+            "dau_quan",
+            "thien_la"
+          ]
+        },
+        "expectedSeatGradeJ2": "入廟 (Thìn, J2:352)",
+        "runtimeAvailability": "released",
+        "runtimeUndetermined": false,
+        "servedCount": 1,
+        "note": "Female solo Thất Sát Mệnh at Thìn (Miếu); served under MDC-D8A/1#D8A-SOLO with full J2:349 disclosure."
+      },
+      {
+        "id": "positive_female_solo_non_mieu_ngo",
+        "role": "POSITIVE_NON_MIEU_SEAT",
+        "cast": {
+          "year": 1972,
+          "month": 1,
+          "day": 1,
+          "hour": 12,
+          "gender": -1
+        },
+        "observedMenh": {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "stars": [
+            "that_sat",
+            "long_duc",
+            "thien_khoi",
+            "thien_giai",
+            "thien_tru",
+            "dai_hao"
+          ]
+        },
+        "expectedSeatGradeJ2": "旺地 (Ngọ, J2:350 — non-Miếu)",
+        "runtimeAvailability": "released",
+        "runtimeUndetermined": false,
+        "servedCount": 1,
+        "note": "Female solo Thất Sát Mệnh at Ngọ (Vượng, non-Miếu); J2:349 入廟 clause does not fire here."
+      },
+      {
+        "id": "positive_female_solo_non_mieu_ti",
+        "role": "POSITIVE_NON_MIEU_SEAT",
+        "cast": {
+          "year": 1972,
+          "month": 7,
+          "day": 9,
+          "hour": 12,
+          "gender": -1
+        },
+        "observedMenh": {
+          "branchId": 1,
+          "branchName": "Tí",
+          "stars": [
+            "that_sat",
+            "thien_giai",
+            "thai_phu",
+            "tam_thai",
+            "thien_tai",
+            "thien_tho",
+            "kinh_duong",
+            "quan_phu_1ee7",
+            "thai_tue"
+          ]
+        },
+        "expectedSeatGradeJ2": "旺地 (Tí, J2:350 — non-Miếu)",
+        "runtimeAvailability": "released",
+        "runtimeUndetermined": false,
+        "servedCount": 1,
+        "note": "Female solo Thất Sát Mệnh at Tí (Vượng, non-Miếu)."
+      },
+      {
+        "id": "negative_male_solo_thin",
+        "role": "NEGATIVE_MALE_SEX",
+        "cast": {
+          "year": 1982,
+          "month": 9,
+          "day": 18,
+          "hour": 9,
+          "gender": 1
+        },
+        "observedMenh": {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "stars": [
+            "that_sat",
+            "tau_thu",
+            "duong_phu",
+            "tue_pha",
+            "dia_kiep",
+            "thien_hu",
+            "thien_hinh",
+            "thien_la"
+          ]
+        },
+        "expectedSeatGradeJ2": "入廟 (Thìn, male)",
+        "runtimeAvailability": "no_applicable",
+        "runtimeUndetermined": false,
+        "servedCount": 0,
+        "note": "Male solo Thất Sát Mệnh fails native_sex:female -> no_applicable."
+      },
+      {
+        "id": "negative_female_cohost_mao_scope1",
+        "role": "COHOST_SCOPE1_UNRESOLVED",
+        "cast": {
+          "year": 1988,
+          "month": 12,
+          "day": 20,
+          "hour": 18,
+          "gender": -1
+        },
+        "observedMenh": {
+          "branchId": 4,
+          "branchName": "Mão",
+          "stars": [
+            "vu_khuc",
+            "that_sat",
+            "thanh_long",
+            "thai_phu",
+            "thien_quy",
+            "thien_quan",
+            "thien_phuc",
+            "truc_phu",
+            "dau_quan"
+          ]
+        },
+        "expectedSeatGradeJ2": "旺地 (Mão, Vũ Khúc + Thất Sát)",
+        "runtimeAvailability": "not_evaluable",
+        "runtimeUndetermined": false,
+        "servedCount": 0,
+        "note": "Female co-hosted Vũ Khúc + Thất Sát Mệnh at Mão is excluded by SCOPE-1 / D8A-SOLO -> not_evaluable (not served)."
+      }
+    ]
+  }
+}
