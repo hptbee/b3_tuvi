@@ -10,8 +10,14 @@
  *       Qing J1/QA/WS1 Tam Thai & Bat Toa (`tam_thai:menh`, `bat_toa:menh`, `tam_thai:quan_loc`,
  *       `bat_toa:tu_tuc` — preserving EX-FF-05/GR-04 exclusion of `bat_toa:quan_loc`) plus
  *       `dau_quan:menh` (Wikisource J2 L1317-1318, completing all 12/12 `dau_quan` palaces under D7 temporal lock).
+ *   - Batch R2C (`batch-r2c-dai-hao-palaces.v1.json`, 6 net-new classical cells):
+ *       Dai Hao across 6 palaces (`phu_the`, `tu_tuc`, `phu_mau`, `tai_bach`, `no_boc`, `phuc_duc`),
+ *       resolving Wave 12 textual crux W13-CRUX-01 (`逢之則害`) while keeping `OPEN:P2-HAO-IDENTITY` fail-closed.
+ *   - Batch R2D (`batch-r2d-tieu-hao-palaces.v1.json`, 7 net-new classical cells):
+ *       Tieu Hao across 7 palaces (`phu_the`, `tu_tuc`, `phu_mau`, `tai_bach`, `no_boc`, `phuc_duc`, `dien_trach`,
+ *       where J2:779 under Pha Quan proves internally that bare 耗 != Pha Quan).
  *
- * Total net-new classical cells in PR 2 (R2A + R2B): 12 distinct cells (lifting pipeline 216 -> 228 / 948),
+ * Total net-new classical cells in Wave 13 (R2A..R2D): 25 distinct cells (lifting pipeline 216 -> 241 / 948),
  * with 0 overlap against the 259 excluded cells (178 baseline + 38 Wave 12 + 43 barred/quarantined/unreachable).
  * Strictly INERT & WITHHELD: publication="WITHHELD", registrationStatus="NOT_REGISTERED",
  * registeredInV3Release=false, interpretationAllowed=false, sourceAuthentication="UNRESOLVED", rights="UNRESOLVED".
@@ -40,6 +46,7 @@ import {
   W12_R1C_PATH,
   loadCanonicalExclusionSet,
 } from '../supporting-wave13-source-expansion/build-and-verify.mjs';
+import { DERIVED_J2, R2C_SPECS, R2D_SPECS } from './r2cd-hao-specs.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -48,8 +55,11 @@ export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const CANDIDATES_DIR = __dirname;
 export const R2A_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r2a-w1-palace-and-axis.v1.json');
 export const R2B_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r2b-qing-taizuo-and-dauquan.v1.json');
+export const R2C_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r2c-dai-hao-palaces.v1.json');
+export const R2D_BATCH_PATH = path.join(CANDIDATES_DIR, 'batch-r2d-tieu-hao-palaces.v1.json');
 export const README_PATH = path.join(CANDIDATES_DIR, 'README.md');
 export const HANDOFF_R2AB_PATH = path.join(CANDIDATES_DIR, 'HANDOFF_ANTI1_R2AB.md');
+export const HANDOFF_R2CD_PATH = path.join(CANDIDATES_DIR, 'HANDOFF_ANTI1_R2CD.md');
 
 export const Q1_BATCH_PATH = path.join(
   REPO_ROOT,
@@ -76,12 +86,13 @@ const QA_ZIWEI = 'docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excer
 const QA_DUONG = 'docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt';
 const W13_WS_EXCERPTS = 'docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt';
 
-const SOURCE_FILES_R2AB = Object.freeze([
+const SOURCE_FILES_ALL = Object.freeze([
   W1_DINGJU_C,
   W1_TONGYUAN_E,
   W1_GUSUI_F,
   QA_ZIWEI,
   QA_DUONG,
+  DERIVED_J2,
   W13_WS_EXCERPTS,
 ]);
 
@@ -118,6 +129,8 @@ const STAR_NAME_VI = Object.freeze({
   tam_thai: 'Tam Thai',
   bat_toa: 'Bát Tọa',
   dau_quan: 'Đẩu Quân',
+  dai_hao: 'Đại Hao',
+  tieu_hao: 'Tiểu Hao',
 });
 
 const SCHOOL_PROFILES = Object.freeze({
@@ -140,6 +153,11 @@ const SCHOOL_PROFILES = Object.freeze({
     profileId: 'toan-thu-ws2-1963110-host',
     schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (quyển 2, bản đối chiếu lưu trữ)',
     editionId: 'toan-thu-ws2-1963110-v1',
+  }),
+  TOAN_THU_J2: Object.freeze({
+    profileId: 'toan-thu-juan2-host',
+    schoolLabelVi: 'Tử Vi Đẩu Số Toàn Thư (quyển 2)',
+    editionId: 'derived-juan2-foundational-v1',
   }),
 });
 
@@ -768,17 +786,19 @@ export function buildWave13SupportingBatches({ cachedAuthority = null, chartCach
   const discSha = discDoc.packageSha256;
 
   const fileCache = new Map();
-  for (const rel of SOURCE_FILES_R2AB) {
+  for (const rel of SOURCE_FILES_ALL) {
     const text = lf(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8'));
     fileCache.set(rel, { text, lines: text.split('\n'), fileSha: sha256Lf(text) });
   }
 
   const r2aCandidates = R2A_SPECS.map((s) => buildWave13Candidate(s, fileCache, discSha));
   const r2bCandidates = R2B_SPECS.map((s) => buildWave13Candidate(s, fileCache, discSha));
-  const allCandidates = [...r2aCandidates, ...r2bCandidates];
+  const r2cCandidates = R2C_SPECS.map((s) => buildWave13Candidate(s, fileCache, discSha));
+  const r2dCandidates = R2D_SPECS.map((s) => buildWave13Candidate(s, fileCache, discSha));
+  const allCandidates = [...r2aCandidates, ...r2bCandidates, ...r2cCandidates, ...r2dCandidates];
 
   const overlapProof = verifyZeroOverlapWith216AndQuarantines(allCandidates);
-  assertCondition(overlapProof.netNewWave13CellCount === 12, `Expected 12 net-new R2A+R2B cells, got ${overlapProof.netNewWave13CellCount}`);
+  assertCondition(overlapProof.netNewWave13CellCount === 25, `Expected 25 net-new Wave 13 cells, got ${overlapProof.netNewWave13CellCount}`);
 
   const r2aPkg = makeBatchPackage('batch-r2a-w1-palace-and-axis', r2aCandidates, {
     phase: 'WAVE13_PR2_R2AB',
@@ -786,6 +806,14 @@ export function buildWave13SupportingBatches({ cachedAuthority = null, chartCach
   });
   const r2bPkg = makeBatchPackage('batch-r2b-qing-taizuo-and-dauquan', r2bCandidates, {
     phase: 'WAVE13_PR2_R2AB',
+    wave13DiscoveryPackageSha256: discSha,
+  });
+  const r2cPkg = makeBatchPackage('batch-r2c-dai-hao-palaces', r2cCandidates, {
+    phase: 'WAVE13_PR3_R2CD',
+    wave13DiscoveryPackageSha256: discSha,
+  });
+  const r2dPkg = makeBatchPackage('batch-r2d-tieu-hao-palaces', r2dCandidates, {
+    phase: 'WAVE13_PR3_R2CD',
     wave13DiscoveryPackageSha256: discSha,
   });
 
@@ -801,13 +829,15 @@ export function buildWave13SupportingBatches({ cachedAuthority = null, chartCach
     inlineBatches: [
       { label: 'batch-r2a-w1-palace-and-axis', document: r2aPkg },
       { label: 'batch-r2b-qing-taizuo-and-dauquan', document: r2bPkg },
+      { label: 'batch-r2c-dai-hao-palaces', document: r2cPkg },
+      { label: 'batch-r2d-tieu-hao-palaces', document: r2dPkg },
     ],
   });
   assertCondition(
     preflight.preflightValid === true && preflight.errors.length === 0 && preflight.conflicts.length === 0,
-    `R2A+R2B preflight failed: ${JSON.stringify({ errors: preflight.errors, conflicts: preflight.conflicts })}`,
+    `R2A..R2D preflight failed: ${JSON.stringify({ errors: preflight.errors, conflicts: preflight.conflicts })}`,
   );
-  assertCondition(preflight.summary.candidateCount === 12 && preflight.summary.distinctCellCount === 12, 'Expected 12 R2A+R2B cells');
+  assertCondition(preflight.summary.candidateCount === 25 && preflight.summary.distinctCellCount === 25, 'Expected 25 R2A..R2D cells');
 
   const combinedPreflight = preflightSupportingBatches({
     repoRoot: REPO_ROOT,
@@ -824,13 +854,15 @@ export function buildWave13SupportingBatches({ cachedAuthority = null, chartCach
       { label: 'batch-r1-track-a-phase2-expansion', document: JSON.parse(lf(fs.readFileSync(W12_R1C_PATH, 'utf8'))) },
       { label: 'batch-r2a-w1-palace-and-axis', document: r2aPkg },
       { label: 'batch-r2b-qing-taizuo-and-dauquan', document: r2bPkg },
+      { label: 'batch-r2c-dai-hao-palaces', document: r2cPkg },
+      { label: 'batch-r2d-tieu-hao-palaces', document: r2dPkg },
     ],
   });
   assertCondition(
     combinedPreflight.preflightValid === true && combinedPreflight.errors.length === 0 && combinedPreflight.conflicts.length === 0,
-    `Combined Q1..Q4 + R1A..R1C + R2A..R2B preflight failed: ${JSON.stringify({ errors: combinedPreflight.errors, conflicts: combinedPreflight.conflicts })}`,
+    `Combined Q1..Q4 + R1A..R1C + R2A..R2D preflight failed: ${JSON.stringify({ errors: combinedPreflight.errors, conflicts: combinedPreflight.conflicts })}`,
   );
-  assertCondition(combinedPreflight.summary.candidateCount === 90 && combinedPreflight.summary.distinctCellCount === 90, 'Expected 90 combined classical cells');
+  assertCondition(combinedPreflight.summary.candidateCount === 103 && combinedPreflight.summary.distinctCellCount === 103, 'Expected 103 combined classical cells');
 
   const allTargetActive = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
   for (const cand of allCandidates) {
@@ -872,25 +904,27 @@ export function buildWave13SupportingBatches({ cachedAuthority = null, chartCach
     }
   }
 
-  return { r2aPkg, r2bPkg, preflight, combinedPreflight, overlapProof };
+  return { r2aPkg, r2bPkg, r2cPkg, r2dPkg, preflight, combinedPreflight, overlapProof };
 }
 
-function buildReadmeMarkdown(r2aPkg, r2bPkg, overlapProof) {
+function buildReadmeMarkdown(r2aPkg, r2bPkg, r2cPkg, r2dPkg, overlapProof) {
   const formatRow = (c, i) =>
     `| ${i + 1} | \`${c.unitId}\` | \`${c.cell}\` | \`${c.sourceProvenance.sourceId}\` | [${path.basename(c.sourceProvenance.filePath)}](../../../../${c.sourceProvenance.filePath}) L${c.sourceProvenance.line}${c.sourceProvenance.endLine !== c.sourceProvenance.line ? `-${c.sourceProvenance.endLine}` : ''} | \`${c.conditionsAndExceptions.p2Unit.requiredDecisions.join(', ')}\` | \`WITHHELD\` |`;
 
-  return `# Anti 2 Wave 13 — Supporting-Star Contextual Candidate Batches (\`R2A\` & \`R2B\`)
+  return `# Anti 2 Wave 13 — Supporting-Star Contextual Candidate Batches (\`R2A\`, \`R2B\`, \`R2C\` & \`R2D\`)
 
-> **Governance Lock (\`INERT\` / \`WITHHELD\`):** All 12 candidates across [\`batch-r2a-w1-palace-and-axis.v1.json\`](batch-r2a-w1-palace-and-axis.v1.json) and [\`batch-r2b-qing-taizuo-and-dauquan.v1.json\`](batch-r2b-qing-taizuo-and-dauquan.v1.json) are strictly \`publication: "WITHHELD"\`, \`registrationStatus: "NOT_REGISTERED"\`, \`registeredInV3Release: false\`, \`interpretationAllowed: false\`, \`sourceAuthentication: "UNRESOLVED"\`, and \`rights: "UNRESOLVED"\`.
+> **Governance Lock (\`INERT\` / \`WITHHELD\`):** All 25 candidates across [\`batch-r2a-w1-palace-and-axis.v1.json\`](batch-r2a-w1-palace-and-axis.v1.json), [\`batch-r2b-qing-taizuo-and-dauquan.v1.json\`](batch-r2b-qing-taizuo-and-dauquan.v1.json), [\`batch-r2c-dai-hao-palaces.v1.json\`](batch-r2c-dai-hao-palaces.v1.json), and [\`batch-r2d-tieu-hao-palaces.v1.json\`](batch-r2d-tieu-hao-palaces.v1.json) are strictly \`publication: "WITHHELD"\`, \`registrationStatus: "NOT_REGISTERED"\`, \`registeredInV3Release: false\`, \`interpretationAllowed: false\`, \`sourceAuthentication: "UNRESOLVED"\`, and \`rights: "UNRESOLVED"\`.
 
 ## Pipeline Accounting & Disjointness Proof
 
 - **Previous pipeline:** \`${overlapProof.previousPipelineCount}\` cells (\`178\` baseline + \`38\` Wave 12 \`R1A..R1C\`) + \`${overlapProof.barredOrQuarantinedCount}\` barred/quarantined/unreachable = \`259\` excluded.
-- **Wave 13 PR 2 (\`R2A\` + \`R2B\`) net-new cells:** \`${overlapProof.netNewWave13CellCount}\` distinct cells (\`0\` overlap; cumulative pipeline \`216 -> ${overlapProof.cumulativePipelineCellCount} / 948\`; combined \`Q1..Q4 + R1A..R1C + R2A..R2B\` preflight = \`90\` expansion classical cells, \`0\` errors, \`0\` conflicts).
+- **Wave 13 total net-new cells (\`R2A..R2D\`):** \`${overlapProof.netNewWave13CellCount}\` distinct cells (\`0\` overlap; cumulative pipeline \`216 -> ${overlapProof.cumulativePipelineCellCount} / 948\`; combined \`Q1..Q4 + R1A..R1C + R2A..R2D\` preflight = \`103\` expansion classical cells, \`0\` errors, \`0\` conflicts).
 - **Batch Digests:**
   - [\`batch-r2a-w1-palace-and-axis.v1.json\`](batch-r2a-w1-palace-and-axis.v1.json) (\`7\` cells): \`packageSha256 = ${r2aPkg.packageSha256}\`
   - [\`batch-r2b-qing-taizuo-and-dauquan.v1.json\`](batch-r2b-qing-taizuo-and-dauquan.v1.json) (\`5\` cells): \`packageSha256 = ${r2bPkg.packageSha256}\`
-- **Anti 2 -> Anti 1 Handoff:** See [\`HANDOFF_ANTI1_R2AB.md\`](HANDOFF_ANTI1_R2AB.md).
+  - [\`batch-r2c-dai-hao-palaces.v1.json\`](batch-r2c-dai-hao-palaces.v1.json) (\`6\` cells): \`packageSha256 = ${r2cPkg.packageSha256}\`
+  - [\`batch-r2d-tieu-hao-palaces.v1.json\`](batch-r2d-tieu-hao-palaces.v1.json) (\`7\` cells): \`packageSha256 = ${r2dPkg.packageSha256}\`
+- **Anti 2 -> Anti 1 Handoffs:** [\`HANDOFF_ANTI1_R2AB.md\`](HANDOFF_ANTI1_R2AB.md) (\`12\` cells) & [\`HANDOFF_ANTI1_R2CD.md\`](HANDOFF_ANTI1_R2CD.md) (\`13\` cells).
 
 ## Batch R2A — \`batch-r2a-w1-palace-and-axis.v1.json\` (7 Net-New Cells)
 
@@ -903,6 +937,18 @@ ${r2aPkg.candidates.map(formatRow).join('\n')}
 | # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 ${r2bPkg.candidates.map(formatRow).join('\n')}
+
+## Batch R2C — \`batch-r2c-dai-hao-palaces.v1.json\` (6 Net-New Cells)
+
+| # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${r2cPkg.candidates.map(formatRow).join('\n')}
+
+## Batch R2D — \`batch-r2d-tieu-hao-palaces.v1.json\` (7 Net-New Cells)
+
+| # | Unit ID | Cell | Source ID | Primary Classical Locator | Required Decisions | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${r2dPkg.candidates.map(formatRow).join('\n')}
 
 ## Deterministic Verification
 
@@ -945,6 +991,38 @@ ${unitRows}
 `;
 }
 
+function buildHandoffR2cdMarkdown(r2cPkg, r2dPkg) {
+  const all = [...r2cPkg.candidates, ...r2dPkg.candidates];
+  const unitRows = all
+    .map((c, i) => `| ${i + 1} | \`${c.unitId}\` | \`${c.cell}\` | \`${c.sourceProvenance.clauseSha256.slice(0, 12)}\` | \`${c.clausePolarity.overallValence}\` | \`${c.conditionsAndExceptions.p2Unit.requiredDecisions.join(', ')}\` | \`${c.conditionsAndExceptions.extraBlockedOperands.join('; ')}\` |`)
+    .join('\n');
+
+  return `# Anti 2 -> Anti 1 Handoff Package — Wave 13 Batches \`R2C\` & \`R2D\` (13 Net-New Đại Hao / Tiểu Hao Cells)
+
+1. **Batch IDs & Package Digests:**
+   - \`batch-r2c-dai-hao-palaces\` (\`6\` cells): \`packageSha256 = ${r2cPkg.packageSha256}\`
+   - \`batch-r2d-tieu-hao-palaces\` (\`7\` cells): \`packageSha256 = ${r2dPkg.packageSha256}\`
+   - Upstream discovery manifest: [\`wave13-supporting-source-discoveries.v1.json\`](../supporting-wave13-source-expansion/wave13-supporting-source-discoveries.v1.json) (\`packageSha256 = ${r2cPkg.wave13DiscoveryPackageSha256}\`)
+2. **Unit IDs (\`13\`):** ${all.map((c) => `\`${c.unitId}\``).join(', ')}.
+3. **Net-New Distinct Cells:** \`13\` (\`0\` overlap with \`178\` baseline, \`38\` Wave 12, \`12\` \`R2A/R2B\`, or \`43\` barred/quarantined/unreachable; cumulative pipeline \`228 -> 241 / 948\`).
+4. **Verified Source Passages & Digests:** \`11\` candidates bind verbatim on-disk LF spans in \`derived-juan2.txt\` (corroborated by \`qa-duong-excerpt.txt:15\` & Wikisource \`7913704\` L85/L122), plus \`2\` \`phu_mau\` candidates binding byte-exact Wikisource \`7913704\` L86 in \`ws-toan-thu-wave13-excerpts.txt:3\`. Converts all 6 remaining Wave 12 Hao discoveries (\`W12-SRC-06/07/10/39/40/43\`).
+5. **School Disagreements & Textual Crux Resolution (\`W13-CRUX-01\`):** Byte-exact check of Wikisource \`7913704\` L122 resolves Wave 12's misread \`逢之則喜\` -> canonical \`專在擎羊耗殺。逢之則害妻妾亦然\` ("harm"), aligning 〈斗數準繩〉 with 〈形性賦〉 and \`卷二\`. \`tieu_hao:dien_trach\` (\`J2:779\` \`破軍...耗忌全無\`) proves internally that bare \`耗\` != \`破軍\`. Zero *Tân Biên* (\`OD-SRC-TB-01\`), *Trung Châu*, or \`DZ1485\` contamination.
+6. **Semantic Predicates:** Every unit encodes \`star_present(palace, starId)\` + explicit fail-closed \`op: "unresolved"\` leaf enforcing \`OPEN:P2-HAO-IDENTITY\` with \`selfExclusionApplied: true\`.
+7. **\`ENGINE_CAST\` Witnesses:** \`26\` numeric server-cast controls (\`13\` \`hostUnresolved\` -> \`UNRESOLVED\`, \`13\` \`negative\` -> \`NO_MATCH\`), bringing total Wave 13 verified controls to \`50\`.
+8. **Rights & Authenticity Status:** \`sourceAuthentication: "UNRESOLVED"\`, \`rights: "UNRESOLVED"\`, \`publication: "WITHHELD"\`, \`registeredInV3Release: false\`, \`interpretationAllowed: false\`.
+9. **Required Domain Decisions:** \`MDC-SUPCTX/1#SUP-ZONE\` (active in V2 base), \`MDC-SUPGRP/1#SUP-GRP\` (INERT), \`GATE-P2-HAO-IDENTITY-05\` (\`OPEN:P2-HAO-IDENTITY\`), \`GATE-RIGHTS-IZTRO-01\` (\`11\` cells), and \`GATE-RIGHTS-WIKISOURCE-02\` (\`2\` cells).
+10. **Independent Verification Verdict:** Phase E Independent Read-Only Evidence Verifier: **\`VERDICT: PASS\`** (\`13/13\` verified; \`OD-H5\` \`phu_mau\` & \`tu_tuc\` + \`J2:604\` mandatory notices enforced).
+11. **Release-Readiness Classification:** \`TIER_2_EXT_BLOCKER_GATED\` — \`PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT\` (\`0\` ready for immediate public release; \`0\` registered or released by Anti 2).
+12. **Remaining Blockers:** Owner ruling on bare \`耗\` token binding (\`dai_hao\` vs \`tieu_hao\` — \`GATE-P2-HAO-IDENTITY-05\`), Owner adoption of \`MDC-SUPGRP/1\`, \`iztro\` / Wikisource rights gates, and subsequent independent \`gemini-4-carbon-high\` editorial review.
+
+## Per-Unit Summary Table
+
+| # | Unit ID | Cell | Clause SHA | Polarity | Required Decisions | Extra Blocked Operands |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${unitRows}
+`;
+}
+
 function serializeJson(obj) {
   return lf(`${JSON.stringify(obj, null, 2)}\n`);
 }
@@ -958,28 +1036,42 @@ function main() {
     process.exit(2);
   }
 
-  const { r2aPkg, r2bPkg, overlapProof } = buildWave13SupportingBatches();
+  const { r2aPkg, r2bPkg, r2cPkg, r2dPkg, overlapProof } = buildWave13SupportingBatches();
   const r2aText = serializeJson(r2aPkg);
   const r2bText = serializeJson(r2bPkg);
-  const readmeText = lf(buildReadmeMarkdown(r2aPkg, r2bPkg, overlapProof));
-  const handoffText = lf(buildHandoffR2abMarkdown(r2aPkg, r2bPkg));
+  const r2cText = serializeJson(r2cPkg);
+  const r2dText = serializeJson(r2dPkg);
+  const readmeText = lf(buildReadmeMarkdown(r2aPkg, r2bPkg, r2cPkg, r2dPkg, overlapProof));
+  const handoffAbText = lf(buildHandoffR2abMarkdown(r2aPkg, r2bPkg));
+  const handoffCdText = lf(buildHandoffR2cdMarkdown(r2cPkg, r2dPkg));
 
   if (doWrite) {
     fs.mkdirSync(CANDIDATES_DIR, { recursive: true });
     fs.writeFileSync(R2A_BATCH_PATH, r2aText, 'utf8');
     fs.writeFileSync(R2B_BATCH_PATH, r2bText, 'utf8');
+    fs.writeFileSync(R2C_BATCH_PATH, r2cText, 'utf8');
+    fs.writeFileSync(R2D_BATCH_PATH, r2dText, 'utf8');
     fs.writeFileSync(README_PATH, readmeText, 'utf8');
-    fs.writeFileSync(HANDOFF_R2AB_PATH, handoffText, 'utf8');
+    fs.writeFileSync(HANDOFF_R2AB_PATH, handoffAbText, 'utf8');
+    fs.writeFileSync(HANDOFF_R2CD_PATH, handoffCdText, 'utf8');
     fs.writeFileSync(__filename, lf(fs.readFileSync(__filename, 'utf8')), 'utf8');
-    console.log(`WROTE R2A (7 cells, sha=${r2aPkg.packageSha256}) & R2B (5 cells, sha=${r2bPkg.packageSha256})`);
+    const haoSpecsPath = path.join(CANDIDATES_DIR, 'r2cd-hao-specs.mjs');
+    fs.writeFileSync(haoSpecsPath, lf(fs.readFileSync(haoSpecsPath, 'utf8')), 'utf8');
+    console.log(
+      `WROTE R2A (7, ${r2aPkg.packageSha256.slice(0, 12)}), R2B (5, ${r2bPkg.packageSha256.slice(0, 12)}), `
+      + `R2C (6, ${r2cPkg.packageSha256.slice(0, 12)}), R2D (7, ${r2dPkg.packageSha256.slice(0, 12)})`,
+    );
   }
 
   if (doCheck) {
     for (const [p, expected] of [
       [R2A_BATCH_PATH, r2aText],
       [R2B_BATCH_PATH, r2bText],
+      [R2C_BATCH_PATH, r2cText],
+      [R2D_BATCH_PATH, r2dText],
       [README_PATH, readmeText],
-      [HANDOFF_R2AB_PATH, handoffText],
+      [HANDOFF_R2AB_PATH, handoffAbText],
+      [HANDOFF_R2CD_PATH, handoffCdText],
     ]) {
       const raw = fs.readFileSync(p);
       assertCondition(!raw.includes(0x0d), `CRLF found in ${p}`);
@@ -987,7 +1079,9 @@ function main() {
     }
     const selfRaw = fs.readFileSync(__filename);
     assertCondition(!selfRaw.includes(0x0d), `CRLF found in ${__filename}`);
-    console.log(`PASS Wave 13 R2A+R2B check: 12/12 net-new cells (216 -> 228 / 948), preflightValid=true, combined90=true, 0 errors, 0 conflicts`);
+    const haoSpecsRaw = fs.readFileSync(path.join(CANDIDATES_DIR, 'r2cd-hao-specs.mjs'));
+    assertCondition(!haoSpecsRaw.includes(0x0d), 'CRLF found in r2cd-hao-specs.mjs');
+    console.log('PASS Wave 13 R2A..R2D check: 25/25 net-new cells (216 -> 241 / 948), preflightValid=true, combined103=true, 0 errors, 0 conflicts');
   }
 }
 
