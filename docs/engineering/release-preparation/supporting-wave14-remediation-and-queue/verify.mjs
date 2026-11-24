@@ -65,6 +65,13 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
     assertCondition(!raw.includes(0x0d), `CRLF found in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-1) === 0x0a, `Missing trailing LF in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-2) !== 0x0a, `Extra trailing blank line in ${path.relative(REPO_ROOT, fp)}`);
+    if (fp !== __filename) {
+      const txt = raw.toString('utf8');
+      assertCondition(
+        !/(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/]Users[\\/]/.test(txt),
+        `Absolute local path leaked in ${path.relative(REPO_ROOT, fp)}`,
+      );
+    }
   }
 
   for (const md of [README_PATH, W13_REM_MD_PATH, QUEUE_241_MD_PATH]) {
@@ -74,8 +81,6 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
 
   const w13Raw = fs.readFileSync(W13_REM_JSON_PATH, 'utf8');
   const q241Raw = fs.readFileSync(QUEUE_241_JSON_PATH, 'utf8');
-  assertCondition(!/[A-Z]:\\|\\Users\\/.test(w13Raw), 'Absolute local Windows path leaked in WS-C JSON');
-  assertCondition(!/[A-Z]:\\|\\Users\\/.test(q241Raw), 'Absolute local Windows path leaked in WS-D JSON');
 
   const w13Doc = JSON.parse(w13Raw);
   const q241Doc = JSON.parse(q241Raw);
@@ -94,13 +99,21 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
     assertCondition(doc.rights === 'UNRESOLVED', `${label} rights must stay UNRESOLVED`);
   }
 
-  // Live re-verify all 49 enriched ENGINE_CAST witnesses against actual Wave 13 p2Units
+  // Verify wave13BatchDigests against actual Wave 13 batch files on disk
+  const batchByPath = new Map();
   const p2UnitById = new Map();
   for (const rel of W13_BATCH_PATHS) {
     const doc = JSON.parse(lf(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8')));
+    batchByPath.set(rel, doc);
     for (const c of doc.candidates) p2UnitById.set(c.unitId, c.conditionsAndExceptions.p2Unit);
   }
   assertCondition(p2UnitById.size === 25, `Expected 25 Wave 13 p2Units, got ${p2UnitById.size}`);
+  for (const [code, meta] of Object.entries(w13Doc.wave13BatchDigests)) {
+    const diskDoc = batchByPath.get(meta.filePath);
+    assertCondition(Boolean(diskDoc), `Unknown Wave 13 batch path for ${code}: ${meta.filePath}`);
+    assertCondition(diskDoc.packageSha256 === meta.packageSha256, `Wave 13 batch ${code} packageSha256 mismatch`);
+    assertCondition(diskDoc.candidates.length === meta.candidateCount, `Wave 13 batch ${code} candidateCount mismatch`);
+  }
   assertCondition(Array.isArray(w13Doc.units) && w13Doc.units.length === 25, 'Expected 25 Wave 13 unit audits');
 
   const cache = chartCache ?? createChartCastCache();
@@ -109,6 +122,9 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
   let unreachablesCount = 0;
 
   for (const u of w13Doc.units) {
+    assertCondition(u.publication === 'WITHHELD', `Unit ${u.unitId} publication must stay WITHHELD`);
+    assertCondition(u.registeredInV3Release === false, `Unit ${u.unitId} registeredInV3Release must stay false`);
+    assertCondition(u.interpretationAllowed === false, `Unit ${u.unitId} interpretationAllowed must stay false`);
     const p2Unit = p2UnitById.get(u.unitId);
     assertCondition(Boolean(p2Unit), `Missing Wave 13 p2Unit for ${u.unitId}`);
     const ax4 = u.axis4_engineCastWitnesses;
@@ -128,6 +144,21 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
       assertCondition(actualStars.includes(u.starId) === w.hostPresent, `hostPresent mismatch on ${u.unitId}.${w.controlLabel}`);
       assertCondition(JSON.stringify(actualStars) === JSON.stringify(w.starsInPalace), `starsInPalace mismatch on ${u.unitId}.${w.controlLabel}`);
 
+      if (w.oppositePalace) {
+        const opp = cast.chart.palaces.find((p) => p.functionId === w.oppositePalace);
+        assertCondition(Boolean(opp) && opp.branchId === w.oppositeBranchId, `Opposite palace mismatch on ${u.unitId}.${w.controlLabel}`);
+        const actualOppStars = (opp.stars ?? []).map((s) => s.starId);
+        assertCondition(JSON.stringify(actualOppStars) === JSON.stringify(w.oppositeStars), `oppositeStars mismatch on ${u.unitId}.${w.controlLabel}`);
+      }
+      if (Array.isArray(w.tamHopPalaces)) {
+        for (const th of w.tamHopPalaces) {
+          const tp = cast.chart.palaces.find((p) => p.functionId === th.functionId);
+          assertCondition(Boolean(tp) && tp.branchId === th.branchId, `tamHop palace mismatch on ${u.unitId}.${w.controlLabel}`);
+          const actualThStars = (tp.stars ?? []).map((s) => s.starId);
+          assertCondition(JSON.stringify(actualThStars) === JSON.stringify(th.stars), `tamHop stars mismatch on ${u.unitId}.${w.controlLabel}`);
+        }
+      }
+
       const ev = evaluateSupportingPendingUnit({ p2Unit, chart: cast.chart, active: allTargetActive });
       assertCondition(ev.status === w.offlineAllSupportingStatus, `Status mismatch on ${u.unitId}.${w.controlLabel}`);
       assertCondition(ev.status !== 'MATCH', `Enriched witness unexpectedly MATCHed on ${u.unitId}.${w.controlLabel}`);
@@ -135,6 +166,18 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
   }
   assertCondition(enrichedChecked === 49, `Expected 49 live-verified enriched witnesses, got ${enrichedChecked}`);
   assertCondition(unreachablesCount === 10, `Expected 10 mathematical unreachability proofs, got ${unreachablesCount}`);
+
+  // Live-verify tuePhaComparativeWitnesses
+  for (const [k, cw] of Object.entries(w13Doc.tuePhaComparativeWitnesses)) {
+    if (k === 'note') continue;
+    const val = validateChartInput(cw.input);
+    assertCondition(val.ok === true, `validateChartInput failed on tuePhaComparativeWitnesses.${k}`);
+    const cast = cache.cast(val.value);
+    const pal = cast.chart.palaces.find((p) => p.functionId === cw.palace);
+    assertCondition(Boolean(pal) && pal.branchName === cw.branchName, `Palace/branch mismatch on tuePhaComparativeWitnesses.${k}`);
+    const actualStars = (pal.stars ?? []).map((s) => s.starId);
+    assertCondition(JSON.stringify(actualStars) === JSON.stringify(cw.verifiedStars), `verifiedStars mismatch on tuePhaComparativeWitnesses.${k}`);
+  }
 
   // Independently verify 241-cell disjointness & 0 overlap with 43 barred/unreachable cells
   const partition = JSON.parse(lf(fs.readFileSync(PARTITION_PATH, 'utf8')));
@@ -159,9 +202,10 @@ export function verifyWave14RemediationAndQueue({ chartCache = null } = {}) {
   }
   assertCondition(seenCells.size === 241, `Expected 241 distinct cells, got ${seenCells.size}`);
 
-  // Verify pinnedInputs hashes in WS-D
+  // Verify pinnedInputs hashes in WS-D (fail closed on missing/malformed entries)
+  assertCondition(Array.isArray(q241Doc.pinnedInputs) && q241Doc.pinnedInputs.length === 21, 'Expected 21 pinnedInputs in WS-D');
   for (const [k, info] of Object.entries(q241Doc.pinnedInputs)) {
-    if (!info?.path || !info?.lfSha256) continue;
+    assertCondition(Boolean(info?.path && info?.lfSha256), `Malformed WS-D pinnedInputs entry ${k}`);
     const full = path.join(REPO_ROOT, info.path);
     assertCondition(fs.existsSync(full), `Missing WS-D pinned input ${k}: ${info.path}`);
     assertCondition(sha256Lf(fs.readFileSync(full, 'utf8')) === info.lfSha256, `WS-D SHA-256 mismatch on ${info.path}`);

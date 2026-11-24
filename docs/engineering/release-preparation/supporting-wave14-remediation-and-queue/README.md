@@ -7,7 +7,7 @@
 | Artifact | Scope | Canonical `packageSha256` |
 | :--- | :--- | :--- |
 | [`wave13-25-cell-remediation-and-enriched-witnesses.v1.json`](wave13-25-cell-remediation-and-enriched-witnesses.v1.json) | 6-axis readiness audit of all `25` Wave 13 cells (`R2A..R2D`), `49` live-verified enriched `ENGINE_CAST` witnesses, `10` mathematical unreachability proofs (`W14-WSC-FIND-01..05`) & forward-only remediation specs | `588cb66f4316263900c9e22c1cabbcebfe7973d9349803f36c7bb17bea5cf8e1` |
-| [`supporting-241-cell-release-readiness-queue.v1.json`](supporting-241-cell-release-readiness-queue.v1.json) | Exact `33` released + `208` unreleased = `241`-cell canonical invariant proof (`0` duplicates, `0` overlap with `43` barred cells), 6-criteria scoring (`P0..P5`) & Owner-Action ROI Leverage Table | `765804e1a22afa5f7650dde50ecbace5313f1fd69756746c1c234e18774e2dc5` |
+| [`supporting-241-cell-release-readiness-queue.v1.json`](supporting-241-cell-release-readiness-queue.v1.json) | Exact `33` released + `208` unreleased = `241`-cell canonical invariant proof (`0` duplicates, `0` overlap with `43` barred cells), 6-criteria scoring (`P0..P5`) & Owner-Action ROI Leverage Table | `ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a` |
 
 ## Companion Dossiers & Anti 1 Handoffs
 

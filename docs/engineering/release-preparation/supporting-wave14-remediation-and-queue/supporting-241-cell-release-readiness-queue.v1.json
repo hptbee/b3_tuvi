@@ -1292,7 +1292,7 @@
       "effortLabel": "LOW (1.0/5 — staged 6-key scope + 2-PR adoption + V3 registration; 0 new predicates)",
       "roiDirectCellsPerEffort": 24,
       "cumulativeMilestoneIfSequential": "33 -> 57 / 948 (P0 Pure-J2)",
-      "unlockDetails": "Immediately unlocks 24 remediated pure-J2 Tier-1 cells (Batch C 8 + Batch D/E 14 + Batch K2 2) under existing ~222 J2 V3 precedent; prerequisite for all remaining 184 cells."
+      "unlockDetails": "Immediately unlocks 24 remediated pure-J2 Tier-1 cells (Batch C 8 + Batch D/E 14 + Batch K2 2) under existing 226 exact J2-lineage V3 precedent (~222 estimate cited in PR #909); prerequisite for all remaining 184 cells."
     },
     {
       "roiRank": 2,
@@ -1493,7 +1493,7 @@
     {
       "roiRank": 13,
       "actionId": "GATE-PLATE-NAJ-03 (Tier 1D HW-02/HW-06 + W1 Expansion Plates)",
-      "title": "Human Paleographic Sign-Off on NAJ 子060-0001 Plates (HW-02/HW-06 Immediate; 34 W1 Cells Total)",
+      "title": "Human Paleographic Sign-Off on NAJ 子060-0001 Plates (HW-02/HW-06 Immediate; 37 Plate-Gated W1 Cells Total)",
       "specStatus": "PLATE_PACKAGE_READY_AWAITING_HUMAN_EXPERT",
       "specPath": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
       "prerequisiteActions": [
@@ -1505,7 +1505,7 @@
       "effortLabel": "MEDIUM-HIGH (3.5/5 — requires human paleographer frame inspection + NAJ attribution addendum; 2 cells immediate in P2, 35 more W1 cells in P4 = 37 total)",
       "roiDirectCellsPerEffort": 0.57,
       "roiIncludingDownstreamW1Cells": 10.57,
-      "cumulativeMilestoneIfSequential": "61 -> 63 / 948 (P2 Tier 1D) + unblocks NAJ plate gate for 32 P4 W1 cells",
+      "cumulativeMilestoneIfSequential": "61 -> 63 / 948 (P2 Tier 1D) + unblocks NAJ plate gate for 35 P4 W1 cells (37 total)",
       "unlockDetails": "Direct immediate yield is 2 cells / 3 units (HW-02 van_khuc:phuc_duc, HW-06 thien_ma:phu_the), and establishing the reusable NAJ W1 plate sign-off workflow clears GATE-PLATE-NAJ-03 for 35 additional Ming W1 cells across Q3/Q4/R1B/R1C/R2A (37 plate-gated cells total)."
     }
   ],
@@ -12264,5 +12264,5 @@
       "queueRank": 208
     }
   ],
-  "packageSha256": "765804e1a22afa5f7650dde50ecbace5313f1fd69756746c1c234e18774e2dc5"
+  "packageSha256": "ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a"
 }

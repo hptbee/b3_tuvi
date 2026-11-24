@@ -1,6 +1,6 @@
 # Wave 14 — Full 241-Cell Supporting-Star Release-Readiness Priority Queue
 
-> **Governance Lock (`INERT` / `WITHHELD`):** Machine-verified backing artifact [`supporting-241-cell-release-readiness-queue.v1.json`](supporting-241-cell-release-readiness-queue.v1.json) (`packageSha256 = 765804e1a22afa5f7650dde50ecbace5313f1fd69756746c1c234e18774e2dc5`). Extends [`supporting-150-corrected-roadmap.v1.json`](../supporting-wave10-tier1-readiness/supporting-150-corrected-roadmap.v1.json) across all `241` distinct Supporting-Star pipeline cells with `0` edits to Anti 1 canonical files.
+> **Governance Lock (`INERT` / `WITHHELD`):** Machine-verified backing artifact [`supporting-241-cell-release-readiness-queue.v1.json`](supporting-241-cell-release-readiness-queue.v1.json) (`packageSha256 = ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a`). Extends [`supporting-150-corrected-roadmap.v1.json`](../supporting-wave10-tier1-readiness/supporting-150-corrected-roadmap.v1.json) across all `241` distinct Supporting-Star pipeline cells with `0` edits to Anti 1 canonical files.
 
 ---
 
@@ -27,12 +27,13 @@
 
 ## 3. Owner-Action ROI Leverage Ladder (Ordered by Net-New Yield / Effort)
 
-| Rank | Owner Action | Direct Net-New Cells | Downstream Enabled | Relative Effort | ROI (`direct / effort`) | Target Milestone |
+| Rank | Owner Action | Direct Net-New Cells | Downstream Enabled (Excl. Direct) | Relative Effort | ROI (`direct / effort`) | Target Milestone |
 | :---: | :--- | ---: | ---: | ---: | ---: | :--- |
 | 1 | **`OD-SUP-TIER1-01`** (`AUTHORITY_V2.scope-003`) | **`+24`** | `+184` | `1.0` | **`24.0`** | `33 -> 57 / 948` (Immediate P0) |
 | 2 | **`OD-SUP-VERB-HAO-01` + `OD-SUPBR-EXT-01`** | **`+33`** | `+43` | `2.5` | **`13.2`** | Core P3 J2 wave |
-| 3 | **`OD-Q1-COSTAR-01`** (`Batch Q1` staged spec) | **`+12`** | `+12` | `1.5` | **`8.0`** | Pure-J2 fast leap (outranks temporal `CAT3E`) |
+| 3 | **`OD-Q1-COSTAR-01`** (`Batch Q1` staged spec) | **`+12`** | `0` | `1.5` | **`8.0`** | Pure-J2 fast leap (outranks temporal `CAT3E`) |
 | 4 | **`OD-P3-COSTARS`** | **`+13`** | `+35` | `2.0` | **`6.5`** | Extended P3 co-star cohort |
-| 5 | **`MDC-D7/1` Temporal Engine** | **`+29`** | `+29` | `5.0` | **`5.8`** | All 12/12 Đẩu Quân + 17 temporal P3/P4 (defer behind natal J2) |
-| 6 | **`GATE-P2-HAO-IDENTITY-05`** (`R2C/R2D` bare `耗`) | **`+11`** | `+20` | `2.0` | **`5.5`** | Wave 13 J2 Hao cells (informed by `W14-WSC-FIND-01`) |
-| 7 | **`GATE-RIGHTS-WIKISOURCE-02`** | **`+4`** | `+30` | `1.5` | **`2.67`** | `57 -> 61 / 948` (P1 Batch K1 + downstream WS cohorts) |
+| 5 | **`MDC-D7/1` Temporal Engine** | **`+29`** | `0` | `5.0` | **`5.8`** | All 12/12 Đẩu Quân + 17 temporal P3/P4 (defer behind natal J2) |
+| 6 | **`GATE-P2-HAO-IDENTITY-05`** (`R2C/R2D` bare `耗`) | **`+11`** | `+9` | `2.0` | **`5.5`** | Wave 13 J2 Hao cells (informed by `W14-WSC-FIND-01`) |
+| 7 | **`MDC-D3/1` + `OD-SUP-RING-HOMONYM-01` + `GATE-BRANCH-LOCUS-LAVONG-06`** | **`+19`** | `+15` | `4.0` | **`4.75`** | Remaining non-temporal CAT3D (`D3`/Batch L) & P4 W1/Qing cells |
+| 8 | **`GATE-RIGHTS-WIKISOURCE-02`** | **`+4`** | `+26` | `1.5` | **`2.67`** | `57 -> 61 / 948` (P1 Batch K1 + 26 downstream WS cohorts) |
