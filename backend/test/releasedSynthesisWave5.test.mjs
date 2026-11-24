@@ -611,3 +611,54 @@ test('7. D-4 governance guard invariants hold both when MDC-D4/1 is inactive and
         assert.deepEqual(fromDto, w5);
     }
 });
+
+test('8. Wave 14 M6/M7 shared synthesis fixes: canonical MDC-D7/1#D7-LN1 authority key and 12-palace + chart-wide countervailing preservation', async () => {
+    const phuTheStar = firstStarInPalace(CHART_NON_COLOCATED, 'phu_the');
+    const huynhDeStar = firstStarInPalace(CHART_NON_COLOCATED, 'huynh_de');
+    assert.ok(phuTheStar && huynhDeStar);
+
+    const dFav = committedReleasedCandidates[19].contentDigest;
+    const dUnfav = committedReleasedCandidates[20].contentDigest;
+
+    // Cross-palace countervailing completely outside Mệnh's Tam Phương Tứ Chính frame
+    const rt = makeControlledRuntime({
+        byPalace: {
+            phu_the: [{
+                starId: phuTheStar.starId,
+                unitId: `P2:${phuTheStar.starId}:phu_the:1`,
+                contentDigest: dFav,
+                polarity: 'favourable',
+                attributionVi: 'Nguồn thuận tại Phu Thê',
+            }],
+            huynh_de: [{
+                starId: huynhDeStar.starId,
+                unitId: `P2:${huynhDeStar.starId}:huynh_de:1`,
+                contentDigest: dUnfav,
+                polarity: 'unfavourable',
+                attributionVi: 'Nguồn bất lợi tại Huynh Đệ',
+            }],
+        },
+        activeDecisions: ['MDC-D8/1#D8-REG'],
+    });
+
+    const out = await buildReleasedSynthesis(INPUT_NON_COLOCATED, { v3Runtime: rt });
+    assert.equal(out.ok, true);
+    assert.equal(out.publication, 'WITHHELD');
+
+    // Canonical D-7 authority key matches DK.D7_LN1 with d7Adopted === false
+    assert.equal(out.temporalBoundary.d7AuthorityKey, 'MDC-D7/1#D7-LN1');
+    assert.equal(out.temporalBoundary.d7Adopted, false);
+    assert.equal(out.temporalBoundary.temporalProseAllowed, false);
+    assert.equal(out.fourLayerIsolation.layer3FormationsAndTemporal.temporalStatus, 'WITHHELD_PENDING_MDC_D7_1');
+
+    // Non-Mệnh cross-palace countervailing is preserved in chartWideCountervailingPairs and 12-palace TPTC map
+    const uc = out.wholeChart.unresolvedAndCountervailing;
+    assert.equal(uc.hasCountervailingPairs, true);
+    assert.equal(uc.countervailingPairs.length, 0, 'legacy Mệnh-section pairs remain backward-compatible');
+    assert.equal(uc.chartWideCountervailingPairs.length, 1);
+    assert.equal(uc.bySection.chartWideAll12Palaces.countervailingPairs.length, 1);
+    assert.equal(Object.keys(uc.tamPhuongTuChinhByPalace).length, 12);
+    assert.equal(uc.netting, false);
+    assert.equal(uc.winner, null);
+    assert.equal(uc.bothSidesKept, true);
+});

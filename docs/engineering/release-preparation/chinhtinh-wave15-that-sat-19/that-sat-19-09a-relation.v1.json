@@ -1,0 +1,51 @@
+{
+  "schema": "b3.wave15-that-sat-19-09a-relation/1",
+  "status": "PROPOSED_INERT_NON_MUTATING_PATH_A",
+  "activationAuthorized": false,
+  "relation": {
+    "id": "W2B-TS19-TS09A",
+    "op": "add",
+    "left": "M3:menh:that_sat:19",
+    "right": "M3:menh:that_sat:09a",
+    "type": "qualifies",
+    "relationStatus": "UNRESOLVED",
+    "peerEffect": "LIVE_PEER",
+    "basis": "J2:349/360 女人入廟加權祿，旺夫益子 (M3:menh:that_sat:09a) and J2:361 女命愁逢七殺星...無男女，不免刑夫歷苦辛 (M3:menh:that_sat:19) sit in the same 女命 Thất Sát section and deliver directly contrary kin/spouse readings on female solo-host入廟 charts when Quyền and Lộc meet Mệnh in tam phương tứ chính. Neither source clause states precedence, so W2B-TS19-TS09A marks an unresolved LIVE_PEER qualification (Rule E -> CONTESTED when 09a is live/UNRESOLVED)."
+  },
+  "directMutationProhibitionProof": {
+    "relationSuccessorsPath": "backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json",
+    "relationSuccessorsBaseSha256": "c9a4583c61740cfd0da6d0485cbbcc9510d44353345a68176c9d258fe9b99332",
+    "relationSuccessorsMutatedSha256": "943412a832de2357c117c2bc4e552ecb924702a1d44ba7bde542c46a77c775ba",
+    "wave2RemainingRelationsPath": "backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json",
+    "wave2RemainingRelationsSha256": "e005d8e52e03d4441c4b73c9c64d4b59e4ca856c0f68a3324bb10e1563916a53",
+    "releasedUnitsDriftedCount": 1,
+    "totalEvaluationsChangedCount": 2,
+    "driftedRecords": {
+      "liem_trinh_09_ALREADY_RELEASED": {
+        "starId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+        "baseEligible": true,
+        "mutatedEligible": false,
+        "mutatedReasons": [
+          "RECORD_MALFORMED"
+        ],
+        "baseContentDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b"
+      },
+      "that_sat_19": {
+        "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+        "baseEligible": false,
+        "mutatedEligible": false,
+        "mutatedReasons": [
+          "RECORD_MALFORMED"
+        ],
+        "baseContentDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e"
+      }
+    },
+    "blockingCodeAndTestGates": [
+      "backend/src/knowledge/v3Release/v3Inputs.js (successorLineage embeds wave2-relation-successors.v1.json SHA256 into M3:menh:liem_trinh:09 & M3:menh:that_sat:19 definition.lineage) -> trips V3_DEFINITION_SHA256 RECORD_MALFORMED in v3Policy.js",
+      "backend/src/knowledge/semantics/interpretationV3/wave2Sources.js (applyWave2UnitSuccessors hardcodes M3:menh:thien_dong:04a & length === 1; loadWave2Sources pins wave2-registry-pins.v1.json)",
+      "backend/src/knowledge/semantics/domainContracts/m3Units.js + domainContractBatch.js (m3Intrinsic reads frozen wave2b-units.json via loadM3Units, bypassing wave2-unit-successors)",
+      "backend/test/remainingMenhGuards.test.mjs & backend/test/interpretationV3Wave2.test.mjs (freeze wave2b-units.json packet byte-for-byte, remaining-relations SHA, and Wave 2 pin invariants)"
+    ],
+    "recommendedLandingArchitecture": "To activate PATH_A cleanly in a future governed PR: (1) introduce a dedicated additive unit successor loader for 09a read consistently by both p2Wave2.js and m3Units.js (keeping frozen wave2b-units.json untouched); (2) place W2B-TS19-TS09A in a separate relation-successor registry/pin that does not share a file SHA256 with already-released M3:menh:liem_trinh:09 (or register a PATH_B_ALTERNATIVE same-ID successor for that_sat:19 alongside the updated definition pin); and (3) stage REVISIONS-32.json and commission Round-2 gemini-4-carbon-high editorial review against the new contentDigest."
+  }
+}
