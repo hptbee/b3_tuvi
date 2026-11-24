@@ -11,7 +11,7 @@
 
 - **Parity Verified:** `14/14` exact match against `tuhoa-authority.json`, `36/36` on-disk spans verified by LF SHA-256, `40/40` exact Khâm Thiên parity across `cross-school-tuhoa-matrix.v1.json` and `crossSchoolTuHoaMatrixExt.js`.
 - **10-Stem Matrix Across `10` Profiles (`5` B3 pinned + `5` extended; `9` complete + `1` partial Khâm Thiên):**
-  - **`5` Consensus Stems (`Giáp`, `Ất`, `Bính`, `Đinh`, `Kỷ`):** `34/40` cells agreed across all `9` complete profiles.
+  - **`5` Consensus Stems (`Giáp`, `Ất`, `Bính`, `Đinh`, `Kỷ` — `20/40` cells; plus `14` agreed slots on disputed stems = `34/40` total agreed cells across all `9` complete profiles).**
   - **`3` Primary B3 `D-3` Disputed Stems (`4/40` cells):** `Canh:hoa_khoa`, `Canh:hoa_ky`, `Tân:hoa_quyen`, `Nhâm:hoa_khoa`.
   - **`2` Secondary Cross-School Disputed Stems (`+2/40 -> 6/40` extended):** `Mậu:hoa_khoa`, `Quý:hoa_khoa`.
 

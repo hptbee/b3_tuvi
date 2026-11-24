@@ -95,12 +95,18 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
     assertCondition(g.expertVerified === false, `${label} expertVerified must stay false`);
   }
 
-  // Workstream C forensic verification: review-b.json 62-char dropped "fd" & span.txt trimmed vs raw SHA-256
+  // Workstream C forensic verification: review-b.json 62-char dropped "fd" at idx 25 & span.txt trimmed vs raw SHA-256
+  assertCondition(formDoc.governance.publicExposure === false && formDoc.governance.promotedToCatalog === false, 'formDoc must stay private and unpromoted');
   const revB = JSON.parse(lf(fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/reviews/kinh-duong-nhap-mieu/review-b.json'), 'utf8')));
   const spanRaw = lf(fs.readFileSync(path.join(REPO_ROOT, 'docs/knowledge/passages/kinh-duong-nhap-mieu/span.txt'), 'utf8'));
+  const expectedTrimmedSha = '4e4678d385ab38aca3569f5dcfd16bada4fe5393b57da9b7ebfd741645154721';
   assertCondition(revB.sourceDigest.length === 62, 'Expected 62-char malformed sourceDigest in review-b.json');
   assertCondition(
-    sha256Lf(spanRaw.trim()) === '4e4678d385ab38aca3569f5dcfd16bada4fe5393b57da9b7ebfd741645154721',
+    `${revB.sourceDigest.slice(0, 25)}fd${revB.sourceDigest.slice(25)}` === expectedTrimmedSha,
+    'review-b.json missing "fd" at index 25 splice check failed',
+  );
+  assertCondition(
+    sha256Lf(spanRaw.trim()) === expectedTrimmedSha,
     'Trimmed-LF SHA-256 mismatch on kinh-duong-nhap-mieu/span.txt',
   );
   assertCondition(
@@ -134,7 +140,8 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
   let wsCSpansChecked = 0;
   let wsCWitnessesChecked = 0;
   for (const f of formDoc.part2MissingFormations15) {
-    assertCondition(f.governance.publication === 'WITHHELD', `${f.combinationId} must stay WITHHELD`);
+    assertCondition(f.governance.publication === 'WITHHELD' && f.governance.editorialRelease === 'WITHHELD', `${f.combinationId} must stay WITHHELD`);
+    assertCondition(f.governance.sourceAuthentication === 'UNRESOLVED' && f.governance.rights === 'UNRESOLVED', `${f.combinationId} sourceAuthentication/rights must stay UNRESOLVED`);
     assertCondition(f.governance.publicExposure === false && f.governance.promotedToCatalog === false, `${f.combinationId} must stay private`);
 
     for (const sp of f.verifiedSourceSpans) {
@@ -145,6 +152,11 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
       assertCondition(sha256Lf(spanText) === sp.spanLfSha256, `WS-C spanLfSha256 mismatch on ${f.combinationId} ${sp.path}:${sp.startLine}-${sp.endLine}`);
       if (sp.verbatimExcerpt) {
         assertCondition(spanText === lf(sp.verbatimExcerpt), `WS-C verbatimExcerpt mismatch on ${f.combinationId} ${sp.path}:${sp.startLine}-${sp.endLine}`);
+      }
+      if (sp.path.includes('ws1-7913704.txt')) {
+        assertCondition(sp.editionLineage.includes('WS1'), `Misattributed WS1 editionLineage on ${f.combinationId}`);
+      } else if (sp.path.includes('derived-juan2.txt') || sp.path.includes('derived-juan3.txt')) {
+        assertCondition(sp.editionLineage.includes('IZ-TRANSCRIPTION'), `Misattributed IZ editionLineage on ${f.combinationId}`);
       }
     }
 
@@ -163,12 +175,47 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
       const opp = cast.chart.palaces.find((p) => p.branchId === w.oppositeBranchId);
       const actualOpp = (opp?.stars ?? []).map((s) => s.starId);
       assertCondition(JSON.stringify(actualOpp) === JSON.stringify(w.oppositeStars), `oppositeStars mismatch on ${f.combinationId} ${w.profileId}`);
+      if (w.thanBranchId !== undefined && w.thanBranchId !== null) {
+        const thanP = cast.chart.palaces.find((p) => p.isThan);
+        assertCondition(thanP?.branchId === w.thanBranchId, `thanBranchId mismatch on ${f.combinationId} ${w.profileId}`);
+      }
+      if (Array.isArray(w.tamHopPalaces)) {
+        for (const th of w.tamHopPalaces) {
+          const tp = cast.chart.palaces.find((p) => p.branchId === th.branchId);
+          assertCondition(Boolean(tp) && tp.functionId === th.functionId, `tamHop palace mismatch on ${f.combinationId} ${w.profileId}`);
+          assertCondition(JSON.stringify((tp.stars ?? []).map((s) => s.starId)) === JSON.stringify(th.stars), `tamHop stars mismatch on ${f.combinationId} ${w.profileId}`);
+        }
+      }
+      if (w.flankPalaces?.prev && w.flankPalaces?.next) {
+        for (const side of ['prev', 'next']) {
+          const fp = cast.chart.palaces.find((p) => p.branchId === w.flankPalaces[side].branchId);
+          assertCondition(Boolean(fp) && fp.functionId === w.flankPalaces[side].functionId, `flank ${side} mismatch on ${f.combinationId}`);
+          assertCondition(JSON.stringify((fp.stars ?? []).map((s) => s.starId)) === JSON.stringify(w.flankPalaces[side].stars), `flank ${side} stars mismatch on ${f.combinationId}`);
+        }
+      }
+      if (f.combinationId === 'combo_41' && w.role === 'formation_match' && w.profileId === 'COMBO_41A_PS32_KINH_DUONG_NHAP_MIEU_TUMO') {
+        const tptc = [
+          ...w.starsInPalace,
+          ...w.oppositeStars,
+          ...(w.tamHopPalaces ?? []).flatMap((tp) => tp.stars),
+        ];
+        assertCondition(
+          !tptc.includes('dia_khong') && !tptc.includes('dia_kiep') && !tptc.includes('hoa_ky'),
+          'COMBO_41A_PS32 formation_match witness contaminated with Khong/Kiep/Ky in TPTC',
+        );
+      }
+      if (f.combinationId === 'combo_41' && w.role === 'formation_match' && w.profileId === 'COMBO_41A_W1_F163_DUONG_HOA_TUMO') {
+        assertCondition(
+          !w.starsInPalace.includes('dia_khong') && !w.starsInPalace.includes('dia_kiep') && !w.starsInPalace.includes('hoa_ky'),
+          'COMBO_41A_W1_F163 formation_match witness contaminated with host Khong/Kiep/Ky',
+        );
+      }
     }
   }
   assertCondition(wsCSpansChecked === 64, `Expected 64 WS-C spans, got ${wsCSpansChecked}`);
   assertCondition(wsCWitnessesChecked === 60, `Expected 60 WS-C live witnesses, got ${wsCWitnessesChecked}`);
 
-  // Workstream D governance locks, runtime pins, 36 on-disk spans, and 19/40 Khâm Thiên non-promotion
+  // Workstream D governance locks, runtime pins, 36 on-disk spans, and live 40/40 Khâm Thiên parity
   assertCondition(tuhoaDoc.governance.winnerProfileId === null, 'WS-D winnerProfileId must be null');
   assertCondition(tuhoaDoc.governance.decisionOutcome === 'AI_NO_DECISION', 'WS-D decisionOutcome must be AI_NO_DECISION');
   assertCondition(tuhoaDoc.governance.runtimeActivated === false, 'WS-D runtimeActivated must be false');
@@ -177,6 +224,10 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
   assertCondition(readFileLf(pins.tuHoaMapPath).sha === pins.tuHoaMapLfSha256, 'WS-D tuHoaMapLfSha256 mismatch');
   assertCondition(readFileLf(pins.profilesV1Path).sha === pins.profilesV1LfSha256, 'WS-D profilesV1LfSha256 mismatch');
   assertCondition(profileSetIdentity().profileSetSha256 === pins.d3ProfileSetSha256, 'WS-D d3ProfileSetSha256 mismatch');
+  assertCondition(
+    readFileLf('docs/knowledge/research/v3-d3-tuhoa-authority/tuhoa-authority.json').sha === pins.tuhoaAuthorityJsonLfSha256,
+    'WS-D tuhoaAuthorityJsonLfSha256 mismatch',
+  );
 
   let wsDSpansChecked = 0;
   for (const [key, sp] of Object.entries(tuhoaDoc.verifiedOnDiskSpans)) {
@@ -189,14 +240,35 @@ export function verifyWave15FormationsAndTuHoa({ chartCache = null } = {}) {
   }
   assertCondition(wsDSpansChecked === 36, `Expected 36 WS-D spans, got ${wsDSpansChecked}`);
 
+  // Verify live 40/40 Khâm Thiên partial-profile parity against cross-school-tuhoa-matrix.v1.json
   const kt = tuhoaDoc.dossiers.dossier3_bacPhaiKhamThienPartialAudit;
   assertCondition(kt.attestedCells21.length === 21 && kt.unresolvedCells19.length === 19, 'Expected 21+19=40 Khâm Thiên cells');
+  const w12Matrix = JSON.parse(readFileLf('docs/engineering/research-wave12/tuhoa-phitinh-cross-school/cross-school-tuhoa-matrix.v1.json').content);
+  const partialProfile = w12Matrix.profileRegistry.profiles['bac-phai-kham-thien-attested-partial'];
+  assertCondition(Boolean(partialProfile), 'Missing bac-phai-kham-thien-attested-partial in Wave-12 matrix');
+  const SLOTS = ['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky'];
+  const seenKtCells = new Set();
+  for (const a of kt.attestedCells21) {
+    const k = `${a.stem}:${a.slot}`;
+    const slotIdx = SLOTS.indexOf(a.slot);
+    assertCondition(slotIdx >= 0, `Invalid slot ${a.slot}`);
+    assertCondition(!seenKtCells.has(k), `Duplicate Khâm Thiên cell: ${k}`);
+    seenKtCells.add(k);
+    assertCondition(partialProfile.rows[a.stem]?.[slotIdx] === a.attestedCarrierStarId, `Khâm Thiên attested mismatch on ${k}`);
+  }
   for (const u of kt.unresolvedCells19) {
+    const k = `${u.stem}:${u.slot}`;
+    const slotIdx = SLOTS.indexOf(u.slot);
+    assertCondition(slotIdx >= 0, `Invalid slot ${u.slot}`);
+    assertCondition(!seenKtCells.has(k), `Duplicate Khâm Thiên cell: ${k}`);
+    seenKtCells.add(k);
+    assertCondition(partialProfile.rows[u.stem]?.[slotIdx] === 'UNRESOLVED_OR_GATED', `Khâm Thiên unresolved cell ${k} mismatch in matrix`);
     assertCondition(
       u.partialProfileStatus === 'UNRESOLVED_OR_GATED' && u.promotedToPrimaryAttestation === false,
-      `Silent promotion violation on Khâm Thiên cell ${u.stem}:${u.slot}`,
+      `Silent promotion violation on Khâm Thiên cell ${k}`,
     );
   }
+  assertCondition(seenKtCells.size === 40, `Expected 40 unique Khâm Thiên cells, got ${seenKtCells.size}`);
 
   return {
     formationsPackageSha256: formDoc.packageSha256,

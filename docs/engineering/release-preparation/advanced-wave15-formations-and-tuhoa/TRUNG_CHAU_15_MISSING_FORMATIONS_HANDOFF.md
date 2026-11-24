@@ -1,7 +1,7 @@
 # Wave 15 Workstream C — The 15 Missing Trung Châu Formations & Forensic Closure (Anti 3 Handoff)
 
 > **Governance Lock (`PRIVATE` / `WITHHELD` — Zero Formation Activation):**
-> - Machine-verified backing artifact: [`trung-chau-15-missing-formations-handoff.v1.json`](trung-chau-15-missing-formations-handoff.v1.json) (`packageSha256 = 4afca12d0d0c6436594cd7abe81bd8824b19b3fd7157caae616d653288f9a8ba`).
+> - Machine-verified backing artifact: [`trung-chau-15-missing-formations-handoff.v1.json`](trung-chau-15-missing-formations-handoff.v1.json) (`packageSha256 = e926b117bd19397350aa043b498d6bbadb1cd1209a715c7f1c5ef0245b99593d`).
 > - Consumes PR `#924` ([`formations-hardening-audit.v1.json`](../../research-wave14/trung-chau-formations-hardening/formations-hardening-audit.v1.json)) on `9c8bb9b14b79d2c9b988870e53ffe298eb4a8def`. Zero edits to `backend/src/**` or `backend/private/**`; `0` formations activated; `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`.
 
 ---
@@ -19,7 +19,7 @@
 
 ---
 
-## 2. All `15` Missing Combinations (`64/64` Verified Spans, `60/60` Live Witnesses, `14` Impossibility Proofs)
+## 2. All `15` Missing Combinations (`64/64` Verified Spans, `60/60` Live Witnesses, `15` Impossibility Proofs)
 
 - **Textual Authenticity Classification:** `10` `DISPUTED_MULTI_PROFILE`, `3` `CORRUPTED_TITLE_OR_NAME_MISMATCH` (`combo_31, 42, 52`), `1` `VERIFIED_TEXTUAL_EVIDENCE` (`combo_45`), `1` `UNATTESTED_MODERN_RULE` (`combo_51`).
 - **Anti 3 Recommendation Breakdown:** `9` `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE`, `1` `ENCODE_SINGLE_GATED_PRIVATE_PROFILE` (`combo_45`), `1` `DEFER_AWAITING_OWNER_OR_TEMPORAL_CONTRACT` (`combo_21`), `4` `DEPRECATE_OR_REMAP_NAME_MISMATCH` (`combo_31, 42, 51, 52`).
@@ -33,7 +33,7 @@
 | `combo_31` | Bán Không Chiết Xỉ | `CORRUPTED_TITLE_OR_NAME_MISMATCH` | `DEPRECATE_OR_REMAP_NAME_MISMATCH` | `半天折翅` (`翅`→`齒`); `Không+Kiếp` at `Dần/Thân` = `0/518,400` |
 | `combo_35` | Thiên Ất Củng Mệnh | `DISPUTED_MULTI_PROFILE` | `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE` | `D-6` (`Khôi/Việt` stem bounds), `than` anchor; `坐貴向貴` vs `TPTC` |
 | `combo_37` | Văn Tinh Củng Mệnh | `DISPUTED_MULTI_PROFILE` | `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE` | `D-3` (`WS3:412 文科` Hóa Khoa); `PS-A-44` vs `V1` vs `T1` |
-| `combo_41` | Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn) | `DISPUTED_MULTI_PROFILE` | `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE` | Split `41a` (`Tứ Mộ`) vs `41b` (`Ngọ`); `3` impossibility proofs (`Mã+Kình`, `Đà@Ngọ`, `Đồng+Tham`) |
+| `combo_41` | Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn) | `DISPUTED_MULTI_PROFILE` | `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE` | Split `41a` (`Tứ Mộ`) vs `41b` (`Ngọ`); `4` impossibility proofs (`Mã+Kình`, `Đà@Ngọ`, `Đồng+Tham`, `Dương+Hỏa@Tứ Mộ` forced lateral `Không/Kiếp`) |
 | `combo_42` | Tài Ấn Giao Trì | `CORRUPTED_TITLE_OR_NAME_MISMATCH` | `DEPRECATE_OR_REMAP_NAME_MISMATCH` | `W1 C:38 財印夾祿` & `W1 C:29 財蔭夾印` both `0/518,400`; `T1 §19.2.27` flanks `Lộc Tồn` |
 | `combo_45` | Nhật Nguyệt Tật Ách | `VERIFIED_TEXTUAL_EVIDENCE` | `ENCODE_SINGLE_GATED_PRIVATE_PROFILE` | `SP-01` & `D-2` (`W1 D:152 逢空亡`); single gated private profile |
 | `combo_46` | Khúc Ám Đồng Cung | `DISPUTED_MULTI_PROFILE` | `ENCODE_DUAL_OR_GATED_PRIVATE_PROFILE` | `WS1:365`/`IZ2:403` any-palace (`8.33%`) vs `formulaV1` Mệnh-only (`0.69%`) |
