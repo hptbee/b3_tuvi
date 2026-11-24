@@ -315,7 +315,7 @@ function parseLineSpan(rawSpan) {
   if (isPlainObject(rawSpan)) {
     const startLine = rawSpan.startLine ?? rawSpan.start ?? rawSpan.fromLine;
     const endLine = rawSpan.endLine ?? rawSpan.end ?? rawSpan.toLine ?? startLine;
-    if (Number.isInteger(startLine) && Number.isInteger(endLine) && startLine >= 1 && endLine >= startLine) {
+    if (Number.isSafeInteger(startLine) && Number.isSafeInteger(endLine) && startLine >= 1 && endLine >= startLine) {
       return { startLine, endLine, sha256: rawSpan.lfSha256 ?? rawSpan.sha256 ?? null };
     }
     return null;
@@ -325,7 +325,9 @@ function parseLineSpan(rawSpan) {
     if (m) {
       const startLine = Number(m[1]);
       const endLine = m[2] ? Number(m[2]) : startLine;
-      if (endLine >= startLine) return { startLine, endLine, sha256: null };
+      if (Number.isSafeInteger(startLine) && Number.isSafeInteger(endLine) && endLine >= startLine) {
+        return { startLine, endLine, sha256: null };
+      }
     }
   }
   return null;
@@ -349,15 +351,14 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
   const explicitFilePath = sp.filePath ?? sp.path ?? sp.sourceFile ?? sp.file ?? raw?.sourcePath ?? raw?.w1File ?? raw?.w1RestorationFile ?? null;
   const resolvedSourcePath = explicitFilePath ?? (sourceId && Object.hasOwn(KNOWN_SOURCE_PATHS, sourceId) ? KNOWN_SOURCE_PATHS[sourceId] : null);
 
-  const line = sp.line ?? sp.lineNumber ?? sp.j2Line ?? sp.j3Line ?? sp.w1Line
+  const line = sp.line ?? sp.lineNumber ?? sp.clauseLine ?? sp.j2Line ?? sp.j3Line ?? sp.w1Line
     ?? raw?.j2Line ?? raw?.j3Line ?? raw?.w1Line ?? raw?.w1LineNumber ?? null;
-  const parsedSpan = parseLineSpan(
-    sp.lineSpan ?? sp.span ?? raw?.lineSpan
-      ?? (Number.isInteger(sp.line) && Number.isInteger(sp.endLine) && sp.endLine > sp.line
-        ? { startLine: sp.line, endLine: sp.endLine, sha256: sp.lfSpanSha256 ?? null }
-        : null),
-  );
-  const lineSha256 = sp.lfSpanSha256 ?? sp.lineSha256 ?? sp.spanSha256 ?? sp.lfSha256 ?? sp.j2LineSha256 ?? sp.j3LineSha256 ?? sp.w1LineSha256
+  const rawSpan = sp.lineSpan ?? sp.span ?? raw?.lineSpan
+    ?? (sp.endLine != null && sp.endLine !== line
+      ? { startLine: line, endLine: sp.endLine, sha256: sp.lfSpanSha256 ?? null }
+      : null);
+  const parsedSpan = parseLineSpan(rawSpan);
+  const lineSha256 = sp.lfSpanSha256 ?? sp.lineSha256 ?? sp.spanSha256 ?? sp.clauseLfSha256 ?? sp.lfSha256 ?? sp.j2LineSha256 ?? sp.j3LineSha256 ?? sp.w1LineSha256
     ?? parsedSpan?.sha256 ?? raw?.j2LineSha256 ?? raw?.j3LineSha256 ?? raw?.w1LineSha256 ?? raw?.sourceLineSha256 ?? raw?.lineSha256 ?? null;
   const fileSha256 = sp.fileLfSha256 ?? sp.fileSha256 ?? sp.sourceFileSha256 ?? sp.j2FileSha256 ?? sp.w1FileSha256
     ?? raw?.j2FileSha256 ?? raw?.w1FileSha256 ?? raw?.sourceFileSha256 ?? null;
@@ -413,6 +414,9 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     ...(Array.isArray(re?.extraRegistrationBlockers) ? re.extraRegistrationBlockers : []),
     ...(Array.isArray(re?.extraBlockerIds) ? re.extraBlockerIds : []),
   ].filter((x) => typeof x === 'string' && x.trim()))].sort(cmpStr);
+  const nestedRegistrationBlockers = [...new Set([
+    ...(Array.isArray(raw?.conditionsAndExceptions?.extraRegistrationBlockers) ? raw.conditionsAndExceptions.extraRegistrationBlockers : []),
+  ].filter((x) => typeof x === 'string' && x.trim() && !extraRegistrationBlockers.includes(x.trim())))].sort(cmpStr);
 
   return {
     isWave5,
@@ -435,6 +439,7 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     resolvedSourcePath,
     line,
     lineSpan: parsedSpan,
+    invalidLineSpan: rawSpan !== null && parsedSpan === null,
     lineSha256,
     fileSha256,
     clause,
@@ -454,6 +459,7 @@ function normalizeCandidate(raw, doc, inputMeta, index) {
     siblingUnits,
     extraBlockedOperands,
     extraRegistrationBlockers,
+    nestedRegistrationBlockers,
     odH5PhuMauNoticeRequired: raw?.odH5PhuMauNoticeRequired === true,
     odH5TuTucNoticeRequired: raw?.odH5TuTucNoticeRequired === true,
     j2_604NoticeRequired: raw?.j2_604NoticeRequired === true,
@@ -555,8 +561,11 @@ function validateSourceAndRights(norm, sourceCache, addError) {
 
   let locatorLabel = loaded.relPath;
   let verifiedLineSha256 = null;
+  let pinnedLocatorText = null;
 
-  if (norm.lineSpan) {
+  if (norm.invalidLineSpan) {
+    addError('SOURCE_SPAN_INVALID', `Invalid source span in ${loaded.relPath}`);
+  } else if (norm.lineSpan) {
     const { startLine, endLine } = norm.lineSpan;
     if (startLine < 1 || endLine > loaded.lines.length) {
       addError(
@@ -566,6 +575,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const spanText = loaded.lines.slice(startLine - 1, endLine).join('\n');
       const actualSha = sha256Lf(spanText);
+      pinnedLocatorText = spanText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${startLine}-${endLine}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -586,6 +596,7 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     } else {
       const lineText = loaded.lines[norm.line - 1];
       const actualSha = sha256Lf(lineText);
+      pinnedLocatorText = lineText;
       verifiedLineSha256 = actualSha;
       locatorLabel = `${norm.sourceId ?? loaded.relPath}:${norm.line}`;
       if (typeof norm.lineSha256 !== 'string' || !HEX64_RE.test(norm.lineSha256)) {
@@ -606,6 +617,11 @@ function validateSourceAndRights(norm, sourceCache, addError) {
     }
   } else if (norm.fileSha256 === null) {
     addError('SOURCE_DIGEST_MISSING', `Candidate must bind a verified line, span, fileSha256, or verbatim clause in ${loaded.relPath}`);
+  }
+
+  if (pinnedLocatorText !== null && typeof norm.clause === 'string' && norm.clause.trim()
+    && !pinnedLocatorText.includes(lf(norm.clause).trim())) {
+    addError('SOURCE_CLAUSE_NOT_IN_LOCATOR', `Verbatim clause not found inside ${locatorLabel}`);
   }
 
   if (norm.clauseSha256 !== null) {
@@ -939,7 +955,7 @@ function validateSemanticsAndWitnesses(norm, liveActive, chartCache, addError) {
 
     const expected = isPlainObject(norm.expectedStatuses)
       ? norm.expectedStatuses[ctrlKey]
-      : (isPlainObject(ctrl) ? (ctrl.expectedStatus ?? ctrl.expectedSimStatus) : undefined);
+      : (isPlainObject(ctrl) ? (ctrl.expectedStatus ?? ctrl.expectedSimStatus ?? ctrl.expectedEvaluatorStatus) : undefined);
     if (expected !== undefined && offlineRes.status !== expected) {
       addError(
         'OFFLINE_WITNESS_EXPECTED_STATUS_MISMATCH',
@@ -1180,7 +1196,13 @@ export function preflightSupportingBatches(options = {}) {
       globalErrors.push({ code: 'BATCH_CLAIMS_RELEASED_STATUS', unitId: null, inputPath: docPath, detail: 'Batch status cannot be RELEASED' });
     }
 
-    const rows = Array.isArray(doc.candidates) ? doc.candidates : Array.isArray(doc.cohorts) ? doc.cohorts : null;
+    const rows = Array.isArray(doc.candidates)
+      ? doc.candidates
+      : Array.isArray(doc.cohorts)
+        ? doc.cohorts
+        : Array.isArray(doc.group1AuthoredToanThuQaQ1bCandidates)
+          ? doc.group1AuthoredToanThuQaQ1bCandidates
+          : null;
     if (!rows) {
       globalErrors.push({ code: 'BATCH_CANDIDATES_MISSING', unitId: null, inputPath: docPath, detail: 'Expected candidates[] or cohorts[] array' });
       continue;
@@ -1351,6 +1373,7 @@ export function preflightSupportingBatches(options = {}) {
         hasUnresolvedLeaf,
         extraBlockedOperands: sortedExtraBlockedOperands,
         extraRegistrationBlockers: sortedExtraRegistrationBlockers,
+        nestedRegistrationBlockers: norm.nestedRegistrationBlockers,
         liveAuthorityEvaluation: sem?.liveAuthorityEvaluation ?? Object.freeze({ status: 'INVALID', byControl: Object.freeze({}) }),
         offlineWitnessConsistency: sem?.offlineWitnessConsistency ?? Object.freeze({
           label: 'OFFLINE_STRUCTURAL_WITNESS_CONSISTENCY_NOT_AUTHORITY',
@@ -1686,11 +1709,16 @@ export function explainCandidateReleaseQa(preflight, artifactProblems) {
     const editorialErrors = row.validationErrors.some((error) => /^EDITORIAL_/.test(error.code));
     const identityConflict = row.blockers.some((code) => code.startsWith('CONFLICT:')
       || /INVALID_UNIT_ID|P2_UNIT_IDENTITY_MISMATCH|INVALID_FUNCTIONAL_PALACE/.test(code));
+    const nestedBlockers = Array.isArray(row.nestedRegistrationBlockers) ? row.nestedRegistrationBlockers : [];
+    const qaBlockers = [...new Set([
+      ...row.blockers,
+      ...nestedBlockers.map((b) => `EXTRA_REGISTRATION_BLOCKER:${b}`),
+    ])].sort(cmpStr);
     const checks = {
       sourceIntegrity: evidenceGate(row.sourceProvenanceSummary && !sourceErrors, 'SOURCE_INTEGRITY_UNVERIFIED', 'Reproduce the pinned source locator and exact bytes.'),
       sourceAuthenticationAndRights: evidenceGate(false, 'SOURCE_AND_RIGHTS_NOT_AUTHORIZED_BY_PREFLIGHT', 'Resolve source authentication and rights through the approved release process.'),
       domainAuthority: evidenceGate(preflight.authority.authorityAvailable && row.contractDecisionsUnlocked, 'REQUIRED_DOMAIN_AUTHORITY_MISSING', 'Verify active authority for each required decision.'),
-      semanticApplicability: evidenceGate(row.preflightOk && row.releaseEligiblePostAuthority, 'SEMANTIC_APPLICABILITY_UNRESOLVED', 'Resolve the listed predicate and registration blockers.'),
+      semanticApplicability: evidenceGate(row.preflightOk && row.releaseEligiblePostAuthority && nestedBlockers.length === 0, 'SEMANTIC_APPLICABILITY_UNRESOLVED', 'Resolve the listed predicate and registration blockers.'),
       candidateAndRegistryIdentity: evidenceGate(!identityConflict && Array.isArray(artifactProblems) && artifactProblems.length === 0, 'REGISTRY_IDENTITY_UNVERIFIED', 'Resolve candidate conflicts and verify the canonical V3 artifact.'),
       canonicalWitnesses: evidenceGate(!witnessErrors && row.offlineWitnessConsistency.consistent, 'WITNESS_VALIDITY_UNVERIFIED', 'Run the canonical chart controls and resolve failed expectations.'),
       editorialReview: evidenceGate(false, editorialErrors ? 'EDITORIAL_INTEGRITY_INVALID' : 'INDEPENDENT_EDITORIAL_APPROVAL_UNVERIFIED', 'Resolve editorial errors and obtain an authorized review of the exact final record.'),
@@ -1703,7 +1731,7 @@ export function explainCandidateReleaseQa(preflight, artifactProblems) {
     if (checks.canonicalWitnesses.status === 'PASS') {
       checks.canonicalWitnesses = { status: 'PARTIAL', code: 'STRUCTURAL_WITNESSES_ONLY', nextAction: 'Verify canonical controls under the live authority and public input contract.' };
     }
-    return { unitId: row.unitId, cell: row.cell, eligible: false, blockers: row.blockers, checks };
+    return { unitId: row.unitId, cell: row.cell, eligible: false, blockers: qaBlockers, checks };
   });
 }
 

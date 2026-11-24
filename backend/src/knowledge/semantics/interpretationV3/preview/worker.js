@@ -4,11 +4,19 @@ import { createTemporalPreview } from './temporal.js';
 import { createTemporalReadiness } from './temporalReadiness.js';
 import { createTemporalEvaluationPreview } from './temporalEvaluation.js';
 try {
-    const evaluate=createLocalEvaluator(workerData.root);
+    let evaluate;
+    try {
+        evaluate=createLocalEvaluator(workerData.root);
+    } catch (error) {
+        // The authenticated temporal handlers validate their own inputs. A stale
+        // P5 input disables ordinary preview and stays subject to the P5 pin check.
+        if (error?.message !== 'P5_INPUT_PIN_MISMATCH') throw error;
+    }
     const kinds={ 'temporal': createTemporalPreview, 'temporal-readiness': createTemporalReadiness, 'temporal-evaluation': createTemporalEvaluationPreview };
     parentPort.on('message', request => {
         const kind=request?.selection?.kind;
-        try { parentPort.postMessage({ok:true,value:typeof kind === 'string' && Object.hasOwn(kinds, kind) ? kinds[kind](request) : evaluate(request)}); }
+        const handler=typeof kind === 'string' && Object.hasOwn(kinds, kind) ? kinds[kind] : evaluate;
+        try { parentPort.postMessage(handler ? {ok:true,value:handler(request)} : {ok:false}); }
         catch { parentPort.postMessage({ok:false}); } // Never serialize birth input, private diagnostics or stack traces.
     });
     parentPort.postMessage({ready:true});

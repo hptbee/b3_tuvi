@@ -131,20 +131,17 @@ function resolveStemIndexAndConflict(input) {
     return { ok: true, stemIndex, stemName: TU_HOA_STEMS[stemIndex] };
 }
 
-function locateStarOnChart(chart, starId) {
-    if (!isNormalizedChartShape(chart)) return [];
-    const hits = chart.byStarId[starId] ?? [];
-    return hits.map((h) => {
-        const p = chart.palaces.find((pal) => String(pal.id) === String(h.palaceId));
-        return p
-            ? {
-                palaceId: String(p.id),
-                branchId: Number(p.branchId),
-                branchName: p.branchName,
-                functionId: p.functionId ?? null
-            }
-            : null;
-    }).filter(Boolean);
+function indexPalaceStars(palaces) {
+    const placements = new Map();
+    for (const palace of palaces) {
+        if (!Array.isArray(palace?.stars)) continue;
+        for (const star of palace.stars) {
+            if (typeof star?.starId !== 'string') continue;
+            if (!placements.has(star.starId)) placements.set(star.starId, []);
+            placements.get(star.starId).push({ star, palace });
+        }
+    }
+    return placements;
 }
 
 // ============================================================================
@@ -197,7 +194,7 @@ export function compareTuHoaBySchool(chartOrStemInput, options = {}) {
 
     const { stemIndex, stemName } = stemRes;
     const hasChart = isNormalizedChartShape(snapIn.value);
-    const chart = hasChart ? snapIn.value : null;
+    const placements = hasChart ? indexPalaceStars(snapIn.value.palaces) : null;
 
     const slots = TU_HOA_SLOTS.map((slot) => {
         const carriersByPinnedProfile = Object.fromEntries(
@@ -205,8 +202,16 @@ export function compareTuHoaBySchool(chartOrStemInput, options = {}) {
         );
         const distinctCarriers = sortedUnique(Object.values(carriersByPinnedProfile));
         const unanimousAcrossPinnedD3 = distinctCarriers.length === 1;
-        const placementsByCarrier = chart
-            ? Object.fromEntries(distinctCarriers.map((cid) => [cid, locateStarOnChart(chart, cid)]))
+        const placementsByCarrier = placements
+            ? Object.fromEntries(distinctCarriers.map((carrier) => [
+                carrier,
+                (placements.get(carrier) ?? []).map(({ palace }) => ({
+                    palaceId: String(palace.id),
+                    branchId: Number(palace.branchId),
+                    branchName: palace.branchName,
+                    functionId: palace.functionId ?? null
+                }))
+            ]))
             : null;
         return {
             slot,
@@ -228,13 +233,17 @@ export function compareTuHoaBySchool(chartOrStemInput, options = {}) {
     const quanshuIntraSplit = TU_HOA_SLOTS.some((s) => mingRow[s] !== qingRow[s]);
     const tcSecondary = TRUNG_CHAU_SECONDARY_DIVERGENCES[stemIndex] ?? null;
 
-    // Check chart natal Tứ Hóa association consistency against RUNTIME_ENGINE when chart is supplied.
+    // The association and actual palace occupancy must both agree with the natal runtime profile.
     let chartRuntimeCastingStatus = 'NOT_SUPPLIED';
-    if (chart) {
-        const assocRows = chart.palaces.flatMap((p) => (p.stars ?? []).filter((st) => TU_HOA_SLOTS.includes(st.starId)));
+    if (placements) {
         const consistent = TU_HOA_SLOTS.every((slot) => {
-            const hits = assocRows.filter((r) => r.starId === slot);
-            return hits.length === 1 && hits[0].association?.sourceStarId === runtimeRow[slot];
+            const markers = placements.get(slot) ?? [];
+            const carriers = placements.get(runtimeRow[slot]) ?? [];
+            const association = markers[0]?.star.association;
+            return markers.length === 1 && carriers.length === 1
+                && markers[0].palace === carriers[0].palace
+                && association?.type === 'tu_hoa' && association.status === 'same_palace'
+                && association.sourceStarId === runtimeRow[slot];
         });
         chartRuntimeCastingStatus = consistent ? 'CONSISTENT_WITH_RUNTIME_ENGINE' : 'RUNTIME_CASTING_INCONSISTENT_OR_UNRESOLVED';
     }

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
@@ -36,9 +37,9 @@ const sha256Lf = (text) => createHash('sha256').update(lf(text), 'utf8').digest(
 const J2_PATH = 'docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt';
 const W2_PATH = 'backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json';
 const V3_RELEASE_PATH = 'backend/src/knowledge/v3Release/v3-release.v1.json';
+const BASELINE_MAIN_SHA = '7dea1dd038c2711251d2290be3a28f4d4aacaf05';
 
-function extractBaseline(j2Lines, w2Data) {
-  const v3 = JSON.parse(readLf(V3_RELEASE_PATH));
+function extractBaseline(v3, j2Lines, w2Data) {
   const releasedMajorCells = new Set();
   const releasedCoHostPairs = [];
   const releasedSupCells = new Set();
@@ -177,7 +178,11 @@ function buildPayload() {
   const j2Text = readLf(J2_PATH);
   const j2Lines = j2Text.split('\n');
   const w2Data = JSON.parse(readLf(W2_PATH));
-  const base = extractBaseline(j2Lines, w2Data);
+  // Later V3 releases do not change the counts or digest of the historical evidence.
+  const baselineRelease = execFileSync('git', ['--no-replace-objects', 'show', `${BASELINE_MAIN_SHA}:${V3_RELEASE_PATH}`], {
+    cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+  });
+  const base = extractBaseline(JSON.parse(baselineRelease), j2Lines, w2Data);
 
   const cells = [
     {
@@ -819,7 +824,7 @@ function buildPayload() {
     activationAuthorized: false,
     selectedOption: null,
     releasedCountDelta: 0,
-    baselineMainSha: '7dea1dd038c2711251d2290be3a28f4d4aacaf05',
+    baselineMainSha: BASELINE_MAIN_SHA,
     openPrNote: 'PR #854 (OD-SUPCTX-W7-01 MDC-SUPCTX/1 adoption PR 1) and PR #853 remain OPEN/unmerged and do not affect origin/main.',
     baselineCounts: {
       v3TotalCandidates: base.v3.candidates.length,
@@ -841,7 +846,7 @@ function buildPayload() {
     sourcePins: {
       j2FullFileLfSha256: sha256Lf(j2Text),
       w2BrightnessProfileLfSha256: sha256Lf(readLf(W2_PATH)),
-      v3ReleaseLfSha256: sha256Lf(readLf(V3_RELEASE_PATH)),
+      v3ReleaseLfSha256: sha256Lf(baselineRelease),
       w2GradesForUnblockedStars: base.w2Grades,
       activeV2AuthorityFiles: [
         pinRef('docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json'),

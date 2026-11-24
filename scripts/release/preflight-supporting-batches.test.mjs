@@ -16,6 +16,7 @@ import {
   buildAnti1ReviewPackage,
   classifyPostAuthorityEligibility,
   createChartCastCache,
+  explainCandidateReleaseQa,
   preflightSupportingBatches,
   resolvePreflightAuthority,
   runPreflightCli,
@@ -814,4 +815,58 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
   const pkgFull = buildAnti1ReviewPackage(pfCleanAndF);
   assert.equal(pkgFull.counts.authorityUnlockedCandidates, 28);
   assert.equal(pkgFull.packageSha256, buildAnti1ReviewPackage({ repoRoot: ROOT, inputs: [batchAPath, batchBPath, batchMPath, batchFPath], chartCache: cache }).packageSha256);
+});
+
+test('P2:van_khuc:phuc_duc:1 preserves nestedRegistrationBlockers in release-QA without mutating extraRegistrationBlockers and batch-o ingests cleanly', () => {
+  const cache = createChartCastCache();
+  const batchKPath = 'docs/engineering/release-preparation/supporting-wave5-batches/batch-k-supgrp-cohost-ready/batch.v1.json';
+  const pfK = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: [batchKPath],
+    chartCache: cache,
+  });
+  assert.equal(pfK.preflightValid, true, JSON.stringify(pfK.errors));
+  const vk = pfK.candidates.find((c) => c.unitId === 'P2:van_khuc:phuc_duc:1');
+  assert.deepEqual(vk.extraRegistrationBlockers, []);
+  assert.deepEqual(vk.nestedRegistrationBlockers, [
+    'SUPCTX_W1_RESTORATION_SCOPE',
+    'W1_BRIGHTNESS_TABLE_CROSS_CHECK',
+    'W1_V2_F0025_PRIMARY_RESTORATION',
+  ]);
+  assert.equal(vk.authorityUnlocked, false);
+  assert.equal(vk.releaseEligiblePostAuthority, false);
+
+  const qaRows = explainCandidateReleaseQa(pfK, []);
+  const vkQa = qaRows.find((r) => r.unitId === 'P2:van_khuc:phuc_duc:1');
+  assert.equal(vkQa.checks.semanticApplicability.status, 'BLOCKED');
+  for (const b of [
+    'EXTRA_REGISTRATION_BLOCKER:SUPCTX_W1_RESTORATION_SCOPE',
+    'EXTRA_REGISTRATION_BLOCKER:W1_BRIGHTNESS_TABLE_CROSS_CHECK',
+    'EXTRA_REGISTRATION_BLOCKER:W1_V2_F0025_PRIMARY_RESTORATION',
+  ]) {
+    assert.ok(vkQa.blockers.includes(b), `Missing release-QA blocker ${b}`);
+  }
+
+  const syntheticUnlockedRow = { ...vk, preflightOk: true, releaseEligiblePostAuthority: true };
+  const [syntheticQa] = explainCandidateReleaseQa(
+    { authority: pfK.authority, candidates: [syntheticUnlockedRow] },
+    [],
+  );
+  assert.equal(syntheticQa.checks.semanticApplicability.status, 'BLOCKED');
+  assert.ok(syntheticQa.blockers.includes('EXTRA_REGISTRATION_BLOCKER:W1_V2_F0025_PRIMARY_RESTORATION'));
+
+  const batchOPath = 'docs/engineering/release-preparation/supporting-wave6-expansion/sa09-remaining-12-source-ready/batch-o-remaining-12-source-ready.v1.json';
+  const pfO = preflightSupportingBatches({
+    repoRoot: ROOT,
+    inputs: [batchOPath],
+    chartCache: cache,
+  });
+  assert.equal(pfO.summary.candidateCount, 2);
+  assert.equal(pfO.summary.distinctCellCount, 2);
+  assert.deepEqual(pfO.errors, []);
+  assert.equal(pfO.preflightValid, true);
+  for (const c of pfO.candidates) {
+    assert.equal(c.hasUnresolvedLeaf, true);
+    assert.equal(c.releaseEligiblePostAuthority, false);
+  }
 });

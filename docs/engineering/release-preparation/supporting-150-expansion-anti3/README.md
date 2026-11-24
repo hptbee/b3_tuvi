@@ -50,3 +50,15 @@
    - Supplies additive non-mutating patches adding `{ op: "supset_ji", target: "tai_bach", hostStarId, cohostStarIds: ["ta_phu", "huu_bat"], verb: "hoi", mode: "exclusion" }`, `addedRequiredDecision: "MDC-SUPSET/1#SUP-JI"`, `selfExclusionApplied: true`, and `selfExclusionDisclosure` to `P2:ta_phu:tai_bach:1` and `P2:huu_bat:tai_bach:1` (`batch-l-supgrp-blocked-ext`), replayed via `preflightSupportingBatches` with `errors: []` and `conflicts: []`.
 3. **Exhaustive `17,280 × 30` (`= 518,400`) Geometric Impossibility Proofs (`tuviRules.mjs`):**
    - Proves `0 / 518,400` violations for `thien_thuong` outside `no_boc`, `thien_su` outside `tat_ach`, `kinh_duong` co-hosting `da_la`, and `thien_khoi` co-hosting `thien_viet`.
+
+## 4. Owner decision intake
+
+Run `node scripts/qa/supporting-150-owner-path.mjs --summary` from a clean checkout with the backend dependencies installed. Omit `--summary` for candidate alternatives, source file and line ranges, live decision prerequisites, and recorded controls. The report checks the pinned inventory and loads the same published authority as release preflight.
+
+| Review option | Conditional ceiling |
+| --- | ---: |
+| Review the clean SUPBR, SUPSET, and SUPGRP intake first | 61 |
+| Review the recorded portfolio through Q1, including the locator and temporal stages | 150 |
+| Defer the dedicated locator and temporal stages and include the full Q2 and Q3 batches | 157 |
+
+These ceilings require review and resolution of candidate-specific gates. The source queue records all 28 additions in the clean intake as source-policy eligible. Their authentication and rights fields remain unresolved, and the existing policy governs disclosures and other release requirements. The 150-cell portfolio contains 80 additional cells with no recorded offline positive control among their alternatives. Stage 2 requires SUPSET decisions for all three alternatives and SUPBR for Văn Khúc. The Thiên Mã J3 alternative needs J3 locator and scope support. The W1 alternatives require human sign-off on `v2_f0006` for Thiên Mã and `v2_f0025` for Văn Khúc, plus their respective scope checks. Stage 6 requires a separate Đẩu Quân boundary ruling. D7-LN1 is limited to the year pointer. Deferred stages leave shared dependencies in force. Verify source and rights under the release policy and rerun current preflight and witness replay for each selected alternative. Apply the governed registration requirements to any WITHHELD registration. Obtain independent editorial approval and verify runtime authorization for release.

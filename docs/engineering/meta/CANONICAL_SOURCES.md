@@ -1,6 +1,6 @@
 # Canonical sources of truth
 
-Last navigation/ownership refresh: 2026-11-23 against `origin/main` `719275ec` (previous major rebaseline: 2026-10-29); historical task and research records retain their own dates.
+Last navigation/ownership refresh: 2026-11-24 against `origin/main` `a67bef34` (previous major rebaseline: 2026-10-29); historical task and research records retain their own dates.
 
 Planning precedence updated 2026-10-17: Knowledge-First Research Strategy is the active Tử Vi priority; existing engineering history and all source evidence remain in place.
 

@@ -1,0 +1,226 @@
+{
+  "schema": "b3.mdc-supctx-s4-deadlock-resolution-spec/1",
+  "decisionId": "OD-SUPCTX-S4-01",
+  "targetDecisionKey": "MDC-SUPCTX/1#SUP-XIANGSHENG",
+  "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
+  "liveAuthoritySnapshot": {
+    "authorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "genesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+    "supEx1Active": true,
+    "supZoneActive": true,
+    "supSoloActive": true,
+    "supXiangShengActive": false
+  },
+  "governance": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publication": "WITHHELD",
+    "registrationStatus": "NOT_REGISTERED",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "runtimeAuthoritySimulated": false,
+    "note": "Documents architectural deadlock and resolution options for S4 (SUP-XIANGSHENG). Grants zero adoption, release, or runtime change."
+  },
+  "deadlockRootCause": {
+    "summary": "AUTHORITY_V2.scope-002.json (authorized by OD-SUPCTX-W7-01) already claimed contractId \"MDC-SUPCTX/1\" with decisions [\"SUP-EX1\", \"SUP-ZONE\", \"SUP-SOLO\"] and deferred S4 (SUP-XIANGSHENG). Both runtime parseV2ScopeExtension() and build-time V3_V2_SCOPE_EXTENSIONS reject any subsequent scope extension declaring an already-seen contractId, and resolveDomainContractAuthorityV2() binds a single immutable adoption record path per contractId (docs/planning/adoption/v2/SUPCTX.adoption.v2.json). Consequently, S4 cannot be activated incrementally under MDC-SUPCTX/1 without either a dedicated versioned contractId (Option A) or an explicit Owner-authorized loader amendment (Option B).",
+    "pinnedArtifacts": {
+      "scope002": {
+        "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+        "fileLfSha256": "b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295",
+        "ownerDecisionId": "OD-SUPCTX-W7-01",
+        "declaredContractId": "MDC-SUPCTX/1",
+        "declaredDecisions": [
+          "SUP-EX1",
+          "SUP-ZONE",
+          "SUP-SOLO"
+        ]
+      },
+      "supctxAdoptionV2": {
+        "path": "docs/planning/adoption/v2/SUPCTX.adoption.v2.json",
+        "fileLfSha256": "a024d1674c5013f733ef1f7d2d2e190a9f0712d952371485c3ae3c8977447da8",
+        "statementsAdopted": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      "supctxContractDoc": {
+        "path": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+        "fileLfSha256": "bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c"
+      },
+      "supctxDraftSpec": {
+        "path": "docs/planning/adoption/pending/MDC-SUPCTX/supporting-context-decisions.v1.draft.json",
+        "fileLfSha256": "7fcf8b05280c852b88a3c6275e6f6f7afd14bafe383e04c768aecda7c9fea6b4",
+        "s4Statement": {
+          "id": "S4",
+          "decision": "SUP-XIANGSHENG",
+          "recommendation": "MDC-P2SETS/1 S4 (SZ-A′) restated: 相生 only at 寅 where SZ-A and SZ-B agree; 水 star UNRESOLVED; 有製/無製 not decided",
+          "packet": "docs/planning/adoption/pending/MDC-SUPCTX/SUPCTX.primary-analysis.md",
+          "requires": []
+        }
+      },
+      "correctedRoadmap": {
+        "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/supporting-150-corrected-roadmap.v1.json",
+        "fileLfSha256": "deb3e5f2114696e3da7a44348098e212de4bd1ab5cc8e2e5a90c54610b38885c"
+      }
+    },
+    "enforcingCodeAnchors": {
+      "authorityV2Js": {
+        "path": "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
+        "fileLfSha256": "5185b7001069790cae9a3f7229d4dd62667ab6b3f2ba9ea64533bcdc6391c009",
+        "parseV2ScopeExtensionDuplicateReject": {
+          "startLine": 90,
+          "endLine": 103,
+          "snippetLfSha256": "52f4c1210e709798b43600f0b0db7a7cda99a4f24fbc5492891a4913779f51e7"
+        },
+        "resolveDomainContractAuthorityV2SingleRecord": {
+          "startLine": 166,
+          "endLine": 203,
+          "snippetLfSha256": "500476bccb9091b22c7f3dec3bc005db366bd6f26b6ffca29889fa248503e5ce"
+        }
+      },
+      "v3InputsJs": {
+        "path": "backend/src/knowledge/v3Release/v3Inputs.js",
+        "fileLfSha256": "56d09ce188ef8dc762cc95a82bd5ad45a937c9cd3c34ec8daca5898c4f9cc956",
+        "v3V2ScopeExtensionsDuplicateCheck": {
+          "startLine": 1721,
+          "endLine": 1734,
+          "snippetLfSha256": "6ca9128027f6e15a71156f51db59f5bbdbdaf9cfcd2b29d7adc0fba1d3170fea"
+        }
+      }
+    }
+  },
+  "affectedCorpusInventory": {
+    "totalPreparedBatchFilesScanned": 22,
+    "affectedBatchHeaders": [
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "requiredDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      }
+    ],
+    "affectedUnitsCount": 3,
+    "affectedUnits": [
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "unitId": "P2:linh_tinh:huynh_de:1",
+        "starId": "linh_tinh",
+        "palace": "huynh_de",
+        "cell": "linh_tinh:huynh_de",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 574,
+        "clause": "鈴星入廟相生有兄弟，加羊陀火空劫全無。",
+        "requiredDecisionsInP2Unit": [
+          "MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "extraBlockedOperands": [
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-f-supctx-ext-gated",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+        "unitId": "P2:loc_ton:phu_the:1",
+        "starId": "loc_ton",
+        "palace": "phu_the",
+        "cell": "loc_ton:phu_the",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 594,
+        "clause": "祿存相生無克，妻宜年少並頭遲娶者，加羊陀火鈴空劫見截路空亡孤單。",
+        "requiredDecisionsInP2Unit": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "extraBlockedOperands": [
+          "XIANGSHENG_NON_YIN_BRANCHES",
+          "WUKE_BASE_SEPARATION",
+          "TRIET_LO_KHONG_VONG"
+        ]
+      },
+      {
+        "batchGroup": "WAVE5_BATCHES",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "batchFile": "docs/engineering/release-preparation/supporting-wave5-batches/batch-i-supset-ext-gated-2/batch.v1.json",
+        "unitId": "P2:loc_ton:huynh_de:1",
+        "starId": "loc_ton",
+        "palace": "huynh_de",
+        "cell": "loc_ton:huynh_de",
+        "publication": "WITHHELD",
+        "registrationStatus": "NOT_REGISTERED",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 571,
+        "clause": "祿存相生有兄弟見殺克害招怨。",
+        "requiredDecisionsInP2Unit": [
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "extraBlockedOperands": [
+          "XIANG_SHENG_OPERAND"
+        ]
+      }
+    ],
+    "stageNote": "Unblocks zero Tier-1 Wave 10 clean cells (33 -> 61 -> 63) and yields 0 positive Wave 3 cells; required only in Stage 5 (63 -> 127/948) extended supporting cohorts (currently alongside extended blockers such as OD-SUPBR-EXT-01)."
+  },
+  "resolutionOptions": [
+    {
+      "optionId": "OPTION_A_RECOMMENDED_NEW_CONTRACT_ID",
+      "title": "Clean Append-Only Versioned Contract ID (`MDC-SUPCTX-S4/1` / `SUPCTX-S4.adoption.v2.json`)",
+      "recommended": true,
+      "preserveImmutableScope002": true,
+      "preserveParseV2ScopeExtensionInvariant": true,
+      "contractProposal": {
+        "proposedContractId": "MDC-SUPCTX-S4/1",
+        "proposedSpecId": "SUP-CTX-S4-DFR/1",
+        "proposedDecisions": [
+          "SUP-XIANGSHENG"
+        ],
+        "authoritativeSourceSpecPath": "docs/planning/adoption/pending/MDC-SUPCTX/SUPPORTING_DECISION_CONTRACT_SUPCTX.md",
+        "authoritativeSourceSpecLfSha256": "bd44ccf2a4f873e01269ea96a729060fad70058a57e9b54eac364952415f0f0c"
+      },
+      "requiredEngineeringStepsIfAdopted": [
+        "Register MDC-SUPCTX-S4/1 in contracts.js binding S4 of SUPPORTING_DECISION_CONTRACT_SUPCTX.md (or a dedicated narrow S4 contract wrapper referencing its immutable SHA-256).",
+        "Update affected extended units (starting with P2:linh_tinh:huynh_de:1, P2:loc_ton:phu_the:1, P2:loc_ton:huynh_de:1, and batch-f header) to reference the decision key authorized by Owner.",
+        "Issue a clean append-only AUTHORITY_V2 scope extension + SUPCTX-S4.adoption.v2.json record + two-PR base move without modifying scope-002 or parseV2ScopeExtension()."
+      ]
+    },
+    {
+      "optionId": "OPTION_B_LOADER_WIDENING_AMENDMENT",
+      "title": "Owner-Authorized `AUTHORITY_V2` Loader Amendment (Additive Decision-Key Widening + Versioned Successor Record)",
+      "recommended": false,
+      "preserveImmutableScope002": true,
+      "preserveParseV2ScopeExtensionInvariant": false,
+      "requiredEngineeringStepsIfAdopted": [
+        "Amend authorityV2.js, v3Inputs.js, and scripts/trust/authority-v2-adapter.mjs under explicit Owner architecture authorization so later scope extensions may add new decision keys (union merge) to a previously scoped contractId while disallowing removals or mutation of already-adopted decisions.",
+        "Support versioned successor adoption record path (e.g., SUPCTX.r1.adoption.v2.json) pinning existing S1-S3 bytes plus newly adopted S4 while preserving original OD-SUPCTX-W7-01 audit trail.",
+        "Keep MDC-SUPCTX/1#SUP-XIANGSHENG unit keys unchanged across batch-f / batch-i."
+      ]
+    },
+    {
+      "optionId": "OPTION_C_KEEP_S4_DEFERRED_INERT",
+      "title": "Keep S4 (`SUP-XIANGSHENG`) Deferred & Strictly INERT",
+      "recommended": false,
+      "preserveImmutableScope002": true,
+      "preserveParseV2ScopeExtensionInvariant": true,
+      "requiredEngineeringStepsIfAdopted": [
+        "No code or authority changes; dependent extended units (P2:linh_tinh:huynh_de:1, P2:loc_ton:phu_the:1, P2:loc_ton:huynh_de:1) remain UNRESOLVED / WITHHELD whenever evaluated."
+      ]
+    }
+  ],
+  "packageSha256": "9ab8136933e01d2a2a015095026fa48b37c5552a4ec94f8b204eccf039f92fb3"
+}

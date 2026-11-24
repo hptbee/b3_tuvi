@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "source": "Anti 3 frozen Q1–Q4 witness batches",
+  "authorityV1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+  "authorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+  "activeSupportingDecisions": [
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-SOLO",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "batches": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+      "sha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q2-j2-j3-palace-clauses/batch.v1.json",
+      "sha256": "e7522d3db9515745e28fe9ee697d7244fb733d2f303bfdad713c1c987bb19852"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q3-naj-w1-classical/batch.v1.json",
+      "sha256": "14150db96f505fad354f2afe8bc246c0851612e6e0558c2b65f841ebe6e0ee1a"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q4-j1-fawei-w1-fixed/batch.v1.json",
+      "sha256": "d500148e16c07252dd1df9fcce29ed659646d64d5417959b8bdec0086b38690e"
+    }
+  ],
+  "overrides": [
+    {
+      "unitId": "P2:hoa_tinh:tat_ach:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:hoa_tinh@tat_ach"
+      ]
+    },
+    {
+      "unitId": "P2:linh_tinh:tat_ach:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:linh_tinh@tat_ach"
+      ]
+    },
+    {
+      "unitId": "P2:dai_hao:dien_trach:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:dai_hao@dien_trach"
+      ]
+    },
+    {
+      "unitId": "P2:thai_tue:phuc_duc:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thai_tue@phuc_duc"
+      ]
+    },
+    {
+      "unitId": "P2:thai_tue:thien_di:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thai_tue@thien_di"
+      ]
+    },
+    {
+      "unitId": "P2:bach_ho:phu_mau:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:bach_ho@phu_mau"
+      ]
+    },
+    {
+      "unitId": "P2:luc_si:menh:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:luc_si@menh"
+      ]
+    },
+    {
+      "unitId": "P2:bach_ho:menh:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:bach_ho@menh"
+      ]
+    },
+    {
+      "unitId": "P2:quan_phu_f9:thien_di:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:quan_phu_f9@thien_di"
+      ]
+    },
+    {
+      "unitId": "P2:thien_ma:menh:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thien_ma@menh"
+      ]
+    },
+    {
+      "unitId": "P2:thien_hinh:phu_mau:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thien_hinh@phu_mau"
+      ]
+    },
+    {
+      "unitId": "P2:thien_hinh:huynh_de:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thien_hinh@huynh_de"
+      ]
+    },
+    {
+      "unitId": "P2:thien_hy:phu_the:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:thien_hy@phu_the"
+      ]
+    },
+    {
+      "unitId": "P2:quan_phu_f9:menh:1",
+      "control": "negative",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:quan_phu_f9@menh"
+      ]
+    },
+    {
+      "unitId": "P2:thien_su:tat_ach:1",
+      "control": "negativeNoKinh",
+      "status": "NO_MATCH",
+      "reasons": [
+        "HOST_ABSENT:kinh_duong@tat_ach"
+      ]
+    }
+  ],
+  "sha256": "713869240f6950e370a7c870df7fc361bcccfdfee768c6b5de4b6235fdee89ae"
+}

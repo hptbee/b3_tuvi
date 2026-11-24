@@ -15,10 +15,11 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 const suite = (...files) => ['--test', '--test-reporter=tap', ...files.map(file => `backend/test/${file}.test.mjs`)];
 const checks = {
     inventory: ['scripts/qa/audit-supporting-150-inventory.mjs'],
+    ownerPath: ['--test', '--test-reporter=tap', 'scripts/qa/supporting-150-owner-path.test.mjs'],
     canonicalWitnesses: ['scripts/release/check-supporting-witnesses.mjs'],
     artifact: ['backend/scripts/buildV3Release.mjs', '--check'],
     candidateFixtures: suite('anti3Supporting150PartitionAndWitnesses', 'anti3Supporting150BatchesQ1Q2', 'anti3Supporting150BatchesQ3Q4AndHandoff'),
-    candidateGates: ['--test', '--test-reporter=tap', 'scripts/release/preflight-supporting-batches.test.mjs', 'scripts/release/supporting-candidate-release-qa.test.mjs'],
+    candidateGates: ['--test', '--test-reporter=tap', 'scripts/release/preflight-supporting-batches.test.mjs', 'scripts/release/supporting-candidate-release-qa.test.mjs', 'scripts/release/preflight-supporting-remediation.test.mjs'],
     authority: suite('domainAuthorityV2', 'domainAuthorityV2Wiring', 'supportingWave8BlockerBoundaries', 'supportingWave9SupctxEvidence'),
     releasedRuntime: suite('supportingToanThuSupCtxW7', 'v3Wave75ReleaseIntegrity.integration', 'supporting150PublicAcceptance.integration'),
     privacy: suite('apiPrivacy.integration', 'logPrivacy.integration')

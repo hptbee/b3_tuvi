@@ -1,0 +1,34 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "Staged (INERT) AUTHORITY_V2 scope extension template for Tier-1 supporting contracts (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1) atop live scope-002 (MDC-SUPCTX/1 S1-S3). Omits already-declared MDC-SUPCTX/1 so parseV2ScopeExtension accepts it at slot scope-003 only on explicit Owner instruction.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "<OWNER_DECISION_ID: e.g. OD-SUP-TIER1-01>",
+    "url": "<OWNER_COMMENT_URL: https://github.com/hptbee/b3_tuvi/... #issuecomment-N or #pullrequestreview-N>",
+    "verbatim": "<OWNER_VERBATIM: paste exact Tier-1 Owner adoption comment>",
+    "recordedBy": "agent relay of the owner's GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPBR/1",
+      "decisions": [
+        "SUP-BR"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPSET/1",
+      "decisions": [
+        "SUP-JI",
+        "SUP-SISHA",
+        "SUP-SHA"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPGRP/1",
+      "decisions": [
+        "SUP-GRP"
+      ]
+    }
+  ]
+}

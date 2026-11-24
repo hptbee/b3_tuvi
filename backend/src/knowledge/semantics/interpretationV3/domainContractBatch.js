@@ -25,6 +25,9 @@ import { unitBlockerCoverage } from '../domainContracts/blockerGroups.js';
 import { evaluateConventionPolicy, negativeConventionPolicy, exclusionConventionPolicy, nodeAt, notComputableFlags, activeRegistryIds, classifyUnitConventions, resultClass } from '../domainContracts/d8Conventions.js';
 import { createD1Hook, createProfileNotBoundHook, evaluateSeatLabel, d1Disputes, D1_CONTRACT, P2BR_CONTRACT, p2BrightnessDisputes, isJ2BoundUnit } from '../domainContracts/d1Brightness.js';
 import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsProblem, profileSetIdentity, lexicalGuardKinds, runtimeCastingProblem, D3_CONTRACT } from '../domainContracts/d3TuHoa.js';
+import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT } from '../domainContracts/supBr.js';
+import { checkSupSetGate, evalSupSetMatch, SUPSET_CONTRACT, SUPSET_DECISION_KEYS } from '../domainContracts/supSet.js';
+import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_CONTRACT, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from '../domainContracts/supGrp.js';
 import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
 
 // The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
@@ -288,6 +291,218 @@ function p2Intrinsic(handle, info, ctx) {
     });
 }
 
+let cachedSupBrProfile = null;
+function defaultSupBrProfile() {
+    if (!cachedSupBrProfile) cachedSupBrProfile = loadSupportingBrightnessProfile();
+    return cachedSupBrProfile;
+}
+
+/**
+ * Pure leaf hook adapter for MDC-SUPBR/1#SUP-BR brightness leaves inside p2PendingOutcome.
+ * Fails closed unless DK.SUP_BR is active and unit binds J2; zero effect on inactive/major paths.
+ */
+export function createSupBrHook({ unit = null, active = new Set(), profile = null } = {}) {
+    return (node, _side, _path, env) => {
+        if (node.op !== 'brightness') return undefined;
+        const resolvedProfile = profile ?? defaultSupBrProfile();
+        const palace = (env?.normalized?.palaces ?? []).find((p) => p.functionId === node.target) ?? null;
+        const detailBase = { contract: SUPBR_CONTRACT, decision: 'SUP-BR', op: 'brightness', star: node.star, target: node.target, grades: node.grades };
+        if (!palace) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
+        }
+        const present = (palace.stars ?? []).some((s) => s.starId === node.star);
+        const res = evaluateSupBrLeaf({
+            starId: node.star,
+            branchId: palace.branchId,
+            grades: node.grades,
+            rawToken: node.rawToken ?? null,
+            profile: resolvedProfile,
+            active,
+            unit,
+            starPresentAtTarget: present,
+        });
+        if (res.status === 'MATCH' || res.status === 'NO_MATCH') {
+            return {
+                status: res.status,
+                detail: { ...res.detail, ...detailBase, reasons: [], attribution: res.detail.evaluatedGrade },
+            };
+        }
+        return {
+            status: 'UNRESOLVED',
+            detail: { ...res.detail, ...detailBase },
+        };
+    };
+}
+
+const SUPSET_LEAF_TO_KIND = Object.freeze({
+    supset_ji: 'ji',
+    supset_sisha: 'sisha',
+    supset_sha: 'sha',
+});
+const SUPSET_LEAF_TO_KEY = Object.freeze({
+    supset_ji: SUPSET_DECISION_KEYS.SUP_JI,
+    supset_sisha: SUPSET_DECISION_KEYS.SUP_SISHA,
+    supset_sha: SUPSET_DECISION_KEYS.SUP_SHA,
+});
+const SUPSET_LEAF_TO_DECISION = Object.freeze({
+    supset_ji: 'SUP-JI',
+    supset_sisha: 'SUP-SISHA',
+    supset_sha: 'SUP-SHA',
+});
+const SUPSET_VALID_MODES = new Set([undefined, 'exclusion', 'softening', 'adverse_only', 'condition', 'positive']);
+const branchOffset = (branchId, delta) => ((branchId - 1 + delta + 12) % 12) + 1;
+
+function starIdSet(palace) {
+    const out = new Set();
+    for (const s of palace?.stars ?? []) {
+        if (typeof s?.starId === 'string' && s.starId.trim()) out.add(s.starId);
+    }
+    return out;
+}
+
+function palaceZoneStars(palaces = [], target) {
+    const byFunc = new Map();
+    const byBranch = new Map();
+    for (const p of palaces) {
+        if (!p || typeof p !== 'object') continue;
+        if (typeof p.functionId === 'string' && p.functionId) byFunc.set(p.functionId, p);
+        if (Number.isInteger(p.branchId) && p.branchId >= 1 && p.branchId <= 12) byBranch.set(p.branchId, p);
+    }
+    const palace = byFunc.get(target) ?? null;
+    if (!palace || !Number.isInteger(palace.branchId) || palace.branchId < 1 || palace.branchId > 12) {
+        return { palace, hostStars: null, oppositeStars: null, tamPhuongStars: null };
+    }
+    const opp = byBranch.get(branchOffset(palace.branchId, 6));
+    const tri1 = byBranch.get(branchOffset(palace.branchId, 4));
+    const tri2 = byBranch.get(branchOffset(palace.branchId, 8));
+    const hostStars = starIdSet(palace);
+    const oppositeStars = starIdSet(opp);
+    const tamPhuongStars = new Set([...hostStars, ...oppositeStars, ...starIdSet(tri1), ...starIdSet(tri2)]);
+    return { palace, hostStars, oppositeStars, tamPhuongStars };
+}
+
+/**
+ * Pure leaf hook adapter for MDC-SUPSET/1 (`supset_ji`, `supset_sisha`, `supset_sha`) inside p2PendingOutcome.
+ * Fails closed whenever required keys/prerequisites are inactive; zero effect on unrelated paths.
+ */
+export function createSupSetHook({ unit = null, active = new Set() } = {}) {
+    const defaultHost = unit?.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? unit?.starId ?? null;
+    return (node, side, _path, env) => {
+        if (!Object.hasOwn(SUPSET_LEAF_TO_KIND, node.op)) return undefined;
+        const requiredKey = SUPSET_LEAF_TO_KEY[node.op];
+        const detailBase = {
+            contract: SUPSET_CONTRACT,
+            decision: SUPSET_LEAF_TO_DECISION[node.op],
+            op: node.op,
+            target: node.target,
+            ...(node.verb !== undefined ? { verb: node.verb } : {}),
+            ...(node.mode !== undefined ? { mode: node.mode } : {}),
+        };
+        const gate = checkSupSetGate([requiredKey], active);
+        if (!gate.ok) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
+        }
+        if (typeof node.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(node.target)) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_TARGET_PALACE:${String(node.target)}`] } };
+        }
+        if (!SUPSET_VALID_MODES.has(node.mode)) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`UNSUPPORTED_SUPSET_MODE:${String(node.mode)}`] } };
+        }
+        const { palace, hostStars, oppositeStars, tamPhuongStars } = palaceZoneStars(env?.normalized?.palaces ?? [], node.target);
+        if (!palace) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
+        }
+        if (!hostStars) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_PALACE_BRANCH:${node.target}`] } };
+        }
+        const effectiveHostStarId = node.hostStarId === undefined ? defaultHost : node.hostStarId;
+        const setRes = evalSupSetMatch({
+            kind: SUPSET_LEAF_TO_KIND[node.op],
+            ...(node.verb !== undefined ? { verb: node.verb } : {}),
+            hostStarId: effectiveHostStarId,
+            cohostStarIds: node.cohostStarIds,
+            hostStars,
+            oppositeStars,
+            tamPhuongStars,
+            target: node.target,
+            active,
+        });
+        const widerExtra = setRes.disclosedWiderArm ? { disclosedWiderArm: [...setRes.disclosedWiderArm] } : {};
+        if (setRes.result === 'UNRESOLVED') {
+            return {
+                status: 'UNRESOLVED',
+                detail: {
+                    ...detailBase,
+                    state: 'UNRESOLVED',
+                    reasons: [setRes.reason ?? 'SUPSET_UNRESOLVED'],
+                    ...widerExtra,
+                },
+            };
+        }
+        const positiveTail = side === 'exclusion' || node.mode === 'adverse_only' || node.mode === 'condition' || node.mode === 'positive';
+        const status = positiveTail
+            ? (setRes.result === 'MATCH' ? 'MATCH' : 'NO_MATCH')
+            : (setRes.result === 'MATCH' ? 'NO_MATCH' : 'MATCH');
+        return {
+            status,
+            detail: {
+                ...detailBase,
+                state: status,
+                reasons: setRes.reason ? [setRes.reason] : [],
+                matchedStars: [...setRes.matchedStars],
+                ...widerExtra,
+                attribution: {
+                    kind: SUPSET_LEAF_TO_KIND[node.op],
+                    hostStarId: effectiveHostStarId,
+                    matchedStars: [...setRes.matchedStars],
+                    ...widerExtra,
+                },
+            },
+        };
+    };
+}
+
+/**
+ * Pure leaf hook adapter for MDC-SUPGRP/1 (`supgrp_cohost`) inside p2PendingOutcome.
+ * Fails closed unless DK.SUP_GRP is active and pair is permitted (barred/invalid pairs stay UNRESOLVED).
+ */
+export function createSupGrpHook({ unit = null, active = new Set() } = {}) {
+    const defaultHost = unit?.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? unit?.starId ?? null;
+    return (node, _side, _path, env) => {
+        if (node.op !== 'supgrp_cohost') return undefined;
+        const detailBase = { contract: SUPGRP_CONTRACT, decision: 'SUP-GRP', op: 'supgrp_cohost', target: node.target, stars: node.stars };
+        const gate = checkSupGrpGate([SUPGRP_DECISION_KEY], active);
+        if (!gate.ok) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
+        }
+        const palace = (env?.normalized?.palaces ?? []).find((p) => p.functionId === node.target) ?? null;
+        if (!palace) {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
+        }
+        const effectiveHostStarId = node.hostStarId === undefined ? defaultHost : node.hostStarId;
+        const grp = evalSupGrpCohost({
+            stars: node.stars,
+            hostStars: starIdSet(palace),
+            target: node.target,
+            hostStarId: effectiveHostStarId,
+            active,
+        });
+        if (grp.result === 'UNRESOLVED') {
+            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [grp.reason] } };
+        }
+        const status = grp.result === 'MATCH' ? 'MATCH' : 'NO_MATCH';
+        return {
+            status,
+            detail: {
+                ...detailBase,
+                state: status,
+                reasons: grp.reason ? [grp.reason] : [],
+                attribution: { pairStars: [...node.stars], hostStarId: effectiveHostStarId, target: node.target },
+            },
+        };
+    };
+}
+
 /**
  * The decision logic of p2Intrinsic over injected evaluations (pure; exported for tests). It grants nothing: its inputs are the
  * results of the capability-checked evaluator, and `ctx.active` is the capability's active set.
@@ -310,16 +525,36 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const failures = [];
     const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
     if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
-    // Palace brightness only through MDC-P2BR/1 (never ctx.d1Hook, the Menh-scoped D-1 hook: gate above).
-    const brLeaves = [];
-    const collect = (t) => { if (!t || typeof t !== 'object') return; if (t.op === 'brightness') brLeaves.push(t); (t.items ?? []).forEach(collect); if (t.item) collect(t.item); };
+    // Palace brightness only through MDC-P2BR/1 or supporting brightness through MDC-SUPBR/1 (never ctx.d1Hook).
+    const brLeaves = [], supSetLeaves = [], supGrpLeaves = [];
+    const collect = (t) => {
+        if (!t || typeof t !== 'object') return;
+        if (t.op === 'brightness') brLeaves.push(t);
+        else if (Object.hasOwn(SUPSET_LEAF_TO_KEY, t.op)) supSetLeaves.push(t);
+        else if (t.op === 'supgrp_cohost') supGrpLeaves.push(t);
+        (t.items ?? []).forEach(collect);
+        if (t.item) collect(t.item);
+    };
     collect(unit.condition); collect(unit.exclusion);
-    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN);
+    const br = pending.includes(DK.P2_BR), brDn = pending.includes(DK.P2_BR_DN), supBr = pending.includes(DK.SUP_BR);
     if (br && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR}`);
     if (brDn && (!br || !brLeaves.some((l) => l.star === 'thai_duong' && P2BR_DN_PALACES.includes(l.target)))) failures.push(`P2_DECISION_NOT_USED:${DK.P2_BR_DN}`);
-    const d1 = br && brLeaves.length
+    if (supBr && !brLeaves.length) failures.push(`P2_DECISION_NOT_USED:${DK.SUP_BR}`);
+    if (br && supBr) failures.push(`P2_DECISION_CONFLICT:${DK.P2_BR}+${DK.SUP_BR}`);
+    const supSetLeafKeys = [...new Set(supSetLeaves.map((l) => SUPSET_LEAF_TO_KEY[l.op]))];
+    const missingSupSetListed = supSetLeafKeys.filter((k) => !pending.includes(k));
+    for (const k of missingSupSetListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
+    if (supGrpLeaves.length && !pending.includes(DK.SUP_GRP)) failures.push(`P2_DECISION_NOT_LISTED:${DK.SUP_GRP}`);
+    const d1 = br && brLeaves.length && !supBr
         ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn } }) : createProfileNotBoundHook())
         : null;
+    const supBrHook = supBr && brLeaves.length && !br
+        ? createSupBrHook({ unit, active, profile: ctx.extras?.supBrProfile ?? null })
+        : null;
+    const brHook = d1 ?? supBrHook;
+    const supSetHook = supSetLeaves.length && missingSupSetListed.length === 0 ? createSupSetHook({ unit, active }) : null;
+    const supGrpHook = supGrpLeaves.length && pending.includes(DK.SUP_GRP) ? createSupGrpHook({ unit, active }) : null;
+    const leafHook = compose(brHook, supSetHook, supGrpHook);
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
     let base, merge = null, hoaGuards = [];
@@ -327,10 +562,10 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         const lexical = lexicalGuardKinds(unit.statement.clause);
         const guards = { huaX: info.hoaLexicalAlternative === true, generic: lexical.generic, temporal: lexical.temporal, temporalSlots: lexical.temporalSlots };
         hoaGuards = hoaGuardReasons(unit, guards);
-        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), d1)));
+        const runs = D3_PROFILE_ORDER.map((p) => overlay(compose(createD3Hook(p, { layer: 'NATAL', guards }), leafHook)));
         merge = mergeProfiles(runs, ctx.natalStem, slots);
         base = merge.merged;
-    } else base = overlay(d1);
+    } else base = overlay(leafHook);
     const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
     finishDecisions(meta, pending);
     meta.details.p2Pending = pending;
@@ -348,7 +583,8 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         meta.reasons = [...new Set([...meta.reasons, ...failures])];
         return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
     }
-    const d1Rows = contractRows(base).filter((r) => (r.contract.contract === D1_CONTRACT || r.contract.contract === P2BR_CONTRACT) && r.contract.attribution);
+    const attrContracts = new Set([D1_CONTRACT, P2BR_CONTRACT, SUPBR_CONTRACT, SUPSET_CONTRACT, SUPGRP_CONTRACT]);
+    const d1Rows = contractRows(base).filter((r) => attrContracts.has(r.contract.contract) && r.contract.attribution);
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
     meta.lifted = true; meta.liftedFrom = base.domainOverlay.authorityError.code;

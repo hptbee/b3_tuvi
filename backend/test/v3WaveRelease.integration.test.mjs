@@ -375,11 +375,19 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
         const handle = prepareV3Chart(local.normalizedChart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(birth.hour)}).handle;
         const chart = normalizedChartOf({...birth, name: ''});
         assert.ok(chart?.ok, JSON.stringify(birth));
+        // Each single-cell reference call evaluates the full cross-wave peer graph.
+        // Reuse that exact result for siblings on this chart and keep the executor calls per unit.
+        const referenceByCell = new Map();
         for (const id of WAVE_UNIT_IDS) {
-            // The cross-wave cell is that of THIS unit's own star and palace, read from the source units.
             const source = units.find(u => u.unitId === id);
-            const cell = evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'});
-            assert.equal(cell.valid, true); assert.equal(cell.state, 'evaluated');
+            const key = `${source.palace}:${source.starId}`;
+            let cell = referenceByCell.get(key);
+            if (!cell) {
+                cell = evaluateP2CrossWaveCell(registries, handle, source.palace, source.starId, {calendarCertainty: 'COMPUTED'});
+                assert.equal(cell.valid, true);
+                assert.equal(cell.state, 'evaluated');
+                referenceByCell.set(key, cell);
+            }
             const expected = cell.units.find(u => u.unitId === id).applicability, row = execute(chart, id, 'COMPUTED'), label = `${JSON.stringify(birth)} ${id}`;
             assert.ok(row, label);
             assert.equal(row.unitId, id, label);
@@ -390,6 +398,7 @@ test('differential: the published executor row equals the full Wave1+Wave2 cross
             compared++;
         }
     }
+    assert.equal(compared, (casts.size - skipped) * WAVE_UNIT_IDS.length);
     assert.ok(compared >= WAVE_UNIT_IDS.length * 10, `compared ${compared} rows (skipped ${skipped} uncertain casts)`);
     // The uncertain-calendar case is skipped here because the runtime never executes it; the cross-wave guard agrees.
     const uncertain = castLocalChart(CASES[8][1]);

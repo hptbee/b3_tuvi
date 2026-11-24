@@ -17,6 +17,20 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const union = values => new Set(values);
 const sorted = values => [...values].sort();
 
+function hasUnresolvedOperand(predicate) {
+    return predicate?.op === 'unresolved' || predicate?.items?.some(hasUnresolvedOperand) === true;
+}
+
+function sourceLocator(provenance, queueLocator) {
+    const startLine = provenance?.lineSpan?.startLine ?? provenance?.line ?? provenance?.clauseLine ?? queueLocator?.line ?? null;
+    return {
+        sourceId: provenance?.sourceId ?? queueLocator?.sourceId ?? null,
+        file: provenance?.filePath ?? provenance?.path ?? queueLocator?.path ?? null,
+        startLine,
+        endLine: provenance?.lineSpan?.endLine ?? provenance?.endLine ?? queueLocator?.endLine ?? startLine,
+    };
+}
+
 export function auditSupporting150Inventory({ read = file => readFileSync(path.join(root, file), 'utf8') } = {}) {
     const errors = [];
     const check = (ok, code, identity) => { if (!ok) errors.push({ code, identity }); };
@@ -118,6 +132,9 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
     }
 
     const queue = json(`${prep}/supporting-wave7-release-queue/wave7-release-queue.generated.json`);
+    const remediation = openPinned(`${campaign}/remaining-110-canonical-witnesses-and-remediation.v1.json`);
+    const remedialPatches = new Map(remediation.j2_655ConflictRemediation.patches.map(patch => [patch.unitId, patch]));
+    const queueByUnit = new Map(queue.preparedCandidates.map(row => [row.unitId, row]));
     const taken = new Set(released);
     const stageCells = ['WAVE_7_2_SUPBR_CLEAN_J2', 'WAVE_7_5_NON_J2_LOCATOR_GATED', 'WAVE_7_3_SUPSET_CLEAN_J2', 'WAVE_7_4_SUPGRP_CLEAN_J1_J2']
         .map(bucket => queue.preparedCandidates.filter(row => row.phaseABucket === bucket && prepared.has(row.cellKey)).map(row => row.cellKey));
@@ -138,15 +155,30 @@ export function auditSupporting150Inventory({ read = file => readFileSync(path.j
         check(stage?.netNewCellsUnlocked === added.length && stage.cumulativeProjectedCells === taken.size, 'OPTIMIZER_COUNT_MISMATCH', i + 1);
         return {
             stage: i + 1, decisionBundle: stage?.decisionBundle ?? null,
+            pendingPackagePath: stage?.pendingPackagePath ?? null,
             netNewCells: added.length, cumulativeCells: taken.size, cells: added,
             units: added.flatMap(cell => byCell.get(cell).map(row => ({
                 unitId: row.unitId,
+                cell,
+                provenanceLane: row.sourceLayer ?? 'ANTI3_Q',
+                registryPublication: registry.get(row.unitId)?.publication ?? null,
+                recordedUnresolvedPredicate: row.hasUnresolvedLeaf ?? hasUnresolvedOperand(row.conditionsAndExceptions?.p2Unit?.predicate),
+                recordedConflictFlags: row.conflictFlags ?? [],
+                proposedPredicateRemediation: remedialPatches.has(row.unitId) ? {
+                    additionalDecision: remedialPatches.get(row.unitId).addedRequiredDecision,
+                    predicateSha256: remedialPatches.get(row.unitId).afterPredicateSha256,
+                } : null,
                 requiredDecisions: row.effectiveRequiredDecisions ?? row.conditionsAndExceptions?.p2Unit?.requiredDecisions ?? null,
                 missingDecisionsAtRecordedBaseline: (row.effectiveRequiredDecisions ?? row.conditionsAndExceptions?.p2Unit?.requiredDecisions ?? [])
                     .filter(key => !activeAtBaseline.has(key)),
                 extendedBlockers: row.extendedBlockers ?? row.conditionsAndExceptions?.extraBlockedOperands ?? null,
+                recordedQueueLocatorGate: queueByUnit.get(row.unitId)?.locatorOrPlateGated ?? null,
+                recordedQueueSourcePolicyEligible: queueByUnit.get(row.unitId)?.policyEligibleUnderB3ReleasePolicy3 ?? null,
+                sourceLocator: sourceLocator(row.sourceLayer === 'BATCH_O_Q1B_SPEC'
+                    ? rawUnits.get(row.unitId)?.sourceProvenance : row.sourceProvenance, queueByUnit.get(row.unitId)?.sourceLocator),
                 sourceAuthentication: row.sourceAuthentication ?? row.releaseEligibility?.sourceAuthentication ?? null,
                 rights: row.rights ?? row.releaseEligibility?.rights ?? null,
+                recordedOfflineControls: row.witnessStatusesOffline ?? row.witnesses?.expectedStatuses ?? null,
             }))),
         };
     });
