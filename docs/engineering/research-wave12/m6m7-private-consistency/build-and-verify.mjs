@@ -199,20 +199,28 @@ export function buildWave12ConsistencyReport() {
     const gapCatalog = [
         {
             gapCode: KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
+            ownerScope: 'ANTI1_SHARED_RUNTIME',
+            remediationStatus: 'PRIVATE_MIRROR_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH',
+            privateLayerRemediated: true,
+            handoffPatchPath: 'docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch',
             severity: 'MEDIUM',
             domain: 'M6_M7_AUTHORITY_CONTRACT',
             affectedModules: [
                 'backend/src/interpretation/releasedSynthesisSections.js',
-                'backend/src/knowledge/semantics/domainContracts/d7Temporal.js',
+                'backend/private/integrationHub/m6EvidenceBridge.js',
             ],
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT))
                 .map((c) => c.caseId),
-            description: 'buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary check MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.',
-            mitigationInWave12: 'Detected and surfaced explicitly by m6m7ConsistencyAuditor while keeping D-7 strictly NOT_ADOPTED.',
+            description: 'Shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary check MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge.',
+            mitigationInWave12: 'Private m6EvidenceBridge now enforces defensive canonical mirror d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false; Anti 1 shared-runtime fix is packaged and verified in anti1-shared-synthesis-m6m7.patch.',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            remediationStatus: 'REMEDIATED_IN_WAVE14_PRIVATE',
+            privateLayerRemediated: true,
+            handoffPatchPath: null,
             severity: 'HIGH',
             domain: 'M6_AUTHORITY_SYNC',
             affectedModules: [
@@ -223,11 +231,15 @@ export function buildWave12ConsistencyReport() {
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT))
                 .map((c) => c.caseId),
-            description: 'Live defaultV3Release has 20 active owner-adopted decisions (D-1, D-3 natal, D-8, D-8a, P2BR, P2SETS, SUPCTX), while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and reports d1/d3Natal/d8/d8a as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) stay NOT_ADOPTED in both.',
-            mitigationInWave12: 'Auditor separates genuine active holds (D-2/D-4/D-5/D-7) from stale default-hub authority drift without relaxing any hold.',
+            description: 'Remediated in Wave 14: m6EvidenceBridge and wholeChartPipeline preserve experimentalStructuralEnvelope.authorityMode === CLOSED_DEFAULT while exposing verified read-only liveV3AuthoritySync and effectiveDomainStatus synchronized to defaultV3Release.activeDecisionIds() (adopted domains no longer misreported as NOT_ADOPTED blockers; D-2/D-4/D-5/D-7 remain NOT_ADOPTED blockers).',
+            mitigationInWave12: '0 remaining occurrences across cohort; auditor verifies closed-envelope preservation, live authority sync, spoof rejection, and unadopted hold enforcement.',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            remediationStatus: 'REMEDIATED_IN_WAVE14_PRIVATE',
+            privateLayerRemediated: true,
+            handoffPatchPath: null,
             severity: 'MEDIUM',
             domain: 'M7_TEMPORAL_PROJECTION',
             affectedModules: [
@@ -237,25 +249,33 @@ export function buildWave12ConsistencyReport() {
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS))
                 .map((c) => c.caseId),
-            description: 'temporalPilot drops selectedBranchId/startAge/endAge on direct Dai Van wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation candidate summaries.',
-            mitigationInWave12: 'Auditor cross-verifies capabilityAtEvaluatedAge against temporalEvaluation and reconstructs verified branch/palace mappings in verifiedPositions.',
+            description: 'Remediated in Wave 14: temporalPilot deterministically derives selectedBranchId on DV_1_CLASSICAL_QUANSHU and DV_4_MODERN_IZTRO, maps startAge/endAge on DV_4_MODERN_IZTRO, and preserves both natalFunctionMapping and natalFunctionAtBranch across all b3TemporalEvaluation candidates.',
+            mitigationInWave12: '0 remaining occurrences across cohort; auditor verifies 0 dropped branch/age/natalFunction projections against temporalEvaluation.',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
+            ownerScope: 'ANTI1_SHARED_RUNTIME',
+            remediationStatus: 'PRIVATE_BRIDGE_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH',
+            privateLayerRemediated: true,
+            handoffPatchPath: 'docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch',
             severity: 'MEDIUM',
             domain: 'M6_COUNTERVAILING_PRESERVATION',
             affectedModules: [
-                'backend/src/interpretation/releasedSynthesis.js',
                 'backend/src/interpretation/releasedSynthesisSections.js',
+                'backend/private/integrationHub/m6EvidenceBridge.js',
             ],
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY))
                 .map((c) => c.caseId),
-            description: 'Palace-level countervailingGroups requires strict same-palace favourable+unfavourable coexistence, and wave5ControlledSynthesis.unresolvedAndCountervailing only builds Tam Phuong Tu Chinh pairs for Menh, omitting non-Menh TPTC and chart-wide countervailing pairs.',
-            mitigationInWave12: 'Auditor verifies 100% adverse-unit retention and constructs full 12-palace TPTC and chart-wide countervailing views with zero netting or scoring.',
+            description: 'Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing only builds Tam Phuong Tu Chinh pairs for Menh, omitting non-Menh TPTC and chart-wide countervailing pairs until Anti 1 applies the Wave 14 handoff patch.',
+            mitigationInWave12: 'Private m6EvidenceBridge now exposes full 12-palace tamPhuongTuChinhCountervailingByPalace and chartWideCountervailingPairs (netting: false, winner: null, bothSidesKept: true, numericScore: null, 0 dropped adverse units); Anti 1 shared-runtime fix is packaged in anti1-shared-synthesis-m6m7.patch.',
         },
         {
             gapCode: KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            remediationStatus: 'REMEDIATED_IN_WAVE14_PRIVATE',
+            privateLayerRemediated: true,
+            handoffPatchPath: null,
             severity: 'LOW',
             domain: 'M7_TEMPORAL_UNCERTAINTY',
             affectedModules: [
@@ -265,8 +285,8 @@ export function buildWave12ConsistencyReport() {
             observedInCases: cohortAudit.cases
                 .filter((c) => c.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT))
                 .map((c) => c.caseId),
-            description: 'For natal leap-month days 1..14 (e.g. 1990-06-25, lunar day 3), classical Dai Van fails closed with status BLOCKED in temporalPilot vs UNSUPPORTED_CONVENTION in temporalEvaluation.',
-            mitigationInWave12: 'Both fail closed with null branch; auditor records vocabulary alignment note under calendar uncertainty disclosures.',
+            description: 'Remediated in Wave 14: temporalPilot keeps status BLOCKED backward-compatible while adding canonicalCalculationStatus (UNSUPPORTED_CONVENTION for leap-month days 1..14, COMPUTED for supported conventions) and explicit calendarUncertaintyVocabularyBridge without silently resolving any convention.',
+            mitigationInWave12: '0 remaining occurrences across cohort; auditor verifies canonicalCalculationStatus parity and vocabulary bridge invariants.',
         },
     ];
 
@@ -304,7 +324,9 @@ function main() {
         }
         console.log(
             `Wave 12 M6/M7 consistency report CHECK PASSED (${report.cohortSummary.cohortSize} charts, `
-            + `${report.gapCatalog.length} documented gaps, 0 invariant violations, digest=${report.reportDigest.slice(0, 16)}...)`
+            + `${report.cohortSummary.privateGapCount} private gaps, `
+            + `${report.cohortSummary.anti1SharedRuntimeGapCount} Anti 1 shared-runtime gaps, `
+            + `0 invariant violations, digest=${report.reportDigest.slice(0, 16)}...)`
         );
         return;
     }
@@ -313,7 +335,8 @@ function main() {
     fs.writeFileSync(REPORT_PATH, serialized, 'utf8');
     console.log(
         `Generated ${path.relative(REPO_ROOT, REPORT_PATH)} `
-        + `(${report.cohortSummary.cohortSize} charts, ${report.gapCatalog.length} gaps, digest=${report.reportDigest.slice(0, 16)}...)`
+        + `(${report.cohortSummary.cohortSize} charts, ${report.cohortSummary.privateGapCount} private gaps, `
+        + `${report.cohortSummary.anti1SharedRuntimeGapCount} Anti 1 shared-runtime gaps, digest=${report.reportDigest.slice(0, 16)}...)`
     );
 }
 

@@ -224,13 +224,16 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     assert.equal(r2.countervailingAudit.polarityCounts.mixed, 1);
     assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 7);
     assert.equal(r2.countervailingAudit.adversePreservation.allAdverseUnitsPreserved, true);
+    assert.equal(r2.countervailingAudit.countervailingCoverage.privateCountervailingRemediated, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 0);
     assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 7);
     assert.ok(r2.countervailingAudit.countervailingCoverage.nonMenhTptcCountervailingPalaces.length > 0);
+    assert.equal(r2.privateGapCodes.length, 0);
+    assert.ok(r2.anti1SharedRuntimeGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY));
     assert.ok(r2.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY));
 });
 
-test('5: cross-school attribution, D-2/D-4/D-5 hold propagation, and live-authority sync drift detection', () => {
+test('5: cross-school attribution, D-2/D-4/D-5 hold propagation, and Wave 14 live-authority sync verification', () => {
     const c2 = DEFAULT_WAVE12_AUDIT_COHORT[1];
     const res = auditM6M7ConsistencyOnChart(c2.input, { viewDate: c2.viewDate });
     assert.equal(res.ok, true);
@@ -250,10 +253,14 @@ test('5: cross-school attribution, D-2/D-4/D-5 hold propagation, and live-author
     assert.equal(cs.isolation.bridgeIsolated, true);
     assert.equal(cs.isolation.pipelineGovernanceOk, true);
 
-    // Must detect genuine default-hub authority drift while confirming genuine holds stay NOT_ADOPTED
+    // Wave 14: live V3 authority syncs cleanly while CLOSED_DEFAULT experimental envelope and genuine holds stay closed
     assert.ok(cs.authorityParity.liveV3ActiveDecisionCount >= 20);
-    assert.equal(cs.authorityParity.driftedDomainCount, 4);
-    assert.ok(res.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT));
+    assert.equal(cs.authorityParity.closedEnvelopePreserved, true);
+    assert.equal(cs.authorityParity.unadoptedHoldsRemainBlocked, true);
+    assert.equal(cs.authorityParity.liveAuthoritySynced, true);
+    assert.equal(cs.authorityParity.driftedDomainCount, 0);
+    assert.equal(res.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT), false);
+    assert.equal(res.privateGapCodes.length, 0);
 });
 
 test('6: temporal uncertainty propagation under D-7 (Dai Van, Tieu Van, Luu Thai Tue, Luu Nien, Tet boundary, leap month)', () => {
@@ -264,13 +271,18 @@ test('6: temporal uncertainty propagation under D-7 (Dai Van, Tieu Van, Luu Thai
     assert.equal(leapRes.temporalBoundaryAudit.d7HoldAndPresentation.d7HoldEnforced, true);
     assert.equal(leapRes.temporalBoundaryAudit.d7HoldAndPresentation.zeroTemporalProse, true);
     assert.equal(leapRes.temporalBoundaryAudit.d7HoldAndPresentation.datedEventProblemsCount, 0);
+    assert.equal(leapRes.temporalBoundaryAudit.crossEngineParity.pilotProjectionsComplete, true);
     assert.equal(leapRes.temporalBoundaryAudit.calendarUncertaintyDisclosures.natalInDays1To14LeapWindow, true);
+    assert.equal(leapRes.temporalBoundaryAudit.calendarUncertaintyDisclosures.pilotDv1CanonicalStatus, 'UNSUPPORTED_CONVENTION');
+    assert.equal(leapRes.temporalBoundaryAudit.calendarUncertaintyDisclosures.vocabularyBridgeVerified, true);
+    assert.equal(leapRes.temporalBoundaryAudit.calendarUncertaintyDisclosures.privateBridgeD7MirrorOk, true);
     assert.equal(leapRes.temporalBoundaryAudit.verifiedPositions.daiVanClassicalDv1.branchId, null);
     assert.equal(leapRes.temporalBoundaryAudit.verifiedPositions.luuNienGeneric.resolution, 'UNRESOLVED');
     assert.equal(leapRes.temporalBoundaryAudit.verifiedPositions.luuNienGeneric.branchId, null);
-    assert.ok(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT));
-    assert.ok(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS));
-    assert.ok(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT));
+    assert.equal(leapRes.privateGapCodes.length, 0);
+    assert.ok(leapRes.anti1SharedRuntimeGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT));
+    assert.equal(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS), false);
+    assert.equal(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT), false);
 
     // 6b. 1984 UTC+7/UTC+8 sensitive window disclosure
     const utcCase = DEFAULT_WAVE12_AUDIT_COHORT[4];
@@ -304,6 +316,13 @@ test('7: 7-chart cohort audit matches committed Wave 12 m6m7-consistency-report.
     assert.equal(committed.cohortSummary.cohortSize, DEFAULT_WAVE12_AUDIT_COHORT.length);
     assert.equal(committed.cohortSummary.allInvariantsPassed, true);
     assert.equal(committed.cohortSummary.totalInvariantViolations, 0);
+    assert.equal(committed.cohortSummary.privateGapCount, 0);
+    assert.equal(committed.cohortSummary.anti1SharedRuntimeGapCount, 2);
+    assert.deepEqual(committed.cohortSummary.distinctPrivateGapCodesFound, []);
+    assert.deepEqual(committed.cohortSummary.distinctAnti1SharedRuntimeGapCodesFound, [
+        KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
+        KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
+    ]);
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D2, 'NOT_ADOPTED');
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D4, 'NOT_ADOPTED');
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D5, 'NOT_ADOPTED');

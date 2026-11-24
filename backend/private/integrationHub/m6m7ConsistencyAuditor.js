@@ -89,6 +89,20 @@ export const KNOWN_M6M7_GAP_CODES = Object.freeze({
     TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT: 'GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT',
 });
 
+export const M6M7_GAP_OWNER_SCOPES = Object.freeze({
+    [KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT]: 'ANTI1_SHARED_RUNTIME',
+    [KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT]: 'PRIVATE_INTEGRATION_HUB',
+    [KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS]: 'PRIVATE_INTEGRATION_HUB',
+    [KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY]: 'ANTI1_SHARED_RUNTIME',
+    [KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT]: 'PRIVATE_INTEGRATION_HUB',
+});
+
+export const REMEDIATED_PRIVATE_GAP_CODES = Object.freeze([
+    KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT,
+    KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS,
+    KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT,
+]);
+
 export const DEFAULT_WAVE12_AUDIT_COHORT = Object.freeze([
     Object.freeze({
         caseId: 'W12-C01-SAME-PALACE-COUNTERVAILING',
@@ -719,19 +733,61 @@ function auditCountervailingAndPolarity(syn, bridge, pipeline) {
 
     const chartWideCountervailing = buildSectionCountervailingPairs('chartWideAll12Palaces', allServedUnits);
 
-    // Check genuine gap: palace-level / Menh-only section views miss non-Menh TPTC or chart-wide countervailing pairs
-    const hasScopeAsymmetry = (
+    // Verify Wave 14 private-layer countervailing enrichment in m6EvidenceBridge
+    const bridgeCv = bridge?.linkageDimensions?.countervailingEvidence ?? null;
+    const bridgeTptcByPalace = bridgeCv?.tamPhuongTuChinhCountervailingByPalace ?? null;
+    const privateTptcComplete = Boolean(
+        bridgeTptcByPalace
+        && PALACE_FUNCTION_ORDER.every((fn) => {
+            const entry = bridgeTptcByPalace[fn];
+            return Boolean(
+                entry
+                && entry.focalFunctionId === fn
+                && entry.netting === false
+                && entry.winner === null
+                && entry.bothSidesKept === true
+                && entry.numericScore === null
+            );
+        })
+    );
+    const privateChartWidePairsOk = Boolean(
+        Array.isArray(bridgeCv?.chartWideCountervailingPairs)
+        && bridgeCv.chartWideCountervailingPairs.length === chartWideCountervailing.countervailingPairs.length
+        && bridgeCv.adverseUnitPreservation?.zeroDroppedAdverseUnits === true
+    );
+    const privateCountervailingRemediated = privateTptcComplete && privateChartWidePairsOk;
+    if (!privateCountervailingRemediated) {
+        violations.push('PRIVATE_COUNTERVAILING_ENRICHMENT_MISSING');
+    }
+
+    // Check Anti 1-owned shared-runtime gap: palace-level / Menh-only section views miss non-Menh TPTC or chart-wide pairs
+    // until Anti 1 applies anti1-shared-synthesis-m6m7.patch
+    const sharedUc = syn.wholeChart?.unresolvedAndCountervailing ?? null;
+    const sharedHasAll12Tptc = Boolean(
+        sharedUc?.tamPhuongTuChinhByPalace
+        && PALACE_FUNCTION_ORDER.every((fn) => sharedUc.tamPhuongTuChinhByPalace[fn]?.focalFunctionId === fn)
+    );
+    const sharedHasChartWidePairs = Boolean(
+        Array.isArray(sharedUc?.chartWideCountervailingPairs)
+        && sharedUc.chartWideCountervailingPairs.length === chartWideCountervailing.countervailingPairs.length
+    );
+    const rawScopeAsymmetry = (
         (palaceCountervailingGroups.length === 0 && chartWideCountervailing.countervailingPairs.length > 0)
         || nonMenhTptcCountervailingPalaces.length > 0
         || (chartWideCountervailing.countervailingPairs.length > wave5CountervailingPairs.length)
     );
+    const hasScopeAsymmetry = rawScopeAsymmetry && !(sharedHasAll12Tptc && sharedHasChartWidePairs);
     if (hasScopeAsymmetry) {
         gaps.push({
             gapCode: KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
+            ownerScope: 'ANTI1_SHARED_RUNTIME',
+            privateLayerRemediated: privateCountervailingRemediated,
             severity: 'MEDIUM',
             domain: 'M6_COUNTERVAILING_PRESERVATION',
-            summary: 'Palace-level countervailingGroups and Menh-only wave5 section countervailing omit non-Menh Tam Phuong Tu Chinh or chart-wide favourable-vs-adverse pairs.',
+            summary: 'Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing omits non-Menh Tam Phuong Tu Chinh or chart-wide countervailing pairs (remediated in private m6EvidenceBridge; awaiting Anti 1 handoff patch).',
             evidence: {
+                ownerScope: 'ANTI1_SHARED_RUNTIME',
+                privateLayerRemediated: privateCountervailingRemediated,
                 palaceLevelGroupCount: palaceCountervailingGroups.length,
                 wave5SectionPairCount: wave5CountervailingPairs.length,
                 nonMenhTptcCountervailingPalaces,
@@ -780,6 +836,8 @@ function auditCountervailingAndPolarity(syn, bridge, pipeline) {
             palaceLevelGroupCount: palaceCountervailingGroups.length,
             palaceLevelFunctionIds: palaceCountervailingGroups.map((g) => g.functionId),
             wave5SectionPairCount: wave5CountervailingPairs.length,
+            privateCountervailingRemediated,
+            sharedRuntimeCountervailingSynced: sharedHasAll12Tptc && sharedHasChartWidePairs,
             all12TptcCountervailing,
             nonMenhTptcCountervailingPalaces,
             chartWideCountervailing,
@@ -868,34 +926,92 @@ function auditCrossSchoolAndAuthorityBoundaries(chart, syn, bridge, pipeline, v3
     );
     if (!isolationOk) violations.push('M6_ENVELOPE_ISOLATION_BREACH');
 
-    // 3.4 Genuine Gap Detection: Live V3 runtime active decisions vs default private hub authorityContext
+    // 3.4 Wave 14 Live V3 Authority Sync Verification (closed envelope preserved + effectiveDomainStatus synchronized)
     const liveActiveDecisions = Array.isArray(v3Runtime.activeDecisionIds?.())
         ? [...v3Runtime.activeDecisionIds()].sort()
         : [];
-    const activeSet = new Set(liveActiveDecisions);
+    const canonicalActiveSet = new Set(
+        Array.isArray(defaultV3Release.activeDecisionIds?.()) ? defaultV3Release.activeDecisionIds() : []
+    );
+    const verifiedActiveSet = new Set(liveActiveDecisions.filter((k) => canonicalActiveSet.has(k)));
     const hubAuth = bridge?.authorityContext ?? {};
-    const authorityParityChecks = [
-        { domainKey: 'd1', v3DecisionKey: DK.D1, v3Active: activeSet.has(DK.D1), hubStatus: hubAuth.d1 ?? 'MISSING' },
-        { domainKey: 'd3Natal', v3DecisionKey: DK.L10, v3Active: activeSet.has(DK.L10), hubStatus: hubAuth.d3Natal ?? 'MISSING' },
-        { domainKey: 'd8', v3DecisionKey: DK.D8_REG, v3Active: activeSet.has(DK.D8_REG), hubStatus: hubAuth.d8 ?? 'MISSING' },
-        { domainKey: 'd8a', v3DecisionKey: DK.D8A, v3Active: activeSet.has(DK.D8A), hubStatus: hubAuth.d8a ?? 'MISSING' },
-        { domainKey: 'd2', v3DecisionKey: DK.D2_STRUCT, v3Active: activeSet.has(DK.D2_STRUCT), hubStatus: hubAuth.d2 ?? 'MISSING' },
-        { domainKey: 'd4', v3DecisionKey: DK.D4_A, v3Active: activeSet.has(DK.D4_A), hubStatus: hubAuth.d4 ?? 'MISSING' },
-        { domainKey: 'd5', v3DecisionKey: 'MDC-D5/1#D5-VCD', v3Active: activeSet.has('MDC-D5/1#D5-VCD'), hubStatus: hubAuth.d5 ?? 'MISSING' },
-        { domainKey: 'd7', v3DecisionKey: DK.D7_LN1, v3Active: activeSet.has(DK.D7_LN1), hubStatus: hubAuth.d7 ?? 'MISSING' },
+    const bridgeEff = bridge?.effectiveDomainStatus ?? {};
+    const pipeEff = pipeline?.effectiveDomainStatus ?? {};
+    const blockerDomains = new Set(
+        (bridge?.linkageDimensions?.unknownPropagation?.missingAuthorityBlockers ?? []).map((b) => b.domainKey ?? b.domain)
+    );
+
+    const closedEnvelopePreserved = Boolean(
+        bridge?.authorityMode === 'CLOSED_DEFAULT'
+        && bridge?.experimentalStructuralEnvelope?.authorityMode === 'CLOSED_DEFAULT'
+        && ['d2', 'd4', 'd5', 'd7'].every((k) => hubAuth[k] === 'NOT_ADOPTED')
+    );
+    if (!closedEnvelopePreserved) {
+        violations.push('EXPERIMENTAL_CLOSED_ENVELOPE_BREACH');
+    }
+
+    const unadoptedHoldsRemainBlocked = ['d2', 'd4', 'd5', 'd7'].every(
+        (k) => bridgeEff[k] === 'NOT_ADOPTED'
+            && (!pipeline || pipeEff[k] === 'NOT_ADOPTED')
+            && blockerDomains.has(k)
+    );
+    if (!unadoptedHoldsRemainBlocked) {
+        violations.push('UNADOPTED_DOMAIN_HOLD_RELAXED');
+    }
+
+    const authorityParitySpec = [
+        { domainKey: 'd1', v3DecisionKey: DK.D1 },
+        { domainKey: 'd3Natal', v3DecisionKey: DK.L10 },
+        { domainKey: 'd8', v3DecisionKey: DK.D8_REG },
+        { domainKey: 'd8a', v3DecisionKey: DK.D8A },
+        { domainKey: 'p2br', v3DecisionKey: DK.P2_BR },
+        { domainKey: 'p2sets', v3DecisionKey: DK.P2_SISHA },
+        { domainKey: 'supctx', v3DecisionKey: DK.SUP_EX1 },
+        { domainKey: 'd2', v3DecisionKey: DK.D2_STRUCT },
+        { domainKey: 'd4', v3DecisionKey: DK.D4_A },
+        { domainKey: 'd5', v3DecisionKey: 'MDC-D5/1#D5-VCD' },
+        { domainKey: 'd7', v3DecisionKey: DK.D7_LN1 },
     ];
-    const driftedAuthorityDomains = authorityParityChecks.filter((row) => row.v3Active && row.hubStatus !== 'ADOPTED');
+    const authorityParityChecks = authorityParitySpec.map(({ domainKey, v3DecisionKey }) => {
+        const v3Active = verifiedActiveSet.has(v3DecisionKey);
+        const effectiveBridgeStatus = bridgeEff[domainKey] ?? 'MISSING';
+        const effectivePipelineStatus = pipeline ? (pipeEff[domainKey] ?? 'MISSING') : effectiveBridgeStatus;
+        const misreportedAsNotAdoptedBlocker = v3Active && blockerDomains.has(domainKey);
+        return {
+            domainKey,
+            v3DecisionKey,
+            v3Active,
+            closedEnvelopeStatus: hubAuth[domainKey] ?? 'NOT_ADOPTED',
+            effectiveBridgeStatus,
+            effectivePipelineStatus,
+            misreportedAsNotAdoptedBlocker,
+        };
+    });
+    const isAdoptedStatus = (st) => st === 'ADOPTED' || st === 'PARTIALLY_ADOPTED';
+    const driftedAuthorityDomains = authorityParityChecks.filter((row) => (
+        (row.v3Active && (
+            !isAdoptedStatus(row.effectiveBridgeStatus)
+            || row.effectivePipelineStatus !== row.effectiveBridgeStatus
+            || row.misreportedAsNotAdoptedBlocker
+        ))
+        || (!row.v3Active && (
+            row.effectiveBridgeStatus !== 'NOT_ADOPTED'
+            || row.effectivePipelineStatus !== 'NOT_ADOPTED'
+        ))
+    ));
     if (driftedAuthorityDomains.length > 0) {
         gaps.push({
             gapCode: KNOWN_M6M7_GAP_CODES.M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            privateLayerRemediated: false,
             severity: 'HIGH',
             domain: 'M6_AUTHORITY_SYNC',
-            summary: 'Live V3 runtime reports owner-adopted decisions (D-1, D-3 natal, D-8, D-8a) as ACTIVE, while default-mode m6EvidenceBridge / wholeChartPipeline hub runs CLOSED_DEFAULT and flags them as NOT_ADOPTED blockers. Genuine holds (D-2, D-4, D-5, D-7) remain NOT_ADOPTED in both.',
+            summary: 'Live V3 runtime active decisions are out of sync with m6EvidenceBridge / wholeChartPipeline effectiveDomainStatus or missingAuthorityBlockers.',
             evidence: {
                 liveV3ActiveDecisionCount: liveActiveDecisions.length,
                 hubAuthorityMode: bridge?.authorityMode ?? null,
                 driftedDomains: driftedAuthorityDomains,
-                genuineHoldsStillClosed: ['d2', 'd4', 'd5', 'd7'].every((k) => hubAuth[k] === 'NOT_ADOPTED'),
+                genuineHoldsStillClosed: unadoptedHoldsRemainBlocked,
             },
         });
     }
@@ -954,7 +1070,12 @@ function auditCrossSchoolAndAuthorityBoundaries(chart, syn, bridge, pipeline, v3
         },
         authorityParity: {
             liveV3ActiveDecisionCount: liveActiveDecisions.length,
+            verifiedActiveDecisionCount: verifiedActiveSet.size,
             hubAuthorityMode: bridge?.authorityMode ?? null,
+            experimentalAuthorityMode: bridge?.experimentalStructuralEnvelope?.authorityMode ?? null,
+            closedEnvelopePreserved,
+            unadoptedHoldsRemainBlocked,
+            liveAuthoritySynced: driftedAuthorityDomains.length === 0,
             checks: authorityParityChecks,
             driftedDomainCount: driftedAuthorityDomains.length,
         },
@@ -977,7 +1098,7 @@ function branchIdFromName(branchName) {
     return idx >= 1 && idx <= 12 ? idx : null;
 }
 
-function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nominalAge) {
+function auditTemporalBoundariesAndUncertainty(chart, birth, syn, bridge, viewDate, nominalAge) {
     const violations = [];
     const gaps = [];
 
@@ -1049,18 +1170,35 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
     if (!annualTuHoaBlocked) violations.push('ANNUAL_TU_HOA_NOT_BLOCKED');
     if (!zeroTemporalProse) violations.push('TEMPORAL_PROSE_OR_HOLD_BREACH');
 
-    // 4.3 Genuine Gap Detection #A: D-7 authority key drift inside releasedSynthesisSections.js
+    // 4.3 Genuine Gap Detection #A: D-7 authority key drift inside Anti 1 shared runtime releasedSynthesisSections.js
     const temporalBoundaryKey = syn.temporalBoundary?.d7AuthorityKey ?? null;
     const temporalReadinessKey = syn.wholeChart?.temporalReadiness?.luuThaiTuePointer?.decision ?? null;
     const domainD7Key = syn.wholeChart?.domain?.d7?.decision ?? null;
     const canonicalD7Key = DK.D7_LN1;
+    const privateBridgeD7MirrorOk = Boolean(
+        bridge?.d7AuthorityKey === canonicalD7Key
+        && bridge?.d7Adopted === false
+        && bridge?.d7CanonicalMirror?.d7AuthorityKey === canonicalD7Key
+        && bridge?.d7CanonicalMirror?.d7Adopted === false
+        && bridge?.linkageDimensions?.unknownPropagation?.d7AuthorityKey === canonicalD7Key
+        && bridge?.linkageDimensions?.unknownPropagation?.d7Adopted === false
+    );
+    if (!privateBridgeD7MirrorOk) {
+        violations.push('PRIVATE_D7_CANONICAL_MIRROR_BREACH');
+    }
     if (temporalBoundaryKey !== canonicalD7Key) {
         gaps.push({
             gapCode: KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
+            ownerScope: 'ANTI1_SHARED_RUNTIME',
+            privateLayerRemediated: privateBridgeD7MirrorOk,
             severity: 'MEDIUM',
             domain: 'M6_M7_AUTHORITY_CONTRACT',
-            summary: 'releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, and wholeChart.temporalReadiness.',
+            summary: 'Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).',
             evidence: {
+                ownerScope: 'ANTI1_SHARED_RUNTIME',
+                privateLayerRemediated: privateBridgeD7MirrorOk,
+                bridgeCanonicalD7Key: bridge?.d7AuthorityKey ?? null,
+                bridgeD7Adopted: bridge?.d7Adopted ?? null,
                 temporalBoundaryKey,
                 temporalReadinessKey,
                 domainD7Key,
@@ -1069,7 +1207,7 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
         });
     }
 
-    // 4.4 Cross-engine position parity & Genuine Gap Detection #B: temporalPilot projection drops
+    // 4.4 Cross-engine position parity & Wave 14 verification of temporalPilot projection fields
     const dvLayer = teval?.layers.find((l) => l.layerId === 'DAI_VAN') ?? null;
     const tvLayer = teval?.layers.find((l) => l.layerId === 'TIEU_VAN') ?? null;
     const lttLayer = teval?.layers.find((l) => l.layerId === 'LUU_THAI_TUE') ?? null;
@@ -1102,34 +1240,40 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
     if (!tieuVanMatchesTeval) violations.push('TIEU_VAN_CROSS_ENGINE_MISMATCH');
     if (!luuThaiTueMatchesTeval) violations.push('LUU_THAI_TUE_CROSS_ENGINE_MISMATCH');
 
-    // Inspect temporalPilot projection drop defects
+    // Inspect temporalPilot projection parity (remediated in Wave 14)
     const pilotSummaryCandidates = (pilot?.luuNienPointer?.b3TemporalEvaluation?.layers ?? [])
         .flatMap((l) => (l.candidates ?? []).map((c) => ({
             layerId: l.layerId,
             sourceProfileId: c.sourceProfileId,
             hasPhysicalBranch: Boolean(c.physicalBranch),
             pilotNatalFunctionAtBranch: c.natalFunctionAtBranch ?? null,
+            pilotNatalFunctionMapping: c.natalFunctionMapping ?? null,
         })));
     const droppedNatalFunctionCount = pilotSummaryCandidates.filter(
-        (c) => c.hasPhysicalBranch && c.pilotNatalFunctionAtBranch === null
+        (c) => c.hasPhysicalBranch && (c.pilotNatalFunctionAtBranch === null || c.pilotNatalFunctionMapping === null)
     ).length;
     const dv1SelectedBranchIdDropped = Boolean(
-        dv1CapBranchId !== null && dv1Pilot?.classicalMajorPeriodResult?.selectedBranchId === null
+        (dv1Pilot?.classicalMajorPeriodResult?.selectedBranchId ?? null) !== dv1CapBranchId
     );
     const dv4SelectedBranchIdDropped = Boolean(
-        dv4CapBranchId !== null && dv4Pilot?.modernMajorPeriodResult?.selectedBranchId === null
+        (dv4Pilot?.modernMajorPeriodResult?.selectedBranchId ?? null) !== dv4CapBranchId
     );
     const dv4StartEndAgesDropped = Boolean(
         dv4CapBranchId !== null
-        && (dv4Pilot?.modernMajorPeriodResult?.startAge === null || dv4Pilot?.modernMajorPeriodResult?.endAge === null)
+        && (
+            !Number.isSafeInteger(dv4Pilot?.modernMajorPeriodResult?.startAge)
+            || !Number.isSafeInteger(dv4Pilot?.modernMajorPeriodResult?.endAge)
+        )
     );
 
     if (dv1SelectedBranchIdDropped || dv4SelectedBranchIdDropped || dv4StartEndAgesDropped || droppedNatalFunctionCount > 0) {
         gaps.push({
             gapCode: KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            privateLayerRemediated: false,
             severity: 'MEDIUM',
             domain: 'M7_TEMPORAL_PROJECTION',
-            summary: 'temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers and drops natalFunctionMapping (reads natalFunctionAtBranch) inside b3TemporalEvaluation summary; verified positions are reconstructed from capabilityAtEvaluatedAge and temporalEvaluation.',
+            summary: 'temporalPilot drops selectedBranchId/startAge/endAge on Dai Van direct result wrappers or drops natalFunctionMapping inside b3TemporalEvaluation summary.',
             evidence: {
                 dv1SelectedBranchIdDropped,
                 dv4SelectedBranchIdDropped,
@@ -1139,24 +1283,41 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
         });
     }
 
-    // Check leap-month status vocabulary divergence between temporalPilot (BLOCKED) and temporalEvaluation (UNSUPPORTED_CONVENTION)
+    // Check leap-month status vocabulary normalization between temporalPilot and temporalEvaluation
     const isLeapDays1To14 = Boolean(chart.lunar?.isLeapMonth && chart.lunar?.lunarDay < 15);
+    const pilotDv1CanonicalStatus = dv1Pilot?.classicalMajorPeriodResult?.canonicalCalculationStatus ?? null;
+    const vocabBridge = pilot?.natalAnchor?.calendarBoundaryCertainty?.leapMonthDay15Sensitivity?.calendarUncertaintyVocabularyBridge ?? null;
+    const vocabularyBridgeVerified = Boolean(
+        vocabBridge
+        && vocabBridge.pilotToEvaluationEquivalence === 'BLOCKED <-> UNSUPPORTED_CONVENTION'
+        && vocabBridge.conventionResolvedSilently === false
+        && vocabBridge.statusMappings?.LEAP_MONTH_NATAL_CONVENTION_CONFLICT?.pilotDirectStatus === 'BLOCKED'
+        && vocabBridge.statusMappings?.LEAP_MONTH_NATAL_CONVENTION_CONFLICT?.canonicalCalculationStatus === 'UNSUPPORTED_CONVENTION'
+    );
     if (
         isLeapDays1To14
-        && dv1Pilot?.classicalMajorPeriodResult?.status === 'BLOCKED'
-        && dv1Teval?.calculationStatus === 'UNSUPPORTED_CONVENTION'
+        && (
+            pilotDv1CanonicalStatus !== dv1Teval?.calculationStatus
+            || !vocabularyBridgeVerified
+            || dv1Pilot?.classicalMajorPeriodResult?.status !== 'BLOCKED'
+            || dv1Pilot?.classicalMajorPeriodResult?.selectedBranchId !== null
+        )
     ) {
         gaps.push({
             gapCode: KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT,
+            ownerScope: 'PRIVATE_INTEGRATION_HUB',
+            privateLayerRemediated: false,
             severity: 'LOW',
             domain: 'M7_TEMPORAL_UNCERTAINTY',
-            summary: 'Natal leap-month days 1..14 classical Dai Van block uses status BLOCKED in temporalPilot vs UNSUPPORTED_CONVENTION in temporalEvaluation (both fail closed with null branch).',
+            summary: 'Natal leap-month days 1..14 classical Dai Van status lacks normalized canonicalCalculationStatus or calendarUncertaintyVocabularyBridge.',
             evidence: {
                 natalLunarMonth: chart.lunar.lunarMonth,
                 natalLunarDay: chart.lunar.lunarDay,
                 natalIsLeapMonth: true,
-                pilotDv1Status: dv1Pilot.classicalMajorPeriodResult.status,
-                tevalDv1Status: dv1Teval.calculationStatus,
+                pilotDv1Status: dv1Pilot?.classicalMajorPeriodResult?.status ?? null,
+                pilotDv1CanonicalStatus,
+                tevalDv1Status: dv1Teval?.calculationStatus ?? null,
+                vocabularyBridgeVerified,
             },
         });
     }
@@ -1183,6 +1344,8 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
             branchId: dv4TevalBranchId,
             branchName: dv4TevalBranchId ? DIA_CHI[dv4TevalBranchId] : null,
             natalFunctionId: dv4Teval?.natalFunctionMapping?.functionId ?? palaceFnAtBranch(dv4TevalBranchId),
+            startAge: dv4Pilot?.modernMajorPeriodResult?.startAge ?? null,
+            endAge: dv4Pilot?.modernMajorPeriodResult?.endAge ?? null,
             decadeStem: dv4Pilot?.capabilityAtEvaluatedAge?.decadeStem ?? null,
         },
         tieuVanModernTv3: {
@@ -1232,6 +1395,9 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
         daiVanStartAgeDivergesAtAge: Boolean(
             pilot?.daiVanPointer?.namedCandidates?.START_AGE_CUC_MINUS_1_ALTERNATIVE?.divergesAtEvaluatedAge
         ),
+        pilotDv1CanonicalStatus,
+        vocabularyBridgeVerified,
+        privateBridgeD7MirrorOk,
         evaluatedNominalAge: pilot?.daiVanPointer?.evaluatedNominalAge ?? null,
     };
 
@@ -1255,6 +1421,10 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, viewDate, nomi
             dv4CapabilityMatchesTeval,
             tieuVanMatchesTeval,
             luuThaiTueMatchesTeval,
+            pilotProjectionsComplete: !dv1SelectedBranchIdDropped
+                && !dv4SelectedBranchIdDropped
+                && !dv4StartEndAgesDropped
+                && droppedNatalFunctionCount === 0,
             allCorePositionsAligned: dv1CapabilityMatchesTeval && dv4CapabilityMatchesTeval && tieuVanMatchesTeval && luuThaiTueMatchesTeval,
         },
         verifiedPositions,
@@ -1320,7 +1490,10 @@ export function auditM6M7ConsistencyOnChart(birthInput, options = undefined) {
     }
 
     const pipeline = extracted.includeWholeChartPipeline
-        ? evaluateWholeChartPipeline(chart, extracted.schoolProfileId ? { schoolProfileId: extracted.schoolProfileId } : {})
+        ? evaluateWholeChartPipeline(chart, {
+            ...(extracted.schoolProfileId ? { schoolProfileId: extracted.schoolProfileId } : {}),
+            v3Runtime: extracted.v3Runtime,
+        })
         : null;
 
     const structuralLinkageAudit = auditStructuralLinkage(chart, birth, syn, bridge, extracted.v3Runtime);
@@ -1330,6 +1503,7 @@ export function auditM6M7ConsistencyOnChart(birthInput, options = undefined) {
         chart,
         birth,
         syn,
+        bridge,
         extracted.viewDate,
         extracted.nominalAge,
     );
@@ -1339,6 +1513,8 @@ export function auditM6M7ConsistencyOnChart(birthInput, options = undefined) {
         ...crossSchoolAndAuthorityAudit.gaps,
         ...temporalBoundaryAudit.gaps,
     ];
+    const privateGaps = detectedGaps.filter((g) => g.ownerScope !== 'ANTI1_SHARED_RUNTIME');
+    const anti1SharedRuntimeGaps = detectedGaps.filter((g) => g.ownerScope === 'ANTI1_SHARED_RUNTIME');
     const invariantViolations = [
         ...structuralLinkageAudit.violations,
         ...countervailingAudit.violations,
@@ -1381,6 +1557,8 @@ export function auditM6M7ConsistencyOnChart(birthInput, options = undefined) {
         temporalBoundaryAudit,
         detectedGaps,
         detectedGapCodes: sortedUnique(detectedGaps.map((g) => g.gapCode)),
+        privateGapCodes: sortedUnique(privateGaps.map((g) => g.gapCode)),
+        anti1SharedRuntimeGapCodes: sortedUnique(anti1SharedRuntimeGaps.map((g) => g.gapCode)),
         invariantViolations,
     };
 
@@ -1438,6 +1616,8 @@ export function auditM6M7CohortConsistency(cohort = DEFAULT_WAVE12_AUDIT_COHORT,
 
     const cases = [];
     const gapFrequency = {};
+    const privateGapFrequency = {};
+    const anti1SharedRuntimeGapFrequency = {};
     const allServedUnitIds = new Set();
     const allServedPalaces = new Set();
     let totalInvariantViolations = 0;
@@ -1458,6 +1638,12 @@ export function auditM6M7CohortConsistency(cohort = DEFAULT_WAVE12_AUDIT_COHORT,
         }
         for (const code of audit.detectedGapCodes ?? []) {
             gapFrequency[code] = (gapFrequency[code] ?? 0) + 1;
+        }
+        for (const code of audit.privateGapCodes ?? []) {
+            privateGapFrequency[code] = (privateGapFrequency[code] ?? 0) + 1;
+        }
+        for (const code of audit.anti1SharedRuntimeGapCodes ?? []) {
+            anti1SharedRuntimeGapFrequency[code] = (anti1SharedRuntimeGapFrequency[code] ?? 0) + 1;
         }
         for (const u of audit.structuralLinkageAudit?.runtimeGrounding?.units ?? []) {
             allServedUnitIds.add(u.unitId);
@@ -1487,10 +1673,15 @@ export function auditM6M7CohortConsistency(cohort = DEFAULT_WAVE12_AUDIT_COHORT,
             allTemporalPositionsAligned: Boolean(audit.temporalBoundaryAudit?.crossEngineParity?.allCorePositionsAligned),
             verifiedPositions: audit.temporalBoundaryAudit?.verifiedPositions ?? null,
             detectedGapCodes: audit.detectedGapCodes ?? [],
+            privateGapCodes: audit.privateGapCodes ?? [],
+            anti1SharedRuntimeGapCodes: audit.anti1SharedRuntimeGapCodes ?? [],
             detectedGaps: audit.detectedGaps ?? [],
             invariantViolations: audit.invariantViolations ?? [],
         });
     }
+
+    const distinctPrivateGapCodesFound = Object.keys(privateGapFrequency).sort();
+    const distinctAnti1SharedRuntimeGapCodesFound = Object.keys(anti1SharedRuntimeGapFrequency).sort();
 
     const summary = {
         cohortSize: cases.length,
@@ -1502,6 +1693,11 @@ export function auditM6M7CohortConsistency(cohort = DEFAULT_WAVE12_AUDIT_COHORT,
         allHoldsPreserved: cases.every((c) => c.d2HoldPreserved && c.d4HoldPreserved && c.d5HoldPreserved && c.d7HoldEnforced),
         zeroDatedEventProblems: cases.every((c) => c.datedEventProblemsCount === 0),
         allTemporalPositionsAligned: cases.every((c) => c.allTemporalPositionsAligned),
+        privateGapCount: distinctPrivateGapCodesFound.length,
+        anti1SharedRuntimeGapCount: distinctAnti1SharedRuntimeGapCodesFound.length,
+        distinctPrivateGapCodesFound,
+        distinctAnti1SharedRuntimeGapCodesFound,
+        remediatedPrivateGapCodes: [...REMEDIATED_PRIVATE_GAP_CODES],
         gapFrequency: canonicalSort(gapFrequency),
         distinctGapCodesFound: Object.keys(gapFrequency).sort(),
     };

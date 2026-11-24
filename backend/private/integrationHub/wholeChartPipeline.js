@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { branchIndexRelations } from '../../src/engine/palaceRelation.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
 import { evaluateFormationBatch } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
@@ -752,6 +753,175 @@ function validateNormalizedChartStructure(chart) {
     return { valid: true, reasonCode: null };
 }
 
+const NEVER_ACTIVATED_HOLD_PREFIXES = Object.freeze([
+    'MDC-D2/',
+    'D2-FORMATION-AUTHORITY/',
+    'MDC-D4/',
+    'D4-SYNTHESIS-METHOD/',
+    'MDC-D5/',
+    'D5-VCD-BORROWING/',
+    'MDC-D7/',
+]);
+
+const P2SETS_DECISION_KEYS = Object.freeze([
+    DK.P2_JI,
+    DK.P2_SISHA,
+    DK.P2_SHA,
+    DK.P2_XIANGSHENG_ZHI,
+    DK.P2_HAO,
+    DK.P2_KONG,
+    DK.P2_KIAN,
+    DK.P2_J2_604,
+    DK.P2_RECIPROCAL,
+]);
+
+function isForbiddenHoldDecisionKey(key) {
+    return typeof key === 'string' && NEVER_ACTIVATED_HOLD_PREFIXES.some((prefix) => key.startsWith(prefix));
+}
+
+let cachedVerifiedLiveAdoptedSet = null;
+function getVerifiedLiveAdoptedDecisionSet() {
+    if (!cachedVerifiedLiveAdoptedSet) {
+        const raw = defaultV3Release.activeDecisionIds?.() ?? [];
+        const clean = Array.isArray(raw)
+            ? raw.filter((k) => typeof k === 'string' && !isForbiddenHoldDecisionKey(k))
+            : [];
+        cachedVerifiedLiveAdoptedSet = new Set(clean);
+    }
+    return cachedVerifiedLiveAdoptedSet;
+}
+
+export function derivePipelineLiveV3AuthoritySync(
+    v3Runtime = defaultV3Release,
+    resolvedAuthority = AUTHORITY_CONTEXT,
+    { claimRejected = false, simulated = false, authorityMode = 'CLOSED_DEFAULT' } = {}
+) {
+    const verifiedMasterSet = getVerifiedLiveAdoptedDecisionSet();
+    const verifiedSet = new Set();
+    const rejectedSet = new Set();
+    let syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
+
+    if (claimRejected) {
+        syncStatus = 'REJECTED_CALLER_SPOOF';
+    } else if (
+        v3Runtime
+        && typeof v3Runtime === 'object'
+        && !types.isProxy(v3Runtime)
+    ) {
+        const fnDesc = Object.getOwnPropertyDescriptor(v3Runtime, 'activeDecisionIds');
+        if (fnDesc && Object.hasOwn(fnDesc, 'value') && typeof fnDesc.value === 'function') {
+            let reported = null;
+            try {
+                reported = fnDesc.value.call(v3Runtime);
+            } catch {
+                reported = null;
+            }
+            if (reported === null) {
+                syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
+            } else if (Array.isArray(reported) && !types.isProxy(reported)) {
+                for (let i = 0; i < reported.length; i += 1) {
+                    const elemDesc = Object.getOwnPropertyDescriptor(reported, i);
+                    if (!elemDesc || !Object.hasOwn(elemDesc, 'value')) continue;
+                    const key = elemDesc.value;
+                    if (typeof key !== 'string') {
+                        rejectedSet.add(String(key));
+                        continue;
+                    }
+                    if (!isForbiddenHoldDecisionKey(key) && verifiedMasterSet.has(key)) {
+                        verifiedSet.add(key);
+                    } else {
+                        rejectedSet.add(key);
+                    }
+                }
+                syncStatus = rejectedSet.size > 0
+                    ? 'SYNCED_WITH_UNVERIFIED_KEYS_STRIPPED'
+                    : 'SYNCED_WITH_VERIFIED_LIVE_V3_RUNTIME';
+            }
+        }
+    }
+
+    const liveDomainStatus = {
+        d1: verifiedSet.has(DK.D1) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d1DayNight: (verifiedSet.has(DK.D1) && verifiedSet.has(DK.DN_COMBINED)) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d2: 'NOT_ADOPTED',
+        d2Struct: 'NOT_ADOPTED',
+        d2Digest: 'NOT_ADOPTED',
+        d2Unit: 'NOT_ADOPTED',
+        d3: verifiedSet.has(DK.L10) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d3Natal: verifiedSet.has(DK.L10) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d3NonNatal: 'NOT_ADOPTED',
+        d4: 'NOT_ADOPTED',
+        d5: 'NOT_ADOPTED',
+        d6: (verifiedSet.has(DK.D6) || verifiedSet.has(DK.P2_D6_LABELS)) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d7: 'NOT_ADOPTED',
+        d8: verifiedSet.has(DK.D8_REG)
+            ? 'ADOPTED'
+            : (verifiedSet.has(DK.D8_L_AGREE) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        d8a: verifiedSet.has(DK.D8A) ? 'ADOPTED' : 'NOT_ADOPTED',
+        p2br: (verifiedSet.has(DK.P2_BR) && verifiedSet.has(DK.P2_BR_DN))
+            ? 'ADOPTED'
+            : (verifiedSet.has(DK.P2_BR) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        p2sets: P2SETS_DECISION_KEYS.every((k) => verifiedSet.has(k))
+            ? 'ADOPTED'
+            : (P2SETS_DECISION_KEYS.some((k) => verifiedSet.has(k)) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        supctx: (verifiedSet.has(DK.SUP_EX1) && verifiedSet.has(DK.SUP_ZONE) && verifiedSet.has(DK.SUP_SOLO))
+            ? 'ADOPTED'
+            : ([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG].some((k) => verifiedSet.has(k))
+                ? 'PARTIALLY_ADOPTED'
+                : 'NOT_ADOPTED'),
+        supbr: verifiedSet.has(DK.SUP_BR) ? 'ADOPTED' : 'NOT_ADOPTED',
+        supgrp: verifiedSet.has(DK.SUP_GRP) ? 'ADOPTED' : 'NOT_ADOPTED',
+        supset: [DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA].every((k) => verifiedSet.has(k))
+            ? 'ADOPTED'
+            : ([DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA].some((k) => verifiedSet.has(k)) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        sp01: 'NOT_ADOPTED',
+    };
+
+    const effectiveDomainStatus = {};
+    for (const [domainKey, liveSt] of Object.entries(liveDomainStatus)) {
+        if (liveSt === 'ADOPTED' || liveSt === 'PARTIALLY_ADOPTED') {
+            effectiveDomainStatus[domainKey] = liveSt;
+        } else if (simulated && resolvedAuthority?.[domainKey] === 'SIMULATED_INERT') {
+            effectiveDomainStatus[domainKey] = 'SIMULATED_INERT';
+        } else {
+            effectiveDomainStatus[domainKey] = 'NOT_ADOPTED';
+        }
+    }
+
+    const adoptedDomains = Object.entries(liveDomainStatus)
+        .filter(([, st]) => st === 'ADOPTED' || st === 'PARTIALLY_ADOPTED')
+        .map(([k]) => k)
+        .sort();
+    const unadoptedHoldDomains = Object.entries(effectiveDomainStatus)
+        .filter(([, st]) => st === 'NOT_ADOPTED')
+        .map(([k]) => k)
+        .sort();
+    const unadoptedHoldBlockers = unadoptedHoldDomains.map((k) => `${k.toUpperCase()}_NOT_ADOPTED`);
+
+    return {
+        liveV3AuthoritySync: Object.freeze({
+            syncStatus,
+            verifiedActiveDecisionCount: verifiedSet.size,
+            verifiedActiveDecisionIds: Object.freeze([...verifiedSet].sort()),
+            rejectedUnverifiedDecisionKeys: Object.freeze([...rejectedSet].sort()),
+            liveDomainStatus: Object.freeze(liveDomainStatus),
+            effectiveDomainStatus: Object.freeze({ ...effectiveDomainStatus }),
+            adoptedDomains: Object.freeze(adoptedDomains),
+            unadoptedHoldDomains: Object.freeze(unadoptedHoldDomains),
+            unadoptedHoldBlockers: Object.freeze(unadoptedHoldBlockers),
+            experimentalHubAuthorityMode: authorityMode,
+            d2Activated: false,
+            d4Activated: false,
+            d5Activated: false,
+            d7Activated: false,
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+        }),
+        effectiveDomainStatus: Object.freeze(effectiveDomainStatus),
+    };
+}
+
 function buildEmptyFailClosedReport({
     reasonCode,
     reasonCodes = [reasonCode],
@@ -760,6 +930,11 @@ function buildEmptyFailClosedReport({
     simulated = false,
     schoolProfileId = DEFAULT_V1_SCHOOL_PROFILE_ID,
 }) {
+    const closedSync = derivePipelineLiveV3AuthoritySync(null, AUTHORITY_CONTEXT, {
+        claimRejected: spoofedFlags.length > 0,
+        simulated,
+        authorityMode,
+    });
     const missingPrerequisites = Object.freeze([
         'D1_NOT_ADOPTED',
         'D2_NOT_ADOPTED',
@@ -784,6 +959,8 @@ function buildEmptyFailClosedReport({
         simulated,
         spoofedFlags: Object.freeze([...spoofedFlags]),
         authorityContext: AUTHORITY_CONTEXT,
+        liveV3AuthoritySync: closedSync.liveV3AuthoritySync,
+        effectiveDomainStatus: closedSync.effectiveDomainStatus,
         layers: Object.freeze({
             layer1: null,
             layer2: null,
@@ -1474,7 +1651,7 @@ function buildMissingPrerequisites(authority, claimRejected) {
     return Object.freeze([...missing].sort());
 }
 
-function buildSourceAndDecisionReferences(authority) {
+function buildSourceAndDecisionReferences(authority, effectiveDomainStatus = null) {
     const sources = [];
     const seenSourceKeys = new Set();
 
@@ -1506,6 +1683,7 @@ function buildSourceAndDecisionReferences(authority) {
         decisionKeys: [...ref.decisionKeys],
         topic: ref.topic,
         status: authority[ref.domainKey] ?? 'NOT_ADOPTED',
+        liveV3EffectiveStatus: effectiveDomainStatus?.[ref.domainKey] ?? (authority[ref.domainKey] ?? 'NOT_ADOPTED'),
     }));
 
     return Object.freeze({
@@ -1522,6 +1700,8 @@ function evaluateLayer4EvidenceIntegration({
     authorityMode,
     simulated,
     claimRejected,
+    liveV3AuthoritySync,
+    effectiveDomainStatus,
     layer1,
     layer2,
     layer3,
@@ -1651,7 +1831,7 @@ function evaluateLayer4EvidenceIntegration({
     });
 
     // 6. sourceAndDecisionReferences
-    const sourceAndDecisionReferences = buildSourceAndDecisionReferences(authority);
+    const sourceAndDecisionReferences = buildSourceAndDecisionReferences(authority, effectiveDomainStatus);
 
     // 7. missingPrerequisites
     const missingPrerequisites = buildMissingPrerequisites(authority, claimRejected);
@@ -1693,6 +1873,8 @@ function evaluateLayer4EvidenceIntegration({
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
         interpretationAllowed: false,
+        liveV3AuthoritySync,
+        effectiveDomainStatus,
         chartAndProfileIdentity,
         participatingStarsAndPalaces,
         matchedFormationsAndPredicates,
@@ -1768,6 +1950,8 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         allowInertSimulation: undefined,
         hasAuthorityContext: false,
         authorityContext: undefined,
+        hasV3Runtime: false,
+        v3Runtime: undefined,
     };
 
     const restOptions = {};
@@ -1802,8 +1986,22 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         } else if (key === 'authorityContext') {
             carriers.hasAuthorityContext = true;
             carriers.authorityContext = prop.value;
+        } else if (key === 'v3Runtime') {
+            carriers.hasV3Runtime = true;
+            carriers.v3Runtime = prop.value;
         } else {
             restOptions[key] = prop.value;
+        }
+    }
+
+    if (carriers.hasV3Runtime && carriers.v3Runtime !== undefined && carriers.v3Runtime !== null) {
+        if (
+            typeof carriers.v3Runtime !== 'object'
+            || Array.isArray(carriers.v3Runtime)
+            || types.isProxy(carriers.v3Runtime)
+            || hasHostileOwnDescriptors(carriers.v3Runtime)
+        ) {
+            return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
         }
     }
 
@@ -1862,6 +2060,12 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     }
 
     const chartDigest = computeCanonicalChartDigest(safeChart);
+    const effectiveV3Runtime = carriers.hasV3Runtime ? carriers.v3Runtime : defaultV3Release;
+    const { liveV3AuthoritySync, effectiveDomainStatus } = derivePipelineLiveV3AuthoritySync(
+        effectiveV3Runtime,
+        resolvedAuthority,
+        { claimRejected, simulated, authorityMode }
+    );
 
     // Execute Layer 1..4 on immutable snapshot
     const layer1 = evaluateLayer1NatalAndGeometry(safeChart, schoolProfileInfo, chartDigest);
@@ -1875,6 +2079,8 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         authorityMode,
         simulated,
         claimRejected,
+        liveV3AuthoritySync,
+        effectiveDomainStatus,
         layer1,
         layer2,
         layer3,
@@ -1905,6 +2111,8 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         simulated,
         spoofedFlags,
         authorityContext: resolvedAuthority,
+        liveV3AuthoritySync,
+        effectiveDomainStatus,
         layers,
         chartAndProfileIdentity: layer4Bundle.chartAndProfileIdentity,
         participatingStarsAndPalaces: layer4Bundle.participatingStarsAndPalaces,
@@ -2097,6 +2305,8 @@ export function verifyWholeChartPipelineCompleteness(chartOrBirthInput, options 
             authorityMode: failAuthorityMode,
             simulated: failSimulated,
             authorityContext: pipelineReport?.authorityContext ?? AUTHORITY_CONTEXT,
+            liveV3AuthoritySync: pipelineReport?.liveV3AuthoritySync ?? null,
+            effectiveDomainStatus: pipelineReport?.effectiveDomainStatus ?? null,
             silentDropCount: 0,
             missingPrerequisites: failMissing,
             unresolvedEvidence: failMissing.map((code) => ({
@@ -2592,6 +2802,8 @@ export function verifyWholeChartPipelineCompleteness(chartOrBirthInput, options 
         authorityMode: pipelineReport.authorityMode,
         simulated: pipelineReport.simulated,
         authorityContext: pipelineReport.authorityContext,
+        liveV3AuthoritySync: pipelineReport.liveV3AuthoritySync,
+        effectiveDomainStatus: pipelineReport.effectiveDomainStatus,
         silentDropCount,
         missingPrerequisites,
         unresolvedEvidence,
