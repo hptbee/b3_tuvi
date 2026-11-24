@@ -22,7 +22,7 @@ describe('Anti 2 Wave 15 PR 1 — Source Rights Decision Closure & Supporting Re
     assert.notEqual(rawSelf.at(-2), 0x0a);
 
     const res = verifyWave15RightsAndBlockers();
-    assert.ok(res.wsAPinsChecked >= 10);
+    assert.equal(res.wsAPinsChecked, 14);
     assert.equal(res.wsBPinsChecked, 36);
     assert.equal(res.pr920SurgicalPatchesChecked, 4);
     assert.equal(res.liveComparativeWitnessesChecked, 3);

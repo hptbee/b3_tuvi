@@ -114,6 +114,9 @@ export function verifyWave15RightsAndBlockers({ chartCache = null } = {}) {
       && najGate.humanPaleographerVerificationWorksheet.totalUniqueLociToInspect === 22,
     'Expected 37 plate-gated cells / 22 NAJ loci in WS-A',
   );
+  for (const locus of najGate.humanPaleographerVerificationWorksheet.loci) {
+    assertCondition(locus.expertVerified === false, `NAJ locus ${locus.locusId} must stay expertVerified=false`);
+  }
 
   // Workstream B governance locks, 36 pinned inputs, 241-cell invariant, PR #920 patch parity
   assertCondition(blockersDoc.claimedReleasedDelta === 0, 'WS-B claimedReleasedDelta must be 0');
@@ -155,6 +158,8 @@ export function verifyWave15RightsAndBlockers({ chartCache = null } = {}) {
     const cand = pr920Units.get(p.unitId);
     assertCondition(Boolean(cand), `Missing ${p.unitId} in PR #920`);
     const beforeMap = p.optionA_surgicalProsePatchForSingleUnitPredicate.beforeFieldSha256;
+    const afterMap = p.optionA_surgicalProsePatchForSingleUnitPredicate.afterFieldSha256;
+    const afterVals = p.optionA_surgicalProsePatchForSingleUnitPredicate.after;
     for (const [fieldName, expectedSha] of Object.entries(beforeMap)) {
       let currentVal;
       if (fieldName === 'paragraphs') currentVal = cand.editorial.paragraphs.join('\n');
@@ -169,6 +174,20 @@ export function verifyWave15RightsAndBlockers({ chartCache = null } = {}) {
       assertCondition(
         sha256Lf(currentVal) === expectedSha,
         `PR #920 beforeFieldSha256 drift on ${p.unitId} ${fieldName}`,
+      );
+      let patchedVal;
+      if (fieldName === 'paragraphs') {
+        const nextParas = [...cand.editorial.paragraphs];
+        nextParas[1] = afterVals['paragraphs[1]'];
+        patchedVal = nextParas.join('\n');
+      } else if (fieldName === 'exceptions[1].disclosureVi') {
+        patchedVal = afterVals['conditionsAndExceptions.exceptions[1].disclosureVi'];
+      } else {
+        patchedVal = afterVals[fieldName];
+      }
+      assertCondition(
+        sha256Lf(patchedVal) === afterMap[fieldName],
+        `PR #920 afterFieldSha256 drift on ${p.unitId} ${fieldName}`,
       );
     }
   }
