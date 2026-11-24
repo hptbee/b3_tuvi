@@ -1,0 +1,66 @@
+{
+  "schema": "b3.supporting-wave13-source-rights-triage/1",
+  "wave": "supporting-wave13-source-expansion",
+  "authorAgent": "Anti 2 (Knowledge Production)",
+  "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "authenticatedSourcesCount": 0,
+  "clearedRightsCount": 0,
+  "releasedCount": 0,
+  "cohortSummaryBySourceStream": {
+    "NAJ_W1": 6,
+    "TOAN_THU_WIKISOURCE_J2": 2,
+    "TOAN_THU_WIKISOURCE_J1": 4,
+    "TOAN_THU_QING_QA": 2,
+    "TOAN_THU_J2": 11
+  },
+  "openOwnerAndDomainGates": [
+    {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "actor": "Owner / Legal",
+      "affectedCellsCount": 11,
+      "scope": "11 Wave 13 Hao cells backed by derived-juan2.txt (iztro MIT LICENSE vs page footer conflict)"
+    },
+    {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "actor": "Owner / Legal",
+      "affectedCellsCount": 8,
+      "scope": "8 Wave 13 cells backed by Wikisource pinned revisions 7913704 / 1963110 or Qing QA excerpts (CC BY-SA 3.0/4.0 + GFDL)"
+    },
+    {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "actor": "Human Paleographer + Owner",
+      "affectedCellsCount": 6,
+      "scope": "6 Wave 13 Ming NAJ W1 cells (CC0/NAJ secondary use metadata; single-pass AI transcriptions, expertVerified: false)"
+    },
+    {
+      "gateId": "GATE-P2-HAO-IDENTITY-05",
+      "actor": "Owner / Domain Governance",
+      "affectedCellsCount": 13,
+      "scope": "All 13 Đại Hao / Tiểu Hao cells (bare 耗 token binding between dai_hao vs tieu_hao; J2:779 proves 耗 != 破軍)"
+    },
+    {
+      "gateId": "GATE-BRANCH-LOCUS-LAVONG-06",
+      "actor": "Owner / Domain Governance",
+      "affectedCellsCount": 2,
+      "scope": "thien_la:menh & dia_vong:menh (fixed branch seat 辰/戌 vs supporting star entity mapping + cohost/temporal split)"
+    },
+    {
+      "gateId": "GATE-D7-TEMPORAL-SCOPE-07",
+      "actor": "Owner / Domain Governance",
+      "affectedCellsCount": 4,
+      "scope": "dau_quan:menh, thai_tue:tai_bach, thai_tue:quan_loc, hong_loan:phu_the (MDC-D7/1 temporal/age-threshold boundary)"
+    },
+    {
+      "gateId": "GATE-BAT-TOA-SOLO-COLLATION-08",
+      "actor": "Owner / Domain Governance",
+      "affectedCellsCount": 1,
+      "scope": "bat_toa:tu_tuc (Qing-only solo 八座 in 問太陽 without 三台; Ming collation pending)"
+    }
+  ],
+  "packageSha256": "ea2ae0be04bb2e212535c04fe921976668b6d3abc67c33a2f5f9b49c23cbf5a8"
+}
