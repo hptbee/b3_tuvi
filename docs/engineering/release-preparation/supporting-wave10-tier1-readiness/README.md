@@ -40,5 +40,12 @@ Run `node docs/engineering/release-preparation/supporting-wave10-tier1-readiness
 
 ## 4. Next Steps & Decision Pack
 
-- See [`OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md`](./OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md) for copy-pasteable Owner adoption templates referencing commit `13a2bfbfcf07a13af586032cbba0822914158df4`, standalone `HW-02`/`HW-06` human verification checklist, `S4: SUP-XIANGSHENG` resolution options, and the extended `63 -> 127 -> 138 -> 150 -> 178` blocker roadmap.
+- See [`OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md`](./OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md) (`§§ 1–6`) for the Wave 13 Carbon-led comprehensive decision review (`OD-SUP-TIER1-01`), draft Owner adoption block updated to `bce34b376faf34093d58dc94b6ac13a20f3600ce`, standalone `HW-02`/`HW-06` human verification checklist, `S4: SUP-XIANGSHENG` resolution options, and the extended `63 -> 127 -> 138 -> 150 -> 178` blocker roadmap.
 - Run [`supportingWave10Tier1Readiness.test.mjs`](../../../../backend/test/supportingWave10Tier1Readiness.test.mjs) and [`supportingTier1ActivationReadiness.test.mjs`](../../../../backend/test/supportingTier1ActivationReadiness.test.mjs) to verify preflight parity, fail-closed live authority, and simulated Tier-1 evaluations.
+
+---
+
+## 5. Wave 13 Carbon-Led Decision Review & Readiness Proof (`OD-SUP-TIER1-01`)
+
+- **Deterministic Review Artifact:** [`od-sup-tier1-01-carbon-review.v1.json`](./od-sup-tier1-01-carbon-review.v1.json) (`status: "AWAITING_OWNER_DECISION"`, `ownerAuthorized: false`, `publication: "WITHHELD"`), generated and verified by [`build-carbon-decision-review.mjs`](./build-carbon-decision-review.mjs) (`--check`) and [`supportingWave13CarbonDecisionReview.test.mjs`](../../../../backend/test/supportingWave13CarbonDecisionReview.test.mjs).
+- **Consolidated Carbon High Verdict:** **`ADOPT_AS_PROPOSED`** independently for `MDC-SUPBR/1` (`S1`), `MDC-SUPSET/1` (`S1–S3`), and `MDC-SUPGRP/1` (`S1`) via 6-key `AUTHORITY_V2.scope-003.staged.json`, preserving `0` automatic V3 releases (`33/948` -> `57/948` pure-`J2` registration-ready post-adoption, with `4` `Batch K1` `WS-CONTRIB` cells `57 -> 61/948` gated on `GATE-RIGHTS-WIKISOURCE-02` + `v3Inputs.js` `namedStars()` extension).

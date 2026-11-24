@@ -1,0 +1,479 @@
+{
+  "schema": "b3.supporting-tier1-carbon-decision-review/1",
+  "decisionId": "OD-SUP-TIER1-01",
+  "reviewPhase": "OPTION_B_COMPREHENSIVE_REVIEW_ONLY",
+  "status": "AWAITING_OWNER_DECISION",
+  "ownerAuthorized": false,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "baselineMainSha": "bce34b376faf34093d58dc94b6ac13a20f3600ce",
+  "liveAuthority": {
+    "v3DomainAuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v3DomainAuthorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "simulatedScope003SupportingKeys": [
+      "MDC-SUPBR/1#SUP-BR",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE",
+      "MDC-SUPGRP/1#SUP-GRP",
+      "MDC-SUPSET/1#SUP-JI",
+      "MDC-SUPSET/1#SUP-SHA",
+      "MDC-SUPSET/1#SUP-SISHA"
+    ],
+    "rawStagedScope003RejectedFailClosed": true,
+    "syntheticFilledScope003Parsed": true,
+    "nonActivatedGuards": {
+      "supXiangshengActiveInScope003": false,
+      "d2ActiveInScope003": false,
+      "d4ActiveInScope003": false,
+      "d7ActiveInScope003": false
+    }
+  },
+  "v3BaselinePreserved": {
+    "totalRecords": 248,
+    "releasedTotalUnits": 237,
+    "withheldTotalUnits": 11,
+    "releasedSupportingUnits": 34,
+    "releasedSupportingCells": 33,
+    "totalSupportingCellsDenominator": 948,
+    "tier1UnitIdCollisions": 0,
+    "tier1CellCollisions": 0
+  },
+  "pinnedArtifacts": {
+    "authorityV2Genesis": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json",
+      "lfSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e"
+    },
+    "authorityV2Scope002": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+      "lfSha256": "b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295"
+    },
+    "authorityV2Scope003Staged": {
+      "path": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "lfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb"
+    },
+    "supbrContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md",
+      "lfSha256": "0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0"
+    },
+    "supbrSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+      "lfSha256": "c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4"
+    },
+    "supbrStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json",
+      "lfSha256": "62b5358e603d099bdc51341598e4b8cfb2d2cf62a94ace38fca8eb662cc1a8cd"
+    },
+    "supbrProfile": {
+      "path": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "lfSha256": "d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb",
+      "profileId": "supbr-j2-wave3",
+      "contentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff"
+    },
+    "supsetContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md",
+      "lfSha256": "b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3"
+    },
+    "supsetSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json",
+      "lfSha256": "cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464"
+    },
+    "supsetStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json",
+      "lfSha256": "56e6a0078d5f94f12409cb9db0ff75e1fd9306f1d89d1458cdac806d505bdebf"
+    },
+    "supgrpContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+      "lfSha256": "1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d"
+    },
+    "supgrpSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+      "lfSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86"
+    },
+    "supgrpStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json",
+      "lfSha256": "0af7b70a30d7b50ca8f0abe2c4ee86291ee78b83c25c17e6092e7c5024b8aeee"
+    },
+    "wave12Tier1Remediated": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/tier1-28-editorial-remediated.v1.json",
+      "lfSha256": "5d385ee704dda4dce4c62eae0c507f6f6ccea7aaafa1f253812fa7f461940b5e"
+    },
+    "wave12PipelineAudit": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+      "lfSha256": "099c26e00bb0132f25b331fe1d824fc069b6cd14221b4c0449be18ed0db255a4"
+    },
+    "wave12SourceRightsTriage": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-source-rights-triage.v1.json",
+      "lfSha256": "d729c3262139405ae1efa03f8727e7830ea606760123b2c4fbf5087145c2de01"
+    }
+  },
+  "reviewedCommitAncestry": {
+    "authorityV2GenesisIntroCommit": "c0597bb5cce6f3b4891734e206d194d708810940",
+    "authorityV2GenesisMainMergeCommit": "8bb26890320da7fd7cf233428b1127339a704995",
+    "earliestValidReviewedCommits": {
+      "MDC-SUPBR/1": {
+        "commit": "e0eb34cb597f4ebbaefdf042d1522f90fb807e3e",
+        "pr": 682,
+        "note": "Earliest main commit where both SUPPORTING_DECISION_CONTRACT_SUPBR.md and supporting-brightness-decisions.v1.draft.json match pinned SHA-256."
+      },
+      "MDC-SUPSET/1": {
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+        "pr": 728,
+        "note": "PRs #713/#727 lacked supporting-set-decisions.v1.draft.json and fail REVIEWED_CONTENT_CHANGED; earliest valid commit is #728."
+      },
+      "MDC-SUPGRP/1": {
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+        "pr": 728,
+        "note": "PR #699 lacked supporting-group-decisions.v1.draft.json and fails REVIEWED_CONTENT_CHANGED; earliest valid commit is #728."
+      }
+    }
+  },
+  "contractRecommendations": {
+    "MDC-SUPBR/1": {
+      "decisionKeys": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "statements": [
+        "S1"
+      ],
+      "recommendation": "ADOPT_AS_PROPOSED",
+      "confidence": "HIGH",
+      "riskRating": "LOW-MEDIUM",
+      "readyForOwnerApproval": true,
+      "standaloneCleanCellUnlock": 8,
+      "cumulativeAfterSupbr": 41,
+      "keyFindings": [
+        "Exact 12-branch partition for van_khuc (J2:404-407); unstated 得地/和平 branches deterministically return NO_MATCH.",
+        "Exact 8-branch maps for kinh_duong (J2:454-455; 寅申巳亥 structurally impossible) and da_la (J2:468-469; 子午卯酉 structurally impossible) proved from 10-stem Lộc Tồn ring.",
+        "Unmapped 閑宮 (J2:459), W1_NAJ HW-02, all 26 (+2 = 28) non-J2 brightness cells, and unsourced starStatus.json (RT 5 polarity flips) fail closed UNRESOLVED."
+      ]
+    },
+    "MDC-SUPSET/1": {
+      "decisionKeys": [
+        "MDC-SUPSET/1#SUP-JI",
+        "MDC-SUPSET/1#SUP-SISHA",
+        "MDC-SUPSET/1#SUP-SHA"
+      ],
+      "statements": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "recommendation": "ADOPT_AS_PROPOSED",
+      "confidence": "HIGH",
+      "riskRating": "LOW",
+      "readyForOwnerApproval": true,
+      "standaloneCleanCellUnlock": 10,
+      "withSupbrCleanCellUnlock": 14,
+      "cumulativeWithSupbr": 55,
+      "keyFindings": [
+        "S1 (SUP-JI) aligns with MDC-P2SETS/1#P2-JI (7-star JI-B' per J2:85), excludes host+cohosts across all 4 arrays (core + wider arms), and closes over active MDC-SUPCTX/1#SUP-ZONE.",
+        "S2 (SUP-SISHA) & S3 (SUP-SHA) isolate 四殺 and narrowed bare 殺/煞 in host palace while keeping wider arms, D-3, GUI, KONG_JIE_IN_SISHA, 兇殺/惡殺/諸殺/耗殺, and 有/逢 verbs (REG-S9-08) fail closed.",
+        "Adopting S1-S3 together prevents stranding SUP-SISHA and SUP-SHA under parseV2ScopeExtension single-declaration contractId rules; keep frozen header L6 untouched to preserve b00a1cc0."
+      ]
+    },
+    "MDC-SUPGRP/1": {
+      "decisionKeys": [
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "statements": [
+        "S1"
+      ],
+      "recommendation": "ADOPT_AS_PROPOSED",
+      "confidence": "HIGH",
+      "riskRating": "LOW (contract) / MEDIUM (post-adoption Batch K1 registration)",
+      "readyForOwnerApproval": true,
+      "standaloneCleanCellUnlock": 6,
+      "cumulativeAfterScope003": 61,
+      "keyFindings": [
+        "Enforces CO_HOST_ONLY (same-palace branch delta = 0, 2-star arity, duplicate/non-member guards, mandatory relationNoticeVi + sourceDisclosureVi).",
+        "Explicitly carves out OD-SUP-PAIR-01 §3 bullet 1 solely for reachable same-palace CO_HOST_ONLY P2 clauses while preserving OD-SUP-KV-01 Point 2 (Khôi–Việt), DZ1485, COSTAR_RELATION_SCOPE, LIMITED_TEMPORAL, and ODD_TOKEN.",
+        "Separates pure-J2 Batch K2 (+2 cells -> 57/948) from WS-CONTRIB Batch K1 (+4 Khốc–Hư cells -> 61/948), which remains gated on GATE-RIGHTS-WIKISOURCE-02 + v3Inputs.js namedStars() update before V3 registration."
+      ]
+    }
+  },
+  "sourceAndRightsSummary": {
+    "tier1TotalCells": 28,
+    "byRightsLayer": {
+      "IZ-TRANSCRIPTION": 24,
+      "WS-CONTRIB": 4
+    },
+    "authenticatedSourcesCount": 0,
+    "clearedRightsCount": 0,
+    "gateRightsIztro01": {
+      "cells": 24,
+      "sourceWitness": "derived-juan2.txt (SylarLong/iztro 2f00e2ab0c80)",
+      "noticeConflict": "Root MIT LICENSE vs ancientBook-2.html footer \"© 2025 iztro.com All rights reserved\"",
+      "blocksDomainAdoption": false,
+      "v3Precedent": "Matches existing ~222 registered J2 V3 units with rights: UNRESOLVED and PROVENANCE_NOTE_VI; open Owner/Legal queue."
+    },
+    "gateRightsWikisource02": {
+      "cells": 4,
+      "sourceWitness": "qing-ku-xu.txt (zh.wikisource.org oldid=7913704, CC BY-SA 3.0/4.0 + GFDL)",
+      "gaps": [
+        "qing-ku-xu.txt lacks adjacent CC BY-SA/GFDL license notice; GitHub repo has license: null",
+        "docs/knowledge/sources.json:21 (ziwei-quanshu-tradition) states \"Không chép nguyên văn.\" with no Wikisource edition entry",
+        "backend/src/knowledge/v3Release/v3Inputs.js currently has 0 WS-CONTRIB / J1 cohort verifiers"
+      ],
+      "blocksDomainAdoption": false,
+      "gatesBatchK1V3Registration": true
+    },
+    "stage4PlateGatesPreserved": [
+      "HW-02 (P2:van_khuc:phuc_duc:1, W1_NAJ v2_f0025.jpg)",
+      "HW-06 (P2:thien_ma:phu_the:1,:2, v2_f0006.jpg)"
+    ]
+  },
+  "tier1TrajectoryAndControls": {
+    "editorialPrecheckPassCount": 28,
+    "kleeneParityWithCleanTamPhuongWitness": 125,
+    "editorialRemediationAuditVerified": 66,
+    "sourceRightsTriageCellsTotal": 73,
+    "liveBaseline": {
+      "totalUnits": 28,
+      "matchedUnits": 0,
+      "unresolvedUnits": 28,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 14,
+      "unresolvedControls": 125,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": []
+    },
+    "simulatedSupbrOnly": {
+      "totalUnits": 28,
+      "matchedUnits": 8,
+      "unresolvedUnits": 20,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 44,
+      "unresolvedControls": 95,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau"
+      ]
+    },
+    "simulatedSupsetStandalone": {
+      "totalUnits": 28,
+      "matchedUnits": 10,
+      "unresolvedUnits": 18,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 48,
+      "unresolvedControls": 89,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 10,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach"
+      ]
+    },
+    "simulatedSupbrAndSupset": {
+      "totalUnits": 28,
+      "matchedUnits": 22,
+      "unresolvedUnits": 6,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 96,
+      "unresolvedControls": 41,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 14,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau",
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:thien_di",
+        "kinh_duong:thien_di",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach"
+      ]
+    },
+    "simulatedSupgrpStandalone": {
+      "totalUnits": 28,
+      "matchedUnits": 6,
+      "unresolvedUnits": 22,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 42,
+      "unresolvedControls": 97,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 6
+      },
+      "unlockedCellIds": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau",
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ]
+    },
+    "simulatedScope003Combined": {
+      "totalUnits": 28,
+      "matchedUnits": 28,
+      "unresolvedUnits": 0,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 124,
+      "unresolvedControls": 13,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 14,
+        "tier1-supgrp-batch-k": 6
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau",
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:thien_di",
+        "kinh_duong:thien_di",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach",
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau",
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ]
+    },
+    "conditionalProgression": {
+      "baselineReleasedSupportingCells": 33,
+      "afterSupbrCells": 41,
+      "afterSupbrAndSupsetCells": 55,
+      "afterScope003PureJ2Cells": 57,
+      "afterScope003FullTier1Cells": 61,
+      "automaticV3ReleasesUponOwnerAdoption": 0
+    }
+  },
+  "adversarialChallengeSummary": {
+    "totalClassifiedChallenges": 41,
+    "hashPinnedArtifactsInvalidated": 0,
+    "classificationCounts": {
+      "CONFIRMED": 22,
+      "DISPUTED": 12,
+      "UNRESOLVED": 0,
+      "NOT_APPLICABLE": 0,
+      "DUAL_CONFIRMED_AND_DISPUTED": 4,
+      "DUAL_CONFIRMED_AND_UNRESOLVED": 3
+    },
+    "postAdoptionEngineeringGuardrails": [
+      "Extend namedStars() in backend/src/knowledge/v3Release/v3Inputs.js:90 to collect node.stars on op === \"supgrp_cohost\" before Batch K V3 registration (lines 155 cohostStarIds validation throws otherwise).",
+      "Resolve GATE-RIGHTS-WIKISOURCE-02 (sources.json:21 + segregated CC BY-SA 3.0/4.0 & GFDL notice + J1 cohort verifier) prior to Batch K1 registration (57 -> 61).",
+      "Choose split-regime vs aligned-prose registration for 4 multi-regime bundled units: P2:da_la:phuc_duc:1, P2:kinh_duong:thien_di:1, P2:van_khuc:no_boc:1, P2:da_la:tai_bach:1.",
+      "Harden unpinned offline helper supportingPendingEval.js (:170 Kleene order, :248 explicit source check, :81 cohostStarIds default from unit.anchors) prior to Stage 5."
+    ]
+  },
+  "executedAgentsAndModels": {
+    "coordinator": "gemini-4-hydrogen-xhigh (Gemini 4 Hydrogen (XHigh) — execution orchestrator under Anti 1 plan)",
+    "waveA": [
+      {
+        "agent": "supbr-carbon-high",
+        "role": "SUPBR classical evidence & brightness",
+        "model": "gemini-4-carbon-high"
+      },
+      {
+        "agent": "supset-carbon-high",
+        "role": "SUPSET classical terminology & sets",
+        "model": "gemini-4-carbon-high"
+      },
+      {
+        "agent": "supgrp-carbon-high",
+        "role": "SUPGRP co-host semantics & schools",
+        "model": "gemini-4-carbon-high"
+      },
+      {
+        "agent": "src-verify-carbon-med",
+        "role": "Phase E source & contradiction verification",
+        "model": "gemini-4-carbon-medium"
+      },
+      {
+        "agent": "rights-prov-carbon-med",
+        "role": "Section 5 provenance & rights triage",
+        "model": "gemini-4-carbon-medium"
+      },
+      {
+        "agent": "eng-runtime-verifier",
+        "role": "AUTHORITY_V2, digests, ancestry & tests",
+        "model": "gemini-4-hydrogen-high"
+      }
+    ],
+    "waveB": [
+      {
+        "agent": "adv-challenge-carbon",
+        "role": "10-axis independent adversarial challenge",
+        "model": "gemini-4-carbon-high"
+      }
+    ],
+    "waveC": [
+      {
+        "agent": "lead-advisor-carbon-high",
+        "role": "Independent consolidated Carbon decision advisor",
+        "model": "gemini-4-carbon-high"
+      }
+    ]
+  },
+  "packageSha256": "0bfc84a5bbf96b2c40d50a9e976a123e5b46b4482062300fc2841b5815019a69"
+}
