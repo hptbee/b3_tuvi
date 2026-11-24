@@ -1,0 +1,121 @@
+{
+  "schema": "b3.wave14-four-layer-verification-summary/1",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+    "runtimeActivated": false,
+    "numericScoring": "FORBIDDEN",
+    "polarityNetting": "FORBIDDEN",
+    "predictiveClaims": "FORBIDDEN",
+    "datedEvents": "FORBIDDEN",
+    "winnerProfileId": null,
+    "doctrinalSelection": "NONE"
+  },
+  "publicV3AuthorityBaseline": {
+    "artifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "artifactLoadedAndNonEmpty": true,
+    "runtimeAuthorizedAndNonEmpty": true,
+    "d2d4d5d7ActiveInPublicCount": 0,
+    "d2d4d5d7InactiveInPublic": true,
+    "passed": true
+  },
+  "reusedFixturesInventory": {
+    "goldenChartCorpusRef": {
+      "module": "backend/private/integrationHub/goldenChartCorpus.js",
+      "schemaVersion": "b3.private-golden-chart-corpus/1",
+      "allDimensionsPresent": true
+    },
+    "wave12M6M7CohortRef": {
+      "module": "backend/private/integrationHub/m6m7ConsistencyAuditor.js",
+      "cohortNonEmpty": true
+    },
+    "p3PilotWitnessesRef": {
+      "module": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js",
+      "witnessesNonEmpty": true
+    },
+    "pr893To898BoundaryRefs": [
+      "backend/test/calculationAudit.test.mjs (pre-Tet vs Lap Xuan 2023-01-21..2023-02-04, F01 24-hour sweeps)",
+      "backend/test/b3CalendarRoutes.integration.test.mjs (1965-01-31..02-01 Tet, 1985-04-03..04 leap+Ti, 1967-07-07 BOUNDARY_UNCERTAIN)",
+      "backend/test/formationCrossSchoolParity.test.mjs (Giap vs Canh/Mau/Tan/Nham cross-school comparators)",
+      "backend/test/supporting150PublicAcceptance.integration.test.mjs (1992-11-03 h22/h23/h0 Dia Kiep late-Ti boundary)",
+      "backend/test/p3FormationPilotFdP328.test.mjs (FD-P3-28 positive/negative witnesses & public HTTP withholding)",
+      "backend/test/v3WaveRelease.integration.test.mjs (Pha Quan / Vu Khuc / Cu Mon / Thai Am released, contested, uncertain HTTP)"
+    ],
+    "reusedFixturesNonEmpty": true,
+    "redundantGeneratedFixturesCount": 0
+  },
+  "verificationMatrix": {
+    "layer1NatalGeometryAndBoundaries": {
+      "goldenCorpusSchema": "b3.private-golden-chart-corpus/1",
+      "goldenCorpusDimensionsComplete": true,
+      "reusedDim01MenhBranchesPassed": true,
+      "reusedDim09LeapAndTzPassed": true,
+      "lateTiKeepSolarDateVsNextDayVerified": true,
+      "leapMonthDays1To14Vs15To30Verified": true,
+      "preTetAndLunarYearUncertainVerified": true,
+      "utc7VsUtc8ParityAnd1984DivergenceVerified": true,
+      "missingAndConflictingBirthTimeFailClosed": true,
+      "twelvePalacesAndFourteenMajorsDeterministic": true,
+      "layer1Passed": true
+    },
+    "layer2TrungChauFormationsAndSchools": {
+      "all60StarSystemsAnd6OrbitsVerified": true,
+      "all12VcdAxesZeroOccupancyMutation": true,
+      "formationsV3OutcomesParityPassed": true,
+      "all6TrungChauStatesAndGuardrailPassed": true,
+      "wave12FormationsDigestsAndGeometryPassed": true,
+      "schoolDisputesVisibleWithoutSilentWinner": true,
+      "strictWithheldAndInterpretationFalse": true,
+      "layer2Passed": true
+    },
+    "layer3TuHoaPhiTinhAndTemporalLocks": {
+      "all10StemsAgreedAndDisputedVerified": true,
+      "laiNhan120StatesAnd48EdgeFlyingVerified": true,
+      "periodBoundariesAndThreePlateInertVerified": true,
+      "winnerProfileNullAcrossAllProfiles": true,
+      "inertResearchSpecOnlyAndRuntimeFalse": true,
+      "layer3Passed": true
+    },
+    "layer4ControlledSynthesisAndIsolation": {
+      "twiceRunDeterminismVerified": true,
+      "d2d4d5d7InactiveAcrossPublicAndPrivate": true,
+      "wholeChartCompletenessVerified": true,
+      "temporalVectorSuitePassed": true,
+      "zeroPolarityNettingAndZeroNumericScoring": true,
+      "zeroUnsupportedPredictionClaims": true,
+      "leapAndCalendarUncertaintyFailClosed": true,
+      "staticImportGraphIsolation": {
+        "backendSrcScanned": true,
+        "frontendSrcScanned": true,
+        "backendViolationCount": 0,
+        "frontendViolationCount": 0,
+        "dockerfileClean": true,
+        "passed": true
+      },
+      "livePublicHttpIsolation": {
+        "minimumTenPublicRoutesProbed": true,
+        "b3ChartRouteUnexposed404": true,
+        "chartsGenerate200": true,
+        "v3PositiveMajorReleased": true,
+        "v3PositiveSupportingReleased": true,
+        "v3NegativeNeutralUnavailable": true,
+        "v3UncertainNotEvaluable": true,
+        "v3ChartFormationsAndSynthesisWithheld": true,
+        "contextualAndAnalyzeRoutes200": true,
+        "generalStarRoutesVerified": true,
+        "meaningsEndpoint403Withheld": true,
+        "noStoreHeadersVerified": true,
+        "privateSchemaLeakCount": 0,
+        "withheldRecordLeakCount": 0,
+        "passed": true
+      },
+      "layer4Passed": true
+    }
+  },
+  "allFourLayersPassed": true,
+  "summaryDigest": "06845c9aa9fcef374804d56e1570649aeae39c9f4615200905c6c45a36a76e89"
+}
