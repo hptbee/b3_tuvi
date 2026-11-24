@@ -259,7 +259,7 @@ test('5: private GAP_D7_AUTHORITY_KEY_DRIFT defensive mirror — canonical MDC-D
     assert.equal(iso.isolated, true);
 });
 
-test('6: reconciled m6m7ConsistencyAuditor reports 0 private gaps and 2 Anti 1 shared-runtime gaps across cohort', () => {
+test('6: reconciled m6m7ConsistencyAuditor reports 0 private gaps and 0 Anti 1 shared-runtime gaps across cohort after Wave 15 integration', () => {
     const cohort = auditM6M7CohortConsistency();
     assert.equal(cohort.ok, true);
     assert.equal(cohort.publication, 'WITHHELD');
@@ -268,19 +268,26 @@ test('6: reconciled m6m7ConsistencyAuditor reports 0 private gaps and 2 Anti 1 s
     assert.equal(cohort.summary.totalInvariantViolations, 0);
     assert.equal(cohort.summary.privateGapCount, 0);
     assert.deepEqual(cohort.summary.distinctPrivateGapCodesFound, []);
-    assert.equal(cohort.summary.anti1SharedRuntimeGapCount, 2);
-    assert.deepEqual(cohort.summary.distinctAnti1SharedRuntimeGapCodesFound, [
-        KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
-        KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
-    ]);
+    assert.equal(cohort.summary.anti1SharedRuntimeGapCount, 0);
+    assert.deepEqual(cohort.summary.distinctAnti1SharedRuntimeGapCodesFound, []);
+    assert.deepEqual(cohort.summary.distinctGapCodesFound, []);
+    assert.deepEqual(cohort.summary.gapFrequency, {});
     assert.equal(cohort.summary.allHoldsPreserved, true);
     assert.equal(cohort.summary.zeroDatedEventProblems, true);
+    for (const c of cohort.cases) {
+        assert.equal(c.ok, true);
+        assert.equal(c.status, 'AUDITED_CLEAN');
+        assert.deepEqual(c.detectedGapCodes, []);
+        assert.deepEqual(c.privateGapCodes, []);
+        assert.deepEqual(c.anti1SharedRuntimeGapCodes, []);
+    }
 });
 
 test('7: verify-anti1-patch.mjs validates Anti 1 handoff patch cleanly and rejects out-of-scope or hold-activating diffs', () => {
     const res = verifyAnti1HandoffPatch();
     assert.equal(res.ok, true, `Expected clean Anti 1 patch verification, got errors: ${res.errors.join(', ')}`);
     assert.equal(res.gitApplyClean, true);
+    assert.equal(res.patchState, 'ALREADY_APPLIED');
     assert.equal(res.zeroHoldActivationVerified, true);
     assert.equal(res.lfOnlyVerified, true);
     assert.ok(res.targets.includes('backend/src/interpretation/releasedSynthesisSections.js'));
