@@ -332,6 +332,7 @@ function extractBridgeOptions(rawOptions) {
         return {
             ok: true,
             v3Runtime: null,
+            hasV3Runtime: false,
             supportingRuntime: undefined,
             formationEvaluator: null,
             m6RuntimeHandle: null,
@@ -344,6 +345,7 @@ function extractBridgeOptions(rawOptions) {
         return {
             ok: true,
             v3Runtime: null,
+            hasV3Runtime: false,
             supportingRuntime: undefined,
             formationEvaluator: null,
             m6RuntimeHandle: null,
@@ -357,6 +359,7 @@ function extractBridgeOptions(rawOptions) {
     }
 
     let v3Runtime = null;
+    let hasV3Runtime = false;
     let supportingRuntime = undefined;
     let formationEvaluator = null;
     let m6RuntimeHandle = null;
@@ -372,6 +375,7 @@ function extractBridgeOptions(rawOptions) {
             return { ok: false, reasonCode: 'INVALID_OPTIONS' };
         }
         if (key === 'v3Runtime') {
+            hasV3Runtime = true;
             v3Runtime = prop.value;
         } else if (key === 'supportingRuntime') {
             supportingRuntime = prop.value;
@@ -404,6 +408,7 @@ function extractBridgeOptions(rawOptions) {
     return {
         ok: true,
         v3Runtime,
+        hasV3Runtime,
         supportingRuntime,
         formationEvaluator,
         m6RuntimeHandle,
@@ -414,6 +419,8 @@ function extractBridgeOptions(rawOptions) {
 }
 
 function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
+    const closedSync = deriveVerifiedLiveV3AuthoritySync(null, null, { isClaimRejected: (extra.spoofedFlags?.length ?? 0) > 0 });
+    const d7CanonicalMirror = buildD7CanonicalMirror(null);
     const base = {
         schema: M6_EVIDENCE_BRIDGE_VERSION,
         version: M6_EVIDENCE_BRIDGE_VERSION,
@@ -426,6 +433,11 @@ function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
         authorityMode: 'CLOSED_DEFAULT',
         simulated: false,
         authorityContext: AUTHORITY_CONTEXT,
+        liveV3AuthoritySync: closedSync.liveV3AuthoritySync,
+        effectiveDomainStatus: closedSync.effectiveDomainStatus,
+        d7AuthorityKey: DK.D7_LN1,
+        d7Adopted: false,
+        d7CanonicalMirror,
         spoofedFlags: Object.freeze(extra.spoofedFlags ?? []),
         releasedEditorialEnvelope: null,
         experimentalStructuralEnvelope: null,
@@ -461,6 +473,7 @@ import {
     buildMenhThanCuc,
     buildPhucTaiQuanLinkage,
     buildTamPhuongTuChinhLinkage,
+    buildSectionCountervailingPairs,
     buildTemporalReadiness,
     buildFourLayerLimitations,
     buildFormationLinkage,
@@ -479,6 +492,193 @@ const RESOLVER_NAMED = Object.freeze(['giai_than', 'thien_giai', 'dia_giai']);
 const SISHA_KEY = 'MDC-P2SETS/1#P2-SISHA';
 const SHA_KEY = 'MDC-P2SETS/1#P2-SHA';
 const POLARITIES = Object.freeze(['favourable', 'unfavourable', 'mixed', 'neutral']);
+
+const NEVER_ACTIVATED_HOLD_PREFIXES = Object.freeze([
+    'MDC-D2/',
+    'D2-FORMATION-AUTHORITY/',
+    'MDC-D4/',
+    'D4-SYNTHESIS-METHOD/',
+    'MDC-D5/',
+    'D5-VCD-BORROWING/',
+    'MDC-D7/',
+]);
+
+const P2SETS_DECISION_KEYS = Object.freeze([
+    DK.P2_JI,
+    DK.P2_SISHA,
+    DK.P2_SHA,
+    DK.P2_XIANGSHENG_ZHI,
+    DK.P2_HAO,
+    DK.P2_KONG,
+    DK.P2_KIAN,
+    DK.P2_J2_604,
+    DK.P2_RECIPROCAL,
+]);
+
+function isForbiddenHoldDecisionKey(key) {
+    return typeof key === 'string' && NEVER_ACTIVATED_HOLD_PREFIXES.some((prefix) => key.startsWith(prefix));
+}
+
+let cachedVerifiedLiveAdoptedSet = null;
+function getVerifiedLiveAdoptedDecisionSet() {
+    if (!cachedVerifiedLiveAdoptedSet) {
+        const raw = defaultV3Release.activeDecisionIds?.() ?? [];
+        const clean = Array.isArray(raw)
+            ? raw.filter((k) => typeof k === 'string' && !isForbiddenHoldDecisionKey(k))
+            : [];
+        cachedVerifiedLiveAdoptedSet = new Set(clean);
+    }
+    return cachedVerifiedLiveAdoptedSet;
+}
+
+export function deriveVerifiedLiveV3AuthoritySync(
+    v3Runtime = defaultV3Release,
+    hubResult = null,
+    { isClaimRejected = false } = {}
+) {
+    const verifiedMasterSet = getVerifiedLiveAdoptedDecisionSet();
+    const verifiedSet = new Set();
+    const rejectedSet = new Set();
+    let syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
+
+    if (isClaimRejected) {
+        syncStatus = 'REJECTED_CALLER_SPOOF';
+    } else if (
+        v3Runtime
+        && typeof v3Runtime === 'object'
+        && !types.isProxy(v3Runtime)
+    ) {
+        const fnDesc = Object.getOwnPropertyDescriptor(v3Runtime, 'activeDecisionIds');
+        if (fnDesc && Object.hasOwn(fnDesc, 'value') && typeof fnDesc.value === 'function') {
+            let reported = null;
+            try {
+                reported = fnDesc.value.call(v3Runtime);
+            } catch {
+                reported = null;
+            }
+            if (reported === null) {
+                syncStatus = 'CLOSED_NO_RUNTIME_CAPABILITY';
+            } else if (Array.isArray(reported) && !types.isProxy(reported)) {
+                for (let i = 0; i < reported.length; i += 1) {
+                    const elemDesc = Object.getOwnPropertyDescriptor(reported, i);
+                    if (!elemDesc || !Object.hasOwn(elemDesc, 'value')) continue;
+                    const key = elemDesc.value;
+                    if (typeof key !== 'string') {
+                        rejectedSet.add(String(key));
+                        continue;
+                    }
+                    if (!isForbiddenHoldDecisionKey(key) && verifiedMasterSet.has(key)) {
+                        verifiedSet.add(key);
+                    } else {
+                        rejectedSet.add(key);
+                    }
+                }
+                syncStatus = rejectedSet.size > 0
+                    ? 'SYNCED_WITH_UNVERIFIED_KEYS_STRIPPED'
+                    : 'SYNCED_WITH_VERIFIED_LIVE_V3_RUNTIME';
+            }
+        }
+    }
+
+    const liveDomainStatus = {
+        d1: verifiedSet.has(DK.D1) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d1DayNight: (verifiedSet.has(DK.D1) && verifiedSet.has(DK.DN_COMBINED)) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d2: 'NOT_ADOPTED',
+        d2Struct: 'NOT_ADOPTED',
+        d2Digest: 'NOT_ADOPTED',
+        d2Unit: 'NOT_ADOPTED',
+        d3: verifiedSet.has(DK.L10) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d3Natal: verifiedSet.has(DK.L10) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d3NonNatal: 'NOT_ADOPTED',
+        d4: 'NOT_ADOPTED',
+        d5: 'NOT_ADOPTED',
+        d6: (verifiedSet.has(DK.D6) || verifiedSet.has(DK.P2_D6_LABELS)) ? 'ADOPTED' : 'NOT_ADOPTED',
+        d7: 'NOT_ADOPTED',
+        d8: verifiedSet.has(DK.D8_REG)
+            ? 'ADOPTED'
+            : (verifiedSet.has(DK.D8_L_AGREE) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        d8a: verifiedSet.has(DK.D8A) ? 'ADOPTED' : 'NOT_ADOPTED',
+        p2br: (verifiedSet.has(DK.P2_BR) && verifiedSet.has(DK.P2_BR_DN))
+            ? 'ADOPTED'
+            : (verifiedSet.has(DK.P2_BR) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        p2sets: P2SETS_DECISION_KEYS.every((k) => verifiedSet.has(k))
+            ? 'ADOPTED'
+            : (P2SETS_DECISION_KEYS.some((k) => verifiedSet.has(k)) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        supctx: (verifiedSet.has(DK.SUP_EX1) && verifiedSet.has(DK.SUP_ZONE) && verifiedSet.has(DK.SUP_SOLO))
+            ? 'ADOPTED'
+            : ([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_XIANGSHENG].some((k) => verifiedSet.has(k))
+                ? 'PARTIALLY_ADOPTED'
+                : 'NOT_ADOPTED'),
+        supbr: verifiedSet.has(DK.SUP_BR) ? 'ADOPTED' : 'NOT_ADOPTED',
+        supgrp: verifiedSet.has(DK.SUP_GRP) ? 'ADOPTED' : 'NOT_ADOPTED',
+        supset: [DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA].every((k) => verifiedSet.has(k))
+            ? 'ADOPTED'
+            : ([DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA].some((k) => verifiedSet.has(k)) ? 'PARTIALLY_ADOPTED' : 'NOT_ADOPTED'),
+        sp01: 'NOT_ADOPTED',
+    };
+
+    const hubSimulated = Boolean(hubResult?.simulated);
+    const hubCtx = hubResult?.authorityContext ?? {};
+    const effectiveDomainStatus = {};
+    for (const [domainKey, liveSt] of Object.entries(liveDomainStatus)) {
+        if (liveSt === 'ADOPTED' || liveSt === 'PARTIALLY_ADOPTED') {
+            effectiveDomainStatus[domainKey] = liveSt;
+        } else if (hubSimulated && hubCtx[domainKey] === 'SIMULATED_INERT') {
+            effectiveDomainStatus[domainKey] = 'SIMULATED_INERT';
+        } else {
+            effectiveDomainStatus[domainKey] = 'NOT_ADOPTED';
+        }
+    }
+
+    const adoptedDomains = Object.entries(liveDomainStatus)
+        .filter(([, st]) => st === 'ADOPTED' || st === 'PARTIALLY_ADOPTED')
+        .map(([k]) => k)
+        .sort();
+    const unadoptedHoldDomains = Object.entries(effectiveDomainStatus)
+        .filter(([, st]) => st === 'NOT_ADOPTED')
+        .map(([k]) => k)
+        .sort();
+    const unadoptedHoldBlockers = unadoptedHoldDomains.map((k) => `${k.toUpperCase()}_NOT_ADOPTED`);
+
+    return {
+        liveV3AuthoritySync: Object.freeze({
+            syncStatus,
+            verifiedActiveDecisionCount: verifiedSet.size,
+            verifiedActiveDecisionIds: Object.freeze([...verifiedSet].sort()),
+            rejectedUnverifiedDecisionKeys: Object.freeze([...rejectedSet].sort()),
+            liveDomainStatus: Object.freeze(liveDomainStatus),
+            effectiveDomainStatus: Object.freeze({ ...effectiveDomainStatus }),
+            adoptedDomains: Object.freeze(adoptedDomains),
+            unadoptedHoldDomains: Object.freeze(unadoptedHoldDomains),
+            unadoptedHoldBlockers: Object.freeze(unadoptedHoldBlockers),
+            experimentalHubAuthorityMode: hubResult?.authorityMode ?? 'CLOSED_DEFAULT',
+            d2Activated: false,
+            d4Activated: false,
+            d5Activated: false,
+            d7Activated: false,
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+        }),
+        effectiveDomainStatus: Object.freeze(effectiveDomainStatus),
+    };
+}
+
+function buildD7CanonicalMirror(releasedSynthesis) {
+    const reportedKey = releasedSynthesis?.temporalBoundary?.d7AuthorityKey ?? null;
+    return Object.freeze({
+        contract: 'MDC-D7/1',
+        d7AuthorityKey: DK.D7_LN1,
+        d7Adopted: false,
+        temporalProseAllowed: false,
+        sharedRuntimeReportedKey: reportedKey,
+        sharedRuntimeKeyDrifted: Boolean(reportedKey && reportedKey !== DK.D7_LN1),
+        canonicalKeyEnforcedInBridge: true,
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+    });
+}
 
 const copyJson = (v) => JSON.parse(JSON.stringify(v));
 
@@ -1136,7 +1336,7 @@ function buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection) {
     });
 }
 
-function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId) {
+function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId, liveV3AuthoritySync = null) {
     const envelope = {
         envelopeId: 'EXPERIMENTAL_STRUCTURAL_ENVELOPE',
         schema: INTEGRATION_HUB_VERSION,
@@ -1151,6 +1351,7 @@ function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileI
         authorityMode: hubResult.authorityMode,
         simulated: hubResult.simulated,
         authorityContext: hubResult.authorityContext,
+        liveV3AuthoritySync,
         spoofedFlags: hubResult.spoofedFlags,
         hubStatus: hubResult.status,
         hubReasonCode: hubResult.reasonCode,
@@ -1511,7 +1712,10 @@ function buildFormationConditionsDimension(releasedSynthesis, hubResult, extWave
     };
 }
 
-function buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult, extWave4) {
+function buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult, extWave4, effectiveDomainStatus = null) {
+    const effectiveD3NatalStatus = hubResult.simulated
+        ? hubResult.authorityContext.d3Natal
+        : (effectiveDomainStatus?.d3Natal ?? hubResult.authorityContext.d3Natal);
     const stemsByFn = Object.fromEntries(
         (extWave4.palaceStems?.palaces ?? []).map((p) => [p.functionId, p])
     );
@@ -1555,7 +1759,8 @@ function buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult
             kyChuyenKyTrace: kyTrace,
             locTuyKyTauChain: locTuy,
             injectedIntoReleasedV3Units: false,
-            d3NatalStatus: hubResult.authorityContext.d3Natal,
+            d3NatalStatus: effectiveD3NatalStatus,
+            hubExperimentalD3NatalStatus: hubResult.authorityContext.d3Natal,
             d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
             publication: 'WITHHELD',
             interpretationAllowed: false,
@@ -1564,7 +1769,8 @@ function buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult
 
     return {
         dimensionId: 'phiTinhStructuralInteraction',
-        d3NatalStatus: hubResult.authorityContext.d3Natal,
+        d3NatalStatus: effectiveD3NatalStatus,
+        hubExperimentalD3NatalStatus: hubResult.authorityContext.d3Natal,
         d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
         nonNatalTuHoaActivation: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
         hubSectionStatus: hubResult.sections.phiTinh.status,
@@ -1801,9 +2007,56 @@ function buildCrossSchoolAmbiguityDimension(chart, releasedSynthesis, extWave4) 
 }
 
 function buildCountervailingEvidenceDimension(releasedSynthesis, extWave4) {
+    const allServedUnits = (releasedSynthesis.evidenceUnits ?? releasedSynthesis.wholeChart?.evidenceIndex ?? []).map((u) => ({
+        unitId: u.unitId,
+        evidenceId: u.evidenceId,
+        starId: u.starId,
+        palace: u.palace ?? u.palaceId ?? u.homeFunctionId,
+        palaceId: u.palaceId ?? u.palace ?? u.homeFunctionId,
+        sourcePolarity: u.sourcePolarity,
+        contentDigest: u.contentDigest,
+        sourceAttribution: u.sourceAttribution ?? u.attributionVi ?? u.sourceDisclosureVi ?? 'UNSPECIFIED_SOURCE',
+    }));
+    const palaceEvidenceUnitIds = new Set(
+        (releasedSynthesis.palaces ?? []).flatMap((p) => (p.evidence ?? []).map((e) => e.unitId))
+    );
+    const adverseUnits = allServedUnits.filter(
+        (u) => u.sourcePolarity === 'unfavourable' || u.sourcePolarity === 'mixed'
+    );
+    const droppedAdverseUnitIds = adverseUnits
+        .filter((u) => !palaceEvidenceUnitIds.has(u.unitId))
+        .map((u) => u.unitId);
+
+    const tamPhuongTuChinhCountervailingByPalace = {};
     const palaces = PALACE_FUNCTION_ORDER.map((functionId) => {
         const synPalace = releasedSynthesis.palaces.find((p) => p.functionId === functionId);
         const editorialGroups = synPalace.groups.countervailing ?? [];
+        const rawTptcCv = synPalace.tamPhuongTuChinhLinkage?.countervailingPolarity
+            ?? buildSectionCountervailingPairs('tamPhuongTuChinh', []);
+        const normalizedTptcPairs = (rawTptcCv.countervailingPairs ?? []).map((pair) => ({
+            ...pair,
+            netting: false,
+            bothSidesKept: true,
+            winner: null,
+            numericScore: null,
+        }));
+        const tptcPalaceSummary = {
+            focalFunctionId: functionId,
+            section: `tamPhuongTuChinh:${functionId}`,
+            hasCountervailingPolarity: Boolean(rawTptcCv.hasCountervailingPolarity),
+            hasStrictOppositePolarity: Boolean(rawTptcCv.hasStrictOppositePolarity),
+            polaritiesPresent: [...(rawTptcCv.polaritiesPresent ?? [])],
+            byPolarity: rawTptcCv.byPolarity,
+            countervailingPairs: normalizedTptcPairs,
+            netting: false,
+            bothSidesKept: true,
+            winner: null,
+            numericScore: null,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        };
+        tamPhuongTuChinhCountervailingByPalace[functionId] = tptcPalaceSummary;
+
         const tc = extWave4.trungChauFormationStatesByPalace[functionId];
         const satGiai = synPalace.structure.satGiai;
 
@@ -1830,6 +2083,7 @@ function buildCountervailingEvidenceDimension(releasedSynthesis, extWave4) {
             functionId,
             releasedEditorialCountervailing: editorialGroups,
             hasEditorialCountervailing: editorialGroups.length > 0,
+            tamPhuongTuChinhCountervailing: tptcPalaceSummary,
             structuralCatSatGiaiCoexistence: {
                 hasStructuralCoexistence,
                 catCatalystStars: catCatalysts,
@@ -1851,9 +2105,40 @@ function buildCountervailingEvidenceDimension(releasedSynthesis, extWave4) {
         };
     });
 
+    const nonMenhTptcCountervailingPalaces = PALACE_FUNCTION_ORDER.filter(
+        (fn) => fn !== 'menh' && tamPhuongTuChinhCountervailingByPalace[fn].hasCountervailingPolarity
+    );
+    const chartWideRaw = buildSectionCountervailingPairs('chartWideAll12Palaces', allServedUnits);
+    const chartWideCountervailingPairs = chartWideRaw.countervailingPairs.map((pair) => ({
+        ...pair,
+        netting: false,
+        bothSidesKept: true,
+        winner: null,
+        numericScore: null,
+    }));
+
     return {
         dimensionId: 'countervailingEvidence',
         chartWideReleasedCountervailingGroups: releasedSynthesis.wholeChart.countervailingGroups,
+        tamPhuongTuChinhCountervailingByPalace,
+        nonMenhTptcCountervailingPalaces,
+        chartWideCountervailing: {
+            ...chartWideRaw,
+            countervailingPairs: chartWideCountervailingPairs,
+            netting: false,
+            bothSidesKept: true,
+            winner: null,
+            numericScore: null,
+            publication: 'WITHHELD',
+            interpretationAllowed: false,
+        },
+        chartWideCountervailingPairs,
+        adverseUnitPreservation: {
+            totalAdverseUnits: adverseUnits.length,
+            adverseUnitIds: adverseUnits.map((u) => u.unitId),
+            droppedAdverseUnitIds,
+            zeroDroppedAdverseUnits: droppedAdverseUnitIds.length === 0,
+        },
         palaces,
         byPalace: Object.fromEntries(palaces.map((p) => [p.functionId, p])),
         bothSidesKept: true,
@@ -1868,7 +2153,15 @@ function buildCountervailingEvidenceDimension(releasedSynthesis, extWave4) {
     };
 }
 
-function buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubResult, extWave4) {
+function buildUnknownPropagationDimension(
+    releasedSynthesis,
+    m6Projection,
+    hubResult,
+    extWave4,
+    liveV3AuthoritySync = null,
+    effectiveDomainStatus = null,
+    d7CanonicalMirror = null
+) {
     const m6Dto = m6Projection.dto;
     const m6PalacesByFn = Object.fromEntries(
         (m6Dto?.palaces ?? []).map((p) => [p.palaceId, p])
@@ -2020,8 +2313,9 @@ function buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubRe
         };
     });
 
-    const missingAuthorityBlockers = Object.entries(hubResult.authorityContext)
-        .filter(([, status]) => status !== 'ADOPTED')
+    const statusMapForBlockers = effectiveDomainStatus ?? hubResult.authorityContext;
+    const missingAuthorityBlockers = Object.entries(statusMapForBlockers)
+        .filter(([, status]) => status !== 'ADOPTED' && status !== 'PARTIALLY_ADOPTED' && status !== 'SIMULATED_INERT')
         .map(([domainKey, status]) => ({
             domainKey,
             status,
@@ -2033,6 +2327,10 @@ function buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubRe
         palaceCount: palaces.length,
         totalUnknownsAcrossChart: palaces.reduce((n, p) => n + p.totalUnknownCount, 0),
         missingAuthorityBlockers,
+        liveV3AuthoritySync,
+        d7AuthorityKey: d7CanonicalMirror?.d7AuthorityKey ?? DK.D7_LN1,
+        d7Adopted: false,
+        d7CanonicalMirror,
         chartWideUnresolvedDisclosed: releasedSynthesis.wholeChart.unresolvedDisclosed,
         m6UnresolvedPrerequisites: m6Dto?.wholeChart?.unresolvedPrerequisites ?? [
             'D4_NOT_ADOPTED',
@@ -2248,6 +2546,24 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         }
     }
 
+    if (bridgeReport.d7AuthorityKey !== undefined && bridgeReport.d7AuthorityKey !== DK.D7_LN1) {
+        violations.push('D7_CANONICAL_AUTHORITY_KEY_MISMATCH');
+    }
+    if (bridgeReport.d7Adopted !== undefined && bridgeReport.d7Adopted !== false) {
+        violations.push('D7_ADOPTED_MUST_BE_FALSE');
+    }
+    if (bridgeReport.liveV3AuthoritySync) {
+        const sync = bridgeReport.liveV3AuthoritySync;
+        if (
+            sync.d2Activated !== false
+            || sync.d4Activated !== false
+            || sync.d5Activated !== false
+            || sync.d7Activated !== false
+        ) {
+            violations.push('LIVE_AUTHORITY_SYNC_RELAXED_UNADOPTED_HOLD');
+        }
+    }
+
     return deepFreezeAll({
         valid: violations.length === 0,
         isolated: violations.length === 0,
@@ -2303,6 +2619,14 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
     }
 
     const schoolProfileId = hubResult.chart?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
+    const isClaimRejected = hubResult.reasonCode === 'CALLER_AUTHORITY_CLAIM_REJECTED' || extractedOpts.spoofFlags.length > 0;
+    const effectiveV3Runtime = extractedOpts.hasV3Runtime ? extractedOpts.v3Runtime : defaultV3Release;
+    const { liveV3AuthoritySync, effectiveDomainStatus } = deriveVerifiedLiveV3AuthoritySync(
+        effectiveV3Runtime,
+        hubResult,
+        { isClaimRejected }
+    );
+    const d7CanonicalMirror = buildD7CanonicalMirror(releasedSynthesis);
 
     // Project M6 source-bound evidence index
     const m6Projection = projectM6EvidenceForBirth(normalizedBirth, extractedOpts.m6RuntimeHandle);
@@ -2312,7 +2636,12 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
 
     // Build strictly isolated envelopes
     const releasedEditorialEnvelope = buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection);
-    const experimentalStructuralEnvelope = buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId);
+    const experimentalStructuralEnvelope = buildExperimentalStructuralEnvelope(
+        hubResult,
+        extWave4,
+        schoolProfileId,
+        liveV3AuthoritySync
+    );
 
     // Build 9 required linkage dimensions
     const linkageDimensions = Object.freeze({
@@ -2320,17 +2649,29 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
         phucTaiQuan: buildPhucTaiQuanDimension(releasedSynthesis, extWave4),
         tamPhuongTuChinh: buildTamPhuongTuChinhDimension(releasedSynthesis, extWave4),
         formationConditions: buildFormationConditionsDimension(releasedSynthesis, hubResult, extWave4),
-        phiTinhStructuralInteraction: buildPhiTinhStructuralInteractionDimension(releasedSynthesis, hubResult, extWave4),
+        phiTinhStructuralInteraction: buildPhiTinhStructuralInteractionDimension(
+            releasedSynthesis,
+            hubResult,
+            extWave4,
+            effectiveDomainStatus
+        ),
         sourceProvenance: buildSourceProvenanceDimension(releasedSynthesis, m6Projection, hubResult, schoolProfileId),
         crossSchoolAmbiguity: buildCrossSchoolAmbiguityDimension(chart, releasedSynthesis, extWave4),
         countervailingEvidence: buildCountervailingEvidenceDimension(releasedSynthesis, extWave4),
-        unknownPropagation: buildUnknownPropagationDimension(releasedSynthesis, m6Projection, hubResult, extWave4),
+        unknownPropagation: buildUnknownPropagationDimension(
+            releasedSynthesis,
+            m6Projection,
+            hubResult,
+            extWave4,
+            liveV3AuthoritySync,
+            effectiveDomainStatus,
+            d7CanonicalMirror
+        ),
     });
 
     const anyAuthorityGateBlocked = Object.values(hubResult.sections ?? {}).some(
         (s) => Boolean(s?.blockedBy) || (typeof s?.reasonCode === 'string' && s.reasonCode.endsWith('_NOT_ADOPTED'))
     );
-    const isClaimRejected = hubResult.reasonCode === 'CALLER_AUTHORITY_CLAIM_REJECTED' || extractedOpts.spoofFlags.length > 0;
 
     const draftReport = {
         schema: M6_EVIDENCE_BRIDGE_VERSION,
@@ -2351,6 +2692,11 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
         authorityMode: hubResult.authorityMode,
         simulated: hubResult.simulated,
         authorityContext: hubResult.authorityContext,
+        liveV3AuthoritySync,
+        effectiveDomainStatus,
+        d7AuthorityKey: DK.D7_LN1,
+        d7Adopted: false,
+        d7CanonicalMirror,
         spoofedFlags: Object.freeze(allSpoofedFlags),
         releasedEditorialEnvelope,
         experimentalStructuralEnvelope,

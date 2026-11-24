@@ -98,6 +98,80 @@ export const TEMPORAL_PILOT_GOVERNANCE_LOCKS = deepFreeze({
   promotedToCatalog: false,
 });
 
+export const CALENDAR_UNCERTAINTY_VOCABULARY_BRIDGE = deepFreeze({
+  bridgeId: 'CALENDAR_LEAP_DAY1_TO_14_STATUS_VOCABULARY_BRIDGE',
+  conventionRef: 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT',
+  natalLeapWindow: 'DAYS_1_TO_14',
+  conventionResolvedSilently: false,
+  branchEmittedWhenBlocked: null,
+  pilotToEvaluationEquivalence: 'BLOCKED <-> UNSUPPORTED_CONVENTION',
+  statusMappings: {
+    SUPPORTED_WITH_CONVENTION: {
+      pilotDirectStatus: 'SUPPORTED_WITH_CONVENTION',
+      temporalEvaluationCalculationStatus: 'SUPPORTED',
+      canonicalCalculationStatus: 'COMPUTED',
+    },
+    LEAP_MONTH_NATAL_CONVENTION_CONFLICT: {
+      pilotDirectStatus: 'BLOCKED',
+      temporalEvaluationCalculationStatus: 'UNSUPPORTED_CONVENTION',
+      canonicalCalculationStatus: 'UNSUPPORTED_CONVENTION',
+    },
+    NOT_APPLIED: {
+      pilotDirectStatus: 'NOT_APPLIED',
+      temporalEvaluationCalculationStatus: 'NOT_APPLIED',
+      canonicalCalculationStatus: 'NOT_APPLIED',
+    },
+    BINDING_OR_INPUT_BLOCKED: {
+      pilotDirectStatus: 'BLOCKED',
+      temporalEvaluationCalculationStatus: 'BLOCKED',
+      canonicalCalculationStatus: 'BLOCKED',
+    },
+  },
+});
+
+export function deriveSelectedBranchId(directResult) {
+  if (!directResult || typeof directResult !== 'object') return null;
+  if (
+    Number.isInteger(directResult.selectedBranchId) &&
+    directResult.selectedBranchId >= 1 &&
+    directResult.selectedBranchId <= 12
+  ) {
+    return directResult.selectedBranchId;
+  }
+  if (typeof directResult.palaceId === 'string' && directResult.palaceId.length > 0) {
+    const parsed = Number(directResult.palaceId);
+    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 12) return parsed;
+  }
+  if (typeof directResult.branch === 'string' && directResult.branch.length > 0) {
+    const idx = DIA_CHI.indexOf(directResult.branch);
+    if (idx >= 1 && idx <= 12) return idx;
+  }
+  return null;
+}
+
+export function deriveCanonicalCalculationStatus(status, reason = null) {
+  if (
+    status === 'SUPPORTED_WITH_CONVENTION' ||
+    status === 'SUPPORTED' ||
+    status === 'branch_placed'
+  ) {
+    return 'COMPUTED';
+  }
+  if (
+    reason === 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT' ||
+    status === 'UNSUPPORTED_CONVENTION'
+  ) {
+    return 'UNSUPPORTED_CONVENTION';
+  }
+  if (status === 'NOT_APPLIED' || status === 'not_applied') {
+    return 'NOT_APPLIED';
+  }
+  if (status === 'BLOCKED' || status === 'blocked') {
+    return 'BLOCKED';
+  }
+  return status ?? 'UNRESOLVED';
+}
+
 const FORBIDDEN_POISON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 const SPOOF_FLAG_KEYS = new Set([
@@ -690,6 +764,9 @@ function buildStage1NatalAnchor(input, chart, digest, viewDate, viewConversion) 
         natalInDay15PlusLeapWindow: isLeapMonth && lunarDay >= 15,
         classicalDv1LeapStatus:
           isLeapMonth && lunarDay < 15 ? 'BLOCKED_LEAP_MONTH_DAYS_1_TO_14' : 'SUPPORTED_WITH_DAY15_CONVENTION',
+        canonicalCalculationStatus:
+          isLeapMonth && lunarDay < 15 ? 'UNSUPPORTED_CONVENTION' : 'COMPUTED',
+        calendarUncertaintyVocabularyBridge: CALENDAR_UNCERTAINTY_VOCABULARY_BRIDGE,
       },
       utc7VsUtc8Sensitivity: {
         civilDaysDiverged1984: D7_WAVE2_BOUNDARY_LOCKS.calendarBoundarySensitivity.utc7VsUtc8Year1984.civilDaysDiverged,
@@ -779,6 +856,7 @@ function buildStage2DaiVanPointer(input, chart, effectiveNominalAge) {
       cucNumber,
       cucName: daiVanEval.cucName,
       evaluatedNominalAge: ageForCalc,
+      calendarUncertaintyVocabularyBridge: CALENDAR_UNCERTAINTY_VOCABULARY_BRIDGE,
       namedCandidates: {
         DV_1_CLASSICAL_QUANSHU: {
           candidateId: 'DV-1_CLASSICAL_QUANSHU',
@@ -791,14 +869,30 @@ function buildStage2DaiVanPointer(input, chart, effectiveNominalAge) {
           decadeStemRule: 'NONE',
           classicalMajorPeriodResult: {
             status: classicalDirect.status,
+            canonicalCalculationStatus: deriveCanonicalCalculationStatus(
+              classicalDirect.status,
+              classicalDirect.reason ?? null,
+            ),
+            temporalEvaluationCalculationStatus:
+              classicalDirect.reason === 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT'
+                ? 'UNSUPPORTED_CONVENTION'
+                : classicalDirect.status === 'SUPPORTED_WITH_CONVENTION'
+                  ? 'SUPPORTED'
+                  : (classicalDirect.status ?? null),
             reason: classicalDirect.reason ?? null,
             periodIndex: classicalDirect.periodIndex ?? null,
             startAge: classicalDirect.startAge ?? null,
             endAge: classicalDirect.endAge ?? null,
-            selectedBranchId: classicalDirect.selectedBranchId ?? null,
+            branch: classicalDirect.branch ?? null,
+            palaceId: classicalDirect.palaceId ?? null,
+            selectedBranchId: deriveSelectedBranchId(classicalDirect),
           },
           capabilityAtEvaluatedAge: {
             status: dv1Cap.status,
+            canonicalCalculationStatus: deriveCanonicalCalculationStatus(
+              dv1Cap.status,
+              dv1Cap.reason ?? null,
+            ),
             reason: dv1Cap.reason ?? null,
             branch: dv1Cap.branch ?? null,
             functionId: dv1Cap.functionId ?? null,
@@ -815,11 +909,20 @@ function buildStage2DaiVanPointer(input, chart, effectiveNominalAge) {
           startAge: cucNumber,
           decadeStemRule: 'NGU_HO_DON',
           modernMajorPeriodResult: {
-            reason: modernDirect.reason ?? null,
-            decadeIndex: modernDirect.decadeIndex ?? null,
-            startAge: modernDirect.startAge ?? null,
-            endAge: modernDirect.endAge ?? null,
-            selectedBranchId: modernDirect.selectedBranchId ?? null,
+            canonicalCalculationStatus:
+              modernDirect && modernDirect.reason === null && typeof modernDirect.branch === 'string'
+                ? 'COMPUTED'
+                : modernDirect?.reason
+                  ? 'NOT_APPLIED'
+                  : 'BLOCKED',
+            reason: modernDirect?.reason ?? null,
+            decadeIndex: modernDirect?.decadeIndex ?? null,
+            decadeStartAge: modernDirect?.decadeStartAge ?? null,
+            decadeEndAge: modernDirect?.decadeEndAge ?? null,
+            startAge: modernDirect?.startAge ?? modernDirect?.decadeStartAge ?? null,
+            endAge: modernDirect?.endAge ?? modernDirect?.decadeEndAge ?? null,
+            branch: modernDirect?.branch ?? null,
+            selectedBranchId: deriveSelectedBranchId(modernDirect),
           },
           capabilityAtEvaluatedAge: {
             status: dv4Cap.status,
@@ -919,7 +1022,8 @@ function summarizeB3TemporalEvaluation(ev, effectiveD7Snapshot, yearUncertain) {
           evidenceStatus: c.evidenceStatus ?? null,
           availability: c.availability ?? null,
           physicalBranch: c.physicalBranch ?? null,
-          natalFunctionAtBranch: c.natalFunctionAtBranch ?? null,
+          natalFunctionMapping: c.natalFunctionMapping ?? c.natalFunctionAtBranch ?? null,
+          natalFunctionAtBranch: c.natalFunctionAtBranch ?? c.natalFunctionMapping ?? null,
         })),
       };
     }
@@ -944,7 +1048,8 @@ function summarizeB3TemporalEvaluation(ev, effectiveD7Snapshot, yearUncertain) {
             evidenceStatus: c.evidenceStatus ?? null,
             availability: c.availability ?? null,
             physicalBranch: c.physicalBranch ?? null,
-            natalFunctionAtBranch: c.natalFunctionAtBranch ?? null,
+            natalFunctionMapping: c.natalFunctionMapping ?? c.natalFunctionAtBranch ?? null,
+            natalFunctionAtBranch: c.natalFunctionAtBranch ?? c.natalFunctionMapping ?? null,
           }))
         : [],
     };
@@ -1349,6 +1454,9 @@ function buildStage5UnresolvedBoundaries(stage1, stage2, stage3, stage4) {
         leapMonthRule: stage1.calendarBoundaryCertainty.leapMonthDay15Sensitivity.b3Rule,
         classicalDv1LeapStatus:
           stage1.calendarBoundaryCertainty.leapMonthDay15Sensitivity.classicalDv1LeapStatus,
+        classicalDv1CanonicalCalculationStatus:
+          stage1.calendarBoundaryCertainty.leapMonthDay15Sensitivity.canonicalCalculationStatus,
+        calendarUncertaintyVocabularyBridge: CALENDAR_UNCERTAINTY_VOCABULARY_BRIDGE,
         utc7VsUtc8Year1984Status:
           stage1.calendarBoundaryCertainty.utc7VsUtc8Sensitivity.utc8LeapMonth10Status,
       },
