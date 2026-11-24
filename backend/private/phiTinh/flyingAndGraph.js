@@ -407,11 +407,14 @@ function validateOmitStarIds(omitStarIds) {
     return { ok: true, set: new Set(omitStarIds) };
 }
 
-function validateChartStructureAndStems(chart, { requireCompleteModeInventory = null } = {}) {
+function validateChartStructureAndStems(chart, options = {}) {
+    const requireCompleteModeInventory = isPlainRecord(options)
+        ? (options.requireCompleteModeInventory ?? null)
+        : null;
     if (!isPlainRecord(chart) || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
     }
-    if (isChartCalendarBoundaryUncertain(chart)) {
+    if (isChartCalendarBoundaryUncertain(chart, options)) {
         return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const birthYearStemIndex = chart.lunar?.canIndex;
@@ -1062,7 +1065,7 @@ export function computeFlyingTransformation(rawParams) {
         }
     }
 
-    const chartCheck = validateChartStructureAndStems(chart);
+    const chartCheck = validateChartStructureAndStems(chart, params);
     if (!chartCheck.ok) {
         if (chartCheck.status === 'UNRESOLVED') {
             return deepFreeze({

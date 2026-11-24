@@ -1025,13 +1025,16 @@
       },
       "resolvePalaceStemsStatus": "UNRESOLVED",
       "resolvePalaceStemsAndLaiNhanStatus": "UNRESOLVED",
+      "computeFlyingCalendarBoundaryFlagStatus": "UNRESOLVED",
       "buildPhiHoaGraphStatus": "UNRESOLVED",
+      "inspectCrossSchoolMatrixChartStatus": "UNRESOLVED",
       "comparePlacementsStatus": "UNRESOLVED",
       "verifyCrossSchoolMatrixStatus": "UNRESOLVED",
       "daiVanStatus": "UNRESOLVED",
       "tieuVanStatus": "UNRESOLVED",
+      "tieuVanOmitsThreePlateFields": true,
       "threePlateStatus": "UNRESOLVED",
-      "allEightModulesUnresolved": true
+      "allModulesUnresolved": true
     }
   },
   "dimension6ConflictingProfileDefinitions": {
@@ -1159,8 +1162,32 @@
         "winnerProfileId": null,
         "decisionOutcome": "AI_NO_DECISION",
         "verified": true
+      },
+      {
+        "caseId": "CONF-11-CASE-ALTERED-B3-PINNED-PROFILE-TAMPER",
+        "expectedReasonCode": "B3_PINNED_PROFILE_TAMPERED",
+        "observedReasonCode": "B3_PINNED_PROFILE_TAMPERED",
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "verified": true
+      },
+      {
+        "caseId": "CONF-12-SUBSET-OMITTING-EXTENDED-PROFILES",
+        "expectedReasonCode": "INCOMPLETE_CROSS_SCHOOL_PROFILE_SET",
+        "observedReasonCode": "INCOMPLETE_CROSS_SCHOOL_PROFILE_SET",
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "verified": true
+      },
+      {
+        "caseId": "CONF-13-SOURCE-AUTH-OR-RIGHTS-STRING-SPOOF",
+        "expectedReasonCode": "AUTHORITY_SPOOFING_FORBIDDEN",
+        "observedReasonCode": "AUTHORITY_SPOOFING_FORBIDDEN",
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "verified": true
       }
     ]
   },
-  "artifactSha256": "3550f5b634d9d0461fe0d3f7c3cf0772f3f5852166d7dcf6554212a5547d5948"
+  "artifactSha256": "0908ee05ca1319e41eb5b71a61795616b79008e75ab8b493eaa9c9128bfe6777"
 }

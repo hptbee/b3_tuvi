@@ -750,6 +750,12 @@ function detectAuthoritySpoof(record, depth = 0) {
     if (key === 'temporalActivation' && value !== undefined && value !== 'INERT_RESEARCH_SPEC_ONLY') {
       hits.push('temporalActivation');
     }
+    if (key === 'sourceAuthentication' && value !== undefined && value !== 'UNRESOLVED') {
+      hits.push('sourceAuthentication');
+    }
+    if (key === 'rights' && value !== undefined && value !== 'UNRESOLVED') {
+      hits.push('rights');
+    }
     if (value !== null && typeof value === 'object') {
       hits.push(...detectAuthoritySpoof(value, depth + 1));
     }
@@ -784,7 +790,31 @@ function resolveStemQuery(rawStemInput) {
     return { ok: true, stemIndex: idx, stemName: TU_HOA_STEMS[idx] };
   }
   if (isPlainRecord(rawStemInput)) {
-    if (rawStemInput.lunarYearUncertain === true || rawStemInput.provenance?.lunarYearUncertain === true) {
+    if (
+      rawStemInput.lunarYearUncertain === true ||
+      rawStemInput.provenance?.lunarYearUncertain === true ||
+      rawStemInput.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+      rawStemInput.lunar?.yearBoundaryUncertain === true
+    ) {
+      return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    if (isPlainRecord(rawStemInput.input)) {
+      const { day, month, year } = rawStemInput.input;
+      if (
+        Number.isSafeInteger(day) &&
+        Number.isSafeInteger(month) &&
+        Number.isSafeInteger(year) &&
+        isB3LunarYearUncertain({ day, month, year })
+      ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+      }
+    }
+    if (
+      Number.isSafeInteger(rawStemInput.day) &&
+      Number.isSafeInteger(rawStemInput.month) &&
+      Number.isSafeInteger(rawStemInput.year) &&
+      isB3LunarYearUncertain({ day: rawStemInput.day, month: rawStemInput.month, year: rawStemInput.year })
+    ) {
       return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const lunar = isPlainRecord(rawStemInput.lunar) ? rawStemInput.lunar : null;
@@ -912,6 +942,7 @@ function resolveEngineCastChart(rawInput) {
 
 const PROFILE_ID_SYNTAX_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const HEX64_RE = /^[0-9a-f]{64}$/;
+const B3_PINNED_PROFILE_BY_LOWER = new Map(B3_PINNED_PROFILE_IDS.map((id) => [id.toLowerCase(), id]));
 
 function validateProfileSelectionOptions(safeOpts) {
   if (!isPlainRecord(safeOpts)) {
@@ -940,6 +971,11 @@ function validateProfileSelectionOptions(safeOpts) {
     for (const reqPinned of B3_PINNED_PROFILE_IDS) {
       if (!seenExact.has(reqPinned)) {
         return { ok: false, reasonCode: 'MISSING_PINNED_D3_PROFILE' };
+      }
+    }
+    for (const reqAll of ALL_CROSS_SCHOOL_PROFILE_IDS) {
+      if (!seenExact.has(reqAll)) {
+        return { ok: false, reasonCode: 'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET' };
       }
     }
   }
@@ -1128,7 +1164,7 @@ export function inspectCrossSchoolTuHoaStemMatrix(stemInput = null, options = {}
   }
 
   if (stemInput !== null && stemInput !== undefined) {
-    const inSnap = safeReadValue(stemInput, OPTIONS_SNAPSHOT_LIMITS);
+    const inSnap = safeReadValue(stemInput, INPUT_SNAPSHOT_LIMITS);
     if (!inSnap.ok) {
       return buildFailClosedEnvelope('CROSS_SCHOOL_TU_HOA_MATRIX', 'BLOCKED', inSnap.reasonCode);
     }
@@ -2186,9 +2222,10 @@ export function auditConflictingTuHoaProfileDefinitions(rawCandidateInput, optio
       continue;
     }
 
-    if (B3_PINNED_PROFILE_IDS.includes(pid)) {
-      const pinnedRef = EXTENDED_TU_HOA_PROFILES[pid];
-      if (pinnedRef.contentSha256 !== item.contentSha256 || hasPartialCells) {
+    const canonicalPinnedId = B3_PINNED_PROFILE_BY_LOWER.get(lowerId);
+    if (canonicalPinnedId !== undefined) {
+      const pinnedRef = EXTENDED_TU_HOA_PROFILES[canonicalPinnedId];
+      if (pid !== canonicalPinnedId || pinnedRef.contentSha256 !== item.contentSha256 || hasPartialCells) {
         profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'B3_PINNED_PROFILE_TAMPERED' });
         continue;
       }

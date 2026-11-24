@@ -826,8 +826,6 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
         ? {
             chartDigest: natalRes.chartDigest,
             natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
-            d5BorrowingHold: D5_BORROWING_HOLD,
-            inertThreePlateOverlay: null,
           }
         : {}),
     });

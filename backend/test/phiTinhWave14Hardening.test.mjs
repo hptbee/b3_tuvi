@@ -89,7 +89,7 @@ const EXPECTED_PROFILES_V1_LF_SHA256 =
 const EXPECTED_PROFILE_SET_SHA256 =
   'c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea';
 const EXPECTED_WAVE14_ARTIFACT_SHA256 =
-  '3550f5b634d9d0461fe0d3f7c3cf0772f3f5852166d7dcf6554212a5547d5948';
+  '0908ee05ca1319e41eb5b71a61795616b79008e75ab8b493eaa9c9128bfe6777';
 
 function lfSha256(filePath) {
   const normalized = readFileSync(filePath, 'utf8').replaceAll('\r\n', '\n');
@@ -762,22 +762,50 @@ test('W14-06 (Dimension 5): D-3/D-7 natal-vs-temporal locks, dated-event refusal
   assert.equal(uncEdge.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
   assert.equal(uncEdge.toBranchId, null);
 
-  const nineOutputs = [
+  // REV-PT-05 regression: computeFlyingTransformation also honors { calendarBoundaryUncertain: true } on normal charts
+  const settledChart = castLocalChart({ year: 1990, month: 6, day: 15, hour: 8, gender: 1 }).normalizedChart;
+  const uncFlagEdge = computeFlyingTransformation({
+    mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+    tuHoaProfileId: 'RUNTIME_ENGINE',
+    fromBranchId: 3,
+    palaceStemIndex: 0,
+    slot: 'hoa_loc',
+    chart: settledChart,
+    calendarBoundaryUncertain: true,
+  });
+  assert.equal(uncFlagEdge.status, 'UNRESOLVED');
+  assert.equal(uncFlagEdge.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+  assert.equal(uncFlagEdge.toBranchId, null);
+
+  const uncTieuVanOut = evaluateTieuVanAndLuuTinhOverlay(uncBirth, { year: 2120, month: 6, day: 1 });
+  const uncThreePlateOut = evaluateTrungChauThreePlateOverlay(uncBirth, { year: 2120, month: 6, day: 1 });
+
+  // REV-PT-04 regression: evaluateTieuVanAndLuuTinhOverlay must NOT leak Three-Plate-only fields
+  assert.equal('d5BorrowingHold' in uncTieuVanOut, false);
+  assert.equal('inertThreePlateOverlay' in uncTieuVanOut, false);
+  assert.equal('d5BorrowingHold' in uncThreePlateOut, true);
+  assert.equal(uncThreePlateOut.inertThreePlateOverlay, null);
+
+  // REV-PT-01 regression: inspectCrossSchoolTuHoaStemMatrix fails closed as UNRESOLVED on uncertain charts/inputs
+  const tenOutputs = [
     resolvePalaceStems(uncChart.lunar.canIndex, uncChart),
     resolvePalaceStemsAndLaiNhan(uncChart.lunar.canIndex, uncChart),
     buildPhiHoaGraph(uncChart, {
       mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
       tuHoaProfileId: 'RUNTIME_ENGINE',
     }),
+    inspectCrossSchoolTuHoaStemMatrix(uncChart),
+    inspectCrossSchoolTuHoaStemMatrix({ canIndex: 0, calendar: { certainty: 'BOUNDARY_UNCERTAIN' } }),
+    inspectCrossSchoolTuHoaStemMatrix({ lunar: { canIndex: 0, yearBoundaryUncertain: true } }),
     compareChartTuHoaPlacementsAcrossProfiles(uncBirth),
     analyzeLaiNhanFlyingGeometryAcrossProfiles(uncBirth),
     verifyTuHoaPhiTinhCrossSchoolMatrix(uncBirth),
     evaluateDaiVanAndTrangSinhProfile(uncBirth),
-    evaluateTieuVanAndLuuTinhOverlay(uncBirth, { year: 2120, month: 6, day: 1 }),
-    evaluateTrungChauThreePlateOverlay(uncBirth, { year: 2120, month: 6, day: 1 }),
+    uncTieuVanOut,
+    uncThreePlateOut,
   ];
 
-  for (const out of nineOutputs) {
+  for (const out of tenOutputs) {
     assert.equal(out.ok, false);
     assert.equal(out.status, 'UNRESOLVED');
     assert.equal(out.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
@@ -898,6 +926,48 @@ test('W14-07 (Dimension 6 & Artifact Parity): conflicting profile definitions, z
       'RESEARCH_PROFILE_RUNTIME_PROMOTION_FORBIDDEN',
     ],
     [inspectCrossSchoolTuHoaStemMatrix(6, { profileIds: ['RUNTIME_ENGINE'] }), 'MISSING_PINNED_D3_PROFILE'],
+    // REV-PT-02 regression: case-altered B3 pinned profile IDs cannot bypass B3_PINNED_PROFILE_TAMPERED
+    [
+      auditConflictingTuHoaProfileDefinitions([
+        {
+          profileId: 'QUANSHU-MING-W1-AI',
+          sourceId: 'ziwei-quanshu-tradition',
+          contentSha256: contentHashRows(tamperedPinned),
+          rows: tamperedPinned,
+        },
+      ]),
+      'B3_PINNED_PROFILE_TAMPERED',
+    ],
+    [
+      auditConflictingTuHoaProfileDefinitions([
+        {
+          profileId: 'runtime_engine',
+          sourceId: 'runtime-src',
+          contentSha256: contentHashRows(EXTENDED_TU_HOA_PROFILES.RUNTIME_ENGINE.rows),
+          rows: EXTENDED_TU_HOA_PROFILES.RUNTIME_ENGINE.rows,
+        },
+      ]),
+      'B3_PINNED_PROFILE_TAMPERED',
+    ],
+    // REV-PT-03 regression: 5..9 profile subsets omitting extended profiles fail closed explicitly
+    [
+      inspectCrossSchoolTuHoaStemMatrix(6, { profileIds: [...B3_PINNED_PROFILE_IDS] }),
+      'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET',
+    ],
+    [
+      compareChartTuHoaPlacementsAcrossProfiles(
+        { year: 1990, month: 6, day: 1, hour: 0, gender: 1 },
+        { profileIds: [...COMPLETE_CROSS_SCHOOL_PROFILE_IDS] },
+      ),
+      'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET',
+    ],
+    [
+      analyzeLaiNhanFlyingGeometryAcrossProfiles(
+        { year: 1990, month: 6, day: 1, hour: 0, gender: 1 },
+        { profileIds: [...B3_PINNED_PROFILE_IDS] },
+      ),
+      'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET',
+    ],
     [
       compareChartTuHoaPlacementsAcrossProfiles(
         { year: 1990, month: 6, day: 1, hour: 0, gender: 1 },
@@ -916,7 +986,38 @@ test('W14-07 (Dimension 6 & Artifact Parity): conflicting profile definitions, z
       auditConflictingTuHoaProfileDefinitions(all10, { selectWinner: true }),
       'AUTHORITY_SPOOFING_FORBIDDEN',
     ],
+    // REV-PT-06 regression: sourceAuthentication / rights string spoofs rejected fail-closed
+    [
+      inspectCrossSchoolTuHoaStemMatrix(6, { sourceAuthentication: 'AUTHENTICATED' }),
+      'AUTHORITY_SPOOFING_FORBIDDEN',
+    ],
+    [
+      compareChartTuHoaPlacementsAcrossProfiles(
+        { year: 1990, month: 6, day: 1, hour: 0, gender: 1 },
+        { rights: 'CLEARED' },
+      ),
+      'AUTHORITY_SPOOFING_FORBIDDEN',
+    ],
+    [
+      auditConflictingTuHoaProfileDefinitions([
+        {
+          profileId: 'spoofed-auth-profile',
+          sourceId: 's',
+          sourceAuthentication: 'AUTHENTICATED',
+          rights: 'CLEARED',
+          contentSha256: contentHashRows(baseRows),
+          rows: baseRows,
+        },
+      ]),
+      'AUTHORITY_SPOOFING_FORBIDDEN',
+    ],
   ];
+
+  // Passing the complete 10-profile set explicitly in options.profileIds remains valid
+  assert.equal(
+    inspectCrossSchoolTuHoaStemMatrix(6, { profileIds: [...ALL_CROSS_SCHOOL_PROFILE_IDS] }).ok,
+    true,
+  );
 
   for (const [actual, expectedReason] of adversarialExpectations) {
     assert.equal(actual.ok, false);

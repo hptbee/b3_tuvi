@@ -530,10 +530,20 @@ function buildDimension5BoundaryAudit() {
 
   const uncStems = resolvePalaceStems(uncertainChart.lunar.canIndex, uncertainChart);
   const uncCombined = resolvePalaceStemsAndLaiNhan(uncertainChart.lunar.canIndex, uncertainChart);
+  const uncFlyParam = computeFlyingTransformation({
+    mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+    tuHoaProfileId: 'RUNTIME_ENGINE',
+    fromBranchId: 3,
+    palaceStemIndex: 0,
+    slot: 'hoa_loc',
+    chart: castLocalChart({ year: 1990, month: 6, day: 15, hour: 8, gender: 1 }).normalizedChart,
+    calendarBoundaryUncertain: true,
+  });
   const uncGraph = buildPhiHoaGraph(uncertainChart, {
     mode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
     tuHoaProfileId: 'RUNTIME_ENGINE',
   });
+  const uncInspectMatrix = inspectCrossSchoolTuHoaStemMatrix(uncertainChart);
   const uncPlacement = compareChartTuHoaPlacementsAcrossProfiles(uncertainBirth);
   const uncMatrix = verifyTuHoaPhiTinhCrossSchoolMatrix(uncertainBirth);
   const uncDaiVan = evaluateDaiVanAndTrangSinhProfile(uncertainBirth);
@@ -590,22 +600,30 @@ function buildDimension5BoundaryAudit() {
       uncertainBirthInput: { year: uncY, month: uncM, day: uncD },
       resolvePalaceStemsStatus: uncStems.status,
       resolvePalaceStemsAndLaiNhanStatus: uncCombined.status,
+      computeFlyingCalendarBoundaryFlagStatus: uncFlyParam.status,
       buildPhiHoaGraphStatus: uncGraph.status,
+      inspectCrossSchoolMatrixChartStatus: uncInspectMatrix.status,
       comparePlacementsStatus: uncPlacement.status,
       verifyCrossSchoolMatrixStatus: uncMatrix.status,
       daiVanStatus: uncDaiVan.status,
       tieuVanStatus: uncTieuVan.status,
+      tieuVanOmitsThreePlateFields:
+        !('d5BorrowingHold' in uncTieuVan) && !('inertThreePlateOverlay' in uncTieuVan),
       threePlateStatus: uncThreePlate.status,
-      allEightModulesUnresolved: [
-        uncStems,
-        uncCombined,
-        uncGraph,
-        uncPlacement,
-        uncMatrix,
-        uncDaiVan,
-        uncTieuVan,
-        uncThreePlate,
-      ].every((r) => r.ok === false && r.status === 'UNRESOLVED' && r.reasonCode === 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'),
+      allModulesUnresolved:
+        uncFlyParam.status === 'UNRESOLVED' &&
+        uncFlyParam.reasonCode === 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' &&
+        [
+          uncStems,
+          uncCombined,
+          uncGraph,
+          uncInspectMatrix,
+          uncPlacement,
+          uncMatrix,
+          uncDaiVan,
+          uncTieuVan,
+          uncThreePlate,
+        ].every((r) => r.ok === false && r.status === 'UNRESOLVED' && r.reasonCode === 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'),
     },
   };
 }
@@ -729,6 +747,32 @@ function buildDimension6ConflictingProfilesAudit() {
       caseId: 'CONF-10-PREFERRED-SCHOOL-SILENT-WINNER-SPOOF',
       expectedReasonCode: 'AUTHORITY_SPOOFING_FORBIDDEN',
       actual: inspectCrossSchoolTuHoaStemMatrix(6, { preferredProfileId: 'RUNTIME_ENGINE' }),
+    },
+    {
+      caseId: 'CONF-11-CASE-ALTERED-B3-PINNED-PROFILE-TAMPER',
+      expectedReasonCode: 'B3_PINNED_PROFILE_TAMPERED',
+      actual: auditConflictingTuHoaProfileDefinitions([
+        {
+          profileId: 'QUANSHU-MING-W1-AI',
+          sourceId: 'ziwei-quanshu-tradition',
+          status: 'RESEARCH_PROFILE_NOT_ADOPTED',
+          contentSha256: contentHashRows(tamperedMingRows),
+          rows: tamperedMingRows,
+        },
+      ]),
+    },
+    {
+      caseId: 'CONF-12-SUBSET-OMITTING-EXTENDED-PROFILES',
+      expectedReasonCode: 'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET',
+      actual: inspectCrossSchoolTuHoaStemMatrix(6, { profileIds: [...B3_PINNED_PROFILE_IDS] }),
+    },
+    {
+      caseId: 'CONF-13-SOURCE-AUTH-OR-RIGHTS-STRING-SPOOF',
+      expectedReasonCode: 'AUTHORITY_SPOOFING_FORBIDDEN',
+      actual: inspectCrossSchoolTuHoaStemMatrix(6, {
+        sourceAuthentication: 'AUTHENTICATED',
+        rights: 'CLEARED',
+      }),
     },
   ];
 
