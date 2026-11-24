@@ -196,7 +196,8 @@ export function runDemo(input, options = {}) {
     if (!chart || !chart.ok) {
         throw new Error('CHART_CAST_FAILED');
     }
-    const chartDigest = sha256Hex(canonicalJson({ ...chart, input: { ...chart.input, name: '' } }));
+    const { calendar: _chartCalendar, ...chartCore } = chart;
+    const chartDigest = sha256Hex(canonicalJson({ ...chartCore, input: { ...chart.input, name: '' } }));
 
     sections.natalChart = tagSection('VERIFIED_STRUCTURAL', {
         input: { day, month, year, hour, gender },

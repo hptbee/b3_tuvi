@@ -1525,6 +1525,7 @@ export {
     runTemporalPilotVectorVerification as verifyTemporalBoundaryScenarios,
     runTemporalVectorSuite,
     verifyM7TemporalAuthorityAndConventions,
+    evaluateM7TemporalVerification,
 } from './temporalPilot.js';
 export const TEMPORAL_FORBIDDEN_CLAIMS = Object.freeze([
     'datedEvents',

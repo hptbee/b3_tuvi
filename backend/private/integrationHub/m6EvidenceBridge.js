@@ -29,7 +29,7 @@ import {
 
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { validateChartInput } from '../../src/engine/chartInput.js';
-import { convertB3 } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { normalizedChartCastOf } from '../../src/routes/contextualRoutes.js';
 import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import { defaultSupportingStarRelease } from '../../src/knowledge/stars/supportingStarRelease.js';
@@ -377,6 +377,16 @@ function extractBridgeOptions(rawOptions) {
         if (key === 'v3Runtime') {
             hasV3Runtime = true;
             v3Runtime = prop.value;
+            if (v3Runtime !== undefined && v3Runtime !== null) {
+                if (
+                    typeof v3Runtime !== 'object'
+                    || Array.isArray(v3Runtime)
+                    || types.isProxy(v3Runtime)
+                    || hasHostileOwnDescriptors(v3Runtime)
+                ) {
+                    return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+                }
+            }
         } else if (key === 'supportingRuntime') {
             supportingRuntime = prop.value;
         } else if (key === 'formationEvaluator') {
@@ -425,9 +435,9 @@ function refusedBridgeReport(code, reasonCodes = [code], extra = {}) {
         schema: M6_EVIDENCE_BRIDGE_VERSION,
         version: M6_EVIDENCE_BRIDGE_VERSION,
         ok: false,
-        status: 'NOT_EVALUABLE',
+        status: extra.status ?? 'NOT_EVALUABLE',
         code,
-        reasonCode: code,
+        reasonCode: extra.reasonCode ?? code,
         reasonCodes: Object.freeze([...reasonCodes]),
         ...M6_BRIDGE_GOVERNANCE_LOCKS,
         authorityMode: 'CLOSED_DEFAULT',
@@ -1119,7 +1129,8 @@ function projectM6EvidenceForBirth(birthInput, m6RuntimeHandleOverride) {
         const runtimeHandle = m6RuntimeHandleOverride ?? getDefaultM6RuntimeHandle();
         const cast = castLocalChart(birthInput);
         const chart = cast.normalizedChart;
-        const chartDigest = sha256Hex(canonicalJson({ ...chart, input: { ...chart.input, name: '' } }));
+        const { calendar: _chartCalendar, ...chartCore } = chart;
+        const chartDigest = sha256Hex(canonicalJson({ ...chartCore, input: { ...chart.input, name: '' } }));
         const prepared = prepareM6Chart({
             input: birthInput,
             chartDigest,
@@ -2575,22 +2586,49 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
 // ---- Core Bridge Assembly ----
 
 function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis) {
-    if (!releasedSynthesis || releasedSynthesis.ok !== true) {
-        const code = releasedSynthesis?.code ?? 'SYNTHESIS_FAILED';
-        return refusedBridgeReport(code, [code]);
-    }
-
     const parsed = validateChartInput(birthInput);
     if (!parsed.ok) {
+        if (!releasedSynthesis || releasedSynthesis.ok !== true) {
+            const code = releasedSynthesis?.code ?? 'INVALID_CHART_INPUT';
+            return refusedBridgeReport(code, [code]);
+        }
         return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
     }
     const { day, month, year, hour, gender } = parsed.value;
     const normalizedBirth = { day, month, year, hour, gender };
 
+    // Canonical B3 calendar certainty gating (enforced even when caller supplies a prebuilt releasedSynthesis):
+    // both year-level and month-level BOUNDARY_UNCERTAIN dates refuse evaluation fail-closed.
+    const natalConv = convertB3({ day, month, year });
+    if (!natalConv.ok) {
+        const failCode = natalConv.code === 'DATE_OUT_OF_SUPPORTED_RANGE'
+            ? 'DATE_OUT_OF_SUPPORTED_RANGE'
+            : 'INVALID_CHART_INPUT';
+        return refusedBridgeReport(failCode, [failCode]);
+    }
+    if (isB3LunarYearUncertain({ day, month, year })) {
+        return refusedBridgeReport(
+            'NOT_EVALUABLE_CALENDAR',
+            ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'NOT_EVALUABLE_CALENDAR'],
+            { reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }
+        );
+    }
+    if (natalConv.calendar?.certainty !== 'COMPUTED') {
+        return refusedBridgeReport('NOT_EVALUABLE_CALENDAR', ['NOT_EVALUABLE_CALENDAR']);
+    }
+
+    if (!releasedSynthesis || releasedSynthesis.ok !== true) {
+        const code = releasedSynthesis?.code ?? 'SYNTHESIS_FAILED';
+        return refusedBridgeReport(code, [code]);
+    }
+
     const castResult = normalizedChartCastOf({ ...normalizedBirth, name: '' });
     const chart = castResult?.chart;
     if (!chart?.ok || chart.palaces.length !== 12) {
         return refusedBridgeReport('NOT_EVALUABLE_CHART', ['NOT_EVALUABLE_CHART']);
+    }
+    if (chart.calendar?.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED') {
+        return refusedBridgeReport('NOT_EVALUABLE_CALENDAR', ['NOT_EVALUABLE_CALENDAR']);
     }
 
     // Evaluate private Wave-4 structural hub
@@ -2620,7 +2658,7 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
 
     const schoolProfileId = hubResult.chart?.schoolProfileId ?? DEFAULT_V1_SCHOOL_PROFILE_ID;
     const isClaimRejected = hubResult.reasonCode === 'CALLER_AUTHORITY_CLAIM_REJECTED' || extractedOpts.spoofFlags.length > 0;
-    const effectiveV3Runtime = extractedOpts.hasV3Runtime ? extractedOpts.v3Runtime : defaultV3Release;
+    const effectiveV3Runtime = extractedOpts.v3Runtime ?? defaultV3Release;
     const { liveV3AuthoritySync, effectiveDomainStatus } = deriveVerifiedLiveV3AuthoritySync(
         effectiveV3Runtime,
         hubResult,
