@@ -1,0 +1,881 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-r2b-qing-taizuo-and-dauquan",
+  "campaign": "supporting-wave13-anti2",
+  "wave": "supporting-wave13-candidates",
+  "ownerTrack": "Anti 2 (Knowledge Production)",
+  "phase": "WAVE13_PR2_R2AB",
+  "wave13DiscoveryPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPGRP/1#SUP-GRP"
+  ],
+  "candidateCount": 5,
+  "distinctCellCount": 5,
+  "candidates": [
+    {
+      "unitId": "P2:tam_thai:menh:1",
+      "starId": "tam_thai",
+      "palace": "menh",
+      "cell": "tam_thai:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-08",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-22"
+      },
+      "anchors": {
+        "hostStarId": "tam_thai",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "editionId": "toan-thu-ws1-7913704-v1",
+        "filePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "fileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+        "line": 9,
+        "endLine": 9,
+        "lineSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+        "clause": "武职论 如武曲七杀坐命庙旺宫又得三台八座加化权禄及天魁天钺并拱主为武职",
+        "clauseSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-ws1-7913704-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 1, bản đối chiếu lưu trữ)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư (đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), trong Thông Minh Luận, sao Tam Thai đi cùng Bát Tọa và các cát tinh như Xương Khúc, Tả Hữu, Phủ Tướng tam hợp củng chiếu cung Mệnh thì chủ người cực kỳ thông minh; trong Võ Chức Luận, khi Vũ Khúc và Thất Sát tọa Mệnh ở đất miếu vượng lại được Tam Thai, Bát Tọa cùng Quyền Lộc, Khôi Việt củng chiếu thì chủ theo nghiệp võ chức."
+        ],
+        "conditionVi": "Tam Thai tọa thủ tại cung Mệnh. Nguyên văn luôn đặt Tam Thai đi cặp cùng Bát Tọa trong tổ hợp tam hợp củng chiếu cung Mệnh kèm các chính tinh và cát tinh quy định; loại trừ hoàn toàn thuật ngữ ba cung kẹp thượng – trung – hạ đài.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện phụ thuộc cặp đôi Tam Thai – Bát Tọa cùng các chính tinh, cát tinh và miếu vượng đi kèm tại cung Mệnh.",
+        "cautionVi": "Đây là lời phân loại cách cục cổ điển trong Thập Đẳng Luận, mang tính tư liệu văn bản và không dùng để khẳng định năng lực hay nghề nghiệp của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tam Thai tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tam Thai nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tam Thai xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Định Phú Quý Bần Tiện Thập Đẳng Luận; đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tam Thai tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "FAVOURABLE",
+        "positiveClausesVi": [
+          "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận (Thông Minh Luận và Võ Chức Luận, đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), Tam Thai đi cặp cùng Bát Tọa và các cát tinh tam hợp củng chiếu cung Mệnh chủ về rất thông minh, còn khi phối cùng Vũ Khúc – Thất Sát tọa Mệnh miếu vượng thêm Quyền Lộc, Khôi Việt thì chủ theo võ chức."
+        ],
+        "adverseClausesVi": []
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư (đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), trong Thông Minh Luận, sao Tam Thai đi cùng Bát Tọa và các cát tinh như Xương Khúc, Tả Hữu, Phủ Tướng tam hợp củng chiếu cung Mệnh thì chủ người cực kỳ thông minh; trong Võ Chức Luận, khi Vũ Khúc và Thất Sát tọa Mệnh ở đất miếu vượng lại được Tam Thai, Bát Tọa cùng Quyền Lộc, Khôi Việt củng chiếu thì chủ theo nghiệp võ chức.",
+          "sourceLocator": "TOAN_THU_WIKISOURCE_J1:ws-toan-thu-wave13-excerpts.txt:9",
+          "sourceClause": "武职论 如武曲七杀坐命庙旺宫又得三台八座加化权禄及天魁天钺并拱主为武职"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "5981368e0152a4f244072708ba03064654b4f2dbbbc2c0a63056fe40b2e51568",
+        "conditionVi": "567cfeadc773c59481739bd60a9484091149336d0d31dd8e08b87bce2cab8493",
+        "exclusionVi": "f86c9c520004466379e88e5ae4a496c9eeb62c68f9cceba6a1a15f08066f62a9",
+        "cautionVi": "6deb648dc06505b7113d4eaf7122ead0e3378606bec45f92a24332e453decaf2",
+        "detailVi": "6ce9e4d9939ab51582745f087b4f8520d1c0b40393e6a6ce4dbbbf9a49844f50",
+        "relationNoticeVi": "63127189fedf62aa527ce6d2e3f7889e3363b5959d2bc054d724daa8e5d287a1",
+        "attributionVi": "39fdb0ad6cd3324ba7ee3fa09b943d3b5821556a7b97509f239d5b4484171101",
+        "sourceDisclosureVi": "f1a8093d0cc32f9c3aa35a29495ecb80f304ff77bab7ad85493113b09c3144a3"
+      },
+      "paragraphSha256List": [
+        "971f6db2b088adafdf2274a71c4537efae390f398fe28fcb4ec76e999531c916"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tam_thai:menh:1",
+          "starId": "tam_thai",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "tam_thai"
+              },
+              {
+                "op": "unresolved",
+                "key": "J1_SHIDENGLUN_TAM_THAI_MENH_PAIR_AND_COHOST_SCOPE",
+                "reason": "J1_SHIDENGLUN_TAM_THAI_MENH_PAIR_AND_COHOST_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COHOST_AND_BRIGHTNESS_PREREQUISITES",
+          "PAIR_TAM_THAI_BAT_TOA_DEPENDENCY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tam_thai",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Tam Thai."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J1_SHIDENGLUN_TAM_THAI_MENH_PAIR_AND_COHOST_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tam_thai@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:bat_toa:menh:1",
+      "starId": "bat_toa",
+      "palace": "menh",
+      "cell": "bat_toa:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-09",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-03"
+      },
+      "anchors": {
+        "hostStarId": "bat_toa",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "editionId": "toan-thu-ws1-7913704-v1",
+        "filePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "fileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+        "line": 9,
+        "endLine": 9,
+        "lineSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+        "clause": "武职论 如武曲七杀坐命庙旺宫又得三台八座加化权禄及天魁天钺并拱主为武职",
+        "clauseSha256": "0b5b0833373c2e4d6bb94b8fb2b08a1686810334215baf568608e9458d0f0a45",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-ws1-7913704-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 1, bản đối chiếu lưu trữ)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư (đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), sao Bát Tọa xuất hiện song hành với Tam Thai cùng nhóm Xương Khúc, Tả Hữu, Phủ Tướng tam hợp củng chiếu cung Mệnh thì chủ người rất thông minh; khi Vũ Khúc và Thất Sát tọa Mệnh miếu vượng gặp thêm Tam Thai, Bát Tọa và Quyền Lộc, Khôi Việt củng họp thì sách cổ xếp vào cách võ chức."
+        ],
+        "conditionVi": "Bát Tọa tọa thủ tại cung Mệnh. Toàn bộ ngữ liệu tại cung Mệnh đều đặt Bát Tọa đi cặp với Tam Thai trong tổ hợp nhiều sao củng chiếu; loại trừ hoàn toàn cách gọi nhóm sáu cung hay điển cố phẩm trật.",
+        "exclusionVi": "Giữ trạng thái chưa xác định để tuân thủ quy tắc phụ thuộc cặp đôi Tam Thai – Bát Tọa (không tự suy nghĩa đơn lẻ ngoài câu ghép cặp) và các điều kiện chính tinh, miếu vượng đi kèm.",
+        "cautionVi": "Đây là câu phân hạng truyền thống trong Thập Đẳng Luận, chỉ mang tính khảo cứu cổ thư và không phải kết luận chắc chắn về trí tuệ hay nghề nghiệp cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bát Tọa tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Bát Tọa nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bát Tọa xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, Định Phú Quý Bần Tiện Thập Đẳng Luận; đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Bát Tọa tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "FAVOURABLE",
+        "positiveClausesVi": [
+          "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận (Thông Minh Luận và Võ Chức Luận, đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), Bát Tọa đi cặp cùng Tam Thai và các cát tinh tam hợp củng chiếu cung Mệnh chủ về trí tuệ cực kỳ thông minh, còn khi phối cùng Vũ Khúc – Thất Sát tọa Mệnh miếu vượng thêm Quyền Lộc, Khôi Việt thì chủ làm võ chức."
+        ],
+        "adverseClausesVi": []
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Định Phú Quý Bần Tiện Thập Đẳng Luận ở quyển 1 Tử Vi Đẩu Số Toàn Thư (đối chiếu đoạn hỏi đáp Văn Xương Văn Khúc), sao Bát Tọa xuất hiện song hành với Tam Thai cùng nhóm Xương Khúc, Tả Hữu, Phủ Tướng tam hợp củng chiếu cung Mệnh thì chủ người rất thông minh; khi Vũ Khúc và Thất Sát tọa Mệnh miếu vượng gặp thêm Tam Thai, Bát Tọa và Quyền Lộc, Khôi Việt củng họp thì sách cổ xếp vào cách võ chức.",
+          "sourceLocator": "TOAN_THU_WIKISOURCE_J1:ws-toan-thu-wave13-excerpts.txt:9",
+          "sourceClause": "武职论 如武曲七杀坐命庙旺宫又得三台八座加化权禄及天魁天钺并拱主为武职"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "ee868ef257454b8b39760dd3c91765205c41b10465df8b62077172f6fa41a42c",
+        "conditionVi": "6c3bfbdfd8af5bb9deacc4010ab8ac4199b5dea2d28e12fdd66c6daefc3175cd",
+        "exclusionVi": "af0ead35fe8a067ead65437602bfa7fa1c35221401af4cfa669faade1ecacb7b",
+        "cautionVi": "6ac431732d0a618c5932f6e7b4736659cbb8dba88f54af833a176887e9c25410",
+        "detailVi": "f79669727cb59d6192feeef2a807a9c72521b083b1db17fc745f07906eac16ef",
+        "relationNoticeVi": "a15f583b111f33e5cb99af910662098d52c87f18c79e8a030b216669fcc3e6ba",
+        "attributionVi": "39fdb0ad6cd3324ba7ee3fa09b943d3b5821556a7b97509f239d5b4484171101",
+        "sourceDisclosureVi": "ffde765a7d6702aae95adf9b5ef50b805d16cac5266a53255cebd29864adcd6d"
+      },
+      "paragraphSha256List": [
+        "edf42dbe391ac318e3a3a044ce4b54b6dc76f0567ca93e8f6b77c2698b837663"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:bat_toa:menh:1",
+          "starId": "bat_toa",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "bat_toa"
+              },
+              {
+                "op": "unresolved",
+                "key": "J1_SHIDENGLUN_BAT_TOA_MENH_PAIR_AND_COHOST_SCOPE",
+                "reason": "J1_SHIDENGLUN_BAT_TOA_MENH_PAIR_AND_COHOST_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COHOST_AND_BRIGHTNESS_PREREQUISITES",
+          "PAIR_TAM_THAI_BAT_TOA_DEPENDENCY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "bat_toa",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Bát Tọa."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 18,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J1_SHIDENGLUN_BAT_TOA_MENH_PAIR_AND_COHOST_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:bat_toa@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tam_thai:quan_loc:1",
+      "starId": "tam_thai",
+      "palace": "quan_loc",
+      "cell": "tam_thai:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-10",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-23"
+      },
+      "anchors": {
+        "hostStarId": "tam_thai",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_QING_QA",
+        "editionId": "toan-thu-qing-qa-v1",
+        "filePath": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+        "fileLfSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867",
+        "line": 3,
+        "endLine": 3,
+        "lineSha256": "1961cd786f1a4c9967e5ae8ad819aaf4f3b2248636f1f4a443cdb54c33472da4",
+        "clause": "若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。 如魁鉞三臺星會吉星。則三臺八座矣。",
+        "clauseSha256": "e8ac6f860b1cf3004376c73c6f6e964b5f13e528cde5ad41c34d8cd7e92751ad",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-qing-qa-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (Chư Tinh Vấn Đáp Luận, bản đời Thanh)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi đáp về sao Tử Vi), trong mạch luận về Tử Vi cư ba cung Quan Lộc, Thân và Mệnh, sách chép rằng nếu gặp Thiên Khôi, Thiên Việt và sao Tam Thai hội cùng các cát tinh thì đạt địa vị cao quý bậc quan trọng thần thời xưa; chỉ vế điều kiện nêu rõ tên sao Tam Thai được ghi nhận tại đây, còn cách nói ba cung kẹp ở đầu đoạn và điển cố phẩm trật ở vế kết quả đều được tách riêng."
+        ],
+        "conditionVi": "Tam Thai tọa thủ tại cung Quan Lộc. Vế điều kiện đặt trong mạch Tử Vi cư ba cung Quan Lộc, Thân, Mệnh và đòi hỏi hội cùng Thiên Khôi, Thiên Việt và cát tinh; không suy rộng điển cố phẩm trật cuối câu sang sao Bát Tọa.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị tách cung Quan Lộc khỏi cụm Quan Lộc – Thân – Mệnh và chuẩn hóa tổ hợp đồng hội Tử Vi, Khôi Việt, Tam Thai cùng các cát tinh.",
+        "cautionVi": "Phẩm trật quan chế thời xưa trong câu hỏi đáp chỉ mang tính ước lệ cổ văn, không dùng để cam kết địa vị hay chức vụ cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tam Thai tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tam Thai nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tam Thai xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi đáp sao Tử Vi.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tam Thai tại cung Quan Lộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "FAVOURABLE",
+        "positiveClausesVi": [
+          "Theo đoạn hỏi đáp về sao Tử Vi, trong mạch ba cung Quan Lộc, Thân, Mệnh, nếu có Thiên Khôi, Thiên Việt và sao Tam Thai hội hợp cùng cát tinh thì sách cổ luận đạt phẩm trật cao quý."
+        ],
+        "adverseClausesVi": []
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi đáp về sao Tử Vi), trong mạch luận về Tử Vi cư ba cung Quan Lộc, Thân và Mệnh, sách chép rằng nếu gặp Thiên Khôi, Thiên Việt và sao Tam Thai hội cùng các cát tinh thì đạt địa vị cao quý bậc quan trọng thần thời xưa; chỉ vế điều kiện nêu rõ tên sao Tam Thai được ghi nhận tại đây, còn cách nói ba cung kẹp ở đầu đoạn và điển cố phẩm trật ở vế kết quả đều được tách riêng.",
+          "sourceLocator": "TOAN_THU_QING_QA:qa-ziwei-excerpt.txt:3",
+          "sourceClause": "若居官祿身命，三宮最要左右守衛。天相祿馬交馳，不落空亡，更坐生鄉，可為貴論。 如魁鉞三臺星會吉星。則三臺八座矣。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "80412455c17dec8ac1e63add9f76a8ab9c7febfdbe41d89ae47aba545b17ae62",
+        "conditionVi": "0fed5dd6f1311799a253cb44a3fcae64ee53348b70909466049d16ba98afe4d4",
+        "exclusionVi": "006de70d300f0dc67ceb4fe1b5b71389a1fa6c142207fe5ef0ac442e51fce4d8",
+        "cautionVi": "d3d2f5b25092b2699866af12136c100bfa55d7469b23c977a60ed0c4761f14ae",
+        "detailVi": "6fcdd88cb370ca48a7506bdc6f803362dce2fc28dbb6bb176b467b7999ed768a",
+        "relationNoticeVi": "c3568911a2612631a91b7acfdb897c2c25e64ff4bb9256e09466c680c839001a",
+        "attributionVi": "41a9795c3983502569b7609d7f91d118108063e18c219f07632ae6712e3aa06a",
+        "sourceDisclosureVi": "844018e5a3c8ef2f6b80421a8cacc89f72914409fb38573ea96617b126218cf4"
+      },
+      "paragraphSha256List": [
+        "3887d44acf2eba95da3300876c5017dc08c43b75c0275b8cfd1e7a3c956177e2"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tam_thai:quan_loc:1",
+          "starId": "tam_thai",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "tam_thai"
+              },
+              {
+                "op": "unresolved",
+                "key": "QA_ZIWEI_TAM_THAI_QUAN_LOC_COHOST_AND_PALACE_SCOPE",
+                "reason": "QA_ZIWEI_TAM_THAI_QUAN_LOC_COHOST_AND_PALACE_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "KUIYUE_SANTAI_HUI_JIXING_COMBINATOR",
+          "ZIWEI_COHOST_AND_QUAN_LOC_SHEN_MING_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tam_thai",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Quan Lộc, không tự tính lặp bản thân sao chủ Tam Thai."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 10,
+              "gender": 1
+            },
+            "branchId": 12,
+            "branchName": "Hợi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "QA_ZIWEI_TAM_THAI_QUAN_LOC_COHOST_AND_PALACE_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tam_thai@quan_loc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:bat_toa:tu_tuc:1",
+      "starId": "bat_toa",
+      "palace": "tu_tuc",
+      "cell": "bat_toa:tu_tuc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-11",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "bat_toa",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "odH5TuTucNoticeRequired": true,
+      "j2_604NoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_QING_QA",
+        "editionId": "toan-thu-qing-qa-v1",
+        "filePath": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+        "fileLfSha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2",
+        "line": 3,
+        "endLine": 3,
+        "lineSha256": "92dcbc950149a575b8e03b8f0a3a24cd8d49ab0eeb36cae44bbe3c063987de71",
+        "clause": "男女宮得八座，加吉星在廟旺地，主生貴子，權柄不小。",
+        "clauseSha256": "ba4b6c50b8a3f9e9bd5e313e225e092c332f96a4a4a90802c5f8a955897e5990",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-qing-qa-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (Chư Tinh Vấn Đáp Luận, bản đời Thanh)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi đáp về sao Thái Dương), khi Thái Dương tại cung Nam Nữ (tức cung Tử Tức) được sao Bát Tọa đi cùng và gia thêm cát tinh ở đất miếu vượng thì sách cổ luận chủ về đường con cái quý hiển, có quyền bính lớn; đây là câu nêu trực tiếp Bát Tọa ở vế điều kiện tại cung Tử Tức, khác với các điển cố phẩm trật hay nhóm sáu cung."
+        ],
+        "conditionVi": "Bát Tọa tọa thủ tại cung Tử Tức. Câu nguồn đặt dưới bài luận sao Thái Dương tại cung Tử Tức (Nam Nữ cung), yêu cầu Thái Dương ở đất miếu vượng kèm cát tinh và chỉ ghi đơn lẻ tên sao Bát Tọa (chưa có bản khắc đời Minh đối chiếu trên đĩa).",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về việc dùng đơn tinh Bát Tọa không kèm Tam Thai, đối chiếu dị bản đời Minh và điều kiện Thái Dương miếu vượng kèm cát tinh; các cảnh báo chung của cung Tử Tức được giữ kèm đầy đủ.",
+        "cautionVi": "Đây là cách diễn giải truyền thống trong cổ thư về tượng con cái quý hiển, không cấu thành dự đoán chắc chắn về sinh sản hay tương lai con cái của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Bát Tọa tại cung Tử Tức; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Bát Tọa nằm ngay tại cung Tử Tức; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Bát Tọa xem ở mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh), phần hỏi đáp sao Thái Dương.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Bát Tọa tại cung Tử Tức, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "FAVOURABLE",
+        "positiveClausesVi": [
+          "Theo đoạn hỏi đáp về sao Thái Dương, khi cung Nam Nữ (cung Tử Tức) được sao Bát Tọa, lại thêm cát tinh ở đất miếu vượng thì sách cổ luận chủ sinh con quý hiển, nắm quyền bính không nhỏ."
+        ],
+        "adverseClausesVi": []
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (bản đời Thanh, đoạn hỏi đáp về sao Thái Dương), khi Thái Dương tại cung Nam Nữ (tức cung Tử Tức) được sao Bát Tọa đi cùng và gia thêm cát tinh ở đất miếu vượng thì sách cổ luận chủ về đường con cái quý hiển, có quyền bính lớn; đây là câu nêu trực tiếp Bát Tọa ở vế điều kiện tại cung Tử Tức, khác với các điển cố phẩm trật hay nhóm sáu cung.",
+          "sourceLocator": "TOAN_THU_QING_QA:qa-duong-excerpt.txt:3",
+          "sourceClause": "男女宮得八座，加吉星在廟旺地，主生貴子，權柄不小。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "d50dcd5c3b42a2a1a480b18bc6630d3d1a7bcc4610c8aff21e430f372fa5c87e",
+        "conditionVi": "7403f7acb75ecbfcf1a7e9e34b2d13664aecc1b924d542516fa5e7325c511862",
+        "exclusionVi": "3b58e2d1eaaba82fc918b463007584f309cc6dec6d836be6076b8dfb8f4ffb33",
+        "cautionVi": "cdfc4d4651675037a4b34d89c0cb4fedb86ce617c0a8ae119b8024daa8dfe369",
+        "detailVi": "858bc8f883268e6c4c84e163acb033f232544ae79c6399b3316de81aaccb58e4",
+        "relationNoticeVi": "0a9b998fd065251de4a0dd0888f2ba98ef63d2682bef068e73fd3423623cf004",
+        "attributionVi": "cc1d1694f661b988c6b42bacd6d0e2b7edd860e698329f1c2313af74b2246200",
+        "sourceDisclosureVi": "250079eff682195f2f293a82821503f13397a6441d6c1d9d635dd99930b07271"
+      },
+      "paragraphSha256List": [
+        "0e98f92765628feb7c00e368c8792a3ff4def91dec185426b6c42a0364f5b8d2"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:bat_toa:tu_tuc:1",
+          "starId": "bat_toa",
+          "palace": "tu_tuc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "bat_toa"
+              },
+              {
+                "op": "unresolved",
+                "key": "QA_DUONG_BAT_TOA_TU_TUC_SOLO_AND_THAI_DUONG_SCOPE",
+                "reason": "QA_DUONG_BAT_TOA_TU_TUC_SOLO_AND_THAI_DUONG_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "BAT_TOA_SOLO_VS_PAIR_AND_MING_COLLATION",
+          "THAI_DUONG_COHOST_AND_MIAOWANG_PREREQUISITE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "bat_toa",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tử Tức, không tự tính lặp bản thân sao chủ Bát Tọa."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 12,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "QA_DUONG_BAT_TOA_TU_TUC_SOLO_AND_THAI_DUONG_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:bat_toa@tu_tuc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dau_quan:menh:1",
+      "starId": "dau_quan",
+      "palace": "menh",
+      "cell": "dau_quan:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-12",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "dau_quan",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_WIKISOURCE_J2",
+        "editionId": "toan-thu-ws2-1963110-v1",
+        "filePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "fileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+        "line": 16,
+        "endLine": 17,
+        "lineSpan": "16-17",
+        "lineSha256": "503e9b678de22016bf326153763972de0b58faf8dfba1183751a166ebae5adc5",
+        "clause": "斗君，正月初一日管事，遇吉断吉，遇凶断凶，如太岁二限美，\n若斗君正月初一日值在某宫过度，逢凶杀也主其年有得失灾病官非，依月限断之。",
+        "clauseSha256": "503e9b678de22016bf326153763972de0b58faf8dfba1183751a166ebae5adc5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-ws2-1963110-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2, bản đối chiếu lưu trữ)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo đoạn cuối mục Mệnh Cung trong Tử Vi Đẩu Số Toàn Thư (quyển 2), Đẩu Quân quản sự kể từ ngày mùng một tháng Giêng, hễ gặp cát thì luận cát, gặp hung thì luận hung; dù Thái Tuế và đại tiểu hạn đều tốt đẹp, nếu Đẩu Quân ngày mùng một tháng Giêng quá độ qua cung nào gặp hung sát thì trong năm vẫn chủ về được mất, tai bệnh hoặc quan phi và phải xét tiếp theo nguyệt hạn. Nội dung này mang bản chất quy tắc thời vận quá độ chung đặt cuối mục Mệnh Cung chứ không phải câu luận bản mệnh đứng độc lập."
+        ],
+        "conditionVi": "Đẩu Quân tọa thủ tại cung Mệnh. Câu nguồn là quy tắc lưu niên và nguyệt hạn quá độ theo mốc ngày mùng một tháng Giêng đặt ở cuối mục Mệnh Cung, nối tiếp trọn bộ mười hai cung chức năng của Đẩu Quân.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về quy ước thời vận quá độ của Đẩu Quân và ranh giới giữa quy tắc quá độ chung tại cuối mục Mệnh Cung với lá số bản mệnh.",
+        "cautionVi": "Đây là quy tắc xem vận hạn theo lịch cổ trong Toàn Thư, tuyệt đối không dùng để đưa ra dự đoán biến cố, bệnh tật hay kiện tụng theo thời điểm cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đẩu Quân tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đẩu Quân nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đẩu Quân xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, đoạn cuối mục Mệnh Cung).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đẩu Quân tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Theo đoạn cuối mục Mệnh Cung ở quyển 2 Toàn Thư, Đẩu Quân quản sự từ ngày mùng một tháng Giêng, gặp cát tinh thì luận theo chiều cát."
+        ],
+        "adverseClausesVi": [
+          "Cùng đoạn văn nêu rõ khi gặp hung sát thì luận theo chiều hung; ngay cả khi Thái Tuế và nhị hạn tốt đẹp, nếu Đẩu Quân quá độ qua cung nào gặp hung sát thì năm ấy vẫn chủ được mất, tai bệnh hoặc quan phi, xét theo nguyệt hạn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo đoạn cuối mục Mệnh Cung trong Tử Vi Đẩu Số Toàn Thư (quyển 2), Đẩu Quân quản sự kể từ ngày mùng một tháng Giêng, hễ gặp cát thì luận cát, gặp hung thì luận hung; dù Thái Tuế và đại tiểu hạn đều tốt đẹp, nếu Đẩu Quân ngày mùng một tháng Giêng quá độ qua cung nào gặp hung sát thì trong năm vẫn chủ về được mất, tai bệnh hoặc quan phi và phải xét tiếp theo nguyệt hạn. Nội dung này mang bản chất quy tắc thời vận quá độ chung đặt cuối mục Mệnh Cung chứ không phải câu luận bản mệnh đứng độc lập.",
+          "sourceLocator": "TOAN_THU_WIKISOURCE_J2:ws-toan-thu-wave13-excerpts.txt:16-17",
+          "sourceClause": "斗君，正月初一日管事，遇吉断吉，遇凶断凶，如太岁二限美，\n若斗君正月初一日值在某宫过度，逢凶杀也主其年有得失灾病官非，依月限断之。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "3872d28363a1e3ba2eeaa6f6bda16ee7ea98465dbb9298d9483dd9bbd5fae491",
+        "conditionVi": "5ce88f38622031c6048688f411173bc517ad216a9c5d023284c38bfaf4dc09b9",
+        "exclusionVi": "8783a8b2058ecfbdb7a138a505f80c46828b3d0f53732e7eb956a9a744698797",
+        "cautionVi": "99c9f6b8d5a7b0252ceea2c3634b919d20d12a07cad2568977e2fb395aa0e4c2",
+        "detailVi": "a5d12b5488bca1ed227e51ac0bde9afc8c2bc9f7e1dea55a2b2ebed45bff5dca",
+        "relationNoticeVi": "899bb50007f55687fbe921091c0df4bde17031b449ff342e61a9b0a3a82e6589",
+        "attributionVi": "1359cc53559d269ce7de9d441e39c1d36d8416d87b64a20565695d13aec78d26",
+        "sourceDisclosureVi": "0561ace9084209baa1bbf23141aee299ecfac3a4e20b04fdcc47d251b9841c42"
+      },
+      "paragraphSha256List": [
+        "478898b4703fdfaed95c13995e37e02f4fce782bcc25e85be14fdf5db52b328d"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dau_quan:menh:1",
+          "starId": "dau_quan",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dau_quan"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_1317_DAU_QUAN_MENH_D7_TEMPORAL_OVERPASS_SCOPE",
+                "reason": "J2_1317_DAU_QUAN_MENH_D7_TEMPORAL_OVERPASS_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "D7_TEMPORAL_DAU_QUAN_OVERPASS_SCOPE",
+          "GENERAL_TRANSIT_RULE_AT_END_OF_MENH_SECTION"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dau_quan",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Đẩu Quân."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 7,
+              "month": 2,
+              "year": 1978,
+              "hour": 8,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_1317_DAU_QUAN_MENH_D7_TEMPORAL_OVERPASS_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dau_quan@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ],
+  "packageSha256": "8ed7468275d471b9fd111d6ada4ff14e6203458f146311f827605051bbe25ea6"
+}
