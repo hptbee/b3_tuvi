@@ -1294,11 +1294,16 @@ function buildStage4ProfileTransformations(
     return { ok: false, reasonCode: threePlateRes.reasonCode };
   }
 
-  const authorityInspection = validateTemporalPhiTinhAuthority({
-    authority: pilotOpts.rawCapability,
-    input,
-    viewDate,
-  });
+  const viewDateIsYearUncertain = isB3LunarYearUncertain(viewDate);
+  const authorityInspection = validateTemporalPhiTinhAuthority(
+    viewDateIsYearUncertain
+      ? { authority: pilotOpts.rawCapability }
+      : {
+          authority: pilotOpts.rawCapability,
+          input,
+          viewDate,
+        },
+  );
   if (!authorityInspection.ok) {
     return { ok: false, reasonCode: authorityInspection.reasonCode };
   }
