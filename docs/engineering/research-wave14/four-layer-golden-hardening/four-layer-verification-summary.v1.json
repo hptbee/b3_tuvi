@@ -15,53 +15,27 @@
     "winnerProfileId": null,
     "doctrinalSelection": "NONE"
   },
-  "liveV3Baseline": {
+  "publicV3AuthorityBaseline": {
     "artifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
-    "artifactLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
-    "totalCandidates": 248,
-    "releasedCandidates": 237,
-    "withheldCandidates": 11,
-    "runtimeReleasedCount": 237,
-    "activeDecisionCount": 20,
-    "d2d4d5d7ActiveInPublicCount": 0
+    "artifactLoadedAndNonEmpty": true,
+    "runtimeAuthorizedAndNonEmpty": true,
+    "d2d4d5d7ActiveInPublicCount": 0,
+    "d2d4d5d7InactiveInPublic": true,
+    "passed": true
   },
   "reusedFixturesInventory": {
     "goldenChartCorpusRef": {
       "module": "backend/private/integrationHub/goldenChartCorpus.js",
       "schemaVersion": "b3.private-golden-chart-corpus/1",
-      "dimensionsReused": [
-        "DIM_01_ALL_12_MENH_BRANCHES",
-        "DIM_02_ALL_60_TRUNG_CHAU_STAR_SYSTEMS",
-        "DIM_03_VCD_AND_BORROWING_VARIANTS",
-        "DIM_04_FORMATION_OUTCOMES_PARITY",
-        "DIM_05_CAT_SAT_GIAI_COMBINATIONS",
-        "DIM_06_DISPUTED_TU_HOA_STEMS",
-        "DIM_07_LAI_NHAN_AND_PHI_HOA_RELATIONS",
-        "DIM_08_MAJOR_MINOR_PERIOD_BOUNDARIES",
-        "DIM_09_LEAP_MONTH_AND_TIMEZONE_VARIANTS",
-        "DIM_10_INACTIVE_AUTHORITY_FAIL_CLOSED"
-      ]
+      "allDimensionsPresent": true
     },
     "wave12M6M7CohortRef": {
       "module": "backend/private/integrationHub/m6m7ConsistencyAuditor.js",
-      "caseIds": [
-        "W12-C01-SAME-PALACE-COUNTERVAILING",
-        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
-        "W12-C03-MENH-THAN-COLOCATED",
-        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
-        "W12-C05-1984-UTC-SENSITIVE-WINDOW",
-        "W12-C06-1990-LEAP-DAYS-1-TO-14",
-        "W12-C07-PRE-TET-BOUNDARY-VIEW"
-      ]
+      "cohortNonEmpty": true
     },
     "p3PilotWitnessesRef": {
       "module": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js",
-      "witnessIds": [
-        "POS-1-TY-SOLO-THAM-KINH",
-        "POS-2-HOI-LIEM-THAM-DA",
-        "NEG-1-HOI-LIEM-THAM-NO-DA-KINH",
-        "NEG-2-TY-WRONG-PALACE-OR-COHOST"
-      ]
+      "witnessesNonEmpty": true
     },
     "pr893To898BoundaryRefs": [
       "backend/test/calculationAudit.test.mjs (pre-Tet vs Lap Xuan 2023-01-21..2023-02-04, F01 24-hour sweeps)",
@@ -71,12 +45,13 @@
       "backend/test/p3FormationPilotFdP328.test.mjs (FD-P3-28 positive/negative witnesses & public HTTP withholding)",
       "backend/test/v3WaveRelease.integration.test.mjs (Pha Quan / Vu Khuc / Cu Mon / Thai Am released, contested, uncertain HTTP)"
     ],
+    "reusedFixturesNonEmpty": true,
     "redundantGeneratedFixturesCount": 0
   },
   "verificationMatrix": {
     "layer1NatalGeometryAndBoundaries": {
       "goldenCorpusSchema": "b3.private-golden-chart-corpus/1",
-      "goldenDimensionsCount": 10,
+      "goldenCorpusDimensionsComplete": true,
       "reusedDim01MenhBranchesPassed": true,
       "reusedDim09LeapAndTzPassed": true,
       "lateTiKeepSolarDateVsNextDayVerified": true,
@@ -122,7 +97,7 @@
         "passed": true
       },
       "livePublicHttpIsolation": {
-        "routesProbedCount": 10,
+        "minimumTenPublicRoutesProbed": true,
         "b3ChartRouteUnexposed404": true,
         "chartsGenerate200": true,
         "v3PositiveMajorReleased": true,
@@ -130,6 +105,8 @@
         "v3NegativeNeutralUnavailable": true,
         "v3UncertainNotEvaluable": true,
         "v3ChartFormationsAndSynthesisWithheld": true,
+        "contextualAndAnalyzeRoutes200": true,
+        "generalStarRoutesVerified": true,
         "meaningsEndpoint403Withheld": true,
         "noStoreHeadersVerified": true,
         "privateSchemaLeakCount": 0,
@@ -140,5 +117,5 @@
     }
   },
   "allFourLayersPassed": true,
-  "summaryDigest": "bb3fcad241bbc275f67664f5e608c4e5ca3a582abf632fdf8996f11a1f38f816"
+  "summaryDigest": "06845c9aa9fcef374804d56e1570649aeae39c9f4615200905c6c45a36a76e89"
 }

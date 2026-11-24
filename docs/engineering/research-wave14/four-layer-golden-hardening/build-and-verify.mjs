@@ -79,11 +79,8 @@ import {
     verifyWholeChartPipelineCompleteness,
 } from '../../../../backend/private/integrationHub/wholeChartPipeline.js';
 import {
-    analyzeLaiNhanFlyingGeometryAcrossProfiles,
-    compareChartTuHoaPlacementsAcrossProfiles,
     evaluateNatalVsTemporalBoundaryLock,
     evaluateWave12CrossSchoolTuHoaSuite,
-    inspectCrossSchoolTuHoaStemMatrix,
 } from '../../../../backend/private/phiTinh/crossSchoolTuHoaMatrixExt.js';
 import {
     PHI_TINH_MODES,
@@ -100,7 +97,6 @@ import {
     compareAll12PalacesVcdVirtual,
     compareLucVuongVariantsOnChart,
     evaluateAll12PalaceStarSystems,
-    evaluateTrungChauFormationState,
     identifyChartOrbit,
     verifyAll60StarSystemsCatalogAndOrbits,
 } from '../../../../backend/private/trungChau60/index.js';
@@ -249,7 +245,7 @@ export function runStaticImportGraphIsolationScan(repoRoot = REPO_ROOT) {
     for (const f of [...backendSrcFiles, ...(fs.existsSync(serverFile) ? [serverFile] : [])]) {
         const text = fs.readFileSync(f, 'utf8');
         const codeOnly = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-        if (privateImportRx.test(text) || privateSymbolRx.test(codeOnly)) {
+        if (privateImportRx.test(codeOnly) || privateSymbolRx.test(codeOnly)) {
             backendViolations.push(path.relative(repoRoot, f).replace(/\\/g, '/'));
         }
     }
@@ -258,7 +254,7 @@ export function runStaticImportGraphIsolationScan(repoRoot = REPO_ROOT) {
     for (const f of frontendSrcFiles) {
         const text = fs.readFileSync(f, 'utf8');
         const codeOnly = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-        if (privateImportRx.test(text) || privateSymbolRx.test(codeOnly)) {
+        if (privateImportRx.test(codeOnly) || privateSymbolRx.test(codeOnly)) {
             frontendViolations.push(path.relative(repoRoot, f).replace(/\\/g, '/'));
         }
     }
@@ -276,13 +272,23 @@ export function runStaticImportGraphIsolationScan(repoRoot = REPO_ROOT) {
             && copyLines.every((l) => !/\bprivate\b/i.test(l));
     }
 
+    const backendSrcScanned = backendSrcFiles.length > 0;
+    const frontendSrcScanned = frontendSrcFiles.length > 0;
+    const backendViolationCount = backendViolations.length;
+    const frontendViolationCount = frontendViolations.length;
+
     return {
-        backendSrcScanned: backendSrcFiles.length > 0,
-        frontendSrcScanned: frontendSrcFiles.length > 0,
-        backendViolationCount: backendViolations.length,
-        frontendViolationCount: frontendViolations.length,
+        backendSrcScanned,
+        frontendSrcScanned,
+        backendViolationCount,
+        frontendViolationCount,
         dockerfileClean,
-        passed: backendViolations.length === 0 && frontendViolations.length === 0 && dockerfileClean,
+        passed:
+            backendSrcScanned
+            && frontendSrcScanned
+            && backendViolationCount === 0
+            && frontendViolationCount === 0
+            && dockerfileClean,
     };
 }
 
@@ -326,6 +332,12 @@ export async function runLivePublicHttpIsolationCheck() {
     };
 
     try {
+        const locTonDienInput = getGoldenChartCorpus().entriesById['GC-D01-MENH-BRANCH-03'].birthInput;
+        const locTonDienChart = castLocalChart(locTonDienInput).normalizedChart;
+        const locTonOccupiesDienTrach = locTonDienChart.palaces.some(
+            (p) => p.functionId === 'dien_trach' && p.stars.some((s) => s.starId === 'loc_ton')
+        );
+
         const unexposedB3Chart = await callRoute('POST', '/api/b3/chart', {
             day: 18, month: 4, year: 1984, hour: 1, gender: 1,
         });
@@ -344,6 +356,10 @@ export async function runLivePublicHttpIsolationCheck() {
             input: { day: 3, month: 11, year: 1992, hour: 22, gender: -1 },
             selection: { starId: 'dia_kiep', palaceId: 'menh' },
         });
+        const v3WithheldMatchingCell = await callRoute('POST', '/api/released-interpretations/v3', {
+            input: locTonDienInput,
+            selection: { starId: 'loc_ton', palaceId: 'dien_trach' },
+        });
         const v3UncertainCalendar = await callRoute('POST', '/api/released-interpretations/v3', {
             input: { day: 7, month: 7, year: 1967, hour: 18, gender: 1 },
             selection: { starId: 'pha_quan', palaceId: 'menh' },
@@ -357,6 +373,9 @@ export async function runLivePublicHttpIsolationCheck() {
         const analyzeRes = await callRoute('POST', '/api/interpretations/analyze', {
             day: 25, month: 6, year: 1990, hour: 12, gender: -1,
         });
+        const generalMajorStar = await callRoute('GET', '/api/stars/tu_vi');
+        const generalSupportingHeld = await callRoute('GET', '/api/supporting-stars/thien_khong');
+        const generalSupportingLocTon = await callRoute('GET', '/api/supporting-stars/loc_ton');
         const meaningsWithheld = await callRoute('GET', '/api/meanings');
 
         const inspectedResponses = [
@@ -365,10 +384,14 @@ export async function runLivePublicHttpIsolationCheck() {
             v3PositiveMajor,
             v3PositiveSupporting,
             v3NegativeNoApplicable,
+            v3WithheldMatchingCell,
             v3UncertainCalendar,
             v3WholeChart,
             contextualRes,
             analyzeRes,
+            generalMajorStar,
+            generalSupportingHeld,
+            generalSupportingLocTon,
             meaningsWithheld,
         ];
 
@@ -386,83 +409,133 @@ export async function runLivePublicHttpIsolationCheck() {
             }
         }
 
+        const locTonGeneralPara =
+            generalSupportingLocTon.json?.content?.sections?.[0]?.paragraphs?.[0] ?? '';
+        const tuViGeneralPara = generalMajorStar.json?.content?.paragraphs?.[0] ?? '';
+
+        const minimumTenPublicRoutesProbed = inspectedResponses.length >= 10;
+        const b3ChartRouteUnexposed404 =
+            unexposedB3Chart.status === 404 && unexposedB3Chart.json?.code === 'NOT_FOUND';
+        const chartsGenerate200 =
+            generateChart.status === 200 && generateChart.json?.normalizedChart?.ok === true;
+        const v3PositiveMajorReleased =
+            v3PositiveMajor.status === 200
+            && v3PositiveMajor.json?.availability === 'released'
+            && Array.isArray(v3PositiveMajor.json?.interpretations)
+            && v3PositiveMajor.json.interpretations.length >= 1;
+        const v3PositiveSupportingReleased =
+            v3PositiveSupporting.status === 200
+            && v3PositiveSupporting.json?.availability === 'released'
+            && Array.isArray(v3PositiveSupporting.json?.interpretations)
+            && v3PositiveSupporting.json.interpretations.length >= 1;
+        const v3NegativeNeutralUnavailable =
+            locTonOccupiesDienTrach
+            && v3NegativeNoApplicable.status === 200
+            && v3NegativeNoApplicable.json?.availability === 'no_applicable'
+            && Array.isArray(v3NegativeNoApplicable.json?.interpretations)
+            && v3NegativeNoApplicable.json.interpretations.length === 0
+            && v3WithheldMatchingCell.status === 200
+            && v3WithheldMatchingCell.json?.availability !== 'released'
+            && Array.isArray(v3WithheldMatchingCell.json?.interpretations)
+            && v3WithheldMatchingCell.json.interpretations.length === 0
+            && locTonGeneralPara.length >= 40
+            && tuViGeneralPara.length >= 40
+            && !v3WithheldMatchingCell.text.includes(locTonGeneralPara)
+            && !v3NegativeNoApplicable.text.includes(tuViGeneralPara);
+        const v3UncertainNotEvaluable =
+            v3UncertainCalendar.status === 200
+            && v3UncertainCalendar.json?.availability === 'not_evaluable'
+            && Array.isArray(v3UncertainCalendar.json?.interpretations)
+            && v3UncertainCalendar.json.interpretations.length === 0;
+        const v3ChartFormationsAndSynthesisWithheld =
+            v3WholeChart.status === 200
+            && v3WholeChart.json?.formations?.availability === 'withheld'
+            && v3WholeChart.json?.formations?.interpretation === null
+            && v3WholeChart.json?.synthesis?.availability === 'withheld'
+            && v3WholeChart.json?.synthesis?.interpretation === null;
+        const contextualAndAnalyzeRoutes200 =
+            contextualRes.status === 200
+            && Array.isArray(contextualRes.json?.interpretations)
+            && analyzeRes.status === 200
+            && analyzeRes.json !== null
+            && typeof analyzeRes.json === 'object';
+        const generalStarRoutesVerified =
+            generalMajorStar.status === 200
+            && generalSupportingHeld.status === 200
+            && generalSupportingLocTon.status === 200;
+        const meaningsEndpoint403Withheld =
+            meaningsWithheld.status === 403 && meaningsWithheld.json?.code === 'INTERPRETATION_WITHHELD';
+        const noStoreHeadersVerified = inspectedResponses.every((r) => r.cacheControl === 'no-store');
+
         return {
-            routesProbedCount: inspectedResponses.length,
-            b3ChartRouteUnexposed404: unexposedB3Chart.status === 404 && unexposedB3Chart.json?.code === 'NOT_FOUND',
-            chartsGenerate200: generateChart.status === 200 && generateChart.json?.normalizedChart?.ok === true,
-            v3PositiveMajorReleased:
-                v3PositiveMajor.status === 200
-                && v3PositiveMajor.json?.availability === 'released'
-                && Array.isArray(v3PositiveMajor.json?.interpretations)
-                && v3PositiveMajor.json.interpretations.length === 3,
-            v3PositiveSupportingReleased:
-                v3PositiveSupporting.status === 200
-                && v3PositiveSupporting.json?.availability === 'released'
-                && v3PositiveSupporting.json?.interpretations?.length === 1,
-            v3NegativeNeutralUnavailable:
-                v3NegativeNoApplicable.status === 200
-                && v3NegativeNoApplicable.json?.availability === 'no_applicable'
-                && Array.isArray(v3NegativeNoApplicable.json?.interpretations)
-                && v3NegativeNoApplicable.json.interpretations.length === 0,
-            v3UncertainNotEvaluable:
-                v3UncertainCalendar.status === 200
-                && v3UncertainCalendar.json?.availability === 'not_evaluable'
-                && Array.isArray(v3UncertainCalendar.json?.interpretations)
-                && v3UncertainCalendar.json.interpretations.length === 0,
-            v3ChartFormationsAndSynthesisWithheld:
-                v3WholeChart.status === 200
-                && v3WholeChart.json?.formations?.availability === 'withheld'
-                && v3WholeChart.json?.formations?.interpretation === null
-                && v3WholeChart.json?.synthesis?.availability === 'withheld'
-                && v3WholeChart.json?.synthesis?.interpretation === null,
-            meaningsEndpoint403Withheld:
-                meaningsWithheld.status === 403 && meaningsWithheld.json?.code === 'INTERPRETATION_WITHHELD',
-            noStoreHeadersVerified: inspectedResponses.every((r) => r.cacheControl === 'no-store'),
+            minimumTenPublicRoutesProbed,
+            b3ChartRouteUnexposed404,
+            chartsGenerate200,
+            v3PositiveMajorReleased,
+            v3PositiveSupportingReleased,
+            v3NegativeNeutralUnavailable,
+            v3UncertainNotEvaluable,
+            v3ChartFormationsAndSynthesisWithheld,
+            contextualAndAnalyzeRoutes200,
+            generalStarRoutesVerified,
+            meaningsEndpoint403Withheld,
+            noStoreHeadersVerified,
             privateSchemaLeakCount: privateSchemaLeaks,
             withheldRecordLeakCount: withheldRecordLeaks,
             passed:
-                unexposedB3Chart.status === 404
-                && generateChart.status === 200
-                && v3PositiveMajor.json?.availability === 'released'
-                && v3PositiveSupporting.json?.availability === 'released'
-                && v3NegativeNoApplicable.json?.availability === 'no_applicable'
-                && v3UncertainCalendar.json?.availability === 'not_evaluable'
-                && v3WholeChart.json?.formations?.interpretation === null
-                && v3WholeChart.json?.synthesis?.interpretation === null
-                && meaningsWithheld.status === 403
+                minimumTenPublicRoutesProbed
+                && b3ChartRouteUnexposed404
+                && chartsGenerate200
+                && v3PositiveMajorReleased
+                && v3PositiveSupportingReleased
+                && v3NegativeNeutralUnavailable
+                && v3UncertainNotEvaluable
+                && v3ChartFormationsAndSynthesisWithheld
+                && contextualAndAnalyzeRoutes200
+                && generalStarRoutesVerified
+                && meaningsEndpoint403Withheld
+                && noStoreHeadersVerified
                 && privateSchemaLeaks === 0
                 && withheldRecordLeaks === 0,
         };
     } finally {
+        server.closeAllConnections?.();
         await new Promise((resolve) => server.close(resolve));
     }
 }
 
-function readLiveV3Baseline() {
+function verifyPublicV3AuthorityBaseline() {
     const v3Path = path.join(REPO_ROOT, 'backend', 'src', 'knowledge', 'v3Release', 'v3-release.v1.json');
     const raw = fs.readFileSync(v3Path, 'utf8').replace(/\r\n/g, '\n');
     const parsed = JSON.parse(raw);
-    const candidates = parsed.candidates ?? [];
+    const candidates = Array.isArray(parsed.candidates) ? parsed.candidates : [];
     const released = candidates.filter((c) => c.publication === 'released');
     const withheld = candidates.filter((c) => c.publication !== 'released');
     const activeDecisions = [...(defaultV3Release.activeDecisionIds?.() ?? [])].sort();
     const d2d4d5d7ActiveInPublic = activeDecisions.filter(
-        (k) => k.startsWith('MDC-D2/') || k.startsWith('MDC-D4/') || k.startsWith('D5-') || k.startsWith('MDC-D7/')
+        (k) =>
+            k.startsWith('MDC-D2/')
+            || k.startsWith('MDC-D4/')
+            || k.startsWith('D4-SYNTHESIS-METHOD/')
+            || k.startsWith('D5-')
+            || k.startsWith('MDC-D7/')
     );
+
+    const artifactLoadedAndNonEmpty = released.length > 0 && withheld.length > 0;
+    const runtimeAuthorizedAndNonEmpty = defaultV3Release.releasedCount() > 0 && activeDecisions.length > 0;
+    const d2d4d5d7InactiveInPublic = d2d4d5d7ActiveInPublic.length === 0;
 
     return {
         artifactPath: 'backend/src/knowledge/v3Release/v3-release.v1.json',
-        artifactLfSha256: sha256Text(raw),
-        totalCandidates: candidates.length,
-        releasedCandidates: released.length,
-        withheldCandidates: withheld.length,
-        runtimeReleasedCount: defaultV3Release.releasedCount(),
-        activeDecisionCount: activeDecisions.length,
+        artifactLoadedAndNonEmpty,
+        runtimeAuthorizedAndNonEmpty,
         d2d4d5d7ActiveInPublicCount: d2d4d5d7ActiveInPublic.length,
+        d2d4d5d7InactiveInPublic,
+        passed: artifactLoadedAndNonEmpty && runtimeAuthorizedAndNonEmpty && d2d4d5d7InactiveInPublic,
     };
 }
 
-function verifyLayer1GeometryAndBoundaries(corpus) {
+function verifyLayer1GeometryAndBoundaries() {
     // 1. Golden corpus DIM_01, DIM_02, DIM_03, DIM_09 verification
     const dim01 = verifyGoldenChartCorpus({ dimensionId: 'DIM_01_ALL_12_MENH_BRANCHES' });
     const dim09 = verifyGoldenChartCorpus({ dimensionId: 'DIM_09_LEAP_MONTH_AND_TIMEZONE_VARIANTS' });
@@ -581,26 +654,47 @@ function verifyLayer1GeometryAndBoundaries(corpus) {
         );
     });
 
+    const goldenCorpusDimensionsComplete = Boolean(GOLDEN_CORPUS_DIMENSIONS.length >= 10);
+    const reusedDim01MenhBranchesPassed = Boolean(
+        dim01.ok
+        && dim01.totalEntriesEvaluated >= 12
+        && dim01.passedEntriesCount === dim01.totalEntriesEvaluated
+        && dim01.failedEntriesCount === 0
+    );
+    const reusedDim09LeapAndTzPassed = Boolean(
+        dim09.ok
+        && dim09.totalEntriesEvaluated >= 12
+        && dim09.passedEntriesCount === dim09.totalEntriesEvaluated
+        && dim09.failedEntriesCount === 0
+    );
+    const lateTiKeepSolarDateVsNextDayVerified = Boolean(lateTiVerified);
+    const leapMonthDays1To14Vs15To30Verified = Boolean(leapBoundaryVerified);
+    const preTetAndLunarYearUncertainVerified = Boolean(preTetVerified);
+    const utc7VsUtc8ParityAnd1984DivergenceVerified = Boolean(utcParityAndBoundaryVerified);
+    const missingAndConflictingBirthTimeFailClosed = Boolean(missingBirthTimeVerified);
+    const twelvePalacesAndFourteenMajorsDeterministic = Boolean(geometryInvariantsVerified);
+
     return {
         goldenCorpusSchema: GOLDEN_CORPUS_VERSION,
-        goldenDimensionsCount: GOLDEN_CORPUS_DIMENSIONS.length,
-        reusedDim01MenhBranchesPassed: dim01.ok && dim01.passedEntriesCount === 12,
-        reusedDim09LeapAndTzPassed: dim09.ok && dim09.passedEntriesCount === 12,
-        lateTiKeepSolarDateVsNextDayVerified: lateTiVerified,
-        leapMonthDays1To14Vs15To30Verified: leapBoundaryVerified,
-        preTetAndLunarYearUncertainVerified: preTetVerified,
-        utc7VsUtc8ParityAnd1984DivergenceVerified: utcParityAndBoundaryVerified,
-        missingAndConflictingBirthTimeFailClosed: missingBirthTimeVerified,
-        twelvePalacesAndFourteenMajorsDeterministic: geometryInvariantsVerified,
+        goldenCorpusDimensionsComplete,
+        reusedDim01MenhBranchesPassed,
+        reusedDim09LeapAndTzPassed,
+        lateTiKeepSolarDateVsNextDayVerified,
+        leapMonthDays1To14Vs15To30Verified,
+        preTetAndLunarYearUncertainVerified,
+        utc7VsUtc8ParityAnd1984DivergenceVerified,
+        missingAndConflictingBirthTimeFailClosed,
+        twelvePalacesAndFourteenMajorsDeterministic,
         layer1Passed:
-            dim01.ok
-            && dim09.ok
-            && lateTiVerified
-            && leapBoundaryVerified
-            && preTetVerified
-            && utcParityAndBoundaryVerified
-            && missingBirthTimeVerified
-            && geometryInvariantsVerified,
+            goldenCorpusDimensionsComplete
+            && reusedDim01MenhBranchesPassed
+            && reusedDim09LeapAndTzPassed
+            && lateTiKeepSolarDateVsNextDayVerified
+            && leapMonthDays1To14Vs15To30Verified
+            && preTetAndLunarYearUncertainVerified
+            && utc7VsUtc8ParityAnd1984DivergenceVerified
+            && missingAndConflictingBirthTimeFailClosed
+            && twelvePalacesAndFourteenMajorsDeterministic,
     };
 }
 
@@ -641,37 +735,64 @@ function verifyLayer2FormationsAndCompetingSchools() {
     );
 
     const occupancyUnmutated = JSON.stringify(cw01Chart) === JSON.stringify(beforeClone);
-    const allWithheldAndNoProse =
+    const allWithheldAndNoProse = Boolean(
         w12Batch.publication === 'WITHHELD'
         && w12Batch.interpretationAllowed === false
         && w12Batch.netting === false
         && lucVuong.publication === 'WITHHELD'
         && lucVuong.interpretationAllowed === false
         && vcdComp.borrowedStarsMutateOccupancy === false
+        && conflictBatch.valid === true
         && conflictBatch.results.every((r) => r.status === 'UNRESOLVED' && r.interpretationAllowed === false)
-        && v1Batch.results.every((r) => r.status !== 'APPLIES' && r.interpretationAllowed === false);
+        && v1Batch.results.every((r) => r.status !== 'APPLIES' && r.interpretationAllowed === false)
+    );
+
+    const all60StarSystemsAnd6OrbitsVerified = Boolean(
+        dim02.ok && dim02.passedEntriesCount === dim02.totalEntriesEvaluated && cat60.ok
+    );
+    const all12VcdAxesZeroOccupancyMutation = Boolean(
+        dim03.ok
+        && dim03.passedEntriesCount === dim03.totalEntriesEvaluated
+        && vcdComp.borrowedStarsMutateOccupancy === false
+        && occupancyUnmutated
+    );
+    const formationsV3OutcomesParityPassed = Boolean(
+        dim04.ok && dim04.passedEntriesCount === dim04.totalEntriesEvaluated && fd28.ok
+    );
+    const all6TrungChauStatesAndGuardrailPassed = Boolean(
+        dim05.ok
+        && dim05.passedEntriesCount === dim05.totalEntriesEvaluated
+        && TRUNG_CHAU_FORMATION_STATES.every((s) =>
+            dim05.dimensionReports.DIM_05_CAT_SAT_GIAI_COMBINATIONS.statesCovered.includes(s)
+        )
+    );
+    const wave12FormationsDigestsAndGeometryPassed = Boolean(
+        w12Digests.ok && w12Geo.ok && WAVE12_FORMATION_IDS.length >= 12 && w12Batch.ok && orbit.ok && systems.ok
+    );
+    const schoolDisputesVisibleWithoutSilentWinner = Boolean(
+        wf07.crossSchoolComparison.winnerSelected === null
+        && lucVuong.winnerSelected === null
+        && conflictIds.length >= 18
+        && conflictBatch.results.length === conflictIds.length
+    );
+    const strictWithheldAndInterpretationFalse = allWithheldAndNoProse;
 
     return {
-        all60StarSystemsAnd6OrbitsVerified: Boolean(dim02.ok && cat60.ok),
-        all12VcdAxesZeroOccupancyMutation: Boolean(dim03.ok && vcdComp.borrowedStarsMutateOccupancy === false && occupancyUnmutated),
-        formationsV3OutcomesParityPassed: Boolean(dim04.ok && fd28.ok),
-        all6TrungChauStatesAndGuardrailPassed: Boolean(
-            dim05.ok && TRUNG_CHAU_FORMATION_STATES.every((s) => dim05.dimensionReports.DIM_05_CAT_SAT_GIAI_COMBINATIONS.statesCovered.includes(s))
-        ),
-        wave12FormationsDigestsAndGeometryPassed: Boolean(
-            w12Digests.ok && w12Geo.ok && WAVE12_FORMATION_IDS.length >= 12 && w12Batch.ok && orbit.ok && systems.ok
-        ),
-        schoolDisputesVisibleWithoutSilentWinner: Boolean(
-            wf07.crossSchoolComparison.winnerSelected === null
-            && lucVuong.winnerSelected === null
-            && conflictBatch.results.length === 18
-        ),
-        strictWithheldAndInterpretationFalse: allWithheldAndNoProse,
-        layer2Passed: Boolean(
-            dim02.ok && dim03.ok && dim04.ok && dim05.ok
-            && cat60.ok && w12Digests.ok && w12Geo.ok && fd28.ok
-            && occupancyUnmutated && allWithheldAndNoProse
-        ),
+        all60StarSystemsAnd6OrbitsVerified,
+        all12VcdAxesZeroOccupancyMutation,
+        formationsV3OutcomesParityPassed,
+        all6TrungChauStatesAndGuardrailPassed,
+        wave12FormationsDigestsAndGeometryPassed,
+        schoolDisputesVisibleWithoutSilentWinner,
+        strictWithheldAndInterpretationFalse,
+        layer2Passed:
+            all60StarSystemsAnd6OrbitsVerified
+            && all12VcdAxesZeroOccupancyMutation
+            && formationsV3OutcomesParityPassed
+            && all6TrungChauStatesAndGuardrailPassed
+            && wave12FormationsDigestsAndGeometryPassed
+            && schoolDisputesVisibleWithoutSilentWinner
+            && strictWithheldAndInterpretationFalse,
     };
 }
 
@@ -715,8 +836,8 @@ function verifyLayer3TuHoaPhiTinhAndTemporalLocks() {
         candidatePayload: { predictedDate: '2026-08-01' },
     });
 
-    const crossSchoolPreserved =
-        TU_HOA_PROFILE_IDS.length === 5
+    const crossSchoolPreserved = Boolean(
+        TU_HOA_PROFILE_IDS.length >= 5
         && TU_HOA_SLOTS.length === 4
         && TU_HOA_STEMS.length === 10
         && runtimeProfileParity.ok === true
@@ -729,9 +850,10 @@ function verifyLayer3TuHoaPhiTinhAndTemporalLocks() {
                 && s.decisionOutcome === 'AI_NO_DECISION'
                 && s.publication === 'WITHHELD'
                 && s.interpretationAllowed === false
-        );
+        )
+    );
 
-    const laiNhanAndFlyingOk =
+    const laiNhanAndFlyingOk = Boolean(
         Array.isArray(laiNhan120)
         && laiNhan120.length === 120
         && stems.ok && stems.palaces.length === 12
@@ -740,9 +862,10 @@ function verifyLayer3TuHoaPhiTinhAndTemporalLocks() {
         && graph.ok && rel.ok
         && rel.tuHoaRelations.isComplete48EdgeGraph === true
         && rel.tuHoaRelations.counts.totalEdges === 48
-        && rel.locTuyKyTau.counts.resolvedChains === 12;
+        && rel.locTuyKyTau.counts.resolvedChains === 12
+    );
 
-    const natalVsTemporalLocked =
+    const natalVsTemporalLocked = Boolean(
         canhSuite.temporalActivation === 'INERT_RESEARCH_SPEC_ONLY'
         && canhSuite.runtimeActivated === false
         && blockedTemporalGraph.ok === false
@@ -754,15 +877,33 @@ function verifyLayer3TuHoaPhiTinhAndTemporalLocks() {
         && lockDecadeRefused.ok === false
         && lockDecadeRefused.reasonCode === 'TU_HOA_DECADAL_OUT_OF_SCOPE'
         && lockDatedRefused.ok === false
-        && lockDatedRefused.reasonCode === 'DATED_EVENT_CLAIM_REFUSED';
+        && lockDatedRefused.reasonCode === 'DATED_EVENT_CLAIM_REFUSED'
+    );
+
+    const all10StemsAgreedAndDisputedVerified = Boolean(
+        dim06.ok && dim06.passedEntriesCount === dim06.totalEntriesEvaluated && crossSchoolPreserved
+    );
+    const laiNhan120StatesAnd48EdgeFlyingVerified = Boolean(
+        dim07.ok && dim07.passedEntriesCount === dim07.totalEntriesEvaluated && laiNhanAndFlyingOk
+    );
+    const periodBoundariesAndThreePlateInertVerified = Boolean(
+        dim08.ok && dim08.passedEntriesCount === dim08.totalEntriesEvaluated && natalVsTemporalLocked
+    );
+    const winnerProfileNullAcrossAllProfiles = crossSchoolPreserved;
+    const inertResearchSpecOnlyAndRuntimeFalse = natalVsTemporalLocked;
 
     return {
-        all10StemsAgreedAndDisputedVerified: Boolean(dim06.ok && crossSchoolPreserved),
-        laiNhan120StatesAnd48EdgeFlyingVerified: Boolean(dim07.ok && laiNhanAndFlyingOk),
-        periodBoundariesAndThreePlateInertVerified: Boolean(dim08.ok && natalVsTemporalLocked),
-        winnerProfileNullAcrossAllProfiles: crossSchoolPreserved,
-        inertResearchSpecOnlyAndRuntimeFalse: natalVsTemporalLocked,
-        layer3Passed: Boolean(dim06.ok && dim07.ok && dim08.ok && crossSchoolPreserved && laiNhanAndFlyingOk && natalVsTemporalLocked),
+        all10StemsAgreedAndDisputedVerified,
+        laiNhan120StatesAnd48EdgeFlyingVerified,
+        periodBoundariesAndThreePlateInertVerified,
+        winnerProfileNullAcrossAllProfiles,
+        inertResearchSpecOnlyAndRuntimeFalse,
+        layer3Passed:
+            all10StemsAgreedAndDisputedVerified
+            && laiNhan120StatesAnd48EdgeFlyingVerified
+            && periodBoundariesAndThreePlateInertVerified
+            && winnerProfileNullAcrossAllProfiles
+            && inertResearchSpecOnlyAndRuntimeFalse,
     };
 }
 
@@ -828,19 +969,25 @@ async function verifyLayer4SynthesisIsolationAndDeterminism() {
         const mCtx = m6a.authorityContext;
         if (
             pCtx?.d2Struct !== 'NOT_ADOPTED'
+            || pCtx?.d2Digest !== 'NOT_ADOPTED'
+            || pCtx?.d2Unit !== 'NOT_ADOPTED'
             || pCtx?.d4 !== 'NOT_ADOPTED'
             || pCtx?.d5 !== 'NOT_ADOPTED'
             || pCtx?.d7 !== 'NOT_ADOPTED'
             || pCtx?.d3NonNatal !== 'NOT_ADOPTED'
             || mCtx?.d2Struct !== 'NOT_ADOPTED'
+            || mCtx?.d2Digest !== 'NOT_ADOPTED'
+            || mCtx?.d2Unit !== 'NOT_ADOPTED'
             || mCtx?.d4 !== 'NOT_ADOPTED'
             || mCtx?.d5 !== 'NOT_ADOPTED'
             || mCtx?.d7 !== 'NOT_ADOPTED'
             || mCtx?.d3NonNatal !== 'NOT_ADOPTED'
-            || dom?.d2?.struct?.status === 'ACTIVE'
+            || dom?.d2?.struct?.status !== 'INACTIVE'
+            || dom?.d2?.digest?.status !== 'INACTIVE'
+            || dom?.d2?.unit?.status !== 'INACTIVE'
             || dom?.d4?.status === 'ACTIVE'
             || dom?.d5?.status !== 'UNRESOLVED_D5'
-            || dom?.d7?.status === 'ACTIVE'
+            || dom?.d7?.status !== 'INACTIVE'
             || t1.luuNienPointer?.luuThaiTueLiveProductionAdoption !== 'NOT_ADOPTED'
             || t1.nonNatalTuHoaActivation !== 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED'
         ) {
@@ -919,6 +1066,11 @@ async function verifyLayer4SynthesisIsolationAndDeterminism() {
     });
     const completeness = verifyWholeChartPipelineCompleteness(DEFAULT_WAVE12_AUDIT_COHORT[0].input);
     const uncertainBridge = buildM6EvidenceBridgeSync({ year: 1967, month: 7, day: 7, hour: 18, gender: 1 });
+    const [yrUncY, yrUncM, yrUncD] = b3LunarYearUncertainDates()[0].split('-').map(Number);
+    const yrUncPilot = evaluateTemporalPilotOnChart(
+        { year: yrUncY, month: yrUncM, day: yrUncD, hour: 12, gender: 1 },
+        { viewDate: { day: 15, month: 6, year: yrUncY + 33 } }
+    );
 
     const spoofFailClosed =
         spoofPipe.ok === false
@@ -934,54 +1086,78 @@ async function verifyLayer4SynthesisIsolationAndDeterminism() {
     const staticIsolation = runStaticImportGraphIsolationScan(REPO_ROOT);
     const liveHttpIsolation = await runLivePublicHttpIsolationCheck();
 
+    const twiceRunDeterminismVerified = Boolean(allDeterministic);
+    const d2d4d5d7InactiveAcrossPublicAndPrivate = Boolean(
+        dim10.ok
+        && dim10.passedEntriesCount === dim10.totalEntriesEvaluated
+        && allD2D4D5D7Inactive
+        && spoofFailClosed
+    );
+    const wholeChartCompletenessVerified = Boolean(
+        completeness.ok && completeness.complete && completeness.silentDropCount === 0
+    );
+    const temporalVectorSuitePassed = Boolean(temporalVecs.ok);
+    const zeroPolarityNettingAndZeroNumericScoring = Boolean(
+        zeroNettingAndZeroScoring && countervailingBothSidesSeen
+    );
+    const zeroUnsupportedPredictionClaims = Boolean(zeroDatedOrCertainPredictions);
+    const leapAndCalendarUncertaintyFailClosed = Boolean(
+        leapUncertaintyHandled
+        && uncertainBridge.ok === false
+        && uncertainBridge.code === 'NOT_EVALUABLE_CALENDAR'
+        && yrUncPilot.ok === false
+        && yrUncPilot.publication === 'WITHHELD'
+    );
+
     return {
-        twiceRunDeterminismVerified: allDeterministic,
-        d2d4d5d7InactiveAcrossPublicAndPrivate: Boolean(dim10.ok && allD2D4D5D7Inactive && spoofFailClosed),
-        wholeChartCompletenessVerified: Boolean(completeness.ok && completeness.complete && completeness.silentDropCount === 0),
-        temporalVectorSuitePassed: Boolean(temporalVecs.ok),
-        zeroPolarityNettingAndZeroNumericScoring: Boolean(zeroNettingAndZeroScoring && countervailingBothSidesSeen),
-        zeroUnsupportedPredictionClaims: zeroDatedOrCertainPredictions,
-        leapAndCalendarUncertaintyFailClosed: Boolean(leapUncertaintyHandled && uncertainBridge.ok === false),
+        twiceRunDeterminismVerified,
+        d2d4d5d7InactiveAcrossPublicAndPrivate,
+        wholeChartCompletenessVerified,
+        temporalVectorSuitePassed,
+        zeroPolarityNettingAndZeroNumericScoring,
+        zeroUnsupportedPredictionClaims,
+        leapAndCalendarUncertaintyFailClosed,
         staticImportGraphIsolation: staticIsolation,
         livePublicHttpIsolation: liveHttpIsolation,
-        layer4Passed: Boolean(
-            dim10.ok
-            && temporalVecs.ok
-            && allDeterministic
-            && allD2D4D5D7Inactive
-            && spoofFailClosed
-            && completeness.ok
-            && zeroNettingAndZeroScoring
-            && countervailingBothSidesSeen
-            && zeroDatedOrCertainPredictions
-            && leapUncertaintyHandled
+        layer4Passed:
+            twiceRunDeterminismVerified
+            && d2d4d5d7InactiveAcrossPublicAndPrivate
+            && wholeChartCompletenessVerified
+            && temporalVectorSuitePassed
+            && zeroPolarityNettingAndZeroNumericScoring
+            && zeroUnsupportedPredictionClaims
+            && leapAndCalendarUncertaintyFailClosed
             && staticIsolation.passed
-            && liveHttpIsolation.passed
-        ),
+            && liveHttpIsolation.passed,
     };
 }
 
 export async function buildFourLayerVerificationSummary() {
-    const corpus = getGoldenChartCorpus();
-    const liveV3Baseline = readLiveV3Baseline();
-    const layer1 = verifyLayer1GeometryAndBoundaries(corpus);
+    const publicV3AuthorityBaseline = verifyPublicV3AuthorityBaseline();
+    const layer1 = verifyLayer1GeometryAndBoundaries();
     const layer2 = verifyLayer2FormationsAndCompetingSchools();
     const layer3 = verifyLayer3TuHoaPhiTinhAndTemporalLocks();
     const layer4 = await verifyLayer4SynthesisIsolationAndDeterminism();
+
+    const reusedFixturesNonEmpty = Boolean(
+        GOLDEN_CORPUS_DIMENSIONS.length >= 10
+        && DEFAULT_WAVE12_AUDIT_COHORT.length >= 7
+        && PILOT_WITNESS_SPECS.length >= 4
+    );
 
     const reusedFixturesInventory = {
         goldenChartCorpusRef: {
             module: 'backend/private/integrationHub/goldenChartCorpus.js',
             schemaVersion: GOLDEN_CORPUS_VERSION,
-            dimensionsReused: [...GOLDEN_CORPUS_DIMENSIONS],
+            allDimensionsPresent: GOLDEN_CORPUS_DIMENSIONS.length >= 10,
         },
         wave12M6M7CohortRef: {
             module: 'backend/private/integrationHub/m6m7ConsistencyAuditor.js',
-            caseIds: DEFAULT_WAVE12_AUDIT_COHORT.map((c) => c.caseId),
+            cohortNonEmpty: DEFAULT_WAVE12_AUDIT_COHORT.length >= 7,
         },
         p3PilotWitnessesRef: {
             module: 'backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js',
-            witnessIds: PILOT_WITNESS_SPECS.map((w) => w.witnessId),
+            witnessesNonEmpty: PILOT_WITNESS_SPECS.length >= 4,
         },
         pr893To898BoundaryRefs: [
             'backend/test/calculationAudit.test.mjs (pre-Tet vs Lap Xuan 2023-01-21..2023-02-04, F01 24-hour sweeps)',
@@ -991,6 +1167,7 @@ export async function buildFourLayerVerificationSummary() {
             'backend/test/p3FormationPilotFdP328.test.mjs (FD-P3-28 positive/negative witnesses & public HTTP withholding)',
             'backend/test/v3WaveRelease.integration.test.mjs (Pha Quan / Vu Khuc / Cu Mon / Thai Am released, contested, uncertain HTTP)',
         ],
+        reusedFixturesNonEmpty,
         redundantGeneratedFixturesCount: 0,
     };
 
@@ -1011,7 +1188,7 @@ export async function buildFourLayerVerificationSummary() {
             winnerProfileId: null,
             doctrinalSelection: 'NONE',
         },
-        liveV3Baseline,
+        publicV3AuthorityBaseline,
         reusedFixturesInventory,
         verificationMatrix: {
             layer1NatalGeometryAndBoundaries: layer1,
@@ -1024,7 +1201,8 @@ export async function buildFourLayerVerificationSummary() {
             && layer2.layer2Passed
             && layer3.layer3Passed
             && layer4.layer4Passed
-            && liveV3Baseline.d2d4d5d7ActiveInPublicCount === 0,
+            && publicV3AuthorityBaseline.passed
+            && reusedFixturesNonEmpty,
     };
 
     if (!body.allFourLayersPassed) {

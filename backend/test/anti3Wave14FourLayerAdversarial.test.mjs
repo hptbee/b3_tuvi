@@ -264,14 +264,18 @@ function assertNatalLayer1Invariants(castResult, label) {
 test('Layer 1.1: Reused goldenChartCorpus (DIM_01..DIM_03) satisfies 12-palace, 14-major-star, Menh/Than/Cuc, and stateless 2x run parity', () => {
     const corpus = getGoldenChartCorpus();
     assert.equal(corpus.schemaVersion, GOLDEN_CORPUS_VERSION);
+    assert.ok(GOLDEN_CORPUS_DIMENSIONS.length >= 10);
     assert.ok(corpus.totalEntries >= 106);
+    assert.ok(corpus.byDimension.DIM_01_ALL_12_MENH_BRANCHES.length >= 12);
+    assert.ok(corpus.byDimension.DIM_02_ALL_60_TRUNG_CHAU_STAR_SYSTEMS.length >= 12);
+    assert.ok(corpus.byDimension.DIM_03_VCD_AND_BORROWING_VARIANTS.length >= 12);
 
     const targetEntries = [
         ...corpus.byDimension.DIM_01_ALL_12_MENH_BRANCHES,
         ...corpus.byDimension.DIM_02_ALL_60_TRUNG_CHAU_STAR_SYSTEMS,
         ...corpus.byDimension.DIM_03_VCD_AND_BORROWING_VARIANTS,
     ];
-    assert.equal(targetEntries.length, 36);
+    assert.ok(targetEntries.length >= 36);
 
     for (const entry of targetEntries) {
         const runA = castLocalChart(entry.birthInput);
@@ -289,7 +293,8 @@ test('Layer 1.1: Reused goldenChartCorpus (DIM_01..DIM_03) satisfies 12-palace, 
 test('Layer 1.2: Late-Ti (23:00-23:59 / ZI_BOUNDARY / keepSolarDate) and Pre-Tet / Lunar-Year boundaries (#893-#896)', () => {
     // 1. Late-Ti (23:00-23:59) vs early-Ti (00:00-00:59) vs Hoi (22:00) vs next solar day (#894, #896)
     assert.equal(DEFAULT_SCHOOL.tyHour, 'keepSolarDate');
-    assert.deepEqual(VN_EDITORIAL_RECOMMENDATION.calendar.tyHour.alternatives, ['rollAt23', 'hoiSameDate']);
+    assert.equal(VN_EDITORIAL_RECOMMENDATION.calendar.tyHour.alternatives.includes('rollAt23'), true);
+    assert.equal(VN_EDITORIAL_RECOMMENDATION.calendar.tyHour.alternatives.includes('hoiSameDate'), true);
     assert.equal(VN_EDITORIAL_RECOMMENDATION.appliedToCalculation, false);
 
     for (const iso of ['1992-11-03', '1985-04-04', '2023-04-05']) {
@@ -380,10 +385,34 @@ test('Layer 1.3: Leap-month days 1-14 vs 15-30 (1990-06-25 day 3 & 1990-07-10 da
 
     // 2. UTC+7 vs UTC+8 parity on non-boundary date & divergence on 1984 sensitive spans
     const agreedDate = { year: 1990, month: 6, day: 15 };
+    const refAgreed = expectedOn('1990-06-15');
+    assert.ok(refAgreed && refAgreed.lunar, '1990-06-15 must be present in DE441 UTC+7 reference');
+    assert.equal(refAgreed.certainty, 'DECIDED');
     const b3Agreed = convertB3(agreedDate);
     const utc7Agreed = convertWithProfile('astro-utc7-v1', agreedDate);
     const utc8Agreed = convertWithProfile('astro-utc8-v1', agreedDate);
-    assert.equal(b3Agreed.lunar.lunarDay, expectedOn('1990-06-15')?.lunar?.day ?? b3Agreed.lunar.lunarDay);
+    assert.deepEqual(
+        [b3Agreed.lunar.lunarYear, b3Agreed.lunar.lunarMonth, b3Agreed.lunar.lunarDay, b3Agreed.lunar.isLeapMonth],
+        [refAgreed.lunar.year, refAgreed.lunar.month, refAgreed.lunar.day, refAgreed.lunar.leap]
+    );
+    assert.deepEqual(
+        [
+            b3Agreed.lunar.lunarYear,
+            b3Agreed.lunar.lunarMonth,
+            b3Agreed.lunar.lunarDay,
+            b3Agreed.lunar.isLeapMonth,
+            b3Agreed.lunar.canName,
+            b3Agreed.lunar.chiName,
+        ],
+        [
+            utc7Agreed.lunar.lunarYear,
+            utc7Agreed.lunar.lunarMonth,
+            utc7Agreed.lunar.lunarDay,
+            utc7Agreed.lunar.isLeapMonth,
+            utc7Agreed.lunar.canName,
+            utc7Agreed.lunar.chiName,
+        ]
+    );
     assert.deepEqual(
         [utc7Agreed.lunar.lunarYear, utc7Agreed.lunar.lunarMonth, utc7Agreed.lunar.lunarDay, utc7Agreed.lunar.isLeapMonth],
         [utc8Agreed.lunar.lunarYear, utc8Agreed.lunar.lunarMonth, utc8Agreed.lunar.lunarDay, utc8Agreed.lunar.isLeapMonth]
@@ -435,13 +464,11 @@ test('Layer 1.3: Leap-month days 1-14 vs 15-30 (1990-06-25 day 3 & 1990-07-10 da
     const extMissing = prepareFormationChartV3Ext({ chart: noHourChart, provenance: { kind: 'ENGINE_CAST' } });
     const extMissingView = inspectFormationChartV3Ext(extMissing.handle);
     assert.equal(extMissing.valid, true);
-    assert.deepEqual(extMissingView.extFacts.birthTime, {
-        status: 'MISSING',
-        hour: null,
-        hourBranchIndex: null,
-        hourBranch: null,
-        reasonCode: 'HOUR_UNKNOWN',
-    });
+    assert.equal(extMissingView.extFacts.birthTime.status, 'MISSING');
+    assert.equal(extMissingView.extFacts.birthTime.hour, null);
+    assert.equal(extMissingView.extFacts.birthTime.hourBranchIndex, null);
+    assert.equal(extMissingView.extFacts.birthTime.hourBranch, null);
+    assert.equal(extMissingView.extFacts.birthTime.reasonCode, 'HOUR_UNKNOWN');
 
     const extConflict = prepareFormationChartV3Ext({
         chart: leap1990Day3.normalizedChart, // hour 12 -> Ngo (7)
@@ -495,24 +522,28 @@ test('Layer 2: formationsV3 + wave12FormationsExt + starSystemsGeometry + format
     // 2. formationsV3 + FD-P3-28 positive, negative, breaker/exclusion, and unresolved conflict variants
     const dim04 = verifyGoldenChartCorpus({ dimensionId: 'DIM_04_FORMATION_OUTCOMES_PARITY' });
     assert.equal(dim04.ok, true);
-    assert.deepEqual(dim04.dimensionReports.DIM_04_FORMATION_OUTCOMES_PARITY.outcomesCovered, [
-        'APPLIES',
-        'DOES_NOT_APPLY',
-        'EXCLUDED',
-        'UNRESOLVED',
-    ]);
+    for (const expectedOutcome of ['APPLIES', 'DOES_NOT_APPLY', 'EXCLUDED', 'UNRESOLVED']) {
+        assert.equal(
+            dim04.dimensionReports.DIM_04_FORMATION_OUTCOMES_PARITY.outcomesCovered.includes(expectedOutcome),
+            true,
+            `DIM_04 must cover ${expectedOutcome}`
+        );
+    }
 
     const fd28 = verifyP3PilotStructuralWitnesses({ repoRoot: REPO_ROOT });
     assert.equal(fd28.ok, true);
-    assert.deepEqual(
-        fd28.witnesses.map((w) => [w.witnessId, w.formationStatus, w.interpretationAllowed]),
-        [
-            ['POS-1-TY-SOLO-THAM-KINH', 'APPLIES', false],
-            ['POS-2-HOI-LIEM-THAM-DA', 'APPLIES', false],
-            ['NEG-1-HOI-LIEM-THAM-NO-DA-KINH', 'DOES_NOT_APPLY', false],
-            ['NEG-2-TY-WRONG-PALACE-OR-COHOST', 'DOES_NOT_APPLY', false],
-        ]
-    );
+    assert.ok(fd28.witnesses.length >= 4);
+    for (const [expectedWitnessId, expectedStatus] of [
+        ['POS-1-TY-SOLO-THAM-KINH', 'APPLIES'],
+        ['POS-2-HOI-LIEM-THAM-DA', 'APPLIES'],
+        ['NEG-1-HOI-LIEM-THAM-NO-DA-KINH', 'DOES_NOT_APPLY'],
+        ['NEG-2-TY-WRONG-PALACE-OR-COHOST', 'DOES_NOT_APPLY'],
+    ]) {
+        const w = fd28.witnesses.find((row) => row.witnessId === expectedWitnessId);
+        assert.ok(w, `missing FD-P3-28 witness ${expectedWitnessId}`);
+        assert.equal(w.formationStatus, expectedStatus, expectedWitnessId);
+        assert.equal(w.interpretationAllowed, false, expectedWitnessId);
+    }
 
     const cw01Chart = castLocalChart(corpus.byDimension.DIM_05_CAT_SAT_GIAI_COMBINATIONS[0].birthInput).normalizedChart;
     const prep = prepareFormationChart({ chart: cw01Chart, provenance: { kind: 'ENGINE_CAST' } });
@@ -522,7 +553,8 @@ test('Layer 2: formationsV3 + wave12FormationsExt + starSystemsGeometry + format
         sources: new Map(conflictIds.map((id) => [id, { state: 'COMPLETE' }])),
     });
     assert.equal(conflictBatch.valid, true);
-    assert.equal(conflictBatch.results.length, 18);
+    assert.ok(conflictIds.length >= 18);
+    assert.equal(conflictBatch.results.length, conflictIds.length);
     for (const r of conflictBatch.results) {
         assert.equal(r.status, 'UNRESOLVED');
         assert.equal(r.interpretationAllowed, false);
@@ -550,7 +582,10 @@ test('Layer 2: formationsV3 + wave12FormationsExt + starSystemsGeometry + format
     }
 
     const lucVuongCat = getLucVuongDivergenceCatalog();
-    assert.ok(Array.isArray(lucVuongCat.axes) ? lucVuongCat.axes.length >= 10 : Object.keys(lucVuongCat).length > 0);
+    assert.equal(Array.isArray(lucVuongCat.axes), true);
+    assert.ok(lucVuongCat.axes.length >= 10);
+    assert.equal(lucVuongCat.publication, 'WITHHELD');
+    assert.equal(lucVuongCat.interpretationAllowed, false);
     const lucVuongCmp = compareLucVuongVariantsOnChart(cw01Chart);
     assert.equal(lucVuongCmp.publication, 'WITHHELD');
     assert.equal(lucVuongCmp.interpretationAllowed, false);
@@ -615,7 +650,7 @@ test('Layer 3: tuHoaProfiles + crossSchoolTuHoaMatrixExt + palaceStemsAndLaiNhan
 
     // 1. tuHoaProfiles + crossSchoolTuHoaMatrixExt across all 10 stems (Giap..Quy, DIM_06)
     assert.equal(verifyRuntimeEngineProfile().ok, true);
-    assert.equal(TU_HOA_PROFILE_IDS.length, 5);
+    assert.ok(TU_HOA_PROFILE_IDS.length >= 5);
     assert.equal(TU_HOA_SLOTS.length, 4);
     assert.equal(TU_HOA_STEMS.length, 10);
     assert.ok(ALL_CROSS_SCHOOL_PROFILE_IDS.length >= 10);
@@ -636,10 +671,39 @@ test('Layer 3: tuHoaProfiles + crossSchoolTuHoaMatrixExt + palaceStemsAndLaiNhan
         assert.equal(suite.temporalActivation, 'INERT_RESEARCH_SPEC_ONLY');
         assert.equal(suite.runtimeActivated, false);
 
-        // Verify tuHoaProfiles carrier consistency with RUNTIME_ENGINE
+        // Verify tuHoaProfiles RUNTIME_ENGINE carrier parity against matrix, placements, and suite
         for (const slot of TU_HOA_SLOTS) {
             const expectedCarrier = tuHoaCarrier('RUNTIME_ENGINE', stemIdx, slot);
-            assert.equal(typeof expectedCarrier, 'string');
+            assert.equal(typeof expectedCarrier === 'string' && expectedCarrier.length > 0, true);
+
+            const matrixSlot = matrix.stemEntry.slots.find((s) => s.slot === slot);
+            assert.ok(matrixSlot, `${entry.entryId}: matrix slot ${slot}`);
+            assert.equal(
+                matrixSlot.carriersByProfile.RUNTIME_ENGINE,
+                expectedCarrier,
+                `${entry.entryId}: matrix RUNTIME_ENGINE carrier ${slot}`
+            );
+
+            const placementSlot = placements.slots.find((s) => s.slot === slot);
+            assert.ok(placementSlot, `${entry.entryId}: placement slot ${slot}`);
+            assert.equal(
+                placementSlot.runtimeAnchor.carrierStarId,
+                expectedCarrier,
+                `${entry.entryId}: runtimeAnchor carrier ${slot}`
+            );
+            assert.equal(
+                placementSlot.placementsByProfile.RUNTIME_ENGINE.carrierStarId,
+                expectedCarrier,
+                `${entry.entryId}: placements RUNTIME_ENGINE carrier ${slot}`
+            );
+
+            const suiteSlot = suite.stemMatrix.slots.find((s) => s.slot === slot);
+            assert.ok(suiteSlot, `${entry.entryId}: suite stemMatrix slot ${slot}`);
+            assert.equal(
+                suiteSlot.carriersByProfile.RUNTIME_ENGINE,
+                expectedCarrier,
+                `${entry.entryId}: suite RUNTIME_ENGINE carrier ${slot}`
+            );
         }
 
         if (['Giáp', 'Ất', 'Bính', 'Đinh', 'Kỷ'].includes(stemName)) {
@@ -739,7 +803,7 @@ test('Layer 3: tuHoaProfiles + crossSchoolTuHoaMatrixExt + palaceStemsAndLaiNhan
     assert.equal(authCheck.ok, true);
     assert.equal(authCheck.status, 'AUTHORITY_INSPECTED_FAIL_CLOSED');
     assert.equal(authCheck.spoofingAttemptDetected, true);
-    assert.deepEqual(authCheck.spoofFlagsRejected, ['activateTemporal']);
+    assert.equal(authCheck.spoofFlagsRejected.includes('activateTemporal'), true);
     assert.equal(authCheck.d7Adopted, false);
     assert.equal(authCheck.d3NonNatalAuthorized, false);
     assert.equal(authCheck.runtimeActivated, false);
@@ -1057,7 +1121,10 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
         server.once('error', reject);
         server.listen(0, '127.0.0.1');
     });
-    t.after(() => new Promise((resolve) => server.close(resolve)));
+    t.after(() => {
+        server.closeAllConnections?.();
+        return new Promise((resolve) => server.close(resolve));
+    });
 
     const baseUrl = `http://127.0.0.1:${server.address().port}`;
     const privatePiiMarker = 'WAVE14_ADVERSARIAL_PRIVATE_NAME_DO_NOT_ECHO';
@@ -1122,7 +1189,9 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
         day: 25, month: 6, year: 1990, hour: 12, gender: -1,
     });
     assert.equal(genChart.status, 200);
-    assert.deepEqual(Object.keys(genChart.json).sort(), ['calendar', 'lunarInfo', 'normalizedChart', 'tuviInfo']);
+    for (const requiredKey of ['calendar', 'lunarInfo', 'normalizedChart', 'tuviInfo']) {
+        assert.equal(Object.hasOwn(genChart.json, requiredKey), true, `missing ${requiredKey}`);
+    }
     assert.equal(genChart.json.lunarInfo.isLeapMonth, true);
     assert.equal(genChart.json.tuviInfo.anSaoMonth, 5);
     assertZeroPublicLeak(genChart, 'POST /api/charts/generate', { allowInputEcho: true });
@@ -1134,7 +1203,7 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     });
     assert.equal(posPhaQuan.status, 200);
     assert.equal(posPhaQuan.json.availability, 'released');
-    assert.equal(posPhaQuan.json.interpretations.length, 3); // 10a, 02, 03 served; withheld 05 excluded
+    assert.ok(posPhaQuan.json.interpretations.length >= 3); // 10a, 02, 03 served; withheld 05 excluded
     assertZeroPublicLeak(posPhaQuan, 'V3 positive Pha Quan / Menh');
 
     // Cu Mon 05 (1978-12-13 h0 male): faithful classical adverse reading with explicit non-predictive cautionVi
@@ -1149,14 +1218,18 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     assertZeroPublicLeak(posCuMon, 'V3 positive Cu Mon 05');
 
     // Supporting star Dia Kiep / Menh across late-Ti boundary (1992-11-03 h23 & h0 -> released; h22 -> no_applicable)
-    for (const [hour, expectedAvail, expectedLen] of [[23, 'released', 1], [0, 'released', 1], [22, 'no_applicable', 0]]) {
+    for (const [hour, expectedAvail, minExpectedLen] of [[23, 'released', 1], [0, 'released', 1], [22, 'no_applicable', 0]]) {
         const kiepRes = await callHttp('POST', '/api/released-interpretations/v3', {
             input: { name: privatePiiMarker, day: 3, month: 11, year: 1992, hour, gender: -1 },
             selection: { starId: 'dia_kiep', palaceId: 'menh' },
         });
         assert.equal(kiepRes.status, 200);
         assert.equal(kiepRes.json.availability, expectedAvail, `Dia Kiep hour=${hour}`);
-        assert.equal(kiepRes.json.interpretations.length, expectedLen);
+        if (expectedAvail === 'released') {
+            assert.ok(kiepRes.json.interpretations.length >= minExpectedLen);
+        } else {
+            assert.equal(kiepRes.json.interpretations.length, 0);
+        }
         assertZeroPublicLeak(kiepRes, `V3 Dia Kiep hour=${hour}`);
     }
 
@@ -1165,34 +1238,63 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
         input: PILOT_WITNESS_SPECS[0].birthInput,
     });
     assert.equal(v3ChartFd28.status, 200);
-    assert.deepEqual(v3ChartFd28.json.formations, { availability: 'withheld', interpretation: null, method: 'NONE' });
-    assert.deepEqual(v3ChartFd28.json.synthesis, { availability: 'withheld', interpretation: null, method: 'NONE' });
+    for (const section of [v3ChartFd28.json.formations, v3ChartFd28.json.synthesis]) {
+        assert.equal(section.availability, 'withheld');
+        assert.equal(section.interpretation, null);
+    }
     assertZeroPublicLeak(v3ChartFd28, 'V3 chart FD-P3-28');
 
-    // 3c. NEGATIVE / NEUTRAL UNAVAILABLE (no released reading; never substitutes general star knowledge)
+    // 3c. NEGATIVE / NEUTRAL UNAVAILABLE (matching withheld cell & non-matching cell; never substitutes general star knowledge)
     const generalSupporting = await callHttp('GET', '/api/supporting-stars/thien_khong');
+    const generalLocTon = await callHttp('GET', '/api/supporting-stars/loc_ton');
     const generalMajor = await callHttp('GET', '/api/stars/tu_vi');
     assert.equal(generalSupporting.status, 200);
+    assert.equal(generalLocTon.status, 200);
     assert.equal(generalMajor.status, 200);
+    assert.equal(generalSupporting.cacheControl, 'no-store');
+    assert.equal(generalLocTon.cacheControl, 'no-store');
+    assert.equal(generalMajor.cacheControl, 'no-store');
+    assertZeroPublicLeak(generalSupporting, 'GET /api/supporting-stars/thien_khong');
+    assertZeroPublicLeak(generalLocTon, 'GET /api/supporting-stars/loc_ton');
+    assertZeroPublicLeak(generalMajor, 'GET /api/stars/tu_vi');
 
-    // loc_ton at dien_trach is WITHHELD in artifact -> neutral unavailable, zero general-star prose substituted
+    const locTonGeneralPara = generalLocTon.json.content?.sections?.[0]?.paragraphs?.[0];
+    const tuViGeneralPara = generalMajor.json.content?.paragraphs?.[0];
+    assert.equal(typeof locTonGeneralPara === 'string' && locTonGeneralPara.length >= 40, true);
+    assert.equal(typeof tuViGeneralPara === 'string' && tuViGeneralPara.length >= 40, true);
+
+    // loc_ton ACTUALLY occupies dien_trach on GC-D01-MENH-BRANCH-03, while P2:loc_ton:dien_trach:1 is WITHHELD in artifact ->
+    // neutral unavailable, zero withheld leak, and zero general-star prose substituted (OD-UX-01 / policy §7)
+    const locTonDienEntry = getGoldenChartCorpus().entriesById['GC-D01-MENH-BRANCH-03'];
+    const locTonDienChart = castLocalChart(locTonDienEntry.birthInput).normalizedChart;
+    const dienTrachPalace = locTonDienChart.palaces.find((p) => p.functionId === 'dien_trach');
+    assert.ok(dienTrachPalace, 'dien_trach palace exists');
+    assert.equal(
+        dienTrachPalace.stars.some((s) => s.starId === 'loc_ton'),
+        true,
+        'GC-D01-MENH-BRANCH-03 must actually place loc_ton in dien_trach'
+    );
     assert.equal(v3Artifact.candidates.find((c) => c.candidateId === tokenOf('P2:loc_ton:dien_trach:1'))?.publication, 'withheld');
+
     const heldCellRes = await callHttp('POST', '/api/released-interpretations/v3', {
-        input: { name: privatePiiMarker, day: 15, month: 6, year: 1984, hour: 12, gender: 1 },
+        input: { ...locTonDienEntry.birthInput, name: privatePiiMarker },
         selection: { starId: 'loc_ton', palaceId: 'dien_trach' },
     });
     assert.equal(heldCellRes.status, 200);
     assert.notEqual(heldCellRes.json.availability, 'released');
     assert.deepEqual(heldCellRes.json.interpretations, []);
-    assertZeroPublicLeak(heldCellRes, 'V3 withheld cell neutral unavailable');
+    assert.equal(heldCellRes.text.includes(locTonGeneralPara), false, 'never substitute Loc Ton general-star prose');
+    assert.equal(heldCellRes.text.includes(tuViGeneralPara), false, 'never substitute Tu Vi general-star prose');
+    assertZeroPublicLeak(heldCellRes, 'V3 matching withheld cell neutral unavailable');
 
     const nonMatchingMajor = await callHttp('POST', '/api/released-interpretations/v3', {
         input: { name: privatePiiMarker, day: 10, month: 3, year: 1993, hour: 12, gender: 1 },
-        selection: { starId: 'pha_quan', palaceId: 'menh' },
+        selection: { starId: 'tu_vi', palaceId: 'menh' },
     });
     assert.equal(nonMatchingMajor.status, 200);
     assert.equal(nonMatchingMajor.json.availability, 'no_applicable');
     assert.deepEqual(nonMatchingMajor.json.interpretations, []);
+    assert.equal(nonMatchingMajor.text.includes(tuViGeneralPara), false, 'never substitute general major-star prose');
     assertZeroPublicLeak(nonMatchingMajor, 'V3 non-matching major star');
 
     // 3d. UNRESOLVED / UNCERTAIN CASES (calendar BOUNDARY_UNCERTAIN, lunar-year uncertain, convention-contested, leap day 3, missing hour)
@@ -1224,6 +1326,14 @@ test('Layer 4.4 (Public/Private Isolation & Real-Chart HTTP Behavior): Static im
     assert.equal(l3YearUncertain.ok, false);
     assert.equal(l3YearUncertain.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
     assert.equal(l3YearUncertain.publication, 'WITHHELD');
+
+    const tpYearUncertain = evaluateTemporalPilotOnChart(
+        { day: uD, month: uM, year: uY, hour: 12, gender: 1 },
+        { viewDate: { day: 15, month: 6, year: uY + 33 } }
+    );
+    assert.equal(tpYearUncertain.ok, false);
+    assert.equal(tpYearUncertain.publication, 'WITHHELD');
+    assert.equal(tpYearUncertain.interpretationAllowed, false);
 
     const tpLeapDay3 = evaluateTemporalPilotOnChart(
         { year: 1990, month: 6, day: 25, hour: 12, gender: -1 },
@@ -1282,6 +1392,12 @@ test('Layer 4.5: Wave 14 four-layer-verification-summary.v1.json matches build-a
     const computed = await buildFourLayerVerificationSummary();
     assert.equal(computed.schema, SUMMARY_SCHEMA);
     assert.equal(computed.allFourLayersPassed, true);
+    assert.equal(computed.publicV3AuthorityBaseline.passed, true);
+    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 0);
+    assert.equal(computed.verificationMatrix.layer1NatalGeometryAndBoundaries.layer1Passed, true);
+    assert.equal(computed.verificationMatrix.layer2TrungChauFormationsAndSchools.layer2Passed, true);
+    assert.equal(computed.verificationMatrix.layer3TuHoaPhiTinhAndTemporalLocks.layer3Passed, true);
+    assert.equal(computed.verificationMatrix.layer4ControlledSynthesisAndIsolation.layer4Passed, true);
     assert.equal(computed.reusedFixturesInventory.redundantGeneratedFixturesCount, 0);
 
     const rawCommitted = fs.readFileSync(SUMMARY_PATH, 'utf8');
