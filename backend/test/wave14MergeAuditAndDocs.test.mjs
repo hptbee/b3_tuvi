@@ -186,15 +186,26 @@ test('CURRENT_STATUS.md & MASTER_ROADMAP.md reconcile to 289fc22d, preserve hist
     'Historical blocks in MASTER_ROADMAP.md must remain untouched verbatim',
   );
 
-  // Verify strictly owned scope (no edits to runtime, release, adoption/v2, or deploy paths)
+  // Verify historical PR #915 (9d7c5d78) exclusive file scope and live protected-path invariants
+  const PR915_MERGE_SHA = '9d7c5d785726ee06780dc206f767abed990bc044';
+  const pr915Diff = execFileSync('git', ['diff', '--name-only', `${PR915_MERGE_SHA}^1..${PR915_MERGE_SHA}`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  const ownedSet = new Set(OWNED_FILES);
+  for (const filePath of pr915Diff.split('\n').map((s) => s.trim()).filter(Boolean)) {
+    assert.equal(ownedSet.has(filePath), true, `Unexpected edit outside exclusive PR #915 owned files: ${filePath}`);
+  }
+
   const porcelain = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: ROOT, encoding: 'utf8' });
-  const branchDiff = execFileSync('git', ['diff', '--name-only', `${AUDITED_MAIN_SHA}...HEAD`], { cwd: ROOT, encoding: 'utf8' });
+  const branchDiff = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], { cwd: ROOT, encoding: 'utf8' });
   const touched = new Set([
     ...porcelain.split('\n').filter(Boolean).map((l) => l.slice(3).trim()),
     ...branchDiff.split('\n').map((s) => s.trim()).filter(Boolean),
   ]);
-  const ownedSet = new Set(OWNED_FILES);
   for (const filePath of touched) {
-    assert.equal(ownedSet.has(filePath), true, `Unexpected edit outside exclusive Workstream D owned files: ${filePath}`);
+    assert.equal(filePath.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${filePath}`);
+    assert.equal(filePath.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${filePath}`);
+    assert.equal(filePath.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${filePath}`);
   }
 });
