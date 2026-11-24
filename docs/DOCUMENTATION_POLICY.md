@@ -1,10 +1,10 @@
 # Documentation lifecycle policy
 
-Applies to `hptbee/b3_tuvi` and B3 AutoDev runs attached to this repository.
+Applies to `hptbee/b3_tuvi` and Three-Anti / Antigravity agent runs attached to this repository.
 
 ## Canonical vs supporting vs archive
 
-- **Canonical** documents are listed in [engineering/meta/CANONICAL_SOURCES.md](engineering/meta/CANONICAL_SOURCES.md). Only one active tracker per concern (e.g. `planning/AUTODEV_MASTER_PLAN_V2.md` for Tử Vi AutoDev tasks).
+- **Canonical** documents are listed in [engineering/meta/CANONICAL_SOURCES.md](engineering/meta/CANONICAL_SOURCES.md). Only one active tracker per concern (e.g. `planning/CURRENT_STATUS.md` and `planning/MASTER_ROADMAP.md` for active V3 status and execution order; `planning/AUTODEV_MASTER_PLAN_V2.md` for historical V2 tracking).
 - **Current Tử Vi research planning:** [ROADMAP_KNOWLEDGE_RESEARCH.md](planning/ROADMAP_KNOWLEDGE_RESEARCH.md) owns research method, backlog, inventory strategy, research statuses and quality metrics. Master Plan V2 retains engineering history/future tasks; Sprint 9–14 retains the previous conditional engineering sequence. Reuse source registry identities and topic evidence packets; do not create duplicate catalogs or promote collected material into source/runtime/public approval. Research-planning changes do not invoke AutoDev or technical review loops. Since 2026-10-25 (OD-IR-01), Tử Vi interpretation **sequencing and priority** are owned by [TUVI_INTERPRETATION_ROADMAP_V3.md](planning/TUVI_INTERPRETATION_ROADMAP_V3.md).
 - **Supporting** documents explain how to work in the repo (engineering, domain references, numerology specs).
 - **Research evidence** lives primarily under `docs/knowledge/` (JSON decisions, passages, reviews). Superseded one-off research dossiers and execution prompts may live under `docs/archive/prompts/` with JSON companions remaining in `docs/knowledge/research/`. Treat as evidence, not as “current product behavior” unless cross-checked with code.
@@ -51,11 +51,11 @@ Attach source locators (edition, page, span file, review JSON refs) in knowledge
 
 Software tests passing does **not** upgrade source verification or interpretation approval.
 
-## AutoDev after each sprint
+## Maintenance after each sprint or batch
 
-1. Update **AUTODEV_MASTER_PLAN_V2** (or numerology equivalent) with status and evidence links.
-2. Add or update **one** sprint report under `docs/archive/sprints/` if the sprint closes a scoped body of work.
-3. Update **roadmap** rebaseline section only with verified facts (merge commits, CI runs).
+1. Update **CURRENT_STATUS** / **MASTER_ROADMAP** (and **AUTODEV_MASTER_PLAN_V2** only when closing historical V2 references) with verified merge commits and evidence links.
+2. Add or update **one** sprint report under `docs/archive/sprints/` (or designated campaign evidence doc) if the batch closes a scoped body of work.
+3. Update **roadmap** and **status** sections only with verified facts (merge commits, test runs).
 4. Run `node scripts/check-doc-links.mjs` before opening a PR.
 5. Do not move path-sensitive knowledge files without updating every consumer (see PATH_SENSITIVE_FILES.md).
 
@@ -67,7 +67,7 @@ Software tests passing does **not** upgrade source verification or interpretatio
 
 Before editing, inspect current branches/PRs for active ownership. Keep canonical paths stable. A completed agent report belongs under `docs/archive/sprints/<domain>/`; retain its original evidence/date and add a navigation link, rather than copying its status into every index. Update this index and the canonical map when a new concern actually needs an owner.
 
-For this architecture refactor, `docs/knowledge/**` is immutable: no content changes, moves, hashes, approvals or JSON reformatting. Claude-owned V2/source/editorial/API handoffs remain untouched. Future evidence changes follow their separately authorized research workflow, never a documentation cleanup.
+For documentation audits and architecture refactors, `docs/knowledge/**` is immutable: no content changes, moves, hashes, approvals or JSON reformatting. Historical V2/source/editorial/API handoffs remain untouched. Future evidence changes follow their separately authorized research workflow, never a documentation cleanup.
 
 Before any move, enumerate Markdown, backtick, HTML, reference-style, source/test and JSON consumers; check protected callers and potential external links. If a protected consumer needs a rewrite, preserve the original path. Record exact paths in the migration map and manifest; check both ordinary links and literals. External bookmarks and anchors cannot be certified by the local checker: provide the migration record and retain paths where that risk outweighs the benefit.
 

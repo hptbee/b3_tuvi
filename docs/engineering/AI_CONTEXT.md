@@ -22,7 +22,10 @@ For current implementation and release availability, use [CURRENT_STATUS](../pla
 | Cấu hình thuật ngữ | `backend/src/engine/constants.js` |
 | API lập lá số | `backend/src/routes/chartRoutes.js` |
 | SQLite | `backend/src/db/sqlite.js`, `backend/src/db/repositories.js`, `docs/archive/specs/SQLITE_MIGRATION_VERIFICATION.md` |
-| Ý nghĩa sao / cung (legacy) | `backend/src/data/meanings/legacy-*.v1.json` → `backend/src/db/legacyMeaningSeed.js` → bảng `stars`, `palaces` sau `npm run db:seed` |
+| Ý nghĩa sao / cung (legacy) | `backend/src/data/meanings/legacy-*.v1.json` → `backend/src/db/legacyMeaningSeed.js` → bảng `stars`, `palaces`; `backend/src/app.js` chặn `/api/meanings/*` inline (`403 INTERPRETATION_WITHHELD`, `meaningRoutes.js` giữ cho test tương thích) |
+| Kiến thức chung về sao (V2) | `backend/src/knowledge/stars/`, `backend/src/routes/starRoutes.js` (`/api/stars*`, `/api/supporting-stars*`) |
+| Luận giải ngữ cảnh V3 & Authority V2 | `backend/src/knowledge/v3Release/`, `backend/src/knowledge/contextualRelease/`, `backend/src/knowledge/semantics/`, `backend/src/routes/v3ReleaseRoutes.js`, `backend/src/routes/v3ChartReadingRoutes.js`, `backend/src/routes/contextualRoutes.js`, `docs/tuvi/FOUR_LAYER_ARCHITECTURE_CONTRACT.md` |
+| Dữ liệu nghiên cứu nội bộ (Layers 2–4, private/inert) | `backend/private/` (`trungChau60/`, `phiTinh/`, `formationsV3Ext/`, `supportingWave6/`, `unifiedEvidence/`, v.v. — không tự phục vụ public) |
 | Định danh cung | `backend/src/engine/palaceCatalog.js` (palaceId, nhãn lá số, lớp phủ Thân) |
 | Projection nghiên cứu (research-only) | `backend/src/knowledge/projection/`, `npm run knowledge:project`, [KNOWLEDGE_PROJECTION_CONTRACT.md](KNOWLEDGE_PROJECTION_CONTRACT.md) |
 | Cách cục | `backend/src/engine/combinationMatch.js`, `backend/src/data/combinations.json`, `backend/src/routes/combinationRoutes.js` |
@@ -31,6 +34,7 @@ For current implementation and release availability, use [CURRENT_STATUS](../pla
 | Formula V1 (matcher + interpretation) | `backend/src/data/formulaV1.mjs`, `backend/src/engine/combinationMatch.js`, `docs/archive/sprints/tuvi/sprint-9/SPRINT_9_FINAL_FORMULA_SPEC.md` |
 | Rule cách cục v2 (research snapshot) | `backend/src/engine/ruleEngine.js`, `backend/src/data/rulesV2.json`, `docs/archive/implementation/p0-p1/P1_2_RULE_ENGINE.md` |
 | Hồ sơ trường phái | `backend/src/engine/schoolProfile.js`, `docs/tuvi/TU_VI_SCHOOL_VARIANTS.md` |
+| Thần số học (Numerology) | `backend/src/numerology/`, `backend/src/routes/numerologyRoutes.js`, `frontend/src/numerology/` |
 | UI lá số | `frontend/src/components/TuViChart.jsx` |
 | Form nhập liệu | `TuviFormBox` trong `frontend/src/App.jsx` |
 | Gốc URL API | `frontend/src/apiBase.js` (`VITE_API_BASE_URL`) |
@@ -55,7 +59,7 @@ For current implementation and release availability, use [CURRENT_STATUS](../pla
 
 - **Index Địa Chi**: Trong mảng `DIA_CHI`, index 1 là "Tí", index 12 là "Hợi".
 - **Tháng nhuận**: `solarToLunar` trả `isLeapMonth`. `calculateTuVi` nhận cờ đó và gọi `resolveAnSaoMonth`: trước ngày 15 giữ số tháng, từ ngày 15 tính tháng sau (tháng 12 nhuận sang tháng 1).
-- **Calendar V4**: public input range is 1960–2199 under `b3-vietnamese-utc7/v1`; see [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). Star Knowledge client readiness does not imply a mounted public API. Public meanings, prose and internal diagnostics remain withheld.
+- **Calendar V4**: public input range is 1960–2199 under `b3-vietnamese-utc7/v1`; see [calendar conventions](../tuvi/ENGINE_CALENDAR_CONVENTIONS.md). Public knowledge endpoints (`/api/stars*`, `/api/supporting-stars*`, `/api/released-interpretations/v3*`) serve only digest-bound, authority-verified `RELEASED` artifacts under [Release governance V2](../tuvi/RELEASE_GOVERNANCE_V2.md); withheld records, private research (`backend/private/`), and unverified diagnostics remain withheld (`/api/meanings/*` returns `403 INTERPRETATION_WITHHELD`). Live counts: [CURRENT_STATUS](../planning/CURRENT_STATUS.md).
 - **Múi giờ**: Giờ nhập là giờ đồng hồ, route đổi sang canh giờ 1–12 trước khi gọi engine. Mặc định giờ Việt Nam (GMT+7).
 - **Cách cục**: `POST /api/combinations/match` dùng `combinations.json`. Matcher mặc định Tọa thủ. Chi tiết P0: `docs/archive/implementation/p0-p1/P0_IMPLEMENTATION_REPORT.md`.
 - **Lá số chuẩn hóa**: `POST /api/charts/generate` thêm `normalizedChart`. UI vẫn dùng `tuviInfo`. Xem `docs/archive/implementation/p0-p1/P1_1_CHART_MODEL_REPORT.md`.

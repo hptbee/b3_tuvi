@@ -1,6 +1,6 @@
 # Hướng dẫn agent — B3 Tử Vi
 
-Đọc trước khi sửa repo. Không thay `docs/archive/planning/AUTODEV_MASTER_PLAN.md` (lịch sử V1). Việc đang chạy nằm ở `docs/planning/AUTODEV_MASTER_PLAN_V2.md`. Hàng rào đóng góp: `docs/engineering/CONTRIBUTING.md`.
+Đọc `AGENTS.md`, `docs/planning/THREE_ANTI_KNOWLEDGE_ACTIVATION.md`, `docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md`, `docs/planning/CURRENT_STATUS.md`, và `docs/planning/MASTER_ROADMAP.md` trước khi sửa repo. Không thay `docs/archive/planning/AUTODEV_MASTER_PLAN.md` (lịch sử V1); `docs/planning/AUTODEV_MASTER_PLAN_V2.md` là tài liệu theo dõi V2 lịch sử. Hàng rào đóng góp: `docs/engineering/CONTRIBUTING.md`.
 
 ## Phạm vi đã loại
 
@@ -19,14 +19,14 @@ Không làm đăng ký, đăng nhập, hồ sơ, lịch sử lá số, dashboard
 
 `implementationStatus`, `formulaStatus`, `bibliographicStatus`, `interpretationStatus`. Validator: `backend/src/knowledge/provenance.js`.
 
-## Ủy quyền đọc nguồn (Sprint 9)
+## Ủy quyền đọc nguồn (Lịch sử Sprint 9 & chính sách hiện hành)
 
-Chủ dự án không tự giám định từng đoạn sách. Với nghiên cứu nguồn và claim trong Sprint 9, quyết định văn bản là **dual-AI cross-review**: hai model đọc độc lập cùng đoạn, rồi một hàm so sánh fail-closed. Kết quả chấp nhận là `AI_CROSS_REVIEWED` / `AI_ACCEPTED` theo policy `dual-ai-source-review-v1`. `expertVerified` giữ `false`. Hai model đồng ý không phải expert review, không phải chân lý khoa học, và không tự sửa `rulesV2.json`.
+Chủ dự án không tự giám định từng đoạn sách. Trong giai đoạn Sprint 9 (lịch sử), việc đối chiếu văn bản dùng **dual-AI cross-review** (`AI_CROSS_REVIEWED` / `AI_ACCEPTED` theo policy `dual-ai-source-review-v1`, giữ `expertVerified: false`). Hiện nay, quy trình thẩm định biên tập và phát hành chính thức tuân theo `docs/tuvi/RELEASE_GOVERNANCE_V2.md` (`b3-release-policy/3`) và `docs/engineering/ANTIGRAVITY_AGENT_WORKFLOW.md`. Hai model đồng ý không phải expert review, không phải chân lý khoa học, và không tự sửa `rulesV2.json`.
 
 Nếu model không chạy được hoặc không cùng đọc được đoạn, ghi `REVIEW_NOT_EXECUTED` hoặc `SOURCE_INACCESSIBLE`. Không điền verdict giả.
 
 ## Cổng chủ dự án vẫn giữ
 
-Đổi công thức runtime, bật cách `disabled`, đổi school profile mặc định, migration SQLite production, luận giải hoặc AI public, và phát hành production. Các cổng này không được bỏ vì dual-AI đã chấp nhận một đoạn sách.
+Đổi công thức runtime, bật cách `disabled`, đổi school profile mặc định, migration SQLite production, chính sách biên tập/nguồn/quyền, và phát hành production vẫn do chủ dự án phê duyệt theo quy trình tại `AGENTS.md` và `docs/tuvi/RELEASE_GOVERNANCE_V2.md`. Các cổng này không được bỏ chỉ vì kiểm thử phần mềm hoặc đối chiếu nguồn vượt qua.
 
 Việc kỹ thuật đã có acceptance criteria và không nằm trong danh sách trên thì làm tiếp, không hỏi lại.

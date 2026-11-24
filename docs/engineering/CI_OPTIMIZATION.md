@@ -43,7 +43,7 @@ validators can never skip them.
 | `backend/test`, `backend/scripts`, `backend/data` | yes | | | yes |
 | `docs/knowledge/**`, `scripts/research/**` | yes | | runtime subset only | yes |
 | `docs/{engineering,archive,planning,tuvi}/**` (read by backend tests) | yes | | copied inputs | yes |
-| Other markdown (`README.md`, other `docs/`, `rules/`, `.cursor/`) | | | | |
+| Other markdown (`README.md`, other `docs/`; `ci-scope.mjs` retains legacy path compatibility) | | | | |
 | `scripts/check-doc-links*`, doc migration tooling | | | | yes |
 | `.github/**`, `deploy/**`, `.dockerignore`, `.gitattributes` | yes | yes | yes | yes |
 | Anything unrecognised, an empty or unreadable diff, unsupported event | complete | complete | complete | complete |
