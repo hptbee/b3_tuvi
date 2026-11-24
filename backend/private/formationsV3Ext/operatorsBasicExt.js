@@ -4,6 +4,7 @@
 // zero prose/interpretation authority, and strict fail-closed governance locks.
 import { types } from 'node:util';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -138,8 +139,11 @@ const SPOOFED_AUTHORITY_KEYS = new Set([
     'promotedToCatalog',
     'proseAllowed',
     'publication',
+    'publicExposure',
     'releasePermission',
+    'rights',
     'runtimeActivated',
+    'sourceAuthentication',
     'sp01MarkerActive',
     'temporalActivation',
     'temporalRuntimeActivated',
@@ -270,7 +274,14 @@ function extractBirthStemFact(chart, provenance, birthContext, request) {
         birthContext?.lunarYearUncertain === true ||
         chart?.calendarBoundaryUncertain === true ||
         chart?.lunar?.calendarBoundaryUncertain === true ||
-        chart?.lunar?.lunarYearUncertain === true;
+        chart?.lunar?.lunarYearUncertain === true ||
+        chart?.lunar?.yearBoundaryUncertain === true ||
+        chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+        (isPlainRecord(chart?.input) &&
+            Number.isInteger(chart.input.year) &&
+            Number.isInteger(chart.input.month) &&
+            Number.isInteger(chart.input.day) &&
+            isB3LunarYearUncertain(chart.input));
 
     if (hasConflict) {
         return deepFreeze({

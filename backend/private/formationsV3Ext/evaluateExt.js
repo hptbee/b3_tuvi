@@ -7,6 +7,7 @@ import { evaluateRule } from '../../src/engine/ruleEngine.js';
 import { formulaByName, resolveRuntime } from '../../src/data/formulaV1.mjs';
 import { listCatalogStars } from '../../src/engine/starCatalog.js';
 import { TU_HOA_SLOTS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import { carriersByProfile } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
 import { classifyApplicability } from '../../src/knowledge/semantics/interpretationV3/applicability.js';
 import { resolveRuleE } from '../../src/knowledge/semantics/interpretationV3/peers.js';
 import { M, N, U, kleeneAnd, kleeneOr, kleeneNot, mergeConventionOutcomes, mergeReadings, capBySource } from '../../src/knowledge/semantics/formationsV3/status.js';
@@ -1961,6 +1962,8 @@ function collectAnchorZoneEvidence(chartEnv, anchorTargets) {
 
     return {
         resolvedAnchorPalaces,
+        triadBranchIds: [...triadBranchIds],
+        byBranch,
         targetMalefics,
         triadMalefics,
         targetLucCat,
@@ -2211,14 +2214,19 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
                 ? defObj.anchors
                 : ['menh'];
 
+    const authGates = resolveV3ExtAuthorityGates(
+        options && Object.hasOwn(options, 'authority') ? options.authority : {},
+    );
     const zoneEv = collectAnchorZoneEvidence(chartEnv, anchorTargets);
+    const isNotApplicable = (baseEval.readings ?? []).length > 0 &&
+        (baseEval.readings ?? []).every((r) => (r.condition?.status ?? U) === N);
 
     // 1. Evaluate `applicability` (Thành cách / Base Structural Match)
     const condStatuses = (baseEval.readings ?? []).map((r) => r.condition?.status ?? U);
     let applicabilityStatus;
     if (condStatuses.includes(M)) {
         applicabilityStatus = 'APPLICABLE_MATCH';
-    } else if (condStatuses.length > 0 && condStatuses.every((s) => s === N)) {
+    } else if (isNotApplicable) {
         applicabilityStatus = 'NOT_APPLICABLE';
     } else {
         applicabilityStatus = 'UNRESOLVED_PREREQUISITE';
@@ -2231,88 +2239,159 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
         reasonCodes: baseEval.reasonCodes.filter((c) => c === 'CONDITION_NOT_MET' || c.startsWith('BLOCKED_OPERAND')),
     };
 
-    // 2. Evaluate `breakingConditions` (Phá cách)
-    const exclStatuses = (baseEval.readings ?? [])
-        .map((r) => (r.exclusion ? r.exclusion.status : null))
-        .filter((s) => s !== null);
-    const exclusionTreeTriggered = exclStatuses.includes(M) || baseEval.intrinsicResult === 'EXCLUDED';
-    const exclusionTreeUnresolved = exclStatuses.includes(U);
-    const hasAnchorMalefic = zoneEv.targetMalefics.length > 0;
-    const hasTriadMalefic = zoneEv.triadMalefics.length > 0;
-    const qualifierDiminishes = (baseEval.readings ?? []).some((r) =>
+    // Detect D-3 profile-dependent Tứ Hóa carriers touching the anchor triad when D-3 is not active.
+    const canIndex = chartEnv.record?.extFacts?.birthStem?.canIndex ?? chartEnv.record?.chart?.lunar?.canIndex;
+    const triadCarrierIds = new Set();
+    if (zoneEv.byBranch) {
+        for (const b of zoneEv.triadBranchIds ?? []) {
+            const pal = zoneEv.byBranch.get(b);
+            for (const s of pal?.stars ?? []) {
+                if (s && typeof s.starId === 'string') triadCarrierIds.add(s.starId);
+            }
+        }
+    }
+    const d3DisputedSlotsInZone = [];
+    if (
+        applicabilityStatus !== 'NOT_APPLICABLE' &&
+        authGates.d3TuHoaActive !== true &&
+        Number.isInteger(canIndex) &&
+        canIndex >= 0 &&
+        canIndex <= 9
+    ) {
+        for (const slot of TU_HOA_SLOTS) {
+            const byProf = carriersByProfile(canIndex, slot);
+            const carrierSet = new Set(Object.values(byProf));
+            if (carrierSet.size > 1 && [...carrierSet].some((cid) => triadCarrierIds.has(cid))) {
+                d3DisputedSlotsInZone.push(slot);
+            }
+        }
+    }
+
+    // 2. Evaluate `breakingConditions` (Phá cách) — silenced to INTACT when formation is NOT_APPLICABLE.
+    //    Definite non-Tứ-Hóa Lục Sát on anchor ALWAYS triggers BROKEN even if d3KyDisputedInZone === true;
+    //    when d3KyDisputedInZone === true under closed D-3, RUNTIME_ENGINE hoa_ky is excluded from
+    //    maleficIntrusion / offendingStars / variation.adverseSignals (symmetric with !d3AuspiciousDisputedInZone).
+    const exclStatuses = isNotApplicable
+        ? []
+        : (baseEval.readings ?? [])
+            .map((r) => (r.exclusion ? r.exclusion.status : null))
+            .filter((s) => s !== null);
+    const exclusionTreeTriggered = !isNotApplicable && (exclStatuses.includes(M) || baseEval.intrinsicResult === 'EXCLUDED');
+    const exclusionTreeUnresolved = !isNotApplicable && exclStatuses.includes(U);
+    const d3KyDisputedInZone = d3DisputedSlotsInZone.includes('hoa_ky');
+    const effectiveTargetMalefics = isNotApplicable
+        ? []
+        : (d3KyDisputedInZone
+            ? zoneEv.targetMalefics.filter((m) => m.starId !== 'hoa_ky')
+            : zoneEv.targetMalefics);
+    const effectiveTriadMalefics = isNotApplicable
+        ? []
+        : (d3KyDisputedInZone
+            ? zoneEv.triadMalefics.filter((m) => m.starId !== 'hoa_ky')
+            : zoneEv.triadMalefics);
+    const hasAnchorMalefic = effectiveTargetMalefics.length > 0;
+    const hasTriadMalefic = effectiveTriadMalefics.length > 0;
+    const qualifierDiminishes = !isNotApplicable && (baseEval.readings ?? []).some((r) =>
         (r.qualifiers ?? []).some((q) => q.effect === 'DIMINISHES' && q.status === M),
     );
 
     let breakingStatus;
-    if (exclusionTreeTriggered || (applicabilityStatus === 'APPLICABLE_MATCH' && hasAnchorMalefic)) {
+    if (isNotApplicable) {
+        breakingStatus = 'INTACT';
+    } else if (exclusionTreeTriggered || (applicabilityStatus === 'APPLICABLE_MATCH' && hasAnchorMalefic)) {
         breakingStatus = 'BROKEN';
-    } else if (exclusionTreeUnresolved) {
+    } else if (exclusionTreeUnresolved || (applicabilityStatus === 'APPLICABLE_MATCH' && d3KyDisputedInZone)) {
         breakingStatus = 'UNRESOLVED_BREAK';
     } else {
         breakingStatus = 'INTACT';
     }
 
-    const offendingStars = uniq([
-        ...zoneEv.targetMalefics.map((m) => m.starId),
-        ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.starId) : []),
-    ]);
-    const offendingPalaces = uniq([
-        ...zoneEv.targetMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`),
-        ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`) : []),
-    ]);
+    const offendingStars = isNotApplicable
+        ? []
+        : uniq([
+            ...effectiveTargetMalefics.map((m) => m.starId),
+            ...(exclusionTreeTriggered ? effectiveTriadMalefics.map((m) => m.starId) : []),
+        ]);
+    const offendingPalaces = isNotApplicable
+        ? []
+        : uniq([
+            ...effectiveTargetMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`),
+            ...(exclusionTreeTriggered ? effectiveTriadMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`) : []),
+        ]);
 
     const breakingDetail = {
         exclusionTreeTriggered,
         exclusionStatus: exclStatuses.length > 0 ? exclStatuses[0] : null,
         qualifierDiminishes,
-        maleficIntrusionOnAnchor: zoneEv.targetMalefics,
-        maleficIntrusionInTriad: zoneEv.triadMalefics,
+        maleficIntrusionOnAnchor: effectiveTargetMalefics,
+        maleficIntrusionInTriad: effectiveTriadMalefics,
         offendingStars,
         offendingPalaces,
-        reasonCodes: [
-            ...(exclusionTreeTriggered ? ['BREAKING_CONDITION_MET'] : []),
-            ...(hasAnchorMalefic ? ['ANCHOR_MALEFIC_INTRUSION'] : []),
-            ...(exclusionTreeUnresolved ? ['EXCLUSION_TREE_UNRESOLVED'] : []),
-        ],
+        reasonCodes: isNotApplicable
+            ? []
+            : [
+                ...(exclusionTreeTriggered ? ['BREAKING_CONDITION_MET'] : []),
+                ...(hasAnchorMalefic ? ['ANCHOR_MALEFIC_INTRUSION'] : []),
+                ...(exclusionTreeUnresolved ? ['EXCLUSION_TREE_UNRESOLVED'] : []),
+                ...(d3KyDisputedInZone ? ['D3_HOA_KY_CARRIER_DISPUTED_IN_ZONE'] : []),
+            ],
     };
 
-    // 3. Evaluate `rescueConditions` (Cứu giải)
+    // 3. Evaluate `rescueConditions` (Cứu giải) — silenced to NOT_NEEDED when NOT_APPLICABLE; D-1/D-3 gated.
     const rescueFactors = [];
-    if (zoneEv.triadLucCat.length > 0) {
-        rescueFactors.push({
-            factorType: 'LUC_CAT_SUPPORT',
-            stars: uniq(zoneEv.triadLucCat.map((s) => s.starId)),
-        });
-    }
-    if (zoneEv.triadTamHoa.length > 0) {
-        rescueFactors.push({
-            factorType: 'KHOA_QUYEN_LOC_SUPPORT',
-            stars: uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
-        });
-    }
-    if (zoneEv.locTonPresent) {
-        rescueFactors.push({
-            factorType: 'LOC_TON_SUPPORT',
-            stars: ['loc_ton'],
-        });
-    }
-    if (zoneEv.hasMieuVuongHost) {
-        rescueFactors.push({
-            factorType: 'MIEU_VUONG_HOST_STRENGTH',
-            stars: zoneEv.hostBrightnessEvidence
-                .filter((h) => h.brightness === 'M' || h.brightness === 'V' || h.brightness === 'Miếu' || h.brightness === 'Vượng')
-                .map((h) => h.starId),
-        });
+    const d3AuspiciousDisputedInZone = d3DisputedSlotsInZone.some((s) => s !== 'hoa_ky');
+    if (!isNotApplicable) {
+        if (zoneEv.triadLucCat.length > 0) {
+            rescueFactors.push({
+                factorType: 'LUC_CAT_SUPPORT',
+                stars: uniq(zoneEv.triadLucCat.map((s) => s.starId)),
+            });
+        }
+        if (zoneEv.triadTamHoa.length > 0 && !d3AuspiciousDisputedInZone) {
+            rescueFactors.push({
+                factorType: 'KHOA_QUYEN_LOC_SUPPORT',
+                stars: uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
+            });
+        }
+        if (zoneEv.locTonPresent) {
+            rescueFactors.push({
+                factorType: 'LOC_TON_SUPPORT',
+                stars: ['loc_ton'],
+            });
+        }
+        if (zoneEv.hasMieuVuongHost && authGates.d1BrightnessActive === true) {
+            rescueFactors.push({
+                factorType: 'MIEU_VUONG_HOST_STRENGTH',
+                stars: zoneEv.hostBrightnessEvidence
+                    .filter((h) => h.brightness === 'M' || h.brightness === 'V' || h.brightness === 'Miếu' || h.brightness === 'Vượng')
+                    .map((h) => h.starId),
+            });
+        }
     }
 
-    const markerBlockedInEval = (baseEval.blockedOperands ?? []).some((b) => String(b.reasonCode).includes('marker'));
+    const d1BrightnessRescueBlocked =
+        !isNotApplicable &&
+        breakingStatus === 'BROKEN' &&
+        rescueFactors.length === 0 &&
+        zoneEv.hasMieuVuongHost &&
+        authGates.d1BrightnessActive !== true;
+
+    const markerBlockedInEval = !isNotApplicable && (baseEval.blockedOperands ?? []).some((b) => String(b.reasonCode).includes('marker'));
     let rescueStatus;
-    if (zoneEv.tuanTrietOnAnchor && markerBlockedInEval) {
+    if (isNotApplicable) {
+        rescueStatus = 'NOT_NEEDED';
+    } else if (zoneEv.tuanTrietOnAnchor && markerBlockedInEval) {
         rescueStatus = 'UNRESOLVED_RESCUE';
     } else if (breakingStatus === 'UNRESOLVED_BREAK') {
         rescueStatus = 'UNRESOLVED_RESCUE';
     } else if (breakingStatus === 'BROKEN') {
-        rescueStatus = rescueFactors.length > 0 ? 'RESCUED' : 'NO_RESCUE_PRESENT';
+        if (rescueFactors.length > 0) {
+            rescueStatus = 'RESCUED';
+        } else if (d3AuspiciousDisputedInZone && zoneEv.triadTamHoa.length > 0) {
+            rescueStatus = 'UNRESOLVED_RESCUE';
+        } else {
+            rescueStatus = 'NO_RESCUE_PRESENT';
+        }
     } else if (applicabilityStatus === 'APPLICABLE_MATCH') {
         rescueStatus = 'NOT_NEEDED';
     } else {
@@ -2320,44 +2399,53 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     }
 
     const rescueDetail = {
-        lucCatStars: uniq(zoneEv.triadLucCat.map((s) => s.starId)),
-        tamHoaStars: uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
-        locTonPresent: zoneEv.locTonPresent,
-        tuanTrietOnAnchor: zoneEv.tuanTrietOnAnchor,
-        mieuVuongHostStars: zoneEv.hostBrightnessEvidence,
+        lucCatStars: isNotApplicable ? [] : uniq(zoneEv.triadLucCat.map((s) => s.starId)),
+        tamHoaStars: isNotApplicable ? [] : uniq(zoneEv.triadTamHoa.map((s) => s.starId)),
+        locTonPresent: isNotApplicable ? false : zoneEv.locTonPresent,
+        tuanTrietOnAnchor: isNotApplicable ? false : zoneEv.tuanTrietOnAnchor,
+        mieuVuongHostStars: isNotApplicable ? [] : zoneEv.hostBrightnessEvidence,
         rescueFactors,
         bothBreakAndRescuePreserved: breakingStatus === 'BROKEN' && rescueFactors.length > 0,
-        reasonCodes: [
-            ...(rescueStatus === 'RESCUED' ? ['RESCUE_FACTORS_PRESENT_NON_NETTED'] : []),
-            ...(rescueStatus === 'UNRESOLVED_RESCUE' ? ['RESCUE_GATED_OR_UNRESOLVED'] : []),
-        ],
+        reasonCodes: isNotApplicable
+            ? []
+            : [
+                ...(rescueStatus === 'RESCUED' ? ['RESCUE_FACTORS_PRESENT_NON_NETTED'] : []),
+                ...(rescueStatus === 'UNRESOLVED_RESCUE' ? ['RESCUE_GATED_OR_UNRESOLVED'] : []),
+                ...(d1BrightnessRescueBlocked ? ['D1_HOST_BRIGHTNESS_RESCUE_GATED'] : []),
+            ],
     };
 
     // 4. Evaluate `variation` (Biến cách — Cát Hóa vs Hung Hóa vs Mixed Countervailing)
     const auspiciousSignals = [];
-    if (zoneEv.triadTamHoa.length > 0) {
-        auspiciousSignals.push(...uniq(zoneEv.triadTamHoa.map((s) => `tu_hoa:${s.starId}`)));
-    }
-    if (zoneEv.triadLucCat.length > 0) {
-        auspiciousSignals.push(...uniq(zoneEv.triadLucCat.map((s) => `luc_cat:${s.starId}`)));
-    }
-    if (zoneEv.locTonPresent) {
-        auspiciousSignals.push('loc_ton:present');
+    if (!isNotApplicable) {
+        if (zoneEv.triadTamHoa.length > 0 && !d3AuspiciousDisputedInZone) {
+            auspiciousSignals.push(...uniq(zoneEv.triadTamHoa.map((s) => `tu_hoa:${s.starId}`)));
+        }
+        if (zoneEv.triadLucCat.length > 0) {
+            auspiciousSignals.push(...uniq(zoneEv.triadLucCat.map((s) => `luc_cat:${s.starId}`)));
+        }
+        if (zoneEv.locTonPresent) {
+            auspiciousSignals.push('loc_ton:present');
+        }
     }
 
     const adverseSignals = [];
-    if (hasTriadMalefic) {
-        adverseSignals.push(...uniq(zoneEv.triadMalefics.map((s) => `malefic:${s.starId}`)));
-    }
-    if (qualifierDiminishes) {
-        adverseSignals.push('qualifier:DIMINISHES');
-    }
-    if (exclusionTreeTriggered) {
-        adverseSignals.push('exclusion:TRIGGERED');
+    if (!isNotApplicable) {
+        if (hasTriadMalefic) {
+            adverseSignals.push(...uniq(effectiveTriadMalefics.map((s) => `malefic:${s.starId}`)));
+        }
+        if (qualifierDiminishes) {
+            adverseSignals.push('qualifier:DIMINISHES');
+        }
+        if (exclusionTreeTriggered) {
+            adverseSignals.push('exclusion:TRIGGERED');
+        }
     }
 
     let variationStatus;
-    if (auspiciousSignals.length > 0 && adverseSignals.length > 0) {
+    if (isNotApplicable) {
+        variationStatus = 'NONE';
+    } else if (auspiciousSignals.length > 0 && adverseSignals.length > 0) {
         variationStatus = 'MIXED_COUNTERVAILING';
     } else if (auspiciousSignals.length > 0) {
         variationStatus = 'CAT_HOA_ENHANCED';
@@ -2370,12 +2458,18 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const variationDetail = {
         auspiciousSignals,
         adverseSignals,
-        qualifierEffects: (baseEval.readings ?? []).flatMap((r) => r.qualifiers ?? []),
+        qualifierEffects: isNotApplicable ? [] : (baseEval.readings ?? []).flatMap((r) => r.qualifiers ?? []),
         polarityNetted: false,
     };
 
     // 5. Evaluate `unresolvedEvidence` & synthesized `compositeState`
     const missingGatesSet = new Set();
+    if (d3DisputedSlotsInZone.length > 0) {
+        missingGatesSet.add('D-3');
+    }
+    if (d1BrightnessRescueBlocked) {
+        missingGatesSet.add('D-1');
+    }
     for (const b of baseEval.blockedOperands ?? []) {
         for (const g of mapBlockedCodeToGateIds(b.reasonCode)) {
             missingGatesSet.add(g);
@@ -2440,23 +2534,32 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
         unauthenticatedSourcePrerequisites.push(`VARIANT_CONFLICT_OPEN:${baseEval.variantHold.conflictId}`);
     }
 
-    const hasUnresolvedGatesOrEvidence =
-        baseEval.status === 'UNRESOLVED' ||
-        baseEval.status === 'CONTESTED' ||
-        applicabilityStatus === 'UNRESOLVED_PREREQUISITE' ||
-        breakingStatus === 'UNRESOLVED_BREAK' ||
-        rescueStatus === 'UNRESOLVED_RESCUE' ||
-        missingGatesSet.size > 0 ||
-        unauthenticatedSourcePrerequisites.length > 0;
+    const hasUnresolvedGatesOrEvidence = isNotApplicable
+        ? false
+        : (
+            baseEval.status === 'UNRESOLVED' ||
+            baseEval.status === 'CONTESTED' ||
+            applicabilityStatus === 'UNRESOLVED_PREREQUISITE' ||
+            breakingStatus === 'UNRESOLVED_BREAK' ||
+            rescueStatus === 'UNRESOLVED_RESCUE' ||
+            missingGatesSet.size > 0 ||
+            unauthenticatedSourcePrerequisites.length > 0
+        );
 
     const unresolvedDetail = {
         hasUnresolvedGatesOrEvidence,
-        missingAuthorityGates: [...missingGatesSet].sort(),
-        brightnessOverlayDisputes,
-        unauthenticatedSourcePrerequisites,
-        blockedOperands: [...(baseEval.blockedOperands ?? [])],
-        missingFacts: [...(baseEval.missingFacts ?? [])],
-        reasonCodes: [...(baseEval.reasonCodes ?? [])],
+        missingAuthorityGates: isNotApplicable ? [] : [...missingGatesSet].sort(),
+        brightnessOverlayDisputes: isNotApplicable ? [] : brightnessOverlayDisputes,
+        unauthenticatedSourcePrerequisites: isNotApplicable ? [] : unauthenticatedSourcePrerequisites,
+        blockedOperands: isNotApplicable ? [] : [...(baseEval.blockedOperands ?? [])],
+        missingFacts: isNotApplicable ? [] : [...(baseEval.missingFacts ?? [])],
+        reasonCodes: isNotApplicable
+            ? []
+            : uniq([
+                ...(baseEval.reasonCodes ?? []),
+                ...(d3DisputedSlotsInZone.length > 0 ? ['TU_HOA_PROFILE_DEPENDENT_IN_TPB_ZONE'] : []),
+                ...(d1BrightnessRescueBlocked ? ['D1_HOST_BRIGHTNESS_RESCUE_GATED'] : []),
+            ]),
     };
 
     let compositeState;
