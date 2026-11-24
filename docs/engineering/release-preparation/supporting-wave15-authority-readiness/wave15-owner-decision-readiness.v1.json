@@ -1,0 +1,751 @@
+{
+  "schema": "b3.supporting-wave15-owner-decision-readiness/1",
+  "wave": "WAVE_15",
+  "workstream": "WORKSTREAM_C_OWNER_DECISION_AND_AUTHORITY_REVALIDATION",
+  "decisionId": "OD-SUP-TIER1-01",
+  "status": "AWAITING_OWNER_DECISION",
+  "ownerAuthorized": false,
+  "governanceStopEnforced": true,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "baselineMainSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+  "supersedesBaselineMainSha": "289fc22daa91216d1d4fe85d7d51682536742451",
+  "priorWave13BaselineMainSha": "bce34b376faf34093d58dc94b6ac13a20f3600ce",
+  "wave14MergeRevalidation": {
+    "range": "289fc22d..9c8bb9b1",
+    "firstParentMergeCount": 10,
+    "firstParentMerges": [
+      {
+        "pr": 915,
+        "commit": "9d7c5d785726ee06780dc206f767abed990bc044",
+        "branch": "hptbee/anti1/wave14-qa-and-doc-reconciliation"
+      },
+      {
+        "pr": 916,
+        "commit": "af374ff23be3ad68f4b7b42179df23e1e06ab43a",
+        "branch": "hptbee/anti1/wave14-authority-readiness"
+      },
+      {
+        "pr": 917,
+        "commit": "d96a4bba9dc9255a6ac2f31c362a3527fa07bbb4",
+        "branch": "hptbee/anti2/wave14-rights-and-tier1-closure"
+      },
+      {
+        "pr": 918,
+        "commit": "90c1424272b5dcf7355ba5bd45255fa803fe5097",
+        "branch": "hptbee/anti2/wave14-remediation-and-241-queue"
+      },
+      {
+        "pr": 919,
+        "commit": "5ad6faa49860fdb9f6b984894516b7abcfa9c0aa",
+        "branch": "hptbee/anti1/wave14-chinhtinh-that-sat-19"
+      },
+      {
+        "pr": 920,
+        "commit": "b568cebceff4ef76d6f852cb4d7722c4fb74fcac",
+        "branch": "hptbee/anti1/wave14-tier1-pipeline-prereqs"
+      },
+      {
+        "pr": 922,
+        "commit": "cc0bea0f162678e23bb52c9567814d415645071e",
+        "branch": "hptbee/anti3/wave14-phi-tinh-tuhoa-hardening"
+      },
+      {
+        "pr": 923,
+        "commit": "c1c7dae73aa915ff8ddd46404c72a2c33eab0a15",
+        "branch": "hptbee/anti3/wave14-four-layer-golden-hardening"
+      },
+      {
+        "pr": 924,
+        "commit": "e4b22112cf491340e8451c6f57966b5c9116750b",
+        "branch": "hptbee/anti3/wave14-trungchau-formations-hardening"
+      },
+      {
+        "pr": 921,
+        "commit": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+        "branch": "hptbee/anti3/wave14-m6m7-remediation"
+      }
+    ],
+    "pr909PreservedThrough9c8bb9b1": true,
+    "pr909MergeCommit": "c03c1496cc79d061e96beafe6b8e56a715a51f47",
+    "verifiedCarbonReviewPackageSha256": "0bfc84a5bbf96b2c40d50a9e976a123e5b46b4482062300fc2841b5815019a69",
+    "pr916Wave14ReadinessPreservedThrough9c8bb9b1": true,
+    "pr916MergeCommit": "af374ff23be3ad68f4b7b42179df23e1e06ab43a",
+    "verifiedWave14ReadinessPackageSha256": "a797d74c2f7195c3f4e42c2d552b2f703495d129be08fb6695f90f2f84a64e15",
+    "pr920NamedStarsSupgrpCohostExtended": true,
+    "v3DecisionForBlockerTier1EntriesCount": 0,
+    "pr917EditorialHandoffTrackedInWave15WorkstreamB": {
+      "pureJ2PreEditorialDefects": [
+        "P2:van_khuc:no_boc:1 (HIGH: detailVi/exclusionVi vs {入廟, 陷地} predicate)",
+        "P2:da_la:tai_bach:1 (MODERATE: exclusionVi EXCLUDED dark hole on 入廟 + 空劫)",
+        "P2:loc_ton:tat_ach:1 (MODERATE: 延生 gloss, 四肢必傷殘 strength per OD-INTERP-02, 玫 mai transliteration)",
+        "P2:da_la:menh:1 (MINOR: J2:472 thất ngôn quatrain label)"
+      ],
+      "splitRegimeBundledUnits": [
+        "P2:da_la:phuc_duc:1 (4 atomic regimes)",
+        "P2:kinh_duong:thien_di:1 (3 atomic regimes)",
+        "P2:van_khuc:no_boc:1 (3 atomic regimes)",
+        "P2:da_la:tai_bach:1 (3 atomic regimes)"
+      ],
+      "remediationLocation": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/"
+    }
+  },
+  "adoptionDirectoryAudit": {
+    "topLevelAdoptionFileCount": 29,
+    "v2AdoptionFileCount": 8,
+    "v2AdoptionFiles": [
+      "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json",
+      "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json",
+      "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+      "docs/planning/adoption/v2/M3-D1-D6.ai-delegated.v2.json",
+      "docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json",
+      "docs/planning/adoption/v2/P2-BR.adoption.v2.json",
+      "docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json",
+      "docs/planning/adoption/v2/SUPCTX.adoption.v2.json"
+    ],
+    "activeAdoptionPinsV2Count": 5,
+    "tier1OwnerAuthorizationRecordsFound": 0,
+    "scope003ExistsInV2Dir": false,
+    "supbrV2RecordExists": false,
+    "supsetV2RecordExists": false,
+    "supgrpV2RecordExists": false
+  },
+  "liveAuthority": {
+    "v3DomainAuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v3DomainAuthorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "simulatedScope003SupportingKeys": [
+      "MDC-SUPBR/1#SUP-BR",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE",
+      "MDC-SUPGRP/1#SUP-GRP",
+      "MDC-SUPSET/1#SUP-JI",
+      "MDC-SUPSET/1#SUP-SHA",
+      "MDC-SUPSET/1#SUP-SISHA"
+    ],
+    "scopeTemplateChecks": {
+      "scope003Combined6Key": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": true
+      },
+      "standaloneSupbr6Key": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": true
+      },
+      "standaloneSupset6Key": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": true
+      },
+      "standaloneSupgrp6Key": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": true
+      },
+      "legacySupset9KeyDoNotUse": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": false
+      },
+      "legacySupgrp9KeyDoNotUse": {
+        "rawRejected": true,
+        "syntheticFilledAccepted": false
+      }
+    },
+    "adoptionRecordTemplateDryRuns": {
+      "MDC-SUPBR/1": {
+        "rawRejected": true,
+        "rawProblemCodes": [
+          "ADOPTION_MALFORMED"
+        ],
+        "syntheticFilledRecordProblemsCount": 0,
+        "syntheticFilledDecisions": [
+          "SUP-BR"
+        ],
+        "reviewedCommitOnTrustedBase": true,
+        "reviewedContentUnchangedAtCommit": true,
+        "expectedPreMergeTrustedBaseProblems": [
+          "ADOPTION_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_PIN_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_HISTORY_INVALID"
+        ]
+      },
+      "MDC-SUPSET/1": {
+        "rawRejected": true,
+        "rawProblemCodes": [
+          "ADOPTION_MALFORMED"
+        ],
+        "syntheticFilledRecordProblemsCount": 0,
+        "syntheticFilledDecisions": [
+          "SUP-JI",
+          "SUP-SHA",
+          "SUP-SISHA"
+        ],
+        "reviewedCommitOnTrustedBase": true,
+        "reviewedContentUnchangedAtCommit": true,
+        "expectedPreMergeTrustedBaseProblems": [
+          "ADOPTION_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_PIN_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_HISTORY_INVALID"
+        ]
+      },
+      "MDC-SUPGRP/1": {
+        "rawRejected": true,
+        "rawProblemCodes": [
+          "ADOPTION_MALFORMED"
+        ],
+        "syntheticFilledRecordProblemsCount": 0,
+        "syntheticFilledDecisions": [
+          "SUP-GRP"
+        ],
+        "reviewedCommitOnTrustedBase": true,
+        "reviewedContentUnchangedAtCommit": true,
+        "expectedPreMergeTrustedBaseProblems": [
+          "ADOPTION_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_PIN_NOT_ON_TRUSTED_BASE",
+          "ADOPTION_HISTORY_INVALID"
+        ]
+      }
+    },
+    "nonActivatedGuards": {
+      "supbrActiveOnLive": false,
+      "supsetActiveOnLive": false,
+      "supgrpActiveOnLive": false,
+      "supXiangshengActiveOnLive": false,
+      "supXiangshengActiveInScope003": false,
+      "d2ActiveInScope003": false,
+      "d4ActiveInScope003": false,
+      "d7ActiveInScope003": false
+    }
+  },
+  "liveRepositoryCountsOn9c8bb9b1": {
+    "generalMajorStars": {
+      "released": 14,
+      "total": 14
+    },
+    "generalSupportingStars": {
+      "released": 79,
+      "total": 79
+    },
+    "v3Contextual": {
+      "registeredTotal": 248,
+      "releasedTotal": 237,
+      "withheldTotal": 11,
+      "runtimeAuthorizedUnits": 237,
+      "v3ReleaseFileLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "major": {
+        "releasedUnits": 203,
+        "withheldUnits": 10,
+        "releasedDistinctCells": 155,
+        "totalCellsDenominator": 168,
+        "menhMajorStarsReleased": 14
+      },
+      "supporting": {
+        "releasedUnits": 34,
+        "withheldUnits": 1,
+        "releasedDistinctCells": 33,
+        "totalCellsDenominator": 948,
+        "disjointCandidatePipelineCells": 241,
+        "unreleasedCandidatePipelineCells": 208,
+        "barredQuarantinedUnreachableCells": 43,
+        "remainingUnauthoredEligibleCells": 664,
+        "newReleasesSinceWave76": 0
+      }
+    }
+  },
+  "v3BaselinePreserved": {
+    "totalRecords": 248,
+    "releasedTotalUnits": 237,
+    "withheldTotalUnits": 11,
+    "releasedSupportingUnits": 34,
+    "releasedSupportingCells": 33,
+    "totalSupportingCellsDenominator": 948,
+    "tier1UnitIdCollisions": 0,
+    "tier1CellCollisions": 0
+  },
+  "pinnedArtifacts": {
+    "authorityV2Genesis": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.genesis.json",
+      "lfSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e"
+    },
+    "authorityV2Scope001": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json",
+      "lfSha256": "e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089"
+    },
+    "authorityV2Scope002": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+      "lfSha256": "b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295"
+    },
+    "adoptionPinsV2": {
+      "path": "backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json",
+      "lfSha256": "b39bfad9a64bee931dab6ff280718a01d4b6177d93acdf59fa4fba06d07f4593"
+    },
+    "authorityV2Scope003Staged": {
+      "path": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "lfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb"
+    },
+    "supbrContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md",
+      "lfSha256": "0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0"
+    },
+    "supbrSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json",
+      "lfSha256": "c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4"
+    },
+    "supbrStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json",
+      "lfSha256": "62b5358e603d099bdc51341598e4b8cfb2d2cf62a94ace38fca8eb662cc1a8cd"
+    },
+    "supbrStandaloneScopeStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/AUTHORITY_V2.scope-supbr.staged.json",
+      "lfSha256": "386034d602baa40815856b087407cbea43064b1e42bd33fb39e992dab9115b37"
+    },
+    "supbrProfile": {
+      "path": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "lfSha256": "d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb",
+      "profileId": "supbr-j2-wave3",
+      "contentSha256": "a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff"
+    },
+    "supsetContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md",
+      "lfSha256": "b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3"
+    },
+    "supsetSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json",
+      "lfSha256": "cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464"
+    },
+    "supsetStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json",
+      "lfSha256": "56e6a0078d5f94f12409cb9db0ff75e1fd9306f1d89d1458cdac806d505bdebf"
+    },
+    "supsetStandaloneScopeStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset-extension.staged.json",
+      "lfSha256": "846ab0526e3c473852363cf399d004d5dbcc6926951e829277871d11ff92137f"
+    },
+    "supsetLegacy9KeyScopeDoNotUse": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset.staged.json",
+      "lfSha256": "c020f7e7341198aa40e4ab15ba361ae4b1da14e31165362d00ef65f5683639b5"
+    },
+    "supgrpContract": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+      "lfSha256": "1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d"
+    },
+    "supgrpSpec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+      "lfSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86"
+    },
+    "supgrpStagedAdoption": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json",
+      "lfSha256": "0af7b70a30d7b50ca8f0abe2c4ee86291ee78b83c25c17e6092e7c5024b8aeee"
+    },
+    "supgrpStandaloneScopeStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp-extension.staged.json",
+      "lfSha256": "abceea855ef7eb275bf894b0d622aa9d5ce3b07d9931f5d4c5eb2603551ba244"
+    },
+    "supgrpLegacy9KeyScopeDoNotUse": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp.staged.json",
+      "lfSha256": "7e8ae21f8406ea6f7df1c40652aa0f9cf8f45cb2b4b809aa08b724bba1ab8fb7"
+    },
+    "v3ReleaseArtifact": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    },
+    "wave13CarbonReviewJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/od-sup-tier1-01-carbon-review.v1.json",
+      "lfSha256": "bee10b1235b2546c45f717cdb883f234a465fbb15cf85f991a1e900de06d9f83",
+      "packageSha256": "0bfc84a5bbf96b2c40d50a9e976a123e5b46b4482062300fc2841b5815019a69"
+    },
+    "wave13OwnerDecisionPackageMd": {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md",
+      "lfSha256": "18926267d643618beceb5d5dd57429c48738a29d097d4a3e9b891faa76c74ebc"
+    },
+    "wave12Tier1Remediated": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/tier1-28-editorial-remediated.v1.json",
+      "lfSha256": "5d385ee704dda4dce4c62eae0c507f6f6ccea7aaafa1f253812fa7f461940b5e"
+    },
+    "wave12PipelineAudit": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+      "lfSha256": "099c26e00bb0132f25b331fe1d824fc069b6cd14221b4c0449be18ed0db255a4"
+    },
+    "wave12SourceRightsTriage": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-source-rights-triage.v1.json",
+      "lfSha256": "d729c3262139405ae1efa03f8727e7830ea606760123b2c4fbf5087145c2de01"
+    },
+    "derivedJuan2Text": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "qingKuXuText": {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+    }
+  },
+  "wave14IntegratedArtifacts": {
+    "wave14OwnerReadinessJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-authority-readiness/wave14-owner-decision-readiness.v1.json",
+      "lfSha256": "3b2947a5b57ebd45d2bc023ae7c30508a81d9c9c9e4903e1d31e36834bc72220",
+      "packageSha256": "a797d74c2f7195c3f4e42c2d552b2f703495d129be08fb6695f90f2f84a64e15"
+    },
+    "wave14OwnerPackageMd": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-authority-readiness/OWNER_APPROVAL_READY_PACKAGE.md",
+      "lfSha256": "6e092ee80dd9ac9bfeb38cb3fc49cc5fb09393657d017a920547cbfc12fd7591"
+    },
+    "wave14Tier1StagedBatchesJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-tier1-batches/tier1-24-pure-j2-staged-batches.v1.json",
+      "lfSha256": "4751dfc015f1ffaae1b15d267fc90b760b85b86982c33f1c164f22fc3ce8d47a",
+      "packageSha256": "4b86d6bd4fd12d51c4af96ca3326d3af71463e4c212dd16975a2385528d04332"
+    },
+    "wave14Tier1EvidenceClosureJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/tier1-28-independent-evidence-closure.v1.json",
+      "lfSha256": "81b6ebbaadd3d898ec81f4294a773ebdbefd105a3022046f2a2e399db2ae9a10",
+      "packageSha256": "4f28303846b308032f404f2c39d8eab10df8ba308cad55cd741912d6ab0cd460"
+    },
+    "wave14SourceRightsClosureJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/source-rights-authentication-closure.v1.json",
+      "lfSha256": "615f927b2d1024ff4664356cf01aab7e1e00ca314de8db7f3cdaeac27af3abde",
+      "packageSha256": "1025bb1fe79eca16167cf4dcc8c0702b1f7b8f004e72ff978900f810626adcd2"
+    },
+    "wave14Supporting241QueueJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/supporting-241-cell-release-readiness-queue.v1.json",
+      "lfSha256": "924a85db0fb1636c7075fda0fbc85f3fcfc63d1117947f2dc18a377b8606cbc4",
+      "packageSha256": "ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a"
+    },
+    "v3InputsJs": {
+      "path": "backend/src/knowledge/v3Release/v3Inputs.js",
+      "lfSha256": "f23e8b90b9f749e45513849983c2102728dfe85cd8f1264604dc48f9250653ee"
+    },
+    "supportingPendingEvalJs": {
+      "path": "backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js",
+      "lfSha256": "ac1a98ac1854eede4c7f00de4d00abf526de86d5c02d14abac86010c7694ebce"
+    }
+  },
+  "reviewedCommitAncestry": {
+    "authorityV2GenesisIntroCommit": "c0597bb5cce6f3b4891734e206d194d708810940",
+    "authorityV2GenesisMainMergeCommit": "8bb26890320da7fd7cf233428b1127339a704995",
+    "verifiedAgainstLiveV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "verifiedAgainstCurrentMainHead": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+    "earliestValidReviewedCommits": {
+      "MDC-SUPBR/1": {
+        "commit": "e0eb34cb597f4ebbaefdf042d1522f90fb807e3e",
+        "pr": 682,
+        "ancestorOfLiveV2Base": true,
+        "ancestorOf289fc22d": true,
+        "ancestorOf9c8bb9b1": true,
+        "contractAndSpecMatchPinnedSha256": true
+      },
+      "MDC-SUPSET/1": {
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+        "pr": 728,
+        "ancestorOfLiveV2Base": true,
+        "ancestorOf289fc22d": true,
+        "ancestorOf9c8bb9b1": true,
+        "contractAndSpecMatchPinnedSha256": true,
+        "rejectedEarlierCommitsMissingSpec": [
+          "6253baabb97262203b8827616408f07e3106f593",
+          "8177c6b280c983307c1eff0d4ce5f808a95d68d3"
+        ]
+      },
+      "MDC-SUPGRP/1": {
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+        "pr": 728,
+        "ancestorOfLiveV2Base": true,
+        "ancestorOf289fc22d": true,
+        "ancestorOf9c8bb9b1": true,
+        "contractAndSpecMatchPinnedSha256": true,
+        "rejectedEarlierCommitsMissingSpec": [
+          "0d8381b7f4bc45d42e38b1034f4b6fd9113e29d8"
+        ]
+      }
+    }
+  },
+  "sourceAndRightsBoundary": {
+    "tier1TotalCells": 28,
+    "authenticatedSourcesCount": 0,
+    "clearedRightsCount": 0,
+    "pureJ2IzTranscription": {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "cellCount": 24,
+      "cells": [
+        "da_la:dien_trach",
+        "da_la:menh",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:tai_bach",
+        "da_la:thien_di",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "kinh_duong:tat_ach",
+        "kinh_duong:thien_di",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "loc_ton:tu_tuc",
+        "van_khuc:huynh_de",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau",
+        "van_xuong:dien_trach",
+        "van_xuong:huynh_de"
+      ],
+      "sourceWitnessPath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "sourceWitnessLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "rightsStatus": "UNRESOLVED",
+      "blocksDomainAdoption": false,
+      "blocksPostActivationWithheldRegistration": false,
+      "precedentNote": "Follows 226 existing released J2-lineage V3 units (rights: \"UNRESOLVED\", PROVENANCE_NOTE_VI; PR #917 exact census refining PR #909 ~222 estimate) while GATE-RIGHTS-IZTRO-01 (root MIT LICENSE vs ancientBook-2.html footer) stays open on the Owner/Legal queue."
+    },
+    "wsContribBatchK1KhocHu": {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "cellCount": 4,
+      "cells": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau"
+      ],
+      "sourceWitnessPath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "sourceWitnessLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "rightsStatus": "UNRESOLVED",
+      "blocksDomainAdoption": false,
+      "blocksV3RegistrationUntilOwnerRules": true,
+      "blockingGaps": [
+        "qing-ku-xu.txt (zh.wikisource.org oldid=7913704, CC BY-SA 3.0/4.0 + GFDL) lacks segregated full CC BY-SA/GFDL attribution notice while repo root has license: null.",
+        "docs/knowledge/sources.json:21 (ziwei-quanshu-tradition) states \"Không chép nguyên văn.\" with no Wikisource edition entry.",
+        "backend/src/knowledge/v3Release/v3Inputs.js has 0 WS-CONTRIB / J1 cohort verifiers (note: namedStars() for op === \"supgrp_cohost\" is already landed via PR #920), plus minor \"bán\" wording alignment on P2:thien_hu:phu_mau:1."
+      ]
+    },
+    "stage4PlateGatesExcluded": [
+      "HW-02 (P2:van_khuc:phuc_duc:1, W1_NAJ v2_f0025.jpg)",
+      "HW-06 (P2:thien_ma:phu_the:1,:2, W1_NAJ v2_f0006.jpg)"
+    ]
+  },
+  "tier1TrajectoryAndControls": {
+    "editorialPrecheckPassCount": 28,
+    "editorialRemediationAuditVerified": 66,
+    "sourceRightsTriageCellsTotal": 73,
+    "kleeneParityWithCleanTamPhuongWitness": 125,
+    "liveBaseline": {
+      "totalUnits": 28,
+      "matchedUnits": 0,
+      "unresolvedUnits": 28,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 14,
+      "unresolvedControls": 125,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": []
+    },
+    "simulatedSupbrOnly": {
+      "totalUnits": 28,
+      "matchedUnits": 8,
+      "unresolvedUnits": 20,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 44,
+      "unresolvedControls": 95,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau"
+      ]
+    },
+    "simulatedSupsetStandalone": {
+      "totalUnits": 28,
+      "matchedUnits": 10,
+      "unresolvedUnits": 18,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 48,
+      "unresolvedControls": 89,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 10,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach"
+      ]
+    },
+    "simulatedSupbrAndSupset": {
+      "totalUnits": 28,
+      "matchedUnits": 22,
+      "unresolvedUnits": 6,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 96,
+      "unresolvedControls": 41,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 14,
+        "tier1-supgrp-batch-k": 0
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau",
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:thien_di",
+        "kinh_duong:thien_di",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach"
+      ]
+    },
+    "simulatedSupgrpStandalone": {
+      "totalUnits": 28,
+      "matchedUnits": 6,
+      "unresolvedUnits": 22,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 42,
+      "unresolvedControls": 97,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 0,
+        "tier1-supset-batch-de": 0,
+        "tier1-supgrp-batch-k": 6
+      },
+      "unlockedCellIds": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau",
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ]
+    },
+    "simulatedScope003Combined": {
+      "totalUnits": 28,
+      "matchedUnits": 28,
+      "unresolvedUnits": 0,
+      "totalControls": 125,
+      "kleeneWave10ParityControls": 124,
+      "unresolvedControls": 13,
+      "byBatchMatchedUnits": {
+        "tier1-supbr-batch-c": 8,
+        "tier1-supset-batch-de": 14,
+        "tier1-supgrp-batch-k": 6
+      },
+      "unlockedCellIds": [
+        "da_la:menh",
+        "da_la:tai_bach",
+        "kinh_duong:dien_trach",
+        "kinh_duong:no_boc",
+        "kinh_duong:quan_loc",
+        "kinh_duong:tai_bach",
+        "van_khuc:no_boc",
+        "van_khuc:phu_mau",
+        "da_la:dien_trach",
+        "hoa_tinh:dien_trach",
+        "hoa_tinh:phu_mau",
+        "hoa_tinh:thien_di",
+        "kinh_duong:tat_ach",
+        "linh_tinh:phuc_duc",
+        "loc_ton:quan_loc",
+        "loc_ton:tat_ach",
+        "da_la:no_boc",
+        "da_la:phuc_duc",
+        "da_la:thien_di",
+        "kinh_duong:thien_di",
+        "loc_ton:tu_tuc",
+        "van_xuong:dien_trach",
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau",
+        "van_khuc:huynh_de",
+        "van_xuong:huynh_de"
+      ]
+    },
+    "conditionalProgression": {
+      "baselineReleasedSupportingCells": 33,
+      "afterSupbrCells": 41,
+      "afterSupsetStandaloneCells": 43,
+      "afterSupbrAndSupsetCells": 55,
+      "afterScope003PureJ2Cells": 57,
+      "afterScope003FullTier1CellsAfterWikisourceGate": 61,
+      "automaticV3ReleasesUponOwnerAdoption": 0
+    }
+  },
+  "draftOwnerTemplates": {
+    "option1CombinedScope003": "DRAFT — NOT YET AUTHORIZED BY OWNER\n\nOD-SUP-TIER1-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited strictly to contracts MDC-SUPBR/1, MDC-SUPSET/1, and MDC-SUPGRP/1 (generic reusable scope extensions remain PROPOSED and are not adopted as settled policy), I authorize the scope extension docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json adding MDC-SUPBR/1 (decision SUP-BR), MDC-SUPSET/1 (decisions SUP-JI, SUP-SISHA, SUP-SHA), and MDC-SUPGRP/1 (decision SUP-GRP) on main baseline commit 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def (leaving active AUTHORITY_V2.scope-002.json sha256 b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295 for MDC-SUPCTX/1 S1–S3 intact and keeping S4: SUP-XIANGSHENG deferred), and I ADOPT:\n\n1. SUP-BR-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md lfSha256 0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0; spec docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json lfSha256 c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4; bound profile backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json file lfSha256 d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb, contentSha256 a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff; reviewedCommit e0eb34cb597f4ebbaefdf042d1522f90fb807e3e): Statement S1 (TOAN_THU_J2 only for van_khuc, kinh_duong, da_la; 閑宮, impossible Lộc Tồn-ring branches, all 26/28 non-J2 brightness cells, NAJ W1 HW-02, and starStatus.json overwrite remain excluded).\n\n2. SUP-SET-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md lfSha256 b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3; spec docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json lfSha256 cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464; reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56): Statements S1, S2, S3 (mandatory EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH across core and wider arms; GUI, D-3 without supporting D-3 adoption, KONG_JIE_IN_SISHA, and 兇殺/惡殺/諸殺/耗殺 remain excluded).\n\n3. SUP-GRP-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md lfSha256 1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d; spec docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json lfSha256 1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86; reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56): Statement S1 (CO_HOST_ONLY; explicitly carving out OD-SUP-PAIR-01 §3 bullet 1 solely for reachable same-palace CO_HOST_ONLY P2 units while strictly preserving OD-SUP-KV-01 Point 2 barring Thiên Khôi–Thiên Việt 12 palace cells, OD-SUP-PAIR-01 §3 bullet 2 on unverified witness variants, DZ1485, COSTAR_RELATION_SCOPE, LIMITED_TEMPORAL, LIMITED_COMPOUND, and ODD_TOKEN).\n\nTwo-PR & non-grant boundary: Adoption PR 1 pins AUTHORITY_V2.scope-003.json and {SUPBR,SUPSET,SUPGRP}.adoption.v2.json without advancing V3_DOMAIN_AUTHORITY_V2_BASE; runtime activation requires a separate post-merge base-move PR. This decision authenticates no historical source (sourceAuthentication stays \"UNRESOLVED\"), clears no copyright or edition rights (rights stays \"UNRESOLVED\", and WS-CONTRIB Batch K1 remains gated on GATE-RIGHTS-WIKISOURCE-02 prior to V3 registration), and approves or releases zero V3 interpretation units without governed WITHHELD registration (incorporating Wave 15 Workstream B pure-J2 editorial remediation & split-regime candidates), digest-bound Gemini editorial review (b3-release-policy/3), and regression validation.",
+    "option2aStandaloneSupbr": "DRAFT — NOT YET AUTHORIZED BY OWNER\n\nOD-SUPBR-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited strictly to contract MDC-SUPBR/1 (generic reusable scope extensions remain PROPOSED), I authorize docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json (from docs/planning/adoption/pending/MDC-SUPBR/AUTHORITY_V2.scope-supbr.staged.json lfSha256 386034d602baa40815856b087407cbea43064b1e42bd33fb39e992dab9115b37) adding MDC-SUPBR/1 (decision SUP-BR) on main baseline commit 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def, and I ADOPT SUP-BR-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPBR/SUPPORTING_DECISION_CONTRACT_SUPBR.md lfSha256 0be2dd5c07ad7d6a955a9ec998ba9b352a1b6b9e3009b101a239da69516a07f0; spec docs/planning/adoption/pending/MDC-SUPBR/supporting-brightness-decisions.v1.draft.json lfSha256 c8d3fd820cf536276fa2f5bceaa10c8776d3ec28c403fef1b4cdc46ce0d9bff4; bound profile backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json file lfSha256 d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb, contentSha256 a9926378d7366e2b2a33ed233d07dda8c382696768e9bb6286a13d0c2e7bc4ff; reviewedCommit e0eb34cb597f4ebbaefdf042d1522f90fb807e3e): Statement S1. Two-PR adoption + base-move boundary applies; sourceAuthentication and rights stay \"UNRESOLVED\", and 0 V3 units are approved or released by this decision.",
+    "option2bStandaloneSupset": "DRAFT — NOT YET AUTHORIZED BY OWNER\n\nOD-SUPSET-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited strictly to contract MDC-SUPSET/1 (generic reusable scope extensions remain PROPOSED), I authorize docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json (from docs/planning/adoption/pending/MDC-SUPSET/AUTHORITY_V2.scope-supset-extension.staged.json lfSha256 846ab0526e3c473852363cf399d004d5dbcc6926951e829277871d11ff92137f) adding MDC-SUPSET/1 (decisions SUP-JI, SUP-SISHA, SUP-SHA) on main baseline commit 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def, and I ADOPT SUP-SET-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPSET/SUPPORTING_DECISION_CONTRACT_SUPSET.md lfSha256 b00a1cc0b39324ec0189b1151cccc8d8e6f4e97c632b486ed376a35ff97906f3; spec docs/planning/adoption/pending/MDC-SUPSET/supporting-set-decisions.v1.draft.json lfSha256 cb841478a20bcc9bdc107771595a8bd729c2464cf1dab835a5d248f65d044464; reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56): Statements S1, S2, S3. Two-PR adoption + base-move boundary applies; sourceAuthentication and rights stay \"UNRESOLVED\", and 0 V3 units are approved or released by this decision.",
+    "option2cStandaloneSupgrp": "DRAFT — NOT YET AUTHORIZED BY OWNER\n\nOD-SUPGRP-01: As a one-off authority-model change to the AUTHORITY_V2 lane set up under OD-AUTH-HIST-1, limited strictly to contract MDC-SUPGRP/1 (generic reusable scope extensions remain PROPOSED), I authorize docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json (from docs/planning/adoption/pending/MDC-SUPGRP/AUTHORITY_V2.scope-supgrp-extension.staged.json lfSha256 abceea855ef7eb275bf894b0d622aa9d5ce3b07d9931f5d4c5eb2603551ba244) adding MDC-SUPGRP/1 (decision SUP-GRP) on main baseline commit 9c8bb9b14b79d2c9b988870e53ffe298eb4a8def, and I ADOPT SUP-GRP-DFR/1 (contract docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md lfSha256 1f764c7e6edcb799bbb65cceb0e16d6da35c246c1a9e473f8f80ef053f5e083d; spec docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json lfSha256 1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86; reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56): Statement S1 (CO_HOST_ONLY; carving out OD-SUP-PAIR-01 §3 bullet 1 solely for reachable same-palace CO_HOST_ONLY P2 units while preserving OD-SUP-KV-01 Point 2, DZ1485, COSTAR_RELATION_SCOPE, LIMITED_TEMPORAL, LIMITED_COMPOUND, and ODD_TOKEN). Two-PR adoption + base-move boundary applies; WS-CONTRIB Batch K1 remains gated on GATE-RIGHTS-WIKISOURCE-02 prior to V3 registration; sourceAuthentication and rights stay \"UNRESOLVED\", and 0 V3 units are approved or released by this decision."
+  },
+  "postApprovalSixStepSequence": {
+    "prerequisiteStopGate": "Explicit Owner comment/review permalink from hptbee matching OWNER_INSTRUCTION_URL (#issuecomment-N or #pullrequestreview-N) on GitHub.",
+    "steps": [
+      {
+        "step": 1,
+        "id": "PR1_ADOPTION_RECORD_AND_PINS_NO_BASE_MOVE",
+        "summary": "Open PR 1 materializing docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json (from canonical 6-key staged template, never 9-key legacy files) and {SUPBR,SUPSET,SUPGRP}.adoption.v2.json (reviewedCommit e0eb34cb597f4ebbaefdf042d1522f90fb807e3e for SUPBR; bc96447fabbbab7297505d3940e84c3a4d9cad56 for SUPSET/SUPGRP), appending LF SHA-256 pins to adoptionPins.v2.json and V2_SCOPE_EXTENSIONS / V3_V2_SCOPE_EXTENSIONS while keeping V3_DOMAIN_AUTHORITY_V2_BASE at 048371b397227c5c585fb26be3c106e1a71eddd7 and v3-release.v1.json untouched."
+      },
+      {
+        "step": 2,
+        "id": "MERGE_PR1_TO_MAIN",
+        "summary": "Validate domainAuthorityV2*.test.mjs + buildV3Release.mjs --check, complete independent code/security review, merge PR 1 to origin/main, and record its exact 40-hex merge commit <PR1_MERGE_SHA>."
+      },
+      {
+        "step": 3,
+        "id": "PR2_POST_MERGE_BASE_MOVE",
+        "summary": "Branch fresh from <PR1_MERGE_SHA>, advance V3_DOMAIN_AUTHORITY_V2_BASE in backend/src/knowledge/v3Release/v3Runtime.js to <PR1_MERGE_SHA>, update authority/wiring assertions and static authority tables, keep v3-release.v1.json untouched (0 automatic releases), and merge PR 2."
+      },
+      {
+        "step": 4,
+        "id": "VERIFY_ACTIVE_AUTHORITY_AND_ISOLATION",
+        "summary": "Verify loadPublishedDomainAuthority() / activeDecisions() lifts exact adopted Tier-1 keys (SUP-BR, SUP-JI, SUP-SISHA, SUP-SHA, SUP-GRP) while keeping MDC-SUPCTX/1#SUP-XIANGSHENG (S4), MDC-D2/1, MDC-D4/1, MDC-D7/1, and D-5 strictly INERT (false) and v3-release.v1.json at 0 automatic releases."
+      },
+      {
+        "step": 5,
+        "id": "REGISTER_WITHHELD_PURE_J2_COHORTS",
+        "summary": "Wire V3_DECISION_FOR_BLOCKER entries in backend/src/knowledge/v3Release/v3Inputs.js:121 (building on PR #920 namedStars() supgrp_cohost.stars & supportingPendingEval.js hardening), register ONLY the Wave 15 Workstream B remediated/split-regime 24 pure-J2 Tier-1 cells as WITHHELD V3 cohorts, and hold all 4 WS-CONTRIB Batch K1 Khốc–Hư cells out of v3-release.v1.json pending GATE-RIGHTS-WIKISOURCE-02."
+      },
+      {
+        "step": 6,
+        "id": "INDEPENDENT_CARBON_HIGH_REVIEW_AND_INDIVIDUAL_PUBLICATION",
+        "summary": "Run genuine 1-per-digest default-tier gemini-4-carbon-high editorial review (b3-release-policy/3), rebuild v3-release.v1.json, run real ENGINE_CAST chart -> HTTP -> React serving & privacy regression suites, and publish ONLY individually approved units along the conditional 33 -> 41 -> 55 -> 57 trajectory (57 -> 61 remains gated on GATE-RIGHTS-WIKISOURCE-02)."
+      }
+    ]
+  },
+  "packageSha256": "4b101930044b25aa8ef2aa5698b3a4956f1f7d92a28495f7d96139b57e320766"
+}

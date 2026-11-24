@@ -1,0 +1,169 @@
+{
+  "schema": "b3.wave15-that-sat-19-revisions-32-candidate/1",
+  "status": "INERT_CANDIDATE_NOT_STAGED_IN_REVISIONS_32",
+  "stagedInRevisionsDir": false,
+  "eligibleForRound2ReviewNow": false,
+  "reasonNotStaged": "Direct wave2-* mutation violates 0/237 released digest invariance (drifts M3:menh:liem_trinh:09) and frozen pins; M3:menh:that_sat:19 conditional_applicability MEDIUM defect cannot be closed by prose alone until 09a ZONE_TAM_PHUONG_TU_CHINH + W2B-TS19-TS09A LIVE_PEER land in runtime.",
+  "committedRevisions32ExistsOnHead": false,
+  "wave12RejectedDigest": "768ed7dfca1549eafc7af3335622dc5f247bde11d2a723d819a4ffa6cac0b529",
+  "lowFindingsAddressed": [
+    "LOW-1 (source_fidelity): removed adversative \"nhưng\" before \"không có con trai con gái\"",
+    "LOW-2 (polarity_preservation): replaced \"khó tránh\" with \"không tránh khỏi\" for 不免",
+    "LOW-3 (conditional_applicability): opened conditionVi with \"Lời này được đưa ra\"; replaced \"đứng một mình\" with \"chính tinh duy nhất\" in cautionVi/detailVi",
+    "LOW-4 (vietnamese_accuracy): replaced \"chỉ hợp\" with \"chỉ đành\" for 只好 in relationNoticeVi and \"cách đọc thống nhất của trang\" with \"quy ước trình bày của trang\" in cautionVi",
+    "LOW-5 (disputes_and_gaps): noted open school-brightness choice + Thìn nhàn cung and conjunctive-vs-disjunctive Quyền-Lộc reading in exclusionVi & relationNoticeVi, and used \"các cách hiểu đã được ghi nhận\""
+  ],
+  "revisions32FilePayload": {
+    "schema": "b3.v3-editorial-revisions/1",
+    "libraryId": "v3-interpretation-units",
+    "policy": "b3-release-policy/3",
+    "revisions": [
+      {
+        "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+        "baseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+        "revision": 1,
+        "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ-cc85b0998da8-pp1.json",
+        "editorial": {
+          "paragraphs": [
+            "Toàn Thư chép trong bài phú về Thất Sát cho nữ mệnh: “nữ mệnh sầu phùng Thất Sát tinh, tác sự quả đoán hựu thông minh, khí cao chí đại vô nam nữ, bất miễn hình phu lịch khổ tân”. Nghĩa là nữ mệnh sợ gặp Thất Sát: làm việc quả quyết lại thông minh, khí cao chí lớn, không có con trai con gái, không tránh khỏi hình khắc chồng và trải nhiều cay đắng. Trang xếp lời này là lời có cả mặt tốt và mặt xấu (mặt tốt là làm việc quả quyết, thông minh, khí cao chí lớn; mặt bất lợi là không con trai con gái, hình khắc chồng và trải nhiều cay đắng), còn chữ mở đầu của bài phú trong sách là “sầu phùng” (sợ gặp), nghiêng về chiều bất lợi."
+          ],
+          "conditionVi": "Lời này được đưa ra khi cả ba điều sau cùng đúng: lá số là nữ; Thất Sát ở cung Mệnh; và Thất Sát là chính tinh duy nhất trong cung Mệnh. Khi cung Mệnh còn có chính tinh khác, sách không nói rõ lời này còn áp dụng hay không, nên lời này chưa được đưa ra.",
+          "exclusionVi": "Bản thân bài phú này không nêu trường hợp loại trừ nào, cũng không kèm điều kiện về độ sáng hay Tứ Hóa. Tuy vậy, trong cùng mục sao Thất Sát, đoạn văn xuôi đầu mục có câu dành cho nữ mệnh đặt điều kiện về độ sáng và Quyền, Lộc với kết luận ngược chiều về chuyện chồng con (nhập miếu thêm Quyền, Lộc thì vượng phu ích tử; ở hãm địa gặp Kình Dương, Hỏa Tinh thì luận là thương khắc, hạ tiện). Vì các vị trí Thất Sát đứng một mình tại Dần, Thân, Thìn, Tuất đều ở hạng miếu theo bảng vị trí của mục này (trong khi vấn đề chọn bảng độ sáng giữa các hệ thống và ghi nhận cách đọc nhàn cung tại Thìn ở bảng tổng hợp đầu quyển vẫn đang để ngỏ), nên bài phú trên không phải là lời kết luận không có điều kiện kèm theo trên các lá số đó; sách không nói rõ bài phú chung hay câu văn xuôi có điều kiện được ưu tiên (chi tiết nêu trong phần liên hệ).",
+          "cautionVi": "Các lời về con cái, hôn nhân và gian khổ là hình ảnh truyền thống của sách, được giữ nguyên; đây không phải lời dự đoán chắc chắn về con cái, hôn nhân hay đời sống của người có lá số. Việc chỉ đưa ra lời này khi Thất Sát là chính tinh duy nhất ở cung Mệnh là quy ước trình bày của trang: khi ấy các cách hiểu đã được ghi nhận về phạm vi của bài phú đều cho cùng kết quả; khi có chính tinh khác cùng cung thì các cách hiểu đã được ghi nhận cho kết quả khác nhau.",
+          "detailVi": "Bài phú này là bài đầu trong phần “Thất Sát nhập nữ mệnh cát hung quyết”, quyển 2. “Vô nam nữ” ở đây chỉ con cái của người có lá số, không phải tên sao. Sách không nói bài phú dành riêng cho trường hợp Thất Sát là chính tinh duy nhất hay cũng dành cho khi có chính tinh khác cùng cung; vì thế nó chỉ được đưa ra ở trường hợp mà các cách hiểu đã được ghi nhận đều thống nhất.",
+          "relationNoticeVi": "Trong cùng mục sao Thất Sát, đoạn văn xuôi đầu mục còn có hai vế dành cho nữ mệnh với kết luận trái chiều tùy độ sáng và sao đi kèm: thứ nhất, nữ mệnh có Thất Sát nhập miếu, thêm Quyền và Lộc (Hóa Quyền, Hóa Lộc hoặc Lộc Tồn; sách không nói rõ phải đồng cung hay hội chiếu, cũng chưa phân định giữa cách hiểu cần đủ cả Quyền lẫn Lộc và cách hiểu chỉ cần một trong các sao đó) thì vượng phu ích tử (làm chồng hưng vượng, có lợi cho con cái); theo bảng vị trí của mục này, Thất Sát đứng một mình ở Dần, Thân, Thìn, Tuất (cùng các cung đồng cung Sửu, Mùi) là nhập miếu (riêng vấn đề chọn bảng độ sáng theo trường phái và ghi nhận cách đọc nhàn cung tại Thìn ở bảng tổng hợp đầu quyển vẫn đang để ngỏ), nên ở các lá số nữ có Thất Sát đứng một mình tại Dần, Thân, Thìn, Tuất mà có thêm Quyền, Lộc, câu văn xuôi này đưa ra kết luận thuận lợi ngược hẳn với lời “không có con trai con gái, không tránh khỏi hình khắc chồng” của bài phú trên. Thứ hai, vế bất lợi ngay liền đó viết: ở hãm địa mà gặp Kình Dương, Hỏa Tinh thì luận là thương khắc, hạ tiện (tổn thương, hình khắc, địa vị thấp kém); bảng các cung của mục Thất Sát không ghi vị trí nào là hãm địa nên điều kiện hãm địa của vế này chưa xác định được trên lá số, nhưng lời cảnh báo bất lợi vẫn được nêu đầy đủ. Sách không nêu quy tắc nào để xếp bài phú chung hay câu văn xuôi có điều kiện đứng trên, nên mối ưu tiên giữa hai lời này vẫn để ngỏ. Bài phú kế tiếp trong cùng phần viết: Thất Sát là cô tinh, gặp Tham Lang, lại hợp với Hỏa Tinh, Đà La thì không phải là quý; đàn bà có cách này tính không tốt, chỉ đành làm vợ lẽ, làm tì nữ, người hầu. Các lời khác trong mục Thất Sát (đoạn văn xuôi mở đầu, bảng các cung và các bài phú cho nam mệnh) đều có điều kiện riêng, được xét riêng và chưa được đưa ra ở đây; lời trên không làm nhẹ, không thay thế lời nào trong số đó.",
+          "attributionVi": "Tử Vi Đẩu Số Toàn Thư, bản chép điện tử quyển 2, mục sao Thất Sát, bài phú cho nữ mệnh.",
+          "sourceDisclosureVi": "Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc."
+        },
+        "sentenceMap": [
+          {
+            "field": "paragraphs",
+            "sha256": "84612251c775abecd541aa58a5c86ce232266cc148e4e4a02dd1d17d63019fc5",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "conditionVi",
+            "sha256": "4b3cfd7e77a66adbc5e050cbe6eaa1cd60da3e182dd03f8ceb7bc0ecdcca6b82",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "exclusionVi",
+            "sha256": "447674c38eb1f6b8ae1d6eed5febc53ccc3c51822232ab05ad6607cd5bf5ba89",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "cautionVi",
+            "sha256": "607b08686d59116b7ac745bc7bfbe48dc10d16b6561b408158122e5b15996bd9",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "detailVi",
+            "sha256": "04738a1350e331025b40d0b97c767d7e1fd04300ee43352f800bfe97cdc7df04",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "relationNoticeVi",
+            "sha256": "26499b6e25ce1a8688f43786f2ec9e06a61dbbf71737d207a3ca9d829ef87b9a",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "attributionVi",
+            "sha256": "279061515a9ff10dd2787bfc6c2874dd661a3d0a3374483f6d5bab541e70c4bf",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          },
+          {
+            "field": "sourceDisclosureVi",
+            "sha256": "de656ac877bf63a251e4b446a5c24578f26dfc1e61b611e8d7b2e3a978686528",
+            "sourceIds": [
+              "D8A-ADOPTION",
+              "D8A-CONTRACT",
+              "EDITORIAL-POLICY",
+              "J2-360",
+              "J2-361",
+              "J2-362",
+              "W2B-EVIDENCE",
+              "W2B-UNITS"
+            ]
+          }
+        ],
+        "rationale": "Wave 15 candidate incorporating Wave 12 (768ed7df) prose remediation plus all 5 minor LOW wording polishes from gemini-4-carbon-high: (1) remove adversative \"nhưng\" before \"không có con trai con gái\" and align \"không tránh khỏi\" for 不免; (2) open conditionVi with \"Lời này được đưa ra\"; (3) replace \"đứng một mình\" / \"cách đọc thống nhất của trang\" / \"mọi cách hiểu\" in cautionVi and \"không gây tranh cãi\" in detailVi with \"chính tinh duy nhất\", \"quy ước trình bày của trang\", and \"các cách hiểu đã được ghi nhận\"; (4) use \"chỉ đành\" for 只好 in relationNoticeVi; (5) note the open brightness-profile choice / Thìn nhàn cung note and conjunctive-vs-disjunctive Quyền-Lộc reading in exclusionVi & relationNoticeVi. Kept inert until runtime AST (09a ZONE_TAM_PHUONG_TU_CHINH) and LIVE_PEER (W2B-TS19-TS09A) land."
+      }
+    ]
+  },
+  "verification": {
+    "validPublicEditorial": true,
+    "validPublicContent": true,
+    "rightsWordingInPublicContent": false,
+    "privateTokensInPublicContent": false,
+    "applyV3RevisionsOk": true,
+    "baseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+    "baseSourceRevision": "7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+    "candidateSourceRevision": "7f67498dae476a8b5586acdd0a975a7115c10919acf01c6b005c5733e387a027",
+    "sourceRevisionUnchangedUnderTextOnlyCheck": true,
+    "candidateEditorialVersion": "e4553217d4b540908d23514945c5bca47ad489c63a50883b469cb8831ac9923f",
+    "candidateContentDigest": "2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616"
+  }
+}

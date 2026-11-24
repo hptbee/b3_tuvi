@@ -1,0 +1,525 @@
+{
+  "schema": "b3.wave15-that-sat-19-disposition/1",
+  "baseBranch": "origin/main",
+  "status": "PROVEN_WAVE2_MUTATION_PROHIBITED_DELIVERED_NON_MUTATING_PATH_A_PACKAGE",
+  "directWave2MutationAttempted": false,
+  "directWave2MutationBlockedBy": [
+    "v3Inputs.js successorLineage + v3Policy.js V3_DEFINITION_SHA256 pin breaks already-released M3:menh:liem_trinh:09 (1/237 released digest drift) and M3:menh:that_sat:19 when wave2-relation-successors.v1.json is edited",
+    "wave2Sources.js applyWave2UnitSuccessors hardcodes M3:menh:thien_dong:04a and length === 1",
+    "m3Units.js loadM3Units reads frozen wave2b-units.json directly in domainContractBatch.js",
+    "remainingMenhGuards.test.mjs & interpretationV3Wave2.test.mjs freeze wave2b-units.json and Wave 2 registration pins"
+  ],
+  "v3ReleaseInvarianceOnHead": {
+    "totalCandidates": 248,
+    "releasedUnits": 237,
+    "withheldUnits": 11,
+    "releasedDigestDriftCount": 0,
+    "majorReleasedCells": 155,
+    "majorUnreleasedCells": 13,
+    "thatSat19Publication": "withheld",
+    "revisions32Staged": false,
+    "palaceSourceSuccessorsCount": 9
+  },
+  "activePublishedAuthorityDecisions": [
+    "MDC-D1-D6/1#D1",
+    "MDC-D1-D6/1#DN-COMBINED",
+    "MDC-D3/1#L-10",
+    "MDC-D8/1#D8-REG",
+    "MDC-D8A/1#D8A-SOLO",
+    "MDC-P2BR/1#P2-BR",
+    "MDC-P2BR/1#P2-BR-DN",
+    "MDC-P2BR/1#P2-D6-LABELS",
+    "MDC-P2SETS/1#P2-HAO",
+    "MDC-P2SETS/1#P2-J2-604",
+    "MDC-P2SETS/1#P2-JI",
+    "MDC-P2SETS/1#P2-KIAN",
+    "MDC-P2SETS/1#P2-KONG",
+    "MDC-P2SETS/1#P2-RECIPROCAL",
+    "MDC-P2SETS/1#P2-SHA",
+    "MDC-P2SETS/1#P2-SISHA",
+    "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+    "MDC-SUPCTX/1#SUP-EX1",
+    "MDC-SUPCTX/1#SUP-SOLO",
+    "MDC-SUPCTX/1#SUP-ZONE"
+  ],
+  "empiricalEngineCastSimulationProof": {
+    "caseCount": 12,
+    "caseAAndCaseBFalsePositivesCount": 0,
+    "matrix": [
+      {
+        "id": "case_a_dan_giap_locton_in_menh",
+        "bucket": "CASE_A_LOCTON_IN_MENH_MIEU",
+        "cast": {
+          "year": 1974,
+          "month": 4,
+          "day": 20,
+          "hour": 4,
+          "gender": -1
+        },
+        "menhBranch": "Dần",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "case_a_than_canh_locton_in_menh",
+        "bucket": "CASE_A_LOCTON_IN_MENH_MIEU",
+        "cast": {
+          "year": 1980,
+          "month": 5,
+          "day": 10,
+          "hour": 16,
+          "gender": -1
+        },
+        "menhBranch": "Thân",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "case_b_dan_ky_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1979,
+          "month": 2,
+          "day": 10,
+          "hour": 0,
+          "gender": -1
+        },
+        "menhBranch": "Dần",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "case_b_than_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 11,
+          "day": 20,
+          "hour": 6,
+          "gender": -1
+        },
+        "menhBranch": "Thân",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "case_b_thin_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 3,
+          "day": 10,
+          "hour": 22,
+          "gender": -1
+        },
+        "menhBranch": "Thìn",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "case_b_tuat_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 2,
+          "day": 10,
+          "hour": 8,
+          "gender": -1
+        },
+        "menhBranch": "Tuất",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "clean_mieu_thin_mau_witness_positive",
+        "bucket": "CLEAN_MIEU_NO_QUYEN_LOC",
+        "cast": {
+          "year": 1978,
+          "month": 12,
+          "day": 28,
+          "hour": 16,
+          "gender": -1
+        },
+        "menhBranch": "Thìn",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "CONTESTED",
+          "thatSat09a": "UNRESOLVED"
+        }
+      },
+      {
+        "id": "clean_mieu_tuat_binh_no_quyen_loc",
+        "bucket": "CLEAN_MIEU_NO_QUYEN_LOC",
+        "cast": {
+          "year": 1976,
+          "month": 8,
+          "day": 20,
+          "hour": 20,
+          "gender": -1
+        },
+        "menhBranch": "Tuất",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        }
+      },
+      {
+        "id": "non_mieu_ti_quy_locton_in_menh",
+        "bucket": "NON_MIEU_VUONG_SEAT",
+        "cast": {
+          "year": 1983,
+          "month": 3,
+          "day": 10,
+          "hour": 4,
+          "gender": -1
+        },
+        "menhBranch": "Tí",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        }
+      },
+      {
+        "id": "non_mieu_ngo_giap_hoichieu_quyen_loc",
+        "bucket": "NON_MIEU_VUONG_SEAT",
+        "cast": {
+          "year": 1974,
+          "month": 2,
+          "day": 10,
+          "hour": 16,
+          "gender": -1
+        },
+        "menhBranch": "Ngọ",
+        "liveBaseline": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "APPLIES_UNDER_CONVENTION",
+          "thatSat09a": "DOES_NOT_APPLY"
+        }
+      },
+      {
+        "id": "control_male_solo_thin",
+        "bucket": "NEGATIVE_CONTROL",
+        "cast": {
+          "year": 1982,
+          "month": 9,
+          "day": 18,
+          "hour": 9,
+          "gender": 1
+        },
+        "menhBranch": "Thìn",
+        "liveBaseline": {
+          "thatSat19": "DOES_NOT_APPLY",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "DOES_NOT_APPLY",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "DOES_NOT_APPLY",
+          "thatSat09a": "DOES_NOT_APPLY"
+        }
+      },
+      {
+        "id": "control_female_cohost_mao_scope1",
+        "bucket": "NEGATIVE_CONTROL",
+        "cast": {
+          "year": 1988,
+          "month": 12,
+          "day": 20,
+          "hour": 18,
+          "gender": -1
+        },
+        "menhBranch": "Mão",
+        "liveBaseline": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "simulatedPathAConjunctiveZone": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "DOES_NOT_APPLY",
+          "falsePositiveAppliesOnCaseAB": false
+        },
+        "simulatedPathADisjunctiveZone": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "DOES_NOT_APPLY"
+        }
+      }
+    ]
+  },
+  "final13BlockedAudit": {
+    "totalMissingMajorCells": 13,
+    "actionableWithoutOwnerRulingsOrHumanGateCount": 0,
+    "summary": "0/13 remaining Major-Star cells are actionable without Owner domain rulings (D-1/D-2/D-3/D-5/D-6/D-8/D-8a/M6) or human domain-expert review gates (J2 verse/cohost scope or commissioned-rejection unblock).",
+    "cells": [
+      {
+        "cell": "huynh_de:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:huynh_de:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]"
+        ]
+      },
+      {
+        "cell": "tu_tuc:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:tu_tuc:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "MDC-P2SETS/1#P2-J2-604",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+          "OPEN:J2-604-LEFT",
+          "OPEN:SET-OUTSIDE-PALACE"
+        ]
+      },
+      {
+        "cell": "tat_ach:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:tat_ach:2",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+          "D3-HUA-AGREE_ACTIVE=false",
+          "W1_v2_f0012_PUNCTUATION"
+        ]
+      },
+      {
+        "cell": "phu_the:thai_am",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-02",
+        "stagedUnitId": "P2:thai_am:phu_the:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-D3/1#L-10",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA",
+          "OPEN:HAOJI-COMPOUND",
+          "D3-HUA-AGREE_ACTIVE=false",
+          "W1_FRAME_5_6_TYPO"
+        ]
+      },
+      {
+        "cell": "phu_the:thien_phu",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-03",
+        "stagedUnitId": "P2:thien_phu:phu_the:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA",
+          "OPEN:XIANGSHENG-LEFT(SZ-A_YIN_ONLY)",
+          "W1-R09_R10_VS_B3_CONFLICT"
+        ]
+      },
+      {
+        "cell": "thien_di:liem_trinh",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-04",
+        "stagedUnitId": "P2:liem_trinh:thien_di:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2SETS/1#P2-KIAN",
+          "OPEN:SET-OUTSIDE-PALACE(三方)",
+          "OPEN:SHA-UNDEFINED(兇殺)",
+          "MORTALITY_TAIL_GUARD"
+        ]
+      },
+      {
+        "cell": "quan_loc:thien_dong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-05",
+        "stagedUnitId": "P2:thien_dong:quan_loc:1",
+        "actionableNow": false,
+        "blockers": [
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-SISHA",
+          "HQ-01_expertVerified=false",
+          "OD-CT13-05_OWNER_DECISION"
+        ]
+      },
+      {
+        "cell": "thien_di:thien_phu",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-05",
+        "stagedUnitId": "P2:thien_phu:thien_di:1",
+        "actionableNow": false,
+        "blockers": [
+          "OD-CT13-05:W1-J4-THIENDI-HUYNHDE",
+          "OD-TEXT-J2-694-FUCHI",
+          "W1-J4_expertVerified=false",
+          "OD-TEXT-J2-694-FUCHI"
+        ]
+      },
+      {
+        "cell": "tai_bach:that_sat",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableNow": false,
+        "blockers": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "phuc_duc:thien_luong",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableNow": false,
+        "blockers": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "dien_trach:that_sat",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableNow": false,
+        "blockers": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "tat_ach:tham_lang",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableNow": false,
+        "blockers": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "tat_ach:thien_luong",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableNow": false,
+        "blockers": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      }
+    ]
+  }
+}

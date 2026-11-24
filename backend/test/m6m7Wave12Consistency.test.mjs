@@ -225,12 +225,13 @@ test('4: positive vs countervailing evidence preservation with zero numeric nett
     assert.equal(r2.countervailingAudit.adversePreservation.totalAdverseUnits, 7);
     assert.equal(r2.countervailingAudit.adversePreservation.allAdverseUnitsPreserved, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.privateCountervailingRemediated, true);
+    assert.equal(r2.countervailingAudit.countervailingCoverage.sharedRuntimeCountervailingSynced, true);
     assert.equal(r2.countervailingAudit.countervailingCoverage.palaceLevelGroupCount, 0);
     assert.equal(r2.countervailingAudit.countervailingCoverage.chartWideCountervailing.countervailingPairs.length, 7);
     assert.ok(r2.countervailingAudit.countervailingCoverage.nonMenhTptcCountervailingPalaces.length > 0);
     assert.equal(r2.privateGapCodes.length, 0);
-    assert.ok(r2.anti1SharedRuntimeGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY));
-    assert.ok(r2.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY));
+    assert.equal(r2.anti1SharedRuntimeGapCodes.length, 0);
+    assert.equal(r2.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY), false);
 });
 
 test('5: cross-school attribution, D-2/D-4/D-5 hold propagation, and Wave 14 live-authority sync verification', () => {
@@ -280,7 +281,8 @@ test('6: temporal uncertainty propagation under D-7 (Dai Van, Tieu Van, Luu Thai
     assert.equal(leapRes.temporalBoundaryAudit.verifiedPositions.luuNienGeneric.resolution, 'UNRESOLVED');
     assert.equal(leapRes.temporalBoundaryAudit.verifiedPositions.luuNienGeneric.branchId, null);
     assert.equal(leapRes.privateGapCodes.length, 0);
-    assert.ok(leapRes.anti1SharedRuntimeGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT));
+    assert.equal(leapRes.anti1SharedRuntimeGapCodes.length, 0);
+    assert.equal(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT), false);
     assert.equal(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_PILOT_PROJECTION_DROPS), false);
     assert.equal(leapRes.detectedGapCodes.includes(KNOWN_M6M7_GAP_CODES.TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT), false);
 
@@ -317,12 +319,16 @@ test('7: 7-chart cohort audit matches committed Wave 12 m6m7-consistency-report.
     assert.equal(committed.cohortSummary.allInvariantsPassed, true);
     assert.equal(committed.cohortSummary.totalInvariantViolations, 0);
     assert.equal(committed.cohortSummary.privateGapCount, 0);
-    assert.equal(committed.cohortSummary.anti1SharedRuntimeGapCount, 2);
+    assert.equal(committed.cohortSummary.anti1SharedRuntimeGapCount, 0);
+    assert.deepEqual(committed.cohortSummary.gapFrequency, {});
     assert.deepEqual(committed.cohortSummary.distinctPrivateGapCodesFound, []);
-    assert.deepEqual(committed.cohortSummary.distinctAnti1SharedRuntimeGapCodesFound, [
-        KNOWN_M6M7_GAP_CODES.COUNTERVAILING_SCOPE_ASYMMETRY,
-        KNOWN_M6M7_GAP_CODES.D7_AUTHORITY_KEY_DRIFT,
-    ]);
+    assert.deepEqual(committed.cohortSummary.distinctAnti1SharedRuntimeGapCodesFound, []);
+    assert.deepEqual(committed.cohortSummary.distinctGapCodesFound, []);
+    for (const c of committed.cases) {
+        assert.equal(c.ok, true);
+        assert.equal(c.status, 'AUDITED_CLEAN');
+        assert.deepEqual(c.detectedGapCodes, []);
+    }
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D2, 'NOT_ADOPTED');
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D4, 'NOT_ADOPTED');
     assert.equal(committed.unifiedEvidenceV2CrossCheck.holds.D5, 'NOT_ADOPTED');
