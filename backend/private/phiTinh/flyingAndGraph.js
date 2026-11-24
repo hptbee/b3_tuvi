@@ -2,6 +2,7 @@
 // Strictly isolated under backend/private/phiTinh/: zero I/O, zero network/server/env/console surface,
 // zero mutation of caller charts or backend/src/knowledge/tuHoa/profiles.v1.json, and WITHHELD / non-prose only.
 import { createHash } from 'node:crypto';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -294,6 +295,35 @@ function hasTemporalActivationFlags(record) {
     return isPlainRecord(record) && (record.activateTemporal === true || record.d3NonNatalAuthorized === true);
 }
 
+function isChartCalendarBoundaryUncertain(chart, options = null) {
+    if (isPlainRecord(options) && options.calendarBoundaryUncertain === true) {
+        return true;
+    }
+    if (!isPlainRecord(chart)) {
+        return false;
+    }
+    if (
+        chart.lunarYearUncertain === true ||
+        chart.provenance?.lunarYearUncertain === true ||
+        chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+        chart.lunar?.yearBoundaryUncertain === true
+    ) {
+        return true;
+    }
+    if (isPlainRecord(chart.input)) {
+        const { day, month, year } = chart.input;
+        if (
+            Number.isSafeInteger(day) &&
+            Number.isSafeInteger(month) &&
+            Number.isSafeInteger(year) &&
+            isB3LunarYearUncertain({ day, month, year })
+        ) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function resolveCarrierFromKnownProfile(tuHoaProfileId, stemIndex, slot) {
     if (COMMITTED_B3_PROFILE_SET.has(tuHoaProfileId)) {
         return {
@@ -353,6 +383,9 @@ function validateCustomProfileRows(customRows) {
         if (!TU_HOA_STEMS.includes(stemName) || !Array.isArray(row) || row.length !== 4) {
             return { ok: false, reasonCode: 'INVALID_CUSTOM_PROFILE_ROWS' };
         }
+        if (new Set(row).size !== 4) {
+            return { ok: false, reasonCode: 'INVALID_CUSTOM_PROFILE_ROWS' };
+        }
         for (const sid of row) {
             const star = typeof sid === 'string' ? getStarById(sid) : null;
             if (!star || (star.category !== 'chinh_tinh' && star.category !== 'phu_tinh')) {
@@ -376,43 +409,46 @@ function validateOmitStarIds(omitStarIds) {
 
 function validateChartStructureAndStems(chart, { requireCompleteModeInventory = null } = {}) {
     if (!isPlainRecord(chart) || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-        return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+    }
+    if (isChartCalendarBoundaryUncertain(chart)) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const birthYearStemIndex = chart.lunar?.canIndex;
     if (!Number.isInteger(birthYearStemIndex) || birthYearStemIndex < 0 || birthYearStemIndex > 9) {
-        return { ok: false, reasonCode: 'INVALID_BIRTH_YEAR_STEM' };
+        return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_BIRTH_YEAR_STEM' };
     }
     if (
         chart.lunar?.canName !== undefined &&
         chart.lunar?.canName !== null &&
         chart.lunar.canName !== THIEN_CAN[birthYearStemIndex]
     ) {
-        return { ok: false, reasonCode: 'CHART_BIRTH_STEM_MISMATCH' };
+        return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_BIRTH_STEM_MISMATCH' };
     }
 
     const palaceByBranch = new Map();
     const seenFunctions = new Set();
     for (const palace of chart.palaces) {
-        if (!isPlainRecord(palace)) return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+        if (!isPlainRecord(palace)) return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         const b = palace.branchId;
         if (!Number.isInteger(b) || b < 1 || b > 12 || palaceByBranch.has(b)) {
-            return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         }
         if (typeof palace.functionId !== 'string' || !FUNCTION_ID_SET.has(palace.functionId)) {
-            return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         }
         if (seenFunctions.has(palace.functionId)) {
-            return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         }
         if (!Array.isArray(palace.stars)) {
-            return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         }
         seenFunctions.add(palace.functionId);
         palaceByBranch.set(b, palace);
     }
 
     const menhPalace = [...palaceByBranch.values()].find((p) => p.functionId === 'menh');
-    if (!menhPalace) return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+    if (!menhPalace) return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
 
     const canDanIndex = (birthYearStemIndex * 2 + 2) % 10;
     const orderedPalaces = [];
@@ -422,7 +458,7 @@ function validateChartStructureAndStems(chart, { requireCompleteModeInventory = 
         const palace = palaceByBranch.get(branchId);
         const forwardIdx = (((branchId - menhPalace.branchId) % 12) + 12) % 12;
         if (palace.functionId !== PALACE_FUNCTION_ORDER[forwardIdx]) {
-            return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
         }
         const canIndex = (canDanIndex + ((branchId + 9) % 12)) % 10;
         const stemName = THIEN_CAN[canIndex];
@@ -432,17 +468,23 @@ function validateChartStructureAndStems(chart, { requireCompleteModeInventory = 
             palace.fullCanChi !== null &&
             palace.fullCanChi !== expectedFullCanChi
         ) {
-            return { ok: false, reasonCode: 'INVALID_OR_MISMATCHED_PALACE_STEM' };
+            return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_OR_MISMATCHED_PALACE_STEM' };
         }
 
         for (const star of palace.stars) {
-            if (!isPlainRecord(star)) return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
-            if (!star.starId || star.category === 'tu_hoa' || star.category === 'marker') continue;
-            if (typeof star.starId !== 'string' || !FULL_93_NATAL_SET.has(star.starId)) {
-                return { ok: false, reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            if (!isPlainRecord(star) || typeof star.starId !== 'string' || star.starId.length === 0) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            }
+            const catalogStar = getStarById(star.starId);
+            if (!catalogStar || (star.category !== undefined && star.category !== catalogStar.category)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
+            }
+            if (catalogStar.category === 'tu_hoa' || catalogStar.category === 'marker') continue;
+            if (!FULL_93_NATAL_SET.has(star.starId)) {
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
             }
             if (rawStarLocations.has(star.starId)) {
-                return { ok: false, reasonCode: 'DUPLICATE_STAR_PLACEMENT_IN_CHART' };
+                return { ok: false, status: 'BLOCKED', reasonCode: 'DUPLICATE_STAR_PLACEMENT_IN_CHART' };
             }
             rawStarLocations.set(star.starId, { palace, star });
         }
@@ -463,13 +505,13 @@ function validateChartStructureAndStems(chart, { requireCompleteModeInventory = 
     if (requireCompleteModeInventory === PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET) {
         for (const coreStarId of KHAM_THIEN_18_CORE_STAR_IDS) {
             if (!rawStarLocations.has(coreStarId)) {
-                return { ok: false, reasonCode: 'INCOMPLETE_CHART_STAR_INVENTORY' };
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_CHART_STAR_INVENTORY' };
             }
         }
     } else if (requireCompleteModeInventory === PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX) {
         for (const natalStarId of FULL_93_NATAL_STAR_IDS) {
             if (!rawStarLocations.has(natalStarId)) {
-                return { ok: false, reasonCode: 'INCOMPLETE_CHART_STAR_INVENTORY' };
+                return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_CHART_STAR_INVENTORY' };
             }
         }
     }
@@ -556,6 +598,18 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
             });
         }
         chart = chartSnap.value;
+        if (isChartCalendarBoundaryUncertain(chart, options)) {
+            return deepFreeze({
+                ok: false,
+                status: 'UNRESOLVED',
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
         if (isPlainRecord(chart.lunar) && chart.lunar.canIndex !== rawBirthYearStemIndex) {
             return deepFreeze({
                 ok: false,
@@ -568,18 +622,114 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
                 proseAllowed: false,
             });
         }
+    } else if (isChartCalendarBoundaryUncertain(null, options)) {
+        return deepFreeze({
+            ok: false,
+            status: 'UNRESOLVED',
+            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+            interpretationAllowed: false,
+            proseAllowed: false,
+        });
     }
 
     const canDanIndex = (rawBirthYearStemIndex * 2 + 2) % 10;
+    if (chart?.palaces !== undefined && chart?.palaces !== null) {
+        if (!Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
+            return deepFreeze({
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
+    }
     const chartPalaces = Array.isArray(chart?.palaces) ? chart.palaces : null;
-    const menhFromPalaces = chartPalaces?.find((p) => isPlainRecord(p) && p.functionId === 'menh')?.branchId;
-    const menhBranchId = Number.isInteger(chart?.menhBranchId)
-        ? chart.menhBranchId
-        : Number.isInteger(menhFromPalaces)
-          ? menhFromPalaces
-          : 3;
-
-    if (!Number.isInteger(menhBranchId) || menhBranchId < 1 || menhBranchId > 12) {
+    const menhCandidates = new Set();
+    if (options.menhBranchId !== undefined) {
+        if (!Number.isInteger(options.menhBranchId) || options.menhBranchId < 1 || options.menhBranchId > 12) {
+            return deepFreeze({
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
+        menhCandidates.add(options.menhBranchId);
+    }
+    if (chart?.menhBranchId !== undefined && chart?.menhBranchId !== null) {
+        if (!Number.isInteger(chart.menhBranchId) || chart.menhBranchId < 1 || chart.menhBranchId > 12) {
+            return deepFreeze({
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
+        menhCandidates.add(chart.menhBranchId);
+    }
+    if (chartPalaces !== null) {
+        const seenBranchIds = new Set();
+        let menhCount = 0;
+        for (const p of chartPalaces) {
+            if (!isPlainRecord(p) || !Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12 || seenBranchIds.has(p.branchId)) {
+                return deepFreeze({
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                    publication: 'WITHHELD',
+                    editorialRelease: 'WITHHELD',
+                    temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                    interpretationAllowed: false,
+                    proseAllowed: false,
+                });
+            }
+            seenBranchIds.add(p.branchId);
+            if (p.functionId !== undefined && (!FUNCTION_ID_SET.has(p.functionId))) {
+                return deepFreeze({
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                    publication: 'WITHHELD',
+                    editorialRelease: 'WITHHELD',
+                    temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                    interpretationAllowed: false,
+                    proseAllowed: false,
+                });
+            }
+            if (p.functionId === 'menh') {
+                menhCount += 1;
+                menhCandidates.add(p.branchId);
+            }
+        }
+        if (chartPalaces.some((p) => p.functionId !== undefined) && menhCount !== 1) {
+            return deepFreeze({
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
+    }
+    if (menhCandidates.size > 1 || (chart !== null && menhCandidates.size === 0)) {
         return deepFreeze({
             ok: false,
             status: 'BLOCKED',
@@ -591,6 +741,7 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
             proseAllowed: false,
         });
     }
+    const menhBranchId = menhCandidates.size === 1 ? [...menhCandidates][0] : 3;
 
     const naive12BranchHits = [];
     const canonicalDanToHoiHits = [];
@@ -601,10 +752,20 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
         const stemName = THIEN_CAN[canIndex];
         const forwardIdx = (((branchId - menhBranchId) % 12) + 12) % 12;
         const chartPalace = chartPalaces?.find((p) => isPlainRecord(p) && p.branchId === branchId);
-        const functionId =
-            typeof chartPalace?.functionId === 'string' && FUNCTION_ID_SET.has(chartPalace.functionId)
-                ? chartPalace.functionId
-                : PALACE_FUNCTION_ORDER[forwardIdx];
+        const expectedFunctionId = PALACE_FUNCTION_ORDER[forwardIdx];
+        if (chartPalace?.functionId !== undefined && chartPalace.functionId !== expectedFunctionId) {
+            return deepFreeze({
+                ok: false,
+                status: 'BLOCKED',
+                reasonCode: 'INCOMPLETE_OR_INVALID_CHART',
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
+        const functionId = expectedFunctionId;
         const expectedFullCanChi = `${stemName[0]}.${DIA_CHI[branchId]}`;
         if (
             chartPalace?.fullCanChi !== undefined &&
@@ -903,6 +1064,30 @@ export function computeFlyingTransformation(rawParams) {
 
     const chartCheck = validateChartStructureAndStems(chart);
     if (!chartCheck.ok) {
+        if (chartCheck.status === 'UNRESOLVED') {
+            return deepFreeze({
+                edgeId: `phi_hoa:UNRESOLVED:${chartCheck.reasonCode}`,
+                fromBranchId,
+                fromFunctionId: null,
+                palaceStemIndex,
+                palaceStemName: THIEN_CAN[palaceStemIndex],
+                slot,
+                hoaType: HOA_SLOT_TO_SHORT[slot],
+                carrierStarId: null,
+                toBranchId: null,
+                toFunctionId: null,
+                tuHoaAxis: 'NONE',
+                d3CrossProfileDeterminate: false,
+                targetAuxiliaryMetadata: null,
+                status: 'UNRESOLVED',
+                reasonCode: chartCheck.reasonCode,
+                mode,
+                tuHoaProfileId,
+                publication: 'WITHHELD',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
         return blockedEdge(chartCheck.reasonCode, {
             fromBranchId,
             palaceStemIndex,
@@ -1097,7 +1282,7 @@ export function buildPhiHoaGraph(rawChart, rawOptions = {}) {
     const blockedGraph = (reasonCode, extra = {}) =>
         deepFreeze({
             ok: false,
-            status: 'BLOCKED',
+            status: extra.status ?? 'BLOCKED',
             reasonCode,
             mode: extra.mode ?? null,
             schoolMode: extra.schoolMode ?? null,
@@ -1170,14 +1355,17 @@ export function buildPhiHoaGraph(rawChart, rawOptions = {}) {
     const chart = chartSnap.value;
 
     const { mode, schoolMode, tuHoaProfileId, profileKind } = modeCheck;
+    if (isChartCalendarBoundaryUncertain(chart, options)) {
+        return blockedGraph('LUNAR_YEAR_BOUNDARY_UNCERTAIN', { ...modeCheck, status: 'UNRESOLVED' });
+    }
     const chartCheck = validateChartStructureAndStems(chart, { requireCompleteModeInventory: mode });
     if (!chartCheck.ok) {
-        return blockedGraph(chartCheck.reasonCode, modeCheck);
+        return blockedGraph(chartCheck.reasonCode, { ...modeCheck, status: chartCheck.status ?? 'BLOCKED' });
     }
 
     const laiNhanRes = resolvePalaceStemsAndLaiNhan(chartCheck.birthYearStemIndex, chart, {});
     if (!laiNhanRes.ok) {
-        return blockedGraph(laiNhanRes.reasonCode, modeCheck);
+        return blockedGraph(laiNhanRes.reasonCode, { ...modeCheck, status: laiNhanRes.status ?? 'BLOCKED' });
     }
 
     const strictDisputeMode = options.strictDisputeMode === true;
@@ -1449,11 +1637,15 @@ export function traceKyChuyenKyFromEdges(rawEdges, startBranchId, maxHops = 12) 
     const edges = snap.value;
     const kyBySource = new Map();
     for (const e of edges) {
+        const starOk =
+            e?.edgeStatus !== 'RESOLVED' ||
+            (typeof e?.starId === 'string' && FULL_93_NATAL_SET.has(e.starId));
         if (
             !isPlainRecord(e) ||
             !Number.isInteger(e.sourceBranchId) ||
             e.sourceBranchId < 1 ||
             e.sourceBranchId > 12 ||
+            !starOk ||
             (e.edgeStatus === 'RESOLVED' &&
                 (!Number.isInteger(e.targetBranchId) || e.targetBranchId < 1 || e.targetBranchId > 12))
         ) {
@@ -1616,16 +1808,24 @@ export function detectPhiHoaStructuralPatterns(rawGraph) {
         });
     }
 
+    const VALID_HOA_TYPES = new Set(['LOC', 'QUYEN', 'KHOA', 'KY']);
     const seenPair = new Set();
     for (const e of graph.edges) {
+        const resolvedValid =
+            e?.edgeStatus !== 'RESOLVED' ||
+            (Number.isInteger(e.targetBranchId) &&
+                e.targetBranchId >= 1 &&
+                e.targetBranchId <= 12 &&
+                typeof e.starId === 'string' &&
+                FULL_93_NATAL_SET.has(e.starId));
         if (
             !isPlainRecord(e) ||
             !Number.isInteger(e.sourceBranchId) ||
             e.sourceBranchId < 1 ||
             e.sourceBranchId > 12 ||
             typeof e.hoaType !== 'string' ||
-            (e.edgeStatus === 'RESOLVED' &&
-                (!Number.isInteger(e.targetBranchId) || e.targetBranchId < 1 || e.targetBranchId > 12))
+            !VALID_HOA_TYPES.has(e.hoaType) ||
+            !resolvedValid
         ) {
             return deepFreeze({
                 ok: false,
@@ -1635,6 +1835,24 @@ export function detectPhiHoaStructuralPatterns(rawGraph) {
                 interpretationAllowed: false,
                 proseAllowed: false,
             });
+        }
+        if (e.edgeStatus === 'RESOLVED' && e.tuHoaAxis !== undefined) {
+            const expectedAxis =
+                e.targetBranchId === e.sourceBranchId
+                    ? 'LY_TAM'
+                    : e.targetBranchId === opposite17(e.sourceBranchId)
+                      ? 'HUONG_TAM'
+                      : 'NONE';
+            if (e.tuHoaAxis !== expectedAxis) {
+                return deepFreeze({
+                    ok: false,
+                    status: 'BLOCKED',
+                    reasonCode: 'INVALID_PHI_HOA_GRAPH',
+                    publication: 'WITHHELD',
+                    interpretationAllowed: false,
+                    proseAllowed: false,
+                });
+            }
         }
         const pairKey = `${e.sourceBranchId}:${e.hoaType}`;
         if (seenPair.has(pairKey)) {
@@ -1651,8 +1869,8 @@ export function detectPhiHoaStructuralPatterns(rawGraph) {
     }
 
     const resolved = graph.edges.filter((e) => e.edgeStatus === 'RESOLVED');
-    const lyTam = resolved.filter((e) => e.tuHoaAxis === 'LY_TAM');
-    const huongTam = resolved.filter((e) => e.tuHoaAxis === 'HUONG_TAM');
+    const lyTam = resolved.filter((e) => e.targetBranchId === e.sourceBranchId);
+    const huongTam = resolved.filter((e) => e.targetBranchId === opposite17(e.sourceBranchId));
     const locXuat = lyTam.filter((e) => e.hoaType === 'LOC');
 
     const lyTamKeySet = new Set(lyTam.map((e) => `${e.sourceBranchId}:${e.hoaType}`));

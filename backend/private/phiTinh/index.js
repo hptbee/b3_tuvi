@@ -76,3 +76,22 @@ export {
     opposite17,
     validateTemporalPhiTinhAuthority,
 } from './temporalAndThreePlate.js';
+
+export {
+    ALL_CROSS_SCHOOL_PROFILE_IDS,
+    B3_PINNED_PROFILE_IDS,
+    COMPLETE_CROSS_SCHOOL_PROFILE_IDS,
+    D7_LOCKED_CONVENTIONS,
+    EXTENDED_COMPARATIVE_PROFILE_IDS,
+    EXTENDED_TU_HOA_PROFILES,
+    NON_NATAL_BLOCKED_LAYERS,
+    STEM_VARIANT_CLASSIFICATION,
+    WAVE12_GOVERNANCE_LOCKS,
+    WAVE12_TU_HOA_MATRIX_SCHEMA,
+    analyzeLaiNhanFlyingGeometryAcrossProfiles,
+    auditConflictingTuHoaProfileDefinitions,
+    compareChartTuHoaPlacementsAcrossProfiles,
+    evaluateNatalVsTemporalBoundaryLock,
+    evaluateWave12CrossSchoolTuHoaSuite,
+    inspectCrossSchoolTuHoaStemMatrix,
+} from './crossSchoolTuHoaMatrixExt.js';
