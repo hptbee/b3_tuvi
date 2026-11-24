@@ -1,0 +1,1673 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-r1-w1-j2-palace-and-ring-clauses",
+  "campaign": "supporting-150-expansion-anti3",
+  "wave": "supporting-wave12-candidates",
+  "ownerTrack": "Track B (sup-candidate-author)",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPSET/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPSET/1#SUP-SHA"
+  ],
+  "candidateCount": 10,
+  "distinctCellCount": 10,
+  "candidates": [
+    {
+      "unitId": "P2:thien_hinh:quan_loc:1",
+      "starId": "thien_hinh",
+      "palace": "quan_loc",
+      "cell": "thien_hinh:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "thien_hinh",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 226,
+        "endLine": 226,
+        "lineSha256": "e6d9dfc907728cb4833d61e756dc01ff5d2fd7b4e6beb5aebc7c88c850363b3b",
+        "clause": "刑殺同廉貞於官祿枷杻難逃",
+        "clauseSha256": "3a6d6d956d93df63e946d09e71dbeb61d05c41620e71a9cbef2578fe246c4e94",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Thái Vi Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Hình Sát đồng Liêm Trinh ư Quan Lộc, gia nữu nan đào” luận rằng khi Thiên Hình cùng sát tinh và Liêm Trinh đồng tụ tại cung Quan Lộc thì cổ thư cảnh báo dễ vướng họa gông cùm hình pháp theo bối cảnh quan chế thời xưa."
+        ],
+        "conditionVi": "Thiên Hình tọa thủ tại cung Quan Lộc. Câu phú nêu đồng thời cụm Hình – Sát và chính tinh Liêm Trinh tại cung Quan Lộc (trong bản quyển 5 Thông Nguyên còn có dị bản viết “Liêm Trinh Dương Sát”).",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về tổ hợp Liêm Trinh cùng sát tinh đi kèm và đối chiếu dị bản “Hình Sát” với “Dương Sát” tại cung Quan Lộc.",
+        "cautionVi": "“Gia nữu nan đào” là hình ảnh gông cùm trong hình luật phong kiến dùng làm ước lệ cảnh báo trong bài phú cổ, không phải dự báo pháp lý cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Thiên Hình tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Thiên Hình nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Thiên Hình xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Thiên Hình tại cung Quan Lộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo Thái Vi Phú trong bản khắc cổ đời Minh, khi Hình và Sát đi cùng Liêm Trinh tại cung Quan Lộc thì sách cổ cảnh báo họa gông cùm hình ngục khó tránh theo bối cảnh quan trường xưa."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Thái Vi Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Hình Sát đồng Liêm Trinh ư Quan Lộc, gia nữu nan đào” luận rằng khi Thiên Hình cùng sát tinh và Liêm Trinh đồng tụ tại cung Quan Lộc thì cổ thư cảnh báo dễ vướng họa gông cùm hình pháp theo bối cảnh quan chế thời xưa.",
+          "sourceLocator": "NAJ_W1:w1_gusui_G.txt:226",
+          "sourceClause": "刑殺同廉貞於官祿枷杻難逃"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "85c3363f6fa14ede6c93984ba82f55fab6636e68d83846e9719eba9d3f799d31",
+        "conditionVi": "41a3ef5cd74b4ae9b42521b694f6378a79df67d47402df16d9b8c416e1ada120",
+        "exclusionVi": "8548b558270b69b612c9e53faaaf654352a56bce70fbfdceb42c541f31641e02",
+        "cautionVi": "3f534582ded991062d8c715325cbfb82ff52d3df72ac37ae98b27bfb16f7c63b",
+        "detailVi": "57abee30178079ff73181e1f0dd2c40b704db77cf02bb6993cd598cb17d136a9",
+        "relationNoticeVi": "aa1b9cd439f554d37627f0bf673a151f449d3f8abef0b2262c081dc95f861b6c",
+        "attributionVi": "2300448dd546c4f131ed6f1ec21ee33c1f616ecefbd0423ac029a99c19cc1562",
+        "sourceDisclosureVi": "e268de416a066f36f347ccceb25c33772afbd4b68ce699ea3b69891bdf3f45e8"
+      },
+      "paragraphSha256List": [
+        "23928e5f2bf1b8b3179534b35daee2fec041993c5ac2c306633dbd7639b95f9b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:thien_hinh:quan_loc:1",
+          "starId": "thien_hinh",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "thien_hinh"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_TAIWEI_HINH_SAT_LIEM_TRINH_AT_QUAN_LOC_SCOPE",
+                "reason": "W1_TAIWEI_HINH_SAT_LIEM_TRINH_AT_QUAN_LOC_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_LIEM_TRINH_AND_SHA_SET",
+          "HINH_STAR_VS_KINH_DUONG_HOA_HINH_IDENTITY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "thien_hinh",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Quan Lộc, không tự tính lặp bản thân sao chủ Thiên Hình."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 18,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_TAIWEI_HINH_SAT_LIEM_TRINH_AT_QUAN_LOC_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hinh@quan_loc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:thien_hinh:thien_di:1",
+      "starId": "thien_hinh",
+      "palace": "thien_di",
+      "cell": "thien_hinh:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "thien_hinh",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 226,
+        "endLine": 227,
+        "lineSpan": "226-227",
+        "lineSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+        "clause": "官府加刑殺於遷移離鄉\n6 遭配",
+        "clauseSha256": "a2223c8342064f6138c8893879fc6c6a557a808ad16ef386ffa08db2bdb43375",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Thái Vi Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Quan Phủ gia Hình Sát ư Thiên Di, ly hương tao phối” luận rằng khi tại cung Thiên Di có sao Quan Phủ gia thêm Thiên Hình và sát tinh thì cổ thư cảnh báo dễ phải rời xa quê quán hoặc vướng họa lưu đày theo cổ lệ."
+        ],
+        "conditionVi": "Thiên Hình tọa thủ tại cung Thiên Di. Câu phú đòi hỏi sự phối hợp giữa Quan Phủ, Thiên Hình và sát tinh tại cung Thiên Di, đồng thời cần phân định định danh sao Quan Phủ đi kèm.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về tổ hợp đồng hội giữa Thiên Hình, Quan Phủ và nhóm sát tinh tại cung Thiên Di.",
+        "cautionVi": "“Ly hương tao phối” là thuật ngữ lưu đày thời cổ đại trong bài phú, mang tính tư liệu văn bản lịch sử và không cấu thành dự đoán pháp lý hay di cư cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Thiên Hình tại cung Thiên Di; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Thiên Hình nằm ngay tại cung Thiên Di; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Thiên Hình xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Thái Vi Phú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 1).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Thiên Hình tại cung Thiên Di, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo Thái Vi Phú trong bản khắc cổ đời Minh, khi Quan Phủ gia thêm Hình Sát tại cung Thiên Di thì sách cổ cảnh báo cảnh lìa quê hương hoặc vướng án lưu đày theo bối cảnh xưa."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Thái Vi Phú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu “Quan Phủ gia Hình Sát ư Thiên Di, ly hương tao phối” luận rằng khi tại cung Thiên Di có sao Quan Phủ gia thêm Thiên Hình và sát tinh thì cổ thư cảnh báo dễ phải rời xa quê quán hoặc vướng họa lưu đày theo cổ lệ.",
+          "sourceLocator": "NAJ_W1:w1_gusui_G.txt:226-227",
+          "sourceClause": "官府加刑殺於遷移離鄉\n6 遭配"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "83ea693482588855ec157f6ff47d89882f75f81471abe44e87f7b34295e0a21a",
+        "conditionVi": "299f27f9be6d19a064d9b628fa549b7c75f4b0bf8e8f86392d81e37bfefd3019",
+        "exclusionVi": "70439f97ffa477453fec1374c6d8e27e50a8396d6e3f0b03b8f9473c8677a5d6",
+        "cautionVi": "63b29e3a0d74aeb9cd54c99b085b3d6e14bfdb3424f5b124696a3cdc417ac5e7",
+        "detailVi": "20303fb552656eeb75a27738c10ac67a404581f2d3fbbf76d190cbbd7f6bd09c",
+        "relationNoticeVi": "b845ccdc43eca817ecb9db75ab244dc62f0d3428dfceaf3163bd8476d4014570",
+        "attributionVi": "2300448dd546c4f131ed6f1ec21ee33c1f616ecefbd0423ac029a99c19cc1562",
+        "sourceDisclosureVi": "a1cabb2d923b30f3146c8e7db6306be237e83a85645951ffd3a5f14ce8fc73a5"
+      },
+      "paragraphSha256List": [
+        "0ed4145c5eb20cc597df3e97a9926992e634ea2a97931d91d600338c9836828b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:thien_hinh:thien_di:1",
+          "starId": "thien_hinh",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "thien_hinh"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_TAIWEI_QUAN_PHU_HINH_SAT_AT_THIEN_DI_SCOPE",
+                "reason": "W1_TAIWEI_QUAN_PHU_HINH_SAT_AT_THIEN_DI_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_QUAN_PHU_AND_SHA_SET",
+          "QUAN_PHU_STAR_RING_IDENTITY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "thien_hinh",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Thiên Di, không tự tính lặp bản thân sao chủ Thiên Hình."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 22,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_TAIWEI_QUAN_PHU_HINH_SAT_AT_THIEN_DI_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:thien_hinh@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tang_mon:menh:1",
+      "starId": "tang_mon",
+      "palace": "menh",
+      "cell": "tang_mon:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "tang_mon",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 169,
+        "endLine": 170,
+        "lineSpan": "169-170",
+        "lineSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+        "clause": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕",
+        "clauseSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), tiếp nối khổ phú về Cự Môn và Hóa Kỵ ở Vận, Thân, Mệnh, Hạn, câu “Điếu Khách Tang Môn hựu tương ngộ, quản giáo tai bệnh lưỡng tương công” cùng lời chú nêu rõ Tang Môn – Điếu Khách vốn chủ về hình hiếu, khi hội cùng Hóa Kỵ thì dễ sinh tai ương bệnh tật; nếu không gặp thêm Thất Sát, Thiên Hình, Kình Dương thì mức độ hình khắc giảm nhẹ hơn."
+        ],
+        "conditionVi": "Tang Môn tọa thủ tại cung Mệnh. Khổ phú đặt trong mạch Cự Môn – Hóa Kỵ giao hội tại Vận, Thân, Mệnh, Hạn, kết hợp thêm cặp Tang Môn – Điếu Khách và xét sự có mặt của Thất Sát, Hình, Nhẫn.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị tách phạm vi cung Mệnh khỏi khổ phú ghép Vận – Thân – Mệnh – Hạn và quy ước hội Tang Môn – Điếu Khách cùng Cự Môn, Hóa Kỵ.",
+        "cautionVi": "Đây là lời phú và lời chú cổ truyền về tượng sao Tang – Điếu, mang tính tư liệu văn bản lịch sử và không phải chẩn đoán bệnh lý hay dự báo tang chế cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tang Môn tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tang Môn nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tang Môn xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Cốt Tủy Phú kèm lời chú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 2).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tang Môn tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ đời Minh, trong khổ thơ về Cự Môn – Hóa Kỵ tại Vận, Thân, Mệnh, Hạn, nếu lại gặp Điếu Khách và Tang Môn hội hợp thì tai ương bệnh tật cùng lúc tấn công; lời chú giải thích Tang – Điếu vốn chủ hình hiếu tang chế, dù không gặp Thất Sát hay Hình Nhẫn thì vẫn khó tránh tai bệnh khi đi cùng Hóa Kỵ."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), tiếp nối khổ phú về Cự Môn và Hóa Kỵ ở Vận, Thân, Mệnh, Hạn, câu “Điếu Khách Tang Môn hựu tương ngộ, quản giáo tai bệnh lưỡng tương công” cùng lời chú nêu rõ Tang Môn – Điếu Khách vốn chủ về hình hiếu, khi hội cùng Hóa Kỵ thì dễ sinh tai ương bệnh tật; nếu không gặp thêm Thất Sát, Thiên Hình, Kình Dương thì mức độ hình khắc giảm nhẹ hơn.",
+          "sourceLocator": "NAJ_W1:w1_gusui_G.txt:169-170",
+          "sourceClause": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "e188edbc664ab68f82e571985247f9950339a7ca848e1b48c838a3277537cd2f",
+        "conditionVi": "8cdad39b0a57b5337c305d5ad699402dd43b652a147eb3f5a1f129d07e69bf5d",
+        "exclusionVi": "80edf84fa3d1690db5c5dc238858b7b7f51c60d081bfaea5ce91af85d71aa518",
+        "cautionVi": "cecf949c43b07606c0fbbf048a81abe639b0e5746b0d26512dba40d7d427f1e1",
+        "detailVi": "4365fce91e2108ac02041bb08dbec8513d67277fdf097cde572a95cb0ecb80c0",
+        "relationNoticeVi": "d4c83066bb6defb885756fce347694c878af986cfb88239ef424f2980a51d347",
+        "attributionVi": "0363dec413e28801535a1f0c7494cebbf79637fcde7f9caff6f4567874664d25",
+        "sourceDisclosureVi": "08f89ecd881c8dab378d8b1090569aa65e002242937fff66a0307177f1f3a70c"
+      },
+      "paragraphSha256List": [
+        "7ce57bef4c57a106f3f191b4ed6714b9ede53c90d4d8b60ff43d5bcffbd3a633"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tang_mon:menh:1",
+          "starId": "tang_mon",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "tang_mon"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE",
+                "reason": "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_CU_MON_HOA_KY_AND_DIEU_KHACH",
+          "SHEN_MING_XIAN_STANZA_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tang_mon",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Tang Môn."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 10,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tang_mon@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dieu_khach:menh:1",
+      "starId": "dieu_khach",
+      "palace": "menh",
+      "cell": "dieu_khach:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dieu_khach",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "fileLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "line": 169,
+        "endLine": 170,
+        "lineSpan": "169-170",
+        "lineSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+        "clause": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕",
+        "clauseSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), trong khổ phú luận Vận, Thân, Mệnh, Hạn gặp Cự Môn và Hóa Kỵ, câu “Điếu Khách Tang Môn hựu tương ngộ, quản giáo tai bệnh lưỡng tương công” giải thích rằng Điếu Khách và Tang Môn vốn chủ hình hiếu, khi gặp Hóa Kỵ thì dễ phát sinh tai bệnh, còn nếu không gặp Thất Sát, Hình, Nhẫn thì có thể giảm nhẹ phần hình thương."
+        ],
+        "conditionVi": "Điếu Khách tọa thủ tại cung Mệnh. Khổ phú ghép Vận – Thân – Mệnh – Hạn trong mạch Cự Môn – Hóa Kỵ và xét Điếu Khách hội hợp với Tang Môn cùng các sát tinh Thất Sát, Hình, Nhẫn.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị tách phạm vi cung Mệnh khỏi khổ phú ghép Vận – Thân – Mệnh – Hạn và quy ước tổ hợp Điếu Khách – Tang Môn – Hóa Kỵ.",
+        "cautionVi": "Đây là lời phú và lời chú cổ truyền dùng để khảo chứng văn bản đời Minh, không dùng làm kết luận y tế hay vận hạn cho một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Điếu Khách tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Điếu Khách nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Điếu Khách xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Cốt Tủy Phú kèm lời chú trong Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 2).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Điếu Khách tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ đời Minh, khi Điếu Khách và Tang Môn hội gặp trong mạch Cự Môn – Hóa Kỵ ở Vận, Thân, Mệnh, Hạn thì sách cổ luận tai ương và bệnh tật cùng dồn đến, nhất là khi có Hóa Kỵ dẫn phát."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Cốt Tủy Phú kèm lời chú trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), trong khổ phú luận Vận, Thân, Mệnh, Hạn gặp Cự Môn và Hóa Kỵ, câu “Điếu Khách Tang Môn hựu tương ngộ, quản giáo tai bệnh lưỡng tương công” giải thích rằng Điếu Khách và Tang Môn vốn chủ hình hiếu, khi gặp Hóa Kỵ thì dễ phát sinh tai bệnh, còn nếu không gặp Thất Sát, Hình, Nhẫn thì có thể giảm nhẹ phần hình thương.",
+          "sourceLocator": "NAJ_W1:w1_gusui_G.txt:169-170",
+          "sourceClause": "9 吊客喪門又相遇管教災病兩相攻\n10 〔夫吊客喪門本主刑孝但不逢七殺刑刄猶或可免若災 / 病則必有也況忌星最能生疾〕"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "e38696b0da8a258c48fae6e381c77e9542f41439a1d283335fcc1fdf470511b7",
+        "conditionVi": "2c60b2b6e26d1035d50ccc8c70145ad1728697933e5724333fecc5780ec37035",
+        "exclusionVi": "c230d938efd7f071307993ec31f80dafe2b0eeee52df167dfc74e3f7da7991cc",
+        "cautionVi": "3c64865d995806dbbf001e2835617851d752e6187f8e5efdc19bafae20d9e175",
+        "detailVi": "906770ae0fda6f6d142b6765401b6bc489ac2c1798373005d1462d919e5cd325",
+        "relationNoticeVi": "66f8d0aa8f8f39fe0e76bf9122436c5dcfdaa2d803b629ffe9e82b63b6e19e9d",
+        "attributionVi": "0363dec413e28801535a1f0c7494cebbf79637fcde7f9caff6f4567874664d25",
+        "sourceDisclosureVi": "90d2686951bf26fc59cfe3392ec6ad73add09803c0ba4eadd5871d1e9342d443"
+      },
+      "paragraphSha256List": [
+        "c177c9c5812c0d7187ffc9cdc9a7f65507326d1eb68eedc9dc4cabd1681af763"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dieu_khach:menh:1",
+          "starId": "dieu_khach",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dieu_khach"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE",
+                "reason": "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_CU_MON_HOA_KY_AND_TANG_MON",
+          "SHEN_MING_XIAN_STANZA_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dieu_khach",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Điếu Khách."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 18,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dieu_khach@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dai_hao:tat_ach:1",
+      "starId": "dai_hao",
+      "palace": "tat_ach",
+      "cell": "dai_hao:tat_ach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dai_hao",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+        "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+        "line": 149,
+        "endLine": 149,
+        "lineSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+        "clause": "疾厄擎羊冲耗使　折傷肢躰不和平",
+        "clauseSha256": "b31b6b6f45e3713942a24bad835d0e988f9ffe77293626a83fb3f6a99bfc9690",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Luận định nhân phá tướng (Thập Tứ Tinh) trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” luận rằng tại cung Tật Ách khi có Kình Dương và sao Hao xung hội cùng Thiên Sứ thì sách cổ cảnh báo dễ bị tổn thương tay chân, cơ thể kém phần an hòa."
+        ],
+        "conditionVi": "Đại Hao tọa thủ tại cung Tật Ách. Câu thơ gắn chữ “Hao” trong cụm “Hao Sứ” với Kình Dương và Thiên Sứ tại cung Tật Ách, cần phân định Đại Hao / Tiểu Hao và cơ chế “xung Hao Sứ”.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ “Hao” trong cụm “Hao Sứ” và quy ước quan hệ xung hội với Kình Dương, Thiên Sứ tại cung Tật Ách.",
+        "cautionVi": "Đây là diễn đạt thi ca cổ truyền về chứng trạng thân thể khi gặp sát tinh, không phải chẩn đoán y khoa hay nhận định chấn thương đối với một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đại Hao tại cung Tật Ách; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đại Hao nằm ngay tại cung Tật Ách; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đại Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 2, mục Luận định nhân phá tướng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đại Hao tại cung Tật Ách, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo mục Luận định nhân phá tướng trong bản khắc cổ đời Minh, câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” cảnh báo dấu hiệu va chạm tổn thương tay chân, thân thể kém yên ổn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo mục Luận định nhân phá tướng (Thập Tứ Tinh) trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” luận rằng tại cung Tật Ách khi có Kình Dương và sao Hao xung hội cùng Thiên Sứ thì sách cổ cảnh báo dễ bị tổn thương tay chân, cơ thể kém phần an hòa.",
+          "sourceLocator": "NAJ_W1:w1_shisi_A.txt:149",
+          "sourceClause": "疾厄擎羊冲耗使　折傷肢躰不和平"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "b6682c1838b8b0f04f0f5c082b22c2c8524298464e47ae2f8c090cabfbecc103",
+        "conditionVi": "82d6f7debb906ca803b30f34bdd5350230116e0370aca5bcd7ed03b842070daa",
+        "exclusionVi": "9ed5e0417ec7fb5c7ee3fc885b09abafd22db3c86e799abd12853d4da073a6c5",
+        "cautionVi": "8474c72f11841bf8e8405b0c1249e0e3c9a8b6657312f2f640007e0779c313cb",
+        "detailVi": "1eb85ee3f2fe7d9b41de4357c0d7a81d70264a847099116f15adc26b30471227",
+        "relationNoticeVi": "94ab20534d56748ac4623555d54cc53f13b23eab82e30814455ec84a9d5aa343",
+        "attributionVi": "ad7e775b437c37c0d6da2e371afbb83ce49e3db688b00a4faff413f4afdcf327",
+        "sourceDisclosureVi": "9af747667e09ef554dbbadb38b59e3c7fdec87cff140406841e9db25f4ce9487"
+      },
+      "paragraphSha256List": [
+        "edf6076e83271b075e882032fd918cc54464e6ad3224ec8655e59e5305f25c3f"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dai_hao:tat_ach:1",
+          "starId": "dai_hao",
+          "palace": "tat_ach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE",
+                "reason": "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_KINH_DUONG_AND_THIEN_SU",
+          "HAO_IDENTITY_AND_XUNG_BOUNDARY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dai_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tật Ách, không tự tính lặp bản thân sao chủ Đại Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 8,
+              "gender": -1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dai_hao@tat_ach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:tat_ach:1",
+      "starId": "tieu_hao",
+      "palace": "tat_ach",
+      "cell": "tieu_hao:tat_ach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "tat_ach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+        "fileLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+        "line": 149,
+        "endLine": 149,
+        "lineSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+        "clause": "疾厄擎羊冲耗使　折傷肢躰不和平",
+        "clauseSha256": "b31b6b6f45e3713942a24bad835d0e988f9ffe77293626a83fb3f6a99bfc9690",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo mục Luận định nhân phá tướng (Thập Tứ Tinh) trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” nêu trường hợp cung Tật Ách có Kình Dương cùng cụm “Hao Sứ” xung hội, chủ về chi thể dễ chịu tổn thương và kém phần an ổn theo quan niệm xưa."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Tật Ách. Chữ “Hao” trong cụm “Hao Sứ” tại cung Tật Ách có thể chỉ Tiểu Hao hoặc Đại Hao đi cùng Kình Dương và Thiên Sứ.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định Tiểu Hao với Đại Hao trong cụm “Hao Sứ” và quy ước điều kiện Kình Dương xung hội tại cung Tật Ách.",
+        "cautionVi": "Đây là lời thơ cổ phản ánh cách luận truyền thống trong sách xưa, mang tính tư liệu văn bản và không phải kết luận y khoa về sức khỏe cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Tật Ách; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Tật Ách; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 2, mục Luận định nhân phá tướng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Tật Ách, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo mục Luận định nhân phá tướng trong bản khắc cổ đời Minh, câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” cảnh báo dấu hiệu tổn thương chi thể, thân thể kém phần yên ổn."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo mục Luận định nhân phá tướng (Thập Tứ Tinh) trong bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh), câu thơ “Tật Ách Kình Dương xung Hao Sứ, chiết thương chi thể bất hòa bình” nêu trường hợp cung Tật Ách có Kình Dương cùng cụm “Hao Sứ” xung hội, chủ về chi thể dễ chịu tổn thương và kém phần an ổn theo quan niệm xưa.",
+          "sourceLocator": "NAJ_W1:w1_shisi_A.txt:149",
+          "sourceClause": "疾厄擎羊冲耗使　折傷肢躰不和平"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "0eab8eeaf8af4daa54b988967b800ab1cad3d891cc31295290f85a15072ad376",
+        "conditionVi": "cf8775dba5e34a5717f4b01d2b2adcd42a556d4c18b5297d34fd7caa44bc3997",
+        "exclusionVi": "8b36559e866682009364740c15dfd4ee0c1eded407c9a7a6ecd0a3ce042f49f5",
+        "cautionVi": "04c381c14a7ab6652210eedca1a826bd97d4a499948d5a157a47c7e538d794df",
+        "detailVi": "afabe5e0740f7f4b83e0c0cbf32d81d26e15352f3cb4c5edd1eec54622b3d2d6",
+        "relationNoticeVi": "41f8ae5489dfbbe213b0168ba9c07db55829b9a580e3e16fdc2f0b03f3218e9b",
+        "attributionVi": "ad7e775b437c37c0d6da2e371afbb83ce49e3db688b00a4faff413f4afdcf327",
+        "sourceDisclosureVi": "e5e9f5acd6749cb5c93349ff8a53c80a4df980cce19d41d9305e25e617a30600"
+      },
+      "paragraphSha256List": [
+        "4c7fc6cc92b245cc1d71cbbaceaff9843f3ce01d7934b495ece498be71d2c0ea"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:tat_ach:1",
+          "starId": "tieu_hao",
+          "palace": "tat_ach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE",
+                "reason": "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_KINH_DUONG_AND_THIEN_SU",
+          "HAO_IDENTITY_AND_XUNG_BOUNDARY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tật Ách, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 8,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_SHISI_TAT_ACH_KINH_DUONG_XUNG_HAO_SU_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 8,
+            "branchName": "Mùi",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@tat_ach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dai_hao:menh:1",
+      "starId": "dai_hao",
+      "palace": "menh",
+      "cell": "dai_hao:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dai_hao",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 528,
+        "endLine": 528,
+        "lineSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+        "clause": "如遇羊陀耗使空劫，聽說貽累，官災貶謫。",
+        "clauseSha256": "558d121428c8547e4f47460c9f8ef093ba64ad9275d85e88e574774926676ed5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục luận sao Hóa Quyền), khi Hóa Quyền thủ Thân Mệnh hoặc hành hạn mà gặp nhóm Kình Dương, Đà La, cụm Hao – Sứ và Địa Không – Địa Kiếp thì sách cổ luận dễ chịu lời gièm pha liên lụy, dẫn đến quan tai hoặc biếm trích theo bối cảnh quan trường xưa."
+        ],
+        "conditionVi": "Đại Hao tọa thủ tại cung Mệnh. Câu nguồn nằm trong bài luận Hóa Quyền thủ Thân Mệnh / đại tiểu hạn và dùng cụm viết tắt “Hao Sứ” đi cùng Kình, Đà, Không, Kiếp.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ “Hao” trong cụm “Hao Sứ”, tách phạm vi Thân Mệnh với vận hạn và quy ước tổ hợp Hóa Quyền đi kèm.",
+        "cautionVi": "“Quan tai biếm trích” là thuật ngữ chỉ việc giáng chức trong quan chế thời xưa, mang tính tư liệu văn bản cổ và không phải lời dự đoán sự nghiệp chắc chắn.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đại Hao tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đại Hao nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đại Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục luận sao Hóa Quyền.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đại Hao tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Trong mục Hóa Quyền thủ Thân Mệnh và vận hạn ở quyển 2, nếu gặp Kình Dương, Đà La, Hao, Sứ và Không, Kiếp thì sách cổ luận dễ bị lời gièm pha liên lụy, vướng quan tai giáng chức."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục luận sao Hóa Quyền), khi Hóa Quyền thủ Thân Mệnh hoặc hành hạn mà gặp nhóm Kình Dương, Đà La, cụm Hao – Sứ và Địa Không – Địa Kiếp thì sách cổ luận dễ chịu lời gièm pha liên lụy, dẫn đến quan tai hoặc biếm trích theo bối cảnh quan trường xưa.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:528",
+          "sourceClause": "如遇羊陀耗使空劫，聽說貽累，官災貶謫。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "4ecc66bf9b6b0f7374bce7ea049cf70e78e105d4883d6d44153638b24ea28e2a",
+        "conditionVi": "242c72bf34b9ad238c46fea60e03364bf62d18d6da10e2890e8b3cd62ca4828b",
+        "exclusionVi": "9878e4eca1c99b336b963b6950732f997e625214caceed1847206d9275c059bb",
+        "cautionVi": "ab35be7909c1728091d8c7d8b290bdbc7a7a345ade3c28d5c8a6140bef99692f",
+        "detailVi": "078e3129286fb89aedb5f2f2a494de3521a63d0a020f98cb5afa4df724b7072d",
+        "relationNoticeVi": "b42f9c0ab13d47364300bdde6cefe93ca882aba3a3e92be21ada4202a209f08c",
+        "attributionVi": "c6f1c8fd6391040ca41ff3b53eaf4faa69dbdb1d5a816d05fe7ec3ac46537479",
+        "sourceDisclosureVi": "e8d4043155fd09a86716e020886b30826c4465b949e94a0bb9624a81a0882273"
+      },
+      "paragraphSha256List": [
+        "19ad370db4781572d687b0d3cb91ef7328e2d8a7d8116569e421731ccfe6559e"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dai_hao:menh:1",
+          "starId": "dai_hao",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE",
+                "reason": "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+          "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dai_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Đại Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 6,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dai_hao@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:menh:1",
+      "starId": "tieu_hao",
+      "palace": "menh",
+      "cell": "tieu_hao:menh",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "menh",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 528,
+        "endLine": 528,
+        "lineSha256": "dcf9537a83afa361e41b121f341b60725958af6fbdf418400a896e87e3a75e06",
+        "clause": "如遇羊陀耗使空劫，聽說貽累，官災貶謫。",
+        "clauseSha256": "558d121428c8547e4f47460c9f8ef093ba64ad9275d85e88e574774926676ed5",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục luận sao Hóa Quyền), đoạn nói về Hóa Quyền ở Thân Mệnh và vận hạn chép rằng nếu gặp Kình Dương, Đà La, cụm Hao – Sứ cùng Địa Không – Địa Kiếp thì dễ vì lời đồn thổi gièm pha mà chịu liên lụy, sinh quan tai biếm trích."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Mệnh. Chữ “Hao” trong cụm “Dương Đà Hao Sứ Không Kiếp” dưới mục Hóa Quyền có thể quy chiếu Tiểu Hao hoặc Đại Hao trong nhóm song hao.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định Tiểu Hao với Đại Hao trong cụm “Hao Sứ” và tách bạch phạm vi Thân Mệnh với đại tiểu hạn.",
+        "cautionVi": "Đây là lời sách cổ phản ánh thuật ngữ quan trường thời phong kiến, chỉ dùng để đối chiếu văn bản và không cấu thành nhận định nghề nghiệp hay pháp lý cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Mệnh; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Mệnh; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, mục luận sao Hóa Quyền.",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Mệnh, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Trong mục Hóa Quyền thủ Thân Mệnh và vận hạn ở quyển 2, nếu gặp Kình Dương, Đà La, Hao, Sứ và Không, Kiếp thì sách cổ luận dễ bị lời gièm pha liên lụy, vướng quan tai giáng chức."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục luận sao Hóa Quyền), đoạn nói về Hóa Quyền ở Thân Mệnh và vận hạn chép rằng nếu gặp Kình Dương, Đà La, cụm Hao – Sứ cùng Địa Không – Địa Kiếp thì dễ vì lời đồn thổi gièm pha mà chịu liên lụy, sinh quan tai biếm trích.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:528",
+          "sourceClause": "如遇羊陀耗使空劫，聽說貽累，官災貶謫。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "740a3d5e730428954bed2c7611ec0df97bedc1f2f5f6b6ef769b1d1315833747",
+        "conditionVi": "439e6774e4664b792dee035021d1e220fc61994ade1e0ce38bc39406fe0bdfef",
+        "exclusionVi": "680ce3eb576bc3eb49ef0ce8ec42e1d92aba524196f072a1b297ef77c0a7329a",
+        "cautionVi": "052b363012a47a02db60d6e04d7aa2cc5033f1726450b5e8599e04e850f12b6d",
+        "detailVi": "83af657ff5ddfc3fbb3301df43e406d5d0bb816ed2a2080875265601d1a66e03",
+        "relationNoticeVi": "2af5b0d9f2e27417aab96d8d2734c790d9f822468d67c4920373f53479bd6d03",
+        "attributionVi": "c6f1c8fd6391040ca41ff3b53eaf4faa69dbdb1d5a816d05fe7ec3ac46537479",
+        "sourceDisclosureVi": "c2a6a71ede6c21c2ca76123d41de6acf8a72da775ce1a9b03441bfc523d01fae"
+      },
+      "paragraphSha256List": [
+        "a611ac7d3d134456231e8f3715c14bbb33183b963387806ca620d7148f87809f"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:menh:1",
+          "starId": "tieu_hao",
+          "palace": "menh",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE",
+                "reason": "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+          "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Mệnh, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 6,
+              "gender": -1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_528_HOA_QUYEN_HAO_SHI_SHEN_MING_XIAN_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 1,
+            "branchName": "Tí",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@menh"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dai_hao:quan_loc:1",
+      "starId": "dai_hao",
+      "palace": "quan_loc",
+      "cell": "dai_hao:quan_loc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dai_hao",
+        "functionPalaceId": "quan_loc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "line": 84,
+        "endLine": 84,
+        "lineSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513",
+        "clause": "2 破耗羊陀官祿位到處乞求",
+        "clauseSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, mục cung Quan Lộc), câu “Phá Hao Dương Đà Quan Lộc vị, đáo xứ khất cầu” (tương ứng câu “Hao cư Lộc vị duyên đồ khất thực” trong Thái Vi Phú) luận rằng khi cung Quan Lộc có Phá Quân, sao Hao cùng Kình Dương, Đà La thì sách cổ ví cảnh mưu sinh chức nghiệp trắc trở, phải bôn ba cầu cạnh."
+        ],
+        "conditionVi": "Đại Hao tọa thủ tại cung Quan Lộc. Câu phú nêu cụm “Phá Hao Dương Đà” tại cung Quan Lộc, cần xác minh ranh giới giữa sao Đại Hao với hóa khí Hao của Phá Quân cùng điều kiện đồng hội Kình Dương – Đà La.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị phân định sao Đại Hao với hóa khí Hao của Phá Quân và quy ước tổ hợp Phá Quân – Kình Dương – Đà La tại cung Quan Lộc.",
+        "cautionVi": "Hình ảnh “đáo xứ khất cầu” là lối nói phóng đại trong thi phú cổ về cảnh mưu sinh vất vả, không phải dự đoán chắc chắn về nghề nghiệp hay địa vị xã hội của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đại Hao tại cung Quan Lộc; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đại Hao nằm ngay tại cung Quan Lộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đại Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, mục cung Quan Lộc).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đại Hao tại cung Quan Lộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo mục Quan Lộc trong quyển 5 bản khắc cổ đời Minh, câu “Phá Hao Dương Đà Quan Lộc vị, đáo xứ khất cầu” luận rằng khi Phá Quân, sao Hao cùng Kình Dương, Đà La hội tại cung Quan Lộc thì công việc bấp bênh, đi khắp nơi cầu cạnh vất vả."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, mục cung Quan Lộc), câu “Phá Hao Dương Đà Quan Lộc vị, đáo xứ khất cầu” (tương ứng câu “Hao cư Lộc vị duyên đồ khất thực” trong Thái Vi Phú) luận rằng khi cung Quan Lộc có Phá Quân, sao Hao cùng Kình Dương, Đà La thì sách cổ ví cảnh mưu sinh chức nghiệp trắc trở, phải bôn ba cầu cạnh.",
+          "sourceLocator": "NAJ_W1:w1_tongyuan_H.txt:84",
+          "sourceClause": "2 破耗羊陀官祿位到處乞求"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "9b28ecc27f6244be83fda9b284f2b0ffc2dbd447bfddc295e910dc580f453903",
+        "conditionVi": "c7595bf23474589403dccffd5f972460a4e1f28bd265a2a18c81003f1e2e67c2",
+        "exclusionVi": "1c84d84913e037e2ebc7218a6f738e13fcf8e5ac07e2073cca56b7bf6556c02e",
+        "cautionVi": "d43c5405d21a19c0446624163190f17573aeda607e63f5e94f050de646777126",
+        "detailVi": "a49b63c21dce107ae3a569ff18d95b1c3028ca4af5451349c6c7e247274d81b6",
+        "relationNoticeVi": "125899b887f8353003f807bf9b456f9e6745e512d159ea1e826d0418ce22e47b",
+        "attributionVi": "e0c22fe0819b2b3985f97e62b1219bb899a478defbcde030b067036f65c82fc3",
+        "sourceDisclosureVi": "288ad1bfc4e09623b6da2127baf3a432ed67e4b86187d344289c3972c6fce3aa"
+      },
+      "paragraphSha256List": [
+        "ea43e61e71be840b934b5a24c6e4f0d7d8bad3ba1e8688562fc158bc470d6907"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dai_hao:quan_loc:1",
+          "starId": "dai_hao",
+          "palace": "quan_loc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "quan_loc",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_TONGYUAN_PHA_HAO_YANG_TUO_AT_QUAN_LOC_SCOPE",
+                "reason": "W1_TONGYUAN_PHA_HAO_YANG_TUO_AT_QUAN_LOC_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_PHA_QUAN_KINH_DUONG_DA_LA",
+          "HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dai_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Quan Lộc, không tự tính lặp bản thân sao chủ Đại Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": -1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_TONGYUAN_PHA_HAO_YANG_TUO_AT_QUAN_LOC_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 5,
+            "branchName": "Thìn",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dai_hao@quan_loc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:dai_hao:thien_di:1",
+      "starId": "dai_hao",
+      "palace": "thien_di",
+      "cell": "dai_hao:thien_di",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "anchors": {
+        "hostStarId": "dai_hao",
+        "functionPalaceId": "thien_di",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "NAJ_W1",
+        "editionId": "naj-w1-ming-z060-0001",
+        "filePath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "fileLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "line": 47,
+        "endLine": 47,
+        "lineSha256": "b488c41e30ac0f49433dbbff0304bfb375bd8752812eb7d0007e04db73f3b822",
+        "clause": "2 納音墓庫看何宮〔如水生人庫辰遇財官或祿存尤妙遇 / 遷移耗殺同不美〕",
+        "clauseSha256": "b488c41e30ac0f49433dbbff0304bfb375bd8752812eb7d0007e04db73f3b822",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-naj-w1-ming",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, Nội Các Văn Khố Nhật Bản)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, lời chú dưới mục Nạp Âm), khi xét cung Mộ Khố theo ngũ hành nạp âm (như người mệnh Thủy có khố tại Thìn), nếu gặp cung Tài Bạch, Quan Lộc hoặc Lộc Tồn thì tốt đẹp, còn nếu rơi vào cung Thiên Di mà có sao Hao và sát tinh đồng cung thì sách cổ luận là bất mỹ."
+        ],
+        "conditionVi": "Đại Hao tọa thủ tại cung Thiên Di. Lời chú gắn điều kiện sao Hao cùng sát tinh đồng độ tại cung Thiên Di với vị trí Mộ Khố theo ngũ hành nạp âm của năm sinh.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị về điều kiện Mộ Khố nạp âm, định danh chữ “Hao” và tập sát tinh đồng độ tại cung Thiên Di.",
+        "cautionVi": "Đây là lời chú cổ kết hợp phép xét Mộ Khố nạp âm với cung Thiên Di, mang tính tư liệu học thuật và không phải kết luận chắc chắn về việc xuất ngoại hay di chuyển cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Đại Hao tại cung Thiên Di; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đại Hao nằm ngay tại cung Thiên Di; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Đại Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, mục Nạp Âm).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Đại Hao tại cung Thiên Di, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo lời chú mục Nạp Âm trong quyển 5 bản khắc cổ đời Minh, khi xét cung Mộ Khố của nạp âm năm sinh, nếu rơi vào cung Thiên Di mà lại gặp sao Hao và sát tinh đồng độ thì sách cổ luận là không đẹp."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo bản khắc cổ Tử Vi Đẩu Số Toàn Thư (bản khắc cổ đời Minh, quyển 5, lời chú dưới mục Nạp Âm), khi xét cung Mộ Khố theo ngũ hành nạp âm (như người mệnh Thủy có khố tại Thìn), nếu gặp cung Tài Bạch, Quan Lộc hoặc Lộc Tồn thì tốt đẹp, còn nếu rơi vào cung Thiên Di mà có sao Hao và sát tinh đồng cung thì sách cổ luận là bất mỹ.",
+          "sourceLocator": "NAJ_W1:w1_tongyuan_H.txt:47",
+          "sourceClause": "2 納音墓庫看何宮〔如水生人庫辰遇財官或祿存尤妙遇 / 遷移耗殺同不美〕"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "910509df5be98192006be1e16d8d7a2ea2fb81ad53a6daedd2170029021d3f08",
+        "conditionVi": "2faa7f6e748ba0409eca9178733dc2f858ce63915864831405c9b47d124f4953",
+        "exclusionVi": "10c24063ccdb80f558610323f4d653856a33976b4093c021c505fc8510bea22b",
+        "cautionVi": "b2baa06aad1942dce275931001274110c6aa79c5f0c5247e088634cfa639111c",
+        "detailVi": "9b56806dd5e67590c7fb6e696e6c1eee0fff23c0865fb9a72a747942d27bfb99",
+        "relationNoticeVi": "1069b8007475186ba25c20de355942feae168465c332511743f2baf737b9d515",
+        "attributionVi": "4d4537ab6da4e9b89e5b025e7fd30cc9d2608e32fb013b0b42939c63eb0634ff",
+        "sourceDisclosureVi": "8b5eaadbeadc73017e0317786eb3ebe15c0472e533feee3a875ea3ee329112d9"
+      },
+      "paragraphSha256List": [
+        "0c3c63f6be8027024d46fb9e478a1724f530d45754582812becfa5239dc41456"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:dai_hao:thien_di:1",
+          "starId": "dai_hao",
+          "palace": "thien_di",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "dai_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "W1_TONGYUAN_NAYIN_MUKU_THIEN_DI_HAO_SHA_SCOPE",
+                "reason": "W1_TONGYUAN_NAYIN_MUKU_THIEN_DI_HAO_SHA_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COSTAR_SHA_SET_AND_HAO_IDENTITY",
+          "NAYIN_MUKU_BRANCH_CONDITION"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "dai_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Thiên Di, không tự tính lặp bản thân sao chủ Đại Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 6,
+              "gender": -1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "W1_TONGYUAN_NAYIN_MUKU_THIEN_DI_HAO_SHA_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R1",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:dai_hao@thien_di"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ],
+  "packageSha256": "fb8c60e5a324940ec51a7be061c9af92533ffbf1388277f2feea50cd6f11251e"
+}
