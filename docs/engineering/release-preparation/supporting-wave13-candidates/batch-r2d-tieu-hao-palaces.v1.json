@@ -1,0 +1,1221 @@
+{
+  "schema": "b3.supporting-wave5-release-batch/1",
+  "batchId": "batch-r2d-tieu-hao-palaces",
+  "campaign": "supporting-wave13-anti2",
+  "wave": "supporting-wave13-candidates",
+  "ownerTrack": "Anti 2 (Knowledge Production)",
+  "phase": "WAVE13_PR3_R2CD",
+  "wave13DiscoveryPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+  "tier": "TIER_2_EXT_BLOCKER_GATED",
+  "status": "PENDING_CONTRACT_AND_EXT_BLOCKER_ADOPTION_INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "requiredContracts": [
+    "MDC-SUPCTX/1",
+    "MDC-SUPGRP/1"
+  ],
+  "requiredDecisionKeys": [
+    "MDC-SUPCTX/1#SUP-ZONE",
+    "MDC-SUPGRP/1#SUP-GRP"
+  ],
+  "candidateCount": 7,
+  "distinctCellCount": 7,
+  "candidates": [
+    {
+      "unitId": "P2:tieu_hao:phu_the:1",
+      "starId": "tieu_hao",
+      "palace": "phu_the",
+      "cell": "tieu_hao:phu_the",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-19",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-40"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "phu_the",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 579,
+        "endLine": 580,
+        "lineSpan": "579-580",
+        "lineSha256": "9508747d30abe9b02df91b15efb139c2c3a30175d11afa440562324a8621c4bd",
+        "clause": "太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，\n太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。",
+        "clauseSha256": "9508747d30abe9b02df91b15efb139c2c3a30175d11afa440562324a8621c4bd",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Phu Thê Cung, đối chiếu phần hỏi đáp Thái Dương và Đẩu Số Chuẩn Thằng ở quyển 1), khi xét sao Hao (diện Tiểu Hao / Song Hao) hội cùng Thái Dương thì sách chép gặp Hao chủ kết hôn trái lễ nghi, còn khi đi cùng Thái Âm và nhóm Kình Đà, Hỏa Linh, Không Kiếp, Kỵ thì không hình khắc cũng chủ sinh ly; bản đối chiếu chính xác của Đẩu Số Chuẩn Thằng chép gặp Kình Dương, Hao, Sát thì hại và cung thê thiếp cũng vậy, thống nhất chiều hung giữa các thiên."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Phu Thê. Câu nguồn dùng chữ Hao đơn lẻ trong chuỗi hung tinh tại cung Phu Thê cùng Thái Dương hoặc Thái Âm, cần phân định rạch ròi Tiểu Hao với sao Hao đối xứng.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ (phân biệt Tiểu Hao, sao Hao còn lại và quy ước nhóm Song Hao) cùng điều kiện đồng hội Thái Dương, Thái Âm tại cung Phu Thê.",
+        "cautionVi": "Các nhận định về phi lễ thành hôn hay sinh ly phản ánh lễ giáo và cách luận cổ truyền trong sách cổ, không dùng để kết luận hôn nhân của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Phu Thê; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Phu Thê; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2 mục Phu Thê Cung, đối chiếu quyển 1 Đẩu Số Chuẩn Thằng và hỏi đáp Thái Dương).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Phu Thê, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo quyển 2 mục Phu Thê Cung (Thái Dương gặp Hao thì phi lễ thành hôn; Thái Âm thêm Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ thì dù không hình khắc cũng chủ sinh ly), đối chiếu Vấn Thái Dương và Đẩu Số Chuẩn Thằng bản chính xác (gặp Kình Dương, Hao, Sát thì hại, thê thiếp cũng vậy), sao Hao tại cung Phu Thê đều mang chiều bất lợi."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Phu Thê Cung, đối chiếu phần hỏi đáp Thái Dương và Đẩu Số Chuẩn Thằng ở quyển 1), khi xét sao Hao (diện Tiểu Hao / Song Hao) hội cùng Thái Dương thì sách chép gặp Hao chủ kết hôn trái lễ nghi, còn khi đi cùng Thái Âm và nhóm Kình Đà, Hỏa Linh, Không Kiếp, Kỵ thì không hình khắc cũng chủ sinh ly; bản đối chiếu chính xác của Đẩu Số Chuẩn Thằng chép gặp Kình Dương, Hao, Sát thì hại và cung thê thiếp cũng vậy, thống nhất chiều hung giữa các thiên.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:579-580",
+          "sourceClause": "太陽廟旺遲娶吉，早娶克，因妻得貴，與天梁同加左右招賢明之妻，\n太陰同內助，巨門同無羊陀火鈴空劫不克，有此四殺，反空劫定克，遇耗非禮成婚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "23b2aa24794c9b974e194eeec0dd2ac94c0d1d7ae8eeaad4a069c06c491feb24",
+        "conditionVi": "ad477be1554d0a0e54f7d0fcffe46a7b35bde81027e3d930f4289fd8ec8e9336",
+        "exclusionVi": "1b3781ee2bd6d18ab3da83b8c1c7aae09f813fb1e50e19e256a454f049df840f",
+        "cautionVi": "e2ca3b7000271682f1b6acc334ed484fa905d0480f594813f037441fc4d13ab9",
+        "detailVi": "9a03d6d9b45b66d17e6f6a136d501ff06db3405a4f211ec437f7abc562541f38",
+        "relationNoticeVi": "9825c99aae5f04208c2ae529d3a4be0bc36709b6a968c974f7e9ee6e2c9b71ee",
+        "attributionVi": "6499f52e97b559447cb8b1119b8d741a1db8308f42b53e51ec9722882d97be4b",
+        "sourceDisclosureVi": "57d2d7084ccd14f34d43097f66fe818d8fbd3f129d2407e517ce4d2b15093621"
+      },
+      "paragraphSha256List": [
+        "08a35cee24b842ca24b6d56d539b2d74a0bbd571018e2e831a3fb059d1cc8420"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:phu_the:1",
+          "starId": "tieu_hao",
+          "palace": "phu_the",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_the",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_579_TIEU_HAO_PHU_THE_HAO_IDENTITY_AND_COHOST_SCOPE",
+                "reason": "J2_579_TIEU_HAO_PHU_THE_HAO_IDENTITY_AND_COHOST_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COHOST_THAI_DUONG_THAI_AM_AND_MALEFIC_COMBINATOR",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phu Thê, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 14,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_579_TIEU_HAO_PHU_THE_HAO_IDENTITY_AND_COHOST_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 11,
+            "branchName": "Tuất",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@phu_the"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:tu_tuc:1",
+      "starId": "tieu_hao",
+      "palace": "tu_tuc",
+      "cell": "tieu_hao:tu_tuc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-20",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-43"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "tu_tuc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "odH5TuTucNoticeRequired": true,
+      "j2_604NoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 628,
+        "endLine": 628,
+        "lineSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4",
+        "clause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。",
+        "clauseSha256": "595f7e562941c3184220a27f19029981c275791dd2a7e6c48bddcdfb78762bd4",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Tử Nữ Cung, đối chiếu Hình Tính Phú và Đẩu Số Chuẩn Thằng ở quyển 1), khi Kình Dương, Đà La tại bản cung Tử Tức gặp thêm sao Hao (diện Tiểu Hao / Song Hao), Sát và Kỵ thì sách cổ ghi nhận tượng tuyệt tự tại bản cung; Hình Tính Phú cũng chép cung tự tục thêm ác tinh, Kỵ, Hao là không tốt đẹp và Đẩu Số Chuẩn Thằng chép gặp Kình Dương, Hao, Sát thì hại."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Tử Tức. Câu nguồn nêu rõ tại bản cung Tử Tức hội Kình Đà cùng Hao, Sát, Kỵ; cần phân định chữ Hao thuộc Tiểu Hao hay Song Hao và tuân thủ đầy đủ cảnh báo cung Tử Tức.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ đối với Tiểu Hao và quy ước tổ hợp Kình Đà – Hao – Sát – Kỵ tại bản cung Tử Tức.",
+        "cautionVi": "Đây là biểu tượng cổ văn về đường con cái trong sách xưa, tuyệt đối không dùng để đưa ra kết luận y khoa hay dự đoán chắc chắn về khả năng sinh sản của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Tử Tức; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Tử Tức; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao. Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2 mục Tử Nữ Cung, đối chiếu quyển 1 Hình Tính Phú và Đẩu Số Chuẩn Thằng).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Tử Tức, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo quyển 2 mục Tử Nữ Cung (Kình Đà tại bản cung gặp Hao, Sát, Kỵ thì cổ văn ghi tượng tuyệt tự), đối chiếu Hình Tính Phú (cung tự tục thêm ác tinh, Kỵ, Hao là không tốt đẹp) và Đẩu Số Chuẩn Thằng bản chính xác (gặp Kình Dương, Hao, Sát thì hại), sao Hao tại cung Tử Tức đều mang sắc thái bất lợi về đường con cái theo cổ thư."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Tử Nữ Cung, đối chiếu Hình Tính Phú và Đẩu Số Chuẩn Thằng ở quyển 1), khi Kình Dương, Đà La tại bản cung Tử Tức gặp thêm sao Hao (diện Tiểu Hao / Song Hao), Sát và Kỵ thì sách cổ ghi nhận tượng tuyệt tự tại bản cung; Hình Tính Phú cũng chép cung tự tục thêm ác tinh, Kỵ, Hao là không tốt đẹp và Đẩu Số Chuẩn Thằng chép gặp Kình Dương, Hao, Sát thì hại.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:628",
+          "sourceClause": "羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖，亦有三四人，見耗殺忌，在本宮絕嗣。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "ab0fe061abce923f6ef0fe6f0261fdc292399856377e43c299bd147ada5ced08",
+        "conditionVi": "a4c8d74058c9787b8b8546e2223ec29c63c6cb220d4cb45d8978377e120276a0",
+        "exclusionVi": "1d82dfca0849cf4a2758e2c2b76b8e528a5033b80cbd8cce86b1fb754f4ca828",
+        "cautionVi": "70a53eeef9bd4c3df1f79820a6e3cea49c148e0e117be980acf92829f2934474",
+        "detailVi": "cd7e65a0e13c262d5e6e602bab73ff3de8ff33950506bc60407d606f311c431f",
+        "relationNoticeVi": "16f688b1aded4b94e130ce42320745923cacc98bc3038048231c172524649ffe",
+        "attributionVi": "83a8b9db1ad9cf73f516ec9bbeeb8f2b0c7c8a4dc84aa651ee7d907fe98a383f",
+        "sourceDisclosureVi": "cbefd568c06c968539a9f1f95a516379e14cf09fc290594fafa831415effb644"
+      },
+      "paragraphSha256List": [
+        "5121b43659e862b4a192d6d21b354be9e7c675055746615994c2a9b2a4427bef"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:tu_tuc:1",
+          "starId": "tieu_hao",
+          "palace": "tu_tuc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tu_tuc",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_628_TIEU_HAO_TU_TUC_HAO_IDENTITY_AND_COMBINATOR_SCOPE",
+                "reason": "J2_628_TIEU_HAO_TU_TUC_HAO_IDENTITY_AND_COMBINATOR_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "HAO_SHA_JI_COMBINATOR_AT_BEN_GONG",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tử Tức, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 12,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_628_TIEU_HAO_TU_TUC_HAO_IDENTITY_AND_COMBINATOR_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 10,
+            "branchName": "Dậu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@tu_tuc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:phu_mau:1",
+      "starId": "tieu_hao",
+      "palace": "phu_mau",
+      "cell": "tieu_hao:phu_mau",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-21",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c",
+        "wave12TrackALineage": "W12-SRC-39"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "phu_mau",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "odH5PhuMauNoticeRequired": true,
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "editionId": "toan-thu-ws1-7913704-v1",
+        "filePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "fileLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+        "line": 3,
+        "endLine": 3,
+        "lineSha256": "ad3c5a28b5726c6232b09d18ed9167a79d0d100542cb14385ae92e80d4816c9b",
+        "clause": "陀耗囚之星守父母之纏，決然破祖刑傷。",
+        "clauseSha256": "ad3c5a28b5726c6232b09d18ed9167a79d0d100542cb14385ae92e80d4816c9b",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-ws1-7913704-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 1, bản đối chiếu lưu trữ)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Hình Tính Phú trong Tử Vi Đẩu Số Toàn Thư (quyển 1), câu Đà Hao Tù chi tinh thủ Phụ Mẫu chi triền luận rằng khi Đà La, sao Hao (diện Tiểu Hao / Song Hao) và Tù tinh (Liêm Trinh) tọa thủ tại cung Phụ Mẫu thì cổ thư đánh giá chủ về phá tổ nghiệp và hình thương đối với song thân."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Phụ Mẫu. Câu phú nêu đồng thời ba sao Đà La, Hao và Tù tinh (Liêm Trinh) tọa thủ cung Phụ Mẫu; cần phân định chữ Hao cho Tiểu Hao và giữ kèm cảnh báo cung Phụ Mẫu.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ cho Tiểu Hao cùng điều kiện đồng hội Đà La và Liêm Trinh tại cung Phụ Mẫu.",
+        "cautionVi": "Lời phú về phá tổ hình thương là cách diễn đạt truyền thống về lục thân trong cổ thư, tuyệt đối không dùng để dự báo sức khỏe hay sinh mệnh song thân của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Phụ Mẫu; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Phụ Mẫu; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao. Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn.",
+        "attributionVi": "Theo Hình Tính Phú trong Tử Vi Đẩu Số Toàn Thư (quyển 1).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Phụ Mẫu, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo Hình Tính Phú ở quyển 1 Toàn Thư, khi các sao Đà La, Hao và Tù tinh (Liêm Trinh) tọa thủ cung Phụ Mẫu thì sách cổ luận chủ về phá tán tổ nghiệp và hình thương song thân."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Hình Tính Phú trong Tử Vi Đẩu Số Toàn Thư (quyển 1), câu Đà Hao Tù chi tinh thủ Phụ Mẫu chi triền luận rằng khi Đà La, sao Hao (diện Tiểu Hao / Song Hao) và Tù tinh (Liêm Trinh) tọa thủ tại cung Phụ Mẫu thì cổ thư đánh giá chủ về phá tổ nghiệp và hình thương đối với song thân.",
+          "sourceLocator": "TOAN_THU_WIKISOURCE_J1:ws-toan-thu-wave13-excerpts.txt:3",
+          "sourceClause": "陀耗囚之星守父母之纏，決然破祖刑傷。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "d8fbada4950946dc5f523b5046d336bc870a926682eb687e52d2c19203c2bd6f",
+        "conditionVi": "f08402f2ce1eada1f572763ef2bd90000ab5faf2bcd81e5adace79c82295cfca",
+        "exclusionVi": "e7c9754293462f2a529a1205f12499851512d3c7ab12b296a807996e767a1b9f",
+        "cautionVi": "09f622320e39290104244a6aada73c03f4417126e5c1990d5afcaf1fb23d498b",
+        "detailVi": "363e4d7c34f9e7e8451cbc0249506ed9716d598a91ba64d332389111f65be6f6",
+        "relationNoticeVi": "c37b931b99c55e87524785c69052a8cececed94fa5ed4bb7e4286cc38430f43f",
+        "attributionVi": "43e54f30977ad00880168d3b9f4ab930799439218b560984fff55f1827a66234",
+        "sourceDisclosureVi": "57181076571a21a84069cbe8b5e94820e84febc973052cc17fa8b53d3d270165"
+      },
+      "paragraphSha256List": [
+        "dfb2a108c5b1d7630c0b094c8c0928bfb92bda0a6ff64c9e0ce7905c3aeb43b8"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:phu_mau:1",
+          "starId": "tieu_hao",
+          "palace": "phu_mau",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phu_mau",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J1_86_TIEU_HAO_PHU_MAU_HAO_IDENTITY_AND_COHOST_SCOPE",
+                "reason": "J1_86_TIEU_HAO_PHU_MAU_HAO_IDENTITY_AND_COHOST_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COHOST_DA_LA_AND_LIEM_TRINH_TU_TINH",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phụ Mẫu, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 20,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J1_86_TIEU_HAO_PHU_MAU_HAO_IDENTITY_AND_COHOST_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 2,
+            "branchName": "Sửu",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@phu_mau"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:tai_bach:1",
+      "starId": "tieu_hao",
+      "palace": "tai_bach",
+      "cell": "tieu_hao:tai_bach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-22",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "tai_bach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 648,
+        "endLine": 648,
+        "lineSha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+        "clause": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。",
+        "clauseSha256": "922f7cc7d6fa3b786da75d03710810b28be5ce69ec3e85cbcf05128d23bb83fb",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Tài Bạch Cung), khi sao Hao (diện Tiểu Hao / Song Hao) xuất hiện trong chuỗi hung sát gồm Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ cùng Thiên Tướng hay Tả Phụ – Hữu Bật thì tiền tài thành bại không tích tụ được, đi cùng Liêm Trinh và Không Kiếp thì dễ hao tài vì dính dáng cửa quan; riêng khi đi cùng Lộc Tồn thì sách cổ luận là trước không sau có, cho thấy cả chiều hao tán lẫn khả năng gây dựng về sau."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Tài Bạch. Chứng cứ trải rộng qua bốn mục Thiên Tướng, Tả Hữu, Liêm Trinh và Lộc Tồn tại cung Tài Bạch; ở mục Liêm Trinh chữ cửa quan là nha môn chứ không phải tên phụ tinh, còn chữ Không đi cùng Kiếp chỉ Địa Không.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ cho Tiểu Hao và quy ước tổ hợp chuỗi sát tinh tại cung Tài Bạch.",
+        "cautionVi": "Các câu luận về thành bại hay tích tụ tài sản phản ánh cách đánh giá tài vận truyền thống trong sách cổ, không cấu thành tư vấn hay dự báo tài chính cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Tài Bạch; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Tài Bạch; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Tài Bạch Cung).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Tài Bạch, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "MIXED",
+        "positiveClausesVi": [
+          "Riêng ở mục Lộc Tồn tại cung Tài Bạch (quyển 2), khi gặp chuỗi sát tinh gồm Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ thì sách cổ luận là trước không sau có (về sau vẫn tạo lập được tài sản)."
+        ],
+        "adverseClausesVi": [
+          "Ở các mục Thiên Tướng và Tả Phụ – Hữu Bật tại cung Tài Bạch, thêm chuỗi sát tinh gồm Hao và Kỵ khiến tiền tài thành bại thất thường, không tích tụ; ở mục Liêm Trinh gặp Hao cùng Địa Không, Địa Kiếp thì thường hao tài do việc cửa quan."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Tài Bạch Cung), khi sao Hao (diện Tiểu Hao / Song Hao) xuất hiện trong chuỗi hung sát gồm Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ cùng Thiên Tướng hay Tả Phụ – Hữu Bật thì tiền tài thành bại không tích tụ được, đi cùng Liêm Trinh và Không Kiếp thì dễ hao tài vì dính dáng cửa quan; riêng khi đi cùng Lộc Tồn thì sách cổ luận là trước không sau có, cho thấy cả chiều hao tán lẫn khả năng gây dựng về sau.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:648",
+          "sourceClause": "天相富足，紫微同財氣橫進，武曲同加四殺百工生財，廉貞同商賈生財，加羊陀火鈴空劫耗忌，成敗無積聚。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "1ff7573f31ea3c90d9b19e9ca8aa5591b312f1df2fc68b5419df8c2bc4696e96",
+        "conditionVi": "dfff779fa5a587db13d0ae4d575b97aa68375b5804440a7b3fc01d93a5ba6ca6",
+        "exclusionVi": "f6363e54e49f892aa160d16a102f6c5e789749a0114f78e92b7e214649ee7fe8",
+        "cautionVi": "b64fe35d173d4c5a5ee27b0ba41bb31189d1fa508b69748b63a0da8d598b4275",
+        "detailVi": "d6635d1352df150ae132e39d5783481790db29d291d42f0ed9612f631c36419c",
+        "relationNoticeVi": "512b5e34d5947c38d253215e7d5726e2a1d9ad2c6de657240b2341c7b6242e00",
+        "attributionVi": "aac9b7bd664c9701b57acc29ad926f9a450012170118d79d27480dc4d15225d4",
+        "sourceDisclosureVi": "615fe70086574623074be4824ce2289405bd3193d539c93736942e925bda11a1"
+      },
+      "paragraphSha256List": [
+        "f336598f6504fb976f3de04ce696fc78e6a6c543a3b71b15b6f21443d2a69921"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:tai_bach:1",
+          "starId": "tieu_hao",
+          "palace": "tai_bach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_648_TIEU_HAO_TAI_BACH_HAO_IDENTITY_AND_MALEFIC_SCOPE",
+                "reason": "J2_648_TIEU_HAO_TAI_BACH_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COMPOUND_MALEFIC_LIST_COMBINATOR",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Tài Bạch, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 10,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_648_TIEU_HAO_TAI_BACH_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 9,
+            "branchName": "Thân",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@tai_bach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:no_boc:1",
+      "starId": "tieu_hao",
+      "palace": "no_boc",
+      "cell": "tieu_hao:no_boc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-23",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "no_boc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 729,
+        "endLine": 729,
+        "lineSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+        "clause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。",
+        "clauseSha256": "af43c364ee2709702478f918ae9da375d53d94b13acce8c08d81d9acc3dfe307",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Nô Bộc Cung), qua bốn mục Tả Phụ, Hữu Bật, Lộc Tồn và Linh Tinh, khi cung Nô Bộc gia hội chuỗi sát tinh có sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì sách cổ luận bề dưới hoặc thuộc hạ kém đắc lực, khó quy tụ, thậm chí dễ phản chủ hoặc mang tài sản bỏ trốn theo bối cảnh xã hội thời xưa."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Nô Bộc. Bốn mục trong quyển 2 đều đặt sao Hao trong chuỗi sát tinh (Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ) tại cung Nô Bộc, cần phân định Tiểu Hao và quy ước hội nhóm.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ cho Tiểu Hao cùng điều kiện tổ hợp chuỗi sát tinh tại cung Nô Bộc.",
+        "cautionVi": "Cách gọi nô bộc phản chủ hay trộm tài phản ánh quan hệ gia nhân thời phong kiến trong cổ thư, chỉ mang tính tư liệu văn bản và không dùng để quy chụp cộng sự hay người xung quanh.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Nô Bộc; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Nô Bộc; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Nô Bộc Cung).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Nô Bộc, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo quyển 2 mục Nô Bộc Cung (các mục Tả Phụ, Hữu Bật, Lộc Tồn, Linh Tinh), khi thêm chuỗi sát tinh có sao Hao và Hóa Kỵ thì thuộc hạ kém đắc lực, khó chiêu mộ, dễ phản chủ hoặc trộm tài sản bỏ đi."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Nô Bộc Cung), qua bốn mục Tả Phụ, Hữu Bật, Lộc Tồn và Linh Tinh, khi cung Nô Bộc gia hội chuỗi sát tinh có sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì sách cổ luận bề dưới hoặc thuộc hạ kém đắc lực, khó quy tụ, thậm chí dễ phản chủ hoặc mang tài sản bỏ trốn theo bối cảnh xã hội thời xưa.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:729",
+          "sourceClause": "左輔獨守旺相一呼百諾，加羊陀火鈴空劫耗忌背主難招。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "77a18d38ee75b1dfe7405e107455ee28e720a04285e3a0939e17a80846bb5063",
+        "conditionVi": "6ca40ed80ae9103ef8f429a8f2a144a5ad42aa11bcdf12a4013a13d519d65f60",
+        "exclusionVi": "dc6b0cc7bc4a9ae590811511b1e1d4a4388fe0d2c548989b8a1181ef0f46e8b9",
+        "cautionVi": "f14d11331e78fd29619c2994230e8f532877244bccd1fe41ee226091138cdbec",
+        "detailVi": "8bb122106e035d37c9f33708c056618456890d7340dec9701023e74445ed83bf",
+        "relationNoticeVi": "9953f34b48d91fa8d82dcf0cad84289e70737d4843c11723e85c35cc5629d1ce",
+        "attributionVi": "dabf07aab41e8dc9356fe8ae81f4774b34c89fb223a0e76416c61926d10a70df",
+        "sourceDisclosureVi": "d66eaede5c37199f6b55f7e6680c1d7eb99ed813ba7b93fa5ae2fc7ff53fbd98"
+      },
+      "paragraphSha256List": [
+        "a1fa62a1b1ec77d54a820675fed1ac77b00e0a29e29714e120124799aca3ae79"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:no_boc:1",
+          "starId": "tieu_hao",
+          "palace": "no_boc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_729_TIEU_HAO_NO_BOC_HAO_IDENTITY_AND_MALEFIC_SCOPE",
+                "reason": "J2_729_TIEU_HAO_NO_BOC_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COMPOUND_MALEFIC_LIST_COMBINATOR",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Nô Bộc, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 4,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_729_TIEU_HAO_NO_BOC_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 6,
+            "branchName": "Tị",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@no_boc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:phuc_duc:1",
+      "starId": "tieu_hao",
+      "palace": "phuc_duc",
+      "cell": "tieu_hao:phuc_duc",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-24",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "phuc_duc",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 798,
+        "endLine": 798,
+        "lineSha256": "d8bbf41bffbbd89ba5edf3da840681349e62cd80a8de43eaf24ddf6acb69a867",
+        "clause": "天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。",
+        "clauseSha256": "d8bbf41bffbbd89ba5edf3da840681349e62cd80a8de43eaf24ddf6acb69a867",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Phúc Đức Cung), khi Thiên Phủ hoặc Thái Dương (nữ mệnh) tại cung Phúc Đức gặp thêm chuỗi sát tinh gồm Kình Đà, Hỏa Linh, Không Kiếp, sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì sách cổ luận chủ về vất vả lao khổ qua ngày, trọn đời khó được an nhàn trọn vẹn."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Phúc Đức. Hai mục Thiên Phủ và Thái Dương nữ mệnh tại cung Phúc Đức đều ghép sao Hao trong chuỗi hung sát; cần phân định chữ Hao đối với Tiểu Hao.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao đơn lẻ cho Tiểu Hao, điều kiện tổ hợp chuỗi sát tinh và phạm vi nữ mệnh ở mục Thái Dương.",
+        "cautionVi": "Nhận định về sự lao khổ hay an nhàn trong sách cổ chỉ có ý nghĩa đối chiếu cổ văn, không cấu thành kết luận chắc chắn về đời sống tinh thần của một cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Phúc Đức; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Phúc Đức; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Phúc Đức Cung).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Phúc Đức, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo quyển 2 mục Phúc Đức Cung (Thiên Phủ và Thái Dương nữ mệnh), khi gia hội chuỗi sát tinh gồm Kình Đà, Hỏa Linh, Không Kiếp, Hao, Kỵ thì cuộc sống vất vả lao khổ qua ngày hoặc trọn đời kém tốt đẹp."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Phúc Đức Cung), khi Thiên Phủ hoặc Thái Dương (nữ mệnh) tại cung Phúc Đức gặp thêm chuỗi sát tinh gồm Kình Đà, Hỏa Linh, Không Kiếp, sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì sách cổ luận chủ về vất vả lao khổ qua ngày, trọn đời khó được an nhàn trọn vẹn.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:798",
+          "sourceClause": "天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫耗忌勞苦過日。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "b9dfef8573dbbcfdd38dfc6a0be2d4a8c3f68e10749d583b409f9a3d02fc94b8",
+        "conditionVi": "7aee0eb49b4348d0e3099eb2bd8873b7e8468ec0380e40f0cd8663d27562814b",
+        "exclusionVi": "0e4071ee2bfa9918c74b1d39af99723cd1044888ec94c9529476f0c4f5836e68",
+        "cautionVi": "75f9b8204372509decb7f39cb49439d2dc2371c566856782e07266af4b66c79d",
+        "detailVi": "d5a1cc02cc5eafdeab727f95f7e00733f5316f9c24b6544507084d57f1786afa",
+        "relationNoticeVi": "bcb3f974ee4e0ced9dd581154718c90adeb97fc67a4376581c53bd0cc7d71568",
+        "attributionVi": "546786c7ce39e6872907bbc095638cfe1aec80c2b1fe1985000a002ead8b7353",
+        "sourceDisclosureVi": "c7310b071960418578c992c5c1d60eb3eba54b6db5e0604e7f663595da785770"
+      },
+      "paragraphSha256List": [
+        "2241f6e633ff743862f34e1c1805b11d879620b69eb5b9f817a6f7abf0b08f9b"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:phuc_duc:1",
+          "starId": "tieu_hao",
+          "palace": "phuc_duc",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phuc_duc",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_798_TIEU_HAO_PHUC_DUC_HAO_IDENTITY_AND_MALEFIC_SCOPE",
+                "reason": "J2_798_TIEU_HAO_PHUC_DUC_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "COMPOUND_MALEFIC_LIST_COMBINATOR",
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Phúc Đức, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 22,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_798_TIEU_HAO_PHUC_DUC_HAO_IDENTITY_AND_MALEFIC_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@phuc_duc"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    },
+    {
+      "unitId": "P2:tieu_hao:dien_trach:1",
+      "starId": "tieu_hao",
+      "palace": "dien_trach",
+      "cell": "tieu_hao:dien_trach",
+      "publication": "WITHHELD",
+      "registrationStatus": "NOT_REGISTERED",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "wave13DiscoveryProvenance": {
+        "discoveryId": "W13-SRC-25",
+        "discoveriesPackageSha256": "9658d9cc6e8584498f8e1d9ae49f6e2f2aa4ce3ba4e47421767238441c1dee4c"
+      },
+      "anchors": {
+        "hostStarId": "tieu_hao",
+        "functionPalaceId": "dien_trach",
+        "cohostStarIds": [],
+        "cohostMode": "NAMED_IN_CONDITION"
+      },
+      "sourceProvenance": {
+        "sourceKind": "DERIVED_CLASSICAL_TEXT",
+        "sourceId": "TOAN_THU_J2",
+        "editionId": "derived-juan2-foundational-v1",
+        "filePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "line": 779,
+        "endLine": 779,
+        "lineSha256": "53778b07e3161973d4a3c0a2c8d7abdf909c1131925bdd90077ffada7e9a2d83",
+        "clause": "破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。",
+        "clauseSha256": "53778b07e3161973d4a3c0a2c8d7abdf909c1131925bdd90077ffada7e9a2d83",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      },
+      "schoolAttribution": {
+        "profileId": "toan-thu-juan2-host",
+        "schoolLabelVi": "Tử Vi Đẩu Số Toàn Thư (quyển 2)",
+        "isolationRule": "DO_NOT_MIX_WITH_VN_TAM_HOP_DEFAULT_OR_UNADOPTED_EXT_TABLES"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Điền Trạch Cung, mục Phá Quân), sau khi nêu Phá Quân (hoặc cặp Liêm Trinh – Phá Quân) tại cung Điền Trạch có thể giữ hoặc tạo lập nhà đất sau biến động, sách chốt rằng nếu gặp thêm sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì hoàn toàn không còn điền sản; do chủ tinh của mục đã là Phá Quân nên chữ Hao tại đây chứng minh rõ ràng quy chiếu sang phụ tinh Hao chứ không phải biệt hiệu của Phá Quân."
+        ],
+        "conditionVi": "Tiểu Hao tọa thủ tại cung Điền Trạch. Câu nguồn nằm dưới mục Phá Quân tại cung Điền Trạch gặp thêm sao Hao và Hóa Kỵ, là chứng cứ ngữ pháp nội tại tách chữ Hao khỏi Phá Quân nhưng vẫn cần phân định ranh giới giữa Tiểu Hao và Đại Hao.",
+        "exclusionVi": "Giữ trạng thái chưa xác định cho đến khi có quyết nghị định danh chữ Hao giữa Tiểu Hao và Đại Hao cũng như phạm vi áp dụng cho Phá Quân hay riêng cặp Liêm Trinh – Phá Quân tại cung Điền Trạch.",
+        "cautionVi": "Cách nói hoàn toàn không có điền sản là lối ước lệ mạnh trong cổ thư về sự hao tán sản nghiệp, không phải dự báo bất động sản hay tài sản cá nhân.",
+        "detailVi": "Giữ nguyên các điều kiện phụ thuộc và thuật ngữ cổ văn của nguồn đối với Tiểu Hao tại cung Điền Trạch; không tự suy diễn ngoài văn bản.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Tiểu Hao nằm ngay tại cung Điền Trạch; sao chiếu hay hội về không tính là tọa thủ. Ý nghĩa chung của Tiểu Hao xem ở mục kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Điền Trạch Cung).",
+        "sourceDisclosureVi": "Diễn giải trung thực câu nguồn về Tiểu Hao tại cung Điền Trạch, bảo toàn sắc thái gốc và ghi nhận đầy đủ các nhánh chưa xác định."
+      },
+      "clausePolarity": {
+        "overallValence": "UNFAVOURABLE",
+        "positiveClausesVi": [],
+        "adverseClausesVi": [
+          "Theo quyển 2 mục Điền Trạch Cung (mục Phá Quân), khi gặp thêm sao Hao và Hóa Kỵ thì sách cổ luận hoàn toàn không giữ được điền sản."
+        ]
+      },
+      "sentenceMap": [
+        {
+          "sentenceIndex": 1,
+          "vi": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, mục Điền Trạch Cung, mục Phá Quân), sau khi nêu Phá Quân (hoặc cặp Liêm Trinh – Phá Quân) tại cung Điền Trạch có thể giữ hoặc tạo lập nhà đất sau biến động, sách chốt rằng nếu gặp thêm sao Hao (diện Tiểu Hao / Song Hao) và Hóa Kỵ thì hoàn toàn không còn điền sản; do chủ tinh của mục đã là Phá Quân nên chữ Hao tại đây chứng minh rõ ràng quy chiếu sang phụ tinh Hao chứ không phải biệt hiệu của Phá Quân.",
+          "sourceLocator": "TOAN_THU_J2:derived-juan2.txt:779",
+          "sourceClause": "破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。"
+        }
+      ],
+      "fieldSha256Map": {
+        "paragraphs": "f963f4a2c9e2e624d958d92f96683cbd88c7411bdd9b3c7da643d2e6d33138c4",
+        "conditionVi": "162cb2ab4be44b6ce129f37b463ce3f1859f5c297d4f8ef509f4f5b0681ee9a3",
+        "exclusionVi": "5b71fba2a4ca855425f3e182795466504a31966d97ae71ea92d862ef26ac0baa",
+        "cautionVi": "76ced174d64ffd92c7b76ef164ddadcfa5444711d7c24630311690516f5f2cd7",
+        "detailVi": "e7827fff89e47209eb703a8506e80089e48eb0119f85ca931f17926c2adfc6c9",
+        "relationNoticeVi": "ee4b4f06fc4aa52a9cac04ba1be67a1637316d28bdb65f4c659d488b23544093",
+        "attributionVi": "147d14211a84c8e826c4c2673782c80277fd18d191d3f6a0103bcc35e5ca4103",
+        "sourceDisclosureVi": "3b8c7c5d8e5a951c858eb60139188169484121a8b667ebf5f9a183b0305389a9"
+      },
+      "paragraphSha256List": [
+        "749e6c3c5c8f8a1c6017c3e72f35a9261837d242d31d5e3aa55869a0706c0341"
+      ],
+      "conditionsAndExceptions": {
+        "p2Unit": {
+          "unitId": "P2:tieu_hao:dien_trach:1",
+          "starId": "tieu_hao",
+          "palace": "dien_trach",
+          "encodeStatus": "PARTIAL_EXTRA_OPERANDS_UNRESOLVED",
+          "gate": "PENDING_EXT_DOMAIN_RULINGS_INERT",
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "predicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "dien_trach",
+                "starId": "tieu_hao"
+              },
+              {
+                "op": "unresolved",
+                "key": "J2_779_TIEU_HAO_DIEN_TRACH_HAO_IDENTITY_AND_PHA_QUAN_SCOPE",
+                "reason": "J2_779_TIEU_HAO_DIEN_TRACH_HAO_IDENTITY_AND_PHA_QUAN_SCOPE"
+              }
+            ]
+          }
+        },
+        "extraBlockedOperands": [
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+          "PHA_QUAN_VS_LIEM_PHA_SCOPE"
+        ],
+        "selfExclusionApplied": true,
+        "selfExclusionDisclosure": {
+          "hostStarId": "tieu_hao",
+          "cohostStarIds": [],
+          "applicable": true,
+          "rule": "EXCLUDE_HOST_AND_COHOSTS_FROM_SET_MATCH",
+          "disclosedVi": "Khi xét các sao đi kèm tại cung Điền Trạch, không tự tính lặp bản thân sao chủ Tiểu Hao."
+        }
+      },
+      "witnesses": {
+        "engineCastControls": {
+          "hostUnresolved": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 0,
+              "gender": 1
+            },
+            "branchId": 4,
+            "branchName": "Mão",
+            "hostPresent": true,
+            "expectedStatus": "UNRESOLVED",
+            "expectedReasons": [
+              "J2_779_TIEU_HAO_DIEN_TRACH_HAO_IDENTITY_AND_PHA_QUAN_SCOPE"
+            ]
+          },
+          "negative": {
+            "input": {
+              "name": "R2",
+              "day": 1,
+              "month": 1,
+              "year": 1978,
+              "hour": 2,
+              "gender": 1
+            },
+            "branchId": 3,
+            "branchName": "Dần",
+            "hostPresent": false,
+            "expectedStatus": "NO_MATCH",
+            "expectedReasons": [
+              "HOST_ABSENT:tieu_hao@dien_trach"
+            ]
+          }
+        },
+        "expectedStatuses": {
+          "hostUnresolved": "UNRESOLVED",
+          "negative": "NO_MATCH"
+        },
+        "liveAuthorityStatus": "UNRESOLVED"
+      },
+      "releaseEligibility": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED"
+      }
+    }
+  ],
+  "packageSha256": "688db3caf4718c52163f498e0314347035e6ed27ce568c28e6b25045c5b3efc9"
+}
