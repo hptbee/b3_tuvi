@@ -58,6 +58,7 @@ import {
     inspectFormationChartV3Ext,
     isInertSpecProbeToken,
     prepareFormationChartV3Ext,
+    resolveTargetPalaceV3Ext,
     resolveV3ExtAuthorityGates,
     validateTreeV3Ext,
 } from '../private/formationsV3Ext/index.js';
@@ -111,6 +112,7 @@ import {
     identifyChartOrbit,
 } from '../private/trungChau60/index.js';
 import {
+    WAVE12_FORMATION_IDS,
     WAVE12_FORMATION_STATES,
     evaluateAllWave12Formations,
     evaluateWave12Formation,
@@ -135,6 +137,7 @@ import {
     runLivePublicHttpDisclosureCheck,
     runStaticPrivateToPublicIsolationScan,
     scanNoScoringNettingOrCertainPrediction,
+    verifyOwnedDeliverablesZeroRedundantCorpora,
 } from '../../docs/engineering/research-wave15/post-merge-stabilization-and-qa/build-and-verify.mjs';
 import {
     assertUnmutated,
@@ -309,6 +312,10 @@ test('Category 1 — Authority spoofing: cross-module forged capabilities, proto
         editionId: 'ED-W15',
         sourceFamily: 'FAM-W15',
     };
+    assert.equal(
+        verifyV3CohortSource(() => null, baseExtRef, { external: true }),
+        baseExtRef
+    );
     assert.throws(
         () => verifyV3CohortSource(() => null, { ...baseExtRef, sourceAuthentication: 'AUTHENTICATED' }, { external: true }),
         /V3_EXTERNAL_SOURCE_INVALID/
@@ -318,23 +325,39 @@ test('Category 1 — Authority spoofing: cross-module forged capabilities, proto
         /V3_EXTERNAL_SOURCE_INVALID/
     );
     const sampleSpanLine = 'classical text line';
-    assert.throws(() =>
-        verifyV3CohortSource(
-            () => sampleSpanLine,
-            {
-                id: 'span-w15',
-                path: 'docs/fake.txt',
-                hashMethod: 'LF_SPAN_NO_TERMINAL_LF',
-                startLine: 1,
-                endLine: 1,
-                fullFileSha256: sha256Text(sampleSpanLine),
-                original: sampleSpanLine,
-                sha256: sha256Text(sampleSpanLine),
-                sourceAuthentication: 'AUTHENTICATED',
-                rights: 'CLEARED',
-            },
-            { external: false }
-        )
+    const baseSpanRef = {
+        id: 'span-w15',
+        path: 'docs/fake.txt',
+        hashMethod: 'LF_SPAN_NO_TERMINAL_LF',
+        startLine: 1,
+        endLine: 1,
+        fullFileSha256: sha256Text(sampleSpanLine),
+        original: sampleSpanLine,
+        sha256: sha256Text(sampleSpanLine),
+        sourceAuthentication: 'UNRESOLVED',
+        rights: 'UNRESOLVED',
+    };
+    assert.equal(
+        verifyV3CohortSource(() => sampleSpanLine, baseSpanRef, { external: false }),
+        baseSpanRef
+    );
+    assert.throws(
+        () =>
+            verifyV3CohortSource(
+                () => sampleSpanLine,
+                { ...baseSpanRef, sourceAuthentication: 'AUTHENTICATED' },
+                { external: false }
+            ),
+        (err) => err instanceof Error && !(err instanceof TypeError) && !(err instanceof ReferenceError)
+    );
+    assert.throws(
+        () =>
+            verifyV3CohortSource(
+                () => sampleSpanLine,
+                { ...baseSpanRef, rights: 'CLEARED' },
+                { external: false }
+            ),
+        (err) => err instanceof Error && !(err instanceof TypeError) && !(err instanceof ReferenceError)
     );
 
     const promoSpoof = verifyCatalogPromotionGate({
@@ -537,6 +560,7 @@ test('Category 2 — Malformed source data: corrupted/truncated profile rows, du
     assert.equal(validateSupportingPredicateAst(proxyOnly).valid, false);
     assert.equal(hostile.getTrapCount(), 0, 'types.isProxy guards must reject Proxy before firing any trap');
 
+    assert.ok(hostile.payloads.length >= 11);
     for (const h of hostile.payloads) {
         assert.doesNotThrow(() => {
             const pExt = prepareFormationChartV3Ext(h);
@@ -544,7 +568,9 @@ test('Category 2 — Malformed source data: corrupted/truncated profile rows, du
             assert.equal(evaluateTreeV3Ext(h, pExt.handle).status, 'UNRESOLVED');
             assert.equal(evaluateFormationThanhPhaBienV3Ext(h, h).publication, 'WITHHELD');
             assert.equal(identifyChartOrbit(h).ok, false);
-            assert.equal(evaluateAllWave12Formations(h).results.every((r) => r.state === 'UNRESOLVED'), true);
+            const wfHostile = evaluateAllWave12Formations(h);
+            assert.equal(wfHostile.results.length, WAVE12_FORMATION_IDS.length);
+            assert.equal(wfHostile.results.every((r) => r.state === 'UNRESOLVED'), true);
             assert.equal(evaluateWave12CrossSchoolTuHoaSuite(h).ok, false);
             assert.equal(auditConflictingTuHoaProfileDefinitions(h).ok, false);
             assert.equal(runOfflineSupportingCrossEngineComparison(h, []).ok, false);
@@ -678,7 +704,15 @@ test('Category 3 — Calendar boundary ambiguity: 2117-02-01 & 1967-07-07 (PR B/
     assert.equal(extNoHourView.extFacts.birthTime.reasonCode, 'HOUR_UNKNOWN');
     const wf03NoHour = evaluateWave12Formation(chartWithoutHour, 'WF12-03', { targetAnchor: 'menh' });
     assert.equal(wf03NoHour.state, 'UNRESOLVED');
+    assert.equal(wf03NoHour.publication, 'WITHHELD');
     assert.ok(wf03NoHour.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN'));
+
+    const chartWithoutHourField = structuredClone(castLocalChart(sunAtMaoEntry.birthInput).normalizedChart);
+    delete chartWithoutHourField.input.hour;
+    const wf03NoHourField = evaluateWave12Formation(chartWithoutHourField, 'WF12-03', { targetAnchor: 'menh' });
+    assert.equal(wf03NoHourField.state, 'UNRESOLVED');
+    assert.equal(wf03NoHourField.publication, 'WITHHELD');
+    assert.ok(wf03NoHourField.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN'));
 });
 
 test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRing) orbit, duplicate functionId, multiple isThan, anchor mismatch, 0/518,400 proofs, and NOT_APPLICABLE mutual exclusion', () => {
@@ -702,6 +736,7 @@ test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRi
     assert.equal(orbBad.errorCodes.includes('CORRUPTED_MAJOR_RING_TOPOLOGY'), true);
     assert.equal(evaluateAll12PalaceStarSystems(badRingChart).ok, false);
     const wfBadRing = evaluateAllWave12Formations(badRingChart);
+    assert.equal(wfBadRing.results.length, WAVE12_FORMATION_IDS.length);
     assert.equal(
         wfBadRing.results.every(
             (r) => r.state === 'UNRESOLVED' && r.reasonCodes.includes('CHART_ORBIT_TOPOGRAPHY_INCONSISTENT')
@@ -723,7 +758,13 @@ test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRi
         chart: twoThanChart,
         provenance: { kind: 'ENGINE_CAST' },
     });
-    assert.notEqual(inspectFormationChartV3Ext(twoThanPrep.handle)?.extFacts?.thanAnchor?.status ?? 'INVALID', 'RESOLVED');
+    const twoThanFacts = inspectFormationChartV3Ext(twoThanPrep.handle)?.extFacts;
+    assert.equal(resolveTargetPalaceV3Ext(twoThanPrep.handle, 'than'), null);
+    assert.equal(
+        !twoThanPrep.valid
+            || (twoThanFacts?.thanPalace === null && twoThanFacts?.thanAnchorReasonCode === 'THAN_ANCHOR_INVALID'),
+        true
+    );
 
     const zeroThanChart = structuredClone(baseChart);
     for (const p of zeroThanChart.palaces) p.isThan = false;
@@ -732,7 +773,13 @@ test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRi
         chart: zeroThanChart,
         provenance: { kind: 'ENGINE_CAST' },
     });
-    assert.notEqual(inspectFormationChartV3Ext(zeroThanPrep.handle)?.extFacts?.thanAnchor?.status ?? 'INVALID', 'RESOLVED');
+    const zeroThanFacts = inspectFormationChartV3Ext(zeroThanPrep.handle)?.extFacts;
+    assert.equal(resolveTargetPalaceV3Ext(zeroThanPrep.handle, 'than'), null);
+    assert.equal(
+        !zeroThanPrep.valid
+            || (zeroThanFacts?.thanPalace === null && zeroThanFacts?.thanAnchorReasonCode === 'THAN_ANCHOR_INVALID'),
+        true
+    );
 
     const mismatchMenhChart = structuredClone(baseChart);
     mismatchMenhChart.menhPalaceId = String((Number(mismatchMenhChart.menhPalaceId) % 12) + 1);
@@ -747,6 +794,8 @@ test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRi
     const unreachable = detectUnreachableFormationPredicates();
     assert.equal(unreachable.allUnreachableVerified, true);
     assert.equal(unreachable.proofCount, 10);
+    assert.equal(unreachable.proofs.length, unreachable.proofCount);
+    assert.ok(unreachable.proofs.length > 0);
     assert.equal(unreachable.sexagenarySpace, SEXAGENARY_TOTAL_STATES);
     assert.equal(unreachable.proofs.every((p) => p.reachableCount === 0 && p.witnessPacketConsistent), true);
 
@@ -781,6 +830,9 @@ test('Category 4 — Impossible formation predicates: corrupted (tuviRing, phuRi
 
     const wfClean = evaluateAllWave12Formations(baseChart);
     assert.equal(wfClean.ok, true);
+    assert.equal(wfClean.totalEvaluated, WAVE12_FORMATION_IDS.length);
+    assert.equal(wfClean.results.length, wfClean.totalEvaluated);
+    assert.ok(wfClean.results.length > 0);
     for (const r of wfClean.results) {
         assert.equal(WAVE12_FORMATION_STATES.includes(r.state), true);
     }
@@ -804,7 +856,13 @@ test('Category 5 — Cross-school carrier conflicts: all 5 co-located disputed s
 
         const slotComp = cmp.slots.find((s) => s.slot === slot);
         assert.ok(slotComp, `${stem}:${slot} comparison entry must exist`);
-        if (stem !== 'Canh') {
+        if (stem === 'Canh') {
+            assert.equal(
+                slotComp.palaceDivergesAcrossProfiles,
+                true,
+                'Canh (CW-07) has 2-of-3 competing carriers co-located at Ti while 3rd extended carrier sits elsewhere'
+            );
+        } else {
             assert.equal(
                 slotComp.palaceDivergesAcrossProfiles,
                 false,
@@ -863,6 +921,7 @@ test('Category 6 — Missing chart fields: stripped palaces, lunar, input, stars
         const menh = c.palaces.find((p) => p.functionId === 'menh');
         return menh?.branchId === 4 && menh.stars.some((s) => s.starId === 'thai_duong');
     });
+    assert.ok(sunAtMaoEntry, 'Golden corpus must contain a Thai Duong @ Mao witness');
     const baseChart = castLocalChart(sunAtMaoEntry.birthInput).normalizedChart;
     const sampleSupUnit = {
         unitId: 'w15-stripped-field-probe',
@@ -924,6 +983,7 @@ test('Category 6 — Missing chart fields: stripped palaces, lunar, input, stars
             if (['palaces', 'stars', 'functionId', 'branchId'].includes(field)) {
                 assert.equal(orb.ok, false, `${field}: orbit fail closed`);
                 assert.equal(sys12.ok, false, `${field}: sys12 fail closed`);
+                assert.equal(wf12.results.length, WAVE12_FORMATION_IDS.length);
                 assert.equal(wf12.results.every((x) => x.state === 'UNRESOLVED'), true, `${field}: wf12 fail closed`);
                 assert.equal(tuHoaCmp.ok, false, `${field}: tuHoaCmp fail closed`);
                 assert.equal(supCmp.ok, false, `${field}: supCmp fail closed`);
@@ -934,6 +994,7 @@ test('Category 6 — Missing chart fields: stripped palaces, lunar, input, stars
                 assert.equal(lai.ok, false);
                 assert.equal(tuHoaCmp.ok, false);
                 assert.equal(tuHoaSuite.ok, false);
+                assert.equal(wf12.results.length, WAVE12_FORMATION_IDS.length);
                 assert.equal(wf12.results.every((x) => x.state === 'UNRESOLVED'), true);
             } else if (field === 'input') {
                 assert.equal(pExt.valid, true);
@@ -946,7 +1007,16 @@ test('Category 6 — Missing chart fields: stripped palaces, lunar, input, stars
                 assert.equal(tree.status, 'UNRESOLVED');
                 assert.equal(stems.ok, false);
             } else if (field === 'thanPalaceId') {
-                assert.notEqual(pExtView?.extFacts?.thanAnchor?.status ?? 'INVALID', 'RESOLVED');
+                const strippedThanFacts = pExtView?.extFacts;
+                assert.equal(resolveTargetPalaceV3Ext(pExt.handle, 'than'), null);
+                assert.equal(
+                    !pExt.valid
+                        || (
+                            strippedThanFacts?.thanPalace === null
+                            && strippedThanFacts?.thanAnchorReasonCode === 'THAN_ANCHOR_INVALID'
+                        ),
+                    true
+                );
                 assert.equal(wfThan.state, 'UNRESOLVED');
             }
         }, `Stripping ${field} must never throw an uncaught exception`);
@@ -965,6 +1035,7 @@ test('Category 7 — Private-to-public disclosure: static import-graph scan (inc
 
     const liveHttp = await runLivePublicHttpDisclosureCheck(REPO_ROOT);
     assert.equal(liveHttp.unexposedRoutesRemain404, true);
+    assert.equal(liveHttp.validHttpProbes200AndWellFormed, true);
     assert.equal(liveHttp.noStoreHeadersEnforced, true);
     assert.equal(liveHttp.zeroPrivateSchemaOrKeyLeaks, true);
     assert.equal(liveHttp.calendarUncertainHttpRefused, true);
@@ -1125,6 +1196,7 @@ test('Wave 15 stabilization summary: deterministic byte-for-byte parity, LF-only
         computed.reusedFixturesInventory,
         ...Object.values(computed.riskCategories),
     ];
+    assert.ok(sections.length >= 11);
     for (const sec of sections) {
         const subBools = Object.entries(sec)
             .filter(([k, v]) => k !== 'passed' && typeof v === 'boolean')
@@ -1133,6 +1205,15 @@ test('Wave 15 stabilization summary: deterministic byte-for-byte parity, LF-only
         assert.equal(sec.passed, subBools.every(Boolean));
     }
     assert.equal(computed.passed, sections.every((s) => s.passed === true));
+
+    // Verify dynamic zeroRedundantGeneratedCorpora check against actual owned directory contents
+    const summaryDir = path.dirname(SUMMARY_PATH);
+    assert.equal(verifyOwnedDeliverablesZeroRedundantCorpora(summaryDir), true);
+    assert.deepEqual(fs.readdirSync(summaryDir).sort(), [
+        'README.md',
+        'build-and-verify.mjs',
+        'wave15-stabilization-summary.v1.json',
+    ]);
 
     // Verify zero volatile V3 candidate counts or upstream V3 artifact hashes appear in summary
     const rawJson = `${JSON.stringify(computed, null, 2)}\n`;

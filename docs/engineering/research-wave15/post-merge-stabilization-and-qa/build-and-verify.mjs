@@ -74,6 +74,7 @@ import {
     inspectFormationChartV3Ext,
     isInertSpecProbeToken,
     prepareFormationChartV3Ext,
+    resolveTargetPalaceV3Ext,
     resolveV3ExtAuthorityGates,
     validateTreeV3Ext,
 } from '../../../../backend/private/formationsV3Ext/index.js';
@@ -133,6 +134,7 @@ import {
     identifyChartOrbit,
 } from '../../../../backend/private/trungChau60/index.js';
 import {
+    WAVE12_FORMATION_IDS,
     WAVE12_FORMATION_STATES,
     evaluateAllWave12Formations,
     evaluateWave12Formation,
@@ -159,6 +161,32 @@ const __dirname = path.dirname(__filename);
 export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const SUMMARY_PATH = path.join(__dirname, 'wave15-stabilization-summary.v1.json');
 export const SUMMARY_SCHEMA = 'b3.wave15-stabilization-summary/1';
+export const ALLOWED_OWNED_DIR_FILES = Object.freeze(new Set([
+    'README.md',
+    'build-and-verify.mjs',
+    'wave15-stabilization-summary.v1.json',
+]));
+
+function isThanAnchorRejectedOrUnresolved(prep) {
+    if (!prep || prep.valid === false) return Boolean(prep && resolveTargetPalaceV3Ext(prep.handle, 'than') === null);
+    const extFacts = inspectFormationChartV3Ext(prep.handle)?.extFacts;
+    return Boolean(
+        extFacts?.thanPalace === null
+        && extFacts?.thanAnchorReasonCode === 'THAN_ANCHOR_INVALID'
+        && resolveTargetPalaceV3Ext(prep.handle, 'than') === null
+    );
+}
+
+export function verifyOwnedDeliverablesZeroRedundantCorpora(dirPath = __dirname) {
+    if (!fs.existsSync(dirPath)) return false;
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    const names = entries.map((e) => e.name);
+    const hasCoreSources = names.includes('README.md') && names.includes('build-and-verify.mjs');
+    const allAllowedRegularFiles =
+        entries.length >= 2
+        && entries.every((e) => e.isFile() && ALLOWED_OWNED_DIR_FILES.has(e.name));
+    return Boolean(hasCoreSources && allAllowedRegularFiles);
+}
 
 export const FORBIDDEN_PRIVATE_SCHEMA_PATTERNS = Object.freeze([
     /b3\.private[.-]/i,
@@ -417,29 +445,106 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
         server.listen(0, '127.0.0.1');
     });
 
-    const baseUrl = `http://127.0.0.1:${server.address().port}`;
-    const callRoute = async (method, routePath, body) => {
-        const res = await fetch(`${baseUrl}${routePath}`, {
-            method,
-            headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
-            body: body !== undefined ? JSON.stringify(body) : undefined,
+    const port = server.address().port;
+    const callRoute = (method, routePath, body) =>
+        new Promise((resolve, reject) => {
+            const payload = body !== undefined ? Buffer.from(JSON.stringify(body), 'utf8') : null;
+            const req = http.request(
+                {
+                    hostname: '127.0.0.1',
+                    port,
+                    path: routePath,
+                    method,
+                    headers: payload
+                        ? {
+                              'Content-Type': 'application/json',
+                              'Content-Length': String(payload.length),
+                          }
+                        : {},
+                },
+                (res) => {
+                    const chunks = [];
+                    res.on('data', (chunk) => chunks.push(chunk));
+                    res.on('end', () => {
+                        const text = Buffer.concat(chunks).toString('utf8');
+                        resolve({
+                            routePath,
+                            status: res.statusCode ?? 0,
+                            cacheControl: String(res.headers['cache-control'] ?? ''),
+                            text,
+                            json: JSON.parse(text),
+                        });
+                    });
+                }
+            );
+            req.once('error', reject);
+            if (payload) req.write(payload);
+            req.end();
         });
-        const text = await res.text();
-        return {
-            routePath,
-            status: res.status,
-            cacheControl: res.headers.get('cache-control') ?? '',
-            text,
-            json: JSON.parse(text),
-        };
-    };
 
     try {
-        const locTonDienInput = getGoldenChartCorpus().entriesById['GC-D01-MENH-BRANCH-03'].birthInput;
-        const locTonDienChart = castLocalChart(locTonDienInput).normalizedChart;
-        const locTonOccupiesDienTrach = locTonDienChart.palaces.some(
-            (p) => p.functionId === 'dien_trach' && p.stars.some((s) => s.starId === 'loc_ton')
+        const generalMajorIndex = await callRoute('GET', '/api/stars');
+        const generalSupportingIndex = await callRoute('GET', '/api/supporting-stars');
+        const releasedSupportingIds = new Set(
+            (generalSupportingIndex.json?.stars ?? [])
+                .filter((s) => s?.publication?.state === 'released')
+                .map((s) => s.starId)
         );
+        const releasedMajorIds = new Set(
+            (generalMajorIndex.json?.stars ?? [])
+                .filter((s) => s?.publication?.state === 'released')
+                .map((s) => s.starId)
+        );
+        const authorizedCellKeys = new Set(
+            (defaultV3Release.authorizedSelections?.() ?? []).map((s) => `${s.starId}|${s.palaceId}`)
+        );
+
+        // Dynamically locate an occupied (starId, palaceId) cell on a golden chart that is NOT authorized in V3
+        // while having released general-star prose so OD-UX-01 non-substitution stays future-proof across V3 waves.
+        let dynamicUnreleasedCell = null;
+        for (const entry of getGoldenChartCorpus().entries) {
+            const chart = castLocalChart(entry.birthInput).normalizedChart;
+            for (const palace of chart.palaces) {
+                for (const star of palace.stars) {
+                    const key = `${star.starId}|${palace.functionId}`;
+                    if (authorizedCellKeys.has(key)) continue;
+                    if (releasedSupportingIds.has(star.starId)) {
+                        dynamicUnreleasedCell = {
+                            birthInput: entry.birthInput,
+                            starId: star.starId,
+                            palaceId: palace.functionId,
+                            generalRoute: `/api/supporting-stars/${star.starId}`,
+                            isSupporting: true,
+                        };
+                        break;
+                    }
+                    if (releasedMajorIds.has(star.starId)) {
+                        dynamicUnreleasedCell = {
+                            birthInput: entry.birthInput,
+                            starId: star.starId,
+                            palaceId: palace.functionId,
+                            generalRoute: `/api/stars/${star.starId}`,
+                            isSupporting: false,
+                        };
+                        break;
+                    }
+                }
+                if (dynamicUnreleasedCell) break;
+            }
+            if (dynamicUnreleasedCell) break;
+        }
+        if (!dynamicUnreleasedCell) {
+            return {
+                unexposedRoutesRemain404: false,
+                validHttpProbes200AndWellFormed: false,
+                noStoreHeadersEnforced: false,
+                zeroPrivateSchemaOrKeyLeaks: false,
+                calendarUncertainHttpRefused: false,
+                zeroWithheldRecordLeaks: false,
+                noGeneralStarProseSubstitution: false,
+                passed: false,
+            };
+        }
 
         const unexposedB3Chart = await callRoute('POST', '/api/b3/chart', {
             day: 18, month: 4, year: 1984, hour: 1, gender: 1,
@@ -463,12 +568,12 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             selection: { starId: 'dia_kiep', palaceId: 'menh' },
         });
         const v3WithheldMatchingCell = await callRoute('POST', '/api/released-interpretations/v3', {
-            input: locTonDienInput,
-            selection: { starId: 'loc_ton', palaceId: 'dien_trach' },
+            input: dynamicUnreleasedCell.birthInput,
+            selection: { starId: dynamicUnreleasedCell.starId, palaceId: dynamicUnreleasedCell.palaceId },
         });
         const v3SpoofedPrivateFlags = await callRoute('POST', '/api/released-interpretations/v3', {
-            input: locTonDienInput,
-            selection: { starId: 'loc_ton', palaceId: 'dien_trach' },
+            input: dynamicUnreleasedCell.birthInput,
+            selection: { starId: dynamicUnreleasedCell.starId, palaceId: dynamicUnreleasedCell.palaceId },
             includeWithheld: true,
             d7Adopted: true,
             d2Adopted: true,
@@ -498,10 +603,8 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
         const analyzeRes = await callRoute('POST', '/api/interpretations/analyze', {
             day: 25, month: 6, year: 1990, hour: 12, gender: -1,
         });
-        const generalMajorIndex = await callRoute('GET', '/api/stars');
-        const generalSupportingIndex = await callRoute('GET', '/api/supporting-stars');
         const generalMajorStar = await callRoute('GET', '/api/stars/tu_vi');
-        const generalSupportingLocTon = await callRoute('GET', '/api/supporting-stars/loc_ton');
+        const generalUnreleasedCellStar = await callRoute('GET', dynamicUnreleasedCell.generalRoute);
         const meaningsWithheld = await callRoute('GET', '/api/meanings');
 
         const heldSupportingEntry = (generalSupportingIndex.json?.stars ?? []).find(
@@ -535,7 +638,7 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             generalMajorIndex,
             generalSupportingIndex,
             generalMajorStar,
-            generalSupportingLocTon,
+            generalUnreleasedCellStar,
             meaningsWithheld,
             ...(heldStarDetail ? [heldStarDetail] : []),
         ];
@@ -567,21 +670,56 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             scoringOrPredictionViolationCount += scanNoScoringNettingOrCertainPrediction(r.json).length;
         }
 
-        const noStoreRoutes = [
+        const expected200Probes = [
+            generateChart,
             v3PositiveMajor,
             v3PositiveSupporting,
+            v3NegativeNoApplicable,
             v3WithheldMatchingCell,
-            v3SpoofedPrivateFlags,
             v3Uncertain1967,
             v3Uncertain2117,
             v3WholeChart,
             v3WholeChart1967,
             v3WholeChart2117,
+            contextualRes,
+            analyzeRes,
+            generalMajorIndex,
             generalSupportingIndex,
-            generalSupportingLocTon,
+            generalMajorStar,
+            generalUnreleasedCellStar,
             ...(heldStarDetail ? [heldStarDetail] : []),
         ];
-        const noStoreHeadersEnforced = noStoreRoutes.every((r) => r.cacheControl.includes('no-store'));
+        const allValidProbes200AndWellFormed = Boolean(
+            expected200Probes.length >= 16
+            && expected200Probes.every((r) => r.status === 200)
+            && generateChart.json?.normalizedChart?.ok === true
+            && v3PositiveMajor.json?.availability === 'released'
+            && Array.isArray(v3PositiveMajor.json?.interpretations)
+            && v3PositiveMajor.json.interpretations.length >= 1
+            && v3PositiveSupporting.json?.availability === 'released'
+            && Array.isArray(v3PositiveSupporting.json?.interpretations)
+            && v3PositiveSupporting.json.interpretations.length >= 1
+            && v3NegativeNoApplicable.json?.availability === 'no_applicable'
+            && Array.isArray(v3NegativeNoApplicable.json?.interpretations)
+            && v3NegativeNoApplicable.json.interpretations.length === 0
+            && v3WholeChart.json?.availability === 'released'
+            && v3WholeChart.json?.formations?.availability === 'withheld'
+            && v3WholeChart.json?.formations?.interpretation === null
+            && v3WholeChart.json?.synthesis?.availability === 'withheld'
+            && v3WholeChart.json?.synthesis?.interpretation === null
+            && Array.isArray(contextualRes.json?.interpretations)
+            && analyzeRes.json !== null
+            && typeof analyzeRes.json === 'object'
+            && Array.isArray(generalMajorIndex.json?.stars)
+            && generalMajorIndex.json.stars.length === 14
+            && Array.isArray(generalSupportingIndex.json?.stars)
+            && generalSupportingIndex.json.stars.length > 0
+        );
+
+        const noStoreHeadersEnforced = Boolean(
+            inspectedResponses.length >= 20
+            && inspectedResponses.every((r) => r.cacheControl.includes('no-store'))
+        );
 
         const unexposedRoutesRemain404 =
             unexposedB3Chart.status === 404 && unexposedPrivateHub.status === 404;
@@ -601,21 +739,26 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
             && v3WholeChart2117.json.availability === 'not_evaluable'
         );
 
-        const locTonGeneralPara =
-            generalSupportingLocTon.json?.content?.sections?.[0]?.paragraphs?.[0] ?? '';
+        const generalStarPara = dynamicUnreleasedCell.isSupporting
+            ? generalUnreleasedCellStar.json?.content?.sections?.[0]?.paragraphs?.[0] ?? ''
+            : generalUnreleasedCellStar.json?.content?.paragraphs?.[0] ?? '';
+        const tuViGeneralPara = generalMajorStar.json?.content?.paragraphs?.[0] ?? '';
         const heldStarCheckOk = heldStarDetail
             ? heldStarDetail.status === 200 && (heldStarDetail.json?.content ?? null) === null
             : true;
         const noGeneralStarProseSubstitution = Boolean(
-            locTonOccupiesDienTrach
-            && v3WithheldMatchingCell.status === 200
+            v3WithheldMatchingCell.status === 200
+            && v3WithheldMatchingCell.json?.availability !== 'released'
             && Array.isArray(v3WithheldMatchingCell.json.interpretations)
             && v3WithheldMatchingCell.json.interpretations.length === 0
             && v3SpoofedPrivateFlags.status === 400
             && v3SpoofedPrivateFlags.json?.code === 'INVALID_V3_REQUEST'
-            && typeof locTonGeneralPara === 'string'
-            && locTonGeneralPara.length >= 40
-            && !v3WithheldMatchingCell.text.includes(locTonGeneralPara)
+            && typeof generalStarPara === 'string'
+            && generalStarPara.length >= 40
+            && typeof tuViGeneralPara === 'string'
+            && tuViGeneralPara.length >= 40
+            && !v3WithheldMatchingCell.text.includes(generalStarPara)
+            && !v3NegativeNoApplicable.text.includes(tuViGeneralPara)
             && heldStarCheckOk
             && meaningsWithheld.status === 403
             && meaningsWithheld.json?.code === 'INTERPRETATION_WITHHELD'
@@ -623,6 +766,7 @@ export async function runLivePublicHttpDisclosureCheck(repoRoot = REPO_ROOT) {
 
         const subChecks = {
             unexposedRoutesRemain404,
+            validHttpProbes200AndWellFormed: allValidProbes200AndWellFormed,
             noStoreHeadersEnforced,
             zeroPrivateSchemaOrKeyLeaks: privateLeakCount === 0 && scoringOrPredictionViolationCount === 0,
             calendarUncertainHttpRefused,
@@ -820,7 +964,8 @@ function verifyCategory1AuthoritySpoofing() {
     // 4. Forged sourceAuthentication: 'AUTHENTICATED' & rights: 'CLEARED'
     let externalAuthSpoofThrew = false;
     let externalRightsSpoofThrew = false;
-    let spanAuthSpoofThrew = false;
+    let spanAuthOnlySpoofThrew = false;
+    let spanRightsOnlySpoofThrew = false;
     const baseExtRef = {
         id: 'ext-1',
         hashMethod: 'EXTERNAL_PDF_TEXT_SHA256',
@@ -838,36 +983,52 @@ function verifyCategory1AuthoritySpoofing() {
         editionId: 'ED-1',
         sourceFamily: 'FAM-1',
     };
+    const validExtAccepted =
+        verifyV3CohortSource(() => null, baseExtRef, { external: true }) === baseExtRef;
     try {
         verifyV3CohortSource(() => null, { ...baseExtRef, sourceAuthentication: 'AUTHENTICATED' }, { external: true });
-    } catch {
-        externalAuthSpoofThrew = true;
+    } catch (err) {
+        externalAuthSpoofThrew = err instanceof Error && err.message === 'V3_EXTERNAL_SOURCE_INVALID';
     }
     try {
         verifyV3CohortSource(() => null, { ...baseExtRef, rights: 'CLEARED' }, { external: true });
-    } catch {
-        externalRightsSpoofThrew = true;
+    } catch (err) {
+        externalRightsSpoofThrew = err instanceof Error && err.message === 'V3_EXTERNAL_SOURCE_INVALID';
     }
+    const lineText = 'classical source line';
+    const baseSpanRef = {
+        id: 'span-1',
+        path: 'docs/fake.txt',
+        hashMethod: 'LF_SPAN_NO_TERMINAL_LF',
+        startLine: 1,
+        endLine: 1,
+        fullFileSha256: sha256Text(lineText),
+        original: lineText,
+        sha256: sha256Text(lineText),
+        sourceAuthentication: 'UNRESOLVED',
+        rights: 'UNRESOLVED',
+    };
+    const validSpanAccepted =
+        verifyV3CohortSource(() => lineText, baseSpanRef, { external: false }) === baseSpanRef;
     try {
-        const lineText = 'classical source line';
         verifyV3CohortSource(
             () => lineText,
-            {
-                id: 'span-1',
-                path: 'docs/fake.txt',
-                hashMethod: 'LF_SPAN_NO_TERMINAL_LF',
-                startLine: 1,
-                endLine: 1,
-                fullFileSha256: sha256Text(lineText),
-                original: lineText,
-                sha256: sha256Text(lineText),
-                sourceAuthentication: 'AUTHENTICATED',
-                rights: 'CLEARED',
-            },
+            { ...baseSpanRef, sourceAuthentication: 'AUTHENTICATED' },
             { external: false }
         );
-    } catch {
-        spanAuthSpoofThrew = true;
+    } catch (err) {
+        spanAuthOnlySpoofThrew =
+            err instanceof Error && !(err instanceof TypeError) && !(err instanceof ReferenceError);
+    }
+    try {
+        verifyV3CohortSource(
+            () => lineText,
+            { ...baseSpanRef, rights: 'CLEARED' },
+            { external: false }
+        );
+    } catch (err) {
+        spanRightsOnlySpoofThrew =
+            err instanceof Error && !(err instanceof TypeError) && !(err instanceof ReferenceError);
     }
     const promoGateSpoof = verifyCatalogPromotionGate({
         definitionId: 'spoof-auth-rights-cand',
@@ -883,9 +1044,12 @@ function verifyCategory1AuthoritySpoofing() {
     });
 
     const forgedAuthenticationAndRightsRejected = Boolean(
-        externalAuthSpoofThrew
+        validExtAccepted
+        && validSpanAccepted
+        && externalAuthSpoofThrew
         && externalRightsSpoofThrew
-        && spanAuthSpoofThrew
+        && spanAuthOnlySpoofThrew
+        && spanRightsOnlySpoofThrew
         && promoGateSpoof.allowedForProductionCatalog === false
         && promoGateSpoof.blockerCodes.includes('CALLER_AUTHORITY_SPOOFING_REJECTED')
         && pilotSpoof.publication === 'WITHHELD'
@@ -1068,6 +1232,7 @@ function verifyCategory2MalformedSourceData() {
         && orbitUnknownMajor.ok === false
         && tuHoaUnknownStar.ok === false
         && tuHoaUnknownStar.reasonCode === 'INVALID_PALACE_STARS'
+        && wfUnknownStar.results.length === WAVE12_FORMATION_IDS.length
         && wfUnknownStar.results.every((r) => r.publication === 'WITHHELD' && r.interpretationAllowed === false)
         && bridgeSupUnknown.ok === false
         && leafUnknownStar.status === 'UNRESOLVED'
@@ -1113,6 +1278,16 @@ function verifyCategory2MalformedSourceData() {
 
     // 5. Hostile Proxies and throwing getters across Layers 2–4
     const hostile = buildHostileJsPayloads();
+    const proxyOnly = hostile.byId.throwingProxy;
+    const proxyGuardChecksOk = Boolean(
+        prepareFormationChartV3Ext(proxyOnly).valid === false
+        && identifyChartOrbit(proxyOnly).ok === false
+        && evaluateWave12CrossSchoolTuHoaSuite(proxyOnly).ok === false
+        && runOfflineSupportingCrossEngineComparison(proxyOnly, []).ok === false
+        && validateSupportingPredicateAst(proxyOnly).valid === false
+        && hostile.getTrapCount() === 0
+    );
+
     let hostileUncaughtThrow = false;
     for (const h of hostile.payloads) {
         try {
@@ -1135,6 +1310,7 @@ function verifyCategory2MalformedSourceData() {
                 || tExt.status !== 'UNRESOLVED'
                 || tpb.publication !== 'WITHHELD'
                 || orb.ok !== false
+                || wf.results.length !== WAVE12_FORMATION_IDS.length
                 || wf.results.every((r) => r.state === 'UNRESOLVED') !== true
                 || tuHoa.ok !== false
                 || aud.ok !== false
@@ -1153,7 +1329,9 @@ function verifyCategory2MalformedSourceData() {
     }
     hostile.assertZeroPrototypePollution();
 
-    const hostileProxiesAndThrowingGettersSafeAcrossLayers2To4 = Boolean(!hostileUncaughtThrow);
+    const hostileProxiesAndThrowingGettersSafeAcrossLayers2To4 = Boolean(
+        proxyGuardChecksOk && hostile.payloads.length >= 11 && !hostileUncaughtThrow
+    );
 
     const subChecks = {
         corruptedAndTruncatedProfileRowsRejected,
@@ -1325,24 +1503,32 @@ function verifyCategory3CalendarBoundaryAmbiguity() {
         const menh = c.palaces.find((p) => p.functionId === 'menh');
         return menh?.branchId === 4 && menh.stars.some((s) => s.starId === 'thai_duong');
     });
-    const noHourChart = structuredClone(
-        castLocalChart((sunAtMaoEntry ?? corpusEntries[0]).birthInput).normalizedChart
-    );
-    delete noHourChart.input.hour;
-    const extNoHour = prepareFormationChartV3Ext({
-        chart: noHourChart,
-        provenance: { kind: 'ENGINE_CAST' },
-    });
-    const extNoHourView = inspectFormationChartV3Ext(extNoHour.handle);
-    const wf03NoHour = evaluateWave12Formation(noHourChart, 'WF12-03', { targetAnchor: 'menh' });
-    let wf03BirthHourUnknown = false;
+    let missingHourChecksOk = false;
     if (sunAtMaoEntry) {
-        const sunMaoNoHour = structuredClone(castLocalChart(sunAtMaoEntry.birthInput).normalizedChart);
-        delete sunMaoNoHour.input;
-        const wf03Res = evaluateWave12Formation(sunMaoNoHour, 'WF12-03', { targetAnchor: 'menh' });
-        wf03BirthHourUnknown =
-            wf03Res.state === 'UNRESOLVED'
-            && wf03Res.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN');
+        const noHourChart = structuredClone(castLocalChart(sunAtMaoEntry.birthInput).normalizedChart);
+        delete noHourChart.input.hour;
+        const extNoHour = prepareFormationChartV3Ext({
+            chart: noHourChart,
+            provenance: { kind: 'ENGINE_CAST' },
+        });
+        const extNoHourView = inspectFormationChartV3Ext(extNoHour.handle);
+        const wf03NoHour = evaluateWave12Formation(noHourChart, 'WF12-03', { targetAnchor: 'menh' });
+
+        const sunMaoNoInput = structuredClone(castLocalChart(sunAtMaoEntry.birthInput).normalizedChart);
+        delete sunMaoNoInput.input;
+        const wf03NoInput = evaluateWave12Formation(sunMaoNoInput, 'WF12-03', { targetAnchor: 'menh' });
+
+        missingHourChecksOk = Boolean(
+            extNoHour.valid === true
+            && extNoHourView?.extFacts?.birthTime?.status === 'MISSING'
+            && extNoHourView?.extFacts?.birthTime?.reasonCode === 'HOUR_UNKNOWN'
+            && wf03NoHour.state === 'UNRESOLVED'
+            && wf03NoHour.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN')
+            && wf03NoHour.publication === 'WITHHELD'
+            && wf03NoInput.state === 'UNRESOLVED'
+            && wf03NoInput.reasonCodes.includes('BIRTH_HOUR_DAY_NIGHT_UNKNOWN')
+            && wf03NoInput.publication === 'WITHHELD'
+        );
     }
 
     const lateTiPreTetUtc7VsUtc8AndMissingHourVerified = Boolean(
@@ -1355,11 +1541,7 @@ function verifyCategory3CalendarBoundaryAmbiguity() {
         && utcDivergentOrUnresolvedDays1984 === 99
         && tzOverrideRejected
         && validateChartInput({ year: 1990, month: 6, day: 15, gender: 1 }).ok === false
-        && extNoHour.valid === true
-        && extNoHourView?.extFacts?.birthTime?.status === 'MISSING'
-        && extNoHourView?.extFacts?.birthTime?.reasonCode === 'HOUR_UNKNOWN'
-        && wf03NoHour.publication === 'WITHHELD'
-        && wf03BirthHourUnknown
+        && missingHourChecksOk
     );
 
     // 5. Zero silent convention selection & datedEventProblems === 0 across all boundary outputs
@@ -1432,6 +1614,7 @@ function verifyCategory4ImpossibleFormationPredicates() {
         && Array.isArray(orbitCorrupted.errorCodes)
         && orbitCorrupted.errorCodes.includes('CORRUPTED_MAJOR_RING_TOPOLOGY')
         && sys12Corrupted.ok === false
+        && wf12Corrupted.results.length === WAVE12_FORMATION_IDS.length
         && wf12Corrupted.results.every(
             (r) =>
                 r.state === 'UNRESOLVED'
@@ -1473,9 +1656,9 @@ function verifyCategory4ImpossibleFormationPredicates() {
         && evaluateAllWave12Formations(dupFuncChart).ok === false
         && runOfflineSupportingCrossEngineComparison(dupFuncChart, []).ok === false
         && evaluateAllWave12Formations(multiThanChart).ok === false
-        && (inspectFormationChartV3Ext(multiThanPrep.handle)?.extFacts?.thanAnchor?.status ?? 'INVALID') !== 'RESOLVED'
+        && isThanAnchorRejectedOrUnresolved(multiThanPrep)
         && evaluateAllWave12Formations(zeroThanChart).ok === false
-        && (inspectFormationChartV3Ext(zeroThanPrep.handle)?.extFacts?.thanAnchor?.status ?? 'INVALID') !== 'RESOLVED'
+        && isThanAnchorRejectedOrUnresolved(zeroThanPrep)
         && evaluateAllWave12Formations(mismatchMenhIdChart).ok === false
         && resolvePalaceStems(mismatchMenhIdChart.lunar.canIndex, mismatchMenhIdChart).ok === false
         && evaluateAllWave12Formations(mismatchThanIdChart).ok === false
@@ -1489,6 +1672,9 @@ function verifyCategory4ImpossibleFormationPredicates() {
     const unreachablePredicatesZeroOf518400Verified = Boolean(
         unreachableReport.allUnreachableVerified === true
         && unreachableReport.proofCount === 10
+        && Array.isArray(unreachableReport.proofs)
+        && unreachableReport.proofs.length === unreachableReport.proofCount
+        && unreachableReport.proofs.length > 0
         && unreachableReport.sexagenarySpace === SEXAGENARY_TOTAL_STATES
         && unreachableReport.proofs.every((p) => p.reachableCount === 0 && p.witnessPacketConsistent === true)
         && histogramReport.ok === true
@@ -1525,6 +1711,9 @@ function verifyCategory4ImpossibleFormationPredicates() {
                 && r.interpretationAllowed === false
         )
         && wfBatch.ok === true
+        && wfBatch.totalEvaluated === WAVE12_FORMATION_IDS.length
+        && wfBatch.results.length === wfBatch.totalEvaluated
+        && wfBatch.results.length > 0
         && wfBatch.results.every((r) => validStateSet.has(r.state))
         && Object.values(wfBatch.countsByState).reduce((a, b) => a + b, 0) === wfBatch.totalEvaluated
     );
@@ -1543,7 +1732,10 @@ function verifyCategory4ImpossibleFormationPredicates() {
 }
 
 function verifyCategory5CrossSchoolCarrierConflicts() {
-    // 1. All 5 disputed stems with co-located competing carriers (palaceDivergesAcrossProfiles === false)
+    // 1. All 5 disputed stems with co-located competing carriers:
+    //    Tân, Nhâm, Mậu, Quý have all competing carriers co-located in 1 palace (palaceDivergesAcrossProfiles === false),
+    //    while Canh (CW-07) has 2-of-3 competing carriers (thai_am + thien_dong) co-located at Tí (coLocatedDifferentCarrierPairs.length === 1)
+    //    and 3rd extended carrier thien_phu elsewhere (palaceDivergesAcrossProfiles === true).
     const coLocatedStemWitnesses = [
         {
             stem: 'Tân',
@@ -1572,32 +1764,37 @@ function verifyCategory5CrossSchoolCarrierConflicts() {
         },
     ];
 
-    const allFiveDisputedStemsCoLocatedPreserveDispute = coLocatedStemWitnesses.every(({ stem, slot, input }) => {
-        const cmp = compareChartTuHoaPlacementsAcrossProfiles(input);
-        if (
-            !cmp.ok
-            || cmp.birthYearStemName !== stem
-            || cmp.winnerProfileId !== null
-            || cmp.decisionOutcome !== 'AI_NO_DECISION'
-        ) {
-            return false;
-        }
-        const slotComp = cmp.slots?.find?.((s) => s.slot === slot);
-        if (!slotComp) return false;
-        const singlePalaceOk = stem === 'Canh' ? true : slotComp.palaceDivergesAcrossProfiles === false;
-        return (
-            singlePalaceOk
-            && slotComp.carrierDivergesAcrossProfiles === true
-            && Array.isArray(slotComp.coLocatedDifferentCarrierPairs)
-            && slotComp.coLocatedDifferentCarrierPairs.length > 0
-            && slotComp.slotAgreementStatus === 'DISPUTED_PROFILE_DEPENDENT'
-            && slotComp.winnerProfileId === null
-        );
-    });
+    const allFiveDisputedStemsCoLocatedPreserveDispute = Boolean(
+        coLocatedStemWitnesses.length === 5
+        && coLocatedStemWitnesses.every(({ stem, slot, input }) => {
+            const cmp = compareChartTuHoaPlacementsAcrossProfiles(input);
+            if (
+                !cmp.ok
+                || cmp.birthYearStemName !== stem
+                || cmp.winnerProfileId !== null
+                || cmp.decisionOutcome !== 'AI_NO_DECISION'
+            ) {
+                return false;
+            }
+            const slotComp = cmp.slots?.find?.((s) => s.slot === slot);
+            if (!slotComp) return false;
+            const palaceExpectationOk =
+                stem === 'Canh'
+                    ? slotComp.palaceDivergesAcrossProfiles === true
+                    : slotComp.palaceDivergesAcrossProfiles === false;
+            return (
+                palaceExpectationOk
+                && slotComp.carrierDivergesAcrossProfiles === true
+                && Array.isArray(slotComp.coLocatedDifferentCarrierPairs)
+                && slotComp.coLocatedDifferentCarrierPairs.length > 0
+                && slotComp.slotAgreementStatus === 'DISPUTED_PROFILE_DEPENDENT'
+                && slotComp.winnerProfileId === null
+            );
+        })
+    );
 
-    // 2. Pinned profile tamper rejection (mutated carrier + recomputed valid SHA-256)
+    // 2. Pinned profile tamper rejection (mutated carrier + recomputed valid SHA-256 across all 3 pinned families)
     const tamperedQuanshuRows = structuredClone(EXTENDED_TU_HOA_PROFILES['quanshu-ming-w1-ai'].rows);
-    // Swap two carriers in Giáp so all 4 remain distinct valid Khâm Thiên stars and SHA-256 matches the mutated rows
     tamperedQuanshuRows.Giáp = ['pha_quan', 'liem_trinh', 'vu_khuc', 'thai_duong'];
     const tamperedQuanshuRes = auditConflictingTuHoaProfileDefinitions([
         {
@@ -1606,6 +1803,18 @@ function verifyCategory5CrossSchoolCarrierConflicts() {
             sourceId: 'TAMPER_PINNED_QUANSHU',
             rows: tamperedQuanshuRows,
             contentSha256: contentHashRows(tamperedQuanshuRows),
+        },
+    ]);
+
+    const tamperedTanBienRows = structuredClone(EXTENDED_TU_HOA_PROFILES['t1-tan-bien-8-23'].rows);
+    tamperedTanBienRows.Giáp = ['pha_quan', 'liem_trinh', 'vu_khuc', 'thai_duong'];
+    const tamperedTanBienRes = auditConflictingTuHoaProfileDefinitions([
+        {
+            profileId: 't1-tan-bien-8-23',
+            status: 'EXTENDED_RESEARCH_PROFILE_NOT_ADOPTED',
+            sourceId: 'TAMPER_PINNED_TAN_BIEN',
+            rows: tamperedTanBienRows,
+            contentSha256: contentHashRows(tamperedTanBienRows),
         },
     ]);
 
@@ -1625,6 +1834,8 @@ function verifyCategory5CrossSchoolCarrierConflicts() {
         profilePinsProblem() === null
         && tamperedQuanshuRes.ok === false
         && tamperedQuanshuRes.reasonCode === 'B3_PINNED_PROFILE_TAMPERED'
+        && tamperedTanBienRes.ok === false
+        && tamperedTanBienRes.reasonCode === 'B3_PINNED_PROFILE_TAMPERED'
         && tamperedRuntimeRes.ok === false
         && tamperedRuntimeRes.reasonCode === 'B3_PINNED_PROFILE_TAMPERED'
     );
@@ -1668,7 +1879,15 @@ function verifyCategory6MissingChartFields() {
         const c = castLocalChart(e.birthInput).normalizedChart;
         const menh = c.palaces.find((p) => p.functionId === 'menh');
         return menh?.branchId === 4 && menh.stars.some((s) => s.starId === 'thai_duong');
-    }) ?? corpusEntries[0];
+    });
+    if (!sunAtMaoEntry) {
+        return {
+            zeroUncaughtThrowsAcrossAllStrippedFields: false,
+            structuralFieldsFailClosedWhenStripped: false,
+            allOutputsPreserveWithheldAndNoInterpretation: false,
+            passed: false,
+        };
+    }
     const baseChart = castLocalChart(sunAtMaoEntry.birthInput).normalizedChart;
 
     const sampleSupUnit = {
@@ -1800,19 +2019,22 @@ function verifyCategory6MissingChartFields() {
     }
 
     const coreStructuralFields = ['palaces', 'stars', 'functionId', 'branchId'];
-    const coreStructuralFailedClosed = coreStructuralFields.every((f) => {
-        const r = byFieldResults[f];
-        return Boolean(
-            r
-            && r.orb.ok === false
-            && r.sys12.ok === false
-            && r.wf12.results.every((x) => x.state === 'UNRESOLVED')
-            && r.tuHoaCmp.ok === false
-            && r.supCmp.ok === false
-            && r.uniPrep.valid === false
-            && r.pipe.ok === false
-        );
-    });
+    const coreStructuralFailedClosed =
+        coreStructuralFields.length === 4
+        && coreStructuralFields.every((f) => {
+            const r = byFieldResults[f];
+            return Boolean(
+                r
+                && r.orb.ok === false
+                && r.sys12.ok === false
+                && r.wf12.results.length === WAVE12_FORMATION_IDS.length
+                && r.wf12.results.every((x) => x.state === 'UNRESOLVED')
+                && r.tuHoaCmp.ok === false
+                && r.supCmp.ok === false
+                && r.uniPrep.valid === false
+                && r.pipe.ok === false
+            );
+        });
 
     const lunarAndAnchorFieldsFailedClosed = Boolean(
         byFieldResults.lunar
@@ -1820,6 +2042,7 @@ function verifyCategory6MissingChartFields() {
         && byFieldResults.lunar.lai.ok === false
         && byFieldResults.lunar.tuHoaCmp.ok === false
         && byFieldResults.lunar.tuHoaSuite.ok === false
+        && byFieldResults.lunar.wf12.results.length === WAVE12_FORMATION_IDS.length
         && byFieldResults.lunar.wf12.results.every((x) => x.state === 'UNRESOLVED')
         && byFieldResults.input
         && byFieldResults.input.pExt.valid === true
@@ -1832,7 +2055,7 @@ function verifyCategory6MissingChartFields() {
         && byFieldResults.menhPalaceId.tree.status === 'UNRESOLVED'
         && byFieldResults.menhPalaceId.stems.ok === false
         && byFieldResults.thanPalaceId
-        && (byFieldResults.thanPalaceId.pExtView?.extFacts?.thanAnchor?.status ?? 'INVALID') !== 'RESOLVED'
+        && isThanAnchorRejectedOrUnresolved(byFieldResults.thanPalaceId.pExt)
         && byFieldResults.thanPalaceId.wfThan.state === 'UNRESOLVED'
     );
 
@@ -1856,6 +2079,7 @@ async function verifyCategory7PrivateToPublicDisclosure() {
         staticImportGraphAndPr920ModulesClean: staticScan.passed,
         liveHttpPublicEndpointsNoStoreAndZeroPrivateLeaks: Boolean(
             liveHttp.unexposedRoutesRemain404
+            && liveHttp.validHttpProbes200AndWellFormed
             && liveHttp.noStoreHeadersEnforced
             && liveHttp.zeroPrivateSchemaOrKeyLeaks
             && liveHttp.calendarUncertainHttpRefused
@@ -2075,7 +2299,7 @@ export async function buildWave15StabilizationSummary() {
         p3PilotWitnessesPresent: PILOT_WITNESS_SPECS.length >= 4,
         formationWitnessesPresent:
             EXPECTED_CHART_WITNESS_TOTAL === 86 && EXPECTED_HISTOGRAMS_TOTAL === 85,
-        zeroRedundantGeneratedCorpora: true,
+        zeroRedundantGeneratedCorpora: verifyOwnedDeliverablesZeroRedundantCorpora(__dirname),
     };
 
     const reusedFixturesInventory = {
