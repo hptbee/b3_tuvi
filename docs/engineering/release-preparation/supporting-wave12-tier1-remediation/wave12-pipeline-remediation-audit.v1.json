@@ -1,0 +1,3164 @@
+{
+  "schema": "b3.supporting-wave12-pipeline-remediation-audit/1",
+  "wave": "WAVE_12",
+  "status": "INERT_PIPELINE_REMEDIATION_AUDIT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+  "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+  "authorityBaseline": {
+    "mode": "OWNER_ADOPTION_V1_V2",
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingDecisions": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "sourceManifestPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1-28-editorial-and-source-readiness-audit.v1.json",
+      "lfSha256": "c288bd5a8ecb888c2329202ae6395ac5041354136223b752281d45a6146606b9"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json",
+      "lfSha256": "7cea82a5a8b35443173f10c8969e8db95aa539b75a4a1e4495982ac369a58018"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/ownership-and-948-cell-partition.v1.json",
+      "lfSha256": "8a134bd6a244b0a2250da764c6c98e289c3944ddd5e1c5f0a004bb37b0997ddf"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+      "lfSha256": "35838cd280da4597ddf5fa000a1d324f8149b905fea5b8092079896a79fe3789"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave8-handoff/anti1-wave8-supporting-handoff.v1.json",
+      "lfSha256": "dc6acbf38f45ddfecbb411c45f7ccce28a9b13abfe699a433982297347bea911"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-l-supgrp-blocked-ext/batch.v1.json",
+      "lfSha256": "b8f760e194ee2bf240d6356552e5e82027f17b58179978c009fe7b92a0180cbb"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    }
+  ],
+  "wave11UnusedRequiredDecisionsAudit": {
+    "totalAuditedUnits": 12,
+    "genuinePrerequisiteClosureUnitCount": 10,
+    "collapsedMultiRegimeOrAbsorptionUnitCount": 2,
+    "genuinePrerequisiteClosureUnits": [
+      {
+        "unitId": "P2:da_la:dien_trach:1",
+        "cell": "da_la:dien_trach",
+        "j2Line": 785,
+        "j2Clause": "陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:hoa_tinh:dien_trach:1",
+        "cell": "hoa_tinh:dien_trach",
+        "j2Line": 786,
+        "j2Clause": "火星獨守，退祖業，會吉星先無後有，加空劫全無。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:hoa_tinh:phu_mau:1",
+        "cell": "hoa_tinh:phu_mau",
+        "j2Line": 843,
+        "j2Clause": "火星獨守孤克，二姓延生，加吉星平和。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:hoa_tinh:thien_di:1",
+        "cell": "hoa_tinh:thien_di",
+        "j2Line": 709,
+        "j2Clause": "火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:kinh_duong:tat_ach:1",
+        "cell": "kinh_duong:tat_ach",
+        "j2Line": 684,
+        "j2Clause": "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:linh_tinh:phuc_duc:1",
+        "cell": "linh_tinh:phuc_duc",
+        "j2Line": 814,
+        "j2Clause": "鈴星勞苦，加吉星平和，獨守辛勤。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:loc_ton:quan_loc:1",
+        "cell": "loc_ton:quan_loc",
+        "j2Line": 759,
+        "j2Clause": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:loc_ton:tat_ach:1",
+        "cell": "loc_ton:tat_ach",
+        "j2Line": 682,
+        "j2Clause": "祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:da_la:no_boc:1",
+        "cell": "da_la:no_boc",
+        "j2Line": 733,
+        "j2Clause": "陀羅奴仆欠力怨主，入廟加吉星有分。",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      },
+      {
+        "unitId": "P2:loc_ton:tu_tuc:1",
+        "cell": "loc_ton:tu_tuc",
+        "j2Line": 627,
+        "j2Clause": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave11ReportedUnusedKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [],
+        "contractPrerequisiteRule": "MDC-SUPSET/1#SUP-JI requires MDC-SUPCTX/1#SUP-ZONE (contracts.js:251, supSet.js:54)",
+        "disposition": "KEEP_REQUIRED_PREREQUISITE_CLOSURE"
+      }
+    ],
+    "collapsedMultiRegimeOrAbsorptionUnits": [
+      {
+        "unitId": "P2:da_la:phuc_duc:1",
+        "cell": "da_la:phuc_duc",
+        "j2Line": 812,
+        "j2Clause": "陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "orphanedFromCollapsedTopLevelAst": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave14RegimeCount": 4,
+        "wave14Regimes": [
+          {
+            "regimeId": "da_la:phuc_duc:doc_thu",
+            "clause": "陀羅獨守辛勤",
+            "valence": "UNFAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-SOLO"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "supctx_solo",
+                  "target": "phuc_duc",
+                  "hostStarId": "da_la"
+                }
+              ]
+            }
+          },
+          {
+            "regimeId": "da_la:phuc_duc:miao",
+            "clause": "入廟有福祿",
+            "valence": "FAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "brightness",
+                  "target": "phuc_duc",
+                  "star": "da_la",
+                  "grades": [
+                    "入廟"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "regimeId": "da_la:phuc_duc:xian",
+            "clause": "陷地奔馳",
+            "valence": "UNFAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "brightness",
+                  "target": "phuc_duc",
+                  "star": "da_la",
+                  "grades": [
+                    "陷地"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "regimeId": "da_la:phuc_duc:gia_cat",
+            "clause": "加吉星晚年有福",
+            "valence": "FAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPSET/1#SUP-JI",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "phuc_duc",
+                  "starId": "da_la"
+                },
+                {
+                  "op": "supset_ji",
+                  "target": "phuc_duc",
+                  "hostStarId": "da_la",
+                  "cohostStarIds": [],
+                  "verb": "gia",
+                  "mode": "condition"
+                }
+              ]
+            }
+          }
+        ],
+        "wave14RegimeExpectedStatuses": {
+          "da_la:phuc_duc:doc_thu": {
+            "miaoSoloClean": "MATCH",
+            "xianWithJi": "NO_MATCH",
+            "miaoMainNoJi": "NO_MATCH",
+            "widerArmUnresolved": "NO_MATCH",
+            "negative": "NO_MATCH"
+          },
+          "da_la:phuc_duc:miao": {
+            "miaoSoloClean": "MATCH",
+            "xianWithJi": "NO_MATCH",
+            "miaoMainNoJi": "MATCH",
+            "widerArmUnresolved": "NO_MATCH",
+            "negative": "NO_MATCH"
+          },
+          "da_la:phuc_duc:xian": {
+            "miaoSoloClean": "NO_MATCH",
+            "xianWithJi": "MATCH",
+            "miaoMainNoJi": "NO_MATCH",
+            "widerArmUnresolved": "MATCH",
+            "negative": "NO_MATCH"
+          },
+          "da_la:phuc_duc:gia_cat": {
+            "miaoSoloClean": "NO_MATCH",
+            "xianWithJi": "MATCH",
+            "miaoMainNoJi": "NO_MATCH",
+            "widerArmUnresolved": "UNRESOLVED",
+            "negative": "NO_MATCH"
+          }
+        },
+        "collapsedTopLevelExpectedStatuses": {
+          "miaoMainNoJi": "MATCH",
+          "miaoSoloClean": "MATCH",
+          "negative": "NO_MATCH",
+          "widerArmUnresolved": "MATCH",
+          "xianWithJi": "MATCH"
+        },
+        "booleanAbsorptionProof": "Da La is reachable on 8/12 branches: 4 Miao (2,5,8,11) and 4 Xian (3,6,9,12). Combining the 4 J2:812 sub-clauses (doc_thu | miao | xian | gia_cat) into a single top-level OR caused miao | xian to cover 100% of reachable Da La placements, absorbing supctx_solo (doc_thu) and supset_ji (gia_cat) out of p2Unit.predicate while retaining MDC-SUPCTX/1#SUP-SOLO, MDC-SUPSET/1#SUP-JI, and MDC-SUPCTX/1#SUP-ZONE in requiredDecisions to gate the 4-regime bundled prose.",
+        "disposition": "KEEP_REQUIRED_DECISIONS_FOR_BUNDLED_PROSE_OR_SPLIT_REGIME_CANDIDATES"
+      },
+      {
+        "unitId": "P2:kinh_duong:thien_di:1",
+        "cell": "kinh_duong:thien_di",
+        "j2Line": 707,
+        "j2Clause": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "orphanedFromCollapsedTopLevelAst": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "wave14RegimeCount": 3,
+        "wave14Regimes": [
+          {
+            "regimeId": "kinh_duong:thien_di:miao",
+            "clause": "擎羊入廟在外衣祿遂心",
+            "valence": "FAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "thien_di",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "brightness",
+                  "target": "thien_di",
+                  "star": "kinh_duong",
+                  "grades": [
+                    "入廟"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "regimeId": "kinh_duong:thien_di:miao_gia_cat",
+            "clause": "加吉星鬧中發財",
+            "valence": "FAVOURABLE",
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPSET/1#SUP-JI",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "thien_di",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "brightness",
+                  "target": "thien_di",
+                  "star": "kinh_duong",
+                  "grades": [
+                    "入廟"
+                  ]
+                },
+                {
+                  "op": "supset_ji",
+                  "target": "thien_di",
+                  "hostStarId": "kinh_duong",
+                  "cohostStarIds": [],
+                  "verb": "gia",
+                  "mode": "condition"
+                }
+              ]
+            }
+          },
+          {
+            "regimeId": "kinh_duong:thien_di:xian",
+            "clause": "陷地有成下人多不足",
+            "valence": "MIXED",
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "predicate": {
+              "op": "and",
+              "items": [
+                {
+                  "op": "star_present",
+                  "target": "thien_di",
+                  "starId": "kinh_duong"
+                },
+                {
+                  "op": "brightness",
+                  "target": "thien_di",
+                  "star": "kinh_duong",
+                  "grades": [
+                    "陷地"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "wave14RegimeExpectedStatuses": {
+          "kinh_duong:thien_di:miao": {
+            "positive": "MATCH",
+            "miaoClean": "MATCH",
+            "miaoWiderArmUnresolved": "MATCH",
+            "xian": "NO_MATCH",
+            "negative": "NO_MATCH"
+          },
+          "kinh_duong:thien_di:miao_gia_cat": {
+            "positive": "MATCH",
+            "miaoClean": "NO_MATCH",
+            "miaoWiderArmUnresolved": "UNRESOLVED",
+            "xian": "NO_MATCH",
+            "negative": "NO_MATCH"
+          },
+          "kinh_duong:thien_di:xian": {
+            "positive": "NO_MATCH",
+            "miaoClean": "NO_MATCH",
+            "miaoWiderArmUnresolved": "NO_MATCH",
+            "xian": "MATCH",
+            "negative": "NO_MATCH"
+          }
+        },
+        "collapsedTopLevelExpectedStatuses": {
+          "miaoClean": "MATCH",
+          "miaoWiderArmUnresolved": "MATCH",
+          "negative": "NO_MATCH",
+          "positive": "MATCH",
+          "xian": "MATCH"
+        },
+        "booleanAbsorptionProof": "Kinh Duong is reachable on 8/12 branches: 4 Miao (2,5,8,11) and 4 Xian (1,4,7,10). Combining the 3 J2:707 sub-clauses (miao | miao_gia_cat | xian) into a single top-level OR caused brightness(入廟) | (brightness(入廟) & supset_ji) to collapse to brightness(入廟) by Boolean absorption A | (A & B) = A, dropping supset_ji from p2Unit.predicate while retaining MDC-SUPSET/1#SUP-JI and MDC-SUPCTX/1#SUP-ZONE in requiredDecisions to gate the bundled 加吉星鬧中發財 prose.",
+        "disposition": "KEEP_REQUIRED_DECISIONS_FOR_BUNDLED_PROSE_OR_SPLIT_REGIME_CANDIDATES"
+      }
+    ]
+  },
+  "kleeneVsSequentialDivergenceProof": {
+    "unitId": "P2:van_xuong:dien_trach:1",
+    "controlKey": "tamPhuongUnresolved",
+    "j2Line": 780,
+    "j2Clause": "文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。",
+    "contractRules": [
+      "MDC-SUPCTX/1 S1 (SUP-EX1): An own-entry tail whose verdict contradicts a favourable or neutral base excludes the base when at least one star the tail lists is in the host palace.",
+      "MDC-SUPCTX/1 S2 (SUP-ZONE): Bare 會 matches in host palace, does not match when absent from tam phương tứ chính, and is UNRESOLVED (HOI_OUTSIDE_HOST) when present only outside the host palace.",
+      "MDC-D8/1 D8-AM5: A condition-side NO_MATCH stays DOES_NOT_APPLY in Kleene three-valued conjunction (MATCH & UNRESOLVED & NO_MATCH = NO_MATCH)."
+    ],
+    "wave10ControlAnalysis": {
+      "input": {
+        "name": "c",
+        "day": 1,
+        "month": 7,
+        "year": 1984,
+        "hour": 4,
+        "gender": 1
+      },
+      "dienTrachBranchId": 9,
+      "dienTrachStars": [
+        "that_sat",
+        "van_xuong",
+        "thai_phu",
+        "phi_liem",
+        "bach_ho",
+        "linh_tinh"
+      ],
+      "oppositeTuTucBranchId": 3,
+      "oppositeTuTucStars": [
+        "tu_vi",
+        "thien_phu",
+        "loc_ton",
+        "bac_si",
+        "thien_ma",
+        "tang_mon",
+        "co_than",
+        "thien_hinh"
+      ],
+      "hostMaleficPresent": "linh_tinh",
+      "outsideHostJiPresent": "thien_ma",
+      "leafEvaluations": [
+        {
+          "index": 0,
+          "op": "star_present",
+          "status": "MATCH",
+          "reason": null
+        },
+        {
+          "index": 1,
+          "op": "supset_ji",
+          "verb": "hoi",
+          "status": "UNRESOLVED",
+          "reason": "HOI_OUTSIDE_HOST"
+        },
+        {
+          "index": 2,
+          "op": "supctx_zone_tail",
+          "verb": "gia",
+          "sequentialStatus": "EXCLUDED",
+          "kleeneLeafStatus": "NO_MATCH",
+          "reason": "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+        }
+      ],
+      "sequentialLeftToRightStatus": "UNRESOLVED",
+      "sequentialLeftToRightReasons": [
+        "HOI_OUTSIDE_HOST"
+      ],
+      "sequentialReorderedExclusionFirstStatus": "EXCLUDED",
+      "sequentialReorderedExclusionFirstReasons": [
+        "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+      ],
+      "kleeneP2PendingOutcomeResult": "DOES_NOT_APPLY",
+      "kleeneDeterminingReasonCodes": [
+        "HOI_OUTSIDE_HOST",
+        "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+      ]
+    },
+    "cleanHostTamPhuongUnresolvedWitness": {
+      "input": {
+        "name": "c",
+        "day": 22,
+        "month": 7,
+        "year": 1985,
+        "hour": 8,
+        "gender": 1
+      },
+      "validateChartInputOk": true,
+      "branchId": 7,
+      "branchName": "Ngọ",
+      "hostStars": [
+        "thien_tuong",
+        "liem_trinh",
+        "van_xuong",
+        "dao_hoa",
+        "thien_y",
+        "phong_cao",
+        "thien_tru",
+        "van_tinh",
+        "nguyet_duc",
+        "dai_hao",
+        "tu_phu",
+        "thien_dieu"
+      ],
+      "sequentialStatus": "UNRESOLVED",
+      "sequentialReasons": [
+        "HOI_OUTSIDE_HOST"
+      ],
+      "kleeneOutcome": "UNRESOLVED",
+      "kleeneReasonCodes": [
+        "HOI_OUTSIDE_HOST",
+        "SAN_FANG_DISCLOSED"
+      ],
+      "exactSequentialKleeneParity": true
+    },
+    "verdict": "KLEENE_DOES_NOT_APPLY_IS_INTENTIONAL_CLASSICAL_S1_EXCLUSION_SEMANTICS",
+    "domainContractBatchJsMutated": false,
+    "explanation": "On {1984-07-01 04:00}, linh_tinh occupies host palace dien_trach (branch 9) while thien_ma occupies opposite palace tu_tuc (branch 3). Under MDC-SUPCTX/1 S1 (SUP-EX1), linh_tinh in host triggers the own-entry contrary tail (加羊陀火鈴空劫敗祖), excluding the favourable base (文昌會諸吉田園廣置). Sequential evaluateSupportingPendingUnit short-circuits left-to-right at items[1] (supset_ji -> UNRESOLVED: HOI_OUTSIDE_HOST) before inspecting items[2] (supctx_zone_tail); swapping items[1] and items[2] makes evaluateSupportingPendingUnit return EXCLUDED (SUP_EX1_ADVERSE_TAIL_IN_HOST). Kleene p2PendingOutcome is order-independent (MATCH & UNRESOLVED & NO_MATCH = NO_MATCH -> DOES_NOT_APPLY). On malefic-free host witness {1985-07-22 08:00}, both evaluators agree on UNRESOLVED (HOI_OUTSIDE_HOST)."
+  },
+  "cat3cAndCat3dConcreteDefectAudit": {
+    "scopeSummary": {
+      "cat3cCellCount": 5,
+      "cat3cUnitCount": 5,
+      "cat3dCellCount": 59,
+      "cat3dUnitCount": 61,
+      "totalAuditedUnits": 66
+    },
+    "defectSummary": {
+      "supBrDecisionNotUsedTrapUnitCount": 2,
+      "collapsedUnresolvedUnusedKeyUnitCount": 27,
+      "unresolvedLeafSchemaDivergenceUnitCount": 66,
+      "j2_655NonDisjointConflictCellCount": 2,
+      "witnessFlippedOrShiftedUnitCount": 14,
+      "misnamedHostAbsentControlCount": 1,
+      "editorialPrecheckDefectUnitCount": 11,
+      "postOverlayEditorialPassCount": 66
+    },
+    "supBrDecisionNotUsedTrapUnits": [
+      {
+        "unitId": "P2:kinh_duong:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "predicateOperators": [
+          "and",
+          "native_sex",
+          "star_present",
+          "unresolved"
+        ],
+        "defectCode": "P2_DECISION_NOT_USED:MDC-SUPBR/1#SUP-BR",
+        "explanation": "p2Unit.requiredDecisions lists MDC-SUPBR/1#SUP-BR, but p2Unit.predicate contains zero op=\"brightness\" leaves (collapsed into op=\"unresolved\"), causing p2PendingOutcome (domainContractBatch.js:717) to fail with P2_DECISION_NOT_USED:MDC-SUPBR/1#SUP-BR.",
+        "remediationAction": "Remove MDC-SUPBR/1#SUP-BR from p2Unit.requiredDecisions while the brightness limb stays encoded as op=\"unresolved\", or restore an explicit op=\"brightness\" leaf when the secondary brightness ruling is adopted."
+      },
+      {
+        "unitId": "P2:van_khuc:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-g-supbr-ext-gated",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateOperators": [
+          "and",
+          "native_sex",
+          "star_present",
+          "unresolved"
+        ],
+        "defectCode": "P2_DECISION_NOT_USED:MDC-SUPBR/1#SUP-BR",
+        "explanation": "p2Unit.requiredDecisions lists MDC-SUPBR/1#SUP-BR, but p2Unit.predicate contains zero op=\"brightness\" leaves (collapsed into op=\"unresolved\"), causing p2PendingOutcome (domainContractBatch.js:717) to fail with P2_DECISION_NOT_USED:MDC-SUPBR/1#SUP-BR.",
+        "remediationAction": "Remove MDC-SUPBR/1#SUP-BR from p2Unit.requiredDecisions while the brightness limb stays encoded as op=\"unresolved\", or restore an explicit op=\"brightness\" leaf when the secondary brightness ruling is adopted."
+      }
+    ],
+    "collapsedUnresolvedUnusedKeyUnits": [
+      {
+        "unitId": "P2:dia_khong:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-h-supset-ext-gated-1",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:huynh_de:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-h-supset-ext-gated-1",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:phu_the:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-p2-huo-ling-j2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:quan_loc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-f-supctx-ext-gated",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:tai_bach:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-h-supset-ext-gated-1",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:tu_tuc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-h-supset-ext-gated-1",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ]
+      },
+      {
+        "unitId": "P2:huu_bat:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SHA",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:phuc_duc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-g-supbr-ext-gated",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:phu_the:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-p2-huo-ling-j2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:quan_loc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:thien_di:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:no_boc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:phu_the:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-f-supctx-ext-gated",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-XIANGSHENG",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-XIANGSHENG"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-XIANGSHENG"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:tai_bach:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:ta_phu:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:ta_phu:phuc_duc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-i-supset-ext-gated-2",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:ta_phu:tu_tuc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "prerequisiteClosedLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:thien_dieu:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-o-q1b",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      {
+        "unitId": "P2:thien_hinh:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-o-q1b",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      {
+        "unitId": "P2:van_khuc:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-g-supbr-ext-gated",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ]
+      },
+      {
+        "unitId": "P2:van_xuong:menh:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-n-pre553-menh-ext-6",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:van_xuong:tai_bach:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:van_xuong:tu_tuc:1",
+        "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+        "batchId": "batch-j-supset-ext-gated-3",
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "directPredicateLeafDecisionKeys": [],
+        "prerequisiteClosedLeafDecisionKeys": [],
+        "unusedAfterPrerequisiteClosure": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      }
+    ],
+    "unresolvedLeafSchemaDivergence": {
+      "affectedUnitCount": 66,
+      "contractRule": "validateInternalCondition (backend/src/knowledge/conditional/contract.js:68-69) only accepts { op: \"unresolved\", operand: \"brightness\"|\"tu_hoa\"|\"formation\"|\"r10\"|\"xian_gong\" }. Supporting Tier-2 units use { op: \"unresolved\", key, reason } or { op: \"unresolved\", operand: \"<EXT_KEY>\" }, which supportingPendingEval handles natively but evaluateSemanticCondition rejects as INVALID_LEAF unless hooked or normalized.",
+      "units": [
+        {
+          "unitId": "P2:hoa_tinh:no_boc:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:dien_trach:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:huynh_de:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:quan_loc:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": "COSTAR_RELATION_SCOPE:XIAN_THIEN_CO_THAI_AM"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:tat_ach:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "CLAUSE_ATTACHMENT_OPEN",
+              "reason": "CLAUSE_ATTACHMENT_OPEN:GIA_MALEFIC_COMMA_XIAN_GONG"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:da_la:huynh_de:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "QUANTITY_THRESHOLD",
+              "reason": "QUANTITY_THRESHOLD:ZHONG_JI_XING"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:da_la:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": "COSTAR_RELATION_SCOPE:J2_596_NHAT_NGUYET_CU_CO_HOA_LINH_VU_SAT"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:da_la:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "HAO_KY_IDENTITY:J2_628_HAO_SHA_JI_AND_OPPOSITE_JI_DUO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:dia_khong:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 4,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "TAIL_VERB_HUU",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "QUANTITY_THRESHOLD",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "THAN_SCOPE_MENH_COMMA_THAN",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:dia_khong:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p3-kong-jie-j3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+              "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:dia_khong:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p3-kong-jie-j3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+              "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:dia_kiep:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p3-kong-jie-j3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+              "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:dia_kiep:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p3-kong-jie-j3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+              "reason": "COMPOUND_PALACE_TOKEN_TAI_PHUC:J3_566_CAI_FU_AND_J3_SCOPE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:huynh_de:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_AND_PHUNG_LIEM_SAT_PHA_LINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_HOA_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p2-huo-ling-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_AND_TU_VI_THAM_LANG"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 2,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "TAIL_VERB_PHUNG_DONG",
+              "reason": null
+            },
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_430_431_HUO_JI_SHA_COU"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "J2_730_HAO_JI_COMPOUND"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:HUU_BAT_NO_REPO_TABLE_AND_ODD_TOKEN_MEI_TUO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:huu_bat:tai_bach:2",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:huynh_de:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "QUANTITY_THRESHOLD",
+              "reason": "QUANTITY_THRESHOLD:ZHONG_JI_XING"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_UNMAPPED_XIAN_GONG_J2_459"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:phu_mau:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "QUANTITY_THRESHOLD",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": "COSTAR_RELATION_SCOPE:J2_596_NHAT_NGUYET_CU_CO_HOA_LINH_VU_SAT"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "TAIL_VERB_DAC_DONG",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:kinh_duong:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p1-yang-tuo-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "HAO_KY_IDENTITY:J2_628_HAO_SHA_JI_AND_OPPOSITE_JI_DUO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p2-huo-ling-j2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:thien_di:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "TAIL_VERB_HUU_DONG",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "BRIGHTNESS_NO_J2_TABLE",
+              "reason": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH_AND_DUI_GONG_JI_DUO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:loc_ton:huynh_de:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "XIANG_SHENG_OPERAND",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:loc_ton:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_439_CHONG_TUO_HUO_JI"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:loc_ton:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "J2_731_HAO_JI_COMPOUND"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:loc_ton:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "TRIET_LO_KHONG_VONG",
+              "reason": "J2_594_TRIET_LO_AND_WUKE_CLAUSE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:loc_ton:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "J2_656_HAO_JI_COMPOUND"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_419_420_SANFANG_CHONG"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE_AND_HAO_KY"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "OPEN_PUNCTUATION_SOLO_ATTACHMENT",
+              "reason": "J2_807_SOLO_PUNCTUATION_ATTACHMENT_UNRESOLVED"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+              "reason": "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:tai_bach:2",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-l-supgrp-blocked-ext",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "PHA_SAT_TOKEN",
+              "reason": "J2_623_PHA_SAT_AND_TU_PHU_CLAUSE"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:thien_dieu:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-o-q1b",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:thien_hinh:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-o-q1b",
+          "unresolvedLeafCount": 2,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "OD_SUP_THAN_01_Q1B_SHEN_MING_SCOPE",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "THIEN_HINH_MIAO_REVERSAL_UNRESOLVED",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:dien_trach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "TAIL_VERB_DONG_AND_COU",
+              "reason": "TAIL_VERB_DONG_AND_COU_UNRESOLVED"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_J2_410_PHUNG_HOA_KY_E_SAT"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 3,
+          "leafShapes": [
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "XIANG_SHENG_OPERAND",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "COSTAR_RELATION_SCOPE",
+              "reason": null
+            },
+            {
+              "keys": [
+                "op",
+                "operand"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "HAO_KY_IDENTITY",
+              "reason": "HAO_KY_IDENTITY:GIA_KY"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ODD_TOKEN_LUO_TUO",
+              "reason": "TEXT_VARIANT_UNRESOLVED:LUO_TUO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "ESSAY_BEFORE_J2_553_SCOPE",
+              "reason": "ESSAY_BEFORE_J2_553_SCOPE_AND_VAN_XUONG_NO_J2_WANG_TABLE_AND_J2_395"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:phu_mau:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_XIAN_NO_J2_REFERENT",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_XIAN_NO_REFERENT"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR_AND_TAIL_VERB_NGO"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_AND_COSTAR_AND_KE_QUAN_LU"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "VAN_XUONG_XIAN_NO_J2_REFERENT",
+              "reason": "BRIGHTNESS_UNAPPROVED:VAN_XUONG_XIAN_NO_REFERENT_AND_TAIL_VERB_DONG"
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "unresolvedLeafCount": 1,
+          "leafShapes": [
+            {
+              "keys": [
+                "key",
+                "op",
+                "reason"
+              ],
+              "keyOrOperand": "TAIL_VERB_YOU_UNRESOLVED",
+              "reason": "J2_625_TAIL_VERB_YOU_AND_GENG_DUO"
+            }
+          ]
+        }
+      ]
+    },
+    "j2_655NonDisjointSameCellConflict": {
+      "baselineConflictCount": 2,
+      "affectedCells": [
+        "huu_bat:tai_bach",
+        "ta_phu:tai_bach"
+      ],
+      "affectedUnits": [
+        "P2:ta_phu:tai_bach:1",
+        "P2:ta_phu:tai_bach:2",
+        "P2:huu_bat:tai_bach:1",
+        "P2:huu_bat:tai_bach:2"
+      ],
+      "remediationRef": "docs/engineering/release-preparation/supporting-150-expansion-anti3/remaining-110-canonical-witnesses-and-remediation.v1.json",
+      "remediatedConflictCount": 0
+    },
+    "witnessRemediationEvidence": {
+      "flippedOrShiftedUnits": [
+        {
+          "unitId": "P2:hoa_tinh:no_boc:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "notSoloNegative",
+              "replacementInput": {
+                "name": "R110",
+                "day": 28,
+                "month": 8,
+                "year": 1984,
+                "hour": 20,
+                "gender": -1
+              },
+              "expectedStatus": "NO_MATCH",
+              "expectedReasons": [
+                "NOT_SOLO"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:dien_trach:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "remediatedControlCount": 3,
+          "controls": [
+            {
+              "controlKey": "kongJieAdverse",
+              "replacementInput": {
+                "name": "R110",
+                "day": 8,
+                "month": 8,
+                "year": 1986,
+                "hour": 8,
+                "gender": -1
+              },
+              "expectedStatus": "MATCH",
+              "expectedReasons": []
+            },
+            {
+              "controlKey": "positive",
+              "replacementInput": {
+                "name": "R110",
+                "day": 4,
+                "month": 4,
+                "year": 1974,
+                "hour": 4,
+                "gender": -1
+              },
+              "expectedStatus": "MATCH",
+              "expectedReasons": []
+            },
+            {
+              "controlKey": "withJiUnresolved",
+              "replacementInput": {
+                "name": "R110",
+                "day": 3,
+                "month": 3,
+                "year": 1984,
+                "hour": 8,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:huynh_de:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-f-supctx-ext-gated",
+          "remediatedControlCount": 2,
+          "controls": [
+            {
+              "controlKey": "nonYinCleanUnresolved",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 7,
+                "year": 1984,
+                "hour": 20,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "NOT_YIN_BRANCH"
+              ]
+            },
+            {
+              "controlKey": "yinCleanUnresolved",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 7,
+                "year": 1984,
+                "hour": 8,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:quan_loc:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-g-supbr-ext-gated",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "miaoWithMalefic",
+              "replacementInput": {
+                "name": "R110",
+                "day": 25,
+                "month": 9,
+                "year": 1984,
+                "hour": 10,
+                "gender": -1
+              },
+              "expectedStatus": "EXCLUDED",
+              "expectedReasons": [
+                "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:hoa_tinh:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p2-huo-ling-j2",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "unresolvedCohostPresent",
+              "replacementInput": {
+                "name": "R110",
+                "day": 12,
+                "month": 3,
+                "year": 1986,
+                "hour": 10,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-n-pre553-menh-ext-6",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "unresolvedFemaleHostMatch",
+              "replacementInput": {
+                "name": "R110",
+                "day": 25,
+                "month": 11,
+                "year": 1984,
+                "hour": 2,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "ESSAY_BEFORE_J2_553_SCOPE_AND_BRIGHTNESS_NO_J2_TABLE_LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "withJiInHost",
+              "replacementInput": {
+                "name": "R110",
+                "day": 3,
+                "month": 3,
+                "year": 1984,
+                "hour": 22,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-p2-huo-ling-j2",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "unresolvedCohostPresent",
+              "replacementInput": {
+                "name": "R110",
+                "day": 12,
+                "month": 3,
+                "year": 1986,
+                "hour": 10,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:HOA_TINH_LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "remediatedControlCount": 2,
+          "controls": [
+            {
+              "controlKey": "soloHost",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 6,
+                "year": 1984,
+                "hour": 20,
+                "gender": 1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+              ]
+            },
+            {
+              "controlKey": "withJiHost",
+              "replacementInput": {
+                "name": "R110",
+                "day": 2,
+                "month": 2,
+                "year": 1984,
+                "hour": 8,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:linh_tinh:thien_di:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "exclusion",
+              "replacementInput": {
+                "name": "R110",
+                "day": 2,
+                "month": 2,
+                "year": 1984,
+                "hour": 10,
+                "gender": -1
+              },
+              "expectedStatus": "EXCLUDED",
+              "expectedReasons": [
+                "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:ta_phu:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "unresolvedHostMatch",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 6,
+                "year": 1984,
+                "hour": 4,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_UNAPPROVED:TA_PHU_NO_REPO_TABLE"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_khuc:tu_tuc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-g-supbr-ext-gated",
+          "remediatedControlCount": 1,
+          "controls": [
+            {
+              "controlKey": "daLaControlUnresolved",
+              "replacementInput": {
+                "name": "R110",
+                "day": 25,
+                "month": 12,
+                "year": 1984,
+                "hour": 18,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "OPPOSITE_ONLY"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "remediatedControlCount": 3,
+          "controls": [
+            {
+              "controlKey": "minorOnlyUnresolved",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 5,
+                "year": 1984,
+                "hour": 16,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "OTHER_MINOR_PRESENT:loc_ton"
+              ]
+            },
+            {
+              "controlKey": "notSoloNegative",
+              "replacementInput": {
+                "name": "R110",
+                "day": 1,
+                "month": 5,
+                "year": 1984,
+                "hour": 4,
+                "gender": -1
+              },
+              "expectedStatus": "NO_MATCH",
+              "expectedReasons": [
+                "NOT_SOLO"
+              ]
+            },
+            {
+              "controlKey": "unresolvedHostMatch",
+              "replacementInput": {
+                "name": "R110",
+                "day": 12,
+                "month": 5,
+                "year": 1984,
+                "hour": 10,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+              ]
+            }
+          ]
+        },
+        {
+          "unitId": "P2:van_xuong:phu_mau:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "remediatedControlCount": 2,
+          "controls": [
+            {
+              "controlKey": "selfExclusion",
+              "replacementInput": {
+                "name": "R110",
+                "day": 28,
+                "month": 8,
+                "year": 1984,
+                "hour": 8,
+                "gender": -1
+              },
+              "expectedStatus": "NO_MATCH",
+              "expectedReasons": [
+                "SAN_FANG_DISCLOSED"
+              ]
+            },
+            {
+              "controlKey": "unresolvedHostMatch",
+              "replacementInput": {
+                "name": "R110",
+                "day": 28,
+                "month": 8,
+                "year": 1984,
+                "hour": 16,
+                "gender": -1
+              },
+              "expectedStatus": "UNRESOLVED",
+              "expectedReasons": [
+                "BRIGHTNESS_UNAPPROVED:VAN_XUONG_NOT_IN_SUPBR"
+              ]
+            }
+          ]
+        }
+      ],
+      "misnamedControlFix": {
+        "unitId": "P2:van_khuc:quan_loc:1",
+        "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+        "batchId": "batch-g-supbr-ext-gated",
+        "controlKey": "hostAbsent",
+        "legacyControlHostPresent": true,
+        "legacyControlBranchId": 5,
+        "legacyControlReason": [
+          "BRIGHTNESS_MISMATCH:得地"
+        ],
+        "defectExplanation": "Control key is named hostAbsent, but on {1984-01-01 06:00} van_khuc is actually present in quan_loc at branch 12 (Hợi, grade 得地), so it tests BRIGHTNESS_MISMATCH:得地 (duplicate of deDiClean) rather than HOST_ABSENT:van_khuc@quan_loc.",
+        "verifiedGenuineHostAbsentWitness": {
+          "input": {
+            "name": "c",
+            "day": 1,
+            "month": 3,
+            "year": 1984,
+            "hour": 0,
+            "gender": 1
+          },
+          "validateChartInputOk": true,
+          "branchId": 7,
+          "hostPresent": false,
+          "expectedStatus": "NO_MATCH",
+          "expectedReasons": [
+            "HOST_ABSENT:van_khuc@quan_loc"
+          ]
+        }
+      }
+    },
+    "editorialOverlayRemediation": {
+      "defectUnitCount": 11,
+      "allPassAfterOverlay": true,
+      "units": [
+        {
+          "unitId": "P2:linh_tinh:dien_trach:1",
+          "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "cautionVi": "9be70b7a6845984da8c269b0b99f48b5251aacd4c215c00b2f8321e356a8216a"
+          },
+          "afterFieldSha256Map": {
+            "cautionVi": "8b24435c442efbc75e1043dd5fd63d751c392aec02960e8c81a5aa7880bb826c"
+          },
+          "remediatedEditorialFields": {
+            "cautionVi": "Quyển 2 Toàn Thư không có bảng độ sáng theo mười hai địa chi cho Linh Tinh và không liệt kê tên tập cát tinh; danh sách bảy cát tinh phụ được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ, không phải khẳng định chắc chắn về nhà đất hay tài sản."
+          }
+        },
+        {
+          "unitId": "P2:dia_khong:menh:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "exclusionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "exclusionVi": "512c3998f10a6d4be207777b108cf9a326b8174b339da84a61f41c16ad953fdd"
+          },
+          "afterFieldSha256Map": {
+            "exclusionVi": "a0e84e5ad55b89bf112d9758db7cacde1bd5c3b5b5950281d5fa5c88a57cfd1a"
+          },
+          "remediatedEditorialFields": {
+            "exclusionVi": "Câu nguồn nêu ba vế làm nhẹ hoặc đổi lời luận: có cát tinh thì họa nhẹ; thêm ít trong tứ sát thì luận bình thường; gặp tứ sát cùng ở Thân, Mệnh thì phúc tốt. Quy ước sao phụ xác định “tứ sát” gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, nhưng động từ “có”, ngưỡng ít hay nhiều, và phạm vi Thân hay Mệnh vẫn chưa xác định được trên lá số."
+          }
+        },
+        {
+          "unitId": "P2:kinh_duong:phu_mau:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-h-supset-ext-gated-1",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "exclusionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "exclusionVi": "cbb8e0f9cdf42fe88a77b55d096934fadfc7ec91201c8e0aec90cf11ddf762e1"
+          },
+          "afterFieldSha256Map": {
+            "exclusionVi": "302ff20cb4975b16a5abf320f4a66908bb2970e29385e5cad0b7151f1d7aaba3"
+          },
+          "remediatedEditorialFields": {
+            "exclusionVi": "Câu nguồn nêu: thêm nhiều cát tinh thì khỏi hình khắc. Dù nhóm cát tinh phụ theo quy ước sao phụ gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã, sách không nói bao nhiêu là “nhiều” nên ngưỡng số lượng vẫn chưa xác định được trên lá số."
+          }
+        },
+        {
+          "unitId": "P2:loc_ton:huynh_de:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "cautionVi": "9b804dada4ba4f6e7abae2042d60780792c8553e039a82661957a230050623d7"
+          },
+          "afterFieldSha256Map": {
+            "cautionVi": "dc1b94192e7ab53436d6d78b6bff4d12163fb8a67196f943fc494b584d1088e5"
+          },
+          "remediatedEditorialFields": {
+            "cautionVi": "Sách gốc không nói rõ “tương sinh” là giữa sao với cung hay theo quy tắc nào ngoài cung Dần, và không liệt kê tên tập “sát”; quy ước thu hẹp chữ “sát” thành bốn sát tinh được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể."
+          }
+        },
+        {
+          "unitId": "P2:ta_phu:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "beforeFlags": [
+            "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "conditionVi",
+            "exclusionVi",
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "conditionVi": "976a406b86770876af3d544538a648859a6b51b88c79c4a950daf72c915e6f89",
+            "exclusionVi": "d3894025cb79e9484c6399110024fee2a29334db4b7e5c0ab2d387ad9a071030",
+            "cautionVi": "b0da7a1b0c64ba3d3dd4ca26be8acfea28c5404ccaa37fac56434cb49a9f9aea"
+          },
+          "afterFieldSha256Map": {
+            "conditionVi": "2fa9a4dea60bd775f32cae66deb59779755220628353cd014d1de3b57e579c1b",
+            "exclusionVi": "7e555eb37f3a94dcf5181a0b0798c68c243d3e71c6563268c29ba2424608c466",
+            "cautionVi": "447f85c4c0011dc3fa0c3e39d1d94621c22bdce641806e19accba0d089923c59"
+          },
+          "remediatedEditorialFields": {
+            "conditionVi": "Tả Phù tọa thủ tại cung Nô Bộc, đứng độc thủ (không có chính tinh và không có sao phụ được nêu khác tại bản cung), ở thế vượng tướng (Tả Phù chưa có bảng độ sáng được chấp thuận) và không gia sáu sát tinh, Hao, Kỵ tại bản cung.",
+            "exclusionVi": "Chỉ xét vế độc thủ khi cung Nô Bộc không có chính tinh đồng cung. Khi gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế phản chủ khó chiêu nạp; nếu không có các sao này tại bản cung thì vẫn giữ chưa xác định do “vượng tướng” và “Hao, Kỵ” chưa có quy ước xác định.",
+            "cautionVi": "Tả Phù hiện không có bảng độ sáng trong các tài liệu đối chiếu của ứng dụng và chữ “Hao, Kỵ” (Đại Hao, Tiểu Hao hay Hóa Kỵ) chưa có quy ước định danh cho sao phụ, nên trường hợp độc thủ sạch luôn giữ trạng thái chưa xác định. Đây là lời sách cổ theo Toàn Thư quyển 2, không phải lời khẳng định riêng về quan hệ chủ tớ hay cộng sự."
+          }
+        },
+        {
+          "unitId": "P2:ta_phu:phuc_duc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-i-supset-ext-gated-2",
+          "beforeFlags": [
+            "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "paragraphs"
+          ],
+          "beforeFieldSha256Map": {
+            "paragraphs": "589e6346b480e34261141f0e8869afae26fa8c19d9aab1ba57cf0619a2b1c4a9"
+          },
+          "afterFieldSha256Map": {
+            "paragraphs": "18050eb9f03f36ad695f186ab9a5d53b7f304ecc218dfcc1e7479603c3b7b382"
+          },
+          "remediatedEditorialFields": {
+            "paragraphs": [
+              "Theo Tử Vi Đẩu Số Toàn Thư quyển 2, ở cung Phúc Đức có Tả Phù gia cát tinh hoặc độc thủ thì sách cổ ghi hưởng phúc, tuổi muộn an ninh; do cách ngắt câu cổ có hai cách hiểu nên câu chữ giữ nguyên trạng thái chờ đối chiếu thêm.",
+              "Nếu gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì sách cổ luận chủ vất vả, lao tâm."
+            ]
+          }
+        },
+        {
+          "unitId": "P2:ta_phu:quan_loc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "cautionVi": "9508755e043aa153953ec78e32527663fcb0c87f6e67cd16070419faf68b9df9"
+          },
+          "afterFieldSha256Map": {
+            "cautionVi": "5e734e3084f52ac4bc737a23f2665690b697a0b1792dde643584e61755942cfd"
+          },
+          "remediatedEditorialFields": {
+            "cautionVi": "Tả Phù hiện không có bảng độ sáng trong các tài liệu đối chiếu của ứng dụng nên phần nhập miếu luôn giữ trạng thái chưa xác định; tập bảy cát tinh phụ (tự loại trừ Tả Phù) được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định riêng về nghề nghiệp hay danh tiếng."
+          }
+        },
+        {
+          "unitId": "P2:van_khuc:phu_the:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "exclusionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "exclusionVi": "45ddbd1a6bef2ea1562e8e9af2068c9f2b3f6ac6f994da03b722444cefcebbbd"
+          },
+          "afterFieldSha256Map": {
+            "exclusionVi": "c6a151973c86559a62e18d43db58d73c8eeb444e3a8150000488f436d9e1ff7b"
+          },
+          "remediatedEditorialFields": {
+            "exclusionVi": "Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp và sao Kỵ thì có hình khắc. Sáu sao đầu xét tại bản cung theo phạm vi quy ước sao phụ đã ghi nhận, nhưng “sao Kỵ” chưa xác định là sao nào nên phần loại trừ vẫn chưa khép kín hoàn toàn trên lá số."
+          }
+        },
+        {
+          "unitId": "P2:van_xuong:no_boc:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-f-supctx-ext-gated",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE",
+            "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "conditionVi",
+            "exclusionVi",
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "conditionVi": "2f3083061317e1cc4dfdffbe191b2b0826a84f233ac2c9b139aa202945e2d917",
+            "exclusionVi": "47e7a5f43e9ccc790c7cd9919f6b61c3caf6f4ea90a6775d699883405aa25ac7",
+            "cautionVi": "1606004bc3278b29dc8c763f48e4020376a381288b39145b2f7f6bf493eec03c"
+          },
+          "afterFieldSha256Map": {
+            "conditionVi": "5774698470daef2d584b5250c87616b3627ef054691e00d11c39bdab6a458feb",
+            "exclusionVi": "2214af35539f1c9d93b8fed810fa21cfc2bdff1bcefb80632c69a446b96a51e7",
+            "cautionVi": "5adee0344894064883137cd86cbd327cc406a9b55c97a76be622100277e71a26"
+          },
+          "remediatedEditorialFields": {
+            "conditionVi": "Văn Xương tọa thủ tại cung Nô Bộc, đứng độc thủ (không có chính tinh và không có các sao phụ được nêu khác tại bản cung), ở thế nhập miếu (hiện chưa có quy ước độ sáng cho Văn Xương) và không gia sáu sát tinh tại bản cung.",
+            "exclusionVi": "Chỉ xét vế độc thủ khi cung Nô Bộc không có chính tinh đồng cung. Khi gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế phản chủ; nếu các sát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định.",
+            "cautionVi": "Độ sáng nhập miếu của Văn Xương chưa có bảng quy ước được chấp thuận và cách hiểu “độc thủ” cho sao phụ theo phạm vi quy ước sao phụ đã ghi nhận, nên trường hợp độc thủ sạch vẫn giữ trạng thái chưa xác định. Đây là lời sách cổ theo Toàn Thư quyển 2, không phải lời khẳng định riêng về quan hệ cộng sự hay người dưới."
+          }
+        },
+        {
+          "unitId": "P2:van_xuong:phu_mau:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "cautionVi": "f3e216cd8e9beb1676d8c74ff54889c81da17db42d703d05d2d12453cce022d7"
+          },
+          "afterFieldSha256Map": {
+            "cautionVi": "e9563242e67432b46def28e7240552bf307bca79e862bd01adf5c103d0b0e1c1"
+          },
+          "remediatedEditorialFields": {
+            "cautionVi": "Độ sáng của Văn Xương chưa nằm trong bảng độ sáng được chấp thuận cho sao phụ nên trường hợp đủ cát tinh vẫn giữ trạng thái chưa xác định; tập bảy cát tinh phụ (tự loại trừ Văn Xương) được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 về cung Phụ Mẫu, không phải lời khẳng định riêng cho một người cụ thể."
+          }
+        },
+        {
+          "unitId": "P2:van_xuong:tai_bach:1",
+          "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+          "batchId": "batch-j-supset-ext-gated-3",
+          "beforeFlags": [
+            "LEGACY_DRAFT_CONVENTION_PHRASE"
+          ],
+          "afterFlags": [],
+          "changedFields": [
+            "cautionVi"
+          ],
+          "beforeFieldSha256Map": {
+            "cautionVi": "74f66930d6a82425939d983032719ee33df5cdd49be03ad807652f7abd6db6b2"
+          },
+          "afterFieldSha256Map": {
+            "cautionVi": "427970d60d4ab726f59cbd903d562d7f37759e662daf246cc34204ad4375ce2e"
+          },
+          "remediatedEditorialFields": {
+            "cautionVi": "Vế cùng Cự Môn thì giàu thuộc phạm vi quan hệ đồng cung hoặc hội chiếu nhiều sao chưa có quy ước riêng; tập bảy cát tinh phụ được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định riêng về tài vận."
+          }
+        }
+      ]
+    }
+  },
+  "packageSha256": "54faa89c0f12cfa101b94c05f0eb8180354f8b6b0332f0c72ad08b59d5fe9405"
+}
