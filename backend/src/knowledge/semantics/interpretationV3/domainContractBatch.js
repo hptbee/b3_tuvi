@@ -28,6 +28,7 @@ import { createD3Hook, hoaSlotsUsed, hoaGuardReasons, profileCells, profilePinsP
 import { evaluateSupBrLeaf, loadSupportingBrightnessProfile, SUPBR_CONTRACT } from '../domainContracts/supBr.js';
 import { checkSupSetGate, evalSupSetMatch, SUPSET_CONTRACT, SUPSET_DECISION_KEYS } from '../domainContracts/supSet.js';
 import { checkSupGrpGate, evalSupGrpCohost, SUPGRP_CONTRACT, SUPGRP_DECISION_KEY, VALID_FUNCTIONAL_PALACES } from '../domainContracts/supGrp.js';
+import { checkSupCtxGate, evalSupZoneTail, evalSupSolo, evalSupXiangSheng } from '../domainContracts/supCtx.js';
 import { evaluateScope1, mainStarInventory } from '../domainContracts/d8aScope.js';
 
 // The ONLY holder of the capability-checked applicability primitives (one-shot registration; a second registration throws, so no other
@@ -475,10 +476,9 @@ export function createSupGrpHook({ unit = null, active = new Set() } = {}) {
         if (!gate.ok) {
             return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
         }
-        const palace = (env?.normalized?.palaces ?? []).find((p) => p.functionId === node.target) ?? null;
-        if (!palace) {
-            return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
-        }
+        const palaceCheck = resolvePalaceNode(env, node.target, detailBase);
+        if (palaceCheck.error) return palaceCheck.error;
+        const palace = palaceCheck.palace;
         const effectiveHostStarId = node.hostStarId === undefined ? defaultHost : node.hostStarId;
         const grp = evalSupGrpCohost({
             stars: node.stars,
@@ -500,6 +500,180 @@ export function createSupGrpHook({ unit = null, active = new Set() } = {}) {
                 attribution: { pairStars: [...node.stars], hostStarId: effectiveHostStarId, target: node.target },
             },
         };
+    };
+}
+
+export const SUPCTX_CONTRACT = 'MDC-SUPCTX/1';
+const SUPCTX_ZONE_VALID_MODES = new Set([undefined, 'exclusion', 'adverse_only']);
+
+function resolvePalaceNode(env, target, detailBase, requireValidBranch = false) {
+    if (typeof target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(target)) {
+        return { error: { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_TARGET_PALACE:${String(target)}`] } } };
+    }
+    const palace = (env?.normalized?.palaces ?? []).find((p) => p.functionId === target) ?? null;
+    if (!palace) {
+        return { error: { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${target}`] } } };
+    }
+    if (requireValidBranch && (!Number.isInteger(palace.branchId) || palace.branchId < 1 || palace.branchId > 12)) {
+        return { error: { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_PALACE_BRANCH:${target}`] } } };
+    }
+    return { palace };
+}
+
+function supCtxLeafKeys(node) {
+    if (node?.op === 'supctx_zone_tail') return node.mode === 'adverse_only' ? [DK.SUP_ZONE] : [DK.SUP_ZONE, DK.SUP_EX1];
+    if (node?.op === 'supctx_solo') return [DK.SUP_SOLO];
+    if (node?.op === 'supctx_xiangsheng') return [DK.SUP_XIANGSHENG];
+    return [];
+}
+
+/**
+ * Pure leaf hook adapter for MDC-SUPCTX/1 (`supctx_zone_tail`, `supctx_solo`, `supctx_xiangsheng`) inside p2PendingOutcome.
+ * Fails closed unless every required MDC-SUPCTX/1 key is active (`SUP-XIANGSHENG` remains inert on live AUTHORITY_V2).
+ */
+export function createSupCtxHook({ unit = null, active = new Set() } = {}) {
+    const defaultHost = unit?.anchors?.stars?.find((s) => s.role === 'host')?.starId ?? unit?.starId ?? null;
+    return (node, side, _path, env) => {
+        if (node?.op === 'supctx_zone_tail') {
+            const detailBase = {
+                contract: SUPCTX_CONTRACT,
+                decision: node.mode === 'adverse_only' ? 'SUP-ZONE' : 'SUP-EX1',
+                op: node.op,
+                target: node.target,
+                ...(node.verb !== undefined ? { verb: node.verb } : {}),
+                ...(node.mode !== undefined ? { mode: node.mode } : {}),
+            };
+            const zoneGate = checkSupCtxGate([DK.SUP_ZONE], active);
+            if (!zoneGate.ok) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...zoneGate.reasons] } };
+            }
+            if (!SUPCTX_ZONE_VALID_MODES.has(node.mode)) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`UNSUPPORTED_SUPCTX_MODE:${String(node.mode)}`] } };
+            }
+            if (node.mode !== 'adverse_only') {
+                const exGate = checkSupCtxGate([DK.SUP_EX1, DK.SUP_ZONE], active);
+                if (!exGate.ok) {
+                    return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...exGate.reasons] } };
+                }
+            }
+            if (typeof node.target !== 'string' || !VALID_FUNCTIONAL_PALACES.has(node.target)) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_TARGET_PALACE:${String(node.target)}`] } };
+            }
+            const { palace, hostStars, oppositeStars, tamPhuongStars } = palaceZoneStars(env?.normalized?.palaces ?? [], node.target);
+            if (!palace) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`PALACE_NOT_FOUND:${node.target}`] } };
+            }
+            if (!hostStars) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [`INVALID_PALACE_BRANCH:${node.target}`] } };
+            }
+            const effectiveHostStarId = node.hostStarId === undefined ? defaultHost : node.hostStarId;
+            const tail = evalSupZoneTail({
+                verb: node.verb,
+                tailStars: node.tailStars,
+                hostStarId: effectiveHostStarId,
+                cohostStarIds: node.cohostStarIds,
+                hostStars,
+                oppositeStars,
+                tamPhuongStars,
+            });
+            if (tail.result === 'UNRESOLVED') {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [tail.reason ?? 'SUPCTX_TAIL_UNRESOLVED'] } };
+            }
+            const positiveTail = side === 'exclusion' || node.mode === 'adverse_only';
+            const status = positiveTail
+                ? (tail.result === 'MATCH' ? 'MATCH' : 'NO_MATCH')
+                : (tail.result === 'MATCH' ? 'NO_MATCH' : 'MATCH');
+            const reasons = tail.result === 'MATCH' && !positiveTail
+                ? ['SUP_EX1_ADVERSE_TAIL_IN_HOST']
+                : tail.result === 'NO_MATCH' && node.mode === 'adverse_only'
+                    ? [tail.reason ?? 'ADVERSE_TAIL_ABSENT']
+                    : (tail.reason ? [tail.reason] : []);
+            return {
+                status,
+                detail: {
+                    ...detailBase,
+                    state: status,
+                    reasons,
+                    attribution: {
+                        verb: node.verb,
+                        tailStars: [...(node.tailStars ?? [])],
+                        hostStarId: effectiveHostStarId,
+                        target: node.target,
+                        ...(node.mode !== undefined ? { mode: node.mode } : {}),
+                    },
+                },
+            };
+        }
+
+        if (node?.op === 'supctx_solo') {
+            const detailBase = { contract: SUPCTX_CONTRACT, decision: 'SUP-SOLO', op: node.op, target: node.target };
+            const gate = checkSupCtxGate([DK.SUP_SOLO], active);
+            if (!gate.ok) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
+            }
+            const palaceCheck = resolvePalaceNode(env, node.target, detailBase);
+            if (palaceCheck.error) return palaceCheck.error;
+            const effectiveHostStarId = node.hostStarId === undefined ? defaultHost : node.hostStarId;
+            const solo = evalSupSolo({
+                hostStarId: effectiveHostStarId,
+                hostStars: starIdSet(palaceCheck.palace),
+                ...(node.entryExtraStars !== undefined ? { entryExtraStars: node.entryExtraStars } : {}),
+            });
+            if (solo.result === 'UNRESOLVED') {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [solo.reason] } };
+            }
+            const status = solo.result === 'MATCH' ? 'MATCH' : 'NO_MATCH';
+            const reasons = status === 'NO_MATCH' ? [solo.reason ?? 'NOT_SOLO'] : (solo.reason ? [solo.reason] : []);
+            return {
+                status,
+                detail: {
+                    ...detailBase,
+                    state: status,
+                    reasons,
+                    attribution: { hostStarId: effectiveHostStarId, target: node.target },
+                },
+            };
+        }
+
+        if (node?.op === 'supctx_xiangsheng') {
+            const detailBase = { contract: SUPCTX_CONTRACT, decision: 'SUP-XIANGSHENG', op: node.op, target: node.target };
+            const gate = checkSupCtxGate([DK.SUP_XIANGSHENG], active);
+            if (!gate.ok) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [...gate.reasons] } };
+            }
+            const palaceCheck = resolvePalaceNode(env, node.target, detailBase, true);
+            if (palaceCheck.error) return palaceCheck.error;
+            const palace = palaceCheck.palace;
+            const starId = node.starId !== undefined
+                ? node.starId
+                : (node.hostStarId !== undefined ? node.hostStarId : defaultHost);
+            if (typeof starId !== 'string' || !starId.trim()) {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: ['INVALID_STAR_ID'] } };
+            }
+            const attribution = { starId, branchId: palace.branchId, target: node.target };
+            if (!starIdSet(palace).has(starId)) {
+                return { status: 'NO_MATCH', detail: { ...detailBase, state: 'NO_MATCH', reasons: [`HOST_ABSENT:${starId}@${node.target}`], attribution } };
+            }
+            const xs = evalSupXiangSheng({ starId, branchId: palace.branchId });
+            if (xs.result === 'UNRESOLVED') {
+                return { status: 'UNRESOLVED', detail: { ...detailBase, state: 'UNRESOLVED', reasons: [xs.reason ?? 'XIANGSHENG_OPEN'] } };
+            }
+            const status = xs.result === 'MATCH' ? 'MATCH' : 'NO_MATCH';
+            const reasons = status === 'NO_MATCH'
+                ? [`XIANGSHENG_MISMATCH:${String(starId)}@${palace.branchId}`]
+                : (xs.reason ? [xs.reason] : []);
+            return {
+                status,
+                detail: {
+                    ...detailBase,
+                    state: status,
+                    reasons,
+                    attribution,
+                },
+            };
+        }
+
+        return undefined;
     };
 }
 
@@ -526,12 +700,13 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const slots = hoaSlotsUsed(unit.condition, unit.exclusion);
     if (pending.includes(DK.L10) && !slots.length) failures.push(`P2_DECISION_NOT_USED:${DK.L10}`);
     // Palace brightness only through MDC-P2BR/1 or supporting brightness through MDC-SUPBR/1 (never ctx.d1Hook).
-    const brLeaves = [], supSetLeaves = [], supGrpLeaves = [];
+    const brLeaves = [], supSetLeaves = [], supGrpLeaves = [], supCtxLeaves = [];
     const collect = (t) => {
         if (!t || typeof t !== 'object') return;
         if (t.op === 'brightness') brLeaves.push(t);
         else if (Object.hasOwn(SUPSET_LEAF_TO_KEY, t.op)) supSetLeaves.push(t);
         else if (t.op === 'supgrp_cohost') supGrpLeaves.push(t);
+        else if (supCtxLeafKeys(t).length) supCtxLeaves.push(t);
         (t.items ?? []).forEach(collect);
         if (t.item) collect(t.item);
     };
@@ -545,6 +720,9 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const missingSupSetListed = supSetLeafKeys.filter((k) => !pending.includes(k));
     for (const k of missingSupSetListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
     if (supGrpLeaves.length && !pending.includes(DK.SUP_GRP)) failures.push(`P2_DECISION_NOT_LISTED:${DK.SUP_GRP}`);
+    const supCtxRequiredKeys = [...new Set(supCtxLeaves.flatMap(supCtxLeafKeys))];
+    const missingSupCtxListed = supCtxRequiredKeys.filter((k) => !pending.includes(k));
+    for (const k of missingSupCtxListed) failures.push(`P2_DECISION_NOT_LISTED:${k}`);
     const d1 = br && brLeaves.length && !supBr
         ? (isJ2BoundUnit(unit) ? createD1Hook({ profiles: ctx.extras?.d1Profiles ?? null, palace: { dn: brDn } }) : createProfileNotBoundHook())
         : null;
@@ -554,7 +732,8 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
     const brHook = d1 ?? supBrHook;
     const supSetHook = supSetLeaves.length && missingSupSetListed.length === 0 ? createSupSetHook({ unit, active }) : null;
     const supGrpHook = supGrpLeaves.length && pending.includes(DK.SUP_GRP) ? createSupGrpHook({ unit, active }) : null;
-    const leafHook = compose(brHook, supSetHook, supGrpHook);
+    const supCtxHook = supCtxLeaves.length && missingSupCtxListed.length === 0 ? createSupCtxHook({ unit, active }) : null;
+    const leafHook = compose(brHook, supSetHook, supGrpHook, supCtxHook);
     const pinProblem = pending.includes(DK.L10) && slots.length ? profilePinsProblem() : null;
     const l10 = pending.includes(DK.L10) && slots.length > 0 && !pinProblem;
     let base, merge = null, hoaGuards = [];
@@ -574,16 +753,27 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         const hostBranch = ctx.chart?.palaces?.find((p) => p.functionId === unit.anchors?.palace?.functionPalaceId)?.branchId ?? null;
         meta.disputes = p2BrightnessDisputes({ hostStar: host, hostBranch });
     }
+    const failPending = () => {
+        meta.reasons = [...new Set([...meta.reasons, ...failures])];
+        return {
+            ...strip(base),
+            result: 'UNRESOLVED',
+            errors: [
+                ...base.errors,
+                ...(base.domainOverlay?.authorityError ? [base.domainOverlay.authorityError] : []),
+                ...[...new Set(failures)].map((f) => fault('/domainContracts', f)),
+            ],
+            domainContracts: meta,
+        };
+    };
+    if (failures.length) return failPending();
     if (!base.domainOverlay?.authorityError) return { ...strip(base), domainContracts: meta }; // not determinate: unchanged
     if (pinProblem) failures.push(pinProblem);
     failures.push(...hoaGuards);
     if (merge && !merge.agree) { failures.push('TU_HOA_PROFILE_DEPENDENT'); meta.details.tuHoa = { byProfile: merge.byProfile, cells: merge.cells }; }
     failures.push(...domainContractChartGuards([unit.condition, unit.exclusion], ctx, l10));
-    if (failures.length) {
-        meta.reasons = [...new Set([...meta.reasons, ...failures])];
-        return { ...strip(base), result: 'UNRESOLVED', errors: [...base.errors, base.domainOverlay.authorityError, ...[...new Set(failures)].map((f) => fault('/domainContracts', f))], domainContracts: meta };
-    }
-    const attrContracts = new Set([D1_CONTRACT, P2BR_CONTRACT, SUPBR_CONTRACT, SUPSET_CONTRACT, SUPGRP_CONTRACT]);
+    if (failures.length) return failPending();
+    const attrContracts = new Set([D1_CONTRACT, P2BR_CONTRACT, SUPBR_CONTRACT, SUPSET_CONTRACT, SUPGRP_CONTRACT, SUPCTX_CONTRACT]);
     const d1Rows = contractRows(base).filter((r) => attrContracts.has(r.contract.contract) && r.contract.attribution);
     if (d1Rows.length) meta.attribution = { leaves: d1Rows.map((r) => ({ side: r.side, path: r.path, state: r.contract.state, ...r.contract.attribution })) };
     if (merge?.agree) meta.attribution = { ...(meta.attribution ?? {}), tuHoa: { profiles: D3_PROFILE_ORDER, rule: D3_CONTRACT, ...profileSetIdentity() } };
