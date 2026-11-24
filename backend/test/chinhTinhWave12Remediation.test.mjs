@@ -158,8 +158,11 @@ test('Final 13 cells technical remediation covers exact 13 missing cells with WI
   for (const item of f13.nonAbsentTechnicalSuccessors) {
     assert.equal(releasedMajorCells.has(item.cell), false);
     assert.equal(item.publication, 'WITHHELD');
+    assert.equal(item.stagedUnitAst.encodeStatus, 'READY_PENDING_DECISION');
     assert.equal(item.schemaValidation.valid, true);
     assert.ok(item.witnessResults.length >= 3);
+    assert.ok(item.witnessResults.filter((w) => !w.simulated).every((w) => w.overallResult !== 'APPLIES'),
+      `${item.cell} must fail closed (0 APPLIES under un-simulated default live authority)`);
     assert.ok(item.ownerDecisionAlternatives.length >= 2);
     assert.equal(item.j2Locator.lfLineSha256, sha256Lf(j2Lines[item.j2Locator.line - 1]));
     seenCells.add(item.cell);

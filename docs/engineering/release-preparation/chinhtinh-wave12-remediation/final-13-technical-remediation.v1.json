@@ -239,6 +239,7 @@
         {
           "id": "w_ngo_hr_mieu_clean",
           "role": "POSITIVE_IF_OPTION_B",
+          "simulated": true,
           "cast": {
             "year": 1978,
             "month": 1,
@@ -269,6 +270,7 @@
         {
           "id": "w_ngo_hr_current_q3",
           "role": "UNRESOLVED_UNDER_CURRENT_Q3",
+          "simulated": false,
           "cast": {
             "year": 1978,
             "month": 1,
@@ -303,6 +305,7 @@
         {
           "id": "w_non_tyngo_hr",
           "role": "UNRESOLVED_DN_BOUNDARY_OPEN",
+          "simulated": true,
           "cast": {
             "year": 1973,
             "month": 5,
@@ -340,6 +343,7 @@
         {
           "id": "w_suu_ham",
           "role": "NEGATIVE_OR_EXCLUDED_HAM",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -571,6 +575,7 @@
         {
           "id": "w_ngo_hr_thin_clean",
           "role": "UNRESOLVED_J2_604_OPEN",
+          "simulated": true,
           "cast": {
             "year": 1975,
             "month": 1,
@@ -604,6 +609,7 @@
         {
           "id": "w_ngo_hr_mao_malefic",
           "role": "EXCLUDED_HOA_TINH",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -638,6 +644,7 @@
         {
           "id": "w_ty_hr_suu_ham",
           "role": "NEGATIVE_HAM_DOES_NOT_APPLY",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 5,
@@ -666,6 +673,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -813,6 +821,7 @@
         {
           "id": "w_ty_hr_ti_ham",
           "role": "POSITIVE_IF_OPTION_B",
+          "simulated": true,
           "cast": {
             "year": 1973,
             "month": 5,
@@ -842,6 +851,7 @@
         {
           "id": "w_ty_hr_current_q3",
           "role": "UNRESOLVED_UNDER_CURRENT_Q3",
+          "simulated": false,
           "cast": {
             "year": 1973,
             "month": 5,
@@ -873,6 +883,7 @@
         {
           "id": "w_solo_hoi_not_tyngo",
           "role": "UNRESOLVED_DN_BOUNDARY_OPEN",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -904,6 +915,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -1147,6 +1159,7 @@
         {
           "id": "w_tc_ta_clean_blocked_haoji",
           "role": "UNRESOLVED_OPEN_HAOJI",
+          "simulated": false,
           "cast": {
             "year": 1974,
             "month": 7,
@@ -1182,6 +1195,7 @@
         {
           "id": "w_tc_ta_linh_tieu_hao",
           "role": "EXCLUDED_MALEFIC_HAO",
+          "simulated": false,
           "cast": {
             "year": 1973,
             "month": 1,
@@ -1217,6 +1231,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -1283,9 +1298,7 @@
         "unitId": "P2:thien_phu:phu_the:1",
         "starId": "thien_phu",
         "palace": "phu_the",
-        "cohostStarIds": [
-          "tu_vi"
-        ],
+        "cohostStarIds": [],
         "encodeStatus": "READY_PENDING_DECISION",
         "blockers": [
           "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
@@ -1321,11 +1334,20 @@
                   ]
                 },
                 {
-                  "op": "same_palace",
-                  "target": "phu_the",
-                  "starIds": [
-                    "thien_phu",
-                    "tu_vi"
+                  "op": "and",
+                  "items": [
+                    {
+                      "op": "same_palace",
+                      "target": "phu_the",
+                      "starIds": [
+                        "thien_phu",
+                        "tu_vi"
+                      ]
+                    },
+                    {
+                      "op": "unresolved",
+                      "operand": "w1_r09_r10_ziwei_pair_pending_human_signoff"
+                    }
                   ]
                 }
               ]
@@ -1413,8 +1435,22 @@
           {
             "side": "condition",
             "path": "$.items[1].items[1]",
+            "op": "and",
+            "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[1].items[1].items[0]",
             "op": "same_palace",
             "origin": "SOURCE_STATED",
+            "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[1].items[1].items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
             "conventions": []
           },
           {
@@ -1471,12 +1507,49 @@
       "schemaValidation": {
         "schema": "urn:b3:interpretation-v3:interpretation-unit:3",
         "valid": true,
-        "compiledUnitDigest": "1195451aeabf3b0117dd0e1b1ead8643a37f857ab4590ade9ac7dec190301ce0"
+        "compiledUnitDigest": "e0fcaf5d76d0d84e92fed2f3cf36dd3a32c0f45b16a6f248ec77332d8cc97c43"
       },
       "witnessResults": [
         {
-          "id": "w_dan_tu_vi_thien_phu",
-          "role": "PAIR_BRANCH_DAN",
+          "id": "w_dan_tu_vi_thien_phu_default",
+          "role": "UNRESOLVED_PENDING_W1_R09_R10",
+          "simulated": false,
+          "cast": {
+            "year": 1972,
+            "month": 3,
+            "day": 6,
+            "hour": 20,
+            "gender": 1
+          },
+          "observedPalace": {
+            "palace": "phu_the",
+            "branchId": 3,
+            "branchName": "Dần",
+            "stars": [
+              "tu_vi",
+              "thien_phu",
+              "van_khuc",
+              "thien_ma",
+              "bat_toa",
+              "van_tinh",
+              "hoa_quyen",
+              "tieu_hao",
+              "tang_mon",
+              "co_than"
+            ]
+          },
+          "conditionStatus": "UNRESOLVED",
+          "conditionReasons": [
+            "w1_r09_r10_ziwei_pair_pending_human_signoff"
+          ],
+          "exclusionStatus": "NO_MATCH",
+          "exclusionReasons": [],
+          "overallResult": "UNRESOLVED"
+        },
+        {
+          "id": "w_dan_tu_vi_thien_phu_if_w1_approved",
+          "role": "POSITIVE_IF_W1_R09_R10_APPROVED",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -1510,6 +1583,7 @@
         {
           "id": "w_ty_fire_branch_excl_or_unres",
           "role": "EXCLUDED_MALEFICS_AT_TI",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -1544,6 +1618,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -1704,6 +1779,7 @@
         {
           "id": "w_solo_than",
           "role": "UNRESOLVED_SANFANG_XIONGSHA",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -1735,6 +1811,7 @@
         {
           "id": "w_da_la_tuat",
           "role": "EXCLUDED_DALA",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -1772,6 +1849,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -1859,6 +1937,10 @@
               "grades": [
                 "M"
               ]
+            },
+            {
+              "op": "unresolved",
+              "operand": "hq01_w1_v2_f0019_and_od_ct13_05"
             }
           ]
         },
@@ -1918,6 +2000,13 @@
             "conventions": []
           },
           {
+            "side": "condition",
+            "path": "$.items[2]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "conventions": []
+          },
+          {
             "side": "exclusion",
             "path": "$",
             "op": "or",
@@ -1964,12 +2053,46 @@
       "schemaValidation": {
         "schema": "urn:b3:interpretation-v3:interpretation-unit:3",
         "valid": true,
-        "compiledUnitDigest": "606b5d36e86c438bdf3a63e8396dde5a2c8c052b0fab59f96363627c65152ba7"
+        "compiledUnitDigest": "9608d3374c2a9657ba852a8134f1395ed41d958d65b181f548abb82e8cb44862"
       },
       "witnessResults": [
         {
-          "id": "w_mieu_hoi_clean",
+          "id": "w_mieu_hoi_clean_default",
+          "role": "UNRESOLVED_PENDING_HQ01_AND_OPT_A",
+          "simulated": false,
+          "cast": {
+            "year": 1972,
+            "month": 3,
+            "day": 21,
+            "hour": 16,
+            "gender": 1
+          },
+          "observedPalace": {
+            "palace": "quan_loc",
+            "branchId": 12,
+            "branchName": "Hợi",
+            "stars": [
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "tam_thai",
+              "thien_tho",
+              "truc_phu",
+              "luu_ha"
+            ]
+          },
+          "conditionStatus": "UNRESOLVED",
+          "conditionReasons": [
+            "hq01_w1_v2_f0019_and_od_ct13_05"
+          ],
+          "exclusionStatus": "NO_MATCH",
+          "exclusionReasons": [],
+          "overallResult": "UNRESOLVED"
+        },
+        {
+          "id": "w_mieu_hoi_clean_if_hq01_opt_a",
           "role": "POSITIVE_IF_HQ01_AND_OPT_A",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 3,
@@ -2000,6 +2123,7 @@
         {
           "id": "w_ham_ngo",
           "role": "NEGATIVE_HAM_DOES_NOT_APPLY",
+          "simulated": false,
           "cast": {
             "year": 1974,
             "month": 3,
@@ -2031,6 +2155,7 @@
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -2100,8 +2225,11 @@
         "starId": "thien_phu",
         "palace": "thien_di",
         "cohostStarIds": [],
-        "encodeStatus": "READY",
-        "blockers": [],
+        "encodeStatus": "READY_PENDING_DECISION",
+        "blockers": [
+          "OD-CT13-05:W1-J4-THIENDI-HUYNHDE",
+          "OD-TEXT-J2-694-FUCHI"
+        ],
         "condition": {
           "op": "and",
           "items": [
@@ -2109,6 +2237,10 @@
               "op": "star_present",
               "target": "thien_di",
               "starId": "thien_phu"
+            },
+            {
+              "op": "unresolved",
+              "operand": "od_ct13_05_w1_v2_f0015_fuchi"
             }
           ]
         },
@@ -2127,18 +2259,59 @@
             "op": "star_present",
             "origin": "SOURCE_STATED",
             "conventions": []
+          },
+          {
+            "side": "condition",
+            "path": "$.items[1]",
+            "op": "unresolved",
+            "origin": "RESEARCH_UNRESOLVED",
+            "conventions": []
           }
         ]
       },
       "schemaValidation": {
         "schema": "urn:b3:interpretation-v3:interpretation-unit:3",
         "valid": true,
-        "compiledUnitDigest": "9264a2b2948a9370f2bf9eab797ba6318a4f176111af726f6136fe78918022fd"
+        "compiledUnitDigest": "770f516cb0d6ae9fdd175fd981536db459018fcb3ced3d1b3f3226e42a29dd5a"
       },
       "witnessResults": [
         {
-          "id": "w_solo_suu",
+          "id": "w_solo_suu_default",
+          "role": "UNRESOLVED_PENDING_HW_AND_OPT_A",
+          "simulated": false,
+          "cast": {
+            "year": 1972,
+            "month": 1,
+            "day": 26,
+            "hour": 12,
+            "gender": 1
+          },
+          "observedPalace": {
+            "palace": "thien_di",
+            "branchId": 2,
+            "branchName": "Sửu",
+            "stars": [
+              "thien_phu",
+              "an_quang",
+              "thien_quy",
+              "tam_thai",
+              "bat_toa",
+              "benh_phu",
+              "tang_mon"
+            ]
+          },
+          "conditionStatus": "UNRESOLVED",
+          "conditionReasons": [
+            "od_ct13_05_w1_v2_f0015_fuchi"
+          ],
+          "exclusionStatus": "NO_MATCH",
+          "exclusionReasons": [],
+          "overallResult": "UNRESOLVED"
+        },
+        {
+          "id": "w_solo_suu_if_hw_opt_a",
           "role": "POSITIVE_IF_HW_AND_OPT_A",
+          "simulated": true,
           "cast": {
             "year": 1972,
             "month": 1,
@@ -2167,8 +2340,9 @@
           "overallResult": "APPLIES"
         },
         {
-          "id": "w_cohost_tu_vi_than",
-          "role": "RECIPROCAL_WITH_TU_VI",
+          "id": "w_cohost_tu_vi_than_default",
+          "role": "UNRESOLVED_PENDING_HW_AND_OPT_A_COHOST",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 5,
@@ -2192,15 +2366,18 @@
               "linh_tinh"
             ]
           },
-          "conditionStatus": "MATCH",
-          "conditionReasons": [],
+          "conditionStatus": "UNRESOLVED",
+          "conditionReasons": [
+            "od_ct13_05_w1_v2_f0015_fuchi"
+          ],
           "exclusionStatus": "NO_MATCH",
           "exclusionReasons": [],
-          "overallResult": "APPLIES"
+          "overallResult": "UNRESOLVED"
         },
         {
           "id": "w_absent",
           "role": "NEGATIVE_ABSENT",
+          "simulated": false,
           "cast": {
             "year": 1972,
             "month": 3,

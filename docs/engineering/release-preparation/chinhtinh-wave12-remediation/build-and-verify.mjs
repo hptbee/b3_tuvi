@@ -449,7 +449,7 @@ function validateAndCompileStagedUnit(spec, j2Lines, j2FullSha) {
   return { compiledUnit, lfLineSha256, nodes: makeP2NodeEntries(spec.condition, spec.exclusion, spec.conventions) };
 }
 
-function evaluateWitnessChart(castInput, tree, { widenThaiDuongDn = false } = {}) {
+function evaluateWitnessChart(castInput, tree, { widenThaiDuongDn = false, simulateOption = false, simulateOperands = null } = {}) {
   const nc = normalizedChartCastOf({ ...castInput, name: '' });
   if (!nc?.chart?.ok) throw new Error(`Chart cast failed: ${JSON.stringify(castInput)}`);
   const prep = prepareV3Chart(nc.chart, {
@@ -490,6 +490,9 @@ function evaluateWitnessChart(castInput, tree, { widenThaiDuongDn = false } = {}
       return { status: 'NO_MATCH', reasons: [] };
     }
     if (node.op === 'unresolved') {
+      if (simulateOption && (!Array.isArray(simulateOperands) || simulateOperands.includes(node.operand))) {
+        return { status: 'MATCH', reasons: [] };
+      }
       return { status: 'UNRESOLVED', reasons: [node.operand || 'UNRESOLVED'] };
     }
     if (node.op === 'brightness') {
@@ -745,15 +748,15 @@ function buildFinal13Remediation(realInputs) {
       unitId: 'P2:thien_phu:phu_the:1',
       starId: 'thien_phu',
       palace: 'phu_the',
-      cohostStarIds: ['tu_vi'],
+      cohostStarIds: [],
       line: 584,
       clause: '天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，晚娶得諧老',
-      gloss: 'Thiên Phủ tại Phu Thê: nhánh 相生 hiện giới hạn ở chi Dần (mộc khắc thổ nên không dương tính); bản in Minh W1 đọc 紫微同諧老 khác bản điện tử 晚娶得諧老.',
+      gloss: 'Thiên Phủ tại Phu Thê: nhánh 相生 hiện giới hạn ở chi Dần (mộc khắc thổ nên không dương tính); bản in Minh W1 đọc 紫微同諧老 khác bản điện tử 晚娶得諧老 (đều giữ UNRESOLVED chờ W1-R09/R10 & OD-CT13-03).',
       valence: 'MIXED',
       domains: ['MARRIAGE'],
       encodeStatus: 'READY_PENDING_DECISION',
       blockers: ['MDC-P2SETS/1#P2-XIANGSHENG-ZHI', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA'],
-      notes: 'Blocked by OPEN:XIANGSHENG-LEFT (SZ-A′ Dần-only yields 0 positive matches for Earth star Thiên Phủ) and W1-R09/R10 vs B3 conflict.',
+      notes: 'Blocked by OPEN:XIANGSHENG-LEFT (SZ-A′ Dần-only yields 0 positive matches for Earth star Thiên Phủ) and unverified W1-R09/R10 vs B3 conflict (紫微同諧老 is not in derived-juan2.txt:584 and stays gated by w1_r09_r10_ziwei_pair_pending_human_signoff).',
       condition: {
         op: 'and',
         items: [
@@ -762,7 +765,7 @@ function buildFinal13Remediation(realInputs) {
             op: 'or',
             items: [
               { op: 'and', items: [branchOp('phu_the', [6, 7]), unres('xiangsheng_outside_yin')] },
-              samePal('phu_the', ['thien_phu', 'tu_vi']),
+              { op: 'and', items: [samePal('phu_the', ['thien_phu', 'tu_vi']), unres('w1_r09_r10_ziwei_pair_pending_human_signoff')] },
             ],
           },
         ],
@@ -777,7 +780,8 @@ function buildFinal13Remediation(realInputs) {
         { option: 'B', summary: 'Adopt OPEN:XIANGSHENG-LEFT non-寅 element generation rule (Tỵ/Ngọ Fire -> Earth) and preserve both W1 紫微同諧老 and B3 晚娶得諧老 visibly.' },
       ],
       witnessScenarios: [
-        { id: 'w_dan_tu_vi_thien_phu', role: 'PAIR_BRANCH_DAN', cast: { year: 1972, month: 3, day: 6, hour: 20, gender: 1 }, expected: 'APPLIES' },
+        { id: 'w_dan_tu_vi_thien_phu_default', role: 'UNRESOLVED_PENDING_W1_R09_R10', cast: { year: 1972, month: 3, day: 6, hour: 20, gender: 1 }, expected: 'UNRESOLVED' },
+        { id: 'w_dan_tu_vi_thien_phu_if_w1_approved', role: 'POSITIVE_IF_W1_R09_R10_APPROVED', cast: { year: 1972, month: 3, day: 6, hour: 20, gender: 1 }, simulateOption: true, simulateOperands: ['w1_r09_r10_ziwei_pair_pending_human_signoff'], expected: 'APPLIES' },
         { id: 'w_ty_fire_branch_excl_or_unres', role: 'EXCLUDED_MALEFICS_AT_TI', cast: { year: 1972, month: 1, day: 16, hour: 12, gender: 1 }, expected: 'EXCLUDED' },
         { id: 'w_absent', role: 'NEGATIVE_ABSENT', cast: { year: 1972, month: 3, day: 16, hour: 4, gender: 1 }, expected: 'DOES_NOT_APPLY' },
       ],
@@ -825,15 +829,19 @@ function buildFinal13Remediation(realInputs) {
       cohostStarIds: [],
       line: 743,
       clause: '天同入廟文武皆宜，無羊陀火鈴吉',
-      gloss: 'Thiên Đồng nhập miếu ở Quan Lộc, không Kình Đà Hỏa Linh: văn võ đều hợp, tốt lành (bản W1 v2_f0019 sửa chỗ chép lẫn B3, CSI-D-055 đã có trong p2Palaces.js).',
+      gloss: 'Thiên Đồng nhập miếu ở Quan Lộc, không Kình Đà Hỏa Linh: văn võ đều hợp, tốt lành (bản W1 v2_f0019 sửa chỗ chép lẫn B3, CSI-D-055 đã có trong p2Palaces.js; giữ UNRESOLVED chờ HQ-01 và OD-CT13-05).',
       valence: 'FAVOURABLE',
       domains: ['VOCATION', 'STATUS'],
       encodeStatus: 'READY_PENDING_DECISION',
       blockers: ['MDC-P2BR/1#P2-BR', 'MDC-P2SETS/1#P2-SISHA'],
-      notes: 'CSI-D-055 is ALREADY allowlisted in p2Palaces.js at 52093ddc; awaiting HQ-01 human paleographic sign-off (expertVerified: false) + OD-CT13-05 Option A + independent AI review.',
+      notes: 'CSI-D-055 is ALREADY allowlisted in p2Palaces.js at 52093ddc; fails closed to UNRESOLVED until HQ-01 human paleographic sign-off (expertVerified: false) + OD-CT13-05 Option A + independent AI review.',
       condition: {
         op: 'and',
-        items: [sp('quan_loc', 'thien_dong'), bright('quan_loc', 'thien_dong', ['M'])],
+        items: [
+          sp('quan_loc', 'thien_dong'),
+          bright('quan_loc', 'thien_dong', ['M']),
+          unres('hq01_w1_v2_f0019_and_od_ct13_05'),
+        ],
       },
       exclusion: {
         op: 'or',
@@ -845,7 +853,8 @@ function buildFinal13Remediation(realInputs) {
         { option: 'B', summary: 'Stay strictly bounded to B3 derived-juan2.txt -> cell remains SOURCE_LIMITED.' },
       ],
       witnessScenarios: [
-        { id: 'w_mieu_hoi_clean', role: 'POSITIVE_IF_HQ01_AND_OPT_A', cast: { year: 1972, month: 3, day: 21, hour: 16, gender: 1 }, expected: 'APPLIES' },
+        { id: 'w_mieu_hoi_clean_default', role: 'UNRESOLVED_PENDING_HQ01_AND_OPT_A', cast: { year: 1972, month: 3, day: 21, hour: 16, gender: 1 }, expected: 'UNRESOLVED' },
+        { id: 'w_mieu_hoi_clean_if_hq01_opt_a', role: 'POSITIVE_IF_HQ01_AND_OPT_A', cast: { year: 1972, month: 3, day: 21, hour: 16, gender: 1 }, simulateOption: true, simulateOperands: ['hq01_w1_v2_f0019_and_od_ct13_05'], expected: 'APPLIES' },
         { id: 'w_ham_ngo', role: 'NEGATIVE_HAM_DOES_NOT_APPLY', cast: { year: 1974, month: 3, day: 26, hour: 4, gender: 1 }, expected: 'DOES_NOT_APPLY' },
         { id: 'w_absent', role: 'NEGATIVE_ABSENT', cast: { year: 1972, month: 1, day: 16, hour: 12, gender: 1 }, expected: 'DOES_NOT_APPLY' },
       ],
@@ -859,15 +868,18 @@ function buildFinal13Remediation(realInputs) {
       cohostStarIds: [],
       line: 694,
       clause: '天府出外遇貴人扶，持同紫微發福',
-      gloss: 'Thiên Phủ ở Thiên Di (theo bản W1 v2_f0015 và 4 câu kiểm chứng J2): ra ngoài gặp quý nhân phù trì (đồng cung Tử Vi phát phúc).',
+      gloss: 'Thiên Phủ ở Thiên Di (theo bản W1 v2_f0015 và 4 câu kiểm chứng J2): ra ngoài gặp quý nhân phù trì (đồng cung Tử Vi phát phúc; giữ UNRESOLVED chờ W1-J4-THIENDI-HUYNHDE và OD-TEXT-J2-694-FUCHI).',
       valence: 'FAVOURABLE',
       domains: ['TRAVEL', 'PATRONS', 'FORTUNE'],
-      encodeStatus: 'READY',
-      blockers: [],
-      notes: 'Zero domain operand blockers; blocked only by W1-J4-THIENDI-HUYNHDE human sign-off (expertVerified: false) + OD-TEXT-J2-694-FUCHI punctuation repair (扶，持 -> 扶持) + independent AI review.',
+      encodeStatus: 'READY_PENDING_DECISION',
+      blockers: ['OD-CT13-05:W1-J4-THIENDI-HUYNHDE', 'OD-TEXT-J2-694-FUCHI'],
+      notes: 'Zero domain operand blockers; fails closed to UNRESOLVED until W1-J4-THIENDI-HUYNHDE human sign-off (expertVerified: false) + OD-TEXT-J2-694-FUCHI punctuation repair (扶，持 -> 扶持) + co-host scope (同紫微, 廉貞武曲) + independent AI review.',
       condition: {
         op: 'and',
-        items: [sp('thien_di', 'thien_phu')],
+        items: [
+          sp('thien_di', 'thien_phu'),
+          unres('od_ct13_05_w1_v2_f0015_fuchi'),
+        ],
       },
       exclusion: null,
       conventions: [],
@@ -876,8 +888,9 @@ function buildFinal13Remediation(realInputs) {
         { option: 'B', summary: 'Stay strictly bounded to B3 comma 扶，持 -> cell remains SOURCE_LIMITED.' },
       ],
       witnessScenarios: [
-        { id: 'w_solo_suu', role: 'POSITIVE_IF_HW_AND_OPT_A', cast: { year: 1972, month: 1, day: 26, hour: 12, gender: 1 }, expected: 'APPLIES' },
-        { id: 'w_cohost_tu_vi_than', role: 'RECIPROCAL_WITH_TU_VI', cast: { year: 1972, month: 5, day: 1, hour: 4, gender: 1 }, expected: 'APPLIES' },
+        { id: 'w_solo_suu_default', role: 'UNRESOLVED_PENDING_HW_AND_OPT_A', cast: { year: 1972, month: 1, day: 26, hour: 12, gender: 1 }, expected: 'UNRESOLVED' },
+        { id: 'w_solo_suu_if_hw_opt_a', role: 'POSITIVE_IF_HW_AND_OPT_A', cast: { year: 1972, month: 1, day: 26, hour: 12, gender: 1 }, simulateOption: true, simulateOperands: ['od_ct13_05_w1_v2_f0015_fuchi'], expected: 'APPLIES' },
+        { id: 'w_cohost_tu_vi_than_default', role: 'UNRESOLVED_PENDING_HW_AND_OPT_A_COHOST', cast: { year: 1972, month: 5, day: 1, hour: 4, gender: 1 }, expected: 'UNRESOLVED' },
         { id: 'w_absent', role: 'NEGATIVE_ABSENT', cast: { year: 1972, month: 3, day: 6, hour: 0, gender: 1 }, expected: 'DOES_NOT_APPLY' },
       ],
     },
@@ -886,13 +899,18 @@ function buildFinal13Remediation(realInputs) {
   const compiledNonAbsent = successorSpecs.map((spec) => {
     const { compiledUnit, lfLineSha256, nodes } = validateAndCompileStagedUnit(spec, j2Lines, j2FullSha);
     const witnessResults = spec.witnessScenarios.map((ws) => {
-      const ev = evaluateWitnessChart(ws.cast, spec, { widenThaiDuongDn: ws.widen === true });
+      const ev = evaluateWitnessChart(ws.cast, spec, {
+        widenThaiDuongDn: ws.widen === true,
+        simulateOption: ws.simulateOption === true,
+        simulateOperands: ws.simulateOperands ?? null,
+      });
       if (ev.overall !== ws.expected) {
         throw new Error(`Witness ${spec.unitId}/${ws.id} failed: got ${ev.overall}, expected ${ws.expected}`);
       }
       return {
         id: ws.id,
         role: ws.role,
+        simulated: Boolean(ws.widen || ws.simulateOption),
         cast: ws.cast,
         observedPalace: {
           palace: ev.palaceObserved.functionId,
