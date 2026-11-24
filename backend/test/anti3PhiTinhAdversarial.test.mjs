@@ -163,9 +163,7 @@ test('Phi Tinh hostile JS/AST bombardment: snapshot-gated entrypoints reject Pro
         assert.equal(rLai.ok, false, `identifyLaiNhanCung(chart=${label}) must fail closed`);
 
         const rCombined = resolvePalaceStemsAndLaiNhan(0, payload);
-        if (label !== 'astDepth9Bomb' && label !== 'astNodes65Bomb' && label !== 'nonFiniteNumeric') {
-            assert.equal(rCombined.ok, false, `resolvePalaceStemsAndLaiNhan(chart=${label}) must fail closed`);
-        }
+        assert.equal(rCombined.ok, false, `resolvePalaceStemsAndLaiNhan(chart=${label}) must fail closed`);
 
         const rMode = validatePhiTinhModeAndProfile(payload);
         assert.equal(rMode.ok, false, `validatePhiTinhModeAndProfile(${label}) must fail closed`);
@@ -949,15 +947,19 @@ test('WS-05 verifyTuHoaPhiTinhCrossSchoolMatrix: 10 Stems x 4 Schools, Ngũ Hổ
         assert.equal(div.winner, null);
         assert.equal(div.decisionOutcome, 'AI_NO_DECISION');
     }
-    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Mậu.candidatesBySlot.hoa_khoa, ['huu_bat', 'thai_am']);
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Mậu.candidatesBySlot.hoa_khoa, ['huu_bat', 'thai_duong']);
     assert.deepEqual(matrix.disputedStemDivergenceMatrix.Canh.disputedSlots, ['hoa_khoa', 'hoa_ky']);
     assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_toan_thu.hoa_khoa, 'thai_am');
     assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_toan_thu.hoa_ky, 'thien_dong');
-    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_tan_bien.hoa_khoa, 'thien_dong');
-    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.vn_tan_bien.hoa_ky, 'thai_am');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.trung_chau.hoa_khoa, 'thien_dong');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Canh.schools.trung_chau.hoa_ky, 'thai_am');
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Tân.disputedSlots, ['hoa_quyen']);
+    assert.equal(matrix.disputedStemDivergenceMatrix.Tân.schools.vn_tan_bien.hoa_quyen, 'thien_luong');
     assert.deepEqual(matrix.disputedStemDivergenceMatrix.Tân.candidatesBySlot.hoa_khoa, ['van_khuc']);
-    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Nhâm.candidatesBySlot.hoa_khoa, ['thien_phu', 'ta_phu']);
-    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Quý.candidatesBySlot.hoa_khoa, ['thai_am', 'pha_quan']);
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Nhâm.candidatesBySlot.hoa_khoa, ['ta_phu', 'thien_phu']);
+    assert.equal(matrix.disputedStemDivergenceMatrix.Nhâm.schools.vn_toan_thu.hoa_khoa, 'thien_phu');
+    assert.equal(matrix.disputedStemDivergenceMatrix.Nhâm.schools.vn_tan_bien.hoa_khoa, 'ta_phu');
+    assert.deepEqual(matrix.disputedStemDivergenceMatrix.Quý.candidatesBySlot.hoa_khoa, ['thai_am', 'thai_duong']);
 
     // 2. Ngũ Hổ Độn Palace Stems & Lai Nhân Cung
     const nhd = resFromChart.nguHoDonAndLaiNhan;

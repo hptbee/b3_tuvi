@@ -1,0 +1,2921 @@
+{
+  "schema": "b3.anti2-w14-ws-b-tier1-independent-evidence-closure/1",
+  "workstream": "ANTI2_WAVE14_WORKSTREAM_B",
+  "role": "Independent Classical, Byte-Level Collation & Editorial Closure (Read-Only Repo Audit)",
+  "status": "INERT_EVIDENCE_CLOSURE_ONLY",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "repoFilesModified": false,
+  "verifiedInputs": {
+    "tier1RemediatedJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/tier1-28-editorial-remediated.v1.json",
+      "lfSha256": "5d385ee704dda4dce4c62eae0c507f6f6ccea7aaafa1f253812fa7f461940b5e",
+      "candidateCount": 28
+    },
+    "carbonReviewJson": {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/od-sup-tier1-01-carbon-review.v1.json",
+      "lfSha256": "bee10b1235b2546c45f717cdb883f234a465fbb15cf85f991a1e900de06d9f83"
+    },
+    "derivedJuan2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "lfSha1": "3e3c515fac12580d25fb77785aaa5eb93acd3ee3",
+      "lineCount": 850
+    },
+    "qingKuXu": {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "lfSha1": "ae8ac6e215e77f1b4fb56f47aff0d14cbae8216f",
+      "lineCount": 6
+    },
+    "wsJ1Pinned": {
+      "scratchPath": "scratch/ws_j1_7913704.txt",
+      "lfSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+      "lfSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+      "expectedSha1Match": true
+    },
+    "wsJ2Pinned": {
+      "scratchPath": "scratch/ws_j2_1963110.txt",
+      "lfSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "lfSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+      "expectedSha1Match": true
+    }
+  },
+  "executiveSummary": {
+    "totalUnitsAudited": 28,
+    "part1PureJ2Count": 24,
+    "part2WikisourceBatchK1Count": 4,
+    "sourceSpanAndSha256ExactMatchCount": 28,
+    "programmaticEditorialChecksAllPassCount": 28,
+    "ws2CollationCountsOn24PureJ2": {
+      "EXACT_AFTER_SIMP_TRAD": 21,
+      "PUNCTUATION_VARIANT": 0,
+      "MATERIAL_OCR_OR_TEXT_VARIANT": 3
+    },
+    "newlyIdentifiedEditorialAndAlignmentDefects": {
+      "blockingOrHighPreSubmission": [
+        "P2:van_khuc:no_boc:1 — detailVi contradicts p2Unit.predicate on 7 non-miếu/non-hãm branches with malefics; exclusionVi promises switching to non-existent adverse unit on 入廟+malefics.",
+        "P2:da_la:phuc_duc:1 — 4-regime tautology OR(入廟,陷地) drops SUP-SOLO/SUP-JI/SUP-ZONE from AST evaluation (contradicts conditionVi).",
+        "P2:kinh_duong:thien_di:1 — Boolean absorption drops SUP-JI/SUP-ZONE from AST evaluation (contradicts exclusionVi)."
+      ],
+      "moderatePhilologicalOrProseFixes": [
+        "P2:loc_ton:tat_ach:1 — J2:682/WS2:1459 shared OCR typo 玫(→致/帶); paragraphs[1]/detailVi misgloss 延生 as lifelong illness instead of classical đái tật diên sinh (cf. J2:683-684); paragraphs[1] softens 四肢必傷殘 to \"dễ bị thương tật\"; internal exceptions[1] misreads 玫 as \"mân\" instead of \"mai\".",
+        "P2:da_la:tai_bach:1 — exclusionVi promises switching to unregistered adverse unit on 入廟+Không/Kiếp (where predicate evaluates EXCLUDED)."
+      ],
+      "minorEditorialPolish": [
+        "P2:da_la:menh:1 — sourceDisclosureVi mislabels 7-char quatrain (thất ngôn) as \"câu thơ lục ngôn\".",
+        "P2:thien_hu:phu_mau:1 — paragraphs[0] omits explicit \"bán\" (賣田莊) present in reciprocal sibling P2:thien_khoc:phu_mau:1."
+      ],
+      "nonBlockingSourceConversionNotes": [
+        "P2:hoa_tinh:thien_di:1 (J2:709 少遂誌 vs WS2:1488 少遂志 — over-traditionalization; editorial prose correct).",
+        "P2:kinh_duong:tat_ach:1 (J2:684 頭瘋之癥 vs WS2:1461 头疯之症 — over-traditionalization; editorial prose correct).",
+        "P2:da_la:no_boc:1 (J2:733 奴仆 — simplified 仆 leaked in J2; editorial prose correct).",
+        "P2:kinh_duong:thien_di:1 (J2:707/WS2:1486 陷地有成 — shared textual crux preserved verbatim without emendation)."
+      ]
+    },
+    "mingW1DiskCoverageSummary": "0/28 Tier-1 palace/Q&A clauses are transcribed in the 12 Ming NAJ W1 files on disk (11 w1-transcriptions/*.txt + w1_juan4_restorations_wave13.txt which restores only HW-02 van_khuc:phuc_duc and HW-06 thien_ma:phu_the). However, w1_juan3_K.txt (冊1 frames 88L-89R 十二宮廟旺表) directly corroborates the 4 impossible Lộc Tồn-ring branches for kinh_duong [3,6,9,12] and da_la [1,4,7,10], while exhibiting real Ming-vs-Qing brightness divergences (van_khuc Tí=廟 vs J2 得地; kinh_duong Tí/Dậu=旺 vs J2 陷; da_la sparse grid) that justify MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+  },
+  "part1PureJ2Closure_33to57": {
+    "unitCount": 24,
+    "byBatch": {
+      "tier1-supbr-batch-c": 8,
+      "tier1-supset-batch-de": 14,
+      "tier1-supgrp-batch-k": 2
+    },
+    "ws2CollationCounts": {
+      "EXACT_AFTER_SIMP_TRAD": 21,
+      "PUNCTUATION_VARIANT": 0,
+      "MATERIAL_OCR_OR_TEXT_VARIANT": 3
+    },
+    "units": [
+      {
+        "unitId": "P2:da_la:menh:1",
+        "starId": "da_la",
+        "palace": "menh",
+        "cell": "da_la:menh",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 472,
+          "endLine": 472,
+          "verbatimClause": "陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "dbe4e5b312d6bb246329a1b1cdb0b79154b3ad8e7ce331cfff8116c27a60860b",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1140,
+          "ws2TrimmedText": "陀罗在陷不堪闻，口舌官非一世侵，财散人离人孤独，所为所作不如心。",
+          "characterLengthParity": true,
+          "characterLength": 32,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 6,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1140 has leading=6, trailing=0 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "MINOR_FACTUAL_EDITORIAL_DEFECT",
+            "field": "sourceDisclosureVi",
+            "code": "VERSE_METER_MISLABELED_LUC_NGON_VS_THAT_NGON",
+            "detail": "J2:472 is a 4x7-character heptasyllabic quatrain (thất ngôn tứ tuyệt: 陀羅在陷不堪聞 / 口舌官非一世侵 / 財散人離人孤獨 / 所為所作不如心), but sourceDisclosureVi calls it \"câu thơ lục ngôn\" (6-character verse). Fix to \"bài thơ thất ngôn\" prior to carbon-high-editorial submission."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:da_la:tai_bach:1",
+        "starId": "da_la",
+        "palace": "tai_bach",
+        "cell": "da_la:tai_bach",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 658,
+          "endLine": 658,
+          "verbatimClause": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1433,
+          "ws2TrimmedText": "陀罗闹中生财，陷宫辛勤求财度日，加空劫东来西去。",
+          "characterLengthParity": true,
+          "characterLength": 24,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 7,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1433 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "MODERATE_PREDICATE_PROSE_GAP",
+            "field": "exclusionVi",
+            "code": "EXCLUSION_PROMISES_UNREGISTERED_ADVERSE_SWITCH",
+            "detail": "exclusionVi states that when Đà La is 入廟 with Địa Không/Địa Kiếp in host, \"vế thuận sinh tài bị loại trừ và chuyển sang vế bất lợi tiền tài đến rồi đi\", yet p2Unit.predicate evaluates EXCLUDED (NO_MATCH) on miao+KongJie with no registered adverse sibling unit to serve 加空劫東來西去. Resolve via 3-regime split or amend exclusionVi."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:dien_trach:1",
+        "starId": "kinh_duong",
+        "palace": "dien_trach",
+        "cell": "kinh_duong:dien_trach",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 784,
+          "endLine": 784,
+          "verbatimClause": "擎羊入廟先破後成陷地加空劫退祖業。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1589,
+          "ws2TrimmedText": "擎羊入庙先破后成陷地加空劫退祖业。",
+          "characterLengthParity": true,
+          "characterLength": 17,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 3,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1589 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:kinh_duong:no_boc:1",
+        "starId": "kinh_duong",
+        "palace": "no_boc",
+        "cell": "kinh_duong:no_boc",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 732,
+          "endLine": 732,
+          "verbatimClause": "擎羊背主招怨不得力，有也不長久入廟晚年方可招。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "f2d8f3db1b3af4346ec96c4e880f36e8d51cba5ed69bc906b7bd5a7b492f7fa0",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1513,
+          "ws2TrimmedText": "擎羊背主招怨不得力，有也不长久入庙晚年方可招。",
+          "characterLengthParity": true,
+          "characterLength": 23,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 2,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1513 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:kinh_duong:quan_loc:1",
+        "starId": "kinh_duong",
+        "palace": "quan_loc",
+        "cell": "kinh_duong:quan_loc",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 760,
+          "endLine": 760,
+          "verbatimClause": "擎羊入廟最利武職，同吉星權貴，陷地平常，虛名而已。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1543,
+          "ws2TrimmedText": "擎羊入庙最利武职，同吉星权贵，陷地平常，虚名而已。",
+          "characterLengthParity": true,
+          "characterLength": 25,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 5,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1543 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:kinh_duong:tai_bach:1",
+        "starId": "kinh_duong",
+        "palace": "tai_bach",
+        "cell": "kinh_duong:tai_bach",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 657,
+          "endLine": 657,
+          "verbatimClause": "擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "e2df468e7618cbc4d04f6ccbee45fbfb15cba2401364bdf7f484c9a70b597d45",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1432,
+          "ws2TrimmedText": "擎羊辰戌丑未宫闹中生财，陷地破祖不聚终不能发达，只鱼盐污垢中生财。",
+          "characterLengthParity": true,
+          "characterLength": 33,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 10,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1432 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:van_khuc:no_boc:1",
+        "starId": "van_khuc",
+        "palace": "no_boc",
+        "cell": "van_khuc:no_boc",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 728,
+          "endLine": 728,
+          "verbatimClause": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1509,
+          "ws2TrimmedText": "文曲入庙得力，陷宫无分，加羊陀火铃空劫怨主逃走。",
+          "characterLengthParity": true,
+          "characterLength": 24,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 4,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1509 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "10/12 branches match supbr-j2-wave3.v1.json (all 3 廟 [2,6,10] and both 陷 [7,11] match)",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "得地",
+                "w1Grade": "廟",
+                "impact": "W1 promotes Tí to 廟; confirms MDC-SUPBR/1 must remain strictly isolated to TOAN_THU_J2."
+              },
+              {
+                "branch": 4,
+                "branchName": "Mão",
+                "j2Grade": "旺",
+                "w1Grade": "利益",
+                "impact": "Non-triggering grade for current Tier-1 van_khuc units (which test 入廟/陷地)."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "HIGH_PREDICATE_PROSE_CONTRADICTION",
+            "field": "detailVi",
+            "code": "UNSTATED_BRANCH_MALEFIC_CLAIM_CONTRADICTS_PREDICATE",
+            "detail": "detailVi claims that at 得地/旺地/和平 branches (Tí, Thìn, Thân, Mão, Mùi, Hợi, Dần), \"chỉ vế gia sáu sát tinh tại bản cung mới áp dụng nếu rơi vào nhóm sao này\", but p2Unit.predicate requires brightness in {入廟, 陷地} and therefore returns NO_MATCH on all 7 branches even when all 6 malefics occupy the host palace. Additionally, exclusionVi promises switching to the adverse limb on 入廟+malefics even though the predicate evaluates EXCLUDED (NO_MATCH)."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:van_khuc:phu_mau:1",
+        "starId": "van_khuc",
+        "palace": "phu_mau",
+        "cell": "van_khuc:phu_mau",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 837,
+          "endLine": 837,
+          "verbatimClause": "文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1649,
+          "ws2TrimmedText": "文曲独守入庙无刑，加羊陀火铃空劫父母俱不周全。",
+          "characterLengthParity": true,
+          "characterLength": 23,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 4,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1649 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "10/12 branches match supbr-j2-wave3.v1.json (all 3 廟 [2,6,10] and both 陷 [7,11] match)",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "得地",
+                "w1Grade": "廟",
+                "impact": "W1 promotes Tí to 廟; confirms MDC-SUPBR/1 must remain strictly isolated to TOAN_THU_J2."
+              },
+              {
+                "branch": 4,
+                "branchName": "Mão",
+                "j2Grade": "旺",
+                "w1Grade": "利益",
+                "impact": "Non-triggering grade for current Tier-1 van_khuc units (which test 入廟/陷地)."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "PRESENT_VERBATIM",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:da_la:dien_trach:1",
+        "starId": "da_la",
+        "palace": "dien_trach",
+        "cell": "da_la:dien_trach",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 785,
+          "endLine": 785,
+          "verbatimClause": "陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "e1c49993be2b533778ebb5a4c2d06cb15a4246f0d9c437fff584b2b751f57966",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1590,
+          "ws2TrimmedText": "陀罗退祖辛勤度日，加吉星先无后有，加空劫全无。",
+          "characterLengthParity": true,
+          "characterLength": 23,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 4,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1590 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:hoa_tinh:dien_trach:1",
+        "starId": "hoa_tinh",
+        "palace": "dien_trach",
+        "cell": "hoa_tinh:dien_trach",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 786,
+          "endLine": 786,
+          "verbatimClause": "火星獨守，退祖業，會吉星先無後有，加空劫全無。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "3d1923adf69562cabf23f003904427f12bc9df073eedf8538311cc6c8715115c",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1591,
+          "ws2TrimmedText": "火星独守，退祖业，会吉星先无后有，加空劫全无。",
+          "characterLengthParity": true,
+          "characterLength": 23,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 6,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1591 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:hoa_tinh:phu_mau:1",
+        "starId": "hoa_tinh",
+        "palace": "phu_mau",
+        "cell": "hoa_tinh:phu_mau",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 843,
+          "endLine": 843,
+          "verbatimClause": "火星獨守孤克，二姓延生，加吉星平和。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "65dd16a6e8adcb32ced19566a24818580e919d28dc897a646dcd5d706b0c2b13",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1655,
+          "ws2TrimmedText": "火星独守孤克，二姓延生，加吉星平和。",
+          "characterLengthParity": true,
+          "characterLength": 18,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 1,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "ORTHOGRAPHY_NOTE: Both J2 and WS2 write 克 (vs traditional variant 剋); classical woodblock orthography.",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1655 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "PRESENT_VERBATIM",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:hoa_tinh:thien_di:1",
+        "starId": "hoa_tinh",
+        "palace": "thien_di",
+        "cell": "hoa_tinh:thien_di",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-SOLO"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 709,
+          "endLine": 709,
+          "verbatimClause": "火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非在外少遂誌。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "e146e90b2fed53d56102cfead35083294c79170921e064c3bf00877621385cda",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1488,
+          "ws2TrimmedText": "火星独守出外不安，加吉星闹中进财，加羊陀空劫招是非在外少遂志。",
+          "characterLengthParity": true,
+          "characterLength": 31,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 5,
+          "nonStandardCharDiffCount": 1,
+          "nonStandardCharDiffs": [
+            {
+              "pos0Based": 29,
+              "j2Char": "誌",
+              "ws2Char": "志",
+              "standardTradToSimp": false
+            }
+          ],
+          "classification": "MATERIAL_OCR_OR_TEXT_VARIANT",
+          "textualNotes": [
+            "NON_STANDARD_T2S_CONVERSION at pos 29: J2 '誌' vs WS2 '志'.",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1488 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "INFO_SOURCE_CONVERSION_ARTIFACT",
+            "field": "sourceProvenance.clause",
+            "code": "J2_OVER_TRADITIONALIZATION_ZHI_TO_ZHI",
+            "detail": "derived-juan2.txt:709 prints 少遂誌 (automated S->T over-traditionalization of 志 into 誌 \"record\") whereas WS2:1488 preserves classically correct 少遂志 (\"fulfill aspiration\"). Editorial Vietnamese (\"ít được toại chí\") renders the true classical sense accurately."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:tat_ach:1",
+        "starId": "kinh_duong",
+        "palace": "tat_ach",
+        "cell": "kinh_duong:tat_ach",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 684,
+          "endLine": 684,
+          "verbatimClause": "擎羊有頭瘋之癥，或四肢欠力，頭面破相延壽，加吉星災少。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1461,
+          "ws2TrimmedText": "擎羊有头疯之症，或四肢欠力，头面破相延寿，加吉星灾少。",
+          "characterLengthParity": true,
+          "characterLength": 27,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 6,
+          "nonStandardCharDiffCount": 1,
+          "nonStandardCharDiffs": [
+            {
+              "pos0Based": 6,
+              "j2Char": "癥",
+              "ws2Char": "症",
+              "standardTradToSimp": false
+            }
+          ],
+          "classification": "MATERIAL_OCR_OR_TEXT_VARIANT",
+          "textualNotes": [
+            "NON_STANDARD_T2S_CONVERSION at pos 6: J2 '癥' vs WS2 '症'.",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1461 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "INFO_SOURCE_CONVERSION_ARTIFACT",
+            "field": "sourceProvenance.clause",
+            "code": "J2_OVER_TRADITIONALIZATION_ZHENG_TO_ZHENG",
+            "detail": "derived-juan2.txt:684 prints 頭瘋之癥 (automated S->T over-traditionalization of 症 into 癥 \"abdominal mass\") whereas WS2:1461 prints 头疯之症. Editorial Vietnamese (\"chứng đầu phong\") renders the true classical sense accurately."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:phuc_duc:1",
+        "starId": "linh_tinh",
+        "palace": "phuc_duc",
+        "cell": "linh_tinh:phuc_duc",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 814,
+          "endLine": 814,
+          "verbatimClause": "鈴星勞苦，加吉星平和，獨守辛勤。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1621,
+          "ws2TrimmedText": "铃星劳苦，加吉星平和，独守辛勤。",
+          "characterLengthParity": true,
+          "characterLength": 16,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 3,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1621 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:loc_ton:quan_loc:1",
+        "starId": "loc_ton",
+        "palace": "quan_loc",
+        "cell": "loc_ton:quan_loc",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 759,
+          "endLine": 759,
+          "verbatimClause": "祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1542,
+          "ws2TrimmedText": "禄存会吉文武皆良，财官双美，子孙爵秩，诸宫为美。",
+          "characterLengthParity": true,
+          "characterLength": 24,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 8,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1542 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:loc_ton:tat_ach:1",
+        "starId": "loc_ton",
+        "palace": "tat_ach",
+        "cell": "loc_ton:tat_ach",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 682,
+          "endLine": 682,
+          "verbatimClause": "祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "07530b69ff978a732dddbdbbe8f91b9eaf46013ed96253ed4c38122dc002df04",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1459,
+          "ws2TrimmedText": "禄存少年多灾，加吉星灾少，见羊陀火铃四肢必伤残，加空劫玫暗疾延生。",
+          "characterLengthParity": true,
+          "characterLength": 33,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 7,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "MATERIAL_OCR_OR_TEXT_VARIANT",
+          "textualNotes": [
+            "SHARED_UPSTREAM_OCR_TYPO: Both derived-juan2.txt:682 and ws_j2_1963110.txt:1459 print 玫暗疾延生 (graphical OCR corruption of 致 or 帶).",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1459 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "MODERATE_CLASSICAL_GLOSS_AND_SEVERITY_DEFECT",
+            "field": "paragraphs[1], detailVi, exceptions[1].disclosureVi",
+            "code": "DIEN_SINH_MISGLOSSED_AND_BI_SOFTENED_AND_MEI_SV_TYPO",
+            "detail": "(1) paragraphs[1] & detailVi gloss 延生 in 加空劫玫[→致/帶]暗疾延生 as \"mang bệnh kín kéo dài suốt đời\" / \"mang bệnh kéo dài theo đời sống\", contradicting all 11 other 延生/延壽 passages in derived-juan2.txt (especially adjacent J2:683 有傷破方可延壽 & J2:684 頭面破相延壽, where 延生/延壽 = prolonging life / surviving by bearing a hidden affliction, đái tật diên sinh). (2) paragraphs[1] softens 四肢必傷殘 (\"必\" = necessarily) to \"chân tay dễ bị thương tật\"; under OD-INTERP-01/02, attribute the classical force (\"sách luận chân tay ắt bị thương tàn/thương tật\") while preserving the medical non-certainty caution. (3) Internal exceptions[1].disclosureVi misreads 玫 (U+73AB, Sino-Vietnamese \"mai\") as \"mân\" (珉); note 玫 may corrupt either 致 (trí) or 帶 (đái, cf. J2:164/388/453 帶暗疾)."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:da_la:no_boc:1",
+        "starId": "da_la",
+        "palace": "no_boc",
+        "cell": "da_la:no_boc",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 733,
+          "endLine": 733,
+          "verbatimClause": "陀羅奴仆欠力怨主，入廟加吉星有分。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "c05261ef3553ca815022b274a3fa71ac100eb6ab04dec0aa03115de594fd830a",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1514,
+          "ws2TrimmedText": "陀罗奴仆欠力怨主，入庙加吉星有分。",
+          "characterLengthParity": true,
+          "characterLength": 17,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 2,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "INTERNAL_SIMP_LEAK: Both J2:733 and WS2:1514 print 奴仆 (simplified 仆 un-converted to 僕 in J2).",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1514 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "INFO_SOURCE_CONVERSION_ARTIFACT",
+            "field": "sourceProvenance.clause",
+            "code": "J2_SIMP_LEAK_PU_IN_TRAD_CORPUS",
+            "detail": "derived-juan2.txt:733 retains simplified 仆 in 奴仆 (instead of traditional 僕), identical to WS2:1514. Editorial Vietnamese (\"kẻ dưới\") is unaffected."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:da_la:phuc_duc:1",
+        "starId": "da_la",
+        "palace": "phuc_duc",
+        "cell": "da_la:phuc_duc",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 812,
+          "endLine": 812,
+          "verbatimClause": "陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1619,
+          "ws2TrimmedText": "陀罗独守辛勤，入庙有福禄，陷地奔驰，加吉星晚年有福。",
+          "characterLengthParity": true,
+          "characterLength": 26,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 5,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1619 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "HIGH_BOOLEAN_ABSORPTION_BUNDLING",
+            "field": "conditionsAndExceptions.p2Unit.predicate",
+            "code": "COLLAPSED_4_REGIME_TAUTOLOGY_DROPS_SUP_SOLO_AND_SUP_JI",
+            "detail": "p2Unit.predicate simplifies to star_present AND (brightness=入廟 OR brightness=陷地), matching 100% of reachable Đà La charts without evaluating 獨守 (SUP-SOLO) or 加吉星 (SUP-JI), while requiredDecisions lists 3 unused keys (SUP-SOLO, SUP-ZONE, SUP-JI) and conditionVi claims all 4 regimes are evaluated separately. Recommend 4-regime split."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:da_la:thien_di:1",
+        "starId": "da_la",
+        "palace": "thien_di",
+        "cell": "da_la:thien_di",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 708,
+          "endLine": 708,
+          "verbatimClause": "陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫多招是非下人不足。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1487,
+          "ws2TrimmedText": "陀罗会吉星在外遇贵得财，陷地加羊火铃星空劫多招是非下人不足。",
+          "characterLengthParity": true,
+          "characterLength": 30,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 5,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1487 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "4/4 impossible Four-Zheng branches [1,4,7,10] are blank in W1; Mùi/Tuất 廟 and Tị 落陷 match",
+            "brightnessChartDivergences": [
+              {
+                "branch": 2,
+                "branchName": "Sửu",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 3,
+                "branchName": "Dần",
+                "j2Grade": "陷",
+                "w1Grade": "不得地",
+                "impact": "W1 grade 不得地 vs J2 陷地."
+              },
+              {
+                "branch": 5,
+                "branchName": "Thìn",
+                "j2Grade": "廟",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              },
+              {
+                "branch": 9,
+                "branchName": "Thân",
+                "j2Grade": "陷",
+                "w1Grade": "平和",
+                "impact": "W1 grade 平和 vs J2 陷地."
+              },
+              {
+                "branch": 12,
+                "branchName": "Hợi",
+                "j2Grade": "陷",
+                "w1Grade": null,
+                "impact": "Omitted in W1 printed grid."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:kinh_duong:thien_di:1",
+        "starId": "kinh_duong",
+        "palace": "thien_di",
+        "cell": "kinh_duong:thien_di",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 707,
+          "endLine": 707,
+          "verbatimClause": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1486,
+          "ws2TrimmedText": "擎羊入庙在外衣禄遂心，加吉星闹中发财，陷地有成下人多不足。",
+          "characterLengthParity": true,
+          "characterLength": 29,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 5,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "SHARED_CLASSICAL_CRUX: Both J2:707 and WS2:1486 print 陷地有成下人多不足 (preserved verbatim without speculative emendation).",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1486 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "6/8 reachable branches match (4 廟 [2,5,8,11] + Mão/Ngọ 落陷) and 4/4 impossible Four-Sheng branches [3,6,9,12] are blank in W1",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Tí from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              },
+              {
+                "branch": 10,
+                "branchName": "Dậu",
+                "j2Grade": "陷",
+                "w1Grade": "旺",
+                "impact": "W1 reverses Dậu from 陷 to 旺; confirms MDC-SUPBR/1 strict TOAN_THU_J2 isolation."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "HIGH_BOOLEAN_ABSORPTION_BUNDLING",
+            "field": "conditionsAndExceptions.p2Unit.predicate",
+            "code": "COLLAPSED_3_REGIME_ABSORPTION_DROPS_SUP_JI_AND_CRUX_YOUCHENG",
+            "detail": "By Boolean absorption A | (A & B) = A, p2Unit.predicate drops supset_ji (加吉星鬧中發財), leaving SUP-JI and SUP-ZONE unused in AST evaluation and mismatching exclusionVi (\"tách riêng rạch ròi theo từng nhánh\"). Note also shared classical crux 陷地有成 in both J2:707 and WS2:1486, faithfully rendered without speculative emendation. Recommend 3-regime split."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:tu_tuc:1",
+        "starId": "loc_ton",
+        "palace": "tu_tuc",
+        "cell": "loc_ton:tu_tuc",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 627,
+          "endLine": 627,
+          "verbatimClause": "祿存主孤宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "0aed4b9c2aca0347bd6206b709838415350c346c4fa4caf2ccd5d2879f5c0e16",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1400,
+          "ws2TrimmedText": "禄存主孤宜庶出一螟蛉之子，加吉星有一人，加火星诸杀孤刑。",
+          "characterLengthParity": true,
+          "characterLength": 28,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 3,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1400 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "PRESENT_VERBATIM",
+          "j2604TuTucNoticeStatus": "PRESENT_VERBATIM",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:van_xuong:dien_trach:1",
+        "starId": "van_xuong",
+        "palace": "dien_trach",
+        "cell": "van_xuong:dien_trach",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPCTX/1#SUP-EX1"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 780,
+          "endLine": 780,
+          "verbatimClause": "文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "7c91da373c43368c091f5237eb66e994f7f99293e9af00e948742ff612385892",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1585,
+          "ws2TrimmedText": "文昌会诸吉田园广置，加羊陀火铃空劫败祖。",
+          "characterLengthParity": true,
+          "characterLength": 20,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 6,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "WHITESPACE_ONLY_IN_WS2: WS2:1585 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:van_khuc:huynh_de:1",
+        "starId": "van_khuc",
+        "palace": "huynh_de",
+        "cell": "van_khuc:huynh_de",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 568,
+          "endLine": 568,
+          "verbatimClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1336,
+          "ws2TrimmedText": "文昌文曲诸宫皆有三人，见羊陀火铃，庙旺不克，陷宫孤单，加空劫全无。",
+          "characterLengthParity": true,
+          "characterLength": 33,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 8,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "ORTHOGRAPHY_NOTE: Both J2 and WS2 write 克 (vs traditional variant 剋); classical woodblock orthography.",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1336 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK__W1_BRIGHTNESS_TABLE_CHECKED",
+          "brightnessCrossCheck": {
+            "w1Source": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt:187-201 (冊1 frames 88L-89R 十二宮廟旺表)",
+            "palaceClauseOnDisk": false,
+            "brightnessChartAgreement": "10/12 branches match supbr-j2-wave3.v1.json (all 3 廟 [2,6,10] and both 陷 [7,11] match)",
+            "brightnessChartDivergences": [
+              {
+                "branch": 1,
+                "branchName": "Tí",
+                "j2Grade": "得地",
+                "w1Grade": "廟",
+                "impact": "W1 promotes Tí to 廟; confirms MDC-SUPBR/1 must remain strictly isolated to TOAN_THU_J2."
+              },
+              {
+                "branch": 4,
+                "branchName": "Mão",
+                "j2Grade": "旺",
+                "w1Grade": "利益",
+                "impact": "Non-triggering grade for current Tier-1 van_khuc units (which test 入廟/陷地)."
+              }
+            ]
+          }
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:van_xuong:huynh_de:1",
+        "starId": "van_xuong",
+        "palace": "huynh_de",
+        "cell": "van_xuong:huynh_de",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "derivedJuan2Verification": {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "line": 568,
+          "endLine": 568,
+          "verbatimClause": "文昌文曲諸宮皆有三人，見羊陀火鈴，廟旺不克，陷宮孤單，加空劫全無。",
+          "exactSpanEqualsClause": true,
+          "lfSpanSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+          "spanSha256MatchesArtifact": true,
+          "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "fileSha256MatchesArtifact": true
+        },
+        "ws2CrossCollation": {
+          "ws2File": "ws_j2_1963110.txt",
+          "ws2Line": 1336,
+          "ws2TrimmedText": "文昌文曲诸宫皆有三人，见羊陀火铃，庙旺不克，陷宫孤单，加空劫全无。",
+          "characterLengthParity": true,
+          "characterLength": 33,
+          "punctuationDiffCount": 0,
+          "totalCharDiffCount": 8,
+          "nonStandardCharDiffCount": 0,
+          "nonStandardCharDiffs": [],
+          "classification": "EXACT_AFTER_SIMP_TRAD",
+          "textualNotes": [
+            "ORTHOGRAPHY_NOTE: Both J2 and WS2 write 克 (vs traditional variant 剋); classical woodblock orthography.",
+            "WHITESPACE_ONLY_IN_WS2: WS2:1336 has leading=0, trailing=2 ASCII spaces; zero punctuation differences."
+          ]
+        },
+        "mingW1Check": {
+          "palaceClauseOnDisk": false,
+          "status": "NO_W1_PALACE_CLAUSE_ON_DISK",
+          "note": "Committed W1 transcriptions on disk cover 卷一 太微賦, 卷二 十四等訣/定局/骨髓賦, 卷三 安星訣/廟旺表, 卷五 同位垣, and only 2 卷四 restored plates (van_khuc:phuc_duc HW-02, thien_ma:phu_the HW-06). None covers this Tier-1 palace cell."
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      }
+    ],
+    "multiRegimeBundledUnitsResolutionDossier": {
+      "flaggedBy": "PR #909 (od-sup-tier1-01-carbon-review.v1.json & OWNER_DECISION_PACKAGE_TIER1_AND_EXTENDED.md §6.2 item 2)",
+      "unitCount": 4,
+      "units": [
+        {
+          "unitId": "P2:da_la:phuc_duc:1",
+          "cell": "da_la:phuc_duc",
+          "j2Line": 812,
+          "clause": "陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。",
+          "currentBundledPredicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "phuc_duc",
+                "starId": "da_la"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "phuc_duc",
+                        "star": "da_la",
+                        "grades": [
+                          "入廟"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "phuc_duc",
+                        "star": "da_la",
+                        "grades": [
+                          "陷地"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "currentRequiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "orphanedDecisionsInCurrentAst": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "defectSummary": "Top-level OR(入廟, 陷地) covers 100% of Đà La's 8 reachable branches (2,5,8,11 and 3,6,9,12), absorbing supctx_solo (獨守辛勤) and supset_ji (加吉星晚年有福) completely out of AST evaluation. Every reachable chart receives the same MIXED prose regardless of brightness, solo status, or auspicious co-stars, contradicting conditionVi.",
+          "recommendation": "SPLIT_REGIME_CANDIDATES",
+          "recommendedSplitUnits": [
+            {
+              "proposedId": "P2:da_la:phuc_duc:1",
+              "regime": "doc_thu",
+              "clauseSegment": "陀羅獨守辛勤",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPCTX/1#SUP-SOLO"
+              ],
+              "predicate": "star_present(da_la@phuc_duc) AND supctx_solo(da_la@phuc_duc)"
+            },
+            {
+              "proposedId": "P2:da_la:phuc_duc:2",
+              "regime": "miao",
+              "clauseSegment": "入廟有福祿",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(da_la@phuc_duc) AND brightness(da_la@phuc_duc, 入廟)"
+            },
+            {
+              "proposedId": "P2:da_la:phuc_duc:3",
+              "regime": "xian",
+              "clauseSegment": "陷地奔馳",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(da_la@phuc_duc) AND brightness(da_la@phuc_duc, 陷地)"
+            },
+            {
+              "proposedId": "P2:da_la:phuc_duc:4",
+              "regime": "gia_cat",
+              "clauseSegment": "加吉星晚年有福",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPSET/1#SUP-JI",
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(da_la@phuc_duc) AND supset_ji(gia, condition)"
+            }
+          ],
+          "classicalAndGovernanceRationale": "Matches the 4 already-verified wave14Regimes in wave12-pipeline-remediation-audit.v1.json (all 5 controls match deterministically including widerArmUnresolved -> UNRESOLVED on :gia_cat); eliminates 3 orphaned requiredDecisions; stops showing 入廟有福祿 prose on 陷地 charts; keeps distinct cell count at 1 (da_la:phuc_duc). Note: :doc_thu alone does not even need SUP-BR.",
+          "alignedProseFallbackViable": false,
+          "fallbackNote": "Keeping 1 bundled unit with current AST would violate servedUnder decision-minimality (3 decisions never evaluated by AST) and require rewriting conditionVi to admit that solo and ji are not evaluated."
+        },
+        {
+          "unitId": "P2:kinh_duong:thien_di:1",
+          "cell": "kinh_duong:thien_di",
+          "j2Line": 707,
+          "clause": "擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成下人多不足。",
+          "currentBundledPredicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "thien_di",
+                        "star": "kinh_duong",
+                        "grades": [
+                          "入廟"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "thien_di",
+                        "star": "kinh_duong",
+                        "grades": [
+                          "陷地"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "currentRequiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "orphanedDecisionsInCurrentAst": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "defectSummary": "Boolean absorption A | (A & B) = A collapses brightness(入廟) | (brightness(入廟) & supset_ji) into brightness(入廟), dropping supset_ji (加吉星鬧中發財) from AST evaluation. miaoWiderArmUnresolved returns MATCH instead of surfacing UNRESOLVED on the 加吉星 limb, contradicting exclusionVi (\"tách riêng rạch ròi theo từng nhánh\").",
+          "recommendation": "SPLIT_REGIME_CANDIDATES",
+          "recommendedSplitUnits": [
+            {
+              "proposedId": "P2:kinh_duong:thien_di:1",
+              "regime": "miao",
+              "clauseSegment": "擎羊入廟在外衣祿遂心",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(kinh_duong@thien_di) AND brightness(kinh_duong@thien_di, 入廟)"
+            },
+            {
+              "proposedId": "P2:kinh_duong:thien_di:2",
+              "regime": "miao_gia_cat",
+              "clauseSegment": "加吉星鬧中發財",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR",
+                "MDC-SUPSET/1#SUP-JI",
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(kinh_duong@thien_di) AND brightness(kinh_duong@thien_di, 入廟) AND supset_ji(gia, condition)"
+            },
+            {
+              "proposedId": "P2:kinh_duong:thien_di:3",
+              "regime": "xian",
+              "clauseSegment": "陷地有成下人多不足",
+              "polarity": "mixed",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(kinh_duong@thien_di) AND brightness(kinh_duong@thien_di, 陷地)"
+            }
+          ],
+          "classicalAndGovernanceRationale": "Matches the 3 already-verified wave14Regimes in wave12-pipeline-remediation-audit.v1.json; eliminates 2 orphaned requiredDecisions; surfaces UNRESOLVED on miaoWiderArmUnresolved for :2; preserves pure favourable polarity on 入廟 charts vs mixed polarity on 陷地 charts (preserving the shared J2/WS2 textual crux 陷地有成 verbatim without emendation).",
+          "alignedProseFallbackViable": false,
+          "fallbackNote": "Single bundled unit leaves SUP-JI/SUP-ZONE unused in AST and contradicts exclusionVi."
+        },
+        {
+          "unitId": "P2:van_khuc:no_boc:1",
+          "cell": "van_khuc:no_boc",
+          "j2Line": 728,
+          "clause": "文曲入廟得力，陷宮無分，加羊陀火鈴空劫怨主逃走。",
+          "currentBundledPredicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "no_boc",
+                        "star": "van_khuc",
+                        "grades": [
+                          "入廟"
+                        ]
+                      },
+                      {
+                        "op": "supctx_zone_tail",
+                        "target": "no_boc",
+                        "hostStarId": "van_khuc",
+                        "verb": "gia",
+                        "tailStars": [
+                          "kinh_duong",
+                          "da_la",
+                          "hoa_tinh",
+                          "linh_tinh",
+                          "dia_khong",
+                          "dia_kiep"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "no_boc",
+                        "star": "van_khuc",
+                        "grades": [
+                          "陷地"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "currentRequiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "orphanedDecisionsInCurrentAst": [],
+          "defectSummary": "Two concrete predicate-prose defects: (1) detailVi falsely states that at 得地/旺地/和平 branches (7/12 branches) \"chỉ vế gia sáu sát tinh tại bản cung mới áp dụng\", whereas p2Unit.predicate returns NO_MATCH for all 7 branches even with malefics present; (2) on 入廟 + host malefics, predicate returns EXCLUDED (NO_MATCH), contradicting exclusionVi which promises switching to the adverse limb (\"chuyển sang vế bất lợi tôi tớ oán chủ bỏ đi\") when no adverse sibling unit exists.",
+          "recommendation": "SPLIT_REGIME_CANDIDATES",
+          "recommendedSplitUnits": [
+            {
+              "proposedId": "P2:van_khuc:no_boc:1",
+              "regime": "miao_clean",
+              "clauseSegment": "文曲入廟得力",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR",
+                "MDC-SUPCTX/1#SUP-EX1",
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(van_khuc@no_boc) AND brightness(入廟) AND supctx_zone_tail(gia, 6_malefics, exclusion)"
+            },
+            {
+              "proposedId": "P2:van_khuc:no_boc:2",
+              "regime": "xian",
+              "clauseSegment": "陷宮無分",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(van_khuc@no_boc) AND brightness(陷地)"
+            },
+            {
+              "proposedId": "P2:van_khuc:no_boc:3",
+              "regime": "gia_luc_sat",
+              "clauseSegment": "加羊陀火鈴空劫怨主逃走",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(van_khuc@no_boc) AND supctx_zone_tail(gia, 6_malefics, mode: adverse_only)"
+            }
+          ],
+          "classicalAndGovernanceRationale": "Directly mirrors the 3 distinct syntactic clauses of J2:728; resolves both the detailVi contradiction (because :3 fires on any branch with host malefics!) and the exclusionVi dead-end (on 入廟+malefics, :1 excludes and :3 fires!); separates FAVOURABLE 入廟得力 from UNFAVOURABLE 陷宮無分 and 怨主逃走.",
+          "alignedProseFallbackViable": true,
+          "fallbackNote": "If Anti 1 keeps 1 unit for minimal churn, MUST rewrite detailVi (remove false claim about unstated branches with malefics) AND rewrite exclusionVi (state that 入廟+malefics excludes this unit rather than switching to a non-existent adverse unit)."
+        },
+        {
+          "unitId": "P2:da_la:tai_bach:1",
+          "cell": "da_la:tai_bach",
+          "j2Line": 658,
+          "clause": "陀羅鬧中生財，陷宮辛勤求財度日，加空劫東來西去。",
+          "currentBundledPredicate": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tai_bach",
+                "starId": "da_la"
+              },
+              {
+                "op": "or",
+                "items": [
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "tai_bach",
+                        "star": "da_la",
+                        "grades": [
+                          "陷地"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "items": [
+                      {
+                        "op": "brightness",
+                        "target": "tai_bach",
+                        "star": "da_la",
+                        "grades": [
+                          "入廟"
+                        ]
+                      },
+                      {
+                        "op": "supctx_zone_tail",
+                        "target": "tai_bach",
+                        "hostStarId": "da_la",
+                        "verb": "gia",
+                        "tailStars": [
+                          "dia_khong",
+                          "dia_kiep"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "currentRequiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "orphanedDecisionsInCurrentAst": [],
+          "defectSummary": "On 入廟 + Địa Không/Địa Kiếp in host (control negative: EXCLUDED), predicate returns EXCLUDED (NO_MATCH), leaving the user with zero reading instead of serving 加空劫東來西去 — contradicting exclusionVi (\"chuyển sang vế bất lợi tiền tài đến rồi đi\"). Also bundles opposite-polarity FAVOURABLE (鬧中生財) and UNFAVOURABLE (陷宮辛勤求財度日) clauses into one MIXED card.",
+          "recommendation": "SPLIT_REGIME_CANDIDATES",
+          "recommendedSplitUnits": [
+            {
+              "proposedId": "P2:da_la:tai_bach:1",
+              "regime": "miao_clean",
+              "clauseSegment": "陀羅鬧中生財",
+              "polarity": "favourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR",
+                "MDC-SUPCTX/1#SUP-EX1",
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(da_la@tai_bach) AND brightness(入廟) AND supctx_zone_tail(gia, [dia_khong, dia_kiep], exclusion)"
+            },
+            {
+              "proposedId": "P2:da_la:tai_bach:2",
+              "regime": "xian",
+              "clauseSegment": "陷宮辛勤求財度日",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPBR/1#SUP-BR"
+              ],
+              "predicate": "star_present(da_la@tai_bach) AND brightness(陷地)"
+            },
+            {
+              "proposedId": "P2:da_la:tai_bach:3",
+              "regime": "gia_kong_jie",
+              "clauseSegment": "加空劫東來西去",
+              "polarity": "unfavourable",
+              "requiredDecisions": [
+                "MDC-SUPCTX/1#SUP-ZONE"
+              ],
+              "predicate": "star_present(da_la@tai_bach) AND supctx_zone_tail(gia, [dia_khong, dia_kiep], mode: adverse_only)"
+            }
+          ],
+          "classicalAndGovernanceRationale": "Resolves the 入廟+Không/Kiếp EXCLUDED dark hole (:1 excludes while :3 fires cleanly); preserves classical contrast between non-陷 (入廟) 鬧中生財 and 陷宮 辛勤求財度日 without forcing MIXED polarity on clean 入廟 charts; discloses clearly that 入廟 on limb 1 is derived by complement against 陷宮 under supbr-j2-wave3.",
+          "alignedProseFallbackViable": true,
+          "fallbackNote": "Acceptable as 1 aligned-prose unit ONLY if exclusionVi is amended to state that 入廟+Không/Kiếp excludes this unit (instead of promising a switch to an unregistered adverse unit)."
+        }
+      ],
+      "advisoryNoteOnOtherBatchCBundledUnits": "Three other Batch C units (P2:kinh_duong:no_boc:1, P2:kinh_duong:quan_loc:1, P2:kinh_duong:tai_bach:1) also use OR(入廟, 陷地) with MIXED prose, but have 0 orphaned decisions and no predicate-prose contradictions; they remain safe as single aligned-prose units if Anti 1 prefers minimal churn."
+    }
+  },
+  "part2BatchK1WikisourceClosure_57to61": {
+    "unitCount": 4,
+    "cells": [
+      "thien_khoc:menh",
+      "thien_khoc:phu_mau",
+      "thien_hu:menh",
+      "thien_hu:phu_mau"
+    ],
+    "ws1CrossCollation": {
+      "committedWitness": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "committedWitnessLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "pinnedWs1Witness": "ws_j1_7913704.txt (zh.wikisource.org oldid=7913704, sha1 b13e1db340af484c5d740ddd6f47d9dc0cdae206)",
+      "ws1LinesRange": "525-527",
+      "headerAndFramingDiffs": [
+        {
+          "location": "qing-ku-xu.txt:L1 vs ws1:L525",
+          "qingKuXu": "問天哭天虛二星所主若何？",
+          "ws1": "====问天哭天虚二星所主若何？====",
+          "diffType": "WIKIMARKUP_STRIP_AND_SIMP_TO_TRAD",
+          "detail": "Strips MediaWiki ==== heading markers and converts 2 simplified chars (问→問, 虚→虛)."
+        },
+        {
+          "location": "qing-ku-xu.txt:L2 vs ws1:L527 prefix",
+          "qingKuXu": "希夷先生曰",
+          "ws1": "希夷先生答曰：",
+          "diffType": "FRAMING_WORDING_AND_COLON_OMITTED",
+          "detail": "Omits 答 and fullwidth colon ：, placing verse on L3-L5 (does not affect L3-L5 verse bytes)."
+        }
+      ],
+      "verseBodyCollation": {
+        "qingKuXuSpan": "L3-L5 (wrapped into 3 lines at chars 36 & 72; joined length = 83 chars)",
+        "ws1Span": "L527 after \"希夷先生答曰：\" (single unwrapped line; length = 83 chars)",
+        "characterLengthParity": true,
+        "characterLength": 83,
+        "punctuationDiffCount": 0,
+        "terminalPeriodAbsentInBoth": true,
+        "totalScriptDiffCount": 26,
+        "allScriptDiffsStandardTradToSimp": true,
+        "classification": "EXACT_AFTER_SIMP_TRAD_AND_LINE_WRAP",
+        "scriptDiffs": [
+          {
+            "pos0Based": 1,
+            "qingKuXuChar": "虛",
+            "ws1Char": "虚",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 2,
+            "qingKuXuChar": "為",
+            "ws1Char": "为",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 3,
+            "qingKuXuChar": "惡",
+            "ws1Char": "恶",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 6,
+            "qingKuXuChar": "臨",
+            "ws1Char": "临",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 13,
+            "qingKuXuChar": "臨",
+            "ws1Char": "临",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 16,
+            "qingKuXuChar": "內",
+            "ws1Char": "内",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 19,
+            "qingKuXuChar": "蕩",
+            "ws1Char": "荡",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 20,
+            "qingKuXuChar": "賣",
+            "ws1Char": "卖",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 22,
+            "qingKuXuChar": "莊",
+            "ws1Char": "庄",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 30,
+            "qingKuXuChar": "窮",
+            "ws1Char": "穷",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 31,
+            "qingKuXuChar": "獨",
+            "ws1Char": "独",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 32,
+            "qingKuXuChar": "帶",
+            "ws1Char": "带",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 34,
+            "qingKuXuChar": "傷",
+            "ws1Char": "伤",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 37,
+            "qingKuXuChar": "親",
+            "ws1Char": "亲",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 42,
+            "qingKuXuChar": "煩",
+            "ws1Char": "烦",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 43,
+            "qingKuXuChar": "惱",
+            "ws1Char": "恼",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 44,
+            "qingKuXuChar": "過",
+            "ws1Char": "过",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 45,
+            "qingKuXuChar": "時",
+            "ws1Char": "时",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 48,
+            "qingKuXuChar": "東",
+            "ws1Char": "东",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 49,
+            "qingKuXuChar": "謀",
+            "ws1Char": "谋",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 63,
+            "qingKuXuChar": "宮",
+            "ws1Char": "宫",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 67,
+            "qingKuXuChar": "祿",
+            "ws1Char": "禄",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 69,
+            "qingKuXuChar": "顯",
+            "ws1Char": "显",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 70,
+            "qingKuXuChar": "揚",
+            "ws1Char": "扬",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 81,
+            "qingKuXuChar": "斷",
+            "ws1Char": "断",
+            "standardTradToSimp": true
+          },
+          {
+            "pos0Based": 82,
+            "qingKuXuChar": "腸",
+            "ws1Char": "肠",
+            "standardTradToSimp": true
+          }
+        ]
+      },
+      "mingW1Note": "w1_juan3_K.txt:21 confirms 安天哭天虛 exists at 冊1 frame 78 R-L (placement formula only, not transcribed); zero 諸星問答論 Khốc-Hư verse text exists in committed W1 files on disk."
+    },
+    "khocHuCohostGeometryAndNamPhaiIsolation": {
+      "verifiedEngineModule": "backend/src/engine/tuviRules.mjs (calculateTuVi across birthYearChi 1..12)",
+      "cohostBranches1Based": [
+        1,
+        7
+      ],
+      "cohostBranchNames": [
+        "Tí",
+        "Ngọ"
+      ],
+      "cohostBirthYearBranches": [
+        "Tí(1) -> cohost at Ngọ(7)",
+        "Ngọ(7) -> cohost at Tí(1)"
+      ],
+      "verseAuspiciousExceptionBranches1Based": [
+        2,
+        4,
+        9
+      ],
+      "verseAuspiciousClause": "丑卯申宮吉，遇祿名顯揚。 (qing-ku-xu.txt:4)",
+      "disjointnessIntersection": [],
+      "disjointnessProved": true,
+      "isolationSummary": "Thiên Khốc (Ngọ counter-clockwise) and Thiên Hư (Ngọ clockwise) co-host ONLY at Tí (1, Ngọ-year births) and Ngọ (7, Tí-year births). Thus {1, 7} ∩ {2, 4, 9} = ∅: the verse's own auspicious exception (丑卯申宮吉 = [2, 4, 9]) can NEVER fire when MDC-SUPGRP/1 CO_HOST_ONLY matches, and VN Nam Phái Lục Bại / đắc địa Tí-Ngọ conventions remain strictly isolated from this TOAN_THU_J1_QA adverse reading.",
+      "full12YearPlacementTable": [
+        {
+          "birthYearChi1Based": 1,
+          "birthYearChiName": "Tí",
+          "thienKhocBranch": 7,
+          "thienKhocBranchName": "Ngọ",
+          "thienHuBranch": 7,
+          "thienHuBranchName": "Ngọ",
+          "cohost": true
+        },
+        {
+          "birthYearChi1Based": 2,
+          "birthYearChiName": "Sửu",
+          "thienKhocBranch": 6,
+          "thienKhocBranchName": "Tị",
+          "thienHuBranch": 8,
+          "thienHuBranchName": "Mùi",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 3,
+          "birthYearChiName": "Dần",
+          "thienKhocBranch": 5,
+          "thienKhocBranchName": "Thìn",
+          "thienHuBranch": 9,
+          "thienHuBranchName": "Thân",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 4,
+          "birthYearChiName": "Mão",
+          "thienKhocBranch": 4,
+          "thienKhocBranchName": "Mão",
+          "thienHuBranch": 10,
+          "thienHuBranchName": "Dậu",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 5,
+          "birthYearChiName": "Thìn",
+          "thienKhocBranch": 3,
+          "thienKhocBranchName": "Dần",
+          "thienHuBranch": 11,
+          "thienHuBranchName": "Tuất",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 6,
+          "birthYearChiName": "Tị",
+          "thienKhocBranch": 2,
+          "thienKhocBranchName": "Sửu",
+          "thienHuBranch": 12,
+          "thienHuBranchName": "Hợi",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 7,
+          "birthYearChiName": "Ngọ",
+          "thienKhocBranch": 1,
+          "thienKhocBranchName": "Tí",
+          "thienHuBranch": 1,
+          "thienHuBranchName": "Tí",
+          "cohost": true
+        },
+        {
+          "birthYearChi1Based": 8,
+          "birthYearChiName": "Mùi",
+          "thienKhocBranch": 12,
+          "thienKhocBranchName": "Hợi",
+          "thienHuBranch": 2,
+          "thienHuBranchName": "Sửu",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 9,
+          "birthYearChiName": "Thân",
+          "thienKhocBranch": 11,
+          "thienKhocBranchName": "Tuất",
+          "thienHuBranch": 3,
+          "thienHuBranchName": "Dần",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 10,
+          "birthYearChiName": "Dậu",
+          "thienKhocBranch": 10,
+          "thienKhocBranchName": "Dậu",
+          "thienHuBranch": 4,
+          "thienHuBranchName": "Mão",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 11,
+          "birthYearChiName": "Tuất",
+          "thienKhocBranch": 9,
+          "thienKhocBranchName": "Thân",
+          "thienHuBranch": 5,
+          "thienHuBranchName": "Thìn",
+          "cohost": false
+        },
+        {
+          "birthYearChi1Based": 12,
+          "birthYearChiName": "Hợi",
+          "thienKhocBranch": 8,
+          "thienKhocBranchName": "Mùi",
+          "thienHuBranch": 6,
+          "thienHuBranchName": "Tị",
+          "cohost": false
+        }
+      ]
+    },
+    "odH5PhuMauVerification": {
+      "thien_khoc_phu_mau": "PRESENT_VERBATIM",
+      "thien_hu_phu_mau": "PRESENT_VERBATIM",
+      "verifiedBy": "sectionNoticeProblem() from backend/src/knowledge/v3Release/sectionScopeNotices.js (exact verbatim OD-H5-SCOPE-01 J2:818 option P-D notice)"
+    },
+    "units": [
+      {
+        "unitId": "P2:thien_hu:menh:1",
+        "starId": "thien_hu",
+        "palace": "menh",
+        "cell": "thien_hu:menh",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "cohostStarIds": [
+          "thien_khoc"
+        ],
+        "qingKuXuVerification": {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "lineNumber": 3,
+          "lineTextMatchesArtifact": true,
+          "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+          "lineSha256MatchesArtifact": true,
+          "clause": "哭虛為惡曜，臨命最非常。",
+          "clauseContainedInLine": true,
+          "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+          "clauseSha256MatchesArtifact": true,
+          "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "fileSha256MatchesArtifact": true
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "starId": "thien_hu",
+        "palace": "phu_mau",
+        "cell": "thien_hu:phu_mau",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "cohostStarIds": [
+          "thien_khoc"
+        ],
+        "qingKuXuVerification": {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "lineNumber": 3,
+          "lineTextMatchesArtifact": true,
+          "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+          "lineSha256MatchesArtifact": true,
+          "clause": "加臨父母內，破蕩賣田莊。",
+          "clauseContainedInLine": true,
+          "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+          "clauseSha256MatchesArtifact": true,
+          "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "fileSha256MatchesArtifact": true
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "PRESENT_VERBATIM",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": [
+          {
+            "severity": "MINOR_PARITY_POLISH",
+            "field": "paragraphs[0]",
+            "code": "OMITS_EXPLICIT_MAI_SELL_CLAUSE_VS_RECIPROCAL_SIBLING",
+            "detail": "Clause 加臨父母內，破蕩賣田莊 explicitly includes 賣田莊 (\"bán điền trang\"). Reciprocal sibling P2:thien_khoc:phu_mau:1 renders \"phải bán bớt điền trang\", whereas P2:thien_hu:phu_mau:1 writes \"cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang\" (omitting \"bán\"). Align before carbon-high-editorial submission for OD-INTERP-02 parity."
+          }
+        ]
+      },
+      {
+        "unitId": "P2:thien_khoc:menh:1",
+        "starId": "thien_khoc",
+        "palace": "menh",
+        "cell": "thien_khoc:menh",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "cohostStarIds": [
+          "thien_hu"
+        ],
+        "qingKuXuVerification": {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "lineNumber": 3,
+          "lineTextMatchesArtifact": true,
+          "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+          "lineSha256MatchesArtifact": true,
+          "clause": "哭虛為惡曜，臨命最非常。",
+          "clauseContainedInLine": true,
+          "clauseSha256": "8d0cdcf5c0943ce01448178d0bb895ac781b4dd7f5b6e644503b5510622aee25",
+          "clauseSha256MatchesArtifact": true,
+          "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "fileSha256MatchesArtifact": true
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "NOT_APPLICABLE",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      },
+      {
+        "unitId": "P2:thien_khoc:phu_mau:1",
+        "starId": "thien_khoc",
+        "palace": "phu_mau",
+        "cell": "thien_khoc:phu_mau",
+        "sourceBatchId": "tier1-supgrp-batch-k",
+        "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "cohostStarIds": [
+          "thien_hu"
+        ],
+        "qingKuXuVerification": {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "lineNumber": 3,
+          "lineTextMatchesArtifact": true,
+          "lineSha256": "4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928",
+          "lineSha256MatchesArtifact": true,
+          "clause": "加臨父母內，破蕩賣田莊。",
+          "clauseContainedInLine": true,
+          "clauseSha256": "28358f7e1c67f219fcfb822f365ce3486a2bc03d75a4549c19db3f1eb5a06b86",
+          "clauseSha256MatchesArtifact": true,
+          "fileLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "fileSha256MatchesArtifact": true
+        },
+        "editorialProgrammaticAudit": {
+          "validPublicEditorial": true,
+          "rightsWordingHitWithSourceExplanationMapping": false,
+          "personalPredictionHits": [],
+          "hanCharsInPublicProse": [],
+          "odH5SectionNoticeStatus": "PRESENT_VERBATIM",
+          "j2604TuTucNoticeStatus": "NOT_APPLICABLE",
+          "fieldSha256MapAllMatch": true,
+          "fieldShaMismatches": [],
+          "paragraphSha256ListOk": true,
+          "programmaticChecksAllPass": true
+        },
+        "philologicalAndAlignmentFindings": []
+      }
+    ],
+    "technicalAndGovernanceUnblockChecklist_57to61": [
+      {
+        "step": 1,
+        "gate": "OD-SUP-TIER1-01 (Owner Adoption + Base-Move PR)",
+        "owner": "Owner (hptbee) + Anti 1",
+        "exactRequirement": "Adopt MDC-SUPGRP/1#SUP-GRP via AUTHORITY_V2.scope-003.json (reviewedCommit bc96447fabbbab7297505d3940e84c3a4d9cad56, PR #728) in PR 1, then advance V3_DOMAIN_AUTHORITY_V2_BASE in separate post-merge PR 2."
+      },
+      {
+        "step": 2,
+        "gate": "v3Inputs.js:90,155 namedStars() + V3_DECISION_FOR_BLOCKER",
+        "owner": "Engineering (Anti 1)",
+        "exactRequirement": "Extend namedStars() at backend/src/knowledge/v3Release/v3Inputs.js:90 to collect node.stars (Array) on op === \"supgrp_cohost\" so line 155 cohostStarIds validation does not throw on Batch K1/K2; add MDC-SUPGRP/1#SUP-GRP to V3_DECISION_FOR_BLOCKER (v3Inputs.js:121) and wire scope-003 into V3_V2_SCOPE_EXTENSIONS."
+      },
+      {
+        "step": 3,
+        "gate": "v3Inputs.js New J1 (WS-CONTRIB) Cohort Verifier",
+        "owner": "Engineering (Anti 1)",
+        "exactRequirement": "Add a dedicated J1/SUPGRP verifier alongside verifyToanThuSupCtxW7Candidate (v3Inputs.js:680), since existing verifiers hard-pin derived-juan2.txt and cohostStarIds: []. Must pin qing-ku-xu.txt (5b944e50...), line 3 (4068c3e1...), sibling cohostStarIds, and servedUnder MDC-SUPGRP/1#SUP-GRP."
+      },
+      {
+        "step": 4,
+        "gate": "GATE-RIGHTS-WIKISOURCE-02",
+        "owner": "Owner + Legal",
+        "exactRequirement": "(a) Place segregated CC BY-SA 3.0/4.0 + GFDL attribution notice for zh.wikisource.org oldid=7913704 adjacent to qing-ku-xu.txt and rule on share-alike boundary with original Vietnamese prose (repo license is currently null); (b) reconcile docs/knowledge/sources.json:21 (\"Không chép nguyên văn.\" on ziwei-quanshu-tradition) by recording the Wikisource edition provenance policy; (c) preserve sourceAuthentication: \"UNRESOLVED\", rights: \"UNRESOLVED\", and zero rights wording in public fields."
+      },
+      {
+        "step": 5,
+        "gate": "Governed Registration, Editorial Polish & Release Review (b3-release-policy/3)",
+        "owner": "Anti 1 + Registered Gemini Reviewer (gemini-4-carbon-high)",
+        "exactRequirement": "Polish P2:thien_hu:phu_mau:1 paragraphs[0] to include explicit \"bán\" (賣田莊) matching P2:thien_khoc:phu_mau:1; register WITHHELD in v3Inputs/v3Content; obtain 1-per-digest official carbon-high-editorial review; run buildV3Release.mjs and full backend/release regression suites."
+      }
+    ]
+  },
+  "packageSha256": "4f28303846b308032f404f2c39d8eab10df8ba308cad55cd741912d6ab0cd460"
+}

@@ -139,6 +139,7 @@ const FORBIDDEN_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 const AUTHORITY_SPOOF_BOOLEAN_KEYS = new Set([
   'activateTemporal',
+  'adoptResearchProfile',
   'adopted',
   'allowOverrideNamPhai',
   'approved',
@@ -153,17 +154,27 @@ const AUTHORITY_SPOOF_BOOLEAN_KEYS = new Set([
   'd7TemporalAdopted',
   'editorialApproved',
   'expertVerified',
+  'forceWinner',
   'formulaCheckedAgainstSource',
   'interpretationAllowed',
   'overrideDefaultProfile',
   'overrideNamPhai',
+  'promoteResearchProfile',
   'promotedToCatalog',
   'publicationAllowed',
   'released',
   'rightsCleared',
   'runtimeActivated',
+  'selectWinner',
   'temporalRuntimeActivated',
   'yearlyFortuneProseEmitted',
+]);
+
+const SILENT_WINNER_PREFERENCE_KEYS = new Set([
+  'defaultWinner',
+  'preferredProfileId',
+  'selectedProfileId',
+  'winner',
 ]);
 
 const EXTRA_DATED_EVENT_KEYS = new Set([
@@ -730,11 +741,20 @@ function detectAuthoritySpoof(record, depth = 0) {
     if (key === 'winnerProfileId' && value !== undefined && value !== null) {
       hits.push('winnerProfileId');
     }
+    if (SILENT_WINNER_PREFERENCE_KEYS.has(key) && value !== undefined && value !== null) {
+      hits.push(key);
+    }
     if (key === 'decisionOutcome' && value !== undefined && value !== 'AI_NO_DECISION') {
       hits.push('decisionOutcome');
     }
     if (key === 'temporalActivation' && value !== undefined && value !== 'INERT_RESEARCH_SPEC_ONLY') {
       hits.push('temporalActivation');
+    }
+    if (key === 'sourceAuthentication' && value !== undefined && value !== 'UNRESOLVED') {
+      hits.push('sourceAuthentication');
+    }
+    if (key === 'rights' && value !== undefined && value !== 'UNRESOLVED') {
+      hits.push('rights');
     }
     if (value !== null && typeof value === 'object') {
       hits.push(...detectAuthoritySpoof(value, depth + 1));
@@ -770,7 +790,31 @@ function resolveStemQuery(rawStemInput) {
     return { ok: true, stemIndex: idx, stemName: TU_HOA_STEMS[idx] };
   }
   if (isPlainRecord(rawStemInput)) {
-    if (rawStemInput.lunarYearUncertain === true || rawStemInput.provenance?.lunarYearUncertain === true) {
+    if (
+      rawStemInput.lunarYearUncertain === true ||
+      rawStemInput.provenance?.lunarYearUncertain === true ||
+      rawStemInput.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
+      rawStemInput.lunar?.yearBoundaryUncertain === true
+    ) {
+      return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    if (isPlainRecord(rawStemInput.input)) {
+      const { day, month, year } = rawStemInput.input;
+      if (
+        Number.isSafeInteger(day) &&
+        Number.isSafeInteger(month) &&
+        Number.isSafeInteger(year) &&
+        isB3LunarYearUncertain({ day, month, year })
+      ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+      }
+    }
+    if (
+      Number.isSafeInteger(rawStemInput.day) &&
+      Number.isSafeInteger(rawStemInput.month) &&
+      Number.isSafeInteger(rawStemInput.year) &&
+      isB3LunarYearUncertain({ day: rawStemInput.day, month: rawStemInput.month, year: rawStemInput.year })
+    ) {
       return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const lunar = isPlainRecord(rawStemInput.lunar) ? rawStemInput.lunar : null;
@@ -896,6 +940,48 @@ function resolveEngineCastChart(rawInput) {
   };
 }
 
+const PROFILE_ID_SYNTAX_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const HEX64_RE = /^[0-9a-f]{64}$/;
+const B3_PINNED_PROFILE_BY_LOWER = new Map(B3_PINNED_PROFILE_IDS.map((id) => [id.toLowerCase(), id]));
+
+function validateProfileSelectionOptions(safeOpts) {
+  if (!isPlainRecord(safeOpts)) {
+    return { ok: true };
+  }
+  if (safeOpts.profileIds !== undefined) {
+    if (!Array.isArray(safeOpts.profileIds) || safeOpts.profileIds.length === 0) {
+      return { ok: false, reasonCode: 'INVALID_PROFILE_ID_LIST' };
+    }
+    const seenLower = new Set();
+    const seenExact = new Set();
+    for (const pid of safeOpts.profileIds) {
+      if (typeof pid !== 'string' || !PROFILE_ID_SYNTAX_RE.test(pid)) {
+        return { ok: false, reasonCode: 'INVALID_PROFILE_ID' };
+      }
+      const lower = pid.toLowerCase();
+      if (seenExact.has(pid) || seenLower.has(lower)) {
+        return { ok: false, reasonCode: 'DUPLICATE_PROFILE_ID' };
+      }
+      if (!Object.hasOwn(EXTENDED_TU_HOA_PROFILES, pid)) {
+        return { ok: false, reasonCode: 'UNKNOWN_TU_HOA_PROFILE' };
+      }
+      seenExact.add(pid);
+      seenLower.add(lower);
+    }
+    for (const reqPinned of B3_PINNED_PROFILE_IDS) {
+      if (!seenExact.has(reqPinned)) {
+        return { ok: false, reasonCode: 'MISSING_PINNED_D3_PROFILE' };
+      }
+    }
+    for (const reqAll of ALL_CROSS_SCHOOL_PROFILE_IDS) {
+      if (!seenExact.has(reqAll)) {
+        return { ok: false, reasonCode: 'INCOMPLETE_CROSS_SCHOOL_PROFILE_SET' };
+      }
+    }
+  }
+  return { ok: true };
+}
+
 function indexChartOccupancy(chart) {
   const starPlacements = new Map();
   const palaceByBranch = new Map();
@@ -914,7 +1000,13 @@ function indexChartOccupancy(chart) {
       return { ok: false, reasonCode: 'INVALID_PALACE_STARS' };
     }
     for (const star of palace.stars) {
-      if (!isPlainRecord(star) || typeof star.starId !== 'string') continue;
+      if (!isPlainRecord(star) || typeof star.starId !== 'string' || star.starId.length === 0) {
+        return { ok: false, reasonCode: 'INVALID_PALACE_STARS' };
+      }
+      const catStar = getStarById(star.starId);
+      if (!catStar || (star.category !== undefined && star.category !== catStar.category)) {
+        return { ok: false, reasonCode: 'INVALID_PALACE_STARS' };
+      }
       if (!starPlacements.has(star.starId)) {
         starPlacements.set(star.starId, []);
       }
@@ -1061,6 +1153,10 @@ export function inspectCrossSchoolTuHoaStemMatrix(stemInput = null, options = {}
       spoofedKeys: optSpoofs,
     });
   }
+  const optSelCheck = validateProfileSelectionOptions(optSnap.value);
+  if (!optSelCheck.ok) {
+    return buildFailClosedEnvelope('CROSS_SCHOOL_TU_HOA_MATRIX', 'BLOCKED', optSelCheck.reasonCode);
+  }
 
   const pinProblem = profilePinsProblem();
   if (pinProblem !== null) {
@@ -1068,7 +1164,7 @@ export function inspectCrossSchoolTuHoaStemMatrix(stemInput = null, options = {}
   }
 
   if (stemInput !== null && stemInput !== undefined) {
-    const inSnap = safeReadValue(stemInput, OPTIONS_SNAPSHOT_LIMITS);
+    const inSnap = safeReadValue(stemInput, INPUT_SNAPSHOT_LIMITS);
     if (!inSnap.ok) {
       return buildFailClosedEnvelope('CROSS_SCHOOL_TU_HOA_MATRIX', 'BLOCKED', inSnap.reasonCode);
     }
@@ -1162,6 +1258,10 @@ export function compareChartTuHoaPlacementsAcrossProfiles(chartOrBirthInput, opt
     return buildFailClosedEnvelope('CHART_TU_HOA_PLACEMENT_DELTAS', 'BLOCKED', 'AUTHORITY_SPOOFING_FORBIDDEN', {
       spoofedKeys: optSpoofs,
     });
+  }
+  const optSelCheck = validateProfileSelectionOptions(optSnap.value);
+  if (!optSelCheck.ok) {
+    return buildFailClosedEnvelope('CHART_TU_HOA_PLACEMENT_DELTAS', 'BLOCKED', optSelCheck.reasonCode);
   }
 
   const pinProblem = profilePinsProblem();
@@ -1403,6 +1503,10 @@ export function analyzeLaiNhanFlyingGeometryAcrossProfiles(chartOrBirthInput, op
       spoofedKeys: optSpoofs,
     });
   }
+  const optSelCheck = validateProfileSelectionOptions(optSnap.value);
+  if (!optSelCheck.ok) {
+    return buildFailClosedEnvelope('LAI_NHAN_FLYING_GEOMETRY', 'BLOCKED', optSelCheck.reasonCode);
+  }
 
   const resolved = resolveEngineCastChart(chartOrBirthInput);
   if (!resolved.ok) {
@@ -1599,7 +1703,16 @@ export function analyzeLaiNhanFlyingGeometryAcrossProfiles(chartOrBirthInput, op
 
       for (const profileId of COMPLETE_CROSS_SCHOOL_PROFILE_IDS) {
         const carrierStarId = EXTENDED_TU_HOA_PROFILES[profileId].rows[srcPalaceStem.stemName][slotIndex];
-        const targetPalace = indexed.starPlacements.get(carrierStarId)[0].palace;
+        const hits = indexed.starPlacements.get(carrierStarId) ?? [];
+        if (hits.length !== 1) {
+          return buildFailClosedEnvelope(
+            'LAI_NHAN_FLYING_GEOMETRY',
+            'UNRESOLVED',
+            'CARRIER_STAR_OCCUPANCY_AMBIGUOUS_OR_ABSENT',
+            { chartDigest: digest, slot, profileId, carrierStarId },
+          );
+        }
+        const targetPalace = hits[0].palace;
         if (targetPalace.branchId === laiNhanBranchId) {
           hittingProfiles.push(profileId);
           carriersHittingLaiNhan.add(carrierStarId);
@@ -1630,7 +1743,9 @@ export function analyzeLaiNhanFlyingGeometryAcrossProfiles(chartOrBirthInput, op
           hittingProfiles: sortedUnique(hittingProfiles),
           nonHittingProfiles: sortedUnique(missingProfiles),
           edgeAgreementStatus:
-            missingProfiles.length === 0 ? 'UNANIMOUS_ACROSS_PROFILES' : 'DISPUTED_PROFILE_DEPENDENT',
+            missingProfiles.length === 0 && carriersHittingLaiNhan.size === 1
+              ? 'UNANIMOUS_ACROSS_PROFILES'
+              : 'DISPUTED_PROFILE_DEPENDENT',
         });
       }
     }
@@ -1948,4 +2063,266 @@ export function evaluateWave12CrossSchoolTuHoaSuite(chartOrBirthInput, options =
   };
 
   return deepFreeze({ ...payload, suiteSha256: sha256Canonical(payload) });
+}
+
+// ============================================================================
+// 8. Exported Capability E: Conflicting / Adversarial Profile Set Auditor
+// ============================================================================
+
+const ALLOWED_CANDIDATE_PROFILE_STATUSES = new Set([
+  'RESEARCH_PROFILE_NOT_ADOPTED',
+  'EXTENDED_RESEARCH_PROFILE_NOT_ADOPTED',
+  'EXTENDED_RESEARCH_PROFILE_PARTIAL_GATED',
+  'DEFAULT_CHART_CASTING_UNCHANGED',
+]);
+
+export function auditConflictingTuHoaProfileDefinitions(rawCandidateInput, options = {}) {
+  const inSnap = safeReadValue(rawCandidateInput, INPUT_SNAPSHOT_LIMITS);
+  const optSnap = safeReadValue(options, OPTIONS_SNAPSHOT_LIMITS);
+  if (!inSnap.ok || !optSnap.ok) {
+    return buildFailClosedEnvelope(
+      'CONFLICTING_PROFILE_DEFINITION_AUDIT',
+      'BLOCKED',
+      inSnap.reasonCode ?? optSnap.reasonCode,
+    );
+  }
+
+  const spoofs = sortedUnique([
+    ...detectAuthoritySpoof(inSnap.value),
+    ...detectAuthoritySpoof(optSnap.value),
+  ]);
+  if (spoofs.length > 0) {
+    return buildFailClosedEnvelope(
+      'CONFLICTING_PROFILE_DEFINITION_AUDIT',
+      'BLOCKED',
+      'AUTHORITY_SPOOFING_FORBIDDEN',
+      { spoofedKeys: spoofs },
+    );
+  }
+
+  const rawList = Array.isArray(inSnap.value)
+    ? inSnap.value
+    : isPlainRecord(inSnap.value) && Array.isArray(inSnap.value.profiles)
+      ? inSnap.value.profiles
+      : null;
+
+  if (!rawList || rawList.length === 0) {
+    return buildFailClosedEnvelope(
+      'CONFLICTING_PROFILE_DEFINITION_AUDIT',
+      'BLOCKED',
+      'EMPTY_OR_INVALID_CANDIDATE_PROFILES',
+    );
+  }
+
+  const seenExactIds = new Set();
+  const seenLowerIds = new Set();
+  const profileValidationErrors = [];
+  const normalizedProfiles = [];
+
+  for (let idx = 0; idx < rawList.length; idx += 1) {
+    const item = rawList[idx];
+    if (!isPlainRecord(item)) {
+      profileValidationErrors.push({ index: idx, profileId: null, errorCode: 'INVALID_PROFILE_RECORD' });
+      continue;
+    }
+
+    const pid = item.profileId;
+    if (typeof pid !== 'string' || !PROFILE_ID_SYNTAX_RE.test(pid)) {
+      profileValidationErrors.push({
+        index: idx,
+        profileId: typeof pid === 'string' ? pid : null,
+        errorCode: 'INVALID_PROFILE_ID',
+      });
+      continue;
+    }
+
+    const lowerId = pid.toLowerCase();
+    if (seenExactIds.has(pid) || seenLowerIds.has(lowerId)) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'DUPLICATE_PROFILE_ID' });
+      continue;
+    }
+    seenExactIds.add(pid);
+    seenLowerIds.add(lowerId);
+
+    const status = item.status ?? 'EXTENDED_RESEARCH_PROFILE_NOT_ADOPTED';
+    if (
+      typeof status !== 'string' ||
+      !ALLOWED_CANDIDATE_PROFILE_STATUSES.has(status) ||
+      (status === 'DEFAULT_CHART_CASTING_UNCHANGED' && pid !== 'RUNTIME_ENGINE')
+    ) {
+      profileValidationErrors.push({
+        index: idx,
+        profileId: pid,
+        errorCode: 'RESEARCH_PROFILE_RUNTIME_PROMOTION_FORBIDDEN',
+      });
+      continue;
+    }
+
+    if (typeof item.contentSha256 !== 'string' || !HEX64_RE.test(item.contentSha256)) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'MISSING_PROFILE_CONTENT_PIN' });
+      continue;
+    }
+
+    const hasWitnessLocator =
+      (typeof item.sourceId === 'string' && item.sourceId.trim().length > 0) ||
+      (Array.isArray(item.witnessLocators) &&
+        item.witnessLocators.length > 0 &&
+        item.witnessLocators.every((w) => typeof w === 'string' && w.trim().length > 0)) ||
+      (pid === 'RUNTIME_ENGINE' && status === 'DEFAULT_CHART_CASTING_UNCHANGED');
+    if (!hasWitnessLocator) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'MISSING_WITNESS_PROVENANCE' });
+      continue;
+    }
+
+    if (!isPlainRecord(item.rows)) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'INVALID_STEM_ROWS_STRUCTURE' });
+      continue;
+    }
+    const rowKeys = Object.keys(item.rows);
+    if (rowKeys.length !== TU_HOA_STEMS.length || TU_HOA_STEMS.some((st) => !Object.hasOwn(item.rows, st))) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'INVALID_STEM_ROWS_STRUCTURE' });
+      continue;
+    }
+
+    let rowError = null;
+    const copiedRows = {};
+    let hasPartialCells = false;
+    for (const st of TU_HOA_STEMS) {
+      const row = item.rows[st];
+      if (!Array.isArray(row) || row.length !== 4) {
+        rowError = 'INVALID_STEM_ROWS_STRUCTURE';
+        break;
+      }
+      const assigned = [];
+      for (const carrier of row) {
+        if (carrier === 'UNRESOLVED_OR_GATED') {
+          hasPartialCells = true;
+        } else if (typeof carrier !== 'string' || !KHAM_THIEN_18_SET.has(carrier)) {
+          rowError = 'INVALID_CARRIER_STAR';
+          break;
+        } else {
+          assigned.push(carrier);
+        }
+      }
+      if (rowError !== null) break;
+      if (new Set(assigned).size !== assigned.length) {
+        rowError = 'DUPLICATE_CARRIER_IN_STEM_ROW';
+        break;
+      }
+      copiedRows[st] = [...row];
+    }
+    if (rowError !== null) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: rowError });
+      continue;
+    }
+
+    const expectedSha = contentHashRows(copiedRows);
+    if (expectedSha !== item.contentSha256) {
+      profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'CONTENT_SHA256_MISMATCH' });
+      continue;
+    }
+
+    const canonicalPinnedId = B3_PINNED_PROFILE_BY_LOWER.get(lowerId);
+    if (canonicalPinnedId !== undefined) {
+      const pinnedRef = EXTENDED_TU_HOA_PROFILES[canonicalPinnedId];
+      if (pid !== canonicalPinnedId || pinnedRef.contentSha256 !== item.contentSha256 || hasPartialCells) {
+        profileValidationErrors.push({ index: idx, profileId: pid, errorCode: 'B3_PINNED_PROFILE_TAMPERED' });
+        continue;
+      }
+    }
+
+    normalizedProfiles.push({
+      profileId: pid,
+      status,
+      hasPartialCells,
+      contentSha256: item.contentSha256,
+      rows: copiedRows,
+    });
+  }
+
+  if (profileValidationErrors.length > 0) {
+    return buildFailClosedEnvelope(
+      'CONFLICTING_PROFILE_DEFINITION_AUDIT',
+      'BLOCKED',
+      profileValidationErrors[0].errorCode,
+      { profileValidationErrors },
+    );
+  }
+
+  const cells = [];
+  const disputedCellKeys = [];
+  const unresolvedCellKeys = [];
+  const agreedCellKeys = [];
+
+  for (let stemIndex = 0; stemIndex < TU_HOA_STEMS.length; stemIndex += 1) {
+    const stemName = TU_HOA_STEMS[stemIndex];
+    for (let slotIndex = 0; slotIndex < TU_HOA_SLOTS.length; slotIndex += 1) {
+      const slot = TU_HOA_SLOTS[slotIndex];
+      const cellKey = `${stemName}:${slot}`;
+      const carriersByProfile = {};
+      const assignedCarriers = [];
+      let unresolvedProfileCount = 0;
+
+      for (const prof of normalizedProfiles) {
+        const c = prof.rows[stemName][slotIndex];
+        carriersByProfile[prof.profileId] = c;
+        if (c === 'UNRESOLVED_OR_GATED') {
+          unresolvedProfileCount += 1;
+        } else {
+          assignedCarriers.push(c);
+        }
+      }
+
+      const distinctAssignedCarriers = sortedUnique(assignedCarriers);
+      let cellStatus;
+      if (distinctAssignedCarriers.length > 1) {
+        cellStatus = 'DISPUTED_PROFILE_DEPENDENT';
+        disputedCellKeys.push(cellKey);
+      } else if (unresolvedProfileCount > 0) {
+        cellStatus = 'UNRESOLVED';
+        unresolvedCellKeys.push(cellKey);
+      } else {
+        cellStatus = 'UNANIMOUS_ACROSS_CANDIDATE_PROFILES';
+        agreedCellKeys.push(cellKey);
+      }
+
+      cells.push({
+        cellKey,
+        stemIndex,
+        stemName,
+        slot,
+        cellStatus,
+        distinctAssignedCarriers,
+        unresolvedProfileCount,
+        carriersByProfile,
+        winnerProfileId: null,
+        decisionOutcome: 'AI_NO_DECISION',
+      });
+    }
+  }
+
+  const payload = {
+    ...WAVE12_GOVERNANCE_LOCKS,
+    ok: true,
+    operation: 'CONFLICTING_PROFILE_DEFINITION_AUDIT',
+    status:
+      disputedCellKeys.length > 0 || unresolvedCellKeys.length > 0
+        ? 'CONFLICTS_AND_GATES_PRESERVED_NO_WINNER'
+        : 'UNANIMOUS_NO_WINNER_DECLARED',
+    reasonCode: null,
+    profileIds: normalizedProfiles.map((p) => p.profileId),
+    counts: {
+      candidateProfiles: normalizedProfiles.length,
+      totalCells: 40,
+      agreedCells: agreedCellKeys.length,
+      disputedCells: disputedCellKeys.length,
+      unresolvedCells: unresolvedCellKeys.length,
+    },
+    agreedCellKeys,
+    disputedCellKeys,
+    unresolvedCellKeys,
+    cells,
+  };
+
+  return deepFreeze({ ...payload, auditSha256: sha256Canonical(payload) });
 }

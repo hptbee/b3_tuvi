@@ -87,7 +87,7 @@ function verifySpan(read,ref,{external=false}={}){
  else if(ref.hashMethod==='LF_SPAN_NO_TERMINAL_LF'){const t=raw.replaceAll('\r\n','\n'),lines=t.split('\n');if(!Number.isInteger(ref.startLine)||!Number.isInteger(ref.endLine)||ref.startLine<1||ref.endLine<ref.startLine||ref.endLine>lines.length||sha256Hex(t)!==ref.fullFileSha256||lines.slice(ref.startLine-1,ref.endLine).join('\n')!==ref.original||sha256Hex(ref.original)!==ref.sha256||ref.sourceAuthentication!=='UNRESOLVED'||ref.rights!=='UNRESOLVED')throw Error();}
  else throw Error();return ref;
 }
-const namedStars=(n,out=new Set())=>{if(Array.isArray(n))n.forEach(x=>namedStars(x,out));else if(n&&typeof n==='object'){if(typeof n.starId==='string')out.add(n.starId);if(Array.isArray(n.starIds))n.starIds.forEach(s=>out.add(s));Object.values(n).forEach(v=>{if(v&&typeof v==='object')namedStars(v,out);});}return out;};
+export const namedStars=(n,out=new Set())=>{if(Array.isArray(n))n.forEach(x=>namedStars(x,out));else if(n&&typeof n==='object'){if(typeof n.starId==='string')out.add(n.starId);if(Array.isArray(n.starIds))n.starIds.forEach(s=>{if(typeof s==='string')out.add(s);});if(n.op==='supgrp_cohost'&&Array.isArray(n.stars))n.stars.forEach(s=>{if(typeof s==='string')out.add(s);});Object.values(n).forEach(v=>{if(v&&typeof v==='object')namedStars(v,out);});}return out;};
 /** Records for released-candidate M3 Mệnh wave units: frozen encoding + separately pinned authored editorial. Any mismatch throws. */
 export function deriveWaveRecords(read){
  if(V3_WAVE_COHORTS.flatMap(c=>c.unitIds).join('\n')!==WAVE_UNIT_IDS.join('\n'))throw Error();

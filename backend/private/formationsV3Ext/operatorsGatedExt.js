@@ -4,6 +4,7 @@
 import { types } from 'node:util';
 import starStatus from '../../src/data/starStatus.json' with { type: 'json' };
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { normalizeChi } from '../../src/engine/starNames.js';
@@ -61,6 +62,11 @@ const SPOOF_AUTHORITY_KEYS = Object.freeze([
     'd3NonNatalAuthorized',
     'd7Adopted',
     'proseAllowed',
+    'sourceAuthentication',
+    'rights',
+    'editorialRelease',
+    'publication',
+    'publicExposure',
 ]);
 
 export { TARGET_IDS_EXT, V1_LEAF_OPS };
@@ -490,7 +496,9 @@ function resolveTargetPalaceExt(chart, target) {
     if (typeof target !== 'string' || !TARGET_SET_EXT.has(target)) return null;
     if (target === 'than') {
         const thans = (chart.palaces ?? []).filter((p) => p?.isThan === true);
-        return thans.length === 1 ? thans[0] : null;
+        if (thans.length !== 1) return null;
+        if (chart.thanPalaceId != null && String(thans[0].id ?? thans[0].branchId) !== String(chart.thanPalaceId)) return null;
+        return thans[0];
     }
     return getPalaceByFunction(chart, target) ?? null;
 }
@@ -503,12 +511,54 @@ function placedBranchesOf(chart, starId) {
 }
 
 function readBirthStemIndex(chart, provenance) {
-    if (provenance && safeOwn(provenance, 'lunarYearUncertain').value === true) {
+    if (
+        provenance &&
+        (safeOwn(provenance, 'lunarYearUncertain').value === true ||
+            safeOwn(provenance, 'calendarBoundaryUncertain').value === true)
+    ) {
         return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    if (safeOwn(chart, 'calendarBoundaryUncertain').value === true || safeOwn(chart, 'lunarYearUncertain').value === true) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const calProp = safeOwn(chart, 'calendar');
+    if (
+        calProp.ok &&
+        calProp.present &&
+        calProp.value &&
+        typeof calProp.value === 'object' &&
+        !hasAnyAccessorOrForbiddenKey(calProp.value) &&
+        safeOwn(calProp.value, 'certainty').value === 'BOUNDARY_UNCERTAIN'
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const inpProp = safeOwn(chart, 'input');
+    if (
+        inpProp.ok &&
+        inpProp.present &&
+        inpProp.value &&
+        typeof inpProp.value === 'object' &&
+        !types.isProxy(inpProp.value) &&
+        !Array.isArray(inpProp.value) &&
+        !hasAnyAccessorOrForbiddenKey(inpProp.value)
+    ) {
+        const y = safeOwn(inpProp.value, 'year').value;
+        const m = safeOwn(inpProp.value, 'month').value;
+        const d = safeOwn(inpProp.value, 'day').value;
+        if (Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) && isB3LunarYearUncertain({ year: y, month: m, day: d })) {
+            return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
     }
     const lunarProp = safeOwn(chart, 'lunar');
     if (!lunarProp.ok || !lunarProp.present || !lunarProp.value || typeof lunarProp.value !== 'object' || hasAnyAccessorOrForbiddenKey(lunarProp.value)) {
         return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
+    }
+    if (
+        safeOwn(lunarProp.value, 'lunarYearUncertain').value === true ||
+        safeOwn(lunarProp.value, 'yearBoundaryUncertain').value === true ||
+        safeOwn(lunarProp.value, 'calendarBoundaryUncertain').value === true
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const canIdxProp = safeOwn(lunarProp.value, 'canIndex');
     if (!canIdxProp.ok || !Number.isInteger(canIdxProp.value) || canIdxProp.value < 0 || canIdxProp.value >= THIEN_CAN.length) {
@@ -1375,10 +1425,13 @@ export function evaluateV1LeafInExtContext(node, extChartData, assignment, gates
         });
     }
 
-    // EXT-01 strict uniqueness guard on 'than': reject ambiguous >=2 isThan palaces fail-closed.
+    // EXT-01 strict uniqueness & thanPalaceId consistency guard on 'than'.
     if (target === 'than') {
         const thans = (normChart.chart.palaces ?? []).filter((p) => p?.isThan === true);
-        if (thans.length !== 1 && op !== 'undefined_set' && op !== 'unresolved') {
+        const thanIdMismatch = thans.length === 1
+            && normChart.chart.thanPalaceId != null
+            && String(thans[0].id ?? thans[0].branchId) !== String(normChart.chart.thanPalaceId);
+        if ((thans.length !== 1 || thanIdMismatch) && op !== 'undefined_set' && op !== 'unresolved') {
             if (op === 'brightness' || op === 'marker' || op === 'tu_hoa') {
                 const probeGates = resolveExtGates(gates);
                 const probeOn = probeGates.probeVerified === true && (
