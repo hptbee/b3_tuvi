@@ -15,9 +15,14 @@ export function getPalaceAtBranch(chart, branchId) {
 
 export function getPalaceByFunction(chart, functionId) {
     if (functionId === 'than') {
-        return (chart?.palaces || []).find((palace) => palace.isThan) || null;
+        const thans = (chart?.palaces || []).filter((palace) => palace?.isThan === true);
+        if (thans.length !== 1) return null;
+        if (chart?.thanPalaceId != null && String(thans[0].id ?? thans[0].branchId) !== String(chart.thanPalaceId)) {
+            return null;
+        }
+        return thans[0];
     }
-    return (chart?.palaces || []).find((palace) => palace.functionId === functionId) || null;
+    return (chart?.palaces || []).find((palace) => palace?.functionId === functionId) || null;
 }
 
 export function getSamePalaceStars(chart, palaceId) {

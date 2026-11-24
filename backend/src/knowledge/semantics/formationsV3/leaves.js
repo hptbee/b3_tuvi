@@ -220,7 +220,7 @@ export function evaluateFormationTree(tree, chartData, conventionAssignment = {}
             row.status = status;
             return {
                 status,
-                matched: kids.flatMap(kid => kid.matched),
+                matched: status === N ? [] : kids.filter(kid => kid.status === M).flatMap(kid => kid.matched),
                 missing: keepUnresolved ? kids.filter(kid => kid.status === U).flatMap(kid => kid.missing) : [],
                 blocked: keepUnresolved ? kids.filter(kid => kid.status === U).flatMap(kid => kid.blocked) : [],
                 anchors: {
@@ -236,7 +236,7 @@ export function evaluateFormationTree(tree, chartData, conventionAssignment = {}
             const status = kleeneNot(kid.status);
             row.status = status;
             return {
-                status, matched: kid.matched,
+                status, matched: [],
                 missing: status === U ? kid.missing : [], blocked: status === U ? kid.blocked : [],
                 anchors: { matched: status === M ? kid.anchors.targets : [], unresolved: status === U ? kid.anchors.unresolved : [], targets: kid.anchors.targets, anyUnresolved: kid.anchors.anyUnresolved }
             };

@@ -567,12 +567,13 @@ test('resolveTargetPalaceV3Ext: resolves all 12 function palaces + unique Thân,
     assert.equal(inspNoThan.extFacts.thanAnchorReasonCode, 'THAN_ANCHOR_INVALID');
     assert.equal(resolveTargetPalaceV3Ext(prepNoThan.handle, 'than'), null);
 
-    // Duplicate isThan === true palaces -> fails closed
+    // Duplicate isThan === true palaces -> fails closed at both chart preparation and target resolution
     const dupThanChart = structuredClone(cw02.chart);
     dupThanChart.palaces.forEach((p, idx) => { p.isThan = idx < 2; });
     const prepDupThan = prepareFormationChartV3Ext({ chart: dupThanChart, provenance: ENGINE_PROVENANCE });
-    assert.equal(prepDupThan.valid, true);
-    assert.equal(inspectFormationChartV3Ext(prepDupThan.handle).extFacts.thanPalace, null);
+    assert.equal(prepDupThan.valid, false);
+    assert.equal(prepDupThan.errors.some(e => e.code === 'FACT_CONFLICT'), true);
+    assert.equal(inspectFormationChartV3Ext(prepDupThan.handle), null);
     assert.equal(resolveTargetPalaceV3Ext(dupThanChart, 'than'), null);
 
     // Non-boolean truthy isThan (isThan: 1) rejected
