@@ -668,7 +668,7 @@ function evaluateTreeInternal(tree, extChartEnv, assignment, leafGates, temporal
             row.status = status;
             return {
                 status,
-                matched: kids.flatMap((kid) => kid.matched),
+                matched: status === N ? [] : kids.filter((kid) => kid.status === M).flatMap((kid) => kid.matched),
                 missing: keepUnresolved ? kids.filter((kid) => kid.status === U).flatMap((kid) => kid.missing) : [],
                 blocked: keepUnresolved ? kids.filter((kid) => kid.status === U).flatMap((kid) => kid.blocked) : [],
                 anchors: {
@@ -686,7 +686,7 @@ function evaluateTreeInternal(tree, extChartEnv, assignment, leafGates, temporal
             row.status = status;
             return {
                 status,
-                matched: kid.matched,
+                matched: [],
                 missing: status === U ? kid.missing : [],
                 blocked: status === U ? kid.blocked : [],
                 anchors: {

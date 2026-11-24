@@ -8,7 +8,7 @@ const mainStarIds = listCatalogStars().filter(star => star.category === 'chinh_t
 const fault = (path, code) => ({ path, code });
 const freeze = x => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 
-/** Re-implementation of every invariant of combinationMatch.js validFormationChart (not exported), plus unique functionId. */
+/** Re-implementation of every invariant of combinationMatch.js validFormationChart (not exported), plus unique functionId and isThan invariants. */
 function factConflicts(chart) {
     const errors = [];
     const bad = path => errors.push(fault(path, 'FACT_CONFLICT'));
@@ -18,6 +18,7 @@ function factConflicts(chart) {
     if (!Number.isInteger(menh) || menh < 1 || menh > 12) bad('$.menhPalaceId');
     const branches = new Set(), functions = new Set(), stars = new Map();
     let menhLabels = 0;
+    const thanPalaces = [];
     chart.palaces.forEach((palace, index) => {
         const at = `$.palaces[${index}]`;
         const branch = Number(palace?.branchId);
@@ -31,6 +32,8 @@ function factConflicts(chart) {
             functions.add(palace.functionId);
         }
         if (palace.functionId === 'menh' && (branch !== menh || ++menhLabels > 1)) bad(`${at}.functionId`);
+        if (palace.isThan === true) thanPalaces.push({ at, palace });
+        else if (palace.isThan !== undefined && typeof palace.isThan !== 'boolean') bad(`${at}.isThan`);
         palace.stars.forEach((star, i) => {
             if (!star || String(star.palaceId) !== palace.id) { bad(`${at}.stars[${i}]`); return; }
             if (!star.starId) return;
@@ -39,6 +42,14 @@ function factConflicts(chart) {
         });
     });
     if (menhLabels !== 1) bad('$.palaces.menh');
+    if (thanPalaces.length > 1) thanPalaces.slice(1).forEach(({ at }) => bad(`${at}.isThan`));
+    if (chart.thanPalaceId != null) {
+        const thanId = Number(chart.thanPalaceId);
+        if (!Number.isInteger(thanId) || thanId < 1 || thanId > 12 || String(chart.thanPalaceId) !== String(thanId)
+            || thanPalaces.length !== 1 || thanPalaces[0].palace.id !== String(thanId)) {
+            bad('$.thanPalaceId');
+        }
+    }
     if (Object.keys(chart.byStarId).length !== stars.size) bad('$.byStarId');
     for (const [id, star] of stars) {
         const hits = chart.byStarId[id];
@@ -71,6 +82,7 @@ export function prepareFormationChart({ chart, provenance } = {}) {
         if ((copy.unknownStars?.length ?? 0) > 0) incomplete.push(fault('$.unknownStars', 'INCOMPLETE_ENGINE_CAST'));
         mainStarIds.filter(id => !copy.byStarId[id]).forEach(id => incomplete.push(fault(`$.byStarId.${id}`, 'INCOMPLETE_ENGINE_CAST')));
         copy.palaces.forEach((palace, index) => { if (palace.functionId == null) incomplete.push(fault(`$.palaces[${index}].functionId`, 'INCOMPLETE_ENGINE_CAST')); });
+        if (copy.palaces.filter(p => p?.isThan === true).length !== 1) incomplete.push(fault('$.palaces.than', 'INCOMPLETE_ENGINE_CAST'));
         if (incomplete.length) return fail(incomplete);
     }
     const cast = new Set(kind === 'SYNTHETIC_PARTIAL' ? provenance.castStarIds : []);
