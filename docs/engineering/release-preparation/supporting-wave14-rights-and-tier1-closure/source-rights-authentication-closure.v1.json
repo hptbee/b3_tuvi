@@ -1,0 +1,815 @@
+{
+  "schema": "b3.anti2-wave14-workstream-a-rights-auth-closure/1",
+  "wave": "ANTI2_WAVE_14",
+  "workstream": "WORKSTREAM_A_SOURCE_AUTHENTICATION_AND_RIGHTS_CLOSURE",
+  "builtAt": "2026-11-24",
+  "repoWorktreeRoot": ".",
+  "repoHeadSha": "289fc22daa91216d1d4fe85d7d51682536742451",
+  "repoMutated": false,
+  "governanceLock": {
+    "status": "DRAFT_EVIDENCE_CLOSURE_PACKAGE_NOT_YET_AUTHORIZED_BY_OWNER",
+    "notLegalAdvice": "Records observed repository hashes, edition transmission chains, platform terms, substitution tradeoffs, and draft Owner decision options. Reaches no legal conclusion, clears no copyright, authenticates no historical edition, and performs no paleographic sign-off or official Gemini editorial review.",
+    "releaseAuthorized": false,
+    "authenticatedSourcesCount": 0,
+    "clearedRightsCount": 0,
+    "newEditorialApprovalsClaimed": 0,
+    "impersonatesOwnerOrLegalOrPaleographer": false
+  },
+  "fiveWayStatusFramework": {
+    "dimensions": [
+      {
+        "id": "reproducibleTranscription",
+        "definition": "Bytes and line/clause spans are pinned by SHA-256 / MediaWiki SHA-1 / Git commit SHA and reproducible from committed repo files or pinned upstream objects."
+      },
+      {
+        "id": "verifiedTextualEvidence",
+        "definition": "Textual readings have been cross-collated across independent or derivative witnesses (e.g., Qing J2/J3 vs Wikisource vs Ming NAJ W1 plates), surfacing variants, corruptions, and lacunae."
+      },
+      {
+        "id": "historicalSourceAuthentication",
+        "definition": "Bibliographic and paleographic authentication of physical exemplar, print year, and historical authorship. MUST remain UNRESOLVED unless verified by Owner/paleographer against a physical/archival exemplar."
+      },
+      {
+        "id": "licenseRightsClearance",
+        "definition": "Legal rights clearance for public repository distribution and product derivation. MUST remain UNRESOLVED here; only observed license/terms facts are recorded."
+      },
+      {
+        "id": "editorialApproval",
+        "definition": "Independent digest-bound Gemini editorial verification under b3-release-policy/3 (gemini-4-carbon-high / gemini-4-hydrogen-high default tier, or gemini-4-carbon-medium escalation tier). Zero new approvals claimed in this research package."
+      }
+    ]
+  },
+  "verifiedRepoBaseline": {
+    "v3ReleaseArtifact": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "totalCandidates": 248,
+      "releasedCandidates": 237,
+      "withheldCandidates": 11,
+      "releasedMajorUnits": 203,
+      "releasedMajorCells": 155,
+      "releasedSupportingUnits": 34,
+      "releasedSupportingCells": 33,
+      "releasedByAttributionFamily": {
+        "toanThuJuan2Lineage": 226,
+        "toanThuProsePlusNajW1AiCheck": 1,
+        "tanBienT1": 10
+      },
+      "publicProvenanceOnAll237Released": {
+        "sourceAuthentication": "unverified"
+      }
+    },
+    "aiReleaseLedger": {
+      "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+      "totalEntries": 248,
+      "sourceAuthenticationUnresolvedCount": 248,
+      "rightsUnresolvedCount": 248
+    },
+    "repoDistributionContext": {
+      "rightsMatrixEntryId": "REPO-DISTRIBUTION",
+      "evidenceId": "EV-GH-REPO",
+      "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+      "retrievedAt": "2026-10-19T09:18:25Z",
+      "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+      "observedState": {
+        "private": false,
+        "visibility": "public",
+        "license": null
+      },
+      "governanceImplication": "Because GitHub repository hptbee/b3_tuvi is public with no LICENSE file, committing third-party transcription text or excerpts constitutes public distribution rather than private research reading."
+    },
+    "supportingUnlockLadder": {
+      "baselineReleasedSupportingCells": 33,
+      "afterGate1IztroPlusAdoptionAndGemini": {
+        "deltaCells": 24,
+        "projectedSupportingCells": 57,
+        "cohort": "24 pure-J2 Tier-1 supporting cells (Batch C 8 + Batch DE 14 + Batch K2 2)"
+      },
+      "afterGate2WikisourcePlusAdoptionAndGemini": {
+        "deltaCells": 4,
+        "projectedSupportingCells": 61,
+        "cohort": "4 Tier-1 Batch K1 Khốc-Hư J1 Q&A cells (thien_khoc/thien_hu x menh/phu_mau)"
+      },
+      "afterGate3NajPlatePlusScopeAdoptionAndGemini": {
+        "deltaCells": 2,
+        "projectedSupportingCells": 63,
+        "cohort": "2 Stage 4 plate-gated Tier-1D cells (3 units): HW-02 van_khuc:phuc_duc (:1) and HW-06 thien_ma:phu_the (:1, :2)"
+      },
+      "additionalDownstreamPipelineUnlockedByGates": {
+        "wave12Cells": 43,
+        "wave12Breakdown": {
+          "TOAN_THU_WIKISOURCE_J1": 29,
+          "TOAN_THU_WIKISOURCE_J2_ANXING": 8,
+          "TOAN_THU_WIKISOURCE_J3": 6
+        },
+        "wave13Cells": 25,
+        "wave13Breakdown": {
+          "TOAN_THU_J2_IZTRO": 11,
+          "WIKISOURCE_AND_QING_QA": 8,
+          "NAJ_W1_MING": 6
+        },
+        "existingV3ReleasedJ2UnitsRegularized": 226
+      },
+      "prerequisiteGuardrail": "Closing source/rights Owner gates does NOT by itself release any candidate. Release still requires applicable domain-contract adoptions (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPCTX/1, MDC-SUPGRP/1, MDC-D7/1, etc.), human plate sign-off where required (HW-02/HW-06), and independent digest-bound Gemini b3-release-policy/3 editorial approval."
+    }
+  },
+  "pinnedEvidenceCatalog": [
+    {
+      "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+      "role": "Canonical rights layer matrix (QS-WORK, IZ-TRANSCRIPTION, WS-CONTRIB, NAJ-OBJECT, NAJ-IMAGES, NAJ-METADATA, REPO-DISTRIBUTION)"
+    },
+    {
+      "path": "docs/knowledge/sources.json",
+      "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+      "role": "Research source catalog; L21 ziwei-quanshu-tradition carries 'Không chép nguyên văn.'; L232-249 & L334-349 pin iztro-juan2-2f00e2ab0c80"
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+      "lfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+      "role": "Quotation-rights dependency analysis (D1-D10) and Options (a)-(d) including locator+hash replacement tradeoffs"
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+      "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+      "role": "Wikisource rev 7913704/1963110/2268626 MediaWiki sha1 table, excerpt counts, and current attribution line (missing explicit CC BY-SA/GFDL license notice)"
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+      "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+      "role": "Committed bounded Wikisource J1 excerpt (33 of 874 lines, 1,749 chars)"
+    },
+    {
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "role": "Committed bounded Wikisource J2 excerpt (133 of 1,661 lines, 5,986 chars; covers 0/24 Tier-1 J2 supporting cell clauses)"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+      "role": "Committed iztro-derived J2 text (850 lines; source for 24 Tier-1 J2 cells, 226 released V3 units, and 11 Wave 13 Hao cells)"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+      "role": "Committed iztro-derived J3 text (HW-06 thien_ma:phu_the:1 line 518 spanSha256 ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179; Wave 12 J3 line 99)"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+      "role": "Committed J1 Q&A Khốc-Hư excerpt from Wikisource oldid=7913704 (4 Tier-1 Batch K1 cells)"
+    },
+    {
+      "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+      "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+      "role": "Committed NAJ W1 Juan 4 restoration excerpt (45 lines; HW-02 L13 spanSha256 a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7; HW-06 L35 spanSha256 849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613)"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+      "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+      "role": "Committed Wave 13 Wikisource classical excerpts (6 Wave 13 Wikisource cells)"
+    },
+    {
+      "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+      "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+      "role": "Frozen NAJ 子060-0001 identity record (still carries imageReuseTermsChecked: false, requiring Owner addendum)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-source-rights-triage.v1.json",
+      "lfSha256": "d729c3262139405ae1efa03f8727e7830ea606760123b2c4fbf5087145c2de01",
+      "packageSha256": "bf8ff318d00f1835ca658b7cabf677d1236f25af3ff1f29e2b9d52691d961bdb",
+      "role": "Wave 12 Track A source provenance and rights triage (73 disjoint cells)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave13-source-expansion/wave13-source-rights-triage.v1.json",
+      "lfSha256": "af56dcf135093394d7d1bff6832b491327eae4d6abc62665b9e8e6c951f822c6",
+      "packageSha256": "ea2ae0be04bb2e212535c04fe921976668b6d3abc67c33a2f5f9b49c23cbf5a8",
+      "role": "Wave 13 source provenance and rights triage (25 cells)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+      "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+      "observedExternalPdfSha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+      "role": "Chen Chao-Yin (2021) 成大中文學報 75:33-74 (pp. 57-62) secondary scholarship on pseudepigraphic Ming Luo Hongxian attributions"
+    }
+  ],
+  "underlyingClassicalWorkLayer": {
+    "rightsMatrixEntryId": "QS-WORK",
+    "sourceId": "ziwei-quanshu-tradition",
+    "layer": "historical_underlying_work",
+    "bibliographicNotes": "紫微斗數全書, traditionally attributed to 陳希夷 (Chen Tuan); 羅序 in 卷一 carries 嘉靖庚戌 (1550). Secondary scholarship (Chen Chao-Yin 2021, 成大中文學報 75:57-62, observedPdfSha256 17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e) analyzes Ming Luo Hongxian attributions as pseudepigraphic commercial publishing attributions; NAJ 子060-0001 names 江西負鼎子潘希尹補輯 / 閩關西後裔楊一宇忝閱 / 書林葆和堂葉□□梓行.",
+    "sourcesJsonConflict": {
+      "path": "docs/knowledge/sources.json",
+      "line": 21,
+      "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+      "currentNote": "Không chép nguyên văn.",
+      "issue": "Standing repository note forbids verbatim copying on ziwei-quanshu-tradition while classical excerpts (qing-excerpts/, derived-juan2.txt, qing-ku-xu.txt, ws-toan-thu-wave13-excerpts.txt) are committed. Reconciling this note requires an explicit Owner decision distinguishing modern Vietnamese books (T1/V1/H1) from bounded classical Quanshu research witnesses."
+    },
+    "fiveWayStatus": {
+      "reproducibleTranscription": "DELEGATED_TO_MODERN_WITNESS_LAYERS",
+      "verifiedTextualEvidence": "PARTIAL_CROSS_COLLATED_ACROSS_W1_AND_QING",
+      "historicalSourceAuthentication": "UNRESOLVED",
+      "licenseRightsClearance": "UNRESOLVED",
+      "editorialApproval": "NOT_APPLICABLE_AT_WORK_LAYER_ZERO_NEW_CLAIMED"
+    }
+  },
+  "gates": [
+    {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "title": "SylarLong/iztro Pinned Transcription (ancientBook-2.html -> derived-juan2.txt) MIT vs Page-Footer Rights Conflict",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "IZ-TRANSCRIPTION",
+        "REPO-DISTRIBUTION"
+      ],
+      "requiredActor": "OWNER_AND_LEGAL",
+      "affectedScope": {
+        "tier1SupportingCells": 24,
+        "tier1UnlockTransition": "33 -> 57 supporting cells (after required MDC domain adoption + Gemini editorial approval)",
+        "existingV3ReleasedJ2Units": 226,
+        "wave13HaoCells": 11,
+        "stage4SharedUnits": [
+          "P2:thien_ma:phu_the:1 (derived-juan3.txt:518 + derived-juan2.txt:516)"
+        ],
+        "committedRepoFiles": [
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+          },
+          {
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+          }
+        ]
+      },
+      "observedEvidence": [
+        {
+          "evidenceId": "EV-IZTRO-ANCIENTBOOK2",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+          "retrievedAt": "2026-10-19T09:16:34Z",
+          "sha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+          "quotedTerm": "© 2025 iztro.com All rights reserved.",
+          "note": "Matches sources.json editionId iztro-juan2-2f00e2ab0c80 contentSha256. Conflicts on its face with root MIT LICENSE."
+        },
+        {
+          "evidenceId": "EV-IZTRO-LICENSE",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+          "retrievedAt": "2026-10-19T09:14:42Z",
+          "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+          "quotedTerm": "Copyright (c) 2023 All Contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files"
+        },
+        {
+          "evidenceId": "EV-IZTRO-README",
+          "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/README.md",
+          "retrievedAt": "2026-10-19T09:16:33Z",
+          "sha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522",
+          "quotedTerm": "## 版权 … [MIT License](https://github.com/SylarLong/iztro/blob/main/LICENSE) … Copyright © 2023 All Contributors"
+        },
+        {
+          "evidenceId": "EV-GH-REPO",
+          "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+          "retrievedAt": "2026-10-19T09:18:25Z",
+          "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+          "quotedTerm": "\"private\": false, \"visibility\": \"public\", \"license\": null"
+        }
+      ],
+      "provenanceAndTextualFindings": [
+        "ancientBook-2.html names no physical Qing or modern print exemplar (bookVerified: false, expertVerified: false).",
+        "REVISION_EVIDENCE.json (DC-W2-WS2) shows derived-juan2.txt (21,655 Han chars) is an OpenCC s2tw conversion from a common simplified digital ancestor shared with WS2 oldid=1963110 (25,445 Han chars), omitting 4,206 Han chars and exhibiting 4 material 地空 (iztro) vs 天空 (WS2) star-name divergences.",
+        "Cross-collation against Ming NAJ W1 (子060-0001) confirms multiple post-Ming textual corruptions/lacunae in derived-juan2.txt (e.g., J2:559 modern vernacular tail, J2:598 fused Thiên Mã, J2:718 impossible 天同同, J2:790 impossible 天機同, J2:806-807 omitted solo Văn Khúc).",
+        "Public V3 runtime artifact (v3-release.v1.json) serves original Vietnamese prose and classical provenance notices, NOT raw HTML/JS or full derived-juan2.txt text."
+      ],
+      "fiveWayStatus": {
+        "reproducibleTranscription": {
+          "status": "VERIFIED_ON_DISK",
+          "basis": "Git blob 2f00e2ab0c80b1632e55bc362f2ae26e121245cb sha256 438d8a20...443a and committed derived-juan2.txt lfSha256 b824c61e...d4a7 match deterministically."
+        },
+        "verifiedTextualEvidence": {
+          "status": "PARTIALLY_COLLATED_WITH_KNOWN_DRIFT",
+          "basis": "Collated against WS2 (DC-W2-WS2) and selectively against NAJ W1 卷之四 plates; known post-Ming omissions/corruptions and 4 地空/天空 divergences documented."
+        },
+        "historicalSourceAuthentication": {
+          "status": "UNRESOLVED",
+          "basis": "Unidentified base print edition; originalEditionAuthenticated=false, bookVerified=false, expertVerified=false."
+        },
+        "licenseRightsClearance": {
+          "status": "UNRESOLVED",
+          "basis": "Direct facial conflict between root MIT LICENSE ('associated documentation files', sha256 e6c7b6e3...48b36) and page footer '© 2025 iztro.com All rights reserved.' (sha256 438d8a20...443a); legal determination not made here."
+        },
+        "editorialApproval": {
+          "status": "ZERO_NEW_CLAIMED",
+          "basis": "226 existing V3 J2 units hold prior ledger approvals (with rights=UNRESOLVED); 24 Tier-1 J2 cells and 11 Wave 13 Hao cells have 0 Gemini b3-release-policy/3 approvals."
+        }
+      },
+      "ownerDecisionOptionsDraft": [
+        {
+          "optionId": "IZTRO-OPT-A",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Accept Bounded Classical Spans Under Root MIT + Dual-Notice Attribution + Forward-Only Hash Policy",
+          "summary": "Owner records an explicit risk-acceptance decision treating SylarLong/iztro root MIT LICENSE ('associated documentation files') as governing bounded classical spans in already-committed derived-juan2.txt / derived-juan3.txt, preserves the full MIT notice alongside the observed footer conflict, forbids adding new iztro raw mirrors, and keeps historicalSourceAuthentication=UNRESOLVED and licenseRightsClearance=UNRESOLVED (or OWNER_RISK_ACCEPTED_PENDING_LEGAL).",
+          "requiredAttributionText": "Classical text witness pin: 紫微斗數全書 (卷二/卷三), via SylarLong/iztro commit 2f00e2ab0c80b1632e55bc362f2ae26e121245cb (docs/zh_TW/learn/ancientBook-2.html, sha256 438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a; root MIT LICENSE Copyright (c) 2023 All Contributors, sha256 e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36; page footer separately notes '© 2025 iztro.com All rights reserved.'). Original edition unauthenticated.",
+          "pinnedEvidenceHashes": {
+            "ancientBook2HtmlSha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+            "iztroMitLicenseSha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+            "iztroReadmeSha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522",
+            "derivedJuan2LfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "derivedJuan3LfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+          },
+          "unlocks": "Unblocks GATE-RIGHTS-IZTRO-01 immediately with zero frozen-file churn: enables progression of 24 Tier-1 pure-J2 supporting cells (33 -> 57 supporting cells once MDC domain decisions + Gemini editorial reviews pass), regularizes 226 existing released J2 V3 units, and unblocks 11 Wave 13 Hao cells on the rights gate (subject to GATE-P2-HAO-IDENTITY-05).",
+          "residualRisk": "Does NOT legally resolve the MIT-vs-footer ambiguity; relies on Owner risk acceptance unless upstream SylarLong/iztro clarifies the footer or legal counsel confirms MIT precedence / classical non-copyrightability."
+        },
+        {
+          "optionId": "IZTRO-OPT-B",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Request Upstream Clarification / Written Confirmation from SylarLong/iztro Maintainer OR Substitute with WS2 / NAJ W1",
+          "summary": "Either (B1) Owner requests a written clarification/PR from SylarLong/iztro confirming that docs/zh_TW/learn/ancientBook-*.html is covered by root MIT, OR (B2) Owner mandates migrating all 24 Tier-1 + 11 Wave 13 (+ optionally 226 V3) J2 locators to WS2 oldid=1963110 (shifting to GATE-RIGHTS-WIKISOURCE-02) or to a newly transcribed & paleographer-verified NAJ W1 卷之四 witness (shifting to GATE-PLATE-NAJ-03).",
+          "requiredAttributionText": "If B1 succeeds: MIT notice + upstream confirmation SHA-256. If B2 (WS2): CC BY-SA 3.0/4.0 + GFDL notice for oldid=1963110. If B2 (NAJ W1): 「国立公文書館所蔵」 + 子060-0001 URI.",
+          "pinnedEvidenceHashes": {
+            "ws2FetchedSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+            "ws2MediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+            "najSecondaryUseSha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e"
+          },
+          "unlocks": "Same 33 -> 57 (+ 11 Wave 13 + 226 existing V3) scope, but ONLY after upstream reply (B1) or full re-pinning + re-collation + digest-bound Gemini re-review (B2).",
+          "residualRisk": "High calendar delay for B2 (NAJ W1 卷之四 requires transcribing ~26 folios + human paleographic verification; WS2 introduces CC BY-SA share-alike boundary and 4 地空/天空 divergences)."
+        },
+        {
+          "optionId": "IZTRO-OPT-C",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Locator+Hash-Only Replacement (OPTIONS.md Option (c)) for Raw Transcription Text + Original Vietnamese Paraphrase",
+          "summary": "Replace committed derived-juan2.txt / derived-juan3.txt raw classical text with external URL + SHA-256 + exact line/character offsets via a frozenOverrides addendum (OPTIONS.md C-1..C-5), serving only original Vietnamese paraphrase in runtime.",
+          "requiredAttributionText": "External witness locator only: SylarLong/iztro@2f00e2ab0c80b1632e55bc362f2ae26e121245cb docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a) + line/offset/spanSha256.",
+          "pinnedEvidenceHashes": {
+            "optionsMdLfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+            "derivedJuan2LfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+          },
+          "unlocks": "Removes raw iztro transcription text from HEAD while keeping Vietnamese interpretations; enables 33 -> 57 + 11 Wave 13 ONLY after significant engineering rework across frozen overrides, backend projection trust (D3), and recount validators (D7-D8).",
+          "residualRisk": "Prior commits remain in public Git history (D10); breaks offline clause verification; does not legally adjudicate whether Vietnamese paraphrase derived from modern punctuation constitutes a derivative work."
+        }
+      ],
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-RIGHTS-IZTRO-01 (Draft)\nGate: GATE-RIGHTS-IZTRO-01\nSelected Option: [IZTRO-OPT-A | IZTRO-OPT-B1 | IZTRO-OPT-B2-WS2 | IZTRO-OPT-B2-NAJ | IZTRO-OPT-C]\nPinned Evidence: EV-IZTRO-ANCIENTBOOK2 sha256=438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a; EV-IZTRO-LICENSE sha256=e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36; derived-juan2.txt lfSha256=b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7; derived-juan3.txt lfSha256=bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b.\nScope: 24 Tier-1 pure-J2 supporting cells (33 -> 57 upon domain adoption + Gemini approval), 226 existing released J2 V3 units, 11 Wave 13 Hao cells, HW-06:1.\nExplicit Non-Claims: historicalSourceAuthentication remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (Owner risk-acceptance / engineering disposition only, not legal advice); no automatic release without domain adoption + Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER SIGNATURE / PR LINK] on [YYYY-MM-DD]."
+    },
+    {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "title": "Chinese Wikisource Pinned Revisions (oldid=7913704 J1, 1963110 J2, 2268626 J3) CC BY-SA 3.0/4.0 + GFDL Attribution, Share-Alike Boundary & sources.json Reconciliation",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "WS-CONTRIB",
+        "REPO-DISTRIBUTION"
+      ],
+      "requiredActor": "OWNER_AND_LEGAL",
+      "affectedScope": {
+        "tier1SupportingCells": 4,
+        "tier1UnlockTransition": "57 -> 61 supporting cells (Batch K1 Khốc-Hư: thien_khoc/thien_hu x menh/phu_mau, after MDC-SUPGRP/1#SUP-GRP adoption + Gemini editorial approval)",
+        "wave12Cells": 43,
+        "wave12Breakdown": {
+          "TOAN_THU_WIKISOURCE_J1_7913704": 29,
+          "TOAN_THU_WIKISOURCE_J2_ANXING_1963110": 8,
+          "TOAN_THU_WIKISOURCE_J3_2268626": 6
+        },
+        "wave13Cells": 8,
+        "wave13Breakdown": {
+          "TOAN_THU_WIKISOURCE_J1_7913704": 4,
+          "TOAN_THU_WIKISOURCE_J2_1963110": 2,
+          "TOAN_THU_QING_QA_EXCERPTS": 2
+        },
+        "committedRepoFiles": [
+          {
+            "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+            "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3"
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875"
+          },
+          {
+            "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276"
+          },
+          {
+            "path": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+            "lfSha256": "a527e1ee5669a11444a2ea11b3cf9f4e1913de3a8b961ab98d422195e6d03867"
+          },
+          {
+            "path": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+            "lfSha256": "f296cf3d4f1d0258b93fd173d4c303b33809157b5d4cf3a8a1bc31b07f65ddf2"
+          }
+        ]
+      },
+      "observedEvidence": [
+        {
+          "evidenceId": "EV-WS1-RENDER",
+          "pageTitle": "紫微斗數全書/卷一",
+          "oldid": 7913704,
+          "revisionTimestamp": "2026-08-07T05:47:26Z",
+          "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+          "wikitextFetchedSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+          "url": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+          "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history",
+          "retrievedAt": "2026-10-19T09:14:39Z",
+          "renderedSha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+          "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+          "note": "No PD-* template found in wikitext or rendered HTML."
+        },
+        {
+          "evidenceId": "EV-WS2-RENDER",
+          "pageTitle": "紫微斗數全書/卷二",
+          "oldid": 1963110,
+          "revisionTimestamp": "2020-09-04T14:06:27Z",
+          "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+          "wikitextFetchedSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+          "url": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+          "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history",
+          "retrievedAt": "2026-10-19T09:14:40Z",
+          "renderedSha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+          "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+          "note": "Revision timestamp 2020-09-04 predates the June 7, 2023 Wikimedia Terms of Use update; individual edits may be licensed under CC BY-SA 3.0 + GFDL."
+        },
+        {
+          "evidenceId": "EV-WS3-RENDER",
+          "pageTitle": "紫微斗數全書/卷三",
+          "oldid": 2268626,
+          "revisionTimestamp": "2023-03-15T10:18:42Z",
+          "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+          "wikitextFetchedSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+          "url": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+          "historyUrl": "https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history",
+          "retrievedAt": "2026-10-19T09:14:42Z",
+          "renderedSha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+          "quotedTerm": "本站的全部文字在知识共享 署名-相同方式共享 4.0协议之条款下提供，附加条款亦可能应用。",
+          "note": "Revision timestamp 2023-03-15 predates June 7, 2023 Wikimedia ToU update (CC BY-SA 3.0 + GFDL at edit time)."
+        },
+        {
+          "evidenceId": "EV-WS-COPYRIGHT",
+          "url": "https://zh.wikisource.org/w/index.php?title=Wikisource:%E7%89%88%E6%9D%83%E4%BF%A1%E6%81%AF&action=raw",
+          "retrievedAt": "2026-10-19T09:15:36Z",
+          "sha256": "03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0",
+          "quotedTerm": "请注意您对维基文库的所有贡献都被认为是在CC BY-SA 4.0和GFDL下发布"
+        },
+        {
+          "evidenceId": "EV-WMF-TOU",
+          "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+          "retrievedAt": "2026-10-19T09:14:37Z",
+          "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+          "renderedPageSha256": "0890946307917e9b9aa85d196dbd8fabecdaf572370e313b3de85fcd821fc817",
+          "quotedTerm": "When you submit text to which you hold the copyright, you agree to license it under: ... CC BY-SA 4.0, and ... GFDL"
+        },
+        {
+          "evidenceId": "REPO-LICENSE-ATTR-MD",
+          "url": "repo:docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+          "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+          "quotedTerm": "No licence template is present in the three stored wikitexts. (L24, item 2)",
+          "note": "Existing attribution line (L15) names revisions/contributors but omits the CC BY-SA 4.0 (earlier edits 3.0) / GFDL license notice and license URLs."
+        }
+      ],
+      "provenanceAndTextualFindings": [
+        "Wikisource revisions carry no linked woodblock scans or Page: proofread index; base print edition is unidentified.",
+        "Wave 13 textual verification (W13-CRUX-01) confirmed WS1 oldid=7913704 line 122 reads 專在擎羊耗殺。逢之則害妻妾亦然 (resolving the Wave 12 逢之則喜 misread), while Wave 12 J3 oldid=2268626 still exhibits a genuine polarity-reversing split against Ming NAJ W1 (為凶/則佳 vs W1 為吉/不佳, GATE-EDITION-VARIANT-04).",
+        "REVISION_EVIDENCE.json (DC-IZQA-WS1) documents a material opposite-polarity difference between qa-ziwei-excerpt.txt (或諸兇合照) and WS1 L222 (或諸吉合照), plus WS1 typo 魁鉺 for 魁鉞 at L267.",
+        "Three compliance gaps remain open: (1) adding an explicit CC BY-SA 4.0 (earlier edits 3.0) / GFDL license notice + revision/history URLs next to all segregated Wikisource excerpts; (2) defining the share-alike boundary between segregated verbatim excerpts and original Vietnamese interpretations in an unlicensed public GitHub repo; and (3) reconciling sources.json L21 'Không chép nguyên văn.' on ziwei-quanshu-tradition."
+      ],
+      "fiveWayStatus": {
+        "reproducibleTranscription": {
+          "status": "VERIFIED_ON_DISK_AND_API_PINNED",
+          "basis": "All 3 MediaWiki revisions (7913704, 1963110, 2268626) verified byte-identical to MediaWiki sha1 in REVISION_EVIDENCE.json; committed excerpts pinned by LF SHA-256."
+        },
+        "verifiedTextualEvidence": {
+          "status": "CROSS_COLLATED_WITH_OPEN_VARIANT_GATES",
+          "basis": "Corroborated on 21/43 Wave 12 cells against NAJ W1 / Qing J2-J3; polarity-reversing J3 split (GATE-EDITION-VARIANT-04) and qa-ziwei 兇/吉 difference documented."
+        },
+        "historicalSourceAuthentication": {
+          "status": "UNRESOLVED",
+          "basis": "Contributor-transcribed wikitext with no identified physical woodblock exemplar or scan-backed proofread layer."
+        },
+        "licenseRightsClearance": {
+          "status": "UNRESOLVED",
+          "basis": "Observed contributor license is CC BY-SA 4.0 / GFDL (earlier 2020/2023-03 edits possibly CC BY-SA 3.0 / GFDL). Attribution notice is currently incomplete (missing explicit license statement), share-alike scope over Vietnamese prose in an unlicensed public repo is unadjudicated, and whether pure transcription of a classical work creates copyrightable rights is a legal question."
+        },
+        "editorialApproval": {
+          "status": "ZERO_NEW_CLAIMED",
+          "basis": "4 Tier-1 Batch K1 Khốc-Hư cells, 43 Wave 12 cells, and 8 Wave 13 Wikisource/Qing-QA cells have 0 Gemini b3-release-policy/3 approvals."
+        }
+      },
+      "ownerDecisionOptionsDraft": [
+        {
+          "optionId": "WS-OPT-A",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Keep Segregated Verbatim Excerpts Under Full CC BY-SA 4.0 (Earlier 3.0) / GFDL Notice + Clarify Share-Alike Boundary + Amend sources.json",
+          "summary": "Keep Wikisource excerpts strictly segregated in research excerpt directories, add a complete CC BY-SA 4.0 (earlier edits CC BY-SA 3.0) / GFDL notice with exact revision, history, and license URLs, record Owner policy separating segregated CC BY-SA excerpts from independent original Vietnamese product prose (never copying verbatim Wikisource markup/punctuation into runtime JSON), and amend sources.json L21 to scope 'Không chép nguyên văn.' to modern Vietnamese works while allowing bounded licensed classical research excerpts.",
+          "requiredAttributionText": "紫微斗數全書 (卷一 oldid=7913704, 卷二 oldid=1963110, 卷三 oldid=2268626), from Chinese Wikisource (zh.wikisource.org), by the Wikisource contributors listed in each page's revision history: J1 https://zh.wikisource.org/w/index.php?oldid=7913704 (history: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80&action=history), J2 https://zh.wikisource.org/w/index.php?oldid=1963110 (history: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C&action=history), J3 https://zh.wikisource.org/w/index.php?oldid=2268626 (history: https://zh.wikisource.org/w/index.php?title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89&action=history). Contributor transcription/punctuation/markup licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/; pre-2023-06-07 edits on rev 1963110 and 2268626 may be under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/) and GFDL (https://www.gnu.org/copyleft/fdl.html). Excerpted verbatim and segregated from original Vietnamese prose.",
+          "pinnedEvidenceHashes": {
+            "ws1RenderedSha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+            "ws1WikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+            "ws1MediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+            "ws2RenderedSha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+            "ws2WikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+            "ws2MediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+            "ws3RenderedSha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+            "ws3WikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+            "ws3MediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+            "wmfTouRawSha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+            "wsCopyrightRawSha256": "03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0",
+            "qingKuXuLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "wsWave13ExcerptsLfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276"
+          },
+          "unlocks": "Unblocks GATE-RIGHTS-WIKISOURCE-02 cleanly: enables progression of 4 Tier-1 Batch K1 Khốc-Hư cells (57 -> 61 supporting cells upon MDC-SUPGRP/1#SUP-GRP adoption + Gemini approval), plus rights-gate readiness for 43 Wave 12 cells and 8 Wave 13 Wikisource/Qing-QA cells.",
+          "residualRisk": "Legal question remains open on whether original Vietnamese prose derived from Wikisource contributor punctuation triggers CC BY-SA share-alike; optional low-risk hardening is to dual-license or mark Vietnamese prose derived solely from Wikisource as CC BY-SA 4.0 (WS-OPT-B)."
+        },
+        {
+          "optionId": "WS-OPT-B",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Dual-Mark Wikisource-Derived Interpretation Units as CC BY-SA 4.0 (Share-Alike Safe Harbor)",
+          "summary": "Everything in WS-OPT-A, PLUS explicitly license the public Vietnamese interpretation units backed by WS-CONTRIB under CC BY-SA 4.0 (preserving Attribution + ShareAlike metadata in v3-release/public notices) so share-alike compliance holds even if a court treats punctuation-dependent paraphrase as an adaptation.",
+          "requiredAttributionText": "Same full Wikisource revision/history/CC BY-SA 4.0 (3.0)/GFDL attribution string as WS-OPT-A, plus unit-level notice: 'Original Vietnamese interpretation text for Wikisource-backed units is additionally licensed under CC BY-SA 4.0.'",
+          "pinnedEvidenceHashes": {
+            "wmfTouRawSha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832",
+            "ghRepoApiSha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f"
+          },
+          "unlocks": "Same 57 -> 61 (+ 43 Wave 12 + 8 Wave 13) unlock, with the strongest share-alike legal defense if the Owner accepts CC BY-SA 4.0 licensing on those specific Vietnamese text units.",
+          "residualRisk": "Requires Owner willingness to allow third-party redistribution/adaptation of those specific Vietnamese interpretation units under CC BY-SA 4.0; does not resolve base print edition authentication."
+        },
+        {
+          "optionId": "WS-OPT-C",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Remove Committed Wikisource Excerpts and Fall Back to Revision-ID + Line + Hash Pointers Only",
+          "summary": "Remove committed verbatim Wikisource excerpts (ws1-7913704.txt, ws2-1963110.txt, qing-ku-xu.txt, ws-toan-thu-wave13-excerpts.txt) via frozenOverrides addendum and retain only oldid + MediaWiki sha1 + line/offset + spanSha256 metadata.",
+          "requiredAttributionText": "Locator-only citation to zh.wikisource.org oldid=7913704 / 1963110 / 2268626 with MediaWiki sha1 and spanSha256.",
+          "pinnedEvidenceHashes": {
+            "ws1ExcerptLfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+            "ws2ExcerptLfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+            "qingKuXuLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+          },
+          "unlocks": "Avoids committing Wikisource wikitext in HEAD; preserves 'Không chép nguyên văn.' literally, but degrades source-reproducibility-v3 rows back to v2 non-offline states and requires frozenOverrides + validator updates.",
+          "residualRisk": "Prior excerpts remain in Git history (D10); offline verification breaks; share-alike legal question on derived Vietnamese text still depends on whether contributor punctuation is protected."
+        }
+      ],
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-RIGHTS-WIKISOURCE-02 (Draft)\nGate: GATE-RIGHTS-WIKISOURCE-02\nSelected Option: [WS-OPT-A | WS-OPT-B | WS-OPT-C]\nPinned Evidence: EV-WS1-RENDER oldid=7913704 sha256=77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec (MediaWiki sha1=b13e1db340af484c5d740ddd6f47d9dc0cdae206); EV-WS2-RENDER oldid=1963110 sha256=747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f (sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400); EV-WS3-RENDER oldid=2268626 sha256=4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4 (sha1=c66d7a54e31beb557e106c27f4a3d5d93cd7371f); EV-WMF-TOU sha256=c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832; EV-WS-COPYRIGHT sha256=03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0; qing-ku-xu.txt lfSha256=5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b.\nScope: 4 Tier-1 Batch K1 Khốc-Hư cells (57 -> 61 upon MDC-SUPGRP/1#SUP-GRP adoption + Gemini approval), 43 Wave 12 cells, 8 Wave 13 cells, plus qing-excerpts/ notice & sources.json L21 scope reconciliation.\nExplicit Non-Claims: historicalSourceAuthentication remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (not legal advice); no automatic release without domain adoption + Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER SIGNATURE / PR LINK] on [YYYY-MM-DD]."
+    },
+    {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "title": "National Archives of Japan 子060-0001 (Ming 7-Juan Woodblock Print) Human Paleographic Sign-Off (HW-02/HW-06 & Wave 13 W1), Non-J2 Scope Gate & NAJ Attribution Addendum",
+      "rightsMatrixEntryIds": [
+        "QS-WORK",
+        "NAJ-OBJECT",
+        "NAJ-IMAGES",
+        "NAJ-METADATA",
+        "REPO-DISTRIBUTION"
+      ],
+      "requiredActor": "HUMAN_PALEOGRAPHER_AND_OWNER",
+      "affectedScope": {
+        "stage4Tier1DCells": 2,
+        "stage4Tier1DUnits": 3,
+        "stage4UnlockTransition": "61 -> 63 supporting cells (HW-02 P2:van_khuc:phuc_duc:1 + HW-06 P2:thien_ma:phu_the:1,:2, after human plate sign-off + non-J2 locator authorization + MDC domain adoption + Gemini approval)",
+        "wave13MingW1Cells": 6,
+        "wave13MingW1CellList": [
+          {
+            "cell": "thien_la:menh",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "lfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "frame": "冊1 f71R c9-c10"
+          },
+          {
+            "cell": "dia_vong:menh",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+            "lfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+            "frame": "冊1 f71R c9-c10"
+          },
+          {
+            "cell": "thai_tue:tai_bach",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "lfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+            "frame": "冊2 f56R c2-c3"
+          },
+          {
+            "cell": "thai_tue:quan_loc",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+            "lfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+            "frame": "冊2 f56R c2-c3"
+          },
+          {
+            "cell": "thien_khoi:thien_di",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+            "lfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+            "frame": "冊1 f42L c10 + f43R c1"
+          },
+          {
+            "cell": "thien_viet:thien_di",
+            "file": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+            "lfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+            "frame": "冊1 f42L c10 + f43R c1"
+          }
+        ],
+        "stage4TargetPlates": [
+          {
+            "gate": "HW-02",
+            "unitId": "P2:van_khuc:phuc_duc:1",
+            "externalPlateRef": "stream-b/naj_w1/v2_f0025.jpg",
+            "externalPlateSha256Prefix": "63a473e8936c6ead",
+            "inGitRepo": false,
+            "expertVerified": false,
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineNumber": 13,
+            "lineSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+            "clauseSha256": "d228bd03e3dca99334a739d7b8a260dc7324f92c0383bedd731ecfe43848e64c"
+          },
+          {
+            "gate": "HW-06",
+            "unitIds": [
+              "P2:thien_ma:phu_the:1",
+              "P2:thien_ma:phu_the:2"
+            ],
+            "externalPlateRef": "stream-b/naj_w1/v2_f0006.jpg",
+            "externalPlateSha256Prefix": "470fa0ebc8bfa336",
+            "inGitRepo": false,
+            "expertVerified": false,
+            "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineNumber": 35,
+            "spanLfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613",
+            "pairedJ3Path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "pairedJ3Line": 518,
+            "pairedJ3SpanLfSha256": "ab748e8fcc1a0edd9be4151de66a7ca993333b7145e1c027200aa6bab0096179"
+          }
+        ]
+      },
+      "observedEvidence": [
+        {
+          "evidenceId": "EV-NAJ-SECONDARY-USE",
+          "url": "https://www.digital.archives.go.jp/secondary-use",
+          "retrievedAt": "2026-10-19T09:15:34Z",
+          "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+          "quotedTerm": "営利・非営利を問わず、自由に複製・改変・再配布が可能です。また、二次利用に関する申請や手続きは不要です。",
+          "attributionRecommendation": "特に広く一般に公開・配布される媒体での利用に際しては、出典の明示を推奨します。※最も簡潔な表記例：「国立公文書館所蔵」",
+          "metadataLicenceQuote": "本デジタルアーカイブで公開している目録情報は、オープンデータとして…「CC0（CC0 1.0 全世界 パブリック・ドメイン提供）」で提供します。",
+          "modificationQuote": "提供するデータを改変（編集・加工等）して利用する場合は、出来る限りそのことを明示してください。"
+        },
+        {
+          "evidenceId": "EV-NAJ-ITEM-1078787",
+          "url": "https://www.digital.archives.go.jp/file/1078787",
+          "retrievedAt": "2026-10-19T09:15:36Z",
+          "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+          "quotedTerm": "請求番号 子０６０－０００１ … 利用制限の区分 公開 … 二次利用の可否 メタデータの利用条件: CC0",
+          "iiifViewerUrls": {
+            "vol1": "https://www.digital.archives.go.jp/img/4468520",
+            "vol2": "https://www.digital.archives.go.jp/img/4469314"
+          },
+          "frames": {
+            "vol1": 129,
+            "vol2": 137
+          }
+        },
+        {
+          "evidenceId": "REPO-SOURCE-IDENTITY",
+          "url": "repo:docs/knowledge/research/evidence-integration/source-identity.json",
+          "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+          "quotedTerm": "\"catalogueMetadataLicence\": \"CC0 (metadata only)\" … \"imageReuseTermsChecked\": false (L28, L30)",
+          "note": "Frozen file; recording EV-NAJ-SECONDARY-USE requires an Owner-authorized addendum. Also notes IA-20260506_20260506_1217 is a derivative re-upload of the same digitization (not an independent physical witness; cite NAJ-IIIF directly)."
+        },
+        {
+          "evidenceId": "LUO-SCHOLARSHIP-2021",
+          "url": "https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf",
+          "repoMetaPath": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+          "repoMetaLfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+          "observedPdfSha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+          "note": "Chen Chao-Yin (2021) 成大中文學報 75:33-74 (pp. 57-62): Ming Luo Hongxian attributions are pseudepigraphic commercial publishing attributions; reinforces keeping historicalSourceAuthentication=UNRESOLVED."
+        }
+      ],
+      "provenanceAndTextualFindings": [
+        "Rights posture on NAJ-METADATA (CC0 1.0) and NAJ-IMAGES (free commercial/non-commercial reproduction, modification, and redistribution without application; zero share-alike) is materially stronger than both IZ-TRANSCRIPTION and WS-CONTRIB.",
+        "The binding blocker on GATE-PLATE-NAJ-03 is NOT image copyright: it is (1) human paleographic verification of woodblock glyphs (expertVerified currently false on v2_f0025.jpg, v2_f0006.jpg, and all 6 Wave 13 single-pass AI W1 transcriptions), (2) Owner authorization of non-J2 locators (W1 Juan 4 restoration + J3 verse for HW-06:1), and (3) an Owner addendum recording EV-NAJ-SECONDARY-USE (ad98ef4a...dd1e) alongside mandatory '「国立公文書館所蔵」' attribution policy.",
+        "Note on HW-06:1 (P2:thien_ma:phu_the:1): it also cites derived-juan3.txt:518 and derived-juan2.txt:516, so HW-06:1 additionally depends on GATE-RIGHTS-IZTRO-01 unless re-bound solely to NAJ W1 / WS3.",
+        "Always cite NAJ-IIIF directly (digital.archives.go.jp/file/1078787 & img/4468520, img/4469314), never the Internet Archive re-upload IA-20260506_20260506_1217 whose terms were not checked."
+      ],
+      "fiveWayStatus": {
+        "reproducibleTranscription": {
+          "status": "PARTIALLY_COMMITTED_EXTERNAL_PLATES_HASH_PINNED",
+          "basis": "33 NAJ IIIF regions re-acquired hash-identical; Stage 4 restorations (w1_juan4_restorations_wave13.txt, lfSha256 4d738791...d7cd) and Wave 13 W1 files pinned on disk; raw plate JPEGs remain out-of-repo by contract (no image bytes committed)."
+        },
+        "verifiedTextualEvidence": {
+          "status": "AI_SINGLE_OR_BLIND_PASS_ONLY_PENDING_HUMAN_SIGNOFF",
+          "basis": "AI visual readings restore omitted Văn Khúc Phúc Đức (v2_f0025) and standalone Thiên Mã Phu Thê (v2_f0006) and corroborate Wave 12/13 clauses, but expertVerified=false on every plate."
+        },
+        "historicalSourceAuthentication": {
+          "status": "UNRESOLVED",
+          "basis": "NAJ institutional custody of physical copy 子060-0001 (内閣文庫, 刊本:明) is verified from catalogue, but exact print year is unverified (printYearVerified=false), author/editor attributions (Chen Tuan / Pan Xiyin / Luo Hongxian) are unresolved, and human paleographic collation has not occurred."
+        },
+        "licenseRightsClearance": {
+          "status": "UNRESOLVED",
+          "basis": "Observed NAJ terms explicitly permit commercial/non-commercial redistribution without application (CC0 metadata + EV-NAJ-SECONDARY-USE sha256 ad98ef4a...dd1e), but formal legal clearance is not claimed here, NAJ terms page has no version/effective date, third-party non-copyright rights carve-out is unassessed, and frozen source-identity.json still has imageReuseTermsChecked=false."
+        },
+        "editorialApproval": {
+          "status": "ZERO_NEW_CLAIMED",
+          "basis": "Stage 4 Tier-1D (3 units / 2 cells: HW-02, HW-06) and 6 Wave 13 Ming W1 cells have 0 Gemini b3-release-policy/3 approvals."
+        }
+      },
+      "ownerDecisionOptionsDraft": [
+        {
+          "optionId": "NAJ-OPT-A",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Execute Human Paleographic Sign-Off (HW-02 & HW-06) + Adopt Mandatory 「国立公文書館所蔵」 Attribution Addendum + Authorize Non-J2 W1/J3 Locators",
+          "summary": "Commission/record human paleographic verification of NAJ 子060-0001 IIIF frames v2_f0025.jpg (HW-02) and v2_f0006.jpg (HW-06) — and subsequently the 6 Wave 13 frames (f71R, f56R, f42L-43R) — setting expertVerified=true with reviewer identity/date; issue an Owner-authorized addendum recording EV-NAJ-SECONDARY-USE (ad98ef4a...dd1e) and making '「国立公文書館所蔵」' + call number/URI mandatory project attribution; authorize W1 Juan 4 restoration and J3 locators in runtime scope.",
+          "requiredAttributionText": "「国立公文書館所蔵」（出典：「新鋟希夷陳先生紫微斗数全書」子060-0001、国立公文書館デジタルアーカイブ、https://www.digital.archives.go.jp/file/1078787、参照 2026-10-19；目録メタデータ CC0 1.0；画像二次利用条件 https://www.digital.archives.go.jp/secondary-use、sha256 ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e。切り出し画像・翻刻は原資料を加工・参照したものであり国立公文書館の作成物ではありません。）",
+          "pinnedEvidenceHashes": {
+            "najSecondaryUseSha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+            "najItem1078787Sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b",
+            "sourceIdentityLfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+            "w1Juan4RestorationsLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "hw02PlateSha256Prefix": "63a473e8936c6ead",
+            "hw06PlateSha256Prefix": "470fa0ebc8bfa336"
+          },
+          "unlocks": "Unblocks GATE-PLATE-NAJ-03: unlocks Stage 4 HW-02 (van_khuc:phuc_duc:1) and HW-06 (thien_ma:phu_the:1,:2 — note :1 also requires GATE-RIGHTS-IZTRO-01), moving supporting cells 61 -> 63 upon MDC domain adoption + Gemini approval; phased human sign-off on f71R/f56R/f42L-43R unblocks the 6 Wave 13 Ming W1 cells.",
+          "residualRisk": "Requires genuine human paleographic inspection (cannot be automated or impersonated by AI); historical print year and classical authorship remain UNRESOLVED even after glyph sign-off."
+        },
+        {
+          "optionId": "NAJ-OPT-B",
+          "label": "DRAFT — NOT YET AUTHORIZED BY OWNER: Phased Split — Record NAJ Terms/Attribution Addendum Now, Hold Stage 4 & Wave 13 W1 Units WITHHELD Until Human Paleographer Availability",
+          "summary": "Owner adopts the NAJ secondary-use terms addendum (ad98ef4a...dd1e) and mandatory '「国立公文書館所蔵」' citation policy immediately (clearing the documentary rights-evidence gap in source-identity.json), while keeping HW-02, HW-06, and the 6 Wave 13 W1 cells WITHHELD until a human paleographer verifies the IIIF plates directly.",
+          "requiredAttributionText": "Same 「国立公文書館所蔵」 attribution string as NAJ-OPT-A.",
+          "pinnedEvidenceHashes": {
+            "najSecondaryUseSha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e",
+            "najItem1078787Sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b"
+          },
+          "unlocks": "Closes the documentary rights-terms gap for NAJ-IMAGES/NAJ-METADATA immediately with zero integrity compromise; supporting cells cap at 61 (until human sign-off unlocks 61 -> 63 and the 6 Wave 13 W1 cells).",
+          "residualRisk": "Delays 61 -> 63 and 6 Wave 13 W1 cells until human plate inspection is completed."
+        }
+      ],
+      "copyPasteOwnerDecisionTemplate": "DRAFT — NOT YET AUTHORIZED BY OWNER\nDecision ID: OD-PLATE-NAJ-03 (Draft)\nGate: GATE-PLATE-NAJ-03\nSelected Option: [NAJ-OPT-A | NAJ-OPT-B]\nPinned Evidence: EV-NAJ-SECONDARY-USE sha256=ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e; EV-NAJ-ITEM-1078787 sha256=794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b; source-identity.json lfSha256=f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666; w1_juan4_restorations_wave13.txt lfSha256=4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd; plates v2_f0025.jpg (63a473e8936c6ead) & v2_f0006.jpg (470fa0ebc8bfa336).\nMandatory Attribution Policy: 「国立公文書館所蔵」 + 「新鋟希夷陳先生紫微斗数全書」（子060-0001）、国立公文書館デジタルアーカイブ、https://www.digital.archives.go.jp/file/1078787 (never cite IA re-upload IA-20260506_20260506_1217).\nHuman Plate Verification Record (required for NAJ-OPT-A): [VERIFIER NAME / DATE / PLATE SIGN-OFFS setting expertVerified=true].\nScope: Stage 4 HW-02 van_khuc:phuc_duc:1 & HW-06 thien_ma:phu_the:1,:2 (61 -> 63 upon adoption + Gemini approval) + 6 Wave 13 Ming W1 cells (upon per-plate human sign-off).\nExplicit Non-Claims: historicalSourceAuthentication (print year / classical authorship) remains UNRESOLVED; licenseRightsClearance remains UNRESOLVED (not legal advice); no automatic release without domain adoption + Gemini b3-release-policy/3 approval.\nAuthorized By: [OWNER SIGNATURE / PR LINK] on [YYYY-MM-DD]."
+    }
+  ],
+  "sourceAlternativeSubstitutionAnalysis": {
+    "targetBeingEvaluated": "Substituting IZ-TRANSCRIPTION (SylarLong/iztro ancientBook-2.html -> derived-juan2.txt, lfSha256 b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7)",
+    "alternatives": [
+      {
+        "alternativeId": "ALT-A-WIKISOURCE-WS2",
+        "substituteSource": "Chinese Wikisource 紫微斗數全書/卷二 oldid=1963110 (2020-09-04, MediaWiki sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400, fetchedSha256 1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72)",
+        "gateEffect": "Eliminates GATE-RIGHTS-IZTRO-01 (MIT vs '© 2025 iztro.com All rights reserved' footer conflict), but shifts 100% of substituted units directly onto GATE-RIGHTS-WIKISOURCE-02 (WS-CONTRIB: CC BY-SA 3.0/4.0 + GFDL).",
+        "concreteCoverageGapOnDisk": "Committed qing-excerpts/excerpts/ws2-1963110.txt holds only 133 of 1,661 lines and covers 0/24 of the Tier-1 J2 supporting cell clauses! Full substitution requires extracting new bounded WS2 excerpts or locator+hash pointers across 24 Tier-1 + 11 Wave 13 (+ 226 existing V3) units.",
+        "textualAndEditorialTradeoffs": [
+          "Same simplified Qing digital ancestor as derived-juan2.txt (not an independent physical witness; inherits post-Ming omissions such as missing solo Văn Khúc Phúc Đức and J2:559 vernacular tail).",
+          "REVISION_EVIDENCE.json DC-W2-WS2 exposes 4 material star-name divergences (地空 in iztro vs 天空 in WS2) requiring human review on any affected cell.",
+          "oldid=1963110 (2020-09-04) predates the June 7, 2023 Wikimedia ToU update (possible CC BY-SA 3.0 + GFDL terms).",
+          "Changing sourceRevision/provenance on existing 226 released V3 units changes candidate digests and would require fresh Gemini b3-release-policy/3 reviews for every modified digest."
+        ],
+        "remainingUnresolvedQuestions": [
+          "LEGAL: Does original Vietnamese prose derived from Wikisource contributor punctuation trigger CC BY-SA share-alike in an unlicensed public GitHub repository?",
+          "OWNER: Reconciling sources.json L21 'Không chép nguyên văn.' with expanded Wikisource excerpts.",
+          "AUTHENTICATION: historicalSourceAuthentication remains UNRESOLVED (no base woodblock scan or colophon on Wikisource)."
+        ]
+      },
+      {
+        "alternativeId": "ALT-B-NAJ-W1-MING-WOODBLOCK",
+        "substituteSource": "National Archives of Japan 内閣文庫 Ming 7-juan print 《新鋟希夷陳先生紫微斗數全書》 (子060-0001, 卷之四 frames 冊2 v2_f0003-v2_f0028, CC0 metadata + EV-NAJ-SECONDARY-USE sha256 ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e)",
+        "gateEffect": "Eliminates BOTH GATE-RIGHTS-IZTRO-01 AND GATE-RIGHTS-WIKISOURCE-02 (no MIT/footer conflict and NO CC BY-SA share-alike obligation; NAJ explicitly permits commercial & non-commercial reproduction/modification/redistribution without application), shifting substituted units onto GATE-PLATE-NAJ-03 (human paleographic verification expertVerified=true).",
+        "concreteCoverageGapOnDisk": "NO complete committed NAJ W1 卷之四 transcription exists on disk! Only 45 lines (w1_juan4_restorations_wave13.txt) are committed for 卷之四; the 11 files in knowledge-wave-2/w1-transcriptions/ cover 卷一/卷二/卷三/卷五, not full 卷之四. Full substitution requires transcribing ~26 woodblock folios (v2_f0003-v2_f0028), blind cross-checking, and human paleographic sign-off.",
+        "textualAndEditorialTradeoffs": [
+          "Highest scholarly and rights quality long-term: institutional custody (内閣文庫 子060-0001), CC0 metadata, permissive NAJ secondary-use terms, and eliminates Qing/OpenCC copyist corruptions (J2:559, J2:598, J2:718, J2:790, J2:806-807).",
+          "Material edition divergences exist between Ming W1 and Qing J2/J3 (e.g., 操心得財 vs 操心得力, 官府 vs 官符, and polarity-reversing 卷五 為吉/不佳 vs 為凶/則佳), meaning substitution is NOT a drop-in mechanical swap: affected Vietnamese readings must be re-audited, school/edition differences kept visible (OD-INTERP-01), and changed digests re-reviewed by Gemini.",
+          "Requires Owner addendum to frozen source-identity.json (currently imageReuseTermsChecked: false) and mandatory '「国立公文書館所蔵」' attribution policy."
+        ],
+        "remainingUnresolvedQuestions": [
+          "PALEOGRAPHER: Human plate inspection required to set expertVerified=true on every substituted folio (AI visual transcription cannot self-certify).",
+          "AUTHENTICATION: Exact Ming print year (printYearVerified=false) and classical authorship (Luo Hongxian disputed by Chen Chao-Yin 2021) remain UNRESOLVED.",
+          "LEGAL: NAJ secondary-use terms page has no version/effective date and carves out third-party non-copyright rights (none apparent for a Ming book, but not formally cleared)."
+        ]
+      },
+      {
+        "alternativeId": "ALT-C-LOCATOR-HASH-ONLY-PLUS-ORIGINAL-VI-PARAPHRASE",
+        "substituteSource": "External URL + SHA-256 + exact line/character offsets metadata ONLY (no raw third-party modern transcription text committed) + original Vietnamese paraphrase in runtime (OPTIONS.md Option (c))",
+        "gateEffect": "Eliminates public redistribution of raw modern transcription text in HEAD (reducing exposure under IZ-TRANSCRIPTION's footer and WS-CONTRIB's verbatim copying rules, and honoring sources.json 'Không chép nguyên văn.' literally), without replacing the underlying classical witness.",
+        "concreteCoverageGapOnDisk": "Public runtime v3-release.v1.json ALREADY serves original Vietnamese prose without shipping derived-juan2.txt or Wikisource wikitext. However, retroactively stripping committed research texts (derived-juan2.txt, qing-excerpts/, qing-ku-xu.txt) triggers OPTIONS.md §2 dependencies D1-D10: frozenOverrides + policyChanges (D1), Owner override for non-Markdown evidence (D2), backend loadFrozenTrust changes because frozenOverrides is not applied (D3), wave2/audit integrity placeholders (D4-D5), backend test bindings (D6), broken v1/v2 recount scripts (D7-D8), exact character-offset capture needed for external re-verification (C-3), and immutable Git history/merged PRs retaining prior text (D10).",
+        "textualAndEditorialTradeoffs": [
+          "Forward-only adoption (locator+hash+offset metadata for NEW Wave 14+ packets without expanding raw iztro/Wikisource dumps) has low engineering friction and avoids D1-D8 breakage, while keeping prior frozen packets intact pending Owner choice on historical files.",
+          "Offline reproducibility drops sharply if raw classical witness spans are stripped: automated agents and Gemini editorial reviewers lose local verbatim clause context unless they re-fetch external URLs at review time."
+        ],
+        "remainingUnresolvedQuestions": [
+          "LEGAL: Does an original Vietnamese paraphrase/translation authored while reading a modern punctuated transcription constitute a clean expression of classical public-domain ideas, or a derivative work of the modern transcription/punctuation layer?",
+          "OWNER: Does the Owner authorize non-Markdown frozenOverrides + backend D3/D6/D7-D8 engineering work for already-committed files, or adopt locator+hash-only strictly forward-only?",
+          "HISTORY: Already-merged Git commits remain publicly visible on GitHub (D10) unless history is rewritten or repository visibility changes."
+        ]
+      }
+    ],
+    "strategicComparisonSummary": "No single substitution is a free instant drop-in: ALT-A (WS2) trades iztro's footer conflict for CC BY-SA share-alike + 0/24 current on-disk coverage + 4 地空/天空 divergences; ALT-B (NAJ W1) yields the cleanest rights/scholarly foundation (CC0 + NAJ free secondary use, no share-alike) but requires transcribing ~26 卷之四 folios and genuine human paleographic sign-off; ALT-C (locator+hash-only) minimizes new raw-text distribution forward-only but breaks D1-D8/offline verification if applied retroactively and does not legally settle derivative-paraphrase questions. Pragmatic sequenced posture for Owner consideration: combine explicit Owner disposition on GATE-RIGHTS-IZTRO-01 (IZTRO-OPT-A or B1) + GATE-RIGHTS-WIKISOURCE-02 (WS-OPT-A or B) for near-term 33 -> 61 readiness, record the NAJ secondary-use addendum now (NAJ-OPT-A/B), and progressively migrate priority 卷之四 readings onto human-verified NAJ W1 plates over time."
+  },
+  "unresolvedExternalActorQuestions": {
+    "owner": [
+      "Select explicit disposition for GATE-RIGHTS-IZTRO-01 (IZTRO-OPT-A risk-accepted MIT+dual-notice vs B1 upstream confirmation vs B2 migration vs C locator+hash redaction).",
+      "Select explicit disposition for GATE-RIGHTS-WIKISOURCE-02 (WS-OPT-A segregated CC BY-SA notice vs WS-OPT-B dual-marking WS-backed Vietnamese prose as CC BY-SA 4.0 vs WS-OPT-C hash-only fallback) and reconcile sources.json L21 'Không chép nguyên văn.' on ziwei-quanshu-tradition.",
+      "Authorize NAJ secondary-use terms addendum (EV-NAJ-SECONDARY-USE sha256 ad98ef4a...dd1e) updating frozen source-identity.json's imageReuseTermsChecked=false status, adopt mandatory '「国立公文書館所蔵」' attribution policy, and rule on non-J2 locator scope (W1 Juan 4 restoration + J3).",
+      "Decide repository-wide posture on public visibility with license=null (EV-GH-REPO) while RIGHTS_UNCERTAIN items (including T1/V1/H1) remain open, and whether to add a repository notice excluding third-party sources."
+    ],
+    "legal": [
+      "IZ-TRANSCRIPTION: Between SylarLong/iztro's root MIT LICENSE ('associated documentation files') and ancientBook-2.html's '© 2025 iztro.com All rights reserved.' footer, which notice governs, and does a modern transcription/punctuation of a classical text carry enforceable copyright?",
+      "WS-CONTRIB: Does a pure transcription of a classical work carry copyrightable contributor expression (activating CC BY-SA 3.0/4.0 conditions), and do original Vietnamese interpretations authored from Wikisource excerpts trigger share-alike in an unlicensed public repository?",
+      "QS-WORK / NAJ-IMAGES: Confirm no residual copyright subsists in the classical Quanshu text or unidentified Qing base editions, and confirm NAJ's non-versioned secondary-use page & third-party non-copyright carve-out pose no residual bar for commercial/non-commercial deployment."
+    ],
+    "humanPaleographer": [
+      "HW-02 (Stage 4): Directly inspect NAJ 子060-0001 冊2 v2_f0025.jpg (sha256 prefix 63a473e8936c6ead) to verify solo 文曲 Phúc Đức reading (文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜) and set expertVerified=true.",
+      "HW-06 (Stage 4): Directly inspect NAJ 子060-0001 冊2 v2_f0006.jpg (sha256 prefix 470fa0ebc8bfa336) to verify standalone 天馬 Phu Thê separation (天馬坐妻宮必主得妻才加吉星同主貴美夫婦) and set expertVerified=true.",
+      "Wave 13 W1 (6 cells): Directly inspect NAJ 子060-0001 冊1 f71R (thien_la/dia_vong:menh), 冊2 f56R (thai_tue:tai_bach/quan_loc), and 冊1 f42L-43R (thien_khoi/thien_viet:thien_di) to verify single-pass AI transcriptions and set expertVerified=true.",
+      "Cross-edition variants: Verify DC-W2-WS2 4 地空 vs 天空 divergences and Ming W1 vs Qing J3 polarity-reversing folio 冊2 v2_f0032.jpg (HW-07) before any substitution or edition-precedence ruling."
+    ]
+  },
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "packageSha256": "1025bb1fe79eca16167cf4dcc8c0702b1f7b8f004e72ff978900f810626adcd2"
+}
