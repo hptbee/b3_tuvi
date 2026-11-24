@@ -1436,8 +1436,33 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
 // ---- Layer 3: Tứ Hóa, Phi Tinh, Lai Nhân & Temporal Pointers ----
 
 function checkNatalCalendarCertainty(safeChart) {
+    const rawCalField = safeChart?.calendar;
+    if (rawCalField !== undefined && rawCalField !== null && !isPlainRecord(rawCalField)) {
+        return {
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            reasonCode: 'NOT_EVALUABLE_CALENDAR',
+            reasonCodes: ['NOT_EVALUABLE_CALENDAR', 'INVALID_CHART'],
+            calendarUncertainty: null,
+        };
+    }
+    const chartCal = isPlainRecord(rawCalField) ? rawCalField : null;
+    if (
+        chartCal
+        && (
+            (chartCal.certainty !== undefined && typeof chartCal.certainty !== 'string')
+            || (chartCal.lunarYearUncertain !== undefined && typeof chartCal.lunarYearUncertain !== 'boolean')
+        )
+    ) {
+        return {
+            ok: false,
+            status: 'NOT_EVALUABLE',
+            reasonCode: 'NOT_EVALUABLE_CALENDAR',
+            reasonCodes: ['NOT_EVALUABLE_CALENDAR', 'INVALID_CHART'],
+            calendarUncertainty: null,
+        };
+    }
     const rawIn = safeChart?.input;
-    const chartCal = isPlainRecord(safeChart?.calendar) ? safeChart.calendar : null;
     const hasCivilDate = isPlainRecord(rawIn)
         && (rawIn.day != null || rawIn.month != null || rawIn.year != null);
 
@@ -1617,15 +1642,33 @@ function resolveSafeBirthAndViewDates(chart, opts) {
         && (rawIn.gender === 1 || rawIn.gender === -1 || rawIn.gender === 0);
 
     if (!hasSafeBirth) {
-        if (opts.viewDate !== undefined && !isPlainRecord(opts.viewDate)) {
-            return {
-                ok: false,
-                status: 'NOT_EVALUABLE',
-                reasonCode: 'INVALID_OPTIONS',
-                reasonCodes: ['INVALID_OPTIONS'],
-            };
-        }
-        if (opts.queryYear !== undefined && !Number.isSafeInteger(opts.queryYear)) {
+        if (opts.viewDate !== undefined) {
+            if (!isPlainRecord(opts.viewDate)) {
+                return {
+                    ok: false,
+                    status: 'NOT_EVALUABLE',
+                    reasonCode: 'INVALID_OPTIONS',
+                    reasonCodes: ['INVALID_OPTIONS'],
+                };
+            }
+            const { day: vDay, month: vMonth, year: vYear } = opts.viewDate;
+            if (![vDay, vMonth, vYear].every(Number.isSafeInteger)) {
+                return {
+                    ok: false,
+                    status: 'NOT_EVALUABLE',
+                    reasonCode: 'INVALID_VIEW_DATE',
+                    reasonCodes: ['INVALID_VIEW_DATE'],
+                };
+            }
+            if (opts.queryYear !== undefined && (!Number.isSafeInteger(opts.queryYear) || opts.queryYear !== vYear)) {
+                return {
+                    ok: false,
+                    status: 'NOT_EVALUABLE',
+                    reasonCode: 'QUERY_YEAR_VIEW_DATE_MISMATCH',
+                    reasonCodes: ['QUERY_YEAR_VIEW_DATE_MISMATCH'],
+                };
+            }
+        } else if (opts.queryYear !== undefined && !Number.isSafeInteger(opts.queryYear)) {
             return {
                 ok: false,
                 status: 'NOT_EVALUABLE',
@@ -1667,6 +1710,14 @@ function resolveSafeBirthAndViewDates(chart, opts) {
             };
         }
         viewDate = { day, month, year };
+        if (opts.queryYear !== undefined && (!Number.isSafeInteger(opts.queryYear) || opts.queryYear !== viewDate.year)) {
+            return {
+                ok: false,
+                status: 'NOT_EVALUABLE',
+                reasonCode: 'QUERY_YEAR_VIEW_DATE_MISMATCH',
+                reasonCodes: ['QUERY_YEAR_VIEW_DATE_MISMATCH'],
+            };
+        }
         const viewConv = convertB3(viewDate);
         if (!viewConv.ok) {
             if (viewDate.year < birthInput.year) {
@@ -1826,7 +1877,7 @@ function resolveSafeBirthAndViewDates(chart, opts) {
     return { ok: true, hasSafeBirth: true, birthInput, viewDate, nominalAge };
 }
 
-function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, rawCapability, opts) {
+function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, rawCapability, opts, preflightTemporal = null) {
     const canIndex = chart?.lunar?.canIndex;
     const palaceStems = canIndex != null
         ? resolvePalaceStems(canIndex, chart)
@@ -1888,7 +1939,7 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
     const d7Active = authority.d7 === 'ADOPTED' || authority.d7 === 'PARTIALLY_ADOPTED' || authority.d7 === 'SIMULATED_INERT';
 
     // Temporal structural pointers
-    const temporalContext = resolveSafeBirthAndViewDates(chart, opts);
+    const temporalContext = preflightTemporal ?? resolveSafeBirthAndViewDates(chart, opts);
     let daiVanAndTrangSinh = null;
     let tieuVanAndLuuTinh = null;
     let trungChauThreePlate = null;
@@ -2449,7 +2500,7 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     // Execute Layer 1..4 on immutable snapshot
     const layer1 = evaluateLayer1NatalAndGeometry(safeChart, schoolProfileInfo, chartDigest);
     const layer2 = evaluateLayer2TrungChauAndFormations(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability);
-    const layer3 = evaluateLayer3PhiTinhAndTemporal(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability, safeOpts);
+    const layer3 = evaluateLayer3PhiTinhAndTemporal(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability, safeOpts, temporalPreflight);
     const layer4Bundle = evaluateLayer4EvidenceIntegration({
         chart: safeChart,
         chartDigest,

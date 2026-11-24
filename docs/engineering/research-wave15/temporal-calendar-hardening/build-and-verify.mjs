@@ -143,11 +143,30 @@ export async function buildWave15TemporalCalendarReport() {
             pilotReasonCode: pilot.reasonCode,
             m7Status: m7Default.status,
             m7ReasonCode: m7Default.reasonCode,
-            datedEventProblemsCount: datedEventProblems(pilot).length + datedEventProblems(m7Default).length,
-            outputAuditPassed: auditTemporalThreePlateOutput(pilot).ok && auditTemporalThreePlateOutput(m7Default).ok,
+            datedEventProblemsCount:
+                datedEventProblems(pilot).length
+                + datedEventProblems(m7Explicit).length
+                + datedEventProblems(m7Default).length,
+            outputAuditPassed:
+                auditTemporalThreePlateOutput(pilot).ok
+                && auditTemporalThreePlateOutput(m7Explicit).ok
+                && auditTemporalThreePlateOutput(m7Default).ok,
             passed: pilotOk && m7Ok,
         };
     });
+
+    const hostileGetterBirth = { day: 15, month: 6, hour: 12, gender: 1 };
+    Object.defineProperty(hostileGetterBirth, 'year', {
+        enumerable: true,
+        get() {
+            throw new Error('HOSTILE_YEAR_GETTER_MUST_NOT_EXECUTE');
+        },
+    });
+    const m7HostileBirthRes = evaluateM7TemporalVerification(hostileGetterBirth);
+    const hostileBirthGetterRejected = m7HostileBirthRes.ok === false
+        && m7HostileBirthRes.status === 'BLOCKED'
+        && m7HostileBirthRes.reasonCode === 'INVALID_CHART_INPUT'
+        && datedEventProblems(m7HostileBirthRes).length === 0;
 
     const monthUncBirth = { day: 7, month: 7, year: 1967, hour: 12, gender: 1 };
     const monthUncPilot = evaluateTemporalPilotOnChart(monthUncBirth, { viewDate: { day: 15, month: 6, year: 2026 } });
@@ -184,7 +203,9 @@ export async function buildWave15TemporalCalendarReport() {
         && datedEventProblems(yearUncViewPilot).length === 0
         && auditTemporalThreePlateOutput(yearUncViewPilot).ok === true;
 
-    const defect1Passed = yearUncertainCases.every((c) => c.passed)
+    const defect1Passed = yearUncertainCases.length > 0
+        && yearUncertainCases.every((c) => c.passed)
+        && hostileBirthGetterRejected
         && monthUncNatalPassed
         && monthUncViewPassed
         && yearUncViewPassed;
@@ -240,17 +261,28 @@ export async function buildWave15TemporalCalendarReport() {
         && ceiling2199.ok === false
         && ceiling2199.reasonCode === 'AGE_BEFORE_DAI_VAN_START';
 
+    const queryYearViewDateMismatch = runFourLayerChartPipeline(birth2040, {
+        viewDate: { day: 15, month: 6, year: 2050 },
+        queryYear: 2051,
+    });
+    const queryYearViewDateMismatchRejected = queryYearViewDateMismatch.ok === false
+        && queryYearViewDateMismatch.status === 'NOT_EVALUABLE'
+        && queryYearViewDateMismatch.reasonCode === 'QUERY_YEAR_VIEW_DATE_MISMATCH';
+
     const zeroNullReasonOnFailure = [
         precedesQuery2026,
         precedesView2026,
         preDaiVanAge2,
         preDaiVanYear2041,
         ceiling2199,
+        queryYearViewDateMismatch,
     ].every((r) => r.ok === false && typeof r.reasonCode === 'string' && r.status !== 'EVALUATED_WITHHELD');
 
-    const defect2Passed = futureDefaultCases.every((c) => c.passed)
+    const defect2Passed = futureDefaultCases.length > 0
+        && futureDefaultCases.every((c) => c.passed)
         && precedesBirthRejected
         && preDaiVanRejected
+        && queryYearViewDateMismatchRejected
         && zeroNullReasonOnFailure;
 
     // ---- Section 3: Defect 3 — Calendar certainty parity + M6 { v3Runtime: null } + Anti 1 patch ----
@@ -307,8 +339,18 @@ export async function buildWave15TemporalCalendarReport() {
         && m6NullAsync.bridgeDigest === m6DefaultAsync.bridgeDigest
         && m6NullSync.bridgeDigest === m6NullAsync.bridgeDigest;
 
+    const malformedCalChart = structuredClone(castLocalChart(computed1990).normalizedChart);
+    malformedCalChart.calendar = 'BOUNDARY_UNCERTAIN';
+    const malformedCalRes = evaluateFourLayerNormalizedChart(malformedCalChart);
+    const nonPlainCalendarRejected = malformedCalRes.ok === false
+        && malformedCalRes.status === 'NOT_EVALUABLE'
+        && malformedCalRes.reasonCode === 'NOT_EVALUABLE_CALENDAR';
+
     const anti1PatchCheck = verifyAnti1CalendarPatch();
-    const defect3Passed = privateParityPassed && v3RuntimeNullParityPassed && anti1PatchCheck.ok;
+    const defect3Passed = privateParityPassed
+        && nonPlainCalendarRejected
+        && v3RuntimeNullParityPassed
+        && anti1PatchCheck.ok;
 
     // ---- Section 4: Boundary Dates Matrix ----
     const view2026 = { day: 15, month: 6, year: 2026 };
@@ -402,6 +444,7 @@ export async function buildWave15TemporalCalendarReport() {
             passed: defect1Passed,
             lunarYearUncertainDatesTested: yearUncertainCases.length,
             lunarYearUncertainCases: yearUncertainCases,
+            hostileBirthGetterRejected,
             monthLevelUncertainNatalPassed: monthUncNatalPassed,
             monthLevelUncertainViewPassed: monthUncViewPassed,
             yearLevelUncertainViewOnComputedNatalPassed: yearUncViewPassed,
@@ -411,11 +454,13 @@ export async function buildWave15TemporalCalendarReport() {
             futureDefaultBirthCases: futureDefaultCases,
             precedesBirthRejectedWithExplicitCode: precedesBirthRejected,
             preDaiVanRejectedWithExplicitCode: preDaiVanRejected,
+            queryYearViewDateMismatchRejected,
             zeroNullReasonCodeOnFailure: zeroNullReasonOnFailure,
         },
         defect3CalendarParityAndHandoff: {
             passed: defect3Passed,
             privateLayerCalendarCertaintyParityPassed: privateParityPassed,
+            nonPlainCalendarRejected,
             m6V3RuntimeNullParityPassed: v3RuntimeNullParityPassed,
             anti1HandoffPatchVerification: {
                 ok: anti1PatchCheck.ok,

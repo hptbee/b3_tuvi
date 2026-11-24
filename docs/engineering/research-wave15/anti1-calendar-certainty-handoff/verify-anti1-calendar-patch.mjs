@@ -5,11 +5,14 @@
  *
  * Verifies:
  *   1. Patch file exists, is non-empty, and uses strictly LF (`\n`, zero `\r\n`) line endings.
- *   2. Every `diff --git` target stays strictly within Anti 1-owned shared natal-cast / chart-digest scope,
- *      with zero touches to `backend/private/**`, active authority pins, or release ledgers.
+ *   2. Every `diff --git` target stays strictly within Anti 1-owned shared natal-cast / chart-digest scope
+ *      (`natalCast.js` + `preview/evaluate.js` + M5/M6 digest sites + `m6Fixtures.mjs` + `bench*.mjs`),
+ *      leaving `backend/src/engine/normalizeChart.js` untouched so P5 runtime input pin `403af468...`
+ *      (`wholeChartDossier.js`) and public `/api/charts/generate` shapes stay 100% intact, with zero
+ *      touches to `backend/private/**`, active authority pins, or release ledgers.
  *   3. Zero activation of D-2, D-4, D-5, or D-7, zero lifting of WITHHELD, zero silent convention override,
- *      and presence of both `calendar` certainty propagation (`normalizeChart.js` + `natalCast.js`) and
- *      canonical `chartDigest` preservation (`preview/evaluate.js` + M5/M6 digest sites).
+ *      and presence of both `calendar` certainty propagation (`natalCast.js`) and canonical `chartDigest`
+ *      preservation across all inline-hash sites.
  *   4. `git apply --check` succeeds cleanly against the current repository HEAD.
  */
 import { execFileSync } from 'node:child_process';
@@ -24,21 +27,30 @@ export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const PATCH_PATH = path.join(__dirname, 'anti1-calendar-certainty-propagation.patch');
 
 export const ALLOWED_ANTI1_CALENDAR_PATCH_TARGETS = Object.freeze(new Set([
-    'backend/src/engine/normalizeChart.js',
     'backend/src/knowledge/semantics/interpretationV3/natalCast.js',
     'backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js',
     'backend/src/knowledge/semantics/m6Evidence/index.js',
     'backend/src/knowledge/semantics/m6Successor/index.js',
     'backend/src/knowledge/semantics/m5P3Adapter/index.js',
+    'backend/test/helpers/m6Fixtures.mjs',
+    'backend/scripts/benchmarkM5P3.mjs',
+    'backend/scripts/benchmarkM6Evidence.mjs',
+    'backend/scripts/benchUnifiedEvidence.mjs',
 ]));
 
 export const REQUIRED_ANTI1_CALENDAR_PATCH_TARGETS = Object.freeze([
-    'backend/src/engine/normalizeChart.js',
     'backend/src/knowledge/semantics/interpretationV3/natalCast.js',
     'backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js',
+    'backend/src/knowledge/semantics/m6Evidence/index.js',
+    'backend/src/knowledge/semantics/m6Successor/index.js',
+    'backend/src/knowledge/semantics/m5P3Adapter/index.js',
+    'backend/test/helpers/m6Fixtures.mjs',
+    'backend/scripts/benchmarkM5P3.mjs',
+    'backend/scripts/benchmarkM6Evidence.mjs',
+    'backend/scripts/benchUnifiedEvidence.mjs',
 ]);
 
-const FORBIDDEN_SRC_ADDED_PATTERNS = Object.freeze([
+const FORBIDDEN_ADDED_PATTERNS = Object.freeze([
     ['d2Adopted-hardcoded-true', /\bd2Adopted\s*:\s*true\b/],
     ['d4Adopted-hardcoded-true', /\bd4Adopted\s*:\s*true\b/],
     ['d5Adopted-hardcoded-true', /\bd5Adopted\s*:\s*true\b/],
@@ -55,6 +67,7 @@ export function parseCalendarPatchTargetsAndAddedLines(patchText) {
     const lines = patchText.split('\n');
     const targets = [];
     const srcAddedLines = [];
+    const allAddedLines = [];
     const errors = [];
     let currentTarget = null;
 
@@ -79,19 +92,19 @@ export function parseCalendarPatchTargetsAndAddedLines(patchText) {
             errors.push(`NEW_OR_DELETED_FILE_FORBIDDEN_IN_PATCH:${currentTarget ?? 'unknown'}`);
             continue;
         }
-        if (
-            currentTarget
-            && currentTarget.startsWith('backend/src/')
-            && line.startsWith('+')
-            && !line.startsWith('+++ ')
-        ) {
-            srcAddedLines.push({ target: currentTarget, lineNumber: i + 1, content: line.slice(1) });
+        if (currentTarget && line.startsWith('+') && !line.startsWith('+++ ')) {
+            const entry = { target: currentTarget, lineNumber: i + 1, content: line.slice(1) };
+            allAddedLines.push(entry);
+            if (currentTarget.startsWith('backend/src/')) {
+                srcAddedLines.push(entry);
+            }
         }
     }
 
     return {
         targets: [...new Set(targets)],
         srcAddedLines,
+        allAddedLines,
         errors,
     };
 }
@@ -142,27 +155,38 @@ export function verifyAnti1CalendarPatch({
         }
     }
 
-    for (const entry of parsed.srcAddedLines) {
-        for (const [label, rx] of FORBIDDEN_SRC_ADDED_PATTERNS) {
+    for (const entry of parsed.allAddedLines) {
+        for (const [label, rx] of FORBIDDEN_ADDED_PATTERNS) {
             if (rx.test(entry.content)) {
                 errors.push(`FORBIDDEN_GOVERNANCE_RELAXATION:${label}@${entry.target}:${entry.lineNumber}`);
             }
         }
     }
 
-    const addedByTarget = (target) => parsed.srcAddedLines
+    const addedByTarget = (target) => parsed.allAddedLines
         .filter((x) => x.target === target)
         .map((x) => x.content)
         .join('\n');
 
-    if (!/\bcertainty\b/.test(addedByTarget('backend/src/engine/normalizeChart.js'))) {
-        errors.push('MISSING_NORMALIZE_CHART_CALENDAR_CERTAINTY_PROPAGATION');
-    }
     if (!/\bisB3LunarYearUncertain\b/.test(addedByTarget('backend/src/knowledge/semantics/interpretationV3/natalCast.js'))) {
         errors.push('MISSING_NATAL_CAST_LUNAR_YEAR_UNCERTAINTY_PROPAGATION');
     }
-    if (!/\bcalendar\s*:\s*_/.test(addedByTarget('backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js'))) {
-        errors.push('MISSING_CHART_DIGEST_CALENDAR_OMISSION_GUARD');
+    if (!/\bconversion\.calendar\b/.test(addedByTarget('backend/src/knowledge/semantics/interpretationV3/natalCast.js'))) {
+        errors.push('MISSING_NATAL_CAST_CALENDAR_CERTAINTY_PROPAGATION');
+    }
+    for (const digestTarget of [
+        'backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js',
+        'backend/src/knowledge/semantics/m6Evidence/index.js',
+        'backend/src/knowledge/semantics/m6Successor/index.js',
+        'backend/src/knowledge/semantics/m5P3Adapter/index.js',
+        'backend/test/helpers/m6Fixtures.mjs',
+        'backend/scripts/benchmarkM5P3.mjs',
+        'backend/scripts/benchmarkM6Evidence.mjs',
+        'backend/scripts/benchUnifiedEvidence.mjs',
+    ]) {
+        if (!/\bcalendar\s*:\s*_/.test(addedByTarget(digestTarget))) {
+            errors.push(`MISSING_CHART_DIGEST_CALENDAR_OMISSION_GUARD:${digestTarget}`);
+        }
     }
 
     let gitApplyClean = false;

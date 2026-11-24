@@ -109,6 +109,40 @@ test('1 (Defect 1): future lunar-year uncertain dates (2117-02-01 & all b3LunarY
     assertZeroDatedLeaksAndWithheld(stringGenderRes, 'pilot:stringGender');
     assert.equal(auditTemporalThreePlateOutput(stringGenderRes).ok, true);
 
+    // 1b-ii (F1 regression): throwing own getter or hostile Proxy on birthInput.year never crashes resolveDefaultM7ViewDate
+    let getterInvoked = false;
+    const throwingYearBirth = { day: 15, month: 6, hour: 12, gender: 1 };
+    Object.defineProperty(throwingYearBirth, 'year', {
+        enumerable: true,
+        get() {
+            getterInvoked = true;
+            throw new Error('HOSTILE_YEAR_GETTER_EXECUTED');
+        },
+    });
+    const m7GetterDefault = verifyM7TemporalAuthorityAndConventions(throwingYearBirth);
+    const m7GetterUndefined = evaluateM7TemporalVerification(throwingYearBirth, undefined);
+    assert.equal(getterInvoked, false, 'Hostile year getter must never be invoked');
+    for (const r of [m7GetterDefault, m7GetterUndefined]) {
+        assert.equal(r.ok, false);
+        assert.equal(r.status, 'BLOCKED');
+        assert.equal(r.reasonCode, 'INVALID_CHART_INPUT');
+        assertZeroDatedLeaksAndWithheld(r, 'm7:throwingYearGetter');
+        assert.equal(auditTemporalThreePlateOutput(r).ok, true);
+    }
+
+    const proxyBirth = new Proxy(
+        { day: 15, month: 6, year: 2040, hour: 12, gender: 1 },
+        {
+            get() {
+                throw new Error('HOSTILE_PROXY_GET_EXECUTED');
+            },
+        },
+    );
+    const m7ProxyRes = evaluateM7TemporalVerification(proxyBirth);
+    assert.equal(m7ProxyRes.ok, false);
+    assert.equal(m7ProxyRes.status, 'BLOCKED');
+    assert.equal(m7ProxyRes.reasonCode, 'INVALID_CHART_INPUT');
+
     // 1c. Month-level BOUNDARY_UNCERTAIN natal date (1967-07-07) fails closed with NOT_EVALUABLE_CALENDAR
     const monthUncBirth = { day: 7, month: 7, year: 1967, hour: 12, gender: 1 };
     assert.equal(convertB3(monthUncBirth).calendar.certainty, 'BOUNDARY_UNCERTAIN');
@@ -234,6 +268,25 @@ test('2 (Defect 2): future birth years (2040-06-15, 2099-06-15) succeed with def
     assert.equal(explicitValid2040.status, 'EVALUATED_WITHHELD');
     assert.equal(explicitValid2040.reasonCode, null);
     assert.equal(explicitValid2040.layers.layer3.temporalPointers.trungChauThreePlate.ok, true);
+
+    // F3 regression: when BOTH viewDate and queryYear are provided, mismatching or non-integer queryYear fails closed
+    for (const mismatchOpts of [
+        { viewDate: { day: 15, month: 6, year: 2050 }, queryYear: 2051 },
+        { viewDate: { day: 15, month: 6, year: 2050 }, queryYear: '2050' },
+        { viewDate: { day: 15, month: 6, year: 2050 }, queryYear: null },
+    ]) {
+        const misRes = runFourLayerChartPipeline(futureBirth2040, mismatchOpts);
+        assert.equal(misRes.ok, false);
+        assert.equal(misRes.status, 'NOT_EVALUABLE');
+        assert.equal(misRes.reasonCode, 'QUERY_YEAR_VIEW_DATE_MISMATCH');
+        assertZeroDatedLeaksAndWithheld(misRes, `mismatch:${JSON.stringify(mismatchOpts)}`);
+    }
+    const matchingBoth = runFourLayerChartPipeline(futureBirth2040, {
+        viewDate: { day: 15, month: 6, year: 2050 },
+        queryYear: 2050,
+    });
+    assert.equal(matchingBoth.ok, true);
+    assert.equal(matchingBoth.status, 'EVALUATED_WITHHELD');
 });
 
 test('3 (Defect 3): calendar certainty parity across wholeChartPipeline, temporalPilot, and m6EvidenceBridge (including prebuilt synthesis bypass & { v3Runtime: null } parity)', async () => {
@@ -309,6 +362,24 @@ test('3 (Defect 3): calendar certainty parity across wholeChartPipeline, tempora
     assert.equal(synUncRes.ok, false);
     assert.equal(synUncRes.status, 'UNRESOLVED');
     assert.equal(synUncRes.reasonCode, 'NOT_EVALUABLE_CALENDAR');
+
+    // 3b-ii (F4 regression): non-plain or malformed chart.calendar values fail closed (never coerced to null)
+    for (const badCalendar of ['BOUNDARY_UNCERTAIN', ['BOUNDARY_UNCERTAIN'], 123, true, { certainty: 42 }, { lunarYearUncertain: 'yes' }]) {
+        const badWithInput = structuredClone(castLocalChart(computedBirth).normalizedChart);
+        badWithInput.calendar = badCalendar;
+        const rWithInput = evaluateFourLayerNormalizedChart(badWithInput);
+        assert.equal(rWithInput.ok, false);
+        assert.equal(rWithInput.status, 'NOT_EVALUABLE');
+        assert.equal(rWithInput.reasonCode, 'NOT_EVALUABLE_CALENDAR');
+
+        const badInputless = structuredClone(castLocalChart(computedBirth).normalizedChart);
+        badInputless.input = { name: '', day: null, month: null, year: null, hour: null, gender: null };
+        badInputless.calendar = badCalendar;
+        const rInputless = evaluateFourLayerNormalizedChart(badInputless);
+        assert.equal(rInputless.ok, false);
+        assert.equal(rInputless.status, 'NOT_EVALUABLE');
+        assert.equal(rInputless.reasonCode, 'NOT_EVALUABLE_CALENDAR');
+    }
 
     // 3c. Minor Wave 14 P2 parity: explicit { v3Runtime: null } matches default v3Runtime across sync & async m6EvidenceBridge
     const bDefaultSync = buildM6EvidenceBridgeSync(computedBirth);
@@ -462,9 +533,14 @@ test('5: verify-anti1-calendar-patch.mjs validates Anti 1 calendar certainty han
     assert.equal(res.gitApplyClean, true);
     assert.equal(res.zeroHoldActivationVerified, true);
     assert.equal(res.lfOnlyVerified, true);
-    assert.ok(res.targets.includes('backend/src/engine/normalizeChart.js'));
+    assert.equal(res.targets.length, 9);
+    assert.equal(res.targets.includes('backend/src/engine/normalizeChart.js'), false, 'normalizeChart.js stays untouched to preserve P5 runtime input pin');
     assert.ok(res.targets.includes('backend/src/knowledge/semantics/interpretationV3/natalCast.js'));
     assert.ok(res.targets.includes('backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js'));
+    assert.ok(res.targets.includes('backend/test/helpers/m6Fixtures.mjs'));
+    assert.ok(res.targets.includes('backend/scripts/benchmarkM5P3.mjs'));
+    assert.ok(res.targets.includes('backend/scripts/benchmarkM6Evidence.mjs'));
+    assert.ok(res.targets.includes('backend/scripts/benchUnifiedEvidence.mjs'));
     assert.equal(res.targets.some((t) => t.startsWith('backend/private/')), false);
     assert.equal(res.targets.some((t) => t.startsWith('docs/planning/adoption/')), false);
 

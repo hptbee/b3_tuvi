@@ -87,6 +87,7 @@
         "passed": true
       }
     ],
+    "hostileBirthGetterRejected": true,
     "monthLevelUncertainNatalPassed": true,
     "monthLevelUncertainViewPassed": true,
     "yearLevelUncertainViewOnComputedNatalPassed": true
@@ -142,22 +143,27 @@
     ],
     "precedesBirthRejectedWithExplicitCode": true,
     "preDaiVanRejectedWithExplicitCode": true,
+    "queryYearViewDateMismatchRejected": true,
     "zeroNullReasonCodeOnFailure": true
   },
   "defect3CalendarParityAndHandoff": {
     "passed": true,
     "privateLayerCalendarCertaintyParityPassed": true,
+    "nonPlainCalendarRejected": true,
     "m6V3RuntimeNullParityPassed": true,
     "anti1HandoffPatchVerification": {
       "ok": true,
       "patchPath": "docs/engineering/research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch",
       "targets": [
-        "backend/src/engine/normalizeChart.js",
+        "backend/scripts/benchUnifiedEvidence.mjs",
+        "backend/scripts/benchmarkM5P3.mjs",
+        "backend/scripts/benchmarkM6Evidence.mjs",
         "backend/src/knowledge/semantics/interpretationV3/natalCast.js",
         "backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js",
         "backend/src/knowledge/semantics/m5P3Adapter/index.js",
         "backend/src/knowledge/semantics/m6Evidence/index.js",
-        "backend/src/knowledge/semantics/m6Successor/index.js"
+        "backend/src/knowledge/semantics/m6Successor/index.js",
+        "backend/test/helpers/m6Fixtures.mjs"
       ],
       "gitApplyClean": true,
       "zeroHoldActivationVerified": true,
@@ -178,5 +184,5 @@
     "violations": [],
     "isolated": true
   },
-  "reportDigest": "97eb1b025b6323f23f4691e2e59a568ee258c618f4c16e72df71852646ea989e"
+  "reportDigest": "f821dd310fe72ab236019dec7648259c0fb1dd352f3f2aeaaf65bb46dfa26e79"
 }

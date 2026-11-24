@@ -2006,13 +2006,26 @@ function extractM7OptionsAndRejectedRequests(rawOptions) {
 }
 
 function resolveDefaultM7ViewDate(rawBirthInput) {
-  const birthYear =
+  let birthYear = null;
+  if (
     rawBirthInput !== null &&
     typeof rawBirthInput === 'object' &&
     !types.isProxy(rawBirthInput) &&
-    Number.isSafeInteger(rawBirthInput.year)
-      ? rawBirthInput.year
-      : null;
+    !Array.isArray(rawBirthInput) &&
+    !hasHostileOwnDescriptors(rawBirthInput)
+  ) {
+    const yearDesc = Object.getOwnPropertyDescriptor(rawBirthInput, 'year');
+    if (
+      yearDesc &&
+      yearDesc.enumerable &&
+      Object.hasOwn(yearDesc, 'value') &&
+      yearDesc.get === undefined &&
+      yearDesc.set === undefined &&
+      Number.isSafeInteger(yearDesc.value)
+    ) {
+      birthYear = yearDesc.value;
+    }
+  }
   if (birthYear === null || birthYear <= 2020) {
     return { day: 1, month: 6, year: 2026 };
   }

@@ -53,8 +53,9 @@ function canonical(value) {
 }
 
 function chartDigest(chart) {
+  const { calendar: _calendar, ...chartCore } = chart;
   return createHash('sha256')
-    .update(JSON.stringify(canonical({ ...chart, input: { ...chart.input, name: '' } })))
+    .update(JSON.stringify(canonical({ ...chartCore, input: { ...chart.input, name: '' } })))
     .digest('hex');
 }
 
