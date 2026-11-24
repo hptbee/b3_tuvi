@@ -1,0 +1,1907 @@
+{
+  "schema": "b3.research-wave12.trung-chau-formations-coverage/1",
+  "moduleSchema": "b3.private.trung-chau-wave12-formations/1",
+  "governance": {
+    "schemaVersion": "b3.private.trung-chau-wave12-formations/1",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "expertVerified": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+    "scoring": "NONE",
+    "netting": false,
+    "polarityNetting": "NOT_PERFORMED"
+  },
+  "liveCoverage": {
+    "schema": "b3.private.trung-chau-wave12-coverage/1",
+    "formationsV3PublicCore": {
+      "definitionsV1Count": 7,
+      "catalogV1Count": 9,
+      "catalogV2ConflictVariantCount": 18,
+      "catalogV2CaptureBoundCount": 12,
+      "trustedDefinitionsTotal": 46,
+      "uniqueCombinationsCoveredInFormationsV3": 36,
+      "v1ComboCount": 7,
+      "catalogV1ComboCount": 9,
+      "catalogV2ComboCount": 20,
+      "publicInterpretationEligibleCount": 0
+    },
+    "trungChau60Private": {
+      "sixtyStarSystemsCount": 60,
+      "twelveVcdAxesCount": 12,
+      "genericBreakerIdsCount": 7,
+      "genericTransformIdsCount": 5,
+      "genericRescueIdsCount": 4
+    },
+    "wave12PrivateExtension": {
+      "wave12DefinitionsCount": 12,
+      "wave12UniqueCombinationsCovered": 12,
+      "overlapWithTrustedFormationsV3Count": 0,
+      "combinedPrivatePlusV3UniqueCombinations": 48,
+      "overlapWithFdP328": false
+    },
+    "governance": {
+      "schemaVersion": "b3.private.trung-chau-wave12-formations/1",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "expertVerified": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "schoolProfileIsolation": "ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI",
+      "scoring": "NONE",
+      "netting": false,
+      "polarityNetting": "NOT_PERFORMED"
+    }
+  },
+  "digestVerification": {
+    "ok": true,
+    "verifiedDefinitionsCount": 12,
+    "verifiedSourceAnchorsCount": 24
+  },
+  "geometricVerification": {
+    "ok": true,
+    "invariants": {
+      "sptTriad48All12": true,
+      "phuRingTuongFlankedByCuAndLuongAll12": true,
+      "sunPlusMoonMod12Eq4All12": true,
+      "songHaoOppositeAllCharts": true,
+      "songHaoMaoDauAlwaysForcesLateralKinhOrDa": true,
+      "taHuuFlanksOnlySuuMui": true,
+      "tpvtSeatCountOver144": 18
+    },
+    "impossibleCounts": {
+      "vuLuongFlankTuong": 0,
+      "duongTrinhFlankTuong": 0,
+      "sunHoiMoonTy": 0,
+      "sunTyMoonNgo": 0,
+      "sunSoloAtMao": 0,
+      "literalSamePalaceSongHao": 0,
+      "songHaoMaoDauZeroTriadKinhDa": 0
+    }
+  },
+  "formationCatalogSummary": [
+    {
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "name": "Tử Phủ Vũ Tướng",
+      "classicalTitleZh": "紫府武曲 / 府相朝垣 (孤君在野邊界)",
+      "systemFamily": "SYS_TU_PHU_VU_TUONG_AXIS_08",
+      "linkedAxisCodes": [
+        "AXIS_08",
+        "AXIS_11"
+      ],
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "bf835d76ff55b84a64a63305f943c3a8a671c66c1177f5184fc6659a3b2aa0fd"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 118,
+          "endLine": 119,
+          "spanLfSha256": "a296139364a66fda2d3d4f1a39229497f62f16235054390fb5db0902937f7d1e"
+        }
+      ],
+      "invariantId": "GEO_INV_01_TPVT_TRIAD_AND_TA_HUU_FLANK",
+      "reachableOrbitCellsOver144": 18
+    },
+    {
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "name": "Sát Phá Tham",
+      "classicalTitleZh": "殺破狼 / 七殺朝斗 (TRANS_01 + RST_01)",
+      "systemFamily": "SYS_SAT_PHA_THAM_TRANS_01",
+      "linkedAxisCodes": [
+        "AXIS_08",
+        "AXIS_12"
+      ],
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 71,
+          "endLine": 75,
+          "spanLfSha256": "79d23d475ed379204e7141a90965101023ed0f8d38d12bc51b85eface8b9b507"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 96,
+          "endLine": 104,
+          "spanLfSha256": "552d7932d12e2bd60c8f9d75ccd851f1873c1b73c6117a656fc48fedb4aa626b"
+        }
+      ],
+      "invariantId": "GEO_INV_02_SPT_TAM_HOP_4_8_INVARIANT",
+      "reachableOrbitCellsOver144": 48
+    },
+    {
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "name": "Nhật Chiếu Lôi Môn",
+      "classicalTitleZh": "日照雷門 / 日出扶桑 (SYS_06 晝夜與D-1)",
+      "systemFamily": "SYS_06_THAI_DUONG_THIEN_LUONG_MAO_DAU",
+      "linkedAxisCodes": [
+        "AXIS_07"
+      ],
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 141,
+          "endLine": 142,
+          "spanLfSha256": "0be88ac0ae3fadd65073d24f4c5ea4747df4af079ad9a7f05ec8130d38b695cf"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 110,
+          "endLine": 110,
+          "spanLfSha256": "42c7a7204d0cd5d13fb76659e51c6a4443dcec86e916efc64b4e21c04f84e173"
+        }
+      ],
+      "invariantId": "GEO_INV_03_SUN_AT_MAO_REQUIRES_TUVI_NGO_WITH_LUONG",
+      "reachableOrbitCellsOver144": 1
+    },
+    {
+      "formationKey": "WF12-04",
+      "combinationId": "combo_13",
+      "name": "Hỏa Tham",
+      "classicalTitleZh": "貪火相逢 / 火貴格 (TRANS_02 Lục vs Vương)",
+      "systemFamily": "SYS_THAM_LANG_HOA_TRANS_02",
+      "linkedAxisCodes": [
+        "AXIS_04"
+      ],
+      "definitionDigest": "e943a419d99b61030b98ffab0aee02758e4e0ca466babe8cb8d07de64fe727b6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 104,
+          "endLine": 105,
+          "spanLfSha256": "04e231dd4f069f494987b45be81ea28b93a5b870ab4eb3ae6fb662e1e35719d2"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35"
+        }
+      ],
+      "invariantId": "GEO_INV_04_THAM_LANG_TU_MO_ORBITS",
+      "reachableOrbitCellsOver144": 4
+    },
+    {
+      "formationKey": "WF12-05",
+      "combinationId": "combo_14",
+      "name": "Linh Tham",
+      "classicalTitleZh": "貪鈴並守 (TRANS_02 Tứ Mộ + Tý)",
+      "systemFamily": "SYS_THAM_LANG_LINH_TRANS_02",
+      "linkedAxisCodes": [
+        "AXIS_04"
+      ],
+      "definitionDigest": "e9ecd3fd88ca16cba8b12a921f85f7c03c40892fd099c37472ab308a86247c4d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 94,
+          "endLine": 95,
+          "spanLfSha256": "354be6d18373969d92f0c0b00e080edd5ef06aef3915315ea04bcdd7c76cd52b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "ee0a353b206934ef3da24b33b51f28209506438442f73f4c37dfea72b304dd35"
+        }
+      ],
+      "invariantId": "GEO_INV_05_THAM_LANG_TU_MO_OR_TY_ORBITS",
+      "reachableOrbitCellsOver144": 5
+    },
+    {
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "name": "Thạch Trung Ẩn Ngọc",
+      "classicalTitleZh": "石中隱玉 (SYS_12 巨門子午)",
+      "systemFamily": "SYS_12_CU_MON_TY_NGO_AXIS_06",
+      "linkedAxisCodes": [
+        "AXIS_06"
+      ],
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 77,
+          "endLine": 77,
+          "spanLfSha256": "c21ad49589545fad4c9e9e105266b2f45520a7860807a6bd97120ffd1e629de8"
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "startLine": 292,
+          "endLine": 292,
+          "spanLfSha256": "5986a3a4e413484d355c41e277ca6d4c7ef32149e73b4a9edbfbd538a45be4b7"
+        }
+      ],
+      "invariantId": "GEO_INV_06_CU_MON_TY_NGO_TRINE_LUMINARIES",
+      "reachableOrbitCellsOver144": 2
+    },
+    {
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "name": "Tam Kỳ Gia Hội",
+      "classicalTitleZh": "科權祿拱 / 三奇嘉會 (D-3 Cross-School Stem Sensitivity)",
+      "systemFamily": "SYS_TAM_KY_D3_SENSITIVE_AXIS_01",
+      "linkedAxisCodes": [
+        "AXIS_01",
+        "AXIS_12"
+      ],
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 82,
+          "endLine": 83,
+          "spanLfSha256": "197bc85962d430b5cc0ce564c0e7d24edfec40914cec06ffecee734f7615f00b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "startLine": 68,
+          "endLine": 68,
+          "spanLfSha256": "96ca9abf8bf927918f2bc12f39233ccf33ed51140097d965a92e8a89ca9b64bb"
+        }
+      ],
+      "invariantId": "GEO_INV_07_D3_STEM_PROFILE_CONSERVATION",
+      "reachableOrbitCellsOver144": 144
+    },
+    {
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "name": "Hình Kỵ Giáp Ấn (vs Tài Ấm Giáp Ấn)",
+      "classicalTitleZh": "刑忌夾印 / 財蔭夾印 (AXIS_02 Permanent phuRing Flank)",
+      "systemFamily": "SYS_THIEN_TUONG_FLANK_AXIS_02",
+      "linkedAxisCodes": [
+        "AXIS_02"
+      ],
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 29,
+          "endLine": 29,
+          "spanLfSha256": "16fa41e624fffd77ea0d2c926d86f45dec3cbc4214bfb72a6141417891925562"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 110,
+          "endLine": 111,
+          "spanLfSha256": "f1af5b7ad2e340ff4840edfa4ae29d1151eeb217bab60aa8bf919cd89ab51bd5"
+        }
+      ],
+      "invariantId": "GEO_INV_08_PHURING_THIEN_TUONG_PERMANENT_FLANK",
+      "reachableOrbitCellsOver144": 12
+    },
+    {
+      "formationKey": "WF12-09",
+      "combinationId": "combo_30",
+      "name": "Nhật Nguyệt Tàng Huy (Phản Bối & TRANS_05)",
+      "classicalTitleZh": "日月反背 / 日月藏輝 (BRK_06 + TRANS_05)",
+      "systemFamily": "SYS_PHAN_BOI_AXIS_07",
+      "linkedAxisCodes": [
+        "AXIS_07"
+      ],
+      "definitionDigest": "91ad6e7cb24578fe75cec2d4e1275ba71e55711225135208f8e0611b021015e1",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 53,
+          "endLine": 53,
+          "spanLfSha256": "38bcb0416c90f890f480375cdaca14d1f767475a46926a493fb28fa80ea2bb4b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 134,
+          "endLine": 137,
+          "spanLfSha256": "0a8d272597061b7a22fc00ff9373d773ab5b71a7b283e3f1cf19d4e15797875c"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 138,
+          "endLine": 139,
+          "spanLfSha256": "d43eb1effe567a3f9f802164421dd664d9355980d42c37c1d89fe6ab475d82f9"
+        }
+      ],
+      "invariantId": "GEO_INV_09_SUN_PLUS_MOON_MOD_12_EQ_4",
+      "reachableOrbitCellsOver144": 6
+    },
+    {
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "name": "Đế Ngộ Hung Đồ (vs Phụ Bật Củng Chủ)",
+      "classicalTitleZh": "帝遇凶徒 / 輔弼拱主 (Tử Vi Tả Hữu Boundary)",
+      "systemFamily": "SYS_TU_VI_CO_QUAN_VS_HUNG_DO",
+      "linkedAxisCodes": [
+        "AXIS_08",
+        "AXIS_11"
+      ],
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+          "startLine": 40,
+          "endLine": 40,
+          "spanLfSha256": "cbe4bd5021de1b5ee8a7e715d615a4f0c5d8ee8564a97d32e52bb74b15fc832b"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 217,
+          "endLine": 218,
+          "spanLfSha256": "b8d78626890f958b2121552c1473fd3c50b19f1d54134d58c1e16de462085d79"
+        }
+      ],
+      "invariantId": "GEO_INV_10_TU_VI_TA_HUU_FLANK_SUU_MUI_ONLY",
+      "reachableOrbitCellsOver144": 12
+    },
+    {
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "name": "Cát Xứ Tàng Hung",
+      "classicalTitleZh": "吉處藏凶 / 祿逢沖破 (W1 Lộc+Kỵ vs B3 Heuristic Audit)",
+      "systemFamily": "SYS_LOC_PHUNG_XUNG_PHA_BRK_04_05",
+      "linkedAxisCodes": [
+        "AXIS_03",
+        "AXIS_11",
+        "AXIS_12"
+      ],
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "startLine": 75,
+          "endLine": 75,
+          "spanLfSha256": "4076a1e589db2eeca0f17f39da83588d8a8ae792eff1a2f4abba118549b47058"
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "startLine": 185,
+          "endLine": 185,
+          "spanLfSha256": "75755387c14e34035e735009f9e974a02d112f096b5674332c6a5d9b6347daba"
+        }
+      ],
+      "invariantId": "GEO_INV_11_LOC_TON_ALWAYS_FLANKED_BY_KINH_DA",
+      "reachableOrbitCellsOver144": 144
+    },
+    {
+      "formationKey": "WF12-12",
+      "combinationId": "combo_56",
+      "name": "Chúng Thủy Triều Đông",
+      "classicalTitleZh": "眾水朝東 (Song Hao Mão/Dậu Opposite vs Văn Hao Dần/Mão)",
+      "systemFamily": "SYS_SONG_HAO_MAO_DAU_IMPOSSIBILITY",
+      "linkedAxisCodes": [
+        "AXIS_08",
+        "AXIS_11"
+      ],
+      "definitionDigest": "b76f00734bfc5e7891b5b2d6416af61dd1ee2529eb8d3e40feb81ae3e92b34f6",
+      "sourceDigests": [
+        {
+          "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "startLine": 214,
+          "endLine": 214,
+          "spanLfSha256": "b440507003c9e61b266257a86cc3772c53559214adb80899f71d2be082c3ccfa"
+        }
+      ],
+      "invariantId": "GEO_INV_12_SONG_HAO_OPPOSITE_AND_FORCED_TRIAD_KINH_DA",
+      "reachableOrbitCellsOver144": 144
+    }
+  ],
+  "witnessCount": 43,
+  "witnesses": [
+    {
+      "witnessId": "W12-01-POS",
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "kind": "POSITIVE",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98"
+    },
+    {
+      "witnessId": "W12-01-COND",
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "kind": "CONDITIONAL_CO_QUAN",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 9,
+        "hour": 4,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 1,
+      "menhSystemId": "SYS_43_thien_phu_vu_khuc_子午",
+      "actualState": "PHA_CACH_CONDITIONAL",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_VUONG_MISSING_TA_HUU_CO_QUAN"
+      ],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "PHA_CACH_CONDITIONAL",
+        "VUONG_DINH_CHI": "PHA_CACH_CONDITIONAL"
+      },
+      "unanimousAcrossProfiles": false,
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98"
+    },
+    {
+      "witnessId": "W12-01-BRK",
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 1,
+        "day": 12,
+        "hour": 13,
+        "gender": 1
+      },
+      "canIndex": 0,
+      "chiIndex": 3,
+      "menhBranchId": 7,
+      "menhSystemId": "SYS_01_tu_vi_子午",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_LUC_SAT_BREAK",
+        "TAIL_VUONG_MISSING_TA_HUU_CO_QUAN"
+      ],
+      "activeBreakers": [
+        "BRK_01_LUC_SAT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98"
+    },
+    {
+      "witnessId": "W12-01-NEG",
+      "formationKey": "WF12-01",
+      "combinationId": "combo_02",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d7b329dd7d154a5c015390ee3a21d47b44a3a24c1f6fb7d200b9a1220b6fce98"
+    },
+    {
+      "witnessId": "W12-02-POS",
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "kind": "POSITIVE",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 12,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 9,
+      "menhSystemId": "SYS_26_that_sat_寅申",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d"
+    },
+    {
+      "witnessId": "W12-02-RST",
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "kind": "RESCUE_CUU_GIAI",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1990,
+        "month": 3,
+        "day": 7,
+        "hour": 1,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 7,
+      "menhBranchId": 3,
+      "menhSystemId": "SYS_26_that_sat_寅申",
+      "actualState": "CUU_GIAI_RESTORED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F71_ADDED_SAT_EXCLUSION"
+      ],
+      "activeBreakers": [
+        "BRK_01_TU_SAT"
+      ],
+      "transformations": [],
+      "rescues": [
+        "RST_01_TU_TUONG_LOC_TON_CONTAINMENT"
+      ],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "CUU_GIAI_RESTORED",
+        "LUC_BAN_TRIEU": "CUU_GIAI_RESTORED",
+        "VUONG_DINH_CHI": "CUU_GIAI_RESTORED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d"
+    },
+    {
+      "witnessId": "W12-02-BRK",
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 12,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 9,
+      "menhSystemId": "SYS_26_that_sat_寅申",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F71_ADDED_SAT_EXCLUSION"
+      ],
+      "activeBreakers": [
+        "BRK_01_TU_SAT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d"
+    },
+    {
+      "witnessId": "W12-02-NEG",
+      "formationKey": "WF12-02",
+      "combinationId": "combo_04",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "9ea8934ce4f061bba49aaeaaaa2a872963b6131b1559aaa43cdd6034d05cf32d"
+    },
+    {
+      "witnessId": "W12-03-POS",
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "kind": "POSITIVE_DAY",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1972,
+        "month": 9,
+        "day": 17,
+        "hour": 12,
+        "gender": 1
+      },
+      "canIndex": 8,
+      "chiIndex": 1,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7"
+    },
+    {
+      "witnessId": "W12-03-NIGHT-D1",
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "kind": "GATED_D1_NIGHT",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1975,
+        "month": 3,
+        "day": 7,
+        "hour": 21,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+      "actualState": "UNRESOLVED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F142_HINH_KY_TU_SAT",
+        "TAIL_W1_D110_DAY_BIRTH_REQUIRED"
+      ],
+      "activeBreakers": [
+        "BRK_02_HOA_KY",
+        "BRK_07_NIGHT_BIRTH_MISALIGNMENT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [
+        "D-1"
+      ],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "UNRESOLVED",
+        "LUC_BAN_TRIEU": "UNRESOLVED",
+        "VUONG_DINH_CHI": "UNRESOLVED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7"
+    },
+    {
+      "witnessId": "W12-03-BRK",
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1975,
+        "month": 11,
+        "day": 2,
+        "hour": 13,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F142_HINH_KY_TU_SAT"
+      ],
+      "activeBreakers": [
+        "BRK_02_HOA_KY"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7"
+    },
+    {
+      "witnessId": "W12-03-NEG",
+      "formationKey": "WF12-03",
+      "combinationId": "combo_10",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "bade8747c1f46f29e82878346006ac3bac53ebfa9e1ebc5d649317193cc288d7"
+    },
+    {
+      "witnessId": "W12-04-BIEN",
+      "formationKey": "WF12-04",
+      "combinationId": "combo_13",
+      "kind": "TRANSFORMATION_BIEN_CACH",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1989,
+        "month": 1,
+        "day": 2,
+        "hour": 21,
+        "gender": 1
+      },
+      "canIndex": 4,
+      "chiIndex": 5,
+      "menhBranchId": 2,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "BIEN_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [
+        "TRANS_02_HOA_LINH_THAM"
+      ],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "BIEN_CACH",
+        "LUC_BAN_TRIEU": "BIEN_CACH",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": false,
+      "definitionDigest": "e943a419d99b61030b98ffab0aee02758e4e0ca466babe8cb8d07de64fe727b6"
+    },
+    {
+      "witnessId": "W12-04-BRK",
+      "formationKey": "WF12-04",
+      "combinationId": "combo_13",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 9,
+        "day": 12,
+        "hour": 9,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_29_tham_lang_辰戌",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F105_GIA_DUONG_DA_KIEP_KHONG_BAT_THI"
+      ],
+      "activeBreakers": [
+        "BRK_01_COUNTER_SAT_OR_KY_EXCLUDES_TRANS_02"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "e943a419d99b61030b98ffab0aee02758e4e0ca466babe8cb8d07de64fe727b6"
+    },
+    {
+      "witnessId": "W12-04-NEG",
+      "formationKey": "WF12-04",
+      "combinationId": "combo_13",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "e943a419d99b61030b98ffab0aee02758e4e0ca466babe8cb8d07de64fe727b6"
+    },
+    {
+      "witnessId": "W12-05-BIEN",
+      "formationKey": "WF12-05",
+      "combinationId": "combo_14",
+      "kind": "TRANSFORMATION_BIEN_CACH",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "BIEN_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [
+        "TRANS_02_HOA_LINH_THAM"
+      ],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "BIEN_CACH",
+        "LUC_BAN_TRIEU": "BIEN_CACH",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": false,
+      "definitionDigest": "e9ecd3fd88ca16cba8b12a921f85f7c03c40892fd099c37472ab308a86247c4d"
+    },
+    {
+      "witnessId": "W12-05-BRK",
+      "formationKey": "WF12-05",
+      "combinationId": "combo_14",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1977,
+        "month": 5,
+        "day": 7,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 3,
+      "chiIndex": 6,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F105_GIA_DUONG_DA_KIEP_KHONG_BAT_THI"
+      ],
+      "activeBreakers": [
+        "BRK_01_COUNTER_SAT_OR_KY_EXCLUDES_TRANS_02"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "e9ecd3fd88ca16cba8b12a921f85f7c03c40892fd099c37472ab308a86247c4d"
+    },
+    {
+      "witnessId": "W12-05-NEG",
+      "formationKey": "WF12-05",
+      "combinationId": "combo_14",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "e9ecd3fd88ca16cba8b12a921f85f7c03c40892fd099c37472ab308a86247c4d"
+    },
+    {
+      "witnessId": "W12-06-POS",
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "kind": "POSITIVE",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1973,
+        "month": 4,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 9,
+      "chiIndex": 2,
+      "menhBranchId": 7,
+      "menhSystemId": "SYS_12_cu_mon_子午",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6"
+    },
+    {
+      "witnessId": "W12-06-COND",
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "kind": "CONDITIONAL_BINH_STEM",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1976,
+        "month": 2,
+        "day": 5,
+        "hour": 4,
+        "gender": 1
+      },
+      "canIndex": 2,
+      "chiIndex": 5,
+      "menhBranchId": 1,
+      "menhSystemId": "SYS_12_cu_mon_子午",
+      "actualState": "PHA_CACH_CONDITIONAL",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_E77_BINH_MAU_CHU_KHON",
+        "TAIL_W2_292_SAT_KY_BREAK",
+        "BINH_MAU_STEM"
+      ],
+      "activeBreakers": [
+        "BRK_07_BINH_MAU_STEM_ADVERSE",
+        "BRK_01_LUC_SAT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_CONDITIONAL",
+        "LUC_BAN_TRIEU": "PHA_CACH_CONDITIONAL",
+        "VUONG_DINH_CHI": "PHA_CACH_CONDITIONAL"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6"
+    },
+    {
+      "witnessId": "W12-06-BRK",
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 9,
+        "day": 7,
+        "hour": 5,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 7,
+      "menhSystemId": "SYS_12_cu_mon_子午",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W2_292_SAT_KY_BREAK"
+      ],
+      "activeBreakers": [
+        "BRK_01_LUC_SAT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6"
+    },
+    {
+      "witnessId": "W12-06-NEG",
+      "formationKey": "WF12-06",
+      "combinationId": "combo_15",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "LUC_BAN_TRIEU",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "219b5b42567093424fc408a16188385814ce7b77277253dd6f2ea9c152167bd6"
+    },
+    {
+      "witnessId": "W12-07-POS",
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "kind": "POSITIVE_UNANIMOUS_STEM",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1986,
+        "month": 3,
+        "day": 7,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 2,
+      "chiIndex": 3,
+      "menhBranchId": 6,
+      "menhSystemId": "SYS_31_cu_mon_巳亥",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af"
+    },
+    {
+      "witnessId": "W12-07-D3",
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "kind": "GATED_D3_DISPUTED_STEM",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1981,
+        "month": 3,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 7,
+      "chiIndex": 10,
+      "menhBranchId": 6,
+      "menhSystemId": "SYS_31_cu_mon_巳亥",
+      "actualState": "UNRESOLVED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_INCLUDES_OPPOSITE_PALACE_WING"
+      ],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [
+        "D-3"
+      ],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "UNRESOLVED",
+        "LUC_BAN_TRIEU": "UNRESOLVED",
+        "VUONG_DINH_CHI": "UNRESOLVED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af"
+    },
+    {
+      "witnessId": "W12-07-BRK",
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1977,
+        "month": 3,
+        "day": 27,
+        "hour": 9,
+        "gender": 1
+      },
+      "canIndex": 3,
+      "chiIndex": 6,
+      "menhBranchId": 11,
+      "menhSystemId": "SYS_40_thien_dong_辰戌",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_F68_KHOA_FALLEN_IN_SAT_OR_KY"
+      ],
+      "activeBreakers": [
+        "BRK_02_HOA_KY"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af"
+    },
+    {
+      "witnessId": "W12-07-NEG",
+      "formationKey": "WF12-07",
+      "combinationId": "combo_16",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "0abd58a9c6e04172e06775624ac258de3d3ef8644dfb8a1fb9298e3efd5111af"
+    },
+    {
+      "witnessId": "W12-08-POS",
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "kind": "POSITIVE_TAI_AM",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 13,
+        "hour": 22,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_56_thien_tuong_卯酉",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d"
+    },
+    {
+      "witnessId": "W12-08-RST",
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "kind": "RESCUE_TAI_AM_OVER_SAT",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 3,
+        "day": 27,
+        "hour": 21,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "CUU_GIAI_RESTORED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [
+        "BRK_01_OR_02_TPTC_INTRUSION"
+      ],
+      "transformations": [],
+      "rescues": [
+        "RST_TAI_AM_FLANK_CONTAINMENT"
+      ],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "CUU_GIAI_RESTORED",
+        "LUC_BAN_TRIEU": "CUU_GIAI_RESTORED",
+        "VUONG_DINH_CHI": "CUU_GIAI_RESTORED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d"
+    },
+    {
+      "witnessId": "W12-08-BRK",
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "kind": "BREAKER_HINH_KY",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1977,
+        "month": 3,
+        "day": 22,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 3,
+      "chiIndex": 6,
+      "menhBranchId": 7,
+      "menhSystemId": "SYS_22_thien_tuong_liem_trinh_子午",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_HINH_KY_FLANKING_THIEN_TUONG"
+      ],
+      "activeBreakers": [
+        "BRK_02_HINH_KY_GIAP_AN"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d"
+    },
+    {
+      "witnessId": "W12-08-NEG",
+      "formationKey": "WF12-08",
+      "combinationId": "combo_22",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "2067dd64bca1681fc1cfa1d34e750fee4917cdf0f1fe2b91e19d7a147219d96d"
+    },
+    {
+      "witnessId": "W12-09-D1",
+      "formationKey": "WF12-09",
+      "combinationId": "combo_30",
+      "kind": "GATED_D1_PHAN_BOI",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1970,
+        "month": 1,
+        "day": 1,
+        "hour": 0,
+        "gender": 1
+      },
+      "canIndex": 5,
+      "chiIndex": 10,
+      "menhBranchId": 1,
+      "menhSystemId": "SYS_11_thien_co_子午",
+      "actualState": "UNRESOLVED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_C53_NHAT_NGUYET_TANG_HUY"
+      ],
+      "activeBreakers": [
+        "BRK_06_BRIGHTNESS_COLLAPSE"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [
+        "D-1"
+      ],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "UNRESOLVED",
+        "LUC_BAN_TRIEU": "UNRESOLVED",
+        "VUONG_DINH_CHI": "UNRESOLVED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "91ad6e7cb24578fe75cec2d4e1275ba71e55711225135208f8e0611b021015e1"
+    },
+    {
+      "witnessId": "W12-09-NEG",
+      "formationKey": "WF12-09",
+      "combinationId": "combo_30",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "NAM_PHAI_W1",
+      "birth": {
+        "year": 1972,
+        "month": 9,
+        "day": 17,
+        "hour": 12,
+        "gender": 1
+      },
+      "canIndex": 8,
+      "chiIndex": 1,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_06_thai_duong_thien_luong_卯酉",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "91ad6e7cb24578fe75cec2d4e1275ba71e55711225135208f8e0611b021015e1"
+    },
+    {
+      "witnessId": "W12-10-POS",
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "kind": "POSITIVE_PHU_BAT_CUNG_CHU",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d"
+    },
+    {
+      "witnessId": "W12-10-RST",
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "kind": "RESCUE_CUU_GIAI",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1973,
+        "month": 5,
+        "day": 5,
+        "hour": 8,
+        "gender": 1
+      },
+      "canIndex": 9,
+      "chiIndex": 2,
+      "menhBranchId": 2,
+      "menhSystemId": "SYS_13_tu_vi_pha_quan_丑未",
+      "actualState": "CUU_GIAI_RESTORED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_D40_TUY_HOAC_CAT_NHI_VO_DAO"
+      ],
+      "activeBreakers": [
+        "BRK_DE_NGO_HUNG_DO"
+      ],
+      "transformations": [],
+      "rescues": [
+        "RST_TA_HUU_LOC_CONTAINMENT"
+      ],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "CUU_GIAI_RESTORED",
+        "LUC_BAN_TRIEU": "CUU_GIAI_RESTORED",
+        "VUONG_DINH_CHI": "CUU_GIAI_RESTORED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d"
+    },
+    {
+      "witnessId": "W12-10-BRK",
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "kind": "BREAKER_HUNG_DO",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 3,
+        "day": 17,
+        "hour": 1,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 3,
+      "menhSystemId": "SYS_25_tu_vi_thien_phu_寅申",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_D40_TUY_HOAC_CAT_NHI_VO_DAO"
+      ],
+      "activeBreakers": [
+        "BRK_DE_NGO_HUNG_DO"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d"
+    },
+    {
+      "witnessId": "W12-10-NEG",
+      "formationKey": "WF12-10",
+      "combinationId": "combo_44",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 5,
+        "day": 2,
+        "hour": 17,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 8,
+      "menhSystemId": "SYS_54_tham_lang_vu_khuc_丑未",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "d05b54635dd7a4b627059757ebb89173831f663c85b42b73a7244ba0c1247d8d"
+    },
+    {
+      "witnessId": "W12-11-POS",
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "kind": "POSITIVE_CLEAN_LOC",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 4,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 1,
+      "menhSystemId": "SYS_02_tham_lang_子午",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c"
+    },
+    {
+      "witnessId": "W12-11-BRK",
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "kind": "BREAKER_LOC_KY",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 1,
+        "day": 1,
+        "hour": 14,
+        "gender": 1
+      },
+      "canIndex": 5,
+      "chiIndex": 10,
+      "menhBranchId": 6,
+      "menhSystemId": "SYS_42_vu_khuc_pha_quan_巳亥",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_W1_C75_CAT_XU_TANG_HUNG"
+      ],
+      "activeBreakers": [
+        "BRK_04_LOC_PHUNG_XUNG_PHA"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c"
+    },
+    {
+      "witnessId": "W12-11-SP01",
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "kind": "GATED_SP01_TUAN_TRIET",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 1,
+        "day": 12,
+        "hour": 9,
+        "gender": 1
+      },
+      "canIndex": 0,
+      "chiIndex": 3,
+      "menhBranchId": 9,
+      "menhSystemId": "SYS_55_thai_duong_cu_mon_寅申",
+      "actualState": "UNRESOLVED",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [
+        "SP-01"
+      ],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "UNRESOLVED",
+        "LUC_BAN_TRIEU": "UNRESOLVED",
+        "VUONG_DINH_CHI": "UNRESOLVED"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c"
+    },
+    {
+      "witnessId": "W12-11-NEG",
+      "formationKey": "WF12-11",
+      "combinationId": "combo_53",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1975,
+        "month": 3,
+        "day": 17,
+        "hour": 1,
+        "gender": 1
+      },
+      "canIndex": 1,
+      "chiIndex": 4,
+      "menhBranchId": 3,
+      "menhSystemId": "SYS_25_tu_vi_thien_phu_寅申",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "64a8bf1156ba5f682162c9e68f4e0da8b7d016832009bf62500185f73525957c"
+    },
+    {
+      "witnessId": "W12-12-POS",
+      "formationKey": "WF12-12",
+      "combinationId": "combo_56",
+      "kind": "POSITIVE_OPPOSITE_AXIS",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1983,
+        "month": 7,
+        "day": 5,
+        "hour": 6,
+        "gender": 1
+      },
+      "canIndex": 9,
+      "chiIndex": 12,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_16_thien_phu_卯酉",
+      "actualState": "THANH_CACH",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_FORCED_LATERAL_KINH_DA_IN_TRIAD_THEOREM"
+      ],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "THANH_CACH",
+        "LUC_BAN_TRIEU": "THANH_CACH",
+        "VUONG_DINH_CHI": "THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "b76f00734bfc5e7891b5b2d6416af61dd1ee2529eb8d3e40feb81ae3e92b34f6"
+    },
+    {
+      "witnessId": "W12-12-BRK",
+      "formationKey": "WF12-12",
+      "combinationId": "combo_56",
+      "kind": "BREAKER_PHA_CACH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1977,
+        "month": 9,
+        "day": 2,
+        "hour": 9,
+        "gender": 1
+      },
+      "canIndex": 3,
+      "chiIndex": 6,
+      "menhBranchId": 4,
+      "menhSystemId": "SYS_56_thien_tuong_卯酉",
+      "actualState": "PHA_CACH_BROKEN",
+      "entryHeadMatched": true,
+      "tailClausesTriggered": [
+        "TAIL_FORCED_LATERAL_KINH_DA_IN_TRIAD_THEOREM"
+      ],
+      "activeBreakers": [
+        "BRK_01_LUC_SAT"
+      ],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "PHA_CACH_BROKEN",
+        "LUC_BAN_TRIEU": "PHA_CACH_BROKEN",
+        "VUONG_DINH_CHI": "PHA_CACH_BROKEN"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "b76f00734bfc5e7891b5b2d6416af61dd1ee2529eb8d3e40feb81ae3e92b34f6"
+    },
+    {
+      "witnessId": "W12-12-NEG",
+      "formationKey": "WF12-12",
+      "combinationId": "combo_56",
+      "kind": "NEGATIVE_NON_MATCH",
+      "schoolProfile": "VUONG_DINH_CHI",
+      "birth": {
+        "year": 1970,
+        "month": 2,
+        "day": 7,
+        "hour": 20,
+        "gender": 1
+      },
+      "canIndex": 6,
+      "chiIndex": 11,
+      "menhBranchId": 5,
+      "menhSystemId": "SYS_49_tu_vi_thien_tuong_辰戌",
+      "actualState": "KHONG_THANH_CACH",
+      "entryHeadMatched": false,
+      "tailClausesTriggered": [],
+      "activeBreakers": [],
+      "transformations": [],
+      "rescues": [],
+      "blockingContracts": [],
+      "crossSchoolByProfile": {
+        "NAM_PHAI_W1": "KHONG_THANH_CACH",
+        "LUC_BAN_TRIEU": "KHONG_THANH_CACH",
+        "VUONG_DINH_CHI": "KHONG_THANH_CACH"
+      },
+      "unanimousAcrossProfiles": true,
+      "definitionDigest": "b76f00734bfc5e7891b5b2d6416af61dd1ee2529eb8d3e40feb81ae3e92b34f6"
+    }
+  ],
+  "batchAnchorCounts": {
+    "THANH_CACH": 2,
+    "BIEN_CACH": 0,
+    "PHA_CACH_CONDITIONAL": 2,
+    "PHA_CACH_BROKEN": 0,
+    "CUU_GIAI_RESTORED": 0,
+    "KHONG_THANH_CACH": 8,
+    "UNRESOLVED": 0
+  },
+  "packageSha256": "326a90670ac0bfb1698e5c549624056c737ebc2c38d7a727e44f2484f283fbbe"
+}
