@@ -1,0 +1,920 @@
+{
+  "schema": "b3.wave14-chinhtinh-disposition/1",
+  "baselineMainSha": "289fc22daa91216d1d4fe85d7d51682536742451",
+  "status": "CASE_2_PROVEN_FROZEN_09A_AST_GAP_AND_FINAL_13_VERIFIED_BLOCKED",
+  "activationAuthorized": false,
+  "releasedCountDelta": 0,
+  "v3ReleaseCountsOnHead": {
+    "totalCandidates": 248,
+    "releasedUnits": 237,
+    "withheldUnits": 11,
+    "majorReleasedCells": 155,
+    "majorUnreleasedCells": 13,
+    "missingMajorCells": [
+      "phuc_duc:thien_luong",
+      "dien_trach:that_sat",
+      "quan_loc:thien_dong",
+      "thien_di:liem_trinh",
+      "thien_di:thien_phu",
+      "tat_ach:thai_duong",
+      "tat_ach:tham_lang",
+      "tat_ach:thien_luong",
+      "tai_bach:that_sat",
+      "tu_tuc:thai_duong",
+      "phu_the:thien_phu",
+      "phu_the:thai_am",
+      "huynh_de:thai_duong"
+    ],
+    "thatSat19Publication": "withheld"
+  },
+  "inputPins": {
+    "v3Release": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    },
+    "wave2bUnits": {
+      "path": "docs/knowledge/research/v3-m3-menh-wave2b-units/wave2b-units.json",
+      "lfSha256": "93a2103caee3f203f0ff8958e99ca42a700bada9e3cab169b101c6efb376c230"
+    },
+    "wave2RemainingRelations": {
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2-remaining-menh-relations.v1.json",
+      "lfSha256": "e005d8e52e03d4441c4b73c9c64d4b59e4ca856c0f68a3324bb10e1563916a53"
+    },
+    "wave2RelationSuccessors": {
+      "path": "backend/src/knowledge/semantics/interpretationV3/wave2-relation-successors.v1.json",
+      "lfSha256": "c9a4583c61740cfd0da6d0485cbbcc9510d44353345a68176c9d258fe9b99332"
+    },
+    "wave12ThatSatPrep": {
+      "path": "docs/engineering/release-preparation/chinhtinh-wave12-remediation/that-sat-19-revision-prep.v1.json",
+      "lfSha256": "16d95615b6e26412fbc4d23701ac491a100302d00daaa83d19a1c51f3253d43e"
+    },
+    "wave12Final13": {
+      "path": "docs/engineering/release-preparation/chinhtinh-wave12-remediation/final-13-technical-remediation.v1.json",
+      "lfSha256": "98b759ea2cb0a51c79b8da7f137a3af0db3b618751a292fc5d4f69f078467983"
+    },
+    "final13Evidence": {
+      "path": "docs/planning/adoption/pending/CHINHTINH-FINAL-13/chinh-tinh-final-13-evidence.v1.json",
+      "lfSha256": "b761b3063d39bbb17a1e8ab21a9cd21cf4cfeb6c9ae4b2ceca07fa5d5ecb5a2e"
+    },
+    "najW1Registry": {
+      "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/naj-w1-classical-corrections-registry.json",
+      "lfSha256": "e3d5edc49dbb17f876b1ef31dcd2410abee7e925bf397db4d58bdfe7978b6ae1"
+    },
+    "locMap": {
+      "path": "backend/src/data/locMap.json",
+      "lfSha256": "51428adc15f8664a955bda2fd78510e03037d5e565aeab3185bca38ed8f4b16f"
+    },
+    "tuHoaProfiles": {
+      "path": "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "lfSha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8"
+    },
+    "w2Brightness": {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "lfSha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7"
+    },
+    "derivedJuan2": {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    "unifiedCensus": {
+      "path": "scripts/verification/unified-census.mjs",
+      "lfSha256": "f4f2e5f5056690f0e79930e8fb198b23ddcfaa189b4eae61b1f259be9f929a2f"
+    }
+  },
+  "priority1ThatSat19Audit": {
+    "unitId": "M3:menh:that_sat:19",
+    "starId": "v3u-TTM6bWVuaDp0aGF0X3NhdDoxOQ",
+    "wave12EditorialReview": {
+      "schema": "b3.ai-review-report/1",
+      "model": "gemini-4-carbon-high",
+      "profileId": "carbon-high-editorial",
+      "decision": "rejected",
+      "reviewedDigest": "768ed7dfca1549eafc7af3335622dc5f247bde11d2a723d819a4ffa6cac0b529",
+      "reviewedAt": "2026-11-24T09:19:21Z",
+      "reportLfSha256": "ac494d32d3c35e01ff4e628daeaa212caac7011bf759c51c4807c9de4a3bb3fc",
+      "failedDimension": "conditional_applicability",
+      "passedDimensionsCount": 6
+    },
+    "decisionFork": "CASE_2_FROZEN_AST_09A_GAP_PROVEN",
+    "revisions32Staged": false,
+    "wave2RemainingRelationsMutated": false,
+    "mathematicalProof": {
+      "unit09aConditionTargets": [
+        "menh"
+      ],
+      "unit09aDsp65AlternativeTargets": [
+        "menh"
+      ],
+      "unit09aHasTamPhuongAlternative": false,
+      "tuHoaProfilesChecked": 5,
+      "stemsPerProfile": 10,
+      "thatSatAsHoaQuyenCarrierAcrossAllProfilesAndStems": 0,
+      "thatSatAsHoaLocCarrierAcrossAllProfilesAndStems": 0,
+      "locTonBranchesByStem": [
+        {
+          "stemIndex": 0,
+          "stemName": "Giáp",
+          "branchId": 3,
+          "branchName": "Dần"
+        },
+        {
+          "stemIndex": 1,
+          "stemName": "Ất",
+          "branchId": 4,
+          "branchName": "Mão"
+        },
+        {
+          "stemIndex": 2,
+          "stemName": "Bính",
+          "branchId": 6,
+          "branchName": "Tị"
+        },
+        {
+          "stemIndex": 3,
+          "stemName": "Đinh",
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        {
+          "stemIndex": 4,
+          "stemName": "Mậu",
+          "branchId": 6,
+          "branchName": "Tị"
+        },
+        {
+          "stemIndex": 5,
+          "stemName": "Kỷ",
+          "branchId": 7,
+          "branchName": "Ngọ"
+        },
+        {
+          "stemIndex": 6,
+          "stemName": "Canh",
+          "branchId": 9,
+          "branchName": "Thân"
+        },
+        {
+          "stemIndex": 7,
+          "stemName": "Tân",
+          "branchId": 10,
+          "branchName": "Dậu"
+        },
+        {
+          "stemIndex": 8,
+          "stemName": "Nhâm",
+          "branchId": 12,
+          "branchName": "Hợi"
+        },
+        {
+          "stemIndex": 9,
+          "stemName": "Quý",
+          "branchId": 1,
+          "branchName": "Tí"
+        }
+      ],
+      "locTonInFourTombsCount": 0,
+      "thatSatW2BrightnessAtSoloBranches": {
+        "Tí": {
+          "branchId": 1,
+          "grade": "旺地",
+          "foldedGrade": "旺",
+          "overlay": []
+        },
+        "Dần": {
+          "branchId": 3,
+          "grade": "入廟",
+          "foldedGrade": "廟",
+          "overlay": []
+        },
+        "Thìn": {
+          "branchId": 5,
+          "grade": "入廟",
+          "foldedGrade": "廟",
+          "overlay": [
+            "閑"
+          ]
+        },
+        "Ngọ": {
+          "branchId": 7,
+          "grade": "旺地",
+          "foldedGrade": "旺",
+          "overlay": []
+        },
+        "Thân": {
+          "branchId": 9,
+          "grade": "入廟",
+          "foldedGrade": "廟",
+          "overlay": []
+        },
+        "Tuất": {
+          "branchId": 11,
+          "grade": "入廟",
+          "foldedGrade": "廟",
+          "overlay": []
+        }
+      },
+      "whyWave2RemainingRelationsAloneIsInsufficient": {
+        "catchesCaseA": true,
+        "catchesCaseB": false,
+        "reasonCaseBLeaks": "On all female solo Mieu seats (Dan/Than/Thin/Tuat) with Hoa Quyen + Hoa Loc/Loc Ton in tam phuong tu chinh and Loc Ton absent from Menh, that_sat:09a frozen host-only AST evaluates DOES_NOT_APPLY, so peer.live is false and resolveRuleE still leaves that_sat:19 APPLIES_UNDER_CONVENTION.",
+        "v3InputsLineageReadsRemainingRelations": false,
+        "currentDefinitionLineageRelationsCountFor19": 1,
+        "currentWave2RemainingRelationsCount": 9,
+        "unifiedCensusPinnedRemainingRelationsSha256": "e005d8e52e03d4441c4b73c9c64d4b59e4ca856c0f68a3324bb10e1563916a53",
+        "unifiedCensusHashMatchesCurrent": true
+      }
+    },
+    "empiricalEngineCastMatrix": [
+      {
+        "id": "case_a_dan_giap_locton_in_menh",
+        "bucket": "CASE_A_LOCTON_IN_MENH_MIEU",
+        "cast": {
+          "year": 1974,
+          "month": 4,
+          "day": 20,
+          "hour": 4,
+          "gender": -1
+        },
+        "birthStem": "Giáp",
+        "menhBranch": "Dần",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": true,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@quan_loc(Ngọ)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@menh(Dần)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "UNRESOLVED",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "UNRESOLVED",
+          "peer09aIsLive": true,
+          "projectedThatSat19": "CONTESTED"
+        }
+      },
+      {
+        "id": "case_a_than_canh_locton_in_menh",
+        "bucket": "CASE_A_LOCTON_IN_MENH_MIEU",
+        "cast": {
+          "year": 1980,
+          "month": 5,
+          "day": 10,
+          "hour": 16,
+          "gender": -1
+        },
+        "birthStem": "Canh",
+        "menhBranch": "Thân",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": true,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@menh(Thân)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "UNRESOLVED",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "UNRESOLVED",
+          "peer09aIsLive": true,
+          "projectedThatSat19": "CONTESTED"
+        }
+      },
+      {
+        "id": "case_b_dan_ky_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1979,
+          "month": 2,
+          "day": 10,
+          "hour": 0,
+          "gender": -1
+        },
+        "birthStem": "Kỷ",
+        "menhBranch": "Dần",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@tai_bach(Tuất)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@quan_loc(Ngọ)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "case_b_than_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 11,
+          "day": 20,
+          "hour": 6,
+          "gender": -1
+        },
+        "birthStem": "Giáp",
+        "menhBranch": "Thân",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@quan_loc(Tí)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@thien_di(Dần)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "case_b_thin_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 3,
+          "day": 10,
+          "hour": 22,
+          "gender": -1
+        },
+        "birthStem": "Giáp",
+        "menhBranch": "Thìn",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@quan_loc(Thân)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "hoa_loc@thien_di(Tuất)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [
+            "OVERLAY_PENDING_QBR01A"
+          ],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "case_b_tuat_giap_hoichieu_quyen_loc",
+        "bucket": "CASE_B_HOICHIEU_MIEU_COUNTEREXAMPLE",
+        "cast": {
+          "year": 1974,
+          "month": 2,
+          "day": 10,
+          "hour": 8,
+          "gender": -1
+        },
+        "birthStem": "Giáp",
+        "menhBranch": "Tuất",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@quan_loc(Dần)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@quan_loc(Dần)",
+          "hoa_loc@thien_di(Thìn)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "clean_mieu_thin_mau_witness_positive",
+        "bucket": "CLEAN_MIEU_NO_QUYEN_LOC",
+        "cast": {
+          "year": 1978,
+          "month": 12,
+          "day": 28,
+          "hour": 16,
+          "gender": -1
+        },
+        "birthStem": "Mậu",
+        "menhBranch": "Thìn",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [
+          "hoa_loc@tai_bach(Tí)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [
+            "OVERLAY_PENDING_QBR01A"
+          ],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "clean_mieu_tuat_binh_no_quyen_loc",
+        "bucket": "CLEAN_MIEU_NO_QUYEN_LOC",
+        "cast": {
+          "year": 1976,
+          "month": 8,
+          "day": 20,
+          "hour": 20,
+          "gender": -1
+        },
+        "birthStem": "Bính",
+        "menhBranch": "Tuất",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "non_mieu_ti_quy_locton_in_menh",
+        "bucket": "NON_MIEU_VUONG_SEAT",
+        "cast": {
+          "year": 1983,
+          "month": 3,
+          "day": 10,
+          "hour": 4,
+          "gender": -1
+        },
+        "birthStem": "Quý",
+        "menhBranch": "Tí",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": true,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@menh(Tí)",
+          "hoa_loc@quan_loc(Thìn)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "non_mieu_ngo_giap_hoichieu_quyen_loc",
+        "bucket": "NON_MIEU_VUONG_SEAT",
+        "cast": {
+          "year": 1974,
+          "month": 2,
+          "day": 10,
+          "hour": 16,
+          "gender": -1
+        },
+        "birthStem": "Giáp",
+        "menhBranch": "Ngọ",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [
+          "hoa_quyen@quan_loc(Tuất)"
+        ],
+        "locInTamPhuongTuChinh": [
+          "loc_ton@tai_bach(Dần)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "APPLIES_UNDER_CONVENTION"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "APPLIES_UNDER_CONVENTION"
+        }
+      },
+      {
+        "id": "control_male_solo_thin",
+        "bucket": "NEGATIVE_CONTROL",
+        "cast": {
+          "year": 1982,
+          "month": 9,
+          "day": 18,
+          "hour": 9,
+          "gender": 1
+        },
+        "birthStem": "Nhâm",
+        "menhBranch": "Thìn",
+        "menhMainStars": [
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [],
+        "closedGate": {
+          "thatSat19": "DOES_NOT_APPLY",
+          "thatSat09a": "DOES_NOT_APPLY"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [
+            "OVERLAY_PENDING_QBR01A"
+          ],
+          "thatSat19": "DOES_NOT_APPLY"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "DOES_NOT_APPLY"
+        }
+      },
+      {
+        "id": "control_female_cohost_mao_scope1",
+        "bucket": "NEGATIVE_CONTROL",
+        "cast": {
+          "year": 1988,
+          "month": 12,
+          "day": 20,
+          "hour": 18,
+          "gender": -1
+        },
+        "birthStem": "Mậu",
+        "menhBranch": "Mão",
+        "menhMainStars": [
+          "vu_khuc",
+          "that_sat"
+        ],
+        "locTonInMenh": false,
+        "hoaQuyenInMenh": false,
+        "hoaQuyenInTamPhuongTuChinh": [],
+        "locInTamPhuongTuChinh": [
+          "hoa_loc@tai_bach(Hợi)"
+        ],
+        "closedGate": {
+          "thatSat19": "UNRESOLVED",
+          "thatSat09a": "UNRESOLVED"
+        },
+        "activeAuthorityCurrentMain": {
+          "thatSat09a": "DOES_NOT_APPLY",
+          "thatSat09aReasons": [],
+          "thatSat19": "UNRESOLVED"
+        },
+        "projectedOutcomeWithLivePeerOnly": {
+          "peer09aResult": "DOES_NOT_APPLY",
+          "peer09aIsLive": false,
+          "projectedThatSat19": "UNRESOLVED"
+        }
+      }
+    ],
+    "minimumStructuralUnblockPaths": [
+      {
+        "id": "PATH_A_RECOMMENDED",
+        "summary": "Author a reviewed structural successor of M3:menh:that_sat:09a adding the open ZONE_TAM_PHUONG_TU_CHINH (hoi chieu) alternative + add M3:menh:that_sat:19|M3:menh:that_sat:09a (LIVE_PEER, UNRESOLVED) in wave2-relation-successors.v1.json (which v3Inputs.js binds into definition.lineage.relations), then stage REVISIONS-32.json with the 4 LOW wording polishes for fresh Round-2 gemini-4-carbon-high review.",
+        "requiresOwnerDecisionBypass": false,
+        "notes": "Under D-1 + D8A-SOLO, adding ZONE_TAM_PHUONG_TU_CHINH as an open alternative on 09a makes 09a evaluate UNRESOLVED on Case (b) charts too, turning that_sat:19 CONTESTED (not_evaluable) whenever J2:349 女人入廟加權祿 may apply, while serving APPLIES on non-Mieu Ty/Ngo and Mieu charts lacking Quyen/Loc."
+      },
+      {
+        "id": "PATH_B_ALTERNATIVE",
+        "summary": "Author a same-ID definition successor for M3:menh:that_sat:19 (registered under V3_PALACE_SOURCE_SUCCESSORS) adding a conservative definition.exclusion / zone guard for Dan/Than/Thin/Tuat with Quyen/Loc in tam phuong tu chinh (plus wave2-relation-successors.v1.json), then run fresh Round-2 gemini-4-carbon-high review.",
+        "requiresOwnerDecisionBypass": false,
+        "notes": "Still requires a fresh reviewable PR + Wave 2/V3 governance registration because text-only REVISIONS-32.json cannot alter definition.exclusion or definition.lineage.relations."
+      }
+    ]
+  },
+  "priority2Remaining13Audit": {
+    "totalMissingMajorCells": 13,
+    "actionableCellsOn289fc22d": 0,
+    "liveAuthorityStateOnHead": {
+      "activeDecisionsCount": 20,
+      "p2BrDnPalaces": [
+        "no_boc",
+        "tai_bach"
+      ],
+      "d3HuaAgreeActive": false,
+      "p2XiangShengZhiScope": "YIN_ONLY",
+      "csiD055RegisteredInP2Palaces": true,
+      "w1HumanSignOffs": {
+        "hq01QuanLocThienDongExpertVerified": false,
+        "hq01QuanLocThienDongHwGates": [
+          "HQ-01 / W1-J4-QUANLOC-THIENDONG"
+        ],
+        "thienDiThienPhuExpertVerified": false,
+        "thienDiThienPhuHwGates": [
+          "W1-J4-THIENDI-HUYNHDE"
+        ],
+        "phuTheThienPhuW1R09R10HumanSignOff": "PENDING_UNATTESTED_R09_R10_VS_B3"
+      }
+    },
+    "cells": [
+      {
+        "cell": "huynh_de:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:huynh_de:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]"
+        ]
+      },
+      {
+        "cell": "tu_tuc:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:tu_tuc:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "MDC-P2SETS/1#P2-J2-604",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+          "OPEN:J2-604-LEFT",
+          "OPEN:SET-OUTSIDE-PALACE"
+        ]
+      },
+      {
+        "cell": "tat_ach:thai_duong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-01",
+        "stagedUnitId": "P2:thai_duong:tat_ach:2",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2BR/1#P2-BR-DN",
+          "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+          "D3-HUA-AGREE_ACTIVE=false",
+          "W1_v2_f0012_PUNCTUATION"
+        ]
+      },
+      {
+        "cell": "phu_the:thai_am",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-02",
+        "stagedUnitId": "P2:thai_am:phu_the:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-D3/1#L-10",
+          "MDC-P2SETS/1#P2-HAO",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA",
+          "OPEN:HAOJI-COMPOUND",
+          "D3-HUA-AGREE_ACTIVE=false",
+          "W1_FRAME_5_6_TYPO"
+        ]
+      },
+      {
+        "cell": "phu_the:thien_phu",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-03",
+        "stagedUnitId": "P2:thien_phu:phu_the:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+          "MDC-P2SETS/1#P2-KONG",
+          "MDC-P2SETS/1#P2-SISHA",
+          "OPEN:XIANGSHENG-LEFT(SZ-A_YIN_ONLY)",
+          "W1-R09_R10_VS_B3_CONFLICT"
+        ]
+      },
+      {
+        "cell": "thien_di:liem_trinh",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-04",
+        "stagedUnitId": "P2:liem_trinh:thien_di:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2SETS/1#P2-KIAN",
+          "OPEN:SET-OUTSIDE-PALACE(三方)",
+          "OPEN:SHA-UNDEFINED(兇殺)",
+          "MORTALITY_TAIL_GUARD"
+        ]
+      },
+      {
+        "cell": "quan_loc:thien_dong",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-05",
+        "stagedUnitId": "P2:thien_dong:quan_loc:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "MDC-P2BR/1#P2-BR",
+          "MDC-P2SETS/1#P2-SISHA",
+          "HQ-01_expertVerified=false",
+          "OD-CT13-05_OWNER_DECISION"
+        ]
+      },
+      {
+        "cell": "thien_di:thien_phu",
+        "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+        "decisionGroupId": "OD-CT13-05",
+        "stagedUnitId": "P2:thien_phu:thien_di:1",
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "blockersOn289fc22d": [
+          "OD-CT13-05:W1-J4-THIENDI-HUYNHDE",
+          "OD-TEXT-J2-694-FUCHI",
+          "W1-J4_expertVerified=false",
+          "OD-TEXT-J2-694-FUCHI"
+        ]
+      },
+      {
+        "cell": "tai_bach:that_sat",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "releasedReciprocalHostUnits": [
+          "P2:vu_khuc:tai_bach:1"
+        ],
+        "juan1Lead": null,
+        "blockersOn289fc22d": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "phuc_duc:thien_luong",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "releasedReciprocalHostUnits": [
+          "P2:thien_co:phuc_duc:1",
+          "P2:thien_dong:phuc_duc:1"
+        ],
+        "juan1Lead": null,
+        "blockersOn289fc22d": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "dien_trach:that_sat",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "releasedReciprocalHostUnits": [
+          "P2:liem_trinh:dien_trach:1",
+          "P2:vu_khuc:dien_trach:1"
+        ],
+        "juan1Lead": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt#L3",
+        "blockersOn289fc22d": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "tat_ach:tham_lang",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "releasedReciprocalHostUnits": [
+          "P2:liem_trinh:tat_ach:1"
+        ],
+        "juan1Lead": "docs/knowledge/research/knowledge-first-batch-11/qa-tham_lang-excerpt.txt#L3",
+        "blockersOn289fc22d": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      },
+      {
+        "cell": "tat_ach:thien_luong",
+        "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+        "decisionGroupId": "OD-CT13-06",
+        "stagedUnitId": null,
+        "actionableOn289fc22dWithoutOwnerOrHumanGate": false,
+        "liveAuthorityDeltaSincePr906": "NONE",
+        "releasedReciprocalHostUnits": [],
+        "juan1Lead": "docs/engineering/release-preparation/thien-luong-tat-ach-j1/README.md",
+        "blockersOn289fc22d": [
+          "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+          "OD-UX-01_NEUTRAL_UNAVAILABLE",
+          "OD-CT13-06_AWAITING_OWNER_CHOICE"
+        ]
+      }
+    ]
+  }
+}
