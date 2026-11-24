@@ -64,7 +64,7 @@
     "sampleCaseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
     "unifiedEvidenceSchema": "b3.private-unified-evidence/2",
     "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
-    "resultDigest": "fa47ed23280c50c803be8c18f23900f7af1d6c67764cf4b8172935bbd0cd60b3",
+    "resultDigest": "e7766ef3befbb337b03fb53c60c0830268758adacb1deed910d493bdbd9b9a47",
     "claimCounts": {
       "M3": 640,
       "M3_ARCHIVE": 25,
@@ -96,33 +96,25 @@
     "zeroDatedEventProblems": true,
     "allTemporalPositionsAligned": true,
     "privateGapCount": 0,
-    "anti1SharedRuntimeGapCount": 2,
+    "anti1SharedRuntimeGapCount": 0,
     "distinctPrivateGapCodesFound": [],
-    "distinctAnti1SharedRuntimeGapCodesFound": [
-      "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-      "GAP_D7_AUTHORITY_KEY_DRIFT"
-    ],
+    "distinctAnti1SharedRuntimeGapCodesFound": [],
     "remediatedPrivateGapCodes": [
       "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
       "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
       "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT"
     ],
-    "gapFrequency": {
-      "GAP_COUNTERVAILING_SCOPE_ASYMMETRY": 3,
-      "GAP_D7_AUTHORITY_KEY_DRIFT": 7
-    },
-    "distinctGapCodesFound": [
-      "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-      "GAP_D7_AUTHORITY_KEY_DRIFT"
-    ]
+    "gapFrequency": {},
+    "distinctGapCodesFound": []
   },
-  "cohortAuditDigest": "b7d26619ca9618cff08c185ba541d6f51a1ad8b7d9f721f6db415f8876c69d68",
+  "cohortAuditDigest": "a04485347069b4a5b8c71698641c583dd0f8bfaf377d5d23268b2092b151f8d4",
   "gapCatalog": [
     {
       "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
       "ownerScope": "ANTI1_SHARED_RUNTIME",
-      "remediationStatus": "PRIVATE_MIRROR_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH",
+      "remediationStatus": "REMEDIATED_IN_WAVE15_SHARED_RUNTIME",
       "privateLayerRemediated": true,
+      "sharedRuntimeRemediated": true,
       "handoffPatchPath": "docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch",
       "severity": "MEDIUM",
       "domain": "M6_M7_AUTHORITY_CONTRACT",
@@ -130,17 +122,9 @@
         "backend/src/interpretation/releasedSynthesisSections.js",
         "backend/private/integrationHub/m6EvidenceBridge.js"
       ],
-      "observedInCases": [
-        "W12-C01-SAME-PALACE-COUNTERVAILING",
-        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
-        "W12-C03-MENH-THAN-COLOCATED",
-        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
-        "W12-C05-1984-UTC-SENSITIVE-WINDOW",
-        "W12-C06-1990-LEAP-DAYS-1-TO-14",
-        "W12-C07-PRE-TET-BOUNDARY-VIEW"
-      ],
-      "description": "Shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary check MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge.",
-      "mitigationInWave12": "Private m6EvidenceBridge now enforces defensive canonical mirror d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false; Anti 1 shared-runtime fix is packaged and verified in anti1-shared-synthesis-m6m7.patch."
+      "observedInCases": [],
+      "description": "Remediated in Wave 14 (private mirror) and Wave 15 (shared runtime): shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary now reference canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) matching d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (d7Adopted === false).",
+      "mitigationInWave12": "0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js enforce canonical d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false."
     },
     {
       "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
@@ -178,8 +162,9 @@
     {
       "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
       "ownerScope": "ANTI1_SHARED_RUNTIME",
-      "remediationStatus": "PRIVATE_BRIDGE_REMEDIATED_AWAITING_ANTI1_SHARED_PATCH",
+      "remediationStatus": "REMEDIATED_IN_WAVE15_SHARED_RUNTIME",
       "privateLayerRemediated": true,
+      "sharedRuntimeRemediated": true,
       "handoffPatchPath": "docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch",
       "severity": "MEDIUM",
       "domain": "M6_COUNTERVAILING_PRESERVATION",
@@ -187,13 +172,9 @@
         "backend/src/interpretation/releasedSynthesisSections.js",
         "backend/private/integrationHub/m6EvidenceBridge.js"
       ],
-      "observedInCases": [
-        "W12-C01-SAME-PALACE-COUNTERVAILING",
-        "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
-        "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD"
-      ],
-      "description": "Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing only builds Tam Phuong Tu Chinh pairs for Menh, omitting non-Menh TPTC and chart-wide countervailing pairs until Anti 1 applies the Wave 14 handoff patch.",
-      "mitigationInWave12": "Private m6EvidenceBridge now exposes full 12-palace tamPhuongTuChinhCountervailingByPalace and chartWideCountervailingPairs (netting: false, winner: null, bothSidesKept: true, numericScore: null, 0 dropped adverse units); Anti 1 shared-runtime fix is packaged in anti1-shared-synthesis-m6m7.patch."
+      "observedInCases": [],
+      "description": "Remediated in Wave 14 (private bridge) and Wave 15 (shared runtime): shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing and private m6EvidenceBridge both expose full 12-palace tamPhuongTuChinhByPalace, nonMenhTptcCountervailingPalaces, bySection.chartWideAll12Palaces, and chartWideCountervailingPairs while keeping legacy Mệnh-section countervailingPairs backward-compatible.",
+      "mitigationInWave12": "0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js preserve 12-palace TPTC and chart-wide countervailing pairs (netting: false, winner: null, bothSidesKept: true, numericScoring: FORBIDDEN, 0 dropped adverse units)."
     },
     {
       "gapCode": "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
@@ -217,11 +198,11 @@
       "caseId": "W12-C01-SAME-PALACE-COUNTERVAILING",
       "label": "Same-palace countervailing + supporting/major co-host + Nham disputed stem",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "187c74d646116e24fb5b9b505ef3938547cfbe4749ba82ca23fddeb05c273096",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "b77338a67a69343ce62a6926f74b41d4e5658f575422caad1f2d95f1f19547db",
       "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
-      "synthesisDigest": "f93a26ff95e62697b56ebd98bef10ffa0dfd5c093d57ed02af3c58dc4b310be4",
-      "bridgeDigest": "a9135486c49613bf77b3e7e41f69af4a5b049b2b056e78da00ce2af5fe424221",
+      "synthesisDigest": "de6e1e7bb5ba95c8da35defdf5aac7dbb1c22ce5bf2b686f9d3a28902ef819d2",
+      "bridgeDigest": "ba07948bdc828d8e69d378378b755ea00622470b92a95d8308d55d1bb24f72a2",
       "input": {
         "day": 15,
         "month": 8,
@@ -302,68 +283,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_COUNTERVAILING_PRESERVATION",
-          "summary": "Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing omits non-Menh Tam Phuong Tu Chinh or chart-wide countervailing pairs (remediated in private m6EvidenceBridge; awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "palaceLevelGroupCount": 1,
-            "wave5SectionPairCount": 10,
-            "nonMenhTptcCountervailingPalaces": [
-              "phuc_duc",
-              "quan_loc",
-              "thien_di",
-              "tai_bach",
-              "phu_the"
-            ],
-            "chartWideCountervailingPairCount": 6
-          }
-        },
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
       "label": "Cross-palace countervailing (8 served units) + Menh VCD + non-Menh TPTC countervailing",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "4178986d7c113c6d78343b6a1c6434efd3f1a05afd4aca6a9a318c8ceb50dad7",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "8c3d602cfa6c98b10abb5cec75cb6d74a292b58ae67687b2ded07b44b6f0e04b",
       "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
-      "synthesisDigest": "0aaf817204263d95d1033bad7d88f301e1a9d190bd1a6429e9849cd8dfcefd27",
-      "bridgeDigest": "c7483d20f231ce4410a561bcff4f5e70099261c07b45190d519cea830d772309",
+      "synthesisDigest": "4fc9cb6fd2fb716e58c0c128b9f3be332db12cf9d78dd901fc983eeeb468d828",
+      "bridgeDigest": "9e4d4ec3cfe9862d28ed080bb4c570d8747c9c0b02a63d2a038e3bfa38a505b3",
       "input": {
         "day": 3,
         "month": 11,
@@ -444,66 +378,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_COUNTERVAILING_PRESERVATION",
-          "summary": "Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing omits non-Menh Tam Phuong Tu Chinh or chart-wide countervailing pairs (remediated in private m6EvidenceBridge; awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "palaceLevelGroupCount": 0,
-            "wave5SectionPairCount": 6,
-            "nonMenhTptcCountervailingPalaces": [
-              "phuc_duc",
-              "quan_loc",
-              "tai_bach"
-            ],
-            "chartWideCountervailingPairCount": 7
-          }
-        },
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C03-MENH-THAN-COLOCATED",
       "label": "Menh and Than co-located in same palace with released readings",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "e9df8110dbfe850de72050fd1ad9724f5a49916b7f275a918f776a805d9ae08a",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "2d8f866981e474fdd1f1c4899228d3bb961a60e6a186133329b6fadeae601098",
       "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
-      "synthesisDigest": "a82017abddd074cf6c8a48eb282cb49d1cbbbbee022cced40796c73dcb822375",
-      "bridgeDigest": "24625eb053476ba3784b38b22c91313999ac6b7fc43748764cfe89602de86e44",
+      "synthesisDigest": "b5914db23e3057c68dd5a60892785d601a50efed8dae71ea22df39df1291e604",
+      "bridgeDigest": "9deff0903946c13f1888b070462b8d7fdda8484793c48b71695a76b8c9cd0dac",
       "input": {
         "day": 15,
         "month": 11,
@@ -584,44 +473,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
       "label": "Full Phuc-Tai-Quan triad covered (3/3 triad palaces with released units)",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "177005383b55eba33586ab74443e9025e4268f3ad0ccb7e14d99b2a45b957b58",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "4ef27bd80bf79b927efbf6450bbd587e967e3e356440ce5c64920b850f95b5c2",
       "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
-      "synthesisDigest": "eaab7aba8cb58868f29ad593c4f6ea1706f2a4a55fabf97b465204e67b04c855",
-      "bridgeDigest": "4f40afc9c44eddd67e354a265293e5ff1c763360d32306f1fce4c80d3de2edac",
+      "synthesisDigest": "67ebce9f494a47da2424c7de89673ae45d3be48b06f535e430af95e254dfd6ff",
+      "bridgeDigest": "d37b6e36524b8ecb93effd7f5ea6f3a94490e82e475a211998ef66aaff02b7f9",
       "input": {
         "day": 15,
         "month": 11,
@@ -702,68 +568,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_COUNTERVAILING_PRESERVATION",
-          "summary": "Shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing omits non-Menh Tam Phuong Tu Chinh or chart-wide countervailing pairs (remediated in private m6EvidenceBridge; awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "palaceLevelGroupCount": 0,
-            "wave5SectionPairCount": 3,
-            "nonMenhTptcCountervailingPalaces": [
-              "phuc_duc",
-              "quan_loc",
-              "thien_di",
-              "tai_bach",
-              "phu_the"
-            ],
-            "chartWideCountervailingPairCount": 6
-          }
-        },
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
       "label": "1984 UTC+7 vs UTC+8 sensitive calendar window",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "bb19b60783207926196b6112ca1a3574ee65b8dec6eed6d5371155d82f5f07d9",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "45990b02099ef1db7244825ab9f73332cbc88cf64cee63647b484ac5a7109e06",
       "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
-      "synthesisDigest": "6fe8488d36c137e4ddc4832652184d1367c3be0a5ff1bf381971dc030253f298",
-      "bridgeDigest": "12583018d76e03f0b2761e9d3e26e7f7898b9d2777f0b99d8078388e81437cd6",
+      "synthesisDigest": "f92a0c9bd7006ade0698f7328161528ce4185ef7f3ee28908603639ad8d01dcc",
+      "bridgeDigest": "0adb4df2223a5809ae079f687504f8d5debf9cc9ab9c777d0cbf4ceb99d00822",
       "input": {
         "day": 10,
         "month": 6,
@@ -844,44 +663,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
       "label": "1990 leap month day 3 (DV-1 blocked window) + 4 VCD palaces + Canh disputed stem",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "f5fd8afdad315b82c3e3319bde1ac7f52973b5c77654acd297330ad9ad7b5418",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "31715aecf80897d24fd6058095a445949d2fecd33801fcb0be443108b05ebf51",
       "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
-      "synthesisDigest": "1f3d67417e616c09d4029601c539b5ebdf561d24de62c455a427e6c93310a349",
-      "bridgeDigest": "1e388d71f870d78a7d0b5f3dbea3ff1934aeee2d130ef054cc86441bd85f072c",
+      "synthesisDigest": "8cc365a5241bce980e261e80f125b2ba21dee573a7e4aee3509c415cc7dbcbff",
+      "bridgeDigest": "bd3e58c8eee75a3e2d8e5117b57ddee2762fa450634ef17e2a93925db3449c39",
       "input": {
         "day": 25,
         "month": 6,
@@ -962,44 +758,21 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     },
     {
       "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
       "label": "Pre-Tet boundary viewDate (2026-02-16 lunar 2025 At Ty vs 2026-02-17 Binh Ngo)",
       "ok": true,
-      "status": "AUDITED_WITH_GAPS_DOCUMENTED",
-      "auditDigest": "de714a7130be94a10143f77e4f628f8056c5292d5cc28770ea91f4579bf190b2",
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "d7e1a6d80e8d827cd64cf1e5b20cf2db863e5bccae17817af9f7c4bc2543b01d",
       "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
-      "synthesisDigest": "6ed104e3e271ac80fd710581a5cb229e7ef33b3f8587f5bc15a9ca6c6a4a0cfb",
-      "bridgeDigest": "7eccc4e1cfc70f1b6e74a8bf7667cfbaf54f12448a7293a8e53e122dfdfb8cf4",
+      "synthesisDigest": "e4cc55c2f7bb03c53cda013f0e431a405c4e69db7eb42d04638069107f780b1a",
+      "bridgeDigest": "6078c26a7d8c4f3d6280263579dc806660e2bb862b10b42e83d8bdb66563a87f",
       "input": {
         "day": 7,
         "month": 6,
@@ -1080,35 +853,12 @@
           "natalFunctionId": null
         }
       },
-      "detectedGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
+      "detectedGapCodes": [],
       "privateGapCodes": [],
-      "anti1SharedRuntimeGapCodes": [
-        "GAP_D7_AUTHORITY_KEY_DRIFT"
-      ],
-      "detectedGaps": [
-        {
-          "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
-          "ownerScope": "ANTI1_SHARED_RUNTIME",
-          "privateLayerRemediated": true,
-          "severity": "MEDIUM",
-          "domain": "M6_M7_AUTHORITY_CONTRACT",
-          "summary": "Shared runtime releasedSynthesis.temporalBoundary checks MDC-D7/1#D7 instead of canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) used by d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (awaiting Anti 1 handoff patch).",
-          "evidence": {
-            "ownerScope": "ANTI1_SHARED_RUNTIME",
-            "privateLayerRemediated": true,
-            "bridgeCanonicalD7Key": "MDC-D7/1#D7-LN1",
-            "bridgeD7Adopted": false,
-            "temporalBoundaryKey": "MDC-D7/1#D7",
-            "temporalReadinessKey": "MDC-D7/1#D7-LN1",
-            "domainD7Key": "MDC-D7/1#D7-LN1",
-            "canonicalD7Key": "MDC-D7/1#D7-LN1"
-          }
-        }
-      ],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
       "invariantViolations": []
     }
   ],
-  "reportDigest": "2485dbbc4d41a1380ef9698af5ae6671a3fa02cd6e8ee9f7a80bc5210edf3b08"
+  "reportDigest": "340b806ff2dfc533ac75a572d651c8a43b0d39ff37d790b1e1434b4e29c13939"
 }
