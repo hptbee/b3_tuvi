@@ -1,0 +1,1586 @@
+{
+  "schema": "b3.supporting-wave11-readiness-audit/1",
+  "wave": "WAVE_11",
+  "status": "INERT_AUDIT_AND_PRECHECK_ONLY",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "editorialReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsDisclaimer": "Source authentication and edition rights remain UNRESOLVED pending separate release governance; this package prepares verified metadata and witnesses without clearing rights or authenticating sources.",
+  "crossSchoolCaveat": "Classical attributions (Tử Vi Đẩu Số Toàn Thư Q2/Q1 Q&A/NAJ W1) preserve school disagreements and explicit uncertain leaves; generic Vietnamese school assumptions are never blended in.",
+  "authorityBaseline": {
+    "mode": "OWNER_ADOPTION_V1_V2",
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingDecisions": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "pendingTier1DecisionsInactive": [
+      "MDC-SUPBR/1#SUP-BR",
+      "MDC-SUPSET/1#SUP-JI",
+      "MDC-SUPSET/1#SUP-SISHA",
+      "MDC-SUPSET/1#SUP-SHA",
+      "MDC-SUPGRP/1#SUP-GRP",
+      "MDC-SUPCTX/1#SUP-XIANGSHENG"
+    ]
+  },
+  "sourceManifestPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supbr-batch-c.v1.json",
+      "lfSha256": "665c58cfbfc0896c28781ddc50c9c30787b734ce0e80b82dc77201054245a543"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supset-batch-de.v1.json",
+      "lfSha256": "afe581ddf42fa946263ff10da2765ea23e7d584896a552e73a41af5a260d1588"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave10-tier1-readiness/tier1-supgrp-batch-k.v1.json",
+      "lfSha256": "b3535a7760733042cd3a78d23468496c3ef342c129c54018731e161d151bb55c"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+      "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b"
+    }
+  ],
+  "sixWaySourceRightsSummary": {
+    "totalCells": 28,
+    "authenticatedSourceEvidence": 0,
+    "reproducibleTranscriptionOnDisk": 28,
+    "policyEligibleUponAdoption": 28,
+    "unresolvedSourceAuthenticity": 28,
+    "unresolvedRightsOrLicensing": 28,
+    "independentEditorialApproval": 0,
+    "byRightsEntry": {
+      "IZ-TRANSCRIPTION": 24,
+      "WS-CONTRIB": 4
+    }
+  },
+  "runtimeAndSemanticAuditSummary": {
+    "totalCandidates": 28,
+    "totalControls": 125,
+    "byBatchControlCount": {
+      "tier1-supbr-batch-c": 33,
+      "tier1-supset-batch-de": 62,
+      "tier1-supgrp-batch-k": 30
+    },
+    "liveAuthorityMatchCount": 0,
+    "liveAuthorityUnresolvedCount": 125,
+    "simulatedExactParityCount": 124,
+    "simulatedKleeneDivergenceCount": 1,
+    "simulatedKleeneDivergences": [
+      {
+        "unitId": "P2:van_xuong:dien_trach:1",
+        "controlKey": "tamPhuongUnresolved",
+        "sequentialStatus": "UNRESOLVED",
+        "kleeneOutcome": "DOES_NOT_APPLY",
+        "kleeneReasonCodes": [
+          "HOI_OUTSIDE_HOST",
+          "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+        ]
+      }
+    ],
+    "unusedRequiredDecisionUnitCount": 12,
+    "unusedRequiredDecisionUnits": [
+      {
+        "unitId": "P2:da_la:dien_trach:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:dien_trach:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:phu_mau:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:hoa_tinh:thien_di:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:tat_ach:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:linh_tinh:phuc_duc:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:quan_loc:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:tat_ach:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:da_la:no_boc:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      },
+      {
+        "unitId": "P2:da_la:phuc_duc:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ]
+      },
+      {
+        "unitId": "P2:kinh_duong:thien_di:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ]
+      },
+      {
+        "unitId": "P2:loc_ton:tu_tuc:1",
+        "batchId": "tier1-supset-batch-de",
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ]
+      }
+    ],
+    "unlistedRequiredDecisionUnitCount": 0
+  },
+  "editorialPrecheckSummary": {
+    "totalUnits": 28,
+    "passPrecheckCount": 10,
+    "revisionRecommendedCount": 18,
+    "validPublicEditorialCount": 28,
+    "rightsWordingHitCount": 0,
+    "personalPredictionHitCount": 0,
+    "findingsCounts": {
+      "INTERNAL_RULESET_META_WORDING": 3,
+      "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU": 5,
+      "UNSUPPORTED_VE_BINH_HOA_CLAIM": 3,
+      "LEGACY_SYSTEM_ATTRIBUTION_PHRASE": 14,
+      "STAR_SELF_MISNAME_IN_EXCLUSION": 1,
+      "CONDITION_OVERCLAIMS_TAM_PHUONG_VS_HOST_PREDICATE": 2
+    }
+  },
+  "units": [
+    {
+      "unitId": "P2:da_la:menh:1",
+      "cell": "da_la:menh",
+      "starId": "da_la",
+      "palace": "menh",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:1",
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 6,
+        "liveUnresolvedCount": 6,
+        "simulatedParityCount": 6,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:dien_trach:1",
+      "cell": "kinh_duong:dien_trach",
+      "starId": "kinh_duong",
+      "palace": "dien_trach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:no_boc:1",
+      "cell": "kinh_duong:no_boc",
+      "starId": "kinh_duong",
+      "palace": "no_boc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:quan_loc:1",
+      "cell": "kinh_duong:quan_loc",
+      "starId": "kinh_duong",
+      "palace": "quan_loc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "INTERNAL_RULESET_META_WORDING"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:tai_bach:1",
+      "cell": "kinh_duong:tai_bach",
+      "starId": "kinh_duong",
+      "palace": "tai_bach",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:1",
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:phu_mau:1",
+      "cell": "van_khuc:phu_mau",
+      "starId": "van_khuc",
+      "palace": "phu_mau",
+      "batchId": "tier1-supbr-batch-c",
+      "tier1Subgroup": "C_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU",
+          "UNSUPPORTED_VE_BINH_HOA_CLAIM"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:da_la:dien_trach:1",
+      "cell": "da_la:dien_trach",
+      "starId": "da_la",
+      "palace": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:hoa_tinh:dien_trach:1",
+      "cell": "hoa_tinh:dien_trach",
+      "starId": "hoa_tinh",
+      "palace": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE",
+          "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:hoa_tinh:phu_mau:1",
+      "cell": "hoa_tinh:phu_mau",
+      "starId": "hoa_tinh",
+      "palace": "phu_mau",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE",
+          "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU",
+          "UNSUPPORTED_VE_BINH_HOA_CLAIM"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:hoa_tinh:thien_di:1",
+      "cell": "hoa_tinh:thien_di",
+      "starId": "hoa_tinh",
+      "palace": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE",
+          "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:tat_ach:1",
+      "cell": "kinh_duong:tat_ach",
+      "starId": "kinh_duong",
+      "palace": "tat_ach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:linh_tinh:phuc_duc:1",
+      "cell": "linh_tinh:phuc_duc",
+      "starId": "linh_tinh",
+      "palace": "phuc_duc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE",
+          "UNSUPPORTED_VE_BINH_HOA_CLAIM"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:quan_loc:1",
+      "cell": "loc_ton:quan_loc",
+      "starId": "loc_ton",
+      "palace": "quan_loc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:tat_ach:1",
+      "cell": "loc_ton:tat_ach",
+      "starId": "loc_ton",
+      "palace": "tat_ach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 6,
+        "liveUnresolvedCount": 6,
+        "simulatedParityCount": 6,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:da_la:no_boc:1",
+      "cell": "da_la:no_boc",
+      "starId": "da_la",
+      "palace": "no_boc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:1",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-SOLO",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE",
+          "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:da_la:thien_di:1",
+      "cell": "da_la:thien_di",
+      "starId": "da_la",
+      "palace": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 6,
+        "liveUnresolvedCount": 6,
+        "simulatedParityCount": 6,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:kinh_duong:thien_di:1",
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palace": "thien_di",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE2_TRIO_SUPSET_AND_SUPBR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPBR/1#SUP-BR",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 5,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:loc_ton:tu_tuc:1",
+      "cell": "loc_ton:tu_tuc",
+      "starId": "loc_ton",
+      "palace": "tu_tuc",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [
+          "MDC-SUPCTX/1#SUP-ZONE"
+        ],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 3,
+        "liveUnresolvedCount": 3,
+        "simulatedParityCount": 3,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:dien_trach:1",
+      "cell": "van_xuong:dien_trach",
+      "starId": "van_xuong",
+      "palace": "dien_trach",
+      "batchId": "tier1-supset-batch-de",
+      "tier1Subgroup": "DE1_SUPSET_ONLY_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPSET/1#SUP-JI"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 5,
+        "liveUnresolvedCount": 5,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": [
+          {
+            "unitId": "P2:van_xuong:dien_trach:1",
+            "controlKey": "tamPhuongUnresolved",
+            "sequentialStatus": "UNRESOLVED",
+            "kleeneOutcome": "DOES_NOT_APPLY",
+            "kleeneReasonCodes": [
+              "HOI_OUTSIDE_HOST",
+              "SUP_EX1_ADVERSE_TAIL_IN_HOST"
+            ]
+          }
+        ]
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "LEGACY_SYSTEM_ATTRIBUTION_PHRASE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:thien_hu:menh:1",
+      "cell": "thien_hu:menh",
+      "starId": "thien_hu",
+      "palace": "menh",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "rightsEntryId": "WS-CONTRIB",
+        "rightsConflictSummary": "Wikisource CC BY-SA 4.0 / GFDL notice & share-alike scope unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:thien_hu:phu_mau:1",
+      "cell": "thien_hu:phu_mau",
+      "starId": "thien_hu",
+      "palace": "phu_mau",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "rightsEntryId": "WS-CONTRIB",
+        "rightsConflictSummary": "Wikisource CC BY-SA 4.0 / GFDL notice & share-alike scope unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:thien_khoc:menh:1",
+      "cell": "thien_khoc:menh",
+      "starId": "thien_khoc",
+      "palace": "menh",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "rightsEntryId": "WS-CONTRIB",
+        "rightsConflictSummary": "Wikisource CC BY-SA 4.0 / GFDL notice & share-alike scope unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:thien_khoc:phu_mau:1",
+      "cell": "thien_khoc:phu_mau",
+      "starId": "thien_khoc",
+      "palace": "phu_mau",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K1_KHOC_HU_PAIR_CLEAN_J1",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "verifiedDiskLfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "rightsEntryId": "WS-CONTRIB",
+        "rightsConflictSummary": "Wikisource CC BY-SA 4.0 / GFDL notice & share-alike scope unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 4,
+        "liveUnresolvedCount": 4,
+        "simulatedParityCount": 4,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [],
+        "editorialPrecheckStatus": "PASS_PRECHECK",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:van_khuc:huynh_de:1",
+      "cell": "van_khuc:huynh_de",
+      "starId": "van_khuc",
+      "palace": "huynh_de",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 7,
+        "liveUnresolvedCount": 7,
+        "simulatedParityCount": 7,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "INTERNAL_RULESET_META_WORDING",
+          "STAR_SELF_MISNAME_IN_EXCLUSION",
+          "CONDITION_OVERCLAIMS_TAM_PHUONG_VS_HOST_PREDICATE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    },
+    {
+      "unitId": "P2:van_xuong:huynh_de:1",
+      "cell": "van_xuong:huynh_de",
+      "starId": "van_xuong",
+      "palace": "huynh_de",
+      "batchId": "tier1-supgrp-batch-k",
+      "tier1Subgroup": "K2_XUONG_KHUC_PAIR_CLEAN_J2",
+      "sourceAudit": {
+        "sourceId": "TOAN_THU_J2",
+        "sourcePath": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "verifiedDiskLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "rightsEntryId": "IZ-TRANSCRIPTION",
+        "rightsConflictSummary": "iztro MIT vs ©2025 transcription notice conflict unresolved",
+        "authenticatedSourceEvidence": false,
+        "reproducibleTranscription": true,
+        "policyEligibleUponAdoption": true,
+        "unresolvedSourceAuthenticity": true,
+        "unresolvedRightsOrLicensing": true,
+        "independentEditorialApproval": false
+      },
+      "semanticAudit": {
+        "requiredDecisions": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "predicateLeafDecisionKeys": [
+          "MDC-SUPCTX/1#SUP-EX1",
+          "MDC-SUPCTX/1#SUP-ZONE",
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "unusedRequiredDecisions": [],
+        "unlistedRequiredDecisions": [],
+        "controlCount": 7,
+        "liveUnresolvedCount": 7,
+        "simulatedParityCount": 7,
+        "kleeneDivergences": []
+      },
+      "editorialAudit": {
+        "validPublicEditorial": true,
+        "rightsWordingHit": false,
+        "personalPredictionHits": [],
+        "flags": [
+          "INTERNAL_RULESET_META_WORDING",
+          "CONDITION_OVERCLAIMS_TAM_PHUONG_VS_HOST_PREDICATE"
+        ],
+        "editorialPrecheckStatus": "REVISION_RECOMMENDED_BEFORE_GEMINI_SUBMISSION",
+        "officialGeminiReviewStatus": "REVIEW_NOT_PERFORMED_AWAITING_OWNER_ADOPTION"
+      }
+    }
+  ],
+  "packageSha256": "559901c22813c9287263926f79d7c3195cb2f8e31c6ed606dabc2aebddd8fab7"
+}
