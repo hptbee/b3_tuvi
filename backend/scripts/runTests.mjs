@@ -47,6 +47,7 @@ export const unitTests = [
     // Supporting contract runtime & staged Tier-1 activation readiness (INERT):
     'test/supportingTier1ActivationReadiness.test.mjs',
     'test/supportingWave10Tier1Readiness.test.mjs',
+    'test/supportingWave11ReadinessAudit.test.mjs',
     'test/supportingSupSetSupGrpHooks.test.mjs',
     'test/supportingSupCtxRuntimeHook.test.mjs',
     'test/supportingQ1AndS4DecisionSpecs.test.mjs',
