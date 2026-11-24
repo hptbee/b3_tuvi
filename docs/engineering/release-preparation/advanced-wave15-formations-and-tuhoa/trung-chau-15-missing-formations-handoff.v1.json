@@ -39,7 +39,7 @@
       "non_match": 15,
       "restoration_mitigation_hit": 1
     },
-    "totalMathematicalProofsAndInvariants": 14,
+    "totalMathematicalProofsAndInvariants": 15,
     "exhaustiveProofCheckCountsAllZero": {
       "combo41_ma_kinh_same": 0,
       "combo41_da_at_ngo": 0,
@@ -51,8 +51,7 @@
       "combo62_dong_luong_same_ty_hoi": 0,
       "combo31_khong_kiep_same_dan_than": 0,
       "combo51_hoacai_co_qua_same": 0
-    },
-    "mathematicalImpossibilityProofsCount": 15
+    }
   },
   "part1ForensicInvestigations": {
     "bug1_combo41PriorityListOmission": {
@@ -5090,10 +5089,13 @@
           "proofMethod": "From tuviRing (Thiên Đồng = wrap(tv - 5)) and phuRing (Tham Lang = wrap(20 - tv)), (Tham - Đồng) ≡ 25 - 2*tv ≡ 1 - 2*tv (mod 12), which is ALWAYS ODD and never 0 (mod 12). Exhaustively verified 0/12 orbits."
         },
         {
-          "proofId": "PROOF_COMBO41_DUONG_HOA_TUMO_FORCED_TPTC_KHONG_KIEP",
-          "statement": "In tuviRules.mjs, kinh_duong + hoa_tinh co-residing in a Tu Mo Menh palace {2,5,8,11} with ZERO dia_khong and ZERO dia_kiep across all Tam Phuong Tu Chinh palaces occurs in 0 / 518,400 charts (0 / 60 Tu Mo Duong-Hoa skeletons).",
-          "algebraicProof": "kinh_duong occupies Tu Mo {2,5,8,11} (all === 2 mod 3) only on Yin stems {1,3,5,7,9}, which pair exclusively with Yin year branches {2,4,6,8,10,12}. For every Yin year branch, hoaStart in {4 (Mao), 10 (Dau)} === 1 (mod 3). Thus hoaPos = fixChi(hoaStart +/- (hour-1)) === 2 (mod 3) forces (hour-1) !== 0 (mod 3). Because dia_khong = fixChi(12-(hour-1)) and dia_kiep = fixChi(12+(hour-1)), (hour-1) !== 0 (mod 3) forces one of {dia_khong, dia_kiep} to land on === 2 (mod 3) = Tu Mo {2,5,8,11}, which IS the exact Tam Phuong Tu Chinh set of any Tu Mo Menh palace. Consequently, W1 F:163 Duong-Hoa breakingConditions must scope Khong/Kiep to host palace (or allow restoration over forced lateral TPTC Khong/Kiep).",
-          "exhaustiveCount": "0 / 60 Tu Mo Duong-Hoa skeletons (0 / 518,400 full charts)"
+          "proofId": "PROOF_COMBO41_DUONG_HOA_TUMO_FORCED_AXIS_KHONG_KIEP",
+          "clause": "W1 F:163 羊火同宮 at Tu Mo {2,5,8,11} with zero dia_khong/dia_kiep across Menh/Opposite axis (hence TPTC)",
+          "sexagenaryMatches": 0,
+          "sexagenaryTotal": 60,
+          "proofMethod": "EXHAUSTIVE_SEXAGENARY_AND_MOD2_MOD3_PARITY_PROOF",
+          "statement": "In tuviRules.mjs, kinh_duong + hoa_tinh co-residing in a Tu Mo Menh palace {2,5,8,11} with ZERO dia_khong and ZERO dia_kiep across the Menh/Opposite axis (and therefore across Tam Phuong Tu Chinh) occurs in 0 / 60 Tu Mo Duong-Hoa skeletons (0 / 518,400 charts).",
+          "algebraicProof": "kinh_duong occupies Tu Mo {2,5,8,11} (all === 2 mod 3) only on Yin stems {1,3,5,7,9}, which pair exclusively with Yin year branches {2,4,6,8,10,12}. For every Yin year branch, hoaStart in {4 (Mao), 10 (Dau)} is EVEN (=== 0 mod 2) and === 1 (mod 3). For hoaPos = fixChi(hoaStart +/- k) to equal kinhPos (where k = hour - 1), k shares kinhPos parity (mod 2) and satisfies k !== 0 (mod 3). Because 12 === 0 (mod 2) and 12 === 0 (mod 3), both dia_khong = fixChi(12 - k) and dia_kiep = fixChi(12 + k) share kinhPos parity (mod 2), and exactly one of them is === 2 (mod 3). The unique branches === 2 (mod 3) sharing kinhPos parity are {kinhPos, opposite(kinhPos)} ({2,8} Suu/Mui for even kinhPos; {5,11} Thin/Tuat for odd kinhPos). Thus 100% (60/60) of Tu Mo Duong-Hoa charts place dia_khong or dia_kiep directly on the Menh/Opposite axis (subset of TPTC). Consequently, W1 F:163 Duong-Hoa breakingConditions must scope Khong/Kiep to host Menh (or allow restoration over forced opposite-axis Khong/Kiep)."
         }
       ],
       "liveEngineCastWitnesses": [
@@ -5321,7 +5323,7 @@
               ]
             }
           },
-          "verificationNote": "Clean host-palace COMBO_41A_W1_F163 Duong-Hoa witness: kinh_duong + hoa_tinh co-resident in Tu Mo Menh (Mui) with ZERO host dia_khong/dia_kiep/hoa_ky; lateral TPTC dia_kiep at Tuat is mathematically forced in 60/60 (100%) Tu Mo Duong-Hoa charts because Yin year hoaStart in {4,10} === 1 (mod 3) requires hour-1 !== 0 (mod 3), placing one of {dia_khong, dia_kiep} into Tu Mo {2,5,8,11} (see PROOF_COMBO41_DUONG_HOA_TUMO_FORCED_TPTC_KHONG_KIEP)."
+          "verificationNote": "Clean host-palace COMBO_41A_W1_F163 Duong-Hoa witness: kinh_duong + hoa_tinh co-resident in Tu Mo Menh (Mui) with ZERO host dia_khong/dia_kiep/hoa_ky; opposite-palace dia_khong at Suu(2) (Thien Di) is mathematically forced onto the Menh/Opposite axis in 60/60 (100%) Tu Mo Duong-Hoa charts by mod-2 parity + mod-3 congruence (see PROOF_COMBO41_DUONG_HOA_TUMO_FORCED_AXIS_KHONG_KIEP)."
         },
         {
           "role": "breaking_condition_hit",
@@ -10752,5 +10754,5 @@
       ]
     }
   ],
-  "packageSha256": "e926b117bd19397350aa043b498d6bbadb1cd1209a715c7f1c5ef0245b99593d"
+  "packageSha256": "d2ad81582201f99b3efd21ca9955f06098559dbc56efe16c14d12655d00bac99"
 }

@@ -1,7 +1,7 @@
 # Wave 15 Workstream C — The 15 Missing Trung Châu Formations & Forensic Closure (Anti 3 Handoff)
 
 > **Governance Lock (`PRIVATE` / `WITHHELD` — Zero Formation Activation):**
-> - Machine-verified backing artifact: [`trung-chau-15-missing-formations-handoff.v1.json`](trung-chau-15-missing-formations-handoff.v1.json) (`packageSha256 = e926b117bd19397350aa043b498d6bbadb1cd1209a715c7f1c5ef0245b99593d`).
+> - Machine-verified backing artifact: [`trung-chau-15-missing-formations-handoff.v1.json`](trung-chau-15-missing-formations-handoff.v1.json) (`packageSha256 = d2ad81582201f99b3efd21ca9955f06098559dbc56efe16c14d12655d00bac99`).
 > - Consumes PR `#924` ([`formations-hardening-audit.v1.json`](../../research-wave14/trung-chau-formations-hardening/formations-hardening-audit.v1.json)) on `9c8bb9b14b79d2c9b988870e53ffe298eb4a8def`. Zero edits to `backend/src/**` or `backend/private/**`; `0` formations activated; `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`.
 
 ---
