@@ -4,6 +4,7 @@
 import { types } from 'node:util';
 import starStatus from '../../src/data/starStatus.json' with { type: 'json' };
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { normalizeChi } from '../../src/engine/starNames.js';
@@ -510,12 +511,54 @@ function placedBranchesOf(chart, starId) {
 }
 
 function readBirthStemIndex(chart, provenance) {
-    if (provenance && safeOwn(provenance, 'lunarYearUncertain').value === true) {
+    if (
+        provenance &&
+        (safeOwn(provenance, 'lunarYearUncertain').value === true ||
+            safeOwn(provenance, 'calendarBoundaryUncertain').value === true)
+    ) {
         return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    if (safeOwn(chart, 'calendarBoundaryUncertain').value === true || safeOwn(chart, 'lunarYearUncertain').value === true) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const calProp = safeOwn(chart, 'calendar');
+    if (
+        calProp.ok &&
+        calProp.present &&
+        calProp.value &&
+        typeof calProp.value === 'object' &&
+        !hasAnyAccessorOrForbiddenKey(calProp.value) &&
+        safeOwn(calProp.value, 'certainty').value === 'BOUNDARY_UNCERTAIN'
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const inpProp = safeOwn(chart, 'input');
+    if (
+        inpProp.ok &&
+        inpProp.present &&
+        inpProp.value &&
+        typeof inpProp.value === 'object' &&
+        !types.isProxy(inpProp.value) &&
+        !Array.isArray(inpProp.value) &&
+        !hasAnyAccessorOrForbiddenKey(inpProp.value)
+    ) {
+        const y = safeOwn(inpProp.value, 'year').value;
+        const m = safeOwn(inpProp.value, 'month').value;
+        const d = safeOwn(inpProp.value, 'day').value;
+        if (Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) && isB3LunarYearUncertain({ year: y, month: m, day: d })) {
+            return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
     }
     const lunarProp = safeOwn(chart, 'lunar');
     if (!lunarProp.ok || !lunarProp.present || !lunarProp.value || typeof lunarProp.value !== 'object' || hasAnyAccessorOrForbiddenKey(lunarProp.value)) {
         return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
+    }
+    if (
+        safeOwn(lunarProp.value, 'lunarYearUncertain').value === true ||
+        safeOwn(lunarProp.value, 'yearBoundaryUncertain').value === true ||
+        safeOwn(lunarProp.value, 'calendarBoundaryUncertain').value === true
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const canIdxProp = safeOwn(lunarProp.value, 'canIndex');
     if (!canIdxProp.ok || !Number.isInteger(canIdxProp.value) || canIdxProp.value < 0 || canIdxProp.value >= THIEN_CAN.length) {

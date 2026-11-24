@@ -483,6 +483,7 @@ function validateAndIndexChart(chart) {
     }
 
     const branchSeen = new Set();
+    const functionSeen = new Set();
     const byBranch = new Map();
     const starBranches = new Map();
     const tuHoaInstances = [];
@@ -491,13 +492,19 @@ function validateAndIndexChart(chart) {
         if (!isPlainRecord(palace) || !Number.isInteger(palace.branchId) || palace.branchId < 1 || palace.branchId > 12) {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
         }
-        if (branchSeen.has(palace.branchId) || !FUNCTION_ID_SET.has(palace.functionId) || !Array.isArray(palace.stars)) {
+        if (
+            branchSeen.has(palace.branchId)
+            || !FUNCTION_ID_SET.has(palace.functionId)
+            || functionSeen.has(palace.functionId)
+            || !Array.isArray(palace.stars)
+        ) {
             return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
         }
         if (typeof palace.isTuan !== 'boolean' || typeof palace.isTriet !== 'boolean') {
             return { ok: false, reasonCode: 'MARKER_PLACEMENT_MISSING', blockingContracts: ['SP-01'] };
         }
         branchSeen.add(palace.branchId);
+        functionSeen.add(palace.functionId);
         byBranch.set(palace.branchId, palace);
 
         for (const star of palace.stars) {
@@ -549,6 +556,27 @@ function validateAndIndexChart(chart) {
     const castingErr = runtimeCastingProblem({ canIndex, carriers: syntheticCarriers });
     if (castingErr !== null) {
         return { ok: false, reasonCode: castingErr, blockingContracts: ['D-3'] };
+    }
+
+    const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
+    const thanPalaces = chart.palaces.filter((p) => p.isThan === true);
+    if (!menhPalace || thanPalaces.length > 1) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
+    const thanPalace = thanPalaces.length === 1 ? thanPalaces[0] : null;
+    if (
+        chart.thanPalaceId !== undefined
+        && chart.thanPalaceId !== null
+        && (!thanPalace || String(thanPalace.id ?? thanPalace.branchId) !== String(chart.thanPalaceId))
+    ) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
+    }
+    if (
+        chart.menhPalaceId !== undefined
+        && chart.menhPalaceId !== null
+        && String(menhPalace.id ?? menhPalace.branchId) !== String(chart.menhPalaceId)
+    ) {
+        return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
     }
 
     const tuViBranches = starBranches.get('tu_vi') ?? [];
@@ -929,15 +957,19 @@ export function evaluateTrungChauFormationState(rawChart, rawTargetPalaceOrBranc
         });
     }
 
-    const hasTaiAmGiapAn = zc.targetIds.has('thien_tuong')
-        && ((zc.m1Ids.has('hoa_loc') && zc.p1Ids.has('thien_luong'))
-            || (zc.p1Ids.has('hoa_loc') && zc.m1Ids.has('thien_luong')));
+    // Reconciled with WF12-08 (`wave12FormationsExt.js`) & `sixty-star-systems-conditional-semantics.json:563,932`:
+    // phuRing permanently seats Cự Môn at m1 (-1) and Thiên Lương at p1 (+1) around Thiên Tướng; Tài Ấm Giáp Ấn holds
+    // via split-flanking (m1 hoa_loc/loc_ton + p1 thien_luong) or +1 co-resident (p1 thien_luong + hoa_loc/loc_ton).
+    const taiAmSplit = zc.p1Ids.has('thien_luong') && (zc.m1Ids.has('hoa_loc') || zc.m1Ids.has('loc_ton'));
+    const taiAmAdjacentCoResident = zc.p1Ids.has('thien_luong') && (zc.p1Ids.has('hoa_loc') || zc.p1Ids.has('loc_ton'));
+    const hasTaiAmGiapAn = zc.targetIds.has('thien_tuong') && (taiAmSplit || taiAmAdjacentCoResident);
     if (hasTaiAmGiapAn) {
+        const taiStars = ['hoa_loc', 'loc_ton'].filter((id) => zc.m1Ids.has(id) || zc.p1Ids.has(id));
         catalysts.push({
             catalystId: 'TAI_AM_GIAP_AN',
             category: 'THIEN_TUONG_FLANK',
-            starIds: ['hoa_loc', 'thien_luong'],
-            zone: 'flank_split',
+            starIds: uniqueOrdered([...taiStars, 'thien_luong']),
+            zone: taiAmSplit ? 'flank_split' : 'flank_adjacent_co_resident',
         });
     }
 

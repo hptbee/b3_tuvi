@@ -252,7 +252,7 @@ const FIXED_PRIVATE_DEFECTS = [
         category: 'DEAD_RESCUE_STATE_AND_MISSING_BIEN_WITNESS',
         affectedFormations: ['WF12-01'],
         rootCause: 'WF12-01 checked targetLucSat === 0 && tptcLucSat === 1 inside activeBreakers.length > 0 (which requires targetLucSat > 0 || tptcLucSat >= 2 || hoa_ky), making CUU_GIAI_RESTORED boolean-contradictory dead code; BIEN_CACH also lacked an ENGINE_CAST witness.',
-        fixApplied: 'Permitted RST_TA_HUU_LOC_CONTAINMENT when Tả+Hữu and Lộc contain either 1 non-Không-Kiếp target Sát (with 0 external Sát) or 2 external lateral Sát (with 0 target Sát) and zero Hóa Kỵ, preserving bothBreakAndRescuePreserved; added W14-01-RST and W14-01-BIEN ENGINE_CAST witnesses.',
+        fixApplied: 'Permitted RST_TA_HUU_LOC_CONTAINMENT when Tả+Hữu and Lộc contain either 1 non-Không-Kiếp target Sát (with 0 external Sát) or 2 external lateral Sát (excluding dual Địa Không + Địa Kiếp in TPTC, with 0 target Sát) and zero Hóa Kỵ, preserving bothBreakAndRescuePreserved; added W14-01-RST and W14-01-BIEN ENGINE_CAST witnesses.',
         regressionWitnessIds: ['W14-01-RST', 'W14-01-BIEN'],
     },
     {
@@ -287,17 +287,17 @@ const FIXED_PRIVATE_DEFECTS = [
         modulePath: 'backend/private/trungChau60/wave12FormationsExt.js',
         category: 'BREAKER_PRECEDENCE_AND_KHOA_SAT_CLAUSE',
         affectedFormations: ['WF12-06', 'WF12-07'],
-        rootCause: 'WF12-06 pushed BRK_01_LUC_SAT on tptcLucSat >= 2 without routing to PHA_CACH_BROKEN (masking the locMap theorem that Bính/Mậu always forces Kình+Đà onto Tý/Ngọ); WF12-07 dropped BRK_01_LUC_SAT when BRK_02_HOA_KY fired and omitted tptcLucSat >= 2 and W1 F:68 Hóa Khoa co-resident with Không/Kiếp/Dương/Đà.',
-        fixApplied: 'Routed tptcLucSat >= 2 to PHA_CACH_BROKEN in WF12-06 (reconciling W12-06-COND to clean 1979-06-07 12:00), preserved both BRK_01_LUC_SAT and BRK_02_HOA_KY in WF12-07, and encoded W1 F:68 Hóa Khoa co-resident Sát break.',
+        rootCause: 'WF12-06 pushed BRK_01_LUC_SAT on tptcLucSat >= 2 and BRK_07_BINH_MAU_STEM_ADVERSE on isBinhMau without routing activeBreakers.length > 0 / tptcLucSat >= 2 / isBinhMau to PHA_CACH_BROKEN (masking the locMap theorem that Bính/Mậu always forces Kình+Đà onto Tý/Ngọ); WF12-07 dropped BRK_01_LUC_SAT when BRK_02_HOA_KY fired and omitted tptcLucSat >= 2 and W1 F:68 Hóa Khoa co-resident with Không/Kiếp/Dương/Đà.',
+        fixApplied: 'Routed isBinhMau || activeBreakers.length > 0 || tptcLucSat >= 2 to PHA_CACH_BROKEN in WF12-06 (reconciling W12-06-COND to clean 1979-06-07 12:00), preserved both BRK_01_LUC_SAT and BRK_02_HOA_KY in WF12-07, and encoded W1 F:68 Hóa Khoa co-resident Sát break.',
         regressionWitnessIds: ['W14-06-BINH-FORCED-BRK'],
     },
     {
         defectId: 'DEF-W14-07',
-        modulePath: 'backend/private/trungChau60/wave12FormationsExt.js',
+        modulePath: 'backend/private/trungChau60/wave12FormationsExt.js, backend/private/trungChau60/formationStatesAndVariants.js',
         category: 'FLANK_CO_RESIDENCE_D3_CANH_AND_EMPTY_BREAKER_ARRAY',
-        affectedFormations: ['WF12-08'],
-        rootCause: 'WF12-08 omitted p1 Thiên Lương co-hosting Hóa Lộc in taiAmFlank, trusted RUNTIME_ENGINE on Canh where Ming W1 assigns Hóa Kỵ to Thiên Tướng (D-3), rescued irreversible target Hóa Kỵ / multi-Sát collapses, and emitted PHA_CACH_BROKEN with empty activeBreakers on unflanked Thiên Tướng.',
-        fixApplied: 'Added p1 Thiên Lương + Hóa Lộc co-residency to taiAmFlank, gated NAM_PHAI_W1 on Canh stem to UNRESOLVED (D-3), blocked rescue on target Hóa Kỵ or >=2 target Sát, and populated BRK_01_LUC_SAT / BRK_02_HOA_KY on unflanked breaks.',
+        affectedFormations: ['WF12-08', 'GENERIC_60_SYSTEM_STATE_MACHINE'],
+        rootCause: 'WF12-08 and formationStatesAndVariants.js omitted p1 Thiên Lương co-hosting Hóa Lộc/Lộc Tồn in Tài Ấm Giáp Ấn, WF12-08 trusted RUNTIME_ENGINE on Canh where Ming W1 assigns Hóa Kỵ to Thiên Tướng (D-3), rescued irreversible target Hóa Kỵ / multi-Sát collapses, and emitted PHA_CACH_BROKEN with empty activeBreakers on unflanked Thiên Tướng.',
+        fixApplied: 'Reconciled p1 Thiên Lương + Hóa Lộc/Lộc Tồn co-residency alongside split m1 Lộc + p1 Thiên Lương across both modules, gated NAM_PHAI_W1 on Canh stem to UNRESOLVED (D-3), blocked rescue on target Hóa Kỵ or >=2 target Sát, and populated BRK_01_LUC_SAT / BRK_02_HOA_KY on unflanked breaks.',
         regressionWitnessIds: ['W14-08-CANH-W1-D3', 'W14-08-LUONG-CO-LOC', 'W14-08-UNFLANKED-BRK'],
     },
     {
@@ -305,8 +305,8 @@ const FIXED_PRIVATE_DEFECTS = [
         modulePath: 'backend/private/trungChau60/wave12FormationsExt.js',
         category: 'ANCHOR_SCOPE_FALSE_POSITIVE_AND_LOC_KY_TAM_HOP_BREAK',
         affectedFormations: ['WF12-09', 'WF12-10', 'WF12-11'],
-        rootCause: 'WF12-09 checked global luminary positions without verifying Thái Dương/Thái Âm in anchor TPTC; WF12-10 bypassed breakers when Tử Vi had Tả/Hữu + target Không/Kiếp/Kỵ without Tứ Hóa on Tử Vi; WF12-11 missed W1 C:75 Hóa Kỵ co-residing with Lộc in lateral Tam Hợp wings.',
-        fixApplied: 'Required luminary presence in anchor TPTC for WF12-09, triggered hung breakers on any target hung star in WF12-10 while restricting rescue to a single non-Không/Kiếp/Kỵ star, and checked lateral Tam Hợp Lộc+Kỵ co-residence in WF12-11.',
+        rootCause: 'WF12-09 checked global luminary positions without verifying Thái Dương/Thái Âm in anchor TPTC; WF12-10 bypassed breakers when Tử Vi had Tả/Hữu + target Không/Kiếp/Kỵ without Tứ Hóa on Tử Vi; WF12-11 missed W1 C:75 Hóa Kỵ co-residing with Lộc in lateral Tam Hợp wings and allowed opposite Phá Quân to mask target Lục Sát.',
+        fixApplied: 'Required luminary presence in anchor TPTC for WF12-09, triggered hung breakers on any target hung star in WF12-10 while restricting rescue to a single non-Không/Kiếp/Kỵ star, and checked lateral Tam Hợp Lộc+Kỵ co-residence plus target Lục Sát preservation ahead of opposite Phá Quân in WF12-11.',
         regressionWitnessIds: ['W14-09-NON-LUM-NEG', 'W14-11-TAMHOP-LOC-KY-BRK'],
     },
     {
@@ -340,10 +340,10 @@ const FIXED_PRIVATE_DEFECTS = [
         defectId: 'DEF-W14-12',
         modulePath: 'backend/private/formationsV3Ext/evaluateExt.js, backend/private/formationsV3Ext/operatorsGatedExt.js, backend/private/formationsV3Ext/operatorsBasicExt.js',
         category: 'D1_D3_GATE_LEAK_THAN_ID_AND_B3_YEAR_BOUNDARY',
-        affectedFormations: ['TRUSTED_FORMATIONS_V3_TPB_ENVELOPE', 'EXT_01_THAN_TARGET', 'EXT_04_BIRTH_STEM'],
-        rootCause: 'evaluateFormationThanhPhaBienV3Ext granted MIEU_VUONG_HOST_STRENGTH rescue when d1BrightnessActive === false and trusted RUNTIME_ENGINE Tứ Hóa carriers on disputed stems (Canh/Tân/Nhâm) when d3TuHoaActive === false; operatorsGatedExt.js omitted chart.thanPalaceId consistency checks on target=than; operatorsBasicExt.js omitted isB3LunarYearUncertain(chart.input) in extractBirthStemFact.',
-        fixApplied: 'Gated MIEU_VUONG_HOST_STRENGTH on authGates.d1BrightnessActive === true, flagged D-3 and failed closed to UNRESOLVED when disputed profile carriers touch the anchor triad under closed D-3, enforced thanPalaceId agreement in operatorsGatedExt.js, and enforced isB3LunarYearUncertain(chart.input) + sourceAuthentication/rights spoof guards in operatorsBasicExt.js.',
-        regressionWitnessIds: ['TPB-D1-BRIGHTNESS-RESCUE-GATED', 'TPB-D3-DISPUTED-CARRIER-GATED', 'EXT01-THAN-ID-MISMATCH', 'EXT04-B3-YEAR-UNCERTAIN'],
+        affectedFormations: ['TRUSTED_FORMATIONS_V3_TPB_ENVELOPE', 'EXT_01_THAN_TARGET', 'EXT_04_BIRTH_STEM', 'EXT_05_TU_HOA_ON_STAR'],
+        rootCause: 'evaluateFormationThanhPhaBienV3Ext granted MIEU_VUONG_HOST_STRENGTH rescue when d1BrightnessActive === false and trusted RUNTIME_ENGINE Tứ Hóa carriers on disputed stems (Canh/Tân/Nhâm) when d3TuHoaActive === false; operatorsGatedExt.js omitted chart.thanPalaceId consistency checks on target=than and omitted isB3LunarYearUncertain(chart.input) in readBirthStemIndex; operatorsBasicExt.js omitted isB3LunarYearUncertain(chart.input) in extractBirthStemFact.',
+        fixApplied: 'Gated MIEU_VUONG_HOST_STRENGTH on authGates.d1BrightnessActive === true, flagged D-3 and isolated disputed RUNTIME_ENGINE hoa_ky from offendingStars/adverseSignals while keeping definite non-Tứ-Hóa anchor Lục Sát BROKEN under closed D-3, enforced thanPalaceId agreement in operatorsGatedExt.js, and enforced isB3LunarYearUncertain(chart.input) + sourceAuthentication/rights spoof guards across operatorsGatedExt.js and operatorsBasicExt.js.',
+        regressionWitnessIds: ['TPB-D1-BRIGHTNESS-RESCUE-GATED', 'TPB-D3-DISPUTED-CARRIER-GATED', 'EXT01-THAN-ID-MISMATCH', 'EXT04-B3-YEAR-UNCERTAIN', 'EXT05-B3-YEAR-UNCERTAIN'],
     },
 ];
 
@@ -375,10 +375,10 @@ const ANTI1_READ_ONLY_FINDINGS = [
         readOnlyFilePaths: [
             'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L61-L68',
             'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L93',
-            'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L139-L148',
+            'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L116-L127',
         ],
         ownerWorkstream: 'Anti 1 (Core formationsV3 Catalog V2)',
-        summary: 'FD-V05A/B & FD-V38A include unreachable branch-conjuncts (Mệnh=Sửu with Sun@Tý + Moon@Hợi violates (Sun+Moon) ≡ 4 mod 12 -> 0/518,400 charts); FD-V48A/B encode literal W1 flank_split(kinh_duong, liem_trinh) around thien_tuong/quoc_an (0/518,400 charts); FD-V12B restricts Mệnh to ["Sửu"] instead of ["Sửu", "Mùi"] vs phu-giai/83.',
+        summary: 'FD-V05A/B (L61/L71-75) & FD-V38A (L66/L116-119; sibling FD-V38B at L67/L120-122 narrows to opposite-only) include unreachable branch-conjuncts (Mệnh=Sửu with Sun@Tý + Moon@Hợi violates (Sun+Moon) ≡ 4 mod 12 -> 0/518,400 charts); FD-V48A/B (L68/L123-127) encode literal W1 flank_split(kinh_duong, liem_trinh) around thien_tuong/quoc_an (0/518,400 charts); FD-V12B (L93) restricts Mệnh to ["Sửu"] instead of ["Sửu", "Mùi"] vs phu-giai/83.',
         reproduction: 'Across all 12 Tử Vi orbits, Sun@Tý (tv=4) forces Moon@Thìn (not Hợi), and Liêm Trinh (tuviRing offset 8) never sits adjacent to Thiên Tướng or Quốc Ấn with Kình Dương on the opposite flank.',
         recommendedFixForAnti1: 'Retain literal W1 0/518,400 impossibility witness notes on FD-V05A/FD-V38A/FD-V48A, add ["Sửu", "Mùi"] to FD-V12B condition after re-pinning passage/review metadata under D-2, and avoid promoting unreachable clauses without explicit Owner D-2 tie-break.',
     },
@@ -638,22 +638,41 @@ export function buildWave14AuditArtifact() {
         .map((rEntry) => {
             const comboId = rEntry.combinationId;
             const pSpec = predSpecByCombo.get(comboId) ?? null;
-            let gapClassification = pSpec?.auditVerdict ?? rEntry?.status ?? 'UNRESOLVED';
-            let blockingGatesAndReasons = [...(pSpec?.blockingContracts ?? [])];
-            let anti2HandoffNote = pSpec?.disputeNotes ?? rEntry?.notes ?? 'Requires primary source verification.';
+            const blockedLeaves = [...(pSpec?.astMapping?.blockedLeaves ?? [])];
+            const requiredNewOps = [...(pSpec?.astMapping?.requiredNewOps ?? [])];
+            const groundingAndGeometryAudit = pSpec?.groundingAndGeometryAudit ?? null;
+            const thanhCachPredicateSummary = pSpec?.thanhCach?.summary ?? null;
+
+            let gapClassification = pSpec?.disposition ?? rEntry.decision ?? 'UNRESOLVED';
+            let blockingGatesAndReasons = [...blockedLeaves, ...requiredNewOps];
+            let anti2HandoffNote = pSpec
+                ? `${groundingAndGeometryAudit ?? ''} ${thanhCachPredicateSummary ?? ''}`.trim()
+                : (rEntry.limitations ?? []).join(' ');
 
             if (comboId === 'combo_41') {
                 gapClassification = 'DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT';
                 blockingGatesAndReasons = ['D-1', 'D-2', 'PASSAGE_DIGEST_MISMATCH_4e4678d3'];
                 anti2HandoffNote =
-                    'Omitted from classical-formations-predicates-v2 priority1Unencoded26 (where 36 V3 + 26 P1A summed to 62 instead of 63). Current B3 combo_41 conflates Tứ Mộ Kình Dương Nhập Miếu (phu-giai/111) with Ngọ Mã Đầu Đới Tiễn (W1 C:108-109), and docs/knowledge/decisions/kinh-duong-nhap-mieu.json sourceDigest drifts from span.txt. Hand off to Anti 2 for split-combo primary span binding.';
+                    'Omitted from classical-formations-predicates-v2 priority1Unencoded26 (where 36 V3 + 26 P1A summed to 62 instead of 63). Current B3 combo_41 ("Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)") conflates Tứ Mộ Kình Dương Nhập Miếu (phu-giai/111) with Ngọ Mã Đầu Đới Tiễn (W1 C:108-109), and docs/knowledge/decisions/kinh-duong-nhap-mieu.json sourceDigest drifts from span.txt. Hand off to Anti 2 for split-combo primary span binding.';
+            }
+
+            if (!rEntry.combinationName || !gapClassification || !anti2HandoffNote) {
+                throw new Error(`INCOMPLETE_UNENCODED_GAP_ENTRY:${comboId}`);
             }
 
             return {
                 combinationId: comboId,
                 legacyName: rEntry.combinationName,
+                predicateSpecName: pSpec?.name ?? null,
+                researchDecision: rEntry.decision ?? null,
+                recommendedAction: rEntry.recommendedAction ?? null,
+                researchLimitations: [...(rEntry.limitations ?? [])],
                 gapClassification,
+                blockedLeaves,
+                requiredNewOps,
                 blockingGatesAndReasons,
+                groundingAndGeometryAudit,
+                thanhCachPredicateSummary,
                 encodedInWave14: false,
                 zeroInventedRules: true,
                 ownerHandoffTarget:

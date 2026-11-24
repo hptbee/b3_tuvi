@@ -22,7 +22,7 @@ import { BRIGHTNESS_LEAF_CONTRACT, MARKER_LEAF_CONTRACT } from '../../src/knowle
 import { FORMATION_DEFINITIONS_V1 } from '../../src/knowledge/semantics/formationsV3/definitions.js';
 import { FORMATION_DEFINITIONS_CATALOG_V1, TRUSTED_FORMATION_DEFINITIONS } from '../../src/knowledge/semantics/formationsV3/catalogV1.js';
 import { FORMATION_CONFLICT_VARIANTS_V1, FORMATION_CAPTURES_V1 } from '../../src/knowledge/semantics/formationsV3/catalogV2.js';
-import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import { TU_HOA_SLOTS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import tuviRing from '../../src/data/tuviRing.json' with { type: 'json' };
 import phuRing from '../../src/data/phuRing.json' with { type: 'json' };
 import locMap from '../../src/data/locMap.json' with { type: 'json' };
@@ -1401,17 +1401,6 @@ function buildPalaceZone(indexed, palace) {
     };
 }
 
-function getD3DisputedCarriers(canIndex, starFilterSet) {
-    const diffs = [];
-    for (const slot of TU_HOA_SLOTS) {
-        const carriers = new Set(TU_HOA_PROFILE_IDS.map((pid) => tuHoaCarrier(pid, canIndex, slot)));
-        if (carriers.size > 1 && [...carriers].some((c) => starFilterSet.has(c))) {
-            diffs.push({ slot, carriers: [...carriers].sort(compareStrings) });
-        }
-    }
-    return diffs;
-}
-
 function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAnchor = null) {
     const key = def.formationKey;
     const menhZ = buildPalaceZone(indexed, anchorPalace);
@@ -1462,10 +1451,12 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             const singleTargetSatOnly = targetLucSat.length === 1 && tptcLucSat.length === 1;
             const dualExternalSatOnly = targetLucSat.length === 0 && tptcLucSat.length === 2;
             const noKhongKiepOnTarget = !menhZ.targetIds.has('dia_khong') && !menhZ.targetIds.has('dia_kiep');
+            const hasDualKhongKiepTptc = menhZ.tptcIds.has('dia_khong') && menhZ.tptcIds.has('dia_kiep');
             if (
                 hasTaHuuBoth
                 && hasLoc
                 && noKhongKiepOnTarget
+                && !hasDualKhongKiepTptc
                 && !menhZ.tptcIds.has('hoa_ky')
                 && (singleTargetSatOnly || dualExternalSatOnly)
             ) {
@@ -1667,7 +1658,7 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             res.state = 'UNRESOLVED';
             return res;
         }
-        if (targetLucSat.length > 0 || tptcLucSat.length >= 2 || menhZ.tptcIds.has('hoa_ky')) {
+        if (isBinhMau || res.activeBreakers.length > 0 || targetLucSat.length > 0 || tptcLucSat.length >= 2 || menhZ.tptcIds.has('hoa_ky')) {
             res.state = 'PHA_CACH_BROKEN';
         } else if (tamHoaTptc.length === 0) {
             res.tailClausesTriggered.push('MISSING_TAM_HOA_EMERGENCE');
@@ -1687,18 +1678,13 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         const tamHopOnly = TAM_HOA_IDS.every((id) => menhZ.tamHopIds.has(id));
         if (!tamHopOnly) res.tailClausesTriggered.push('TAIL_INCLUDES_OPPOSITE_PALACE_WING');
 
-        const d3Diffs = getD3DisputedCarriers(indexed.canIndex, new Set(
-            indexed.chart.palaces.flatMap((p) => p.stars.map((s) => s.starId))
-        ));
         if (indexed.canIndex === 6 || indexed.canIndex === 7 || indexed.canIndex === 8) {
             res.blockingContracts.push('D-3');
             res.reasonCodes.push('D3_DISPUTED_STEM_TAM_KY');
             if (indexed.canIndex === 8 && profileId === 'VUONG_DINH_CHI') {
                 res.reasonCodes.push('VUONG_REJECTS_TA_PHU_HOA_KHOA');
             }
-            if (d3Diffs.length > 0 || indexed.canIndex === 6 || indexed.canIndex === 7 || indexed.canIndex === 8) {
-                res.state = 'UNRESOLVED';
-            }
+            res.state = 'UNRESOLVED';
             return res;
         }
         if (indexed.canIndex === 4 && profileId === 'VUONG_DINH_CHI') {
@@ -1741,8 +1727,12 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
 
         const hinhKyFlank = (menhZ.m1Ids.has('hoa_ky') && (menhZ.p1Ids.has('thien_hinh') || menhZ.p1Ids.has('kinh_duong')))
             || (menhZ.p1Ids.has('hoa_ky') && (menhZ.m1Ids.has('thien_hinh') || menhZ.m1Ids.has('kinh_duong')));
-        const taiAmFlank = (menhZ.m1Ids.has('thien_luong') && (menhZ.p1Ids.has('hoa_loc') || menhZ.p1Ids.has('loc_ton') || menhZ.m1Ids.has('hoa_loc')))
-            || (menhZ.p1Ids.has('thien_luong') && (menhZ.m1Ids.has('hoa_loc') || menhZ.m1Ids.has('loc_ton') || menhZ.p1Ids.has('hoa_loc')));
+        // phuRing permanently places Cự Môn at m1 (-1) and Thiên Lương at p1 (+1) relative to Thiên Tướng.
+        // Reconciled with formationStatesAndVariants.js & sixty-star-systems-conditional-semantics.json:563,932:
+        //   - split-flanking (`flank_split`): m1 carries hoa_loc/loc_ton while p1 carries thien_luong
+        //   - +1 co-resident (`flank_adjacent_co_resident`): p1 carries thien_luong alongside hoa_loc/loc_ton (e.g., Nhâm Lương Lộc / Bính Đồng Lộc).
+        const taiAmFlank = menhZ.p1Ids.has('thien_luong')
+            && (menhZ.m1Ids.has('hoa_loc') || menhZ.m1Ids.has('loc_ton') || menhZ.p1Ids.has('hoa_loc') || menhZ.p1Ids.has('loc_ton'));
 
         if (hinhKyFlank) {
             res.activeBreakers.push('BRK_02_HINH_KY_GIAP_AN');
@@ -1871,7 +1861,15 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
         if (hasKyClash) {
             res.activeBreakers.push('BRK_04_LOC_PHUNG_XUNG_PHA');
             if (hasKhong) res.activeBreakers.push('BRK_05_HOA_KY_NHAP_KHONG');
+            if (targetLucSat.length > 0) res.activeBreakers.push('BRK_01_LUC_SAT');
             res.tailClausesTriggered.push('TAIL_W1_C75_CAT_XU_TANG_HUNG');
+            res.state = 'PHA_CACH_BROKEN';
+        } else if (targetLucSat.length > 0) {
+            res.activeBreakers.push('BRK_01_LUC_SAT');
+            if (hasPhaOpp) {
+                res.activeBreakers.push('BRK_04_PHA_QUAN_OPPOSITE');
+                res.tailClausesTriggered.push('TAIL_T1_PHA_QUAN_OPPOSITE_LOC');
+            }
             res.state = 'PHA_CACH_BROKEN';
         } else if (hasPhaOpp) {
             res.activeBreakers.push('BRK_04_PHA_QUAN_OPPOSITE');
@@ -1882,9 +1880,6 @@ function evaluateSingleProfile(def, indexed, profileId, anchorPalace, explicitAn
             } else {
                 res.state = 'PHA_CACH_CONDITIONAL';
             }
-        } else if (targetLucSat.length > 0) {
-            res.activeBreakers.push('BRK_01_LUC_SAT');
-            res.state = 'PHA_CACH_BROKEN';
         } else {
             res.state = 'THANH_CACH';
         }

@@ -112,7 +112,7 @@
         "WF12-01"
       ],
       "rootCause": "WF12-01 checked targetLucSat === 0 && tptcLucSat === 1 inside activeBreakers.length > 0 (which requires targetLucSat > 0 || tptcLucSat >= 2 || hoa_ky), making CUU_GIAI_RESTORED boolean-contradictory dead code; BIEN_CACH also lacked an ENGINE_CAST witness.",
-      "fixApplied": "Permitted RST_TA_HUU_LOC_CONTAINMENT when Tả+Hữu and Lộc contain either 1 non-Không-Kiếp target Sát (with 0 external Sát) or 2 external lateral Sát (with 0 target Sát) and zero Hóa Kỵ, preserving bothBreakAndRescuePreserved; added W14-01-RST and W14-01-BIEN ENGINE_CAST witnesses.",
+      "fixApplied": "Permitted RST_TA_HUU_LOC_CONTAINMENT when Tả+Hữu and Lộc contain either 1 non-Không-Kiếp target Sát (with 0 external Sát) or 2 external lateral Sát (excluding dual Địa Không + Địa Kiếp in TPTC, with 0 target Sát) and zero Hóa Kỵ, preserving bothBreakAndRescuePreserved; added W14-01-RST and W14-01-BIEN ENGINE_CAST witnesses.",
       "regressionWitnessIds": [
         "W14-01-RST",
         "W14-01-BIEN"
@@ -170,21 +170,22 @@
         "WF12-06",
         "WF12-07"
       ],
-      "rootCause": "WF12-06 pushed BRK_01_LUC_SAT on tptcLucSat >= 2 without routing to PHA_CACH_BROKEN (masking the locMap theorem that Bính/Mậu always forces Kình+Đà onto Tý/Ngọ); WF12-07 dropped BRK_01_LUC_SAT when BRK_02_HOA_KY fired and omitted tptcLucSat >= 2 and W1 F:68 Hóa Khoa co-resident with Không/Kiếp/Dương/Đà.",
-      "fixApplied": "Routed tptcLucSat >= 2 to PHA_CACH_BROKEN in WF12-06 (reconciling W12-06-COND to clean 1979-06-07 12:00), preserved both BRK_01_LUC_SAT and BRK_02_HOA_KY in WF12-07, and encoded W1 F:68 Hóa Khoa co-resident Sát break.",
+      "rootCause": "WF12-06 pushed BRK_01_LUC_SAT on tptcLucSat >= 2 and BRK_07_BINH_MAU_STEM_ADVERSE on isBinhMau without routing activeBreakers.length > 0 / tptcLucSat >= 2 / isBinhMau to PHA_CACH_BROKEN (masking the locMap theorem that Bính/Mậu always forces Kình+Đà onto Tý/Ngọ); WF12-07 dropped BRK_01_LUC_SAT when BRK_02_HOA_KY fired and omitted tptcLucSat >= 2 and W1 F:68 Hóa Khoa co-resident with Không/Kiếp/Dương/Đà.",
+      "fixApplied": "Routed isBinhMau || activeBreakers.length > 0 || tptcLucSat >= 2 to PHA_CACH_BROKEN in WF12-06 (reconciling W12-06-COND to clean 1979-06-07 12:00), preserved both BRK_01_LUC_SAT and BRK_02_HOA_KY in WF12-07, and encoded W1 F:68 Hóa Khoa co-resident Sát break.",
       "regressionWitnessIds": [
         "W14-06-BINH-FORCED-BRK"
       ]
     },
     {
       "defectId": "DEF-W14-07",
-      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js",
+      "modulePath": "backend/private/trungChau60/wave12FormationsExt.js, backend/private/trungChau60/formationStatesAndVariants.js",
       "category": "FLANK_CO_RESIDENCE_D3_CANH_AND_EMPTY_BREAKER_ARRAY",
       "affectedFormations": [
-        "WF12-08"
+        "WF12-08",
+        "GENERIC_60_SYSTEM_STATE_MACHINE"
       ],
-      "rootCause": "WF12-08 omitted p1 Thiên Lương co-hosting Hóa Lộc in taiAmFlank, trusted RUNTIME_ENGINE on Canh where Ming W1 assigns Hóa Kỵ to Thiên Tướng (D-3), rescued irreversible target Hóa Kỵ / multi-Sát collapses, and emitted PHA_CACH_BROKEN with empty activeBreakers on unflanked Thiên Tướng.",
-      "fixApplied": "Added p1 Thiên Lương + Hóa Lộc co-residency to taiAmFlank, gated NAM_PHAI_W1 on Canh stem to UNRESOLVED (D-3), blocked rescue on target Hóa Kỵ or >=2 target Sát, and populated BRK_01_LUC_SAT / BRK_02_HOA_KY on unflanked breaks.",
+      "rootCause": "WF12-08 and formationStatesAndVariants.js omitted p1 Thiên Lương co-hosting Hóa Lộc/Lộc Tồn in Tài Ấm Giáp Ấn, WF12-08 trusted RUNTIME_ENGINE on Canh where Ming W1 assigns Hóa Kỵ to Thiên Tướng (D-3), rescued irreversible target Hóa Kỵ / multi-Sát collapses, and emitted PHA_CACH_BROKEN with empty activeBreakers on unflanked Thiên Tướng.",
+      "fixApplied": "Reconciled p1 Thiên Lương + Hóa Lộc/Lộc Tồn co-residency alongside split m1 Lộc + p1 Thiên Lương across both modules, gated NAM_PHAI_W1 on Canh stem to UNRESOLVED (D-3), blocked rescue on target Hóa Kỵ or >=2 target Sát, and populated BRK_01_LUC_SAT / BRK_02_HOA_KY on unflanked breaks.",
       "regressionWitnessIds": [
         "W14-08-CANH-W1-D3",
         "W14-08-LUONG-CO-LOC",
@@ -200,8 +201,8 @@
         "WF12-10",
         "WF12-11"
       ],
-      "rootCause": "WF12-09 checked global luminary positions without verifying Thái Dương/Thái Âm in anchor TPTC; WF12-10 bypassed breakers when Tử Vi had Tả/Hữu + target Không/Kiếp/Kỵ without Tứ Hóa on Tử Vi; WF12-11 missed W1 C:75 Hóa Kỵ co-residing with Lộc in lateral Tam Hợp wings.",
-      "fixApplied": "Required luminary presence in anchor TPTC for WF12-09, triggered hung breakers on any target hung star in WF12-10 while restricting rescue to a single non-Không/Kiếp/Kỵ star, and checked lateral Tam Hợp Lộc+Kỵ co-residence in WF12-11.",
+      "rootCause": "WF12-09 checked global luminary positions without verifying Thái Dương/Thái Âm in anchor TPTC; WF12-10 bypassed breakers when Tử Vi had Tả/Hữu + target Không/Kiếp/Kỵ without Tứ Hóa on Tử Vi; WF12-11 missed W1 C:75 Hóa Kỵ co-residing with Lộc in lateral Tam Hợp wings and allowed opposite Phá Quân to mask target Lục Sát.",
+      "fixApplied": "Required luminary presence in anchor TPTC for WF12-09, triggered hung breakers on any target hung star in WF12-10 while restricting rescue to a single non-Không/Kiếp/Kỵ star, and checked lateral Tam Hợp Lộc+Kỵ co-residence plus target Lục Sát preservation ahead of opposite Phá Quân in WF12-11.",
       "regressionWitnessIds": [
         "W14-09-NON-LUM-NEG",
         "W14-11-TAMHOP-LOC-KY-BRK"
@@ -254,15 +255,17 @@
       "affectedFormations": [
         "TRUSTED_FORMATIONS_V3_TPB_ENVELOPE",
         "EXT_01_THAN_TARGET",
-        "EXT_04_BIRTH_STEM"
+        "EXT_04_BIRTH_STEM",
+        "EXT_05_TU_HOA_ON_STAR"
       ],
-      "rootCause": "evaluateFormationThanhPhaBienV3Ext granted MIEU_VUONG_HOST_STRENGTH rescue when d1BrightnessActive === false and trusted RUNTIME_ENGINE Tứ Hóa carriers on disputed stems (Canh/Tân/Nhâm) when d3TuHoaActive === false; operatorsGatedExt.js omitted chart.thanPalaceId consistency checks on target=than; operatorsBasicExt.js omitted isB3LunarYearUncertain(chart.input) in extractBirthStemFact.",
-      "fixApplied": "Gated MIEU_VUONG_HOST_STRENGTH on authGates.d1BrightnessActive === true, flagged D-3 and failed closed to UNRESOLVED when disputed profile carriers touch the anchor triad under closed D-3, enforced thanPalaceId agreement in operatorsGatedExt.js, and enforced isB3LunarYearUncertain(chart.input) + sourceAuthentication/rights spoof guards in operatorsBasicExt.js.",
+      "rootCause": "evaluateFormationThanhPhaBienV3Ext granted MIEU_VUONG_HOST_STRENGTH rescue when d1BrightnessActive === false and trusted RUNTIME_ENGINE Tứ Hóa carriers on disputed stems (Canh/Tân/Nhâm) when d3TuHoaActive === false; operatorsGatedExt.js omitted chart.thanPalaceId consistency checks on target=than and omitted isB3LunarYearUncertain(chart.input) in readBirthStemIndex; operatorsBasicExt.js omitted isB3LunarYearUncertain(chart.input) in extractBirthStemFact.",
+      "fixApplied": "Gated MIEU_VUONG_HOST_STRENGTH on authGates.d1BrightnessActive === true, flagged D-3 and isolated disputed RUNTIME_ENGINE hoa_ky from offendingStars/adverseSignals while keeping definite non-Tứ-Hóa anchor Lục Sát BROKEN under closed D-3, enforced thanPalaceId agreement in operatorsGatedExt.js, and enforced isB3LunarYearUncertain(chart.input) + sourceAuthentication/rights spoof guards across operatorsGatedExt.js and operatorsBasicExt.js.",
       "regressionWitnessIds": [
         "TPB-D1-BRIGHTNESS-RESCUE-GATED",
         "TPB-D3-DISPUTED-CARRIER-GATED",
         "EXT01-THAN-ID-MISMATCH",
-        "EXT04-B3-YEAR-UNCERTAIN"
+        "EXT04-B3-YEAR-UNCERTAIN",
+        "EXT05-B3-YEAR-UNCERTAIN"
       ]
     }
   ],
@@ -295,10 +298,10 @@
       "readOnlyFilePaths": [
         "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L61-L68",
         "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L93",
-        "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L139-L148"
+        "backend/src/knowledge/semantics/formationsV3/catalogV2.js#L116-L127"
       ],
       "ownerWorkstream": "Anti 1 (Core formationsV3 Catalog V2)",
-      "summary": "FD-V05A/B & FD-V38A include unreachable branch-conjuncts (Mệnh=Sửu with Sun@Tý + Moon@Hợi violates (Sun+Moon) ≡ 4 mod 12 -> 0/518,400 charts); FD-V48A/B encode literal W1 flank_split(kinh_duong, liem_trinh) around thien_tuong/quoc_an (0/518,400 charts); FD-V12B restricts Mệnh to [\"Sửu\"] instead of [\"Sửu\", \"Mùi\"] vs phu-giai/83.",
+      "summary": "FD-V05A/B (L61/L71-75) & FD-V38A (L66/L116-119; sibling FD-V38B at L67/L120-122 narrows to opposite-only) include unreachable branch-conjuncts (Mệnh=Sửu with Sun@Tý + Moon@Hợi violates (Sun+Moon) ≡ 4 mod 12 -> 0/518,400 charts); FD-V48A/B (L68/L123-127) encode literal W1 flank_split(kinh_duong, liem_trinh) around thien_tuong/quoc_an (0/518,400 charts); FD-V12B (L93) restricts Mệnh to [\"Sửu\"] instead of [\"Sửu\", \"Mùi\"] vs phu-giai/83.",
       "reproduction": "Across all 12 Tử Vi orbits, Sun@Tý (tv=4) forces Moon@Thìn (not Hợi), and Liêm Trinh (tuviRing offset 8) never sits adjacent to Thiên Tướng or Quốc Ấn with Kình Dương on the opposite flank.",
       "recommendedFixForAnti1": "Retain literal W1 0/518,400 impossibility witness notes on FD-V05A/FD-V38A/FD-V48A, add [\"Sửu\", \"Mùi\"] to FD-V12B condition after re-pinning passage/review metadata under D-2, and avoid promoting unreachable clauses without explicit Owner D-2 tie-break."
     }
@@ -1932,7 +1935,7 @@
   ],
   "witnessMatrix": {
     "wave12BaselineWitnessCount": 43,
-    "wave12PackageSha256": "17d7152276ee40f4a6288af5ad12a0e5f71ef81482555d8aa27e0b17603ecce5",
+    "wave12PackageSha256": "8f0bde2693bdd78349de8b5fb9439f71fc323a7f86535e790eef6607d8ac38f3",
     "wave14HardeningWitnessCount": 14,
     "totalRealEngineCastWitnessesVerified": 57,
     "wave14HardeningWitnesses": [
@@ -2459,157 +2462,392 @@
     {
       "combinationId": "combo_17",
       "legacyName": "Song Lộc Triều Viên",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Song Lộc Triều Viên",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "tu_hoa (for Hóa Lộc)"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "tu_hoa (for Hóa Lộc)"
+      ],
+      "groundingAndGeometryAudit": "Cannot merge PS-A-14 and PS-A-15 into one boolean because Mệnh occupancy is inverted; must split into separate profiles/definitions.",
+      "thanhCachPredicateSummary": "Two classically distinct predicates split by Wave 3: PS-A-14 雙祿守命 (BOTH Lộc Tồn & Hóa Lộc in Mệnh, `0.4907%` excluding Không/Kiếp/Kỵ; +Thiên Mã = 兩重天祿天馬 `0.0556%`) vs PS-A-15 合祿拱祿 (Clause A: neither in Mệnh, 1 in Tài & 1 in Quan `1.5000%`; Clause B: 1 in Mệnh, 1 opposite `1.5278%`).",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Cannot merge PS-A-14 and PS-A-15 into one boolean because Mệnh occupancy is inverted; must split into separate profiles/definitions. Two classically distinct predicates split by Wave 3: PS-A-14 雙祿守命 (BOTH Lộc Tồn & Hóa Lộc in Mệnh, `0.4907%` excluding Không/Kiếp/Kỵ; +Thiên Mã = 兩重天祿天馬 `0.0556%`) vs PS-A-15 合祿拱祿 (Clause A: neither in Mệnh, 1 in Tài & 1 in Quan `1.5000%`; Clause B: 1 in Mệnh, 1 opposite `1.5278%`)."
     },
     {
       "combinationId": "combo_21",
       "legacyName": "Linh Xương Đà Vũ",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Linh Xương Đà Vũ",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [],
+      "requiredNewOps": [
+        "temporal_limit (D-7)",
+        "sole_major"
+      ],
+      "blockingGatesAndReasons": [
+        "temporal_limit (D-7)",
+        "sole_major"
+      ],
+      "groundingAndGeometryAudit": "All three natal projections are astronomically reachable (`0.0081%` all-4 same-palace in Thìn/Tuất, `0.4815%` TPTC, `0.1157%` B3 108s), but natal scope diverges from W1 G:72 temporal 限至.",
+      "thanhCachPredicateSummary": "W1 G:72 (鈴昌陀武): limit (限至) reaching Linh Tinh, Văn Xương, Đà La, Vũ Khúc. B3 modern-108s transfers to natal Mệnh at Thìn/Tuất with Vũ sole major, Tham opposite, and Linh+Xương+Đà in TPTC.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "All three natal projections are astronomically reachable (`0.0081%` all-4 same-palace in Thìn/Tuất, `0.4815%` TPTC, `0.1157%` B3 108s), but natal scope diverges from W1 G:72 temporal 限至. W1 G:72 (鈴昌陀武): limit (限至) reaching Linh Tinh, Văn Xương, Đà La, Vũ Khúc. B3 modern-108s transfers to natal Mệnh at Thìn/Tuất with Vũ sole major, Tham opposite, and Linh+Xương+Đà in TPTC."
     },
     {
       "combinationId": "combo_23",
       "legacyName": "Mệnh Lý Phùng Không",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Mệnh Lý Phùng Không",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "marker (V1 Tuần/Triệt gloss)",
+        "unresolved (HW3-B-02 天空 vs 地空)"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "marker (V1 Tuần/Triệt gloss)",
+        "unresolved (HW3-B-02 天空 vs 地空)"
+      ],
+      "groundingAndGeometryAudit": "Pure AST without Tuần/Triệt verified PASS (`30/30` suite); blocked on HW3-B-02 star-identity and 108s vs V1 VCD conflict.",
+      "thanhCachPredicateSummary": "PS-A-18 / W1 G:77-78: VCD Mệnh (`no_major`) + 天空 (= hour star Địa Không in B3, pending HW3-B-02) in Mệnh (`1.3796%`). Contrast B3 108s (`Không + Kiếp` in Mệnh regardless of majors; VCD+both = `0.1157%`) and B3 catalog unattested Mệnh/Thân split.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Pure AST without Tuần/Triệt verified PASS (`30/30` suite); blocked on HW3-B-02 star-identity and 108s vs V1 VCD conflict. PS-A-18 / W1 G:77-78: VCD Mệnh (`no_major`) + 天空 (= hour star Địa Không in B3, pending HW3-B-02) in Mệnh (`1.3796%`). Contrast B3 108s (`Không + Kiếp` in Mệnh regardless of majors; VCD+both = `0.1157%`) and B3 catalog unattested Mệnh/Thân split."
     },
     {
       "combinationId": "combo_31",
       "legacyName": "Bán Không Chiết Xỉ",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Bán Không Chiết Xỉ",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "UNSUPPORTED_OR_DEPRECATE",
+      "blockedLeaves": [
+        "brightness (T1 hãm)",
+        "unresolved"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "brightness (T1 hãm)",
+        "unresolved"
+      ],
+      "groundingAndGeometryAudit": "Fails title and predicate grounding; deprecation confirmed.",
+      "thanhCachPredicateSummary": "B3 disabled (`NAME_MISMATCH`): Thất Sát/Thiên Tướng + Địa Không/Địa Kiếp in Mệnh/Hạn (`2.5463%` in Mệnh). Classical W1 title is 半天折翅 (broken wing `翅`, corrupted to `齒/Xỉ`), meaning Không/Kiếp in Mệnh (`1.3889%` for Không+Kiếp; T1 adds Tứ Sinh).",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Fails title and predicate grounding; deprecation confirmed. B3 disabled (`NAME_MISMATCH`): Thất Sát/Thiên Tướng + Địa Không/Địa Kiếp in Mệnh/Hạn (`2.5463%` in Mệnh). Classical W1 title is 半天折翅 (broken wing `翅`, corrupted to `齒/Xỉ`), meaning Không/Kiếp in Mệnh (`1.3889%` for Không+Kiếp; T1 adds Tứ Sinh)."
     },
     {
       "combinationId": "combo_35",
       "legacyName": "Thiên Ất Củng Mệnh",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Thiên Ất Củng Mệnh",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [],
+      "requiredNewOps": [
+        "than_anchor",
+        "birth_stem (D-6 Khôi/Việt table awareness)"
+      ],
+      "blockingGatesAndReasons": [
+        "than_anchor",
+        "birth_stem (D-6 Khôi/Việt table awareness)"
+      ],
+      "groundingAndGeometryAudit": "Mệnh-scoped AST verified PASS (`30/30` suite); requires D-2 decision on name equivalence + opposite vs TPTC.",
+      "thanhCachPredicateSummary": "PS-A-27 / W1 F f43R (坐貴向貴): (Thiên Khôi in Mệnh/Thân AND Thiên Việt opposite) OR vice versa (`5.0000%` for Mệnh; fires ONLY for Giáp/Mậu/Canh stems). Contrast B3 modern-108s widening to TPTC (`19.1667%`).",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Mệnh-scoped AST verified PASS (`30/30` suite); requires D-2 decision on name equivalence + opposite vs TPTC. PS-A-27 / W1 F f43R (坐貴向貴): (Thiên Khôi in Mệnh/Thân AND Thiên Việt opposite) OR vice versa (`5.0000%` for Mệnh; fires ONLY for Giáp/Mậu/Canh stems). Contrast B3 modern-108s widening to TPTC (`19.1667%`)."
     },
     {
       "combinationId": "combo_37",
       "legacyName": "Văn Tinh Củng Mệnh",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Văn Tinh Củng Mệnh",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "tu_hoa (if requiring Hóa Khoa per WS3 文科)"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "tu_hoa (if requiring Hóa Khoa per WS3 文科)"
+      ],
+      "groundingAndGeometryAudit": "Pure Xương+Khúc TPTC AST verified PASS (`30/30` suite); tie-break needed between `文星` vs `文科` (+Hóa Khoa).",
+      "thanhCachPredicateSummary": "PS-A-44 / formulaV1: Văn Xương + Văn Khúc in Mệnh TPTC (`22.2222%`). WS3:412/V1 文科拱照 adds Hóa Khoa (`9.9954%` with all 3 in TPTC); T1 pairs Xương/Khúc/Khôi/Việt; B3 catalog says \"tại Mệnh\".",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Pure Xương+Khúc TPTC AST verified PASS (`30/30` suite); tie-break needed between `文星` vs `文科` (+Hóa Khoa). PS-A-44 / formulaV1: Văn Xương + Văn Khúc in Mệnh TPTC (`22.2222%`). WS3:412/V1 文科拱照 adds Hóa Khoa (`9.9954%` with all 3 in TPTC); T1 pairs Xương/Khúc/Khôi/Việt; B3 catalog says \"tại Mệnh\"."
     },
     {
       "combinationId": "combo_41",
       "legacyName": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+      "predicateSpecName": null,
+      "researchDecision": "UNRESOLVED",
+      "recommendedAction": "hold_runtime_change_for_separate_reviewed_pr",
+      "researchLimitations": [
+        "Passage hash is not a PDF page check. The edition file is not in the repository."
+      ],
       "gapClassification": "DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT",
+      "blockedLeaves": [],
+      "requiredNewOps": [],
       "blockingGatesAndReasons": [
         "D-1",
         "D-2",
         "PASSAGE_DIGEST_MISMATCH_4e4678d3"
       ],
+      "groundingAndGeometryAudit": null,
+      "thanhCachPredicateSummary": null,
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Omitted from classical-formations-predicates-v2 priority1Unencoded26 (where 36 V3 + 26 P1A summed to 62 instead of 63). Current B3 combo_41 conflates Tứ Mộ Kình Dương Nhập Miếu (phu-giai/111) with Ngọ Mã Đầu Đới Tiễn (W1 C:108-109), and docs/knowledge/decisions/kinh-duong-nhap-mieu.json sourceDigest drifts from span.txt. Hand off to Anti 2 for split-combo primary span binding."
+      "anti2HandoffNote": "Omitted from classical-formations-predicates-v2 priority1Unencoded26 (where 36 V3 + 26 P1A summed to 62 instead of 63). Current B3 combo_41 (\"Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)\") conflates Tứ Mộ Kình Dương Nhập Miếu (phu-giai/111) with Ngọ Mã Đầu Đới Tiễn (W1 C:108-109), and docs/knowledge/decisions/kinh-duong-nhap-mieu.json sourceDigest drifts from span.txt. Hand off to Anti 2 for split-combo primary span binding."
     },
     {
       "combinationId": "combo_42",
       "legacyName": "Tài Ấn Giao Trì",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Tài Ấn Giao Trì",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "UNSUPPORTED_OR_DEPRECATE",
+      "blockedLeaves": [
+        "unresolved"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "unresolved"
+      ],
+      "groundingAndGeometryAudit": "B3 co-resident Dần/Thân (`combo_42_b3_same`) is geometrically reachable (`1985-8-15 h10 g1 M=Dần`) yet source-ungrounded; W1 `dinggui-07` & `dingfu-01` are mathematically `0/1,036,800` impossible.",
+      "thanhCachPredicateSummary": "B3 disabled: Vũ Khúc + Thiên Tướng co-resident in Mệnh at Dần/Thân (`1.2778%` reachable, **0 classical witnesses** for 財印交馳). Meanwhile W1 財印夾祿 (`dinggui-07`: Lộc Tồn flanked by Lương+Tướng) and W1 財蔭夾印 (`dingfu-01`: Tướng flanked by Vũ+Lương) are BOTH **`0/518,400` mathematically impossible**! T1 §19.2.27 (Lộc Tồn flanked by Vũ+Tướng) has `1,440/518,400 = 0.2778%`.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "B3 co-resident Dần/Thân (`combo_42_b3_same`) is geometrically reachable (`1985-8-15 h10 g1 M=Dần`) yet source-ungrounded; W1 `dinggui-07` & `dingfu-01` are mathematically `0/1,036,800` impossible. B3 disabled: Vũ Khúc + Thiên Tướng co-resident in Mệnh at Dần/Thân (`1.2778%` reachable, **0 classical witnesses** for 財印交馳). Meanwhile W1 財印夾祿 (`dinggui-07`: Lộc Tồn flanked by Lương+Tướng) and W1 財蔭夾印 (`dingfu-01`: Tướng flanked by Vũ+Lương) are BOTH **`0/518,400` mathematically impossible**! T1 §19.2.27 (Lộc Tồn flanked by Vũ+Tướng) has `1,440/518,400 = 0.2778%`."
     },
     {
       "combinationId": "combo_45",
       "legacyName": "Nhật Nguyệt Tật Ách",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Nhật Nguyệt Tật Ách",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "SAFE_GATED_ON_EXISTING_CONTRACT",
+      "blockedLeaves": [
+        "marker (SP-01/D-2 空亡 identity)",
+        "undefined_set"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "marker (SP-01/D-2 空亡 identity)",
+        "undefined_set"
+      ],
+      "groundingAndGeometryAudit": "Reachable under both readings (`5.5039%` W1 single-luminary+Không vs `1.4444%` B3 both-luminaries); blocked strictly on SP-01 marker contract.",
+      "thanhCachPredicateSummary": "W1 D:152 (日月疾厄命宮空 / 逢空亡): Thái Dương or Thái Âm in Tật Ách (or Mệnh per note) meeting 空亡.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
-      "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "ownerHandoffTarget": "Owner D-2 + SP-01 contract adoption & Anti 1/2 dual-arm encoding",
+      "anti2HandoffNote": "Reachable under both readings (`5.5039%` W1 single-luminary+Không vs `1.4444%` B3 both-luminaries); blocked strictly on SP-01 marker contract. W1 D:152 (日月疾厄命宮空 / 逢空亡): Thái Dương or Thái Âm in Tật Ách (or Mệnh per note) meeting 空亡."
     },
     {
       "combinationId": "combo_46",
       "legacyName": "Khúc Ám Đồng Cung",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Khúc Ám Đồng Cung",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "brightness (WS1:367 hãm)"
+      ],
+      "requiredNewOps": [
+        "co_host_any_palace"
+      ],
+      "blockingGatesAndReasons": [
+        "brightness (WS1:367 hãm)",
+        "co_host_any_palace"
+      ],
+      "groundingAndGeometryAudit": "Requires 12-palace co-residence AST op (`co_host_any_palace`) or decision restricting formation scope to Mệnh.",
+      "thanhCachPredicateSummary": "WS1:365 / IZ2:403: Văn Khúc and Cự Môn in the same palace (共其度 = đồng cung) anywhere in chart (`8.3333%`); B3 internal formulaV1 narrows to Mệnh (`0.6944%`).",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Requires 12-palace co-residence AST op (`co_host_any_palace`) or decision restricting formation scope to Mệnh. WS1:365 / IZ2:403: Văn Khúc and Cự Môn in the same palace (共其度 = đồng cung) anywhere in chart (`8.3333%`); B3 internal formulaV1 narrows to Mệnh (`0.6944%`)."
     },
     {
       "combinationId": "combo_47",
       "legacyName": "Thiên Cơ Tỵ Hợi",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Thiên Cơ Tỵ Hợi",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "brightness (B4D08)",
+        "unresolved"
+      ],
+      "requiredNewOps": [
+        "sole_major"
+      ],
+      "blockingGatesAndReasons": [
+        "brightness (B4D08)",
+        "unresolved",
+        "sole_major"
+      ],
+      "groundingAndGeometryAudit": "Whenever Thiên Cơ sits at Tỵ/Hợi, Thái Âm is ALWAYS opposite (`tuVi-1` vs `phu+1 = 19-tuVi`, offset `+6`!). Requires editorial tie-break on branch scope and B4D08 brightness.",
+      "thanhCachPredicateSummary": "No classical named formation 天機巳亥. B3 modern-source uses Thiên Cơ sole major in Mệnh at Tỵ/Hợi with Thái Âm opposite (`1.2778%`). W1 D:104 has 天機巳宮酉宮逢 (`1.3889%`); W2:147 lists Tỵ/Dậu/Sửu/Hợi with Cự/Kình/Đà/Hỏa/Linh/Kỵ.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Whenever Thiên Cơ sits at Tỵ/Hợi, Thái Âm is ALWAYS opposite (`tuVi-1` vs `phu+1 = 19-tuVi`, offset `+6`!). Requires editorial tie-break on branch scope and B4D08 brightness. No classical named formation 天機巳亥. B3 modern-source uses Thiên Cơ sole major in Mệnh at Tỵ/Hợi with Thái Âm opposite (`1.2778%`). W1 D:104 has 天機巳宮酉宮逢 (`1.3889%`); W2:147 lists Tỵ/Dậu/Sửu/Hợi with Cự/Kình/Đà/Hỏa/Linh/Kỵ."
     },
     {
       "combinationId": "combo_50",
       "legacyName": "Lộ Bàng Mai Thi",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Lộ Bàng Mai Thi",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [
+        "brightness (WS3:515 陷地)",
+        "tu_hoa (Hóa Kỵ aggravation)"
+      ],
+      "requiredNewOps": [
+        "than_anchor",
+        "co_host_any_palace"
+      ],
+      "blockingGatesAndReasons": [
+        "brightness (WS3:515 陷地)",
+        "tu_hoa (Hóa Kỵ aggravation)",
+        "than_anchor",
+        "co_host_any_palace"
+      ],
+      "groundingAndGeometryAudit": "Base AST verified PASS (`30/30` suite); requires polarity/peer conflict resolution against `combo_20`.",
+      "thanhCachPredicateSummary": "PS-A-45 (Quanshu 路上埋屍): Liêm Trinh + Thất Sát in same palace (Mệnh/Thân, forcing Sửu/Mùi: `1.3889%`), OR WS3 note second route: Liêm Trinh + Đại/Tiểu Hao in Thiên Di (`1.4722%`). Catalog title \"Lộ Bàng\" and Kình/Đà are unattested.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Base AST verified PASS (`30/30` suite); requires polarity/peer conflict resolution against `combo_20`. PS-A-45 (Quanshu 路上埋屍): Liêm Trinh + Thất Sát in same palace (Mệnh/Thân, forcing Sửu/Mùi: `1.3889%`), OR WS3 note second route: Liêm Trinh + Đại/Tiểu Hao in Thiên Di (`1.4722%`). Catalog title \"Lộ Bàng\" and Kình/Đà are unattested."
     },
     {
       "combinationId": "combo_51",
       "legacyName": "Hoa Cái Cư Phu Thê",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Hoa Cái Cư Phu Thê",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "UNSUPPORTED_OR_DEPRECATE",
+      "blockedLeaves": [
+        "undefined_set (Cô Quả / Sát)",
+        "unresolved"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "undefined_set (Cô Quả / Sát)",
+        "unresolved"
+      ],
+      "groundingAndGeometryAudit": "Fails classical source grounding (`NO_GOVERNING_PASSAGE_RELATED_LINES_ONLY`); must NOT be promoted as classical.",
+      "thanhCachPredicateSummary": "Modern Sprint 9 rule: Hoa Cái in Phu Thê (`8.3333%`). No classical source (WS1, WS3, IZ3, W2, DZ, T1, V1) pairs 華蓋 with 夫妻 or 妻宮.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Fails classical source grounding (`NO_GOVERNING_PASSAGE_RELATED_LINES_ONLY`); must NOT be promoted as classical. Modern Sprint 9 rule: Hoa Cái in Phu Thê (`8.3333%`). No classical source (WS1, WS3, IZ3, W2, DZ, T1, V1) pairs 華蓋 with 夫妻 or 妻宮."
     },
     {
       "combinationId": "combo_52",
       "legacyName": "Lưỡng Trùng Thiên Mã",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Lưỡng Trùng Thiên Mã",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "UNSUPPORTED_OR_DEPRECATE",
+      "blockedLeaves": [
+        "tu_hoa (for Hóa Lộc D-3 natal agreement)"
+      ],
+      "requiredNewOps": [],
+      "blockingGatesAndReasons": [
+        "tu_hoa (for Hóa Lộc D-3 natal agreement)"
+      ],
+      "groundingAndGeometryAudit": "Deprecate corrupted natal `Lưỡng Trùng Thiên Mã` label; track `兩重天祿天馬` under `combo_17 / PS-A-14 optionalVariant` (`288/518,400`) and adverse double-Lộc under `dingpin-08`.",
+      "thanhCachPredicateSummary": "B3 disabled (`NAME_MISMATCH`): \"Thiên Mã + Lưu Thiên Mã + Kình/Sát\". Single natal chart never has two Thiên Mã. Classical W1 passage in G:50 is auspicious 兩重天祿天馬 (Lộc Tồn + Hóa Lộc + Thiên Mã in Mệnh at Dần/Thân, `0.0556%`), adjacent to adverse 兩重華蓋 (`dingpin-08`).",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Deprecate corrupted natal `Lưỡng Trùng Thiên Mã` label; track `兩重天祿天馬` under `combo_17 / PS-A-14 optionalVariant` (`288/518,400`) and adverse double-Lộc under `dingpin-08`. B3 disabled (`NAME_MISMATCH`): \"Thiên Mã + Lưu Thiên Mã + Kình/Sát\". Single natal chart never has two Thiên Mã. Classical W1 passage in G:50 is auspicious 兩重天祿天馬 (Lộc Tồn + Hóa Lộc + Thiên Mã in Mệnh at Dần/Thân, `0.0556%`), adjacent to adverse 兩重華蓋 (`dingpin-08`)."
     },
     {
       "combinationId": "combo_62",
       "legacyName": "Đồng Lương Tỵ Hợi",
-      "gapClassification": "UNRESOLVED",
-      "blockingGatesAndReasons": [],
+      "predicateSpecName": "Đồng Lương Tỵ Hợi",
+      "researchDecision": "PASSAGE_NOT_LOCATED",
+      "recommendedAction": "obtain_readable_edition_before_review",
+      "researchLimitations": [
+        "No defining paragraph in the readable Tân Biên spans. Other named books were not readable here, so no formula was extracted."
+      ],
+      "gapClassification": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+      "blockedLeaves": [],
+      "requiredNewOps": [
+        "sole_major (legacy comparison only)",
+        "gender (if female prose scoped)"
+      ],
+      "blockingGatesAndReasons": [
+        "sole_major (legacy comparison only)",
+        "gender (if female prose scoped)"
+      ],
+      "groundingAndGeometryAudit": "Symmetric PS-A-43 AST verified PASS (`30/30` suite); D-2 decision needed for `V1 梁月`, `soleMajor`, and polarity.",
+      "thanhCachPredicateSummary": "PS-A-43 / T1 p.94: Mệnh at Tỵ or Hợi with either (Đồng in Mệnh & Lương opposite) or (Lương in Mệnh & Đồng opposite) (`2.8889%`). Note Đồng & Lương NEVER share a palace at Tỵ/Hợi (only Dần/Thân) — B3 catalog \"đồng cung\" at Tỵ/Hợi is empty.",
       "encodedInWave14": false,
       "zeroInventedRules": true,
       "ownerHandoffTarget": "Anti 2 Classical Source Research & Owner D-2 school tie-break",
-      "anti2HandoffNote": "Requires primary source verification."
+      "anti2HandoffNote": "Symmetric PS-A-43 AST verified PASS (`30/30` suite); D-2 decision needed for `V1 梁月`, `soleMajor`, and polarity. PS-A-43 / T1 p.94: Mệnh at Tỵ or Hợi with either (Đồng in Mệnh & Lương opposite) or (Lương in Mệnh & Đồng opposite) (`2.8889%`). Note Đồng & Lương NEVER share a palace at Tỵ/Hợi (only Dần/Thân) — B3 catalog \"đồng cung\" at Tỵ/Hợi is empty."
     }
   ],
-  "packageSha256": "f8599069991a38cef42e278917285a7185f6dfaf9105859ebaec8ca33bdbe41c"
+  "packageSha256": "bc7c9814f8d37b1eb49cb6302e69d4b938e39e2ea697f5fb7731f84dc3b6e0e9"
 }

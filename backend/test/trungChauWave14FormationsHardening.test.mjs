@@ -32,6 +32,7 @@ import {
     resolveTargetPalaceV3Ext,
     evaluateFormationThanhPhaBienV3Ext,
     evaluateV1LeafInExtContext,
+    evaluateTuHoaOnStarLeaf,
     evaluateBirthStemLeaf,
     createSpecProbeGates,
 } from '../private/formationsV3Ext/index.js';
@@ -315,13 +316,20 @@ test('DEF-W14-02 & DEF-W14-03: WF12-01 reachable CUU_GIAI_RESTORED + BIEN_CACH w
     assert.equal(genericNoRst.state, 'PHA_CACH_BROKEN');
     assert.deepEqual(genericNoRst.restoration.rescues, []);
 
-    // Also verify generic state machine rejects dual isThan / mismatched thanPalaceId on target='than'
+    // Also verify generic state machine rejects dual isThan (INVALID_CHART_STRUCTURE) and missing isThan on target='than' (INVALID_TARGET_PALACE_OR_BRANCH)
     const badThanGeneric = structuredClone(tvAt3Chart);
     badThanGeneric.palaces[0].isThan = true;
     badThanGeneric.palaces[6].isThan = true;
     const resBadThanGen = evaluateTrungChauFormationState(badThanGeneric, 'than', { variant: 'VUONG_DINH_CHI' });
     assert.equal(resBadThanGen.state, 'UNRESOLVED');
-    assert.equal(resBadThanGen.reasonCodes.includes('INVALID_TARGET_PALACE_OR_BRANCH'), true);
+    assert.equal(resBadThanGen.reasonCodes.includes('INVALID_CHART_STRUCTURE'), true);
+
+    const noThanGeneric = structuredClone(tvAt3Chart);
+    for (const p of noThanGeneric.palaces) p.isThan = false;
+    noThanGeneric.thanPalaceId = null;
+    const resNoThanGen = evaluateTrungChauFormationState(noThanGeneric, 'than', { variant: 'VUONG_DINH_CHI' });
+    assert.equal(resNoThanGen.state, 'UNRESOLVED');
+    assert.equal(resNoThanGen.reasonCodes.includes('INVALID_TARGET_PALACE_OR_BRANCH'), true);
 });
 
 test('DEF-W14-04, DEF-W14-05 & DEF-W14-06: WF12-03 Quan Lộc anchor + dual Sát override, WF12-04/05 Lục false-positive & Vương Tý split, WF12-06/07 breakers', () => {
@@ -653,6 +661,314 @@ test('Wave-14 public/private boundary & live HTTP route isolation: zero Wave-14 
         assert.equal(chartJson?.synthesis?.availability, 'withheld');
         assert.equal(chartJson?.synthesis?.interpretation, null);
     } finally {
+        server.closeAllConnections?.();
         await new Promise((r) => server.close(r));
     }
+});
+
+function rebuildByStarId(chart) {
+    const byStarId = {};
+    for (const p of chart.palaces) {
+        for (const s of p.stars) {
+            if (!byStarId[s.starId]) byStarId[s.starId] = [];
+            byStarId[s.starId].push({
+                instanceId: s.instanceId,
+                palaceId: String(p.id),
+                brightness: s.brightness,
+                list: s.list,
+            });
+        }
+    }
+    chart.byStarId = byStarId;
+    return chart;
+}
+
+test('Wave-14 reviewer regressions F-01..F-08: exact 15-gap schema parity, D-3 Ky isolation vs anchor Sat, B3 boundary in EXT-08/tu_hoa, WF12-06/01/11/08 & validateAndIndexChart invariants', () => {
+    // F-01 & F-06: Exact 15 unencoded formations schema parity against combination-research.json & formation-predicate-specs.json + A1-FV3-03 line refs
+    const comboResearch = JSON.parse(readFileSync(resolve(REPO_ROOT, 'docs/knowledge/combination-research.json'), 'utf8'));
+    const predSpecs = JSON.parse(
+        readFileSync(
+            resolve(
+                REPO_ROOT,
+                'docs/engineering/classical-source-research/classical-formations-predicates-v2/formation-predicate-specs.json',
+            ),
+            'utf8',
+        ),
+    );
+    const diskW14 = JSON.parse(readFileSync(WAVE14_AUDIT_JSON_PATH, 'utf8'));
+    const readmeText = readFileSync(
+        resolve(REPO_ROOT, 'docs/engineering/research-wave14/trung-chau-formations-hardening/README.md'),
+        'utf8',
+    );
+
+    const researchById = new Map(comboResearch.entries.map((e) => [e.combinationId, e]));
+    const predById = new Map(predSpecs.priority1Unencoded26.map((p) => [p.combinationId, p]));
+    const expected15Ids = [
+        'combo_17', 'combo_21', 'combo_23', 'combo_31', 'combo_35',
+        'combo_37', 'combo_41', 'combo_42', 'combo_45', 'combo_46',
+        'combo_47', 'combo_50', 'combo_51', 'combo_52', 'combo_62',
+    ];
+    assert.deepEqual(
+        diskW14.unencoded15EvidenceGaps.map((g) => g.combinationId),
+        expected15Ids,
+    );
+
+    for (const gap of diskW14.unencoded15EvidenceGaps) {
+        const rEntry = researchById.get(gap.combinationId);
+        assert.ok(rEntry, `missing combination-research entry for ${gap.combinationId}`);
+        assert.equal(gap.legacyName, rEntry.combinationName);
+        assert.ok(gap.legacyName.length > 0);
+        assert.equal(gap.researchDecision, rEntry.decision);
+        assert.equal(gap.recommendedAction, rEntry.recommendedAction);
+        assert.ok(gap.anti2HandoffNote.length > 20);
+        assert.equal(
+            readmeText.includes(`| \`${gap.combinationId}\` | ${rEntry.combinationName} | \`${gap.gapClassification}\` |`),
+            true,
+            `README.md §4 row mismatch for ${gap.combinationId}`,
+        );
+
+        const pSpec = predById.get(gap.combinationId);
+        if (gap.combinationId === 'combo_41') {
+            assert.equal(pSpec, undefined);
+            assert.equal(gap.gapClassification, 'DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT');
+        } else {
+            assert.ok(pSpec, `missing formation-predicate-specs entry for ${gap.combinationId}`);
+            assert.equal(gap.predicateSpecName, pSpec.name);
+            assert.equal(gap.gapClassification, pSpec.disposition);
+            assert.deepEqual(gap.blockedLeaves, pSpec.astMapping.blockedLeaves);
+            assert.deepEqual(gap.requiredNewOps, pSpec.astMapping.requiredNewOps);
+            assert.equal(gap.groundingAndGeometryAudit, pSpec.groundingAndGeometryAudit);
+            assert.equal(gap.thanhCachPredicateSummary, pSpec.thanhCach.summary);
+            assert.ok(gap.groundingAndGeometryAudit.length > 0);
+            assert.ok(gap.thanhCachPredicateSummary.length > 0);
+        }
+    }
+
+    // F-06: Exact A1-FV3-03 line references in both audit JSON and README.md
+    const a1Finding03 = diskW14.anti1ReadOnlyFindings.find((f) => f.findingId === 'A1-FV3-03');
+    assert.ok(a1Finding03);
+    assert.deepEqual(a1Finding03.readOnlyFilePaths, [
+        'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L61-L68',
+        'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L93',
+        'backend/src/knowledge/semantics/formationsV3/catalogV2.js#L116-L127',
+    ]);
+    assert.equal(readmeText.includes('catalogV2.js#L116-L127'), true);
+    assert.equal(readmeText.includes('L139-L148'), false);
+    assert.equal(JSON.stringify(diskW14).includes('L139-L148'), false);
+
+    // F-02: Under closed D-3 on Canh stem (canIndex=6), definite anchor Lục Sát stays BROKEN while disputed RUNTIME_ENGINE hoa_ky never leaks into offendingStars/adverseSignals
+    const canhBase = castEngineChart({ year: 1970, month: 2, day: 13, hour: 22, gender: 1 });
+    assert.equal(canhBase.lunar.canIndex, 6);
+    const thienDongPal = canhBase.palaces.find((p) => p.stars.some((s) => s.starId === 'thien_dong'));
+    assert.ok(thienDongPal && thienDongPal.stars.some((s) => s.starId === 'hoa_ky'));
+
+    // F-02a: Definite non-Tứ-Hóa anchor Lục Sát (`dia_kiep`) + disputed `hoa_ky` on anchor -> stays BROKEN, offendingStars excludes `hoa_ky`
+    const canhAnchorSat = structuredClone(canhBase);
+    for (const p of canhAnchorSat.palaces) {
+        p.stars = p.stars.filter(
+            (s) => !['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'].includes(s.starId),
+        );
+    }
+    const targetSatPal = canhAnchorSat.palaces.find((p) => p.branchId === thienDongPal.branchId);
+    targetSatPal.stars.push(makeStarInstance(targetSatPal.branchId, 'dia_kiep'));
+    rebuildByStarId(canhAnchorSat);
+    const prepCanhSat = prepareFormationChartV3Ext({ chart: canhAnchorSat, provenance: { kind: 'ENGINE_CAST' } });
+    assert.equal(prepCanhSat.valid, true);
+    const canhAnchorDef = {
+        definitionId: 'SYNTH-W14-F02-CANH-ANCHOR',
+        formationId: 'synthetic_w14_f02_canh_anchor',
+        name: 'synthetic_w14_f02_canh_anchor',
+        usage: 'synthetic_test_fixture',
+        anchors: [targetSatPal.functionId],
+        readings: [{
+            readingId: 'R1',
+            origin: 'SYNTHETIC',
+            evidenceRef: 'test',
+            condition: { op: 'branch', target: targetSatPal.functionId, branches: [DIA_CHI[targetSatPal.branchId]] },
+            exclusion: null,
+        }],
+        qualifiers: [],
+        grades: [],
+        limitations: [],
+        unencodedClauses: [],
+        formulaRef: null,
+        readingRelation: null,
+    };
+    const rF02Sat = evaluateFormationThanhPhaBienV3Ext(canhAnchorDef, prepCanhSat.handle);
+    assert.equal(rF02Sat.breakingConditions.status, 'BROKEN');
+    assert.deepEqual(rF02Sat.breakingConditions.offendingStars, ['dia_kiep']);
+    assert.equal(rF02Sat.breakingConditions.reasonCodes.includes('ANCHOR_MALEFIC_INTRUSION'), true);
+    assert.equal(rF02Sat.breakingConditions.reasonCodes.includes('D3_HOA_KY_CARRIER_DISPUTED_IN_ZONE'), true);
+    assert.equal(rF02Sat.variation.adverseSignals.includes('malefic:dia_kiep'), true);
+    assert.equal(rF02Sat.variation.adverseSignals.includes('malefic:hoa_ky'), false);
+
+    // F-02b: Disputed `hoa_ky` alone on anchor (zero non-Tứ-Hóa Lục Sát in triad) -> UNRESOLVED_BREAK and zero `hoa_ky` leak
+    const canhKyOnly = structuredClone(canhBase);
+    for (const p of canhKyOnly.palaces) {
+        p.stars = p.stars.filter(
+            (s) => !['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'].includes(s.starId),
+        );
+    }
+    rebuildByStarId(canhKyOnly);
+    const prepCanhKyOnly = prepareFormationChartV3Ext({ chart: canhKyOnly, provenance: { kind: 'ENGINE_CAST' } });
+    assert.equal(prepCanhKyOnly.valid, true);
+    const rF02KyOnly = evaluateFormationThanhPhaBienV3Ext(canhAnchorDef, prepCanhKyOnly.handle);
+    assert.equal(rF02KyOnly.breakingConditions.status, 'UNRESOLVED_BREAK');
+    assert.deepEqual(rF02KyOnly.breakingConditions.offendingStars, []);
+    assert.deepEqual(rF02KyOnly.breakingConditions.maleficIntrusionOnAnchor, []);
+    assert.deepEqual(rF02KyOnly.breakingConditions.maleficIntrusionInTriad, []);
+    assert.equal(rF02KyOnly.variation.adverseSignals.includes('malefic:hoa_ky'), false);
+    assert.notEqual(rF02KyOnly.variation.status, 'HUNG_HOA_DEGRADED');
+    assert.notEqual(rF02KyOnly.variation.status, 'MIXED_COUNTERVAILING');
+
+    // F-03: operatorsGatedExt readBirthStemIndex fails closed with LUNAR_YEAR_BOUNDARY_UNCERTAIN on pre-Tết B3 uncertain dates & flags
+    const uncIso = b3LunarYearUncertainDates()[0];
+    const [uy, um, ud] = uncIso.split('-').map(Number);
+    const uncChart = castEngineChart({
+        year: uy,
+        month: um,
+        day: ud,
+        hour: 12,
+        gender: 1,
+    });
+    const uncPrep = prepareFormationChartV3Ext({ chart: uncChart, provenance: { kind: 'ENGINE_CAST' } });
+    assert.equal(uncPrep.valid, true);
+    const d3Probe = createSpecProbeGates({ d3TuHoaActive: true });
+
+    const ext08Unc = evaluateTuHoaOnStarLeaf(
+        { op: 'tu_hoa_on_star', target: 'menh', at: 'tam_phuong_tu_chinh', starId: 'thai_duong', huaId: 'hoa_loc' },
+        { chart: uncChart, known: () => true, markersKnown: true },
+        {},
+        d3Probe,
+    );
+    assert.equal(ext08Unc.status, 'UNRESOLVED');
+    assert.equal(ext08Unc.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    const v1TuHoaUnc = evaluateV1LeafInExtContext(
+        { op: 'tu_hoa', target: 'menh', at: 'tam_phuong_tu_chinh', starIds: ['hoa_loc'], quantifier: 'any' },
+        { chart: uncChart, known: () => true, markersKnown: true },
+        {},
+        d3Probe,
+    );
+    assert.equal(v1TuHoaUnc.status, 'UNRESOLVED');
+    assert.equal(v1TuHoaUnc.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    const calFlagChart = structuredClone(castEngineChart({ year: 1984, month: 6, day: 15, hour: 12, gender: 1 }));
+    calFlagChart.calendar = { certainty: 'BOUNDARY_UNCERTAIN' };
+    const ext08CalFlag = evaluateTuHoaOnStarLeaf(
+        { op: 'tu_hoa_on_star', target: 'menh', at: 'tam_phuong_tu_chinh', starId: 'liem_trinh', huaId: 'hoa_loc' },
+        { chart: calFlagChart, known: () => true, markersKnown: true },
+        {},
+        d3Probe,
+    );
+    assert.equal(ext08CalFlag.status, 'UNRESOLVED');
+    assert.equal(ext08CalFlag.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    const lunarFlagChart = structuredClone(castEngineChart({ year: 1984, month: 6, day: 15, hour: 12, gender: 1 }));
+    lunarFlagChart.lunar.yearBoundaryUncertain = true;
+    const ext08LunarFlag = evaluateTuHoaOnStarLeaf(
+        { op: 'tu_hoa_on_star', target: 'menh', at: 'tam_phuong_tu_chinh', starId: 'liem_trinh', huaId: 'hoa_loc' },
+        { chart: lunarFlagChart, known: () => true, markersKnown: true },
+        {},
+        d3Probe,
+    );
+    assert.equal(ext08LunarFlag.status, 'UNRESOLVED');
+    assert.equal(ext08LunarFlag.reasonCode, 'LUNAR_YEAR_BOUNDARY_UNCERTAIN');
+
+    // F-04: WF12-06 perturbed Bính chart stripped of Lục Sát still emits PHA_CACH_BROKEN via isBinhMau / BRK_07_BINH_MAU_STEM_ADVERSE alone
+    const sat6 = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_khong', 'dia_kiep'];
+    const binhCuMon = castEngineChart({ year: 1976, month: 2, day: 5, hour: 4, gender: 1 });
+    const perturbedBinh = structuredClone(binhCuMon);
+    for (const p of perturbedBinh.palaces) {
+        p.stars = p.stars.filter((s) => !sat6.includes(s.starId));
+    }
+    const resF04 = evaluateWave12Formation(perturbedBinh, 'WF12-06', { schoolProfile: 'NAM_PHAI_W1' });
+    assert.deepEqual(resF04.activeBreakers, ['BRK_07_BINH_MAU_STEM_ADVERSE']);
+    assert.equal(resF04.state, 'PHA_CACH_BROKEN');
+
+    // F-05: formationStatesAndVariants validateAndIndexChart enforces unique functionId, <=1 isThan, and menhPalaceId/thanPalaceId agreement
+    const cleanBase = castEngineChart({ year: 1970, month: 2, day: 7, hour: 20, gender: 1 });
+
+    const dupFnChart = structuredClone(cleanBase);
+    dupFnChart.palaces[1].functionId = dupFnChart.palaces[0].functionId;
+    const rDupFn = evaluateTrungChauFormationState(dupFnChart, 'menh', { variant: 'VUONG_DINH_CHI' });
+    assert.equal(rDupFn.state, 'UNRESOLVED');
+    assert.equal(rDupFn.reasonCodes.includes('INVALID_CHART_STRUCTURE'), true);
+
+    const dualThanChart = structuredClone(cleanBase);
+    dualThanChart.palaces[0].isThan = true;
+    dualThanChart.palaces[6].isThan = true;
+    const rDualThan = evaluateTrungChauFormationState(dualThanChart, 'menh', { variant: 'VUONG_DINH_CHI' });
+    assert.equal(rDualThan.state, 'UNRESOLVED');
+    assert.equal(rDualThan.reasonCodes.includes('INVALID_CHART_STRUCTURE'), true);
+
+    const badMenhIdChart = structuredClone(cleanBase);
+    const actualMenh = badMenhIdChart.palaces.find((p) => p.functionId === 'menh');
+    badMenhIdChart.menhPalaceId = String((actualMenh.branchId % 12) + 1);
+    const rBadMenhId = evaluateTrungChauFormationState(badMenhIdChart, 'menh', { variant: 'VUONG_DINH_CHI' });
+    assert.equal(rBadMenhId.state, 'UNRESOLVED');
+    assert.equal(rBadMenhId.reasonCodes.includes('INVALID_CHART_STRUCTURE'), true);
+
+    const badThanIdChart = structuredClone(cleanBase);
+    const actualThan = badThanIdChart.palaces.find((p) => p.isThan === true);
+    badThanIdChart.thanPalaceId = String((actualThan.branchId % 12) + 1);
+    const rBadThanId = evaluateTrungChauFormationState(badThanIdChart, 'menh', { variant: 'VUONG_DINH_CHI' });
+    assert.equal(rBadThanId.state, 'UNRESOLVED');
+    assert.equal(rBadThanId.reasonCodes.includes('INVALID_CHART_STRUCTURE'), true);
+
+    // F-07(1): WF12-01 blocks RST_TA_HUU_LOC_CONTAINMENT when dual dia_khong + dia_kiep sit in external TPTC
+    const wf01Base = castEngineChart({ year: 1973, month: 6, day: 11, hour: 8, gender: 1 });
+    const wf01DualKhongKiep = structuredClone(wf01Base);
+    for (const p of wf01DualKhongKiep.palaces) {
+        p.stars = p.stars.filter((s) => !sat6.includes(s.starId));
+    }
+    const wf01MenhB = wf01DualKhongKiep.palaces.find((p) => p.functionId === 'menh').branchId;
+    const p4Pal = wf01DualKhongKiep.palaces.find((p) => p.branchId === ((wf01MenhB + 3) % 12) + 1);
+    const m4Pal = wf01DualKhongKiep.palaces.find((p) => p.branchId === ((wf01MenhB + 7) % 12) + 1);
+    p4Pal.stars.push(makeStarInstance(p4Pal.branchId, 'dia_khong'));
+    m4Pal.stars.push(makeStarInstance(m4Pal.branchId, 'dia_kiep'));
+    const resF07Wf01 = evaluateWave12Formation(wf01DualKhongKiep, 'WF12-01', { schoolProfile: 'VUONG_DINH_CHI' });
+    assert.equal(resF07Wf01.activeBreakers.includes('BRK_01_LUC_SAT'), true);
+    assert.deepEqual(resF07Wf01.rescues, []);
+    assert.equal(resF07Wf01.state, 'PHA_CACH_BROKEN');
+
+    // F-07(2): WF12-11 preserves BRK_01_LUC_SAT and routes to PHA_CACH_BROKEN even when Phá Quân sits opposite
+    const wf11Base = structuredClone(wf01Base);
+    for (const p of wf11Base.palaces) {
+        p.isTuan = false;
+        p.isTriet = false;
+        p.stars = p.stars.filter((s) => !sat6.includes(s.starId));
+    }
+    // Move Mệnh to the palace directly opposite Phá Quân and place Lộc Tồn + Kình Dương on Mệnh
+    const phaPal = wf11Base.palaces.find((p) => p.stars.some((s) => s.starId === 'pha_quan'));
+    const oppPhaB = ((phaPal.branchId + 5) % 12) + 1;
+    const fnOrder = [
+        'menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc',
+        'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de',
+    ];
+    for (let i = 0; i < 12; i += 1) {
+        const b = ((oppPhaB - 1 + i) % 12) + 1;
+        wf11Base.palaces.find((p) => p.branchId === b).functionId = fnOrder[i];
+    }
+    wf11Base.menhPalaceId = String(oppPhaB);
+    const newMenhPal = wf11Base.palaces.find((p) => p.branchId === oppPhaB);
+    if (!newMenhPal.stars.some((s) => s.starId === 'loc_ton')) {
+        newMenhPal.stars.push(makeStarInstance(oppPhaB, 'loc_ton', 'phu_tinh', { list: 'good' }));
+    }
+    newMenhPal.stars.push(makeStarInstance(oppPhaB, 'kinh_duong'));
+    const resF07Wf11 = evaluateWave12Formation(wf11Base, 'WF12-11', { schoolProfile: 'VUONG_DINH_CHI' });
+    assert.equal(resF07Wf11.state, 'PHA_CACH_BROKEN');
+    assert.equal(resF07Wf11.activeBreakers.includes('BRK_01_LUC_SAT'), true);
+    assert.equal(resF07Wf11.activeBreakers.includes('BRK_04_PHA_QUAN_OPPOSITE'), true);
+    assert.deepEqual(resF07Wf11.rescues, []);
+
+    // F-08: Reconciled TAI_AM_GIAP_AN catalyst across formationStatesAndVariants.js and WF12-08 on +1 Thiên Lương + Hóa Lộc co-residence
+    const luongCoLoc = castEngineChart({ year: 1972, month: 2, day: 15, hour: 14, gender: 1 });
+    const genericLuongCoLoc = evaluateTrungChauFormationState(luongCoLoc, 'menh', { variant: 'VUONG_DINH_CHI' });
+    const taiAmCat = genericLuongCoLoc.catalysts.find((c) => c.catalystId === 'TAI_AM_GIAP_AN');
+    assert.ok(taiAmCat, 'expected TAI_AM_GIAP_AN catalyst in generic 60-system state evaluator');
+    assert.equal(taiAmCat.zone, 'flank_adjacent_co_resident');
+    const wf08LuongCoLoc = evaluateWave12Formation(luongCoLoc, 'WF12-08', { schoolProfile: 'VUONG_DINH_CHI' });
+    assert.equal(wf08LuongCoLoc.majorSupportingMatches.includes('TAI_AM_GIAP_AN'), true);
+    assert.equal(wf08LuongCoLoc.state, 'THANH_CACH');
 });

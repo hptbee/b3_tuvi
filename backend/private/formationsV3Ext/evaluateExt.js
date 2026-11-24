@@ -2268,6 +2268,9 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     }
 
     // 2. Evaluate `breakingConditions` (Phá cách) — silenced to INTACT when formation is NOT_APPLICABLE.
+    //    Definite non-Tứ-Hóa Lục Sát on anchor ALWAYS triggers BROKEN even if d3KyDisputedInZone === true;
+    //    when d3KyDisputedInZone === true under closed D-3, RUNTIME_ENGINE hoa_ky is excluded from
+    //    maleficIntrusion / offendingStars / variation.adverseSignals (symmetric with !d3AuspiciousDisputedInZone).
     const exclStatuses = isNotApplicable
         ? []
         : (baseEval.readings ?? [])
@@ -2275,17 +2278,27 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
             .filter((s) => s !== null);
     const exclusionTreeTriggered = !isNotApplicable && (exclStatuses.includes(M) || baseEval.intrinsicResult === 'EXCLUDED');
     const exclusionTreeUnresolved = !isNotApplicable && exclStatuses.includes(U);
-    const hasAnchorMalefic = !isNotApplicable && zoneEv.targetMalefics.length > 0;
-    const hasTriadMalefic = !isNotApplicable && zoneEv.triadMalefics.length > 0;
+    const d3KyDisputedInZone = d3DisputedSlotsInZone.includes('hoa_ky');
+    const effectiveTargetMalefics = isNotApplicable
+        ? []
+        : (d3KyDisputedInZone
+            ? zoneEv.targetMalefics.filter((m) => m.starId !== 'hoa_ky')
+            : zoneEv.targetMalefics);
+    const effectiveTriadMalefics = isNotApplicable
+        ? []
+        : (d3KyDisputedInZone
+            ? zoneEv.triadMalefics.filter((m) => m.starId !== 'hoa_ky')
+            : zoneEv.triadMalefics);
+    const hasAnchorMalefic = effectiveTargetMalefics.length > 0;
+    const hasTriadMalefic = effectiveTriadMalefics.length > 0;
     const qualifierDiminishes = !isNotApplicable && (baseEval.readings ?? []).some((r) =>
         (r.qualifiers ?? []).some((q) => q.effect === 'DIMINISHES' && q.status === M),
     );
-    const d3KyDisputedInZone = d3DisputedSlotsInZone.includes('hoa_ky');
 
     let breakingStatus;
     if (isNotApplicable) {
         breakingStatus = 'INTACT';
-    } else if (exclusionTreeTriggered || (applicabilityStatus === 'APPLICABLE_MATCH' && hasAnchorMalefic && !d3KyDisputedInZone)) {
+    } else if (exclusionTreeTriggered || (applicabilityStatus === 'APPLICABLE_MATCH' && hasAnchorMalefic)) {
         breakingStatus = 'BROKEN';
     } else if (exclusionTreeUnresolved || (applicabilityStatus === 'APPLICABLE_MATCH' && d3KyDisputedInZone)) {
         breakingStatus = 'UNRESOLVED_BREAK';
@@ -2296,22 +2309,22 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const offendingStars = isNotApplicable
         ? []
         : uniq([
-            ...zoneEv.targetMalefics.map((m) => m.starId),
-            ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.starId) : []),
+            ...effectiveTargetMalefics.map((m) => m.starId),
+            ...(exclusionTreeTriggered ? effectiveTriadMalefics.map((m) => m.starId) : []),
         ]);
     const offendingPalaces = isNotApplicable
         ? []
         : uniq([
-            ...zoneEv.targetMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`),
-            ...(exclusionTreeTriggered ? zoneEv.triadMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`) : []),
+            ...effectiveTargetMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`),
+            ...(exclusionTreeTriggered ? effectiveTriadMalefics.map((m) => m.functionId ?? `branch_${m.branchId}`) : []),
         ]);
 
     const breakingDetail = {
         exclusionTreeTriggered,
         exclusionStatus: exclStatuses.length > 0 ? exclStatuses[0] : null,
         qualifierDiminishes,
-        maleficIntrusionOnAnchor: isNotApplicable ? [] : zoneEv.targetMalefics,
-        maleficIntrusionInTriad: isNotApplicable ? [] : zoneEv.triadMalefics,
+        maleficIntrusionOnAnchor: effectiveTargetMalefics,
+        maleficIntrusionInTriad: effectiveTriadMalefics,
         offendingStars,
         offendingPalaces,
         reasonCodes: isNotApplicable
@@ -2419,7 +2432,7 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const adverseSignals = [];
     if (!isNotApplicable) {
         if (hasTriadMalefic) {
-            adverseSignals.push(...uniq(zoneEv.triadMalefics.map((s) => `malefic:${s.starId}`)));
+            adverseSignals.push(...uniq(effectiveTriadMalefics.map((s) => `malefic:${s.starId}`)));
         }
         if (qualifierDiminishes) {
             adverseSignals.push('qualifier:DIMINISHES');

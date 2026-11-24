@@ -1710,7 +1710,8 @@
         "TAIL_W1_C75_CAT_XU_TANG_HUNG"
       ],
       "activeBreakers": [
-        "BRK_04_LOC_PHUNG_XUNG_PHA"
+        "BRK_04_LOC_PHUNG_XUNG_PHA",
+        "BRK_01_LUC_SAT"
       ],
       "transformations": [],
       "rescues": [],
@@ -1901,5 +1902,5 @@
     "KHONG_THANH_CACH": 8,
     "UNRESOLVED": 1
   },
-  "packageSha256": "17d7152276ee40f4a6288af5ad12a0e5f71ef81482555d8aa27e0b17603ecce5"
+  "packageSha256": "8f0bde2693bdd78349de8b5fb9439f71fc323a7f86535e790eef6607d8ac38f3"
 }
