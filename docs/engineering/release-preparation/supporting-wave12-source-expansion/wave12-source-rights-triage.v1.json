@@ -50,8 +50,8 @@
     },
     {
       "path": "docs/engineering/release-preparation/supporting-wave12-source-expansion/wave12-supporting-source-discoveries.v1.json",
-      "packageSha256": "e4dca48ad7086a4de815d016e25f945e230f19c9f458a43c43aedca2450a689d",
-      "lfSha256": "5e255fead8e10dfec941743cae87b13f799e2127b82a08cc50ccc1df23ad0d1a"
+      "packageSha256": "7d143dfdfa1677de8547ce9cb691fb2217434d3c163d89e5d7f76ffc6a2c692f",
+      "lfSha256": "827907358858eb59a53a6e0a0e2b4093844b1b885ccd8e3546ef4142013563f5"
     }
   ],
   "antiDoubleCountingLock": {
@@ -61,8 +61,8 @@
     "tier1Clean28Count": 28,
     "stage4PlateGatedUnitCount": 3,
     "stage4PlateGatedCellCount": 2,
-    "wave12NewlyDiscoveredCellCount": 44,
-    "totalDistinctCellsTriagedAcrossCohorts": 74
+    "wave12NewlyDiscoveredCellCount": 43,
+    "totalDistinctCellsTriagedAcrossCohorts": 73
   },
   "summaryCounts": {
     "tier1Clean28ByRightsEntry": {
@@ -71,7 +71,7 @@
     },
     "stage4PlateGatedUnits": 3,
     "wave12NewlyDiscoveredCellsByStream": {
-      "TOAN_THU_WIKISOURCE_J1": 30,
+      "TOAN_THU_WIKISOURCE_J1": 29,
       "TOAN_THU_WIKISOURCE_J2_ANXING": 8,
       "TOAN_THU_WIKISOURCE_J3": 6
     },
@@ -89,7 +89,7 @@
     {
       "gateId": "GATE-RIGHTS-WIKISOURCE-02",
       "actor": "OWNER_AND_LEGAL",
-      "affects": "4 Tier-1 Khốc/Hư J1 Q&A cells + 44 Wave 12 newly discovered J1/J2-Anxing/J3 cells",
+      "affects": "4 Tier-1 Khốc/Hư J1 Q&A cells + 43 Wave 12 newly discovered J1/J2-Anxing/J3 cells",
       "decisionNeeded": "Decide CC BY-SA 4.0 (and pre-2023 CC BY-SA 3.0 / GFDL on J2 rev 1963110 & J3 rev 2268626) attribution notice placement, share-alike boundary for segregated classical excerpts vs original Vietnamese prose, and reconciliation of sources.json \"Không chép nguyên văn\" note on ziwei-quanshu-tradition (RIGHTS_MATRIX WS-CONTRIB & QS-WORK)."
     },
     {
@@ -1169,12 +1169,11 @@
   "wave12SourceStreamsTriage": [
     {
       "streamId": "TOAN_THU_WIKISOURCE_J1",
-      "coveredWave12CellCount": 30,
+      "coveredWave12CellCount": 29,
       "coveredCells": [
         "bach_ho:phu_the",
         "bach_ho:thien_di",
         "bat_toa:menh",
-        "bat_toa:quan_loc",
         "dai_hao:phu_mau",
         "dai_hao:phu_the",
         "dai_hao:quan_loc",
@@ -1254,7 +1253,7 @@
       ],
       "provenanceGaps": [
         "PRE_2023_WMF_TOU_REVISION: oldid=1963110 was edited 2020-09-04 under the 2014-2023 Wikimedia Terms of Use (CC BY-SA 3.0 + GFDL at contribution time vs current 4.0 site footer).",
-        "RING_SYSTEM_MAPPING_BENH_PHU: Quanshu 卷二 places 病符 inside the Lộc Tồn / Bác Sĩ 12-star verse whereas Vietnamese Nam Phái places benh_phu in the Thái Tuế ring."
+        "BENH_PHU_HOMONYM_ISOLATION: Quanshu 卷二 places 病符 at position 9 of the Lộc Tồn / Bác Sĩ 12-star ring — matching B3 bsArray[8] (tuviRules.mjs:142-154) directly, while B3 tueArray[11] (position 12 of Thái Tuế) is Trực Phù (truc_phu) and Thái Vi Phú (病符官符皆作禍) refers to the Thái Tuế-ring 病符 homonym."
       ],
       "rightsEvidenceSummary": "Governed by RIGHTS_MATRIX WS-CONTRIB (CC BY-SA 3.0/4.0 + GFDL contributor layer); Ming W1 corroborating witness is governed by NAJ-OBJECT / NAJ-IMAGES / NAJ-METADATA.",
       "humanReviewFlags": [
@@ -1342,7 +1341,7 @@
       "title": "DestinyNet 命理網 2009 工作轉錄帖《紫微斗數全集卷三》（post 1135494）",
       "url": "https://destiny.to/ubbthreads/ubbthreads.php/topics/122653",
       "editionAndTransmission": "2009 forum transcription by user ILOVELIYU of〈論身命十二宮吉凶星訣便覽〉; lacks facsimile images or verifiable woodblock colophon.",
-      "rightsAndTermsObservation": "Forum user contribution + site terms unverified; not used for any of the 44 Wave 12 cell claims.",
+      "rightsAndTermsObservation": "Forum user contribution + site terms unverified; not used for any of the 43 Wave 12 cell claims.",
       "triageDisposition": "SECONDARY_WORKING_LEAD_EXCLUDED_FROM_CANONICAL_DISCOVERIES",
       "sourceAuthentication": "UNRESOLVED",
       "rights": "UNRESOLVED"
@@ -1368,5 +1367,5 @@
       "rights": "UNRESOLVED"
     }
   ],
-  "packageSha256": "30a53a792164f86a5962cff9bd140a3a1f3f9fc514599f6884c2c6d3c28713a1"
+  "packageSha256": "bf8ff318d00f1835ca658b7cabf677d1236f25af3ff1f29e2b9d52691d961bdb"
 }

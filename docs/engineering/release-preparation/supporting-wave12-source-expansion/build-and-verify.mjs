@@ -2,8 +2,8 @@
 /**
  * Deterministic generator & verifier (`--write` / `--check`) for Wave 12 Track A:
  *   1. P0 Supporting-Star Classical Source Expansion (`wave12-supporting-source-discoveries.v1.json`)
- *      covering 44 distinct net-new Supporting-Star x functional-palace cells strictly outside
- *      the existing 178-cell pipeline (`37` in `CAT7A_TAN_BIEN_OR_PDF_BARRED_274` + `7` in
+ *      covering 43 distinct net-new Supporting-Star x functional-palace classical source discoveries strictly outside
+ *      the existing 178-cell pipeline (`36` in `CAT7A_TAN_BIEN_OR_PDF_BARRED_274` + `7` in
  *      `CAT7F_EXHAUSTED_NO_SOURCE_473`, `0` overlap with `CAT1..CAT5` or `CAT7B..CAT7E`),
  *      each bound to a verbatim classical Chinese passage retrieved via `search_web`, LF SHA-256
  *      excerpt digest, local Ming W1 / Qing J3 corroboration where present, faithful Vietnamese
@@ -11,7 +11,7 @@
  *      and unresolved-operand gates, school attribution, and a live-verified `ENGINE_CAST` witness.
  *   2. P1 Source Authentication & Rights Triage (`wave12-source-rights-triage.v1.json`)
  *      covering all 28 Wave 10/11 Clean Tier-1 cells, Stage 4 plate-gated `HW-02`/`HW-06` (3 units
- *      / 2 cells), the 44 newly discovered Wave 12 cells across 3 Wikisource Quanshu streams, and
+ *      / 2 cells), the 43 newly discovered Wave 12 cells across 3 Wikisource Quanshu streams, and
  *      comparative boundary/quarantine sources (`SDZJ0170`, Toyo Bunko `VII-3-157`, Heart-One Hall
  *      2016 Jielan web chain, `destiny.to` Quanjiv3, `DZ1485`, Tan Bien `OD-SRC-TB-01`, Trung Chau).
  *
@@ -181,6 +181,14 @@ const EXCLUDED_FALSE_FRIENDS_AND_CONTAMINATED_LEADS = Object.freeze([
     reasonForExclusion: 'Bare 孤星 lacks literal 寡宿 (and overlaps Thất Sát / Thiên Lương epithets while co_than:tu_tuc is quarantined in CAT7C), and bare 殺 in 擎囚耗殺 / 耗殺 denotes 七殺 or generic malefics rather than literal 劫殺 (kiep_sat). Excluded from net-new cell claims to avoid overclaiming.',
   },
   {
+    exclusionId: 'EX-FF-05',
+    category: 'GR_04_COURT_RANK_OUTCOME_HOMONYM',
+    workOrUrl: 'https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80#問紫微所主若何',
+    observedPhrase: '如魁鉞三台星會吉星，則三台八座矣。',
+    affectedStarsOrCells: ['bat_toa:quan_loc'],
+    reasonForExclusion: 'Per GR-04_TAIFU_SANTAI_BAZUO_HOMONYMS (identity-placement-audit.json & source-rights-decision-queue.v1.json), only 三台星 appears in the condition clause, whereas 八座 appears solely inside the imperial court-rank outcome idiom 則三台八座矣 ("attains the rank of Three Dukes and Eight Ministers"). Strictly excluded from supporting star bat_toa cell claims.',
+  },
+  {
     exclusionId: 'EX-CONTAM-01',
     category: 'DIFFERENT_STAR_SYSTEM_DAOZANG_DZ1485',
     workOrUrl: 'https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8',
@@ -231,7 +239,6 @@ const RAW_WITNESS_MAP = Object.freeze({
   'bach_ho:phu_the': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 6, gender: 1 }, branchId: 8 },
   'bach_ho:thien_di': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 22, gender: 1 }, branchId: 8 },
   'bat_toa:menh': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 8, gender: 1 }, branchId: 9 },
-  'bat_toa:quan_loc': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 16, gender: 1 }, branchId: 9 },
   'benh_phu:menh': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 8, gender: -1 }, branchId: 9 },
   'dai_hao:menh': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 6, gender: -1 }, branchId: 10 },
   'dai_hao:phu_mau': { input: { name: 'W12', day: 1, month: 1, year: 1984, hour: 8, gender: -1 }, branchId: 10 },
@@ -545,35 +552,18 @@ const RAW_DISCOVERIES = Object.freeze([
     locator: '卷一·諸星問答論·問紫微（若居官祿身命魁鉞三台星會吉星句）',
     excerptKey: 'J1_WENDA_ZIWEI_GUANLU',
     corroboratingRefs: [],
-    meaningVi: 'Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Tử Vi cư tại Quan Lộc hoặc Thân, Mệnh có Tả Hữu thủ vệ, lại được Thiên Khôi, Thiên Việt và sao Tam Thai hội cùng cát tinh thì sách chép là thành bậc tam thai bát tọa (ngôi vị quyền quý cao trọng).',
+    meaningVi: 'Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Tử Vi cư tại Quan Lộc hoặc Thân, Mệnh có Tả Hữu thủ vệ, lại được Thiên Khôi, Thiên Việt và sao Tam Thai hội cùng cát tinh thì sách chép kết quả là đạt tới hàng tam thai bát tọa (ẩn dụ phẩm trật tam công bát tọa nơi triều đình).',
     polarity: 'FAVOURABLE',
-    applicabilityConditions: 'Tam Thai hội cùng Tử Vi, Khôi Việt và cát tinh tại cung Quan Lộc (hoặc Thân, Mệnh).',
+    applicabilityConditions: 'Sao Tam Thai hội cùng Tử Vi, Khôi Việt và cát tinh tại cung Quan Lộc (hoặc Thân, Mệnh).',
     unresolvedOperands: [
       'OPEN:GUANLU-SHEN-MING-SCOPE (câu gốc gộp ba cung Quan Lộc, Thân, Mệnh)',
+      'OPEN:SANTAI-STAR-VS-FLANKING-PALACE-SENSE (đầu mục Vấn Tử Vi còn dùng chữ Tam Đài theo nghĩa trung đài / thượng đài / hạ đài tức cung Mệnh và hai cung giáp trước sau theo GR-04, dù câu này viết rõ chữ Tam Thai tinh ở vế điều kiện)',
       'OPEN:JI-STAR-SET-DEFINITION (tập hợp cát tinh hội chiếu cần MDC-SUPSET/1#SUP-JI)',
     ],
-    candidateRequiredDecisions: ['MDC-SUPSET/1#SUP-JI', 'MDC-SUPCTX/1#SUP-ZONE'],
-    contradictoryOrVariantReadings: 'Trong câu này cụm chữ tắc tam thai bát tọa hỹ vừa gợi tên cặp sao Tam Thai Bát Tọa vừa mang nghĩa ẩn dụ phẩm trật tam công bát tọa nơi triều đình.',
-  },
-  // 16. Bát Tọa x Quan Lộc
-  {
-    cell: 'bat_toa:quan_loc',
-    sourceId: 'TOAN_THU_WIKISOURCE_J1',
-    chapter: '諸星問答論·問紫微所主若何',
-    locator: '卷一·諸星問答論·問紫微（若居官祿身命則三台八座矣句）',
-    excerptKey: 'J1_WENDA_ZIWEI_GUANLU',
-    corroboratingRefs: [],
-    meaningVi: 'Theo Chư Tinh Vấn Đáp Luận (mục Vấn Tử Vi) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, trong mạch Tử Vi cư Quan Lộc, Thân, Mệnh có Tả Hữu hộ vệ và Khôi Việt, Tam Thai hội cát tinh thì sách kết luận là đạt tới hàng tam thai bát tọa; cần phân định rõ giữa tên sao Bát Tọa và danh hiệu quan chức tam thai bát tọa.',
-    polarity: 'FAVOURABLE',
-    applicabilityConditions: 'Xét trong tổ hợp Tử Vi tại Quan Lộc hội Khôi Việt, Tam Thai, Bát Tọa và cát tinh (bắt buộc qua cổng phân định danh xưng sao hay chức quan).',
-    unresolvedOperands: [
-      'OPEN:BAT-TOA-STAR-VS-COURT-RANK-METAPHOR (cụm tắc tam thai bát tọa hỹ là tên sao Bát Tọa đồng hội hay ẩn dụ chức vị)',
-      'OPEN:GUANLU-SHEN-MING-SCOPE',
-    ],
     candidateRequiredDecisions: ['MDC-SUPGRP/1#SUP-GRP', 'MDC-SUPSET/1#SUP-JI', 'MDC-SUPCTX/1#SUP-ZONE'],
-    contradictoryOrVariantReadings: 'Nếu giải theo nghĩa chức quan thuần túy thì câu chỉ gọi tên trực tiếp sao Tam Thai ở vế điều kiện và dùng tam thai bát tọa ở vế kết quả.',
+    contradictoryOrVariantReadings: 'Ở vế điều kiện nguyên văn gọi đích danh Tam Thai tinh, còn cụm chữ tắc tam thai bát tọa hỹ ở vế kết quả là thành ngữ chỉ phẩm hàm quan chức (do đó Bát Tọa bị loại trừ khỏi diện sao điều kiện theo GR-04); đồng thời cần lưu ý nghĩa cung giáp thượng/trung/hạ đài ở đầu bài Vấn Tử Vi.',
   },
-  // 17. Thiên Mã x Quan Lộc
+  // 16. Thiên Mã x Quan Lộc
   {
     cell: 'thien_ma:quan_loc',
     sourceId: 'TOAN_THU_WIKISOURCE_J1',
@@ -703,7 +693,7 @@ const RAW_DISCOVERIES = Object.freeze([
     candidateRequiredDecisions: ['MDC-SUPCTX/1#SUP-ZONE', 'MDC-SUPGRP/1#SUP-GRP'],
     contradictoryOrVariantReadings: 'Cần chốt phạm vi chữ Hao giữa Song Hao (Đại Hao, Tiểu Hao) và Phá Quân trước khi biên dịch điều kiện chạy.',
   },
-  // 24. Bạch Hổ x Thiên Di (CAT7F lift!)
+  // 23. Bạch Hổ x Thiên Di (CAT7F lift!)
   {
     cell: 'bach_ho:thien_di',
     sourceId: 'TOAN_THU_WIKISOURCE_J1',
@@ -711,15 +701,16 @@ const RAW_DISCOVERIES = Object.freeze([
     locator: '卷一·諸星問答論·問巨門（對宮遇火鈴白虎無帝壓制決配千里句）',
     excerptKey: 'J1_WENDA_JUMEN_BAIHO',
     corroboratingRefs: [],
-    meaningVi: 'Theo Chư Tinh Vấn Đáp Luận (mục Vấn Cự Môn) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, khi Cự Môn thủ Mệnh mà cung đối diện (tức cung Thiên Di) gặp Hỏa Tinh, Linh Tinh và Bạch Hổ, lại không có Đế tinh (Tử Vi) chế áp thì sách chép là bị lưu đày xa ngàn dặm.',
+    meaningVi: 'Theo Chư Tinh Vấn Đáp Luận (mục Vấn Cự Môn) ở quyển 1 Tử Vi Đẩu Số Toàn Thư, trong đoạn bàn chung mười hai cung của Cự Môn khi vắng sao miếu lạc chiếu lâm, nếu đối cung của Cự Môn gặp Hỏa Tinh, Linh Tinh và Bạch Hổ, lại không có Đế tinh (Tử Vi) chế áp thì sách chép là bị lưu đày xa ngàn dặm.',
     polarity: 'UNFAVOURABLE',
-    applicabilityConditions: 'Bạch Hổ đi cùng Hỏa Tinh, Linh Tinh tại cung Thiên Di xung chiếu Cự Môn ở cung Mệnh và vắng Tử Vi chế hóa.',
+    applicabilityConditions: 'Bạch Hổ đi cùng Hỏa Tinh, Linh Tinh tại đối cung của Cự Môn và vắng Tử Vi chế hóa (nguyên văn đặt dưới mạch chung mười hai cung của Cự Môn và chỉ nói đối cung chứ không nêu riêng Cự Môn thủ Mệnh hay cung Thiên Di, nên bắt buộc khóa cổng phạm vi trước khi áp cho cung Thiên Di).',
     unresolvedOperands: [
+      'OPEN:DUIGONG-JUMEN-ANY-PALACE-VS-MENH-THIEN-DI (nguyên văn nối tiếp câu thập nhị cung trung nhược vô miếu lạc chiếu lâm, chỉ viết đối cung của Cự Môn chứ không ghi trực tiếp Cự Môn thủ Mệnh hay cung Thiên Di)',
       'OPEN:HUOLING-BOTH-OR-EITHER (Hỏa Linh cần cả hai sao hay một trong hai đi với Bạch Hổ)',
       'OPEN:WUDI-YAZHI-ZONE (Tử Vi chế áp tính đồng cung hay tam phương tứ chính)',
     ],
     candidateRequiredDecisions: ['MDC-SUPCTX/1#SUP-ZONE'],
-    contradictoryOrVariantReadings: 'Nếu có Tử Vi hội hợp chế áp thì thoát khỏi hung tượng quyết phối thiên lý nêu trong câu.',
+    contradictoryOrVariantReadings: 'Nếu có Tử Vi hội hợp chế áp thì thoát khỏi hung tượng quyết phối thiên lý nêu trong câu; không được tự suy đối cung là riêng cung Thiên Di khi chưa có quyết định phạm vi.',
   },
   // 25. Thái Tuế x Phụ Mẫu
   {
@@ -929,7 +920,7 @@ const RAW_DISCOVERIES = Object.freeze([
     candidateRequiredDecisions: ['MDC-SUPCTX/1#SUP-SOLO'],
     contradictoryOrVariantReadings: 'Bản Minh quyển 3 ghi rõ Hỷ Thần thuộc Hỏa chủ hỷ khí (thuần cát); cách hiểu chữ diên là dây dưa chậm trễ là suy diễn hậu kỳ chưa thấy trong chú giải bản Minh.',
   },
-  // 36. Bệnh Phù x Mệnh
+  // 35. Bệnh Phù x Mệnh
   {
     cell: 'benh_phu:menh',
     sourceId: 'TOAN_THU_WIKISOURCE_J2_ANXING',
@@ -937,17 +928,18 @@ const RAW_DISCOVERIES = Object.freeze([
     locator: '卷二·安十二宮太歲殺祿訣（病符帶疾耗退祖生年坐守十二殺句）',
     excerptKey: 'J2_AN_BOSHI_SHIER',
     corroboratingRefs: [
-      { pathKey: 'w1Juan3K', lineStart: 159, lineEnd: 159, expectedSubstring: '病符主病', note: 'Ming NAJ W1 子060-0001 卷三 frame 84R glosses Bệnh Phù chủ bệnh.' },
-      { pathKey: 'w1GusuiG', lineStart: 229, lineEnd: 230, expectedSubstring: '符官符皆作禍', note: 'Ming NAJ W1 Thái Vi Phú corroborates Bệnh Phù và Quan Phù đều gây họa.' },
+      { pathKey: 'w1Juan3K', lineStart: 159, lineEnd: 159, expectedSubstring: '病符主病', note: 'Ming NAJ W1 子060-0001 卷三 frame 84R glosses Bệnh Phù chủ bệnh inside the Bác Sĩ sequence.' },
+      { pathKey: 'w1GusuiG', lineStart: 229, lineEnd: 230, expectedSubstring: '符官符皆作禍', note: 'Ming NAJ W1 Thái Vi Phú names the Thái Tuế-ring homonym 病符 alongside 官符 (羊鈴憑太歲以引行，病符官符皆作禍).' },
     ],
-    meaningVi: 'Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư, đối chiếu bản Minh Nội Các Văn Khố quyển 3 và Thái Vi Phú quyển 1, Bệnh Phù tọa thủ cung Mệnh thì sách chép là mang tật bệnh (bệnh phù đái tật / chủ bệnh), cùng Quan Phù theo Thái Tuế dẫn hành đều gây tai họa; riêng mục Vấn Thiên Lương quyển 1 cho biết nếu có Thiên Lương chế hóa thì Bệnh Phù, Quan Phù xâm phạm cũng không luận là tai ương.',
+    meaningVi: 'Theo khẩu quyết An Thập Nhị Cung Thái Tuế Sát Lộc Quyết (tức vòng Bác Sĩ khởi từ Lộc Tồn) ở đầu quyển 2 Tử Vi Đẩu Số Toàn Thư và bảng tính chất sao quyển 3 bản Minh Nội Các Văn Khố, Bệnh Phù ở vị trí thứ chín vòng Bác Sĩ tọa thủ cung Mệnh thì sách chép là mang tật bệnh (bệnh phù đái tật / chủ bệnh); riêng câu Bệnh Phù Quan Phù giai tác họa trong Thái Vi Phú và mục Vấn Thiên Lương quyển 1 vốn chỉ sao đồng danh Bệnh Phù đi theo vòng Thái Tuế.',
     polarity: 'UNFAVOURABLE',
-    applicabilityConditions: 'Bệnh Phù tọa thủ cung Mệnh (cần phân định Bệnh Phù vòng Bác Sĩ trong khẩu quyết quyển 2 và Bệnh Phù vòng Thái Tuế trong Thái Vi Phú).',
+    applicabilityConditions: 'Bệnh Phù (vị trí thứ 9 vòng Bác Sĩ khởi từ Lộc Tồn trong engine B3) tọa thủ cung Mệnh; cần tách biệt với sao đồng danh Bệnh Phù thuộc vòng Thái Tuế trong Thái Vi Phú (vị trí thứ 12 vòng Thái Tuế trong engine B3 là Trực Phù).',
     unresolvedOperands: [
-      'OPEN:BENH-PHU-BOSHI-VS-THAI-TUE-RING (khẩu quyết quyển 2 đặt Bệnh Phù ở vị trí thứ 9 vòng Bác Sĩ, còn bảng sao B3 đặt benh_phu ở vị trí thứ 12 vòng Thái Tuế và đồng nhất tên gọi)',
+      'OPEN:SHENGNIAN-ZUOSHOU-MENH-SCOPE',
+      'OPEN:BENH-PHU-BOSHI-DIRECT-MATCH-VS-TAIWEI-THAI-TUE-HOMONYM (trong engine B3, bsArray[8] đặt Bệnh Phù ở đúng vị trí thứ 9 vòng Lộc Tồn / Bác Sĩ khớp trực tiếp với khẩu quyết quyển 2, còn tueArray[11] vị trí thứ 12 vòng Thái Tuế là Trực Phù; không gộp lẫn câu Bệnh Phù vòng Thái Tuế của Thái Vi Phú)',
     ],
     candidateRequiredDecisions: ['MDC-SUPGRP/1#SUP-GRP', 'MDC-SUPCTX/1#SUP-SOLO'],
-    contradictoryOrVariantReadings: 'Có sự khác biệt hệ thống an sao giữa Bệnh Phù vòng Bác Sĩ của Toàn Thư quyển 2 và Bệnh Phù vòng Thái Tuế trong hệ Nam phái Việt Nam; đồng thời gặp Thiên Lương thì được giải trừ tai họa.',
+    contradictoryOrVariantReadings: 'Khẩu quyết vòng Bác Sĩ quyển 2 và bảng sao quyển 3 bản Minh khớp trực tiếp với sao Bệnh Phù vòng Bác Sĩ của B3; còn câu Bệnh Phù, Quan Phù theo Thái Tuế dẫn hành (và được Thiên Lương giải trừ ở Vấn Thiên Lương) thuộc hệ đồng danh vòng Thái Tuế.',
   },
   // 37. Đại Hao x Mệnh
   {
@@ -1555,7 +1547,7 @@ export function buildWave12SourceExpansionArtifacts(repoRoot = DEFAULT_REPO_ROOT
       ],
       provenanceGaps: [
         'PRE_2023_WMF_TOU_REVISION: oldid=1963110 was edited 2020-09-04 under the 2014-2023 Wikimedia Terms of Use (CC BY-SA 3.0 + GFDL at contribution time vs current 4.0 site footer).',
-        'RING_SYSTEM_MAPPING_BENH_PHU: Quanshu 卷二 places 病符 inside the Lộc Tồn / Bác Sĩ 12-star verse whereas Vietnamese Nam Phái places benh_phu in the Thái Tuế ring.',
+        'BENH_PHU_HOMONYM_ISOLATION: Quanshu 卷二 places 病符 at position 9 of the Lộc Tồn / Bác Sĩ 12-star ring — matching B3 bsArray[8] (tuviRules.mjs:142-154) directly, while B3 tueArray[11] (position 12 of Thái Tuế) is Trực Phù (truc_phu) and Thái Vi Phú (病符官符皆作禍) refers to the Thái Tuế-ring 病符 homonym.',
       ],
       rightsEvidenceSummary: 'Governed by RIGHTS_MATRIX WS-CONTRIB (CC BY-SA 3.0/4.0 + GFDL contributor layer); Ming W1 corroborating witness is governed by NAJ-OBJECT / NAJ-IMAGES / NAJ-METADATA.',
       humanReviewFlags: [
@@ -1630,7 +1622,7 @@ export function buildWave12SourceExpansionArtifacts(repoRoot = DEFAULT_REPO_ROOT
       title: 'DestinyNet 命理網 2009 工作轉錄帖《紫微斗數全集卷三》（post 1135494）',
       url: 'https://destiny.to/ubbthreads/ubbthreads.php/topics/122653',
       editionAndTransmission: '2009 forum transcription by user ILOVELIYU of〈論身命十二宮吉凶星訣便覽〉; lacks facsimile images or verifiable woodblock colophon.',
-      rightsAndTermsObservation: 'Forum user contribution + site terms unverified; not used for any of the 44 Wave 12 cell claims.',
+      rightsAndTermsObservation: 'Forum user contribution + site terms unverified; not used for any of the 43 Wave 12 cell claims.',
       triageDisposition: 'SECONDARY_WORKING_LEAD_EXCLUDED_FROM_CANONICAL_DISCOVERIES',
       sourceAuthentication: 'UNRESOLVED',
       rights: 'UNRESOLVED',
@@ -1718,7 +1710,7 @@ export function buildWave12SourceExpansionArtifacts(repoRoot = DEFAULT_REPO_ROOT
       {
         gateId: 'GATE-RIGHTS-WIKISOURCE-02',
         actor: 'OWNER_AND_LEGAL',
-        affects: '4 Tier-1 Khốc/Hư J1 Q&A cells + 44 Wave 12 newly discovered J1/J2-Anxing/J3 cells',
+        affects: '4 Tier-1 Khốc/Hư J1 Q&A cells + 43 Wave 12 newly discovered J1/J2-Anxing/J3 cells',
         decisionNeeded: 'Decide CC BY-SA 4.0 (and pre-2023 CC BY-SA 3.0 / GFDL on J2 rev 1963110 & J3 rev 2268626) attribution notice placement, share-alike boundary for segregated classical excerpts vs original Vietnamese prose, and reconciliation of sources.json "Không chép nguyên văn" note on ziwei-quanshu-tradition (RIGHTS_MATRIX WS-CONTRIB & QS-WORK).',
       },
       {
