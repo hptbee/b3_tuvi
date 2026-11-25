@@ -69,5 +69,8 @@ export {
     EXTENDED_FORMATIONS_UNIFIED_SCHEMA,
     EXTENDED_FORMATIONS_GOVERNANCE_LOCKS,
     EXTENDED_FORMATIONS_PARTITION_INVARIANT,
+    TRUNG_CHAU_63_DISPOSITION_CATEGORIES,
+    TRUNG_CHAU_63_CATALOG_DISPOSITION,
+    verifyTrungChau63CatalogDisposition,
     evaluateAllPrivateExtendedFormations,
 } from './extendedFormationsUnified.js';

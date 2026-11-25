@@ -1582,4 +1582,13 @@ export {
     verifySupportingWave5BatchesStructuralParity,
 } from './supportingStructuralWitnesses.js';
 
+// 8. controlledSynthesisDiagnostic.js (Workstream H — single canonical private synthesis diagnostic entrypoint)
+export {
+    CONTROLLED_SYNTHESIS_DIAGNOSTIC_SCHEMA,
+    CONTROLLED_SYNTHESIS_POLICY_INVARIANTS,
+    CONTROLLED_SYNTHESIS_PAIRED_AXES,
+    buildControlledSynthesisDiagnostic,
+    auditControlledSynthesisDiagnostic,
+} from './controlledSynthesisDiagnostic.js';
+
 

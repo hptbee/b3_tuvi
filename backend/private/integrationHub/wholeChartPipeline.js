@@ -89,6 +89,7 @@ import {
     isInertSimulationToken,
     deriveAuthorityScopeFromDecisions,
 } from './index.js';
+import { buildControlledSynthesisDiagnostic } from './controlledSynthesisDiagnostic.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || typeof value !== 'object' || seen.has(value)) {
@@ -2615,18 +2616,35 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         layer3,
     });
 
+    const includeDiagProp = safeProp(safeOpts, 'includeControlledSynthesisDiagnostic');
+    if (includeDiagProp.present && includeDiagProp.value !== undefined && typeof includeDiagProp.value !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeControlledSynthesisDiagnostic = includeDiagProp.present && includeDiagProp.value === true;
+
+    const layer4Base = layer4Bundle.layer4;
+    const layer4 = includeControlledSynthesisDiagnostic
+        ? deepFreeze({
+            ...layer4Base,
+            controlledSynthesisDiagnostic: buildControlledSynthesisDiagnostic(
+                safeChart,
+                carriers.hasV3Runtime && carriers.v3Runtime ? { v3Runtime: carriers.v3Runtime } : {}
+            ),
+        })
+        : layer4Base;
+
     const layers = Object.freeze({
         layer1,
         layer2,
         layer3,
-        layer4: layer4Bundle.layer4,
+        layer4,
     });
 
     const layerDigests = Object.freeze({
         layer1: sha256Canonical(layer1),
         layer2: sha256Canonical(layer2),
         layer3: sha256Canonical(layer3),
-        layer4: sha256Canonical(layer4Bundle.layer4),
+        layer4: sha256Canonical(layer4),
     });
 
     const temporalPointersOk = !temporalPreflight.hasSafeBirth || (
