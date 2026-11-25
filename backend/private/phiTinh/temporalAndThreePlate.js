@@ -677,6 +677,158 @@ export function auditTemporalThreePlateOutput(value) {
   return deepFreeze({ ok: problems.length === 0, problems });
 }
 
+const TEMPORAL_EVAL_CONTEXTS = new WeakMap();
+
+let cachedStaticD3LayerChecks = null;
+function getStaticD3LayerChecks() {
+  if (cachedStaticD3LayerChecks) return cachedStaticD3LayerChecks;
+  const carrierProbeLeaf = { op: 'tu_hoa', target: 'menh', star: 'liem_trinh', hoa: 'hoa_loc' };
+  const markerProbeLeaf = { op: 'star_present', target: 'menh', starId: 'hoa_ky' };
+  const probeEnv = { natal: { canIndex: 0 }, evalLeaf: () => ({ status: 'MATCH' }) };
+  cachedStaticD3LayerChecks = deepFreeze(
+    NON_NATAL_D3_REFUSED_LAYERS.map((layer) => {
+      const allProfilesRefused = TU_HOA_PROFILE_IDS.every((profileId) => {
+        const hook = createD3Hook(profileId, { layer });
+        const rCarrier = hook(carrierProbeLeaf, 'condition', '$', probeEnv);
+        const rMarker = hook(markerProbeLeaf, 'condition', '$', probeEnv);
+        return (
+          rCarrier?.status === 'UNRESOLVED' &&
+          rCarrier.detail?.reasons?.includes('TU_HOA_DECADAL_OUT_OF_SCOPE') &&
+          rMarker?.status === 'UNRESOLVED' &&
+          rMarker.detail?.reasons?.includes('TU_HOA_DECADAL_OUT_OF_SCOPE')
+        );
+      });
+      return {
+        layer,
+        allProfilesRefused,
+        reasonCode: allProfilesRefused ? 'TU_HOA_DECADAL_OUT_OF_SCOPE' : 'UNEXPECTED_NON_NATAL_D3_STATE',
+      };
+    }),
+  );
+  return cachedStaticD3LayerChecks;
+}
+
+/**
+ * Creates a strictly call-scoped, unforgeable (WeakMap-backed) context handle for sharing
+ * already-validated natal cast, viewDate conversion, and default `buildTemporalEvaluation`
+ * across temporal sub-evaluators within a single pipeline call. Never cached across calls.
+ */
+export function createTemporalEvalContext({ input, chart, digest, viewDate = undefined, safeAuthority = undefined } = {}) {
+  const handle = Object.freeze({ kind: 'b3-private-temporal-eval-context/1' });
+  const state = {
+    natalRes:
+      input && chart && typeof digest === 'string'
+        ? { ok: true, input, chart, digest }
+        : null,
+    viewDateKey: viewDate ? `${viewDate.year}-${viewDate.month}-${viewDate.day}` : null,
+    viewRes: null,
+    evalNatal: null,
+    tempNatal: null,
+    safeAuthority,
+    defaultEv: null,
+    defaultEvChecked: false,
+    ln1Dated: null,
+  };
+  TEMPORAL_EVAL_CONTEXTS.set(handle, state);
+  return handle;
+}
+
+function getCtxState(ctxHandle) {
+  return ctxHandle && typeof ctxHandle === 'object' ? TEMPORAL_EVAL_CONTEXTS.get(ctxHandle) ?? null : null;
+}
+
+function resolveCtxNatal(rawInput, ctxState) {
+  if (ctxState?.natalRes) return ctxState.natalRes;
+  const res = validateNatalInput(rawInput);
+  if (ctxState && res.ok) ctxState.natalRes = res;
+  return res;
+}
+
+function resolveCtxView(rawViewDate, ctxState) {
+  if (
+    ctxState?.viewRes &&
+    rawViewDate &&
+    typeof rawViewDate === 'object' &&
+    `${rawViewDate.year}-${rawViewDate.month}-${rawViewDate.day}` === ctxState.viewDateKey
+  ) {
+    return ctxState.viewRes;
+  }
+  const res = validateViewingDate(rawViewDate);
+  if (ctxState && res.ok) {
+    ctxState.viewDateKey = `${res.date.year}-${res.date.month}-${res.date.day}`;
+    ctxState.viewRes = res;
+  }
+  return res;
+}
+
+function resolveCtxEvalNatal(committed, ctxState) {
+  if (ctxState?.evalNatal) return ctxState.evalNatal;
+  const res = prepareTemporalEvaluationNatal(committed);
+  if (ctxState && res.valid) ctxState.evalNatal = res;
+  return res;
+}
+
+function resolveCtxTempNatal(committed, ctxState) {
+  if (ctxState?.tempNatal) return ctxState.tempNatal;
+  const res = prepareTemporalNatal(committed);
+  if (ctxState && res.valid) ctxState.tempNatal = res;
+  return res;
+}
+
+function resolveCtxDefaultEv(evalNatalHandle, viewDate, safeAuthority, ctxState) {
+  const sameAuth = ctxState && ctxState.safeAuthority === safeAuthority;
+  const sameView =
+    ctxState && `${viewDate.year}-${viewDate.month}-${viewDate.day}` === ctxState.viewDateKey;
+  if (sameAuth && sameView && ctxState.defaultEv) {
+    return { ev: ctxState.defaultEv, datedProblemsOk: ctxState.defaultEvChecked };
+  }
+  const evReq = {
+    schemaVersion: 'b3.temporal-evaluation-request/1',
+    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+    conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
+  };
+  const evOpts = safeAuthority !== undefined ? { authority: safeAuthority } : {};
+  const ev = buildTemporalEvaluation(evalNatalHandle, evReq, evOpts);
+  const datedProblemsOk = datedEventProblems(ev).length === 0;
+  if (sameAuth && sameView) {
+    ctxState.defaultEv = ev;
+    ctxState.defaultEvChecked = datedProblemsOk;
+  }
+  return { ev, datedProblemsOk };
+}
+
+function resolveCtxLn1Dated(chart, viewDate, ctxState) {
+  const sameView =
+    ctxState && `${viewDate.year}-${viewDate.month}-${viewDate.day}` === ctxState.viewDateKey;
+  if (sameView && ctxState.ln1Dated) return ctxState.ln1Dated;
+  const res = luuThaiTuePosition(chart, {
+    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+    conventions: { yearBoundary: 'lunar_new_year' },
+  });
+  if (sameView) ctxState.ln1Dated = res;
+  return res;
+}
+
+/**
+ * Returns the already-computed default `buildTemporalEvaluation` result from a call-scoped context
+ * (or computes and caches it inside that single call-scoped context).
+ */
+export function getContextTemporalEvaluation(ctxHandle, viewDate, safeAuthority = undefined) {
+  const ctxState = getCtxState(ctxHandle);
+  if (!ctxState || !ctxState.natalRes) return null;
+  const committed = {
+    input: ctxState.natalRes.input,
+    chartDigest: ctxState.natalRes.digest,
+    profile: LOCAL_PROFILE,
+  };
+  const evalNatal = resolveCtxEvalNatal(committed, ctxState);
+  if (!evalNatal.valid) return null;
+  if (ctxState.viewDateKey === null && viewDate) {
+    ctxState.viewDateKey = `${viewDate.year}-${viewDate.month}-${viewDate.day}`;
+  }
+  return resolveCtxDefaultEv(evalNatal.handle, viewDate, safeAuthority, ctxState);
+}
+
 /**
  * 1. `evaluateDaiVanAndTrangSinhProfile`:
  * Compares DV-1 (`classicalMajorCapability`: adjacent palace `k+1`, no decade stem, leap-month days 1..14 `BLOCKED`)
@@ -684,6 +836,10 @@ export function auditTemporalThreePlateOutput(value) {
  * start-age divergence (`startAge = cucNumber`), and Tràng Sinh direction (`tuviRules` vs `v1_f0078 L c6` Male-CW/Female-CCW).
  */
 export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefined) {
+  return evaluateDaiVanAndTrangSinhProfileWithContext(rawInput, rawOptions, undefined);
+}
+
+export function evaluateDaiVanAndTrangSinhProfileWithContext(rawInput, rawOptions = undefined, ctxHandle = undefined) {
   const optsRes = extractSafeOptions(rawOptions, ['nominalAge', 'activateTemporal']);
   if (!optsRes.ok) {
     return closedFailure('BLOCKED', optsRes.reasonCode);
@@ -693,7 +849,8 @@ export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefin
     return closedFailure('BLOCKED', 'INVALID_NOMINAL_AGE');
   }
 
-  const natalRes = validateNatalInput(rawInput);
+  const ctxState = getCtxState(ctxHandle);
+  const natalRes = resolveCtxNatal(rawInput, ctxState);
   if (!natalRes.ok) {
     return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
       ...(natalRes.chartDigest
@@ -865,11 +1022,16 @@ export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefin
  * 9 T1 Lưu Tinh + Thiên Đức / Nguyệt Đức + `luuXuongKhuc: null`, Tết boundary, and lunar-year-uncertain guard.
  */
 export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptions = undefined) {
+  return evaluateTieuVanAndLuuTinhOverlayWithContext(rawInput, rawViewDate, rawOptions, undefined);
+}
+
+export function evaluateTieuVanAndLuuTinhOverlayWithContext(rawInput, rawViewDate, rawOptions = undefined, ctxHandle = undefined) {
   const optsRes = extractSafeOptions(rawOptions, ['authority', 'activateTemporal']);
   if (!optsRes.ok) {
     return closedFailure('BLOCKED', optsRes.reasonCode);
   }
-  const natalRes = validateNatalInput(rawInput);
+  const ctxState = getCtxState(ctxHandle);
+  const natalRes = resolveCtxNatal(rawInput, ctxState);
   if (!natalRes.ok) {
     return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
       ...(natalRes.chartDigest
@@ -880,7 +1042,7 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
         : {}),
     });
   }
-  const viewRes = validateViewingDate(rawViewDate);
+  const viewRes = resolveCtxView(rawViewDate, ctxState);
   if (!viewRes.ok) {
     return closedFailure('BLOCKED', viewRes.reasonCode);
   }
@@ -895,27 +1057,18 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
   }
 
   const committed = { input, chartDigest: digest, profile: LOCAL_PROFILE };
-  const evalNatal = prepareTemporalEvaluationNatal(committed);
-  const tempNatal = prepareTemporalNatal(committed);
+  const evalNatal = resolveCtxEvalNatal(committed, ctxState);
+  const tempNatal = resolveCtxTempNatal(committed, ctxState);
   if (!evalNatal.valid || !tempNatal.valid) {
     return closedFailure('BLOCKED', 'NATAL_PREPARATION_FAILED');
   }
 
-  const evReq = {
-    schemaVersion: 'b3.temporal-evaluation-request/1',
-    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-    conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
-  };
-  const evOpts = optsRes.safeAuthority !== undefined ? { authority: optsRes.safeAuthority } : {};
-  const ev = buildTemporalEvaluation(evalNatal.handle, evReq, evOpts);
-  if (datedEventProblems(ev).length > 0) {
+  const { ev, datedProblemsOk } = resolveCtxDefaultEv(evalNatal.handle, viewDate, optsRes.safeAuthority, ctxState);
+  if (!datedProblemsOk) {
     return closedFailure('BLOCKED', 'DATED_EVENT_CLAIM_REFUSED');
   }
 
-  const ln1Dated = luuThaiTuePosition(chart, {
-    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-    conventions: { yearBoundary: 'lunar_new_year' },
-  });
+  const ln1Dated = resolveCtxLn1Dated(chart, viewDate, ctxState);
   const lttLayer = ev.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
   const lttConv = ev.conventions.find((c) => c.id === 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH');
 
@@ -1093,6 +1246,10 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
  * `hinhKyGiapAnState`, `taiAmGiapAnState`, `daiMenhIsVcd`, `reborrowedWingBranches`).
  */
 export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOptions = undefined) {
+  return evaluateTrungChauThreePlateOverlayWithContext(rawInput, rawViewDate, rawOptions, undefined);
+}
+
+export function evaluateTrungChauThreePlateOverlayWithContext(rawInput, rawViewDate, rawOptions = undefined, ctxHandle = undefined) {
   const optsRes = extractSafeOptions(rawOptions, [
     'focusBranchId',
     'schoolMode',
@@ -1131,7 +1288,8 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
     sixtySystems = rawSystems;
   }
 
-  const natalRes = validateNatalInput(rawInput);
+  const ctxState = getCtxState(ctxHandle);
+  const natalRes = resolveCtxNatal(rawInput, ctxState);
   if (!natalRes.ok) {
     return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
       ...(natalRes.chartDigest
@@ -1144,7 +1302,7 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
         : {}),
     });
   }
-  const viewRes = validateViewingDate(rawViewDate);
+  const viewRes = resolveCtxView(rawViewDate, ctxState);
   if (!viewRes.ok) {
     return closedFailure('BLOCKED', viewRes.reasonCode);
   }
@@ -1159,19 +1317,13 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
   }
 
   const committed = { input, chartDigest: digest, profile: LOCAL_PROFILE };
-  const evalNatal = prepareTemporalEvaluationNatal(committed);
+  const evalNatal = resolveCtxEvalNatal(committed, ctxState);
   if (!evalNatal.valid) {
     return closedFailure('BLOCKED', 'NATAL_PREPARATION_FAILED');
   }
 
-  const evReq = {
-    schemaVersion: 'b3.temporal-evaluation-request/1',
-    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-    conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
-  };
-  const evOpts = optsRes.safeAuthority !== undefined ? { authority: optsRes.safeAuthority } : {};
-  const ev = buildTemporalEvaluation(evalNatal.handle, evReq, evOpts);
-  if (datedEventProblems(ev).length > 0) {
+  const { ev, datedProblemsOk } = resolveCtxDefaultEv(evalNatal.handle, viewDate, optsRes.safeAuthority, ctxState);
+  if (!datedProblemsOk) {
     return closedFailure('BLOCKED', 'DATED_EVENT_CLAIM_REFUSED');
   }
 
@@ -1189,10 +1341,7 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
   const lttLayer = ev.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
   const lttConv = ev.conventions.find((c) => c.id === 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH');
 
-  const ln1Dated = luuThaiTuePosition(chart, {
-    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-    conventions: { yearBoundary: 'lunar_new_year' },
-  });
+  const ln1Dated = resolveCtxLn1Dated(chart, viewDate, ctxState);
   if (viewRes.yearUncertain || ln1Dated.status === 'UNRESOLVED') {
     return closedFailure('UNRESOLVED', ln1Dated.reason ?? 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN', {
       chartDigest: digest,
@@ -1453,6 +1602,10 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
  * and ignores/flags any caller-supplied boolean authority-spoofing attempts.
  */
 export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
+  return validateTemporalPhiTinhAuthorityWithContext(rawOptions, undefined);
+}
+
+export function validateTemporalPhiTinhAuthorityWithContext(rawOptions = undefined, ctxHandle = undefined) {
   const optsRes = extractSafeOptions(rawOptions, ['authority', 'input', 'viewDate'], {
     allowSpoofInspection: true,
   });
@@ -1492,33 +1645,14 @@ export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
   const d7Adopted = luuThaiTueEffectiveAdoption === 'OWNER_ADOPTED';
 
   // Verify non-natal D-3 refusal across every registered Tứ Hóa profile and every non-natal layer.
-  const carrierProbeLeaf = { op: 'tu_hoa', target: 'menh', star: 'liem_trinh', hoa: 'hoa_loc' };
-  const markerProbeLeaf = { op: 'star_present', target: 'menh', starId: 'hoa_ky' };
-  const probeEnv = { natal: { canIndex: 0 }, evalLeaf: () => ({ status: 'MATCH' }) };
-  const d3LayerChecks = NON_NATAL_D3_REFUSED_LAYERS.map((layer) => {
-    const allProfilesRefused = TU_HOA_PROFILE_IDS.every((profileId) => {
-      const hook = createD3Hook(profileId, { layer });
-      const rCarrier = hook(carrierProbeLeaf, 'condition', '$', probeEnv);
-      const rMarker = hook(markerProbeLeaf, 'condition', '$', probeEnv);
-      return (
-        rCarrier?.status === 'UNRESOLVED' &&
-        rCarrier.detail?.reasons?.includes('TU_HOA_DECADAL_OUT_OF_SCOPE') &&
-        rMarker?.status === 'UNRESOLVED' &&
-        rMarker.detail?.reasons?.includes('TU_HOA_DECADAL_OUT_OF_SCOPE')
-      );
-    });
-    return {
-      layer,
-      allProfilesRefused,
-      reasonCode: allProfilesRefused ? 'TU_HOA_DECADAL_OUT_OF_SCOPE' : 'UNEXPECTED_NON_NATAL_D3_STATE',
-    };
-  });
+  const d3LayerChecks = getStaticD3LayerChecks();
   const allNonNatalD3Refused = d3LayerChecks.every((x) => x.allProfilesRefused);
 
   let liveTemporalEvaluation = null;
   if (rawInput !== undefined && rawViewDate !== undefined) {
-    const natalRes = validateNatalInput(rawInput);
-    const viewRes = validateViewingDate(rawViewDate);
+    const ctxState = getCtxState(ctxHandle);
+    const natalRes = resolveCtxNatal(rawInput, ctxState);
+    const viewRes = resolveCtxView(rawViewDate, ctxState);
     if (!natalRes.ok) {
       return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
         d7Adopted: false,
@@ -1544,22 +1678,14 @@ export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
       });
     }
     const committed = { input: natalRes.input, chartDigest: natalRes.digest, profile: LOCAL_PROFILE };
-    const evalNatal = prepareTemporalEvaluationNatal(committed);
+    const evalNatal = resolveCtxEvalNatal(committed, ctxState);
     if (!evalNatal.valid) {
       return closedFailure('BLOCKED', 'NATAL_PREPARATION_FAILED', {
         d7Adopted: false,
         d3NonNatalAuthorized: false,
       });
     }
-    const ev = buildTemporalEvaluation(
-      evalNatal.handle,
-      {
-        schemaVersion: 'b3.temporal-evaluation-request/1',
-        view: { date: viewRes.date, timezone: 'Asia/Ho_Chi_Minh' },
-        conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
-      },
-      safeAuthority !== undefined ? { authority: safeAuthority } : {},
-    );
+    const { ev } = resolveCtxDefaultEv(evalNatal.handle, viewRes.date, safeAuthority, ctxState);
     const lttLayer = ev.layers.find((l) => l.layerId === 'LUU_THAI_TUE');
     liveTemporalEvaluation = {
       evaluationId: ev.evaluationId,

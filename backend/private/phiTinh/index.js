@@ -67,14 +67,20 @@ export {
     branchPairLabel,
     computeCucNumber,
     computeStartAgeDivergenceMatrix,
+    createTemporalEvalContext,
     evaluateDaiVanAndTrangSinhProfile,
+    evaluateDaiVanAndTrangSinhProfileWithContext,
     evaluateTieuVanAndLuuTinhOverlay,
+    evaluateTieuVanAndLuuTinhOverlayWithContext,
     evaluateTrungChauThreePlateOverlay,
+    evaluateTrungChauThreePlateOverlayWithContext,
     fix12,
+    getContextTemporalEvaluation,
     loadDefaultSixtyStarSystems,
     lookupSixtyStarSystem,
     opposite17,
     validateTemporalPhiTinhAuthority,
+    validateTemporalPhiTinhAuthorityWithContext,
 } from './temporalAndThreePlate.js';
 
 export {
