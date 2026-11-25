@@ -6,6 +6,7 @@
 // - Rejects hostile inputs (Proxies, getters, cycles, prototype-pollution keys) and authority-spoofing flags.
 // - Emits zero evaluative numeric fields and keeps publication WITHHELD and interpretationAllowed false.
 
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI } from '../../src/engine/constants.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars, resolveStar } from '../../src/engine/starCatalog.js';
@@ -109,6 +110,78 @@ const SPOOFING_KEYS = new Set([
   'capability',
   'authority',
 ]);
+
+function inspectVcdChartCalendarCertainty(safeChart) {
+  if (!safeChart || typeof safeChart !== 'object') return { ok: true };
+  if (
+    safeChart.lunarYearUncertain === true
+    || safeChart.calendarBoundaryUncertain === true
+    || safeChart.lunar?.yearBoundaryUncertain === true
+    || safeChart.lunar?.lunarYearUncertain === true
+    || safeChart.lunar?.calendarBoundaryUncertain === true
+  ) {
+    return {
+      ok: false,
+      errorCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+      codes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'D5_NOT_ADOPTED'],
+    };
+  }
+  if (safeChart.input !== undefined && safeChart.input !== null && !isPlainRecord(safeChart.input)) {
+    return {
+      ok: false,
+      errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+      codes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR', 'D5_NOT_ADOPTED'],
+    };
+  }
+  if (isPlainRecord(safeChart.input)) {
+    const { day, month, year } = safeChart.input;
+    const hasDateInput =
+      (day !== undefined && day !== null)
+      || (month !== undefined && month !== null)
+      || (year !== undefined && year !== null);
+    if (hasDateInput) {
+      if (
+        Number.isSafeInteger(day)
+        && Number.isSafeInteger(month)
+        && Number.isSafeInteger(year)
+        && isB3LunarYearUncertain({ day, month, year })
+      ) {
+        return {
+          ok: false,
+          errorCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+          codes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'D5_NOT_ADOPTED'],
+        };
+      }
+      const b3 = convertB3({ day, month, year });
+      if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+        return {
+          ok: false,
+          errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+          codes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR', 'D5_NOT_ADOPTED'],
+        };
+      }
+    }
+  }
+  if (
+    (safeChart.calendar !== undefined && safeChart.calendar !== null && !isPlainRecord(safeChart.calendar))
+    || (safeChart.calendarCertainty !== undefined && safeChart.calendarCertainty !== 'COMPUTED')
+    || (isPlainRecord(safeChart.calendar) && safeChart.calendar.certainty !== undefined && safeChart.calendar.certainty !== 'COMPUTED')
+  ) {
+    if (isPlainRecord(safeChart.calendar) && safeChart.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
+      return {
+        ok: false,
+        errorCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+        codes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'D5_NOT_ADOPTED'],
+      };
+    }
+    return {
+      ok: false,
+      errorCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+      codes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR', 'D5_NOT_ADOPTED'],
+    };
+  }
+  return { ok: true };
+}
 
 const SPOOF_KEY_PATTERN = /adopted|approved|allow|mutat|authori|activ|grant|releas|verif|spoof/i;
 
@@ -413,6 +486,21 @@ export function evaluateTrungChauVcdVirtualLayer(chart, functionPalaceId, option
       canonicalRuntimeStatus: 'NOT_EVALUABLE',
       holds: ['INVALID_FUNCTION_PALACE_ID', 'D5_NOT_ADOPTED'],
       reasonCodes: ['INVALID_FUNCTION_PALACE_ID', 'D5_NOT_ADOPTED'],
+      virtualComparison: null,
+    });
+  }
+
+  const calCert = inspectVcdChartCalendarCertainty(safeChart);
+  if (!calCert.ok) {
+    return deepFreeze({
+      ...baseLocks,
+      mode,
+      functionPalaceId,
+      status: 'UNRESOLVED',
+      errorCode: calCert.errorCode,
+      canonicalRuntimeStatus: 'NOT_EVALUABLE',
+      holds: calCert.codes,
+      reasonCodes: calCert.codes,
       virtualComparison: null,
     });
   }
@@ -848,6 +936,18 @@ export function compareAll12PalacesVcdVirtual(chart, options = {}) {
       errorCode: 'INVALID_BRIGHTNESS_TABLE_OPTION',
       holds: ['INVALID_BRIGHTNESS_TABLE_OPTION', 'D5_NOT_ADOPTED'],
       reasonCodes: ['INVALID_BRIGHTNESS_TABLE_OPTION', 'D5_NOT_ADOPTED'],
+      palaces: EMPTY_LIST,
+    });
+  }
+
+  const calCert = inspectVcdChartCalendarCertainty(safeChart);
+  if (!calCert.ok) {
+    return deepFreeze({
+      ...baseLocks,
+      status: 'UNRESOLVED',
+      errorCode: calCert.errorCode,
+      holds: calCert.codes,
+      reasonCodes: calCert.codes,
       palaces: EMPTY_LIST,
     });
   }

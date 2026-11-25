@@ -274,6 +274,36 @@ export function lookupSixtyStarSystem(rawChart, branchId, rawSixtySystems = unde
   if (!snap.ok) return null;
   const chart = snap.value;
   if (!chart || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) return null;
+  if (
+    chart.lunarYearUncertain === true ||
+    chart.calendarBoundaryUncertain === true ||
+    chart.lunar?.yearBoundaryUncertain === true ||
+    chart.lunar?.lunarYearUncertain === true ||
+    (chart.calendar !== undefined && chart.calendar !== null && !isPlainRecord(chart.calendar)) ||
+    (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') ||
+    (isPlainRecord(chart.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+  ) {
+    return null;
+  }
+  if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+    return null;
+  }
+  if (isPlainRecord(chart.input)) {
+    const { day, month, year } = chart.input;
+    const hasDateInput =
+      (day !== undefined && day !== null) ||
+      (month !== undefined && month !== null) ||
+      (year !== undefined && year !== null);
+    if (hasDateInput) {
+      if (![day, month, year].every(Number.isSafeInteger) || isB3LunarYearUncertain({ day, month, year })) {
+        return null;
+      }
+      const b3 = convertB3({ day, month, year });
+      if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+        return null;
+      }
+    }
+  }
 
   let sixtySystems;
   if (rawSixtySystems === undefined) {
@@ -359,6 +389,10 @@ function validateNatalInput(rawInput) {
   ) {
     return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
+  const natalConv = convertB3({ day, month, year });
+  if (!natalConv.ok) {
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+  }
   try {
     const cast = castLocalChart(snap.value);
     const chart = cast?.normalizedChart;
@@ -373,6 +407,17 @@ function validateNatalInput(rawInput) {
         reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
         input: snap.value,
         chartDigest: digest,
+        natalCalendarCertainty: natalConv.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
+      };
+    }
+    if (natalConv.calendar?.certainty !== 'COMPUTED') {
+      return {
+        ok: false,
+        status: 'UNRESOLVED',
+        reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        input: snap.value,
+        chartDigest: digest,
+        natalCalendarCertainty: natalConv.calendar?.certainty ?? 'NOT_COMPUTED',
       };
     }
     return { ok: true, input: snap.value, chart, digest };
@@ -406,11 +451,13 @@ function validateViewingDate(rawViewDate) {
       reasonCode: conv.code === 'DATE_OUT_OF_SUPPORTED_RANGE' ? 'VIEW_DATE_OUT_OF_RANGE' : 'INVALID_VIEW_DATE',
     };
   }
+  const yearUncertain = isB3LunarYearUncertain(snap.value);
   return {
     ok: true,
     date: snap.value,
     conversion: conv,
-    yearUncertain: isB3LunarYearUncertain(snap.value),
+    yearUncertain,
+    monthUncertain: !yearUncertain && conv.calendar?.certainty !== 'COMPUTED',
   };
 }
 
@@ -650,7 +697,10 @@ export function evaluateDaiVanAndTrangSinhProfile(rawInput, rawOptions = undefin
   if (!natalRes.ok) {
     return closedFailure(natalRes.status ?? 'BLOCKED', natalRes.reasonCode, {
       ...(natalRes.chartDigest
-        ? { chartDigest: natalRes.chartDigest, natalCalendarCertainty: 'BOUNDARY_UNCERTAIN' }
+        ? {
+            chartDigest: natalRes.chartDigest,
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
+          }
         : {}),
     });
   }
@@ -825,7 +875,7 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
       ...(natalRes.chartDigest
         ? {
             chartDigest: natalRes.chartDigest,
-            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
           }
         : {}),
     });
@@ -904,6 +954,16 @@ export function evaluateTieuVanAndLuuTinhOverlay(rawInput, rawViewDate, rawOptio
         LN_4: { status: 'UNRESOLVED', reasonCode: 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN', branchIds: null },
       },
       luuXuongKhucStatus: 'UNRESOLVED_EXCLUDED_NO_T1_FORMULA',
+    });
+  }
+
+  if (viewRes.monthUncertain) {
+    return closedFailure('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', {
+      chartDigest: digest,
+      view: { date: viewDate, calendarCertainty: conversion.calendar.certainty },
+      b3EvaluationId: ev.evaluationId,
+      luuThaiTueLayerResolution: lttLayer?.resolution ?? 'UNRESOLVED',
+      luuThaiTueConventionAdoption: lttConv?.adoption ?? 'NOT_ADOPTED',
     });
   }
 
@@ -1077,7 +1137,7 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
       ...(natalRes.chartDigest
         ? {
             chartDigest: natalRes.chartDigest,
-            natalCalendarCertainty: 'BOUNDARY_UNCERTAIN',
+            natalCalendarCertainty: natalRes.natalCalendarCertainty ?? 'BOUNDARY_UNCERTAIN',
             d5BorrowingHold: D5_BORROWING_HOLD,
             inertThreePlateOverlay: null,
           }
@@ -1141,6 +1201,18 @@ export function evaluateTrungChauThreePlateOverlay(rawInput, rawViewDate, rawOpt
       luuThaiTueLayerResolution: lttLayer?.resolution ?? 'NOT_EVALUABLE',
       luuThaiTueConventionAdoption: lttConv?.adoption ?? 'NOT_ADOPTED',
       luuThaiTuePositionStatus: ln1Dated.status,
+      d5BorrowingHold: D5_BORROWING_HOLD,
+      inertThreePlateOverlay: null,
+    });
+  }
+
+  if (viewRes.monthUncertain) {
+    return closedFailure('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', {
+      chartDigest: digest,
+      view: { date: viewDate, calendarCertainty: conversion.calendar.certainty },
+      b3TemporalEvaluation,
+      luuThaiTueLayerResolution: lttLayer?.resolution ?? 'UNRESOLVED',
+      luuThaiTueConventionAdoption: lttConv?.adoption ?? 'NOT_ADOPTED',
       d5BorrowingHold: D5_BORROWING_HOLD,
       inertThreePlateOverlay: null,
     });
@@ -1455,6 +1527,18 @@ export function validateTemporalPhiTinhAuthority(rawOptions = undefined) {
     }
     if (!viewRes.ok) {
       return closedFailure('BLOCKED', viewRes.reasonCode, {
+        d7Adopted: false,
+        d3NonNatalAuthorized: false,
+      });
+    }
+    if (viewRes.yearUncertain) {
+      return closedFailure('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', {
+        d7Adopted: false,
+        d3NonNatalAuthorized: false,
+      });
+    }
+    if (viewRes.monthUncertain) {
+      return closedFailure('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', {
         d7Adopted: false,
         d3NonNatalAuthorized: false,
       });

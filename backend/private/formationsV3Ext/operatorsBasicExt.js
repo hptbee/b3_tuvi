@@ -4,7 +4,7 @@
 // zero prose/interpretation authority, and strict fail-closed governance locks.
 import { types } from 'node:util';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { hourBranchIndex } from '../../src/engine/hourBranch.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -231,6 +231,108 @@ function parseFlexibleStemAssertion(raw, opts) {
     return parseStemNameAssertion(raw, opts);
 }
 
+function extractCalendarCertaintyFact(chart, provenance, birthContext, request) {
+    const explicitYearUncertain =
+        request?.calendarBoundaryUncertain === true ||
+        request?.lunarYearUncertain === true ||
+        provenance?.calendarBoundaryUncertain === true ||
+        provenance?.lunarYearUncertain === true ||
+        birthContext?.calendarBoundaryUncertain === true ||
+        birthContext?.lunarYearUncertain === true ||
+        chart?.calendarBoundaryUncertain === true ||
+        chart?.lunarYearUncertain === true ||
+        chart?.lunar?.calendarBoundaryUncertain === true ||
+        chart?.lunar?.lunarYearUncertain === true ||
+        chart?.lunar?.yearBoundaryUncertain === true;
+
+    if (explicitYearUncertain) {
+        return deepFreeze({
+            evaluable: false,
+            certainty: 'BOUNDARY_UNCERTAIN',
+            lunarYearUncertain: true,
+            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+        });
+    }
+
+    if (chart?.input !== undefined && chart?.input !== null && !isPlainRecord(chart.input)) {
+        return deepFreeze({
+            evaluable: false,
+            certainty: 'NOT_COMPUTED',
+            lunarYearUncertain: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED'
+        });
+    }
+
+    if (isPlainRecord(chart?.input)) {
+        const { day, month, year } = chart.input;
+        const hasDateInput =
+            (day !== undefined && day !== null) ||
+            (month !== undefined && month !== null) ||
+            (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(year) &&
+                Number.isSafeInteger(month) &&
+                Number.isSafeInteger(day) &&
+                isB3LunarYearUncertain({ year, month, day })
+            ) {
+                return deepFreeze({
+                    evaluable: false,
+                    certainty: 'BOUNDARY_UNCERTAIN',
+                    lunarYearUncertain: true,
+                    reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+                });
+            }
+            const b3 = convertB3({ year, month, day });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return deepFreeze({
+                    evaluable: false,
+                    certainty: b3.ok ? b3.calendar.certainty : 'NOT_COMPUTED',
+                    lunarYearUncertain: false,
+                    reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED'
+                });
+            }
+        }
+    }
+
+    if (chart?.calendar !== undefined && chart?.calendar !== null && !isPlainRecord(chart.calendar)) {
+        return deepFreeze({
+            evaluable: false,
+            certainty: 'NOT_COMPUTED',
+            lunarYearUncertain: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED'
+        });
+    }
+
+    if (chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN') {
+        return deepFreeze({
+            evaluable: false,
+            certainty: 'BOUNDARY_UNCERTAIN',
+            lunarYearUncertain: true,
+            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+        });
+    }
+
+    if (
+        (chart?.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') ||
+        (isPlainRecord(chart?.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        return deepFreeze({
+            evaluable: false,
+            certainty: 'NOT_COMPUTED',
+            lunarYearUncertain: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED'
+        });
+    }
+
+    return deepFreeze({
+        evaluable: true,
+        certainty: 'COMPUTED',
+        lunarYearUncertain: false,
+        reasonCode: null
+    });
+}
+
 function extractBirthStemFact(chart, provenance, birthContext, request) {
     const chartCanIdx = parseStemIndexAssertion(chart?.lunar?.canIndex);
     const chartCanName = parseStemNameAssertion(chart?.lunar?.canName, { emptyIsAbsent: true });
@@ -265,23 +367,8 @@ function extractBirthStemFact(chart, provenance, birthContext, request) {
         (validAssertions.length > 0 && allPresent.some(a => !a.valid)) ||
         (chartCanIdx.present && hasNamedOrCallerInvalid);
 
-    const boundaryUncertain =
-        request?.calendarBoundaryUncertain === true ||
-        request?.lunarYearUncertain === true ||
-        provenance?.calendarBoundaryUncertain === true ||
-        provenance?.lunarYearUncertain === true ||
-        birthContext?.calendarBoundaryUncertain === true ||
-        birthContext?.lunarYearUncertain === true ||
-        chart?.calendarBoundaryUncertain === true ||
-        chart?.lunar?.calendarBoundaryUncertain === true ||
-        chart?.lunar?.lunarYearUncertain === true ||
-        chart?.lunar?.yearBoundaryUncertain === true ||
-        chart?.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
-        (isPlainRecord(chart?.input) &&
-            Number.isInteger(chart.input.year) &&
-            Number.isInteger(chart.input.month) &&
-            Number.isInteger(chart.input.day) &&
-            isB3LunarYearUncertain(chart.input));
+    const calCert = extractCalendarCertaintyFact(chart, provenance, birthContext, request);
+    const boundaryUncertain = !calCert.evaluable;
 
     if (hasConflict) {
         return deepFreeze({
@@ -299,7 +386,7 @@ function extractBirthStemFact(chart, provenance, birthContext, request) {
             stem: null,
             canIndex: null,
             calendarBoundaryUncertain: true,
-            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+            reasonCode: calCert.reasonCode
         });
     }
 
@@ -467,11 +554,13 @@ function resolveTargetPalaceFromTrustedChart(chart, target) {
 }
 
 function buildExtFacts(chart, provenance, birthContext, temporalResult, request) {
+    const calendarCertainty = extractCalendarCertaintyFact(chart, provenance, birthContext, request);
     const birthStem = extractBirthStemFact(chart, provenance, birthContext, request);
     const birthTime = extractBirthTimeFact(chart, birthContext, request);
     const gender = extractGenderFact(chart, birthContext, request);
     const thanPalace = resolveTargetPalaceFromTrustedChart(chart, 'than');
     return deepFreeze({
+        calendarCertainty,
         birthStem,
         birthTime,
         gender,
@@ -1006,6 +1095,9 @@ export function evaluateSoleMajorLeaf(node, extChartData, path = '$') {
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(clean.target, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(clean.target, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const palace = resolveTargetPalaceFromTrustedChart(ctx.chart, clean.target);
     if (!palace) return missingTargetResult(clean.target, pathStr);
@@ -1070,6 +1162,9 @@ export function evaluateCoHostAnyPalaceLeaf(node, extChartData, path = '$') {
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(null, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(null, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const candidates = (ctx.chart.palaces ?? []).filter(
         p => !branchFilter || branchFilter.includes(normalizeChi(p.branchName.normalize('NFC')))
@@ -1121,9 +1216,10 @@ export function evaluateBirthStemLeaf(node, extChartData, path = '$') {
         });
     }
     if (bs.status === 'UNCERTAIN') {
+        const uncCode = bs.reasonCode ?? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
         return leafResult(U, null, {
-            missing: [{ leafPath: pathStr, operand: 'birth_stem', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' }],
-            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+            missing: [{ leafPath: pathStr, operand: 'birth_stem', reasonCode: uncCode }],
+            reasonCode: uncCode
         });
     }
     if (bs.status !== 'VALID' || !bs.stem) {
@@ -1177,6 +1273,9 @@ export function evaluateBirthTimeLeaf(node, extChartData, path = '$') {
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(null, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(null, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const bt = ctx.extFacts.birthTime;
     if (bt.status === 'CONFLICT') {
@@ -1252,6 +1351,9 @@ export function evaluateGenderLeaf(node, extChartData, path = '$') {
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(null, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(null, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const gf = ctx.extFacts.gender;
     if (gf.status === 'CONFLICT') {
@@ -1302,6 +1404,9 @@ export function evaluateRelativeOffsetBranchLeaf(node, extChartData, path = '$')
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(clean.target, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(clean.target, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const palace = resolveTargetPalaceFromTrustedChart(ctx.chart, clean.target);
     if (!palace) return missingTargetResult(clean.target, pathStr);
@@ -1331,6 +1436,9 @@ export function evaluatePalaceCoResidenceLeaf(node, extChartData, path = '$') {
 
     const ctx = resolveExtChartContext(extChartData);
     if (!ctx.ok) return blockedLeafResult(clean.palaceA, pathStr, 'chart', ctx.reasonCode);
+    if (ctx.extFacts.calendarCertainty.evaluable === false) {
+        return blockedLeafResult(clean.palaceA, pathStr, 'calendar', ctx.extFacts.calendarCertainty.reasonCode);
+    }
 
     const pA = resolveTargetPalaceFromTrustedChart(ctx.chart, clean.palaceA);
     const pB = resolveTargetPalaceFromTrustedChart(ctx.chart, clean.palaceB);

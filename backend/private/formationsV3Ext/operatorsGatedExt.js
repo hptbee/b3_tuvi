@@ -4,7 +4,7 @@
 import { types } from 'node:util';
 import starStatus from '../../src/data/starStatus.json' with { type: 'json' };
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { normalizeChi } from '../../src/engine/starNames.js';
@@ -122,6 +122,55 @@ function setDataProp(target, key, value) {
         writable: true,
         configurable: true,
     });
+}
+
+function isPlainRecordObj(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || Array.isArray(obj)) return false;
+    try {
+        const proto = Object.getPrototypeOf(obj);
+        return proto === Object.prototype || proto === null;
+    } catch {
+        return false;
+    }
+}
+
+function hasDeepHostileChartGraph(root, maxDepth = 16, maxNodes = 8192) {
+    const seen = new WeakSet();
+    let nodes = 0;
+    const visit = (val, depth) => {
+        if (val === null || val === undefined) return false;
+        const t = typeof val;
+        if (t === 'string' || t === 'number' || t === 'boolean') return false;
+        if (t !== 'object') return true;
+        if (types.isProxy(val)) return true;
+        if (seen.has(val)) return true;
+        if (depth < 0 || ++nodes > maxNodes) return true;
+        seen.add(val);
+        try {
+            if (Array.isArray(val)) {
+                if (Object.getOwnPropertySymbols(val).length > 0) return true;
+                for (let i = 0; i < val.length; i += 1) {
+                    const desc = Object.getOwnPropertyDescriptor(val, i);
+                    if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+                    if (visit(desc.value, depth - 1)) return true;
+                }
+                return false;
+            }
+            if (!isPlainRecordObj(val) || hasAnyAccessorOrForbiddenKey(val)) return true;
+            if (Object.getOwnPropertySymbols(val).length > 0) return true;
+            for (const k of Object.getOwnPropertyNames(val)) {
+                const desc = Object.getOwnPropertyDescriptor(val, k);
+                if (!desc || desc.get !== undefined || desc.set !== undefined) return true;
+                if (visit(desc.value, depth - 1)) return true;
+            }
+            return false;
+        } catch {
+            return true;
+        } finally {
+            seen.delete(val);
+        }
+    };
+    return visit(root, maxDepth);
 }
 
 function hasAnyAccessorOrForbiddenKey(obj) {
@@ -510,7 +559,7 @@ function placedBranchesOf(chart, starId) {
     return hits.map((h) => Number(h?.palaceId)).filter((b) => Number.isInteger(b) && b >= 1 && b <= 12);
 }
 
-function readBirthStemIndex(chart, provenance) {
+function checkChartCalendarCertainty(chart, provenance) {
     if (
         provenance &&
         (safeOwn(provenance, 'lunarYearUncertain').value === true ||
@@ -521,44 +570,81 @@ function readBirthStemIndex(chart, provenance) {
     if (safeOwn(chart, 'calendarBoundaryUncertain').value === true || safeOwn(chart, 'lunarYearUncertain').value === true) {
         return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
-    const calProp = safeOwn(chart, 'calendar');
+    const lunarProp = safeOwn(chart, 'lunar');
     if (
-        calProp.ok &&
-        calProp.present &&
-        calProp.value &&
-        typeof calProp.value === 'object' &&
-        !hasAnyAccessorOrForbiddenKey(calProp.value) &&
-        safeOwn(calProp.value, 'certainty').value === 'BOUNDARY_UNCERTAIN'
+        lunarProp.ok &&
+        lunarProp.present &&
+        lunarProp.value &&
+        typeof lunarProp.value === 'object' &&
+        !hasAnyAccessorOrForbiddenKey(lunarProp.value) &&
+        (safeOwn(lunarProp.value, 'lunarYearUncertain').value === true ||
+            safeOwn(lunarProp.value, 'yearBoundaryUncertain').value === true ||
+            safeOwn(lunarProp.value, 'calendarBoundaryUncertain').value === true)
     ) {
         return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const inpProp = safeOwn(chart, 'input');
-    if (
-        inpProp.ok &&
-        inpProp.present &&
-        inpProp.value &&
-        typeof inpProp.value === 'object' &&
-        !types.isProxy(inpProp.value) &&
-        !Array.isArray(inpProp.value) &&
-        !hasAnyAccessorOrForbiddenKey(inpProp.value)
-    ) {
+    if (!inpProp.ok) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    if (inpProp.present && inpProp.value !== undefined && inpProp.value !== null) {
+        if (
+            !isPlainRecordObj(inpProp.value) ||
+            hasAnyAccessorOrForbiddenKey(inpProp.value)
+        ) {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
         const y = safeOwn(inpProp.value, 'year').value;
         const m = safeOwn(inpProp.value, 'month').value;
         const d = safeOwn(inpProp.value, 'day').value;
-        if (Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) && isB3LunarYearUncertain({ year: y, month: m, day: d })) {
+        const hasDateInput =
+            (y !== undefined && y !== null) ||
+            (m !== undefined && m !== null) ||
+            (d !== undefined && d !== null);
+        if (hasDateInput) {
+            if (Number.isSafeInteger(y) && Number.isSafeInteger(m) && Number.isSafeInteger(d) && isB3LunarYearUncertain({ year: y, month: m, day: d })) {
+                return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+            }
+            const b3 = convertB3({ year: y, month: m, day: d });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
+        }
+    }
+    const calProp = safeOwn(chart, 'calendar');
+    if (!calProp.ok) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    if (calProp.present && calProp.value !== undefined && calProp.value !== null) {
+        if (
+            !isPlainRecordObj(calProp.value) ||
+            hasAnyAccessorOrForbiddenKey(calProp.value)
+        ) {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        const cert = safeOwn(calProp.value, 'certainty').value;
+        if (cert === 'BOUNDARY_UNCERTAIN') {
             return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
         }
+        if (cert !== undefined && cert !== 'COMPUTED') {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+    }
+    const directCert = safeOwn(chart, 'calendarCertainty');
+    if (directCert.ok && directCert.present && directCert.value !== undefined && directCert.value !== 'COMPUTED') {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    return { ok: true, reasonCode: null };
+}
+
+function readBirthStemIndex(chart, provenance) {
+    const calCheck = checkChartCalendarCertainty(chart, provenance);
+    if (!calCheck.ok) {
+        return { ok: false, reasonCode: calCheck.reasonCode };
     }
     const lunarProp = safeOwn(chart, 'lunar');
     if (!lunarProp.ok || !lunarProp.present || !lunarProp.value || typeof lunarProp.value !== 'object' || hasAnyAccessorOrForbiddenKey(lunarProp.value)) {
         return { ok: false, reasonCode: 'BIRTH_STEM_MISSING' };
-    }
-    if (
-        safeOwn(lunarProp.value, 'lunarYearUncertain').value === true ||
-        safeOwn(lunarProp.value, 'yearBoundaryUncertain').value === true ||
-        safeOwn(lunarProp.value, 'calendarBoundaryUncertain').value === true
-    ) {
-        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
     }
     const canIdxProp = safeOwn(lunarProp.value, 'canIndex');
     if (!canIdxProp.ok || !Number.isInteger(canIdxProp.value) || canIdxProp.value < 0 || canIdxProp.value >= THIEN_CAN.length) {
@@ -1071,6 +1157,17 @@ export function evaluateTemporalLimitLeaf(node, extChartData, gates, path = '$')
         });
     }
 
+    const calCertLimit = checkChartCalendarCertainty(normChart.chart, normChart.provenance);
+    if (!calCertLimit.ok) {
+        return buildLeafResult(U, target, 'temporal_limit', safePath, {
+            blocked: [{ leafPath: safePath, operand: 'calendar', reasonCode: calCertLimit.reasonCode }],
+            reasonCode: calCertLimit.reasonCode,
+            reasonCodes: [calCertLimit.reasonCode],
+            contractId: D7_CONTRACT,
+            temporalActivation: INERT_TEMPORAL_ACTIVATION,
+        });
+    }
+
     const rawScopeSpec = typeof cleanNode.scope === 'string' && cleanNode.scope.trim().length > 0
         ? cleanNode.scope
         : (typeof cleanNode.periodKind === 'string' && cleanNode.periodKind.trim().length > 0 ? cleanNode.periodKind : '');
@@ -1425,6 +1522,21 @@ export function evaluateV1LeafInExtContext(node, extChartData, assignment, gates
         });
     }
 
+    const calCertV1 = checkChartCalendarCertainty(normChart.chart, normChart.provenance);
+    if (!calCertV1.ok && op !== 'undefined_set' && op !== 'unresolved') {
+        const resolvedForCal = resolveExtGates(gates);
+        const gateBlockedFirst =
+            (op === 'brightness' && !(resolvedForCal.probeVerified === true && resolvedForCal.d1BrightnessActive === true)) ||
+            (op === 'marker' && !(resolvedForCal.probeVerified === true && resolvedForCal.sp01MarkerActive === true)) ||
+            (op === 'tu_hoa' && !(resolvedForCal.probeVerified === true && resolvedForCal.d3TuHoaActive === true));
+        if (!gateBlockedFirst) {
+            return buildLeafResult(U, target, op, safePath, {
+                blocked: [{ leafPath: safePath, operand: 'calendar', reasonCode: calCertV1.reasonCode }],
+                reasonCode: calCertV1.reasonCode,
+            });
+        }
+    }
+
     // EXT-01 strict uniqueness & thanPalaceId consistency guard on 'than'.
     if (target === 'than') {
         const thans = (normChart.chart.palaces ?? []).filter((p) => p?.isThan === true);
@@ -1572,16 +1684,27 @@ export function verifyExt01ThanAnchorIntegration(chart) {
 
     const inspected = inspectFormationChart(chart);
     let candidateChart = inspected ? inspected.chart : chart;
+    let candidateProvenance = inspected ? inspected.provenance : null;
     if (!inspected && candidateChart && typeof candidateChart === 'object' && !types.isProxy(candidateChart) && !Array.isArray(candidateChart)) {
         if (hasAnyAccessorOrForbiddenKey(candidateChart)) {
             return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
         }
+        const provProp = safeOwn(candidateChart, 'provenance');
+        if (!provProp.ok) {
+            return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+        }
+        if (provProp.present && provProp.value && isPlainRecordObj(provProp.value) && !hasAnyAccessorOrForbiddenKey(provProp.value)) {
+            candidateProvenance = provProp.value;
+        }
         const nestedChart = safeOwn(candidateChart, 'chart');
-        if (nestedChart.ok && nestedChart.present && nestedChart.value && typeof nestedChart.value === 'object') {
+        if (!nestedChart.ok) {
+            return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+        }
+        if (nestedChart.present && nestedChart.value && typeof nestedChart.value === 'object') {
             candidateChart = nestedChart.value;
         }
     }
-    if (!candidateChart || typeof candidateChart !== 'object' || types.isProxy(candidateChart) || Array.isArray(candidateChart) || hasAnyAccessorOrForbiddenKey(candidateChart)) {
+    if (!isPlainRecordObj(candidateChart) || hasDeepHostileChartGraph(candidateChart)) {
         return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
     }
 
@@ -1593,6 +1716,11 @@ export function verifyExt01ThanAnchorIntegration(chart) {
     }
     if (!safeChart || safeChart.ok !== true || !Array.isArray(safeChart.palaces) || safeChart.palaces.length !== 12) {
         return failClosed('NOT_EVALUABLE', 'CHART_INVALID');
+    }
+
+    const calCert = checkChartCalendarCertainty(safeChart, candidateProvenance);
+    if (!calCert.ok) {
+        return failClosed('UNRESOLVED', calCert.reasonCode);
     }
 
     const thanPalaces = safeChart.palaces.filter((p) => p?.isThan === true);

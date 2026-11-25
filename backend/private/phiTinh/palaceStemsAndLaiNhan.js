@@ -2,7 +2,7 @@
 // Strictly private and INERT: nothing under backend/src or frontend/src imports this module,
 // no temporal or non-natal Tứ Hóa layer is activated, and zero interpretive prose is emitted.
 
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { PALACE_FUNCTION_ORDER, listFunctionPalaces } from '../../src/engine/palaceCatalog.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
@@ -335,25 +335,56 @@ export function resolvePalaceStems(birthYearStemIndex, chart = null, options = {
       return failClosed('BLOCKED', 'INVALID_CHART_INPUT', { palaces: [] });
     }
 
-    if (safeChart.calendar !== undefined && safeChart.calendar !== null) {
-      if (!isPlainRecord(safeChart.calendar)) {
-        return failClosed('BLOCKED', 'INVALID_CHART_INPUT', { palaces: [] });
-      }
-      if (safeChart.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
-        return failClosed('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', { palaces: [] });
+    if (
+      safeChart.lunarYearUncertain === true ||
+      safeChart.calendarBoundaryUncertain === true ||
+      safeChart.provenance?.lunarYearUncertain === true ||
+      safeChart.provenance?.calendarBoundaryUncertain === true
+    ) {
+      return failClosed('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', { palaces: [] });
+    }
+
+    if (safeChart.calendar !== undefined && safeChart.calendar !== null && !isPlainRecord(safeChart.calendar)) {
+      return failClosed('BLOCKED', 'INVALID_CHART_INPUT', { palaces: [] });
+    }
+
+    if (safeChart.input !== undefined && safeChart.input !== null && !isPlainRecord(safeChart.input)) {
+      return failClosed('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', { palaces: [] });
+    }
+    if (isPlainRecord(safeChart.input)) {
+      const { day, month, year } = safeChart.input;
+      const hasDateInput =
+        (day !== undefined && day !== null) ||
+        (month !== undefined && month !== null) ||
+        (year !== undefined && year !== null);
+      if (hasDateInput) {
+        if (
+          Number.isSafeInteger(day) &&
+          Number.isSafeInteger(month) &&
+          Number.isSafeInteger(year) &&
+          isB3LunarYearUncertain({ day, month, year })
+        ) {
+          return failClosed('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', { palaces: [] });
+        }
+        const b3 = convertB3({ day, month, year });
+        if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+          return failClosed('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', { palaces: [] });
+        }
       }
     }
 
-    if (isPlainRecord(safeChart.input)) {
-      const { day, month, year } = safeChart.input;
-      if (
-        Number.isSafeInteger(day) &&
-        Number.isSafeInteger(month) &&
-        Number.isSafeInteger(year) &&
-        isB3LunarYearUncertain({ day, month, year })
-      ) {
-        return failClosed('UNRESOLVED', 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', { palaces: [] });
-      }
+    if (isPlainRecord(safeChart.calendar) && safeChart.calendar.certainty !== undefined && safeChart.calendar.certainty !== 'COMPUTED') {
+      return failClosed(
+        'UNRESOLVED',
+        safeChart.calendar.certainty === 'BOUNDARY_UNCERTAIN'
+          ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+          : 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        { palaces: [] },
+      );
+    }
+
+    if (safeChart.calendarCertainty !== undefined && safeChart.calendarCertainty !== 'COMPUTED') {
+      return failClosed('UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED', { palaces: [] });
     }
 
     if (safeChart.lunar !== undefined && safeChart.lunar !== null) {

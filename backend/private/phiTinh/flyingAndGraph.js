@@ -2,7 +2,7 @@
 // Strictly isolated under backend/private/phiTinh/: zero I/O, zero network/server/env/console surface,
 // zero mutation of caller charts or backend/src/knowledge/tuHoa/profiles.v1.json, and WITHHELD / non-prose only.
 import { createHash } from 'node:crypto';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { PALACE_FUNCTION_ORDER } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -295,33 +295,61 @@ function hasTemporalActivationFlags(record) {
     return isPlainRecord(record) && (record.activateTemporal === true || record.d3NonNatalAuthorized === true);
 }
 
-function isChartCalendarBoundaryUncertain(chart, options = null) {
+function resolveChartCalendarUncertaintyReason(chart, options = null) {
     if (isPlainRecord(options) && options.calendarBoundaryUncertain === true) {
-        return true;
+        return 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
     }
     if (!isPlainRecord(chart)) {
-        return false;
+        return null;
     }
     if (
         chart.lunarYearUncertain === true ||
+        chart.calendarBoundaryUncertain === true ||
         chart.provenance?.lunarYearUncertain === true ||
-        chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN' ||
-        chart.lunar?.yearBoundaryUncertain === true
+        chart.provenance?.calendarBoundaryUncertain === true ||
+        chart.lunar?.yearBoundaryUncertain === true ||
+        chart.lunar?.lunarYearUncertain === true ||
+        chart.lunar?.calendarBoundaryUncertain === true
     ) {
-        return true;
+        return 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
+    }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return 'CALENDAR_CERTAINTY_NOT_COMPUTED';
     }
     if (isPlainRecord(chart.input)) {
         const { day, month, year } = chart.input;
-        if (
-            Number.isSafeInteger(day) &&
-            Number.isSafeInteger(month) &&
-            Number.isSafeInteger(year) &&
-            isB3LunarYearUncertain({ day, month, year })
-        ) {
-            return true;
+        const hasDateInput =
+            (day !== undefined && day !== null) ||
+            (month !== undefined && month !== null) ||
+            (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(day) &&
+                Number.isSafeInteger(month) &&
+                Number.isSafeInteger(year) &&
+                isB3LunarYearUncertain({ day, month, year })
+            ) {
+                return 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
+            }
+            const b3 = convertB3({ day, month, year });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return 'CALENDAR_CERTAINTY_NOT_COMPUTED';
+            }
         }
     }
-    return false;
+    if (chart.calendar !== undefined && chart.calendar !== null && !isPlainRecord(chart.calendar)) {
+        return 'CALENDAR_CERTAINTY_NOT_COMPUTED';
+    }
+    if (chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN') {
+        return 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
+    }
+    if (
+        (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED') ||
+        (isPlainRecord(chart.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        return 'CALENDAR_CERTAINTY_NOT_COMPUTED';
+    }
+    return null;
 }
 
 function resolveCarrierFromKnownProfile(tuHoaProfileId, stemIndex, slot) {
@@ -414,8 +442,9 @@ function validateChartStructureAndStems(chart, options = {}) {
     if (!isPlainRecord(chart) || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return { ok: false, status: 'BLOCKED', reasonCode: 'INCOMPLETE_OR_INVALID_CHART' };
     }
-    if (isChartCalendarBoundaryUncertain(chart, options)) {
-        return { ok: false, status: 'UNRESOLVED', reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    const calReason = resolveChartCalendarUncertaintyReason(chart, options);
+    if (calReason !== null) {
+        return { ok: false, status: 'UNRESOLVED', reasonCode: calReason };
     }
     const birthYearStemIndex = chart.lunar?.canIndex;
     if (!Number.isInteger(birthYearStemIndex) || birthYearStemIndex < 0 || birthYearStemIndex > 9) {
@@ -601,11 +630,12 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
             });
         }
         chart = chartSnap.value;
-        if (isChartCalendarBoundaryUncertain(chart, options)) {
+        const chartCalReason = resolveChartCalendarUncertaintyReason(chart, options);
+        if (chartCalReason !== null) {
             return deepFreeze({
                 ok: false,
                 status: 'UNRESOLVED',
-                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                reasonCode: chartCalReason,
                 publication: 'WITHHELD',
                 editorialRelease: 'WITHHELD',
                 temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
@@ -625,17 +655,20 @@ export function resolvePalaceStemsAndLaiNhan(rawBirthYearStemIndex, rawChart = n
                 proseAllowed: false,
             });
         }
-    } else if (isChartCalendarBoundaryUncertain(null, options)) {
-        return deepFreeze({
-            ok: false,
-            status: 'UNRESOLVED',
-            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
-            publication: 'WITHHELD',
-            editorialRelease: 'WITHHELD',
-            temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
-            interpretationAllowed: false,
-            proseAllowed: false,
-        });
+    } else {
+        const optCalReason = resolveChartCalendarUncertaintyReason(null, options);
+        if (optCalReason !== null) {
+            return deepFreeze({
+                ok: false,
+                status: 'UNRESOLVED',
+                reasonCode: optCalReason,
+                publication: 'WITHHELD',
+                editorialRelease: 'WITHHELD',
+                temporalActivation: 'INERT_RESEARCH_SPEC_ONLY',
+                interpretationAllowed: false,
+                proseAllowed: false,
+            });
+        }
     }
 
     const canDanIndex = (rawBirthYearStemIndex * 2 + 2) % 10;
@@ -1358,8 +1391,9 @@ export function buildPhiHoaGraph(rawChart, rawOptions = {}) {
     const chart = chartSnap.value;
 
     const { mode, schoolMode, tuHoaProfileId, profileKind } = modeCheck;
-    if (isChartCalendarBoundaryUncertain(chart, options)) {
-        return blockedGraph('LUNAR_YEAR_BOUNDARY_UNCERTAIN', { ...modeCheck, status: 'UNRESOLVED' });
+    const graphCalReason = resolveChartCalendarUncertaintyReason(chart, options);
+    if (graphCalReason !== null) {
+        return blockedGraph(graphCalReason, { ...modeCheck, status: 'UNRESOLVED' });
     }
     const chartCheck = validateChartStructureAndStems(chart, { requireCompleteModeInventory: mode });
     if (!chartCheck.ok) {
@@ -1800,11 +1834,23 @@ export function detectPhiHoaStructuralPatterns(rawGraph) {
             proseAllowed: false,
         });
     }
-    if (graph.ok === false || graph.status === 'BLOCKED') {
+    if (
+        graph.ok === false ||
+        graph.status === 'BLOCKED' ||
+        graph.status === 'NOT_EVALUABLE' ||
+        (graph.status === 'UNRESOLVED' && graph.edges.length === 0)
+    ) {
+        const isCleanUpstreamUnresolved =
+            graph.ok === false &&
+            graph.status === 'UNRESOLVED' &&
+            Array.isArray(graph.edges) &&
+            graph.edges.length === 0 &&
+            typeof graph.reasonCode === 'string' &&
+            graph.reasonCode.length > 0;
         return deepFreeze({
             ok: false,
-            status: 'BLOCKED',
-            reasonCode: 'INVALID_PHI_HOA_GRAPH',
+            status: isCleanUpstreamUnresolved ? 'UNRESOLVED' : 'BLOCKED',
+            reasonCode: isCleanUpstreamUnresolved ? graph.reasonCode : 'INVALID_PHI_HOA_GRAPH',
             publication: 'WITHHELD',
             interpretationAllowed: false,
             proseAllowed: false,

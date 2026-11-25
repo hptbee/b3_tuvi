@@ -1,6 +1,7 @@
 // Pure deterministic Layer-2 private evaluator for Trung Châu 60 Star Systems (六十星系) & 12 VCD axes.
 // Strictly isolated from backend/src, frontend/src, and vn-tam-hop-default; never mutates occupancy or authorizes prose.
 import { types } from 'node:util';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { normalizeChi, wrapIndex } from '../../src/engine/starNames.js';
 import { branchIndexRelations, nhiHop } from '../../src/engine/palaceRelation.js';
@@ -400,6 +401,50 @@ function prepareSafeChart(rawChart) {
     }
     if (chart.schoolId !== undefined && chart.schoolId !== null && chart.schoolId !== DEFAULT_SCHOOL.id) {
         return fail('UNAUTHORIZED_SCHOOL_PROFILE', mainStarInventory(chart), 'UNAUTHORIZED_SCHOOL_PROFILE', 'BLOCKED');
+    }
+
+    if (
+        chart.lunarYearUncertain === true
+        || chart.calendarBoundaryUncertain === true
+        || chart.lunar?.yearBoundaryUncertain === true
+        || chart.lunar?.lunarYearUncertain === true
+        || chart.lunar?.calendarBoundaryUncertain === true
+    ) {
+        return fail('CALENDAR_CERTAINTY_NOT_COMPUTED', mainStarInventory(chart), 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'UNRESOLVED');
+    }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return fail('NOT_EVALUABLE_CALENDAR', mainStarInventory(chart), 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'UNRESOLVED');
+    }
+    if (isPlainRecord(chart.input)) {
+        const { day, month, year } = chart.input;
+        const hasDateInput =
+            (day !== undefined && day !== null)
+            || (month !== undefined && month !== null)
+            || (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(day)
+                && Number.isSafeInteger(month)
+                && Number.isSafeInteger(year)
+                && isB3LunarYearUncertain({ day, month, year })
+            ) {
+                return fail('CALENDAR_CERTAINTY_NOT_COMPUTED', mainStarInventory(chart), 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'UNRESOLVED');
+            }
+            const b3 = convertB3({ day, month, year });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return fail('NOT_EVALUABLE_CALENDAR', mainStarInventory(chart), 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'UNRESOLVED');
+            }
+        }
+    }
+    if (
+        (chart.calendar !== undefined && chart.calendar !== null && !isPlainRecord(chart.calendar))
+        || (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
+        || (isPlainRecord(chart.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        if (isPlainRecord(chart.calendar) && chart.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
+            return fail('CALENDAR_CERTAINTY_NOT_COMPUTED', mainStarInventory(chart), 'LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'UNRESOLVED');
+        }
+        return fail('NOT_EVALUABLE_CALENDAR', mainStarInventory(chart), 'CALENDAR_CERTAINTY_NOT_COMPUTED', 'UNRESOLVED');
     }
 
     const inv = mainStarInventory(chart);

@@ -4,7 +4,7 @@
 // publication strictly WITHHELD, interpretationAllowed strictly false, fail-closed on unadopted contracts.
 
 import { DIA_CHI } from '../../src/engine/constants.js';
-import { isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { PALACE_FUNCTION_ORDER, resolvePalace } from '../../src/engine/palaceCatalog.js';
 import { getStarById, listCatalogStars } from '../../src/engine/starCatalog.js';
 import { normalizeChi, wrapIndex } from '../../src/engine/starNames.js';
@@ -452,6 +452,77 @@ function resolveTargetPalace(chart, targetSelector) {
     return null;
 }
 
+function inspectTrungChauChartCalendarCertainty(chart) {
+    if (
+        chart.lunarYearUncertain === true
+        || chart.calendarBoundaryUncertain === true
+        || chart.lunar?.yearBoundaryUncertain === true
+        || chart.lunar?.lunarYearUncertain === true
+        || chart.lunar?.calendarBoundaryUncertain === true
+    ) {
+        return {
+            ok: false,
+            reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+            reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+        };
+    }
+    if (chart.input !== undefined && chart.input !== null && !isPlainRecord(chart.input)) {
+        return {
+            ok: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+        };
+    }
+    if (isPlainRecord(chart.input)) {
+        const { day, month, year } = chart.input;
+        const hasDateInput =
+            (day !== undefined && day !== null)
+            || (month !== undefined && month !== null)
+            || (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(day)
+                && Number.isSafeInteger(month)
+                && Number.isSafeInteger(year)
+                && isB3LunarYearUncertain({ day, month, year })
+            ) {
+                return {
+                    ok: false,
+                    reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                    reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+                };
+            }
+            const b3 = convertB3({ day, month, year });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return {
+                    ok: false,
+                    reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+                    reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+                };
+            }
+        }
+    }
+    if (
+        (chart.calendar !== undefined && chart.calendar !== null && !isPlainRecord(chart.calendar))
+        || (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
+        || (isPlainRecord(chart.calendar) && chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+        if (isPlainRecord(chart.calendar) && chart.calendar.certainty === 'BOUNDARY_UNCERTAIN') {
+            return {
+                ok: false,
+                reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+                reasonCodes: ['LUNAR_YEAR_BOUNDARY_UNCERTAIN', 'CALENDAR_CERTAINTY_NOT_COMPUTED'],
+            };
+        }
+        return {
+            ok: false,
+            reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+            reasonCodes: ['CALENDAR_CERTAINTY_NOT_COMPUTED', 'NOT_EVALUABLE_CALENDAR'],
+        };
+    }
+    return { ok: true };
+}
+
 function validateAndIndexChart(chart) {
     if (!isPlainRecord(chart) || chart.ok === false) {
         return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
@@ -461,19 +532,14 @@ function validateAndIndexChart(chart) {
             return { ok: false, reasonCode: 'CALLER_AUTHORITY_BYPASS_REJECTED', blockingContracts: [] };
         }
     }
-    if (
-        (chart.calendarCertainty !== undefined && chart.calendarCertainty !== 'COMPUTED')
-        || chart.calendar?.certainty === 'BOUNDARY_UNCERTAIN'
-        || chart.lunar?.yearBoundaryUncertain === true
-        || (
-            isPlainRecord(chart.input)
-            && Number.isInteger(chart.input.year)
-            && Number.isInteger(chart.input.month)
-            && Number.isInteger(chart.input.day)
-            && isB3LunarYearUncertain(chart.input)
-        )
-    ) {
-        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', blockingContracts: [] };
+    const calCheck = inspectTrungChauChartCalendarCertainty(chart);
+    if (!calCheck.ok) {
+        return {
+            ok: false,
+            reasonCode: calCheck.reasonCode,
+            reasonCodes: calCheck.reasonCodes,
+            blockingContracts: [],
+        };
     }
     if (!Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
         return { ok: false, reasonCode: 'INVALID_CHART_STRUCTURE', blockingContracts: [] };
@@ -731,7 +797,7 @@ export function evaluateTrungChauFormationState(rawChart, rawTargetPalaceOrBranc
 
     const indexed = validateAndIndexChart(snappedChart.value);
     if (!indexed.ok) {
-        step0Reasons.push(indexed.reasonCode);
+        step0Reasons.push(...(indexed.reasonCodes ?? [indexed.reasonCode]));
         return emitFinalResult({
             variant: validVariant ? rawVariant : null,
             variantRequested: rawVariant,

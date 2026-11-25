@@ -1,0 +1,448 @@
+{
+  "schema": "b3.research-wave15.formations-cross-school-stabilization/1",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "promotedToCatalog": false,
+    "expertVerified": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+    "runtimeActivated": false,
+    "d2Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false,
+    "polarityNetting": "FORBIDDEN",
+    "datedEvents": "FORBIDDEN"
+  },
+  "remediatedWave15DefectsCount": 2,
+  "remediatedWave15Defects": [
+    {
+      "defectId": "DEF-W15-CAL-01",
+      "scope": "LAYER_2_AND_LAYER_3_CALENDAR_CERTAINTY_PARITY",
+      "filesModified": [
+        "backend/private/trungChau60/wave12FormationsExt.js",
+        "backend/private/trungChau60/formationStatesAndVariants.js",
+        "backend/private/trungChau60/starSystemsGeometry.js",
+        "backend/private/trungChau60/vcdVirtualComparator.js",
+        "backend/private/formationsV3Ext/operatorsBasicExt.js",
+        "backend/private/formationsV3Ext/operatorsGatedExt.js",
+        "backend/private/formationsV3Ext/evaluateExt.js",
+        "backend/private/phiTinh/crossSchoolTuHoaMatrixExt.js",
+        "backend/private/phiTinh/palaceStemsAndLaiNhan.js",
+        "backend/private/phiTinh/flyingAndGraph.js",
+        "backend/private/phiTinh/cyclesAndRelations.js",
+        "backend/private/phiTinh/temporalAndThreePlate.js"
+      ],
+      "summary": "Enforced canonical fail-closed convertB3(chart.input) calendar certainty across all Layer 2 and Layer 3 private evaluators so month-level BOUNDARY_UNCERTAIN civil dates fail closed with CALENDAR_CERTAINTY_NOT_COMPUTED while year-level BOUNDARY_UNCERTAIN civil dates emit LUNAR_YEAR_BOUNDARY_UNCERTAIN, preserving 100% compatibility for COMPUTED real charts and synthetic no-date test charts."
+    },
+    {
+      "defectId": "DEF-W15-PT-02",
+      "scope": "LAYER_3_UPSTREAM_UNRESOLVED_GRAPH_STATUS_PRESERVATION",
+      "filesModified": [
+        "backend/private/phiTinh/flyingAndGraph.js"
+      ],
+      "summary": "Fixed detectPhiHoaStructuralPatterns(rawGraph) coercing upstream ok=false status=UNRESOLVED graphs into status=BLOCKED / INVALID_PHI_HOA_GRAPH, aligning it with cyclesAndRelations.js by preserving status=UNRESOLVED and the upstream calendar-uncertainty reasonCode."
+    }
+  ],
+  "dimension1CalendarCertaintyParity": {
+    "monthBoundaryAudit": {
+      "civilDate": {
+        "year": 1967,
+        "month": 7,
+        "day": 7
+      },
+      "b3CalendarCertainty": "BOUNDARY_UNCERTAIN",
+      "b3CalendarReason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "isLunarYearUncertain": false,
+      "expectedPrimaryReasonCode": "CALENDAR_CERTAINTY_NOT_COMPUTED",
+      "trungChau60Checks": {
+        "identifyChartOrbit": true,
+        "evaluatePalaceGeometry": true,
+        "identifyPalaceStarSystem": true,
+        "evaluateAll12PalaceStarSystems": true,
+        "evaluateTrungChauFormationState": true,
+        "compareLucVuongVariantsOnChart": true,
+        "evaluateTrungChauVcdVirtualLayer": true,
+        "compareAll12PalacesVcdVirtual": true,
+        "evaluateWave12Formation": true,
+        "evaluateAllWave12Formations": true
+      },
+      "formationsV3ExtChecks": {
+        "prepareAndInspectCertainty": true,
+        "allSevenBasicLeavesFailClosed": true,
+        "allGatedAndV1LeavesFailClosed": true,
+        "evaluateTreeV3Ext": true,
+        "evaluateFormationAndBatchAndCatalog": true,
+        "evaluateFormationV3ExtSpecProbe": true,
+        "evaluateThanhPhaBienSingleAndCatalog": true
+      },
+      "phiTinhChecks": {
+        "palaceStemsAndLaiNhan": true,
+        "flyingEdgeAndGraph": true,
+        "downstreamPatternAndCycleAnalyzers": true,
+        "crossSchoolTuHoaComparatorsBirthAndChart": true,
+        "temporalAndSixtyLookup": true
+      },
+      "crossLayerBridgeParity": true,
+      "allEntrypointsFailClosed": true
+    },
+    "yearBoundaryAudit": {
+      "civilDate": {
+        "year": 2117,
+        "month": 2,
+        "day": 1
+      },
+      "b3CalendarCertainty": "BOUNDARY_UNCERTAIN",
+      "b3CalendarReason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "isLunarYearUncertain": true,
+      "expectedPrimaryReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+      "trungChau60Checks": {
+        "identifyChartOrbit": true,
+        "evaluatePalaceGeometry": true,
+        "identifyPalaceStarSystem": true,
+        "evaluateAll12PalaceStarSystems": true,
+        "evaluateTrungChauFormationState": true,
+        "compareLucVuongVariantsOnChart": true,
+        "evaluateTrungChauVcdVirtualLayer": true,
+        "compareAll12PalacesVcdVirtual": true,
+        "evaluateWave12Formation": true,
+        "evaluateAllWave12Formations": true
+      },
+      "formationsV3ExtChecks": {
+        "prepareAndInspectCertainty": true,
+        "allSevenBasicLeavesFailClosed": true,
+        "allGatedAndV1LeavesFailClosed": true,
+        "evaluateTreeV3Ext": true,
+        "evaluateFormationAndBatchAndCatalog": true,
+        "evaluateFormationV3ExtSpecProbe": true,
+        "evaluateThanhPhaBienSingleAndCatalog": true
+      },
+      "phiTinhChecks": {
+        "palaceStemsAndLaiNhan": true,
+        "flyingEdgeAndGraph": true,
+        "downstreamPatternAndCycleAnalyzers": true,
+        "crossSchoolTuHoaComparatorsBirthAndChart": true,
+        "temporalAndSixtyLookup": true
+      },
+      "crossLayerBridgeParity": true,
+      "allEntrypointsFailClosed": true
+    },
+    "publicV3SynthesisRefusedBoth": true,
+    "viewingMonthBoundaryFailClosed": true,
+    "syntheticNoDateCompatible": true,
+    "cohortAllComputedAndEvaluated": true,
+    "dimension1Passed": true
+  },
+  "dimension2Anti2Unencoded15Audit": {
+    "anti2PrChecks": [
+      {
+        "prNumber": 917,
+        "mergeTopic": "anti2/wave14-rights-and-tier1-closure",
+        "verifiedJsonCount": 2,
+        "comboFormationMentionsCount": 0,
+        "scopeStrictlySupportingStarsAndRights": true
+      },
+      {
+        "prNumber": 918,
+        "mergeTopic": "anti2/wave14-remediation-and-241-queue",
+        "verifiedJsonCount": 2,
+        "comboFormationMentionsCount": 0,
+        "scopeStrictlySupportingStarsAndRights": true
+      }
+    ],
+    "combo41DigestMismatchStillOpen": true,
+    "unencodedCount": 15,
+    "newlyPromotableCount": 0,
+    "zeroInventedRules": true,
+    "dispositionCounts": {
+      "SAFE_GATED_ON_EXISTING_CONTRACT": 1,
+      "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE": 9,
+      "UNSUPPORTED_OR_DEPRECATE": 4,
+      "DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT": 1
+    },
+    "unencoded15StatusRows": [
+      {
+        "combinationId": "combo_17",
+        "legacyName": "Song Lộc Triều Viên",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "tu_hoa (for Hóa Lộc)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_21",
+        "legacyName": "Linh Xương Đà Vũ",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_23",
+        "legacyName": "Mệnh Lý Phùng Không",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "marker (V1 Tuần/Triệt gloss)",
+          "unresolved (HW3-B-02 天空 vs 地空)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_31",
+        "legacyName": "Bán Không Chiết Xỉ",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "UNSUPPORTED_OR_DEPRECATE",
+        "blockedLeaves": [
+          "brightness (T1 hãm)",
+          "unresolved"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_35",
+        "legacyName": "Thiên Ất Củng Mệnh",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_37",
+        "legacyName": "Văn Tinh Củng Mệnh",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "tu_hoa (if requiring Hóa Khoa per WS3 文科)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_41",
+        "legacyName": "Kình Dương Nhập Miếu (Mã Đầu Đới Tiễn)",
+        "researchDecision": "UNRESOLVED",
+        "recommendedAction": "hold_runtime_change_for_separate_reviewed_pr",
+        "disposition": "DISPUTED_CONFLATED_PASSAGE_AND_REVIEW_DIGEST_DRIFT",
+        "blockedLeaves": [
+          "D-1",
+          "D-2"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_42",
+        "legacyName": "Tài Ấn Giao Trì",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "UNSUPPORTED_OR_DEPRECATE",
+        "blockedLeaves": [
+          "unresolved"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_45",
+        "legacyName": "Nhật Nguyệt Tật Ách",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "SAFE_GATED_ON_EXISTING_CONTRACT",
+        "blockedLeaves": [
+          "marker (SP-01/D-2 空亡 identity)",
+          "undefined_set"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_46",
+        "legacyName": "Khúc Ám Đồng Cung",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "brightness (WS1:367 hãm)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_47",
+        "legacyName": "Thiên Cơ Tỵ Hợi",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "brightness (B4D08)",
+          "unresolved"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_50",
+        "legacyName": "Lộ Bàng Mai Thi",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [
+          "brightness (WS3:515 陷地)",
+          "tu_hoa (Hóa Kỵ aggravation)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_51",
+        "legacyName": "Hoa Cái Cư Phu Thê",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "UNSUPPORTED_OR_DEPRECATE",
+        "blockedLeaves": [
+          "undefined_set (Cô Quả / Sát)",
+          "unresolved"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_52",
+        "legacyName": "Lưỡng Trùng Thiên Mã",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "UNSUPPORTED_OR_DEPRECATE",
+        "blockedLeaves": [
+          "tu_hoa (for Hóa Lộc D-3 natal agreement)"
+        ],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      },
+      {
+        "combinationId": "combo_62",
+        "legacyName": "Đồng Lương Tỵ Hợi",
+        "researchDecision": "PASSAGE_NOT_LOCATED",
+        "recommendedAction": "obtain_readable_edition_before_review",
+        "disposition": "DISPUTED_REQUIRES_TIEBREAK_OR_DUAL_PROFILE",
+        "blockedLeaves": [],
+        "newPrimarySpanLandedInWave14": false,
+        "readyForEncodingWithoutInvention": false
+      }
+    ],
+    "dimension2Passed": true
+  },
+  "dimension3Formations48And57Witnesses": {
+    "trustedFormationsV3DefinitionsCount": 46,
+    "trustedFormationsV3UniqueCombosCount": 36,
+    "wave12DefinitionsCount": 12,
+    "wave12UniqueCombosCount": 12,
+    "combinedEncodedUniqueCombosCount": 48,
+    "unencodedCombosCount": 15,
+    "totalCatalogCombosCount": 63,
+    "overlapBetweenV3AndWave12Count": 0,
+    "unencodedOverlapCount": 0,
+    "wave12DefinitionsDigestVerifiedCount": 12,
+    "primarySourceSpansVerifiedCount": 24,
+    "geometricInvariantsOk": true,
+    "geometricOrbitsVerifiedCount": 12,
+    "sixtySystemsCatalogVerified": true,
+    "wave12BaselineWitnessesVerifiedCount": 43,
+    "wave14HardeningWitnessesVerifiedCount": 14,
+    "totalRealEngineCastWitnessesVerified": 57,
+    "dimension3Passed": true
+  },
+  "dimension4CrossSchoolTuHoaAnd120LaiNhan": {
+    "pinnedD3ProfileCount": 5,
+    "totalCrossSchoolProfileCount": 10,
+    "consensusStems5": [
+      "Giáp",
+      "Ất",
+      "Bính",
+      "Đinh",
+      "Kỷ"
+    ],
+    "primaryB3D3DisputedStems3": [
+      "Canh",
+      "Tân",
+      "Nhâm"
+    ],
+    "extendedDisputedStems5": [
+      "Mậu",
+      "Canh",
+      "Tân",
+      "Nhâm",
+      "Quý"
+    ],
+    "bacPhaiPartialAttestedCells": 21,
+    "bacPhaiPartialUnresolvedCells": 19,
+    "conflictingAuditCellCounts": {
+      "candidateProfiles": 10,
+      "totalCells": 40,
+      "agreedCells": 17,
+      "disputedCells": 6,
+      "unresolvedCells": 17
+    },
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "negativeProfileGuards": {
+      "caseAlteredPinnedProfileTamperBlocked": true,
+      "duplicateCarrierRowBlocked": true,
+      "silentWinnerPreferenceBlocked": true,
+      "sourceAuthSpoofBlocked": true,
+      "incomplete9Of10SubsetBlocked": true,
+      "missingPinnedD3ProfileBlocked": true
+    },
+    "laiNhan120Summary": {
+      "totalStates": 120,
+      "zeroTiSuuStates": true,
+      "tanCollisionExcludedSuuToMao": true,
+      "nhamCollisionExcludedTiToDan": true,
+      "noiCucCount": 60,
+      "ngoaiCucCount": 60,
+      "tuChinhViCount": 40
+    },
+    "dimension4Passed": true
+  },
+  "dimension5AuthorityTemporalLocksAndIsolation": {
+    "d2d4d5d7InactiveInRuntime": true,
+    "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+    "runtimeActivated": false,
+    "nonNatalBlockedLayerCount": 11,
+    "nonNatalRefusalReasonCode": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+    "allNonNatalLayersBlocked": true,
+    "spoofedTemporalAuthorityBlocked": true,
+    "staticPublicPrivateIsolation": {
+      "backendSrcScannedCount": 367,
+      "frontendSrcScannedCount": 96,
+      "backendViolationCount": 0,
+      "frontendViolationCount": 0,
+      "dockerfileClean": true,
+      "passed": true
+    },
+    "twiceRunByteIdentical": true,
+    "dimension5Passed": true
+  },
+  "allFiveDimensionsPassed": true,
+  "artifactSha256": "b3010c688e3549a4c1932b3330ae2fe17561ecbf62e4c7d202c08608b64504e9"
+}

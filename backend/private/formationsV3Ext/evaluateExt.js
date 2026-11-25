@@ -3,6 +3,7 @@
 // zero automatic catalog promotion, publication strictly WITHHELD, interpretationAllowed strictly false.
 
 import { types } from 'node:util';
+import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar.js';
 import { evaluateRule } from '../../src/engine/ruleEngine.js';
 import { formulaByName, resolveRuntime } from '../../src/data/formulaV1.mjs';
 import { listCatalogStars } from '../../src/engine/starCatalog.js';
@@ -200,17 +201,164 @@ function buildLeafGatesFromResolvedAuthority(authGates, tuHoaProfileId = null) {
     });
 }
 
+function isPlainRecordObj(obj) {
+    if (obj === null || typeof obj !== 'object' || types.isProxy(obj) || Array.isArray(obj)) return false;
+    try {
+        const proto = Object.getPrototypeOf(obj);
+        return proto === Object.prototype || proto === null;
+    } catch {
+        return false;
+    }
+}
+
+function inspectChartObjectCalendarCertainty(chart, prov = null, bc = null) {
+    if (!chart || typeof chart !== 'object' || types.isProxy(chart) || Array.isArray(chart) || hasHostileOwnProps(chart)) {
+        return { ok: true, reasonCode: null };
+    }
+    const readSafe = (obj, k) => {
+        if (!obj || typeof obj !== 'object' || types.isProxy(obj)) return { ok: true, present: false, value: undefined };
+        return safeProp(obj, k);
+    };
+    const lunarProp = readSafe(chart, 'lunar');
+    const lunarObj = lunarProp.ok && isPlainRecordObj(lunarProp.value) && !hasHostileOwnProps(lunarProp.value) ? lunarProp.value : null;
+    if (
+        readSafe(prov, 'lunarYearUncertain').value === true ||
+        readSafe(prov, 'calendarBoundaryUncertain').value === true ||
+        readSafe(bc, 'lunarYearUncertain').value === true ||
+        readSafe(bc, 'calendarBoundaryUncertain').value === true ||
+        readSafe(chart, 'lunarYearUncertain').value === true ||
+        readSafe(chart, 'calendarBoundaryUncertain').value === true ||
+        readSafe(lunarObj, 'yearBoundaryUncertain').value === true ||
+        readSafe(lunarObj, 'lunarYearUncertain').value === true ||
+        readSafe(lunarObj, 'calendarBoundaryUncertain').value === true
+    ) {
+        return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+    }
+    const inpProp = readSafe(chart, 'input');
+    if (!inpProp.ok) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    if (inpProp.present && inpProp.value !== undefined && inpProp.value !== null) {
+        if (!isPlainRecordObj(inpProp.value) || hasHostileOwnProps(inpProp.value)) {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        const day = readSafe(inpProp.value, 'day').value;
+        const month = readSafe(inpProp.value, 'month').value;
+        const year = readSafe(inpProp.value, 'year').value;
+        const hasDateInput =
+            (day !== undefined && day !== null) ||
+            (month !== undefined && month !== null) ||
+            (year !== undefined && year !== null);
+        if (hasDateInput) {
+            if (
+                Number.isSafeInteger(year) &&
+                Number.isSafeInteger(month) &&
+                Number.isSafeInteger(day) &&
+                isB3LunarYearUncertain({ year, month, day })
+            ) {
+                return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+            }
+            const b3 = convertB3({ year, month, day });
+            if (!b3.ok || b3.calendar?.certainty !== 'COMPUTED') {
+                return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+            }
+        }
+    }
+    const calProp = readSafe(chart, 'calendar');
+    if (!calProp.ok) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    if (calProp.present && calProp.value !== undefined && calProp.value !== null) {
+        if (!isPlainRecordObj(calProp.value) || hasHostileOwnProps(calProp.value)) {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+        const cert = readSafe(calProp.value, 'certainty').value;
+        if (cert === 'BOUNDARY_UNCERTAIN') {
+            return { ok: false, reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN' };
+        }
+        if (cert !== undefined && cert !== 'COMPUTED') {
+            return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+        }
+    }
+    const directCert = readSafe(chart, 'calendarCertainty');
+    if (!directCert.ok || (directCert.present && directCert.value !== undefined && directCert.value !== 'COMPUTED')) {
+        return { ok: false, reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED' };
+    }
+    return { ok: true, reasonCode: null };
+}
+
+function inspectPreparedExtRecordCalendar(rec) {
+    const factCert = rec?.extFacts?.calendarCertainty;
+    if (factCert && factCert.evaluable === false) {
+        return {
+            ok: false,
+            reasonCode: factCert.reasonCode ?? 'CALENDAR_CERTAINTY_NOT_COMPUTED',
+        };
+    }
+    return inspectChartObjectCalendarCertainty(rec?.chart, rec?.provenance, rec?.birthContext);
+}
+
+function inspectRawOrPreparedCalendarV3Ext(chartOrHandle, depth = 0, seen = new Set()) {
+    if (chartOrHandle === null || typeof chartOrHandle !== 'object' || types.isProxy(chartOrHandle) || Array.isArray(chartOrHandle)) {
+        return { ok: true, reasonCode: null };
+    }
+    if (seen.has(chartOrHandle)) {
+        return { ok: false, reasonCode: 'CIRCULAR_INPUT' };
+    }
+    if (depth > 4) {
+        return { ok: false, reasonCode: 'UNPREPARED_CHART' };
+    }
+    const extRec = formationChartRecordV3Ext(chartOrHandle);
+    if (extRec) {
+        return inspectPreparedExtRecordCalendar(extRec);
+    }
+    const v1Rec = formationChartRecord(chartOrHandle);
+    if (v1Rec) {
+        return inspectChartObjectCalendarCertainty(v1Rec.chart, v1Rec.provenance, null);
+    }
+    if (hasHostileOwnProps(chartOrHandle)) {
+        return { ok: true, reasonCode: null };
+    }
+    seen.add(chartOrHandle);
+    try {
+        const hProp = safeProp(chartOrHandle, 'handle');
+        if (hProp.ok && hProp.present && hProp.value && typeof hProp.value === 'object' && !types.isProxy(hProp.value)) {
+            const nestedCheck = inspectRawOrPreparedCalendarV3Ext(hProp.value, depth + 1, seen);
+            if (!nestedCheck.ok) return nestedCheck;
+        }
+        const cProp = safeProp(chartOrHandle, 'chart');
+        const pProp = safeProp(chartOrHandle, 'provenance');
+        const bProp = safeProp(chartOrHandle, 'birthContext');
+        if (cProp.ok && cProp.present && cProp.value && typeof cProp.value === 'object') {
+            const prov = pProp.ok && isPlainRecordObj(pProp.value) && !hasHostileOwnProps(pProp.value) ? pProp.value : null;
+            const bc = bProp.ok && isPlainRecordObj(bProp.value) && !hasHostileOwnProps(bProp.value) ? bProp.value : null;
+            return inspectChartObjectCalendarCertainty(cProp.value, prov, bc);
+        }
+        return inspectChartObjectCalendarCertainty(chartOrHandle, null, null);
+    } finally {
+        seen.delete(chartOrHandle);
+    }
+}
+
 function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEFAULT_V1_SCHOOL_PROFILE_ID) {
     if (chartOrHandle === null || typeof chartOrHandle !== 'object' || types.isProxy(chartOrHandle) || Array.isArray(chartOrHandle)) {
         return { ok: false, reasonCode: 'UNPREPARED_CHART', record: null };
     }
+
+    const finalizeExtHandle = (handle, rec) => {
+        const calCheck = inspectPreparedExtRecordCalendar(rec);
+        if (!calCheck.ok) {
+            return { ok: false, reasonCode: calCheck.reasonCode, record: null };
+        }
+        return { ok: true, handle, record: rec };
+    };
 
     const directExtRec = formationChartRecordV3Ext(chartOrHandle);
     if (directExtRec) {
         if (!directExtRec.valid) {
             return { ok: false, reasonCode: directExtRec.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
         }
-        return { ok: true, handle: chartOrHandle, record: directExtRec };
+        return finalizeExtHandle(chartOrHandle, directExtRec);
     }
 
     const directV1Rec = formationChartRecord(chartOrHandle);
@@ -227,7 +375,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
         if (!prepared.valid || !rec || !rec.valid) {
             return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
         }
-        return { ok: true, handle: prepared.handle, record: rec };
+        return finalizeExtHandle(prepared.handle, rec);
     }
 
     if (hasHostileOwnProps(chartOrHandle)) {
@@ -241,7 +389,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
             if (!nestedExt.valid) {
                 return { ok: false, reasonCode: nestedExt.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
             }
-            return { ok: true, handle: hProp.value, record: nestedExt };
+            return finalizeExtHandle(hProp.value, nestedExt);
         }
         const nestedV1 = formationChartRecord(hProp.value);
         if (nestedV1) {
@@ -265,7 +413,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
             if (!prepared.valid || !rec || !rec.valid) {
                 return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
             }
-            return { ok: true, handle: prepared.handle, record: rec };
+            return finalizeExtHandle(prepared.handle, rec);
         }
     }
 
@@ -301,7 +449,7 @@ function normalizeChartHandleForExt(chartOrHandle, fallbackSchoolProfileId = DEF
     if (!prepared.valid || !rec || !rec.valid) {
         return { ok: false, reasonCode: prepared.errors?.[0]?.code ?? rec?.errors?.[0]?.code ?? 'UNPREPARED_CHART', record: null };
     }
-    return { ok: true, handle: prepared.handle, record: rec };
+    return finalizeExtHandle(prepared.handle, rec);
 }
 
 /**
@@ -341,6 +489,15 @@ export function evaluateOnePerPalaceLeaf(node, extChartHandle, assignment = {}, 
     if (usesTuHoa && resolvedGates.d3TuHoaActive !== true) {
         const operand = clean.starIds.filter((s) => HUA_SLOT_SET.has(s)).join('+');
         return deepFreeze(blockedNodeResult(safePath, 'one_per_palace', operand, 'BLOCKED_OPERAND:tu_hoa', clean.palaces[0]));
+    }
+
+    const rawCalEnv = inspectRawOrPreparedCalendarV3Ext(extChartHandle);
+    if (!rawCalEnv.ok) {
+        return deepFreeze(blockedNodeResult(safePath, 'one_per_palace', 'calendar', rawCalEnv.reasonCode, clean.palaces[0]));
+    }
+    const oppChartEnv = normalizeChartHandleForExt(extChartHandle);
+    if (!oppChartEnv.ok && oppChartEnv.reasonCode !== 'UNPREPARED_CHART') {
+        return deepFreeze(blockedNodeResult(safePath, 'one_per_palace', 'calendar', oppChartEnv.reasonCode, clean.palaces[0]));
     }
 
     const resolvedBranches = [];
