@@ -95,3 +95,10 @@ export {
     evaluateWave12CrossSchoolTuHoaSuite,
     inspectCrossSchoolTuHoaStemMatrix,
 } from './crossSchoolTuHoaMatrixExt.js';
+
+export {
+    MULTI_PLATE_PHI_TINH_SCHEMA,
+    MULTI_PLATE_SCHOOL_IDS,
+    MULTI_PLATE_GOVERNANCE_LOCKS,
+    evaluateMultiPlatePhiTinhInteractions,
+} from './multiPlateInteractions.js';
