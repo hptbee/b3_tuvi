@@ -1,0 +1,109 @@
+{
+  "schema": "b3.wave15-stabilization-summary/1",
+  "governance": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "publicExposure": false,
+    "httpRoutes": false,
+    "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+    "runtimeActivated": false,
+    "numericScoring": "FORBIDDEN",
+    "polarityNetting": "FORBIDDEN",
+    "predictiveClaims": "FORBIDDEN",
+    "datedEvents": "FORBIDDEN",
+    "winnerProfileId": null,
+    "doctrinalSelection": "NONE"
+  },
+  "publicV3AuthorityBaseline": {
+    "v3RuntimeAvailable": true,
+    "d1Adopted": true,
+    "d3NatalAdopted": true,
+    "d8Adopted": true,
+    "d8aAdopted": true,
+    "d2Inactive": true,
+    "d4Inactive": true,
+    "d5Inactive": true,
+    "d7Inactive": true,
+    "passed": true
+  },
+  "reusedFixturesInventory": {
+    "goldenChartCorpusModule": "backend/private/integrationHub/goldenChartCorpus.js",
+    "wave12AuditCohortModule": "backend/private/integrationHub/m6m7ConsistencyAuditor.js",
+    "p3PilotWitnessesModule": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js",
+    "formationWitnessArtifactsModule": "backend/private/formationParity/witnessPerturbationAndHistograms.js",
+    "goldenCorpusAllDimensionsPresent": true,
+    "wave12AuditCohortPresent": true,
+    "p3PilotWitnessesPresent": true,
+    "formationWitnessesPresent": true,
+    "zeroRedundantGeneratedCorpora": true,
+    "passed": true
+  },
+  "riskCategories": {
+    "category1AuthoritySpoofing": {
+      "crossModuleCapabilityForgeRejected": true,
+      "prototypePollutionAndObjectCreateRejected": true,
+      "caseVariantDecisionKeysRejected": true,
+      "forgedAuthenticationAndRightsRejected": true,
+      "fakeV3RuntimeUnadoptedKeysStripped": true,
+      "passed": true
+    },
+    "category2MalformedSourceData": {
+      "corruptedAndTruncatedProfileRowsRejected": true,
+      "duplicateCarrierRowRejected": true,
+      "unknownStarIdsRejectedFailClosed": true,
+      "nonFiniteNumericFieldsRejected": true,
+      "hostileProxiesAndThrowingGettersSafeAcrossLayers2To4": true,
+      "passed": true
+    },
+    "category3CalendarBoundaryAmbiguity": {
+      "yearBoundary2117FailClosedAndWithheld": true,
+      "monthBoundary1967FailClosedAndWithheld": true,
+      "leapMonthDays1To14Vs15To30Verified": true,
+      "lateTiPreTetUtc7VsUtc8AndMissingHourVerified": true,
+      "zeroSilentConventionSelectionAndZeroDatedEvents": true,
+      "passed": true
+    },
+    "category4ImpossibleFormationPredicates": {
+      "corruptedTuViPhuRingOrbitTopographyRejected": true,
+      "duplicateFunctionMultipleThanAndAnchorMismatchRejected": true,
+      "unreachablePredicatesZeroOf518400Verified": true,
+      "notApplicableThanhPhaBienMutualExclusionVerified": true,
+      "passed": true
+    },
+    "category5CrossSchoolCarrierConflicts": {
+      "allFiveDisputedStemsCoLocatedPreserveDispute": true,
+      "pinnedProfileTamperRejected": true,
+      "incompleteProfileSubsetRejected": true,
+      "passed": true
+    },
+    "category6MissingChartFields": {
+      "zeroUncaughtThrowsAcrossAllStrippedFields": true,
+      "structuralFieldsFailClosedWhenStripped": true,
+      "allOutputsPreserveWithheldAndNoInterpretation": true,
+      "passed": true
+    },
+    "category7PrivateToPublicDisclosure": {
+      "staticImportGraphAndPr920ModulesClean": true,
+      "liveHttpPublicEndpointsNoStoreAndZeroPrivateLeaks": true,
+      "zeroWithheldRecordOrGeneralStarSubstitutionLeak": true,
+      "passed": true
+    },
+    "category8DigestAndSnapshotCorrectness": {
+      "twiceRunByteIdenticalAcrossLayers1To4": true,
+      "anti1HandoffPatchVerifiedOrCleanlyIntegrated": true,
+      "m6m7ConsistencyAuditorZeroPrivateGapsAndZeroViolations": true,
+      "passed": true
+    },
+    "category9CountervailingEvidenceLoss": {
+      "full12PalaceTamPhuongTuChinhPreserved": true,
+      "zeroDroppedAdverseUnitsAcrossCohort": true,
+      "zeroCertainMedicalMortalityFertilityOrDatedPredictions": true,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "summaryDigest": "0036eaedf2efb734951d8bf7b98bad108d2f4cee16f6517dde2d812b72e3f008"
+}
