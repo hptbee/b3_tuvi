@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **GOVERNANCE STATUS: `AWAITING_OWNER_DECISION` (`INERT` / Fail-Closed)**
-> - Machine-verified manifest: [`owner-decision-queue.v1.json`](owner-decision-queue.v1.json) (`packageSha256 = 10e9b8c51fd34a89e4e98a9fdbd84811efbcb4d11661b9b6fcb51cdbecd084b4`).
+> - Machine-verified manifest: [`owner-decision-queue.v1.json`](owner-decision-queue.v1.json) (`packageSha256 = d5e98785f97afa4ca651e4e9df7db07a6eba04fe21a67644b793be34f9e926d2`).
 > - Baseline `origin/main`: `f988fd176ea9ef62231a219c33ef75b43c747f13` (post-PRs `#941`–`#945`).
 > - Governance Invariants: `ownerAuthorized: false`, `releaseAuthorized: false`, `isPermissionToPublish: false`, `claimedReleasedDelta: 0`.
 > - Current live released counts (recomputed directly from [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json), LF SHA-256 `ffb83a08...`):
