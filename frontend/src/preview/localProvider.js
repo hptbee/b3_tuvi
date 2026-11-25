@@ -5,7 +5,8 @@ const canonical = value => value && typeof value === 'object' ? Array.isArray(va
 export async function createPreviewRequest({ selection, committed }) {
   const chart = committed?.chart?.normalizedChart;
   if (!chart?.ok || committed.chart.calendar?.convention !== 'b3-vietnamese-utc7/v1') throw new Error('Missing committed chart');
-  const normalized = { ...chart, input: { ...chart.input, name: '' } };
+  const { calendar: _calendar, ...chartCore } = chart;
+  const normalized = { ...chartCore, input: { ...chart.input, name: '' } };
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(canonical(normalized))));
   return { selection, input: Object.fromEntries(['day', 'month', 'year', 'hour', 'gender'].map(key => [key, committed.input[key]])),
     chartDigest: [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2, '0')).join(''),
