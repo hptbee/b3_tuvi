@@ -26,6 +26,7 @@ import {
     evaluateAll12PalaceStarSystems,
     identifyChartOrbit,
     compareAll12PalacesVcdVirtual,
+    evaluateAllPrivateExtendedFormations,
 } from '../trungChau60/index.js';
 
 import {
@@ -1214,12 +1215,14 @@ function evaluateTrungChauSection(chart, authority) {
     try {
         const starSystems = evaluateAll12PalaceStarSystems(chart);
         const orbit = identifyChartOrbit(chart);
+        const extendedFormations = evaluateAllPrivateExtendedFormations(chart);
         const d5Active = authority.d5 === 'ADOPTED' || authority.d5 === 'SIMULATED_INERT';
 
         if (!d5Active) {
             const data = Object.freeze({
                 starSystems,
                 orbit,
+                extendedFormations,
                 geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
                 vcdComparison: null,
                 vcdBorrowingStatus: 'UNRESOLVED_D5_NOT_ADOPTED',
@@ -1245,6 +1248,7 @@ function evaluateTrungChauSection(chart, authority) {
         const data = Object.freeze({
             starSystems,
             orbit,
+            extendedFormations,
             geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
             vcdComparison,
             vcdBorrowingAuthority: authority.d5,

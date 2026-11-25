@@ -57,9 +57,17 @@ export {
     WAVE16_FORMATION_STATES,
     WAVE16_GOVERNANCE_LOCKS,
     WAVE16_SCHOOL_COMPARISON_PROFILES,
+    WAVE16_TO_CANONICAL_STATE,
     computeWave16LiveCoverageSnapshot,
     evaluateAllWave16Formations,
     evaluateWave16Formation,
     verifyWave16GeometricInvariants,
     verifyWave16SourceAndDefinitionDigests,
 } from './wave16FormationsExt.js';
+
+export {
+    EXTENDED_FORMATIONS_UNIFIED_SCHEMA,
+    EXTENDED_FORMATIONS_GOVERNANCE_LOCKS,
+    EXTENDED_FORMATIONS_PARTITION_INVARIANT,
+    evaluateAllPrivateExtendedFormations,
+} from './extendedFormationsUnified.js';
