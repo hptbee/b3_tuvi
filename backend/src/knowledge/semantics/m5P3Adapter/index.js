@@ -81,7 +81,8 @@ export function prepareM5P3Chart(raw){
             typeof data.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(data.chartDigest))fail('M5P3_INVALID_COMMITTED_CHART');
         const cast=castLocalChart(data.input),chart=cast.normalizedChart;
         // Same canonical digest convention as existing committed preview charts, without importing preview/P3/P4 consumers.
-        const revision=hash({...chart,input:{...chart.input,name:''}});
+        const {calendar:_calendar,...chartCore}=chart;
+        const revision=hash({...chartCore,input:{...chart.input,name:''}});
         if(revision!==data.chartDigest)fail('M5P3_STALE_CHART');
         const prepared=prepareFormationChart({chart,provenance:{kind:'ENGINE_CAST'}});
         if(!prepared.valid)fail('M5P3_INVALID_ENGINE_FACTS');

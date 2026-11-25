@@ -26,8 +26,8 @@ global.gc();await tick();const before=memory(),eventsBefore=gcEvents.length;let 
 const sample=()=>{const m=memory();peak.rss=Math.max(peak.rss,m.rss);peak.heapUsed=Math.max(peak.heapUsed,m.heapUsed);};
 const reports=[];
 for(const c of cases){
-    const castStart=performance.now(),cast=castLocalChart(c.input),chart=cast.normalizedChart;
-    const request={input:c.input,profile:LOCAL_PROFILE,chartDigest:hash({...chart,input:{...chart.input,name:''}})};
+    const castStart=performance.now(),cast=castLocalChart(c.input),{calendar:_calendar,...chartCore}=cast.normalizedChart;
+    const request={input:c.input,profile:LOCAL_PROFILE,chartDigest:hash({...chartCore,input:{...chartCore.input,name:''}})};
     const castMs=performance.now()-castStart,t=performance.now(),prepared=prepareM6Chart(request);assert.equal(prepared.valid,true);
     const preparationMs=performance.now()-t;
     const aggregation=[],projection=[];let bytes=null,digest=null,counts=null,validationMs=null;

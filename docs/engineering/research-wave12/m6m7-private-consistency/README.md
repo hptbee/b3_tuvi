@@ -31,9 +31,9 @@ The auditor reads the following existing private and synthesis layers strictly a
 - **Live Active Domain Decisions (`defaultV3Release.activeDecisionIds()`):** `20` active owner-adopted keys (`MDC-D1-D6/1#D1`, `MDC-D1-D6/1#DN-COMBINED`, `MDC-D3/1#L-10`, `MDC-D8/1#D8-REG`, `MDC-D8A/1#D8A-SOLO`, `MDC-P2BR/1#*`, `MDC-P2SETS/1#*`, `MDC-SUPCTX/1#*`).
 - **Active Holds Strictly Preserved:** `D-2` (`MDC-D2/1#*`), `D-4` (`MDC-D4/1#D4-A`), `D-5` (`D5-VCD-BORROWING/v1`), and `D-7` (`MDC-D7/1#D7-LN1`) remain strictly `NOT_ADOPTED` / `INACTIVE`.
 
-## Post-Wave-15 M6/M7 Consistency Reconciliation (0 Private Gaps, 0 Anti 1 Shared-Runtime Gaps)
+## Post-Wave-15 / Wave-16 M6/M7 Consistency Reconciliation (0 Private Gaps, 0 Anti 1 Shared-Runtime Gaps)
 
-Across the 7-chart real `ENGINE_CAST` cohort (covering 24 distinct released units across 9 functional palaces, same-palace and cross-palace countervailing polarities, Mệnh–Thân co-location, full Phúc–Tài–Quan triad coverage, 1984 UTC+7/UTC+8 sensitive dates, 1990 leap-month days 1–14, and pre-Tết boundary dates), the auditor confirms **0 invariant violations**, **0 private-layer gaps**, and **0 Anti 1-owned shared-runtime gaps** following integration of [`anti1-shared-synthesis-m6m7.patch`](../../research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch):
+Across the 7-chart real `ENGINE_CAST` cohort (covering 24 distinct released units across 9 functional palaces, same-palace and cross-palace countervailing polarities, Mệnh–Thân co-location, full Phúc–Tài–Quan triad coverage, 1984 UTC+7/UTC+8 sensitive dates, 1990 leap-month days 1–14, and pre-Tết boundary dates), the auditor confirms **0 invariant violations**, **0 private-layer gaps**, and **0 Anti 1-owned shared-runtime gaps** following integration of [`anti1-shared-synthesis-m6m7.patch`](../../research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch) (`#926`), Wave 15 PRs `#925`–`#934` (`3455a367`, where `#925`'s `A1-FV3-02` `formationsV3/leaves.js` fix refreshed `unifiedEvidenceV2` `resultDigest` and `m6EvidenceBridge` `bridgeDigest` while keeping every `chartDigest` and `synthesisDigest` bit-for-bit identical), and Wave 16 shared-runtime integration of [`anti1-calendar-certainty-propagation.patch`](../../research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch):
 
 | Gap Code | Owner Scope | Post-Wave-15 Status | Empirical Verification |
 | :--- | :--- | :--- | :--- |
@@ -56,6 +56,7 @@ Across the 7-chart real `ENGINE_CAST` cohort (covering 24 distinct released unit
 ```bash
 node docs/engineering/research-wave12/m6m7-private-consistency/build-and-verify.mjs --check
 node docs/engineering/research-wave14/anti1-m6m7-handoff/verify-anti1-patch.mjs
-node --test backend/test/m6m7Wave12Consistency.test.mjs backend/test/m6m7Wave14Remediation.test.mjs
+node docs/engineering/research-wave15/anti1-calendar-certainty-handoff/verify-anti1-calendar-patch.mjs
+node --test backend/test/m6m7Wave12Consistency.test.mjs backend/test/m6m7Wave14Remediation.test.mjs backend/test/m6m7Wave15SharedIntegration.test.mjs backend/test/wave16CalendarAndRuntimeIntegration.test.mjs
 npm run docs:links
 ```

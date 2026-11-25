@@ -106,7 +106,7 @@ export function prepareM6SuccessorChart(raw){
         if(!exact(committed,['input','chartDigest','profile'])||!exact(committed.input,['day','month','year','hour','gender'])
             ||!Object.values(committed.input).every(Number.isSafeInteger)||!isDeepStrictEqual(committed.profile,LOCAL_PROFILE)
             ||typeof committed.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(committed.chartDigest))fail('M6V2_INVALID_COMMITTED_CHART');
-        const cast=castLocalChart(committed.input),chart=cast.normalizedChart,revision=digest({...chart,input:{...chart.input,name:''}});
+        const cast=castLocalChart(committed.input),chart=cast.normalizedChart,{calendar:_calendar,...chartCore}=chart,revision=digest({...chartCore,input:{...chart.input,name:''}});
         if(revision!==committed.chartDigest)fail('M6V2_STALE_CHART');
         const p2=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(committed.input.hour)});
         const legacy=prepareM6Chart(committed),m5=prepareM5P3Chart(committed);

@@ -30,8 +30,8 @@ const time = fn => { const s = performance.now(), value = fn(); return {value, m
 const canonical = x => x && typeof x === 'object' ? Array.isArray(x) ? x.map(canonical) : Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])])) : x;
 const digestOf = x => sha(JSON.stringify(canonical(x)));
 const committed = input => {
-    const chart = castLocalChart(input).normalizedChart;
-    return {input, profile: LOCAL_PROFILE, chartDigest: digestOf({...chart, input: {...chart.input, name: ''}})};
+    const {calendar: _calendar, ...chartCore} = castLocalChart(input).normalizedChart;
+    return {input, profile: LOCAL_PROFILE, chartDigest: digestOf({...chartCore, input: {...chartCore.input, name: ''}})};
 };
 
 // One pass over inputs in bounded batches. The running digest covers every DTO; the DTO itself is dropped at the end of its batch.
