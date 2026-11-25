@@ -395,6 +395,7 @@ export const integrationTests = [
     'test/wave20AdvancedEngines.test.mjs',
     'test/multiPlatePipelineDiagnostic.test.mjs',
     'test/multiPlateTemporalPilotDiagnostic.test.mjs',
+    'test/combo21TemporalWitness.test.mjs',
     'test/anti3Wave5FdP328Pilot.test.mjs',
     'test/thienDongTuTucWitness.integration.test.mjs',
     'test/thaiDuongMenhCalendar.integration.test.mjs',

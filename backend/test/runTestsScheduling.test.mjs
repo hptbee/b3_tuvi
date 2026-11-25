@@ -17,6 +17,7 @@ test('authority and private multi-plate regressions are registered exactly once 
         ['test/wave20AdvancedEngines.test.mjs', integrationTests],
         ['test/multiPlatePipelineDiagnostic.test.mjs', integrationTests],
         ['test/multiPlateTemporalPilotDiagnostic.test.mjs', integrationTests],
+        ['test/combo21TemporalWitness.test.mjs', integrationTests],
         ['test/anti3Wave5FdP328Pilot.test.mjs', integrationTests],
     ];
     for (const [file, suite] of expected) {
