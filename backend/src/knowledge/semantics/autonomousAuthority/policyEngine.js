@@ -322,14 +322,15 @@ export function evaluateAutonomousAction(options) {
                 `Delegation ${String(del.delegationId)} does not match its trusted digest pin`,
             );
         }
-        if (
-            Array.isArray(repoState.trustedOwnerCommitShas) &&
-            typeof del.owner?.recordedCommitSha === 'string' &&
+        if (del.status === DELEGATION_STATUS.ACTIVE && (
+            !Array.isArray(repoState.trustedOwnerCommitShas) ||
+            typeof del.owner?.recordedCommitSha !== 'string' ||
+            !COMMIT40_RE.test(del.owner.recordedCommitSha) ||
             !repoState.trustedOwnerCommitShas.includes(del.owner.recordedCommitSha)
-        ) {
+        )) {
             addHardBlock(
-                'FORGED_OWNER_APPROVAL',
-                `owner.recordedCommitSha ${del.owner.recordedCommitSha} is not an authenticated Owner decision commit on trusted main`,
+                'OWNER_AUTHORIZATION_UNVERIFIED',
+                'The active delegation has no verified Owner authorization in the supplied registry',
             );
         }
         if (Array.isArray(repoState.activeDelegations)) {

@@ -402,7 +402,23 @@ test('Attack (1): Forged Owner approvals (untrusted channels, caller booleans, p
     const dUnpinned = evaluateAutonomousAction(fUnpinned);
     assert.equal(dUnpinned.decisionClass, DECISION_CLASS.HARD_BLOCK);
     assert.ok(dUnpinned.reasons.some((r) => r.code === 'DELEGATION_NOT_PINNED_ON_TRUSTED_BASE'));
-    assert.ok(dUnpinned.reasons.some((r) => r.code === 'FORGED_OWNER_APPROVAL'));
+    assert.ok(dUnpinned.reasons.some((r) => r.code === 'OWNER_AUTHORIZATION_UNVERIFIED'));
+});
+
+test('active delegation requires an Owner authorization registry and matching valid commit', () => {
+    const valid = makeCleanFixture();
+    assert.equal(evaluateAutonomousAction(valid).allowed, true);
+    for (const registry of [undefined, null, 'invalid', {}, [], ['f'.repeat(40)]]) {
+        const f = makeCleanFixture();
+        f.repoState.trustedOwnerCommitShas = registry;
+        const result = evaluateAutonomousAction(f);
+        assert.equal(result.allowed, false);
+        assert.ok(result.reasons.some((r) => r.code === 'OWNER_AUTHORIZATION_UNVERIFIED'));
+    }
+    const invalidSha = makeCleanFixture();
+    invalidSha.delegation.owner.recordedCommitSha = 'invalid';
+    invalidSha.repoState.trustedOwnerCommitShas = ['invalid'];
+    assert.ok(evaluateAutonomousAction(invalidSha).reasons.some((r) => r.code === 'OWNER_AUTHORIZATION_UNVERIFIED'));
 });
 
 test('Delegation digest registry binds the actual delegation and ID, and fails closed on malformed input', () => {

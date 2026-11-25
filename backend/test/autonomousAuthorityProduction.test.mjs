@@ -257,6 +257,39 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('does not infer Owner authorization from an ancestor and canonical-looking remote', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-owner-unverified-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            delegation.owner.authorizationRef = 'https://example.invalid/owner-approval';
+            assert.equal(authorityApi.validateDelegationContract(delegation).valid, true);
+            const genesis = path.join(dir, 'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json');
+            fs.mkdirSync(path.dirname(genesis), { recursive: true });
+            fs.writeFileSync(genesis, JSON.stringify({ forged: true }));
+            fs.writeFileSync(path.join(dir, 'delegation.json'), JSON.stringify(delegation));
+            execFileSync('git', ['add', 'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json', 'delegation.json'], { cwd: dir, stdio: 'ignore' });
+            execFileSync('git', ['commit', '-m', 'Synthetic untrusted authority records'], { cwd: dir, stdio: 'ignore' });
+            execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/hptbee/b3_tuvi.git'], { cwd: dir, stdio: 'ignore' });
+            const derived = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main', delegationPath: 'delegation.json' });
+            assert.deepEqual(derived.trustedOwnerCommitShas, []);
+            assert.equal(derived.ownerAuthorizationEvidenceStatus, 'UNVERIFIED');
+            assert.equal(derived.pinnedDelegationDigests[delegation.delegationId], canonicalDigest(delegation));
+            const decision = authorityApi.evaluateAutonomousAction({
+                delegation, revocations,
+                repoState: { ...repoState, pinnedDelegationDigests: derived.pinnedDelegationDigests,
+                    trustedOwnerCommitShas: derived.trustedOwnerCommitShas },
+                actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'],
+                    decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T04:03:00Z',
+            });
+            assert.equal(decision.allowed, false);
+            assert.ok(decision.reasons.some((r) => r.code === 'OWNER_AUTHORIZATION_UNVERIFIED'));
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it('1. Workstream B: audits live .b3/research-policy.json without mutating it and detects all 3 governance discrepancies', () => {
         const audit = auditB3ResearchMergePolicy({
             repoRoot: REPO_ROOT,
@@ -654,8 +687,8 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
-    it('7. Wave 20 Completion (A1–A6): authentic Owner commit discovery, closed production adapters, strict issuer/repo/scope receipts, real PR/merge postcondition verifiers, and production CLI modes', () => {
-        // A1: Live repo derives authentic ancestor Owner commits from origin/main:docs/planning/adoption/v2/
+    it('7. Wave 20 Completion (A1–A6): unverified Owner provenance, closed production adapters, strict issuer/repo/scope receipts, real PR/merge postcondition verifiers, and production CLI modes', () => {
+        // A1: Git ancestry and a configured remote do not authenticate Owner authorization.
         const liveState = deriveTrustedRepoState({
             repoRoot: REPO_ROOT,
             delegationPath: 'docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json',
@@ -663,10 +696,8 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         });
         assert.equal(liveState.remoteRepositoryVerified, true);
         assert.equal(liveState.delegationPinnedOnTrustedBase, false);
-        assert.ok(liveState.trustedOwnerCommitShas.length >= 1, 'Expected authentic committed AUTHORITY_V2 Owner commit SHAs on origin/main');
-        for (const sha of liveState.trustedOwnerCommitShas) {
-            assert.match(sha, /^[0-9a-f]{40}$/);
-        }
+        assert.deepEqual(liveState.trustedOwnerCommitShas, []);
+        assert.equal(liveState.ownerAuthorizationEvidenceStatus, 'UNVERIFIED');
 
         // A2: createCanonicalProductionAdapter is NOT exported publicly; built-in adapters are branded & frozen
         assert.equal('createCanonicalProductionAdapter' in authorityApi, false);
@@ -809,7 +840,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.equal(valCli.exitCode, 0);
             assert.equal(valCli.output.isProposed, true);
             assert.equal(valCli.output.canAutoExecute, false);
-            assert.ok(valCli.output.trustedOwnerCommitCount >= 1);
+            assert.equal(valCli.output.trustedOwnerCommitCount, 0);
 
             const auditCli = executeCli(['--mode=audit', `--delegation=${delPath}`, `--repo-root=${REPO_ROOT}`]);
             assert.equal(auditCli.exitCode, 0);

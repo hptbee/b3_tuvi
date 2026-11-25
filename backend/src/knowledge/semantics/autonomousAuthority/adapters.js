@@ -898,60 +898,9 @@ export async function discoverEligibleCandidatesFromArtifacts({
 }
 
 /**
- * Workstream A1: Discovers authentic Owner authorization commit SHAs from committed records on baseRef (origin/main).
- * Verifies every commit via `git merge-base --is-ancestor <sha> <currentMainSha>`.
- * Never trusts commit author strings, unmerged local branches, or mutable working-tree files.
- */
-function discoverTrustedOwnerCommitShas(absRoot, baseRef, currentMainSha, pinnedDelegation = null) {
-    if (!currentMainSha || !SHA40_RE.test(currentMainSha)) return [];
-    const shas = new Set();
-
-    const addIfAncestor = (sha) => {
-        if (!SHA40_RE.test(String(sha ?? ''))) return;
-        const anc = tryGit(absRoot, ['merge-base', '--is-ancestor', sha, currentMainSha]);
-        if (anc.ok) shas.add(sha);
-    };
-
-    // 1. Committed canonical AUTHORITY_V2 records on baseRef:docs/planning/adoption/v2/
-    const treeRes = tryGit(absRoot, ['ls-tree', '--name-only', `${baseRef}:docs/planning/adoption/v2`]);
-    if (treeRes.ok && treeRes.stdout) {
-        const files = treeRes.stdout
-            .split(/\r?\n/)
-            .map((s) => s.trim())
-            .filter((f) => /^AUTHORITY_V2\.(genesis|scope-\d+)\.json$/.test(f) || /\.(decision\.md|delegation\.json)$/.test(f));
-        for (const f of files) {
-            const logRes = tryGit(absRoot, ['log', '-n', '1', '--format=%H', baseRef, '--', `docs/planning/adoption/v2/${f}`]);
-            if (logRes.ok && logRes.stdout) {
-                addIfAncestor(logRes.stdout.split(/\r?\n/)[0].trim());
-            }
-        }
-    }
-
-    // 2. If an ACTIVE delegation is pinned on baseRef, verify its recordedCommitSha is an ancestor of currentMainSha
-    // and that its authorizationRef (when a repo path) actually exists in that committed ancestry.
-    if (pinnedDelegation?.status === 'ACTIVE' && pinnedDelegation?.owner?.recordedCommitSha) {
-        const recSha = pinnedDelegation.owner.recordedCommitSha;
-        const authRef = pinnedDelegation.owner.authorizationRef;
-        if (SHA40_RE.test(recSha)) {
-            const anc = tryGit(absRoot, ['merge-base', '--is-ancestor', recSha, currentMainSha]);
-            if (anc.ok) {
-                if (typeof authRef === 'string' && authRef.startsWith('docs/planning/adoption/')) {
-                    const cat = tryGit(absRoot, ['cat-file', '-e', `${baseRef}:${normalizeRelPath(authRef)}`]);
-                    if (cat.ok) shas.add(recSha);
-                } else {
-                    shas.add(recSha);
-                }
-            }
-        }
-    }
-
-    return [...shas].sort();
-}
-
-/**
- * Workstreams A1, A3, B1 & B3: Independently derives trusted repository state from Git and canonical disk artifacts.
- * Verifies canonical remote repository identity, discovers authentic ancestor Owner commit SHAs from origin/main,
- * and derives gates ONLY from authenticated gateEvidence records (never trusting caller-supplied raw boolean flags!).
+ * Collect local repository and gate observations for policy evaluation.
+ * Local Git history and remote configuration do not authenticate Owner authorization;
+ * the Owner authorization registry remains empty until its evidence can be verified.
  */
 export function deriveTrustedRepoState({
     repoRoot,
@@ -992,7 +941,6 @@ export function deriveTrustedRepoState({
     }
 
     let delegationPinnedOnTrustedBase = false;
-    let pinnedDelegationObj = null;
     const pinnedDelegationDigests = {};
     if (delegationPath && currentMainSha && remoteRepositoryVerified) {
         const normDel = normalizeRelPath(delegationPath);
@@ -1002,7 +950,6 @@ export function deriveTrustedRepoState({
                 const parsed = JSON.parse(showRes.stdout);
                 if (parsed?.delegationId && parsed?.status === 'ACTIVE') {
                     delegationPinnedOnTrustedBase = true;
-                    pinnedDelegationObj = parsed;
                     pinnedDelegationDigests[parsed.delegationId] = canonicalDigest(parsed);
                 }
             } catch {
@@ -1011,9 +958,8 @@ export function deriveTrustedRepoState({
         }
     }
 
-    const trustedOwnerCommitShas = remoteRepositoryVerified
-        ? discoverTrustedOwnerCommitShas(absRoot, baseRef, currentMainSha, pinnedDelegationObj)
-        : [];
+    // Git ancestry and locally configured remotes do not authenticate Owner authorization.
+    const trustedOwnerCommitShas = [];
 
     const policyAudit = auditB3ResearchMergePolicy({
         repoRoot: absRoot,
@@ -1050,6 +996,7 @@ export function deriveTrustedRepoState({
         delegationPinnedOnTrustedBase,
         pinnedDelegationDigests,
         trustedOwnerCommitShas,
+        ownerAuthorizationEvidenceStatus: 'UNVERIFIED',
         registeredVerifiers: Array.isArray(registeredVerifiers) ? [...registeredVerifiers] : [],
         registeredEditorialReviewers: Array.isArray(registeredEditorialReviewers) ? [...registeredEditorialReviewers] : [],
         completedStages: auditChain.completedStages,
