@@ -12,6 +12,7 @@
 import { types } from 'node:util';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { castLocalChart } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { TU_HOA_SLOTS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { resolvePalaceStems } from './palaceStemsAndLaiNhan.js';
@@ -276,7 +277,24 @@ function extractBirthInputAndChart(rawChart) {
             hour: data.input.hour,
             gender: data.input.gender,
         };
-        return { ok: true, chart: data, birthInput };
+        let chart;
+        try {
+            chart = castLocalChart(birthInput)?.normalizedChart;
+        } catch {
+            return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+        }
+        if (!chart?.ok) return { ok: false, reasonCode: 'CHART_CAST_FAILED' };
+        if (chart.calendar?.certainty !== 'COMPUTED' || chart.calendar?.lunarYearUncertain === true) {
+            return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
+        }
+        try {
+            if (chartDigest(data) !== chartDigest(chart)) {
+                return { ok: false, reasonCode: 'CHART_INPUT_MISMATCH' };
+            }
+        } catch {
+            return { ok: false, reasonCode: 'INVALID_CHART_SNAPSHOT' };
+        }
+        return { ok: true, chart, birthInput };
     }
 
     // Case 2: Caller passed a birth input `{ day, month, year, hour, gender }`.

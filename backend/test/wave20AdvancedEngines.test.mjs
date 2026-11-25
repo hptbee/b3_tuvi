@@ -232,6 +232,43 @@ describe('Workstream F — Isolated Private combo_21 (Linh Xương Đà Vũ) D-7
 });
 
 describe('Workstream G — Multi-Plate Natal <-> Đại Vận <-> Lưu Niên Phi Tinh Interaction Engine', () => {
+    it('rejects natal charts inconsistent with their independently recast birth input', () => {
+        const birth = MULTI_PLATE_CHARTS[0].birthInput;
+        const chart = castLocalChart(birth).normalizedChart;
+        const original = structuredClone(chart);
+        const baseline = evaluateMultiPlatePhiTinhInteractions(chart, { viewDate: '2029-06-15' });
+        assert.equal(baseline.ok, true);
+        assert.deepEqual(evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2029-06-15' }), baseline);
+        const named = { ...Object.fromEntries(Object.entries(chart).reverse()), input: { ...chart.input, name: 'Test name' } };
+        assert.deepEqual(evaluateMultiPlatePhiTinhInteractions(named, { viewDate: '2029-06-15' }), baseline);
+
+        const alteredInput = structuredClone(chart);
+        alteredInput.input.year += 1;
+        const alteredLunar = structuredClone(chart);
+        alteredLunar.lunar.canIndex = alteredLunar.lunar.canIndex === 10 ? 1 : alteredLunar.lunar.canIndex + 1;
+        const alteredStars = structuredClone(chart);
+        const from = alteredStars.palaces.find((p) => p.stars.length > 0);
+        const to = alteredStars.palaces.find((p) => p !== from);
+        to.stars.push(from.stars.pop());
+        for (const candidate of [alteredInput, alteredLunar, alteredStars]) {
+            const result = evaluateMultiPlatePhiTinhInteractions(candidate, { viewDate: '2029-06-15' });
+            assert.equal(result.ok, false);
+            assert.equal(result.reasonCode, 'CHART_INPUT_MISMATCH');
+            assert.equal(result.publication, 'WITHHELD');
+            assert.equal(result.interpretationAllowed, false);
+        }
+        assert.deepEqual(chart, original);
+
+        const uncertainNatal = castLocalChart({ day: 1, month: 2, year: 2117, hour: 14, gender: 1 }).normalizedChart;
+        assert.notEqual(uncertainNatal.calendar.certainty, 'COMPUTED');
+        const forgedCalendar = structuredClone(uncertainNatal);
+        forgedCalendar.calendar.certainty = 'COMPUTED';
+        forgedCalendar.calendar.lunarYearUncertain = false;
+        const unresolved = evaluateMultiPlatePhiTinhInteractions(forgedCalendar, { viewDate: '2150-06-15' });
+        assert.equal(unresolved.ok, false);
+        assert.equal(unresolved.reasonCode, 'NATAL_CALENDAR_UNCERTAIN');
+    });
+
     it('requires the viewing date and nominal age to describe the same resolved annual plate', () => {
         const birth = MULTI_PLATE_CHARTS[0].birthInput;
         const date = '2029-06-15';
