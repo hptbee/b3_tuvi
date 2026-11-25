@@ -80,10 +80,11 @@ it.each([
  ['giai_than','released']
 ])('keeps real-chart %s general knowledge separate from its unsupported contextual reading',async(starId,state)=>{
  vi.stubGlobal('fetch',fetchHttp);
- const activeBirth=starId==='giai_than'?giaiBirth:birth;
- const activeChart=starId==='giai_than'?await cast(activeBirth):chart;
+ const activeBirth=(starId==='giai_than'||starId==='loc_ton')?giaiBirth:birth;
+ const activeChart=(starId==='giai_than'||starId==='loc_ton')?await cast(activeBirth):chart;
  const {star,palace}=selected(activeChart,starId);const selection={starId,palaceId:functionPalaceId(palace)};
  if(starId==='giai_than'){expect(activeChart.calendar.certainty).toBe('COMPUTED');expect(['dien_trach','tai_bach']).not.toContain(selection.palaceId);}
+ if(starId==='loc_ton'){expect(activeChart.calendar.certainty).toBe('COMPUTED');expect(['dien_trach','phu_mau','phuc_duc','thien_di']).not.toContain(selection.palaceId);}
  expect(selection.palaceId).not.toBeNull();
  expect(rows.get(starId).publication).toBe(state);
  const client=createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
