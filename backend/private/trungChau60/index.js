@@ -74,3 +74,13 @@ export {
     verifyTrungChau63CatalogDisposition,
     evaluateAllPrivateExtendedFormations,
 } from './extendedFormationsUnified.js';
+
+export {
+    COMBO21_TEMPORAL_PROTOTYPE_SCHEMA,
+    COMBO21_GOVERNANCE_LOCKS,
+    COMBO21_STATES,
+    COMBO21_THIN_TUAT_BRANCHES,
+    COMBO21_CORE_STAR_IDS,
+    COMBO21_MITIGATOR_STAR_IDS,
+    evaluateCombo21LinhXuongDaVu,
+} from './combo21TemporalPrototype.js';

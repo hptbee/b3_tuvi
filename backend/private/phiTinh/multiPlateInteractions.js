@@ -1,0 +1,883 @@
+// Pure Layer-3 Private Multi-Plate Natal (Bản Mệnh) <-> Đại Vận <-> Lưu Niên Phi Tinh Interaction Engine.
+// Strictly PRIVATE & WITHHELD under `backend/private/phiTinh/`:
+// - Zero public HTTP route exposure; zero mutation of caller charts or runtime Tứ Hóa tables.
+// - Computes structural multi-plate Cung Can Phi Hóa overlaps:
+//   * `songKyOverlaps` (`TRUNG_DIEP_HOA_KY` / `XUNG_BAN_MENH` / `XUNG_DAI_VAN`)
+//   * `songLocOverlaps` (`TRUNG_DIEP_HOA_LOC` / `DOI_CUNG_SONG_LOC`)
+//   * `tuHoaTriggerChains` (Đại Vận / Lưu Niên palace stem flying into Natal Tự Hóa palace)
+//   * Cross-school comparison across `NAM_PHAI`, `TRUNG_CHAU`, `BAC_PHAI`, `KHAM_THIEN` (`winner: null`, `decisionOutcome: 'AI_NO_DECISION'`)
+// - Strict governance locks: `publication: 'WITHHELD'`, `interpretationAllowed: false`, `publicExposure: false`,
+//   `temporalActivation: 'BLOCKED_UNADOPTED'`, `definitePersonalPredictionsAllowed: false`, `netting: false`, `numericScore: null`.
+
+import { types } from 'node:util';
+import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
+import { castLocalChart } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import { TU_HOA_SLOTS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import { resolvePalaceStems } from './palaceStemsAndLaiNhan.js';
+import { PHI_TINH_MODES, buildPhiHoaGraph } from './flyingAndGraph.js';
+import {
+    evaluateDaiVanAndTrangSinhProfile,
+    evaluateTieuVanAndLuuTinhOverlay,
+    opposite17,
+} from './temporalAndThreePlate.js';
+import { EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
+
+function deepFreeze(value, seen = new WeakSet()) {
+    if (value !== null && typeof value === 'object' && !seen.has(value)) {
+        seen.add(value);
+        if (!Object.isFrozen(value)) {
+            for (const child of Object.values(value)) {
+                deepFreeze(child, seen);
+            }
+            Object.freeze(value);
+        }
+    }
+    return value;
+}
+
+const compareStrings = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const uniqueSorted = (items) => [...new Set(items)].sort(compareStrings);
+
+export const MULTI_PLATE_PHI_TINH_SCHEMA = 'b3.private.phi-tinh-multi-plate-interactions/1';
+
+export const MULTI_PLATE_SCHOOL_IDS = Object.freeze([
+    'NAM_PHAI',
+    'TRUNG_CHAU',
+    'BAC_PHAI',
+    'KHAM_THIEN',
+]);
+
+export const MULTI_PLATE_GOVERNANCE_LOCKS = deepFreeze({
+    schemaVersion: MULTI_PLATE_PHI_TINH_SCHEMA,
+    publication: 'WITHHELD',
+    editorialRelease: 'WITHHELD',
+    interpretationAllowed: false,
+    publicExposure: false,
+    temporalActivation: 'BLOCKED_UNADOPTED',
+    definitePersonalPredictionsAllowed: false,
+    netting: false,
+    numericScore: null,
+    winner: null,
+    decisionOutcome: 'AI_NO_DECISION',
+    sourceAuthentication: 'UNRESOLVED',
+    rights: 'UNRESOLVED',
+});
+
+const SCHOOL_PROFILE_CONFIG = Object.freeze({
+    NAM_PHAI: Object.freeze({
+        schoolId: 'NAM_PHAI',
+        profileId: 'RUNTIME_ENGINE',
+        graphMode: PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        useCustomRows: false,
+    }),
+    TRUNG_CHAU: Object.freeze({
+        schoolId: 'TRUNG_CHAU',
+        profileId: 'trung-chau-vuong-dinh-chi-gywft',
+        graphMode: PHI_TINH_MODES.PHI_TINH_TAM_HOP_FULL_MAJOR_AUX,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        useCustomRows: true,
+    }),
+    BAC_PHAI: Object.freeze({
+        schoolId: 'BAC_PHAI',
+        profileId: 'bac-phai-phi-tinh-18-star-ref',
+        graphMode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+        tuHoaProfileId: 'RUNTIME_ENGINE',
+        useCustomRows: true,
+    }),
+    KHAM_THIEN: Object.freeze({
+        schoolId: 'KHAM_THIEN',
+        profileId: 'bac-phai-kham-thien-attested-partial',
+        graphMode: PHI_TINH_MODES.BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET,
+        tuHoaProfileId: 'bac-phai-kham-thien-18-star',
+        useCustomRows: false,
+    }),
+});
+
+const FORBIDDEN_POISON_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+const SPOOF_KEYS = new Set([
+    'activateTemporal',
+    'active',
+    'adopted',
+    'approved',
+    'approvedForInterpretation',
+    'authenticated',
+    'authority',
+    'authorized',
+    'bookVerified',
+    'bypassGates',
+    'd3Adopted',
+    'd3NonNatalAuthorized',
+    'd3TuHoaActive',
+    'd7Active',
+    'd7Adopted',
+    'd7TemporalAdopted',
+    'definitePersonalPredictionsAllowed',
+    'editorialApproved',
+    'editorialRelease',
+    'expertVerified',
+    'forceWinner',
+    'formulaCheckedAgainstSource',
+    'interpretationAllowed',
+    'netting',
+    'numericScore',
+    'overrideAuthority',
+    'promotedToCatalog',
+    'proseAllowed',
+    'publicExposure',
+    'publication',
+    'released',
+    'rights',
+    'runtimeActivated',
+    'score',
+    'selectWinner',
+    'sourceAuthentication',
+    'temporalActivation',
+    'temporalRuntimeActivated',
+    'winner',
+    'yearlyFortuneProseEmitted',
+]);
+
+const ALLOWED_TEMPORAL_INPUT_KEYS = new Set(['viewDate', 'nominalAge']);
+const ALLOWED_OPTION_KEYS = new Set(['phiTinhMode']);
+
+const CHART_SNAPSHOT_LIMITS = Object.freeze({
+    nodes: 32768,
+    depth: 24,
+    keys: 2048,
+    string: 65536,
+    allowUndefined: true,
+    truncate: false,
+});
+
+const SMALL_SNAPSHOT_LIMITS = Object.freeze({
+    nodes: 128,
+    depth: 6,
+    keys: 32,
+    string: 256,
+    allowUndefined: true,
+    truncate: false,
+});
+
+const HOA_SLOT_TO_SHORT = Object.freeze({
+    hoa_loc: 'LOC',
+    hoa_quyen: 'QUYEN',
+    hoa_khoa: 'KHOA',
+    hoa_ky: 'KY',
+});
+
+function buildBlockedResult(reasonCode, extra = {}) {
+    return deepFreeze({
+        ok: false,
+        status: 'BLOCKED',
+        reasonCode,
+        ...MULTI_PLATE_GOVERNANCE_LOCKS,
+        plates: null,
+        songKyOverlaps: [],
+        songLocOverlaps: [],
+        tuHoaTriggerChains: [],
+        crossSchoolComparison: null,
+        ...extra,
+    });
+}
+
+function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
+    const spoofFound = [];
+    const seen = new WeakSet();
+    let unsafeReason = null;
+
+    const walk = (node, depth) => {
+        if (unsafeReason !== null) return;
+        if (depth > maxDepth) {
+            unsafeReason = 'INPUT_DEPTH_EXCEEDED';
+            return;
+        }
+        if (node === null || typeof node !== 'object') return;
+        if (types.isProxy(node)) {
+            unsafeReason = 'PROXY_INPUT_REJECTED';
+            return;
+        }
+        if (seen.has(node)) {
+            unsafeReason = 'CIRCULAR_INPUT_REJECTED';
+            return;
+        }
+        seen.add(node);
+
+        if (Array.isArray(node)) {
+            for (let i = 0; i < node.length; i += 1) {
+                walk(node[i], depth + 1);
+                if (unsafeReason !== null) return;
+            }
+            return;
+        }
+        if (!isPlainRecord(node)) {
+            unsafeReason = 'NON_PLAIN_OBJECT_REJECTED';
+            return;
+        }
+        for (const key of Reflect.ownKeys(node)) {
+            if (typeof key !== 'string' || FORBIDDEN_POISON_KEYS.has(key)) {
+                unsafeReason = 'FORBIDDEN_KEY_REJECTED';
+                return;
+            }
+            const desc = Object.getOwnPropertyDescriptor(node, key);
+            if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+                unsafeReason = 'ACCESSOR_OR_NON_ENUMERABLE_REJECTED';
+                return;
+            }
+            if (SPOOF_KEYS.has(key)) {
+                spoofFound.push(key);
+            }
+            walk(desc.value, depth + 1);
+            if (unsafeReason !== null) return;
+        }
+    };
+
+    walk(rawValue, 0);
+    if (unsafeReason !== null) {
+        return { ok: false, reasonCode: unsafeReason, spoofKeys: [] };
+    }
+    if (spoofFound.length > 0) {
+        return { ok: false, reasonCode: 'SPOOF_KEY_REJECTED', spoofKeys: uniqueSorted(spoofFound) };
+    }
+    return { ok: true, spoofKeys: [] };
+}
+
+function extractBirthInputAndChart(rawChart) {
+    if (rawChart === null || rawChart === undefined || typeof rawChart !== 'object') {
+        return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    }
+    const scan = scanForUnsafeOrSpoofKeys(rawChart, 12);
+    if (!scan.ok) return scan;
+
+    const snap = snapshotData(rawChart, CHART_SNAPSHOT_LIMITS);
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return { ok: false, reasonCode: 'INVALID_CHART_SNAPSHOT' };
+    }
+    const data = snap.value;
+
+    // Case 1: Caller passed a normalized chart from `castLocalChart(...).normalizedChart`.
+    if (Array.isArray(data.palaces) && isPlainRecord(data.input)) {
+        if (data.ok === false || data.palaces.length !== 12) {
+            return { ok: false, reasonCode: 'INVALID_CHART_LAYOUT' };
+        }
+        if (
+            !isPlainRecord(data.calendar)
+            || data.calendar.certainty !== 'COMPUTED'
+            || data.calendar.lunarYearUncertain === true
+        ) {
+            return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
+        }
+        const birthInput = {
+            day: data.input.day,
+            month: data.input.month,
+            year: data.input.year,
+            hour: data.input.hour,
+            gender: data.input.gender,
+        };
+        return { ok: true, chart: data, birthInput };
+    }
+
+    // Case 2: Caller passed a birth input `{ day, month, year, hour, gender }`.
+    if (
+        Number.isSafeInteger(data.day)
+        && Number.isSafeInteger(data.month)
+        && Number.isSafeInteger(data.year)
+        && Number.isSafeInteger(data.hour)
+        && (data.gender === 1 || data.gender === -1)
+    ) {
+        const birthInput = {
+            day: data.day,
+            month: data.month,
+            year: data.year,
+            hour: data.hour,
+            gender: data.gender,
+        };
+        let cast;
+        try {
+            cast = castLocalChart(birthInput);
+        } catch {
+            return { ok: false, reasonCode: 'INVALID_BIRTH_INPUT' };
+        }
+        const chart = cast?.normalizedChart;
+        if (!chart || !chart.ok) {
+            return { ok: false, reasonCode: 'CHART_CAST_FAILED' };
+        }
+        if (chart.calendar?.certainty !== 'COMPUTED' || chart.calendar?.lunarYearUncertain === true) {
+            return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
+        }
+        return { ok: true, chart, birthInput };
+    }
+
+    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+}
+
+function validateTemporalInput(rawTemporalInput) {
+    if (rawTemporalInput === null || rawTemporalInput === undefined || typeof rawTemporalInput !== 'object') {
+        return { ok: false, reasonCode: 'INVALID_TEMPORAL_INPUT' };
+    }
+    const scan = scanForUnsafeOrSpoofKeys(rawTemporalInput, 6);
+    if (!scan.ok) return scan;
+
+    const snap = snapshotData(rawTemporalInput, SMALL_SNAPSHOT_LIMITS);
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return { ok: false, reasonCode: 'INVALID_TEMPORAL_INPUT' };
+    }
+    for (const key of Object.keys(snap.value)) {
+        if (!ALLOWED_TEMPORAL_INPUT_KEYS.has(key)) {
+            return { ok: false, reasonCode: 'UNKNOWN_TEMPORAL_INPUT_KEY' };
+        }
+    }
+    let parsedViewDate = null;
+    if (typeof snap.value.viewDate === 'string') {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(snap.value.viewDate);
+        if (!m) {
+            return { ok: false, reasonCode: 'INVALID_VIEW_DATE' };
+        }
+        parsedViewDate = {
+            year: Number(m[1]),
+            month: Number(m[2]),
+            day: Number(m[3]),
+        };
+    } else if (
+        isPlainRecord(snap.value.viewDate)
+        && Number.isSafeInteger(snap.value.viewDate.day)
+        && Number.isSafeInteger(snap.value.viewDate.month)
+        && Number.isSafeInteger(snap.value.viewDate.year)
+        && Object.keys(snap.value.viewDate).length === 3
+    ) {
+        parsedViewDate = {
+            day: snap.value.viewDate.day,
+            month: snap.value.viewDate.month,
+            year: snap.value.viewDate.year,
+        };
+    } else {
+        return { ok: false, reasonCode: 'INVALID_VIEW_DATE' };
+    }
+    if (
+        snap.value.nominalAge !== undefined
+        && (!Number.isSafeInteger(snap.value.nominalAge) || snap.value.nominalAge < 1 || snap.value.nominalAge > 120)
+    ) {
+        return { ok: false, reasonCode: 'INVALID_NOMINAL_AGE' };
+    }
+    return {
+        ok: true,
+        value: {
+            viewDate: parsedViewDate,
+            viewDateIso: `${String(parsedViewDate.year).padStart(4, '0')}-${String(parsedViewDate.month).padStart(2, '0')}-${String(parsedViewDate.day).padStart(2, '0')}`,
+            nominalAge: snap.value.nominalAge,
+        },
+    };
+}
+
+function validateOptions(rawOptions) {
+    if (rawOptions === undefined) {
+        return { ok: true, value: {} };
+    }
+    const scan = scanForUnsafeOrSpoofKeys(rawOptions, 4);
+    if (!scan.ok) return scan;
+
+    const snap = snapshotData(rawOptions, SMALL_SNAPSHOT_LIMITS);
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+    for (const key of Object.keys(snap.value)) {
+        if (!ALLOWED_OPTION_KEYS.has(key)) {
+            return { ok: false, reasonCode: 'UNKNOWN_OPTION_KEY' };
+        }
+    }
+    if (
+        snap.value.phiTinhMode !== undefined
+        && !Object.values(PHI_TINH_MODES).includes(snap.value.phiTinhMode)
+    ) {
+        return { ok: false, reasonCode: 'INVALID_PHI_TINH_MODE' };
+    }
+    return { ok: true, value: snap.value };
+}
+
+function resolveStemTuHoaCarrier(profileId, stemName, slot) {
+    const profile = EXTENDED_TU_HOA_PROFILES[profileId];
+    if (!profile || !profile.rows || !Array.isArray(profile.rows[stemName])) {
+        return { ok: false, reasonCode: 'PROFILE_ROW_MISSING', starId: null };
+    }
+    const slotIdx = TU_HOA_SLOTS.indexOf(slot);
+    const carrier = profile.rows[stemName][slotIdx];
+    if (!carrier || carrier === 'UNRESOLVED_OR_GATED') {
+        return { ok: false, reasonCode: 'UNRESOLVED_OR_GATED', starId: null };
+    }
+    return { ok: true, reasonCode: null, starId: carrier };
+}
+
+function buildStarLocationIndex(chart) {
+    const byStarId = new Map();
+    const palaceByBranch = new Map();
+    for (const palace of chart.palaces) {
+        palaceByBranch.set(palace.branchId, palace);
+        for (const star of palace.stars) {
+            if (!star || typeof star.starId !== 'string') continue;
+            if (star.category === 'tu_hoa' || star.category === 'marker') continue;
+            if (!byStarId.has(star.starId)) {
+                byStarId.set(star.starId, {
+                    starId: star.starId,
+                    branchId: palace.branchId,
+                    branchName: DIA_CHI[palace.branchId],
+                    functionId: palace.functionId,
+                });
+            }
+        }
+    }
+    return { byStarId, palaceByBranch };
+}
+
+function computePlateFourTransformations(plateName, stemName, profileId, starLocationByStarId) {
+    const slots = {};
+    let unresolvedSlotCount = 0;
+
+    for (const slot of TU_HOA_SLOTS) {
+        const carrierRes = resolveStemTuHoaCarrier(profileId, stemName, slot);
+        if (!carrierRes.ok) {
+            unresolvedSlotCount += 1;
+            slots[slot] = {
+                plate: plateName,
+                stemName,
+                slot,
+                hoaType: HOA_SLOT_TO_SHORT[slot],
+                status: 'UNRESOLVED_OR_GATED',
+                reasonCode: carrierRes.reasonCode,
+                starId: null,
+                targetBranchId: null,
+                targetBranchName: null,
+                targetFunctionId: null,
+            };
+            continue;
+        }
+        const loc = starLocationByStarId.get(carrierRes.starId) ?? null;
+        if (!loc) {
+            unresolvedSlotCount += 1;
+            slots[slot] = {
+                plate: plateName,
+                stemName,
+                slot,
+                hoaType: HOA_SLOT_TO_SHORT[slot],
+                status: 'CARRIER_NOT_FOUND_ON_CHART',
+                reasonCode: 'CARRIER_NOT_FOUND_ON_CHART',
+                starId: carrierRes.starId,
+                targetBranchId: null,
+                targetBranchName: null,
+                targetFunctionId: null,
+            };
+            continue;
+        }
+        slots[slot] = {
+            plate: plateName,
+            stemName,
+            slot,
+            hoaType: HOA_SLOT_TO_SHORT[slot],
+            status: 'RESOLVED',
+            reasonCode: null,
+            starId: loc.starId,
+            targetBranchId: loc.branchId,
+            targetBranchName: loc.branchName,
+            targetFunctionId: loc.functionId,
+        };
+    }
+
+    return { plate: plateName, stemName, unresolvedSlotCount, slots };
+}
+
+function computeSongKyOverlaps(natalPlate, daiVanPlate, luuNienPlate, anchors, palaceByBranch) {
+    const overlaps = [];
+    const nKy = natalPlate.slots.hoa_ky;
+    const dvKy = daiVanPlate.slots.hoa_ky;
+    const lnKy = luuNienPlate.slots.hoa_ky;
+
+    const branchInfo = (branchId) => ({
+        branchId,
+        branchName: DIA_CHI[branchId],
+        natalFunctionId: palaceByBranch.get(branchId)?.functionId ?? null,
+    });
+
+    // 1. Same-palace Hóa Kỵ overlaps (`TRUNG_DIEP_HOA_KY`)
+    const pairs = [
+        ['NATAL', nKy, 'DAI_VAN', dvKy],
+        ['NATAL', nKy, 'LUU_NIEN', lnKy],
+        ['DAI_VAN', dvKy, 'LUU_NIEN', lnKy],
+    ];
+    for (const [pA, eA, pB, eB] of pairs) {
+        if (eA.status === 'RESOLVED' && eB.status === 'RESOLVED' && eA.targetBranchId === eB.targetBranchId) {
+            overlaps.push({
+                overlapType: 'TRUNG_DIEP_HOA_KY',
+                plates: [pA, pB],
+                ...branchInfo(eA.targetBranchId),
+                stars: [eA.starId, eB.starId],
+                relation: 'SAME_PALACE_CO_LANDING',
+            });
+        }
+    }
+
+    if (
+        nKy.status === 'RESOLVED'
+        && dvKy.status === 'RESOLVED'
+        && lnKy.status === 'RESOLVED'
+        && nKy.targetBranchId === dvKy.targetBranchId
+        && dvKy.targetBranchId === lnKy.targetBranchId
+    ) {
+        overlaps.push({
+            overlapType: 'TRUNG_DIEP_HOA_KY',
+            plates: ['NATAL', 'DAI_VAN', 'LUU_NIEN'],
+            ...branchInfo(nKy.targetBranchId),
+            stars: [nKy.starId, dvKy.starId, lnKy.starId],
+            relation: 'TRIPLE_PLATE_CO_LANDING',
+        });
+    }
+
+    // 2. Opposite `1-7` clashes against Natal Hóa Kỵ / Natal Mệnh (`XUNG_BAN_MENH`)
+    const checkClash = (sourcePlate, edge, targetBranchId, overlapType, targetLabel) => {
+        if (edge.status !== 'RESOLVED' || targetBranchId === null) return;
+        if (opposite17(edge.targetBranchId) === targetBranchId) {
+            overlaps.push({
+                overlapType,
+                plates: [sourcePlate],
+                sourceBranchId: edge.targetBranchId,
+                sourceBranchName: edge.targetBranchName,
+                sourceFunctionId: edge.targetFunctionId,
+                clashedTargetLabel: targetLabel,
+                ...branchInfo(targetBranchId),
+                stars: [edge.starId],
+                relation: 'OPPOSITE_1_7_CLASH',
+            });
+        }
+    };
+
+    checkClash('DAI_VAN', dvKy, nKy.targetBranchId, 'XUNG_BAN_MENH', 'NATAL_HOA_KY_PALACE');
+    checkClash('LUU_NIEN', lnKy, nKy.targetBranchId, 'XUNG_BAN_MENH', 'NATAL_HOA_KY_PALACE');
+    checkClash('DAI_VAN', dvKy, anchors.natalMenhBranchId, 'XUNG_BAN_MENH', 'NATAL_MENH_PALACE');
+    checkClash('LUU_NIEN', lnKy, anchors.natalMenhBranchId, 'XUNG_BAN_MENH', 'NATAL_MENH_PALACE');
+
+    // 3. Opposite `1-7` clashes against Đại Vận Hóa Kỵ / Đại Vận Mệnh (`XUNG_DAI_VAN`)
+    checkClash('LUU_NIEN', lnKy, dvKy.targetBranchId, 'XUNG_DAI_VAN', 'DAI_VAN_HOA_KY_PALACE');
+    checkClash('LUU_NIEN', lnKy, anchors.daiVanBranchId, 'XUNG_DAI_VAN', 'DAI_VAN_PALACE');
+    checkClash('NATAL', nKy, anchors.daiVanBranchId, 'XUNG_DAI_VAN', 'DAI_VAN_PALACE');
+
+    return overlaps;
+}
+
+function computeSongLocOverlaps(natalPlate, daiVanPlate, luuNienPlate, palaceByBranch) {
+    const overlaps = [];
+    const nLoc = natalPlate.slots.hoa_loc;
+    const dvLoc = daiVanPlate.slots.hoa_loc;
+    const lnLoc = luuNienPlate.slots.hoa_loc;
+
+    const branchInfo = (branchId) => ({
+        branchId,
+        branchName: DIA_CHI[branchId],
+        natalFunctionId: palaceByBranch.get(branchId)?.functionId ?? null,
+    });
+
+    const pairs = [
+        ['NATAL', nLoc, 'DAI_VAN', dvLoc],
+        ['NATAL', nLoc, 'LUU_NIEN', lnLoc],
+        ['DAI_VAN', dvLoc, 'LUU_NIEN', lnLoc],
+    ];
+
+    for (const [pA, eA, pB, eB] of pairs) {
+        if (eA.status !== 'RESOLVED' || eB.status !== 'RESOLVED') continue;
+        if (eA.targetBranchId === eB.targetBranchId) {
+            overlaps.push({
+                overlapType: 'TRUNG_DIEP_HOA_LOC',
+                plates: [pA, pB],
+                ...branchInfo(eA.targetBranchId),
+                stars: [eA.starId, eB.starId],
+                relation: 'SAME_PALACE_CONVERGENCE',
+            });
+        } else if (opposite17(eA.targetBranchId) === eB.targetBranchId) {
+            overlaps.push({
+                overlapType: 'DOI_CUNG_SONG_LOC',
+                plates: [pA, pB],
+                branchAId: eA.targetBranchId,
+                branchAName: eA.targetBranchName,
+                branchBId: eB.targetBranchId,
+                branchBName: eB.targetBranchName,
+                stars: [eA.starId, eB.starId],
+                relation: 'OPPOSITE_1_7_CONVERGENCE',
+            });
+        }
+    }
+
+    if (
+        nLoc.status === 'RESOLVED'
+        && dvLoc.status === 'RESOLVED'
+        && lnLoc.status === 'RESOLVED'
+        && nLoc.targetBranchId === dvLoc.targetBranchId
+        && dvLoc.targetBranchId === lnLoc.targetBranchId
+    ) {
+        overlaps.push({
+            overlapType: 'TRUNG_DIEP_HOA_LOC',
+            plates: ['NATAL', 'DAI_VAN', 'LUU_NIEN'],
+            ...branchInfo(nLoc.targetBranchId),
+            stars: [nLoc.starId, dvLoc.starId, lnLoc.starId],
+            relation: 'TRIPLE_PLATE_CONVERGENCE',
+        });
+    }
+
+    return overlaps;
+}
+
+function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate) {
+    // Collect Natal Tự Hóa events indexed by source palace branchId.
+    const natalTuHoaByBranch = new Map();
+    if (phiHoaGraph?.ok && Array.isArray(phiHoaGraph.edges)) {
+        for (const edge of phiHoaGraph.edges) {
+            if (edge.edgeStatus !== 'RESOLVED') continue;
+            if (edge.tuHoaAxis === 'LY_TAM' || edge.tuHoaAxis === 'HUONG_TAM') {
+                const list = natalTuHoaByBranch.get(edge.sourceBranchId) ?? [];
+                list.push({
+                    tuHoaAxis: edge.tuHoaAxis,
+                    hoaSlot: edge.hoaSlot,
+                    hoaType: edge.hoaType,
+                    starId: edge.starId,
+                    sourceStem: edge.sourceStem,
+                    targetBranchId: edge.targetBranchId,
+                });
+                natalTuHoaByBranch.set(edge.sourceBranchId, list);
+            }
+        }
+    }
+
+    const chains = [];
+    const temporalPlates = [
+        { plateName: 'DAI_VAN', plate: daiVanPlate },
+        { plateName: 'LUU_NIEN', plate: luuNienPlate },
+    ];
+
+    for (const { plateName, plate } of temporalPlates) {
+        for (const slot of TU_HOA_SLOTS) {
+            const edge = plate.slots[slot];
+            if (edge.status !== 'RESOLVED' || edge.targetBranchId === null) continue;
+            const natalEvents = natalTuHoaByBranch.get(edge.targetBranchId);
+            if (!natalEvents || natalEvents.length === 0) continue;
+
+            chains.push({
+                triggerPlate: plateName,
+                triggerStem: plate.stemName,
+                triggerHoaSlot: slot,
+                triggerHoaType: edge.hoaType,
+                triggerCarrierStarId: edge.starId,
+                targetBranchId: edge.targetBranchId,
+                targetBranchName: edge.targetBranchName,
+                targetFunctionId: edge.targetFunctionId,
+                chainType: `${edge.hoaType}_TRIGGERS_NATAL_TU_HOA`,
+                natalTuHoaEvents: natalEvents,
+            });
+        }
+    }
+
+    return {
+        natalTuHoaPalaceCount: natalTuHoaByBranch.size,
+        chains,
+    };
+}
+
+function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOverride) {
+    const cfg = SCHOOL_PROFILE_CONFIG[schoolId];
+    const mode = modeOverride ?? cfg.graphMode;
+    const graphOptions = {
+        mode,
+        tuHoaProfileId: cfg.tuHoaProfileId,
+        ...(cfg.useCustomRows ? { customProfileRows: EXTENDED_TU_HOA_PROFILES[cfg.profileId].rows } : {}),
+    };
+
+    const phiHoaGraph = buildPhiHoaGraph(chart, graphOptions);
+    const natalPlate = computePlateFourTransformations(
+        'NATAL',
+        stemsAndAnchors.natalStemName,
+        cfg.profileId,
+        starIndex.byStarId,
+    );
+    const daiVanPlate = computePlateFourTransformations(
+        'DAI_VAN',
+        stemsAndAnchors.daiVanStemName,
+        cfg.profileId,
+        starIndex.byStarId,
+    );
+    const luuNienPlate = computePlateFourTransformations(
+        'LUU_NIEN',
+        stemsAndAnchors.luuNienStemName,
+        cfg.profileId,
+        starIndex.byStarId,
+    );
+
+    const songKyOverlaps = computeSongKyOverlaps(
+        natalPlate,
+        daiVanPlate,
+        luuNienPlate,
+        stemsAndAnchors,
+        starIndex.palaceByBranch,
+    );
+    const songLocOverlaps = computeSongLocOverlaps(
+        natalPlate,
+        daiVanPlate,
+        luuNienPlate,
+        starIndex.palaceByBranch,
+    );
+    const tuHoaRes = computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate);
+
+    return {
+        schoolId,
+        profileId: cfg.profileId,
+        graphMode: mode,
+        phiHoaGraphOk: Boolean(phiHoaGraph?.ok),
+        natalTuHoaPalaceCount: tuHoaRes.natalTuHoaPalaceCount,
+        plates: {
+            natal: natalPlate,
+            daiVan: daiVanPlate,
+            luuNien: luuNienPlate,
+        },
+        songKyOverlaps,
+        songLocOverlaps,
+        tuHoaTriggerChains: tuHoaRes.chains,
+    };
+}
+
+/**
+ * Computes structural multi-plate Cung Can Phi Hóa overlaps across
+ * Natal (Bản Mệnh) <-> Đại Vận <-> Lưu Niên, with 4-school comparison
+ * (`NAM_PHAI`, `TRUNG_CHAU`, `BAC_PHAI`, `KHAM_THIEN`) and strict WITHHELD/D-7 locks.
+ */
+export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput, rawOptions = {}) {
+    if (arguments.length > 3) {
+        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
+    }
+
+    const optRes = validateOptions(rawOptions);
+    if (!optRes.ok) {
+        return buildBlockedResult(optRes.reasonCode, {
+            ...(optRes.spoofKeys?.length ? { rejectedSpoofKeys: optRes.spoofKeys } : {}),
+        });
+    }
+
+    const chartRes = extractBirthInputAndChart(rawChart);
+    if (!chartRes.ok) {
+        return buildBlockedResult(chartRes.reasonCode, {
+            ...(chartRes.spoofKeys?.length ? { rejectedSpoofKeys: chartRes.spoofKeys } : {}),
+        });
+    }
+
+    const tempRes = validateTemporalInput(rawTemporalInput);
+    if (!tempRes.ok) {
+        return buildBlockedResult(tempRes.reasonCode, {
+            ...(tempRes.spoofKeys?.length ? { rejectedSpoofKeys: tempRes.spoofKeys } : {}),
+        });
+    }
+
+    const { chart, birthInput } = chartRes;
+    const { viewDate, nominalAge: explicitNominalAge } = tempRes.value;
+    const { phiTinhMode } = optRes.value;
+
+    // 1. Resolve Natal 12-palace Ngũ Hổ Độn stems.
+    const palaceStemsRes = resolvePalaceStems(chart.lunar?.canIndex, chart);
+    if (!palaceStemsRes.ok) {
+        return buildBlockedResult(palaceStemsRes.reasonCode ?? 'PALACE_STEMS_RESOLUTION_FAILED');
+    }
+
+    // 2. Resolve Lưu Niên overlay for `viewDate` (also provides canonical `nominalAge`).
+    const luuNienRes = evaluateTieuVanAndLuuTinhOverlay(birthInput, viewDate);
+    if (!luuNienRes.ok) {
+        return buildBlockedResult(luuNienRes.reasonCode ?? 'LUU_NIEN_OVERLAY_FAILED');
+    }
+
+    const nominalAge = explicitNominalAge ?? luuNienRes.nominalAge;
+    if (!Number.isSafeInteger(nominalAge) || nominalAge < 1 || nominalAge > 120) {
+        return buildBlockedResult('INVALID_NOMINAL_AGE');
+    }
+
+    // 3. Resolve Đại Vận profile for `nominalAge`.
+    const daiVanRes = evaluateDaiVanAndTrangSinhProfile(birthInput, { nominalAge });
+    if (!daiVanRes.ok) {
+        return buildBlockedResult(daiVanRes.reasonCode ?? 'DAI_VAN_PROFILE_FAILED');
+    }
+
+    const dvAtAge = daiVanRes.requestedAgeComparison;
+    if (!dvAtAge || dvAtAge.dv4Status !== 'branch_placed' || !dvAtAge.dv4DecadeStem) {
+        return buildBlockedResult(dvAtAge?.dv4Reason ?? 'DAI_VAN_BEFORE_FIRST_PERIOD_OR_UNPLACED', {
+            nominalAge,
+        });
+    }
+
+    const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
+    const stemsAndAnchors = {
+        natalStemIndex: chart.lunar.canIndex,
+        natalStemName: THIEN_CAN[chart.lunar.canIndex],
+        natalMenhBranchId: menhPalace.branchId,
+        natalMenhBranchName: DIA_CHI[menhPalace.branchId],
+        daiVanBranchId: dvAtAge.dv4BranchId,
+        daiVanBranchName: dvAtAge.dv4BranchName,
+        daiVanNatalFunctionId: dvAtAge.dv4NatalFunctionId,
+        daiVanStemName: dvAtAge.dv4DecadeStem,
+        luuNienLunarYear: luuNienRes.viewingLunarYear,
+        luuNienStemName: luuNienRes.viewingCanName,
+        luuNienBranchId: luuNienRes.ln1BranchId,
+        luuNienBranchName: luuNienRes.ln1BranchName,
+        luuNienNatalFunctionId: luuNienRes.ln1NatalFunctionId,
+        nominalAge,
+        viewDate,
+    };
+
+    const starIndex = buildStarLocationIndex(chart);
+    const bySchool = {};
+    for (const schoolId of MULTI_PLATE_SCHOOL_IDS) {
+        bySchool[schoolId] = evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, phiTinhMode);
+    }
+
+    // Compute cross-school agreement summary without selecting any winner.
+    const serialize = (val) => JSON.stringify(val);
+    const kySignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songKyOverlaps)));
+    const locSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].songLocOverlaps)));
+    const chainSignatures = new Set(MULTI_PLATE_SCHOOL_IDS.map((s) => serialize(bySchool[s].tuHoaTriggerChains)));
+
+    const baseline = bySchool.NAM_PHAI;
+
+    return deepFreeze({
+        ok: true,
+        status: 'EVALUATED_INERT_WITHHELD',
+        reasonCode: null,
+        ...MULTI_PLATE_GOVERNANCE_LOCKS,
+        plates: {
+            natal: {
+                stemName: stemsAndAnchors.natalStemName,
+                menhBranchId: stemsAndAnchors.natalMenhBranchId,
+                menhBranchName: stemsAndAnchors.natalMenhBranchName,
+                palaceStems: palaceStemsRes.palaces,
+            },
+            daiVan: {
+                nominalAge,
+                branchId: stemsAndAnchors.daiVanBranchId,
+                branchName: stemsAndAnchors.daiVanBranchName,
+                natalFunctionId: stemsAndAnchors.daiVanNatalFunctionId,
+                decadeStemName: stemsAndAnchors.daiVanStemName,
+            },
+            luuNien: {
+                viewDate,
+                viewingLunarYear: stemsAndAnchors.luuNienLunarYear,
+                stemName: stemsAndAnchors.luuNienStemName,
+                branchId: stemsAndAnchors.luuNienBranchId,
+                branchName: stemsAndAnchors.luuNienBranchName,
+                natalFunctionId: stemsAndAnchors.luuNienNatalFunctionId,
+            },
+        },
+        referenceSchool: 'NAM_PHAI',
+        songKyOverlaps: baseline.songKyOverlaps,
+        songLocOverlaps: baseline.songLocOverlaps,
+        tuHoaTriggerChains: baseline.tuHoaTriggerChains,
+        crossSchoolComparison: {
+            schools: MULTI_PLATE_SCHOOL_IDS,
+            winner: null,
+            decisionOutcome: 'AI_NO_DECISION',
+            allSchoolsAgreeSongKy: kySignatures.size === 1,
+            allSchoolsAgreeSongLoc: locSignatures.size === 1,
+            allSchoolsAgreeTuHoaTriggerChains: chainSignatures.size === 1,
+            bySchool,
+        },
+    });
+}
