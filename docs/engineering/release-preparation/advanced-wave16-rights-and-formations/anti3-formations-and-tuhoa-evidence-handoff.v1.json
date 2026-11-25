@@ -3345,7 +3345,7 @@
                   "reason": "unknown target co_host_palace"
                 }
               ],
-              "rootCause": "`co_host_any_palace` matches `liem_trinh` + `van_khuc` in any of the 12 palaces, so `target: \"co_host_palace\"` in `breakingConditions.ast` is not a static `TARGET_IDS_EXT` palace function.",
+              "rootCause": "`co_host_any_palace` matches `cu_mon` + `van_khuc` in any of the 12 palaces, so `target: \"co_host_palace\"` in `breakingConditions.ast` is not a static `TARGET_IDS_EXT` palace function.",
               "anti3ResolutionOptions": [
                 "Option A (zero new AST op): expand `WS1_365_CO_HOST_ANY_PALACE` into an explicit 12-palace disjunction over `PALACE_FUNCTION_ORDER`, binding each palace as `target` for its local breaking conditions.",
                 "Option B (module-local helper): bind the matched co-host palace dynamically inside `wave16FormationsExt.js` before calling `evaluateBasicExtLeaf`/`evaluateV1LeafInExtContext`."
@@ -7750,5 +7750,5 @@
     ]
   },
   "claimedReleasedDelta": 0,
-  "packageSha256": "0db1ac857c64b9aa7e4a306fed9c717eb285eb8cd9115fd1cb6c9fa5ee3ab656"
+  "packageSha256": "0b25e2728473d0a0ed503400da74f2bdebcc7a146a1e03ac8f7632314d14cd00"
 }

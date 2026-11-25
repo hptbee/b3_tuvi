@@ -1,7 +1,7 @@
 # Wave 16 Workstream D — Anti 3 Advanced Interpretation Evidence Contract Handoff (`48 -> 58 / 63` Private Formations & Cross-School Tứ Hóa)
 
 > **Governance Lock (`PRIVATE` / `WITHHELD` / `AI_NO_DECISION` — Zero Activation, Zero Invented Restorations):**
-> - Machine-verified backing artifact: [`anti3-formations-and-tuhoa-evidence-handoff.v1.json`](anti3-formations-and-tuhoa-evidence-handoff.v1.json) (`packageSha256 = 0db1ac857c64b9aa7e4a306fed9c717eb285eb8cd9115fd1cb6c9fa5ee3ab656`).
+> - Machine-verified backing artifact: [`anti3-formations-and-tuhoa-evidence-handoff.v1.json`](anti3-formations-and-tuhoa-evidence-handoff.v1.json) (`packageSha256 = 0b25e2728473d0a0ed503400da74f2bdebcc7a146a1e03ac8f7632314d14cd00`).
 > - Bridges merged PR `#930` ([`trung-chau-15-missing-formations-handoff.v1.json`](../advanced-wave15-formations-and-tuhoa/trung-chau-15-missing-formations-handoff.v1.json) & [`cross-school-tuhoa-primary-evidence-dossier.v1.json`](../advanced-wave15-formations-and-tuhoa/cross-school-tuhoa-primary-evidence-dossier.v1.json)) into merged PR `#933` ([`formations-cross-school-stabilization.v1.json`](../../research-wave15/formations-cross-school-stabilization/formations-cross-school-stabilization.v1.json), `DEF-W15-CAL-01`) on baseline `3455a3672e571b9e18ffac226bb292e1a1b15724`.
 > - `winnerProfileId: null` | `decisionOutcome: "AI_NO_DECISION"` | `publicExposure: false` | `promotedToCatalog: false` | `runtimeActivated: false` | `activatedFormationsCount: 0` | `inventedRestorationsCount: 0`.
 

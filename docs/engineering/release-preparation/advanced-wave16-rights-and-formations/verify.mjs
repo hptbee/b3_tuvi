@@ -119,6 +119,12 @@ export function verifyWave16RightsAndFormations() {
   assertCondition(Array.isArray(wsC.gateLevelEvidenceRecords) && wsC.gateLevelEvidenceRecords.length === 4, 'Expected 4 WS-C gate records');
   for (const g of wsC.gateLevelEvidenceRecords) {
     assertCondition(CANONICAL_7_SET.has(g.evidenceClassification), `Invalid WS-C gate outcome: ${g.evidenceClassification}`);
+    assertCondition(
+      g.failClosedState?.publication === 'WITHHELD'
+        && g.failClosedState?.ownerAuthorized === false
+        && g.failClosedState?.releaseAuthorized === false,
+      `WS-C gate ${g.gateId} failClosedState violated`,
+    );
     const clone = structuredClone(g);
     const recorded = clone.immutableProvenance?.proofReceiptSha256 ?? clone.proofReceiptSha256;
     if (clone.immutableProvenance?.proofReceiptSha256 !== undefined) delete clone.immutableProvenance.proofReceiptSha256;
@@ -195,8 +201,11 @@ export function verifyWave16RightsAndFormations() {
     }
   }
   assertCondition(union63.size === 63 && all63.size === 63, `Expected 63/63 union, got ${union63.size}/${all63.size}`);
+  for (const id of union63) {
+    assertCondition(all63.has(id), `Combination ${id} missing from combination-research.json`);
+  }
 
-  // Verify all 22 WS-D evidenceRecord proofReceiptSha256 & canonical outcomes
+  // Verify all 22 WS-D evidenceRecord proofReceiptSha256, per-record governanceLocks, & canonical outcomes
   const allContainers = [
     ...wsD.part1EncodablePrivateFormations10,
     wsD.part2StrictSeparation.deferredD7TemporalFormation,
@@ -208,6 +217,13 @@ export function verifyWave16RightsAndFormations() {
     const er = c.evidenceRecord;
     assertCondition(CANONICAL_7_SET.has(er.evidenceOutcome), `Invalid WS-D outcome on ${er.recordId}: ${er.evidenceOutcome}`);
     assertCondition(er.evidenceOutcome !== 'EVIDENCE_READY', `WS-D private/disputed record ${er.recordId} must not be EVIDENCE_READY`);
+    assertCondition(
+      er.governanceLocks?.publication === 'WITHHELD'
+        && er.governanceLocks?.sourceAuthentication === 'UNRESOLVED'
+        && er.governanceLocks?.rights === 'UNRESOLVED'
+        && er.governanceLocks?.registeredInV3Release === false,
+      `WS-D ${er.recordId} governanceLocks violated`,
+    );
     const clone = structuredClone(er);
     const recorded = clone.proofReceiptSha256;
     delete clone.proofReceiptSha256;
