@@ -25,7 +25,7 @@ describe('Anti 2 Wave 16 PR 1 — Authority-Compatible Evidence Contracts & Supp
     assert.equal(res.wsAPinsChecked, 42);
     assert.equal(res.wsBPinsChecked, 20);
     assert.equal(res.receiptsVerified, 276);
-    assert.equal(res.forgedAttacksRejected, 9);
+    assert.equal(res.forgedAttacksRejected, 10);
   });
 
   it('pins exact Workstream A & B package digests and anti-impersonation locks in companion docs', () => {

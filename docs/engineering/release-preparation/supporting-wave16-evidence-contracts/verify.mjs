@@ -65,10 +65,10 @@ export function verifyWave16EvidenceContracts() {
     assertCondition(!raw.includes(0x0d), `CRLF found in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-1) === 0x0a, `Missing trailing LF in ${path.relative(REPO_ROOT, fp)}`);
     assertCondition(raw.at(-2) !== 0x0a, `Extra trailing blank line in ${path.relative(REPO_ROOT, fp)}`);
-    if (fp !== __filename) {
+    if (fp !== __filename && fp !== EVALUATOR_PATH) {
       const txt = raw.toString('utf8');
       assertCondition(
-        !/(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/]Users[\\/]/.test(txt),
+        !/(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\/]|[\\/](?:Users|home|root)[\\/]|file:\/\/|\\\\[A-Za-z0-9._-]+[\\/]/.test(txt),
         `Absolute local path leaked in ${path.relative(REPO_ROOT, fp)}`,
       );
     }
@@ -167,21 +167,31 @@ export function verifyWave16EvidenceContracts() {
   const insuffSample = wsA.contractTestVectors.syntheticInsufficientEvidenceSampleRecord;
   assertCondition(verifyEvidenceRecord(insuffSample).ok && insuffSample.evidenceClassification === 'INSUFFICIENT_EVIDENCE', 'Synthetic INSUFFICIENT_EVIDENCE sample failed');
 
+  const baseAtomic = wsA.atomicTier1PureJ2Records33[0];
   const forgedCases = [
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), ownerAuthorized: true },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), releaseAuthorized: true },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), isPermissionToPublish: true },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), interpretationAllowed: true },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), sourceAuthentication: { status: 'AUTHENTICATED', humanAuthenticated: true, blockerGate: null } },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), rightsClearance: { status: 'CLEARED', legalCleared: true, rightsPolicyClass: 'TEST', blockerGate: null } },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), editorial: { editorialReadiness: 'AUTOMATED_PRECHECK_PASS', actualEditorialApproval: 'NOT_APPROVED', automatedPrecheckIsNotApproval: false } },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), editorial: { editorialReadiness: 'AUTOMATED_PRECHECK_PASS', actualEditorialApproval: 'APPROVED_GEMINI_RELEASED', automatedPrecheckIsNotApproval: true } },
-    { ...structuredClone(wsA.atomicTier1PureJ2Records33[0]), publication: 'RELEASED' },
+    ['GUARD-IMP-01', { ...structuredClone(baseAtomic), ownerAuthorized: true }],
+    ['GUARD-IMP-02', { ...structuredClone(baseAtomic), releaseAuthorized: true }],
+    ['GUARD-IMP-03', { ...structuredClone(baseAtomic), isPermissionToPublish: true }],
+    ['GUARD-IMP-04', { ...structuredClone(baseAtomic), interpretationAllowed: true }],
+    ['GUARD-IMP-05', { ...structuredClone(baseAtomic), sourceAuthentication: { status: 'AUTHENTICATED', humanAuthenticated: true, blockerGate: null } }],
+    ['GUARD-IMP-06', { ...structuredClone(baseAtomic), rightsClearance: { status: 'CLEARED', legalCleared: true, rightsPolicyClass: 'TEST', blockerGate: null } }],
+    ['GUARD-IMP-07', { ...structuredClone(baseAtomic), editorial: { editorialReadiness: 'AUTOMATED_PRECHECK_PASS', actualEditorialApproval: 'NOT_APPROVED', automatedPrecheckIsNotApproval: false } }],
+    ['GUARD-IMP-06B', { ...structuredClone(baseAtomic), alreadyReleasedInV3: true, editorial: { editorialReadiness: 'AUTOMATED_PRECHECK_PASS', actualEditorialApproval: 'APPROVED_GEMINI_RELEASED', automatedPrecheckIsNotApproval: true } }],
+    ['GUARD-IMP-08', { ...structuredClone(baseAtomic), alreadyReleasedInV3: true, publication: 'RELEASED' }],
+    ['GUARD-IMP-09', { ...structuredClone(baseAtomic), witnesses: { ...structuredClone(baseAtomic.witnesses), witnessArtifactPath: '/home/forged/local.json' } }],
   ];
-  for (const fc of forgedCases) {
-    assertCondition(checkAntiImpersonationGuards(fc).ok === false, 'Anti-impersonation guard failed to reject forged payload');
-    assertCondition(classifyEvidenceReadiness(fc).ok === false, 'classifyEvidenceReadiness failed to reject forged payload');
+  for (const [expectedPrefix, fc] of forgedCases) {
+    const g = checkAntiImpersonationGuards(fc);
+    assertCondition(g.ok === false, `Anti-impersonation guard failed to reject ${expectedPrefix}`);
+    assertCondition(g.violations.some((v) => v.startsWith(`${expectedPrefix}:`)), `Expected ${expectedPrefix} violation, got ${JSON.stringify(g.violations)}`);
+    assertCondition(classifyEvidenceReadiness(fc).ok === false, `classifyEvidenceReadiness failed to reject ${expectedPrefix}`);
   }
+  const tamperedReceipt = structuredClone(baseAtomic);
+  tamperedReceipt.immutableProvenance.proofReceiptSha256 = '0'.repeat(64);
+  assertCondition(verifyEvidenceRecord(tamperedReceipt).ok === false, 'verifyEvidenceRecord failed to reject tampered proofReceiptSha256');
+  const missingOutcome = structuredClone(baseAtomic);
+  delete missingOutcome.evidenceClassification;
+  assertCondition(verifyEvidenceRecord(missingOutcome).ok === false, 'verifyEvidenceRecord failed to reject missing evidenceClassification');
 
   // Verify WS-B Q1a/Q1b subgroup fix & zero-overlap 33+165+43=241 accounting
   const q1Audits = wsB.fivePriorityCohortsAnti1Handoff.priority4_batchQ1AndCat3cCat3d.zeroOwnerActionPrepBindingsReadyNow.batchQ1TenUnitsMissingEntryHeadMajorStarId.allSixPalaceWitnessAudits;
@@ -221,7 +231,7 @@ function main() {
   const res = verifyWave16EvidenceContracts();
   console.log(
     `PASS Wave 16 Evidence Contracts & Blockers check: ${res.wsAPinsChecked} WS-A + ${res.wsBPinsChecked} WS-B pins, `
-    + `${res.receiptsVerified}/276 receipts & 7-outcome checks verified, ${res.forgedAttacksRejected}/9 forged payloads rejected `
+    + `${res.receiptsVerified}/276 receipts & 7-outcome checks verified, ${res.forgedAttacksRejected}/10 forged payloads rejected `
     + `(wsASha=${res.wsAPackageSha256.slice(0, 12)}, wsBSha=${res.wsBPackageSha256.slice(0, 12)})`,
   );
 }
