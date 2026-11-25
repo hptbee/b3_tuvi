@@ -13,7 +13,8 @@ import { prepareV3Chart, evaluateV3Batch } from '../applicability.js';
 const canonical = value => value && typeof value === 'object' ? Array.isArray(value) ? value.map(canonical)
     : Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
 export function chartDigest(chart) {
-    return createHash('sha256').update(JSON.stringify(canonical({ ...chart, input: { ...chart.input, name: '' } }))).digest('hex');
+    const { calendar: _calendar, ...chartCore } = chart;
+    return createHash('sha256').update(JSON.stringify(canonical({ ...chartCore, input: { ...chart.input, name: '' } }))).digest('hex');
 }
 const metadata = new Set(['origin','originRef','ruleCode','evidence','conventions','withinConventions']);
 const plain = node => node === null ? null : Object.fromEntries(Object.entries(node).filter(([k])=>!metadata.has(k)).map(([k,v]) =>

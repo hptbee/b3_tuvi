@@ -1,5 +1,5 @@
 // Canonical engine-only natal casting, shared by private preview and P2 verification.
-import { convertB3 } from '../../../calendar/b3Calendar.js';
+import { convertB3, isB3LunarYearUncertain } from '../../../calendar/b3Calendar.js';
 import { calculateTuVi } from '../../../engine/tuviRules.mjs';
 import { normalizeChart } from '../../../engine/normalizeChart.js';
 import { validateChartInput } from '../../../engine/chartInput.js';
@@ -14,6 +14,8 @@ export function castLocalChart(input) {
     if (!conversion.ok) throw Error('INVALID_CALENDAR_INPUT');
     const l = conversion.lunar;
     const tuviInfo = calculateTuVi(l.canIndex,l.chiIndex,l.lunarDay,l.lunarMonth,hourBranchIndex(hour),gender,l.isLeapMonth);
+    const normalized = normalizeChart({tuviInfo,lunarInfo:l,input:{name:'',day,month,year,hour,gender}});
+    const calendar = { ...conversion.calendar, lunarYearUncertain: isB3LunarYearUncertain({ day, month, year }) };
     return { lunarInfo:l, calendar:conversion.calendar, tuviInfo,
-        normalizedChart: normalizeChart({tuviInfo,lunarInfo:l,input:{name:'',day,month,year,hour,gender}}) };
+        normalizedChart: normalized.ok ? { ...normalized, calendar } : normalized };
 }

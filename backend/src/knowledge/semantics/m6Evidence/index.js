@@ -55,7 +55,8 @@ export function prepareM6Chart(raw){
             !Object.values(input.input).every(Number.isSafeInteger)||!isDeepStrictEqual(input.profile,LOCAL_PROFILE)||
             typeof input.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(input.chartDigest))fail('M6_INVALID_COMMITTED_CHART');
         const cast=castLocalChart(input.input),chart=cast.normalizedChart;
-        const revision=hash({...chart,input:{...chart.input,name:''}});
+        const {calendar:_calendar,...chartCore}=chart;
+        const revision=hash({...chartCore,input:{...chart.input,name:''}});
         if(revision!==input.chartDigest)fail('M6_STALE_CHART');
         const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(input.input.hour)});
         if(!prepared.valid)fail('M6_CHART_PREPARATION_FAILED');

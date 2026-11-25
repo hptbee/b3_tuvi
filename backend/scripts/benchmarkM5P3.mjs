@@ -16,7 +16,8 @@ const maxRss=()=>process.resourceUsage().maxRSS*1024||null;
 const sample={year:1984,month:4,day:15,hour:18,gender:1};
 const chartDigest=chart=>{
     const canonical=x=>x&&typeof x==='object'?Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
-    return hash(JSON.stringify(canonical({...chart,input:{...chart.input,name:''}})));
+    const {calendar:_calendar,...chartCore}=chart;
+    return hash(JSON.stringify(canonical({...chartCore,input:{...chart.input,name:''}})));
 };
 function* cohort(limit){
     let count=0;
