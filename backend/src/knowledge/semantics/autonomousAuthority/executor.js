@@ -24,11 +24,13 @@ import {
 } from './schema.js';
 import {
     FORBIDDEN_TOUCH_PREFIXES,
+    STAGE_FORBIDDEN_PATHS,
     detectDelegationConflicts,
     evaluateAutonomousAction,
 } from './policyEngine.js';
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
 
 export const EXECUTOR_CAPABILITIES = Object.freeze([
     '1_DISCOVERY',
@@ -72,42 +74,7 @@ export const STAGE_ALLOWED_PATH_PATTERNS = Object.freeze({
     ]),
 });
 
-export const STAGE_FORBIDDEN_PATHS = Object.freeze({
-    ADOPTION_PR: Object.freeze([
-        'backend/src/knowledge/v3Release/v3Runtime.js',
-        'backend/src/knowledge/v3Release/v3-release.v1.json',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-    REVIEWED_MERGE: Object.freeze([
-        'backend/src/knowledge/v3Release/v3Runtime.js',
-        'backend/src/knowledge/v3Release/v3-release.v1.json',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-    RUNTIME_BASE_MOVE: Object.freeze([
-        'docs/planning/adoption/v2/',
-        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
-        'backend/src/knowledge/v3Release/v3-release.v1.json',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-    WITHHELD_REGISTRATION: Object.freeze([
-        'docs/planning/adoption/v2/',
-        'backend/src/knowledge/v3Release/v3Runtime.js',
-        'backend/src/knowledge/v3Release/v3-release.v1.json',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-    EDITORIAL_REVIEW: Object.freeze([
-        'docs/planning/adoption/v2/',
-        'backend/src/knowledge/v3Release/v3Runtime.js',
-        'backend/src/knowledge/v3Release/v3-release.v1.json',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-    PUBLIC_RELEASE: Object.freeze([
-        'docs/planning/adoption/v2/',
-        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
-        'backend/src/knowledge/v3Release/v3Runtime.js',
-        ...FORBIDDEN_TOUCH_PREFIXES,
-    ]),
-});
+export { STAGE_FORBIDDEN_PATHS };
 
 /**
  * Capability 1: Discovery of candidate stages, contracts, and pending artifacts.
@@ -199,7 +166,13 @@ export function verifyExecutionReceipts({ delegation, actionRequest, receipts, r
     if (!isObj(vr)) {
         problems.push({ code: 'VERIFIER_RECEIPT_MISSING', detail: 'Missing independentVerifier receipt' });
     } else {
-        if (vr.verifierId === actionRequest?.proposerId || vr.verifierId === vr.proposerId) {
+        if (!nonEmptyStr(actionRequest?.proposerId)) {
+            problems.push({ code: 'ACTION_PROPOSER_MISSING', detail: 'actionRequest.proposerId must be a non-empty string' });
+        }
+        if (!nonEmptyStr(vr.proposerId) || vr.proposerId !== actionRequest?.proposerId) {
+            problems.push({ code: 'VERIFIER_RECEIPT_PROPOSER_MISMATCH', detail: 'Verifier receipt proposerId must be non-empty and match actionRequest.proposerId' });
+        }
+        if (!nonEmptyStr(actionRequest?.proposerId) || vr.verifierId === actionRequest?.proposerId || vr.verifierId === vr.proposerId) {
             problems.push({ code: 'CIRCULAR_SELF_VERIFICATION', detail: 'Proposer and verifier must be distinct identities' });
         }
         if (vr.verdict !== 'PASS') {
@@ -217,11 +190,12 @@ export function verifyExecutionReceipts({ delegation, actionRequest, receipts, r
     }
 
     const stage = actionRequest?.stage;
-    if (stage === 'EDITORIAL_REVIEW' || stage === 'PUBLIC_RELEASE' || isObj(er)) {
+    const requiresEditorialReceipt = stage === 'EDITORIAL_REVIEW' || stage === 'PUBLIC_RELEASE' || actionRequest?.requiresEditorialReview === true;
+    if (requiresEditorialReceipt || isObj(er)) {
         if (!isObj(er)) {
             problems.push({ code: 'EDITORIAL_RECEIPT_MISSING', detail: 'Missing editorialReview receipt' });
         } else {
-            if (er.reviewerId === actionRequest?.proposerId || er.reviewerId === vr?.verifierId) {
+            if (!nonEmptyStr(actionRequest?.proposerId) || er.reviewerId === actionRequest?.proposerId || er.reviewerId === vr?.verifierId) {
                 problems.push({ code: 'CIRCULAR_EDITORIAL_AUTHORIZATION', detail: 'Editorial reviewer must be distinct from proposer and verifier' });
             }
             if (!delegation?.verificationRequirements?.allowedEditorialProfiles?.includes(er.profileId)) {
@@ -229,6 +203,13 @@ export function verifyExecutionReceipts({ delegation, actionRequest, receipts, r
             }
             if (er.decision !== 'APPROVE') {
                 problems.push({ code: 'EDITORIAL_REVIEW_REJECTED', detail: `Decision is ${String(er.decision)}` });
+            }
+            if (requiresEditorialReceipt) {
+                const validReq = Array.isArray(actionRequest?.unitDigests) && actionRequest.unitDigests.length > 0 && actionRequest.unitDigests.every((d) => typeof d === 'string' && SHA256_RE.test(d));
+                const validRev = Array.isArray(er.reviewedUnitDigests) && er.reviewedUnitDigests.length > 0 && er.reviewedUnitDigests.every((d) => typeof d === 'string' && SHA256_RE.test(d));
+                if (!validReq || !validRev) {
+                    problems.push({ code: 'EDITORIAL_UNIT_DIGESTS_MISSING', detail: 'Non-empty 64-hex unitDigests and reviewedUnitDigests are required' });
+                }
             }
         }
     }

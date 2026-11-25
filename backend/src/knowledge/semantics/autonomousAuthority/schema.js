@@ -656,6 +656,11 @@ export function validateRevocationRegistry(input) {
         }
     }
 
+    const injections = detectPromptInjection(raw, '$.revocations');
+    for (const inj of injections) {
+        addProblem('PROMPT_INJECTION_DETECTED', `Adversarial pattern /${inj.pattern}/ at ${inj.path}`);
+    }
+
     const valid = problems.length === 0;
     const allRevokedIds = valid
         ? [...new Set([...raw.revokedDelegationIds, ...entries.map((e) => e.delegationId)])]

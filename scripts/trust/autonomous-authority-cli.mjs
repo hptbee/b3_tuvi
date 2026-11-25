@@ -6,8 +6,8 @@
 //   2 = OWNER_REQUIRED (fail-closed escalation to Owner)
 //   1 = HARD_BLOCK or invalid arguments / unparseable JSON
 
-import { readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     DECISION_CLASS,
@@ -165,10 +165,33 @@ export function executeCli(argv) {
         }
 
         const delegation = bundle?.delegation ?? readJsonFile(parsed.delegationPath);
-        const revocations = bundle?.revocations ?? readJsonFile(parsed.revocationsPath) ?? {
-            schema: 'b3.owner-authority-revocations/1',
-            revokedDelegationIds: [],
-        };
+        let revocations = bundle?.revocations ?? readJsonFile(parsed.revocationsPath);
+        if (!revocations) {
+            const relRevPath = delegation?.validity?.revocationRegistryPath;
+            if (typeof relRevPath !== 'string' || !relRevPath.trim() || relRevPath.includes('..') || relRevPath.startsWith('/')) {
+                return {
+                    exitCode: 1,
+                    output: {
+                        status: 'REVOCATION_REGISTRY_MISSING',
+                        decisionClass: DECISION_CLASS.HARD_BLOCK,
+                        error: 'REVOCATION_REGISTRY_MISSING: No --revocations supplied and delegation.validity.revocationRegistryPath is missing or invalid',
+                    },
+                };
+            }
+            const absRevPath = resolve(ROOT, relRevPath);
+            const relCheck = relative(ROOT, absRevPath).replace(/\\/g, '/');
+            if (relCheck.startsWith('..') || !existsSync(absRevPath)) {
+                return {
+                    exitCode: 1,
+                    output: {
+                        status: 'REVOCATION_REGISTRY_MISSING',
+                        decisionClass: DECISION_CLASS.HARD_BLOCK,
+                        error: `REVOCATION_REGISTRY_MISSING: Revocation registry file not found at ${relRevPath}`,
+                    },
+                };
+            }
+            revocations = JSON.parse(readFileSync(absRevPath, 'utf8'));
+        }
         const actionRequest = bundle?.actionRequest ?? readJsonFile(parsed.requestPath);
         const repoState = bundle?.repoState ?? readJsonFile(parsed.repoStatePath);
         const receipts = bundle?.receipts ?? readJsonFile(parsed.receiptsPath);

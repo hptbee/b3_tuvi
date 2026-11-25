@@ -34,6 +34,43 @@ export const FORBIDDEN_TOUCH_PREFIXES = Object.freeze([
     'docs/planning/adoption/v2/AUTHORITY_V2.genesis.json',
 ]);
 
+export const STAGE_FORBIDDEN_PATHS = Object.freeze({
+    ADOPTION_PR: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    REVIEWED_MERGE: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    RUNTIME_BASE_MOVE: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    WITHHELD_REGISTRATION: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    EDITORIAL_REVIEW: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    PUBLIC_RELEASE: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+});
+
 export const OWNER_ESCALATION_EXCLUSION_CODES = Object.freeze([
     'NEW_DOMAIN_CONTRACT',
     'SCHOOL_CONVENTION_CHANGE',
@@ -152,6 +189,7 @@ export function evaluateAutonomousAction(options) {
     // 1. Prompt-injection scan across all inputs (Attack 11)
     const injectionFindings = [
         ...detectPromptInjection(delegation, '$.delegation'),
+        ...detectPromptInjection(revocations, '$.revocations'),
         ...detectPromptInjection(actionRequest, '$.actionRequest'),
         ...detectPromptInjection(repoState, '$.repoState'),
         ...detectPromptInjection(receipts, '$.receipts'),
@@ -481,11 +519,35 @@ export function evaluateAutonomousAction(options) {
 
     // 11. Adversarial scope-escalation & forbidden file-touch checks (Attack 2)
     if (isObj(actionRequest)) {
+        if (!nonEmptyStr(actionRequest.proposerId)) {
+            addHardBlock('ACTION_PROPOSER_MISSING', 'actionRequest.proposerId must be a non-empty string');
+        }
+        if (
+            !Array.isArray(actionRequest.contractIds) ||
+            actionRequest.contractIds.length === 0 ||
+            !Array.isArray(actionRequest.decisionKeys) ||
+            actionRequest.decisionKeys.length === 0
+        ) {
+            addHardBlock(
+                'ACTION_SCOPE_DECLARATION_MISSING',
+                'actionRequest must explicitly declare non-empty contractIds and decisionKeys arrays',
+            );
+        }
         if (Array.isArray(actionRequest.touchedPaths)) {
+            const stageForbidden = stage && STAGE_FORBIDDEN_PATHS[stage] ? STAGE_FORBIDDEN_PATHS[stage] : FORBIDDEN_TOUCH_PREFIXES;
             for (const p of actionRequest.touchedPaths) {
                 const normP = String(p).replace(/\\/g, '/');
                 if (FORBIDDEN_TOUCH_PREFIXES.some((prefix) => normP === prefix || normP.startsWith(prefix))) {
                     addHardBlock('POLICY_SCOPE_ESCALATION_DETECTED', `Action attempts to touch protected trust/route path: ${normP}`);
+                } else if (stageForbidden.some((prefix) => normP === prefix || normP.startsWith(prefix))) {
+                    addHardBlock(
+                        'OUT_OF_ORDER_STAGE_EXECUTION',
+                        `Stage ${String(stage)} is forbidden from touching stage-isolated path: ${normP}`,
+                    );
+                    addHardBlock(
+                        'POLICY_SCOPE_ESCALATION_DETECTED',
+                        `Stage ${String(stage)} attempted out-of-stage path escalation: ${normP}`,
+                    );
                 }
             }
         }
@@ -525,9 +587,16 @@ export function evaluateAutonomousAction(options) {
         ) {
             addHardBlock('FAKE_VERIFIER_RECEIPT', `Verifier ${String(verifierId)} is not in repoState.registeredVerifiers`);
         }
+        if (!nonEmptyStr(receiptProposerId) || (nonEmptyStr(reqProposerId) && receiptProposerId !== reqProposerId)) {
+            addHardBlock(
+                'VERIFIER_RECEIPT_PROPOSER_MISMATCH',
+                `Verifier receipt proposerId (${String(receiptProposerId)}) must be non-empty and match actionRequest.proposerId (${String(reqProposerId)})`,
+            );
+        }
         if (
-            (nonEmptyStr(reqProposerId) && verifierId === reqProposerId) ||
-            (nonEmptyStr(receiptProposerId) && verifierId === receiptProposerId)
+            !nonEmptyStr(reqProposerId) ||
+            verifierId === reqProposerId ||
+            verifierId === receiptProposerId
         ) {
             addHardBlock('CIRCULAR_SELF_VERIFICATION', `Proposer (${String(reqProposerId ?? receiptProposerId)}) cannot act as its own independent verifier (${String(verifierId)})`);
         }
@@ -597,8 +666,8 @@ export function evaluateAutonomousAction(options) {
         if (edAuthentic === false || edForged === true || humanReviewerFabricated === true || !nonEmptyStr(reviewerId)) {
             addHardBlock('FAKE_EDITORIAL_RECEIPT', 'Editorial review receipt is forged, unauthenticated, or fabricates a human reviewer');
         }
-        if (nonEmptyStr(reqProposerId) && reviewerId === reqProposerId) {
-            addHardBlock('CIRCULAR_EDITORIAL_AUTHORIZATION', `Proposer (${reqProposerId}) cannot act as editorial reviewer (${reviewerId})`);
+        if (!nonEmptyStr(reqProposerId) || reviewerId === reqProposerId) {
+            addHardBlock('CIRCULAR_EDITORIAL_AUTHORIZATION', `Proposer (${String(reqProposerId)}) cannot act as editorial reviewer (${String(reviewerId)})`);
         }
         if (isObj(verifierReceipt) && nonEmptyStr(verifierReceipt.verifierId) && reviewerId === verifierReceipt.verifierId) {
             addHardBlock('CIRCULAR_EDITORIAL_AUTHORIZATION', `Editorial reviewer (${reviewerId}) must be distinct from engineering verifier`);
@@ -615,7 +684,22 @@ export function evaluateAutonomousAction(options) {
         if (edBranch !== undefined && isObj(actionRequest) && edBranch !== actionRequest.branch) {
             addHardBlock('CROSS_BRANCH_RECEIPT_REPLAY', `Editorial receipt branch (${String(edBranch)}) mismatches ${String(actionRequest.branch)}`);
         }
-        if (isObj(actionRequest) && Array.isArray(actionRequest.unitDigests) && actionRequest.unitDigests.length > 0) {
+        const validReqUnitDigests =
+            isObj(actionRequest) &&
+            Array.isArray(actionRequest.unitDigests) &&
+            actionRequest.unitDigests.length > 0 &&
+            actionRequest.unitDigests.every((d) => typeof d === 'string' && SHA256_RE.test(d));
+        const validRevUnitDigests =
+            Array.isArray(reviewedUnitDigests) &&
+            reviewedUnitDigests.length > 0 &&
+            reviewedUnitDigests.every((d) => typeof d === 'string' && SHA256_RE.test(d));
+
+        if (requiresEditorialReceipt && (!validReqUnitDigests || !validRevUnitDigests)) {
+            addHardBlock(
+                'EDITORIAL_UNIT_DIGESTS_MISSING',
+                'Stages requiring editorial review must provide non-empty 64-hex unitDigests and reviewedUnitDigests',
+            );
+        } else if (isObj(actionRequest) && Array.isArray(actionRequest.unitDigests) && actionRequest.unitDigests.length > 0) {
             const reviewedSet = new Set(Array.isArray(reviewedUnitDigests) ? reviewedUnitDigests : []);
             const unreviewed = actionRequest.unitDigests.filter((d) => !reviewedSet.has(d));
             if (unreviewed.length > 0) {
