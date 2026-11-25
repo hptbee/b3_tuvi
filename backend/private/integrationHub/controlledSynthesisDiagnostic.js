@@ -34,6 +34,45 @@ import {
 
 export const CONTROLLED_SYNTHESIS_DIAGNOSTIC_SCHEMA = 'b3.private-controlled-synthesis-diagnostic/1';
 
+export const CONTROLLED_SYNTHESIS_PAIRED_AXES = Object.freeze([
+    Object.freeze({
+        axisId: 'menh_than',
+        labelVi: 'Mệnh & Thân',
+        fixedPalaceIds: Object.freeze(['menh']),
+        includesThanPalace: true,
+    }),
+    Object.freeze({
+        axisId: 'tai_quan',
+        labelVi: 'Tài Bạch & Quan Lộc',
+        fixedPalaceIds: Object.freeze(['tai_bach', 'quan_loc']),
+        includesThanPalace: false,
+    }),
+    Object.freeze({
+        axisId: 'phuc_dien',
+        labelVi: 'Phúc Đức & Điền Trạch',
+        fixedPalaceIds: Object.freeze(['phuc_duc', 'dien_trach']),
+        includesThanPalace: false,
+    }),
+    Object.freeze({
+        axisId: 'phu_tu',
+        labelVi: 'Phu Thê & Tử Tức',
+        fixedPalaceIds: Object.freeze(['phu_the', 'tu_tuc']),
+        includesThanPalace: false,
+    }),
+    Object.freeze({
+        axisId: 'di_no',
+        labelVi: 'Thiên Di & Nô Bộc',
+        fixedPalaceIds: Object.freeze(['thien_di', 'no_boc']),
+        includesThanPalace: false,
+    }),
+    Object.freeze({
+        axisId: 'phu_huynh',
+        labelVi: 'Phụ Mẫu & Huynh Đệ',
+        fixedPalaceIds: Object.freeze(['phu_mau', 'huynh_de']),
+        includesThanPalace: false,
+    }),
+]);
+
 export const CONTROLLED_SYNTHESIS_POLICY_INVARIANTS = Object.freeze({
     netting: false,
     winner: null,
@@ -547,6 +586,18 @@ function collectLayer3TuHoaPhiTinh(chart, effectiveBirthInput) {
             edgesSha256: phiHoaGraph?.edgesSha256 ?? null,
             edgeStats: phiHoaGraph?.edgeStats ?? null,
             edgeCount: Array.isArray(phiHoaGraph?.edges) ? phiHoaGraph.edges.length : 0,
+            edges: Array.isArray(phiHoaGraph?.edges)
+                ? phiHoaGraph.edges.map((e) => ({
+                    sourceFunction: e.sourceFunction ?? null,
+                    targetFunction: e.targetFunction ?? null,
+                    sourceStem: e.sourceStem ?? null,
+                    hoaType: e.hoaType ?? null,
+                    hoaSlot: e.hoaSlot ?? null,
+                    starId: e.starId ?? null,
+                    tuHoaAxis: e.tuHoaAxis ?? null,
+                    edgeStatus: e.edgeStatus ?? null,
+                }))
+                : [],
         },
         phiHoaStructuralRelations: {
             ok: Boolean(structuralRelations?.ok),
@@ -584,7 +635,173 @@ function collectLayer3TuHoaPhiTinh(chart, effectiveBirthInput) {
     };
 }
 
-function buildLayer4ControlledSynthesis(layer1, layer2, layer3) {
+function buildPairedAxesSynthesis(chart, deduplicatedUnits, layer1, layer2, layer3, unresolvedDecisions) {
+    const thanPalace = chart?.palaces?.find((p) => p.isThan) ?? null;
+    const thanPalaceFunctionId = thanPalace?.functionId ?? null;
+    const phiEdges = Array.isArray(layer3?.phiHoaGraph?.edges) ? layer3.phiHoaGraph.edges : [];
+    const laiNhanFn = layer3?.laiNhanCung?.ok ? layer3.laiNhanCung.laiNhanFunctionId : null;
+    const nhatLucPartnerFn = layer3?.nhatLucCongTong?.functionId ?? null;
+
+    const pairedAxes = {};
+    for (let i = 0; i < CONTROLLED_SYNTHESIS_PAIRED_AXES.length; i += 1) {
+        const spec = CONTROLLED_SYNTHESIS_PAIRED_AXES[i];
+        const palaceIdList = [...spec.fixedPalaceIds];
+        if (spec.includesThanPalace && thanPalaceFunctionId && !palaceIdList.includes(thanPalaceFunctionId)) {
+            palaceIdList.push(thanPalaceFunctionId);
+        }
+        const palaceSet = new Set(palaceIdList);
+
+        const axisReleasedUnits = [];
+        const axisSupporting = [];
+        const axisCountervailing = [];
+        const axisNeutral = [];
+        const seenAxisUnitIds = new Set();
+
+        for (let j = 0; j < deduplicatedUnits.length; j += 1) {
+            const u = deduplicatedUnits[j];
+            if (!palaceSet.has(u.palaceId) || seenAxisUnitIds.has(u.unitId)) continue;
+            seenAxisUnitIds.add(u.unitId);
+            const entry = {
+                kind: 'RELEASED_UNIT',
+                unitId: u.unitId,
+                candidateId: u.candidateId,
+                contentDigest: u.contentDigest,
+                starId: u.starId,
+                palaceId: u.palaceId,
+                polarity: u.polarity,
+                attributionVi: u.attributionVi,
+                sourceDisclosureVi: u.sourceDisclosureVi,
+                provenance: u.provenance,
+            };
+            axisReleasedUnits.push(entry);
+            if (u.polarity === 'favourable') {
+                axisSupporting.push(entry);
+            } else if (u.polarity === 'unfavourable' || u.polarity === 'mixed') {
+                axisCountervailing.push(entry);
+            } else {
+                axisNeutral.push(entry);
+            }
+        }
+
+        const trungChauStates = {};
+        const axisDivergences = [];
+        for (let j = 0; j < palaceIdList.length; j += 1) {
+            const pid = palaceIdList[j];
+            const stateObj = layer2?.palaceStates?.[pid] ?? null;
+            if (stateObj) {
+                trungChauStates[pid] = {
+                    functionId: pid,
+                    systemId: stateObj.systemId ?? null,
+                    lucBanTrieuState: stateObj.lucBanTrieuState ?? null,
+                    vuongDinhChiState: stateObj.vuongDinhChiState ?? null,
+                    stateAgreement: stateObj.stateAgreement ?? null,
+                    variantAgreement: stateObj.variantAgreement ?? null,
+                    activeBreakers: [...(stateObj.activeBreakers ?? [])],
+                    rescues: [...(stateObj.rescues ?? [])],
+                    transformations: [...(stateObj.transformations ?? [])],
+                    blockingContracts: [...(stateObj.blockingContracts ?? [])],
+                    winner: null,
+                    netting: false,
+                };
+            }
+            for (const div of layer2?.lucVuongDivergences ?? []) {
+                if (div.functionId === pid) {
+                    axisDivergences.push({
+                        functionId: pid,
+                        systemId: div.systemId ?? null,
+                        lucBanTrieuState: div.lucBanTrieuState ?? null,
+                        vuongDinhChiState: div.vuongDinhChiState ?? null,
+                        winner: null,
+                        netting: false,
+                        decisionOutcome: 'AI_NO_DECISION',
+                    });
+                }
+            }
+        }
+
+        const internalLinks = [];
+        const incomingLinks = [];
+        const outgoingLinks = [];
+        for (let j = 0; j < phiEdges.length; j += 1) {
+            const e = phiEdges[j];
+            const srcIn = palaceSet.has(e.sourceFunction);
+            const tgtIn = palaceSet.has(e.targetFunction);
+            if (srcIn && tgtIn) {
+                internalLinks.push(e);
+            } else if (tgtIn) {
+                incomingLinks.push(e);
+            } else if (srcIn) {
+                outgoingLinks.push(e);
+            }
+        }
+
+        const axisUnresolved = [];
+        for (let j = 0; j < unresolvedDecisions.length; j += 1) {
+            const d = unresolvedDecisions[j];
+            if (!d.palaceId || palaceSet.has(d.palaceId)) {
+                axisUnresolved.push(d);
+            }
+        }
+        if (layer1?.undeterminedUnits) {
+            const existingKeys = new Set(axisUnresolved.map((d) => `${d.decisionKey}:${d.palaceId ?? ''}`));
+            for (const u of layer1.undeterminedUnits) {
+                if (palaceSet.has(u.palaceId)) {
+                    const key = `${u.unitId}:${u.palaceId}`;
+                    if (!existingKeys.has(key)) {
+                        existingKeys.add(key);
+                        axisUnresolved.push({
+                            decisionKey: u.unitId,
+                            domain: 'V3_UNIT_UNDETERMINED',
+                            starId: u.starId,
+                            palaceId: u.palaceId,
+                            status: 'UNDETERMINED',
+                            winner: null,
+                        });
+                    }
+                }
+            }
+        }
+
+        pairedAxes[spec.axisId] = {
+            axisId: spec.axisId,
+            labelVi: spec.labelVi,
+            palaceIds: palaceIdList,
+            ...(spec.includesThanPalace ? { thanPalaceFunctionId } : {}),
+            releasedUnitCount: axisReleasedUnits.length,
+            releasedUnitIds: axisReleasedUnits.map((u) => u.unitId),
+            releasedUnits: axisReleasedUnits,
+            trungChauStates,
+            lucVuongDivergences: axisDivergences,
+            phiTinhLinks: {
+                internalCount: internalLinks.length,
+                incomingCount: incomingLinks.length,
+                outgoingCount: outgoingLinks.length,
+                internalLinks,
+                incomingLinks,
+                outgoingLinks,
+                containsLaiNhanCung: Boolean(laiNhanFn && palaceSet.has(laiNhanFn)),
+                containsNhatLucCongTongPartner: Boolean(nhatLucPartnerFn && palaceSet.has(nhatLucPartnerFn)),
+            },
+            supportingEvidence: axisSupporting,
+            countervailingEvidence: axisCountervailing,
+            neutralEvidence: axisNeutral,
+            unresolvedDecisions: axisUnresolved,
+            netting: false,
+            winner: null,
+            numericScore: null,
+            confidencePercentage: null,
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+            publicExposure: false,
+            decisionOutcome: 'AI_NO_DECISION',
+        };
+    }
+
+    return pairedAxes;
+}
+
+function buildLayer4ControlledSynthesis(chart, layer1, layer2, layer3) {
     // Canonical deduplication by unitId
     const dedupMap = new Map();
     let duplicateUnitsPrevented = layer1.duplicateUnitsPrevented ?? 0;
@@ -758,11 +975,21 @@ function buildLayer4ControlledSynthesis(layer1, layer2, layer3) {
         'NO_DEFINITE_PERSONAL_PREDICTIONS: Definite medical, mortality, fertility, or personal fate predictions are forbidden.',
     ];
 
+    const pairedAxes = buildPairedAxesSynthesis(
+        chart,
+        deduplicatedUnits,
+        layer1,
+        layer2,
+        layer3,
+        unresolvedDecisions
+    );
+
     return {
         ...CONTROLLED_SYNTHESIS_POLICY_INVARIANTS,
         deduplicatedUnitCount: deduplicatedUnits.length,
         duplicateUnitsPrevented,
         uniqueUnitIds,
+        pairedAxes,
         supportingEvidence,
         countervailingEvidence,
         neutralEvidence,
@@ -821,6 +1048,7 @@ export function buildControlledSynthesisDiagnostic(birthInputOrChart, options = 
     const layer2TrungChau60 = collectLayer2TrungChau60(chart);
     const layer3TuHoaPhiTinh = collectLayer3TuHoaPhiTinh(chart, effectiveBirthInput);
     const layer4ControlledSynthesis = buildLayer4ControlledSynthesis(
+        chart,
         layer1NamPhaiV3,
         layer2TrungChau60,
         layer3TuHoaPhiTinh
@@ -1011,6 +1239,37 @@ export function auditControlledSynthesisDiagnostic(report) {
         const scope = l4.natalVsTemporalScope;
         if (!scope || scope.d7Status !== 'BLOCKED_UNADOPTED' || scope.temporalScope !== 'BLOCKED_UNADOPTED' || scope.d7Adopted !== false) {
             violations.push('TEMPORAL_D7_BOUNDARY_VIOLATION');
+        }
+
+        const pairedAxes = l4.pairedAxes;
+        if (pairedAxes !== undefined) {
+            if (!pairedAxes || typeof pairedAxes !== 'object' || Array.isArray(pairedAxes)) {
+                violations.push('INVALID_PAIRED_AXES_OBJECT');
+            } else {
+                for (let a = 0; a < CONTROLLED_SYNTHESIS_PAIRED_AXES.length; a += 1) {
+                    const axisId = CONTROLLED_SYNTHESIS_PAIRED_AXES[a].axisId;
+                    const axis = pairedAxes[axisId];
+                    if (!axis || typeof axis !== 'object') {
+                        violations.push(`MISSING_PAIRED_AXIS:${axisId}`);
+                        continue;
+                    }
+                    if (axis.netting !== false) violations.push(`PAIRED_AXIS_NETTING_VIOLATION:${axisId}`);
+                    if (axis.winner !== null) violations.push(`PAIRED_AXIS_WINNER_VIOLATION:${axisId}`);
+                    if (axis.numericScore !== null) violations.push(`PAIRED_AXIS_SCORE_VIOLATION:${axisId}`);
+                    if (axis.publicExposure !== false) violations.push(`PAIRED_AXIS_PUBLIC_EXPOSURE:${axisId}`);
+                    if (Array.isArray(axis.releasedUnitIds)) {
+                        const seenAxis = new Set();
+                        for (let j = 0; j < axis.releasedUnitIds.length; j += 1) {
+                            const uid = axis.releasedUnitIds[j];
+                            if (seenAxis.has(uid)) {
+                                violations.push(`DUPLICATE_UNIT_ID:pairedAxes.${axisId}:${uid}`);
+                            } else {
+                                seenAxis.add(uid);
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 

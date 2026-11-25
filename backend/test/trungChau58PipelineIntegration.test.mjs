@@ -17,6 +17,8 @@ import {
     evaluateAllPrivateExtendedFormations,
     EXTENDED_FORMATIONS_UNIFIED_SCHEMA,
     EXTENDED_FORMATIONS_PARTITION_INVARIANT,
+    TRUNG_CHAU_63_CATALOG_DISPOSITION,
+    verifyTrungChau63CatalogDisposition,
 } from '../private/trungChau60/index.js';
 import {
     evaluatePrivateStructural,
@@ -319,6 +321,46 @@ test('M6 Evidence Bridge: extendedFormations in experimentalStructuralEnvelope w
     const isolation = verifyM6EnvelopeIsolation(bridge);
     assert.equal(isolation.isolated, true, `Envelope isolation violations: ${JSON.stringify(isolation.violations)}`);
     assert.equal(isolation.violations.length, 0);
+});
+
+test('Workstream F: verifyTrungChau63CatalogDisposition reconciles exact 36 + 12 + 10 + 1 + 4 = 63/63', () => {
+    const verification = verifyTrungChau63CatalogDisposition();
+    assert.equal(verification.ok, true, `Disposition violations: ${verification.violations.join(', ')}`);
+    assert.equal(verification.verified, true);
+    assert.equal(verification.totalCatalogCombinations, 63);
+    assert.equal(verification.totalReconciled, 63);
+    assert.equal(verification.unionSize, 63);
+    assert.equal(verification.overlapCount, 0);
+    assert.equal(verification.omissionCount, 0);
+    assert.equal(verification.extraCount, 0);
+    assert.equal(verification.zeroOverlapVerified, true);
+    assert.equal(verification.zeroOmissionsVerified, true);
+    assert.equal(verification.forcedSyntheticFormationsCount, 0);
+    assert.equal(verification.formula, '36 + 12 + 10 + 1 + 4 = 63 / 63');
+    assert.deepEqual(verification.countsByCategory, {
+        MODELED_V3_CATALOG: 36,
+        MODELED_WAVE12_PRIVATE: 12,
+        MODELED_WAVE16_PRIVATE: 10,
+        TEMPORALLY_DEPENDENT_D7: 1,
+        CATALOG_REMAPPED_OR_DEPRECATED: 4,
+    });
+    assert.equal(verification.publication, 'WITHHELD');
+    assert.equal(verification.interpretationAllowed, false);
+    assert.equal(verification.publicExposure, false);
+    assert.equal(verification.netting, false);
+    assert.equal(verification.winner, null);
+
+    // Inspect machine-readable disposition table for D7 and 4 remapped/deprecated items
+    assert.equal(TRUNG_CHAU_63_CATALOG_DISPOSITION.entries.length, 63);
+    assert.equal(TRUNG_CHAU_63_CATALOG_DISPOSITION.byCombinationId.combo_21.disposition, 'TEMPORALLY_DEPENDENT_D7');
+    assert.equal(TRUNG_CHAU_63_CATALOG_DISPOSITION.byCombinationId.combo_21.blockingContract, 'MDC-D7/1');
+    for (const cid of ['combo_31', 'combo_42', 'combo_51', 'combo_52']) {
+        const item = TRUNG_CHAU_63_CATALOG_DISPOSITION.byCombinationId[cid];
+        assert.equal(item.disposition, 'CATALOG_REMAPPED_OR_DEPRECATED');
+        assert.ok(item.reachabilityDisposition.includes('0/518,400'));
+        assert.equal(item.forcedSyntheticFormation, false);
+    }
+    assert.equal(TRUNG_CHAU_63_CATALOG_DISPOSITION.byCombinationId.combo_52.remappedToCombinationId, 'combo_17');
 });
 
 test('Hygiene: LF-only line endings and zero local path leaks on Wave-18 edited/new files', () => {

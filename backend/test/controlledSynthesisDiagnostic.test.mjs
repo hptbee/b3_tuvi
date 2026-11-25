@@ -22,9 +22,11 @@ import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/nata
 import {
     CONTROLLED_SYNTHESIS_DIAGNOSTIC_SCHEMA,
     CONTROLLED_SYNTHESIS_POLICY_INVARIANTS,
+    CONTROLLED_SYNTHESIS_PAIRED_AXES,
     auditControlledSynthesisDiagnostic,
     buildControlledSynthesisDiagnostic,
-} from '../private/integrationHub/controlledSynthesisDiagnostic.js';
+    evaluateWholeChartPipeline,
+} from '../private/integrationHub/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -187,6 +189,36 @@ describe('Workstreams H & I — Controlled Synthesis & Phi Tinh Diagnostic Engin
                 assert.equal(l4.natalVsTemporalScope.temporalProseAllowed, false);
                 assert.equal(l4.natalVsTemporalScope.nonNatalPhiTinhBlocked, true);
                 assert.ok(l4.limitations.length >= 4);
+
+                // 6 Paired-Axis Synthesis Consistency
+                const expectedAxisIds = ['menh_than', 'tai_quan', 'phuc_dien', 'phu_tu', 'di_no', 'phu_huynh'];
+                assert.equal(CONTROLLED_SYNTHESIS_PAIRED_AXES.length, 6);
+                assert.deepEqual(Object.keys(l4.pairedAxes), expectedAxisIds);
+                for (const axisId of expectedAxisIds) {
+                    const axis = l4.pairedAxes[axisId];
+                    assert.equal(axis.axisId, axisId);
+                    assert.ok(Array.isArray(axis.palaceIds) && axis.palaceIds.length >= 1);
+                    assert.ok(Array.isArray(axis.releasedUnits));
+                    assert.equal(axis.releasedUnitCount, axis.releasedUnits.length);
+                    assert.equal(new Set(axis.releasedUnitIds).size, axis.releasedUnitIds.length);
+                    assert.equal(
+                        axis.supportingEvidence.length + axis.countervailingEvidence.length + axis.neutralEvidence.length,
+                        axis.releasedUnitCount
+                    );
+                    assert.ok(axis.trungChauStates && Object.keys(axis.trungChauStates).length === axis.palaceIds.length);
+                    assert.ok(axis.phiTinhLinks && typeof axis.phiTinhLinks.internalCount === 'number');
+                    assert.ok(Array.isArray(axis.unresolvedDecisions));
+                    assert.equal(axis.netting, false);
+                    assert.equal(axis.winner, null);
+                    assert.equal(axis.numericScore, null);
+                    assert.equal(axis.confidencePercentage, null);
+                    assert.equal(axis.publication, 'WITHHELD');
+                    assert.equal(axis.editorialRelease, 'WITHHELD');
+                    assert.equal(axis.interpretationAllowed, false);
+                    assert.equal(axis.publicExposure, false);
+                    assert.equal(axis.decisionOutcome, 'AI_NO_DECISION');
+                }
+                assert.ok(typeof l4.pairedAxes.menh_than.thanPalaceFunctionId === 'string');
 
                 // Self-audit MUST pass cleanly
                 const audit = auditControlledSynthesisDiagnostic(report);
@@ -351,6 +383,47 @@ describe('Workstreams H & I — Controlled Synthesis & Phi Tinh Diagnostic Engin
             assert.ok(audit.violations.some((v) => v.includes('PUBLIC_EXPOSURE_LEAK:publicExposure=true')));
             assert.ok(audit.violations.some((v) => v.includes('TEMPORAL_D7_ADOPTED_LEAK')));
             assert.ok(audit.violations.some((v) => v.includes('TEMPORAL_D7_BOUNDARY_VIOLATION')));
+        });
+    });
+
+    describe('Whole-chart pipeline opt-in integration (includeControlledSynthesisDiagnostic)', () => {
+        it('attaches audited diagnostic when opted in while keeping default pipeline output bit-identical', () => {
+            const birthInput = REAL_BIRTH_CASES[1].birthInput;
+
+            const defaultRunA = evaluateWholeChartPipeline(birthInput);
+            const defaultRunB = evaluateWholeChartPipeline(birthInput, { includeControlledSynthesisDiagnostic: false });
+            assert.equal(defaultRunA.ok, true);
+            assert.equal(defaultRunB.ok, true);
+            assert.equal(Object.hasOwn(defaultRunA.layers.layer4, 'controlledSynthesisDiagnostic'), false);
+            assert.equal(Object.hasOwn(defaultRunB.layers.layer4, 'controlledSynthesisDiagnostic'), false);
+            assert.equal(defaultRunA.provenance.resultDigest, defaultRunB.provenance.resultDigest);
+            assert.equal(defaultRunA.provenance.layerDigests.layer4, defaultRunB.provenance.layerDigests.layer4);
+
+            const optedIn = evaluateWholeChartPipeline(birthInput, { includeControlledSynthesisDiagnostic: true });
+            assert.equal(optedIn.ok, true);
+            assert.equal(optedIn.publicExposure, false);
+            assert.equal(optedIn.publication, 'WITHHELD');
+
+            const diag = optedIn.layers.layer4.controlledSynthesisDiagnostic;
+            assert.ok(diag && diag.ok === true);
+            assert.equal(diag.chartMeta.castProvenance, 'PRECAST_NORMALIZED_CHART');
+            assert.equal(diag.publicExposure, false);
+            assert.equal(diag.publication, 'WITHHELD');
+            assert.equal(diag.netting, false);
+            assert.equal(diag.winner, null);
+            assert.equal(diag.numericScore, null);
+            assert.deepEqual(
+                Object.keys(diag.layer4ControlledSynthesis.pairedAxes),
+                ['menh_than', 'tai_quan', 'phuc_dien', 'phu_tu', 'di_no', 'phu_huynh']
+            );
+
+            const audit = auditControlledSynthesisDiagnostic(diag);
+            assert.equal(audit.ok, true, `Unexpected audit violations: ${audit.violations.join(', ')}`);
+
+            // Invalid non-boolean option fails closed
+            const badOpt = evaluateWholeChartPipeline(birthInput, { includeControlledSynthesisDiagnostic: 'yes' });
+            assert.equal(badOpt.ok, false);
+            assert.equal(badOpt.reasonCode, 'INVALID_OPTIONS');
         });
     });
 });
