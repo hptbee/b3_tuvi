@@ -778,7 +778,9 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 { ...vBaseFull, receiptDigest: canonicalDigest(vBaseFull) },
                 { strictIssuerRegistry: true, expectedHeadSha: headSha, registeredVerifiers: ['verifier-agent-1'] }
             );
-            assert.equal(vStrictPass.valid, true);
+            assert.equal(vStrictPass.valid, false);
+            assert.equal(vStrictPass.provenanceStatus, 'UNVERIFIED');
+            assert.ok(vStrictPass.problems.includes('ISSUER_PROVENANCE_UNVERIFIED'));
 
             const eBaseNoRepo = {
                 schema: EDITORIAL_REVIEW_RECEIPT_SCHEMA,
@@ -793,6 +795,14 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.equal(eStrictFail.valid, false);
             assert.ok(eStrictFail.problems.includes('EDITORIAL_REVIEWER_REGISTRY_MISSING'));
             assert.ok(eStrictFail.problems.includes('REPOSITORY_MISSING_OR_MISMATCH:undefined'));
+            const eFull = { ...eBaseNoRepo, repository: CANONICAL_REPOSITORY };
+            const eForged = validateEditorialReceipt(
+                { ...eFull, receiptDigest: canonicalDigest(eFull) },
+                { strictIssuerRegistry: true, registeredEditorialReviewers: ['gemini-4-carbon-high'], expectedUnitDigests: ['c'.repeat(64)] },
+            );
+            assert.equal(eForged.valid, false);
+            assert.ok(eForged.problems.includes('ISSUER_PROVENANCE_UNVERIFIED'));
+
 
             const gBase = {
                 schema: GATE_EVIDENCE_SCHEMA,
@@ -809,6 +819,28 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.equal(gStrictFail.valid, false);
             assert.ok(gStrictFail.problems.includes('GATE_ISSUER_REGISTRY_MISSING'));
             assert.ok(gStrictFail.problems.includes('GATE_REPOSITORY_MISSING_OR_MISMATCH:undefined'));
+            const gFull = { ...gBase, repository: CANONICAL_REPOSITORY };
+            const gForged = { ...gFull, evidenceDigest: canonicalDigest(gFull) };
+            const gForgedCheck = validateGateEvidenceRecord(gForged, {
+                expectedGateName: 'tests', expectedHeadSha: headSha, strictIssuerRegistry: true,
+                trustedGateIssuers: ['verifier-agent-1'],
+            });
+            assert.equal(gForgedCheck.valid, false);
+            assert.ok(gForgedCheck.problems.includes('ISSUER_PROVENANCE_UNVERIFIED'));
+            const untrustedRegistries = deriveTrustedRepoState({
+                repoRoot: dir, baseRef: 'main', gateEvidence: { tests: gForged },
+                trustedGateIssuers: ['verifier-agent-1'], registeredVerifiers: ['verifier-agent-1'],
+                registeredEditorialReviewers: ['gemini-4-carbon-high'],
+            });
+            assert.equal(untrustedRegistries.issuerProvenanceStatus, 'UNVERIFIED');
+            assert.equal(untrustedRegistries.gates.testsPassed, false);
+            assert.deepEqual(untrustedRegistries.registeredVerifiers, []);
+            assert.deepEqual(untrustedRegistries.registeredEditorialReviewers, []);
+            const synthetic = validateGateEvidenceRecord(gForged, { expectedGateName: 'tests', expectedHeadSha: headSha });
+            assert.equal(synthetic.valid, true);
+            assert.equal(synthetic.validationScope, 'STRUCTURAL_ONLY');
+            assert.equal(synthetic.provenanceStatus, 'UNVERIFIED');
+
 
             // A4: Real PR & Merge postcondition verifiers
             const goodPr = verifyGitHubPrPostcondition({

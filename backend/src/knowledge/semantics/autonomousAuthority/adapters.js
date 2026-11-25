@@ -394,8 +394,8 @@ export function getCanonicalProductionAdapters() {
 }
 
 /**
- * Workstream B1 + A3: Validates an authenticated, independently verifiable gate evidence record.
- * Replaces caller-supplied boolean flags in LIVE_PRODUCTION.
+ * Checks gate evidence structure and digest. Issuer provenance is not authenticated.
+ * Strict validation remains closed until independent provenance is available.
  */
 export function validateGateEvidenceRecord(
     record,
@@ -409,8 +409,9 @@ export function validateGateEvidenceRecord(
     } = {}
 ) {
     const problems = [];
+    if (strictIssuerRegistry) problems.push('ISSUER_PROVENANCE_UNVERIFIED');
     if (!isObj(record)) {
-        return deepFreeze({ valid: false, problems: ['GATE_EVIDENCE_MISSING'] });
+        return deepFreeze({ valid: false, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems: [...problems, 'GATE_EVIDENCE_MISSING'] });
     }
     if (record.schema !== GATE_EVIDENCE_SCHEMA) {
         problems.push(`INVALID_GATE_EVIDENCE_SCHEMA:${String(record.schema)}`);
@@ -461,7 +462,7 @@ export function validateGateEvidenceRecord(
             problems.push('GATE_EVIDENCE_DIGEST_TAMPERED');
         }
     }
-    return deepFreeze({ valid: problems.length === 0, problems });
+    return deepFreeze({ valid: problems.length === 0, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems });
 }
 
 /**
@@ -543,7 +544,8 @@ export function auditB3ResearchMergePolicy({
 
 /**
  * Workstream B2 + A3: Strict standalone validator for Independent Verifier Receipts.
- * Requires mandatory canonical receiptDigest, authentic issuer, exact repository/branch/HEAD, scope, and replay protection.
+ * Checks receipt fields and digest; it does not authenticate the issuer.
+ * Strict validation remains closed until independent provenance is available.
  */
 export function validateVerifierReceipt(
     receipt,
@@ -558,8 +560,9 @@ export function validateVerifierReceipt(
     } = {}
 ) {
     const problems = [];
+    if (strictIssuerRegistry) problems.push('ISSUER_PROVENANCE_UNVERIFIED');
     if (!isObj(receipt)) {
-        return deepFreeze({ valid: false, problems: ['VERIFIER_RECEIPT_NOT_OBJECT'] });
+        return deepFreeze({ valid: false, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems: [...problems, 'VERIFIER_RECEIPT_NOT_OBJECT'] });
     }
     if (receipt.schema !== INDEPENDENT_VERIFIER_RECEIPT_SCHEMA) {
         problems.push(`INVALID_SCHEMA:${String(receipt.schema)}`);
@@ -613,12 +616,13 @@ export function validateVerifierReceipt(
             problems.push('RECEIPT_REVOKED_OR_REPLAYED');
         }
     }
-    return deepFreeze({ valid: problems.length === 0, problems });
+    return deepFreeze({ valid: problems.length === 0, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems });
 }
 
 /**
  * Workstream B2 + A3: Strict standalone validator for Editorial Review Receipts.
- * Requires mandatory canonical receiptDigest, distinct trusted reviewer, exact unitDigests, and replay protection.
+ * Checks receipt fields, reviewer separation, unit digests and replay markers.
+ * Strict validation remains closed until independent reviewer provenance is available.
  */
 export function validateEditorialReceipt(
     receipt,
@@ -633,8 +637,9 @@ export function validateEditorialReceipt(
     } = {}
 ) {
     const problems = [];
+    if (strictIssuerRegistry) problems.push('ISSUER_PROVENANCE_UNVERIFIED');
     if (!isObj(receipt)) {
-        return deepFreeze({ valid: false, problems: ['EDITORIAL_RECEIPT_NOT_OBJECT'] });
+        return deepFreeze({ valid: false, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems: [...problems, 'EDITORIAL_RECEIPT_NOT_OBJECT'] });
     }
     if (receipt.schema !== EDITORIAL_REVIEW_RECEIPT_SCHEMA) {
         problems.push(`INVALID_SCHEMA:${String(receipt.schema)}`);
@@ -702,7 +707,7 @@ export function validateEditorialReceipt(
             problems.push('RECEIPT_REVOKED_OR_REPLAYED');
         }
     }
-    return deepFreeze({ valid: problems.length === 0, problems });
+    return deepFreeze({ valid: problems.length === 0, provenanceStatus: 'UNVERIFIED', validationScope: 'STRUCTURAL_ONLY', problems });
 }
 
 /**
@@ -982,7 +987,7 @@ export function deriveTrustedRepoState({
         ? verifyAppendOnlyAuditChain({ repoRoot: absRoot, auditDir, expectedDelegationId })
         : deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
 
-    // B1 + A3: Derive gate statuses strictly from authenticated gateEvidence records with mandatory issuer registry
+    // Caller-provided issuer lists do not establish trusted provenance.
     const ev = isObj(gateEvidence) ? gateEvidence : {};
     const checkGate = (name) =>
         validateGateEvidenceRecord(ev[name], {
@@ -990,7 +995,7 @@ export function deriveTrustedRepoState({
             expectedHeadSha: currentHeadSha,
             proposerId,
             expectedRepository: CANONICAL_REPOSITORY,
-            trustedGateIssuers,
+            trustedGateIssuers: null,
             strictIssuerRegistry: true,
         }).valid;
 
@@ -1009,8 +1014,9 @@ export function deriveTrustedRepoState({
         pinnedDelegationDigests,
         trustedOwnerCommitShas,
         ownerAuthorizationEvidenceStatus: 'UNVERIFIED',
-        registeredVerifiers: Array.isArray(registeredVerifiers) ? [...registeredVerifiers] : [],
-        registeredEditorialReviewers: Array.isArray(registeredEditorialReviewers) ? [...registeredEditorialReviewers] : [],
+        registeredVerifiers: [],
+        registeredEditorialReviewers: [],
+        issuerProvenanceStatus: 'UNVERIFIED',
         completedStages: auditChain.completedStages,
         auditChain,
         policyAudit,
