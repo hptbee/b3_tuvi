@@ -125,7 +125,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
         context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} headingRef={legacyHeading} />
       : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
         <h3 ref={contextHeading} tabIndex={-1}>{star.name} tại cung {palaceName}</h3>
-        <p className="star-quick-status" role="status">{CONTEXT_MESSAGES[contextState]}</p>
+        <p className="star-quick-status" role={contextState === 'error' ? 'alert' : 'status'} aria-live={contextState === 'error' ? 'assertive' : 'polite'}>{CONTEXT_MESSAGES[contextState]}</p>
         {contextState === 'error' && canRetryContext && (
           <button type="button" className="explorer-action" onClick={handleContextRetry}>Thử lại</button>
         )}
@@ -141,7 +141,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       {!generalOpen && <p className="star-quick-note">Tham khảo chung về sao, không riêng cho cung đang xem.</p>}
       {generalOpen && <div id={`${id}-reading`} className="star-quick-reading">
         {available && <PublicProvenanceNote provenance={knowledge.record.provenance} />}
-        {!available && <p className="star-quick-status" role={retryable ? 'alert' : 'status'}>{MESSAGES[status]}</p>}
+        {!available && <p className="star-quick-status" role={retryable ? 'alert' : 'status'} aria-live={retryable ? 'assertive' : 'polite'}>{MESSAGES[status]}</p>}
         {retryable && <button type="button" className="explorer-action" onClick={() => { heading.current?.focus(); retry(); }}>Thử lại</button>}
         {available && <ReleasedStarKnowledge star={star} knowledge={knowledge} progressive showProvenance={false} />}
       </div>}

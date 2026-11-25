@@ -3,9 +3,9 @@ import {PALACE_LABELS} from './structuredAnalysisContract.js';
 import {CONTEXT_STAR_NAMES} from '../tuvi/publicStarIdentities.js';
 import ReleasedV3Readings from './ReleasedV3Readings';
 function PalaceReadings({resource,palaceId}){
- if(resource.status==='loading')return <p role="status">Đang tải diễn giải đã phát hành…</p>;
- if(resource.status==='idle')return <p role="status">Chọn hoặc lập lá số để xem diễn giải theo cung.</p>;
- if(resource.status!=='available')return <p role="status">Chưa tải được diễn giải cho lá số này.</p>;
+ if(resource.status==='loading')return <p role="status" aria-live="polite">Đang tải diễn giải đã phát hành…</p>;
+ if(resource.status==='idle')return <p role="status" aria-live="polite">Chọn hoặc lập lá số để xem diễn giải theo cung.</p>;
+ if(resource.status!=='available')return <p role="alert" aria-live="assertive">Chưa tải được diễn giải cho lá số này.</p>;
  const readings=resource.palaces?.find(p=>p.palaceId===palaceId)?.readings??[];
  const released=readings.filter(r=>r.availability==='released');
  // Top-level not_evaluable is chart-wide only when no palace lists a per-star reading; otherwise it just means some star is undetermined.
@@ -13,8 +13,8 @@ function PalaceReadings({resource,palaceId}){
  const unknown=chartWide||readings.some(r=>r.availability==='not_evaluable');
  // OD-UX-01: an unmatched or uncertain cell shows only a neutral availability message, never general star knowledge.
  return <div className="chart-readings-palace">
-  {unknown&&<p className="chart-readings-neutral">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
-  {!released.length&&!unknown&&<p className="chart-readings-neutral">Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
+  {unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa đủ dữ liệu chắc chắn để đánh giá đầy đủ diễn giải tại cung này.</p>}
+  {!released.length&&!unknown&&<p className="chart-readings-neutral" aria-live="polite">Chưa có diễn giải đã phát hành phù hợp với cung {PALACE_LABELS[palaceId]} trong lá số này.</p>}
   {released.map(r=><ReleasedV3Readings key={r.selection.starId} interpretations={r.interpretations} undetermined={r.undetermined===true} starName={CONTEXT_STAR_NAMES[r.selection.starId]} palaceName={PALACE_LABELS[palaceId]}/>)}
   <p className="chart-readings-note">Mục này liệt kê diễn giải của chính tinh. Diễn giải đã phát hành của sao phụ hiện khi chọn sao đó trên lá số.</p>
  </div>;
@@ -28,7 +28,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   return count?[{palaceId:p.palaceId,count}]:[];
  }):[];
  const focus=temporalFocus&&Object.hasOwn(PALACE_LABELS,temporalFocus.functionPalaceId)?temporalFocus:null;
- return <section className="panel evidence-panel" aria-label="Diễn giải theo cung">
+ return <section className="panel evidence-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
   <h2 ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
   {availablePalaces.length>0&&<nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
    {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}

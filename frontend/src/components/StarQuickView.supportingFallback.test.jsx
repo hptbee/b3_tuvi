@@ -83,7 +83,7 @@ it('renders error status and invokes releasedChartResource.retry for a main star
  const retry=vi.fn();
  const mainStar={key:'major',starId:'tu_vi',name:'Tử Vi',category:'chinh_tinh',list:'major'};
  render(<StarQuickView {...props} star={mainStar} releasedChartResource={{status:'unavailable',retry}}/>);
- expect(screen.getByRole('status')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+ expect(screen.getByRole('alert')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
  await user.click(screen.getByRole('button',{name:'Thử lại'}));
  expect(retry).toHaveBeenCalledTimes(1);
  expect(fetcher).not.toHaveBeenCalled();
@@ -96,7 +96,7 @@ it.each([
  const fetcher=vi.fn().mockImplementationOnce(firstCall).mockImplementationOnce(async()=>response(body()));
  vi.stubGlobal('fetch',fetcher);
  render(<StarQuickView {...props}/>);
- expect(await screen.findByRole('status')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
+ expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ cho lá số này.');
  expect(fetcher).toHaveBeenCalledTimes(1);
  expect(screen.getByRole('button',{name:/Kiến thức chung về sao/})).toHaveAttribute('aria-expanded','false');
  await user.click(screen.getByRole('button',{name:'Thử lại'}));
