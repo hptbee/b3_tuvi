@@ -44,4 +44,6 @@ Desktop.ini
 .agents/skills
 
 # Local B3 runtime; existing tracked checkpoint files remain tracked.
-.b3/
+.b3/*
+!.b3/home
+!.b3/research-policy.json

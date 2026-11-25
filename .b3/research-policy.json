@@ -1,0 +1,16 @@
+{
+    "auto_merge":  "authorized",
+    "protected_paths":  [
+                            "backend/src/knowledge/v3Release/",
+                            "backend/src/knowledge/stars/aiReleasePolicy.js",
+                            "docs/planning/adoption/",
+                            "docs/tuvi/RELEASE_GOVERNANCE_V2.md",
+                            "docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md"
+                        ],
+    "allow_protected_paths":  false,
+    "require_ci":  false,
+    "require_review":  false,
+    "allowed_target_branches":  [
+                                    "main"
+                                ]
+}
