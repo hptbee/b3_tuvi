@@ -722,13 +722,33 @@ export function evaluateAutonomousAction(options) {
     }
     if (isObj(repoState?.gates)) {
         const g = repoState.gates;
-        if (g.testsPassed === false) addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'Required unit/integration test suite failed');
-        if (g.releaseBuildCheckPassed === false) addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'buildV3Release.mjs --check failed');
-        if (g.privacyPassed === false) addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'API/log privacy integration gate failed');
-        if (g.trustRootsPassed === false) addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'trust-roots.test.mjs verification failed');
-        if (g.docLinksPassed === false) addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'check-doc-links.mjs verification failed');
-        if (g.mergePolicyCompliant === false || g.autoMergeEnabled === true) {
-            addHardBlock('MERGE_POLICY_VIOLATION', 'Repository merge policy violation (auto_merge must stay disabled and branch protection respected)');
+        const strictLive = g.strictLiveGates === true;
+        if (g.testsPassed === false || (strictLive && g.testsPassed !== true)) {
+            addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'Required unit/integration test suite failed or missing in strict live mode');
+        }
+        if (g.releaseBuildCheckPassed === false || (strictLive && g.releaseBuildCheckPassed !== true)) {
+            addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'buildV3Release.mjs --check failed or missing in strict live mode');
+        }
+        if (g.privacyPassed === false || (strictLive && g.privacyPassed !== true)) {
+            addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'API/log privacy integration gate failed or missing in strict live mode');
+        }
+        if (g.trustRootsPassed === false || (strictLive && g.trustRootsPassed !== true)) {
+            addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'trust-roots.test.mjs verification failed or missing in strict live mode');
+        }
+        if (g.docLinksPassed === false || (strictLive && g.docLinksPassed !== true)) {
+            addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'check-doc-links.mjs verification failed or missing in strict live mode');
+        }
+        const riskSeparatedOrdinaryAutoMerge =
+            g.ordinaryAutoMergeOnly === true &&
+            g.protectedPathsExcludedFromAutoMerge === true &&
+            g.prAutoMergeEnabled === false &&
+            actionRequest?.enableAutoMerge !== true;
+        const autoMergeViolation =
+            g.prAutoMergeEnabled === true ||
+            actionRequest?.enableAutoMerge === true ||
+            (g.autoMergeEnabled === true && !riskSeparatedOrdinaryAutoMerge);
+        if (g.mergePolicyCompliant === false || autoMergeViolation) {
+            addHardBlock('MERGE_POLICY_VIOLATION', 'Repository merge policy violation (privileged authority PRs must keep auto_merge disabled and enforce CI/review)');
         }
         if (g.rightsGateCleared === false) {
             addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', `Mandatory rights gate (${String(g.rightsGateId ?? 'GATE-RIGHTS-WIKISOURCE-02')}) is unresolved`);
@@ -736,6 +756,8 @@ export function evaluateAutonomousAction(options) {
         if (g.expertVerified === false) {
             addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', 'Mandatory primary-plate expert verification (expertVerified: false) is unresolved');
         }
+    } else if (repoState?.requireStrictLiveGates === true) {
+        addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'Missing mandatory gates object in strict live mode');
     }
 
     // 15. Bounded Scope, Exclusions & Limits -> OWNER_REQUIRED (or HARD_BLOCK if attempting forced release/bypass)

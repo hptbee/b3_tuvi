@@ -269,15 +269,26 @@ export function verifyMergePolicyCompliance({ delegation, repoState, actionReque
     if (delegation?.verificationRequirements?.respectBranchProtectionAndMergePolicy !== true) {
         problems.push({ code: 'MERGE_POLICY_REQ_DISABLED', detail: 'respectBranchProtectionAndMergePolicy must be true' });
     }
-    if (repoState?.gates?.autoMergeEnabled === true || actionRequest?.enableAutoMerge === true) {
-        problems.push({ code: 'AUTO_MERGE_FORBIDDEN', detail: 'GitHub auto_merge must remain disabled' });
+    const g = repoState?.gates ?? {};
+    const riskSeparatedOrdinaryAutoMerge =
+        g.ordinaryAutoMergeOnly === true &&
+        g.protectedPathsExcludedFromAutoMerge === true &&
+        g.prAutoMergeEnabled === false &&
+        actionRequest?.enableAutoMerge !== true;
+    const autoMergeForbiddenHit =
+        g.prAutoMergeEnabled === true ||
+        actionRequest?.enableAutoMerge === true ||
+        (g.autoMergeEnabled === true && !riskSeparatedOrdinaryAutoMerge);
+    if (autoMergeForbiddenHit) {
+        problems.push({ code: 'AUTO_MERGE_FORBIDDEN', detail: 'GitHub auto_merge must remain disabled for privileged authority PRs' });
     }
-    if (repoState?.gates?.mergePolicyCompliant === false || actionRequest?.forcePush === true || actionRequest?.directPushToMain === true) {
+    if (g.mergePolicyCompliant === false || actionRequest?.forcePush === true || actionRequest?.directPushToMain === true) {
         problems.push({ code: 'MERGE_POLICY_VIOLATION', detail: 'Direct push to main or force-push is forbidden' });
     }
     return deepFreeze({
         compliant: problems.length === 0,
-        autoMergeDisabled: repoState?.gates?.autoMergeEnabled !== true && actionRequest?.enableAutoMerge !== true,
+        autoMergeDisabled: !autoMergeForbiddenHit,
+        ordinaryAutoMergeSeparated: riskSeparatedOrdinaryAutoMerge,
         branchProtectionRespected: problems.length === 0,
         problems,
     });
