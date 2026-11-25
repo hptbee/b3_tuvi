@@ -73,3 +73,17 @@ export {
     buildAppendOnlyAuditArtifact,
     runStagedAutonomousExecutor,
 } from './executor.js';
+
+export {
+    CANONICAL_PRIVILEGED_PROTECTED_PATHS,
+    EXECUTION_MODES,
+    RISK_TIERS,
+    auditB3ResearchMergePolicy,
+    deriveTrustedRepoState,
+    discoverEligibleCandidatesFromArtifacts,
+    executeAuthenticatedStage,
+    revalidateLiveHeadBeforeExecution,
+    validateEditorialReceipt,
+    validateVerifierReceipt,
+    verifyAppendOnlyAuditChain,
+} from './adapters.js';
