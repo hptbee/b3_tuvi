@@ -1,0 +1,2241 @@
+{
+  "schema": "b3.supporting-wave20-external-classical-acquisition/1",
+  "wave": "wave20",
+  "workstream": "C_AND_D_EXTERNAL_CLASSICAL_SOURCE_ACQUISITION",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsProvenanceNote": "All classical Chinese passages were acquired verbatim from public-domain Ming/Qing archival texts hosted on Chinese Wikisource (CC-BY-SA 4.0 transcription/editorial wrapper) and Chinese Text Project (ctext.org). Neither source authentication nor rights clearance is claimed; all records remain strictly INERT / WITHHELD pending formal editorial and owner domain rulings.",
+  "governanceDisclaimer": "STRICTLY INERT / WITHHELD EXTERNAL CLASSICAL ACQUISITION ARTIFACT. Zero overlap with the 241-cell ledger, barred Tan Bien (OD-SRC-TB-01), barred Khoi/Viet Point 2 (OD-SUP-KV-01), quarantined sets, or released V3 units. Does not authorize release, publication, or runtime serving.",
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/supporting-948-canonical-classification.v1.json",
+      "lfSha256": "d71acd2dce7ab87fe0d4c4c07fbba687dc7b1f27887ae186e3b747daca1237fa"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidence-readiness-contract-and-241-ledger.v1.json",
+      "lfSha256": "e4db0ef1851cb262404fdd868e158021b2d6106055a1a765f0f2ee10db7d0d49"
+    }
+  ],
+  "accounting": {
+    "wave19StructuredPipelineCount": 290,
+    "wave19NoSourceCount": 465,
+    "wave19LocatorOnlyCount": 43,
+    "acquiredTotalRecords": 30,
+    "newEntriesFromNoSource": 26,
+    "upgradesFromLocatorOnly": 4,
+    "postWave20StructuredPipelineCount": 316,
+    "postWave20RemainingNoSourceCount": 439,
+    "postWave20RemainingLocatorOnlyCount": 39,
+    "overlapWithLedger241Count": 0,
+    "overlapWithBarredOrQuarantinedCount": 0,
+    "uniqueClassicalSourcesCount": 4,
+    "bySourceCounts": {
+      "EXT_ZWDSS_QUANSHU_JUAN2": 1,
+      "EXT_ZWDSS_QUANSHU_JUAN3": 2,
+      "EXT_WANLI_XU_DAOZANG_ZWDSS_1607": 25,
+      "EXT_ZWDSS_QUANSHU_JUAN1": 2
+    },
+    "bySchoolCounts": {
+      "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU": 5,
+      "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607": 25
+    }
+  },
+  "sourcesAcquired": [
+    {
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "provenanceNote": "Public-domain 1607 Ming Daoist Canon (Wanli Xu Daozang) primary text archived on Chinese Wikisource (CC-BY-SA 4.0 editorial/transcription wrapper) and ctext.org; formal B3 sourceAuthentication and rights clearance remain UNRESOLVED.",
+      "acquiredRecordCount": 25
+    },
+    {
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷一（維基文庫公開古籍文本）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "provenanceNote": "Public-domain Ming/Qing Ziwei Doushu Quanshu primary text archived on Chinese Wikisource (CC-BY-SA 4.0 editorial/transcription wrapper); formal B3 sourceAuthentication and rights clearance remain UNRESOLVED.",
+      "acquiredRecordCount": 2
+    },
+    {
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷二（維基文庫公開古籍文本）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "provenanceNote": "Public-domain Ming/Qing Ziwei Doushu Quanshu primary text archived on Chinese Wikisource (CC-BY-SA 4.0 editorial/transcription wrapper); formal B3 sourceAuthentication and rights clearance remain UNRESOLVED.",
+      "acquiredRecordCount": 1
+    },
+    {
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷三（維基文庫公開古籍文本）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "provenanceNote": "Public-domain Ming/Qing Ziwei Doushu Quanshu primary text archived on Chinese Wikisource (CC-BY-SA 4.0 editorial/transcription wrapper); formal B3 sourceAuthentication and rights clearance remain UNRESOLVED.",
+      "acquiredRecordCount": 2
+    }
+  ],
+  "records": [
+    {
+      "cell": "benh_phu:tat_ach",
+      "starId": "benh_phu",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+      "previousWave19SubBucket": "WAVE18_W3_LIMITED_HEADING_ONLY",
+      "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷二（維基文庫公開古籍文本）",
+      "chapterOrSection": "卷二·安十二宮太歲殺祿訣（博士十二神）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%BA%8C",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "病符帶疾耗退祖，伏兵官府口舌纏，生年坐守十二殺，方敢斷人禍福源。",
+      "classicalTextSha256": "8e8a39bc7776c993152bd5118ffe23b66af10da855b56f6be8707e5642063ca6",
+      "vietnameseTranslation": "Bệnh Phù chủ mang bệnh tật; Đại Hao làm hao tán cơ nghiệp tổ tiên; Phục Binh, Quan Phủ chủ khẩu thiệt quấn thân — xét mười hai thần sát sinh niên tọa thủ mới luận nguồn gốc họa phúc.",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "classicalSeatScope": "NATAL_YEAR_DOCTOR_12_GENERAL_DISEASE_LINK",
+        "requiresOwnerDomainRulingForPalaceSpecificity": true
+      },
+      "semanticExclusions": [
+        "NOT_UNCONDITIONAL_NATAL_STATIC_SEAT_WITHOUT_DOMAIN_RULING",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION",
+        "DO_NOT_CONFLATE_WITH_BARRED_TAN_BIEN_OR_KHOI_VIET_POINT2"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "benh_phu",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "benh_phu",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "quan_loc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "dia_vong:tat_ach",
+      "starId": "dia_vong",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷三（維基文庫公開古籍文本）",
+      "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "辰生人忌行辰年又忌行到辰限為天羅，又忌行到戌為地網，限遇此災晦疾厄之險，官非破財憂制連連矣。",
+      "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+      "vietnameseTranslation": "Hành hạn đến cung Tuất là Địa Võng, gặp hạn này có nguy cơ tai hối tật ách, quan phi phá tài, lo âu liên miên.",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "earthlyBranchSeat": "tuat",
+        "temporalScope": "LIMIT_OR_ANNUAL_TRANSIT_AT_XU",
+        "requiresOwnerDomainRulingForNatalStaticSeat": true
+      },
+      "semanticExclusions": [
+        "NOT_UNCONDITIONAL_NATAL_STATIC_SEAT_WITHOUT_DOMAIN_RULING",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION",
+        "DO_NOT_CONFLATE_WITH_BARRED_TAN_BIEN_OR_KHOI_VIET_POINT2"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "dia_vong",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "dia_vong",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "phu_the"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "hong_loan:no_boc",
+      "starId": "hong_loan",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "P0_RETRACTED_EXHAUSTED_ZERO_HITS",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮（參七妻妾宮）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。（七妻妾宮亦云：宜紅鸞天貴照臨，主有美貴之妻及奴婢。）",
+      "classicalTextSha256": "5d463f98682ac1ea23241ccb5e50249495caa7c91dd15b084c5fc6b47625045e",
+      "vietnameseTranslation": "Cung Nô Bộc: Hồng Loan hội cùng các cát tinh thì người dưới kính sợ, có nô bộc giúp việc.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "coStarsMentioned": [
+          "hong_loan",
+          "thien_quy"
+        ],
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "hong_loan",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "hong_loan",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "quan_loc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "kiep_sat:tai_bach",
+      "starId": "kiep_sat",
+      "palaceId": "tai_bach",
+      "previousWave19Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+      "previousWave19SubBucket": "WAVE18_W3_LIMITED_HEADING_ONLY",
+      "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷一（維基文庫公開古籍文本）",
+      "chapterOrSection": "卷一·斗數骨髓賦",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "先富後貧，只為運限逢劫殺。",
+      "classicalTextSha256": "b92eb7c6a7e0361d9cfcc86a1dd46153d73d9183aff605ab8e5347a58a23ff0a",
+      "vietnameseTranslation": "Trước giàu sau nghèo, chỉ vì vận hạn gặp Kiếp Sát.",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "conditions": {
+        "palaceScope": "tai_bach",
+        "temporalScope": "LIMIT_TRANSIT_WEALTH_REVERSAL",
+        "requiresOwnerDomainRulingForNatalStaticSeat": true
+      },
+      "semanticExclusions": [
+        "NOT_UNCONDITIONAL_NATAL_STATIC_SEAT_WITHOUT_DOMAIN_RULING",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION",
+        "DO_NOT_CONFLATE_WITH_BARRED_TAN_BIEN_OR_KHOI_VIET_POINT2"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "kiep_sat",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "kiep_sat",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tu_tuc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_dieu:no_boc",
+      "starId": "thien_dieu",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：姚異須婢得力。",
+      "classicalTextSha256": "e29a04ebeebd941d615170822b399387057bbbacd6ee2801942d51fdd2db341a",
+      "vietnameseTranslation": "Cung Nô Bộc: Thiên Diêu cùng Thiên Dị đóng cung Nô Bộc chủ nữ tỳ/người giúp việc nữ đắc lực.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "coStarsMentioned": [
+          "thien_dieu",
+          "tian_yi"
+        ],
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_dieu",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_dieu",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_hinh:no_boc",
+      "starId": "thien_hinh",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：毛刑主凶惡意是然也。（歌訣亦云：若逢杖刃須得力，天刑毛頭奴僕無。）",
+      "classicalTextSha256": "15b88aa83c67dc320f539dae6d82abfbcb5a98bbff03df6cc631bbd5b26bfa8f",
+      "vietnameseTranslation": "Cung Nô Bộc: Thiên Hình gặp Mao Đầu chủ người dưới hung ác, dễ thiếu nô bộc đắc lực.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "coStarsMentioned": [
+          "thien_hinh",
+          "mao_tou"
+        ],
+        "polarity": "UNFAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hinh",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hinh",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_hu:huynh_de",
+      "starId": "thien_hu",
+      "palaceId": "huynh_de",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·三兄弟宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "三兄弟宮：天虛主喧爭多見刑。歌曰：兄弟宮中分貴賤，虛異刑姚不喜見。",
+      "classicalTextSha256": "2e4d6a79e967c7aa0b1d7fd9ef99d439ab8377cb66a3a5e40393d4ae885bbb47",
+      "vietnameseTranslation": "Cung Huynh Đệ: Thiên Hư chủ ồn ào tranh chấp, hay gặp hình khắc. Ca rằng: trong cung Huynh Đệ phân quý tiện, không ưa gặp Hư, Dị, Hình, Diêu.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "huynh_de",
+        "polarity": "UNFAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 13,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "huynh_de"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_hu:phu_the",
+      "starId": "thien_hu",
+      "palaceId": "phu_the",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·七妻妾宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "七妻妾宮：虛主剋害，宜遲免損。",
+      "classicalTextSha256": "b7ac6a11cef1713713f7df90f056ffaa1ed32a117d8998d2d377d6cd1bbd98e2",
+      "vietnameseTranslation": "Cung Phu Thê (Thê Thiếp): Thiên Hư chủ khắc hại hôn phối, nên kết hôn muộn để tránh tổn hại.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phu_the",
+        "polarity": "UNFAVOURABLE",
+        "mitigationClause": "LATE_MARRIAGE_MITIGATES_HARM",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "phu_the",
+          "actualPalaces": [
+            "phu_the"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "phu_the",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_hu:thien_di",
+      "starId": "thien_hu",
+      "palaceId": "thien_di",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·九遷移宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "九遷移宮：虛出祖外才益。歌曰：毛頭刑刃虛防盜，也作他鄉客鬼人。",
+      "classicalTextSha256": "8fb30079437fb13cca077d1fe9f1db5a1496067265e70c74f6b692fd82c77ae4",
+      "vietnameseTranslation": "Cung Thiên Di: Thiên Hư đơn thủ chủ rời quê ra ngoài có ích về tài năng/tài lợi; song nếu hội Mao Đầu, Thiên Hình, Thiên Nhận thì phòng trộm cướp, rủi ro nơi đất khách.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "thien_di",
+        "polarity": "CONDITIONAL_MIXED",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_hu",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_khong:tat_ach",
+      "starId": "thien_khong",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "八疾厄宮：紫虛貴壽姚毛空，異疾纏身，目手足之災，肺經喘滿。",
+      "classicalTextSha256": "e4fe2f987097b62f0be2e5dff6ace20c57fe8082ffcc092c27cb9a8210ce27d4",
+      "vietnameseTranslation": "Cung Tật Ách: Khi Thiên Không hội tạp sát tại cung Tật Ách, cổ thư cảnh báo dễ vướng bệnh lạ, tổn thương mắt hoặc tay chân, hay phế kinh suyễn mãn.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "polarity": "UNFAVOURABLE_WITH_MIXED_SHA",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "THIEN_KHONG_IS_NOT_HOUR_BASED_DIA_KHONG",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 15,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_khong",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_khong",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "menh"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_la:tat_ach",
+      "starId": "thien_la",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷三（維基文庫公開古籍文本）",
+      "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%89",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "辰生人忌行辰年又忌行到辰限為天羅，又忌行到戌為地網，限遇此災晦疾厄之險，官非破財憂制連連矣。",
+      "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+      "vietnameseTranslation": "Người tuổi Thìn kỵ gặp năm Thìn và kỵ hành hạn đến cung Thìn là Thiên La, gặp hạn này có nguy cơ tai hối tật ách, quan phi phá tài, lo âu liên miên.",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "earthlyBranchSeat": "thin",
+        "temporalScope": "LIMIT_OR_ANNUAL_TRANSIT_AT_CHEN",
+        "requiresOwnerDomainRulingForNatalStaticSeat": true
+      },
+      "semanticExclusions": [
+        "NOT_UNCONDITIONAL_NATAL_STATIC_SEAT_WITHOUT_DOMAIN_RULING",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION",
+        "DO_NOT_CONFLATE_WITH_BARRED_TAN_BIEN_OR_KHOI_VIET_POINT2"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_la",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_la",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "quan_loc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_ma:tat_ach",
+      "starId": "thien_ma",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+      "previousWave19SubBucket": "WAVE18_W3_LIMITED_HEADING_ONLY",
+      "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+      "sourceTitle": "《紫微斗數全書》",
+      "edition": "明·羅洪先序／清刻本《紫微斗數全書》卷一（維基文庫公開古籍文本）",
+      "chapterOrSection": "卷一·諸星問答論·問天馬星所主若何",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8/%E5%8D%B7%E4%B8%80",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "刑殺同宮謂之負屍馬；火星同宮謂之戰馬；日月同宮謂雌雄馬；逢空亡謂之死馬、亡馬；居絕死謂之死馬；遇陀羅謂之折足馬。以上犯此數者，俱主災病，流年值之依此斷。",
+      "classicalTextSha256": "28bf9c9a67bc1f01fad76615bd545614684e25a8d88bb94395a7d5f21e7d91c9",
+      "vietnameseTranslation": "Thiên Mã đồng cung với Hình Sát gọi là Phụ Thi Mã; đồng cung Hỏa Tinh gọi là Chiến Mã; gặp Không Vong gọi là Tử Mã, Vong Mã; cư đất Tuyệt/Tử gọi là Tử Mã; gặp Đà La gọi là Chiết Túc Mã. Phạm các cách trên đều chủ tai bệnh, lưu niên gặp cũng theo đó mà đoán.",
+      "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "coStarCondition": "WITH_XING_SHA_OR_HUO_OR_KONG_WANG_OR_TUO_LUO_OR_JUE_SI",
+        "temporalScope": "NATAL_OR_ANNUAL_TRANSIT",
+        "requiresOwnerDomainRulingForPalaceSpecificity": true
+      },
+      "semanticExclusions": [
+        "NOT_UNCONDITIONAL_NATAL_STATIC_SEAT_WITHOUT_DOMAIN_RULING",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION",
+        "DO_NOT_CONFLATE_WITH_BARRED_TAN_BIEN_OR_KHOI_VIET_POINT2"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_ma",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_ma",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:dien_trach",
+      "starId": "thien_phuc",
+      "palaceId": "dien_trach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·四田宅宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "四田宅宮：福庫福才，上奮發多惡剋父。",
+      "classicalTextSha256": "415f0be0d48b388bae8e14b171f90dbe6e54bdcfee8df4a6a8345c8412409b07",
+      "vietnameseTranslation": "Cung Điền Trạch: Thiên Phúc cùng Thiên Khố chủ tài sản phấn phát, song nếu gặp hung sát thì hay khắc cha.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "dien_trach",
+        "coStarsMentioned": [
+          "thien_phuc",
+          "tian_ku"
+        ],
+        "polarity": "MIXED",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 21,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:no_boc",
+      "starId": "thien_phuc",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。",
+      "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+      "vietnameseTranslation": "Cung Nô Bộc: Thiên Phúc đóng cung Nô Bộc cùng các tinh diệu tương ứng chủ người dưới kính phục, nghe lời.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:phu_mau",
+      "starId": "thien_phuc",
+      "palaceId": "phu_mau",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "十二相貌宮：福祿在高強宮，白手榮華富貴。",
+      "classicalTextSha256": "e6848c106d379782df768871994656db6954830f6df4ea82e97ccfc45ef18a17",
+      "vietnameseTranslation": "Cung Phụ Mẫu (Tướng Mạo): Thiên Phúc, Thiên Lộc ở cung cao cường chủ tự lập nên vinh hoa phú quý.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phu_mau",
+        "strengthRequirement": "HIGH_STRONG_PALACE",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:phuc_duc",
+      "starId": "thien_phuc",
+      "palaceId": "phuc_duc",
+      "previousWave19Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+      "previousWave19SubBucket": "WAVE18_W3_LIMITED_HEADING_ONLY",
+      "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·十一福德宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "十一福德宮：宜見福壽印吉星，更宜廟旺。福堅固。",
+      "classicalTextSha256": "a2c9c113412cff131efae3ef503f045b6c52f47bb9e5a2d7125c4cd7757e0eb6",
+      "vietnameseTranslation": "Cung Phúc Đức: Nên gặp các cát tinh Thiên Phúc, Thiên Thọ, Thiên Ấn, càng ưa miếu vượng; Thiên Phúc đóng cung Phúc Đức chủ phúc khí kiên cố.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phuc_duc",
+        "dignityPreference": "MIAO_OR_WANG",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 19,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:tat_ach",
+      "starId": "thien_phuc",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "八疾厄宮：姚異毛刑須帶疾，杖微福壽總無災。",
+      "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+      "vietnameseTranslation": "Cung Tật Ách: Diêu, Dị, Mao, Hình thì mang tật; còn Trượng, Tử Vi, Thiên Phúc, Thiên Thọ thì tổng thể ít tai ách.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_phuc:thien_di",
+      "starId": "thien_phuc",
+      "palaceId": "thien_di",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·九遷移宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "九遷移宮歌曰：天貴遊行遇貴頻，印薇福祿可相親。",
+      "classicalTextSha256": "4904324cc6642be5a64abbb1ef07235ec042387009b8b6926e3bfc6c5674fa3f",
+      "vietnameseTranslation": "Cung Thiên Di: Ca rằng Thiên Quý đi xa thường gặp quý nhân; Thiên Ấn, Tử Vi, Thiên Phúc, Thiên Lộc đều dễ thân cận cát tường nơi ngoài.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "thien_di",
+        "coStarsMentioned": [
+          "thien_quy",
+          "thien_phuc"
+        ],
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_phuc",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_quy:no_boc",
+      "starId": "thien_quy",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：貴印不宜私進走。",
+      "classicalTextSha256": "b98146a3f60d2d80f1cdc2e610ad8312313217efcaf1fd8cb0c9475ffab5738a",
+      "vietnameseTranslation": "Cung Nô Bộc: Thiên Quý, Thiên Ấn đóng cung Nô Bộc không nên để tôi tớ tự ý qua lại, dễ sinh điều bất tiện.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "coStarsMentioned": [
+          "thien_quy",
+          "tian_yin"
+        ],
+        "polarity": "CAUTIONARY",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 4,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_quy:phu_mau",
+      "starId": "thien_quy",
+      "palaceId": "phu_mau",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "十二相貌宮：見貴大吉。貴紅文美貌。",
+      "classicalTextSha256": "2e1709afd462ad031962284104f86410b6afb4ef3a7742b9c4edb3b8eba0ece3",
+      "vietnameseTranslation": "Cung Phụ Mẫu (Tướng Mạo): Gặp Thiên Quý thì đại cát; Thiên Quý, Hồng Loan, Văn Xương chủ tướng mạo đoan chính, đẹp đẽ.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phu_mau",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 4,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_quy:tat_ach",
+      "starId": "thien_quy",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "八疾厄宮：刑刃見之多疾病，天貴文昌可解饒。",
+      "classicalTextSha256": "7b3b92b347de5d47381ee205f5a37981e76b6b981efa7386321e93076f6644c0",
+      "vietnameseTranslation": "Cung Tật Ách: Gặp Thiên Hình, Thiên Nhận thì nhiều bệnh tật; có Thiên Quý, Văn Xương thì có thể hóa giải, giảm nhẹ.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "coStarsMentioned": [
+          "thien_quy",
+          "van_xuong"
+        ],
+        "polarity": "MITIGATING_FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 4,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_quy:thien_di",
+      "starId": "thien_quy",
+      "palaceId": "thien_di",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·九遷移宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "九遷移宮：貴出入得貴人力。歌曰：天貴遊行遇貴頻，印薇福祿可相親。",
+      "classicalTextSha256": "97b26564bc5333900f8e7e3e8596a812ba40480a248418f4706a3f5cbcc8de92",
+      "vietnameseTranslation": "Cung Thiên Di: Thiên Quý chủ xuất nhập được sức giúp của quý nhân; đi xa thường gặp quý nhân nâng đỡ.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "thien_di",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_quy",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:dien_trach",
+      "starId": "thien_tho",
+      "palaceId": "dien_trach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·四田宅宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "四田宅宮：壽平。",
+      "classicalTextSha256": "55e31b9a144ff866179c3a3da5b9694780f397cbb46215b274e96fac0cca212b",
+      "vietnameseTranslation": "Cung Điền Trạch: Thiên Thọ đóng cung Điền Trạch chủ điền sản bình ổn, không biến động thái quá.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "dien_trach",
+        "polarity": "NEUTRAL_STABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "dien_trach",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:huynh_de",
+      "starId": "thien_tho",
+      "palaceId": "huynh_de",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·三兄弟宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "三兄弟宮：天壽荊萼聯芳得壽。",
+      "classicalTextSha256": "e06f4c1593e09444878f52f9813455cdc45fd4d44152be329c8ac75a5283bf46",
+      "vietnameseTranslation": "Cung Huynh Đệ: Thiên Thọ chủ anh em hòa thuận cùng vinh hiển (kinh ngạc liên phương) và được trường thọ.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "huynh_de",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 11,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "huynh_de"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "huynh_de",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:no_boc",
+      "starId": "thien_tho",
+      "palaceId": "no_boc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。",
+      "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+      "vietnameseTranslation": "Cung Nô Bộc: Thiên Thọ đóng cung Nô Bộc cùng các tinh diệu tương ứng chủ người dưới kính nể, tuân phục.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "no_boc",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "no_boc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "no_boc",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:phu_mau",
+      "starId": "thien_tho",
+      "palaceId": "phu_mau",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "十二相貌宮：壽古貌。",
+      "classicalTextSha256": "f29a0063c5b1bfd8a1336a64c52b0f2c9c93b1056e969e07c12cc358ff90140d",
+      "vietnameseTranslation": "Cung Phụ Mẫu (Tướng Mạo): Thiên Thọ đóng cung Tướng Mạo chủ dung mạo cổ phác, chững chạc, già dặn.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phu_mau",
+        "polarity": "NEUTRAL_DESCRIPTIVE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 3,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "phu_mau",
+          "actualPalaces": [
+            "dien_trach"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:phuc_duc",
+      "starId": "thien_tho",
+      "palaceId": "phuc_duc",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·十一福德宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "十一福德宮：宜見福壽印吉星，更宜廟旺。紫壽紅一生衣食安康。",
+      "classicalTextSha256": "c3e2097997c4b482925b43755bf57e5b9b0050dfa71aaccc2f9c2268f48ad1fa",
+      "vietnameseTranslation": "Cung Phúc Đức: Nên gặp các cát tinh Thiên Phúc, Thiên Thọ, Thiên Ấn, càng ưa miếu vượng; Tử Vi, Thiên Thọ, Hồng Loan chủ trọn đời y thực an khang.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "phuc_duc",
+        "dignityPreference": "MIAO_OR_WANG",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 2,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "phuc_duc"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "phuc_duc",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:tai_bach",
+      "starId": "thien_tho",
+      "palaceId": "tai_bach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·二財帛宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "二財帛宮：紫微、紅鸞、天壽入廟旺臨財帛，俱富。",
+      "classicalTextSha256": "445d9b80db9e87ba860b1c7aa701b13fa5c25ee771bd827fcffbfc6c9c907657",
+      "vietnameseTranslation": "Cung Tài Bạch: Tử Vi, Hồng Loan, Thiên Thọ nhập miếu vượng lâm cung Tài Bạch thì đều chủ giàu có.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "tai_bach",
+        "dignityRequirement": "MIAO_OR_WANG",
+        "coStarsMentioned": [
+          "ziwei",
+          "hong_loan",
+          "thien_tho"
+        ],
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 2,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "tai_bach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "tai_bach",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:tat_ach",
+      "starId": "thien_tho",
+      "palaceId": "tat_ach",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "八疾厄宮：姚異毛刑須帶疾，杖微福壽總無災。",
+      "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+      "vietnameseTranslation": "Cung Tật Ách: Thiên Thọ đóng cung Tật Ách (cùng cát tinh như Thiên Phúc, Tử Vi) chủ bình an, ít tai bệnh.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "tat_ach",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 7,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "tat_ach"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "tat_ach",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    },
+    {
+      "cell": "thien_tho:thien_di",
+      "starId": "thien_tho",
+      "palaceId": "thien_di",
+      "previousWave19Category": "NO_SOURCE",
+      "previousWave19SubBucket": "EXHAUSTED_NO_SOURCE",
+      "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+      "publication": "WITHHELD",
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "sourceTitle": "《紫微斗數》（萬曆續道藏本）",
+      "edition": "明·萬曆三十五年（1607）《萬曆續道藏》刻本，署陳摶撰（維基文庫／中國哲學書電子化計劃公開古籍文本）",
+      "chapterOrSection": "卷一·九遷移宮",
+      "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+      "secondaryArchiveUrl": "https://ctext.org/",
+      "classicalText": "九遷移宮：壽出入外方吉利。",
+      "classicalTextSha256": "9a84b140a936cf3a579519d97ec1d0cd7e0ffa8e2e0c75c98c1a76cc4c20ffef",
+      "vietnameseTranslation": "Cung Thiên Di: Thiên Thọ chủ đi lại, xuất hành phương xa cát lợi, bình an.",
+      "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+      "conditions": {
+        "palaceScope": "thien_di",
+        "polarity": "FAVOURABLE",
+        "requiresSchoolReconciliationRuling": true
+      },
+      "semanticExclusions": [
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "witnesses": {
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 2,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "thien_di"
+          ],
+          "matchedTargetPalace": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 15,
+            "hour": 1,
+            "gender": 1
+          },
+          "calendarCertainty": "COMPUTED",
+          "starId": "thien_tho",
+          "expectedPalace": "thien_di",
+          "actualPalaces": [
+            "phu_mau"
+          ],
+          "matchedTargetPalace": false
+        }
+      }
+    }
+  ],
+  "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93"
+}
