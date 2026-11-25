@@ -143,15 +143,15 @@ export function verifySourceAndDomainReadiness({ delegation, repoState, actionRe
         });
     }
 
-    const rightsGateCleared = repoState?.gates?.rightsGateCleared !== false && !actionRequest?.unresolvedRightsGate;
-    const sourceExpertVerified = repoState?.gates?.expertVerified !== false && actionRequest?.expertVerified !== false;
+    const rightsGateCleared = repoState?.gates?.rightsGateCleared === true && !actionRequest?.unresolvedRightsGate;
+    const sourceExpertVerified = repoState?.gates?.expertVerified === true && actionRequest?.expertVerified !== false;
 
     return deepFreeze({
         v2GenesisSha256: V2_GENESIS_SHA256,
         contractReadiness,
         rightsGateCleared,
         sourceExpertVerified,
-        ready: contractReadiness.every((r) => r.registeredInContractsJs && r.contractDigestMatchesCanonical) && rightsGateCleared && sourceExpertVerified,
+        ready: contractReadiness.length > 0 && contractReadiness.every((r) => r.registeredInContractsJs && r.contractDigestMatchesCanonical) && rightsGateCleared && sourceExpertVerified,
     });
 }
 

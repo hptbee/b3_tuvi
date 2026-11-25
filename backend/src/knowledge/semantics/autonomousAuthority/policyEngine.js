@@ -788,9 +788,16 @@ export function evaluateAutonomousAction(options) {
         addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'Missing mandatory gates object in strict live mode');
     }
 
+    // Unknown source or rights status cannot authorize a public release. These
+    // flags alone are not proof of independently authenticated evidence.
+    if (actionRequest?.stage === 'PUBLIC_RELEASE' &&
+        (repoState?.gates?.rightsGateCleared !== true || repoState?.gates?.expertVerified !== true)) {
+        addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', 'Public release requires explicit source and rights gate status');
+    }
+
     // 15. Bounded Scope, Exclusions & Limits -> OWNER_REQUIRED (or HARD_BLOCK if attempting forced release/bypass)
     if (isObj(actionRequest)) {
-        const forceBypass = actionRequest.forceBypassScope === true || actionRequest.stage === 'PUBLIC_RELEASE' && actionRequest.allowOwnerEscalation !== true && (actionRequest.unresolvedRightsGate || actionRequest.expertVerified === false);
+        const forceBypass = actionRequest.forceBypassScope === true || actionRequest.stage === 'PUBLIC_RELEASE' && (actionRequest.unresolvedRightsGate || actionRequest.expertVerified === false);
         if (forceBypass) {
             addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', 'Cannot execute PUBLIC_RELEASE with unresolved rights gate or expertVerified: false');
         }

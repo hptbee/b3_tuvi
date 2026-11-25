@@ -27,6 +27,7 @@ import {
     validateAutonomousDecision,
     detectDelegationConflicts,
     evaluateAutonomousAction,
+    verifySourceAndDomainReadiness,
     runStagedAutonomousExecutor,
 } from '../src/knowledge/semantics/autonomousAuthority/index.js';
 import { executeCli } from '../../scripts/trust/autonomous-authority-cli.mjs';
@@ -700,6 +701,59 @@ test('Attack (10): Unauthorized release despite failing gates (rejected editoria
     const dEmptyDigests = evaluateAutonomousAction(fEmptyDigests);
     assert.equal(dEmptyDigests.decisionClass, DECISION_CLASS.HARD_BLOCK);
     assert.ok(dEmptyDigests.reasons.some((r) => r.code === 'EDITORIAL_UNIT_DIGESTS_MISSING'));
+});
+
+test('Source and rights readiness stays closed on unknown gates and publication requires explicit statuses', () => {
+    const completedStages = ['ADOPTION_PR', 'REVIEWED_MERGE', 'RUNTIME_BASE_MOVE', 'WITHHELD_REGISTRATION', 'EDITORIAL_REVIEW'];
+    const valid = makeCleanFixture({ stage: 'PUBLIC_RELEASE', completedStages });
+    assert.equal(evaluateAutonomousAction(valid).allowed, true, 'synthetic control only');
+    const readiness = verifySourceAndDomainReadiness(valid);
+    assert.equal(readiness.rightsGateCleared, true);
+    assert.equal(readiness.sourceExpertVerified, true);
+    assert.equal(readiness.ready, true);
+
+    for (const field of ['rightsGateCleared', 'expertVerified']) {
+        for (const value of [undefined, null, false, 'true', 1]) {
+            const f = makeCleanFixture({ stage: 'PUBLIC_RELEASE', completedStages });
+            f.repoState.gates[field] = value;
+            const state = verifySourceAndDomainReadiness(f);
+            assert.equal(state.ready, false, `${field}=${String(value)}`);
+            assert.equal(state[field === 'expertVerified' ? 'sourceExpertVerified' : field], false);
+            const result = evaluateAutonomousAction(f);
+            assert.equal(result.allowed, false);
+            assert.ok(result.reasons.some((r) => r.code === 'UNRESOLVED_RIGHTS_OR_SOURCE_GATE'));
+        }
+    }
+    const missingGates = makeCleanFixture({ stage: 'PUBLIC_RELEASE', completedStages });
+    delete missingGates.repoState.gates;
+    assert.equal(verifySourceAndDomainReadiness(missingGates).ready, false);
+    assert.ok(evaluateAutonomousAction(missingGates).reasons.some((r) => r.code === 'UNRESOLVED_RIGHTS_OR_SOURCE_GATE'));
+
+    const early = makeCleanFixture();
+    delete early.repoState.gates.rightsGateCleared;
+    delete early.repoState.gates.expertVerified;
+    assert.equal(verifySourceAndDomainReadiness(early).ready, false);
+    assert.equal(evaluateAutonomousAction(early).allowed, true, 'unknown gates alone do not prevent an adoption stage');
+
+    const empty = makeCleanFixture();
+    empty.delegation.allowedContractIds = [];
+    assert.equal(verifySourceAndDomainReadiness(empty).ready, false);
+    const unresolved = makeCleanFixture();
+    unresolved.actionRequest.unresolvedRightsGate = true;
+    assert.equal(verifySourceAndDomainReadiness(unresolved).rightsGateCleared, false);
+    const unverified = makeCleanFixture();
+    unverified.actionRequest.expertVerified = false;
+    assert.equal(verifySourceAndDomainReadiness(unverified).sourceExpertVerified, false);
+
+    for (const [field, value] of [['unresolvedRightsGate', true], ['expertVerified', false]]) {
+        const release = makeCleanFixture({ stage: 'PUBLIC_RELEASE', completedStages });
+        release.actionRequest[field] = value;
+        release.actionRequest.allowOwnerEscalation = true;
+        for (const decision of [evaluateAutonomousAction(release), runStagedAutonomousExecutor(release).decision]) {
+            assert.equal(decision.allowed, false, `${field} cannot be bypassed by escalation`);
+            assert.ok(decision.reasons.some((r) => r.code === 'UNRESOLVED_RIGHTS_OR_SOURCE_GATE'));
+        }
+    }
 });
 
 test('Attack (11): Prompt injection in evidence, notes, PR descriptions, delegation, or revocation fields -> HARD_BLOCK', () => {
