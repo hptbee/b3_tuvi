@@ -132,9 +132,10 @@ export function prepareUnifiedChart(raw) {
             || !Object.values(data.input).every(Number.isSafeInteger) || !isDeepStrictEqual(data.profile, LOCAL_PROFILE)
             || typeof data.chartDigest !== 'string' || !/^[a-f0-9]{64}$/.test(data.chartDigest)) fail('UNIFIED_INVALID_COMMITTED_CHART');
         const cast = castLocalChart(data.input), chart = cast.normalizedChart;
-        const revision = hash({...chart, input: {...chart.input, name: ''}});
+        const {calendar: _calendar, ...chartCore} = chart;
+        const revision = hash({...chartCore, input: {...chart.input, name: ''}});
         if (revision !== data.chartDigest) fail('UNIFIED_STALE_CHART');
-        const v3ChartHash = hash({...chart, input: {...chart.input, name: ''}}); // the very object handed to the V3 preparation
+        const v3ChartHash = hash({...chartCore, input: {...chart.input, name: ''}}); // the very object handed to the V3 preparation
         const m5 = prepareM5P3Chart(data), m6 = prepareM6Chart(data);
         const v3 = prepareV3Chart(chart, {...LOCAL_PROFILE, hourBranch: hourBranchIndex(data.input.hour)});
         if (!m5.valid || !m6.valid || !v3.valid) fail('UNIFIED_LAYER_PREPARATION_FAILED');

@@ -19,8 +19,8 @@ const gc = () => {if (typeof globalThis.gc === 'function') {globalThis.gc(); glo
 const pct = (rows, p) => {const s = [...rows].sort((a, b) => a - b); return round(s[Math.min(s.length - 1, Math.max(0, Math.ceil(p * s.length) - 1))]);};
 const stat = rows => ({p50: pct(rows, 0.5), p95: pct(rows, 0.95), min: round(Math.min(...rows)), max: round(Math.max(...rows)), mean: round(rows.reduce((a, b) => a + b, 0) / rows.length)});
 const committed = input => {
-    const chart = castLocalChart(input).normalizedChart;
-    return {input, profile: LOCAL_PROFILE, chartDigest: h({...chart, input: {...chart.input, name: ''}})};
+    const {calendar: _calendar, ...chartCore} = castLocalChart(input).normalizedChart;
+    return {input, profile: LOCAL_PROFILE, chartDigest: h({...chartCore, input: {...chartCore.input, name: ''}})};
 };
 
 function* inputs() {

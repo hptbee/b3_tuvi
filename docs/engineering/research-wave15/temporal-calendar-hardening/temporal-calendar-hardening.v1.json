@@ -1,0 +1,188 @@
+{
+  "schema": "b3.wave15-temporal-calendar-hardening-report/1",
+  "wave": "anti3-wave15-workstream-b",
+  "versions": {
+    "temporalPilot": "b3.private-temporal-pilot/1",
+    "wholeChartPipeline": "b3.private-four-layer-chart-pipeline/1",
+    "m6EvidenceBridge": "b3.private-m6-evidence-bridge/1"
+  },
+  "governanceLocks": {
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "d2Activated": false,
+    "d4Activated": false,
+    "d5Activated": false,
+    "d7Activated": false,
+    "conventionResolvedSilently": false,
+    "datedEvents": "FORBIDDEN"
+  },
+  "summary": {
+    "ok": true,
+    "defect1TemporalCalendarUncertaintyPassed": true,
+    "defect2FutureBirthAndQueryBoundsPassed": true,
+    "defect3CrossLayerCalendarParityAndAnti1PatchPassed": true,
+    "boundaryDatesMatrixPassed": true,
+    "publicPrivateIsolationPassed": true,
+    "allGovernanceHoldsPreserved": true
+  },
+  "defect1TemporalPilotAndM7": {
+    "passed": true,
+    "lunarYearUncertainDatesTested": 4,
+    "lunarYearUncertainCases": [
+      {
+        "dateFields": {
+          "year": 2117,
+          "month": 2,
+          "day": 1
+        },
+        "pilotStatus": "UNRESOLVED",
+        "pilotReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "m7Status": "UNRESOLVED",
+        "m7ReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "datedEventProblemsCount": 0,
+        "outputAuditPassed": true,
+        "passed": true
+      },
+      {
+        "dateFields": {
+          "year": 2175,
+          "month": 1,
+          "day": 22
+        },
+        "pilotStatus": "UNRESOLVED",
+        "pilotReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "m7Status": "UNRESOLVED",
+        "m7ReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "datedEventProblemsCount": 0,
+        "outputAuditPassed": true,
+        "passed": true
+      },
+      {
+        "dateFields": {
+          "year": 2179,
+          "month": 2,
+          "day": 6
+        },
+        "pilotStatus": "UNRESOLVED",
+        "pilotReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "m7Status": "UNRESOLVED",
+        "m7ReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "datedEventProblemsCount": 0,
+        "outputAuditPassed": true,
+        "passed": true
+      },
+      {
+        "dateFields": {
+          "year": 2199,
+          "month": 1,
+          "day": 26
+        },
+        "pilotStatus": "UNRESOLVED",
+        "pilotReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "m7Status": "UNRESOLVED",
+        "m7ReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "datedEventProblemsCount": 0,
+        "outputAuditPassed": true,
+        "passed": true
+      }
+    ],
+    "hostileBirthGetterRejected": true,
+    "monthLevelUncertainNatalPassed": true,
+    "monthLevelUncertainViewPassed": true,
+    "yearLevelUncertainViewOnComputedNatalPassed": true
+  },
+  "defect2WholeChartFutureAndBounds": {
+    "passed": true,
+    "futureDefaultBirthCases": [
+      {
+        "birthDateFields": {
+          "year": 2040,
+          "month": 6,
+          "day": 15
+        },
+        "cucNumber": 6,
+        "pipelineOk": true,
+        "pipelineStatus": "EVALUATED_WITHHELD",
+        "pipelineReasonCode": null,
+        "threePlateOk": true,
+        "completenessOk": true,
+        "m7DefaultOk": true,
+        "passed": true
+      },
+      {
+        "birthDateFields": {
+          "year": 2099,
+          "month": 6,
+          "day": 15
+        },
+        "cucNumber": 6,
+        "pipelineOk": true,
+        "pipelineStatus": "EVALUATED_WITHHELD",
+        "pipelineReasonCode": null,
+        "threePlateOk": true,
+        "completenessOk": true,
+        "m7DefaultOk": true,
+        "passed": true
+      },
+      {
+        "birthDateFields": {
+          "year": 2190,
+          "month": 6,
+          "day": 15
+        },
+        "cucNumber": 5,
+        "pipelineOk": true,
+        "pipelineStatus": "EVALUATED_WITHHELD",
+        "pipelineReasonCode": null,
+        "threePlateOk": true,
+        "completenessOk": true,
+        "m7DefaultOk": true,
+        "passed": true
+      }
+    ],
+    "precedesBirthRejectedWithExplicitCode": true,
+    "preDaiVanRejectedWithExplicitCode": true,
+    "queryYearViewDateMismatchRejected": true,
+    "zeroNullReasonCodeOnFailure": true
+  },
+  "defect3CalendarParityAndHandoff": {
+    "passed": true,
+    "privateLayerCalendarCertaintyParityPassed": true,
+    "nonPlainCalendarRejected": true,
+    "m6V3RuntimeNullParityPassed": true,
+    "anti1HandoffPatchVerification": {
+      "ok": true,
+      "patchPath": "docs/engineering/research-wave15/anti1-calendar-certainty-handoff/anti1-calendar-certainty-propagation.patch",
+      "targets": [
+        "backend/scripts/benchUnifiedEvidence.mjs",
+        "backend/scripts/benchmarkM5P3.mjs",
+        "backend/scripts/benchmarkM6Evidence.mjs",
+        "backend/src/knowledge/semantics/interpretationV3/natalCast.js",
+        "backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js",
+        "backend/src/knowledge/semantics/m5P3Adapter/index.js",
+        "backend/src/knowledge/semantics/m6Evidence/index.js",
+        "backend/src/knowledge/semantics/m6Successor/index.js",
+        "backend/test/helpers/m6Fixtures.mjs"
+      ],
+      "gitApplyClean": true,
+      "zeroHoldActivationVerified": true,
+      "lfOnlyVerified": true
+    }
+  },
+  "boundaryDatesMatrix": {
+    "passed": true,
+    "leapMonthDays1To14Vs15To30Verified": true,
+    "lateTiKeepSolarDateAndNonIntegerRejectionVerified": true,
+    "preTetVsTet2026Verified": true,
+    "utc7VsUtc8Year1984DisclosureVerified": true,
+    "missingBirthTimeHourUnknownRejected": true
+  },
+  "publicIsolation": {
+    "scannedFileCount": 469,
+    "privateImportViolationCount": 0,
+    "violations": [],
+    "isolated": true
+  },
+  "reportDigest": "f821dd310fe72ab236019dec7648259c0fb1dd352f3f2aeaaf65bb46dfa26e79"
+}

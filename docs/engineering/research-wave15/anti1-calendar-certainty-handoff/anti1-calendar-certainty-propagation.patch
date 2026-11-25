@@ -1,0 +1,135 @@
+diff --git a/backend/scripts/benchUnifiedEvidence.mjs b/backend/scripts/benchUnifiedEvidence.mjs
+index bdf703f67..50665310f 100644
+--- a/backend/scripts/benchUnifiedEvidence.mjs
++++ b/backend/scripts/benchUnifiedEvidence.mjs
+@@ -30,8 +30,8 @@ const time = fn => { const s = performance.now(), value = fn(); return {value, m
+ const canonical = x => x && typeof x === 'object' ? Array.isArray(x) ? x.map(canonical) : Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])])) : x;
+ const digestOf = x => sha(JSON.stringify(canonical(x)));
+ const committed = input => {
+-    const chart = castLocalChart(input).normalizedChart;
+-    return {input, profile: LOCAL_PROFILE, chartDigest: digestOf({...chart, input: {...chart.input, name: ''}})};
++    const {calendar: _calendar, ...chartCore} = castLocalChart(input).normalizedChart;
++    return {input, profile: LOCAL_PROFILE, chartDigest: digestOf({...chartCore, input: {...chartCore.input, name: ''}})};
+ };
+ 
+ // One pass over inputs in bounded batches. The running digest covers every DTO; the DTO itself is dropped at the end of its batch.
+diff --git a/backend/scripts/benchmarkM5P3.mjs b/backend/scripts/benchmarkM5P3.mjs
+index 1ccf27e5f..8d3c5c3b3 100644
+--- a/backend/scripts/benchmarkM5P3.mjs
++++ b/backend/scripts/benchmarkM5P3.mjs
+@@ -16,7 +16,8 @@ const maxRss=()=>process.resourceUsage().maxRSS*1024||null;
+ const sample={year:1984,month:4,day:15,hour:18,gender:1};
+ const chartDigest=chart=>{
+     const canonical=x=>x&&typeof x==='object'?Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+-    return hash(JSON.stringify(canonical({...chart,input:{...chart.input,name:''}})));
++    const {calendar:_calendar,...chartCore}=chart;
++    return hash(JSON.stringify(canonical({...chartCore,input:{...chart.input,name:''}})));
+ };
+ function* cohort(limit){
+     let count=0;
+diff --git a/backend/scripts/benchmarkM6Evidence.mjs b/backend/scripts/benchmarkM6Evidence.mjs
+index 72624d121..6f5b13c45 100644
+--- a/backend/scripts/benchmarkM6Evidence.mjs
++++ b/backend/scripts/benchmarkM6Evidence.mjs
+@@ -26,8 +26,8 @@ global.gc();await tick();const before=memory(),eventsBefore=gcEvents.length;let
+ const sample=()=>{const m=memory();peak.rss=Math.max(peak.rss,m.rss);peak.heapUsed=Math.max(peak.heapUsed,m.heapUsed);};
+ const reports=[];
+ for(const c of cases){
+-    const castStart=performance.now(),cast=castLocalChart(c.input),chart=cast.normalizedChart;
+-    const request={input:c.input,profile:LOCAL_PROFILE,chartDigest:hash({...chart,input:{...chart.input,name:''}})};
++    const castStart=performance.now(),cast=castLocalChart(c.input),{calendar:_calendar,...chartCore}=cast.normalizedChart;
++    const request={input:c.input,profile:LOCAL_PROFILE,chartDigest:hash({...chartCore,input:{...chartCore.input,name:''}})};
+     const castMs=performance.now()-castStart,t=performance.now(),prepared=prepareM6Chart(request);assert.equal(prepared.valid,true);
+     const preparationMs=performance.now()-t;
+     const aggregation=[],projection=[];let bytes=null,digest=null,counts=null,validationMs=null;
+diff --git a/backend/src/knowledge/semantics/interpretationV3/natalCast.js b/backend/src/knowledge/semantics/interpretationV3/natalCast.js
+index 901ed2e22..f7da42d62 100644
+--- a/backend/src/knowledge/semantics/interpretationV3/natalCast.js
++++ b/backend/src/knowledge/semantics/interpretationV3/natalCast.js
+@@ -1,5 +1,5 @@
+ // Canonical engine-only natal casting, shared by private preview and P2 verification.
+-import { convertB3 } from '../../../calendar/b3Calendar.js';
++import { convertB3, isB3LunarYearUncertain } from '../../../calendar/b3Calendar.js';
+ import { calculateTuVi } from '../../../engine/tuviRules.mjs';
+ import { normalizeChart } from '../../../engine/normalizeChart.js';
+ import { validateChartInput } from '../../../engine/chartInput.js';
+@@ -14,6 +14,8 @@ export function castLocalChart(input) {
+     if (!conversion.ok) throw Error('INVALID_CALENDAR_INPUT');
+     const l = conversion.lunar;
+     const tuviInfo = calculateTuVi(l.canIndex,l.chiIndex,l.lunarDay,l.lunarMonth,hourBranchIndex(hour),gender,l.isLeapMonth);
++    const normalized = normalizeChart({tuviInfo,lunarInfo:l,input:{name:'',day,month,year,hour,gender}});
++    const calendar = { ...conversion.calendar, lunarYearUncertain: isB3LunarYearUncertain({ day, month, year }) };
+     return { lunarInfo:l, calendar:conversion.calendar, tuviInfo,
+-        normalizedChart: normalizeChart({tuviInfo,lunarInfo:l,input:{name:'',day,month,year,hour,gender}}) };
++        normalizedChart: normalized.ok ? { ...normalized, calendar } : normalized };
+ }
+diff --git a/backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js b/backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js
+index 3e4fffcc6..99e11077d 100644
+--- a/backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js
++++ b/backend/src/knowledge/semantics/interpretationV3/preview/evaluate.js
+@@ -13,7 +13,8 @@ import { prepareV3Chart, evaluateV3Batch } from '../applicability.js';
+ const canonical = value => value && typeof value === 'object' ? Array.isArray(value) ? value.map(canonical)
+     : Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
+ export function chartDigest(chart) {
+-    return createHash('sha256').update(JSON.stringify(canonical({ ...chart, input: { ...chart.input, name: '' } }))).digest('hex');
++    const { calendar: _calendar, ...chartCore } = chart;
++    return createHash('sha256').update(JSON.stringify(canonical({ ...chartCore, input: { ...chart.input, name: '' } }))).digest('hex');
+ }
+ const metadata = new Set(['origin','originRef','ruleCode','evidence','conventions','withinConventions']);
+ const plain = node => node === null ? null : Object.fromEntries(Object.entries(node).filter(([k])=>!metadata.has(k)).map(([k,v]) =>
+diff --git a/backend/src/knowledge/semantics/m5P3Adapter/index.js b/backend/src/knowledge/semantics/m5P3Adapter/index.js
+index e47e06da6..61e572e04 100644
+--- a/backend/src/knowledge/semantics/m5P3Adapter/index.js
++++ b/backend/src/knowledge/semantics/m5P3Adapter/index.js
+@@ -81,7 +81,8 @@ export function prepareM5P3Chart(raw){
+             typeof data.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(data.chartDigest))fail('M5P3_INVALID_COMMITTED_CHART');
+         const cast=castLocalChart(data.input),chart=cast.normalizedChart;
+         // Same canonical digest convention as existing committed preview charts, without importing preview/P3/P4 consumers.
+-        const revision=hash({...chart,input:{...chart.input,name:''}});
++        const {calendar:_calendar,...chartCore}=chart;
++        const revision=hash({...chartCore,input:{...chart.input,name:''}});
+         if(revision!==data.chartDigest)fail('M5P3_STALE_CHART');
+         const prepared=prepareFormationChart({chart,provenance:{kind:'ENGINE_CAST'}});
+         if(!prepared.valid)fail('M5P3_INVALID_ENGINE_FACTS');
+diff --git a/backend/src/knowledge/semantics/m6Evidence/index.js b/backend/src/knowledge/semantics/m6Evidence/index.js
+index ee6c05c6c..39af10b3a 100644
+--- a/backend/src/knowledge/semantics/m6Evidence/index.js
++++ b/backend/src/knowledge/semantics/m6Evidence/index.js
+@@ -55,7 +55,8 @@ export function prepareM6Chart(raw){
+             !Object.values(input.input).every(Number.isSafeInteger)||!isDeepStrictEqual(input.profile,LOCAL_PROFILE)||
+             typeof input.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(input.chartDigest))fail('M6_INVALID_COMMITTED_CHART');
+         const cast=castLocalChart(input.input),chart=cast.normalizedChart;
+-        const revision=hash({...chart,input:{...chart.input,name:''}});
++        const {calendar:_calendar,...chartCore}=chart;
++        const revision=hash({...chartCore,input:{...chart.input,name:''}});
+         if(revision!==input.chartDigest)fail('M6_STALE_CHART');
+         const prepared=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(input.input.hour)});
+         if(!prepared.valid)fail('M6_CHART_PREPARATION_FAILED');
+diff --git a/backend/src/knowledge/semantics/m6Successor/index.js b/backend/src/knowledge/semantics/m6Successor/index.js
+index e3f39c7be..dbb0acada 100644
+--- a/backend/src/knowledge/semantics/m6Successor/index.js
++++ b/backend/src/knowledge/semantics/m6Successor/index.js
+@@ -106,7 +106,7 @@ export function prepareM6SuccessorChart(raw){
+         if(!exact(committed,['input','chartDigest','profile'])||!exact(committed.input,['day','month','year','hour','gender'])
+             ||!Object.values(committed.input).every(Number.isSafeInteger)||!isDeepStrictEqual(committed.profile,LOCAL_PROFILE)
+             ||typeof committed.chartDigest!=='string'||!/^[a-f0-9]{64}$/.test(committed.chartDigest))fail('M6V2_INVALID_COMMITTED_CHART');
+-        const cast=castLocalChart(committed.input),chart=cast.normalizedChart,revision=digest({...chart,input:{...chart.input,name:''}});
++        const cast=castLocalChart(committed.input),chart=cast.normalizedChart,{calendar:_calendar,...chartCore}=chart,revision=digest({...chartCore,input:{...chart.input,name:''}});
+         if(revision!==committed.chartDigest)fail('M6V2_STALE_CHART');
+         const p2=prepareV3Chart(chart,{...LOCAL_PROFILE,hourBranch:hourBranchIndex(committed.input.hour)});
+         const legacy=prepareM6Chart(committed),m5=prepareM5P3Chart(committed);
+diff --git a/backend/test/helpers/m6Fixtures.mjs b/backend/test/helpers/m6Fixtures.mjs
+index e0ab9732b..c76169f9f 100644
+--- a/backend/test/helpers/m6Fixtures.mjs
++++ b/backend/test/helpers/m6Fixtures.mjs
+@@ -6,8 +6,8 @@ export const REF001=Object.freeze({year:1993,month:3,day:10,hour:12,gender:1});
+ const canonical=x=>x&&typeof x==='object'?Array.isArray(x)?x.map(canonical):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+ export const digest=x=>createHash('sha256').update(JSON.stringify(canonical(x))).digest('hex');
+ export function committed(input=REF001){
+-    const cast=castLocalChart(input),chart=cast.normalizedChart;
+-    return {cast,request:{input,profile:LOCAL_PROFILE,chartDigest:digest({...chart,input:{...chart.input,name:''}})}};
++    const cast=castLocalChart(input),{calendar:_calendar,...chartCore}=cast.normalizedChart;
++    return {cast,request:{input,profile:LOCAL_PROFILE,chartDigest:digest({...chartCore,input:{...chartCore.input,name:''}})}};
+ }
+ export function fixture(runtime,input=REF001){
+     const f=committed(input),prepared=prepareM6Chart(f.request);

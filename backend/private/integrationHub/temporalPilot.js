@@ -260,14 +260,14 @@ function closedPilotFailure(status, reasonCode, extra = {}) {
 
 function validatePilotNatalInput(rawInput) {
   if (rawInput === null || typeof rawInput !== 'object' || types.isProxy(rawInput) || Array.isArray(rawInput)) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   if (hasHostileOwnDescriptors(rawInput)) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   const snap = snapshotData(rawInput, { nodes: 32, depth: 3, keys: 10, string: 64 });
   if (!snap.ok || !exactKeys(snap.value, ['day', 'month', 'year', 'hour', 'gender'])) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   const { day, month, year, hour, gender } = snap.value;
   if (
@@ -276,17 +276,60 @@ function validatePilotNatalInput(rawInput) {
     hour < 0 ||
     hour > 23
   ) {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
+  }
+  const natalConv = convertB3({ day, month, year });
+  if (!natalConv.ok) {
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
   try {
     const cast = castLocalChart(snap.value);
     const chart = cast?.normalizedChart;
     if (!chart?.ok || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-      return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+      return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
     }
-    return { ok: true, input: snap.value, chart, digest: chartDigest(chart) };
+    const { calendar: _chartCalendar, ...chartCore } = chart;
+    const digest = chartDigest(chartCore);
+    if (isB3LunarYearUncertain({ day, month, year }) || chart.calendar?.lunarYearUncertain === true) {
+      return {
+        ok: false,
+        status: 'UNRESOLVED',
+        reasonCode: 'LUNAR_YEAR_BOUNDARY_UNCERTAIN',
+        chartDigest: digest,
+        calendarUncertainty: {
+          scope: 'NATAL_BIRTH_DATE',
+          convention: natalConv.calendar?.convention ?? chart.calendar?.convention ?? 'B3_VIETNAMESE_UTC7_V1',
+          certainty: natalConv.calendar?.certainty ?? chart.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
+          lunarYearUncertain: true,
+          reason: natalConv.calendar?.reason ?? chart.calendar?.reason ?? 'NEW_MOON_NEAR_LOCAL_MIDNIGHT',
+          conventionResolvedSilently: false,
+          dateFields: { year, month, day },
+        },
+      };
+    }
+    if (
+      natalConv.calendar?.certainty !== 'COMPUTED' ||
+      (chart.calendar?.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED')
+    ) {
+      return {
+        ok: false,
+        status: 'UNRESOLVED',
+        reasonCode: 'NOT_EVALUABLE_CALENDAR',
+        chartDigest: digest,
+        calendarUncertainty: {
+          scope: 'NATAL_BIRTH_DATE',
+          convention: natalConv.calendar?.convention ?? chart.calendar?.convention ?? 'B3_VIETNAMESE_UTC7_V1',
+          certainty: natalConv.calendar?.certainty ?? chart.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
+          lunarYearUncertain: false,
+          reason: natalConv.calendar?.reason ?? chart.calendar?.reason ?? null,
+          conventionResolvedSilently: false,
+          dateFields: { year, month, day },
+        },
+      };
+    }
+    return { ok: true, input: snap.value, chart, digest };
   } catch {
-    return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
+    return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT' };
   }
 }
 
@@ -791,7 +834,7 @@ function buildStage2DaiVanPointer(input, chart, effectiveNominalAge) {
     effectiveNominalAge !== undefined ? { nominalAge: effectiveNominalAge } : undefined,
   );
   if (!daiVanEval.ok) {
-    return { ok: false, reasonCode: daiVanEval.reasonCode };
+    return { ok: false, status: daiVanEval.status ?? 'BLOCKED', reasonCode: daiVanEval.reasonCode };
   }
 
   const menhPalace = chart.palaces.find((p) => p.functionId === 'menh');
@@ -1251,11 +1294,16 @@ function buildStage4ProfileTransformations(
     return { ok: false, reasonCode: threePlateRes.reasonCode };
   }
 
-  const authorityInspection = validateTemporalPhiTinhAuthority({
-    authority: pilotOpts.rawCapability,
-    input,
-    viewDate,
-  });
+  const viewDateIsYearUncertain = isB3LunarYearUncertain(viewDate);
+  const authorityInspection = validateTemporalPhiTinhAuthority(
+    viewDateIsYearUncertain
+      ? { authority: pilotOpts.rawCapability }
+      : {
+          authority: pilotOpts.rawCapability,
+          input,
+          viewDate,
+        },
+  );
   if (!authorityInspection.ok) {
     return { ok: false, reasonCode: authorityInspection.reasonCode };
   }
@@ -1478,7 +1526,19 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
 
   const natalRes = validatePilotNatalInput(birthInput);
   if (!natalRes.ok) {
-    return closedPilotFailure('BLOCKED', natalRes.reasonCode);
+    const failRes = closedPilotFailure(
+      natalRes.status ?? 'BLOCKED',
+      natalRes.reasonCode,
+      {
+        ...(natalRes.chartDigest ? { chartDigest: natalRes.chartDigest } : {}),
+        ...(natalRes.calendarUncertainty ? { calendarUncertainty: natalRes.calendarUncertainty } : {}),
+      },
+    );
+    const failAudit = auditTemporalThreePlateOutput(failRes);
+    if (!failAudit.ok) {
+      return closedPilotFailure('BLOCKED', 'OUTPUT_AUDIT_FAILED');
+    }
+    return failRes;
   }
 
   const queryRes = validatePilotQueryContext(queryContext);
@@ -1488,6 +1548,34 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
 
   const { input, chart, digest } = natalRes;
   const { viewDate, conversion } = queryRes;
+
+  // Enforce fail-closed gating when viewing date is month-level BOUNDARY_UNCERTAIN (e.g. 1967-07-07)
+  // before building any Three-Plate or stage envelope. Year-level uncertain viewDate (e.g. 2117-02-01)
+  // on a COMPUTED natal chart preserves Stage 1-2 natal/Dai Van pointers while Stage 3-4 short-circuit
+  // to UNRESOLVED / CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN with inertThreePlateOverlay: null.
+  if (!queryRes.yearUncertain && conversion.calendar?.certainty !== 'COMPUTED') {
+    const viewFailRes = closedPilotFailure('UNRESOLVED', 'NOT_EVALUABLE_CALENDAR', {
+      chartDigest: digest,
+      view: {
+        date: viewDate,
+        calendarYearCertainty: conversion.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
+      },
+      calendarUncertainty: {
+        scope: 'VIEW_DATE',
+        convention: conversion.calendar?.convention ?? 'B3_VIETNAMESE_UTC7_V1',
+        certainty: conversion.calendar?.certainty ?? 'BOUNDARY_UNCERTAIN',
+        lunarYearUncertain: false,
+        reason: conversion.calendar?.reason ?? null,
+        conventionResolvedSilently: false,
+        dateFields: { year: viewDate.year, month: viewDate.month, day: viewDate.day },
+      },
+    });
+    const viewFailAudit = auditTemporalThreePlateOutput(viewFailRes);
+    if (!viewFailAudit.ok) {
+      return closedPilotFailure('BLOCKED', 'OUTPUT_AUDIT_FAILED');
+    }
+    return viewFailRes;
+  }
 
   if (conversion.lunar.lunarYear < chart.lunar.lunarYear) {
     return closedPilotFailure('BLOCKED', 'VIEW_DATE_BEFORE_NATAL_YEAR', {
@@ -1514,7 +1602,7 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
   // Stage 2: Đại Vận Structural Pointer
   const stage2Res = buildStage2DaiVanPointer(input, chart, effectiveNominalAge);
   if (!stage2Res.ok) {
-    return closedPilotFailure('BLOCKED', stage2Res.reasonCode);
+    return closedPilotFailure(stage2Res.status ?? 'BLOCKED', stage2Res.reasonCode);
   }
 
   // Stage 3: Lưu Niên & Tiểu Vận Structural Pointer
@@ -1527,7 +1615,7 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
     optsRes,
   );
   if (!stage3Res.ok) {
-    return closedPilotFailure('BLOCKED', stage3Res.reasonCode);
+    return closedPilotFailure(stage3Res.status ?? 'BLOCKED', stage3Res.reasonCode);
   }
 
   // Stage 4: Profile-Specific Transformations & Three-Plate Overlay
@@ -1541,7 +1629,7 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
     optsRes,
   );
   if (!stage4Res.ok) {
-    return closedPilotFailure('BLOCKED', stage4Res.reasonCode);
+    return closedPilotFailure(stage4Res.status ?? 'BLOCKED', stage4Res.reasonCode);
   }
 
   // Stage 5: Unresolved Decision Boundaries
@@ -1845,7 +1933,7 @@ export const M7_HARD_PREDICTION_LOCKS = deepFreeze({
   numericalScoring: 'FORBIDDEN',
 });
 
-function closedM7VerificationFailure(status, reasonCode, rejectedRequests = []) {
+function closedM7VerificationFailure(status, reasonCode, rejectedRequests = [], extra = {}) {
   return deepFreeze({
     ok: false,
     schemaVersion: TEMPORAL_PILOT_VERSION,
@@ -1867,6 +1955,7 @@ function closedM7VerificationFailure(status, reasonCode, rejectedRequests = []) 
     fiveTemporalLayers: null,
     schoolConventionSeparation: null,
     threePlateOverlay: null,
+    ...extra,
   });
 }
 
@@ -1921,11 +2010,46 @@ function extractM7OptionsAndRejectedRequests(rawOptions) {
   };
 }
 
-function normalizeM7QueryContext(rawQueryContext) {
+function resolveDefaultM7ViewDate(rawBirthInput) {
+  let birthYear = null;
+  if (
+    rawBirthInput !== null &&
+    typeof rawBirthInput === 'object' &&
+    !types.isProxy(rawBirthInput) &&
+    !Array.isArray(rawBirthInput) &&
+    !hasHostileOwnDescriptors(rawBirthInput)
+  ) {
+    const yearDesc = Object.getOwnPropertyDescriptor(rawBirthInput, 'year');
+    if (
+      yearDesc &&
+      yearDesc.enumerable &&
+      Object.hasOwn(yearDesc, 'value') &&
+      yearDesc.get === undefined &&
+      yearDesc.set === undefined &&
+      Number.isSafeInteger(yearDesc.value)
+    ) {
+      birthYear = yearDesc.value;
+    }
+  }
+  if (birthYear === null || birthYear <= 2020) {
+    return { day: 1, month: 6, year: 2026 };
+  }
+  const targetYear = Math.min(2199, Math.max(2026, birthYear + 6));
+  for (let day = 15; day <= 25; day += 1) {
+    const candidate = { day, month: 6, year: targetYear };
+    const conv = convertB3(candidate);
+    if (conv.ok && conv.calendar?.certainty === 'COMPUTED' && !isB3LunarYearUncertain(candidate)) {
+      return candidate;
+    }
+  }
+  return { day: 15, month: 6, year: targetYear };
+}
+
+function normalizeM7QueryContext(rawQueryContext, rawBirthInput = null) {
   if (rawQueryContext === undefined) {
     return {
       ok: true,
-      cleanQueryContext: { viewDate: { day: 1, month: 6, year: 2026 } },
+      cleanQueryContext: { viewDate: resolveDefaultM7ViewDate(rawBirthInput) },
       rejectedFromQuery: [],
     };
   }
@@ -1945,7 +2069,7 @@ function normalizeM7QueryContext(rawQueryContext) {
   if (ownKeys.length === 0) {
     return {
       ok: true,
-      cleanQueryContext: { viewDate: { day: 1, month: 6, year: 2026 } },
+      cleanQueryContext: { viewDate: resolveDefaultM7ViewDate(rawBirthInput) },
       rejectedFromQuery: [],
     };
   }
@@ -1980,7 +2104,7 @@ function normalizeM7QueryContext(rawQueryContext) {
   }
 
   if (Object.keys(cleanQueryContext).length === 0) {
-    cleanQueryContext.viewDate = { day: 1, month: 6, year: 2026 };
+    cleanQueryContext.viewDate = resolveDefaultM7ViewDate(rawBirthInput);
   }
 
   return {
@@ -2088,7 +2212,7 @@ export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext
   if (!optCheck.ok) {
     return closedM7VerificationFailure('BLOCKED', optCheck.reasonCode);
   }
-  const queryCheck = normalizeM7QueryContext(queryContext);
+  const queryCheck = normalizeM7QueryContext(queryContext, birthInput);
   if (!queryCheck.ok) {
     return closedM7VerificationFailure('BLOCKED', queryCheck.reasonCode, optCheck.rejectedRequests);
   }
@@ -2101,7 +2225,21 @@ export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext
     optCheck.cleanOptions,
   );
   if (!pilotRes.ok) {
-    return closedM7VerificationFailure(pilotRes.status, pilotRes.reasonCode, rejectedRequests);
+    const m7Fail = closedM7VerificationFailure(
+      pilotRes.status ?? 'BLOCKED',
+      pilotRes.reasonCode,
+      rejectedRequests,
+      {
+        ...(pilotRes.chartDigest ? { chartDigest: pilotRes.chartDigest } : {}),
+        ...(pilotRes.view ? { view: pilotRes.view } : {}),
+        ...(pilotRes.calendarUncertainty ? { calendarUncertainty: pilotRes.calendarUncertainty } : {}),
+      },
+    );
+    const m7FailAudit = auditTemporalThreePlateOutput(m7Fail);
+    if (!m7FailAudit.ok) {
+      return closedM7VerificationFailure('BLOCKED', 'OUTPUT_AUDIT_FAILED', rejectedRequests);
+    }
+    return m7Fail;
   }
 
   const {
@@ -2364,4 +2502,6 @@ export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext
 
   return result;
 }
+
+export const evaluateM7TemporalVerification = verifyM7TemporalAuthorityAndConventions;
 
