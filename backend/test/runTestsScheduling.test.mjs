@@ -10,6 +10,19 @@ import { createExecutionEvidence, validateExecutionEvidence } from '../scripts/t
 const registry = [...unitTests, ...integrationTests];
 const sorted = (list) => [...list].sort();
 
+test('authority and private multi-plate regressions are registered exactly once in their intended suites', () => {
+    const expected = [
+        ['test/autonomousAuthorityFramework.test.mjs', unitTests],
+        ['test/autonomousAuthorityProduction.test.mjs', integrationTests],
+        ['test/wave20AdvancedEngines.test.mjs', integrationTests],
+        ['test/multiPlatePipelineDiagnostic.test.mjs', integrationTests],
+    ];
+    for (const [file, suite] of expected) {
+        assert.equal(suite.filter((item) => item === file).length, 1, `${file} must appear in its intended suite`);
+        assert.equal(registry.filter((item) => item === file).length, 1, `${file} must run exactly once overall`);
+    }
+});
+
 test('ordering is a permutation: no file added, dropped or duplicated, duplicates keep their occurrences', () => {
     const list = ['a', 'b', 'c', 'd', 'a'];
     const ordered = orderByDuration(list, { a: 5, b: 50, c: 1 });
