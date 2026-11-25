@@ -13,6 +13,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import * as authorityApi from '../src/knowledge/semantics/autonomousAuthority/index.js';
 import {
     AUTONOMOUS_AUDIT_RECEIPT_SCHEMA,
     CANONICAL_OWNER_HANDLE,
@@ -35,13 +36,18 @@ import {
     deriveTrustedRepoState,
     discoverEligibleCandidatesFromArtifacts,
     executeAuthenticatedStage,
+    getCanonicalProductionAdapters,
+    isCanonicalProductionAdapter,
     matchesPathRule,
     revalidateLiveHeadBeforeExecution,
     validateEditorialReceipt,
     validateGateEvidenceRecord,
     validateVerifierReceipt,
     verifyAppendOnlyAuditChain,
+    verifyGitHubMergePostcondition,
+    verifyGitHubPrPostcondition,
 } from '../src/knowledge/semantics/autonomousAuthority/index.js';
+import { executeCli } from '../../scripts/trust/autonomous-authority-cli.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '../..');
@@ -559,6 +565,217 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             const crossDel = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir, expectedDelegationId: delegation.delegationId });
             assert.equal(crossDel.valid, false);
             assert.ok(crossDel.problems.some((p) => p.startsWith('CROSS_DELEGATION_AUDIT_REPLAY')));
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('7. Wave 20 Completion (A1–A6): authentic Owner commit discovery, closed production adapters, strict issuer/repo/scope receipts, real PR/merge postcondition verifiers, and production CLI modes', () => {
+        // A1: Live repo derives authentic ancestor Owner commits from origin/main:docs/planning/adoption/v2/
+        const liveState = deriveTrustedRepoState({
+            repoRoot: REPO_ROOT,
+            delegationPath: 'docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json',
+            stage: 'ADOPTION_PR',
+        });
+        assert.equal(liveState.remoteRepositoryVerified, true);
+        assert.equal(liveState.delegationPinnedOnTrustedBase, false);
+        assert.ok(liveState.trustedOwnerCommitShas.length >= 1, 'Expected authentic committed AUTHORITY_V2 Owner commit SHAs on origin/main');
+        for (const sha of liveState.trustedOwnerCommitShas) {
+            assert.match(sha, /^[0-9a-f]{40}$/);
+        }
+
+        // A2: createCanonicalProductionAdapter is NOT exported publicly; built-in adapters are branded & frozen
+        assert.equal('createCanonicalProductionAdapter' in authorityApi, false);
+        const builtIns = getCanonicalProductionAdapters();
+        assert.equal(Object.isFrozen(builtIns), true);
+        assert.equal(isCanonicalProductionAdapter(builtIns.stageMaterializer), true);
+        assert.equal(isCanonicalProductionAdapter(builtIns.prAdapter), true);
+        assert.equal(isCanonicalProductionAdapter(builtIns.mergeAdapter), true);
+        assert.equal(isCanonicalProductionAdapter(() => []), false);
+
+        // A3: Strict issuer registry + mandatory repository + mandatory verificationScope
+        const { dir, headSha } = makeTempGitRepo('b3-auth-w20-');
+        try {
+            const vBaseNoRepo = {
+                schema: INDEPENDENT_VERIFIER_RECEIPT_SCHEMA,
+                verifierId: 'verifier-agent-1',
+                verdict: 'PASS',
+                verifiedHeadSha: headSha,
+            };
+            const vStrictFail = validateVerifierReceipt(
+                { ...vBaseNoRepo, receiptDigest: canonicalDigest(vBaseNoRepo) },
+                { strictIssuerRegistry: true, expectedHeadSha: headSha }
+            );
+            assert.equal(vStrictFail.valid, false);
+            assert.ok(vStrictFail.problems.includes('VERIFIER_REGISTRY_MISSING'));
+            assert.ok(vStrictFail.problems.includes('REPOSITORY_MISSING_OR_MISMATCH:undefined'));
+            assert.ok(vStrictFail.problems.includes('MISSING_VERIFICATION_SCOPE'));
+
+            const vBaseFull = {
+                ...vBaseNoRepo,
+                repository: CANONICAL_REPOSITORY,
+                verificationScope: 'ADOPTION_PR:MDC-SUPBR/1',
+            };
+            const vStrictPass = validateVerifierReceipt(
+                { ...vBaseFull, receiptDigest: canonicalDigest(vBaseFull) },
+                { strictIssuerRegistry: true, expectedHeadSha: headSha, registeredVerifiers: ['verifier-agent-1'] }
+            );
+            assert.equal(vStrictPass.valid, true);
+
+            const eBaseNoRepo = {
+                schema: EDITORIAL_REVIEW_RECEIPT_SCHEMA,
+                reviewerId: 'gemini-4-carbon-high',
+                decision: 'APPROVE',
+                reviewedUnitDigests: ['c'.repeat(64)],
+            };
+            const eStrictFail = validateEditorialReceipt(
+                { ...eBaseNoRepo, receiptDigest: canonicalDigest(eBaseNoRepo) },
+                { strictIssuerRegistry: true }
+            );
+            assert.equal(eStrictFail.valid, false);
+            assert.ok(eStrictFail.problems.includes('EDITORIAL_REVIEWER_REGISTRY_MISSING'));
+            assert.ok(eStrictFail.problems.includes('REPOSITORY_MISSING_OR_MISMATCH:undefined'));
+
+            const gBase = {
+                schema: GATE_EVIDENCE_SCHEMA,
+                gateName: 'tests',
+                headSha,
+                exitCode: 0,
+                command: 'node --test',
+                issuerId: 'verifier-agent-1',
+            };
+            const gStrictFail = validateGateEvidenceRecord(
+                { ...gBase, evidenceDigest: canonicalDigest(gBase) },
+                { expectedGateName: 'tests', expectedHeadSha: headSha, strictIssuerRegistry: true }
+            );
+            assert.equal(gStrictFail.valid, false);
+            assert.ok(gStrictFail.problems.includes('GATE_ISSUER_REGISTRY_MISSING'));
+            assert.ok(gStrictFail.problems.includes('GATE_REPOSITORY_MISSING_OR_MISMATCH:undefined'));
+
+            // A4: Real PR & Merge postcondition verifiers
+            const goodPr = verifyGitHubPrPostcondition({
+                repoRoot: dir,
+                prNumber: 958,
+                expectedHeadSha: headSha,
+                ghRunner: () => ({
+                    number: 958,
+                    state: 'OPEN',
+                    headRefOid: headSha,
+                    headRefName: 'anti1/authority-adoption_pr',
+                    baseRefName: 'main',
+                    autoMergeRequest: null,
+                    url: 'https://github.com/hptbee/b3_tuvi/pull/958',
+                }),
+            });
+            assert.equal(goodPr.valid, true);
+            assert.equal(goodPr.enableAutoMerge, false);
+
+            const autoMergePr = verifyGitHubPrPostcondition({
+                repoRoot: dir,
+                prNumber: 958,
+                expectedHeadSha: headSha,
+                ghRunner: () => ({
+                    number: 958,
+                    state: 'OPEN',
+                    headRefOid: headSha,
+                    headRefName: 'anti1/authority-adoption_pr',
+                    baseRefName: 'main',
+                    autoMergeRequest: { enabledAt: '2026-11-25T00:00:00Z' },
+                }),
+            });
+            assert.equal(autoMergePr.valid, false);
+            assert.ok(autoMergePr.problems.includes('PR_AUTO_MERGE_ENABLED_FORBIDDEN'));
+
+            const goodMerge = verifyGitHubMergePostcondition({
+                repoRoot: dir,
+                prNumber: 958,
+                baseRef: 'main',
+                expectedHeadSha: headSha,
+                ghRunner: () => ({
+                    number: 958,
+                    state: 'MERGED',
+                    mergeCommit: { oid: headSha },
+                    headRefOid: headSha,
+                    baseRefName: 'main',
+                    autoMergeRequest: null,
+                }),
+            });
+            assert.equal(goodMerge.valid, true);
+            assert.equal(goodMerge.ancestorOfBase, true);
+
+            const bogusMerge = verifyGitHubMergePostcondition({
+                repoRoot: dir,
+                prNumber: 958,
+                baseRef: 'main',
+                ghRunner: () => ({
+                    number: 958,
+                    state: 'MERGED',
+                    mergeCommit: { oid: 'e'.repeat(40) },
+                    headRefOid: headSha,
+                    baseRefName: 'main',
+                    autoMergeRequest: null,
+                }),
+            });
+            assert.equal(bogusMerge.valid, false);
+            assert.ok(bogusMerge.problems.some((p) => p.startsWith('MERGE_COMMIT_NOT_ANCESTOR_OF_BASE')));
+
+            // A5: Production CLI modes (validate, audit, resume, execute fail-closed guards)
+            const delPath = 'docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json';
+            const valCli = executeCli(['--mode=validate', `--delegation=${delPath}`, `--repo-root=${REPO_ROOT}`]);
+            assert.equal(valCli.exitCode, 0);
+            assert.equal(valCli.output.isProposed, true);
+            assert.equal(valCli.output.canAutoExecute, false);
+            assert.ok(valCli.output.trustedOwnerCommitCount >= 1);
+
+            const auditCli = executeCli(['--mode=audit', `--delegation=${delPath}`, `--repo-root=${REPO_ROOT}`]);
+            assert.equal(auditCli.exitCode, 0);
+            assert.equal(auditCli.output.remoteRepositoryVerified, true);
+            assert.equal(auditCli.output.policyAudit.ownerEscalationRequired, true);
+
+            const resumeCli = executeCli(['--mode=resume', '--audit-dir=docs/engineering/authority-audit-empty', `--repo-root=${dir}`]);
+            assert.equal(resumeCli.exitCode, 0);
+            assert.equal(resumeCli.output.nextPendingStage, 'ADOPTION_PR');
+
+            const tempRevPath = path.join(dir, 'revocations.json');
+            fs.writeFileSync(
+                tempRevPath,
+                JSON.stringify({ schema: OWNER_REVOCATION_SCHEMA, repository: CANONICAL_REPOSITORY, updatedAt: '2026-11-25T00:00:00Z', revokedDelegationIds: [] }),
+                'utf8'
+            );
+
+            // execute without --confirm-live-production -> HARD_BLOCK
+            const noConfirmCli = executeCli([
+                '--mode=execute',
+                `--delegation=${delPath}`,
+                `--revocations=${tempRevPath}`,
+                `--repo-root=${REPO_ROOT}`,
+            ]);
+            assert.equal(noConfirmCli.exitCode, 1);
+            assert.equal(noConfirmCli.output.status, 'LIVE_PRODUCTION_CONFIRMATION_REQUIRED');
+
+            // execute with --now -> HARD_BLOCK (clock override forbidden in live execute)
+            const clockOverrideCli = executeCli([
+                '--mode=execute',
+                '--confirm-live-production',
+                '--now=2026-11-25T00:00:00Z',
+                `--delegation=${delPath}`,
+                `--revocations=${tempRevPath}`,
+                `--repo-root=${REPO_ROOT}`,
+            ]);
+            assert.equal(clockOverrideCli.exitCode, 1);
+            assert.equal(clockOverrideCli.output.status, 'CLOCK_OVERRIDE_FORBIDDEN_IN_LIVE_EXECUTE');
+
+            // execute with --confirm-live-production against live proposed delegation -> HARD_BLOCK (fail-closed)
+            const liveExecFail = executeCli([
+                '--mode=execute',
+                '--confirm-live-production',
+                `--delegation=${delPath}`,
+                `--revocations=${tempRevPath}`,
+                `--repo-root=${REPO_ROOT}`,
+            ]);
+            assert.equal(liveExecFail.exitCode, 1);
+            assert.equal(liveExecFail.output.productionAuthorityGranted, false);
+            assert.equal(liveExecFail.output.decisionClass, DECISION_CLASS.HARD_BLOCK);
         } finally {
             fs.rmSync(dir, { recursive: true, force: true });
         }

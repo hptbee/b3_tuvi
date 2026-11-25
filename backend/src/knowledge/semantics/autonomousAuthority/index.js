@@ -82,10 +82,10 @@ export {
     RISK_TIERS,
     STAGE_EXECUTION_REQUIREMENTS,
     auditB3ResearchMergePolicy,
-    createCanonicalProductionAdapter,
     deriveTrustedRepoState,
     discoverEligibleCandidatesFromArtifacts,
     executeAuthenticatedStage,
+    getCanonicalProductionAdapters,
     isCanonicalProductionAdapter,
     matchesPathRule,
     revalidateLiveHeadBeforeExecution,
@@ -93,4 +93,6 @@ export {
     validateGateEvidenceRecord,
     validateVerifierReceipt,
     verifyAppendOnlyAuditChain,
+    verifyGitHubMergePostcondition,
+    verifyGitHubPrPostcondition,
 } from './adapters.js';

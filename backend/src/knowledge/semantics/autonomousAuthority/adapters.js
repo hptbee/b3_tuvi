@@ -199,9 +199,10 @@ function assertSafeSubpath(repoRoot, relPath, label = 'PATH', { allowDotGit = fa
 }
 
 /**
- * Marks a trusted built-in production adapter so arbitrary caller callbacks are rejected in LIVE_PRODUCTION.
+ * Module-private helper to brand trusted built-in production adapters.
+ * Never exported publicly so external callers cannot self-brand arbitrary callbacks.
  */
-export function createCanonicalProductionAdapter(name, fn) {
+function brandCanonicalProductionAdapter(name, fn) {
     if (typeof fn !== 'function') {
         throw new Error('CANONICAL_ADAPTER_MUST_BE_FUNCTION');
     }
@@ -214,11 +215,207 @@ export function isCanonicalProductionAdapter(fn) {
     return typeof fn === 'function' && typeof fn[CANONICAL_ADAPTER_BRAND] === 'string';
 }
 
+function defaultGhPrView(repoRoot, prNumber, fields) {
+    const stdout = execFileSync(
+        'gh',
+        ['pr', 'view', String(prNumber), '--json', fields.join(',')],
+        { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+    ).trim();
+    return JSON.parse(stdout);
+}
+
 /**
- * Workstream B1: Validates an authenticated, independently verifiable gate evidence record.
+ * Workstream A4: Real GitHub PR postcondition verifier.
+ * Independently verifies PR existence, base branch, HEAD SHA, and that GitHub auto-merge is NOT enabled.
+ */
+export function verifyGitHubPrPostcondition({
+    repoRoot,
+    prNumber,
+    expectedHeadSha = null,
+    expectedBaseBranch = 'main',
+    ghRunner = null,
+} = {}) {
+    const problems = [];
+    if (!Number.isInteger(prNumber) || prNumber <= 0) {
+        return deepFreeze({
+            valid: false,
+            created: false,
+            prNumber: prNumber ?? null,
+            headSha: null,
+            enableAutoMerge: null,
+            problems: ['INVALID_PR_NUMBER'],
+        });
+    }
+    let pr;
+    try {
+        const runner = typeof ghRunner === 'function' ? ghRunner : defaultGhPrView;
+        pr = runner(repoRoot, prNumber, ['number', 'state', 'headRefOid', 'headRefName', 'baseRefName', 'autoMergeRequest', 'url']);
+    } catch (err) {
+        return deepFreeze({
+            valid: false,
+            created: false,
+            prNumber,
+            headSha: null,
+            enableAutoMerge: null,
+            problems: [`GH_PR_VIEW_FAILED:${err?.message ?? String(err)}`],
+        });
+    }
+    if (!isObj(pr) || pr.number !== prNumber) {
+        problems.push('PR_NUMBER_MISMATCH');
+    }
+    if (pr?.state !== 'OPEN' && pr?.state !== 'MERGED') {
+        problems.push(`PR_STATE_INVALID:${String(pr?.state)}`);
+    }
+    if (expectedBaseBranch && pr?.baseRefName !== expectedBaseBranch) {
+        problems.push(`PR_BASE_BRANCH_MISMATCH:${String(pr?.baseRefName)}`);
+    }
+    if (pr?.autoMergeRequest !== null && pr?.autoMergeRequest !== undefined) {
+        problems.push('PR_AUTO_MERGE_ENABLED_FORBIDDEN');
+    }
+    if (!SHA40_RE.test(String(pr?.headRefOid ?? ''))) {
+        problems.push('PR_HEAD_SHA_INVALID');
+    } else if (expectedHeadSha && pr.headRefOid !== expectedHeadSha) {
+        problems.push('PR_HEAD_SHA_MISMATCH');
+    }
+    const valid = problems.length === 0;
+    return deepFreeze({
+        valid,
+        created: valid,
+        prNumber,
+        state: pr?.state ?? null,
+        headSha: pr?.headRefOid ?? null,
+        headRefName: pr?.headRefName ?? null,
+        baseRefName: pr?.baseRefName ?? null,
+        enableAutoMerge: Boolean(pr?.autoMergeRequest),
+        url: pr?.url ?? null,
+        problems,
+    });
+}
+
+/**
+ * Workstream A4: Real GitHub + Git merge postcondition verifier.
+ * Independently verifies PR is MERGED, auto-merge was not enabled, and mergeCommit is an ancestor of baseRef.
+ */
+export function verifyGitHubMergePostcondition({
+    repoRoot,
+    prNumber,
+    baseRef = 'origin/main',
+    expectedHeadSha = null,
+    ghRunner = null,
+} = {}) {
+    const problems = [];
+    if (!Number.isInteger(prNumber) || prNumber <= 0) {
+        return deepFreeze({
+            valid: false,
+            merged: false,
+            prNumber: prNumber ?? null,
+            mergeCommitSha: null,
+            ancestorOfBase: false,
+            problems: ['INVALID_PR_NUMBER'],
+        });
+    }
+    let pr;
+    try {
+        const runner = typeof ghRunner === 'function' ? ghRunner : defaultGhPrView;
+        pr = runner(repoRoot, prNumber, ['number', 'state', 'mergeCommit', 'headRefOid', 'baseRefName', 'autoMergeRequest']);
+    } catch (err) {
+        return deepFreeze({
+            valid: false,
+            merged: false,
+            prNumber,
+            mergeCommitSha: null,
+            ancestorOfBase: false,
+            problems: [`GH_PR_VIEW_FAILED:${err?.message ?? String(err)}`],
+        });
+    }
+    if (!isObj(pr) || pr.number !== prNumber) {
+        problems.push('PR_NUMBER_MISMATCH');
+    }
+    if (pr?.state !== 'MERGED') {
+        problems.push(`PR_NOT_MERGED:${String(pr?.state)}`);
+    }
+    if (pr?.autoMergeRequest !== null && pr?.autoMergeRequest !== undefined) {
+        problems.push('PR_AUTO_MERGE_ENABLED_FORBIDDEN');
+    }
+    const mergeCommitSha = pr?.mergeCommit?.oid ?? null;
+    if (!SHA40_RE.test(String(mergeCommitSha ?? ''))) {
+        problems.push('MERGE_COMMIT_SHA_INVALID');
+    }
+    if (expectedHeadSha && pr?.headRefOid !== expectedHeadSha) {
+        problems.push('PR_HEAD_SHA_MISMATCH');
+    }
+    let ancestorOfBase = false;
+    if (SHA40_RE.test(String(mergeCommitSha ?? ''))) {
+        const anc = tryGit(resolve(repoRoot), ['merge-base', '--is-ancestor', mergeCommitSha, baseRef]);
+        ancestorOfBase = anc.ok;
+        if (!ancestorOfBase) {
+            problems.push(`MERGE_COMMIT_NOT_ANCESTOR_OF_BASE:${baseRef}`);
+        }
+    }
+    const valid = problems.length === 0;
+    return deepFreeze({
+        valid,
+        merged: valid,
+        prNumber,
+        mergeCommitSha,
+        headSha: pr?.headRefOid ?? null,
+        ancestorOfBase,
+        problems,
+    });
+}
+
+const CANONICAL_PRODUCTION_ADAPTERS = Object.freeze({
+    stageMaterializer: brandCanonicalProductionAdapter('canonical-stage-materializer', ({ stage, actionRequest }) => {
+        const allowedPatterns = STAGE_ALLOWED_PATH_PATTERNS[stage] ?? [];
+        if (allowedPatterns.length === 0) {
+            return [];
+        }
+        const proposed = Array.isArray(actionRequest?.proposedWrites) ? actionRequest.proposedWrites : [];
+        return proposed.map((item) => ({
+            path: String(item?.path ?? ''),
+            content: String(item?.content ?? ''),
+        }));
+    }),
+    prAdapter: brandCanonicalProductionAdapter('canonical-github-pr-verifier', ({ repoRoot, actionRequest }) => {
+        return verifyGitHubPrPostcondition({
+            repoRoot,
+            prNumber: actionRequest?.prNumber,
+            expectedHeadSha: actionRequest?.targetHeadSha ?? null,
+            expectedBaseBranch: 'main',
+        });
+    }),
+    mergeAdapter: brandCanonicalProductionAdapter('canonical-github-merge-verifier', ({ repoRoot, actionRequest }) => {
+        return verifyGitHubMergePostcondition({
+            repoRoot,
+            prNumber: actionRequest?.prNumber,
+            baseRef: 'origin/main',
+            expectedHeadSha: actionRequest?.targetHeadSha ?? null,
+        });
+    }),
+});
+
+/**
+ * Workstream A2: Closed accessor for built-in canonical production adapters.
+ */
+export function getCanonicalProductionAdapters() {
+    return CANONICAL_PRODUCTION_ADAPTERS;
+}
+
+/**
+ * Workstream B1 + A3: Validates an authenticated, independently verifiable gate evidence record.
  * Replaces caller-supplied boolean flags in LIVE_PRODUCTION.
  */
-export function validateGateEvidenceRecord(record, { expectedGateName, expectedHeadSha, proposerId = null } = {}) {
+export function validateGateEvidenceRecord(
+    record,
+    {
+        expectedGateName,
+        expectedHeadSha,
+        proposerId = null,
+        expectedRepository = CANONICAL_REPOSITORY,
+        trustedGateIssuers = null,
+        strictIssuerRegistry = false,
+    } = {}
+) {
     const problems = [];
     if (!isObj(record)) {
         return deepFreeze({ valid: false, problems: ['GATE_EVIDENCE_MISSING'] });
@@ -240,10 +437,28 @@ export function validateGateEvidenceRecord(record, { expectedGateName, expectedH
     } else if (expectedHeadSha && record.headSha !== expectedHeadSha) {
         problems.push('GATE_HEAD_SHA_MISMATCH');
     }
+    if (expectedRepository) {
+        if (strictIssuerRegistry && record.repository !== expectedRepository) {
+            problems.push(`GATE_REPOSITORY_MISSING_OR_MISMATCH:${String(record.repository)}`);
+        } else if (record.repository !== undefined && record.repository !== expectedRepository) {
+            problems.push(`GATE_REPOSITORY_MISMATCH:${String(record.repository)}`);
+        }
+    }
     if (typeof record.issuerId !== 'string' || !record.issuerId.trim()) {
         problems.push('GATE_ISSUER_MISSING');
-    } else if (proposerId && record.issuerId === proposerId) {
-        problems.push('GATE_SELF_ISSUED_FORBIDDEN');
+    } else {
+        if (proposerId && record.issuerId === proposerId) {
+            problems.push('GATE_SELF_ISSUED_FORBIDDEN');
+        }
+        if (strictIssuerRegistry) {
+            if (!Array.isArray(trustedGateIssuers) || trustedGateIssuers.length === 0) {
+                problems.push('GATE_ISSUER_REGISTRY_MISSING');
+            } else if (!trustedGateIssuers.includes(record.issuerId)) {
+                problems.push(`UNTRUSTED_GATE_ISSUER:${record.issuerId}`);
+            }
+        } else if (Array.isArray(trustedGateIssuers) && !trustedGateIssuers.includes(record.issuerId)) {
+            problems.push(`UNTRUSTED_GATE_ISSUER:${record.issuerId}`);
+        }
     }
     if (typeof record.evidenceDigest !== 'string' || !SHA256_RE.test(record.evidenceDigest)) {
         problems.push('GATE_EVIDENCE_DIGEST_MISSING');
@@ -335,7 +550,7 @@ export function auditB3ResearchMergePolicy({
 }
 
 /**
- * Workstream B2: Strict standalone validator for Independent Verifier Receipts.
+ * Workstream B2 + A3: Strict standalone validator for Independent Verifier Receipts.
  * Requires mandatory canonical receiptDigest, authentic issuer, exact repository/branch/HEAD, scope, and replay protection.
  */
 export function validateVerifierReceipt(
@@ -347,6 +562,7 @@ export function validateVerifierReceipt(
         expectedRepository = CANONICAL_REPOSITORY,
         registeredVerifiers = null,
         revokedReceiptDigests = null,
+        strictIssuerRegistry = false,
     } = {}
 ) {
     const problems = [];
@@ -358,6 +574,12 @@ export function validateVerifierReceipt(
     }
     if (typeof receipt.verifierId !== 'string' || !receipt.verifierId.trim()) {
         problems.push('MISSING_VERIFIER_ID');
+    } else if (strictIssuerRegistry) {
+        if (!Array.isArray(registeredVerifiers) || registeredVerifiers.length === 0) {
+            problems.push('VERIFIER_REGISTRY_MISSING');
+        } else if (!registeredVerifiers.includes(receipt.verifierId)) {
+            problems.push(`UNREGISTERED_VERIFIER:${receipt.verifierId}`);
+        }
     } else if (Array.isArray(registeredVerifiers) && !registeredVerifiers.includes(receipt.verifierId)) {
         problems.push(`UNREGISTERED_VERIFIER:${receipt.verifierId}`);
     }
@@ -367,8 +589,15 @@ export function validateVerifierReceipt(
     if (receipt.verdict !== 'PASS') {
         problems.push(`VERDICT_NOT_PASS:${String(receipt.verdict)}`);
     }
-    if (expectedRepository && receipt.repository !== undefined && receipt.repository !== expectedRepository) {
-        problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
+    if (expectedRepository) {
+        if (strictIssuerRegistry && receipt.repository !== expectedRepository) {
+            problems.push(`REPOSITORY_MISSING_OR_MISMATCH:${String(receipt.repository)}`);
+        } else if (receipt.repository !== undefined && receipt.repository !== expectedRepository) {
+            problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
+        }
+    }
+    if (strictIssuerRegistry && (typeof receipt.verificationScope !== 'string' || !receipt.verificationScope.trim())) {
+        problems.push('MISSING_VERIFICATION_SCOPE');
     }
     if (expectedBranch && receipt.branch !== expectedBranch) {
         problems.push(`BRANCH_MISMATCH:${String(receipt.branch)}`);
@@ -396,7 +625,7 @@ export function validateVerifierReceipt(
 }
 
 /**
- * Workstream B2: Strict standalone validator for Editorial Review Receipts.
+ * Workstream B2 + A3: Strict standalone validator for Editorial Review Receipts.
  * Requires mandatory canonical receiptDigest, distinct trusted reviewer, exact unitDigests, and replay protection.
  */
 export function validateEditorialReceipt(
@@ -408,6 +637,7 @@ export function validateEditorialReceipt(
         expectedRepository = CANONICAL_REPOSITORY,
         registeredEditorialReviewers = null,
         revokedReceiptDigests = null,
+        strictIssuerRegistry = false,
     } = {}
 ) {
     const problems = [];
@@ -419,6 +649,12 @@ export function validateEditorialReceipt(
     }
     if (typeof receipt.reviewerId !== 'string' || !receipt.reviewerId.trim()) {
         problems.push('MISSING_REVIEWER_ID');
+    } else if (strictIssuerRegistry) {
+        if (!Array.isArray(registeredEditorialReviewers) || registeredEditorialReviewers.length === 0) {
+            problems.push('EDITORIAL_REVIEWER_REGISTRY_MISSING');
+        } else if (!registeredEditorialReviewers.includes(receipt.reviewerId)) {
+            problems.push(`UNREGISTERED_EDITORIAL_REVIEWER:${receipt.reviewerId}`);
+        }
     } else if (Array.isArray(registeredEditorialReviewers) && !registeredEditorialReviewers.includes(receipt.reviewerId)) {
         problems.push(`UNREGISTERED_EDITORIAL_REVIEWER:${receipt.reviewerId}`);
     }
@@ -428,8 +664,12 @@ export function validateEditorialReceipt(
     if (verifierId && receipt.reviewerId === verifierId) {
         problems.push('EDITORIAL_REVIEWER_SAME_AS_VERIFIER');
     }
-    if (expectedRepository && receipt.repository !== undefined && receipt.repository !== expectedRepository) {
-        problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
+    if (expectedRepository) {
+        if (strictIssuerRegistry && receipt.repository !== expectedRepository) {
+            problems.push(`REPOSITORY_MISSING_OR_MISMATCH:${String(receipt.repository)}`);
+        } else if (receipt.repository !== undefined && receipt.repository !== expectedRepository) {
+            problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
+        }
     }
     const editorialVerdict = receipt.decision ?? receipt.verdict;
     if (editorialVerdict !== 'APPROVE' && editorialVerdict !== 'APPROVED') {
@@ -666,9 +906,60 @@ export async function discoverEligibleCandidatesFromArtifacts({
 }
 
 /**
- * Workstreams B1 & B3: Independently derives trusted repository state from Git and canonical disk artifacts.
- * Verifies canonical remote repository identity and derives gates ONLY from authenticated gateEvidence records
- * (never trusting caller-supplied raw boolean flags!).
+ * Workstream A1: Discovers authentic Owner authorization commit SHAs from committed records on baseRef (origin/main).
+ * Verifies every commit via `git merge-base --is-ancestor <sha> <currentMainSha>`.
+ * Never trusts commit author strings, unmerged local branches, or mutable working-tree files.
+ */
+function discoverTrustedOwnerCommitShas(absRoot, baseRef, currentMainSha, pinnedDelegation = null) {
+    if (!currentMainSha || !SHA40_RE.test(currentMainSha)) return [];
+    const shas = new Set();
+
+    const addIfAncestor = (sha) => {
+        if (!SHA40_RE.test(String(sha ?? ''))) return;
+        const anc = tryGit(absRoot, ['merge-base', '--is-ancestor', sha, currentMainSha]);
+        if (anc.ok) shas.add(sha);
+    };
+
+    // 1. Committed canonical AUTHORITY_V2 records on baseRef:docs/planning/adoption/v2/
+    const treeRes = tryGit(absRoot, ['ls-tree', '--name-only', `${baseRef}:docs/planning/adoption/v2`]);
+    if (treeRes.ok && treeRes.stdout) {
+        const files = treeRes.stdout
+            .split(/\r?\n/)
+            .map((s) => s.trim())
+            .filter((f) => /^AUTHORITY_V2\.(genesis|scope-\d+)\.json$/.test(f) || /\.(decision\.md|delegation\.json)$/.test(f));
+        for (const f of files) {
+            const logRes = tryGit(absRoot, ['log', '-n', '1', '--format=%H', baseRef, '--', `docs/planning/adoption/v2/${f}`]);
+            if (logRes.ok && logRes.stdout) {
+                addIfAncestor(logRes.stdout.split(/\r?\n/)[0].trim());
+            }
+        }
+    }
+
+    // 2. If an ACTIVE delegation is pinned on baseRef, verify its recordedCommitSha is an ancestor of currentMainSha
+    // and that its authorizationRef (when a repo path) actually exists in that committed ancestry.
+    if (pinnedDelegation?.status === 'ACTIVE' && pinnedDelegation?.owner?.recordedCommitSha) {
+        const recSha = pinnedDelegation.owner.recordedCommitSha;
+        const authRef = pinnedDelegation.owner.authorizationRef;
+        if (SHA40_RE.test(recSha)) {
+            const anc = tryGit(absRoot, ['merge-base', '--is-ancestor', recSha, currentMainSha]);
+            if (anc.ok) {
+                if (typeof authRef === 'string' && authRef.startsWith('docs/planning/adoption/')) {
+                    const cat = tryGit(absRoot, ['cat-file', '-e', `${baseRef}:${normalizeRelPath(authRef)}`]);
+                    if (cat.ok) shas.add(recSha);
+                } else {
+                    shas.add(recSha);
+                }
+            }
+        }
+    }
+
+    return [...shas].sort();
+}
+
+/**
+ * Workstreams A1, A3, B1 & B3: Independently derives trusted repository state from Git and canonical disk artifacts.
+ * Verifies canonical remote repository identity, discovers authentic ancestor Owner commit SHAs from origin/main,
+ * and derives gates ONLY from authenticated gateEvidence records (never trusting caller-supplied raw boolean flags!).
  */
 export function deriveTrustedRepoState({
     repoRoot,
@@ -681,6 +972,9 @@ export function deriveTrustedRepoState({
     researchPolicyPath = '.b3/research-policy.json',
     auditDir = null,
     gateEvidence = {},
+    trustedGateIssuers = null,
+    registeredVerifiers = null,
+    registeredEditorialReviewers = null,
 } = {}) {
     const absRoot = resolve(repoRoot);
     const headRes = tryGit(absRoot, ['rev-parse', 'HEAD']);
@@ -706,6 +1000,7 @@ export function deriveTrustedRepoState({
     }
 
     let delegationPinnedOnTrustedBase = false;
+    let pinnedDelegationObj = null;
     const pinnedDelegationDigests = {};
     if (delegationPath && currentMainSha && remoteRepositoryVerified) {
         const normDel = normalizeRelPath(delegationPath);
@@ -715,6 +1010,7 @@ export function deriveTrustedRepoState({
                 const parsed = JSON.parse(showRes.stdout);
                 if (parsed?.delegationId && parsed?.status === 'ACTIVE') {
                     delegationPinnedOnTrustedBase = true;
+                    pinnedDelegationObj = parsed;
                     pinnedDelegationDigests[parsed.delegationId] = canonicalDigest(parsed);
                 }
             } catch {
@@ -722,6 +1018,10 @@ export function deriveTrustedRepoState({
             }
         }
     }
+
+    const trustedOwnerCommitShas = remoteRepositoryVerified
+        ? discoverTrustedOwnerCommitShas(absRoot, baseRef, currentMainSha, pinnedDelegationObj)
+        : [];
 
     const policyAudit = auditB3ResearchMergePolicy({
         repoRoot: absRoot,
@@ -734,13 +1034,16 @@ export function deriveTrustedRepoState({
         ? verifyAppendOnlyAuditChain({ repoRoot: absRoot, auditDir, expectedDelegationId })
         : deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
 
-    // B1: Derive gate statuses strictly from authenticated gateEvidence records (ignore any raw booleans!)
+    // B1 + A3: Derive gate statuses strictly from authenticated gateEvidence records with mandatory issuer registry
     const ev = isObj(gateEvidence) ? gateEvidence : {};
     const checkGate = (name) =>
         validateGateEvidenceRecord(ev[name], {
             expectedGateName: name,
             expectedHeadSha: currentHeadSha,
             proposerId,
+            expectedRepository: CANONICAL_REPOSITORY,
+            trustedGateIssuers,
+            strictIssuerRegistry: true,
         }).valid;
 
     return deepFreeze({
@@ -754,7 +1057,9 @@ export function deriveTrustedRepoState({
         acceptedBaseIsAncestorOfCurrentMain,
         delegationPinnedOnTrustedBase,
         pinnedDelegationDigests,
-        trustedOwnerCommitShas: [],
+        trustedOwnerCommitShas,
+        registeredVerifiers: Array.isArray(registeredVerifiers) ? [...registeredVerifiers] : [],
+        registeredEditorialReviewers: Array.isArray(registeredEditorialReviewers) ? [...registeredEditorialReviewers] : [],
         completedStages: auditChain.completedStages,
         auditChain,
         policyAudit,
@@ -933,6 +1238,7 @@ export function executeAuthenticatedStage({
                 : priorAuditChain.completedStages,
         });
 
+    const isLiveProduction = executionMode === EXECUTION_MODES.LIVE_PRODUCTION;
     const verifierValidation = receipts?.independentVerifier
         ? validateVerifierReceipt(receipts.independentVerifier, {
             proposerId: actionRequest?.proposerId ?? null,
@@ -940,6 +1246,7 @@ export function executeAuthenticatedStage({
             expectedBranch: actionRequest?.branch ?? null,
             registeredVerifiers: repoState?.registeredVerifiers ?? null,
             revokedReceiptDigests: repoState?.revokedReceiptDigests ?? null,
+            strictIssuerRegistry: isLiveProduction,
         })
         : null;
     const editorialValidation = receipts?.editorialReview
@@ -949,6 +1256,7 @@ export function executeAuthenticatedStage({
             expectedUnitDigests: actionRequest?.unitDigests ?? null,
             registeredEditorialReviewers: repoState?.registeredEditorialReviewers ?? null,
             revokedReceiptDigests: repoState?.revokedReceiptDigests ?? null,
+            strictIssuerRegistry: isLiveProduction,
         })
         : null;
 
