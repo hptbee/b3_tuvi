@@ -173,6 +173,46 @@ function makeSyntheticFixture(headSha) {
 }
 
 describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters & Governance', () => {
+    it('blocks every live execution stage before callbacks, audit, or artifact writes', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-live-disabled-');
+        try {
+            const { delegation, revocations, makeReceipts } = makeSyntheticFixture(headSha);
+            const existingPath = path.join(dir, 'existing.json');
+            const auditDir = path.join(dir, 'audit');
+            fs.writeFileSync(existingPath, '{"original":true}', 'utf8');
+            fs.mkdirSync(auditDir);
+            fs.writeFileSync(path.join(auditDir, 'existing.txt'), 'unchanged', 'utf8');
+            let calls = 0;
+            const adapters = getCanonicalProductionAdapters();
+            assert.deepEqual(adapters.stageMaterializer({ get actionRequest() { throw new Error('must not read caller content'); } }), []);
+            for (const stage of [...STAGES, 'UNKNOWN_STAGE', undefined]) {
+                const actionRequest = {
+                    stage, targetHeadSha: headSha,
+                    proposedWrites: [{ path: 'existing.json', content: '{"replaced":true}' }],
+                };
+                assert.deepEqual(adapters.stageMaterializer({ stage, actionRequest }), []);
+                const res = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations, actionRequest,
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T04:03:00Z',
+                    mode: 'execute', executionMode: EXECUTION_MODES.LIVE_PRODUCTION,
+                    stageMaterializer: () => { calls += 1; return actionRequest.proposedWrites; },
+                    prAdapter: () => { calls += 1; }, mergeAdapter: () => { calls += 1; },
+                    auditDirOverride: 'audit', writeAudit: true,
+                });
+                assert.equal(res.executed, false);
+                assert.equal(res.productionAuthorityGranted, false);
+                assert.equal(res.decisionClass, DECISION_CLASS.HARD_BLOCK);
+                assert.equal(res.reasons[0].code, 'LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE');
+            }
+            assert.equal(calls, 0);
+            assert.equal(fs.readFileSync(existingPath, 'utf8'), '{"original":true}');
+            assert.deepEqual(fs.readdirSync(auditDir), ['existing.txt']);
+            assert.equal(fs.readFileSync(path.join(auditDir, 'existing.txt'), 'utf8'), 'unchanged');
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it('binds the Git-derived delegation pin to the evaluated synthetic delegation', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-pin-');
         try {
@@ -539,7 +579,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 stageMaterializer: () => [],
             });
             assert.equal(arbCb.decisionClass, DECISION_CLASS.HARD_BLOCK);
-            assert.equal(arbCb.reasons[0].code, 'ARBITRARY_PRODUCTION_CALLBACK_FORBIDDEN');
+            assert.equal(arbCb.reasons[0].code, 'LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE');
 
             // A3: Empty allowlist (REVIEWED_MERGE) rejects any write, and prefix confusion is blocked
             assert.equal(matchesPathRule('docs/planning/adoption/v2/scope.json', 'docs/planning/adoption/v2/'), true);
@@ -820,6 +860,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.equal(liveExecFail.exitCode, 1);
             assert.equal(liveExecFail.output.productionAuthorityGranted, false);
             assert.equal(liveExecFail.output.decisionClass, DECISION_CLASS.HARD_BLOCK);
+            assert.equal(liveExecFail.output.reasons[0].code, 'LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE');
         } finally {
             fs.rmSync(dir, { recursive: true, force: true });
         }

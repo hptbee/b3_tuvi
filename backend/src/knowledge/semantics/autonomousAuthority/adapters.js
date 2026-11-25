@@ -365,17 +365,9 @@ export function verifyGitHubMergePostcondition({
 }
 
 const CANONICAL_PRODUCTION_ADAPTERS = Object.freeze({
-    stageMaterializer: brandCanonicalProductionAdapter('canonical-stage-materializer', ({ stage, actionRequest }) => {
-        const allowedPatterns = STAGE_ALLOWED_PATH_PATTERNS[stage] ?? [];
-        if (allowedPatterns.length === 0) {
-            return [];
-        }
-        const proposed = Array.isArray(actionRequest?.proposedWrites) ? actionRequest.proposedWrites : [];
-        return proposed.map((item) => ({
-            path: String(item?.path ?? ''),
-            content: String(item?.content ?? ''),
-        }));
-    }),
+    // No stage has a verified canonical materializer yet. Caller-supplied bytes
+    // are never evidence that artifact contents are authorized.
+    stageMaterializer: brandCanonicalProductionAdapter('canonical-stage-materializer', () => []),
     prAdapter: brandCanonicalProductionAdapter('canonical-github-pr-verifier', ({ repoRoot, actionRequest }) => {
         return verifyGitHubPrPostcondition({
             repoRoot,
@@ -1143,6 +1135,22 @@ export function executeAuthenticatedStage({
                 code: 'SYNTHETIC_AUTH_FORBIDDEN_IN_LIVE_PRODUCTION',
                 detail: 'Synthetic test harness or mock authorization is strictly forbidden in LIVE_PRODUCTION mode',
             }],
+            exitCode: 1,
+        });
+    }
+
+    // Production execution stays closed until trusted authorization, artifact
+    // derivation and the complete lifecycle are independently verified.
+    if (executionMode === EXECUTION_MODES.LIVE_PRODUCTION && mode === 'execute') {
+        return deepFreeze({
+            ok: false,
+            executed: false,
+            lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+            executionMode,
+            authorizationMode: 'LIVE_PRODUCTION',
+            productionAuthorityGranted: false,
+            decisionClass: DECISION_CLASS.HARD_BLOCK,
+            reasons: [{ code: 'LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE', detail: 'Live execution is disabled pending verified authority and canonical stage materialization' }],
             exitCode: 1,
         });
     }
