@@ -232,6 +232,46 @@ describe('Workstream F — Isolated Private combo_21 (Linh Xương Đà Vũ) D-7
 });
 
 describe('Workstream G — Multi-Plate Natal <-> Đại Vận <-> Lưu Niên Phi Tinh Interaction Engine', () => {
+    it('requires the viewing date and nominal age to describe the same resolved annual plate', () => {
+        const birth = MULTI_PLATE_CHARTS[0].birthInput;
+        const date = '2029-06-15';
+        const baseline = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date });
+        assert.equal(baseline.ok, true);
+        const age = baseline.plates.daiVan.nominalAge;
+        const matching = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: age });
+        assert.deepEqual(matching, baseline);
+        const mismatch = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: age - 1 });
+        assert.equal(mismatch.ok, false);
+        assert.equal(mismatch.reasonCode, 'NOMINAL_AGE_VIEW_DATE_MISMATCH');
+        assert.equal(mismatch.publication, 'WITHHELD');
+        assert.equal(mismatch.netting, false);
+        assert.equal(mismatch.winner, null);
+
+        const uncertainBirth = { day: 28, month: 3, year: 2000, hour: 14, gender: 1 };
+        for (const input of [{ viewDate: '2117-02-01' }, { viewDate: '2117-02-01', nominalAge: 118 }]) {
+            const unresolved = evaluateMultiPlatePhiTinhInteractions(uncertainBirth, input);
+            assert.equal(unresolved.ok, false);
+            assert.match(unresolved.reasonCode, /UNCERTAIN|UNRESOLVED/);
+            assert.equal(unresolved.temporalActivation, 'BLOCKED_UNADOPTED');
+            assert.equal(unresolved.interpretationAllowed, false);
+        }
+        const beforeBirth = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '1970-03-27' });
+        assert.equal(beforeBirth.ok, false);
+        assert.equal(beforeBirth.reasonCode, 'VIEW_DATE_BEFORE_BIRTH');
+        const beforeFirstPeriod = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '1970-03-28' });
+        assert.equal(beforeFirstPeriod.ok, false);
+        assert.equal(beforeFirstPeriod.reasonCode, 'before_first_period');
+        const tooOld = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2090-06-15' });
+        assert.equal(tooOld.ok, false);
+        assert.equal(tooOld.reasonCode, 'INVALID_NOMINAL_AGE');
+        const invalidDate = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2029-02-30' });
+        assert.equal(invalidDate.ok, false);
+        assert.equal(invalidDate.reasonCode, 'INVALID_VIEW_DATE');
+        const invalidAge = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: 121 });
+        assert.equal(invalidAge.ok, false);
+        assert.equal(invalidAge.reasonCode, 'INVALID_NOMINAL_AGE');
+    });
+
     it('evaluates 3 real ENGINE_CAST charts across distinct Đại Vận / Lưu Niên years with cross-school preservation and D-7 locks', () => {
         for (const item of MULTI_PLATE_CHARTS) {
             const cast = castLocalChart(item.birthInput);

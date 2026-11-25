@@ -787,9 +787,30 @@ export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput
         return buildBlockedResult(luuNienRes.reasonCode ?? 'LUU_NIEN_OVERLAY_FAILED');
     }
 
-    const nominalAge = explicitNominalAge ?? luuNienRes.nominalAge;
+    // An overlay can be ok while the viewing lunar year remains unresolved.
+    // Never derive settled plate relationships from incomplete annual facts.
+    if (luuNienRes.status !== 'EVALUATED_INERT_WITHHELD' || luuNienRes.ln1Status !== 'SUPPORTED') {
+        return buildBlockedResult(luuNienRes.reasonCode ?? 'LUU_NIEN_OVERLAY_UNRESOLVED');
+    }
+    if (!Number.isSafeInteger(luuNienRes.viewingLunarYear) ||
+        typeof luuNienRes.viewingCanName !== 'string' || !luuNienRes.viewingCanName ||
+        !Number.isInteger(luuNienRes.ln1BranchId) || luuNienRes.ln1BranchId < 1 || luuNienRes.ln1BranchId > 12 ||
+        typeof luuNienRes.ln1BranchName !== 'string' || !luuNienRes.ln1BranchName ||
+        typeof luuNienRes.ln1NatalFunctionId !== 'string' || !luuNienRes.ln1NatalFunctionId) {
+        return buildBlockedResult('LUU_NIEN_OVERLAY_INCOMPLETE');
+    }
+    if (viewDate.year < birthInput.year ||
+        (viewDate.year === birthInput.year && (viewDate.month < birthInput.month ||
+            (viewDate.month === birthInput.month && viewDate.day < birthInput.day)))) {
+        return buildBlockedResult('VIEW_DATE_BEFORE_BIRTH');
+    }
+
+    const nominalAge = luuNienRes.nominalAge;
     if (!Number.isSafeInteger(nominalAge) || nominalAge < 1 || nominalAge > 120) {
         return buildBlockedResult('INVALID_NOMINAL_AGE');
+    }
+    if (explicitNominalAge !== undefined && explicitNominalAge !== nominalAge) {
+        return buildBlockedResult('NOMINAL_AGE_VIEW_DATE_MISMATCH');
     }
 
     // 3. Resolve Đại Vận profile for `nominalAge`.
