@@ -49,3 +49,17 @@ export {
     verifyWave12GeometricInvariants,
     verifyWave12SourceAndDefinitionDigests,
 } from './wave12FormationsExt.js';
+
+export {
+    WAVE16_FORMATIONS_SCHEMA,
+    WAVE16_FORMATION_CATALOG,
+    WAVE16_FORMATION_IDS,
+    WAVE16_FORMATION_STATES,
+    WAVE16_GOVERNANCE_LOCKS,
+    WAVE16_SCHOOL_COMPARISON_PROFILES,
+    computeWave16LiveCoverageSnapshot,
+    evaluateAllWave16Formations,
+    evaluateWave16Formation,
+    verifyWave16GeometricInvariants,
+    verifyWave16SourceAndDefinitionDigests,
+} from './wave16FormationsExt.js';
