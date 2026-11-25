@@ -75,6 +75,8 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                     type="button"
                     className="cung-name-group clickable"
                     aria-haspopup="dialog"
+                    aria-pressed={selected}
+                    aria-label={daiHan != null ? `${cungName}, đại hạn ${daiHan}` : cungName}
                     onClick={() => onPalaceClick?.(id)}
                 >
                     <span className="cung-name">{cungName}</span>

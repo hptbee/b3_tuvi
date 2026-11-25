@@ -100,7 +100,8 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                     <div><dt>Tam hợp</dt><dd><RelationTargets chart={chart} ids={relations.tamHop} label="Tam hợp" onNavigate={onNavigate} /></dd></div>
                     <div><dt>Xung chiếu</dt><dd><RelationTargets chart={chart} ids={relations.xungChieu ? [relations.xungChieu] : []} label="Xung chiếu" onNavigate={onNavigate} /></dd></div>
                     <div><dt>Giáp</dt><dd><RelationTargets chart={chart} ids={relations.giap} label="Giáp" onNavigate={onNavigate} /></dd></div>
-                </dl> : <p className="detail-muted">{RELATION_STATE_TEXT[analysisStatus] || RELATION_STATE_TEXT.missing}</p>}
+                </dl> : <p className="detail-muted" role={analysisStatus === 'error' ? 'alert' : analysisStatus === 'loading' ? 'status' : undefined}
+                    aria-live={analysisStatus === 'error' ? 'assertive' : analysisStatus === 'loading' ? 'polite' : undefined}>{RELATION_STATE_TEXT[analysisStatus] || RELATION_STATE_TEXT.missing}</p>}
             </section>
 
             <section aria-labelledby="palace-detail-formations">
@@ -125,7 +126,8 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
                             aria-label={`Đi đến cung đối chiếu của ${formation.name}`} onClick={() => onNavigate(formation.anchorPalaceId)}>Đến cung đối chiếu: {palaceTitle(chart.palaces[formation.anchorPalaceId])}</button>}
                     </div>}
                 </li>)}</ul>
-                    : <p className="detail-muted">{formationsStatus === 'loading' ? 'Đang tải cách cục…' : formationsStatus !== 'ready' ? 'Thông tin cách cục tạm chưa có sẵn. Dùng nút tải lại ở phần cách cục bên dưới lá số.' : selectedStar ? 'Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.' : 'Không có cách cục đã khớp liên quan đến cung này.'}</p>}
+                    : <p className="detail-muted" role={formationsStatus === 'loading' ? 'status' : formationsStatus !== 'ready' ? 'alert' : undefined}
+                        aria-live={formationsStatus === 'loading' ? 'polite' : formationsStatus !== 'ready' ? 'assertive' : undefined}>{formationsStatus === 'loading' ? 'Đang tải cách cục…' : formationsStatus !== 'ready' ? 'Thông tin cách cục tạm chưa có sẵn. Dùng nút tải lại ở phần cách cục bên dưới lá số.' : selectedStar ? 'Không có cách cục đã khớp liên quan đến sao này tại cung đang xem.' : 'Không có cách cục đã khớp liên quan đến cung này.'}</p>}
                 <p className="detail-muted">Chỉ là đối chiếu cấu trúc sao, không phải lời luận.</p>
             </section>
 
@@ -139,7 +141,7 @@ export default function PalaceDetails({ chart, palaceId, starKey, analysis, anal
             </details>
             {!interpretations.length && <section className="interpretation-unavailable" aria-labelledby="palace-detail-interpretation">
                 <h3 id="palace-detail-interpretation">Luận giải cung</h3>
-                <p>Luận giải tổng hợp cho cung này chưa được phát hành.</p>
+                <p role="status" aria-live="polite">Luận giải tổng hợp cho cung này chưa được phát hành.</p>
             </section>}
         </div>
     );
