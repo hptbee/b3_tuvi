@@ -472,6 +472,36 @@
       "why": "private Wave-4 structural evaluators and integration hub; inspect domainContracts authority and contracts fail-closed with publication WITHHELD"
     },
     {
+      "path": "backend/src/knowledge/semantics/autonomousAuthority/",
+      "kind": "dir",
+      "category": "authority",
+      "why": "Wave 16 autonomous authority policy-as-code schema, fail-closed policy engine and staged executor; imports domainContracts/authorityV2.js and contracts.js"
+    },
+    {
+      "path": "scripts/trust/autonomous-authority-cli.mjs",
+      "kind": "file",
+      "category": "trust",
+      "why": "explicit audit entry (already covered by the scripts/trust/ dir root) for the fail-closed autonomous authority CLI"
+    },
+    {
+      "path": "backend/src/interpretation/releasedSynthesisSections.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js (DK.D7_LN1) for four-layer M6/M7 synthesis temporal boundary disclosure"
+    },
+    {
+      "path": "backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js, d245Contracts.js, d2FormationAuthority.js and stars/aiReleasePolicy.js for P3 formation readiness audit"
+    },
+    {
+      "path": "scripts/qa/supporting-150-owner-path.mjs",
+      "kind": "file",
+      "category": "authority",
+      "why": "imports domainContracts/contracts.js to audit supporting-star owner decision path readiness"
+    },
+    {
       "path": "backend/src/routes/starRoutes.js",
       "kind": "file",
       "category": "release",
@@ -528,7 +558,12 @@
     "backend/src/knowledge/stars/recordRevisions.js",
     "backend/src/knowledge/contextualRelease/contextualReleasePolicy.js",
     "backend/src/knowledge/v3Release/v3Policy.js",
-    "scripts/trust/oa1-adapter.mjs"
+    "scripts/trust/oa1-adapter.mjs",
+    "backend/src/knowledge/semantics/autonomousAuthority/schema.js",
+    "backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js",
+    "backend/src/knowledge/semantics/autonomousAuthority/executor.js",
+    "backend/src/knowledge/semantics/autonomousAuthority/index.js",
+    "scripts/trust/autonomous-authority-cli.mjs"
   ],
   "testExempt": [
     "backend/test/",

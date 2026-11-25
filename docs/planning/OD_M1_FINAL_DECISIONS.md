@@ -191,6 +191,10 @@ backend/src/interpretation/releasedSynthesis.js
 backend/scripts/registerPalaceSuccessors.mjs
 scripts/planning/build-chinhtinh-coverage.mjs
 backend/private
+backend/src/knowledge/semantics/autonomousAuthority
+backend/src/interpretation/releasedSynthesisSections.js
+backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js
+scripts/qa/supporting-150-owner-path.mjs
 backend/src/routes/starRoutes.js
 backend/src/routes/contextualRoutes.js
 backend/src/routes/v3ReleaseRoutes.js

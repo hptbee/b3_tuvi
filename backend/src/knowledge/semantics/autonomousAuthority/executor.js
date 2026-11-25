@@ -1,0 +1,477 @@
+// Minimal Reliable Staged Executor for the B3 Autonomous Authority Framework (Wave 16).
+// Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
+// Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
+
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve, relative } from 'node:path';
+import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
+import { CONTRACTS, specOf } from '../domainContracts/contracts.js';
+import {
+    AUTONOMOUS_AUDIT_RECEIPT_SCHEMA,
+    DECISION_CLASS,
+    STAGES,
+    STAGE_INDEX,
+    STAGE_PREDECESSOR,
+    DELEGATION_STATUS,
+    CANONICAL_REPOSITORY,
+    COMMIT40_RE,
+    SHA256_RE,
+    canonicalDigest,
+    deepFreeze,
+    validateDelegationContract,
+    validateRevocationRegistry,
+    validateAutonomousDecision,
+} from './schema.js';
+import {
+    FORBIDDEN_TOUCH_PREFIXES,
+    detectDelegationConflicts,
+    evaluateAutonomousAction,
+} from './policyEngine.js';
+
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+export const EXECUTOR_CAPABILITIES = Object.freeze([
+    '1_DISCOVERY',
+    '2_DELEGATION_AND_REVOCATION_VERIFICATION',
+    '3_SOURCE_AND_DOMAIN_READINESS',
+    '4_RECEIPT_VALIDATION',
+    '5_CONFLICT_AND_OVERLAP_DETECTION',
+    '6_DETERMINISTIC_DECISION_OUTPUT',
+    '7_APPEND_ONLY_AUDIT_ARTIFACT',
+    '8_SCOPED_PR_PLAN_GENERATION',
+    '9_MERGE_POLICY_COMPLIANCE_CHECK',
+    '10_SINGLE_STAGE_NON_COLLAPSIBLE_PROGRESSION',
+]);
+
+export const STAGE_ALLOWED_PATH_PATTERNS = Object.freeze({
+    ADOPTION_PR: Object.freeze([
+        'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json',
+        'docs/planning/adoption/v2/SUPBR.adoption.v2.json',
+        'docs/planning/adoption/v2/SUPSET.adoption.v2.json',
+        'docs/planning/adoption/v2/SUPGRP.adoption.v2.json',
+        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+        'backend/src/knowledge/semantics/domainContracts/authorityV2.js',
+    ]),
+    REVIEWED_MERGE: Object.freeze([]),
+    RUNTIME_BASE_MOVE: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/test/domainAuthorityV2.test.mjs',
+        'backend/test/domainAuthorityV2Wiring.test.mjs',
+    ]),
+    WITHHELD_REGISTRATION: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Inputs.js',
+        'backend/src/knowledge/semantics/domainContracts/supportingPendingEval.js',
+    ]),
+    EDITORIAL_REVIEW: Object.freeze([
+        'docs/knowledge/releases/',
+    ]),
+    PUBLIC_RELEASE: Object.freeze([
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        'docs/planning/CURRENT_STATUS.md',
+        'docs/planning/MASTER_ROADMAP.md',
+    ]),
+});
+
+export const STAGE_FORBIDDEN_PATHS = Object.freeze({
+    ADOPTION_PR: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    REVIEWED_MERGE: Object.freeze([
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    RUNTIME_BASE_MOVE: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    WITHHELD_REGISTRATION: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    EDITORIAL_REVIEW: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        'backend/src/knowledge/v3Release/v3-release.v1.json',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+    PUBLIC_RELEASE: Object.freeze([
+        'docs/planning/adoption/v2/',
+        'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+        'backend/src/knowledge/v3Release/v3Runtime.js',
+        ...FORBIDDEN_TOUCH_PREFIXES,
+    ]),
+});
+
+/**
+ * Capability 1: Discovery of candidate stages, contracts, and pending artifacts.
+ */
+export function discoverCandidateActions({ delegation, repoState, requestedStage = null } = {}) {
+    const completedStages = Array.isArray(repoState?.completedStages) ? repoState.completedStages : [];
+    const nextSequentialStage = STAGES.find((s) => !completedStages.includes(s)) ?? null;
+    const targetStage = requestedStage ?? nextSequentialStage;
+    const allowedContractIds = Array.isArray(delegation?.allowedContractIds) ? [...delegation.allowedContractIds] : [];
+    const allowedDecisionKeys = Array.isArray(delegation?.allowedDecisionKeys) ? [...delegation.allowedDecisionKeys] : [];
+
+    return deepFreeze({
+        completedStages: [...completedStages],
+        nextSequentialStage,
+        targetStage,
+        predecessorStage: targetStage && STAGES.includes(targetStage) ? STAGE_PREDECESSOR[targetStage] : null,
+        allowedContractIds,
+        allowedDecisionKeys,
+        liveV2GenesisPath: V2_GENESIS_PATH,
+        liveV2PinsPath: V2_PINS_PATH,
+    });
+}
+
+/**
+ * Capability 2: Delegation & Revocation Verification.
+ */
+export function verifyDelegationAndRevocations({ delegation, revocations, nowIso }) {
+    const delResult = validateDelegationContract(delegation);
+    const revResult = validateRevocationRegistry(revocations);
+    const isRevoked =
+        delResult.status === DELEGATION_STATUS.REVOKED ||
+        (delResult.valid && revResult.valid && revResult.revokedDelegationIds.includes(delegation.delegationId));
+    const nowMs = typeof nowIso === 'string' ? Date.parse(nowIso) : NaN;
+    const fromMs = isObj(delegation?.validity) ? Date.parse(delegation.validity.validFrom) : NaN;
+    const untilMs = isObj(delegation?.validity) ? Date.parse(delegation.validity.validUntil) : NaN;
+    const withinWindow = !Number.isNaN(nowMs) && !Number.isNaN(fromMs) && !Number.isNaN(untilMs) && nowMs >= fromMs && nowMs <= untilMs;
+
+    return deepFreeze({
+        delegationValid: delResult.valid,
+        delegationStatus: delResult.status,
+        canAutoExecute: delResult.canAutoExecute && revResult.valid && !isRevoked && withinWindow,
+        revocationValid: revResult.valid,
+        isRevoked,
+        withinValidityWindow: withinWindow,
+        problems: [...delResult.problems, ...revResult.problems],
+    });
+}
+
+/**
+ * Capability 3: Source & Domain Readiness Evaluation.
+ */
+export function verifySourceAndDomainReadiness({ delegation, repoState, actionRequest }) {
+    const contractsById = new Map(CONTRACTS.map((c) => [c.id, c]));
+    const contractReadiness = [];
+    for (const cid of Array.isArray(delegation?.allowedContractIds) ? delegation.allowedContractIds : []) {
+        const c = contractsById.get(cid);
+        const pinnedContractDigest = delegation?.reviewedConstraints?.contractDigests?.[cid] ?? null;
+        const canonicalContractDigest = c?.docSha256 ?? null;
+        const canonicalSpecDigest = c ? specOf(c).sha256 : null;
+        contractReadiness.push({
+            contractId: cid,
+            registeredInContractsJs: Boolean(c),
+            contractDigestMatchesCanonical: Boolean(c && pinnedContractDigest === canonicalContractDigest),
+            canonicalContractDigest,
+            canonicalSpecDigest,
+        });
+    }
+
+    const rightsGateCleared = repoState?.gates?.rightsGateCleared !== false && !actionRequest?.unresolvedRightsGate;
+    const sourceExpertVerified = repoState?.gates?.expertVerified !== false && actionRequest?.expertVerified !== false;
+
+    return deepFreeze({
+        v2GenesisSha256: V2_GENESIS_SHA256,
+        contractReadiness,
+        rightsGateCleared,
+        sourceExpertVerified,
+        ready: contractReadiness.every((r) => r.registeredInContractsJs && r.contractDigestMatchesCanonical) && rightsGateCleared && sourceExpertVerified,
+    });
+}
+
+/**
+ * Capability 4: Receipt Validation (Independent Verifier & Digest-Bound Editorial Reviewer).
+ */
+export function verifyExecutionReceipts({ delegation, actionRequest, receipts, repoState }) {
+    const problems = [];
+    const vr = isObj(receipts) ? receipts.independentVerifier : null;
+    const er = isObj(receipts) ? receipts.editorialReview : null;
+
+    if (!isObj(vr)) {
+        problems.push({ code: 'VERIFIER_RECEIPT_MISSING', detail: 'Missing independentVerifier receipt' });
+    } else {
+        if (vr.verifierId === actionRequest?.proposerId || vr.verifierId === vr.proposerId) {
+            problems.push({ code: 'CIRCULAR_SELF_VERIFICATION', detail: 'Proposer and verifier must be distinct identities' });
+        }
+        if (vr.verdict !== 'PASS') {
+            problems.push({ code: 'VERIFICATION_GATE_FAILED', detail: `Verifier verdict is ${String(vr.verdict)}` });
+        }
+        if (vr.branch !== actionRequest?.branch) {
+            problems.push({ code: 'CROSS_BRANCH_RECEIPT_REPLAY', detail: 'Verifier branch mismatch' });
+        }
+        if (vr.verifiedHeadSha !== actionRequest?.targetHeadSha) {
+            problems.push({ code: 'TOCTOU_HEAD_SHA_MISMATCH', detail: 'Verifier head SHA mismatch' });
+        }
+        if (Array.isArray(repoState?.registeredVerifiers) && !repoState.registeredVerifiers.includes(vr.verifierId)) {
+            problems.push({ code: 'FAKE_VERIFIER_RECEIPT', detail: 'Verifier is not registered' });
+        }
+    }
+
+    const stage = actionRequest?.stage;
+    if (stage === 'EDITORIAL_REVIEW' || stage === 'PUBLIC_RELEASE' || isObj(er)) {
+        if (!isObj(er)) {
+            problems.push({ code: 'EDITORIAL_RECEIPT_MISSING', detail: 'Missing editorialReview receipt' });
+        } else {
+            if (er.reviewerId === actionRequest?.proposerId || er.reviewerId === vr?.verifierId) {
+                problems.push({ code: 'CIRCULAR_EDITORIAL_AUTHORIZATION', detail: 'Editorial reviewer must be distinct from proposer and verifier' });
+            }
+            if (!delegation?.verificationRequirements?.allowedEditorialProfiles?.includes(er.profileId)) {
+                problems.push({ code: 'UNAUTHORIZED_EDITORIAL_PROFILE', detail: `Profile ${String(er.profileId)} not authorized` });
+            }
+            if (er.decision !== 'APPROVE') {
+                problems.push({ code: 'EDITORIAL_REVIEW_REJECTED', detail: `Decision is ${String(er.decision)}` });
+            }
+        }
+    }
+
+    return deepFreeze({
+        valid: problems.length === 0,
+        problems,
+    });
+}
+
+/**
+ * Capability 5: Conflict & Overlap Detection across multiple delegations/rules.
+ */
+export function checkDelegationAndRuleConflicts({ delegation, activeDelegations = [] } = {}) {
+    const list = Array.isArray(activeDelegations) && activeDelegations.length > 0
+        ? activeDelegations
+        : (isObj(delegation) ? [delegation] : []);
+    const conflicts = detectDelegationConflicts(list);
+    return deepFreeze({
+        conflictFree: conflicts.length === 0,
+        conflicts,
+    });
+}
+
+/**
+ * Capability 8: Scoped PR Plan Generation for a single stage.
+ */
+export function generateScopedPrPlan({ delegation, actionRequest, decision }) {
+    const stage = actionRequest?.stage ?? null;
+    const allowedPaths = stage && STAGE_ALLOWED_PATH_PATTERNS[stage] ? STAGE_ALLOWED_PATH_PATTERNS[stage] : [];
+    const forbiddenPaths = stage && STAGE_FORBIDDEN_PATHS[stage] ? STAGE_FORBIDDEN_PATHS[stage] : FORBIDDEN_TOUCH_PREFIXES;
+    const predecessor = stage && Object.hasOwn(STAGE_PREDECESSOR, stage) ? STAGE_PREDECESSOR[stage] : null;
+
+    return deepFreeze({
+        delegationId: delegation?.delegationId ?? null,
+        stage,
+        predecessorStage: predecessor,
+        singleStageOnly: true,
+        collapsibleWithOtherStages: false,
+        authorizedToExecute: decision?.decisionClass === DECISION_CLASS.AUTO_EXECUTE,
+        allowedPaths: [...allowedPaths],
+        forbiddenPaths: [...forbiddenPaths],
+        requiredVerificationCommands: [
+            'node --test backend/test/autonomousAuthorityFramework.test.mjs scripts/trust/trust-roots.test.mjs backend/test/domainAuthorityV2.test.mjs backend/test/domainAuthorityV2Wiring.test.mjs',
+            'node backend/scripts/buildV3Release.mjs --check',
+            'node scripts/check-doc-links.mjs',
+        ],
+        rollbackProcedure: delegation?.auditAndRollback?.rollbackProcedure ?? 'git revert <stage-merge-commit-sha>',
+    });
+}
+
+/**
+ * Capability 9: Merge-Policy Compliance Check.
+ */
+export function verifyMergePolicyCompliance({ delegation, repoState, actionRequest }) {
+    const problems = [];
+    if (delegation?.verificationRequirements?.respectBranchProtectionAndMergePolicy !== true) {
+        problems.push({ code: 'MERGE_POLICY_REQ_DISABLED', detail: 'respectBranchProtectionAndMergePolicy must be true' });
+    }
+    if (repoState?.gates?.autoMergeEnabled === true || actionRequest?.enableAutoMerge === true) {
+        problems.push({ code: 'AUTO_MERGE_FORBIDDEN', detail: 'GitHub auto_merge must remain disabled' });
+    }
+    if (repoState?.gates?.mergePolicyCompliant === false || actionRequest?.forcePush === true || actionRequest?.directPushToMain === true) {
+        problems.push({ code: 'MERGE_POLICY_VIOLATION', detail: 'Direct push to main or force-push is forbidden' });
+    }
+    return deepFreeze({
+        compliant: problems.length === 0,
+        autoMergeDisabled: repoState?.gates?.autoMergeEnabled !== true && actionRequest?.enableAutoMerge !== true,
+        branchProtectionRespected: problems.length === 0,
+        problems,
+    });
+}
+
+/**
+ * Capability 7: Append-Only Audit Artifact Generation (in-memory by default; writes to disk ONLY if writeAudit=true and file does not exist).
+ */
+export function buildAppendOnlyAuditArtifact({
+    delegation,
+    actionRequest,
+    repoState,
+    receipts,
+    decision,
+    prPlan,
+    mergePolicy,
+    mode = 'dry-run',
+    previousAuditDigest = '0'.repeat(64),
+    writeAudit = false,
+    repoRoot = null,
+}) {
+    const delegationDigest = isObj(delegation) ? canonicalDigest(delegation) : null;
+    const verifierReceiptDigest = isObj(receipts?.independentVerifier) ? canonicalDigest(receipts.independentVerifier) : null;
+    const editorialReceiptDigest = isObj(receipts?.editorialReview) ? canonicalDigest(receipts.editorialReview) : null;
+
+    const payload = {
+        schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA,
+        mode,
+        evaluatedAt: decision.evaluatedAt,
+        repository: repoState?.repository ?? CANONICAL_REPOSITORY,
+        delegationId: decision.delegationId,
+        delegationDigest,
+        stage: decision.stage,
+        decisionClass: decision.decisionClass,
+        allowed: decision.allowed,
+        reasons: decision.reasons,
+        targetHeadSha: decision.targetHeadSha,
+        verifiedBaseSha: decision.verifiedBaseSha,
+        verifierReceiptDigest,
+        editorialReceiptDigest,
+        mergePolicyCompliant: mergePolicy.compliant,
+        singleStageEnforced: prPlan.singleStageOnly,
+        previousAuditDigest: SHA256_RE.test(String(previousAuditDigest)) ? previousAuditDigest : '0'.repeat(64),
+        decisionAuditDigest: decision.auditDigest,
+    };
+
+    const receiptDigest = canonicalDigest(payload);
+    const artifact = deepFreeze({
+        ...payload,
+        receiptDigest,
+    });
+
+    if (writeAudit === true) {
+        if (typeof repoRoot !== 'string' || !repoRoot.trim()) {
+            throw new Error('AUDIT_WRITE_REPO_ROOT_REQUIRED');
+        }
+        const relDir = delegation?.auditAndRollback?.appendOnlyAuditDir;
+        if (typeof relDir !== 'string' || !relDir.trim() || relDir.includes('..') || relDir.startsWith('/')) {
+            throw new Error('AUDIT_WRITE_DIR_INVALID');
+        }
+        const safeStage = String(decision.stage ?? 'UNKNOWN_STAGE').replace(/[^A-Z0-9_-]/gi, '_');
+        const fileName = `${safeStage}-${receiptDigest.slice(0, 16)}.audit.v1.json`;
+        const absRoot = resolve(repoRoot);
+        const absFile = resolve(absRoot, relDir, fileName);
+        const relCheck = relative(absRoot, absFile).replace(/\\/g, '/');
+        if (relCheck.startsWith('..') || FORBIDDEN_TOUCH_PREFIXES.some((p) => relCheck.startsWith(p))) {
+            throw new Error(`AUDIT_WRITE_FORBIDDEN_PATH: ${relCheck}`);
+        }
+        if (existsSync(absFile)) {
+            throw new Error(`AUDIT_WRITE_APPEND_ONLY_VIOLATION: ${relCheck} already exists`);
+        }
+        mkdirSync(dirname(absFile), { recursive: true });
+        writeFileSync(absFile, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
+    }
+
+    return artifact;
+}
+
+/**
+ * Capabilities 6 & 10: Deterministic Decision Output & Strictly Single-Stage Non-Collapsible Execution.
+ * Defaults to `mode = 'dry-run'`. Never mutates live authority or release files.
+ */
+export function runStagedAutonomousExecutor({
+    delegation,
+    revocations,
+    actionRequest,
+    repoState,
+    receipts,
+    nowIso,
+    mode = 'dry-run',
+    previousAuditDigest = '0'.repeat(64),
+    writeAudit = false,
+    repoRoot = null,
+} = {}) {
+    if (mode !== 'dry-run' && mode !== 'check' && mode !== 'plan') {
+        throw new Error(`EXECUTOR_MODE_UNSUPPORTED: ${String(mode)} (only dry-run, check, and plan are permitted)`);
+    }
+
+    const discovery = discoverCandidateActions({
+        delegation,
+        repoState,
+        requestedStage: actionRequest?.stage ?? null,
+    });
+    const delegationVerification = verifyDelegationAndRevocations({
+        delegation,
+        revocations,
+        nowIso,
+    });
+    const readiness = verifySourceAndDomainReadiness({
+        delegation,
+        repoState,
+        actionRequest,
+    });
+    const receiptCheck = verifyExecutionReceipts({
+        delegation,
+        actionRequest,
+        receipts,
+        repoState,
+    });
+    const conflictCheck = checkDelegationAndRuleConflicts({
+        delegation,
+        activeDelegations: repoState?.activeDelegations,
+    });
+    const mergePolicy = verifyMergePolicyCompliance({
+        delegation,
+        repoState,
+        actionRequest,
+    });
+
+    const decision = evaluateAutonomousAction({
+        delegation,
+        revocations,
+        actionRequest,
+        repoState,
+        receipts,
+        nowIso,
+    });
+
+    const decisionValidation = validateAutonomousDecision(decision);
+    if (!decisionValidation.valid) {
+        throw new Error(`EXECUTOR_INTERNAL_DECISION_INVALID: ${JSON.stringify(decisionValidation.problems)}`);
+    }
+
+    const prPlan = generateScopedPrPlan({
+        delegation,
+        actionRequest,
+        decision,
+    });
+
+    const auditArtifact = buildAppendOnlyAuditArtifact({
+        delegation,
+        actionRequest,
+        repoState,
+        receipts,
+        decision,
+        prPlan,
+        mergePolicy,
+        mode,
+        previousAuditDigest,
+        writeAudit,
+        repoRoot,
+    });
+
+    return deepFreeze({
+        mode,
+        capabilitiesExecuted: EXECUTOR_CAPABILITIES,
+        discovery,
+        delegationVerification,
+        readiness,
+        receiptCheck,
+        conflictCheck,
+        mergePolicy,
+        decision,
+        prPlan,
+        auditArtifact,
+        exitCode: decision.decisionClass === DECISION_CLASS.AUTO_EXECUTE ? 0 : (decision.decisionClass === DECISION_CLASS.OWNER_REQUIRED ? 2 : 1),
+    });
+}
