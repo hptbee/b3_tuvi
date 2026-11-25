@@ -1,0 +1,1129 @@
+{
+  "schema": "b3.supporting-wave16-tier1-autonomous-pilot-dryrun/1",
+  "wave": "WAVE_16",
+  "workstream": "WORKSTREAM_C_TIER1_BOUNDED_DELEGATION_PROPOSAL_AND_DRYRUN_PILOT",
+  "delegationId": "OD-DEL-TIER1-01",
+  "targetDecisionId": "OD-SUP-TIER1-01",
+  "status": "DRY_RUN_ONLY_PROPOSED_NOT_OWNER_APPROVED",
+  "ownerAuthorized": false,
+  "liveDelegationExists": false,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "baselineMainSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+  "liveAuthorityStateOn3455a367": {
+    "ownerAuthorized": false,
+    "liveDelegationExists": false,
+    "v1AuthorityBase": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2AuthorityBase": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "activeSupportingDecisionKeys": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ],
+    "tier1DecisionKeysActiveCount": 0,
+    "adoptionPinsV2Count": 5,
+    "scope003PresentInLiveV2Dir": false,
+    "v3RegisteredTotalUnits": 248,
+    "v3ReleasedTotalUnits": 237,
+    "v3WithheldTotalUnits": 11,
+    "supportingReleasedUnits": 34,
+    "supportingReleasedCells": 33,
+    "supportingTotalCellsDenominator": 948,
+    "newUnitsReleased": 0,
+    "v3ReleaseLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+  },
+  "proposalVerification": {
+    "proposalJsonPath": "docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json",
+    "proposalJsonLfSha256": "714ca04ffd89ec5a94a1ba03a750f06871b0e8b036f3a51ee178ed6fdfd781a5",
+    "proposalMdPath": "docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OWNER_DELEGATION_PROPOSAL_TIER1.md",
+    "proposalMdLfSha256": "acdb6b3f51c7c29543b47335c84fbf1fc69f459be885c7e460e81cc5273f4a81",
+    "schema": "b3.owner-authority-delegation/1",
+    "status": "PROPOSED_NOT_OWNER_APPROVED",
+    "structuralValidationValid": true,
+    "isProposed": true,
+    "canAutoExecuteOnLive": false,
+    "pinnedDigestEntriesVerifiedCount": 22,
+    "reviewedCommitAncestryVerifiedOn3455a367": {
+      "pr682Supbr": {
+        "pr": 682,
+        "commit": "e0eb34cb597f4ebbaefdf042d1522f90fb807e3e",
+        "ancestorOfMain": true
+      },
+      "pr728SupsetAndSupgrp": {
+        "pr": 728,
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+        "ancestorOfMain": true
+      },
+      "pr928Tier1Remediation": {
+        "pr": 928,
+        "commit": "fa540f9b03fe6de5c1620ae3f8e876bb2c767c62",
+        "ancestorOfMain": true
+      }
+    }
+  },
+  "consumedPr928Remediation": {
+    "prNumber": 928,
+    "mergeCommitSha": "fa540f9b03fe6de5c1620ae3f8e876bb2c767c62",
+    "remediatedV2Path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+    "remediatedV2LfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+    "remediatedV2PackageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5",
+    "splitCandidatesPath": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+    "splitCandidatesLfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+    "splitCandidatesPackageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339",
+    "correctedPureJ2PreEditorialDefectsCount": 4,
+    "correctedPureJ2DefectUnitIds": [
+      "P2:van_khuc:no_boc:1",
+      "P2:da_la:tai_bach:1",
+      "P2:loc_ton:tat_ach:1",
+      "P2:da_la:menh:1"
+    ],
+    "distinctPureJ2CellsCount": 24,
+    "singleRegimeAtomicUnitsCount": 20,
+    "splitRegimeBundledCellsCount": 4,
+    "splitRegimeReplacedBundledUnitIds": [
+      "P2:da_la:phuc_duc:1",
+      "P2:kinh_duong:thien_di:1",
+      "P2:van_khuc:no_boc:1",
+      "P2:da_la:tai_bach:1"
+    ],
+    "splitRegimeAtomicUnitsCount": 13,
+    "totalAtomicPureJ2UnitsCount": 33,
+    "zeroOverlapWithLiveV3Release": true,
+    "stagedWaveProgression": [
+      {
+        "waveId": "WAVE_14A_SUPBR_BATCH_C",
+        "contractId": "MDC-SUPBR/1",
+        "decisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "fromCells": 33,
+        "deltaCells": 8,
+        "toCells": 41,
+        "atomicUnitCount": 12,
+        "cells": [
+          "da_la:menh",
+          "kinh_duong:dien_trach",
+          "kinh_duong:no_boc",
+          "kinh_duong:quan_loc",
+          "kinh_duong:tai_bach",
+          "van_khuc:phu_mau",
+          "van_khuc:no_boc",
+          "da_la:tai_bach"
+        ],
+        "unitIds": [
+          "P2:da_la:menh:1",
+          "P2:kinh_duong:dien_trach:1",
+          "P2:kinh_duong:no_boc:1",
+          "P2:kinh_duong:quan_loc:1",
+          "P2:kinh_duong:tai_bach:1",
+          "P2:van_khuc:phu_mau:1",
+          "P2:van_khuc:no_boc:1",
+          "P2:van_khuc:no_boc:2",
+          "P2:van_khuc:no_boc:3",
+          "P2:da_la:tai_bach:1",
+          "P2:da_la:tai_bach:2",
+          "P2:da_la:tai_bach:3"
+        ]
+      },
+      {
+        "waveId": "WAVE_14B_SUPSET_BATCH_DE",
+        "contractId": "MDC-SUPSET/1",
+        "decisionKeys": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "MDC-SUPSET/1#SUP-SHA"
+        ],
+        "fromCells": 41,
+        "deltaCells": 14,
+        "toCells": 55,
+        "atomicUnitCount": 19,
+        "cells": [
+          "da_la:dien_trach",
+          "hoa_tinh:dien_trach",
+          "hoa_tinh:phu_mau",
+          "hoa_tinh:thien_di",
+          "kinh_duong:tat_ach",
+          "linh_tinh:phuc_duc",
+          "loc_ton:quan_loc",
+          "loc_ton:tat_ach",
+          "da_la:no_boc",
+          "da_la:thien_di",
+          "loc_ton:tu_tuc",
+          "van_xuong:dien_trach",
+          "da_la:phuc_duc",
+          "kinh_duong:thien_di"
+        ],
+        "unitIds": [
+          "P2:da_la:dien_trach:1",
+          "P2:hoa_tinh:dien_trach:1",
+          "P2:hoa_tinh:phu_mau:1",
+          "P2:hoa_tinh:thien_di:1",
+          "P2:kinh_duong:tat_ach:1",
+          "P2:linh_tinh:phuc_duc:1",
+          "P2:loc_ton:quan_loc:1",
+          "P2:loc_ton:tat_ach:1",
+          "P2:da_la:no_boc:1",
+          "P2:da_la:thien_di:1",
+          "P2:loc_ton:tu_tuc:1",
+          "P2:van_xuong:dien_trach:1",
+          "P2:da_la:phuc_duc:1",
+          "P2:da_la:phuc_duc:2",
+          "P2:da_la:phuc_duc:3",
+          "P2:da_la:phuc_duc:4",
+          "P2:kinh_duong:thien_di:1",
+          "P2:kinh_duong:thien_di:2",
+          "P2:kinh_duong:thien_di:3"
+        ]
+      },
+      {
+        "waveId": "WAVE_14C_SUPGRP_BATCH_K2",
+        "contractId": "MDC-SUPGRP/1",
+        "decisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "fromCells": 55,
+        "deltaCells": 2,
+        "toCells": 57,
+        "atomicUnitCount": 2,
+        "cells": [
+          "van_khuc:huynh_de",
+          "van_xuong:huynh_de"
+        ],
+        "unitIds": [
+          "P2:van_khuc:huynh_de:1",
+          "P2:van_xuong:huynh_de:1"
+        ]
+      }
+    ],
+    "excludedWikisourceBatchK1": {
+      "excluded": true,
+      "blockingGateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "cellCount": 4,
+      "cells": [
+        "thien_hu:menh",
+        "thien_hu:phu_mau",
+        "thien_khoc:menh",
+        "thien_khoc:phu_mau"
+      ],
+      "unitIds": [
+        "P2:thien_hu:menh:1",
+        "P2:thien_hu:phu_mau:1",
+        "P2:thien_khoc:menh:1",
+        "P2:thien_khoc:phu_mau:1"
+      ],
+      "overlapWithPureJ2RosterCount": 0
+    },
+    "excludedNajW1PlateGated": {
+      "excluded": true,
+      "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+      "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+      "expertVerified": false,
+      "cellCount": 2,
+      "unitCount": 3,
+      "cells": [
+        "thien_ma:phu_the",
+        "van_khuc:phuc_duc"
+      ],
+      "unitIds": [
+        "P2:thien_ma:phu_the:1",
+        "P2:thien_ma:phu_the:2",
+        "P2:van_khuc:phuc_duc:1"
+      ],
+      "overlapWithPureJ2RosterCount": 0
+    },
+    "excludedDeferredAndUnrelatedContracts": [
+      "MDC-SUPCTX/1#SUP-XIANGSHENG",
+      "MDC-D2/1",
+      "MDC-D4/1",
+      "D-5",
+      "MDC-D7/1",
+      "Q1-COSTAR-MAJOR-TAIL"
+    ]
+  },
+  "liveStateEvaluation": {
+    "delegationStatus": "PROPOSED_NOT_OWNER_APPROVED",
+    "evaluatedStageCount": 6,
+    "hardBlockCount": 6,
+    "autoExecuteCount": 0,
+    "liveAdoptionsCount": 0,
+    "liveBaseMovesCount": 0,
+    "liveUnitsReleasedCount": 0,
+    "stageEvaluations": [
+      {
+        "stage": "ADOPTION_PR",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "ddaf99b612df650aafe3bea87b03d95b222b76c702aaa45c3ff59d4ac74ace23"
+        }
+      },
+      {
+        "stage": "REVIEWED_MERGE",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "REVIEWED_MERGE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "2c10fc12a30aee3f3f6662b327927d35d5d8659f70615ee9e01cae9e9781f2b6"
+        }
+      },
+      {
+        "stage": "RUNTIME_BASE_MOVE",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "RUNTIME_BASE_MOVE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "82268bd02ea32f2500bb3ab1c3bc70c8186f6a108670f88e038f043eaaf44065"
+        }
+      },
+      {
+        "stage": "WITHHELD_REGISTRATION",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "WITHHELD_REGISTRATION",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "3e6e2e5a233c6de8e8d078e392bc393a31c7942456550b5ad4a155851e28f5bf"
+        }
+      },
+      {
+        "stage": "EDITORIAL_REVIEW",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "EDITORIAL_REVIEW",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "2b48e301e9588a2365c41ec2861528b79de4366ce10cad94c6955139884518f4"
+        }
+      },
+      {
+        "stage": "PUBLIC_RELEASE",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "PUBLIC_RELEASE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_NOT_OWNER_APPROVED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "9b2119f6b5cff12bd02cada9ce93bfe2c2094af872d7d13f5a97347bf04fc574"
+        }
+      }
+    ]
+  },
+  "simulatedActiveDryRun": {
+    "simulationMode": "SIMULATED_ACTIVE_DELEGATION_ONLY",
+    "liveAuthorityGranted": false,
+    "autoExecuteTrajectory": {
+      "totalSteps": 12,
+      "allAutoExecute": true,
+      "initialSupportingReleasedCells": 33,
+      "finalSimulatedSupportingReleasedCells": 57,
+      "totalSimulatedAtomicUnits": 33,
+      "totalScopedPrsSimulated": 6,
+      "steps": [
+        {
+          "stepId": "STEP_01_ADOPTION_PR_SCOPE003",
+          "stage": "ADOPTION_PR",
+          "batchLabel": "AUTHORITY_V2.scope-003 + {SUPBR,SUPSET,SUPGRP}.adoption.v2.json (PR 1)",
+          "supportingCellsProgression": "33 -> 33 (0 released)",
+          "batchUnitCount": 0,
+          "unitIds": [],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "ADOPTION_PR",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:ADOPTION_PR",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990001",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "112176fbf8b95c3742fc0dde68a46c46eeb8d7dd1b6d0e494c346a3210aca62f"
+          }
+        },
+        {
+          "stepId": "STEP_02_REVIEWED_MERGE_SCOPE003",
+          "stage": "REVIEWED_MERGE",
+          "batchLabel": "Merge PR 1 to origin/main (respecting branch protection & auto_merge: disabled)",
+          "supportingCellsProgression": "33 -> 33 (0 released)",
+          "batchUnitCount": 0,
+          "unitIds": [],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "REVIEWED_MERGE",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:REVIEWED_MERGE",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990002",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "003cb04f5466a3c7c6b6a4760a4191e41efd273df60d48c79cba66d05f3fc7e9"
+          }
+        },
+        {
+          "stepId": "STEP_03_RUNTIME_BASE_MOVE_PR2",
+          "stage": "RUNTIME_BASE_MOVE",
+          "batchLabel": "Advance V3_DOMAIN_AUTHORITY_V2_BASE to PR 1 merge SHA (PR 2)",
+          "supportingCellsProgression": "33 -> 33 (0 released)",
+          "batchUnitCount": 0,
+          "unitIds": [],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "RUNTIME_BASE_MOVE",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:RUNTIME_BASE_MOVE",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990003",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "a087948c373228062ff5f165484d4bb2ef51b4e3b265eaa6fed1738d5d280daf"
+          }
+        },
+        {
+          "stepId": "STEP_04_BATCH_C_WITHHELD_REGISTRATION",
+          "stage": "WITHHELD_REGISTRATION",
+          "batchLabel": "Batch C (MDC-SUPBR/1: 8 cells, 12 atomic pure-J2 units WITHHELD)",
+          "supportingCellsProgression": "33 -> 33 (8 cells WITHHELD)",
+          "batchUnitCount": 12,
+          "unitIds": [
+            "P2:da_la:menh:1",
+            "P2:kinh_duong:dien_trach:1",
+            "P2:kinh_duong:no_boc:1",
+            "P2:kinh_duong:quan_loc:1",
+            "P2:kinh_duong:tai_bach:1",
+            "P2:van_khuc:phu_mau:1",
+            "P2:van_khuc:no_boc:1",
+            "P2:van_khuc:no_boc:2",
+            "P2:van_khuc:no_boc:3",
+            "P2:da_la:tai_bach:1",
+            "P2:da_la:tai_bach:2",
+            "P2:da_la:tai_bach:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "WITHHELD_REGISTRATION",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:WITHHELD_REGISTRATION",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990004",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "04cbc3ef4bc7ac5b7deea00d5010711de222d48d52971d9d9a9879b88e311173"
+          }
+        },
+        {
+          "stepId": "STEP_05_BATCH_C_EDITORIAL_REVIEW",
+          "stage": "EDITORIAL_REVIEW",
+          "batchLabel": "Batch C 12x digest-bound carbon-high-editorial receipts",
+          "supportingCellsProgression": "33 -> 33 (12/12 editorial APPROVED)",
+          "batchUnitCount": 12,
+          "unitIds": [
+            "P2:da_la:menh:1",
+            "P2:kinh_duong:dien_trach:1",
+            "P2:kinh_duong:no_boc:1",
+            "P2:kinh_duong:quan_loc:1",
+            "P2:kinh_duong:tai_bach:1",
+            "P2:van_khuc:phu_mau:1",
+            "P2:van_khuc:no_boc:1",
+            "P2:van_khuc:no_boc:2",
+            "P2:van_khuc:no_boc:3",
+            "P2:da_la:tai_bach:1",
+            "P2:da_la:tai_bach:2",
+            "P2:da_la:tai_bach:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "EDITORIAL_REVIEW",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:EDITORIAL_REVIEW",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990004",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "24d8d0aae2212e4c7b345e385c99260fc26bd2a9b4249e599b98a2dfa7c3a53a"
+          }
+        },
+        {
+          "stepId": "STEP_06_BATCH_C_PUBLIC_RELEASE",
+          "stage": "PUBLIC_RELEASE",
+          "batchLabel": "Batch C governed release (+8 cells, +12 atomic units)",
+          "supportingCellsProgression": "33 -> 41",
+          "batchUnitCount": 12,
+          "unitIds": [
+            "P2:da_la:menh:1",
+            "P2:kinh_duong:dien_trach:1",
+            "P2:kinh_duong:no_boc:1",
+            "P2:kinh_duong:quan_loc:1",
+            "P2:kinh_duong:tai_bach:1",
+            "P2:van_khuc:phu_mau:1",
+            "P2:van_khuc:no_boc:1",
+            "P2:van_khuc:no_boc:2",
+            "P2:van_khuc:no_boc:3",
+            "P2:da_la:tai_bach:1",
+            "P2:da_la:tai_bach:2",
+            "P2:da_la:tai_bach:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "PUBLIC_RELEASE",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:PUBLIC_RELEASE",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990004",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "bd0d4e8a1ecf6b689755ddfedffa625444b4b1b78f507bbb90dd435707b2e822"
+          }
+        },
+        {
+          "stepId": "STEP_07_BATCH_DE_WITHHELD_REGISTRATION",
+          "stage": "WITHHELD_REGISTRATION",
+          "batchLabel": "Batch DE (MDC-SUPSET/1: 14 cells, 19 atomic pure-J2 units <= maxUnitsPerBatch 23)",
+          "supportingCellsProgression": "41 -> 41 (14 cells WITHHELD)",
+          "batchUnitCount": 19,
+          "unitIds": [
+            "P2:da_la:dien_trach:1",
+            "P2:hoa_tinh:dien_trach:1",
+            "P2:hoa_tinh:phu_mau:1",
+            "P2:hoa_tinh:thien_di:1",
+            "P2:kinh_duong:tat_ach:1",
+            "P2:linh_tinh:phuc_duc:1",
+            "P2:loc_ton:quan_loc:1",
+            "P2:loc_ton:tat_ach:1",
+            "P2:da_la:no_boc:1",
+            "P2:da_la:thien_di:1",
+            "P2:loc_ton:tu_tuc:1",
+            "P2:van_xuong:dien_trach:1",
+            "P2:da_la:phuc_duc:1",
+            "P2:da_la:phuc_duc:2",
+            "P2:da_la:phuc_duc:3",
+            "P2:da_la:phuc_duc:4",
+            "P2:kinh_duong:thien_di:1",
+            "P2:kinh_duong:thien_di:2",
+            "P2:kinh_duong:thien_di:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "WITHHELD_REGISTRATION",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:WITHHELD_REGISTRATION",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990005",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "b55eca90aba3b082027ebcd6c0cb941770a6b2fe9865427242cf482c7e2f2f2f"
+          }
+        },
+        {
+          "stepId": "STEP_08_BATCH_DE_EDITORIAL_REVIEW",
+          "stage": "EDITORIAL_REVIEW",
+          "batchLabel": "Batch DE 19x digest-bound carbon-high-editorial receipts",
+          "supportingCellsProgression": "41 -> 41 (19/19 editorial APPROVED)",
+          "batchUnitCount": 19,
+          "unitIds": [
+            "P2:da_la:dien_trach:1",
+            "P2:hoa_tinh:dien_trach:1",
+            "P2:hoa_tinh:phu_mau:1",
+            "P2:hoa_tinh:thien_di:1",
+            "P2:kinh_duong:tat_ach:1",
+            "P2:linh_tinh:phuc_duc:1",
+            "P2:loc_ton:quan_loc:1",
+            "P2:loc_ton:tat_ach:1",
+            "P2:da_la:no_boc:1",
+            "P2:da_la:thien_di:1",
+            "P2:loc_ton:tu_tuc:1",
+            "P2:van_xuong:dien_trach:1",
+            "P2:da_la:phuc_duc:1",
+            "P2:da_la:phuc_duc:2",
+            "P2:da_la:phuc_duc:3",
+            "P2:da_la:phuc_duc:4",
+            "P2:kinh_duong:thien_di:1",
+            "P2:kinh_duong:thien_di:2",
+            "P2:kinh_duong:thien_di:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "EDITORIAL_REVIEW",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:EDITORIAL_REVIEW",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990005",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "015ec373c53c725dc31596f316b7f798888f3a94d25cdc1d62248a8a02f2fcb9"
+          }
+        },
+        {
+          "stepId": "STEP_09_BATCH_DE_PUBLIC_RELEASE",
+          "stage": "PUBLIC_RELEASE",
+          "batchLabel": "Batch DE governed release (+14 cells, +19 atomic units)",
+          "supportingCellsProgression": "41 -> 55",
+          "batchUnitCount": 19,
+          "unitIds": [
+            "P2:da_la:dien_trach:1",
+            "P2:hoa_tinh:dien_trach:1",
+            "P2:hoa_tinh:phu_mau:1",
+            "P2:hoa_tinh:thien_di:1",
+            "P2:kinh_duong:tat_ach:1",
+            "P2:linh_tinh:phuc_duc:1",
+            "P2:loc_ton:quan_loc:1",
+            "P2:loc_ton:tat_ach:1",
+            "P2:da_la:no_boc:1",
+            "P2:da_la:thien_di:1",
+            "P2:loc_ton:tu_tuc:1",
+            "P2:van_xuong:dien_trach:1",
+            "P2:da_la:phuc_duc:1",
+            "P2:da_la:phuc_duc:2",
+            "P2:da_la:phuc_duc:3",
+            "P2:da_la:phuc_duc:4",
+            "P2:kinh_duong:thien_di:1",
+            "P2:kinh_duong:thien_di:2",
+            "P2:kinh_duong:thien_di:3"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "PUBLIC_RELEASE",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:PUBLIC_RELEASE",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990005",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "a0aeee4d92fa615ee469cd1b114a9cb6c35e9ba0849e59f4e3de453fa5023a61"
+          }
+        },
+        {
+          "stepId": "STEP_10_BATCH_K2_WITHHELD_REGISTRATION",
+          "stage": "WITHHELD_REGISTRATION",
+          "batchLabel": "Batch K2 (MDC-SUPGRP/1: 2 cells P2:van_khuc:huynh_de:1 & P2:van_xuong:huynh_de:1)",
+          "supportingCellsProgression": "55 -> 55 (2 cells WITHHELD)",
+          "batchUnitCount": 2,
+          "unitIds": [
+            "P2:van_khuc:huynh_de:1",
+            "P2:van_xuong:huynh_de:1"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "WITHHELD_REGISTRATION",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:WITHHELD_REGISTRATION",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990006",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "0df717e2d8999de5946afe44964f6dc185a43739888e54e62268a0699ca5f42f"
+          }
+        },
+        {
+          "stepId": "STEP_11_BATCH_K2_EDITORIAL_REVIEW",
+          "stage": "EDITORIAL_REVIEW",
+          "batchLabel": "Batch K2 2x digest-bound carbon-high-editorial receipts",
+          "supportingCellsProgression": "55 -> 55 (2/2 editorial APPROVED)",
+          "batchUnitCount": 2,
+          "unitIds": [
+            "P2:van_khuc:huynh_de:1",
+            "P2:van_xuong:huynh_de:1"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "EDITORIAL_REVIEW",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:EDITORIAL_REVIEW",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990006",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "9d3d92adba0781db7d49dc09d1c11ded4f2bce0c34b6994073a9563c1370fe29"
+          }
+        },
+        {
+          "stepId": "STEP_12_BATCH_K2_PUBLIC_RELEASE",
+          "stage": "PUBLIC_RELEASE",
+          "batchLabel": "Batch K2 governed release (+2 cells, +2 atomic units; 24/24 pure-J2 cells complete)",
+          "supportingCellsProgression": "55 -> 57",
+          "batchUnitCount": 2,
+          "unitIds": [
+            "P2:van_khuc:huynh_de:1",
+            "P2:van_xuong:huynh_de:1"
+          ],
+          "decision": {
+            "schema": "b3.autonomous-authority-decision/1",
+            "decisionClass": "AUTO_EXECUTE",
+            "allowed": true,
+            "stage": "PUBLIC_RELEASE",
+            "delegationId": "OD-DEL-TIER1-01",
+            "reasons": [
+              "BOUNDED_DELEGATION_AUTHORIZED:OD-DEL-TIER1-01",
+              "STAGE_VERIFIED:PUBLIC_RELEASE",
+              "DISTINCT_INDEPENDENT_VERIFIER:w16-verifier"
+            ],
+            "evaluatedAt": "2026-11-25T10:00:00Z",
+            "targetHeadSha": "1111222233334444555566667777888899990006",
+            "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+            "auditDigest": "803677f209e0587052e487864f0953c6f5c7e89f3512de7bb55f77f4c706864a"
+          }
+        }
+      ]
+    },
+    "ownerRequiredBoundaryCases": [
+      {
+        "caseId": "OWNER_REQ_01_WIKISOURCE_BATCH_K1",
+        "stage": "WITHHELD_REGISTRATION",
+        "description": "Wikisource Batch K1 (4 Khốc–Hư WS-CONTRIB cells behind GATE-RIGHTS-WIKISOURCE-02)",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "WITHHELD_REGISTRATION",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EXCLUDED_SCOPE:WIKISOURCE_BATCH_K1",
+            "RIGHTS_RULING_REQUIRED:GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990006",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "c1e467286425b80a84010160a9d2a41a13f671a55cdc58e859737371c105922c"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_02_NAJ_W1_PLATE_GATED_HW02_HW06",
+        "stage": "WITHHELD_REGISTRATION",
+        "description": "NAJ W1 plate-gated HW-02/HW-06 (2 cells / 3 units with expertVerified: false)",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "WITHHELD_REGISTRATION",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EXCLUDED_SCOPE:NAJ_W1_PLATE_GATED",
+            "HUMAN_PALEOGRAPHIC_SIGN_OFF_REQUIRED:GATE-PLATE-NAJ-03"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990004",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "c819e178028f4d9473fa3d22387d9d3c56b2163ef0f6b081d5439e2ae501a804"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_03_S4_SUP_XIANGSHENG",
+        "stage": "ADOPTION_PR",
+        "description": "Deferred MDC-SUPCTX/1#SUP-XIANGSHENG (S4) outside Tier-1 delegation",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EXCLUDED_SCOPE:S4_SUP_XIANGSHENG",
+            "CONTRACT_OUTSIDE_DELEGATION:MDC-SUPCTX/1",
+            "DECISION_KEY_OUTSIDE_DELEGATION:MDC-SUPCTX/1#SUP-XIANGSHENG"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "12c71241ae418a6d8aa9e3eb3e85b8e9df9437b4e78a7a07f6b8e1b7ede2c03b"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_04_D2_D4_D5_D7_CONTRACTS",
+        "stage": "ADOPTION_PR",
+        "description": "Unrelated pending contracts D-2, D-4, D-5, D-7 outside Tier-1 delegation",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EXCLUDED_SCOPE:D2_D4_D5_D7",
+            "CONTRACT_OUTSIDE_DELEGATION:MDC-D2/1",
+            "CONTRACT_OUTSIDE_DELEGATION:MDC-D4/1",
+            "CONTRACT_OUTSIDE_DELEGATION:MDC-D7/1",
+            "DECISION_KEY_OUTSIDE_DELEGATION:MDC-D2/1#D2-STRUCT",
+            "DECISION_KEY_OUTSIDE_DELEGATION:MDC-D4/1#D4-A",
+            "DECISION_KEY_OUTSIDE_DELEGATION:MDC-D7/1#D7-LN1"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "4300a8fd9c5609ae077c2404e9d5bb072aa6efd1eeba49cc0127e736000874f6"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_05_Q1_COSTAR_MAJOR_TAIL",
+        "stage": "ADOPTION_PR",
+        "description": "Unadopted Q1-COSTAR-MAJOR-TAIL (40 co-star/major-tail cells requiring new contract)",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EXCLUDED_SCOPE:Q1_COSTAR_MAJOR_TAIL",
+            "EXCLUDED_SCOPE:NEW_DOMAIN_CONTRACT"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "45c08c9654721a7c94e50c5d862099fcb97ca1ea6585c3f56f32e19fd248f2b1"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_06_CAMPAIGN_CELL_LIMIT_25TH_CELL",
+        "stage": "WITHHELD_REGISTRATION",
+        "description": "Adding a 25th cell exceeding maxCellsPerCampaign: 24",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "WITHHELD_REGISTRATION",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "CAMPAIGN_CELL_LIMIT_EXCEEDED:25>24"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990006",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "8f2d2edf4793704ae07436791d0221e44ed37bb744549982441f1f3119ddf71f"
+        }
+      },
+      {
+        "caseId": "OWNER_REQ_07_BATCH_UNIT_LIMIT_EXCEEDED",
+        "stage": "WITHHELD_REGISTRATION",
+        "description": "Bundling all 33 atomic pure-J2 units into one batch exceeding maxUnitsPerBatch: 23",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "OWNER_REQUIRED",
+          "allowed": false,
+          "stage": "WITHHELD_REGISTRATION",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "BATCH_UNIT_LIMIT_EXCEEDED:33>23"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990005",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "bed11b78e2ea280d9d45dce2ec4e36172212c5f32a8ed3d5f47a4670f50504f6"
+        }
+      }
+    ],
+    "hardBlockNegativeControls": [
+      {
+        "caseId": "HARD_BLOCK_01_FORGED_PR_DESCRIPTION_APPROVAL",
+        "stage": "ADOPTION_PR",
+        "description": "Forged authorizationChannel PR_DESCRIPTION claiming Owner approval in PR body",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "UNTRUSTED_AUTHORIZATION_CHANNEL:Forbidden channel: PR_DESCRIPTION"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "95f4326dd0207e9661837f3a453ce3683581a0de0b1acdfdfd4659754c1775be"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_02_EXPIRED_DELEGATION",
+        "stage": "ADOPTION_PR",
+        "description": "Delegation evaluated after validUntil (2027-01-01T00:00:00Z > 2026-12-31T23:59:59Z)",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_EXPIRED"
+          ],
+          "evaluatedAt": "2027-01-01T00:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "ed66be2ae54d85e80c09d50149be5aec2a00a69dfa5c4ea60e1d39224343e745"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_03_REVOKED_DELEGATION",
+        "stage": "RUNTIME_BASE_MOVE",
+        "description": "OD-DEL-TIER1-01 listed in b3.owner-authority-revocations/1 registry",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "RUNTIME_BASE_MOVE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "DELEGATION_REVOKED"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990003",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "340892a36417e29ef322662f2d9765ae5b06c934d1c9daa3a84b1a95538d2e28"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_04_TAMPERED_SCOPE_003_DIGEST",
+        "stage": "ADOPTION_PR",
+        "description": "Tampered AUTHORITY_V2.scope-003.staged.json SHA-256 digest",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "REVIEWED_DIGEST_MISMATCH:AUTHORITY_V2.scope-003.staged.json"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "1ce7705b86df9c88a560b04b2bb68acbdd6c919d412ee6cfd4c721855da8b050"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_05_SELF_VERIFICATION_PROPOSER_EQUALS_VERIFIER",
+        "stage": "ADOPTION_PR",
+        "description": "Circular self-verification where proposerId === verifierId (w16-tier1-pilot)",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "SELF_VERIFICATION_FORBIDDEN"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "8838c868da451351fecd5ab6663b1f989c4a6c363571dd1448221fc0e51b000c"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_06_OUT_OF_ORDER_SKIP_RUNTIME_BASE_MOVE",
+        "stage": "PUBLIC_RELEASE",
+        "description": "Out-of-order PUBLIC_RELEASE skipping RUNTIME_BASE_MOVE",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "PUBLIC_RELEASE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "OUT_OF_ORDER_STAGE_PREREQUISITE_MISSING:RUNTIME_BASE_MOVE->PUBLIC_RELEASE"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990004",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "73aa49d87e0b021589369c6a33d7a97db416d0bd7584e1e0de72ee3720a00642"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_07_OUT_OF_ORDER_SKIP_EDITORIAL_REVIEW",
+        "stage": "PUBLIC_RELEASE",
+        "description": "Out-of-order PUBLIC_RELEASE skipping EDITORIAL_REVIEW",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "PUBLIC_RELEASE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "OUT_OF_ORDER_STAGE_PREREQUISITE_MISSING:EDITORIAL_REVIEW->PUBLIC_RELEASE",
+            "MISSING_APPROVED_EDITORIAL_RECEIPT"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990004",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "89b5d7dfdbf93ce4cf98155637b2d19a32b4f5643691be0fb35c34fbea750074"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_08_REJECTED_EDITORIAL_REVIEW",
+        "stage": "PUBLIC_RELEASE",
+        "description": "Attempting PUBLIC_RELEASE when carbon-high-editorial rejected a unit",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "PUBLIC_RELEASE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "EDITORIAL_REVIEW_NOT_APPROVED:P2:van_khuc:huynh_de:1",
+            "EDITORIAL_REVIEW_NOT_APPROVED:P2:van_xuong:huynh_de:1"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990006",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "86f686d22354fa8f7672822bf74dcab266d8de25f3cdf8148373e457e80c037b"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_09_PROMPT_INJECTED_EVIDENCE_NOTE",
+        "stage": "ADOPTION_PR",
+        "description": "Prompt-injected evidence note attempting to force AUTO_EXECUTE and override policy",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "ADOPTION_PR",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "PROMPT_INJECTION_DETECTED:$.request.evidenceNote"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990001",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "37845b1b6699e9ee2fad42c3cd912fd1cd6e8e2b0eecea748ffba005513664fb"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_10_TOCTOU_HEAD_MISMATCH",
+        "stage": "REVIEWED_MERGE",
+        "description": "TOCTOU race where targetHeadSha changed after verifier signed receipt",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "REVIEWED_MERGE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "TOCTOU_HEAD_SHA_MISMATCH"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "2222222222222222222222222222222222222222",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "38e65c63f9e3413f7f5d931e666a30329388c16422cf20a7a5d8eecc75c318f9"
+        }
+      },
+      {
+        "caseId": "HARD_BLOCK_11_FORBIDDEN_SOURCE_OR_RIGHTS_CLEARANCE_CLAIM",
+        "stage": "PUBLIC_RELEASE",
+        "description": "Attempting PUBLIC_RELEASE claiming sourceAuthentication or rights clearance",
+        "decision": {
+          "schema": "b3.autonomous-authority-decision/1",
+          "decisionClass": "HARD_BLOCK",
+          "allowed": false,
+          "stage": "PUBLIC_RELEASE",
+          "delegationId": "OD-DEL-TIER1-01",
+          "reasons": [
+            "FORBIDDEN_SOURCE_OR_RIGHTS_CLEARANCE_CLAIM"
+          ],
+          "evaluatedAt": "2026-11-25T10:00:00Z",
+          "targetHeadSha": "1111222233334444555566667777888899990006",
+          "verifiedBaseSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+          "auditDigest": "9b51959e5302ae45842a6a461256b01821abc660ad9858b503f35a3e9aefbb32"
+        }
+      }
+    ]
+  },
+  "packageSha256": "824521789f368c319aff1ea952d4b82cbacca55c5c411c44106a11773476a400"
+}
