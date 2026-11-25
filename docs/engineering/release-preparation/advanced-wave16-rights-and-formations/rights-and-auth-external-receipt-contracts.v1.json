@@ -1,0 +1,3582 @@
+{
+  "schema": "b3.anti2-wave16-workstream-c-rights-closure/1",
+  "wave": "ANTI2_WAVE_16",
+  "workstream": "WORKSTREAM_C_SOURCE_AUTH_RIGHTS_CLOSURE_AND_ESCALATION",
+  "builtAt": "2026-11-25",
+  "repoHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+  "prContextRange": "#925-#934 (9c8bb9b14b79d2c9b988870e53ffe298eb4a8def..3455a3672e571b9e18ffac226bb292e1a1b15724)",
+  "repoMutated": false,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "authenticatedSourcesCount": 0,
+  "clearedRightsCount": 0,
+  "newEditorialApprovalsClaimed": 0,
+  "governanceLock": {
+    "status": "AUTHORITY_COMPATIBLE_RECEIPT_AND_ESCALATION_CONTRACTS_NOT_YET_AUTHORIZED",
+    "notLegalAdvice": "Upgrades PR #929 baseline evidence into authority-compatible gate records, fail-closed external-approval receipt schemas, verified HEAD 3455a367 documentary anchor pins, attribution compliance checklists, and concrete Human/Legal/Paleographer escalation dossiers. Reaches zero legal conclusions, clears zero copyright/edition rights, authenticates zero historical print editions, and performs zero human paleographic sign-offs or official Gemini editorial reviews.",
+    "impersonatesOwnerOrLegalOrPaleographer": false,
+    "selfAttestedAiClosureProhibited": true,
+    "localPathLeakPolicy": "STRICT_REPO_RELATIVE_PATHS_ONLY",
+    "upstreamPr929BaselineReference": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+      "fileLfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+      "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a",
+      "pr929BaselineHeadSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+      "currentHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+      "pr929VerifyMjsOn3455a367": "PASS (14 WS-A + 36 WS-B pinned files, 4/4 PR#920 patches verified, 3/3 live witnesses)",
+      "nonDuplicationNote": "Does not duplicate PR #929 8-edition census prose or 30-cell/22-locus full verbatim text blocks; binds directly to PR #929 packageSha256 and advances all 3 rights/plate gates plus GATE-HIST-AUTH-04 into machine-verifiable authority-compatible contracts."
+    }
+  },
+  "evidenceReadinessSchemaSpec": {
+    "schemaId": "b3.evidence-readiness-gate-record/1",
+    "fieldCount": 10,
+    "outcomeCount": 7,
+    "sevenOutcomeClassificationVocabulary": [
+      "EVIDENCE_READY",
+      "NEEDS_SOURCE_AUTHENTICATION",
+      "NEEDS_RIGHTS_CLEARANCE",
+      "NEEDS_DOMAIN_DECISION",
+      "NEEDS_EDITORIAL_REVIEW",
+      "BLOCKED_WITH_EVIDENCE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "tenMandatoryFields": [
+      "gateId",
+      "evidenceClassification",
+      "targetAuthorityLane",
+      "affectedScopeCounts",
+      "pinnedDocumentaryAnchors",
+      "requiredExternalReceiptSchema",
+      "requiredActorsAndRoles",
+      "failClosedState",
+      "escalationDossierRef",
+      "proofReceiptSha256"
+    ],
+    "proofReceiptSha256Algorithm": "sha256(utf8(canonicalJson(recordWithoutProofReceiptSha256))) using backend/src/knowledge/stars/starContent.js canonicalJson"
+  },
+  "gateLevelEvidenceRecords": [
+    {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "evidenceClassification": "NEEDS_RIGHTS_CLEARANCE",
+      "targetAuthorityLane": {
+        "primaryLane": "SOURCE_RIGHTS_AND_AUTHENTICATION_GATE",
+        "coupledAuthorityLane": "AUTHORITY_V2",
+        "v3ReleasePolicy": "b3-release-policy/3",
+        "rightsMatrixEntryIds": [
+          "QS-WORK",
+          "IZ-TRANSCRIPTION",
+          "IZ-SOFTWARE",
+          "REPO-DISTRIBUTION"
+        ]
+      },
+      "affectedScopeCounts": {
+        "releasedV3Units": 226,
+        "releasedV3Breakdown": {
+          "majorUnits": 202,
+          "supportingUnits": 24
+        },
+        "unreleasedSupportingJ2Cells": 131,
+        "unreleasedSupportingJ2Breakdown": {
+          "tier1PureJ2Cells": 24,
+          "p3ExtendedJ2Cells": 76,
+          "wave13HaoJ2Cells": 11,
+          "p5TemporalD7DauQuanCells": 11,
+          "p4Q2R1bR1cJ2J3Cells": 9
+        },
+        "sharedStage4CrossGateUnits": 1,
+        "sharedStage4CrossGateDetail": "P2:thien_ma:phu_the:1 (HW-06:1 cites derived-juan3.txt:518 + derived-juan2.txt:516 alongside NAJ W1 v2_f0006 L)",
+        "totalImpactedUnitsAndCellsNote": "226 released V3 units regularized + 131 unreleased supporting J2 cells (including 24 immediate Tier-1 33->57 cells) + 1 shared Stage-4 unit"
+      },
+      "pinnedDocumentaryAnchors": {
+        "repoFiles": [
+          {
+            "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+            "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+            "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+            "lineCount": 3313,
+            "byteLengthLf": 180159,
+            "changedInPR925To934": true
+          },
+          {
+            "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+            "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+            "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+            "lineCount": 1044,
+            "byteLengthLf": 59500,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+            "role": "Wikisource Qing excerpts attribution & license facts notice",
+            "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+            "lineCount": 39,
+            "byteLengthLf": 5147,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+            "role": "Owner quotation-rights options (a)-(d) & T1/V1/H1 inventory",
+            "lfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+            "lineCount": 155,
+            "byteLengthLf": 15347,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+            "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan2.txt (5 identical copies in repo)",
+            "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+            "lineCount": 850,
+            "byteLengthLf": 75117,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+            "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan3.txt (HW-06:1 + Q2/P3/R1C)",
+            "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+            "lineCount": 570,
+            "byteLengthLf": 36510,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+            "role": "Canonical V3 release artifact (237 RELEASED / 11 WITHHELD of 248)",
+            "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+            "lineCount": 6234,
+            "byteLengthLf": 1178946,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+            "role": "Canonical V3 AI release ledger (248/248 sourceAuthentication=UNRESOLVED, rights=UNRESOLVED)",
+            "lfSha256": "ccc9b58fdc98bb3c8f191d95f91fdbcab33b58a7bf972a4c0e403ce127efddfe",
+            "lineCount": 10182,
+            "byteLengthLf": 462425,
+            "changedInPR925To934": false
+          }
+        ],
+        "externalEvidenceDigests": [
+          {
+            "evidenceId": "EV-IZTRO-ANCIENTBOOK2",
+            "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/docs/zh_TW/learn/ancientBook-2.html",
+            "sha256": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a",
+            "observedConflictClause": "© 2025 iztro.com All rights reserved."
+          },
+          {
+            "evidenceId": "EV-IZTRO-LICENSE",
+            "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/LICENSE",
+            "sha256": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36",
+            "observedGrantClause": "MIT License — Copyright (c) 2023 All Contributors (software and associated documentation files)"
+          },
+          {
+            "evidenceId": "EV-IZTRO-README",
+            "url": "https://raw.githubusercontent.com/SylarLong/iztro/2f00e2ab0c80b1632e55bc362f2ae26e121245cb/README.md",
+            "sha256": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522"
+          },
+          {
+            "evidenceId": "EV-GH-REPO",
+            "url": "https://api.github.com/repos/hptbee/b3_tuvi",
+            "sha256": "cd43d70c4b04602ca15cc039a3de98e7e60ddfcc6f29a1c607bbe380c342cf9f",
+            "observedRepoPosture": "visibility=public, private=false, license=null"
+          }
+        ]
+      },
+      "requiredExternalReceiptSchema": "iztro-legal-or-upstream-receipt.v1",
+      "requiredActorsAndRoles": [
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "mandatory": true,
+          "scope": "Select IZTRO-OPT-A/B1/B2/C via GitHub #issuecomment-N or #pullrequestreview-N permalink"
+        },
+        {
+          "role": "LEGAL_COUNSEL",
+          "mandatory": false,
+          "scope": "Required if transitioning rights from UNRESOLVED to CLEARED (not required for Owner risk-accepted interim posture keeping rights=UNRESOLVED)"
+        },
+        {
+          "role": "UPSTREAM_MAINTAINER",
+          "handle": "SylarLong",
+          "mandatory": false,
+          "scope": "Required under IZTRO-OPT-B1 to clarify MIT coverage of docs/zh_TW/learn/ancientBook-*.html"
+        }
+      ],
+      "failClosedState": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "authenticatedSourcesCount": 0,
+        "clearedRightsCount": 0,
+        "currentGateStatus": "AWAITING_OWNER_AND_LEGAL_DECISION"
+      },
+      "escalationDossierRef": "ESC-LEGAL-IZTRO-01",
+      "proofReceiptSha256": "d3b8659c209ffed0b2bee4c841d27f8ccb392e33eba286fd838fa664199d5328"
+    },
+    {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "evidenceClassification": "NEEDS_RIGHTS_CLEARANCE",
+      "targetAuthorityLane": {
+        "primaryLane": "SOURCE_RIGHTS_AND_AUTHENTICATION_GATE",
+        "coupledAuthorityLane": "AUTHORITY_V2",
+        "v3ReleasePolicy": "b3-release-policy/3",
+        "rightsMatrixEntryIds": [
+          "QS-WORK",
+          "WS-CONTRIB",
+          "REPO-DISTRIBUTION"
+        ]
+      },
+      "affectedScopeCounts": {
+        "releasedV3Units": 0,
+        "wsContribGatedCells": 30,
+        "wsContribBreakdown": {
+          "tier1BatchK1KhocHuCells": 4,
+          "downstreamWsCohortCells": 26,
+          "byRevision": {
+            "ws1Oldid7913704Cells": 28,
+            "ws2Oldid1963110Pre2023TouCells": 2,
+            "ws3Oldid2268626VerbatimExcerptCells": 0
+          }
+        },
+        "mixedEditionVariantCrossRefCells": 10,
+        "mixedEditionVariantBreakdown": {
+          "cat3dThienHinhMenh": 1,
+          "j1Fawei": 2,
+          "r1cJ3PolaritySplit": 6,
+          "r2aWs2HongLoanPhuThe": 1
+        },
+        "totalWsImpactedCellsIncludingCrossRefs": 40,
+        "tier1MilestoneUnlockedAfterClosureAndAdoption": "57 -> 61 / 948 supporting cells (Batch K1 Khốc-Hư after OD-SUP-TIER1-01 + J1 verifier + Gemini review)"
+      },
+      "pinnedDocumentaryAnchors": {
+        "repoFiles": [
+          {
+            "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+            "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+            "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+            "lineCount": 3313,
+            "byteLengthLf": 180159,
+            "changedInPR925To934": true
+          },
+          {
+            "path": "docs/knowledge/sources.json",
+            "role": "Canonical source catalog (L21 ziwei-quanshu-tradition; L38 V1; L55 T1; L80 H1)",
+            "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+            "lineCount": 368,
+            "byteLengthLf": 18750,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+            "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+            "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+            "lineCount": 1044,
+            "byteLengthLf": 59500,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+            "role": "Wikisource Qing excerpts attribution & license facts notice",
+            "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+            "lineCount": 39,
+            "byteLengthLf": 5147,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+            "role": "Pinned MediaWiki API SHA-1 & wikitext SHA-256 evidence for WS1/WS2/WS3",
+            "lfSha256": "82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+            "lineCount": 735,
+            "byteLengthLf": 31748,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+            "role": "Wikisource WS1 rev=7913704 Batch K1 Khốc-Hư excerpt (4 cells)",
+            "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+            "lineCount": 5,
+            "byteLengthLf": 305,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+            "role": "Committed bounded WS1 rev=7913704 wikitext excerpt",
+            "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+            "lineCount": 50,
+            "byteLengthLf": 6465,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+            "role": "Committed bounded WS2 rev=1963110 wikitext excerpt",
+            "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+            "lineCount": 160,
+            "byteLengthLf": 11364,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+            "role": "Committed Wave 13 WS1+WS2 classical excerpts",
+            "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+            "lineCount": 17,
+            "byteLengthLf": 1416,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+            "role": "Committed WS1 Thiên Hình excerpt",
+            "lfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+            "lineCount": 7,
+            "byteLengthLf": 487,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+            "role": "Committed WS1 Thiên Diêu excerpt",
+            "lfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+            "lineCount": 10,
+            "byteLengthLf": 664,
+            "changedInPR925To934": false
+          }
+        ],
+        "pinnedSourcesJsonLine21Anchor": {
+          "path": "docs/knowledge/sources.json",
+          "lineNumber": 21,
+          "sourceId": "ziwei-quanshu-tradition",
+          "exactLineText": "      \"copyrightNotes\": \"Không chép nguyên văn.\"",
+          "lineLfSha256": "2fc2c2e8b4e0df2f0f98e5e4f989ae12c03cdc470d81342f0423934d2d56c84f"
+        },
+        "externalEvidenceDigests": [
+          {
+            "evidenceId": "EV-WS1-RENDER",
+            "url": "https://zh.wikisource.org/w/index.php?oldid=7913704",
+            "mediawikiSha1": "b13e1db340af484c5d740ddd6f47d9dc0cdae206",
+            "wikitextSha256": "9beb8038a8b82154d15d81c8ff822423d4f0c7c006f536a86552adeaa594818a",
+            "renderedHtmlSha256": "77f249936290ee265615ec5ebb1352b49f7c03bb9875f5bb87e7d0702504b7ec",
+            "revisionTimestamp": "2026-08-07T05:47:26Z"
+          },
+          {
+            "evidenceId": "EV-WS2-RENDER",
+            "url": "https://zh.wikisource.org/w/index.php?oldid=1963110",
+            "mediawikiSha1": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+            "wikitextSha256": "1e255c6ae99e6f89ae124ab342554ef1347fc8e68fb8908cba7290d1a38cbb72",
+            "renderedHtmlSha256": "747e6f43a6cd689dbf4ded77aa563e772f3d8671094baf5e50b5cb284fced45f",
+            "revisionTimestamp": "2020-09-04T14:06:27Z",
+            "pre2023TouRisk": true
+          },
+          {
+            "evidenceId": "EV-WS3-RENDER",
+            "url": "https://zh.wikisource.org/w/index.php?oldid=2268626",
+            "mediawikiSha1": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f",
+            "wikitextSha256": "ed327a68253a89a6e8b2962932a16f75546826ffcdd2e9e4ac419ad0f389b03b",
+            "renderedHtmlSha256": "4aef15d2629d7f6d2d290e50fd15e9f8bc2582aa933ee170caf220edcc3ff5f4",
+            "revisionTimestamp": "2023-03-15T10:18:42Z",
+            "pre2023TouRisk": true
+          },
+          {
+            "evidenceId": "EV-WMF-TOU",
+            "url": "https://foundation.wikimedia.org/w/index.php?title=Policy:Terms_of_Use&action=raw",
+            "sha256": "c96ef93b439ff9b8242dc3233f41ede57c0984ef9153fafa51aa5f8cf0678832"
+          },
+          {
+            "evidenceId": "EV-WS-COPYRIGHT",
+            "url": "https://zh.wikisource.org/w/index.php?title=Wikisource:%E7%89%88%E6%9D%83%E4%BF%A1%E6%81%AF&action=raw",
+            "sha256": "03342144387ce14752b2801c643ce56c7d7a3b1a72ba312623f02528c46affd0"
+          }
+        ]
+      },
+      "requiredExternalReceiptSchema": "wikisource-rights-and-attribution-receipt.v1",
+      "requiredActorsAndRoles": [
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "mandatory": true,
+          "scope": "Authorize WS-OPT-A/B/C, LICENSE_AND_ATTRIBUTION.md + companion NOTICE.md updates, and docs/knowledge/sources.json:21 scoping amendment"
+        },
+        {
+          "role": "LEGAL_COUNSEL",
+          "mandatory": false,
+          "scope": "Required to adjudicate WS-LEG-01..05 share-alike boundary & pre-2023 CC BY-SA 3.0->4.0 compatibility before any transition from rights=UNRESOLVED to CLEARED"
+        }
+      ],
+      "failClosedState": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "authenticatedSourcesCount": 0,
+        "clearedRightsCount": 0,
+        "currentGateStatus": "AWAITING_OWNER_AND_LEGAL_DECISION"
+      },
+      "escalationDossierRef": "ESC-LEGAL-WS-02",
+      "proofReceiptSha256": "1427c6aae1b50eaab6faa406b974157e7de38c19b5d90ff544f3365227588546"
+    },
+    {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "evidenceClassification": "NEEDS_SOURCE_AUTHENTICATION",
+      "targetAuthorityLane": {
+        "primaryLane": "SOURCE_RIGHTS_AND_AUTHENTICATION_GATE",
+        "coupledAuthorityLane": "AUTHORITY_V2",
+        "v3ReleasePolicy": "b3-release-policy/3",
+        "rightsMatrixEntryIds": [
+          "QS-WORK",
+          "NAJ-OBJECT",
+          "NAJ-IMAGES",
+          "NAJ-METADATA",
+          "REPO-DISTRIBUTION"
+        ],
+        "secondaryRightsSubGate": "Additive Owner-authorized addendum for frozen source-identity.json:30 (imageReuseTermsChecked=false) + mandatory credit 「国立公文書館所蔵」"
+      },
+      "affectedScopeCounts": {
+        "plateGatedSupportingCells": 37,
+        "plateGatedSupportingUnits": 38,
+        "uniqueNajLoci": 22,
+        "distinctNajFramesAcross22Loci": 17,
+        "lociWithPrePinnedExternalPlateSha256": 4,
+        "lociRequiringDirectNajIiifFrameCaptureOnSignoff": 18,
+        "supportingCohortBreakdown": {
+          "stage4Tier1DHw02Hw06Cells": 2,
+          "stage4Tier1DHw02Hw06Units": 3,
+          "batchQ3NajW1Cells": 10,
+          "batchQ4J1FaweiW1Cells": 3,
+          "batchR1bW1J2Cells": 8,
+          "batchR1cTrackACells": 8,
+          "batchR2aW1AxisCells": 6,
+          "mixedEditionOverlapNote": "36 NAJ_W1_PLATE_GATE_03 + 1 MIXED_EDITION_VARIANT (thien_hy:phu_the citing NAJ_W1) = 37 plate-gated cells / 38 units"
+        },
+        "existingReleasedV3AiPlateCheckedUnits": 1,
+        "existingReleasedV3AiPlateCheckedDetail": "v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ (thien_dong:menh — AI visual check only, expertVerified=false)",
+        "adjacentChinhTinhCorrectionPlateGatesCrossRef": 6,
+        "expertVerifiedLociCount": 0
+      },
+      "pinnedDocumentaryAnchors": {
+        "repoFiles": [
+          {
+            "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+            "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+            "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+            "lineCount": 3313,
+            "byteLengthLf": 180159,
+            "changedInPR925To934": true
+          },
+          {
+            "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+            "role": "Frozen NAJ 子060-0001 identity & anti-IA-double-counting record (L28 CC0, L30 imageReuseTermsChecked=false)",
+            "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+            "lineCount": 169,
+            "byteLengthLf": 6910,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+            "role": "33 hash-verified NAJ-IIIF archival regions (items 4468520 & 4469314)",
+            "lfSha256": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331",
+            "lineCount": 335,
+            "byteLengthLf": 14725,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+            "role": "31 NAJ-IIIF witness image manifest entries",
+            "lfSha256": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+            "lineCount": 374,
+            "byteLengthLf": 15650,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "role": "NAJ W1 Stage 4 HW-02 (v2_f0025 L) & HW-06 (v2_f0006 L) transcription",
+            "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineCount": 44,
+            "byteLengthLf": 4207,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+            "role": "Stage 4 HW-02/HW-06 plate-gated packet & external JPEG SHA-256 pins",
+            "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+            "lineCount": 1818,
+            "byteLengthLf": 71622,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md",
+            "role": "6 adjacent Chính Tinh W1 plate-gated correction dispositions",
+            "lfSha256": "fa209fffb473dcd829f5f6761c42ff772950deeb0f44c4c41a82cfd23f473cc0",
+            "lineCount": 121,
+            "byteLengthLf": 22053,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+            "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+            "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+            "lineCount": 1044,
+            "byteLengthLf": 59500,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/conflict-of-interest-disclosure.template.json",
+            "role": "Specialist conflict-of-interest disclosure template (GATE-PLATE-NAJ-03 & AUTH-PREREQ-05)",
+            "lfSha256": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed",
+            "lineCount": 62,
+            "byteLengthLf": 2279,
+            "changedInPR925To934": false
+          }
+        ],
+        "frozenSourceIdentityGuardLines": {
+          "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+          "line28": "  \"catalogueMetadataLicence\": \"CC0 (metadata only)\",",
+          "line30": "  \"imageReuseTermsChecked\": false,",
+          "mutationProhibited": true
+        },
+        "externalEvidenceDigests": [
+          {
+            "evidenceId": "EV-NAJ-SECONDARY-USE",
+            "url": "https://www.digital.archives.go.jp/secondary-use",
+            "retrievedAt": "2026-10-19T09:15:34Z",
+            "sha256": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e"
+          },
+          {
+            "evidenceId": "EV-NAJ-ITEM-1078787",
+            "url": "https://www.digital.archives.go.jp/file/1078787",
+            "retrievedAt": "2026-10-19T09:15:36Z",
+            "sha256": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b"
+          },
+          {
+            "evidenceId": "PLATE-V2-F0025-HW02",
+            "ref": "stream-b/naj_w1/v2_f0025.jpg",
+            "najIiifViewer": "https://www.digital.archives.go.jp/img/4469314",
+            "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+            "bytes": 602337,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "PLATE-V2-F0025-CROP-HW02",
+            "ref": "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg",
+            "najIiifViewer": "https://www.digital.archives.go.jp/img/4469314",
+            "sha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+            "bytes": 254138,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "PLATE-V2-F0006-HW06",
+            "ref": "stream-b/naj_w1/v2_f0006.jpg",
+            "najIiifViewer": "https://www.digital.archives.go.jp/img/4469314",
+            "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+            "bytes": 612031,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "PLATE-V1-F0052-LOCUS12",
+            "ref": "stream-b/naj_w1/v1_f0052.jpg",
+            "najIiifViewer": "https://www.digital.archives.go.jp/img/4468520",
+            "sha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+            "bytes": 619390,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "PLATE-V2-F0064-LOCUS13",
+            "ref": "stream-b/naj_w1/v2_f0064.jpg",
+            "najIiifViewer": "https://www.digital.archives.go.jp/img/4469314",
+            "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+            "bytes": 583431,
+            "inGitRepo": false
+          }
+        ]
+      },
+      "requiredExternalReceiptSchema": "naj-paleographer-signoff-receipt.v1",
+      "requiredActorsAndRoles": [
+        {
+          "role": "HUMAN_PALEOGRAPHER",
+          "mandatory": true,
+          "scope": "Direct high-resolution woodblock inspection on NAJ-IIIF items 4468520/4469314 across all 22 loci with signed transcription diff & COI disclosure"
+        },
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "mandatory": true,
+          "scope": "Authorize additive source-identity.naj-terms-addendum.v1.json (without mutating frozen source-identity.json:30) and mandatory 「国立公文書館所蔵」 credit policy"
+        }
+      ],
+      "failClosedState": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "authenticatedSourcesCount": 0,
+        "clearedRightsCount": 0,
+        "currentGateStatus": "AWAITING_HUMAN_PALEOGRAPHER_AND_OWNER"
+      },
+      "escalationDossierRef": "ESC-PALEO-NAJ-03",
+      "proofReceiptSha256": "bab49788a770d35535867f2dd0768be624282ed84947491758dc4cb8d8bd385b"
+    },
+    {
+      "gateId": "GATE-HIST-AUTH-04",
+      "evidenceClassification": "NEEDS_SOURCE_AUTHENTICATION",
+      "targetAuthorityLane": {
+        "primaryLane": "SOURCE_RIGHTS_AND_AUTHENTICATION_GATE",
+        "coupledAuthorityLane": "V3_RELEASE_GOVERNANCE_V2",
+        "v3ReleasePolicy": "b3-release-policy/3",
+        "prerequisiteIds": [
+          "AUTH-PREREQ-01",
+          "AUTH-PREREQ-02",
+          "AUTH-PREREQ-03",
+          "AUTH-PREREQ-04",
+          "AUTH-PREREQ-05"
+        ],
+        "publicProvenanceDisclosureRule": "OD-REL-04 PROVENANCE_NOTE_VI remains mandatory on all released V3 entries until all 5 AUTH-PREREQ gates pass for a specific source witness"
+      },
+      "affectedScopeCounts": {
+        "registeredV3Units": 248,
+        "registeredV3Breakdown": {
+          "releasedUnits": 237,
+          "withheldUnits": 11,
+          "ledgerSourceAuthenticationUnresolvedCount": 248,
+          "ledgerRightsUnresolvedCount": 248
+        },
+        "unreleasedSupportingPipelineCells": 208,
+        "totalSupportingPipelineCells": 241,
+        "editionLineagesGoverned": 8,
+        "subLineagesGoverned": 9,
+        "authenticatedSourcesCount": 0,
+        "requiredAuthPrerequisites": 5
+      },
+      "pinnedDocumentaryAnchors": {
+        "repoFiles": [
+          {
+            "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+            "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+            "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+            "lineCount": 3313,
+            "byteLengthLf": 180159,
+            "changedInPR925To934": true
+          },
+          {
+            "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+            "role": "Chen Chao-Yin (2021) Luo Hongxian 1550 pseudepigraphy scholarship anchor",
+            "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+            "lineCount": 19,
+            "byteLengthLf": 712,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+            "role": "8-edition provenance & witness lineage matrix (incl. DZ1485 control)",
+            "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+            "lineCount": 1224,
+            "byteLengthLf": 63724,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+            "role": "Vietnamese T1/V1/H1 bibliographic & external PDF SHA-256 provenance",
+            "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a",
+            "lineCount": 980,
+            "byteLengthLf": 57954,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+            "role": "Frozen NAJ 子060-0001 identity & anti-IA-double-counting record (L28 CC0, L30 imageReuseTermsChecked=false)",
+            "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+            "lineCount": 169,
+            "byteLengthLf": 6910,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/sources.json",
+            "role": "Canonical source catalog (L21 ziwei-quanshu-tradition; L38 V1; L55 T1; L80 H1)",
+            "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+            "lineCount": 368,
+            "byteLengthLf": 18750,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+            "role": "Canonical V3 release artifact (237 RELEASED / 11 WITHHELD of 248)",
+            "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+            "lineCount": 6234,
+            "byteLengthLf": 1178946,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+            "role": "Canonical V3 AI release ledger (248/248 sourceAuthentication=UNRESOLVED, rights=UNRESOLVED)",
+            "lfSha256": "ccc9b58fdc98bb3c8f191d95f91fdbcab33b58a7bf972a4c0e403ce127efddfe",
+            "lineCount": 10182,
+            "byteLengthLf": 462425,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/panel-constitution.template.json",
+            "role": "Human panel constitution template (AUTH-PREREQ-05)",
+            "lfSha256": "1f919d81aa55aa5f6a302cde820a30d54a35cb43bcac7d4402990c9a10c2af38",
+            "lineCount": 72,
+            "byteLengthLf": 2694,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/conflict-of-interest-disclosure.template.json",
+            "role": "Specialist conflict-of-interest disclosure template (GATE-PLATE-NAJ-03 & AUTH-PREREQ-05)",
+            "lfSha256": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed",
+            "lineCount": 62,
+            "byteLengthLf": 2279,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/domain-adjudication.template.json",
+            "role": "Human domain/bibliographic adjudication template (AUTH-PREREQ-05)",
+            "lfSha256": "18b0208411842ea087c4749a789eff44c5cef32fa5b9131b3165db07beff9973",
+            "lineCount": 68,
+            "byteLengthLf": 2536,
+            "changedInPR925To934": false
+          },
+          {
+            "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/owner-decision.template.json",
+            "role": "Owner decision template (AUTH-PREREQ-05)",
+            "lfSha256": "5246c916409be34237f28837096a728c51515c47ceb93a7f8ad0b752325d42a1",
+            "lineCount": 65,
+            "byteLengthLf": 2348,
+            "changedInPR925To934": false
+          }
+        ],
+        "externalEvidenceDigests": [
+          {
+            "evidenceId": "SCHOLAR-CHEN-CHAOYIN-2021",
+            "citation": "陳昭吟 (Chen Chao-Yin), 〈道經中署名羅洪先之著作考辨〉, 《成大中文學報》75 (2021-12), pp. 33-74 (relevant pp. 57-62)",
+            "url": "https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf",
+            "sha256": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e",
+            "bytes": 2105566,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "EXT-T1-WORKING-PDF",
+            "sourceId": "thai-thu-lang-tan-bien",
+            "editionId": "tan-bien-retypeset-277-cover-1956",
+            "sha256": "941b104504dd552fe967354759da1683dda30a529aa59a8e570b05727f5b4458",
+            "bytes": 2202452,
+            "inGitRepo": false
+          },
+          {
+            "evidenceId": "EXT-V1-WORKING-PDF",
+            "sourceId": "vu-tai-luc-toan-thu",
+            "sha256": "38ca2325340ff7cf55e1165edc07d1fc1d64c83f69bd0c89a27d08f6e122641b",
+            "inGitRepo": false
+          }
+        ]
+      },
+      "requiredExternalReceiptSchema": "historical-source-authentication-receipt.v1",
+      "requiredActorsAndRoles": [
+        {
+          "role": "BIBLIOGRAPHIC_SCHOLAR",
+          "mandatory": true,
+          "scope": "Rare-book woodblock/print dating (AUTH-PREREQ-01..04), physical exemplar inspection, multi-witness archival collation"
+        },
+        {
+          "role": "HUMAN_PALEOGRAPHER",
+          "mandatory": true,
+          "scope": "Glyph-level verification & transcription attestation (AUTH-PREREQ-04..05)"
+        },
+        {
+          "role": "HUMAN_REVIEW_PANEL",
+          "mandatory": true,
+          "scope": "Panel constitution, COI disclosure, and formal domain adjudication using human-review-protocol/templates/ (AUTH-PREREQ-05)"
+        },
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "mandatory": true,
+          "scope": "Explicit GitHub permalink adopting authenticated source record & updated ledger provenance (AUTH-PREREQ-05)"
+        }
+      ],
+      "failClosedState": {
+        "publication": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "authenticatedSourcesCount": 0,
+        "clearedRightsCount": 0,
+        "currentGateStatus": "AWAITING_HUMAN_BIBLIOGRAPHIC_PANEL_AND_OWNER"
+      },
+      "escalationDossierRef": "ESC-HIST-AUTH-04",
+      "proofReceiptSha256": "f34ae0d53e5e423250dc9b8acf85bb0bf96991c1fbb29bf82c37f833b4b8f7d4"
+    }
+  ],
+  "verifiableExternalApprovalReceiptSchemas": {
+    "schemaSuiteVersion": "b3.external-approval-receipts/1",
+    "anti1AuthorityCompatibility": {
+      "modeledOn": [
+        "backend/src/knowledge/semantics/domainContracts/authority.js",
+        "backend/src/knowledge/semantics/domainContracts/authorityV2.js"
+      ],
+      "strictParsingRules": {
+        "strictJsonNoDuplicateKeys": true,
+        "exactKeysEnforced": true,
+        "lfOnlyNormalizedBeforeHashing": true,
+        "trustedBaseAncestryRequiredForRepoArtifacts": true,
+        "appendOnlyReceiptPinRegistryRequired": true
+      },
+      "canonicalPatterns": {
+        "ownerInstructionUrlRegex": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$",
+        "sha256Regex": "^[a-f0-9]{64}$",
+        "mediawikiSha1Regex": "^[a-f0-9]{40}$",
+        "gitCommit40Regex": "^[a-f0-9]{40}$",
+        "iso8601UtcTimestampRegex": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$",
+        "forbiddenPlaceholderRegex": "<[^>]*>|\\b(?:TODO|TBD|FIXME|PLACEHOLDER|LEAD_TO_FILL\\w*|DRAFT — NOT YET AUTHORIZED)\\b",
+        "forbiddenLocalPathLeakRegex": "(?<![a-zA-Z0-9+.-])[A-Za-z]:[\\\\/]|[\\\\/][U]sers[\\\\/]"
+      }
+    },
+    "globalFailClosedRejectionConditions": [
+      {
+        "code": "RECEIPT_SELF_ATTESTED_AI_REJECTED",
+        "condition": "Any receipt whose actor, signer, legalCounsel, paleographer, bibliographer, or ownerStatement originates from an AI model/agent, contains an AI reviewer handle (e.g., carbon-high, hydrogen-high, argon, claude, codex, gpt, gemini), or sets isHumanSpecialist=false MUST be rejected."
+      },
+      {
+        "code": "RECEIPT_NON_PERMALINK_URL_REJECTED",
+        "condition": "Any Owner authorization URL that does not strictly match OWNER_INSTRUCTION_URL (e.g., bare /pull/N, bare /issues/N, chat logs, local notes, or non-hptbee/b3_tuvi URLs) MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_UNPINNED_EXTERNAL_URL_REJECTED",
+        "condition": "Any external URL (upstream maintainer comment, Wikimedia policy, NAJ page, scholarship PDF) missing BOTH an immutable retrieval UTC timestamp AND a 64-hex SHA-256 content digest MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_MISSING_OR_MISMATCHED_SHA256",
+        "condition": "Any missing, malformed (non-64-hex), or mismatched LF SHA-256 against the verified on-disk file at trustedBase or against pre-pinned plate/evidence digests MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_UNKNOWN_OR_EXTRA_KEYS",
+        "condition": "Unknown, missing, or extra top-level or nested keys violate exactKeys strict parsing and MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_PLACEHOLDER_TOKEN_DETECTED",
+        "condition": "Any string matching <...>, TODO, TBD, FIXME, PLACEHOLDER, LEAD_TO_FILL*, or \"DRAFT — NOT YET AUTHORIZED\" anywhere in the receipt tree MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_TIMESTAMP_FUTURE_OR_INVALID",
+        "condition": "Any non-ISO-8601-UTC timestamp or timestamp later than validation clock `now` MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_TRUSTED_BASE_ANCESTRY_FAILED",
+        "condition": "Any referenced repo commit (baselineRepoHeadSha or reviewedCommit) that is not a verified 40-hex Git ancestor of the maintainer-selected trustedBase MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_FROZEN_FILE_MUTATED",
+        "condition": "Any modification to a frozen historical evidence file (specifically docs/knowledge/research/evidence-integration/source-identity.json f5e64b48...) MUST fail closed; updates must use additive Owner-authorized addendum files."
+      },
+      {
+        "code": "RECEIPT_IA_DERIVATIVE_SUBSTITUTION_REJECTED",
+        "condition": "Any NAJ paleographer or historical authentication receipt citing archive.org / IA-20260506_20260506_1217 / shuge.org in place of NAJ-IIIF items 4468520/4469314, or double-counting IA+NAJ, V2+V1, or iztro+WS2 as two independent witnesses MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_RIGHTS_UPGRADE_WITHOUT_COUNSEL_REJECTED",
+        "condition": "Any attempt to set rights=\"CLEARED\" under an Owner-only risk-acceptance path (without a licensed legal counsel memo digest or verified upstream maintainer license grant) MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_AUTH_UPGRADE_WITHOUT_ALL_5_PREREQS_REJECTED",
+        "condition": "Any attempt to set sourceAuthentication=\"AUTHENTICATED\" when any of AUTH-PREREQ-01..05 is incomplete, or based solely on AI OCR, MediaWiki SHA-1, or Git hash stability MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_PSEUDEPIGRAPHY_CLAIM_REJECTED",
+        "condition": "Any historical authentication receipt asserting Chen Tuan authorship or 1550 Jiajing Luo Hongxian preface authenticity as verified historical fact (violating Chen Chao-Yin 2021 AUTH-PREREQ-03) MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_LOCAL_PATH_LEAK_DETECTED",
+        "condition": "Any Windows drive-letter root or OS home-directory absolute local path inside any receipt string MUST fail closed."
+      },
+      {
+        "code": "RECEIPT_IMPLICIT_PUBLICATION_ATTEMPT_REJECTED",
+        "condition": "A closed rights/plate/auth receipt NEVER sets publication=\"RELEASED\" or bypasses b3-release-policy/3 independent Gemini editorial review; any receipt claiming releaseAuthorized=true for unreviewed V3 units MUST fail closed."
+      }
+    ],
+    "schemas": {
+      "iztro-legal-or-upstream-receipt.v1": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "schemaId": "iztro-legal-or-upstream-receipt.v1",
+        "gateId": "GATE-RIGHTS-IZTRO-01",
+        "purpose": "Fail-closed external receipt required before GATE-RIGHTS-IZTRO-01 may transition out of UNRESOLVED / AWAITING_OWNER_AND_LEGAL_DECISION.",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "receiptId",
+          "gateId",
+          "baselineRepoHeadSha",
+          "recordedAtUtc",
+          "upstreamBinding",
+          "committedRepoBindings",
+          "resolutionPath",
+          "resolutionEvidence",
+          "resultingPosture",
+          "attributionAddendumBinding",
+          "nonClaims",
+          "receiptDigestSha256"
+        ],
+        "properties": {
+          "schema": {
+            "const": "iztro-legal-or-upstream-receipt.v1"
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^RCPT-IZTRO-[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Z0-9]{2,12}$"
+          },
+          "gateId": {
+            "const": "GATE-RIGHTS-IZTRO-01"
+          },
+          "baselineRepoHeadSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "recordedAtUtc": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+          },
+          "upstreamBinding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "upstreamRepoUrl",
+              "pinnedCommitSha",
+              "ancientBook2HtmlSha256",
+              "rootLicenseSha256",
+              "rootReadmeSha256"
+            ],
+            "properties": {
+              "upstreamRepoUrl": {
+                "const": "https://github.com/SylarLong/iztro"
+              },
+              "pinnedCommitSha": {
+                "const": "2f00e2ab0c80b1632e55bc362f2ae26e121245cb"
+              },
+              "ancientBook2HtmlSha256": {
+                "const": "438d8a20c62e9e27168f5b7e2f969d6ea196ce2b83732b8679ab14644118443a"
+              },
+              "rootLicenseSha256": {
+                "const": "e6c7b6e313cbda3135b41bccc66c98be132cb8319d0d465903d17e669e748b36"
+              },
+              "rootReadmeSha256": {
+                "const": "fca14c33efc7209278c1abf18bd47a73027007fd04b23b06f9cdc21a64a6c522"
+              }
+            }
+          },
+          "committedRepoBindings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "derivedJuan2LfSha256",
+              "derivedJuan3LfSha256",
+              "pr929PackageSha256"
+            ],
+            "properties": {
+              "derivedJuan2LfSha256": {
+                "const": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+              },
+              "derivedJuan3LfSha256": {
+                "const": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+              },
+              "pr929PackageSha256": {
+                "const": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+              }
+            }
+          },
+          "resolutionPath": {
+            "enum": [
+              "UPSTREAM_MAINTAINER_CLARIFICATION",
+              "LEGAL_COUNSEL_MEMO",
+              "OWNER_RISK_ACCEPTANCE_UNRESOLVED"
+            ]
+          },
+          "resolutionEvidence": {
+            "oneOf": [
+              {
+                "title": "Path A: Upstream Maintainer Written Clarification (SylarLong/iztro)",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pathType",
+                  "clarificationPermalinkUrl",
+                  "maintainerGithubHandle",
+                  "maintainerRoleVerified",
+                  "retrievedAtUtc",
+                  "retrievedResponseSha256",
+                  "mitCoversAncientBookConfirmed",
+                  "upstreamFixCommitShaOrNull",
+                  "ownerAcknowledgmentPermalinkUrl"
+                ],
+                "properties": {
+                  "pathType": {
+                    "const": "UPSTREAM_MAINTAINER_CLARIFICATION"
+                  },
+                  "clarificationPermalinkUrl": {
+                    "type": "string",
+                    "pattern": "^https://github\\.com/SylarLong/iztro/(?:issues|discussions|pull)/[1-9]\\d{0,9}#(?:issuecomment|discussioncomment)-[1-9]\\d{0,19}$"
+                  },
+                  "maintainerGithubHandle": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "maintainerRoleVerified": {
+                    "enum": [
+                      "OWNER",
+                      "MAINTAINER"
+                    ]
+                  },
+                  "retrievedAtUtc": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+                  },
+                  "retrievedResponseSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "mitCoversAncientBookConfirmed": {
+                    "type": "boolean"
+                  },
+                  "upstreamFixCommitShaOrNull": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^[a-f0-9]{40}$"
+                  },
+                  "ownerAcknowledgmentPermalinkUrl": {
+                    "type": "string",
+                    "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+                  }
+                }
+              },
+              {
+                "title": "Path B: Licensed Legal Counsel Memorandum",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pathType",
+                  "counselFullName",
+                  "jurisdictionAndBarCredential",
+                  "counselAffiliation",
+                  "memoDateUtc",
+                  "memoArchiveSha256",
+                  "legalDisposition",
+                  "ownerAcknowledgmentPermalinkUrl"
+                ],
+                "properties": {
+                  "pathType": {
+                    "const": "LEGAL_COUNSEL_MEMO"
+                  },
+                  "counselFullName": {
+                    "type": "string",
+                    "minLength": 3
+                  },
+                  "jurisdictionAndBarCredential": {
+                    "type": "string",
+                    "minLength": 3
+                  },
+                  "counselAffiliation": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "memoDateUtc": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+                  },
+                  "memoArchiveSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "legalDisposition": {
+                    "enum": [
+                      "MIT_CONTROLS_DUAL_NOTICE_SUFFICIENT",
+                      "REQUIRES_UPSTREAM_PERMISSION",
+                      "REQUIRES_MIGRATION_OFF_IZTRO"
+                    ]
+                  },
+                  "ownerAcknowledgmentPermalinkUrl": {
+                    "type": "string",
+                    "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+                  }
+                }
+              },
+              {
+                "title": "Path C: Owner Risk-Acceptance Decision Keeping rights=UNRESOLVED Explicitly Documented",
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pathType",
+                  "decisionId",
+                  "selectedOption",
+                  "ownerInstructionPermalinkUrl",
+                  "ownerLogin",
+                  "authorizedAtUtc",
+                  "verbatimOwnerInstruction",
+                  "rightsExplicitlyKeptUnresolved",
+                  "forwardOnlyNoNewMirrorLocked"
+                ],
+                "properties": {
+                  "pathType": {
+                    "const": "OWNER_RISK_ACCEPTANCE_UNRESOLVED"
+                  },
+                  "decisionId": {
+                    "const": "OD-RIGHTS-IZTRO-01"
+                  },
+                  "selectedOption": {
+                    "enum": [
+                      "IZTRO-OPT-A",
+                      "IZTRO-OPT-B1",
+                      "IZTRO-OPT-B2-WS2",
+                      "IZTRO-OPT-B2-NAJ",
+                      "IZTRO-OPT-C"
+                    ]
+                  },
+                  "ownerInstructionPermalinkUrl": {
+                    "type": "string",
+                    "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+                  },
+                  "ownerLogin": {
+                    "const": "hptbee"
+                  },
+                  "authorizedAtUtc": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+                  },
+                  "verbatimOwnerInstruction": {
+                    "type": "string",
+                    "minLength": 40
+                  },
+                  "rightsExplicitlyKeptUnresolved": {
+                    "const": true
+                  },
+                  "forwardOnlyNoNewMirrorLocked": {
+                    "const": true
+                  }
+                }
+              }
+            ]
+          },
+          "resultingPosture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gateOutcome",
+              "rightsStatus",
+              "sourceAuthenticationStatus",
+              "runtimeHtmlJsExclusionVerified"
+            ],
+            "properties": {
+              "gateOutcome": {
+                "enum": [
+                  "OWNER_RISK_ACCEPTED_UNRESOLVED",
+                  "UPSTREAM_MIT_CONFIRMED_PENDING_COUNSEL",
+                  "LEGAL_CLEARED_FOR_RESEARCH_PIN",
+                  "MIGRATION_MANDATED"
+                ]
+              },
+              "rightsStatus": {
+                "enum": [
+                  "UNRESOLVED",
+                  "CLEARED"
+                ]
+              },
+              "sourceAuthenticationStatus": {
+                "const": "UNRESOLVED"
+              },
+              "runtimeHtmlJsExclusionVerified": {
+                "const": true
+              }
+            }
+          },
+          "attributionAddendumBinding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "targetAddendumPath",
+              "targetAddendumLfSha256",
+              "dualNoticeMitPlusFooterConflictPresent"
+            ],
+            "properties": {
+              "targetAddendumPath": {
+                "type": "string",
+                "pattern": "^docs/knowledge/research/.+\\.md$"
+              },
+              "targetAddendumLfSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "dualNoticeMitPlusFooterConflictPresent": {
+                "const": true
+              }
+            }
+          },
+          "nonClaims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "autoReleasesV3Units",
+              "bypassesGeminiEditorialReview",
+              "authenticatesBasePrintEdition"
+            ],
+            "properties": {
+              "autoReleasesV3Units": {
+                "const": false
+              },
+              "bypassesGeminiEditorialReview": {
+                "const": false
+              },
+              "authenticatesBasePrintEdition": {
+                "const": false
+              }
+            }
+          },
+          "receiptDigestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "schemaSpecificRejectionConditions": [
+          "REJECT if resolutionPath === \"OWNER_RISK_ACCEPTANCE_UNRESOLVED\" and resultingPosture.rightsStatus !== \"UNRESOLVED\" (Owner risk acceptance NEVER equals legal clearance).",
+          "REJECT if resolutionPath === \"UPSTREAM_MAINTAINER_CLARIFICATION\" and clarificationPermalinkUrl does not point to github.com/SylarLong/iztro with a specific comment fragment or maintainerRoleVerified is not OWNER/MAINTAINER.",
+          "REJECT if attributionAddendumBinding.targetAddendumLfSha256 does not match the committed LF file on trustedBase.",
+          "REJECT if upstreamBinding hashes drift from pinned EV-IZTRO-ANCIENTBOOK2 / EV-IZTRO-LICENSE / EV-IZTRO-README."
+        ]
+      },
+      "wikisource-rights-and-attribution-receipt.v1": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "schemaId": "wikisource-rights-and-attribution-receipt.v1",
+        "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+        "purpose": "Fail-closed external receipt required before GATE-RIGHTS-WIKISOURCE-02 may transition out of UNRESOLVED / AWAITING_OWNER_AND_LEGAL_DECISION (unlocking Batch K1 Khốc-Hư + 26 downstream WS cells for separate verifier/editorial gating).",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "receiptId",
+          "gateId",
+          "baselineRepoHeadSha",
+          "recordedAtUtc",
+          "ownerDecision",
+          "pinnedWikisourceRevisions",
+          "verifiedAttributionArtifacts",
+          "verifiedSourcesJsonReconciliation",
+          "wsLeg01To05Dispositions",
+          "resultingPosture",
+          "nonClaims",
+          "receiptDigestSha256"
+        ],
+        "properties": {
+          "schema": {
+            "const": "wikisource-rights-and-attribution-receipt.v1"
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^RCPT-WS-[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Z0-9]{2,12}$"
+          },
+          "gateId": {
+            "const": "GATE-RIGHTS-WIKISOURCE-02"
+          },
+          "baselineRepoHeadSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "recordedAtUtc": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+          },
+          "ownerDecision": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decisionId",
+              "selectedOption",
+              "ownerInstructionPermalinkUrl",
+              "ownerLogin",
+              "authorizedAtUtc",
+              "verbatimOwnerInstruction"
+            ],
+            "properties": {
+              "decisionId": {
+                "const": "OD-RIGHTS-WIKISOURCE-02"
+              },
+              "selectedOption": {
+                "enum": [
+                  "WS-OPT-A",
+                  "WS-OPT-B",
+                  "WS-OPT-C"
+                ]
+              },
+              "ownerInstructionPermalinkUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+              },
+              "ownerLogin": {
+                "const": "hptbee"
+              },
+              "authorizedAtUtc": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+              },
+              "verbatimOwnerInstruction": {
+                "type": "string",
+                "minLength": 40
+              }
+            }
+          },
+          "pinnedWikisourceRevisions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ws1Oldid7913704Sha1",
+              "ws2Oldid1963110Sha1",
+              "ws3Oldid2268626Sha1",
+              "revisionEvidenceLfSha256"
+            ],
+            "properties": {
+              "ws1Oldid7913704Sha1": {
+                "const": "b13e1db340af484c5d740ddd6f47d9dc0cdae206"
+              },
+              "ws2Oldid1963110Sha1": {
+                "const": "0e567caa9f0f1235b9b06a172d9b8b23a8b5b400"
+              },
+              "ws3Oldid2268626Sha1": {
+                "const": "c66d7a54e31beb557e106c27f4a3d5d93cd7371f"
+              },
+              "revisionEvidenceLfSha256": {
+                "const": "82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26"
+              }
+            }
+          },
+          "verifiedAttributionArtifacts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "licenseAndAttributionPriorLfSha256",
+              "licenseAndAttributionUpdatedLfSha256",
+              "companionNoticesVerified",
+              "includesCcBySa30And40AndGfdlUrls",
+              "includesRevisionAndHistoryUrls",
+              "runtimeVerbatimWikitextCount"
+            ],
+            "properties": {
+              "licenseAndAttributionPriorLfSha256": {
+                "const": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff"
+              },
+              "licenseAndAttributionUpdatedLfSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "companionNoticesVerified": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "lfSha256"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^docs/(?:knowledge/research|engineering/release-preparation)/.+\\.md$"
+                    },
+                    "lfSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "includesCcBySa30And40AndGfdlUrls": {
+                "const": true
+              },
+              "includesRevisionAndHistoryUrls": {
+                "const": true
+              },
+              "runtimeVerbatimWikitextCount": {
+                "const": 0
+              }
+            }
+          },
+          "verifiedSourcesJsonReconciliation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourcesJsonPath",
+              "priorLfSha256",
+              "priorLine21LfSha256",
+              "updatedLfSha256",
+              "updatedLine21LfSha256",
+              "modernVietnameseSourcesUnchangedVerified"
+            ],
+            "properties": {
+              "sourcesJsonPath": {
+                "const": "docs/knowledge/sources.json"
+              },
+              "priorLfSha256": {
+                "const": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671"
+              },
+              "priorLine21LfSha256": {
+                "const": "2fc2c2e8b4e0df2f0f98e5e4f989ae12c03cdc470d81342f0423934d2d56c84f"
+              },
+              "updatedLfSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "updatedLine21LfSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "modernVietnameseSourcesUnchangedVerified": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "vuTaiLucLine38Preserved",
+                  "thaiThuLangLine55Preserved",
+                  "nguyenPhatLocLine80Preserved"
+                ],
+                "properties": {
+                  "vuTaiLucLine38Preserved": {
+                    "const": true
+                  },
+                  "thaiThuLangLine55Preserved": {
+                    "const": true
+                  },
+                  "nguyenPhatLocLine80Preserved": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "wsLeg01To05Dispositions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "legalCounselMemoSha256OrNull",
+              "counselCredentialOrNull",
+              "questions"
+            ],
+            "properties": {
+              "legalCounselMemoSha256OrNull": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "counselCredentialOrNull": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "questions": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "WS-LEG-01",
+                  "WS-LEG-02",
+                  "WS-LEG-03",
+                  "WS-LEG-04",
+                  "WS-LEG-05"
+                ],
+                "properties": {
+                  "WS-LEG-01": {
+                    "enum": [
+                      "COUNSEL_CLEARED",
+                      "COUNSEL_REQUIRES_SHARE_ALIKE",
+                      "OWNER_RISK_ACCEPTED_UNRESOLVED"
+                    ]
+                  },
+                  "WS-LEG-02": {
+                    "enum": [
+                      "COUNSEL_SEGREGATION_SUFFICIENT",
+                      "COUNSEL_REQUIRES_REPO_LICENSE",
+                      "OWNER_RISK_ACCEPTED_UNRESOLVED"
+                    ]
+                  },
+                  "WS-LEG-03": {
+                    "enum": [
+                      "COUNSEL_NO_TAINT_ON_ORIGINAL_VI",
+                      "COUNSEL_DUAL_MARK_VI_CC_BY_SA_4",
+                      "OWNER_RISK_ACCEPTED_UNRESOLVED"
+                    ]
+                  },
+                  "WS-LEG-04": {
+                    "enum": [
+                      "COUNSEL_3_TO_4_COMPATIBLE_WITH_DUAL_URL",
+                      "COUNSEL_REQUIRES_STRICT_30_NOTICE",
+                      "OWNER_RISK_ACCEPTED_UNRESOLVED"
+                    ]
+                  },
+                  "WS-LEG-05": {
+                    "enum": [
+                      "COUNSEL_RESIDUAL_RISK_ACCEPTED",
+                      "COUNSEL_REQUIRES_BASE_EDITION_AUDIT",
+                      "OWNER_RISK_ACCEPTED_UNRESOLVED"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "resultingPosture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rightsStatus",
+              "sourceAuthenticationStatus",
+              "j1VerifierStillRequiredBeforeV3Registration"
+            ],
+            "properties": {
+              "rightsStatus": {
+                "enum": [
+                  "UNRESOLVED",
+                  "CLEARED"
+                ]
+              },
+              "sourceAuthenticationStatus": {
+                "const": "UNRESOLVED"
+              },
+              "j1VerifierStillRequiredBeforeV3Registration": {
+                "const": true
+              }
+            }
+          },
+          "nonClaims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "autoReleasesV3Units",
+              "bypassesGeminiEditorialReview",
+              "authenticatesWikisourceBasePrint"
+            ],
+            "properties": {
+              "autoReleasesV3Units": {
+                "const": false
+              },
+              "bypassesGeminiEditorialReview": {
+                "const": false
+              },
+              "authenticatesWikisourceBasePrint": {
+                "const": false
+              }
+            }
+          },
+          "receiptDigestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "schemaSpecificRejectionConditions": [
+          "REJECT if verifiedSourcesJsonReconciliation.updatedLfSha256 === priorLfSha256 when WS-OPT-A or WS-OPT-B is selected (sources.json:21 contradiction must be reconciled).",
+          "REJECT if any of vuTaiLucLine38Preserved / thaiThuLangLine55Preserved / nguyenPhatLocLine80Preserved is false (modern Vietnamese sources T1/V1/H1 must remain strictly \"Không chép nguyên văn.\").",
+          "REJECT if resultingPosture.rightsStatus === \"CLEARED\" while wsLeg01To05Dispositions.legalCounselMemoSha256OrNull is null or any WS-LEG-01..05 question remains OWNER_RISK_ACCEPTED_UNRESOLVED.",
+          "REJECT if companionNoticesVerified omits NOTICE.md coverage for qing-ku-xu.txt, ws-toan-thu-wave13-excerpts.txt, or qing-hinh.txt/qing-dieu.txt when WS-OPT-A/B keeps those files."
+        ]
+      },
+      "naj-paleographer-signoff-receipt.v1": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "schemaId": "naj-paleographer-signoff-receipt.v1",
+        "gateId": "GATE-PLATE-NAJ-03",
+        "purpose": "Fail-closed human paleographer + Owner addendum receipt required before any of the 37 plate-gated NAJ W1 cells (38 units across 22 unique loci) may transition expertVerified from false to true.",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "receiptId",
+          "gateId",
+          "baselineRepoHeadSha",
+          "recordedAtUtc",
+          "paleographerIdentity",
+          "mandatoryNajCreditCompliance",
+          "ownerAddendumForFrozenSourceIdentity",
+          "locusSignOffs",
+          "resultingPosture",
+          "nonClaims",
+          "receiptDigestSha256"
+        ],
+        "properties": {
+          "schema": {
+            "const": "naj-paleographer-signoff-receipt.v1"
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^RCPT-NAJ-PALEO-[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Z0-9]{2,12}$"
+          },
+          "gateId": {
+            "const": "GATE-PLATE-NAJ-03"
+          },
+          "baselineRepoHeadSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "recordedAtUtc": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+          },
+          "paleographerIdentity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "isHumanSpecialist",
+              "aiSelfAttestationProhibited",
+              "fullName",
+              "credentials",
+              "institutionalAffiliation",
+              "classicalChineseWoodblockCompetencyNote",
+              "conflictOfInterestDisclosureSha256",
+              "coiTemplateLfSha256"
+            ],
+            "properties": {
+              "isHumanSpecialist": {
+                "const": true
+              },
+              "aiSelfAttestationProhibited": {
+                "const": true
+              },
+              "fullName": {
+                "type": "string",
+                "minLength": 3
+              },
+              "credentials": {
+                "type": "string",
+                "minLength": 5
+              },
+              "institutionalAffiliation": {
+                "type": "string",
+                "minLength": 3
+              },
+              "classicalChineseWoodblockCompetencyNote": {
+                "type": "string",
+                "minLength": 20
+              },
+              "conflictOfInterestDisclosureSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "coiTemplateLfSha256": {
+                "const": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed"
+              }
+            }
+          },
+          "mandatoryNajCreditCompliance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requiredShortCredit",
+              "callNumber",
+              "catalogueUrl",
+              "internetArchiveDerivativeExcluded"
+            ],
+            "properties": {
+              "requiredShortCredit": {
+                "const": "「国立公文書館所蔵」"
+              },
+              "callNumber": {
+                "const": "子060-0001"
+              },
+              "catalogueUrl": {
+                "const": "https://www.digital.archives.go.jp/file/1078787"
+              },
+              "internetArchiveDerivativeExcluded": {
+                "const": true
+              }
+            }
+          },
+          "ownerAddendumForFrozenSourceIdentity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ownerInstructionPermalinkUrl",
+              "ownerLogin",
+              "authorizedAtUtc",
+              "frozenSourceIdentityPath",
+              "frozenSourceIdentityLfSha256Unmodified",
+              "addendumPath",
+              "addendumLfSha256",
+              "evNajSecondaryUseSha256",
+              "evNajItem1078787Sha256"
+            ],
+            "properties": {
+              "ownerInstructionPermalinkUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+              },
+              "ownerLogin": {
+                "const": "hptbee"
+              },
+              "authorizedAtUtc": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+              },
+              "frozenSourceIdentityPath": {
+                "const": "docs/knowledge/research/evidence-integration/source-identity.json"
+              },
+              "frozenSourceIdentityLfSha256Unmodified": {
+                "const": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666"
+              },
+              "addendumPath": {
+                "const": "docs/knowledge/research/evidence-integration/source-identity.naj-terms-addendum.v1.json"
+              },
+              "addendumLfSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "evNajSecondaryUseSha256": {
+                "const": "ad98ef4acd3ed228d2832547bad76df9215c135c601e50fa151136a84ffcdd1e"
+              },
+              "evNajItem1078787Sha256": {
+                "const": "794451434560fca7a7287c93db4274a5b3ac0e9daff074f9ceb0fbb03e1eba3b"
+              }
+            }
+          },
+          "locusSignOffs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 22,
+            "description": "Must include Stage 4 HW-02 (NAJ-W1-LOCUS-01-HW02 / v2_f0025.jpg) and HW-06 (NAJ-W1-LOCUS-02-HW06 / v2_f0006.jpg) to unlock Stage 4, and all 22 loci to fully close GATE-PLATE-NAJ-03 across all 37 cells / 38 units.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "locusId",
+                "frameId",
+                "najIiifViewerUrl",
+                "inspectedImageDirectNajIiifUrl",
+                "inspectedFrameBinarySha256",
+                "inspectedFrameBytes",
+                "prePinnedPlateSha256MatchedOrNa",
+                "committedTranscriptionPath",
+                "committedTranscriptionLfSha256",
+                "lineSpan",
+                "spanLfSha256",
+                "glyphVerdict",
+                "signedTranscriptionDiff",
+                "uncertainOrVariantGlyphs",
+                "inspectedAtUtc",
+                "expertVerified"
+              ],
+              "properties": {
+                "locusId": {
+                  "enum": [
+                    "NAJ-W1-LOCUS-01-HW02",
+                    "NAJ-W1-LOCUS-02-HW06",
+                    "NAJ-W1-LOCUS-03",
+                    "NAJ-W1-LOCUS-04",
+                    "NAJ-W1-LOCUS-05",
+                    "NAJ-W1-LOCUS-06",
+                    "NAJ-W1-LOCUS-07",
+                    "NAJ-W1-LOCUS-08",
+                    "NAJ-W1-LOCUS-09",
+                    "NAJ-W1-LOCUS-10",
+                    "NAJ-W1-LOCUS-11",
+                    "NAJ-W1-LOCUS-12",
+                    "NAJ-W1-LOCUS-13",
+                    "NAJ-W1-LOCUS-14",
+                    "NAJ-W1-LOCUS-15",
+                    "NAJ-W1-LOCUS-16",
+                    "NAJ-W1-LOCUS-17",
+                    "NAJ-W1-LOCUS-18",
+                    "NAJ-W1-LOCUS-19",
+                    "NAJ-W1-LOCUS-20",
+                    "NAJ-W1-LOCUS-21",
+                    "NAJ-W1-LOCUS-22"
+                  ]
+                },
+                "frameId": {
+                  "type": "string",
+                  "pattern": "^v[12]_f[0-9]{4}_[LR]$"
+                },
+                "najIiifViewerUrl": {
+                  "enum": [
+                    "https://www.digital.archives.go.jp/img/4468520",
+                    "https://www.digital.archives.go.jp/img/4469314"
+                  ]
+                },
+                "inspectedImageDirectNajIiifUrl": {
+                  "type": "string",
+                  "pattern": "^https://www\\.digital\\.archives\\.go\\.jp/(?:img/(?:4468520|4469314)|content/item/da12/C[0-9]+/iiif/M201905081110(?:3249305|3949308)_[0-9]{4}\\.jp2/.+)$"
+                },
+                "inspectedFrameBinarySha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "inspectedFrameBytes": {
+                  "type": "integer",
+                  "minimum": 10000
+                },
+                "prePinnedPlateSha256MatchedOrNa": {
+                  "enum": [
+                    "EXACT_MATCH_PREPINNED_JPEG",
+                    "DIRECT_NAJ_IIIF_FULL_CAPTURE"
+                  ]
+                },
+                "committedTranscriptionPath": {
+                  "type": "string",
+                  "pattern": "^docs/knowledge/research/.+\\.txt$"
+                },
+                "committedTranscriptionLfSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "lineSpan": {
+                  "type": "string",
+                  "pattern": "^[1-9]\\d*-[1-9]\\d*$"
+                },
+                "spanLfSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "glyphVerdict": {
+                  "enum": [
+                    "CONFIRMED_EXACT",
+                    "CONFIRMED_WITH_DIFF_CORRECTIONS",
+                    "ILLEGIBLE_OR_REJECTED"
+                  ]
+                },
+                "signedTranscriptionDiff": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "hasChanges",
+                    "diffFormat",
+                    "unifiedDiffText",
+                    "postCorrectionSpanLfSha256"
+                  ],
+                  "properties": {
+                    "hasChanges": {
+                      "type": "boolean"
+                    },
+                    "diffFormat": {
+                      "const": "unified-lf"
+                    },
+                    "unifiedDiffText": {
+                      "type": "string"
+                    },
+                    "postCorrectionSpanLfSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                },
+                "uncertainOrVariantGlyphs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inspectedAtUtc": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+                },
+                "expertVerified": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "resultingPosture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "verifiedLocusCount",
+              "historicalSourceAuthenticationRemainsUnresolved",
+              "printYearVerifiedRemainsFalse",
+              "rightsStatusRemainsUnresolved"
+            ],
+            "properties": {
+              "verifiedLocusCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 22
+              },
+              "historicalSourceAuthenticationRemainsUnresolved": {
+                "const": true
+              },
+              "printYearVerifiedRemainsFalse": {
+                "const": true
+              },
+              "rightsStatusRemainsUnresolved": {
+                "const": true
+              }
+            }
+          },
+          "nonClaims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "authenticatesPrintYear",
+              "authenticatesChenTuanOrLuoHongxian",
+              "autoReleasesV3Units",
+              "bypassesGeminiEditorialReview"
+            ],
+            "properties": {
+              "authenticatesPrintYear": {
+                "const": false
+              },
+              "authenticatesChenTuanOrLuoHongxian": {
+                "const": false
+              },
+              "autoReleasesV3Units": {
+                "const": false
+              },
+              "bypassesGeminiEditorialReview": {
+                "const": false
+              }
+            }
+          },
+          "receiptDigestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "mandatoryPinnedFrameSha256Lookup": {
+          "NAJ-W1-LOCUS-01-HW02": {
+            "frameId": "v2_f0025_L",
+            "requiredPlateSha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+            "companionCropSha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+            "spanLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7"
+          },
+          "NAJ-W1-LOCUS-02-HW06": {
+            "frameId": "v2_f0006_L",
+            "requiredPlateSha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+            "spanLfSha256": "4f1c3dfe2a30142cf42408c701ca4b8ad28a64f7b167fd4da9e4b374411d8588",
+            "targetLine35LfSha256": "849eea2f566c8805e2534dffefea69ca5fa4d072d752e47ba021b90397720613"
+          },
+          "NAJ-W1-LOCUS-12": {
+            "frameId": "v1_f0052_R",
+            "requiredPlateSha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+            "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876"
+          },
+          "NAJ-W1-LOCUS-13": {
+            "frameId": "v2_f0064_R",
+            "requiredPlateSha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+            "spanLfSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513"
+          },
+          "remaining18LociRule": "Each of the other 18 loci (across 13 distinct NAJ frames) MUST pin its exact inspected NAJ-IIIF binary SHA-256 and byte length directly from item 4468520 (冊1) or 4469314 (冊2) alongside its verified on-disk committedTranscriptionLfSha256 and spanLfSha256."
+        },
+        "schemaSpecificRejectionConditions": [
+          "REJECT if frozen source-identity.json LF SHA-256 !== f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666 (frozen file must NEVER be edited in place).",
+          "REJECT if any locus cites archive.org, IA-20260506_20260506_1217, or shuge.org instead of digital.archives.go.jp.",
+          "REJECT if a locus sets expertVerified=true while glyphVerdict === \"ILLEGIBLE_OR_REJECTED\", or while hasChanges === true and unifiedDiffText is empty.",
+          "REJECT if mandatoryNajCreditCompliance.requiredShortCredit !== \"「国立公文書館所蔵」\".",
+          "REJECT if resultingPosture claims historicalSourceAuthentication=\"AUTHENTICATED\" or printYearVerified=true (paleographic glyph sign-off satisfies transcription accuracy only, NOT AUTH-PREREQ-01..05)."
+        ]
+      },
+      "historical-source-authentication-receipt.v1": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "schemaId": "historical-source-authentication-receipt.v1",
+        "gateId": "GATE-HIST-AUTH-04",
+        "purpose": "Fail-closed five-prerequisite specialist receipt required before ANY source edition in B3 Tử Vi may ever transition sourceAuthentication from UNRESOLVED to AUTHENTICATED.",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "receiptId",
+          "gateId",
+          "baselineRepoHeadSha",
+          "recordedAtUtc",
+          "targetSourceBinding",
+          "authPrereq01PhysicalExemplar",
+          "authPrereq02BibliographicDating",
+          "authPrereq03LuoPseudepigraphyDisclosure",
+          "authPrereq04MultiWitnessCollation",
+          "authPrereq05HumanPanelAndOwnerBinding",
+          "resultingPosture",
+          "nonClaims",
+          "receiptDigestSha256"
+        ],
+        "properties": {
+          "schema": {
+            "const": "historical-source-authentication-receipt.v1"
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^RCPT-HIST-AUTH-[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Z0-9]{2,12}$"
+          },
+          "gateId": {
+            "const": "GATE-HIST-AUTH-04"
+          },
+          "baselineRepoHeadSha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "recordedAtUtc": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+          },
+          "targetSourceBinding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "editionKey",
+              "sourcesJsonSourceId",
+              "editionWitnessMatrixLfSha256"
+            ],
+            "properties": {
+              "editionKey": {
+                "enum": [
+                  "NAJ_W1_Z060_0001",
+                  "T1_TAN_BIEN_VAN_DANG",
+                  "V1_VU_TAI_LUC_TOAN_THU",
+                  "WS1_REV_7913704",
+                  "WS2_REV_1963110",
+                  "WS3_REV_2268626",
+                  "IZTRO_DERIVED_JUAN2_JUAN3"
+                ]
+              },
+              "sourcesJsonSourceId": {
+                "type": "string",
+                "minLength": 3
+              },
+              "editionWitnessMatrixLfSha256": {
+                "const": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de"
+              }
+            }
+          },
+          "authPrereq01PhysicalExemplar": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "holdingInstitution",
+              "exactShelfmarkOrCallNumber",
+              "physicalFormat",
+              "physicalCopyDirectlyInspected",
+              "volumeAndLeafCompletenessReportSha256",
+              "antiDoubleCountingAttested",
+              "excludedDerivativeWitnessIds"
+            ],
+            "properties": {
+              "holdingInstitution": {
+                "type": "string",
+                "minLength": 4
+              },
+              "exactShelfmarkOrCallNumber": {
+                "type": "string",
+                "minLength": 3
+              },
+              "physicalFormat": {
+                "enum": [
+                  "WOODBLOCK_KANBON",
+                  "MANUSCRIPT_CHAOBEN",
+                  "LITHOGRAPH_SHIYINBEN",
+                  "LEAD_TYPE_PRINT"
+                ]
+              },
+              "physicalCopyDirectlyInspected": {
+                "const": true
+              },
+              "volumeAndLeafCompletenessReportSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "antiDoubleCountingAttested": {
+                "const": true
+              },
+              "excludedDerivativeWitnessIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "authPrereq02BibliographicDating": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "datingMethodSummary",
+              "establishedDateRange",
+              "colophonOrImprintEvidence",
+              "datingReportSha256",
+              "printYearVerified"
+            ],
+            "properties": {
+              "datingMethodSummary": {
+                "type": "string",
+                "minLength": 30
+              },
+              "establishedDateRange": {
+                "type": "string",
+                "minLength": 4
+              },
+              "colophonOrImprintEvidence": {
+                "type": "string",
+                "minLength": 10
+              },
+              "datingReportSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "printYearVerified": {
+                "type": "boolean"
+              }
+            }
+          },
+          "authPrereq03LuoPseudepigraphyDisclosure": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pinnedScholarshipPath",
+              "pinnedScholarshipLfSha256",
+              "chenChaoYin2021PdfSha256",
+              "chenTuanAuthorshipClaimedAsFact",
+              "luo1550PrefaceClaimedAuthentic",
+              "explicitPseudepigraphyDisclosureText"
+            ],
+            "properties": {
+              "pinnedScholarshipPath": {
+                "const": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json"
+              },
+              "pinnedScholarshipLfSha256": {
+                "const": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3"
+              },
+              "chenChaoYin2021PdfSha256": {
+                "const": "17d0089c3328253230cb2f110ac40527abe41fbb97183483215a5e633e5b2e2e"
+              },
+              "chenTuanAuthorshipClaimedAsFact": {
+                "const": false
+              },
+              "luo1550PrefaceClaimedAuthentic": {
+                "const": false
+              },
+              "explicitPseudepigraphyDisclosureText": {
+                "type": "string",
+                "minLength": 50
+              }
+            }
+          },
+          "authPrereq04MultiWitnessCollation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "independentPhysicalLineageCount",
+              "collatedWitnessIds",
+              "collationReportSha256",
+              "silentEditionHarmonizationProhibited",
+              "recordedVariantGatesPreserved"
+            ],
+            "properties": {
+              "independentPhysicalLineageCount": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "collatedWitnessIds": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 3
+                }
+              },
+              "collationReportSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "silentEditionHarmonizationProhibited": {
+                "const": true
+              },
+              "recordedVariantGatesPreserved": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "authPrereq05HumanPanelAndOwnerBinding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "panelConstitutionRecordSha256",
+              "coiDisclosureRecordSha256",
+              "domainAdjudicationRecordSha256",
+              "ownerDecisionRecordSha256",
+              "ownerInstructionPermalinkUrl",
+              "ownerLogin",
+              "authorizedAtUtc",
+              "allSignersAreHumanSpecialists"
+            ],
+            "properties": {
+              "panelConstitutionRecordSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "coiDisclosureRecordSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "domainAdjudicationRecordSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "ownerDecisionRecordSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "ownerInstructionPermalinkUrl": {
+                "type": "string",
+                "pattern": "^https://github\\.com/hptbee/b3_tuvi/(?:(?:pull|issues)/[1-9]\\d{0,9}#issuecomment-[1-9]\\d{0,19}|pull/[1-9]\\d{0,9}#pullrequestreview-[1-9]\\d{0,19})$"
+              },
+              "ownerLogin": {
+                "const": "hptbee"
+              },
+              "authorizedAtUtc": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+              },
+              "allSignersAreHumanSpecialists": {
+                "const": true
+              }
+            }
+          },
+          "resultingPosture": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "targetEditionSourceAuthentication",
+              "otherEditionsRemainUnresolved",
+              "rightsClearanceRemainsSeparateAndUnresolved"
+            ],
+            "properties": {
+              "targetEditionSourceAuthentication": {
+                "enum": [
+                  "AUTHENTICATED_WITH_PSEUDEPIGRAPHY_DISCLOSURE",
+                  "UNRESOLVED"
+                ]
+              },
+              "otherEditionsRemainUnresolved": {
+                "const": true
+              },
+              "rightsClearanceRemainsSeparateAndUnresolved": {
+                "const": true
+              }
+            }
+          },
+          "nonClaims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clearsCopyrightRights",
+              "autoReleasesV3Units",
+              "bypassesGeminiEditorialReview"
+            ],
+            "properties": {
+              "clearsCopyrightRights": {
+                "const": false
+              },
+              "autoReleasesV3Units": {
+                "const": false
+              },
+              "bypassesGeminiEditorialReview": {
+                "const": false
+              }
+            }
+          },
+          "receiptDigestSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "schemaSpecificRejectionConditions": [
+          "REJECT if authPrereq01PhysicalExemplar.physicalCopyDirectlyInspected !== true (digital-only scraping/OCR NEVER authenticates a physical exemplar).",
+          "REJECT if authPrereq03LuoPseudepigraphyDisclosure claims chenTuanAuthorshipClaimedAsFact=true or luo1550PrefaceClaimedAuthentic=true.",
+          "REJECT if authPrereq04MultiWitnessCollation.independentPhysicalLineageCount < 2 or counts IA-20260506+NAJ, V2+V1, or iztro+WS2 as two independent witnesses.",
+          "REJECT if any of the 4 human-review-protocol record SHA-256 bindings (panel-constitution, COI, domain-adjudication, owner-decision) is missing or fails exactKeys/non-AI verification.",
+          "REJECT if targetSourceBinding.editionKey is WS1/WS2/WS3 or IZTRO without first identifying and physically inspecting the underlying Qing/Republican/Taiwanese print exemplar."
+        ]
+      }
+    }
+  },
+  "documentaryAnchorVerification3455a367": {
+    "verifiedAtHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+    "comparedAgainstPr924BaseSha": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+    "prRangeAudited": "#925-#934",
+    "rightsMatrixPathResolutionNote": {
+      "promptProbedPath": "docs/tuvi/sources/RIGHTS_MATRIX.json",
+      "existsAtProbedPath": false,
+      "verifiedCanonicalOnDiskPath": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+      "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b"
+    },
+    "summaryCounts": {
+      "primaryDocumentaryAnchorsVerified": 24,
+      "primaryDocumentaryAnchorsChangedInPR925To934": 0,
+      "pr929ClosureArtifactAddedInPR929": true,
+      "derivedJuan2DuplicateCopiesVerifiedIdentical": 4,
+      "najW1CommittedTranscriptionFilesVerified": 14,
+      "najW1UniqueLociSpanHashesVerified": 22,
+      "humanReviewProtocolTemplatesVerified": 4,
+      "liveV3ReleaseArtifactCounts": {
+        "total": 248,
+        "released": 237,
+        "withheld": 11
+      },
+      "liveAiReleaseLedgerCounts": {
+        "total": 248,
+        "sourceAuthenticationUnresolved": 248,
+        "rightsUnresolved": 248
+      }
+    },
+    "primaryDocumentaryAnchors": [
+      {
+        "path": "docs/knowledge/sources.json",
+        "role": "Canonical source catalog (L21 ziwei-quanshu-tradition; L38 V1; L55 T1; L80 H1)",
+        "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+        "lineCount": 368,
+        "byteLengthLf": 18750,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+        "role": "Frozen NAJ 子060-0001 identity & anti-IA-double-counting record (L28 CC0, L30 imageReuseTermsChecked=false)",
+        "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+        "lineCount": 169,
+        "byteLengthLf": 6910,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+        "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+        "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+        "lineCount": 1044,
+        "byteLengthLf": 59500,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+        "role": "Wikisource Qing excerpts attribution & license facts notice",
+        "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+        "lineCount": 39,
+        "byteLengthLf": 5147,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+        "role": "Owner quotation-rights options (a)-(d) & T1/V1/H1 inventory",
+        "lfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+        "lineCount": 155,
+        "byteLengthLf": 15347,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+        "role": "Pinned MediaWiki API SHA-1 & wikitext SHA-256 evidence for WS1/WS2/WS3",
+        "lfSha256": "82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+        "lineCount": 735,
+        "byteLengthLf": 31748,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+        "role": "Chen Chao-Yin (2021) Luo Hongxian 1550 pseudepigraphy scholarship anchor",
+        "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+        "lineCount": 19,
+        "byteLengthLf": 712,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "role": "NAJ W1 Stage 4 HW-02 (v2_f0025 L) & HW-06 (v2_f0006 L) transcription",
+        "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+        "lineCount": 44,
+        "byteLengthLf": 4207,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "role": "Wikisource WS1 rev=7913704 Batch K1 Khốc-Hư excerpt (4 cells)",
+        "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+        "lineCount": 5,
+        "byteLengthLf": 305,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan2.txt (5 identical copies in repo)",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineCount": 850,
+        "byteLengthLf": 75117,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+        "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan3.txt (HW-06:1 + Q2/P3/R1C)",
+        "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+        "lineCount": 570,
+        "byteLengthLf": 36510,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+        "role": "33 hash-verified NAJ-IIIF archival regions (items 4468520 & 4469314)",
+        "lfSha256": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331",
+        "lineCount": 335,
+        "byteLengthLf": 14725,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+        "role": "31 NAJ-IIIF witness image manifest entries",
+        "lfSha256": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+        "lineCount": 374,
+        "byteLengthLf": 15650,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+        "role": "Stage 4 HW-02/HW-06 plate-gated packet & external JPEG SHA-256 pins",
+        "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+        "lineCount": 1818,
+        "byteLengthLf": 71622,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+        "role": "8-edition provenance & witness lineage matrix (incl. DZ1485 control)",
+        "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+        "lineCount": 1224,
+        "byteLengthLf": 63724,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+        "role": "Vietnamese T1/V1/H1 bibliographic & external PDF SHA-256 provenance",
+        "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a",
+        "lineCount": 980,
+        "byteLengthLf": 57954,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md",
+        "role": "6 adjacent Chính Tinh W1 plate-gated correction dispositions",
+        "lfSha256": "fa209fffb473dcd829f5f6761c42ff772950deeb0f44c4c41a82cfd23f473cc0",
+        "lineCount": 121,
+        "byteLengthLf": 22053,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+        "role": "Canonical V3 release artifact (237 RELEASED / 11 WITHHELD of 248)",
+        "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+        "lineCount": 6234,
+        "byteLengthLf": 1178946,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json",
+        "role": "Canonical V3 AI release ledger (248/248 sourceAuthentication=UNRESOLVED, rights=UNRESOLVED)",
+        "lfSha256": "ccc9b58fdc98bb3c8f191d95f91fdbcab33b58a7bf972a4c0e403ce127efddfe",
+        "lineCount": 10182,
+        "byteLengthLf": 462425,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+        "role": "Committed bounded WS1 rev=7913704 wikitext excerpt",
+        "lfSha256": "82af8a3840e2b0dab93b8faff58ac9ce40afe64691bfdcf6887ca624dd1fe7f3",
+        "lineCount": 50,
+        "byteLengthLf": 6465,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+        "role": "Committed bounded WS2 rev=1963110 wikitext excerpt",
+        "lfSha256": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+        "lineCount": 160,
+        "byteLengthLf": 11364,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "role": "Committed Wave 13 WS1+WS2 classical excerpts",
+        "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+        "lineCount": 17,
+        "byteLengthLf": 1416,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "role": "Committed WS1 Thiên Hình excerpt",
+        "lfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+        "lineCount": 7,
+        "byteLengthLf": 487,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "role": "Committed WS1 Thiên Diêu excerpt",
+        "lfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+        "lineCount": 10,
+        "byteLengthLf": 664,
+        "changedInPR925To934": false
+      }
+    ],
+    "derivedJuan2DuplicateCopiesCheck": [
+      {
+        "path": "docs/knowledge/research/juan2-palace/foundational-single-star-packet/derived-juan2.txt",
+        "role": "Byte-identical duplicate copy of derived-juan2.txt",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineCount": 850,
+        "byteLengthLf": 75117,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/juan2-palace/phuc-co-cu-packet/derived-juan2.txt",
+        "role": "Byte-identical duplicate copy of derived-juan2.txt",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineCount": 850,
+        "byteLengthLf": 75117,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/juan2-palace/quan-co-cu-mao-packet/derived-juan2.txt",
+        "role": "Byte-identical duplicate copy of derived-juan2.txt",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineCount": 850,
+        "byteLengthLf": 75117,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/juan2-palace/tai-tuvi-pha-packet/derived-juan2.txt",
+        "role": "Byte-identical duplicate copy of derived-juan2.txt",
+        "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+        "lineCount": 850,
+        "byteLengthLf": 75117,
+        "changedInPR925To934": false
+      }
+    ],
+    "humanReviewProtocolTemplates": [
+      {
+        "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/panel-constitution.template.json",
+        "role": "Human panel constitution template (AUTH-PREREQ-05)",
+        "lfSha256": "1f919d81aa55aa5f6a302cde820a30d54a35cb43bcac7d4402990c9a10c2af38",
+        "lineCount": 72,
+        "byteLengthLf": 2694,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/conflict-of-interest-disclosure.template.json",
+        "role": "Specialist conflict-of-interest disclosure template (GATE-PLATE-NAJ-03 & AUTH-PREREQ-05)",
+        "lfSha256": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed",
+        "lineCount": 62,
+        "byteLengthLf": 2279,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/domain-adjudication.template.json",
+        "role": "Human domain/bibliographic adjudication template (AUTH-PREREQ-05)",
+        "lfSha256": "18b0208411842ea087c4749a789eff44c5cef32fa5b9131b3165db07beff9973",
+        "lineCount": 68,
+        "byteLengthLf": 2536,
+        "changedInPR925To934": false
+      },
+      {
+        "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/owner-decision.template.json",
+        "role": "Owner decision template (AUTH-PREREQ-05)",
+        "lfSha256": "5246c916409be34237f28837096a728c51515c47ceb93a7f8ad0b752325d42a1",
+        "lineCount": 65,
+        "byteLengthLf": 2348,
+        "changedInPR925To934": false
+      }
+    ],
+    "najW122LociCompactBindingTable": [
+      {
+        "locusId": "NAJ-W1-LOCUS-01-HW02",
+        "gateRef": "HW-02 / W1-J4-PHUCDUC-VANKHUC",
+        "priority": "STAGE_4_TIER1D_IMMEDIATE_61_TO_63",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0025_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+        "lineSpan": "13-13",
+        "spanLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+        "prePinnedExternalPlates": [
+          {
+            "ref": "stream-b/naj_w1/v2_f0025.jpg",
+            "sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+            "bytes": 602337,
+            "inGitRepo": false
+          },
+          {
+            "ref": "stream-b/naj_w1/crop_v2_f0025_vankhuc.jpg",
+            "sha256": "da48e04738aa590a9db257f3b24adca57e9fc43c0ceceac4f37ee0db0d75b830",
+            "bytes": 254138,
+            "inGitRepo": false
+          }
+        ],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": false,
+        "dependentCells": [
+          "van_khuc:phuc_duc (P2:van_khuc:phuc_duc:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-02-HW06",
+        "gateRef": "HW-06 / W1-J4-PHUTHE-THIENMA",
+        "priority": "STAGE_4_TIER1D_IMMEDIATE_61_TO_63",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0006_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+        "committedTranscriptionLfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+        "lineSpan": "34-35",
+        "spanLfSha256": "4f1c3dfe2a30142cf42408c701ca4b8ad28a64f7b167fd4da9e4b374411d8588",
+        "prePinnedExternalPlates": [
+          {
+            "ref": "stream-b/naj_w1/v2_f0006.jpg",
+            "sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48",
+            "bytes": 612031,
+            "inGitRepo": false
+          }
+        ],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": false,
+        "dependentCells": [
+          "thien_ma:phu_the (P2:thien_ma:phu_the:1)",
+          "thien_ma:phu_the (P2:thien_ma:phu_the:2)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-03",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0029_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+        "committedTranscriptionLfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+        "lineSpan": "14-15",
+        "spanLfSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "dia_khong:phu_mau (P2:dia_khong:phu_mau:1)",
+          "dia_kiep:phu_mau (P2:dia_kiep:phu_mau:1)",
+          "dia_khong:phu_the (P2:dia_khong:phu_the:1)",
+          "dia_kiep:phu_the (P2:dia_kiep:phu_the:1)",
+          "dia_khong:tu_tuc (P2:dia_khong:tu_tuc:1)",
+          "dia_kiep:tu_tuc (P2:dia_kiep:tu_tuc:1)"
+        ],
+        "dependentCellCount": 6,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-04",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0058_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+        "committedTranscriptionLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+        "lineSpan": "133-133",
+        "spanLfSha256": "0f9ec743a826ef8fdcc4b6700919d8e26f465e7d77c4474058cc6d1c830c4d63",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "luc_si:menh (P2:luc_si:menh:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-05",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0007_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "228-229",
+        "spanLfSha256": "cce0cabe4177bc609a18bd1745ddabb4b85b6a6b5945b46cd2341ba5420bf19c",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "bach_ho:menh (P2:bach_ho:menh:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-06",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0007_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "226-227",
+        "spanLfSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "quan_phu_1ee7:thien_di (P2:quan_phu_1ee7:thien_di:1)",
+          "thien_hinh:thien_di (P2:thien_hinh:thien_di:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-07",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0063_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "lineSpan": "77-77",
+        "spanLfSha256": "9e69b9bde58b471bcd84756fbe4c92357eca3ab388e6749ed912af1402787809",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "quan_phu_f9:thien_di (P2:quan_phu_f9:thien_di:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-08",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0079_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+        "committedTranscriptionLfSha256": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+        "lineSpan": "8-9",
+        "spanLfSha256": "56553e787113a4eaf486ad18262ba79860e7f5906a1a779a5b80b32fd019127c",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thien_hy:phu_the (P2:thien_hy:phu_the:1)",
+          "thien_hy:menh (P2:thien_hy:menh:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-09",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0046_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "27-28",
+        "spanLfSha256": "fa8c760c1503283a18104df43289cfd75972f92cdddb48c0018460b97785aaf4",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "quan_phu_f9:menh (P2:quan_phu_f9:menh:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-10",
+        "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0066_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+        "committedTranscriptionLfSha256": "3e08bbca5139543d4c7c9a0f41b4fd45b460e72947fc76bfe3670ccb9041d988",
+        "lineSpan": "149-149",
+        "spanLfSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thien_su:tat_ach (P2:thien_su:tat_ach:1)",
+          "dai_hao:tat_ach (P2:dai_hao:tat_ach:1)",
+          "tieu_hao:tat_ach (P2:tieu_hao:tat_ach:1)"
+        ],
+        "dependentCellCount": 3,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-11",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0007_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "226-226",
+        "spanLfSha256": "e6d9dfc907728cb4833d61e756dc01ff5d2fd7b4e6beb5aebc7c88c850363b3b",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thien_hinh:quan_loc (P2:thien_hinh:quan_loc:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-12",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0052_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "169-170",
+        "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+        "prePinnedExternalPlates": [
+          {
+            "ref": "stream-b/naj_w1/v1_f0052.jpg",
+            "sha256": "baa2f9acaf8f9f3edf3d22a37bd62538f79826f4899b35ea62c63c1f5761a4c4",
+            "bytes": 619390,
+            "inGitRepo": false
+          }
+        ],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": false,
+        "dependentCells": [
+          "tang_mon:menh (P2:tang_mon:menh:1)",
+          "dieu_khach:menh (P2:dieu_khach:menh:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-13",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0064_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "lineSpan": "84-84",
+        "spanLfSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513",
+        "prePinnedExternalPlates": [
+          {
+            "ref": "stream-b/naj_w1/v2_f0064.jpg",
+            "sha256": "0eabfa0b2359fb67dc2464e19bced8ed66d5fccd5e6ac6c5759957cda84752f2",
+            "bytes": 583431,
+            "inGitRepo": false
+          }
+        ],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": false,
+        "dependentCells": [
+          "dai_hao:quan_loc (P2:dai_hao:quan_loc:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-14",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0062_L",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+        "committedTranscriptionLfSha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b",
+        "lineSpan": "47-47",
+        "spanLfSha256": "b488c41e30ac0f49433dbbff0304bfb375bd8752812eb7d0007e04db73f3b822",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "dai_hao:thien_di (P2:dai_hao:thien_di:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-15",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0084_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+        "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "lineSpan": "159-159",
+        "spanLfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "benh_phu:menh (P2:benh_phu:menh:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-16",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0084_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+        "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "lineSpan": "158-158",
+        "spanLfSha256": "c008abb78c16814f3788fafcbfa2e7b1fe345a90cf211e894bc411ece05838bd",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "hi_than:menh (P2:hi_than:menh:1)",
+          "phuc_binh:menh (P2:phuc_binh:menh:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-17",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0084_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+        "committedTranscriptionLfSha256": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+        "lineSpan": "157-157",
+        "spanLfSha256": "fefe0b4dc0c275397e7cfe5c8e8f1bed75eb09e5e31efa2adaa5ad7b443104ea",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "phi_liem:menh (P2:phi_liem:menh:1)",
+          "tau_thu:menh (P2:tau_thu:menh:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-18",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0056_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+        "committedTranscriptionLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+        "lineSpan": "99-100",
+        "spanLfSha256": "3de8bf59933f3cef89c19a1f73b4e02bacb2033932e9a61555e25ccd4f3826de",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "dao_hoa:menh (P2:dao_hoa:menh:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-19",
+        "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+        "priority": "P4_WAVE12_Q3_Q4_R1_W1",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0007_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+        "committedTranscriptionLfSha256": "d64f9840246ba15d7a65418abe36de40f42617f1b9a3316bab653df54d47850c",
+        "lineSpan": "223-223",
+        "spanLfSha256": "15aa53346c02464188f33dd98ee27bed062ab62da59d44a2efe77ad64afb507e",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "tieu_hao:quan_loc (P2:tieu_hao:quan_loc:1)"
+        ],
+        "dependentCellCount": 1,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-20",
+        "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+        "priority": "P4_WAVE13_W1_AXIS",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0071_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+        "committedTranscriptionLfSha256": "c619abb9e4c9473ec2fcdee1e015cfa8953c6b08548eda30388d21fe63b9da6a",
+        "lineSpan": "18-19",
+        "spanLfSha256": "8a77b8ec547dd60dd1bf8962520fc78930c306a36d02891f40350bcda8941851",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thien_la:menh (P2:thien_la:menh:1)",
+          "dia_vong:menh (P2:dia_vong:menh:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-21",
+        "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+        "priority": "P4_WAVE13_W1_AXIS",
+        "najVolume": 2,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4469314",
+        "frameId": "v2_f0056_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+        "committedTranscriptionLfSha256": "1606e4e29a626bd978e1aa7c7b48b7e3c3baec14466ca549ea82e89d213684fe",
+        "lineSpan": "84-85",
+        "spanLfSha256": "cd1c4709fc85d813474c5e8b3e865175a3463f0b6c69586ea5a738d03a66cfef",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thai_tue:tai_bach (P2:thai_tue:tai_bach:1)",
+          "thai_tue:quan_loc (P2:thai_tue:quan_loc:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      },
+      {
+        "locusId": "NAJ-W1-LOCUS-22",
+        "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+        "priority": "P4_WAVE13_W1_AXIS",
+        "najVolume": 1,
+        "najIiifViewerUrl": "https://www.digital.archives.go.jp/img/4468520",
+        "frameId": "v1_f0043_R",
+        "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+        "committedTranscriptionLfSha256": "6ae5e91cd3da0000a206a0fbd111a5151f0d96e103588fc7e4e34657a48671b7",
+        "lineSpan": "99-99",
+        "spanLfSha256": "5fd1942de2c75bcf279e5dcd917c97519dd0dc29badbce65dc3ce723f84b042e",
+        "prePinnedExternalPlates": [],
+        "requiresDirectNajIiifFrameCaptureOnSignoff": true,
+        "dependentCells": [
+          "thien_khoi:thien_di (P2:thien_khoi:thien_di:1)",
+          "thien_viet:thien_di (P2:thien_viet:thien_di:1)"
+        ],
+        "dependentCellCount": 2,
+        "expertVerified": false
+      }
+    ]
+  },
+  "attributionComplianceChecklistsAndPrimaryLocators": {
+    "iztroComplianceChecklist": {
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "primaryLocator": "https://github.com/SylarLong/iztro @ 2f00e2ab0c80b1632e55bc362f2ae26e121245cb (docs/zh_TW/learn/ancientBook-2.html)",
+      "requiredChecksBeforeClosure": [
+        "Preserve full MIT License copyright & permission text (EV-IZTRO-LICENSE e6c7b6e3...) in companion attribution addendum.",
+        "Disclose facial conflict with page footer \"© 2025 iztro.com All rights reserved.\" (EV-IZTRO-ANCIENTBOOK2 438d8a20...) transparently without claiming legal resolution unless counsel/maintainer clears it.",
+        "Verify 0 bytes of raw iztro HTML/JS/CSS or verbatim Classical Chinese text are shipped to runtime v3-release.v1.json (Vietnamese prose + OD-REL-04 PROVENANCE_NOTE_VI only).",
+        "Enforce forward-only ban on committing any new raw iztro mirrors; keep existing 5 byte-identical derived-juan2.txt copies (b824c61e...) and derived-juan3.txt (bc1a8d8f...) frozen."
+      ]
+    },
+    "wikisourceComplianceChecklist": {
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "primaryLocators": [
+        "WS1: https://zh.wikisource.org/w/index.php?oldid=7913704 (sha1 b13e1db340af484c5d740ddd6f47d9dc0cdae206)",
+        "WS2: https://zh.wikisource.org/w/index.php?oldid=1963110 (sha1 0e567caa9f0f1235b9b06a172d9b8b23a8b5b400; pre-2023-06-07 ToU)",
+        "WS3: https://zh.wikisource.org/w/index.php?oldid=2268626 (sha1 c66d7a54e31beb557e106c27f4a3d5d93cd7371f; pre-2023-06-07 ToU)"
+      ],
+      "requiredChecksBeforeClosure": [
+        "Include exact revision permalink URL + page history URL for all 3 revisions (7913704, 1963110, 2268626).",
+        "Include CC BY-SA 4.0 URL, CC BY-SA 3.0 URL (for pre-2023-06-07 edits WS2/WS3), and GFDL URL in LICENSE_AND_ATTRIBUTION.md AND companion NOTICE.md files next to qing-ku-xu.txt, ws-toan-thu-wave13-excerpts.txt, qing-hinh.txt, and qing-dieu.txt.",
+        "Reconcile docs/knowledge/sources.json:21 (ziwei-quanshu-tradition) ONLY; verify lines 38 (V1), 55 (T1), and 80 (H1) remain strictly \"Không chép nguyên văn.\".",
+        "Maintain 0 verbatim Wikisource wikitext in runtime JSON; record explicit disposition on WS-LEG-01..05."
+      ]
+    },
+    "najComplianceChecklist": {
+      "gateId": "GATE-PLATE-NAJ-03",
+      "primaryLocators": [
+        "Catalogue: https://www.digital.archives.go.jp/file/1078787 (子060-0001 / 漢15856 / 2 volumes)",
+        "Volume 1 IIIF Viewer (129 frames): https://www.digital.archives.go.jp/img/4468520",
+        "Volume 2 IIIF Viewer (137 frames): https://www.digital.archives.go.jp/img/4469314",
+        "Secondary Use Terms: https://www.digital.archives.go.jp/secondary-use (sha256 ad98ef4a...)"
+      ],
+      "requiredChecksBeforeClosure": [
+        "Display mandatory short credit 「国立公文書館所蔵」 plus title, call number 子060-0001, catalogue URL, and disclosure that excerpts/transcriptions are derived works not authored by NAJ.",
+        "NEVER cite Internet Archive re-upload IA-20260506_20260506_1217 in place of NAJ-IIIF.",
+        "Do NOT edit frozen docs/knowledge/research/evidence-integration/source-identity.json (f5e64b48...); record EV-NAJ-SECONDARY-USE & EV-NAJ-ITEM-1078787 via additive source-identity.naj-terms-addendum.v1.json.",
+        "Keep 0 raw NAJ plate JPEGs committed in Git unless separately authorized; bind external plate binary SHA-256s in naj-paleographer-signoff-receipt.v1."
+      ]
+    },
+    "modernVietnameseNonCopyingGuardrails": {
+      "sourcesProtected": [
+        "thai-thu-lang-tan-bien (T1, L55)",
+        "vu-tai-luc-toan-thu (V1, L38)",
+        "nguyen-phat-loc-ham-so (H1, L80)"
+      ],
+      "standingPolicy": "Metadata, locator, and hash pointers ONLY in all new files; zero verbatim T1/V1/H1 text; maintain T1 (Vân Đằng Thái Thứ Lang) vs V1 (Vũ Tài Lục) disambiguation; legacy T1 (988 occurrences) & V1 (849 occurrences / 139 PROJECT_WORDING) remain on Owner quotation-rights OPTIONS.md queue."
+    }
+  },
+  "humanLegalEscalationDossiers": [
+    {
+      "dossierId": "ESC-LEGAL-IZTRO-01",
+      "gateId": "GATE-RIGHTS-IZTRO-01",
+      "evidenceClassification": "NEEDS_RIGHTS_CLEARANCE",
+      "recipientRoles": [
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "action": "Decision authority for OD-RIGHTS-IZTRO-01 (IZTRO-OPT-A/B1/B2/C)"
+        },
+        {
+          "role": "LEGAL_COUNSEL",
+          "action": "Legal opinion on MIT root LICENSE vs page footer conflict & public GitHub repo distribution (EV-GH-REPO license=null)"
+        },
+        {
+          "role": "UPSTREAM_MAINTAINER",
+          "handle": "SylarLong",
+          "action": "Optional written clarification under IZTRO-OPT-B1 via GitHub Issue"
+        }
+      ],
+      "questionsRequiringDecision": [
+        {
+          "qId": "ESC-IZ-Q1",
+          "to": "OWNER",
+          "question": "Which disposition option (IZTRO-OPT-A risk-accepted MIT precedence with dual notice & rights=UNRESOLVED; IZTRO-OPT-B1 upstream inquiry; IZTRO-OPT-B2-WS2/NAJ witness migration; or IZTRO-OPT-C locator+hash replacement) is authorized for OD-RIGHTS-IZTRO-01?"
+        },
+        {
+          "qId": "ESC-IZ-Q2",
+          "to": "LEGAL_COUNSEL",
+          "question": "Under applicable copyright law, does the root MIT LICENSE (\"software and associated documentation files\", EV-IZTRO-LICENSE) legally override the rendered HTML footer (\"© 2025 iztro.com All rights reserved.\", EV-IZTRO-ANCIENTBOOK2) for classical 紫微斗數全書 transcriptions in docs/zh_TW/learn/ancientBook-2.html?"
+        },
+        {
+          "qId": "ESC-IZ-Q3",
+          "to": "UPSTREAM_MAINTAINER",
+          "question": "Confirm whether \"© 2025 iztro.com All rights reserved.\" is website template chrome, whether ancientBook-*.html falls under the root MIT LICENSE, and what upstream edition/OpenCC pipeline produced it (IZ-INQ-01..05)."
+        },
+        {
+          "qId": "ESC-IZ-Q4",
+          "to": "OWNER_AND_LEGAL",
+          "question": "Should public repository hptbee/b3_tuvi (EV-GH-REPO visibility=public, license=null) add a third-party notices file segregating research-only derived-juan2/3 texts from runtime Vietnamese prose?"
+        }
+      ],
+      "attachedDocuments": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+          "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+          "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+          "lineCount": 3313,
+          "byteLengthLf": 180159,
+          "changedInPR925To934": true
+        },
+        {
+          "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+          "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+          "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+          "lineCount": 1044,
+          "byteLengthLf": 59500,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/quotation-rights/OPTIONS.md",
+          "role": "Owner quotation-rights options (a)-(d) & T1/V1/H1 inventory",
+          "lfSha256": "fb9aa0c11d89fa5bfdecf816329e20933a9eaac4b5f553c78e798623ea99ba6f",
+          "lineCount": 155,
+          "byteLengthLf": 15347,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+          "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan2.txt (5 identical copies in repo)",
+          "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+          "lineCount": 850,
+          "byteLengthLf": 75117,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+          "role": "Primary pinned SylarLong/iztro@2f00e2ab0c80 derived-juan3.txt (HW-06:1 + Q2/P3/R1C)",
+          "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b",
+          "lineCount": 570,
+          "byteLengthLf": 36510,
+          "changedInPR925To934": false
+        }
+      ],
+      "blockedDownstreamYield": {
+        "immediateTier1CellsUnlockedAfterAdoptionAndGemini": 24,
+        "tier1MilestoneTransition": "33 -> 57 / 948 supporting cells",
+        "totalUnreleasedSupportingJ2Cells": 131,
+        "existingReleasedV3UnitsRegularized": 226,
+        "sharedStage4CrossGateUnits": 1,
+        "requiredReceiptToClose": "iztro-legal-or-upstream-receipt.v1"
+      }
+    },
+    {
+      "dossierId": "ESC-LEGAL-WS-02",
+      "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+      "evidenceClassification": "NEEDS_RIGHTS_CLEARANCE",
+      "recipientRoles": [
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "action": "Decision authority for OD-RIGHTS-WIKISOURCE-02 (WS-OPT-A/B/C), LICENSE_AND_ATTRIBUTION.md / companion NOTICE.md updates, and docs/knowledge/sources.json:21 scoping"
+        },
+        {
+          "role": "LEGAL_COUNSEL",
+          "action": "Legal determination on WS-LEG-01..05 (CC BY-SA 3.0/4.0 + GFDL share-alike boundary on segregated research excerpts & original Vietnamese prose)"
+        }
+      ],
+      "questionsRequiringDecision": [
+        {
+          "qId": "ESC-WS-Q1",
+          "to": "OWNER",
+          "question": "Authorize WS-OPT-A (segregated CC BY-SA 3.0/4.0 + GFDL notice + sources.json:21 scoping amendment), WS-OPT-B (dual-mark WS-backed Vietnamese units CC BY-SA 4.0), or WS-OPT-C (remove excerpts & fall back to locator+hash)?"
+        },
+        {
+          "qId": "ESC-WS-Q2",
+          "to": "OWNER",
+          "question": "Approve the exact docs/knowledge/sources.json line 21 scoping text (prior lfSha256 2fc2c2e8...) distinguishing bounded pinned Wikisource classical excerpts from modern Vietnamese works (preserving \"Không chép nguyên văn.\" on T1/V1/H1 lines 38, 55, 80)?"
+        },
+        {
+          "qId": "ESC-WS-Q3",
+          "to": "LEGAL_COUNSEL",
+          "question": "Adjudicate WS-LEG-01..03: (1) Does contributor transcription/punctuation of an undated classical text create binding CC BY-SA rights? (2) Does strict directory segregation in a public repo with license=null avoid ShareAlike taint? (3) Could original Vietnamese prose authored while consulting Wikisource punctuation trigger CC BY-SA 4.0 adaptation obligations?"
+        },
+        {
+          "qId": "ESC-WS-Q4",
+          "to": "LEGAL_COUNSEL",
+          "question": "Adjudicate WS-LEG-04..05: (4) Pre-2023-06-07 revisions WS2 rev=1963110 & WS3 rev=2268626 CC BY-SA 3.0->4.0 compatibility; (5) residual risk from unidentified upstream print edition imported by Wikisource contributors without PD-* template."
+        }
+      ],
+      "attachedDocuments": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+          "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+          "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+          "lineCount": 3313,
+          "byteLengthLf": 180159,
+          "changedInPR925To934": true
+        },
+        {
+          "path": "docs/knowledge/sources.json",
+          "role": "Canonical source catalog (L21 ziwei-quanshu-tradition; L38 V1; L55 T1; L80 H1)",
+          "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+          "lineCount": 368,
+          "byteLengthLf": 18750,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/LICENSE_AND_ATTRIBUTION.md",
+          "role": "Wikisource Qing excerpts attribution & license facts notice",
+          "lfSha256": "6456a01482f38b4d846476cd5da90b22899bd55c3981e8542358679bccfe0aff",
+          "lineCount": 39,
+          "byteLengthLf": 5147,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/source-reproducibility-v2/wikisource-revisions/REVISION_EVIDENCE.json",
+          "role": "Pinned MediaWiki API SHA-1 & wikitext SHA-256 evidence for WS1/WS2/WS3",
+          "lfSha256": "82475f7d7e0a2cf6c40dad3122e90a6da9adb502fafc99e76204305ffb113f26",
+          "lineCount": 735,
+          "byteLengthLf": 31748,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/citation-readiness-v1/rights-readiness/RIGHTS_MATRIX.json",
+          "role": "Canonical rights matrix (note: docs/tuvi/sources/RIGHTS_MATRIX.json does not exist on disk)",
+          "lfSha256": "144efdc1809b83f8d12f2530f82c304a0916105afa4d6914bfdbb01b0b1b1a4b",
+          "lineCount": 1044,
+          "byteLengthLf": 59500,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+          "role": "Wikisource WS1 rev=7913704 Batch K1 Khốc-Hư excerpt (4 cells)",
+          "lfSha256": "5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b",
+          "lineCount": 5,
+          "byteLengthLf": 305,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+          "role": "Committed Wave 13 WS1+WS2 classical excerpts",
+          "lfSha256": "4de022dfa87121b79f3042b1dd68ded0016e6fa4be46bbf362f41be8d6e55276",
+          "lineCount": 17,
+          "byteLengthLf": 1416,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+          "role": "Committed WS1 Thiên Hình excerpt",
+          "lfSha256": "2f81dddfa611714459b75ada1d99592fa3329d570c0171ac49cf3903332012f2",
+          "lineCount": 7,
+          "byteLengthLf": 487,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+          "role": "Committed WS1 Thiên Diêu excerpt",
+          "lfSha256": "f1e82bc1cf91e5300eff700fe23bb66b9719c5c5243295c5fb895326810ff525",
+          "lineCount": 10,
+          "byteLengthLf": 664,
+          "changedInPR925To934": false
+        }
+      ],
+      "blockedDownstreamYield": {
+        "immediateTier1BatchK1Cells": 4,
+        "tier1MilestoneTransition": "57 -> 61 / 948 supporting cells (Batch K1 Khốc-Hư after OD-SUP-TIER1-01 + J1 verifier + \"bán\" wording patch + Gemini review)",
+        "downstreamWsCohortCells": 26,
+        "totalDirectWsGate02Cells": 30,
+        "mixedEditionVariantCrossRefCells": 10,
+        "requiredReceiptToClose": "wikisource-rights-and-attribution-receipt.v1"
+      }
+    },
+    {
+      "dossierId": "ESC-PALEO-NAJ-03",
+      "gateId": "GATE-PLATE-NAJ-03",
+      "evidenceClassification": "NEEDS_SOURCE_AUTHENTICATION",
+      "recipientRoles": [
+        {
+          "role": "HUMAN_PALEOGRAPHER",
+          "action": "Inspect NAJ 子060-0001 archival woodblock frames on NAJ-IIIF items 4468520 (冊1) & 4469314 (冊2) directly across all 22 unique loci and execute signed transcription diff + COI disclosure"
+        },
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "action": "Authorize additive source-identity.naj-terms-addendum.v1.json (preserving frozen source-identity.json:30 unmodified) and mandatory 「国立公文書館所蔵」 credit policy"
+        }
+      ],
+      "questionsRequiringDecision": [
+        {
+          "qId": "ESC-NAJ-Q1",
+          "to": "HUMAN_PALEOGRAPHER",
+          "question": "Stage 4 Priority — On NAJ 冊2 v2_f0025 L (HW-02, pinned v2_f0025.jpg 63a473e8...) and v2_f0006 L cols 5-6 (HW-06, pinned v2_f0006.jpg 470fa0eb...), verify every glyph against w1_juan4_restorations_wave13.txt L13 (文曲 solo heading in 福德宮) and L34-35 (separate 天馬 heading & 妻才 vs 妻財 in 妻妾宮), and sign the transcription diff."
+        },
+        {
+          "qId": "ESC-NAJ-Q2",
+          "to": "HUMAN_PALEOGRAPHER",
+          "question": "P4 Expansion — Inspect the remaining 20 NAJ W1 loci (LOCUS-03 through LOCUS-22 across 15 frames in 冊1 & 冊2), capture direct NAJ-IIIF binary SHA-256s for the 18 loci without pre-pinned JPEGs, confirm bracketed uncertain glyphs ([喪/喜], [妻?], [若?], [此?]) and interlinear 〔...〕 commentary boundaries, and return per-locus expertVerified verdicts."
+        },
+        {
+          "qId": "ESC-NAJ-Q3",
+          "to": "OWNER",
+          "question": "Authorize additive docs/knowledge/research/evidence-integration/source-identity.naj-terms-addendum.v1.json binding EV-NAJ-SECONDARY-USE (ad98ef4a...) and EV-NAJ-ITEM-1078787 (79445143...) without mutating frozen source-identity.json (f5e64b48...), and adopt 「国立公文書館所蔵」 as mandatory project credit policy."
+        },
+        {
+          "qId": "ESC-NAJ-Q4",
+          "to": "HUMAN_PALEOGRAPHER_AND_OWNER",
+          "question": "Optionally bundle the 6 adjacent Chính Tinh W1 correction plate gates (NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md fa209fff...) and confirm whether v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ (thien_dong:menh) should undergo matching human plate sign-off."
+        }
+      ],
+      "attachedDocuments": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+          "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+          "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+          "lineCount": 3313,
+          "byteLengthLf": 180159,
+          "changedInPR925To934": true
+        },
+        {
+          "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+          "role": "Frozen NAJ 子060-0001 identity & anti-IA-double-counting record (L28 CC0, L30 imageReuseTermsChecked=false)",
+          "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+          "lineCount": 169,
+          "byteLengthLf": 6910,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/evidence-integration/naj-region-reacquisition.json",
+          "role": "33 hash-verified NAJ-IIIF archival regions (items 4468520 & 4469314)",
+          "lfSha256": "657b46179df26af5830361f1762009e65abe8193b95fe5b5489af90b69078331",
+          "lineCount": 335,
+          "byteLengthLf": 14725,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/independent-source-research-claude/witness-image-manifest.json",
+          "role": "31 NAJ-IIIF witness image manifest entries",
+          "lfSha256": "8e027ff2e140c7c2fbc828af27aca3f742e1fe56d466c842ac28fe31b5338666",
+          "lineCount": 374,
+          "byteLengthLf": 15650,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+          "role": "NAJ W1 Stage 4 HW-02 (v2_f0025 L) & HW-06 (v2_f0006 L) transcription",
+          "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+          "lineCount": 44,
+          "byteLengthLf": 4207,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/engineering/release-preparation/supporting-wave11-readiness/tier1d-plate-gated-hw02-hw06.v1.json",
+          "role": "Stage 4 HW-02/HW-06 plate-gated packet & external JPEG SHA-256 pins",
+          "lfSha256": "2e2869c093515fae77385149f30ec2d9e1f940ae4e30951191b4dbc02012eef9",
+          "lineCount": 1818,
+          "byteLengthLf": 71622,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md",
+          "role": "6 adjacent Chính Tinh W1 plate-gated correction dispositions",
+          "lfSha256": "fa209fffb473dcd829f5f6761c42ff772950deeb0f44c4c41a82cfd23f473cc0",
+          "lineCount": 121,
+          "byteLengthLf": 22053,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/conflict-of-interest-disclosure.template.json",
+          "role": "Specialist conflict-of-interest disclosure template (GATE-PLATE-NAJ-03 & AUTH-PREREQ-05)",
+          "lfSha256": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed",
+          "lineCount": 62,
+          "byteLengthLf": 2279,
+          "changedInPR925To934": false
+        }
+      ],
+      "blockedDownstreamYield": {
+        "stage4Tier1DHw02Hw06Cells": 2,
+        "stage4Tier1DHw02Hw06Units": 3,
+        "stage4MilestoneTransition": "61 -> 63 / 948 supporting cells (van_khuc:phuc_duc + thien_ma:phu_the after paleographer sign-off, HW-06:1 IZTRO gate, domain adoption & Gemini review)",
+        "p4NajW1SupportingCells": 35,
+        "totalPlateGatedSupportingCells": 37,
+        "totalPlateGatedSupportingUnits": 38,
+        "totalUniqueNajLoci": 22,
+        "adjacentChinhTinhCorrectionPlates": 6,
+        "requiredReceiptToClose": "naj-paleographer-signoff-receipt.v1"
+      }
+    },
+    {
+      "dossierId": "ESC-HIST-AUTH-04",
+      "gateId": "GATE-HIST-AUTH-04",
+      "evidenceClassification": "NEEDS_SOURCE_AUTHENTICATION",
+      "recipientRoles": [
+        {
+          "role": "BIBLIOGRAPHIC_SCHOLAR",
+          "action": "Rare-book physical exemplar verification, woodblock/imprint dating, and multi-witness collation (AUTH-PREREQ-01..04)"
+        },
+        {
+          "role": "HUMAN_REVIEW_PANEL",
+          "action": "Execute panel constitution, COI disclosure, and formal domain adjudication using human-review-protocol/templates/ (AUTH-PREREQ-05)"
+        },
+        {
+          "role": "OWNER",
+          "handle": "hptbee",
+          "action": "Adopt authenticated edition records via GitHub permalink and decide whether OD-REL-04 PROVENANCE_NOTE_VI may transition on verified editions only"
+        }
+      ],
+      "questionsRequiringDecision": [
+        {
+          "qId": "ESC-AUTH-Q1",
+          "to": "BIBLIOGRAPHIC_SCHOLAR",
+          "question": "AUTH-PREREQ-01 & 02 (NAJ 子060-0001): Date the undated 葆和堂 / 南陽堂 Ming 7-juan woodblock via frame/taboo-stroke/Jianyang publisher evidence (Lucille Chia 2002), resolve the two unread glyphs after 葉 in 書林葆和堂葉□□梓行, and inspect physical Tang Qian 全集 / Toyo Bunko VII-3-157 (106001887) leaves."
+        },
+        {
+          "qId": "ESC-AUTH-Q2",
+          "to": "BIBLIOGRAPHIC_SCHOLAR",
+          "question": "AUTH-PREREQ-03 (Pseudepigraphy): Confirm mandatory public/archival disclosure of Chen Chao-Yin (2021) findings (7502.pdf 17d0089c...) disproving 1550 Jiajing Luo Hongxian preface authorship and resolve the p. 36 fn. 7 vs pp. 60-62 Table Rows 3-4 citation tension."
+        },
+        {
+          "qId": "ESC-AUTH-Q3",
+          "to": "BIBLIOGRAPHIC_SCHOLAR",
+          "question": "AUTH-PREREQ-01 & 04 (Modern Digital & Vietnamese Editions): Identify physical print exemplars behind WS1-WS3 and iztro derived-juan2/3 (currently unidentified — cannot be authenticated), and physically inspect 1956/1981/2012 T1 Tân Biên and 1973 V1 Vũ Tài Lục prints against working PDFs (941b1045..., 38ca2325...)."
+        },
+        {
+          "qId": "ESC-AUTH-Q4",
+          "to": "HUMAN_REVIEW_PANEL_AND_OWNER",
+          "question": "AUTH-PREREQ-05: Constitute the human bibliographic/paleographic panel under human-review-protocol/templates/, bind signed attestations to exact LF SHA-256 digests, and determine per-edition eligibility for historical-source-authentication-receipt.v1."
+        }
+      ],
+      "attachedDocuments": [
+        {
+          "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+          "role": "PR #929 Wave 15 Workstream A decision closure baseline",
+          "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+          "lineCount": 3313,
+          "byteLengthLf": 180159,
+          "changedInPR925To934": true
+        },
+        {
+          "path": "docs/engineering/release-preparation/luo-attribution-scholarship-v1/source.json",
+          "role": "Chen Chao-Yin (2021) Luo Hongxian 1550 pseudepigraphy scholarship anchor",
+          "lfSha256": "6d80e32c36545b63401db9a8862e6180fee190588683d86982a9ec3820d783f3",
+          "lineCount": 19,
+          "byteLengthLf": 712,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+          "role": "8-edition provenance & witness lineage matrix (incl. DZ1485 control)",
+          "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+          "lineCount": 1224,
+          "byteLengthLf": 63724,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+          "role": "Vietnamese T1/V1/H1 bibliographic & external PDF SHA-256 provenance",
+          "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a",
+          "lineCount": 980,
+          "byteLengthLf": 57954,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+          "role": "Frozen NAJ 子060-0001 identity & anti-IA-double-counting record (L28 CC0, L30 imageReuseTermsChecked=false)",
+          "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+          "lineCount": 169,
+          "byteLengthLf": 6910,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/sources.json",
+          "role": "Canonical source catalog (L21 ziwei-quanshu-tradition; L38 V1; L55 T1; L80 H1)",
+          "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+          "lineCount": 368,
+          "byteLengthLf": 18750,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/panel-constitution.template.json",
+          "role": "Human panel constitution template (AUTH-PREREQ-05)",
+          "lfSha256": "1f919d81aa55aa5f6a302cde820a30d54a35cb43bcac7d4402990c9a10c2af38",
+          "lineCount": 72,
+          "byteLengthLf": 2694,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/conflict-of-interest-disclosure.template.json",
+          "role": "Specialist conflict-of-interest disclosure template (GATE-PLATE-NAJ-03 & AUTH-PREREQ-05)",
+          "lfSha256": "a06b329a4b0e9a98a391fe2b6a1d274f767a2ceffcad4193336131e9f19ccbed",
+          "lineCount": 62,
+          "byteLengthLf": 2279,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/domain-adjudication.template.json",
+          "role": "Human domain/bibliographic adjudication template (AUTH-PREREQ-05)",
+          "lfSha256": "18b0208411842ea087c4749a789eff44c5cef32fa5b9131b3165db07beff9973",
+          "lineCount": 68,
+          "byteLengthLf": 2536,
+          "changedInPR925To934": false
+        },
+        {
+          "path": "docs/knowledge/research/human-review-preparation-v1/human-review-protocol/templates/owner-decision.template.json",
+          "role": "Owner decision template (AUTH-PREREQ-05)",
+          "lfSha256": "5246c916409be34237f28837096a728c51515c47ceb93a7f8ad0b752325d42a1",
+          "lineCount": 65,
+          "byteLengthLf": 2348,
+          "changedInPR925To934": false
+        }
+      ],
+      "blockedDownstreamYield": {
+        "registeredV3UnitsCurrentlyUnresolved": 248,
+        "releasedV3UnitsCarryingOdRel04Caveat": 237,
+        "withheldV3Units": 11,
+        "unreleasedSupportingPipelineCellsCurrentlyUnresolved": 208,
+        "totalSupportingPipelineCells": 241,
+        "authenticatedSourcesCountCurrent": 0,
+        "noteOnProductUnblocking": "Historical source authentication is NOT a blocker to V3 publication under OD-REL-04 (which permits publishing with sourceAuthentication=\"UNRESOLVED\" + mandatory PROVENANCE_NOTE_VI); closing GATE-HIST-AUTH-04 is required ONLY before any source can ever drop the unverified provenance caveat or claim sourceAuthentication=\"AUTHENTICATED\".",
+        "requiredReceiptToClose": "historical-source-authentication-receipt.v1"
+      }
+    }
+  ],
+  "claimedReleasedDelta": 0,
+  "packageSha256": "739a9effa2cf41a9658eb4fafa39675ceb9a0ccd368bb26842d1cc818873c6e5"
+}
