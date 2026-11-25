@@ -115,12 +115,13 @@ test('Isolated evaluator closes all 6 Case A/B false positives on real ENGINE_CA
     assert.equal(boundary.thatSat09aConjunctiveZone, 'NOT_EVALUABLE');
 });
 
-test('Tampering with any pinned PR #931 artifact or frozen predecessor fails closed with ISOLATED_SUCCESSOR_DIGEST_MISMATCH', () => {
-    const allPins = {
+test('Tampering with any pinned PR #931 artifact or frozen Wave 2 predecessor fails closed with ISOLATED_SUCCESSOR_DIGEST_MISMATCH', () => {
+    const { v3Release, ...frozenWave2Predecessors } = THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors;
+    const strictDefaultPins = {
         ...THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.pr931Artifacts,
-        ...THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors,
+        ...frozenWave2Predecessors,
     };
-    for (const [key, pin] of Object.entries(allPins)) {
+    for (const [key, pin] of Object.entries(strictDefaultPins)) {
         const targetAbs = path.resolve(REPO_ROOT, pin.path);
         assert.throws(
             () => loadThatSat19IsolatedSuccessor(REPO_ROOT, {
@@ -133,6 +134,75 @@ test('Tampering with any pinned PR #931 artifact or frozen predecessor fails clo
             `Tampering ${key} must fail closed`,
         );
     }
+
+    // Opt-in strictV3ReleaseFilePin: true still enforces baseline whole-file LF SHA-256 on v3-release.v1.json
+    const v3Abs = path.resolve(REPO_ROOT, v3Release.path);
+    assert.throws(
+        () => loadThatSat19IsolatedSuccessor(REPO_ROOT, {
+            strictV3ReleaseFilePin: true,
+            readFile: (abs) => {
+                const text = fs.readFileSync(abs, 'utf8');
+                return path.resolve(abs) === v3Abs ? `${text}\n` : text;
+            },
+        }),
+        /ISOLATED_SUCCESSOR_DIGEST_MISMATCH:v3Release:SHA256_MISMATCH/,
+        'Tampering v3Release under strictV3ReleaseFilePin must fail closed',
+    );
+});
+
+test('Per-record V3 lineage invariance allows unrelated future Tier-1 supporting additions while failing closed on liem_trinh:09 or that_sat:19 mutation', () => {
+    const v3Pin = THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors.v3Release;
+    const v3Abs = path.resolve(REPO_ROOT, v3Pin.path);
+    const baseV3 = JSON.parse(fs.readFileSync(v3Abs, 'utf8'));
+
+    const withSyntheticSupporting = structuredClone(baseV3);
+    withSyntheticSupporting.candidates.push({
+        candidateId: 'v3u-synthetic-tier1-supporting-test',
+        publication: 'released',
+        contentDigest: 'a'.repeat(64),
+    });
+
+    const readWithV3 = (doc) => (abs) => (
+        path.resolve(abs) === v3Abs ? JSON.stringify(doc, null, 2) : fs.readFileSync(abs, 'utf8')
+    );
+
+    // Default per-record invariance succeeds when an unrelated Tier-1 supporting record is added
+    const bundle = loadThatSat19IsolatedSuccessor(REPO_ROOT, {
+        readFile: readWithV3(withSyntheticSupporting),
+    });
+    assert.equal(bundle.schema, THAT_SAT_19_ISOLATED_SUCCESSOR_SCHEMA);
+
+    // Mutating liem_trinh:09 contentDigest fails closed
+    const badLiemDigest = structuredClone(baseV3);
+    const liem1 = badLiemDigest.candidates.find(
+        (c) => c.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09StarId,
+    );
+    liem1.contentDigest = '0'.repeat(64);
+    assert.throws(
+        () => loadThatSat19IsolatedSuccessor(REPO_ROOT, { readFile: readWithV3(badLiemDigest) }),
+        /ISOLATED_SUCCESSOR_DIGEST_MISMATCH:v3Release:LINEAGE_INVARIANT/,
+    );
+
+    // Mutating liem_trinh:09 publication/status fails closed
+    const badLiemStatus = structuredClone(baseV3);
+    const liem2 = badLiemStatus.candidates.find(
+        (c) => c.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09StarId,
+    );
+    liem2.publication = 'withheld';
+    assert.throws(
+        () => loadThatSat19IsolatedSuccessor(REPO_ROOT, { readFile: readWithV3(badLiemStatus) }),
+        /ISOLATED_SUCCESSOR_DIGEST_MISMATCH:v3Release:LINEAGE_INVARIANT/,
+    );
+
+    // Removing that_sat:19 or corrupting its status fails closed
+    const missingTs19 = structuredClone(baseV3);
+    missingTs19.candidates = missingTs19.candidates.filter(
+        (c) => c.candidateId !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.starId,
+    );
+    assert.throws(
+        () => loadThatSat19IsolatedSuccessor(REPO_ROOT, { readFile: readWithV3(missingTs19) }),
+        /ISOLATED_SUCCESSOR_DIGEST_MISMATCH:v3Release:LINEAGE_INVARIANT/,
+    );
 });
 
 test('Pure in-memory unit and relation helpers never mutate frozen input objects and refuse invalid pairs', () => {

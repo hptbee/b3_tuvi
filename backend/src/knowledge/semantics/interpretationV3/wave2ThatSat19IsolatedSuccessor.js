@@ -92,20 +92,59 @@ export const THAT_SAT_19_ISOLATED_SUCCESSOR_PINS = freeze({
 const METADATA_KEYS = new Set(['origin', 'originRef', 'ruleCode', 'evidence', 'conventions', 'withinConventions', 'unresolvedReason']);
 const HOA_MARKERS = new Set(['hoa_loc', 'hoa_quyen', 'hoa_khoa', 'hoa_ky']);
 
-function readPinnedJson(root, key, pin, readFile) {
+function readPinnedJson(root, key, pin, readFile, { checkFileHash = true } = {}) {
     let raw;
     try {
         raw = lf(readFile(resolve(root, pin.path)));
     } catch (err) {
         failMismatch(key, err?.code ?? 'READ_ERROR');
     }
-    if (sha256Lf(raw) !== pin.lfSha256) {
+    if (checkFileHash && sha256Lf(raw) !== pin.lfSha256) {
         failMismatch(key, 'SHA256_MISMATCH');
     }
     try {
         return JSON.parse(raw);
     } catch {
         failMismatch(key, 'JSON_PARSE_ERROR');
+    }
+}
+
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
+
+function validateV3ReleaseLineage(v3Release) {
+    if (!Array.isArray(v3Release?.candidates)) {
+        failMismatch('v3Release', 'LINEAGE_INVARIANT');
+    }
+    const liemMatches = v3Release.candidates.filter(
+        (c) => c?.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09StarId,
+    );
+    const ts19Matches = v3Release.candidates.filter(
+        (c) => c?.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.starId,
+    );
+    if (liemMatches.length !== 1 || ts19Matches.length !== 1) {
+        failMismatch('v3Release', 'LINEAGE_INVARIANT');
+    }
+    const liem09 = liemMatches[0];
+    const ts19 = ts19Matches[0];
+    const liemStatus = liem09.publication ?? liem09.status;
+    if (
+        liemStatus !== 'released'
+        || (liem09.status !== undefined && liem09.status !== 'released')
+        || liem09.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest
+    ) {
+        failMismatch('v3Release', 'LINEAGE_INVARIANT');
+    }
+    const ts19Status = ts19.publication ?? ts19.status;
+    const ts19ValidWithheld = ts19Status === 'withheld'
+        && (ts19.contentDigest === undefined || SHA256_HEX_RE.test(ts19.contentDigest));
+    const ts19ValidReleased = ts19Status === 'released'
+        && typeof ts19.contentDigest === 'string'
+        && SHA256_HEX_RE.test(ts19.contentDigest);
+    if (
+        (!ts19ValidWithheld && !ts19ValidReleased)
+        || (ts19.status !== undefined && ts19.status !== ts19Status)
+    ) {
+        failMismatch('v3Release', 'LINEAGE_INVARIANT');
     }
 }
 
@@ -159,16 +198,8 @@ function validateLoadedSpecs(pr931, predecessors) {
         failMismatch('disposition', 'SPEC_INVARIANT');
     }
 
-    // Confirm frozen predecessors remain untouched and strictly isolated from W2B-TS19-TS09A.
-    const liem09 = v3Release?.candidates?.find((c) => c.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09StarId);
-    const ts19 = v3Release?.candidates?.find((c) => c.candidateId === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.starId);
-    if (
-        liem09?.publication !== 'released'
-        || liem09?.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest
-        || ts19?.publication !== 'withheld'
-    ) {
-        failMismatch('v3Release', 'LINEAGE_INVARIANT');
-    }
+    // Confirm frozen predecessors remain untouched and v3-release per-record lineage stays invariant.
+    validateV3ReleaseLineage(v3Release);
     if ((wave2RelationSuccessors?.successors ?? []).some((s) => s.id === THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.relationId)) {
         failMismatch('wave2RelationSuccessors', 'CONTAMINATED');
     }
@@ -181,15 +212,25 @@ function validateLoadedSpecs(pr931, predecessors) {
 
 /**
  * Loads and verifies the isolated PR #931 successor bundle and frozen predecessor pins.
+ * The 5 frozen Wave 2 predecessor files are always whole-file LF SHA-256 pinned.
+ * For v3-release.v1.json, per-record lineage invariance is enforced by default so unrelated
+ * future V3 release additions do not break the loader; pass { strictV3ReleaseFilePin: true }
+ * to additionally enforce the baseline whole-file LF SHA-256 pin.
  * Fails closed with ISOLATED_SUCCESSOR_DIGEST_MISMATCH on any missing, tampered, or inconsistent artifact.
  */
 export function loadThatSat19IsolatedSuccessor(root, options = {}) {
     const readFile = options.readFile ?? ((absPath) => readFileSync(absPath, 'utf8'));
+    const strictV3ReleaseFilePin = Boolean(options.strictV3ReleaseFilePin ?? false);
     const pr931 = Object.fromEntries(
         Object.entries(THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.pr931Artifacts).map(([k, pin]) => [k, readPinnedJson(root, k, pin, readFile)]),
     );
     const predecessors = Object.fromEntries(
-        Object.entries(THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors).map(([k, pin]) => [k, readPinnedJson(root, k, pin, readFile)]),
+        Object.entries(THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors).map(([k, pin]) => [
+            k,
+            readPinnedJson(root, k, pin, readFile, {
+                checkFileHash: k === 'v3Release' ? strictV3ReleaseFilePin : true,
+            }),
+        ]),
     );
     validateLoadedSpecs(pr931, predecessors);
 
