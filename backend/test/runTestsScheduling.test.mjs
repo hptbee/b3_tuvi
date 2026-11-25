@@ -16,6 +16,7 @@ test('authority and private multi-plate regressions are registered exactly once 
         ['test/autonomousAuthorityProduction.test.mjs', integrationTests],
         ['test/wave20AdvancedEngines.test.mjs', integrationTests],
         ['test/multiPlatePipelineDiagnostic.test.mjs', integrationTests],
+        ['test/anti3Wave5FdP328Pilot.test.mjs', integrationTests],
     ];
     for (const [file, suite] of expected) {
         assert.equal(suite.filter((item) => item === file).length, 1, `${file} must appear in its intended suite`);
