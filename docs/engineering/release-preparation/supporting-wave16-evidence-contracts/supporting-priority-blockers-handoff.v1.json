@@ -1,0 +1,2068 @@
+{
+  "schema": "b3.supporting-wave16-blockers-and-anti1-handoff/1",
+  "wave": "WAVE_16",
+  "workstream": "WORKSTREAM_B_SUPPORTING_BLOCKERS_AND_ANTI1_HANDOFF",
+  "status": "INERT_EVIDENCE_AND_ANTI1_HANDOFF",
+  "generatedOnHeadSha": "3455a3672e571b9e18ffac226bb292e1a1b15724",
+  "postMergedPrsContext": "PRs #925-#934 merged on main",
+  "repoFilesModified": 0,
+  "claimedReleasedDelta": 0,
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "governanceLock": {
+    "evidenceReadyNotEqualReleaseAuthorized": true,
+    "automatedPrecheckNotEqualEditorialApproval": true,
+    "v3ReleaseUnchangedFrom9c8bb9b1": true,
+    "liveAuthorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "liveV3ReleasedSupportingCells": 33,
+    "liveV3ReleasedSupportingUnits": 34,
+    "liveV3WithheldSupportingUnits": 1,
+    "activeSupportingDecisionsOnLive": [
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "pinnedInputs": {
+    "v3Release": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "fileLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    },
+    "v3Inputs": {
+      "path": "backend/src/knowledge/v3Release/v3Inputs.js",
+      "fileLfSha256": "f23e8b90b9f749e45513849983c2102728dfe85cd8f1264604dc48f9250653ee"
+    },
+    "queue241": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/supporting-241-cell-release-readiness-queue.v1.json",
+      "fileLfSha256": "924a85db0fb1636c7075fda0fbc85f3fcfc63d1117947f2dc18a377b8606cbc4",
+      "packageSha256": "ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a"
+    },
+    "w12Tier1": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/tier1-28-editorial-remediated.v1.json",
+      "fileLfSha256": "5d385ee704dda4dce4c62eae0c507f6f6ccea7aaafa1f253812fa7f461940b5e",
+      "packageSha256": "d26952e634e9c1ce10b736612184e2837294a01f73e1b3772e3137072b203817"
+    },
+    "w12Audit": {
+      "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+      "fileLfSha256": "099c26e00bb0132f25b331fe1d824fc069b6cd14221b4c0449be18ed0db255a4",
+      "packageSha256": "54faa89c0f12cfa101b94c05f0eb8180354f8b6b0332f0c72ad08b59d5fe9405"
+    },
+    "w14Closure": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-rights-and-tier1-closure/tier1-28-independent-evidence-closure.v1.json",
+      "fileLfSha256": "81b6ebbaadd3d898ec81f4294a773ebdbefd105a3022046f2a2e399db2ae9a10",
+      "packageSha256": "4f28303846b308032f404f2c39d8eab10df8ba308cad55cd741912d6ab0cd460"
+    },
+    "w15Readiness927": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-authority-readiness/wave15-owner-decision-readiness.v1.json",
+      "fileLfSha256": "7866c092533ac00b398aefe85e283205214dda016e21548bf660deb92e99ebc6",
+      "packageSha256": "4b101930044b25aa8ef2aa5698b3a4956f1f7d92a28495f7d96139b57e320766"
+    },
+    "w15Remediated928": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+      "fileLfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+      "packageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5"
+    },
+    "w15Split928": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+      "fileLfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+      "packageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339"
+    },
+    "w15Blockers929": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/supporting-release-blockers-closure.v1.json",
+      "fileLfSha256": "2cd7810024cbf71a3d269fe8076c50df764cfccac56c55135de0d08305709c11",
+      "packageSha256": "6124b8faa64537c5e7dc9d1dc44d3f6d7b2150c1df52a4a66eed38b73b04211c"
+    },
+    "w15Rights929": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+      "fileLfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+      "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+    },
+    "q1Spec": {
+      "path": "docs/planning/adoption/pending/Q1-COSTAR-MAJOR-TAIL/COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json",
+      "fileLfSha256": "2c796fbc670a5a459ab15766264d14c404e29b00dac2b953683caf7ba7c6a4dd",
+      "packageSha256": "63e3ad665e0f7520fdd9e6d5d7cfc22ef09b358d58c4ffa5188c73fe9cd0d5f9"
+    },
+    "q1Batch": {
+      "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+      "fileLfSha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770",
+      "packageSha256": "2207131399cb29baff06638090ac1c78e52396acc8f929b18f000b76f65f5945"
+    },
+    "supctxS4Spec": {
+      "path": "docs/planning/adoption/pending/MDC-SUPCTX-S4/supctx-s4-deadlock-resolution.spec.v1.json",
+      "fileLfSha256": "abd1bb60c0f3664c37e28982464ed21cf69ccb136c80f72194242d9925a435ab",
+      "packageSha256": "9ab8136933e01d2a2a015095026fa48b37c5552a4ec94f8b204eccf039f92fb3"
+    },
+    "p3CostarsSpec": {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
+      "fileLfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f"
+    },
+    "supExtSpec": {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+      "fileLfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6"
+    },
+    "batchF": {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+      "fileLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856"
+    },
+    "batchH": {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-h-supset-ext-gated-1/batch.v1.json",
+      "fileLfSha256": "38541b059187967d920c81b23bf48df635eec37c954e82f0ff187cde43813732"
+    },
+    "batchI": {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-i-supset-ext-gated-2/batch.v1.json",
+      "fileLfSha256": "150cc7a1374bf429eb25993b8e74582ee4d593f6794b475b7c623b726be650fb"
+    },
+    "batchJ": {
+      "path": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+      "fileLfSha256": "03c8c1bd8737c363c9a04685a197e2c20328676a8f5d23c343076e539b405d97"
+    }
+  },
+  "pr928ClosureVerificationAndWave15To16Delta": {
+    "prNumber": 928,
+    "mergeCommitSha": "fa540f9b",
+    "remediatedPureJ2Artifact": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+      "fileLfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+      "packageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5"
+    },
+    "splitRegimeArtifact": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+      "fileLfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+      "packageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339"
+    },
+    "allFourPureJ2DefectsGenuinelyRemediated": true,
+    "globalNonAuditScanAcrossAll24Candidates": {
+      "residualManOccurrences": 0,
+      "residualLucNgonOccurrences": 0,
+      "validPublicEditorialCount": 24,
+      "rightsWordingHitCount": 0,
+      "personalPredictionHitCount": 0,
+      "hanCharacterLeakCount": 0
+    },
+    "remediatedFourPureJ2UnitsAudit": [
+      {
+        "unitId": "P2:da_la:menh:1",
+        "cell": "da_la:menh",
+        "severityFromPr917": "MINOR",
+        "defectCode": "VERSE_METER_MISLABELED_LUC_NGON_VS_THAT_NGON",
+        "remediatedInPr928": true,
+        "declaredChangedFields": [
+          "sourceDisclosureVi"
+        ],
+        "beforeContentDigest": "b10cd7150783c0da879895bac4248023a281d6e5311a2b72da913f8ef40b7333",
+        "afterContentDigest": "263941047efef058052ff89c658146bdddf8658afbff17be67ab47b1ccf9eca6",
+        "residualManOutsideAudit": false,
+        "residualLucNgonOutsideAudit": false,
+        "splitRegimeCompanionUnitIds": [],
+        "automatedPrecheckValidPublicEditorial": true
+      },
+      {
+        "unitId": "P2:da_la:tai_bach:1",
+        "cell": "da_la:tai_bach",
+        "severityFromPr917": "MODERATE",
+        "defectCode": "EXCLUSION_PROMISES_UNREGISTERED_ADVERSE_SWITCH",
+        "remediatedInPr928": true,
+        "declaredChangedFields": [
+          "exclusionVi"
+        ],
+        "beforeContentDigest": "53620bb92b345be19462f2320daeb370191211c11ccedbde7b7d2fd032a66fef",
+        "afterContentDigest": "a00e50d1e40e9331900f0db8308739ce174b7a04aba699dea6ed2940c63ba659",
+        "residualManOutsideAudit": false,
+        "residualLucNgonOutsideAudit": false,
+        "splitRegimeCompanionUnitIds": [
+          "P2:da_la:tai_bach:1",
+          "P2:da_la:tai_bach:2",
+          "P2:da_la:tai_bach:3"
+        ],
+        "automatedPrecheckValidPublicEditorial": true
+      },
+      {
+        "unitId": "P2:van_khuc:no_boc:1",
+        "cell": "van_khuc:no_boc",
+        "severityFromPr917": "HIGH",
+        "defectCode": "UNSTATED_BRANCH_MALEFIC_CLAIM_CONTRADICTS_PREDICATE_AND_EXCLUSION_DARK_HOLE",
+        "remediatedInPr928": true,
+        "declaredChangedFields": [
+          "exclusionVi",
+          "detailVi"
+        ],
+        "beforeContentDigest": "597a795442cbe92f2d9c6324c22d2da34d99b45cdf4076052064cffcd96a25ef",
+        "afterContentDigest": "68a40404c83426107ce21717c9c3b4f85e3ad1b3556a2509cd96d0686abac9ab",
+        "residualManOutsideAudit": false,
+        "residualLucNgonOutsideAudit": false,
+        "splitRegimeCompanionUnitIds": [
+          "P2:van_khuc:no_boc:1",
+          "P2:van_khuc:no_boc:2",
+          "P2:van_khuc:no_boc:3"
+        ],
+        "automatedPrecheckValidPublicEditorial": true
+      },
+      {
+        "unitId": "P2:loc_ton:tat_ach:1",
+        "cell": "loc_ton:tat_ach",
+        "severityFromPr917": "MODERATE",
+        "defectCode": "DIEN_SINH_MISGLOSSED_AND_BI_SOFTENED_AND_MEI_SV_TYPO",
+        "remediatedInPr928": true,
+        "declaredChangedFields": [
+          "paragraphs",
+          "detailVi"
+        ],
+        "beforeContentDigest": "059f0e755b91679bf93188f341064b83663532c51615adc1f8924ff0cfa0cab2",
+        "afterContentDigest": "2bfcff491b3dc9e66bd15e73a5d757fea5cd254914338cb490385d41bac6dcdb",
+        "residualManOutsideAudit": false,
+        "residualLucNgonOutsideAudit": false,
+        "splitRegimeCompanionUnitIds": [],
+        "automatedPrecheckValidPublicEditorial": true,
+        "specificConditionsAndExceptionsAudit": {
+          "fieldPath": "conditionsAndExceptions.exceptions[1].disclosureVi",
+          "stillSaysMan": false,
+          "updatedToMai": true,
+          "beforeWave12Text": "Chữ “mân” trong đoạn thêm Địa Không, Địa Kiếp dễ là lỗi chép từ chữ “trí” hoặc “sinh” ám tật; vế tăng nặng này được giữ nguyên và công khai độ bất định văn bản.",
+          "beforeWave12Sha256": "896228a84c3121467b01c37877488db571f1deefdb49969481300e91a03b6b65",
+          "afterPr928Text": "Chữ “mai” trong đoạn thêm Địa Không, Địa Kiếp là lỗi khắc in từ chữ “trí” (dẫn đến) hoặc chữ “đái” (mang) ám tật; vế tăng nặng mang tật nhưng vẫn kéo dài tuổi thọ này được giữ nguyên và công khai độ bất định văn bản.",
+          "afterPr928Sha256": "62ea7546e506fa29ad28e3239e3e97e3fd3abfca4d47961887593b65e87b68fb",
+          "auditTrailObservation": "Genuinely updated from \"mân\" to \"mai\" and aligned \"diên sinh\" gloss; zero \"mân\" remains outside wave15EditorialRemediation audit fields. Note: changedFields lists only top-level editorial keys [\"paragraphs\",\"detailVi\"] (cosmetic metadata omission only).",
+          "lexicalNuanceNote": "paragraphs[1] renders 四肢必傷殘 as \"tứ chi tất gặp thương tật\" (PR #929 suggested \"chân tay ắt bị thương tàn\"); full adverse strength preserved per OD-INTERP-02 without medical-certainty phrasing."
+        }
+      }
+    ],
+    "splitRegimeArchitectureVerification": {
+      "replacedBundledCellsCount": 4,
+      "replacedBundledUnitIds": [
+        "P2:da_la:phuc_duc:1",
+        "P2:kinh_duong:thien_di:1",
+        "P2:van_khuc:no_boc:1",
+        "P2:da_la:tai_bach:1"
+      ],
+      "splitRegimeAtomicCandidatesCount": 13,
+      "singleRegimePureJ2UnitsCount": 20,
+      "totalAtomicPureJ2Candidates": 33,
+      "distinctPureJ2CellsCovered": 24,
+      "all33RosterDigestsMatchSourceArtifacts": true,
+      "orphanedRequiredDecisionsTotal": 0,
+      "orphanedRequiredDecisionsEliminatedCount": 5,
+      "excludedDarkHolesClosedCount": 2,
+      "unstatedBranchContradictionsResolvedCount": 1,
+      "totalVerifiedControlEvaluationsOnSplit": 85,
+      "liveAuthorityMatchCount": 0,
+      "simulatedScope003ExpectedParityCount": 85,
+      "simulatedScope003KleeneOrderHardenedParityCount": 85
+    },
+    "residualGapsAndHandoffCaveatsCaught": [
+      {
+        "id": "W16-GAP-01",
+        "severity": "OPERATIONAL_COORDINATION",
+        "target": "PR #927 vs PR #928 digests",
+        "finding": "PR #927 predates PR #928 (fa540f9b). Anti 1 MUST register and review PR #928 33-unit atomic roster digests (packageSha256 17d279b9... & c1320406...), never Wave 12/14 bundled 24-unit digests."
+      },
+      {
+        "id": "W16-GAP-02",
+        "severity": "MINOR_STAGED_WORDING_DIVERGENCE",
+        "target": "P2:thien_hu:phu_mau:1 Batch K1",
+        "finding": "Verified STILL UNPATCHED in Wave 12 (sha256 43791028...) & isolated in PR #928 excludedBatchK1. PR #928 staged \"dễ phá tán bán điền trang.\" (aa62d35d...) vs PR #929 staged \"dễ hao tán hoặc phải bán điền trang.\" (bcd2391c...). Anti 1 must pick ONE canonical phrasing before editorial review."
+      },
+      {
+        "id": "W16-GAP-03",
+        "severity": "INFO_AUDIT_METADATA_ONLY",
+        "target": "P2:loc_ton:tat_ach:1 changedFields",
+        "finding": "conditionsAndExceptions.exceptions[1].disclosureVi WAS genuinely updated from \"mân\" to \"mai\"; wave15EditorialRemediation.changedFields lists only top-level editorial keys [\"paragraphs\",\"detailVi\"]. Zero functional defect."
+      }
+    ],
+    "reducedBlockerCandidateCountsWave15ToWave16": {
+      "closedOnMainByPr928": {
+        "pureJ2PreEditorialProseDefectsClosedCells": 4,
+        "pureJ2PreEditorialProseDefectsClosedUnitIds": [
+          "P2:da_la:menh:1",
+          "P2:da_la:tai_bach:1",
+          "P2:van_khuc:no_boc:1",
+          "P2:loc_ton:tat_ach:1"
+        ],
+        "multiRegimeCellsSplitInto13AtomicZeroOrphanUnits": 4,
+        "multiRegimeSplitCells": [
+          "da_la:phuc_duc",
+          "kinh_duong:thien_di",
+          "van_khuc:no_boc",
+          "da_la:tai_bach"
+        ],
+        "distinctPureJ2CellsWithBlockersReducedByPr928": 6,
+        "breakdownOfDistinct6Cells": {
+          "proseOnlyFixed": [
+            "da_la:menh",
+            "loc_ton:tat_ach"
+          ],
+          "bothProseFixedAndSplitRegime": [
+            "da_la:tai_bach",
+            "van_khuc:no_boc"
+          ],
+          "splitRegimeOnly": [
+            "da_la:phuc_duc",
+            "kinh_duong:thien_di"
+          ]
+        },
+        "evidenceReadinessProgressionDelta": {
+          "fromWave15S0": "53 / 241",
+          "toWave16S1": "57 / 241",
+          "netEvidenceReadyCellsDeltaClosedOnMain": 4,
+          "claimedReleasedDelta": 0
+        }
+      },
+      "readyToApplyZeroOwnerActionTechnicalPrepPatchesInWave16": {
+        "batchK1BanPatchUnitCount": 1,
+        "batchK1BanPatchUnitId": "P2:thien_hu:phu_mau:1",
+        "batchQ1EntryHeadWitnessRefreshUnitCount": 10,
+        "batchQ1EntryHeadWitnessRefreshPalaceCount": 5,
+        "batchQ1EntryHeadWitnessRefreshPalaces": [
+          "tat_ach",
+          "thien_di",
+          "no_boc",
+          "quan_loc",
+          "dien_trach"
+        ],
+        "cat3cCat3dEditorialOverlayReadyUnitCount": 11,
+        "cat3cCat3dEditorialOverlayReadyUnits": [
+          "P2:linh_tinh:dien_trach:1",
+          "P2:dia_khong:menh:1",
+          "P2:kinh_duong:phu_mau:1",
+          "P2:loc_ton:huynh_de:1",
+          "P2:ta_phu:no_boc:1",
+          "P2:ta_phu:phuc_duc:1",
+          "P2:ta_phu:quan_loc:1",
+          "P2:van_khuc:phu_the:1",
+          "P2:van_xuong:no_boc:1",
+          "P2:van_xuong:phu_mau:1",
+          "P2:van_xuong:tai_bach:1"
+        ],
+        "totalDistinctPrepPatchTargetUnitsVerifiedReadyNow": 22,
+        "additionalCat3cCat3dStructuralAuditFixTargetsTracked": {
+          "supBrDecisionNotUsedTrapUnitCount": 2,
+          "collapsedUnresolvedUnusedKeyUnitCount": 27,
+          "unresolvedLeafSchemaDivergenceUnitCount": 66,
+          "j2_655NonDisjointConflictCellCount": 2,
+          "witnessFlippedOrShiftedUnitCount": 14,
+          "misnamedHostAbsentControlCount": 1,
+          "editorialPrecheckDefectUnitCount": 11,
+          "postOverlayEditorialPassCount": 66
+        }
+      }
+    }
+  },
+  "fivePriorityCohortsAnti1Handoff": {
+    "priority1_pureJ2Tier1": {
+      "cohortId": "PRIORITY_1_PURE_J2_TIER1",
+      "queueTier": "P0_IMMEDIATE_33_TO_57",
+      "verifiedCellCount": 24,
+      "verifiedAtomicUnitCount": 33,
+      "transitionRange": "33 -> 57 / 948 (+24 cells / 33 atomic units)",
+      "roiRankIn241Queue": 1,
+      "directCellsYield": 24,
+      "downstreamCellsEnabled": 184,
+      "roiScore": 24,
+      "singleNextUnmetGate": {
+        "gateId": "OD-SUP-TIER1-01",
+        "requiredActor": "OWNER_GITHUB_COMMENT_THEN_ANTI1",
+        "exactGateCondition": "Explicit Owner GitHub comment/review permalink authorizing AUTHORITY_V2.scope-003 (canonical 6-key staged template; never 9-key legacy) adopting MDC-SUPBR/1#SUP-BR, MDC-SUPSET/1#{SUP-JI,SUP-SHA,SUP-SISHA}, MDC-SUPGRP/1#SUP-GRP.",
+        "postOwnerCommentSteps": [
+          "PR 1 (no base-move): materialize AUTHORITY_V2.scope-003.json + {SUPBR,SUPSET,SUPGRP}.adoption.v2.json (reviewedCommit e0eb34cb597f4ebbaefdf042d1522f90fb807e3e SUPBR; bc96447fabbbab7297505d3940e84c3a4d9cad56 SUPSET/SUPGRP) + adoptionPins.v2.json; keep V3_DOMAIN_AUTHORITY_V2_BASE=048371b397227c5c585fb26be3c106e1a71eddd7 & v3-release.v1.json untouched.",
+          "PR 2 (post-merge base-move): advance V3_DOMAIN_AUTHORITY_V2_BASE to <PR1_MERGE_SHA>; confirm S4/D2/D4/D5/D7 strictly INERT & 0 automatic releases.",
+          "Register ONLY the 33 atomic pure-J2 units from PR #928 as WITHHELD (wire V3_DECISION_FOR_BLOCKER in v3Inputs.js:121; keep 4 Batch K1 cells excluded) -> run 1-per-digest gemini-4-carbon-high editorial review (b3-release-policy/3) on all 33 pinned atomic digests -> publish approved units (33 -> 41 -> 55 -> 57)."
+        ]
+      },
+      "pinnedDigestsFromPr927AndPr928": {
+        "pr927ReadinessPackageSha256": "4b101930044b25aa8ef2aa5698b3a4956f1f7d92a28495f7d96139b57e320766",
+        "pr927ReadinessFileLfSha256": "7866c092533ac00b398aefe85e283205214dda016e21548bf660deb92e99ebc6",
+        "pr928RemediatedV2PackageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5",
+        "pr928RemediatedV2FileLfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+        "pr928SplitRegimePackageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339",
+        "pr928SplitRegimeFileLfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+        "thirtyThreeAtomicUnitDigests": [
+          {
+            "unitId": "P2:da_la:menh:1",
+            "cell": "da_la:menh",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "263941047efef058052ff89c658146bdddf8658afbff17be67ab47b1ccf9eca6",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:dien_trach:1",
+            "cell": "kinh_duong:dien_trach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "3a0ced29959fbbd3dd76538ec7dcc0567b3bfd6c9f485b3b0c8fa91fa656f707",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:no_boc:1",
+            "cell": "kinh_duong:no_boc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "08c25b43335c4975473cd5ce182927a73ec6020aa877552cfb6fe7e8b4dbc01f",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:quan_loc:1",
+            "cell": "kinh_duong:quan_loc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "320e0a6a009b9d9402b0c525572ec8890e807191e48d08c040544800ef426e59",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:tai_bach:1",
+            "cell": "kinh_duong:tai_bach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "c26132671b96a98c7608dd5e3612b8801d7b2a5bf775051ec4c36fb4ee36485a",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_khuc:phu_mau:1",
+            "cell": "van_khuc:phu_mau",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "8136f19879d40d0b1944ae47f15059ccf557f7a9bc26a309e11b050db74dec8d",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-SOLO",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:dien_trach:1",
+            "cell": "da_la:dien_trach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "364028cde34c210a4a7073aca25e5352588e921554cf8f936a377c635eca44c9",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:hoa_tinh:dien_trach:1",
+            "cell": "hoa_tinh:dien_trach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "4e5e7267b374de1550d2ad7d8f3138646789f22b1441aec39b8a74ee3a889d6d",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-SOLO",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:hoa_tinh:phu_mau:1",
+            "cell": "hoa_tinh:phu_mau",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "734d3f601405d5cc0fd020308f7ed58076f389eca48207fad62f837160fc4e58",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-SOLO",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:hoa_tinh:thien_di:1",
+            "cell": "hoa_tinh:thien_di",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "0cbf0a7094ba47a8cfb61a8f60a248669b6dfd487bdb1c644930d881d550f482",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-SOLO",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:tat_ach:1",
+            "cell": "kinh_duong:tat_ach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "1e079d94e1cda0db7ad29490cd30c2df216b6f55250645f5008b7586ad92eaa7",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:linh_tinh:phuc_duc:1",
+            "cell": "linh_tinh:phuc_duc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "2eb8cfe334aa32d3d919f3066aaabcb43f782a079f10fa6433ba9d8ede4e75d7",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:loc_ton:quan_loc:1",
+            "cell": "loc_ton:quan_loc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "708476d471b7513a99f900b10e18e545471f1746a1bb1cbef33c0f730b3e6499",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:loc_ton:tat_ach:1",
+            "cell": "loc_ton:tat_ach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "2bfcff491b3dc9e66bd15e73a5d757fea5cd254914338cb490385d41bac6dcdb",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:no_boc:1",
+            "cell": "da_la:no_boc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "4ef4dbdec9796c3901ef81d5334072f104b9ce94fab452c4f5787910fc7c5126",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:thien_di:1",
+            "cell": "da_la:thien_di",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "deb99988dc29f88db3b34947441daf8db647ca2a7fcaef2c4ee7e3ad4fd02c4a",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:loc_ton:tu_tuc:1",
+            "cell": "loc_ton:tu_tuc",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "0757f7c7c1bcffbc335b2e65144578a664f931670624877ac9b4902e1a416435",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_xuong:dien_trach:1",
+            "cell": "van_xuong:dien_trach",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "463e09f3ddade16161b9f7477c3a0fd30254a1113390056717fd46d69fca7c37",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_khuc:huynh_de:1",
+            "cell": "van_khuc:huynh_de",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "2b87206bb969befa46d9a61b9e86afd39a714c4f15537ea1c3a5cf3cb433d21a",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_xuong:huynh_de:1",
+            "cell": "van_xuong:huynh_de",
+            "sourceArtifact": "tier1-pure-j2-editorial-remediated.v2.json",
+            "regimeKind": "SINGLE_REGIME",
+            "contentDigest": "0401880034b58dbcd18cc5815efe14aa5d0f756cd16d98e36e2e4a2681db3968",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPGRP/1#SUP-GRP"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:phuc_duc:1",
+            "cell": "da_la:phuc_duc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "e33ff43db1bb4998f75dfc0965d65a52a6fcbe2f635ccca8449716571ba83253",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-SOLO"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:phuc_duc:2",
+            "cell": "da_la:phuc_duc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "29257cc415775a2bd2eba34866036f9cf00b8d439d9a54512f7c06ab3f3a306e",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:phuc_duc:3",
+            "cell": "da_la:phuc_duc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "ba808b6895c33ef4e21697965b50afe832247b607fce788e0710b9ba53f7c23e",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:phuc_duc:4",
+            "cell": "da_la:phuc_duc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "34c20e8713cf1a2bf6f7761667d1860d186d0bf546797453bec39309f2a76d1d",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:thien_di:1",
+            "cell": "kinh_duong:thien_di",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "ed045aa89c47685d9ba34fc42cabc7f2e305bfdbcafd76a634abe3ec2a0d0949",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:thien_di:2",
+            "cell": "kinh_duong:thien_di",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "9a888b2f3823dbd9d4cc8ef4ae2f197c0ada95340e1afda1bf3f225b5e2396aa",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-ZONE",
+              "MDC-SUPSET/1#SUP-JI"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:kinh_duong:thien_di:3",
+            "cell": "kinh_duong:thien_di",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "7c76637acae30c58c8334d8407134e716640ba2843e11418c05dce375b6a5dec",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_khuc:no_boc:1",
+            "cell": "van_khuc:no_boc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "b75861ef5aa2b5575cf46dc2d124b286a54c674959062b34d9e83c7cab02449b",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_khuc:no_boc:2",
+            "cell": "van_khuc:no_boc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "04048cc0bc2029f61b48ec4d01c3e0e0855bce3402fe873e9e4c85547a17b0db",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:van_khuc:no_boc:3",
+            "cell": "van_khuc:no_boc",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "a7879284b9c0daba8ca91d81f71fd9c34af4e3fac0a64179db5856ac3633ae68",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:tai_bach:1",
+            "cell": "da_la:tai_bach",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "522bffd4c26bd4373d44022f6a0dbfb100abfaf0a4a9f109c7985fb05d99ab2e",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR",
+              "MDC-SUPCTX/1#SUP-EX1",
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:tai_bach:2",
+            "cell": "da_la:tai_bach",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "61d0f1d21c8240133bd62405c3d9bb7020d97647e8cc8741780a8a27be3a5fe3",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPBR/1#SUP-BR"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          },
+          {
+            "unitId": "P2:da_la:tai_bach:3",
+            "cell": "da_la:tai_bach",
+            "sourceArtifact": "tier1-split-regime-candidates.v1.json",
+            "regimeKind": "SPLIT_REGIME_ATOMIC",
+            "contentDigest": "26f92853f9fd896bcddb3dfeea672487f710e42458a17c299524ac59021d6c8f",
+            "digestMatchesSourceArtifact": true,
+            "requiredDecisions": [
+              "MDC-SUPCTX/1#SUP-ZONE"
+            ],
+            "orphanedRequiredDecisionsCount": 0
+          }
+        ]
+      }
+    },
+    "priority2_wikisourceBatchK1": {
+      "cohortId": "PRIORITY_2_WIKISOURCE_BATCH_K1",
+      "queueTier": "P1_NEAR_TERM_57_TO_61",
+      "verifiedCellCount": 4,
+      "verifiedUnitCount": 4,
+      "cells": [
+        "thien_khoc:menh",
+        "thien_hu:menh",
+        "thien_khoc:phu_mau",
+        "thien_hu:phu_mau"
+      ],
+      "unitIds": [
+        "P2:thien_khoc:menh:1",
+        "P2:thien_hu:menh:1",
+        "P2:thien_khoc:phu_mau:1",
+        "P2:thien_hu:phu_mau:1"
+      ],
+      "transitionRange": "57 -> 61 / 948 (+4 cells, +26 downstream WS cells enabled)",
+      "roiRankIn241Queue": 8,
+      "directCellsYield": 4,
+      "downstreamCellsEnabled": 26,
+      "roiScore": 2.67,
+      "alreadyCompletedOnMain": {
+        "prerequisite": "v3Inputs.js:90 namedStars() supgrp_cohost.stars extraction",
+        "mergedPr": "#920",
+        "mergedCommitSha": "b568cebc",
+        "v3InputsFileLfSha256OnHead": "f23e8b90b9f749e45513849983c2102728dfe85cd8f1264604dc48f9250653ee"
+      },
+      "singleNextUnmetGateAfterOdSupTier101": {
+        "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+        "requiredActor": "OWNER_AND_LEGAL_THEN_ANTI1",
+        "exactGateCondition": "Owner + Legal ruling on CC BY-SA 3.0/4.0 + GFDL notice adjacent to qing-ku-xu.txt (oldid=7913704, fileLfSha256 5b944e504295962041a721d271810a68728245e996f71e8020c61f00061d227b, L3 4068c3e1083b2777a04b6987bcf95008060571b4c288241c8dc4a62ccd43a928) + share-alike boundary + docs/knowledge/sources.json:21 reconciliation.",
+        "anti1EngineeringDeliverables": [
+          "Add dedicated J1 / WS-CONTRIB cohort verifier in v3Inputs.js pinning qing-ku-xu.txt (5b944e50...), L3 (4068c3e1...), reciprocal cohostStarIds, and servedUnder MDC-SUPGRP/1#SUP-GRP.",
+          "Apply surgical \"bán\" (賣田莊) patch on P2:thien_hu:phu_mau:1 paragraphs[0] (verified STILL UNPATCHED in Wave 12 & isolated in PR #928 excludedBatchK1); pick ONE canonical phrasing between PR #928 (aa62d35d...) and PR #929 (bcd2391c...)."
+        ]
+      },
+      "verifiedOnDiskThienHuPhuMauPatchEvidence": {
+        "unitId": "P2:thien_hu:phu_mau:1",
+        "absorbedIntoPureJ2ReleasePath": false,
+        "unpatchedOnDiskInWave12": true,
+        "currentWave12Paragraph0": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán điền trang.",
+        "currentWave12Paragraph0Sha256": "437910281f76005bdfb915b5a632e0926978823b25824966f7eac4d63c3ab9a4",
+        "pr928StagedAlignedParagraph0": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ phá tán bán điền trang.",
+        "pr928StagedAlignedParagraph0Sha256": "aa62d35d39880a0942f714563a0ba79a4808d40f28554d9cc55606ba23d229b8",
+        "pr929StagedAlignedParagraph0": "Theo Tử Vi Đẩu Số Toàn Thư (quyển 1, bài phú về Khốc Hư), khi Thiên Hư và Thiên Khốc cùng tọa thủ tại cung Phụ Mẫu thì chủ về cơ nghiệp cha mẹ khó giữ, dễ hao tán hoặc phải bán điền trang.",
+        "pr929StagedAlignedParagraph0Sha256": "bcd2391cdd552533979c6cba618a63b78afd07b821bff93eee30ef7d22ba03d2"
+      }
+    },
+    "priority3_najPlateGatedCohort": {
+      "cohortId": "PRIORITY_3_NAJ_PLATE_GATED_COHORT",
+      "queueTiers": [
+        "P2_PLATE_GATED_61_TO_63 (2 cells / 3 units)",
+        "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4 (35 W1 cells / 35 units)"
+      ],
+      "verifiedCellCount": 37,
+      "verifiedUnitCount": 38,
+      "breakdown": {
+        "tier1dHw02Hw06Cells": 2,
+        "tier1dHw02Hw06Units": 3,
+        "tier1dCells": [
+          "van_khuc:phuc_duc",
+          "thien_ma:phu_the"
+        ],
+        "tier1dUnitIds": [
+          "P2:van_khuc:phuc_duc:1",
+          "P2:thien_ma:phu_the:1",
+          "P2:thien_ma:phu_the:2"
+        ],
+        "p4W1Cells": 35,
+        "p4W1Units": 35,
+        "cohortDistribution": {
+          "TIER1D_HW02_HW06": {
+            "cells": 2,
+            "units": 3,
+            "loci": 2
+          },
+          "BATCH_Q3_NAJ_W1_10": {
+            "cells": 10,
+            "units": 10
+          },
+          "BATCH_Q4_J1_FAWEI_W1_8": {
+            "cells": 3,
+            "units": 3
+          },
+          "BATCH_R1B_W1_J2_10": {
+            "cells": 8,
+            "units": 8
+          },
+          "BATCH_R1C_TRACK_A_18": {
+            "cells": 8,
+            "units": 8
+          },
+          "BATCH_R2A_W1_AXIS_7": {
+            "cells": 6,
+            "units": 6
+          }
+        },
+        "overlapWithPriority5Count": 9,
+        "overlapWithPriority5Cells": [
+          "dai_hao:quan_loc",
+          "dai_hao:tat_ach",
+          "dai_hao:thien_di",
+          "dia_vong:menh",
+          "thien_hy:phu_the",
+          "thien_la:menh",
+          "thien_su:tat_ach",
+          "tieu_hao:quan_loc",
+          "tieu_hao:tat_ach"
+        ]
+      },
+      "transitionRangeImmediateTier1d": "61 -> 63 / 948 (+2 Tier-1D cells / +3 units; +35 downstream P4 W1 cells)",
+      "singleNextUnmetGate": {
+        "gateId": "GATE-PLATE-NAJ-03",
+        "requiredActor": "HUMAN_PALEOGRAPHER_AND_OWNER",
+        "exactGateCondition": "Human paleographer direct-plate inspection of NAJ 子060-0001 across 22 unique loci (0/22 expertVerified: false) + Owner authorization of NAJ attribution (「国立公文書館所蔵」) and additive source-identity.naj-terms-addendum.v1.json.",
+        "nonJ2BrightnessProfileBoundary": {
+          "contract": "MDC-SUPBR/1",
+          "scopeBoundary": "TOAN_THU_J2_ONLY",
+          "concreteFailClosedCase": "P2:van_khuc:phuc_duc:1 fails closed (PROFILE_NOT_BOUND) on explicit source=\"W1_NAJ\" because MDC-SUPBR/1 is TOAN_THU_J2-only and Ming W1 diverges on van_khuc brightness (Tí=廟 vs J2 得地)."
+        },
+        "anti1HandoffActions": [
+          "Hold all 37 NAJ cells (expertVerified: false) until signed human paleographer entries land on source-rights-decision-closure.v1.json worksheet (packageSha256 3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a).",
+          "After HW-02/HW-06 human sign-off + Owner NAJ addendum + non-J2/W1 brightness scope ruling, add W1_NAJ cohort verifier in v3Inputs.js."
+        ]
+      },
+      "worksheetSummaryPinned": {
+        "sourceArtifact": {
+          "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+          "fileLfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+          "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+        },
+        "totalUniqueLociToInspect": 22,
+        "expertVerifiedCount": 0,
+        "allLociExpertVerifiedFalse": true,
+        "tier1dVerifiedControlsCount": 17
+      }
+    },
+    "priority4_batchQ1AndCat3cCat3d": {
+      "cohortId": "PRIORITY_4_BATCH_Q1_AND_CAT3C_CAT3D",
+      "queueTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+      "verifiedCellCount": 76,
+      "verifiedUnitCount": 78,
+      "composition": {
+        "batchQ1PureJ2Cells": 12,
+        "batchQ1PureJ2Units": 12,
+        "cat3cCells": 5,
+        "cat3cUnits": 5,
+        "cat3dCells": 59,
+        "cat3dUnits": 61,
+        "dualUnitCellsInCat3d": [
+          "ta_phu:tai_bach",
+          "huu_bat:tai_bach"
+        ],
+        "temporalBoundaryCellsInP3": [
+          "hoa_tinh:quan_loc",
+          "van_xuong:menh"
+        ],
+        "nonIzRightsCellsInP3": [
+          "thien_dieu:menh",
+          "thien_hinh:menh"
+        ]
+      },
+      "transitionRange": "63 -> 139 / 948 (+76 cells / +78 units)",
+      "singleNextUnmetGatesOrderedByRoi": [
+        {
+          "gateId": "OD-SUP-VERB-HAO-01 + OD-SUPBR-EXT-01",
+          "roiRankIn241Queue": 2,
+          "directCellsYield": 33,
+          "downstreamCellsEnabled": 43,
+          "relativeEffort": 2.5,
+          "roiScore": 13.2,
+          "specArtifact": {
+            "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+            "fileLfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6"
+          },
+          "nextActionForAnti1": "Promote SUP-EXT-BLOCKERS draft spec into adoption-ready staged package with Carbon Medium adversarial review + LF SHA-256 pins."
+        },
+        {
+          "gateId": "OD-Q1-COSTAR-01",
+          "roiRankIn241Queue": 3,
+          "directCellsYield": 12,
+          "downstreamCellsEnabled": 0,
+          "relativeEffort": 1.5,
+          "roiScore": 8,
+          "specArtifact": {
+            "path": "docs/planning/adoption/pending/Q1-COSTAR-MAJOR-TAIL/COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json",
+            "fileLfSha256": "2c796fbc670a5a459ab15766264d14c404e29b00dac2b953683caf7ba7c6a4dd",
+            "packageSha256": "63e3ad665e0f7520fdd9e6d5d7cfc22ef09b358d58c4ffa5188c73fe9cd0d5f9"
+          },
+          "batchManifest": {
+            "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+            "fileLfSha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770",
+            "packageSha256": "2207131399cb29baff06638090ac1c78e52396acc8f929b18f000b76f65f5945"
+          },
+          "nextActionForAnti1": "Refresh 5/6 Batch Q1 palaces (10 units) missing entryHeadMajorStarId via empiricalEntryHeadWitness charts below, then submit OD-Q1-COSTAR-01 with Q1-C2-SPLIT-Q1A or disjunctive Q1-C2-KONGJIE-PLUS-ANY-SISHA (never Q1-C2-ALL-6)."
+        },
+        {
+          "gateId": "OD-P3-COSTARS",
+          "roiRankIn241Queue": 4,
+          "directCellsYield": 13,
+          "downstreamCellsEnabled": 35,
+          "relativeEffort": 2,
+          "roiScore": 6.5,
+          "specArtifact": {
+            "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
+            "fileLfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f"
+          },
+          "nextActionForAnti1": "Stage OD-P3-COSTARS adoption package for extended J2 co-star clauses."
+        },
+        {
+          "gateId": "MDC-SUPCTX-S4/1 (SUP-XIANGSHENG)",
+          "p3CellsAffected": 4,
+          "specArtifact": {
+            "path": "docs/planning/adoption/pending/MDC-SUPCTX-S4/supctx-s4-deadlock-resolution.spec.v1.json",
+            "fileLfSha256": "abd1bb60c0f3664c37e28982464ed21cf69ccb136c80f72194242d9925a435ab",
+            "packageSha256": "9ab8136933e01d2a2a015095026fa48b37c5552a4ec94f8b204eccf039f92fb3"
+          },
+          "nextActionForAnti1": "Keep strictly INERT in scope-003; stage separately via supctx-s4-deadlock-resolution.spec.v1.json."
+        }
+      ],
+      "q1C2All6MathematicalImpossibilityPinned": {
+        "optionId": "Q1-C2-ALL-6",
+        "verdict": "MATHEMATICALLY_IMPOSSIBLE_SAME_PALACE",
+        "proof": "Across all 10 Heavenly Stems, kinh_duong = locPos+1 and da_la = locPos-1 (mod 12) => circular distance = 2 (never 0). All 4 Tứ Sát + Không/Kiếp can never co-occupy one host palace.",
+        "realizableOptions": [
+          "Q1-C2-SPLIT-Q1A (6 pure 空劫 cells first: tat_ach, no_boc, quan_loc)",
+          "Q1-C2-KONGJIE-PLUS-ANY-SISHA (disjunctive; requires editorial alignment on compound cells)"
+        ]
+      },
+      "zeroOwnerActionPrepBindingsReadyNow": {
+        "cat3cCat3dElevenNeedsOverlayApplicationUnits": {
+          "sourceOverlayArtifact": {
+            "path": "docs/engineering/release-preparation/supporting-wave12-tier1-remediation/wave12-pipeline-remediation-audit.v1.json",
+            "fileLfSha256": "099c26e00bb0132f25b331fe1d824fc069b6cd14221b4c0449be18ed0db255a4",
+            "packageSha256": "54faa89c0f12cfa101b94c05f0eb8180354f8b6b0332f0c72ad08b59d5fe9405"
+          },
+          "unitCount": 11,
+          "all11VerifiedStillUnappliedOnHead": true,
+          "postApplicationPrecheckPassRate": "66 / 66 CAT3C+CAT3D units PASS_PRECHECK",
+          "units": [
+            {
+              "unitId": "P2:linh_tinh:dien_trach:1",
+              "cell": "linh_tinh:dien_trach",
+              "category": "CAT3C_ANTI2_TIER2_OR_PARTIAL_5",
+              "batchId": "batch-h-supset-ext-gated-1",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-h-supset-ext-gated-1/batch.v1.json",
+              "targetManifestFileLfSha256": "38541b059187967d920c81b23bf48df635eec37c954e82f0ff187cde43813732",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "cautionVi": {
+                  "liveSha256OnHead": "9be70b7a6845984da8c269b0b99f48b5251aacd4c215c00b2f8321e356a8216a",
+                  "expectedBeforeSha256": "9be70b7a6845984da8c269b0b99f48b5251aacd4c215c00b2f8321e356a8216a",
+                  "readyAfterSha256": "8b24435c442efbc75e1043dd5fd63d751c392aec02960e8c81a5aa7880bb826c",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "cautionVi": "Quyển 2 Toàn Thư không có bảng độ sáng theo mười hai địa chi cho Linh Tinh và không liệt kê tên tập cát tinh; danh sách bảy cát tinh phụ được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ, không phải khẳng định chắc chắn về nhà đất hay tài sản."
+              }
+            },
+            {
+              "unitId": "P2:dia_khong:menh:1",
+              "cell": "dia_khong:menh",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-h-supset-ext-gated-1",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-h-supset-ext-gated-1/batch.v1.json",
+              "targetManifestFileLfSha256": "38541b059187967d920c81b23bf48df635eec37c954e82f0ff187cde43813732",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "exclusionVi"
+              ],
+              "fieldVerification": {
+                "exclusionVi": {
+                  "liveSha256OnHead": "512c3998f10a6d4be207777b108cf9a326b8174b339da84a61f41c16ad953fdd",
+                  "expectedBeforeSha256": "512c3998f10a6d4be207777b108cf9a326b8174b339da84a61f41c16ad953fdd",
+                  "readyAfterSha256": "a0e84e5ad55b89bf112d9758db7cacde1bd5c3b5b5950281d5fa5c88a57cfd1a",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "exclusionVi": "Câu nguồn nêu ba vế làm nhẹ hoặc đổi lời luận: có cát tinh thì họa nhẹ; thêm ít trong tứ sát thì luận bình thường; gặp tứ sát cùng ở Thân, Mệnh thì phúc tốt. Quy ước sao phụ xác định “tứ sát” gồm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, nhưng động từ “có”, ngưỡng ít hay nhiều, và phạm vi Thân hay Mệnh vẫn chưa xác định được trên lá số."
+              }
+            },
+            {
+              "unitId": "P2:kinh_duong:phu_mau:1",
+              "cell": "kinh_duong:phu_mau",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-h-supset-ext-gated-1",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-h-supset-ext-gated-1/batch.v1.json",
+              "targetManifestFileLfSha256": "38541b059187967d920c81b23bf48df635eec37c954e82f0ff187cde43813732",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "exclusionVi"
+              ],
+              "fieldVerification": {
+                "exclusionVi": {
+                  "liveSha256OnHead": "cbb8e0f9cdf42fe88a77b55d096934fadfc7ec91201c8e0aec90cf11ddf762e1",
+                  "expectedBeforeSha256": "cbb8e0f9cdf42fe88a77b55d096934fadfc7ec91201c8e0aec90cf11ddf762e1",
+                  "readyAfterSha256": "302ff20cb4975b16a5abf320f4a66908bb2970e29385e5cad0b7151f1d7aaba3",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "exclusionVi": "Câu nguồn nêu: thêm nhiều cát tinh thì khỏi hình khắc. Dù nhóm cát tinh phụ theo quy ước sao phụ gồm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã, sách không nói bao nhiêu là “nhiều” nên ngưỡng số lượng vẫn chưa xác định được trên lá số."
+              }
+            },
+            {
+              "unitId": "P2:loc_ton:huynh_de:1",
+              "cell": "loc_ton:huynh_de",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-i-supset-ext-gated-2",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-i-supset-ext-gated-2/batch.v1.json",
+              "targetManifestFileLfSha256": "150cc7a1374bf429eb25993b8e74582ee4d593f6794b475b7c623b726be650fb",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "cautionVi": {
+                  "liveSha256OnHead": "9b804dada4ba4f6e7abae2042d60780792c8553e039a82661957a230050623d7",
+                  "expectedBeforeSha256": "9b804dada4ba4f6e7abae2042d60780792c8553e039a82661957a230050623d7",
+                  "readyAfterSha256": "dc1b94192e7ab53436d6d78b6bff4d12163fb8a67196f943fc494b584d1088e5",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "cautionVi": "Sách gốc không nói rõ “tương sinh” là giữa sao với cung hay theo quy tắc nào ngoài cung Dần, và không liệt kê tên tập “sát”; quy ước thu hẹp chữ “sát” thành bốn sát tinh được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể."
+              }
+            },
+            {
+              "unitId": "P2:ta_phu:no_boc:1",
+              "cell": "ta_phu:no_boc",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-f-supctx-ext-gated",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+              "targetManifestFileLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
+              "beforeFlags": [
+                "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "conditionVi",
+                "exclusionVi",
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "conditionVi": {
+                  "liveSha256OnHead": "976a406b86770876af3d544538a648859a6b51b88c79c4a950daf72c915e6f89",
+                  "expectedBeforeSha256": "976a406b86770876af3d544538a648859a6b51b88c79c4a950daf72c915e6f89",
+                  "readyAfterSha256": "2fa9a4dea60bd775f32cae66deb59779755220628353cd014d1de3b57e579c1b",
+                  "stillUnappliedOnHead": true
+                },
+                "exclusionVi": {
+                  "liveSha256OnHead": "d3894025cb79e9484c6399110024fee2a29334db4b7e5c0ab2d387ad9a071030",
+                  "expectedBeforeSha256": "d3894025cb79e9484c6399110024fee2a29334db4b7e5c0ab2d387ad9a071030",
+                  "readyAfterSha256": "7e555eb37f3a94dcf5181a0b0798c68c243d3e71c6563268c29ba2424608c466",
+                  "stillUnappliedOnHead": true
+                },
+                "cautionVi": {
+                  "liveSha256OnHead": "b0da7a1b0c64ba3d3dd4ca26be8acfea28c5404ccaa37fac56434cb49a9f9aea",
+                  "expectedBeforeSha256": "b0da7a1b0c64ba3d3dd4ca26be8acfea28c5404ccaa37fac56434cb49a9f9aea",
+                  "readyAfterSha256": "447f85c4c0011dc3fa0c3e39d1d94621c22bdce641806e19accba0d089923c59",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "conditionVi": "Tả Phù tọa thủ tại cung Nô Bộc, đứng độc thủ (không có chính tinh và không có sao phụ được nêu khác tại bản cung), ở thế vượng tướng (Tả Phù chưa có bảng độ sáng được chấp thuận) và không gia sáu sát tinh, Hao, Kỵ tại bản cung.",
+                "exclusionVi": "Chỉ xét vế độc thủ khi cung Nô Bộc không có chính tinh đồng cung. Khi gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế phản chủ khó chiêu nạp; nếu không có các sao này tại bản cung thì vẫn giữ chưa xác định do “vượng tướng” và “Hao, Kỵ” chưa có quy ước xác định.",
+                "cautionVi": "Tả Phù hiện không có bảng độ sáng trong các tài liệu đối chiếu của ứng dụng và chữ “Hao, Kỵ” (Đại Hao, Tiểu Hao hay Hóa Kỵ) chưa có quy ước định danh cho sao phụ, nên trường hợp độc thủ sạch luôn giữ trạng thái chưa xác định. Đây là lời sách cổ theo Toàn Thư quyển 2, không phải lời khẳng định riêng về quan hệ chủ tớ hay cộng sự."
+              }
+            },
+            {
+              "unitId": "P2:ta_phu:phuc_duc:1",
+              "cell": "ta_phu:phuc_duc",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-i-supset-ext-gated-2",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-i-supset-ext-gated-2/batch.v1.json",
+              "targetManifestFileLfSha256": "150cc7a1374bf429eb25993b8e74582ee4d593f6794b475b7c623b726be650fb",
+              "beforeFlags": [
+                "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "paragraphs"
+              ],
+              "fieldVerification": {
+                "paragraphs": {
+                  "liveSha256OnHead": "589e6346b480e34261141f0e8869afae26fa8c19d9aab1ba57cf0619a2b1c4a9",
+                  "expectedBeforeSha256": "589e6346b480e34261141f0e8869afae26fa8c19d9aab1ba57cf0619a2b1c4a9",
+                  "readyAfterSha256": "18050eb9f03f36ad695f186ab9a5d53b7f304ecc218dfcc1e7479603c3b7b382",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "paragraphs": [
+                  "Theo Tử Vi Đẩu Số Toàn Thư quyển 2, ở cung Phúc Đức có Tả Phù gia cát tinh hoặc độc thủ thì sách cổ ghi hưởng phúc, tuổi muộn an ninh; do cách ngắt câu cổ có hai cách hiểu nên câu chữ giữ nguyên trạng thái chờ đối chiếu thêm.",
+                  "Nếu gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì sách cổ luận chủ vất vả, lao tâm."
+                ]
+              }
+            },
+            {
+              "unitId": "P2:ta_phu:quan_loc:1",
+              "cell": "ta_phu:quan_loc",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-f-supctx-ext-gated",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+              "targetManifestFileLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "cautionVi": {
+                  "liveSha256OnHead": "9508755e043aa153953ec78e32527663fcb0c87f6e67cd16070419faf68b9df9",
+                  "expectedBeforeSha256": "9508755e043aa153953ec78e32527663fcb0c87f6e67cd16070419faf68b9df9",
+                  "readyAfterSha256": "5e734e3084f52ac4bc737a23f2665690b697a0b1792dde643584e61755942cfd",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "cautionVi": "Tả Phù hiện không có bảng độ sáng trong các tài liệu đối chiếu của ứng dụng nên phần nhập miếu luôn giữ trạng thái chưa xác định; tập bảy cát tinh phụ (tự loại trừ Tả Phù) được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định riêng về nghề nghiệp hay danh tiếng."
+              }
+            },
+            {
+              "unitId": "P2:van_khuc:phu_the:1",
+              "cell": "van_khuc:phu_the",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-j-supset-ext-gated-3",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+              "targetManifestFileLfSha256": "03c8c1bd8737c363c9a04685a197e2c20328676a8f5d23c343076e539b405d97",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "exclusionVi"
+              ],
+              "fieldVerification": {
+                "exclusionVi": {
+                  "liveSha256OnHead": "45ddbd1a6bef2ea1562e8e9af2068c9f2b3f6ac6f994da03b722444cefcebbbd",
+                  "expectedBeforeSha256": "45ddbd1a6bef2ea1562e8e9af2068c9f2b3f6ac6f994da03b722444cefcebbbd",
+                  "readyAfterSha256": "c6a151973c86559a62e18d43db58d73c8eeb444e3a8150000488f436d9e1ff7b",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "exclusionVi": "Câu nguồn nêu: thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp và sao Kỵ thì có hình khắc. Sáu sao đầu xét tại bản cung theo phạm vi quy ước sao phụ đã ghi nhận, nhưng “sao Kỵ” chưa xác định là sao nào nên phần loại trừ vẫn chưa khép kín hoàn toàn trên lá số."
+              }
+            },
+            {
+              "unitId": "P2:van_xuong:no_boc:1",
+              "cell": "van_xuong:no_boc",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-f-supctx-ext-gated",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-f-supctx-ext-gated/batch.v1.json",
+              "targetManifestFileLfSha256": "d5b26fde133c69a8e08af4b53317a94ed0a9e89100b43fa853d5c04803722856",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE",
+                "TERMINOLOGY_DRIFT_DOC_THU_VS_DON_THU"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "conditionVi",
+                "exclusionVi",
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "conditionVi": {
+                  "liveSha256OnHead": "2f3083061317e1cc4dfdffbe191b2b0826a84f233ac2c9b139aa202945e2d917",
+                  "expectedBeforeSha256": "2f3083061317e1cc4dfdffbe191b2b0826a84f233ac2c9b139aa202945e2d917",
+                  "readyAfterSha256": "5774698470daef2d584b5250c87616b3627ef054691e00d11c39bdab6a458feb",
+                  "stillUnappliedOnHead": true
+                },
+                "exclusionVi": {
+                  "liveSha256OnHead": "47e7a5f43e9ccc790c7cd9919f6b61c3caf6f4ea90a6775d699883405aa25ac7",
+                  "expectedBeforeSha256": "47e7a5f43e9ccc790c7cd9919f6b61c3caf6f4ea90a6775d699883405aa25ac7",
+                  "readyAfterSha256": "2214af35539f1c9d93b8fed810fa21cfc2bdff1bcefb80632c69a446b96a51e7",
+                  "stillUnappliedOnHead": true
+                },
+                "cautionVi": {
+                  "liveSha256OnHead": "1606004bc3278b29dc8c763f48e4020376a381288b39145b2f7f6bf493eec03c",
+                  "expectedBeforeSha256": "1606004bc3278b29dc8c763f48e4020376a381288b39145b2f7f6bf493eec03c",
+                  "readyAfterSha256": "5adee0344894064883137cd86cbd327cc406a9b55c97a76be622100277e71a26",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "conditionVi": "Văn Xương tọa thủ tại cung Nô Bộc, đứng độc thủ (không có chính tinh và không có các sao phụ được nêu khác tại bản cung), ở thế nhập miếu (hiện chưa có quy ước độ sáng cho Văn Xương) và không gia sáu sát tinh tại bản cung.",
+                "exclusionVi": "Chỉ xét vế độc thủ khi cung Nô Bộc không có chính tinh đồng cung. Khi gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế phản chủ; nếu các sát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định.",
+                "cautionVi": "Độ sáng nhập miếu của Văn Xương chưa có bảng quy ước được chấp thuận và cách hiểu “độc thủ” cho sao phụ theo phạm vi quy ước sao phụ đã ghi nhận, nên trường hợp độc thủ sạch vẫn giữ trạng thái chưa xác định. Đây là lời sách cổ theo Toàn Thư quyển 2, không phải lời khẳng định riêng về quan hệ cộng sự hay người dưới."
+              }
+            },
+            {
+              "unitId": "P2:van_xuong:phu_mau:1",
+              "cell": "van_xuong:phu_mau",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-j-supset-ext-gated-3",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+              "targetManifestFileLfSha256": "03c8c1bd8737c363c9a04685a197e2c20328676a8f5d23c343076e539b405d97",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "cautionVi": {
+                  "liveSha256OnHead": "f3e216cd8e9beb1676d8c74ff54889c81da17db42d703d05d2d12453cce022d7",
+                  "expectedBeforeSha256": "f3e216cd8e9beb1676d8c74ff54889c81da17db42d703d05d2d12453cce022d7",
+                  "readyAfterSha256": "e9563242e67432b46def28e7240552bf307bca79e862bd01adf5c103d0b0e1c1",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "cautionVi": "Độ sáng của Văn Xương chưa nằm trong bảng độ sáng được chấp thuận cho sao phụ nên trường hợp đủ cát tinh vẫn giữ trạng thái chưa xác định; tập bảy cát tinh phụ (tự loại trừ Văn Xương) được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 về cung Phụ Mẫu, không phải lời khẳng định riêng cho một người cụ thể."
+              }
+            },
+            {
+              "unitId": "P2:van_xuong:tai_bach:1",
+              "cell": "van_xuong:tai_bach",
+              "category": "CAT3D_ANTI2_TIER2_EXT_BLOCKER_59",
+              "batchId": "batch-j-supset-ext-gated-3",
+              "targetManifestPath": "docs/engineering/release-preparation/supporting-wave5-batches/batch-j-supset-ext-gated-3/batch.v1.json",
+              "targetManifestFileLfSha256": "03c8c1bd8737c363c9a04685a197e2c20328676a8f5d23c343076e539b405d97",
+              "beforeFlags": [
+                "LEGACY_DRAFT_CONVENTION_PHRASE"
+              ],
+              "afterFlags": [],
+              "changedFields": [
+                "cautionVi"
+              ],
+              "fieldVerification": {
+                "cautionVi": {
+                  "liveSha256OnHead": "74f66930d6a82425939d983032719ee33df5cdd49be03ad807652f7abd6db6b2",
+                  "expectedBeforeSha256": "74f66930d6a82425939d983032719ee33df5cdd49be03ad807652f7abd6db6b2",
+                  "readyAfterSha256": "427970d60d4ab726f59cbd903d562d7f37759e662daf246cc34204ad4375ce2e",
+                  "stillUnappliedOnHead": true
+                }
+              },
+              "readyToApplyEditorialFields": {
+                "cautionVi": "Vế cùng Cự Môn thì giàu thuộc phạm vi quan hệ đồng cung hoặc hội chiếu nhiều sao chưa có quy ước riêng; tập bảy cát tinh phụ được áp dụng theo phạm vi quy ước sao phụ đã ghi nhận. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định riêng về tài vận."
+              }
+            }
+          ]
+        },
+        "batchQ1TenUnitsMissingEntryHeadMajorStarId": {
+          "sourceSpecArtifact": {
+            "path": "docs/planning/adoption/pending/Q1-COSTAR-MAJOR-TAIL/COSTAR-MAJOR-AND-TAIL-SCOPE.spec.v1.json",
+            "fileLfSha256": "2c796fbc670a5a459ab15766264d14c404e29b00dac2b953683caf7ba7c6a4dd",
+            "packageSha256": "63e3ad665e0f7520fdd9e6d5d7cfc22ef09b358d58c4ffa5188c73fe9cd0d5f9"
+          },
+          "targetBatchManifest": {
+            "path": "docs/engineering/release-preparation/supporting-150-expansion-anti3/batches/batch-q1-khong-kiep-j2-cohost/batch.v1.json",
+            "fileLfSha256": "9f4f7d33b58420fef38d6c71456b89511a04e1c40593c191c7c8fede90799770",
+            "packageSha256": "2207131399cb29baff06638090ac1c78e52396acc8f929b18f000b76f65f5945"
+          },
+          "palacesNeedingRefreshCount": 5,
+          "unitsNeedingRefreshCount": 10,
+          "palaceAlreadyHavingEntryHeadMajor": "huynh_de (2 units: tu_vi already present)",
+          "allSixPalaceWitnessAudits": [
+            {
+              "palace": "huynh_de",
+              "j2Line": 554,
+              "j2LineLfSha256": "fe1d0cd0683232fa5ab9bf3cfd9e81608314f94f9195e673bce0622ee8183e5a",
+              "clause": "加羊陀火鈴空劫克害有則欠和。",
+              "subgroup": "Q1b_COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+              "entryHeadMajorStarId": "tu_vi",
+              "unitIds": [
+                "P2:dia_khong:huynh_de:1",
+                "P2:dia_kiep:huynh_de:1"
+              ],
+              "cells": [
+                "dia_khong:huynh_de",
+                "dia_kiep:huynh_de"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": true,
+              "needsFixtureRefresh": false,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 1,
+                "month": 1,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [
+                "tu_vi",
+                "that_sat"
+              ],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 1,
+                  "month": 1,
+                  "year": 1978,
+                  "hour": 0,
+                  "gender": 1
+                },
+                "branchId": 12,
+                "branchName": "Hợi",
+                "majorStarsInHost": [
+                  "tu_vi",
+                  "that_sat"
+                ],
+                "sishaInHost": []
+              }
+            },
+            {
+              "palace": "tat_ach",
+              "j2Line": 665,
+              "j2LineLfSha256": "b201b622d83036b55e1b75292c9e834b04633409733e4b5959a51591859ec1ec",
+              "clause": "加空劫主疢疾心氣疾。",
+              "subgroup": "Q1a_PURE_KONG_JIE",
+              "entryHeadMajorStarId": "tu_vi",
+              "unitIds": [
+                "P2:dia_khong:tat_ach:1",
+                "P2:dia_kiep:tat_ach:1"
+              ],
+              "cells": [
+                "dia_khong:tat_ach",
+                "dia_kiep:tat_ach"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": false,
+              "needsFixtureRefresh": true,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 9,
+                "month": 4,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [
+                "thien_dong"
+              ],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 14,
+                  "month": 4,
+                  "year": 1978,
+                  "hour": 12,
+                  "gender": 1
+                },
+                "branchId": 6,
+                "branchName": "Tị",
+                "majorStarsInHost": [
+                  "tu_vi",
+                  "that_sat"
+                ],
+                "sishaInHost": []
+              }
+            },
+            {
+              "palace": "thien_di",
+              "j2Line": 688,
+              "j2LineLfSha256": "a445dad64be773323f476026fa04392930fc403e091b6e33707dcecfd8a6cf1a",
+              "clause": "加羊陀火鈴空劫在外不安靜。",
+              "subgroup": "Q1b_COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+              "entryHeadMajorStarId": "tu_vi",
+              "unitIds": [
+                "P2:dia_khong:thien_di:1",
+                "P2:dia_kiep:thien_di:1"
+              ],
+              "cells": [
+                "dia_khong:thien_di",
+                "dia_kiep:thien_di"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": false,
+              "needsFixtureRefresh": true,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 9,
+                "month": 5,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [
+                "thien_dong"
+              ],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 14,
+                  "month": 5,
+                  "year": 1978,
+                  "hour": 12,
+                  "gender": 1
+                },
+                "branchId": 6,
+                "branchName": "Tị",
+                "majorStarsInHost": [
+                  "tu_vi",
+                  "that_sat"
+                ],
+                "sishaInHost": []
+              }
+            },
+            {
+              "palace": "no_boc",
+              "j2Line": 713,
+              "j2LineLfSha256": "f8a3b1884b2d48c66faa7ac3b2ec8691e443bcad639768f2c5d14f96c545d022",
+              "clause": "加空劫招怨逃走。",
+              "subgroup": "Q1a_PURE_KONG_JIE",
+              "entryHeadMajorStarId": "tu_vi",
+              "unitIds": [
+                "P2:dia_khong:no_boc:1",
+                "P2:dia_kiep:no_boc:1"
+              ],
+              "cells": [
+                "dia_khong:no_boc",
+                "dia_kiep:no_boc"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": false,
+              "needsFixtureRefresh": true,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 9,
+                "month": 6,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [
+                "thien_dong"
+              ],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 18,
+                  "month": 6,
+                  "year": 1978,
+                  "hour": 0,
+                  "gender": 1
+                },
+                "branchId": 12,
+                "branchName": "Hợi",
+                "majorStarsInHost": [
+                  "tu_vi",
+                  "that_sat"
+                ],
+                "sishaInHost": []
+              }
+            },
+            {
+              "palace": "quan_loc",
+              "j2Line": 745,
+              "j2LineLfSha256": "1d2c54e92ab7dfa18cc191f41e8c33886f30598fa7dbaba97fa9df8896735965",
+              "clause": "見空劫平常。",
+              "subgroup": "Q1a_PURE_KONG_JIE",
+              "entryHeadMajorStarId": "thien_phu",
+              "unitIds": [
+                "P2:dia_khong:quan_loc:1",
+                "P2:dia_kiep:quan_loc:1"
+              ],
+              "cells": [
+                "dia_khong:quan_loc",
+                "dia_kiep:quan_loc"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": false,
+              "needsFixtureRefresh": true,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 9,
+                "month": 7,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 14,
+                  "month": 7,
+                  "year": 1978,
+                  "hour": 0,
+                  "gender": 1
+                },
+                "branchId": 12,
+                "branchName": "Hợi",
+                "majorStarsInHost": [
+                  "thien_phu"
+                ],
+                "sishaInHost": []
+              }
+            },
+            {
+              "palace": "dien_trach",
+              "j2Line": 766,
+              "j2LineLfSha256": "eecb46d1daf90b16dcd165e50cd7a4223b97592643c3c7c443f94c0a9ef64701",
+              "clause": "加羊陀火鈴空劫，有置有去，",
+              "subgroup": "Q1b_COMPOUND_YANG_TUO_HUO_LING_KONG_JIE",
+              "entryHeadMajorStarId": "tu_vi",
+              "unitIds": [
+                "P2:dia_khong:dien_trach:1",
+                "P2:dia_kiep:dien_trach:1"
+              ],
+              "cells": [
+                "dia_khong:dien_trach",
+                "dia_kiep:dien_trach"
+              ],
+              "existingBatchWitnessHasEntryHeadMajor": false,
+              "needsFixtureRefresh": true,
+              "existingFixtureChartInput": {
+                "name": "Q",
+                "day": 4,
+                "month": 8,
+                "year": 1978,
+                "hour": 0,
+                "gender": 1
+              },
+              "existingFixtureMajorStarsInHost": [
+                "thien_dong"
+              ],
+              "readyEmpiricalEntryHeadWitness": {
+                "input": {
+                  "name": "Q1",
+                  "day": 22,
+                  "month": 8,
+                  "year": 1979,
+                  "hour": 0,
+                  "gender": 1
+                },
+                "branchId": 12,
+                "branchName": "Hợi",
+                "majorStarsInHost": [
+                  "tu_vi",
+                  "that_sat"
+                ],
+                "sishaInHost": []
+              }
+            }
+          ]
+        },
+        "additionalWave12StructuralAuditDefectsToClear": {
+          "supBrDecisionNotUsedTrapUnitCount": 2,
+          "collapsedUnresolvedUnusedKeyUnitCount": 27,
+          "unresolvedLeafSchemaDivergenceUnitCount": 66,
+          "j2_655NonDisjointConflictCellCount": 2,
+          "witnessFlippedOrShiftedUnitCount": 14,
+          "misnamedHostAbsentControlCount": 1,
+          "editorialPrecheckDefectUnitCount": 11,
+          "postOverlayEditorialPassCount": 66
+        }
+      }
+    },
+    "priority5_haoLaVongEditionVariantAndCostars": {
+      "cohortId": "PRIORITY_5_HAO_LAVONG_EDITION_VARIANT_AND_COSTARS",
+      "queueTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+      "verifiedDistinctCellCount": 33,
+      "subcohortSumCheck": "20 (Hao GATE-05) + 1 (thien_su:tat_ach cross-ref) + 2 (La Vong GATE-06) + 10 (Edition-Variant GATE-04) = 33 (pairwise disjoint within P5)",
+      "overlapWithPriority3Naj37": {
+        "count": 9,
+        "cells": [
+          "dai_hao:quan_loc",
+          "dai_hao:tat_ach",
+          "dai_hao:thien_di",
+          "dia_vong:menh",
+          "thien_hy:phu_the",
+          "thien_la:menh",
+          "thien_su:tat_ach",
+          "tieu_hao:quan_loc",
+          "tieu_hao:tat_ach"
+        ],
+        "bySubcohort": {
+          "hao20AndNaj": [
+            "dai_hao:quan_loc",
+            "dai_hao:tat_ach",
+            "dai_hao:thien_di",
+            "tieu_hao:quan_loc",
+            "tieu_hao:tat_ach"
+          ],
+          "haoXrefAndNaj": [
+            "thien_su:tat_ach"
+          ],
+          "laVongAndNaj": [
+            "dia_vong:menh",
+            "thien_la:menh"
+          ],
+          "editionVariantAndNaj": [
+            "thien_hy:phu_the"
+          ]
+        }
+      },
+      "subcohorts": {
+        "haoIdentity_GATE_05": {
+          "gateId": "GATE-P2-HAO-IDENTITY-05",
+          "reusedDiscoveryId": "W14-WSC-FIND-01",
+          "roiRankIn241Queue": 6,
+          "directCellsYield": 11,
+          "downstreamCellsEnabled": 9,
+          "roiScore": 5.5,
+          "verifiedCellCounts": {
+            "daiHaoAndTieuHaoGate05Cells": 20,
+            "cleanlyEvaluableUnderNatalBacSiHao": 9,
+            "affectedByImpossibleSamePalaceOrOppositeClauses": 11,
+            "additionalCrossRefNonHaoCellTaggedGate05": 1,
+            "crossRefCell": "thien_su:tat_ach",
+            "totalQueueEntriesTaggingGate05": 21,
+            "outsideGate05HaoMenhCellsFlaggedToInheritRuling": [
+              "dai_hao:menh",
+              "tieu_hao:menh"
+            ]
+          },
+          "cleanlyEvaluable9Cells": [
+            "dai_hao:dien_trach",
+            "dai_hao:phu_the",
+            "dai_hao:phuc_duc",
+            "dai_hao:thien_di",
+            "tieu_hao:dien_trach",
+            "tieu_hao:phu_the",
+            "tieu_hao:phuc_duc",
+            "tieu_hao:quan_loc",
+            "tieu_hao:thien_di"
+          ],
+          "impossibleClauseAffected11Cells": [
+            {
+              "cell": "dai_hao:no_boc",
+              "cohortId": "BATCH_R2C_DAI_HAO_6",
+              "sourceLine": 729,
+              "impossibleClauseRefs": [
+                "J2:731"
+              ]
+            },
+            {
+              "cell": "dai_hao:tai_bach",
+              "cohortId": "BATCH_R2C_DAI_HAO_6",
+              "sourceLine": 648,
+              "impossibleClauseRefs": [
+                "J2:656"
+              ]
+            },
+            {
+              "cell": "dai_hao:tu_tuc",
+              "cohortId": "BATCH_R2C_DAI_HAO_6",
+              "sourceLine": 628,
+              "impossibleClauseRefs": [
+                "J2:628"
+              ]
+            },
+            {
+              "cell": "tieu_hao:no_boc",
+              "cohortId": "BATCH_R2D_TIEU_HAO_7",
+              "sourceLine": 729,
+              "impossibleClauseRefs": [
+                "J2:731"
+              ]
+            },
+            {
+              "cell": "tieu_hao:tai_bach",
+              "cohortId": "BATCH_R2D_TIEU_HAO_7",
+              "sourceLine": 648,
+              "impossibleClauseRefs": [
+                "J2:656"
+              ]
+            },
+            {
+              "cell": "tieu_hao:tu_tuc",
+              "cohortId": "BATCH_R2D_TIEU_HAO_7",
+              "sourceLine": 628,
+              "impossibleClauseRefs": [
+                "J2:628"
+              ]
+            },
+            {
+              "cell": "dai_hao:phu_mau",
+              "cohortId": "BATCH_R2C_DAI_HAO_6",
+              "sourceLine": 3,
+              "impossibleClauseRefs": [
+                "J1:86"
+              ]
+            },
+            {
+              "cell": "tieu_hao:phu_mau",
+              "cohortId": "BATCH_R2D_TIEU_HAO_7",
+              "sourceLine": 3,
+              "impossibleClauseRefs": [
+                "J1:86"
+              ]
+            },
+            {
+              "cell": "dai_hao:quan_loc",
+              "cohortId": "BATCH_R1B_W1_J2_10",
+              "sourceLine": 84,
+              "impossibleClauseRefs": [
+                "W1_TONGYUAN:84 (analogous to J2:628/J1:86)"
+              ]
+            },
+            {
+              "cell": "dai_hao:tat_ach",
+              "cohortId": "BATCH_R1B_W1_J2_10",
+              "sourceLine": 149,
+              "impossibleClauseRefs": [
+                "W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)"
+              ]
+            },
+            {
+              "cell": "tieu_hao:tat_ach",
+              "cohortId": "BATCH_R1B_W1_J2_10",
+              "sourceLine": 149,
+              "impossibleClauseRefs": [
+                "W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)"
+              ]
+            }
+          ],
+          "coreImpossibleClausesPinned": [
+            "J2:656",
+            "J2:731",
+            "J2:628",
+            "J1:86"
+          ],
+          "downstreamW1ImpossibleClausesPinned": [
+            "W1_TONGYUAN:84",
+            "W1_SHISI:149"
+          ],
+          "singleNextUnmetGate": "Owner ruling on GATE-P2-HAO-IDENTITY-05 (reusing W14-WSC-FIND-01: dist(bac_si_hao, loc_ton)={3}, dist(bac_si_hao, kinh/da)={2,4}, never 0/6): authorize 9 cleanly evaluable natal Bác Sĩ Hao cells & rule on 4 core J2/J1 + 2 W1 impossible clauses (tue_pha vs tam hợp vs UNREACHABLE_NATAL_BAC_SI); confirm dai_hao:menh & tieu_hao:menh (J2:528) inheritance.",
+          "anti1OwnerSpecHandoffSteps": [
+            "Draft Owner decision memo referencing W14-WSC-FIND-01 in supporting-release-blockers-closure.v1.json.",
+            "Keep 5 NAJ-overlapping Hao cells + thien_su:tat_ach gated behind GATE-PLATE-NAJ-03."
+          ]
+        },
+        "laVongBranchLocus_GATE_06": {
+          "gateId": "GATE-BRANCH-LOCUS-LAVONG-06",
+          "reusedDiscoveryId": "W14-WSC-FIND-02",
+          "verifiedCellCount": 2,
+          "cells": [
+            "thien_la:menh",
+            "dia_vong:menh"
+          ],
+          "unitIds": [
+            "P2:thien_la:menh:1",
+            "P2:dia_vong:menh:1"
+          ],
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "singleNextUnmetGate": "Owner adoption of branch-locus AST (palace_branch_in([5])/[11] + strict opposite tu_vi/pha_quan across Thìn–Tuất verified on 1981-03-06 h10 g1) PLUS GATE-PLATE-NAJ-03 human paleographer inspection.",
+          "anti1OwnerSpecHandoffSteps": [
+            "Draft GATE-BRANCH-LOCUS-LAVONG-06 spec reusing W14-WSC-FIND-02 AST.",
+            "Apply mandatory pre-editorial fixes POLISH-GEOM-01 and POLISH-PROV-02 before review."
+          ]
+        },
+        "editionVariant_GATE_04": {
+          "gateId": "GATE-EDITION-VARIANT-04",
+          "verifiedCellCount": 10,
+          "groupA_sixR1cDoublePolarityReversals": {
+            "count": 6,
+            "cells": [
+              "dao_hoa:phu_the",
+              "dao_hoa:tu_tuc",
+              "dao_hoa:tai_bach",
+              "dao_hoa:dien_trach",
+              "thien_hinh:phu_the",
+              "thien_hinh:tai_bach"
+            ],
+            "mingW1Witness": "w1_juan5a_I.txt:67-69 (為吉/不佳)",
+            "qingJ3Witness": "derived-juan3.txt:99 (為兇/則佳, lfSha256 9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495)"
+          },
+          "groupB_fourVariantNotedCells": {
+            "count": 4,
+            "cells": [
+              "thien_dieu:phu_the",
+              "thien_hinh:tu_tuc",
+              "hong_loan:phu_the",
+              "thien_hy:phu_the"
+            ],
+            "najOverlapCell": "thien_hy:phu_the (Ming W1 f79R gutter damage [喪/喜]其[妻?], also GATE-PLATE-NAJ-03 + MDC-D7/1)"
+          },
+          "singleNextUnmetGate": "Owner edition-policy & dual-school display ruling on GATE-EDITION-VARIANT-04 preserving explicit Ming W1 vs Qing J3 disagreement (never suppress or net polarities per INTERPRETATION_DOMAIN_CONTRACT.md).",
+          "anti1OwnerSpecHandoffSteps": [
+            "Draft Owner dual-school display spec for 6 R1C double-polarity reversals + 4 variant-noted cells.",
+            "Apply minor trailing-space fix on hong_loan:phu_the (W14-WSC-FIND-05); keep thien_hy:phu_the gated on GATE-PLATE-NAJ-03 + MDC-D7/1."
+          ]
+        }
+      }
+    }
+  },
+  "zeroOverlapAccountingCheck241Cells": {
+    "sourceQueueArtifact": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-remediation-and-queue/supporting-241-cell-release-readiness-queue.v1.json",
+      "fileLfSha256": "924a85db0fb1636c7075fda0fbc85f3fcfc63d1117947f2dc18a377b8606cbc4",
+      "packageSha256": "ab95fcd7a5124a6a43960d17e2f573fec8d9a0f975be786f1f633873d57eef6a"
+    },
+    "matrixInvariantVerified": {
+      "releasedSupportingCells": 33,
+      "unreleasedCandidatePipelineCells": 208,
+      "totalPipelineCells": 241,
+      "barredQuarantinedUnreachableCells": 43,
+      "remainingUnauthoredMatrixCells": 664,
+      "totalSupportingMatrixCells": 948,
+      "duplicateCellsCount": 0,
+      "overlapWithReleasedBaselineCount": 0
+    },
+    "fivePriorityCohortSizes": {
+      "priority1_pureJ2_tier1": 24,
+      "priority2_wikisource_batchK1": 4,
+      "priority3_naj_plateGated_all": 37,
+      "priority3_sub_tier1d_hw02_hw06": 2,
+      "priority3_sub_p4_w1": 35,
+      "priority4_extendedJ2_and_batchQ1": 76,
+      "priority5_hao_laVong_editionVariant_union": 33,
+      "priority5_sub_hao20": 20,
+      "priority5_sub_haoCrossRef1": 1,
+      "priority5_sub_laVong2": 2,
+      "priority5_sub_editionVariant10": 10,
+      "rawSumOfPriorities1To5": 174
+    },
+    "pairwiseOverlapsAcrossPriorities1To5": [
+      {
+        "cohortA": "priority3_najPlate37",
+        "cohortB": "priority5_haoLaVongEdVar_33",
+        "overlapCount": 9,
+        "cells": [
+          "dai_hao:quan_loc",
+          "dai_hao:tat_ach",
+          "dai_hao:thien_di",
+          "dia_vong:menh",
+          "thien_hy:phu_the",
+          "thien_la:menh",
+          "thien_su:tat_ach",
+          "tieu_hao:quan_loc",
+          "tieu_hao:tat_ach"
+        ]
+      }
+    ],
+    "inclusionExclusionReconciliation": {
+      "rawSumPriorities1To5": 174,
+      "minusExactP3IntersectP5Overlap": 9,
+      "distinctUnionOfPriorities1To5": 165,
+      "residualUnreleasedCellsOutsidePriorities1To5": 43,
+      "totalUnreleasedCheck": 208,
+      "equals208Unreleased": true,
+      "plusReleasedBaseline33": 241,
+      "equals241PipelineTotal": true,
+      "zeroDoubleCountingVerified": true
+    },
+    "residual43UnreleasedCellsOutsidePriorities1To5Breakdown": [
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "cellCount": 2,
+        "cells": [
+          "dai_hao:menh",
+          "tieu_hao:menh"
+        ]
+      },
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "cellCount": 9,
+        "cells": [
+          "bach_ho:phu_mau",
+          "hoa_tinh:tat_ach",
+          "huu_bat:dien_trach",
+          "kiep_sat:tu_tuc",
+          "linh_tinh:tat_ach",
+          "thai_tue:phuc_duc",
+          "thai_tue:thien_di",
+          "thien_khoi:quan_loc",
+          "thien_viet:quan_loc"
+        ]
+      },
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "cellCount": 5,
+        "cells": [
+          "bat_toa:menh",
+          "bat_toa:tu_tuc",
+          "dau_quan:menh",
+          "tam_thai:menh",
+          "tam_thai:quan_loc"
+        ]
+      },
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "cellCount": 10,
+        "cells": [
+          "bach_ho:phu_the",
+          "bach_ho:quan_loc",
+          "bach_ho:thien_di",
+          "dieu_khach:phu_the",
+          "hong_loan:menh",
+          "quan_phu_f9:quan_loc",
+          "tang_mon:phu_the",
+          "thai_tue:phu_mau",
+          "thien_hinh:dien_trach",
+          "thien_hinh:tat_ach"
+        ]
+      },
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "cellCount": 4,
+        "cells": [
+          "thien_hinh:huynh_de",
+          "thien_hinh:phu_mau",
+          "thien_ma:menh",
+          "thien_thuong:no_boc"
+        ]
+      },
+      {
+        "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "cellCount": 2,
+        "cells": [
+          "thien_ma:quan_loc",
+          "thien_ma:tai_bach"
+        ]
+      },
+      {
+        "priorityTier": "P5_TEMPORAL_D7_BLOCKED",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "cellCount": 11,
+        "cells": [
+          "dau_quan:dien_trach",
+          "dau_quan:huynh_de",
+          "dau_quan:no_boc",
+          "dau_quan:phu_mau",
+          "dau_quan:phu_the",
+          "dau_quan:phuc_duc",
+          "dau_quan:quan_loc",
+          "dau_quan:tai_bach",
+          "dau_quan:tat_ach",
+          "dau_quan:thien_di",
+          "dau_quan:tu_tuc"
+        ]
+      }
+    ]
+  },
+  "packageSha256": "fd59075b90587b8faf28fff989542e3eac81f92b0fe364b020e1a700ce9a291c"
+}
