@@ -924,7 +924,17 @@ export function deriveTrustedRepoState({
     const currentHeadSha = headRes.ok && SHA40_RE.test(headRes.stdout) ? headRes.stdout : null;
     const currentMainSha = baseRes.ok && SHA40_RE.test(baseRes.stdout) ? baseRes.stdout : null;
     const remoteUrl = remoteRes.ok ? remoteRes.stdout : null;
-    const remoteRepositoryVerified = typeof remoteUrl === 'string' && remoteUrl.includes(CANONICAL_REPOSITORY);
+    // A local URL is only a shape observation, never authenticated remote identity.
+    const canonicalRemoteUrlMatches = new Set([
+        'https://github.com/hptbee/b3_tuvi',
+        'https://github.com/hptbee/b3_tuvi.git',
+        'git@github.com:hptbee/b3_tuvi',
+        'git@github.com:hptbee/b3_tuvi.git',
+        'ssh://git@github.com/hptbee/b3_tuvi',
+        'ssh://git@github.com/hptbee/b3_tuvi.git',
+    ]).has(remoteUrl);
+    const remoteRepositoryVerified = false;
+    const remoteIdentityStatus = 'UNVERIFIED';
 
     let acceptedBaseSha = null;
     const v3RuntimePath = resolve(absRoot, 'backend/src/knowledge/v3Release/v3Runtime.js');
@@ -988,6 +998,8 @@ export function deriveTrustedRepoState({
         repository: remoteRepositoryVerified ? CANONICAL_REPOSITORY : 'UNTRUSTED_REMOTE_REPOSITORY',
         remoteUrl,
         remoteRepositoryVerified,
+        canonicalRemoteUrlMatches,
+        remoteIdentityStatus,
         derivedIndependentlyFromGit: true,
         currentHeadSha,
         currentMainSha,

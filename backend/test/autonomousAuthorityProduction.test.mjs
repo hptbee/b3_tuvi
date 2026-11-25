@@ -213,7 +213,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
-    it('binds the Git-derived delegation pin to the evaluated synthetic delegation', () => {
+    it('keeps local Git pins untrusted while testing policy with explicitly synthetic pins', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-pin-');
         try {
             const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
@@ -225,14 +225,18 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             // it is not evidence of real Owner authorization.
             execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/hptbee/b3_tuvi.git'], { cwd: dir, stdio: 'ignore' });
             const derived = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main', delegationPath });
-            assert.equal(derived.delegationPinnedOnTrustedBase, true);
-            assert.equal(derived.pinnedDelegationDigests[delegation.delegationId], canonicalDigest(delegation));
+            assert.equal(derived.canonicalRemoteUrlMatches, true);
+            assert.equal(derived.remoteIdentityStatus, 'UNVERIFIED');
+            assert.equal(derived.remoteRepositoryVerified, false);
+            assert.equal(derived.delegationPinnedOnTrustedBase, false);
+            assert.deepEqual(derived.pinnedDelegationDigests, {});
+            // A positive evaluator fixture below injects a synthetic pin only; a
+            // Git-derived trusted-pin integration remains unavailable.
             const evaluate = (candidate) => authorityApi.evaluateAutonomousAction({
                 delegation: candidate,
                 revocations,
-                // Other trust and gate values are explicitly synthetic; only the pin
-                // comes from the isolated Git adapter.
-                repoState: { ...repoState, pinnedDelegationDigests: derived.pinnedDelegationDigests },
+                // All trust and gate values here are explicitly synthetic.
+                repoState: { ...repoState, pinnedDelegationDigests: { [delegation.delegationId]: canonicalDigest(delegation) } },
                 actionRequest: {
                     stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
                     branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'],
@@ -257,6 +261,43 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('accepts only exact canonical remote URL shapes without authenticating identity', () => {
+        const { dir } = makeTempGitRepo('b3-auth-remote-shapes-');
+        try {
+            execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/hptbee/b3_tuvi.git'], { cwd: dir, stdio: 'ignore' });
+            const cases = [
+                ['https://github.com/hptbee/b3_tuvi', true],
+                ['https://github.com/hptbee/b3_tuvi.git', true],
+                ['git@github.com:hptbee/b3_tuvi', true],
+                ['git@github.com:hptbee/b3_tuvi.git', true],
+                ['ssh://git@github.com/hptbee/b3_tuvi', true],
+                ['ssh://git@github.com/hptbee/b3_tuvi.git', true],
+                ['https://evil.invalid/hptbee/b3_tuvi.attacker', false],
+                ['https://github.com.evil.invalid/hptbee/b3_tuvi', false],
+                ['https://evil@github.com/hptbee/b3_tuvi', false],
+                ['https://github.com/hptbee/b3_tuvi.attacker', false],
+                ['https://github.com/hptbee/b3_tuvi/extra', false],
+                ['https://github.com/hptbee/b3_tuvi?x=1', false],
+                ['https://github.com/hptbee/b3_tuvi#x', false],
+                ['https://github.com:443/hptbee/b3_tuvi', false],
+                ['http://github.com/hptbee/b3_tuvi', false],
+            ];
+            for (const [url, matches] of cases) {
+                execFileSync('git', ['remote', 'set-url', 'origin', url], { cwd: dir, stdio: 'ignore' });
+                const state = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main' });
+                assert.equal(state.canonicalRemoteUrlMatches, matches, url);
+                assert.equal(state.remoteIdentityStatus, 'UNVERIFIED', url);
+                assert.equal(state.remoteRepositoryVerified, false, url);
+                assert.equal(state.repository, 'UNTRUSTED_REMOTE_REPOSITORY', url);
+                assert.equal(state.gates.mergePolicyCompliant, false, url);
+                assert.deepEqual(state.trustedOwnerCommitShas, [], url);
+                assert.deepEqual(state.pinnedDelegationDigests, {}, url);
+            }
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it('does not infer Owner authorization from an ancestor and canonical-looking remote', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-owner-unverified-');
         try {
@@ -273,10 +314,10 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             const derived = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main', delegationPath: 'delegation.json' });
             assert.deepEqual(derived.trustedOwnerCommitShas, []);
             assert.equal(derived.ownerAuthorizationEvidenceStatus, 'UNVERIFIED');
-            assert.equal(derived.pinnedDelegationDigests[delegation.delegationId], canonicalDigest(delegation));
+            assert.deepEqual(derived.pinnedDelegationDigests, {});
             const decision = authorityApi.evaluateAutonomousAction({
                 delegation, revocations,
-                repoState: { ...repoState, pinnedDelegationDigests: derived.pinnedDelegationDigests,
+                repoState: { ...repoState, pinnedDelegationDigests: { [delegation.delegationId]: canonicalDigest(delegation) },
                     trustedOwnerCommitShas: derived.trustedOwnerCommitShas },
                 actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
                     branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'],
@@ -694,7 +735,9 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             delegationPath: 'docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json',
             stage: 'ADOPTION_PR',
         });
-        assert.equal(liveState.remoteRepositoryVerified, true);
+        assert.equal(liveState.remoteRepositoryVerified, false);
+        assert.equal(liveState.remoteIdentityStatus, 'UNVERIFIED');
+        assert.equal(liveState.canonicalRemoteUrlMatches, true);
         assert.equal(liveState.delegationPinnedOnTrustedBase, false);
         assert.deepEqual(liveState.trustedOwnerCommitShas, []);
         assert.equal(liveState.ownerAuthorizationEvidenceStatus, 'UNVERIFIED');
@@ -843,8 +886,10 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.equal(valCli.output.trustedOwnerCommitCount, 0);
 
             const auditCli = executeCli(['--mode=audit', `--delegation=${delPath}`, `--repo-root=${REPO_ROOT}`]);
-            assert.equal(auditCli.exitCode, 0);
-            assert.equal(auditCli.output.remoteRepositoryVerified, true);
+            assert.equal(auditCli.exitCode, 1);
+            assert.equal(auditCli.output.remoteRepositoryVerified, false);
+            assert.equal(auditCli.output.remoteIdentityStatus, 'UNVERIFIED');
+            assert.equal(auditCli.output.canonicalRemoteUrlMatches, true);
             assert.equal(auditCli.output.policyAudit.ownerEscalationRequired, true);
 
             const resumeCli = executeCli(['--mode=resume', '--audit-dir=docs/engineering/authority-audit-empty', `--repo-root=${dir}`]);
