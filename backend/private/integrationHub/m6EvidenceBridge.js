@@ -187,6 +187,9 @@ function getDefaultM6RuntimeHandle() {
     return cachedM6RuntimeHandle;
 }
 
+const FORMATION_DEFS_BY_ID = new Map(FORMATION_DEFINITIONS_V1.map((d) => [d.definitionId, d]));
+const FORMATION_DEF_IDS_V1 = Object.freeze(FORMATION_DEFINITIONS_V1.map((d) => d.definitionId));
+
 function getSyncFormationEvaluator() {
     if (cachedSyncFormationEvaluator) return cachedSyncFormationEvaluator;
     let sources = null;
@@ -201,7 +204,7 @@ function getSyncFormationEvaluator() {
             };
         }
         const batch = evaluateFormationBatch(
-            FORMATION_DEFINITIONS_V1.map((d) => d.definitionId),
+            FORMATION_DEF_IDS_V1,
             prepared.handle,
             { sources }
         );
@@ -216,7 +219,7 @@ function getSyncFormationEvaluator() {
             status: 'EVALUATED',
             reasonCodes: [],
             results: batch.results.map((r) => {
-                const def = FORMATION_DEFINITIONS_V1.find((d) => d.definitionId === r.definitionId);
+                const def = FORMATION_DEFS_BY_ID.get(r.definitionId);
                 return {
                     definitionId: r.definitionId,
                     formationId: r.formationId ?? null,
@@ -246,18 +249,79 @@ function deepFreezeAll(value, seen = new WeakSet()) {
     return Object.freeze(value);
 }
 
-function canonicalSort(value) {
-    if (value === null || typeof value !== 'object') return value;
-    if (Array.isArray(value)) return value.map(canonicalSort);
-    return Object.fromEntries(
-        Object.keys(value).sort().map((k) => [k, canonicalSort(value[k])])
-    );
-}
-
 function sha256Canonical(value) {
-    return createHash('sha256')
-        .update(JSON.stringify(canonicalSort(value)), 'utf8')
-        .digest('hex');
+    const hash = createHash('sha256');
+    let buf = '';
+    const flush = (chunk) => {
+        buf += chunk;
+        if (buf.length >= 16384) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const write = (v) => {
+        if (v === null) {
+            flush('null');
+            return;
+        }
+        const t = typeof v;
+        if (t === 'string') {
+            flush(JSON.stringify(v));
+            return;
+        }
+        if (t === 'number') {
+            flush(Number.isFinite(v) ? String(v) : 'null');
+            return;
+        }
+        if (t === 'boolean') {
+            flush(v ? 'true' : 'false');
+            return;
+        }
+        if (Array.isArray(v)) {
+            flush('[');
+            for (let i = 0; i < v.length; i += 1) {
+                if (i > 0) flush(',');
+                const el = v[i];
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') {
+                    flush('null');
+                } else {
+                    write(el);
+                }
+            }
+            flush(']');
+            return;
+        }
+        if (t === 'object') {
+            const rawKeys = Object.keys(v);
+            let idxEnd = 0;
+            while (idxEnd < rawKeys.length) {
+                const k = rawKeys[idxEnd];
+                const n = k >>> 0;
+                if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+                else break;
+            }
+            const keys = idxEnd === 0
+                ? rawKeys.sort()
+                : idxEnd === rawKeys.length
+                    ? rawKeys
+                    : [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+            flush('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) flush(',');
+                first = false;
+                flush(`${JSON.stringify(k)}:`);
+                write(prop);
+            }
+            flush('}');
+        }
+    };
+    write(value);
+    if (buf.length > 0) hash.update(buf, 'utf8');
+    return hash.digest('hex');
 }
 
 function safeProp(obj, key) {
@@ -1177,9 +1241,9 @@ function evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId) {
 
     const trungChauFormationStatesByPalace = {};
     for (const functionId of PALACE_FUNCTION_ORDER) {
-        const lucState = evaluateTrungChauFormationState(chart, functionId, { variant: 'LUC_BAN_TRIEU' });
-        const vuongState = evaluateTrungChauFormationState(chart, functionId, { variant: 'VUONG_DINH_CHI' });
         const variantComparison = compareLucVuongVariantsOnChart(chart, functionId);
+        const lucState = variantComparison.variants?.LUC_BAN_TRIEU ?? evaluateTrungChauFormationState(chart, functionId, { variant: 'LUC_BAN_TRIEU' });
+        const vuongState = variantComparison.variants?.VUONG_DINH_CHI ?? evaluateTrungChauFormationState(chart, functionId, { variant: 'VUONG_DINH_CHI' });
         trungChauFormationStatesByPalace[functionId] = {
             functionId,
             systemId: lucState.systemId,
@@ -2862,6 +2926,31 @@ const DEFAULT_W6_M6_PARITY_COHORT = Object.freeze([
  * - Complete propagation of `WITHHELD` / `UNRESOLVED` / `NOT_EVALUABLE` dependencies (`silentDropCount === 0`),
  * - Exact provenance and digest preservation for all served units.
  */
+let cachedV3ReleaseParitySnapshot = null;
+function getV3ReleaseParitySnapshot() {
+    if (cachedV3ReleaseParitySnapshot) return cachedV3ReleaseParitySnapshot;
+    const v3Artifact = JSON.parse(
+        readFileSync(new URL('../../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8')
+    );
+    const v3Units = Array.isArray(v3Artifact?.candidates) ? v3Artifact.candidates : [];
+    const releasedUnits = v3Units.filter((u) => u?.publication === 'released' || u?.publication === 'RELEASED');
+    const withheldUnits = v3Units.filter((u) => u?.publication !== 'released' && u?.publication !== 'RELEASED');
+    const releasedCells = new Set(
+        releasedUnits.map((u) => {
+            const starId = u?.publicContent?.starId ?? u?.starId;
+            const palace = u?.publicContent?.palace ?? u?.palace;
+            return `${starId}:${palace}`;
+        })
+    );
+    cachedV3ReleaseParitySnapshot = deepFreezeAll({
+        v3UnitsCount: v3Units.length,
+        releasedCount: releasedUnits.length,
+        withheldCount: withheldUnits.length,
+        releasedCellCount: releasedCells.size,
+    });
+    return cachedV3ReleaseParitySnapshot;
+}
+
 export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) {
     if (options !== undefined && (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options))) {
         return deepFreezeAll({
@@ -2904,19 +2993,7 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
         }
     }
 
-    const v3Artifact = JSON.parse(
-        readFileSync(new URL('../../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8')
-    );
-    const v3Units = Array.isArray(v3Artifact?.candidates) ? v3Artifact.candidates : [];
-    const releasedUnits = v3Units.filter((u) => u?.publication === 'released' || u?.publication === 'RELEASED');
-    const withheldUnits = v3Units.filter((u) => u?.publication !== 'released' && u?.publication !== 'RELEASED');
-    const releasedCells = new Set(
-        releasedUnits.map((u) => {
-            const starId = u?.publicContent?.starId ?? u?.starId;
-            const palace = u?.publicContent?.palace ?? u?.palace;
-            return `${starId}:${palace}`;
-        })
-    );
+    const v3Snap = getV3ReleaseParitySnapshot();
 
     const chartReports = [];
     const allServedUnitIds = new Set();
@@ -2984,10 +3061,10 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
         });
     }
 
-    const artifactCountsOk = v3Units.length >= 215
-        && releasedUnits.length >= 204
-        && withheldUnits.length >= 11
-        && releasedCells.size >= 155; // 141 Chính Tinh + 14 Phụ Tinh cells
+    const artifactCountsOk = v3Snap.v3UnitsCount >= 215
+        && v3Snap.releasedCount >= 204
+        && v3Snap.withheldCount >= 11
+        && v3Snap.releasedCellCount >= 155; // 141 Chính Tinh + 14 Phụ Tinh cells
 
     const allChartsOk = chartReports.length > 0 && chartReports.every((c) => c.ok);
     const overallOk = artifactCountsOk && allChartsOk;
@@ -2997,10 +3074,10 @@ export function verifyM6BridgeLiveReleaseParity(birthInputOrList, options = {}) 
         schema: M6_EVIDENCE_BRIDGE_VERSION,
         ...M6_BRIDGE_GOVERNANCE_LOCKS,
         liveV3ReleaseArtifact: {
-            totalRegisteredUnits: v3Units.length,
-            releasedUnitCount: releasedUnits.length,
-            withheldUnitCount: withheldUnits.length,
-            distinctReleasedCellCount: releasedCells.size,
+            totalRegisteredUnits: v3Snap.v3UnitsCount,
+            releasedUnitCount: v3Snap.releasedCount,
+            withheldUnitCount: v3Snap.withheldCount,
+            distinctReleasedCellCount: v3Snap.releasedCellCount,
         },
         cohortSize: chartReports.length,
         distinctServedUnitCountAcrossCohort: allServedUnitIds.size,

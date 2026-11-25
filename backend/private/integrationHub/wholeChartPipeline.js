@@ -67,9 +67,10 @@ import {
     classifyTuHoaRelations,
     detectLocTuyKyTau,
     traceKyChuyenKy,
-    evaluateDaiVanAndTrangSinhProfile,
-    evaluateTieuVanAndLuuTinhOverlay,
-    evaluateTrungChauThreePlateOverlay,
+    createTemporalEvalContext,
+    evaluateDaiVanAndTrangSinhProfileWithContext,
+    evaluateTieuVanAndLuuTinhOverlayWithContext,
+    evaluateTrungChauThreePlateOverlayWithContext,
     validateTemporalPhiTinhAuthority,
 } from '../phiTinh/index.js';
 
@@ -350,18 +351,79 @@ const DOMAIN_ALIAS_MAP = Object.freeze({
 
 // ---- Pure Cryptographic & Guard Helpers ----
 
-function canonicalSort(value) {
-    if (value === null || typeof value !== 'object') return value;
-    if (Array.isArray(value)) return value.map(canonicalSort);
-    return Object.fromEntries(
-        Object.keys(value).sort().map((k) => [k, canonicalSort(value[k])])
-    );
-}
-
 function sha256Canonical(value) {
-    return createHash('sha256')
-        .update(JSON.stringify(canonicalSort(value)), 'utf8')
-        .digest('hex');
+    const hash = createHash('sha256');
+    let buf = '';
+    const flush = (chunk) => {
+        buf += chunk;
+        if (buf.length >= 16384) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const write = (v) => {
+        if (v === null) {
+            flush('null');
+            return;
+        }
+        const t = typeof v;
+        if (t === 'string') {
+            flush(JSON.stringify(v));
+            return;
+        }
+        if (t === 'number') {
+            flush(Number.isFinite(v) ? String(v) : 'null');
+            return;
+        }
+        if (t === 'boolean') {
+            flush(v ? 'true' : 'false');
+            return;
+        }
+        if (Array.isArray(v)) {
+            flush('[');
+            for (let i = 0; i < v.length; i += 1) {
+                if (i > 0) flush(',');
+                const el = v[i];
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') {
+                    flush('null');
+                } else {
+                    write(el);
+                }
+            }
+            flush(']');
+            return;
+        }
+        if (t === 'object') {
+            const rawKeys = Object.keys(v);
+            let idxEnd = 0;
+            while (idxEnd < rawKeys.length) {
+                const k = rawKeys[idxEnd];
+                const n = k >>> 0;
+                if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+                else break;
+            }
+            const keys = idxEnd === 0
+                ? rawKeys.sort()
+                : idxEnd === rawKeys.length
+                    ? rawKeys
+                    : [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+            flush('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) flush(',');
+                first = false;
+                flush(`${JSON.stringify(k)}:`);
+                write(prop);
+            }
+            flush('}');
+        }
+    };
+    write(value);
+    if (buf.length > 0) hash.update(buf, 'utf8');
+    return hash.digest('hex');
 }
 
 function computeCanonicalChartDigest(chart) {
@@ -1230,9 +1292,9 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
 
     for (let i = 0; i < PALACE_FUNCTION_ORDER.length; i += 1) {
         const fnId = PALACE_FUNCTION_ORDER[i];
-        const lucState = evaluateTrungChauFormationState(chart, fnId, { variant: 'LUC_BAN_TRIEU' });
-        const vuongState = evaluateTrungChauFormationState(chart, fnId, { variant: 'VUONG_DINH_CHI' });
         const comparison = compareLucVuongVariantsOnChart(chart, fnId);
+        const lucState = comparison.variants?.LUC_BAN_TRIEU ?? evaluateTrungChauFormationState(chart, fnId, { variant: 'LUC_BAN_TRIEU' });
+        const vuongState = comparison.variants?.VUONG_DINH_CHI ?? evaluateTrungChauFormationState(chart, fnId, { variant: 'VUONG_DINH_CHI' });
         const activeState = schoolProfileInfo.trungChauVariant === 'VUONG_DINH_CHI' ? vuongState : lucState;
 
         trungChauPalaceStates[fnId] = {
@@ -1991,20 +2053,27 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
     );
 
     if (temporalContext.hasSafeBirth) {
-        daiVanAndTrangSinh = evaluateDaiVanAndTrangSinhProfile(
+        const temporalCtx = createTemporalEvalContext({
+            viewDate: temporalContext.viewDate ?? undefined,
+            safeAuthority: rawCapability ?? undefined,
+        });
+        daiVanAndTrangSinh = evaluateDaiVanAndTrangSinhProfileWithContext(
             temporalContext.birthInput,
-            temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : undefined
+            temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : undefined,
+            temporalCtx
         );
         if (temporalContext.viewDate) {
-            tieuVanAndLuuTinh = evaluateTieuVanAndLuuTinhOverlay(
+            tieuVanAndLuuTinh = evaluateTieuVanAndLuuTinhOverlayWithContext(
                 temporalContext.birthInput,
                 temporalContext.viewDate,
-                rawCapability ? { authority: rawCapability } : undefined
+                rawCapability ? { authority: rawCapability } : undefined,
+                temporalCtx
             );
-            trungChauThreePlate = evaluateTrungChauThreePlateOverlay(
+            trungChauThreePlate = evaluateTrungChauThreePlateOverlayWithContext(
                 temporalContext.birthInput,
                 temporalContext.viewDate,
-                rawCapability ? { authority: rawCapability } : undefined
+                rawCapability ? { authority: rawCapability } : undefined,
+                temporalCtx
             );
         }
     }

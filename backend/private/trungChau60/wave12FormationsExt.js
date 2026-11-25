@@ -886,6 +886,7 @@ export function verifyWave12SourceAndDefinitionDigests(options = {}) {
     let verifiedSourceAnchorsCount = 0;
     let verifiedDefinitionsCount = 0;
 
+    const fileCache = new Map();
     for (const def of WAVE12_FORMATION_CATALOG) {
         const { definitionDigest, sourceDigests: _sd, governance: _gov, ...rawCore } = def;
         const recomputedDefDigest = sha256Hex(canonicalStringify(rawCore));
@@ -902,19 +903,30 @@ export function verifyWave12SourceAndDefinitionDigests(options = {}) {
 
         for (const anchor of def.sourceAnchors) {
             const absPath = resolve(repoRoot, anchor.path);
-            let fileLf;
-            try {
-                fileLf = readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
-            } catch (err) {
+            let cachedFile = fileCache.get(absPath);
+            if (!cachedFile) {
+                try {
+                    const fileLf = readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
+                    cachedFile = {
+                        ok: true,
+                        actualFileSha: sha256Hex(fileLf),
+                        lines: fileLf.split('\n'),
+                    };
+                } catch (err) {
+                    cachedFile = { ok: false, error: err?.message ?? String(err) };
+                }
+                fileCache.set(absPath, cachedFile);
+            }
+            if (!cachedFile.ok) {
                 mismatches.push({
                     kind: 'SOURCE_FILE_UNREADABLE',
                     formationKey: def.formationKey,
                     path: anchor.path,
-                    error: err?.message ?? String(err),
+                    error: cachedFile.error,
                 });
                 continue;
             }
-            const actualFileSha = sha256Hex(fileLf);
+            const { actualFileSha, lines } = cachedFile;
             if (actualFileSha !== anchor.fileLfSha256) {
                 mismatches.push({
                     kind: 'FILE_SHA256_MISMATCH',
@@ -925,7 +937,6 @@ export function verifyWave12SourceAndDefinitionDigests(options = {}) {
                 });
                 continue;
             }
-            const lines = fileLf.split('\n');
             const slice = lines.slice(anchor.startLine - 1, anchor.endLine).join('\n');
             const actualSpanSha = sha256Hex(slice);
             if (actualSpanSha !== anchor.spanLfSha256 || slice !== anchor.verbatimExcerpt) {

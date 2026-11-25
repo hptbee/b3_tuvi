@@ -58,12 +58,18 @@ import {
   D5_BORROWING_HOLD,
   NON_NATAL_D3_REFUSED_LAYERS,
   computeStartAgeDivergenceMatrix,
+  createTemporalEvalContext,
   auditTemporalThreePlateOutput,
   evaluateDaiVanAndTrangSinhProfile,
+  evaluateDaiVanAndTrangSinhProfileWithContext,
   evaluateTieuVanAndLuuTinhOverlay,
+  evaluateTieuVanAndLuuTinhOverlayWithContext,
   evaluateTrungChauThreePlateOverlay,
+  evaluateTrungChauThreePlateOverlayWithContext,
   fix12,
+  getContextTemporalEvaluation,
   validateTemporalPhiTinhAuthority,
+  validateTemporalPhiTinhAuthorityWithContext,
 } from '../phiTinh/temporalAndThreePlate.js';
 import { isInertSimulationToken } from './index.js';
 
@@ -828,10 +834,11 @@ function buildStage1NatalAnchor(input, chart, digest, viewDate, viewConversion) 
 /**
  * Stage 2: Đại Vận Structural Pointer (`daiVanPointer`)
  */
-function buildStage2DaiVanPointer(input, chart, effectiveNominalAge) {
-  const daiVanEval = evaluateDaiVanAndTrangSinhProfile(
+function buildStage2DaiVanPointer(input, chart, effectiveNominalAge, temporalCtx = undefined) {
+  const daiVanEval = evaluateDaiVanAndTrangSinhProfileWithContext(
     input,
     effectiveNominalAge !== undefined ? { nominalAge: effectiveNominalAge } : undefined,
+    temporalCtx,
   );
   if (!daiVanEval.ok) {
     return { ok: false, status: daiVanEval.status ?? 'BLOCKED', reasonCode: daiVanEval.reasonCode };
@@ -1136,34 +1143,49 @@ function summarizeB3TemporalEvaluation(ev, effectiveD7Snapshot, yearUncertain) {
 /**
  * Stage 3: Lưu Niên & Tiểu Vận Structural Pointer (`luuNienPointer`)
  */
-function buildStage3LuuNienPointer(input, chart, digest, viewDate, nominalAgeOverride, pilotOpts) {
-  const overlayRes = evaluateTieuVanAndLuuTinhOverlay(input, viewDate, {
-    authority: pilotOpts.rawCapability,
-  });
+function buildStage3LuuNienPointer(input, chart, digest, viewDate, nominalAgeOverride, pilotOpts, temporalCtx = undefined) {
+  const overlayRes = evaluateTieuVanAndLuuTinhOverlayWithContext(
+    input,
+    viewDate,
+    { authority: pilotOpts.rawCapability },
+    temporalCtx,
+  );
   if (!overlayRes.ok) {
     return { ok: false, reasonCode: overlayRes.reasonCode };
   }
 
-  const committed = { input, chartDigest: digest, profile: LOCAL_PROFILE };
-  const evalNatal = prepareTemporalEvaluationNatal(committed);
-  if (!evalNatal.valid) {
-    return { ok: false, reasonCode: 'NATAL_PREPARATION_FAILED' };
-  }
+  let liveEv;
+  if (nominalAgeOverride === undefined && temporalCtx) {
+    const ctxEv = getContextTemporalEvaluation(temporalCtx, viewDate, pilotOpts.rawCapability);
+    if (!ctxEv) {
+      return { ok: false, reasonCode: 'NATAL_PREPARATION_FAILED' };
+    }
+    if (!ctxEv.datedProblemsOk) {
+      return { ok: false, reasonCode: 'DATED_EVENT_CLAIM_REFUSED' };
+    }
+    liveEv = ctxEv.ev;
+  } else {
+    const committed = { input, chartDigest: digest, profile: LOCAL_PROFILE };
+    const evalNatal = prepareTemporalEvaluationNatal(committed);
+    if (!evalNatal.valid) {
+      return { ok: false, reasonCode: 'NATAL_PREPARATION_FAILED' };
+    }
 
-  const evReq = {
-    schemaVersion: 'b3.temporal-evaluation-request/1',
-    view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-    conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
-    ...(nominalAgeOverride !== undefined ? { nominalAge: nominalAgeOverride } : {}),
-  };
+    const evReq = {
+      schemaVersion: 'b3.temporal-evaluation-request/1',
+      view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+      conventions: { yearBoundary: 'lunar_new_year', ageConvention: 'lunar_year_difference_plus_one' },
+      ...(nominalAgeOverride !== undefined ? { nominalAge: nominalAgeOverride } : {}),
+    };
 
-  const liveEv = buildTemporalEvaluation(
-    evalNatal.handle,
-    evReq,
-    pilotOpts.rawCapability !== undefined ? { authority: pilotOpts.rawCapability } : {},
-  );
-  if (datedEventProblems(liveEv).length > 0) {
-    return { ok: false, reasonCode: 'DATED_EVENT_CLAIM_REFUSED' };
+    liveEv = buildTemporalEvaluation(
+      evalNatal.handle,
+      evReq,
+      pilotOpts.rawCapability !== undefined ? { authority: pilotOpts.rawCapability } : {},
+    );
+    if (datedEventProblems(liveEv).length > 0) {
+      return { ok: false, reasonCode: 'DATED_EVENT_CLAIM_REFUSED' };
+    }
   }
 
   const yearUncertain = overlayRes.status === 'UNRESOLVED';
@@ -1283,19 +1305,25 @@ function buildStage4ProfileTransformations(
   focusBranchId,
   schoolMode,
   pilotOpts,
+  temporalCtx = undefined,
 ) {
-  const threePlateRes = evaluateTrungChauThreePlateOverlay(input, viewDate, {
-    ...(focusBranchId !== undefined ? { focusBranchId } : {}),
-    ...(schoolMode !== undefined ? { schoolMode } : {}),
-    ...(pilotOpts.rawCapability !== undefined ? { authority: pilotOpts.rawCapability } : {}),
-  });
+  const threePlateRes = evaluateTrungChauThreePlateOverlayWithContext(
+    input,
+    viewDate,
+    {
+      ...(focusBranchId !== undefined ? { focusBranchId } : {}),
+      ...(schoolMode !== undefined ? { schoolMode } : {}),
+      ...(pilotOpts.rawCapability !== undefined ? { authority: pilotOpts.rawCapability } : {}),
+    },
+    temporalCtx,
+  );
 
   if (!threePlateRes.ok && threePlateRes.status === 'BLOCKED') {
     return { ok: false, reasonCode: threePlateRes.reasonCode };
   }
 
   const viewDateIsYearUncertain = isB3LunarYearUncertain(viewDate);
-  const authorityInspection = validateTemporalPhiTinhAuthority(
+  const authorityInspection = validateTemporalPhiTinhAuthorityWithContext(
     viewDateIsYearUncertain
       ? { authority: pilotOpts.rawCapability }
       : {
@@ -1303,6 +1331,7 @@ function buildStage4ProfileTransformations(
           input,
           viewDate,
         },
+    temporalCtx,
   );
   if (!authorityInspection.ok) {
     return { ok: false, reasonCode: authorityInspection.reasonCode };
@@ -1519,6 +1548,15 @@ function buildStage5UnresolvedBoundaries(stage1, stage2, stage3, stage4) {
  *   -> Stage 4 (`profileTransformations`) -> Stage 5 (`unresolvedBoundaries`).
  */
 export function evaluateTemporalPilotOnChart(birthInput, queryContext, options = undefined) {
+  return evaluateTemporalPilotOnChartWithContext(birthInput, queryContext, options, undefined);
+}
+
+export function evaluateTemporalPilotOnChartWithContext(
+  birthInput,
+  queryContext,
+  options = undefined,
+  externalTemporalCtx = undefined,
+) {
   const optsRes = extractPilotOptions(options);
   if (!optsRes.ok) {
     return closedPilotFailure('BLOCKED', optsRes.reasonCode);
@@ -1596,11 +1634,21 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
   const effectiveFocusBranchId = optsRes.options.focusBranchId ?? queryRes.focusBranchId;
   const effectiveSchoolMode = optsRes.options.schoolMode ?? queryRes.schoolMode;
 
+  const temporalCtx =
+    externalTemporalCtx ??
+    createTemporalEvalContext({
+      input,
+      chart,
+      digest,
+      viewDate,
+      safeAuthority: optsRes.rawCapability,
+    });
+
   // Stage 1: Natal Chart Structural Anchor
   const stage1 = buildStage1NatalAnchor(input, chart, digest, viewDate, conversion);
 
   // Stage 2: Đại Vận Structural Pointer
-  const stage2Res = buildStage2DaiVanPointer(input, chart, effectiveNominalAge);
+  const stage2Res = buildStage2DaiVanPointer(input, chart, effectiveNominalAge, temporalCtx);
   if (!stage2Res.ok) {
     return closedPilotFailure(stage2Res.status ?? 'BLOCKED', stage2Res.reasonCode);
   }
@@ -1613,6 +1661,7 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
     viewDate,
     optsRes.options.nominalAge ?? queryRes.nominalAge,
     optsRes,
+    temporalCtx,
   );
   if (!stage3Res.ok) {
     return closedPilotFailure(stage3Res.status ?? 'BLOCKED', stage3Res.reasonCode);
@@ -1627,6 +1676,7 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
     effectiveFocusBranchId,
     effectiveSchoolMode,
     optsRes,
+    temporalCtx,
   );
   if (!stage4Res.ok) {
     return closedPilotFailure(stage4Res.status ?? 'BLOCKED', stage4Res.reasonCode);
@@ -1691,16 +1741,24 @@ export function evaluateTemporalPilotOnChart(birthInput, queryContext, options =
  * and Part C (14 TC3P-01..14 golden vectors + TC3P-08 clean control), auditing every output with
  * `auditTemporalThreePlateOutput`.
  */
-export function runTemporalPilotVectorVerification(...args) {
-  if (args.length > 0) {
-    throw new Error('VECTOR_SUITE_ARGUMENTS_FORBIDDEN');
-  }
+let cachedTemporalVectorsBundle = null;
+function loadTemporalVectorsBundle() {
+  if (cachedTemporalVectorsBundle) return cachedTemporalVectorsBundle;
   const rawText = readFileSync(VECTORS_FILE_URL, 'utf8').replaceAll('\r\n', '\n');
   const vectorFileSha256 = createHash('sha256').update(rawText, 'utf8').digest('hex');
   const doc = JSON.parse(rawText);
   if (doc?.schema !== TEMPORAL_VECTORS_SCHEMA) {
     throw new Error('TEMPORAL_VECTORS_SCHEMA_INVALID');
   }
+  cachedTemporalVectorsBundle = deepFreeze({ vectorFileSha256, doc });
+  return cachedTemporalVectorsBundle;
+}
+
+export function runTemporalPilotVectorVerification(...args) {
+  if (args.length > 0) {
+    throw new Error('VECTOR_SUITE_ARGUMENTS_FORBIDDEN');
+  }
+  const { vectorFileSha256, doc } = loadTemporalVectorsBundle();
 
   const failures = [];
   let outputsAuditedCount = 0;
@@ -2208,6 +2266,15 @@ function buildTieuVanTriadVerificationMatrix() {
  * @param {object} [options]
  */
 export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext = {}, options = {}) {
+  return verifyM7TemporalAuthorityWithPilot(birthInput, queryContext, options, undefined);
+}
+
+export function verifyM7TemporalAuthorityWithPilot(
+  birthInput,
+  queryContext = {},
+  options = {},
+  precomputedPilot = undefined,
+) {
   const optCheck = extractM7OptionsAndRejectedRequests(options);
   if (!optCheck.ok) {
     return closedM7VerificationFailure('BLOCKED', optCheck.reasonCode);
@@ -2219,11 +2286,13 @@ export function verifyM7TemporalAuthorityAndConventions(birthInput, queryContext
 
   const rejectedRequests = [...optCheck.rejectedRequests, ...queryCheck.rejectedFromQuery];
 
-  const pilotRes = evaluateTemporalPilotOnChart(
-    birthInput,
-    queryCheck.cleanQueryContext,
-    optCheck.cleanOptions,
-  );
+  const pilotRes =
+    precomputedPilot ??
+    evaluateTemporalPilotOnChart(
+      birthInput,
+      queryCheck.cleanQueryContext,
+      optCheck.cleanOptions,
+    );
   if (!pilotRes.ok) {
     const m7Fail = closedM7VerificationFailure(
       pilotRes.status ?? 'BLOCKED',

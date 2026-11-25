@@ -50,10 +50,14 @@ import {
     FOUR_LAYER_PIPELINE_VERSION,
 } from './wholeChartPipeline.js';
 import {
-    evaluateTemporalPilotOnChart,
-    verifyM7TemporalAuthorityAndConventions,
+    evaluateTemporalPilotOnChartWithContext,
+    verifyM7TemporalAuthorityWithPilot,
     TEMPORAL_PILOT_VERSION,
 } from './temporalPilot.js';
+import {
+    createTemporalEvalContext,
+    getContextTemporalEvaluation,
+} from '../phiTinh/temporalAndThreePlate.js';
 
 // ---- Exported Constants & Governance Locks ----
 
@@ -269,9 +273,78 @@ function canonicalSort(value) {
 }
 
 function sha256Canonical(value) {
-    return createHash('sha256')
-        .update(JSON.stringify(canonicalSort(value)), 'utf8')
-        .digest('hex');
+    const hash = createHash('sha256');
+    let buf = '';
+    const flush = (chunk) => {
+        buf += chunk;
+        if (buf.length >= 16384) {
+            hash.update(buf, 'utf8');
+            buf = '';
+        }
+    };
+    const write = (v) => {
+        if (v === null) {
+            flush('null');
+            return;
+        }
+        const t = typeof v;
+        if (t === 'string') {
+            flush(JSON.stringify(v));
+            return;
+        }
+        if (t === 'number') {
+            flush(Number.isFinite(v) ? String(v) : 'null');
+            return;
+        }
+        if (t === 'boolean') {
+            flush(v ? 'true' : 'false');
+            return;
+        }
+        if (Array.isArray(v)) {
+            flush('[');
+            for (let i = 0; i < v.length; i += 1) {
+                if (i > 0) flush(',');
+                const el = v[i];
+                if (el === undefined || typeof el === 'function' || typeof el === 'symbol') {
+                    flush('null');
+                } else {
+                    write(el);
+                }
+            }
+            flush(']');
+            return;
+        }
+        if (t === 'object') {
+            const rawKeys = Object.keys(v);
+            let idxEnd = 0;
+            while (idxEnd < rawKeys.length) {
+                const k = rawKeys[idxEnd];
+                const n = k >>> 0;
+                if (String(n) === k && n !== 0xffffffff) idxEnd += 1;
+                else break;
+            }
+            const keys = idxEnd === 0
+                ? rawKeys.sort()
+                : idxEnd === rawKeys.length
+                    ? rawKeys
+                    : [...rawKeys.slice(0, idxEnd), ...rawKeys.slice(idxEnd).sort()];
+            flush('{');
+            let first = true;
+            for (let i = 0; i < keys.length; i += 1) {
+                const k = keys[i];
+                const prop = v[k];
+                if (prop === undefined || typeof prop === 'function' || typeof prop === 'symbol') continue;
+                if (!first) flush(',');
+                first = false;
+                flush(`${JSON.stringify(k)}:`);
+                write(prop);
+            }
+            flush('}');
+        }
+    };
+    write(value);
+    if (buf.length > 0) hash.update(buf, 'utf8');
+    return hash.digest('hex');
 }
 
 function sortedUnique(arr) {
@@ -1104,28 +1177,41 @@ function auditTemporalBoundariesAndUncertainty(chart, birth, syn, bridge, viewDa
 
     // 4.1 Run BOTH private temporalPilot/M7 verifier AND private temporalEvaluation on the same ENGINE_CAST chart
     const queryCtx = nominalAge !== undefined ? { viewDate, nominalAge } : { viewDate };
-    const pilot = evaluateTemporalPilotOnChart(birth, queryCtx);
-    const m7 = verifyM7TemporalAuthorityAndConventions(birth, queryCtx);
+    const temporalCtx = createTemporalEvalContext({ viewDate });
+    const pilot = evaluateTemporalPilotOnChartWithContext(birth, queryCtx, undefined, temporalCtx);
+    const m7 = verifyM7TemporalAuthorityWithPilot(birth, queryCtx, {}, pilot);
 
-    const cast = castLocalChart(birth);
-    const digest = chartDigest(cast.normalizedChart);
-    const prepT = prepareTemporalEvaluationNatal({
-        input: birth,
-        chartDigest: digest,
-        profile: LOCAL_PROFILE,
-    });
-    const tevalReq = {
-        schemaVersion: 'b3.temporal-evaluation-request/1',
-        view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
-        conventions: {
-            yearBoundary: 'lunar_new_year',
-            ageConvention: nominalAge !== undefined ? 'caller_supplied_nominal' : 'lunar_year_difference_plus_one',
-        },
-        ...(nominalAge !== undefined ? { nominalAge } : {}),
-    };
-    const teval = prepT.valid ? buildTemporalEvaluation(prepT.handle, tevalReq) : null;
+    let prepTValid = false;
+    let teval = null;
+    if (nominalAge === undefined) {
+        const ctxEv = getContextTemporalEvaluation(temporalCtx, viewDate, undefined);
+        if (ctxEv?.ev) {
+            prepTValid = true;
+            teval = ctxEv.ev;
+        }
+    }
+    if (!prepTValid) {
+        const cast = castLocalChart(birth);
+        const digest = chartDigest(cast.normalizedChart);
+        const prepT = prepareTemporalEvaluationNatal({
+            input: birth,
+            chartDigest: digest,
+            profile: LOCAL_PROFILE,
+        });
+        const tevalReq = {
+            schemaVersion: 'b3.temporal-evaluation-request/1',
+            view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
+            conventions: {
+                yearBoundary: 'lunar_new_year',
+                ageConvention: nominalAge !== undefined ? 'caller_supplied_nominal' : 'lunar_year_difference_plus_one',
+            },
+            ...(nominalAge !== undefined ? { nominalAge } : {}),
+        };
+        prepTValid = prepT.valid;
+        teval = prepT.valid ? buildTemporalEvaluation(prepT.handle, tevalReq) : null;
+    }
 
-    if (!pilot?.ok || !m7?.ok || !prepT.valid || !teval) {
+    if (!pilot?.ok || !m7?.ok || !prepTValid || !teval) {
         violations.push('TEMPORAL_ENGINE_EVALUATION_FAILED');
     }
 
@@ -1483,6 +1569,7 @@ export function auditM6M7ConsistencyOnChart(birthInput, options = undefined) {
         v3Runtime: extracted.v3Runtime,
         supportingRuntime: extracted.supportingRuntime,
         formationEvaluator: extracted.formationEvaluator,
+        releasedSynthesis: syn,
         ...(extracted.schoolProfileId ? { schoolProfileId: extracted.schoolProfileId } : {}),
     });
     if (!bridge?.ok) {
