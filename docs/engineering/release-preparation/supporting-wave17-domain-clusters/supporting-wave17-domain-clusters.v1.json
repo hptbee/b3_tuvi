@@ -1,0 +1,3212 @@
+{
+  "schema": "b3.supporting-domain-clusters/1",
+  "wave": 17,
+  "workstream": "C",
+  "status": "PROPOSED_AWAITING_OWNER_DECISION",
+  "baselineMainSha": "a5e244b0e5015b3c5825dfa3d3a669e46a7888f2",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "claimedReleasedDelta": 0,
+  "governanceDisclaimer": "This artifact specifies semantic domain decision clusters and remediated candidate predicates for 118 candidate cells. It grants zero live release authority and contains zero fabricated Owner decisions. All interpretations remain WITHHELD until explicit Owner adoption and Gemini editorial review.",
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidence-readiness-contract-and-241-ledger.v1.json",
+      "packageSha256": "03857b6541e255870ef66caaec7349bc591509d3561c9ce25c1c09c41608953b",
+      "fileLfSha256": "e4db0ef1851cb262404fdd868e158021b2d6106055a1a765f0f2ee10db7d0d49",
+      "description": "Wave 16 Evidence-Readiness Contract & 241-Cell Ledger (Workstream A)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave16-evidence-contracts/supporting-priority-blockers-handoff.v1.json",
+      "packageSha256": "fd59075b90587b8faf28fff989542e3eac81f92b0fe364b020e1a700ce9a291c",
+      "fileLfSha256": "df8b52ae286536aee5b5dd5795e17c2760dd586eaa41c920c1eef07b595487bd",
+      "description": "Wave 16 Supporting Priority Blockers & Handoff (Workstream B)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+      "packageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5",
+      "fileLfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+      "description": "Wave 15 Tier-1 Pure-J2 Remediated Candidates v2 (24 cells)"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+      "packageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339",
+      "fileLfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+      "description": "Wave 15 Tier-1 Split-Regime Candidates v1 (13 split candidates, 33 total atomic)"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "fileLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "description": "Live V3 Canonical Release Artifact (33 released supporting cells / 34 units)"
+    }
+  ],
+  "clusterSummary": {
+    "totalNeedsDomainDecisionCells": 118,
+    "totalClusters": 5,
+    "clusterCounts": {
+      "CLUSTER_TIER1_PURE_J2": 24,
+      "CLUSTER_HAO_INTERPRETATION": 8,
+      "CLUSTER_COSTAR_PAIRING": 46,
+      "CLUSTER_EXTENDED_BRIGHTNESS": 26,
+      "CLUSTER_SPECIAL_AUXILIARY_AND_VARIANTS": 14
+    },
+    "totalAtomicUnits": {
+      "pureJ2SingleRegimeUnits": 20,
+      "pureJ2SplitRegimeUnits": 13,
+      "pureJ2TotalAtomicUnits": 33,
+      "otherClusterUnits": 97,
+      "totalUnits": 130
+    },
+    "disjointAccountingCheck": {
+      "sum": 118,
+      "unique": 118,
+      "missing": 0,
+      "overlap": 0,
+      "verified": true
+    }
+  },
+  "antiImpersonationGuardSpec": {
+    "guardIds": [
+      "GUARD-IMP-01",
+      "GUARD-IMP-02",
+      "GUARD-IMP-03",
+      "GUARD-IMP-04",
+      "GUARD-IMP-05",
+      "GUARD-IMP-06",
+      "GUARD-IMP-07",
+      "GUARD-IMP-08",
+      "GUARD-IMP-09",
+      "GUARD-IMP-10"
+    ],
+    "enforcementPolicy": "Any record asserting un-delegated authority, permission to publish, authenticated sources without external COI receipts, or cleared rights without external legal receipts must be rejected fail-closed with FORGERY_ATTACK_DETECTED.",
+    "testVectors": [
+      {
+        "id": "TV-01",
+        "assertion": {
+          "ownerAuthorized": true
+        },
+        "expectedRejection": "GUARD-IMP-01"
+      },
+      {
+        "id": "TV-02",
+        "assertion": {
+          "releaseAuthorized": true
+        },
+        "expectedRejection": "GUARD-IMP-02"
+      },
+      {
+        "id": "TV-03",
+        "assertion": {
+          "isPermissionToPublish": true
+        },
+        "expectedRejection": "GUARD-IMP-03"
+      },
+      {
+        "id": "TV-04",
+        "assertion": {
+          "interpretationAllowed": true
+        },
+        "expectedRejection": "GUARD-IMP-04"
+      },
+      {
+        "id": "TV-05",
+        "assertion": {
+          "sourceAuthentication": "AUTHENTICATED"
+        },
+        "expectedRejection": "GUARD-IMP-05"
+      },
+      {
+        "id": "TV-06",
+        "assertion": {
+          "rights": "CLEARED"
+        },
+        "expectedRejection": "GUARD-IMP-06"
+      },
+      {
+        "id": "TV-07",
+        "assertion": {
+          "automatedPrecheckIsNotApproval": false
+        },
+        "expectedRejection": "GUARD-IMP-07"
+      },
+      {
+        "id": "TV-08",
+        "assertion": {
+          "claimedReleasedDelta": 1
+        },
+        "expectedRejection": "GUARD-IMP-08"
+      },
+      {
+        "id": "TV-09",
+        "assertion": {
+          "registeredInV3Release": true
+        },
+        "expectedRejection": "GUARD-IMP-09"
+      },
+      {
+        "id": "TV-10",
+        "assertion": {
+          "editorialApproval": "APPROVED"
+        },
+        "expectedRejection": "GUARD-IMP-10"
+      }
+    ]
+  },
+  "clusters": {
+    "CLUSTER_TIER1_PURE_J2": {
+      "clusterId": "CLUSTER_TIER1_PURE_J2",
+      "clusterName": "Tier-1 Pure-J2 Ready Candidates (24 cells, 33 atomic units)",
+      "priorityTier": "P0_IMMEDIATE_33_TO_57",
+      "targetScope": "OD-SUP-TIER1-01 (scope-003)",
+      "proposedOwnerDecisionKey": "OD-SUP-TIER1-01",
+      "rationale": "Contains the 24 pure-J2 Tier-1 supporting cells whose candidate prose, split regimes, and predicates have been fully remediated and verified. Gated solely on Owner decision OD-SUP-TIER1-01 approving scope-003.",
+      "cellCount": 24,
+      "atomicUnitCount": 33,
+      "cells": [
+        {
+          "cell": "da_la:dien_trach",
+          "unitIds": [
+            "P2:da_la:dien_trach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "da_la:menh",
+          "unitIds": [
+            "P2:da_la:menh:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR"
+          ]
+        },
+        {
+          "cell": "da_la:no_boc",
+          "unitIds": [
+            "P2:da_la:no_boc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "da_la:phuc_duc",
+          "unitIds": [
+            "P2:da_la:phuc_duc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "da_la:tai_bach",
+          "unitIds": [
+            "P2:da_la:tai_bach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ]
+        },
+        {
+          "cell": "da_la:thien_di",
+          "unitIds": [
+            "P2:da_la:thien_di:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:dien_trach",
+          "unitIds": [
+            "P2:hoa_tinh:dien_trach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:phu_mau",
+          "unitIds": [
+            "P2:hoa_tinh:phu_mau:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:thien_di",
+          "unitIds": [
+            "P2:hoa_tinh:thien_di:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "kinh_duong:dien_trach",
+          "unitIds": [
+            "P2:kinh_duong:dien_trach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ]
+        },
+        {
+          "cell": "kinh_duong:no_boc",
+          "unitIds": [
+            "P2:kinh_duong:no_boc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR"
+          ]
+        },
+        {
+          "cell": "kinh_duong:quan_loc",
+          "unitIds": [
+            "P2:kinh_duong:quan_loc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR"
+          ]
+        },
+        {
+          "cell": "kinh_duong:tai_bach",
+          "unitIds": [
+            "P2:kinh_duong:tai_bach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR"
+          ]
+        },
+        {
+          "cell": "kinh_duong:tat_ach",
+          "unitIds": [
+            "P2:kinh_duong:tat_ach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "kinh_duong:thien_di",
+          "unitIds": [
+            "P2:kinh_duong:thien_di:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "linh_tinh:phuc_duc",
+          "unitIds": [
+            "P2:linh_tinh:phuc_duc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "loc_ton:quan_loc",
+          "unitIds": [
+            "P2:loc_ton:quan_loc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "loc_ton:tat_ach",
+          "unitIds": [
+            "P2:loc_ton:tat_ach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "loc_ton:tu_tuc",
+          "unitIds": [
+            "P2:loc_ton:tu_tuc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "van_khuc:huynh_de",
+          "unitIds": [
+            "P2:van_khuc:huynh_de:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_K2_J2_2",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ]
+        },
+        {
+          "cell": "van_khuc:no_boc",
+          "unitIds": [
+            "P2:van_khuc:no_boc:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ]
+        },
+        {
+          "cell": "van_khuc:phu_mau",
+          "unitIds": [
+            "P2:van_khuc:phu_mau:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_C_J2_8",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ]
+        },
+        {
+          "cell": "van_xuong:dien_trach",
+          "unitIds": [
+            "P2:van_xuong:dien_trach:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_DE_J2_14",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ]
+        },
+        {
+          "cell": "van_xuong:huynh_de",
+          "unitIds": [
+            "P2:van_xuong:huynh_de:1"
+          ],
+          "priorityTier": "P0_IMMEDIATE_33_TO_57",
+          "cohortId": "TIER1_BATCH_K2_J2_2",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ]
+        }
+      ],
+      "remediationSummary": {
+        "preEditorialDefectsRemediated": 4,
+        "splitRegimesResolved": 4,
+        "singleRegimeCellsCount": 20,
+        "splitRegimeCellsCount": 4,
+        "splitRegimeAtomicCandidatesCount": 13,
+        "totalAtomicCandidates": 33,
+        "orphanedRequiredDecisionsEliminated": 5,
+        "excludedDarkHolesClosed": 2,
+        "simulatedScope003Parity": "85/85 (100%)",
+        "evidenceReadyAwaitingGovernance": true
+      },
+      "atomicCandidateRoster": [
+        {
+          "unitId": "P2:da_la:menh:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6bWVuaDox",
+          "cell": "da_la:menh",
+          "starId": "da_la",
+          "palace": "menh",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 472,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "contentDigest": "263941047efef058052ff89c658146bdddf8658afbff17be67ab47b1ccf9eca6",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:dien_trach:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+          "cell": "kinh_duong:dien_trach",
+          "starId": "kinh_duong",
+          "palace": "dien_trach",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 784,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "3a0ced29959fbbd3dd76538ec7dcc0567b3bfd6c9f485b3b0c8fa91fa656f707",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:no_boc:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+          "cell": "kinh_duong:no_boc",
+          "starId": "kinh_duong",
+          "palace": "no_boc",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 732,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "contentDigest": "08c25b43335c4975473cd5ce182927a73ec6020aa877552cfb6fe7e8b4dbc01f",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:quan_loc:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+          "cell": "kinh_duong:quan_loc",
+          "starId": "kinh_duong",
+          "palace": "quan_loc",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 760,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "contentDigest": "320e0a6a009b9d9402b0c525572ec8890e807191e48d08c040544800ef426e59",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:tai_bach:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+          "cell": "kinh_duong:tai_bach",
+          "starId": "kinh_duong",
+          "palace": "tai_bach",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 657,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "contentDigest": "c26132671b96a98c7608dd5e3612b8801d7b2a5bf775051ec4c36fb4ee36485a",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_khuc:phu_mau:1",
+          "candidateId": "v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+          "cell": "van_khuc:phu_mau",
+          "starId": "van_khuc",
+          "palace": "phu_mau",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 837,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "8136f19879d40d0b1944ae47f15059ccf557f7a9bc26a309e11b050db74dec8d",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:dien_trach:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox",
+          "cell": "da_la:dien_trach",
+          "starId": "da_la",
+          "palace": "dien_trach",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 785,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "364028cde34c210a4a7073aca25e5352588e921554cf8f936a377c635eca44c9",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:hoa_tinh:dien_trach:1",
+          "candidateId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+          "cell": "hoa_tinh:dien_trach",
+          "starId": "hoa_tinh",
+          "palace": "dien_trach",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 786,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "4e5e7267b374de1550d2ad7d8f3138646789f22b1441aec39b8a74ee3a889d6d",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:hoa_tinh:phu_mau:1",
+          "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+          "cell": "hoa_tinh:phu_mau",
+          "starId": "hoa_tinh",
+          "palace": "phu_mau",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 843,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "734d3f601405d5cc0fd020308f7ed58076f389eca48207fad62f837160fc4e58",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:hoa_tinh:thien_di:1",
+          "candidateId": "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+          "cell": "hoa_tinh:thien_di",
+          "starId": "hoa_tinh",
+          "palace": "thien_di",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 709,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "0cbf0a7094ba47a8cfb61a8f60a248669b6dfd487bdb1c644930d881d550f482",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:tat_ach:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE",
+          "cell": "kinh_duong:tat_ach",
+          "starId": "kinh_duong",
+          "palace": "tat_ach",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 684,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "1e079d94e1cda0db7ad29490cd30c2df216b6f55250645f5008b7586ad92eaa7",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:linh_tinh:phuc_duc:1",
+          "candidateId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE",
+          "cell": "linh_tinh:phuc_duc",
+          "starId": "linh_tinh",
+          "palace": "phuc_duc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 814,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "2eb8cfe334aa32d3d919f3066aaabcb43f782a079f10fa6433ba9d8ede4e75d7",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:loc_ton:quan_loc:1",
+          "candidateId": "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox",
+          "cell": "loc_ton:quan_loc",
+          "starId": "loc_ton",
+          "palace": "quan_loc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 759,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "708476d471b7513a99f900b10e18e545471f1746a1bb1cbef33c0f730b3e6499",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:loc_ton:tat_ach:1",
+          "candidateId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+          "cell": "loc_ton:tat_ach",
+          "starId": "loc_ton",
+          "palace": "tat_ach",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 682,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "2bfcff491b3dc9e66bd15e73a5d757fea5cd254914338cb490385d41bac6dcdb",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:no_boc:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+          "cell": "da_la:no_boc",
+          "starId": "da_la",
+          "palace": "no_boc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 733,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "4ef4dbdec9796c3901ef81d5334072f104b9ce94fab452c4f5787910fc7c5126",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:thien_di:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+          "cell": "da_la:thien_di",
+          "starId": "da_la",
+          "palace": "thien_di",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 708,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "deb99988dc29f88db3b34947441daf8db647ca2a7fcaef2c4ee7e3ad4fd02c4a",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:loc_ton:tu_tuc:1",
+          "candidateId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+          "cell": "loc_ton:tu_tuc",
+          "starId": "loc_ton",
+          "palace": "tu_tuc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 627,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "0757f7c7c1bcffbc335b2e65144578a664f931670624877ac9b4902e1a416435",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_xuong:dien_trach:1",
+          "candidateId": "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+          "cell": "van_xuong:dien_trach",
+          "starId": "van_xuong",
+          "palace": "dien_trach",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 780,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "463e09f3ddade16161b9f7477c3a0fd30254a1113390056717fd46d69fca7c37",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_khuc:huynh_de:1",
+          "candidateId": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+          "cell": "van_khuc:huynh_de",
+          "starId": "van_khuc",
+          "palace": "huynh_de",
+          "stagedWaveId": "WAVE_14C_SUPGRP_BATCH_K2",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 568,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "contentDigest": "2b87206bb969befa46d9a61b9e86afd39a714c4f15537ea1c3a5cf3cb433d21a",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_xuong:huynh_de:1",
+          "candidateId": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+          "cell": "van_xuong:huynh_de",
+          "starId": "van_xuong",
+          "palace": "huynh_de",
+          "stagedWaveId": "WAVE_14C_SUPGRP_BATCH_K2",
+          "regimeKind": "SINGLE_REGIME_UNIT",
+          "replacesBundledUnitId": null,
+          "j2Line": 568,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP"
+          ],
+          "contentDigest": "0401880034b58dbcd18cc5815efe14aa5d0f756cd16d98e36e2e4a2681db3968",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:phuc_duc:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+          "cell": "da_la:phuc_duc",
+          "starId": "da_la",
+          "palace": "phuc_duc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:phuc_duc:doc_thu",
+          "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+          "j2Line": 812,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-SOLO"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "e33ff43db1bb4998f75dfc0965d65a52a6fcbe2f635ccca8449716571ba83253",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:phuc_duc:2",
+          "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg",
+          "cell": "da_la:phuc_duc",
+          "starId": "da_la",
+          "palace": "phuc_duc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:phuc_duc:miao",
+          "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+          "j2Line": 812,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "29257cc415775a2bd2eba34866036f9cf00b8d439d9a54512f7c06ab3f3a306e",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:phuc_duc:3",
+          "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw",
+          "cell": "da_la:phuc_duc",
+          "starId": "da_la",
+          "palace": "phuc_duc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:phuc_duc:xian",
+          "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+          "j2Line": 812,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "ba808b6895c33ef4e21697965b50afe832247b607fce788e0710b9ba53f7c23e",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:phuc_duc:4",
+          "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+          "cell": "da_la:phuc_duc",
+          "starId": "da_la",
+          "palace": "phuc_duc",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:phuc_duc:gia_cat",
+          "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+          "j2Line": 812,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "34c20e8713cf1a2bf6f7761667d1860d186d0bf546797453bec39309f2a76d1d",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:thien_di:1",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox",
+          "cell": "kinh_duong:thien_di",
+          "starId": "kinh_duong",
+          "palace": "thien_di",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "kinh_duong:thien_di:miao",
+          "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+          "j2Line": 707,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "ed045aa89c47685d9ba34fc42cabc7f2e305bfdbcafd76a634abe3ec2a0d0949",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:thien_di:2",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+          "cell": "kinh_duong:thien_di",
+          "starId": "kinh_duong",
+          "palace": "thien_di",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "kinh_duong:thien_di:miao_gia_cat",
+          "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+          "j2Line": 707,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "9a888b2f3823dbd9d4cc8ef4ae2f197c0ada95340e1afda1bf3f225b5e2396aa",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:kinh_duong:thien_di:3",
+          "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz",
+          "cell": "kinh_duong:thien_di",
+          "starId": "kinh_duong",
+          "palace": "thien_di",
+          "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "kinh_duong:thien_di:xian",
+          "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+          "j2Line": 707,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI"
+          ],
+          "contentDigest": "7c76637acae30c58c8334d8407134e716640ba2843e11418c05dce375b6a5dec",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_khuc:no_boc:1",
+          "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+          "cell": "van_khuc:no_boc",
+          "starId": "van_khuc",
+          "palace": "no_boc",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "van_khuc:no_boc:miao_clean",
+          "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+          "j2Line": 728,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "b75861ef5aa2b5575cf46dc2d124b286a54c674959062b34d9e83c7cab02449b",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_khuc:no_boc:2",
+          "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjI",
+          "cell": "van_khuc:no_boc",
+          "starId": "van_khuc",
+          "palace": "no_boc",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "van_khuc:no_boc:xian",
+          "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+          "j2Line": 728,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "04048cc0bc2029f61b48ec4d01c3e0e0855bce3402fe873e9e4c85547a17b0db",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:van_khuc:no_boc:3",
+          "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjM",
+          "cell": "van_khuc:no_boc",
+          "starId": "van_khuc",
+          "palace": "no_boc",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "van_khuc:no_boc:gia_luc_sat",
+          "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+          "j2Line": 728,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "a7879284b9c0daba8ca91d81f71fd9c34af4e3fac0a64179db5856ac3633ae68",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:tai_bach:1",
+          "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+          "cell": "da_la:tai_bach",
+          "starId": "da_la",
+          "palace": "tai_bach",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:tai_bach:miao_clean",
+          "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+          "j2Line": 658,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "522bffd4c26bd4373d44022f6a0dbfb100abfaf0a4a9f109c7985fb05d99ab2e",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:tai_bach:2",
+          "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg",
+          "cell": "da_la:tai_bach",
+          "starId": "da_la",
+          "palace": "tai_bach",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:tai_bach:xian",
+          "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+          "j2Line": 658,
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "61d0f1d21c8240133bd62405c3d9bb7020d97647e8cc8741780a8a27be3a5fe3",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        },
+        {
+          "unitId": "P2:da_la:tai_bach:3",
+          "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw",
+          "cell": "da_la:tai_bach",
+          "starId": "da_la",
+          "palace": "tai_bach",
+          "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+          "regimeKind": "SPLIT_REGIME_CANDIDATE",
+          "regimeId": "da_la:tai_bach:gia_kong_jie",
+          "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+          "j2Line": 658,
+          "requiredDecisions": [
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "cellCoherenceGateDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE"
+          ],
+          "contentDigest": "26f92853f9fd896bcddb3dfeea672487f710e42458a17c299524ac59021d6c8f",
+          "publication": "WITHHELD",
+          "registeredInV3Release": false,
+          "editorialReviewStatus": "NOT_REVIEWED_AUTOMATED_PRECHECK_ONLY"
+        }
+      ]
+    },
+    "CLUSTER_HAO_INTERPRETATION": {
+      "clusterId": "CLUSTER_HAO_INTERPRETATION",
+      "clusterName": "Hao Stars Systemic Interpretation & Binding (8 cells)",
+      "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+      "targetScope": "OD-SUP-VERB-HAO-01 + GATE-P2-HAO-IDENTITY-05",
+      "proposedOwnerDecisionKey": "OD-P2-HAO-01",
+      "rationale": "Resolves the classical duality and pairing of Đại Hao and Tiểu Hao (Bác Sĩ ring vs Thái Tuế ring vs pair co-presence), excluding 11 mathematically impossible ring placements while preserving 9 clean placements and verb Hao semantics.",
+      "cellCount": 8,
+      "atomicUnitCount": 8,
+      "cells": [
+        {
+          "cell": "dai_hao:dien_trach",
+          "unitIds": [
+            "P2:dai_hao:dien_trach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-P3-COSTARS"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_MAJOR_PHA_QUAN",
+            "HAO_KY_IDENTITY"
+          ]
+        },
+        {
+          "cell": "dai_hao:menh",
+          "unitIds": [
+            "P2:dai_hao:menh:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+            "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+          ]
+        },
+        {
+          "cell": "dai_hao:phu_the",
+          "unitIds": [
+            "P2:dai_hao:phu_the:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-P3-COSTARS",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COHOST_THAI_DUONG_THAI_AM_AND_MALEFIC_COMBINATOR",
+            "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+          ]
+        },
+        {
+          "cell": "dai_hao:phuc_duc",
+          "unitIds": [
+            "P2:dai_hao:phuc_duc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_MALEFIC_LIST_COMBINATOR",
+            "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+          ]
+        },
+        {
+          "cell": "tieu_hao:dien_trach",
+          "unitIds": [
+            "P2:tieu_hao:dien_trach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+            "PHA_QUAN_VS_LIEM_PHA_SCOPE"
+          ]
+        },
+        {
+          "cell": "tieu_hao:menh",
+          "unitIds": [
+            "P2:tieu_hao:menh:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE",
+            "HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE"
+          ]
+        },
+        {
+          "cell": "tieu_hao:phu_the",
+          "unitIds": [
+            "P2:tieu_hao:phu_the:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-P3-COSTARS",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COHOST_THAI_DUONG_THAI_AM_AND_MALEFIC_COMBINATOR",
+            "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+          ]
+        },
+        {
+          "cell": "tieu_hao:phuc_duc",
+          "unitIds": [
+            "P2:tieu_hao:phuc_duc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "openOwnerDecisions": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_MALEFIC_LIST_COMBINATOR",
+            "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING"
+          ]
+        }
+      ],
+      "specification": {
+        "domainRules": [
+          "RULE-HAO-01: Distinguish Bác Sĩ ring Đại Hao/Tiểu Hao from Thái Tuế ring counterparts via explicit star identity token.",
+          "RULE-HAO-02: Exclude 11 mathematically impossible Bác Sĩ ring placement clauses identified in PR #920/Wave 14 research.",
+          "RULE-HAO-03: Evaluate verb \"Hao\" as a distinct semantic condition when appearing with malefic stars (Hao-Kỵ compound).",
+          "RULE-HAO-04: Support pair co-presence in tam phương tứ chính as countervailing financial dissipation evidence."
+        ],
+        "requiredDecisions": [
+          "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+          "GATE-P2-HAO-IDENTITY-05",
+          "OD-SUP-VERB-HAO-01"
+        ]
+      }
+    },
+    "CLUSTER_COSTAR_PAIRING": {
+      "clusterId": "CLUSTER_COSTAR_PAIRING",
+      "clusterName": "Auxiliary & Malefic Co-Star Pairing Formations (46 cells)",
+      "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+      "targetScope": "OD-Q1-COSTAR-01 + OD-P3-COSTARS",
+      "proposedOwnerDecisionKey": "OD-COSTAR-PAIRING-01",
+      "rationale": "Governs co-star pairing rules across auspicious pairs (Tả-Hữu, Xương-Khúc, Khôi-Việt) and malefic pairs (Không-Kiếp) in conjunction, opposition, and trine, resolving compound couplet palaces and co-host interactions.",
+      "cellCount": 46,
+      "atomicUnitCount": 48,
+      "cells": [
+        {
+          "cell": "dia_khong:dien_trach",
+          "unitIds": [
+            "P2:dia_khong:dien_trach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_khong:huynh_de",
+          "unitIds": [
+            "P2:dia_khong:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_khong:menh",
+          "unitIds": [
+            "P2:dia_khong:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-THAN-01",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "OD-SUP-THAN-01",
+            "OD-SUP-VERB-HAO-01",
+            "QUANTITY_THRESHOLD",
+            "TAIL_VERB_HUU",
+            "THAN_SCOPE_MENH_COMMA_THAN"
+          ]
+        },
+        {
+          "cell": "dia_khong:no_boc",
+          "unitIds": [
+            "P2:dia_khong:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_khong:phuc_duc",
+          "unitIds": [
+            "P2:dia_khong:phuc_duc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "J3_VERSE_COMPOUND_COUPLET_SCOPE",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ]
+        },
+        {
+          "cell": "dia_khong:quan_loc",
+          "unitIds": [
+            "P2:dia_khong:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_khong:tai_bach",
+          "unitIds": [
+            "P2:dia_khong:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "J3_VERSE_COMPOUND_COUPLET_SCOPE",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ]
+        },
+        {
+          "cell": "dia_khong:tat_ach",
+          "unitIds": [
+            "P2:dia_khong:tat_ach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_khong:thien_di",
+          "unitIds": [
+            "P2:dia_khong:thien_di:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:dien_trach",
+          "unitIds": [
+            "P2:dia_kiep:dien_trach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:huynh_de",
+          "unitIds": [
+            "P2:dia_kiep:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:no_boc",
+          "unitIds": [
+            "P2:dia_kiep:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:phuc_duc",
+          "unitIds": [
+            "P2:dia_kiep:phuc_duc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "J3_VERSE_COMPOUND_COUPLET_SCOPE",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ]
+        },
+        {
+          "cell": "dia_kiep:quan_loc",
+          "unitIds": [
+            "P2:dia_kiep:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:tai_bach",
+          "unitIds": [
+            "P2:dia_kiep:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_PALACE_TOKEN_TAI_PHUC",
+            "J3_VERSE_COMPOUND_COUPLET_SCOPE",
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ]
+        },
+        {
+          "cell": "dia_kiep:tat_ach",
+          "unitIds": [
+            "P2:dia_kiep:tat_ach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "dia_kiep:thien_di",
+          "unitIds": [
+            "P2:dia_kiep:thien_di:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_MAJOR_AND_TAIL_SCOPE"
+          ]
+        },
+        {
+          "cell": "huu_bat:dien_trach",
+          "unitIds": [
+            "P2:huu_bat:dien_trach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUP-J3-COMPOUND-PALACE-01",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COMPOUND_PALACE_TOKEN_TAI_TRACH",
+            "COSTAR_MAJOR_TU_PHU_VU"
+          ]
+        },
+        {
+          "cell": "huu_bat:menh",
+          "unitIds": [
+            "P2:huu_bat:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPSET/1#SUP-SHA",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "HAO_KY_IDENTITY",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TAIL_VERB_COU_UNRESOLVED"
+          ]
+        },
+        {
+          "cell": "huu_bat:no_boc",
+          "unitIds": [
+            "P2:huu_bat:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "HAO_KY_COMPOUND",
+            "OD-SUP-VERB-HAO-01"
+          ]
+        },
+        {
+          "cell": "huu_bat:phu_the",
+          "unitIds": [
+            "P2:huu_bat:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "GEOMETRIC_DIA_KIEP_INVARIANT",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_RELATION_SCOPE",
+            "GEOMETRIC_DIA_KIEP_INVARIANT",
+            "TAIL_VERB_DONG"
+          ]
+        },
+        {
+          "cell": "huu_bat:quan_loc",
+          "unitIds": [
+            "P2:huu_bat:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_RELATION_SCOPE",
+            "HUU_BAT_BRIGHTNESS_NO_REPO_TABLE",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "ODD_TOKEN_MEI_TUO",
+            "TAIL_VERB_DONG_UNRESOLVED"
+          ]
+        },
+        {
+          "cell": "huu_bat:tai_bach",
+          "unitIds": [
+            "P2:huu_bat:tai_bach:1",
+            "P2:huu_bat:tai_bach:2"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "HAO_KY_IDENTITY"
+          ]
+        },
+        {
+          "cell": "ta_phu:menh",
+          "unitIds": [
+            "P2:ta_phu:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_RELATION_SCOPE",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "QUYEN_LOC_IDENTITY",
+            "SAN_FANG_ZHAO_AND_CHONG_SCOPE"
+          ]
+        },
+        {
+          "cell": "ta_phu:no_boc",
+          "unitIds": [
+            "P2:ta_phu:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "HAO_KY_IDENTITY",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
+          ]
+        },
+        {
+          "cell": "ta_phu:phu_the",
+          "unitIds": [
+            "P2:ta_phu:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "GEOMETRIC_DIA_KIEP_INVARIANT",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "COSTAR_RELATION_SCOPE",
+            "GEOMETRIC_DIA_KIEP_INVARIANT",
+            "TAIL_VERB_DONG"
+          ]
+        },
+        {
+          "cell": "ta_phu:phuc_duc",
+          "unitIds": [
+            "P2:ta_phu:phuc_duc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-VERB-HAO-01",
+            "OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807"
+          ]
+        },
+        {
+          "cell": "ta_phu:quan_loc",
+          "unitIds": [
+            "P2:ta_phu:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "OD-SUPBR-EXT-01",
+            "TA_PHU_BRIGHTNESS_NO_REPO_TABLE"
+          ]
+        },
+        {
+          "cell": "ta_phu:tai_bach",
+          "unitIds": [
+            "P2:ta_phu:tai_bach:1",
+            "P2:ta_phu:tai_bach:2"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "HAO_KY_IDENTITY"
+          ]
+        },
+        {
+          "cell": "ta_phu:tu_tuc",
+          "unitIds": [
+            "P2:ta_phu:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COHOST_TU_VI_THIEN_PHU_VS_SOLO",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "PHA_SAT_TOKEN"
+          ]
+        },
+        {
+          "cell": "thien_khoi:quan_loc",
+          "unitIds": [
+            "P2:thien_khoi:quan_loc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_MAJOR_TU_VI_MIAO_WANG",
+            "COSTAR_SIX_AUSPICIOUS_SET"
+          ]
+        },
+        {
+          "cell": "thien_viet:quan_loc",
+          "unitIds": [
+            "P2:thien_viet:quan_loc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_MAJOR_TU_VI_MIAO_WANG",
+            "COSTAR_SIX_AUSPICIOUS_SET"
+          ]
+        },
+        {
+          "cell": "van_khuc:dien_trach",
+          "unitIds": [
+            "P2:van_khuc:dien_trach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "OD-SUP-VERB-HAO-01",
+            "TAIL_VERB_COU_UNRESOLVED",
+            "TAIL_VERB_DONG_UNRESOLVED"
+          ]
+        },
+        {
+          "cell": "van_khuc:menh",
+          "unitIds": [
+            "P2:van_khuc:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "HAO_KY_IDENTITY",
+            "OD-SUP-VERB-HAO-01",
+            "TAIL_VERB_PHUNG_UNRESOLVED",
+            "UNDEFINED_STAR_GROUP:E_SHA"
+          ]
+        },
+        {
+          "cell": "van_khuc:phu_the",
+          "unitIds": [
+            "P2:van_khuc:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPCTX-S4-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_RELATION_SCOPE",
+            "HAO_KY_IDENTITY",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "XIANG_SHENG_OPERAND"
+          ]
+        },
+        {
+          "cell": "van_khuc:quan_loc",
+          "unitIds": [
+            "P2:van_khuc:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3C_PARTIAL_EXT_5",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_RELATION_SCOPE",
+            "OD-P3-COSTARS"
+          ]
+        },
+        {
+          "cell": "van_khuc:tai_bach",
+          "unitIds": [
+            "P2:van_khuc:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "HAO_KY_IDENTITY",
+            "OD-SUP-VERB-HAO-01"
+          ]
+        },
+        {
+          "cell": "van_khuc:tat_ach",
+          "unitIds": [
+            "P2:van_khuc:tat_ach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3C_PARTIAL_EXT_5",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "CLAUSE_ATTACHMENT_OPEN",
+            "OD-SUP-VERB-HAO-01"
+          ]
+        },
+        {
+          "cell": "van_khuc:tu_tuc",
+          "unitIds": [
+            "P2:van_khuc:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "OD-SUP-VERB-HAO-01",
+            "ODD_TOKEN_LUO_TUO"
+          ]
+        },
+        {
+          "cell": "van_xuong:no_boc",
+          "unitIds": [
+            "P2:van_xuong:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "OD-SUPBR-EXT-01",
+            "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
+          ]
+        },
+        {
+          "cell": "van_xuong:phu_mau",
+          "unitIds": [
+            "P2:van_xuong:phu_mau:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUPBR-EXT-01",
+            "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
+          ]
+        },
+        {
+          "cell": "van_xuong:phu_the",
+          "unitIds": [
+            "P2:van_xuong:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "COSTAR_RELATION_SCOPE",
+            "OD-P3-COSTARS",
+            "OD-SUPBR-EXT-01",
+            "VAN_XUONG_XIAN_NO_J2_REFERENT"
+          ]
+        },
+        {
+          "cell": "van_xuong:phuc_duc",
+          "unitIds": [
+            "P2:van_xuong:phuc_duc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TAIL_VERB_NGO_UNRESOLVED",
+            "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+            "VAN_XUONG_XIAN_NO_J2_REFERENT"
+          ]
+        },
+        {
+          "cell": "van_xuong:quan_loc",
+          "unitIds": [
+            "P2:van_xuong:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "MDC-D3/1",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_RELATION_SCOPE",
+            "OD-D3-TUHOA",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "QUYEN_LOC_IDENTITY",
+            "TAIL_VERB_DONG_UNRESOLVED",
+            "TU_HOA_SCHOOL_VARIANT",
+            "VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR"
+          ]
+        },
+        {
+          "cell": "van_xuong:tai_bach",
+          "unitIds": [
+            "P2:van_xuong:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_RELATION_SCOPE",
+            "KONG_IDENTITY_OPEN",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TAIL_VERB_DONG_UNRESOLVED",
+            "VAN_XUONG_XIAN_NO_J2_REFERENT"
+          ]
+        },
+        {
+          "cell": "van_xuong:tu_tuc",
+          "unitIds": [
+            "P2:van_xuong:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-VERB-HAO-01",
+            "QUANTIFIER_GENG_DUO",
+            "TAIL_VERB_HUU_UNRESOLVED"
+          ]
+        }
+      ],
+      "specification": {
+        "domainRules": [
+          "RULE-COSTAR-01: Auspicious co-star pairs evaluate as mutually amplifying when both occupy same palace or tam phương tứ chính.",
+          "RULE-COSTAR-02: Single isolated auspicious star without companion evaluates under SUP-SOLO predicate.",
+          "RULE-COSTAR-03: Địa Không and Địa Kiếp evaluate under GEOMETRIC_DIA_KIEP_INVARIANT respecting palace distance contracts.",
+          "RULE-COSTAR-04: Compound couplet palaces (Tài-Phúc, Điền-Trạch) resolve via disjunctive couplet scope OD-SUP-J3-COMPOUND-PALACE-01.",
+          "RULE-COSTAR-05: Malefic co-star meetings with Major Stars (Phá Quân, Tử Phủ Vũ) evaluate via bounded tail scopes."
+        ],
+        "requiredDecisions": [
+          "OD-Q1-COSTAR-01 (COSTAR_MAJOR_AND_TAIL_SCOPE)",
+          "OD-P3-COSTARS",
+          "GEOMETRIC_DIA_KIEP_INVARIANT",
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ]
+      }
+    },
+    "CLUSTER_EXTENDED_BRIGHTNESS": {
+      "clusterId": "CLUSTER_EXTENDED_BRIGHTNESS",
+      "clusterName": "Extended Brightness & Branch Degradation Formations (26 cells)",
+      "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+      "targetScope": "OD-SUPBR-EXT-01 + OD-SUP-QUANTITY-01",
+      "proposedOwnerDecisionKey": "OD-SUPBR-EXT-01",
+      "rationale": "Resolves brightness and degradation contracts for Hỏa Tinh and Linh Tinh (which lack tabular entries in J2), binding D-1 brightness policy across all 12 earth branches, branch triads, and malefic quantity thresholds.",
+      "cellCount": 26,
+      "atomicUnitCount": 26,
+      "cells": [
+        {
+          "cell": "da_la:huynh_de",
+          "unitIds": [
+            "P2:da_la:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "OD-SUP-QUANTITY-01",
+            "QUANTITY_THRESHOLD"
+          ]
+        },
+        {
+          "cell": "da_la:phu_the",
+          "unitIds": [
+            "P2:da_la:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "COSTAR_RELATION_SCOPE",
+            "OD-P3-COSTARS"
+          ]
+        },
+        {
+          "cell": "da_la:tu_tuc",
+          "unitIds": [
+            "P2:da_la:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "MDC-D3/1",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "HAO_KY_IDENTITY",
+            "MDC-D3/1",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01",
+            "OPPOSITE_PALACE_QUANTITY_THRESHOLD",
+            "SHA_CHONG_SCOPE"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:huynh_de",
+          "unitIds": [
+            "P2:hoa_tinh:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "LIEM_SAT_PHA_LINH_COHOST",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TAIL_VERB_PHUNG_AND_HUU"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:menh",
+          "unitIds": [
+            "P2:hoa_tinh:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "BIRTH_REGION_DONG_NAM_XI_BEI",
+            "BIRTH_YEAR_TRIAD_J2_480",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "COSTAR_THAM_LANG_KINH_DUONG",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:no_boc",
+          "unitIds": [
+            "P2:hoa_tinh:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3C_PARTIAL_EXT_5",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:phu_the",
+          "unitIds": [
+            "P2:hoa_tinh:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:tai_bach",
+          "unitIds": [
+            "P2:hoa_tinh:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:tat_ach",
+          "unitIds": [
+            "P2:hoa_tinh:tat_ach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "COSTAR_KINH_DUONG",
+            "COSTAR_MAJOR_THIEN_CO"
+          ]
+        },
+        {
+          "cell": "hoa_tinh:tu_tuc",
+          "unitIds": [
+            "P2:hoa_tinh:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "TAIL_VERB_PHUNG_DONG"
+          ]
+        },
+        {
+          "cell": "kinh_duong:huynh_de",
+          "unitIds": [
+            "P2:kinh_duong:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "OD-SUP-QUANTITY-01",
+            "QUANTITY_THRESHOLD"
+          ]
+        },
+        {
+          "cell": "kinh_duong:menh",
+          "unitIds": [
+            "P2:kinh_duong:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "BIRTH_YEAR_BRANCH_SI_MU",
+            "COSTAR_RELATION_SCOPE",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "THAN_SCOPE_SHEN_MING",
+            "UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG"
+          ]
+        },
+        {
+          "cell": "kinh_duong:phu_mau",
+          "unitIds": [
+            "P2:kinh_duong:phu_mau:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-VERB-HAO-01",
+            "QUANTITY_THRESHOLD"
+          ]
+        },
+        {
+          "cell": "kinh_duong:phu_the",
+          "unitIds": [
+            "P2:kinh_duong:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "COSTAR_RELATION_SCOPE",
+            "OD-P3-COSTARS"
+          ]
+        },
+        {
+          "cell": "kinh_duong:phuc_duc",
+          "unitIds": [
+            "P2:kinh_duong:phuc_duc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "OD-SUP-VERB-HAO-01",
+            "TAIL_VERB_DAC_DONG"
+          ]
+        },
+        {
+          "cell": "kinh_duong:tu_tuc",
+          "unitIds": [
+            "P2:kinh_duong:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "MDC-D3/1",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPBR/1#SUP-BR",
+            "HAO_KY_IDENTITY",
+            "MDC-D3/1",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01",
+            "OPPOSITE_PALACE_QUANTITY_THRESHOLD",
+            "SHA_CHONG_SCOPE"
+          ]
+        },
+        {
+          "cell": "linh_tinh:dien_trach",
+          "unitIds": [
+            "P2:linh_tinh:dien_trach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3C_PARTIAL_EXT_5",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:huynh_de",
+          "unitIds": [
+            "P2:linh_tinh:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3C_PARTIAL_EXT_5",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01",
+            "OD-SUPCTX-S4-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "MDC-SUPCTX/1#SUP-XIANGSHENG",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:menh",
+          "unitIds": [
+            "P2:linh_tinh:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "BIRTH_REGION_DONG_NAM_XI_BEI",
+            "BIRTH_YEAR_TRIAD_YIN_WU_XU",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "COSTAR_THAM_VU_TU_PHU_TA_HUU",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:no_boc",
+          "unitIds": [
+            "P2:linh_tinh:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "HAO_KY_IDENTITY",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:phu_the",
+          "unitIds": [
+            "P2:linh_tinh:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPGRP/1#SUP-GRP",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:quan_loc",
+          "unitIds": [
+            "P2:linh_tinh:quan_loc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:tai_bach",
+          "unitIds": [
+            "P2:linh_tinh:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "OD-SUPBR-EXT-01"
+          ]
+        },
+        {
+          "cell": "linh_tinh:tat_ach",
+          "unitIds": [
+            "P2:linh_tinh:tat_ach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-P3-COSTARS"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "CORRUPT_PAIR_TOKEN_YANG_LING_VS_YANG_TUO",
+            "COSTAR_KINH_DUONG"
+          ]
+        },
+        {
+          "cell": "linh_tinh:thien_di",
+          "unitIds": [
+            "P2:linh_tinh:thien_di:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-VERB-HAO-01",
+            "TAIL_VERB_HUU_DONG"
+          ]
+        },
+        {
+          "cell": "linh_tinh:tu_tuc",
+          "unitIds": [
+            "P2:linh_tinh:tu_tuc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-QUANTITY-01",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-SOLO",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "BRIGHTNESS_NO_J2_TABLE:LINH_TINH",
+            "DUI_GONG_JI_DUO_THRESHOLD",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ]
+        }
+      ],
+      "specification": {
+        "domainRules": [
+          "RULE-BRIGHT-01: Hỏa Tinh brightness table binds miếu in Dần-Ngọ-Tuất, đắc in Thân-Tý-Thìn, hãm in Hợi-Mão-Mùi and Tỵ-Dậu-Sửu.",
+          "RULE-BRIGHT-02: Linh Tinh brightness table binds miếu in Dần-Ngọ-Tuất, đắc in Thân-Tý-Thìn, hãm in Hợi-Mão-Mùi and Tỵ-Dậu-Sửu.",
+          "RULE-BRIGHT-03: Kình Dương and Đà La non-Tier-1 degradation rules evaluate under birth region and triad predicates.",
+          "RULE-BRIGHT-04: Malefic quantity threshold predicates (OD-SUP-QUANTITY-01) require >= 3 malefic stars in TPTC."
+        ],
+        "requiredDecisions": [
+          "OD-SUPBR-EXT-01",
+          "OD-SUP-QUANTITY-01",
+          "BRIGHTNESS_NO_J2_TABLE:HOA_TINH",
+          "BRIGHTNESS_NO_J2_TABLE:LINH_TINH"
+        ]
+      }
+    },
+    "CLUSTER_SPECIAL_AUXILIARY_AND_VARIANTS": {
+      "clusterId": "CLUSTER_SPECIAL_AUXILIARY_AND_VARIANTS",
+      "clusterName": "Special Auxiliary Stars, Dual-School Variants & Edition Scope (14 cells)",
+      "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139 / P4",
+      "targetScope": "GATE-EDITION-VARIANT-04 + OD-SUPCTX-S4-01",
+      "proposedOwnerDecisionKey": "OD-SPEC-AUX-VAR-01",
+      "rationale": "Preserves classical edition variants (Ming W1 vs Qing J3 polarity splits), multi-palace scopes for female charts (Đào Hoa), Lộc Tồn solo vs Sát tinh conjunctions, and disciplinary auxiliary contracts (Thiên Hình, Thiên Diêu, Kiếp Sát).",
+      "cellCount": 14,
+      "atomicUnitCount": 15,
+      "cells": [
+        {
+          "cell": "dao_hoa:dien_trach",
+          "unitIds": [
+            "P2:dao_hoa:dien_trach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "dao_hoa:phu_the",
+          "unitIds": [
+            "P2:dao_hoa:phu_the:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "dao_hoa:tai_bach",
+          "unitIds": [
+            "P2:dao_hoa:tai_bach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "dao_hoa:tu_tuc",
+          "unitIds": [
+            "P2:dao_hoa:tu_tuc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "kiep_sat:tu_tuc",
+          "unitIds": [
+            "P2:kiep_sat:tu_tuc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "SECTION_PREAMBLE_SHA_JI_IDENTITY",
+            "TAIL_VERB_JIA_CONFLICT"
+          ]
+        },
+        {
+          "cell": "loc_ton:huynh_de",
+          "unitIds": [
+            "P2:loc_ton:huynh_de:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPCTX-S4-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA",
+            "MDC-SUPSET/1#SUP-SISHA",
+            "OD-SUP-VERB-HAO-01",
+            "XIANG_SHENG_OPERAND"
+          ]
+        },
+        {
+          "cell": "loc_ton:menh",
+          "unitIds": [
+            "P2:loc_ton:menh:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "COSTAR_RELATION_SCOPE",
+            "ESSAY_BEFORE_J2_553_SCOPE",
+            "HAO_KY_IDENTITY",
+            "OD-P3-COSTARS",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01",
+            "OPPOSITE_OR_MEETING_SCOPE"
+          ]
+        },
+        {
+          "cell": "loc_ton:no_boc",
+          "unitIds": [
+            "P2:loc_ton:no_boc:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "HAO_KY_COMPOUND",
+            "OD-SUP-VERB-HAO-01"
+          ]
+        },
+        {
+          "cell": "loc_ton:phu_the",
+          "unitIds": [
+            "P2:loc_ton:phu_the:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPCTX-S4-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPCTX/1#SUP-XIANGSHENG",
+            "OD-SUP-VERB-HAO-01",
+            "TRIET_LO_KHONG_VONG",
+            "WUKE_BASE_SEPARATION",
+            "XIANGSHENG_NON_YIN_BRANCHES"
+          ]
+        },
+        {
+          "cell": "loc_ton:tai_bach",
+          "unitIds": [
+            "P2:loc_ton:tai_bach:1"
+          ],
+          "priorityTier": "P3_EXTENDED_J2_COHORT_63_TO_139",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "openOwnerDecisions": [
+            "OD-SUP-TIER1-01 (scope-003)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-JI",
+            "ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU",
+            "HAO_KY_COMPOUND",
+            "OD-SUP-VERB-HAO-01"
+          ]
+        },
+        {
+          "cell": "thien_dieu:phu_the",
+          "unitIds": [
+            "P2:thien_dieu:phu_the:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "SAN_GONG_THIRD_PALACE_PHU_THE_VS_THREE_PALACES_REFERENT"
+          ]
+        },
+        {
+          "cell": "thien_hinh:phu_the",
+          "unitIds": [
+            "P2:thien_hinh:phu_the:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "thien_hinh:tai_bach",
+          "unitIds": [
+            "P2:thien_hinh:tai_bach:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "FEMALE_CHART_MULTI_PALACE_SCOPE",
+            "MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT"
+          ]
+        },
+        {
+          "cell": "thien_hinh:tu_tuc",
+          "unitIds": [
+            "P2:thien_hinh:tu_tuc:1"
+          ],
+          "priorityTier": "P4_CLASSICAL_EXPANSION_W12_W13_Q2_Q4",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "openOwnerDecisions": [
+            "GATE-EDITION-VARIANT-04",
+            "OD-P3-COSTARS",
+            "OD-SUP-TIER1-01 (scope-003)"
+          ],
+          "domainDependencies": [
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "MDC-SUPSET/1#SUP-SHA",
+            "COSTAR_SAT_TINH_AND_CONJUNCTION_HINH_SAT"
+          ]
+        }
+      ],
+      "specification": {
+        "domainRules": [
+          "RULE-VAR-01: Ming W1 vs Qing J3 polarity reversals preserved as dual-school disagreements without synthetic merging.",
+          "RULE-VAR-02: Đào Hoa in female charts evaluates multi-palace scope (Mệnh, Phu, Tử, Nô) with neutral tone per policy.",
+          "RULE-VAR-03: Lộc Tồn solo protects palace; presence of Sát tinh triggers disciplinary confinement predicate.",
+          "RULE-VAR-04: Thiên Hình, Thiên Diêu, and Kiếp Sát evaluate as specialized disciplinary auxiliaries."
+        ],
+        "requiredDecisions": [
+          "GATE-EDITION-VARIANT-04",
+          "OD-SUPCTX-S4-01",
+          "FEMALE_CHART_MULTI_PALACE_SCOPE",
+          "COSTAR_SAT_TINH_AND_CONJUNCTION_HINH_SAT"
+        ]
+      }
+    }
+  },
+  "packageSha256": "bbde19927a776ecc23e3c175a577e79aa35321e4d51a67179ecf7c17fed58822"
+}
