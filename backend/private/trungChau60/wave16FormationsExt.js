@@ -110,6 +110,49 @@ export const WAVE16_SCHOOL_COMPARISON_PROFILES = Object.freeze([
     'VUONG_DINH_CHI',
 ]);
 
+export const WAVE16_TO_CANONICAL_STATE = Object.freeze({
+    DAC_CACH: 'THANH_CACH',
+    PHA_CACH: 'PHA_CACH_BROKEN',
+    BIEN_CACH: 'BIEN_CACH',
+    BINH_THUONG: 'PHA_CACH_CONDITIONAL',
+    KHONG_THANH_CACH: 'KHONG_THANH_CACH',
+    CHUA_XAC_DINH: 'UNRESOLVED',
+});
+
+const VALID_PROFILES_AND_COMPARATIVE = new Set([
+    ...WAVE16_SCHOOL_COMPARISON_PROFILES,
+    'TRUNG_CHAU_COMPARATIVE',
+]);
+
+const ALLOWED_OPTION_KEYS = new Set(['schoolProfile', 'targetAnchor']);
+
+const CHART_SPOOF_KEYS = new Set([
+    'approved', 'authorized', 'authenticated', 'bookVerified', 'approvedForInterpretation',
+    'formulaCheckedAgainstSource', 'promotedToCatalog', 'runtimeActivated', 'temporalRuntimeActivated',
+    'yearlyFortuneProseEmitted', 'd1Active', 'd1Adopted', 'd1BrightnessActive',
+    'd2Active', 'd2Adopted', 'd2StructAdopted', 'd3Active', 'd3TuHoaActive', 'd3NonNatalAuthorized',
+    'd5Active', 'd5Adopted', 'd5BorrowingActive', 'd7Active', 'd7Adopted', 'd7TemporalAdopted',
+    'd8Active', 'd8aActive', 'sp01Active', 'sp01MarkerActive', 'authority',
+    'bypassGates', 'overrideAuthority', 'expertVerified', 'interpretationAllowed',
+    'publication', 'editorialRelease', 'publicExposure', 'sourceAuthentication', 'rights', 'releasePermission', 'conflictHold',
+    'kind', 'mode', 'lanes', 'decisionLanes', 'decisions', 'active', 'simulated', 'adopted', 'override',
+    'phiTinhAuthorized', 'trungChauAdopted', 'activateTemporal',
+    'winner', 'score',
+]);
+
+const INPUT_SNAPSHOT_LIMITS = Object.freeze({
+    nodes: 32768,
+    depth: 24,
+    keys: 2048,
+    string: 65536,
+    allowUndefined: true,
+    truncate: false,
+});
+
+function toCanonicalState(wave16State) {
+    return WAVE16_TO_CANONICAL_STATE[wave16State] ?? 'UNRESOLVED';
+}
+
 const RAW_FORMATION_DEFINITIONS = [
     {
         "formationKey": "WF16-01",
@@ -2963,23 +3006,128 @@ function getTptcStarIds(chart, fnId) {
     return result;
 }
 
+function hasChartSpoofKey(obj) {
+    if (!isPlainRecord(obj)) return false;
+    for (const key of Object.keys(obj)) {
+        if (CHART_SPOOF_KEYS.has(key)) return true;
+    }
+    return false;
+}
+
+function checkWave16CalendarCertainty(chart) {
+    if (chart.calendar !== undefined && chart.calendar !== null) {
+        if (!isPlainRecord(chart.calendar) || chart.calendar.ok === false) {
+            return {
+                ok: false,
+                reasonCodes: ['CALENDAR_UNCERTAIN'],
+                blockingContracts: ['CALENDAR_CERTAINTY'],
+            };
+        }
+        if (chart.calendar.certainty !== undefined && chart.calendar.certainty !== 'COMPUTED') {
+            return {
+                ok: false,
+                reasonCodes: ['CALENDAR_UNCERTAIN'],
+                blockingContracts: ['CALENDAR_CERTAINTY'],
+            };
+        }
+    }
+    if (
+        isPlainRecord(chart.input)
+        && Number.isInteger(chart.input.day)
+        && Number.isInteger(chart.input.month)
+        && Number.isInteger(chart.input.year)
+        && isB3LunarYearUncertain(chart.input)
+    ) {
+        return {
+            ok: false,
+            reasonCodes: ['CALENDAR_UNCERTAIN'],
+            blockingContracts: ['CALENDAR_CERTAINTY'],
+        };
+    }
+    return { ok: true };
+}
+
+function makeWave16FailClosed(def, reasonCodes, blockingContracts = [], errorCode = null) {
+    const cleanReasons = uniqueOrdered(reasonCodes);
+    const cleanContracts = uniqueSorted(blockingContracts);
+    return deepFreeze({
+        schema: WAVE16_FORMATIONS_SCHEMA,
+        formationKey: def?.formationKey ?? null,
+        combinationId: def?.combinationId ?? null,
+        name: def?.name ?? null,
+        definitionDigest: def?.definitionDigest ?? null,
+        sourceDigests: def?.sourceDigests ?? [],
+        schoolProfile: null,
+        state: 'CHUA_XAC_DINH',
+        canonicalState: 'UNRESOLVED',
+        entryHeadMatched: false,
+        activeUpgraders: [],
+        activeBreakers: [],
+        activeRescues: [],
+        transformations: [],
+        rescues: [],
+        blockingContracts: cleanContracts,
+        reasonCodes: cleanReasons,
+        ...(errorCode ? { error: errorCode } : {}),
+        crossSchoolComparison: null,
+        ...WAVE16_GOVERNANCE_LOCKS,
+    });
+}
+
 export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = {}) {
+    const hasExtraArgs = arguments.length > 3;
     const def = resolveDefinition(rawFormationKey);
     if (!def) {
-        return deepFreeze({
-            state: 'CHUA_XAC_DINH',
-            error: 'UNKNOWN_WAVE16_FORMATION',
-            ...WAVE16_GOVERNANCE_LOCKS,
-        });
+        return makeWave16FailClosed(
+            null,
+            hasExtraArgs ? ['CALLER_AUTHORITY_BYPASS_REJECTED', 'UNKNOWN_WAVE16_FORMATION'] : ['UNKNOWN_WAVE16_FORMATION'],
+            [],
+            'UNKNOWN_WAVE16_FORMATION'
+        );
     }
 
-    const chart = rawChart?.normalizedChart ?? rawChart;
-    if (!chart || !Array.isArray(chart.palaces)) {
-        return deepFreeze({
-            state: 'CHUA_XAC_DINH',
-            error: 'INVALID_CHART',
-            ...WAVE16_GOVERNANCE_LOCKS,
-        });
+    const snappedOpts = rawOptions === undefined
+        ? { ok: true, value: {} }
+        : snapshotData(rawOptions, INPUT_SNAPSHOT_LIMITS);
+    if (!snappedOpts.ok || !isPlainRecord(snappedOpts.value)) {
+        return makeWave16FailClosed(
+            def,
+            hasExtraArgs ? ['CALLER_AUTHORITY_BYPASS_REJECTED', 'INVALID_OPTIONS'] : ['INVALID_OPTIONS'],
+            [],
+            'INVALID_OPTIONS'
+        );
+    }
+    const opts = snappedOpts.value;
+    if (hasExtraArgs || Object.keys(opts).some((k) => !ALLOWED_OPTION_KEYS.has(k) || CHART_SPOOF_KEYS.has(k))) {
+        return makeWave16FailClosed(def, ['CALLER_AUTHORITY_BYPASS_REJECTED'], [], 'CALLER_AUTHORITY_BYPASS_REJECTED');
+    }
+
+    const schoolProfile = opts.schoolProfile ?? 'TRUNG_CHAU_COMPARATIVE';
+    if (typeof schoolProfile !== 'string' || !VALID_PROFILES_AND_COMPARATIVE.has(schoolProfile)) {
+        return makeWave16FailClosed(def, ['UNKNOWN_SCHOOL_PROFILE'], [], 'UNKNOWN_SCHOOL_PROFILE');
+    }
+
+    const snappedChart = snapshotData(rawChart, INPUT_SNAPSHOT_LIMITS);
+    if (!snappedChart.ok || !isPlainRecord(snappedChart.value)) {
+        return makeWave16FailClosed(def, ['INVALID_CHART_SNAPSHOT'], [], 'INVALID_CHART');
+    }
+    if (hasChartSpoofKey(snappedChart.value)) {
+        return makeWave16FailClosed(def, ['CALLER_AUTHORITY_BYPASS_REJECTED'], [], 'CALLER_AUTHORITY_BYPASS_REJECTED');
+    }
+
+    const chart = isPlainRecord(snappedChart.value.normalizedChart)
+        ? snappedChart.value.normalizedChart
+        : snappedChart.value;
+    if (!isPlainRecord(chart) || chart.ok === false || !Array.isArray(chart.palaces)) {
+        return makeWave16FailClosed(def, ['INVALID_CHART'], [], 'INVALID_CHART');
+    }
+    if (hasChartSpoofKey(chart)) {
+        return makeWave16FailClosed(def, ['CALLER_AUTHORITY_BYPASS_REJECTED'], [], 'CALLER_AUTHORITY_BYPASS_REJECTED');
+    }
+
+    const calCheck = checkWave16CalendarCertainty(chart);
+    if (!calCheck.ok) {
+        return makeWave16FailClosed(def, calCheck.reasonCodes, calCheck.blockingContracts, 'CALENDAR_UNCERTAIN');
     }
 
     const pMenh = getPalace(chart, 'menh');
@@ -2998,10 +3146,18 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
     const menhBranch = pMenh?.branchName ?? '';
     const menhBranchId = pMenh?.branchId ?? 0;
 
-    let state = 'KHONG_THANH_CACH';
+    let combinedState = 'KHONG_THANH_CACH';
+    const rawByProfile = {
+        NAM_PHAI_W1: 'KHONG_THANH_CACH',
+        LUC_BAN_TRIEU: 'KHONG_THANH_CACH',
+        VUONG_DINH_CHI: 'KHONG_THANH_CACH',
+    };
     const activeBreakers = [];
     const activeUpgraders = [];
     const activeRescues = [];
+    const transformations = [];
+    const blockingContracts = [];
+    const reasonCodes = [];
 
     const key = def.formationKey;
 
@@ -3014,20 +3170,24 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const locMenhDi = (menhStars.includes('loc_ton') && diStars.includes('hoa_loc'))
             || (menhStars.includes('hoa_loc') && diStars.includes('loc_ton'));
 
+        rawByProfile.NAM_PHAI_W1 = locMenh ? (satMenh ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = locMenhDi ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = locTaiQuan ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+
         if (locMenh) {
             if (satMenh) {
                 activeBreakers.push('BRK_LUONG_TRUNG_HOA_CAI');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push('UPG_SONG_LOC_THU_MENH');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         } else if (locTaiQuan) {
             activeUpgraders.push('UPG_SONG_LOC_TAI_QUAN');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         } else if (locMenhDi) {
             activeUpgraders.push('UPG_HOP_LOC_CUNG_LOC_OPPOSITE');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         }
     } else if (key === 'WF16-02') {
         // combo_23: Mệnh Lý Phùng Không
@@ -3037,6 +3197,7 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const hasDiaKhong = menhStars.includes('dia_khong');
         const hasDiaKiep = menhStars.includes('dia_kiep');
         const hasKhongKiep = hasDiaKhong || hasDiaKiep || hasThienKhong;
+        const hasTuanOrTriet = Boolean(pMenh?.isTuan || pMenh?.isTriet);
 
         const tamHopBranches = new Set([menhBranchId, ((menhBranchId + 3) % 12) + 1, ((menhBranchId + 7) % 12) + 1]);
         const tamHopStars = [];
@@ -3050,22 +3211,28 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const isBreakingHit = hasLucSatTamHop && hasHoaKyTamHop;
 
         const hasRestoration = ['ta_phu', 'huu_bat', 'van_xuong', 'van_khuc', 'thien_khoi', 'thien_viet'].some((s) => menhStars.includes(s));
+        const resolveVcdState = () => (isBreakingHit ? 'PHA_CACH' : (hasRestoration ? 'BIEN_CACH' : 'DAC_CACH'));
+
+        rawByProfile.NAM_PHAI_W1 = (isVcd && hasKhongKiep) ? resolveVcdState() : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = (isVcd && (hasKhongKiep || hasTuanOrTriet)) ? resolveVcdState() : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = (hasDiaKhong && hasDiaKiep) ? resolveVcdState() : 'KHONG_THANH_CACH';
 
         if (isVcd && hasKhongKiep) {
             if (isBreakingHit) {
                 activeBreakers.push('BRK_TAM_HOP_SAT_KY');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else if (hasRestoration) {
                 activeRescues.push('RSC_TAM_CAT_OR_TA_HUU_KHOI_VIET');
-                state = 'BIEN_CACH';
+                transformations.push('TRANS_VCD_PHUNG_KHONG_CAT_MITIGATION');
+                combinedState = 'BIEN_CACH';
             } else {
                 activeUpgraders.push('UPG_VCD_PHUNG_KHONG');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         } else if (hasKhongKiep && (hasDiaKhong || hasDiaKiep)) {
             // Modern 108s entry
             activeUpgraders.push('UPG_MODERN_KHONG_KIEP');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         }
     } else if (key === 'WF16-03') {
         // combo_35: Thiên Ất Củng Mệnh / Tọa Quý Hướng Quý
@@ -3075,20 +3242,27 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const vietDi = diStars.includes('thien_viet');
 
         const toaQuyHuongQuy = (khoiMenh && vietDi) || (vietMenh && khoiDi);
+        const bothTptcKhoiViet = menhTptc.includes('thien_khoi') && menhTptc.includes('thien_viet');
         const tptcKhoiViet = menhTptc.includes('thien_khoi') || menhTptc.includes('thien_viet');
         const satMenh = menhStars.includes('hoa_ky') || menhStars.includes('kinh_duong') || menhStars.includes('da_la');
+
+        rawByProfile.NAM_PHAI_W1 = toaQuyHuongQuy ? (satMenh ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = bothTptcKhoiViet ? (satMenh ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = toaQuyHuongQuy
+            ? (satMenh ? 'PHA_CACH' : 'DAC_CACH')
+            : (tptcKhoiViet && (khoiMenh || vietMenh) ? 'DAC_CACH' : 'KHONG_THANH_CACH');
 
         if (toaQuyHuongQuy) {
             if (satMenh) {
                 activeBreakers.push('BRK_SAT_KY_AGGRAVATION');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push('UPG_TOA_QUY_HUONG_QUY');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         } else if (tptcKhoiViet && (khoiMenh || vietMenh)) {
             activeUpgraders.push('UPG_MODERN_TPTC_KHOI_VIET');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         }
     } else if (key === 'WF16-04') {
         // combo_37: Văn Tinh Củng Mệnh
@@ -3101,18 +3275,28 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
             || menhStars.includes('dia_kiep');
         const satTptc = menhTptc.some((s) => ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'].includes(s));
 
+        rawByProfile.NAM_PHAI_W1 = hasXuongKhuc
+            ? (satMenh ? 'PHA_CACH' : ((hasKhoa || hasKhoiViet || !satTptc) ? 'DAC_CACH' : 'PHA_CACH'))
+            : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = (hasXuongKhuc && hasKhoa)
+            ? (satMenh ? 'PHA_CACH' : 'DAC_CACH')
+            : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = (hasXuongKhuc && hasKhoiViet)
+            ? (satMenh ? 'PHA_CACH' : 'DAC_CACH')
+            : 'KHONG_THANH_CACH';
+
         if (hasXuongKhuc) {
             if (satMenh) {
                 activeBreakers.push('BRK_SAT_IN_MENH');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else if (hasKhoa || hasKhoiViet || !satTptc) {
                 if (hasKhoa) activeUpgraders.push('UPG_VAN_KHOA_CUNG_CHIEU');
                 else if (hasKhoiViet) activeUpgraders.push('UPG_XUONG_KHUC_KHOI_VIET');
                 else activeUpgraders.push('UPG_XUONG_KHUC_TPTC');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             } else {
                 activeBreakers.push('BRK_SAT_IN_TPTC');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             }
         }
     } else if (key === 'WF16-05') {
@@ -3123,22 +3307,32 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const hasHoaTinh = menhStars.includes('hoa_tinh');
         const hasSatKy = menhStars.includes('dia_kiep') || menhStars.includes('dia_khong') || menhStars.includes('hoa_ky');
 
+        rawByProfile.NAM_PHAI_W1 = (hasKinhDuong && isTuMo)
+            ? (hasSatKy ? 'PHA_CACH' : 'DAC_CACH')
+            : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = (hasKinhDuong && isNgo)
+            ? (menhStars.includes('hoa_ky') ? 'PHA_CACH' : 'DAC_CACH')
+            : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = (hasKinhDuong && isNgo)
+            ? 'PHA_CACH'
+            : ((hasKinhDuong && isTuMo) ? (hasSatKy ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH');
+
         if (hasKinhDuong && isTuMo) {
             if (hasSatKy) {
                 activeBreakers.push('BRK_SAT_KY_AGGRAVATION');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 if (hasHoaTinh) activeUpgraders.push('UPG_DUONG_HOA_TUMO');
                 else activeUpgraders.push('UPG_KINH_DUONG_NHAP_MIEU_TUMO');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         } else if (hasKinhDuong && isNgo) {
             if (menhStars.includes('hoa_ky')) {
                 activeBreakers.push('BRK_MA_DAU_DOI_TIEN_KY');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push('UPG_MA_DAU_DOI_TIEN_NGO');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         }
     } else if (key === 'WF16-06') {
@@ -3147,9 +3341,13 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const hasMoon = tatStars.includes('thai_am');
         const hasKhongKiep = tatStars.includes('dia_khong') || tatStars.includes('dia_kiep');
 
+        rawByProfile.NAM_PHAI_W1 = ((hasSun || hasMoon) && hasKhongKiep) ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = ((hasSun && hasMoon) && hasKhongKiep) ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = ((hasSun || hasMoon) && hasKhongKiep) ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+
         if ((hasSun || hasMoon) && hasKhongKiep) {
             activeUpgraders.push(hasSun && hasMoon ? 'UPG_BOTH_LUMINARIES_TAT_ACH' : 'UPG_SINGLE_LUMINARY_TAT_ACH');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         }
     } else if (key === 'WF16-07') {
         // combo_46: Khúc Ám Đồng Cung
@@ -3167,12 +3365,17 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
             const s = coHostPalace.stars.map((x) => x.starId);
             const isNgoTuat = ['Ngọ', 'Tuất'].includes(coHostPalace.branchName);
             const hasKinhDa = s.includes('kinh_duong') || s.includes('da_la');
+            const palaceState = (isNgoTuat && hasKinhDa) ? 'PHA_CACH' : 'DAC_CACH';
+            rawByProfile.NAM_PHAI_W1 = palaceState;
+            rawByProfile.LUC_BAN_TRIEU = coHostPalace.functionId === 'menh' ? palaceState : 'KHONG_THANH_CACH';
+            rawByProfile.VUONG_DINH_CHI = palaceState;
+
             if (isNgoTuat && hasKinhDa) {
                 activeBreakers.push('BRK_NGO_TUAT_HAM_KINH_DA');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push('UPG_KHUC_AM_DONG_CUNG');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         }
     } else if (key === 'WF16-08') {
@@ -3181,17 +3384,24 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const isTyHoi = ['Tị', 'Hợi'].includes(menhBranch);
         const isDau = menhBranch === 'Dậu';
         const isSuu = menhBranch === 'Sửu';
+        const hasAdverse = menhStars.includes('dia_kiep') || menhStars.includes('hoa_ky');
+
+        rawByProfile.NAM_PHAI_W1 = (hasThienCo && isTyHoi) ? (hasAdverse ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = (hasThienCo && (menhBranch === 'Tị' || isDau))
+            ? (hasAdverse ? 'PHA_CACH' : 'DAC_CACH')
+            : ((hasThienCo && isSuu && menhStars.includes('dia_kiep')) ? 'PHA_CACH' : 'KHONG_THANH_CACH');
+        rawByProfile.VUONG_DINH_CHI = (hasThienCo && isTyHoi) ? (hasAdverse ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
 
         if (hasThienCo) {
             if (isTyHoi && !menhStars.includes('dia_kiep') && !menhStars.includes('hoa_ky')) {
                 activeUpgraders.push('UPG_THIEN_CO_TY_HOI');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             } else if (isDau) {
                 activeUpgraders.push('UPG_CO_DAU_PHUNG');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             } else if (isSuu && menhStars.includes('dia_kiep')) {
                 activeBreakers.push('BRK_SAT_KY_HA_CUC');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             }
         }
     } else if (key === 'WF16-09') {
@@ -3199,42 +3409,71 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const hasLiemSatMenh = menhStars.includes('liem_trinh') && menhStars.includes('that_sat');
         const hasLiemDi = diStars.includes('liem_trinh') && (diStars.includes('dai_hao') || diStars.includes('tieu_hao'));
 
+        rawByProfile.NAM_PHAI_W1 = hasLiemSatMenh ? (menhStars.includes('hoa_ky') ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = hasLiemDi ? 'DAC_CACH' : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = hasLiemSatMenh
+            ? (menhStars.includes('hoa_ky') ? 'PHA_CACH' : 'DAC_CACH')
+            : (hasLiemDi ? 'DAC_CACH' : 'KHONG_THANH_CACH');
+
         if (hasLiemSatMenh) {
             if (menhStars.includes('hoa_ky')) {
                 activeBreakers.push('BRK_LIEM_SAT_HOA_KY');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push('UPG_LO_THUONG_MAI_THI_MENH');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         } else if (hasLiemDi) {
             activeUpgraders.push('UPG_LIEM_HAO_THIEN_DI');
-            state = 'DAC_CACH';
+            combinedState = 'DAC_CACH';
         }
     } else if (key === 'WF16-10') {
         // combo_62: Đồng Lương Tỵ Hợi
         const isTyHoi = ['Tị', 'Hợi'].includes(menhBranch);
         const clause1 = isTyHoi && menhStars.includes('thien_dong') && diStars.includes('thien_luong');
         const clause2 = isTyHoi && menhStars.includes('thien_luong') && diStars.includes('thien_dong');
+        const luongNguyet = isTyHoi && (
+            (menhStars.includes('thien_luong') && diStars.includes('thai_am'))
+            || (menhStars.includes('thai_am') && diStars.includes('thien_luong'))
+        );
+        const hasHinhKySat = menhTptc.includes('thien_hinh')
+            || menhTptc.includes('hoa_ky')
+            || menhTptc.includes('kinh_duong')
+            || menhTptc.includes('da_la')
+            || menhTptc.includes('hoa_tinh')
+            || menhTptc.includes('linh_tinh')
+            || menhTptc.includes('dia_khong')
+            || menhTptc.includes('dia_kiep');
+
+        rawByProfile.NAM_PHAI_W1 = (clause1 || clause2) ? (hasHinhKySat ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.LUC_BAN_TRIEU = luongNguyet ? (hasHinhKySat ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
+        rawByProfile.VUONG_DINH_CHI = (clause1 || clause2) ? (hasHinhKySat ? 'PHA_CACH' : 'DAC_CACH') : 'KHONG_THANH_CACH';
 
         if (clause1 || clause2) {
-            const hasHinhKySat = menhTptc.includes('thien_hinh')
-                || menhTptc.includes('hoa_ky')
-                || menhTptc.includes('kinh_duong')
-                || menhTptc.includes('da_la')
-                || menhTptc.includes('hoa_tinh')
-                || menhTptc.includes('linh_tinh')
-                || menhTptc.includes('dia_khong')
-                || menhTptc.includes('dia_kiep');
             if (hasHinhKySat) {
                 activeBreakers.push('BRK_HINH_KY_SAT_AGGRAVATION');
-                state = 'PHA_CACH';
+                combinedState = 'PHA_CACH';
             } else {
                 activeUpgraders.push(clause1 ? 'UPG_DONG_MENH_LUONG_OPP' : 'UPG_LUONG_MENH_DONG_OPP');
-                state = 'DAC_CACH';
+                combinedState = 'DAC_CACH';
             }
         }
     }
+
+    const byProfileCanonical = {
+        NAM_PHAI_W1: toCanonicalState(rawByProfile.NAM_PHAI_W1),
+        LUC_BAN_TRIEU: toCanonicalState(rawByProfile.LUC_BAN_TRIEU),
+        VUONG_DINH_CHI: toCanonicalState(rawByProfile.VUONG_DINH_CHI),
+    };
+    const unanimous = new Set(Object.values(byProfileCanonical)).size === 1;
+    if (!unanimous) {
+        reasonCodes.push('CROSS_SCHOOL_DISAGREEMENT_PRESERVED');
+    }
+
+    const state = schoolProfile === 'TRUNG_CHAU_COMPARATIVE'
+        ? combinedState
+        : rawByProfile[schoolProfile];
+    const canonicalState = toCanonicalState(state);
 
     return deepFreeze({
         schema: WAVE16_FORMATIONS_SCHEMA,
@@ -3243,27 +3482,62 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         name: def.name,
         definitionDigest: def.definitionDigest,
         sourceDigests: def.sourceDigests,
+        schoolProfile,
         state,
-        entryHeadMatched: state !== 'KHONG_THANH_CACH',
+        canonicalState,
+        entryHeadMatched: state !== 'KHONG_THANH_CACH' && state !== 'CHUA_XAC_DINH',
         activeUpgraders,
         activeBreakers,
         activeRescues,
+        transformations,
+        rescues: [...activeRescues],
+        blockingContracts: uniqueSorted(blockingContracts),
+        reasonCodes: uniqueOrdered(reasonCodes),
         crossSchoolComparison: {
-            unanimous: true,
+            unanimous,
             winnerSelected: null,
+            byProfile: byProfileCanonical,
+            rawStateByProfile: rawByProfile,
             divergences: def.crossSchoolDivergences,
+            crossSchoolDivergences: def.crossSchoolDivergences,
         },
         ...WAVE16_GOVERNANCE_LOCKS,
     });
 }
 
 export function evaluateAllWave16Formations(rawChart, rawOptions = {}) {
+    if (arguments.length > 2) {
+        return deepFreeze({
+            schema: 'b3.private.trung-chau-wave16-batch/1',
+            ok: false,
+            reasonCodes: ['CALLER_AUTHORITY_BYPASS_REJECTED'],
+            results: {},
+            count: 0,
+            ...WAVE16_GOVERNANCE_LOCKS,
+        });
+    }
     const results = {};
     for (const def of WAVE16_FORMATION_CATALOG) {
         results[def.formationKey] = evaluateWave16Formation(rawChart, def.formationKey, rawOptions);
     }
+    const values = Object.values(results);
+    const batchOk = values.every(
+        (r) => !r.reasonCodes?.includes('INVALID_CHART')
+            && !r.reasonCodes?.includes('INVALID_CHART_SNAPSHOT')
+            && !r.reasonCodes?.includes('INVALID_OPTIONS')
+            && !r.reasonCodes?.includes('CALLER_AUTHORITY_BYPASS_REJECTED')
+            && !r.reasonCodes?.includes('CALENDAR_UNCERTAIN')
+            && !r.reasonCodes?.includes('UNKNOWN_SCHOOL_PROFILE')
+    );
     return deepFreeze({
         schema: 'b3.private.trung-chau-wave16-batch/1',
+        ok: batchOk,
+        ...(!batchOk
+            ? {
+                reasonCode: values[0]?.reasonCodes?.[0] ?? null,
+                reasonCodes: values[0]?.reasonCodes ?? [],
+            }
+            : {}),
         results,
         count: WAVE16_FORMATION_CATALOG.length,
         ...WAVE16_GOVERNANCE_LOCKS,

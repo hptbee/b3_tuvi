@@ -72,6 +72,7 @@ import {
     evaluateTrungChauFormationState,
     compareLucVuongVariantsOnChart,
     compareAll12PalacesVcdVirtual,
+    evaluateAllPrivateExtendedFormations,
 } from '../trungChau60/index.js';
 
 import {
@@ -1171,6 +1172,7 @@ function evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId) {
     // and Lục Bân Triệu vs Vương Đình Chi 6-state formation conditions across all 12 palaces.
     const starSystems = hubResult.sections?.trungChau60?.data?.starSystems ?? evaluateAll12PalaceStarSystems(chart);
     const orbit = hubResult.sections?.trungChau60?.data?.orbit ?? identifyChartOrbit(chart);
+    const extendedFormations = hubResult.sections?.trungChau60?.data?.extendedFormations ?? evaluateAllPrivateExtendedFormations(chart);
     const vcdVirtual = compareAll12PalacesVcdVirtual(chart);
 
     const trungChauFormationStatesByPalace = {};
@@ -1264,6 +1266,7 @@ function evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId) {
         authCtx,
         starSystems,
         orbit,
+        extendedFormations,
         vcdVirtual,
         trungChauFormationStatesByPalace,
         formationsV3ExtBatch,
@@ -1381,11 +1384,13 @@ function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileI
             orbit: extWave4.orbit,
             vcdVirtual: extWave4.vcdVirtual,
             formationStatesByPalace: extWave4.trungChauFormationStatesByPalace,
+            extendedFormations: extWave4.extendedFormations,
             governance: TRUNG_CHAU_GOVERNANCE_LOCKS,
             publication: 'WITHHELD',
             interpretationAllowed: false,
             promotedToApprovedClaim: false,
         },
+        extendedFormations: extWave4.extendedFormations,
         phiTinh: {
             hubSection: hubResult.sections.phiTinh,
             palaceStems: extWave4.palaceStems,
@@ -2454,7 +2459,7 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         if (!syn || syn.schema !== RELEASED_SYNTHESIS_SCHEMA || syn.ok !== true) {
             violations.push('INVALID_RELEASED_SYNTHESIS_PAYLOAD');
         } else {
-            const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity'];
+            const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations'];
             for (const k of forbiddenExperimentalKeys) {
                 if (Object.hasOwn(syn, k) || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))) {
                     violations.push(`EXPERIMENTAL_KEY_LEAKED_INTO_RELEASED_SYNTHESIS:${k}`);

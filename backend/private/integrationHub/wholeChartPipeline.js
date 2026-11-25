@@ -53,6 +53,7 @@ import {
     evaluateTrungChauFormationState,
     compareLucVuongVariantsOnChart,
     compareAll12PalacesVcdVirtual,
+    evaluateAllPrivateExtendedFormations,
 } from '../trungChau60/index.js';
 
 import {
@@ -1376,10 +1377,49 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
             || f.matchedAnchors.length > 0
     );
 
+    // Unified Wave-12 (12) + Wave-16 (10) = 22 private extended formations, gated on d2Struct
+    const rawExtendedFormations = evaluateAllPrivateExtendedFormations(chart);
+    const gatedExtendedEntries = rawExtendedFormations.entries.map((entry) => ({
+        ...entry,
+        d2GateStatus,
+        authorizedStatus: d2Active ? entry.canonicalState : 'UNRESOLVED',
+        authorizedReasonCodes: d2Active
+            ? [...entry.reasonCodes]
+            : [...new Set(['D2_NOT_ADOPTED', ...entry.reasonCodes])],
+        traceClassification: d2Active ? 'D2_AUTHORIZED_OR_SIMULATED_TRACE' : 'UNADOPTED_STRUCTURAL_TRACE_ONLY',
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        publicExposure: false,
+    }));
+    const extendedFormations = {
+        schema: rawExtendedFormations.schema,
+        ok: rawExtendedFormations.ok,
+        d2GateStatus,
+        authorizedStatus: d2Active
+            ? (authority.d2Struct === 'SIMULATED_INERT' ? 'SIMULATED_INERT' : 'EVALUATED')
+            : 'UNRESOLVED',
+        reasonCode: d2Active ? rawExtendedFormations.reasonCode : 'D2_NOT_ADOPTED',
+        coverage: rawExtendedFormations.coverage,
+        totalEvaluated: gatedExtendedEntries.length,
+        wave12Count: rawExtendedFormations.wave12Count,
+        wave16Count: rawExtendedFormations.wave16Count,
+        countsByCanonicalState: rawExtendedFormations.countsByCanonicalState,
+        entries: gatedExtendedEntries,
+        byFormationKey: Object.fromEntries(gatedExtendedEntries.map((e) => [e.formationKey, e])),
+        byCombinationId: Object.fromEntries(gatedExtendedEntries.map((e) => [e.combinationId, e])),
+        publication: 'WITHHELD',
+        editorialRelease: 'WITHHELD',
+        interpretationAllowed: false,
+        publicExposure: false,
+        netting: false,
+        winner: null,
+    };
+
     return deepFreeze({
         layerId: 'LAYER_2_TRUNG_CHAU_60_AND_FORMATION_AST',
         title: 'Trung Châu 60 Systems & Formation AST',
-        ok: Boolean(orbit.ok && starSystems.ok && v1Batch.valid && v3ExtBatch.valid),
+        ok: Boolean(orbit.ok && starSystems.ok && v1Batch.valid && v3ExtBatch.valid && extendedFormations.ok),
         status: d2Active && d5Active ? 'EVALUATED' : 'GATED_STRUCTURAL_TRACE',
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
@@ -1409,7 +1449,9 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
             rescues: allTrungChauRescues,
             transformations: allTrungChauTransforms,
             catalysts: allTrungChauCatalysts,
+            extendedFormations,
         },
+        extendedFormations,
         formationsAst: {
             governanceLocks: GOVERNANCE_LOCKS_V3_EXT,
             schoolProfileId: schoolProfileInfo.v3ExtProfileId,
@@ -2185,6 +2227,34 @@ function evaluateLayer4EvidenceIntegration({
     const trungChauBreakers = layer2.trungChau60.breakers;
     const trungChauRescues = layer2.trungChau60.rescues;
     const trungChauCatalysts = layer2.trungChau60.catalysts;
+    const extendedEntries = layer2.extendedFormations?.entries ?? [];
+    const extendedFormationBreakers = extendedEntries
+        .filter((e) => (e.activeBreakers?.length ?? 0) > 0)
+        .map((e) => Object.freeze({
+            formationKey: e.formationKey,
+            combinationId: e.combinationId,
+            wave: e.wave,
+            canonicalState: e.canonicalState,
+            activeBreakers: Object.freeze([...e.activeBreakers]),
+        }));
+    const extendedFormationRescues = extendedEntries
+        .filter((e) => (e.rescues?.length ?? 0) > 0)
+        .map((e) => Object.freeze({
+            formationKey: e.formationKey,
+            combinationId: e.combinationId,
+            wave: e.wave,
+            canonicalState: e.canonicalState,
+            rescues: Object.freeze([...e.rescues]),
+        }));
+    const extendedFormationTransformations = extendedEntries
+        .filter((e) => (e.transformations?.length ?? 0) > 0)
+        .map((e) => Object.freeze({
+            formationKey: e.formationKey,
+            combinationId: e.combinationId,
+            wave: e.wave,
+            canonicalState: e.canonicalState,
+            transformations: Object.freeze([...e.transformations]),
+        }));
 
     const catalystPalaceSet = new Set(trungChauCatalysts.map((c) => c.functionId));
     const breakerPalaceSet = new Set(trungChauBreakers.map((b) => b.functionId));
@@ -2198,6 +2268,9 @@ function evaluateLayer4EvidenceIntegration({
         trungChauBreakers: Object.freeze(trungChauBreakers),
         trungChauRescues: Object.freeze(trungChauRescues),
         trungChauTransformations: Object.freeze(layer2.trungChau60.transformations),
+        extendedFormationBreakers: Object.freeze(extendedFormationBreakers),
+        extendedFormationRescues: Object.freeze(extendedFormationRescues),
+        extendedFormationTransformations: Object.freeze(extendedFormationTransformations),
         oppositePolarityCoexistence: Object.freeze({
             netting: false,
             winner: null,
@@ -2215,6 +2288,16 @@ function evaluateLayer4EvidenceIntegration({
     const supportingPlacementsBySchool = compareSupportingPlacementsBySchool(chart);
     const temporalRulesBySchool = compareTemporalRulesBySchool(chart);
     const lucVuongMenh = layer2.trungChau60.menhComparison;
+    const extendedDivergentEntries = extendedEntries
+        .filter((e) => e.crossSchoolComparison && e.crossSchoolComparison.unanimous === false)
+        .map((e) => Object.freeze({
+            formationKey: e.formationKey,
+            combinationId: e.combinationId,
+            wave: e.wave,
+            canonicalState: e.canonicalState,
+            byProfile: e.crossSchoolComparison.byProfile,
+            winnerSelected: null,
+        }));
 
     const schoolSpecificDisagreements = Object.freeze({
         governanceLocks: COMPARATIVE_GOVERNANCE_LOCKS,
@@ -2230,6 +2313,14 @@ function evaluateLayer4EvidenceIntegration({
             menh: lucVuongMenh,
             byPalace: layer2.trungChau60.lucVuongComparisonsByPalace,
         }),
+        extendedFormations: Object.freeze({
+            totalEvaluated: extendedEntries.length,
+            divergentCount: extendedDivergentEntries.length,
+            unanimousCount: extendedEntries.length - extendedDivergentEntries.length,
+            winnerSelected: null,
+            netting: false,
+            divergentEntries: Object.freeze(extendedDivergentEntries),
+        }),
     });
 
     // 6. sourceAndDecisionReferences
@@ -2241,6 +2332,9 @@ function evaluateLayer4EvidenceIntegration({
     // 8. unresolvedAndWithheldStatus
     const unresolvedFormationCount = matchedFormationsAndPredicates.filter(
         (f) => f.authorizedStatus === 'UNRESOLVED'
+    ).length;
+    const unresolvedExtendedFormationCount = extendedEntries.filter(
+        (e) => e.authorizedStatus === 'UNRESOLVED' || e.canonicalState === 'UNRESOLVED'
     ).length;
     const unresolvedTrungChauCount = Object.values(layer2.trungChau60.palaceStates).filter(
         (s) => s.state === 'UNRESOLVED'
@@ -2259,8 +2353,13 @@ function evaluateLayer4EvidenceIntegration({
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
         interpretationAllowed: false,
-        unresolvedCount: unresolvedFormationCount + unresolvedTrungChauCount + unresolvedPhiHoaCount + missingPrerequisites.length,
+        unresolvedCount: unresolvedFormationCount
+            + unresolvedExtendedFormationCount
+            + unresolvedTrungChauCount
+            + unresolvedPhiHoaCount
+            + missingPrerequisites.length,
         unresolvedFormationCount,
+        unresolvedExtendedFormationCount,
         unresolvedTrungChauCount,
         unresolvedPhiHoaCount,
         missingPrerequisiteCount: missingPrerequisites.length,
