@@ -1,5 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, symlinkSync, unlinkSync, rmSync, lstatSync, realpathSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative, isAbsolute } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
     FD_P3_28_PILOT_VERSION,
@@ -19,6 +23,7 @@ import {
     FD_P3_28_PILOT_WITNESSES,
     FD_P3_28_WITNESS_CATALOG,
     inspectFdP328PilotArtifacts,
+    inspectFdP328TrustRootCoverage,
     evaluateFdP328OnChart,
     evaluateP3PilotStructuralMatch,
     verifyFdP328PublicPrivateParity,
@@ -758,7 +763,8 @@ test('W6-WS04.5: Dimension 6 (Classical Polarity & Editorial Integrity) and Dime
 
     // Dimension 7
     assert.equal(dim7.ok, true);
-    assert.equal(dim7.trustRootsRegistersPilotReadiness, false);
+    assert.equal(dim7.manifestValid, true);
+    assert.equal(dim7.trustRootsRegistersPilotReadiness, true);
     assert.equal(dim7.trustRootsRegistersAuthoredCandidate, false);
     assert.equal(dim7.observationCount, 3);
     assert.equal(parity.handoffObservations.length, 3);
@@ -774,7 +780,7 @@ test('W6-WS04.5: Dimension 6 (Classical Polarity & Editorial Integrity) and Dime
         parity.handoffObservations.some(
             (o) =>
                 o.category === 'TRUST_ROOTS_REGISTRATION_READINESS'
-                && o.p3FormationPilotReadinessRegistered === false
+                && o.p3FormationPilotReadinessRegistered === true
         )
     );
 
@@ -796,5 +802,59 @@ test('W6-WS04.5: Dimension 6 (Classical Polarity & Editorial Integrity) and Dime
     assert.equal(spoofParity.claimRejected, true);
     assert.equal(spoofParity.interpretationAllowed, false);
     assert.equal(spoofParity.publicExposure, false);
+});
+
+test('trust-root diagnostic rejects missing and malformed manifests and honors exact path coverage', () => {
+    const file = 'backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
+    const manifest = (roots) => JSON.stringify({ schema: 'b3.trust-roots/1', roots });
+    for (const input of [undefined, '', '{}', '{bad', manifest([])]) {
+        assert.deepEqual(inspectFdP328TrustRootCoverage(input), {
+            manifestValid: false, trustRootsRegistersPilotReadiness: false, trustRootsRegistersAuthoredCandidate: false,
+        });
+    }
+    const lookalike = inspectFdP328TrustRootCoverage(manifest([{ path: `${file}.other`, kind: 'file' }]));
+    assert.equal(lookalike.manifestValid, true);
+    assert.equal(lookalike.trustRootsRegistersPilotReadiness, false);
+    const missing = inspectFdP328TrustRootCoverage(manifest([{ path: 'unrelated/', kind: 'dir' }]));
+    assert.equal(missing.manifestValid, true);
+    assert.equal(missing.trustRootsRegistersPilotReadiness, false);
+    const fileRoot = inspectFdP328TrustRootCoverage(manifest([{ path: file, kind: 'file' }]));
+    assert.equal(fileRoot.trustRootsRegistersPilotReadiness, true);
+    const directoryRoot = inspectFdP328TrustRootCoverage(manifest([{ path: 'backend/src/knowledge/semantics/interpretationV3/', kind: 'dir' }]));
+    assert.equal(directoryRoot.trustRootsRegistersPilotReadiness, true);
+    const candidateRoot = inspectFdP328TrustRootCoverage(manifest([{ path: FD_P3_28_AUTHORED_PACKAGE_PATH, kind: 'file' }]));
+    assert.equal(candidateRoot.trustRootsRegistersAuthoredCandidate, true);
+    assert.equal(candidateRoot.trustRootsRegistersPilotReadiness, false);
+});
+
+test('parity fails closed when the working-tree trust manifest is missing', (t) => {
+    const root = mkdtempSync(join(tmpdir(), 'b3-fd28-manifest-'));
+    const linked = [];
+    t.after(() => {
+        const realTmp = realpathSync(tmpdir());
+        const realRoot = realpathSync(root);
+        const rel = relative(realTmp, realRoot);
+        if (!rel || rel === '..' || rel.startsWith(`..${process.platform === 'win32' ? '\\' : '/'}`) || isAbsolute(rel)) {
+            throw new Error('Temporary test directory is outside the OS temp directory');
+        }
+        for (const link of linked) {
+            if (!lstatSync(link).isSymbolicLink()) throw new Error('Refusing to remove non-link test path');
+            unlinkSync(link);
+        }
+        rmSync(root, { recursive: true, force: true });
+    });
+    const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+    for (const name of ['docs', 'backend']) {
+        const link = join(root, name);
+        symlinkSync(join(projectRoot, name), link, 'junction');
+        linked.push(link);
+    }
+    mkdirSync(join(root, 'scripts', 'trust'), { recursive: true });
+    const parity = verifyFdP328PublicPrivateParity({ repoRoot: root });
+    assert.equal(parity.ok, false);
+    assert.equal(parity.dimensions.governanceObservationTracking.ok, false);
+    assert.equal(parity.dimensions.governanceObservationTracking.manifestValid, false);
+    assert.equal(parity.publication, 'WITHHELD');
+    assert.equal(parity.interpretationAllowed, false);
 });
 
