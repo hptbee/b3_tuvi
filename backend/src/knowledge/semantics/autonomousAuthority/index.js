@@ -76,14 +76,21 @@ export {
 
 export {
     CANONICAL_PRIVILEGED_PROTECTED_PATHS,
+    EXECUTION_LIFECYCLE_STATES,
     EXECUTION_MODES,
+    GATE_EVIDENCE_SCHEMA,
     RISK_TIERS,
+    STAGE_EXECUTION_REQUIREMENTS,
     auditB3ResearchMergePolicy,
+    createCanonicalProductionAdapter,
     deriveTrustedRepoState,
     discoverEligibleCandidatesFromArtifacts,
     executeAuthenticatedStage,
+    isCanonicalProductionAdapter,
+    matchesPathRule,
     revalidateLiveHeadBeforeExecution,
     validateEditorialReceipt,
+    validateGateEvidenceRecord,
     validateVerifierReceipt,
     verifyAppendOnlyAuditChain,
 } from './adapters.js';
