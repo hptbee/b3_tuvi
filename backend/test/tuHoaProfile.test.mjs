@@ -152,6 +152,8 @@ test('T-12 module is not wired into src or scripts', () => {
             if (p.replaceAll('\\', '/').includes('/backend/src/knowledge/tuHoa/')) continue;
             // The authority-gated M3 domain-contract runtime is the one reviewed consumer of the profiles (MDC-D3/1 L-10).
             if (p.replaceAll('\\', '/').includes('/backend/src/knowledge/semantics/domainContracts/')) continue;
+            // The isolated That Sat 19 successor seam (PR #935) uses tuHoaCarrier without activating public routes.
+            if (p.replaceAll('\\', '/').includes('wave2ThatSat19IsolatedSuccessor.js')) continue;
             const t = fs.readFileSync(p, 'utf8');
             if (t.includes('knowledge/tuHoa/') || t.includes('tuHoaProfiles')) offenders.push(p);
         }
