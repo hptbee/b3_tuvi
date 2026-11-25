@@ -21,7 +21,9 @@ import {
     CONTRACTS,
     DECISION_CLASS,
     EDITORIAL_REVIEW_RECEIPT_SCHEMA,
+    EXECUTION_LIFECYCLE_STATES,
     EXECUTION_MODES,
+    GATE_EVIDENCE_SCHEMA,
     INDEPENDENT_VERIFIER_RECEIPT_SCHEMA,
     OWNER_DELEGATION_SCHEMA,
     OWNER_REVOCATION_SCHEMA,
@@ -33,8 +35,10 @@ import {
     deriveTrustedRepoState,
     discoverEligibleCandidatesFromArtifacts,
     executeAuthenticatedStage,
+    matchesPathRule,
     revalidateLiveHeadBeforeExecution,
     validateEditorialReceipt,
+    validateGateEvidenceRecord,
     validateVerifierReceipt,
     verifyAppendOnlyAuditChain,
 } from '../src/knowledge/semantics/autonomousAuthority/index.js';
@@ -296,16 +300,26 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                             content: JSON.stringify({ stage: s, authorizationMode, productionAuthorityGranted: false }, null, 2) + '\n',
                         }]
                         : null,
-                    prAdapter: (prArgs) => {
-                        assert.equal(prArgs.enableAutoMerge, false);
-                        assert.equal(prArgs.authorizationMode, 'TEST_ONLY_SYNTHETIC_AUTHORIZATION');
-                        prCalls.push(prArgs.stage);
-                        return { created: true, stage: prArgs.stage, enableAutoMerge: false };
-                    },
+                    prAdapter: stage === 'REVIEWED_MERGE'
+                        ? null
+                        : (prArgs) => {
+                            assert.equal(prArgs.enableAutoMerge, false);
+                            assert.equal(prArgs.authorizationMode, 'TEST_ONLY_SYNTHETIC_AUTHORIZATION');
+                            assert.ok(Object.keys(prArgs.materializedDigests).length > 0);
+                            prCalls.push(prArgs.stage);
+                            return { created: true, prNumber: 9000 + i, headSha, stage: prArgs.stage, enableAutoMerge: false };
+                        },
+                    mergeAdapter: stage === 'REVIEWED_MERGE'
+                        ? (mArgs) => {
+                            prCalls.push(mArgs.stage);
+                            return { merged: true, mergeCommitSha: headSha };
+                        }
+                        : null,
                 });
 
                 assert.equal(res.ok, true, `Stage ${stage} failed: ${JSON.stringify(res.reasons)}`);
                 assert.equal(res.executed, true);
+                assert.equal(res.lifecycleState, EXECUTION_LIFECYCLE_STATES.COMPLETED);
                 assert.equal(res.authorizationMode, 'TEST_ONLY_SYNTHETIC_AUTHORIZATION');
                 assert.equal(res.productionAuthorityGranted, false);
                 assert.equal(res.headRevalidation.valid, true);
@@ -433,6 +447,118 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             const tamperedChain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir });
             assert.equal(tamperedChain.valid, false);
             assert.ok(tamperedChain.problems.some((p) => p.startsWith('AUDIT_DIGEST_TAMPERED')));
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it('6. Wave 19 Hardening (A1–A3 & B1–B4): rejects no-op execution, arbitrary live callbacks, empty-allowlist writes, prefix confusion, unauthenticated gates, missing receipt digests, .git writes, and cross-delegation replay', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-w19-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+
+            // A1: Missing stageMaterializer -> NOOP_EXECUTION_FORBIDDEN (executed: false, lifecycleState: FAILED, no audit written)
+            const noopRes = executeAuthenticatedStage({
+                repoRoot: dir,
+                delegation,
+                revocations,
+                actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha, branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                receipts: makeReceipts('ADOPTION_PR'),
+                nowIso: '2026-11-25T04:00:00Z',
+                mode: 'execute',
+                executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED,
+                writeAudit: true,
+                syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+            });
+            assert.equal(noopRes.ok, false);
+            assert.equal(noopRes.executed, false);
+            assert.equal(noopRes.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED);
+            assert.ok(noopRes.reasons.some((r) => r.code === 'NOOP_EXECUTION_FORBIDDEN'));
+            assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0);
+
+            // A2: Arbitrary caller callback in LIVE_PRODUCTION -> HARD_BLOCK
+            const arbCb = executeAuthenticatedStage({
+                repoRoot: REPO_ROOT,
+                delegation,
+                revocations,
+                actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha },
+                receipts: makeReceipts('ADOPTION_PR'),
+                nowIso: '2026-11-25T04:01:00Z',
+                mode: 'execute',
+                executionMode: EXECUTION_MODES.LIVE_PRODUCTION,
+                stageMaterializer: () => [],
+            });
+            assert.equal(arbCb.decisionClass, DECISION_CLASS.HARD_BLOCK);
+            assert.equal(arbCb.reasons[0].code, 'ARBITRARY_PRODUCTION_CALLBACK_FORBIDDEN');
+
+            // A3: Empty allowlist (REVIEWED_MERGE) rejects any write, and prefix confusion is blocked
+            assert.equal(matchesPathRule('docs/planning/adoption/v2/scope.json', 'docs/planning/adoption/v2/'), true);
+            assert.equal(matchesPathRule('docs/planning/adoption/v2-evil/scope.json', 'docs/planning/adoption/v2/'), false);
+            assert.equal(matchesPathRule('backend/src/knowledge/v3Release/v3Runtime.js.bak', 'backend/src/knowledge/v3Release/v3Runtime.js'), false);
+            assert.throws(
+                () => executeAuthenticatedStage({
+                    repoRoot: dir,
+                    delegation,
+                    revocations,
+                    actionRequest: { stage: 'REVIEWED_MERGE', proposerId: 'anti1-agent', targetHeadSha: headSha, branch: 'anti1/authority-reviewed_merge', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('REVIEWED_MERGE'),
+                    nowIso: '2026-11-25T04:02:00Z',
+                    mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState, completedStages: ['ADOPTION_PR'] } },
+                    stageMaterializer: () => [{ path: 'README.md', content: 'hacked\n' }],
+                }),
+                /MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES/
+            );
+
+            // B1: Gate evidence validator rejects self-issued, wrong HEAD, non-zero exitCode, or missing digest
+            const validGateBase = { schema: GATE_EVIDENCE_SCHEMA, gateName: 'tests', headSha, exitCode: 0, command: 'node --test', issuerId: 'verifier-agent-1' };
+            const validGate = { ...validGateBase, evidenceDigest: canonicalDigest(validGateBase) };
+            assert.equal(validateGateEvidenceRecord(validGate, { expectedGateName: 'tests', expectedHeadSha: headSha, proposerId: 'anti1-agent' }).valid, true);
+            assert.equal(validateGateEvidenceRecord({ ...validGate, issuerId: 'anti1-agent' }, { expectedGateName: 'tests', expectedHeadSha: headSha, proposerId: 'anti1-agent' }).valid, false);
+            assert.equal(validateGateEvidenceRecord({ ...validGate, exitCode: 1 }, { expectedGateName: 'tests', expectedHeadSha: headSha }).valid, false);
+
+            // B2: Missing receiptDigest & revoked receipt digest rejected
+            const missingDigestV = validateVerifierReceipt({ schema: INDEPENDENT_VERIFIER_RECEIPT_SCHEMA, verifierId: 'verifier-agent-1', verdict: 'PASS', verifiedHeadSha: headSha });
+            assert.equal(missingDigestV.valid, false);
+            assert.ok(missingDigestV.problems.includes('MISSING_RECEIPT_DIGEST'));
+            const missingDigestE = validateEditorialReceipt({ schema: EDITORIAL_REVIEW_RECEIPT_SCHEMA, reviewerId: 'gemini-4-carbon-high', decision: 'APPROVE', reviewedUnitDigests: ['c'.repeat(64)] });
+            assert.equal(missingDigestE.valid, false);
+            assert.ok(missingDigestE.problems.includes('MISSING_RECEIPT_DIGEST'));
+
+            // B3: Untrusted local repo without canonical hptbee/b3_tuvi remote -> remoteRepositoryVerified: false
+            const untrustedState = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main', stage: 'ADOPTION_PR' });
+            assert.equal(untrustedState.remoteRepositoryVerified, false);
+            assert.equal(untrustedState.gates.mergePolicyCompliant, false);
+
+            // B4: .git metadata write rejected & cross-delegation audit replay detected
+            assert.throws(
+                () => executeAuthenticatedStage({
+                    repoRoot: dir,
+                    delegation,
+                    revocations,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha, branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('ADOPTION_PR'),
+                    nowIso: '2026-11-25T04:03:00Z',
+                    mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => [{ path: '.git/config', content: '[core]\n' }],
+                }),
+                /GIT_METADATA_WRITE_FORBIDDEN/
+            );
+
+            const auditDirAbs = path.join(dir, delegation.auditAndRollback.appendOnlyAuditDir);
+            fs.mkdirSync(auditDirAbs, { recursive: true });
+            const foreignPayload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: 'OD-DEL-OTHER-99', stage: 'ADOPTION_PR', mode: 'execute', allowed: true, previousAuditDigest: '0'.repeat(64) };
+            fs.writeFileSync(
+                path.join(auditDirAbs, 'ADOPTION_PR-foreign.audit.v1.json'),
+                JSON.stringify({ ...foreignPayload, receiptDigest: canonicalDigest(foreignPayload) }),
+                'utf8'
+            );
+            const crossDel = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir, expectedDelegationId: delegation.delegationId });
+            assert.equal(crossDel.valid, false);
+            assert.ok(crossDel.problems.some((p) => p.startsWith('CROSS_DELEGATION_AUDIT_REPLAY')));
         } finally {
             fs.rmSync(dir, { recursive: true, force: true });
         }

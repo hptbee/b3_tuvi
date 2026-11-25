@@ -1,10 +1,10 @@
 // Authenticated production execution adapters & risk-sensitive B3 governance compatibility
-// for Autonomous Authority (Workstreams A & B).
-// Fail-closed by default. Never treats synthetic test authorization as production authority.
+// for Autonomous Authority (Wave 19 Hardened — Workstreams A & B).
+// Fail-closed by default. Never treats synthetic test authorization or no-op callbacks as production authority.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -16,14 +16,9 @@ import {
     INDEPENDENT_VERIFIER_RECEIPT_SCHEMA,
     SHA256_RE,
     STAGES,
-    STAGE_PREDECESSOR,
     canonicalDigest,
     deepFreeze,
 } from './schema.js';
-
-function isObj(v) {
-    return v !== null && typeof v === 'object' && !Array.isArray(v);
-}
 import {
     FORBIDDEN_TOUCH_PREFIXES,
     STAGE_FORBIDDEN_PATHS,
@@ -41,9 +36,35 @@ import {
     verifySourceAndDomainReadiness,
 } from './executor.js';
 
+function isObj(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
 export const EXECUTION_MODES = Object.freeze({
     LIVE_PRODUCTION: 'LIVE_PRODUCTION',
     TEST_ONLY_SYNTHETIC_ISOLATED: 'TEST_ONLY_SYNTHETIC_ISOLATED',
+});
+
+export const EXECUTION_LIFECYCLE_STATES = Object.freeze({
+    PLANNED: 'PLANNED',
+    MATERIALIZED: 'MATERIALIZED',
+    PR_CREATED: 'PR_CREATED',
+    REVIEWED: 'REVIEWED',
+    MERGED: 'MERGED',
+    COMPLETED: 'COMPLETED',
+    BLOCKED: 'BLOCKED',
+    FAILED: 'FAILED',
+});
+
+export const GATE_EVIDENCE_SCHEMA = 'b3.gate-evidence/1';
+
+export const STAGE_EXECUTION_REQUIREMENTS = deepFreeze({
+    ADOPTION_PR: { mustMaterialize: true, mustCreatePr: true, mustVerifyMerge: false },
+    REVIEWED_MERGE: { mustMaterialize: false, mustCreatePr: false, mustVerifyMerge: true },
+    RUNTIME_BASE_MOVE: { mustMaterialize: true, mustCreatePr: true, mustVerifyMerge: false },
+    WITHHELD_REGISTRATION: { mustMaterialize: true, mustCreatePr: true, mustVerifyMerge: false },
+    EDITORIAL_REVIEW: { mustMaterialize: true, mustCreatePr: true, mustVerifyMerge: false },
+    PUBLIC_RELEASE: { mustMaterialize: true, mustCreatePr: true, mustVerifyMerge: false },
 });
 
 export const RISK_TIERS = Object.freeze({
@@ -65,6 +86,10 @@ export const CANONICAL_PRIVILEGED_PROTECTED_PATHS = Object.freeze([
     '.b3/',
 ]);
 
+const CANONICAL_EVIDENCE_CONTRACT_REL =
+    'docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidenceReadinessContract.mjs';
+
+const CANONICAL_ADAPTER_BRAND = Symbol('B3_CANONICAL_PRODUCTION_ADAPTER');
 const SHA40_RE = /^[0-9a-f]{40}$/;
 
 function lfSha256(text) {
@@ -95,29 +120,145 @@ function tryGit(repoRoot, args) {
     }
 }
 
-function assertSafeSubpath(repoRoot, relPath, label = 'PATH') {
-    if (typeof relPath !== 'string' || !relPath.trim() || isAbsolute(relPath) || relPath.includes('..') || relPath.includes('\0')) {
+/**
+ * Exact file matching vs directory-prefix matching (prevents prefix confusion like `v2` matching `v2-evil`).
+ */
+export function matchesPathRule(relPath, rule) {
+    const norm = normalizeRelPath(relPath);
+    const normRule = normalizeRelPath(rule);
+    if (!norm || !normRule) return false;
+
+    if (normRule.endsWith('/**') || normRule.endsWith('/*')) {
+        const dirPrefix = normRule.replace(/\/\*\*?$/, '/');
+        return norm.startsWith(dirPrefix);
+    }
+    if (normRule.endsWith('/')) {
+        return norm.startsWith(normRule);
+    }
+    if (normRule.includes('*')) {
+        // Safe prefix before wildcard: require exact boundary
+        const beforeStar = normRule.slice(0, normRule.indexOf('*'));
+        return norm.startsWith(beforeStar);
+    }
+    // Exact file match only
+    return norm === normRule;
+}
+
+function matchesAnyPathRule(relPath, rules) {
+    if (!Array.isArray(rules) || rules.length === 0) return false;
+    return rules.some((rule) => matchesPathRule(relPath, rule));
+}
+
+/**
+ * Enforces safe subpath containment, rejects `.git` metadata writes, and detects symlink/junction escapes.
+ */
+function assertSafeSubpath(repoRoot, relPath, label = 'PATH', { allowDotGit = false } = {}) {
+    if (
+        typeof relPath !== 'string' ||
+        !relPath.trim() ||
+        isAbsolute(relPath) ||
+        relPath.includes('..') ||
+        relPath.includes('\0')
+    ) {
         throw new Error(`UNSAFE_${label}: ${String(relPath)}`);
     }
     const absRoot = resolve(repoRoot);
+    const realRoot = existsSync(absRoot) ? realpathSync(absRoot) : absRoot;
     const absTarget = resolve(absRoot, relPath);
     const rel = relative(absRoot, absTarget).replace(/\\/g, '/');
     if (rel.startsWith('..') || isAbsolute(rel)) {
         throw new Error(`PATH_TRAVERSAL_${label}: ${rel}`);
     }
-    return { absRoot, absTarget, rel };
-}
+    if (!allowDotGit && (rel === '.git' || rel.startsWith('.git/'))) {
+        throw new Error(`GIT_METADATA_WRITE_FORBIDDEN_${label}: ${rel}`);
+    }
 
-function matchesPrefix(relPath, prefixes) {
-    const norm = normalizeRelPath(relPath);
-    return prefixes.some((prefix) => {
-        const cleanPrefix = prefix.replace(/\*.*$/, '');
-        return norm === cleanPrefix || norm.startsWith(cleanPrefix);
-    });
+    // Walk existing ancestors from target up to absRoot to detect symlink/junction escapes
+    let probe = absTarget;
+    while (probe && probe !== absRoot && probe !== dirname(probe)) {
+        if (existsSync(probe)) {
+            const st = lstatSync(probe);
+            if (st.isSymbolicLink()) {
+                const resolvedLink = realpathSync(probe);
+                const relFromRealRoot = relative(realRoot, resolvedLink).replace(/\\/g, '/');
+                if (relFromRealRoot.startsWith('..') || isAbsolute(relFromRealRoot)) {
+                    throw new Error(`SYMLINK_ESCAPE_DETECTED_${label}: ${rel}`);
+                }
+            }
+            const realProbe = realpathSync(probe);
+            const relFromRealRoot = relative(realRoot, realProbe).replace(/\\/g, '/');
+            if (relFromRealRoot.startsWith('..') || isAbsolute(relFromRealRoot)) {
+                throw new Error(`SYMLINK_ESCAPE_DETECTED_${label}: ${rel}`);
+            }
+            break;
+        }
+        probe = dirname(probe);
+    }
+
+    return { absRoot, realRoot, absTarget, rel };
 }
 
 /**
- * Workstream B: Audits `.b3/research-policy.json` without modifying it.
+ * Marks a trusted built-in production adapter so arbitrary caller callbacks are rejected in LIVE_PRODUCTION.
+ */
+export function createCanonicalProductionAdapter(name, fn) {
+    if (typeof fn !== 'function') {
+        throw new Error('CANONICAL_ADAPTER_MUST_BE_FUNCTION');
+    }
+    const wrapped = (...args) => fn(...args);
+    Object.defineProperty(wrapped, CANONICAL_ADAPTER_BRAND, { value: name, enumerable: false, configurable: false });
+    return Object.freeze(wrapped);
+}
+
+export function isCanonicalProductionAdapter(fn) {
+    return typeof fn === 'function' && typeof fn[CANONICAL_ADAPTER_BRAND] === 'string';
+}
+
+/**
+ * Workstream B1: Validates an authenticated, independently verifiable gate evidence record.
+ * Replaces caller-supplied boolean flags in LIVE_PRODUCTION.
+ */
+export function validateGateEvidenceRecord(record, { expectedGateName, expectedHeadSha, proposerId = null } = {}) {
+    const problems = [];
+    if (!isObj(record)) {
+        return deepFreeze({ valid: false, problems: ['GATE_EVIDENCE_MISSING'] });
+    }
+    if (record.schema !== GATE_EVIDENCE_SCHEMA) {
+        problems.push(`INVALID_GATE_EVIDENCE_SCHEMA:${String(record.schema)}`);
+    }
+    if (expectedGateName && record.gateName !== expectedGateName) {
+        problems.push(`GATE_NAME_MISMATCH:${String(record.gateName)}`);
+    }
+    if (record.exitCode !== 0) {
+        problems.push(`GATE_EXIT_CODE_NONZERO:${String(record.exitCode)}`);
+    }
+    if (typeof record.command !== 'string' || !record.command.trim()) {
+        problems.push('GATE_COMMAND_MISSING');
+    }
+    if (!SHA40_RE.test(String(record.headSha ?? ''))) {
+        problems.push('GATE_HEAD_SHA_INVALID');
+    } else if (expectedHeadSha && record.headSha !== expectedHeadSha) {
+        problems.push('GATE_HEAD_SHA_MISMATCH');
+    }
+    if (typeof record.issuerId !== 'string' || !record.issuerId.trim()) {
+        problems.push('GATE_ISSUER_MISSING');
+    } else if (proposerId && record.issuerId === proposerId) {
+        problems.push('GATE_SELF_ISSUED_FORBIDDEN');
+    }
+    if (typeof record.evidenceDigest !== 'string' || !SHA256_RE.test(record.evidenceDigest)) {
+        problems.push('GATE_EVIDENCE_DIGEST_MISSING');
+    } else {
+        const copy = { ...record };
+        delete copy.evidenceDigest;
+        if (canonicalDigest(copy) !== record.evidenceDigest) {
+            problems.push('GATE_EVIDENCE_DIGEST_TAMPERED');
+        }
+    }
+    return deepFreeze({ valid: problems.length === 0, problems });
+}
+
+/**
+ * Workstream B5: Audits `.b3/research-policy.json` without modifying it.
  * Distinguishes ordinary engineering auto-merge from privileged authority/adoption/runtime-pin/release operations.
  */
 export function auditB3ResearchMergePolicy({
@@ -149,11 +290,11 @@ export function auditB3ResearchMergePolicy({
         : [];
 
     const missingProtectedPaths = CANONICAL_PRIVILEGED_PROTECTED_PATHS.filter(
-        (reqPath) => !configuredProtected.some((cp) => reqPath === cp || reqPath.startsWith(cp))
+        (reqPath) => !configuredProtected.some((cp) => reqPath === cp || matchesPathRule(reqPath, cp))
     );
 
     const normChanged = Array.isArray(changedPaths) ? changedPaths.map(normalizeRelPath) : [];
-    const touchesPrivilegedPath = normChanged.some((p) => matchesPrefix(p, CANONICAL_PRIVILEGED_PROTECTED_PATHS));
+    const touchesPrivilegedPath = normChanged.some((p) => matchesAnyPathRule(p, CANONICAL_PRIVILEGED_PROTECTED_PATHS));
     const isPrivileged = Boolean(stage) || touchesPrivilegedPath;
     const riskTier = isPrivileged ? RISK_TIERS.PRIVILEGED_AUTHORITY : RISK_TIERS.ORDINARY_ENGINEERING;
 
@@ -194,9 +335,20 @@ export function auditB3ResearchMergePolicy({
 }
 
 /**
- * Standalone validator for Independent Verifier Receipts (`b3.independent-verifier-receipt/1`).
+ * Workstream B2: Strict standalone validator for Independent Verifier Receipts.
+ * Requires mandatory canonical receiptDigest, authentic issuer, exact repository/branch/HEAD, scope, and replay protection.
  */
-export function validateVerifierReceipt(receipt, { proposerId = null, expectedHeadSha = null } = {}) {
+export function validateVerifierReceipt(
+    receipt,
+    {
+        proposerId = null,
+        expectedHeadSha = null,
+        expectedBranch = null,
+        expectedRepository = CANONICAL_REPOSITORY,
+        registeredVerifiers = null,
+        revokedReceiptDigests = null,
+    } = {}
+) {
     const problems = [];
     if (!isObj(receipt)) {
         return deepFreeze({ valid: false, problems: ['VERIFIER_RECEIPT_NOT_OBJECT'] });
@@ -206,6 +358,8 @@ export function validateVerifierReceipt(receipt, { proposerId = null, expectedHe
     }
     if (typeof receipt.verifierId !== 'string' || !receipt.verifierId.trim()) {
         problems.push('MISSING_VERIFIER_ID');
+    } else if (Array.isArray(registeredVerifiers) && !registeredVerifiers.includes(receipt.verifierId)) {
+        problems.push(`UNREGISTERED_VERIFIER:${receipt.verifierId}`);
     }
     if (proposerId && receipt.verifierId === proposerId) {
         problems.push('CIRCULAR_SELF_VERIFICATION');
@@ -213,27 +367,49 @@ export function validateVerifierReceipt(receipt, { proposerId = null, expectedHe
     if (receipt.verdict !== 'PASS') {
         problems.push(`VERDICT_NOT_PASS:${String(receipt.verdict)}`);
     }
+    if (expectedRepository && receipt.repository !== undefined && receipt.repository !== expectedRepository) {
+        problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
+    }
+    if (expectedBranch && receipt.branch !== expectedBranch) {
+        problems.push(`BRANCH_MISMATCH:${String(receipt.branch)}`);
+    }
     if (!SHA40_RE.test(String(receipt.verifiedHeadSha ?? ''))) {
         problems.push('INVALID_VERIFIED_HEAD_SHA');
-    }
-    if (expectedHeadSha && receipt.verifiedHeadSha !== expectedHeadSha) {
+    } else if (expectedHeadSha && receipt.verifiedHeadSha !== expectedHeadSha) {
         problems.push('HEAD_SHA_MISMATCH');
     }
-    if (typeof receipt.receiptDigest === 'string') {
+    // Mandatory canonical receiptDigest (B2 fix: never allow omitting digest!)
+    if (typeof receipt.receiptDigest !== 'string' || !SHA256_RE.test(receipt.receiptDigest)) {
+        problems.push('MISSING_RECEIPT_DIGEST');
+    } else {
         const copy = { ...receipt };
         delete copy.receiptDigest;
         const computed = canonicalDigest(copy);
         if (receipt.receiptDigest !== computed) {
             problems.push('RECEIPT_DIGEST_TAMPERED');
         }
+        if (Array.isArray(revokedReceiptDigests) && revokedReceiptDigests.includes(receipt.receiptDigest)) {
+            problems.push('RECEIPT_REVOKED_OR_REPLAYED');
+        }
     }
     return deepFreeze({ valid: problems.length === 0, problems });
 }
 
 /**
- * Standalone validator for Editorial Review Receipts (`b3.editorial-review-receipt/1`).
+ * Workstream B2: Strict standalone validator for Editorial Review Receipts.
+ * Requires mandatory canonical receiptDigest, distinct trusted reviewer, exact unitDigests, and replay protection.
  */
-export function validateEditorialReceipt(receipt, { proposerId = null, verifierId = null, expectedUnitDigests = null } = {}) {
+export function validateEditorialReceipt(
+    receipt,
+    {
+        proposerId = null,
+        verifierId = null,
+        expectedUnitDigests = null,
+        expectedRepository = CANONICAL_REPOSITORY,
+        registeredEditorialReviewers = null,
+        revokedReceiptDigests = null,
+    } = {}
+) {
     const problems = [];
     if (!isObj(receipt)) {
         return deepFreeze({ valid: false, problems: ['EDITORIAL_RECEIPT_NOT_OBJECT'] });
@@ -243,12 +419,17 @@ export function validateEditorialReceipt(receipt, { proposerId = null, verifierI
     }
     if (typeof receipt.reviewerId !== 'string' || !receipt.reviewerId.trim()) {
         problems.push('MISSING_REVIEWER_ID');
+    } else if (Array.isArray(registeredEditorialReviewers) && !registeredEditorialReviewers.includes(receipt.reviewerId)) {
+        problems.push(`UNREGISTERED_EDITORIAL_REVIEWER:${receipt.reviewerId}`);
     }
     if (proposerId && receipt.reviewerId === proposerId) {
         problems.push('SELF_EDITORIAL_REVIEW_FORBIDDEN');
     }
     if (verifierId && receipt.reviewerId === verifierId) {
         problems.push('EDITORIAL_REVIEWER_SAME_AS_VERIFIER');
+    }
+    if (expectedRepository && receipt.repository !== undefined && receipt.repository !== expectedRepository) {
+        problems.push(`REPOSITORY_MISMATCH:${String(receipt.repository)}`);
     }
     const editorialVerdict = receipt.decision ?? receipt.verdict;
     if (editorialVerdict !== 'APPROVE' && editorialVerdict !== 'APPROVED') {
@@ -275,22 +456,28 @@ export function validateEditorialReceipt(receipt, { proposerId = null, verifierI
     } else {
         problems.push('MISSING_UNIT_DIGESTS');
     }
-    if (typeof receipt.receiptDigest === 'string') {
+    // Mandatory canonical receiptDigest (B2 fix)
+    if (typeof receipt.receiptDigest !== 'string' || !SHA256_RE.test(receipt.receiptDigest)) {
+        problems.push('MISSING_RECEIPT_DIGEST');
+    } else {
         const copy = { ...receipt };
         delete copy.receiptDigest;
         const computed = canonicalDigest(copy);
         if (receipt.receiptDigest !== computed) {
             problems.push('RECEIPT_DIGEST_TAMPERED');
         }
+        if (Array.isArray(revokedReceiptDigests) && revokedReceiptDigests.includes(receipt.receiptDigest)) {
+            problems.push('RECEIPT_REVOKED_OR_REPLAYED');
+        }
     }
     return deepFreeze({ valid: problems.length === 0, problems });
 }
 
 /**
- * Capability 11: Verifies an append-only hash-chained audit directory on disk.
- * Detects tampered receipts, broken hash links, and path traversal.
+ * Workstream B4: Verifies an append-only hash-chained audit directory on disk.
+ * Detects tampered receipts, broken hash links, cross-delegation audit replay, and symlink escapes.
  */
-export function verifyAppendOnlyAuditChain({ repoRoot, auditDir }) {
+export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId = null } = {}) {
     const { absTarget } = assertSafeSubpath(repoRoot, auditDir, 'AUDIT_DIR');
     if (!existsSync(absTarget)) {
         return deepFreeze({
@@ -309,12 +496,11 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir }) {
 
     const entries = [];
     for (const file of files) {
-        const absFile = resolve(absTarget, file);
+        const { absTarget: absFile } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${file}`, 'AUDIT_FILE');
         const parsed = JSON.parse(readFileSync(absFile, 'utf8'));
         entries.push({ file, parsed });
     }
 
-    // Order by evaluatedAt then filename to verify chain
     entries.sort((a, b) => {
         const ta = String(a.parsed.evaluatedAt ?? '');
         const tb = String(b.parsed.evaluatedAt ?? '');
@@ -329,6 +515,9 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir }) {
         if (parsed.schema !== AUTONOMOUS_AUDIT_RECEIPT_SCHEMA) {
             problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
             continue;
+        }
+        if (expectedDelegationId && parsed.delegationId && parsed.delegationId !== expectedDelegationId) {
+            problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${expectedDelegationId}:actual=${String(parsed.delegationId)}`);
         }
         const copy = { ...parsed };
         const recorded = copy.receiptDigest;
@@ -357,6 +546,7 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir }) {
             file: e.file,
             stage: e.parsed.stage,
             mode: e.parsed.mode,
+            delegationId: e.parsed.delegationId ?? null,
             decisionClass: e.parsed.decisionClass,
             receiptDigest: e.parsed.receiptDigest,
             previousAuditDigest: e.parsed.previousAuditDigest,
@@ -366,7 +556,7 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir }) {
 }
 
 /**
- * Capability 9: Live HEAD & base revalidation right before materialization / PR creation (TOCTOU guard).
+ * TOCTOU live HEAD & base revalidation right before materialization / PR creation.
  */
 export function revalidateLiveHeadBeforeExecution({
     repoRoot,
@@ -400,17 +590,16 @@ export function revalidateLiveHeadBeforeExecution({
 }
 
 /**
- * Capability 1 & 2: Consumes Anti 2's Evidence-Readiness Contract & 241-cell ledger
- * to discover eligible candidate cells/units bounded by the delegation contract.
+ * Workstream B3: Consumes Anti 2's Evidence-Readiness Contract & 241-cell ledger.
+ * Pins contractModulePath strictly to the canonical repo path (forbids untrusted dynamic imports!).
  */
 export async function discoverEligibleCandidatesFromArtifacts({
     repoRoot,
     delegation,
     ledgerPath = 'docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidence-readiness-contract-and-241-ledger.v1.json',
-    contractModulePath = 'docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidenceReadinessContract.mjs',
 } = {}) {
     const { absTarget: absLedger } = assertSafeSubpath(repoRoot, ledgerPath, 'LEDGER_PATH');
-    const { absTarget: absContract } = assertSafeSubpath(repoRoot, contractModulePath, 'CONTRACT_MODULE_PATH');
+    const { absTarget: absContract } = assertSafeSubpath(repoRoot, CANONICAL_EVIDENCE_CONTRACT_REL, 'CONTRACT_MODULE_PATH');
     if (!existsSync(absLedger)) {
         throw new Error(`CANDIDATE_LEDGER_MISSING: ${ledgerPath}`);
     }
@@ -441,7 +630,6 @@ export async function discoverEligibleCandidatesFromArtifacts({
         const tier = rec?.priorityTier ?? '';
         const classification = rec?.evidenceClassification ?? '';
 
-        // Strictly exclude Wikisource Batch K1 (NEEDS_RIGHTS_CLEARANCE), NAJ plates (NEEDS_SOURCE_AUTHENTICATION), and BLOCKED
         if (
             classification === 'NEEDS_RIGHTS_CLEARANCE' ||
             classification === 'NEEDS_SOURCE_AUTHENTICATION' ||
@@ -478,26 +666,31 @@ export async function discoverEligibleCandidatesFromArtifacts({
 }
 
 /**
- * Independently derives trusted repository state from Git and canonical disk artifacts.
- * Used by LIVE_PRODUCTION execution so caller-controlled `repoState` can never forge authority.
+ * Workstreams B1 & B3: Independently derives trusted repository state from Git and canonical disk artifacts.
+ * Verifies canonical remote repository identity and derives gates ONLY from authenticated gateEvidence records
+ * (never trusting caller-supplied raw boolean flags!).
  */
 export function deriveTrustedRepoState({
     repoRoot,
     baseRef = 'origin/main',
     delegationPath = null,
+    expectedDelegationId = null,
+    proposerId = null,
     stage = null,
     changedPaths = [],
     researchPolicyPath = '.b3/research-policy.json',
     auditDir = null,
-    liveGates = {},
+    gateEvidence = {},
 } = {}) {
     const absRoot = resolve(repoRoot);
     const headRes = tryGit(absRoot, ['rev-parse', 'HEAD']);
     const baseRes = tryGit(absRoot, ['rev-parse', baseRef]);
+    const remoteRes = tryGit(absRoot, ['remote', 'get-url', 'origin']);
     const currentHeadSha = headRes.ok && SHA40_RE.test(headRes.stdout) ? headRes.stdout : null;
     const currentMainSha = baseRes.ok && SHA40_RE.test(baseRes.stdout) ? baseRes.stdout : null;
+    const remoteUrl = remoteRes.ok ? remoteRes.stdout : null;
+    const remoteRepositoryVerified = typeof remoteUrl === 'string' && remoteUrl.includes(CANONICAL_REPOSITORY);
 
-    // Extract V3_DOMAIN_AUTHORITY_V2_BASE from v3Runtime.js if present
     let acceptedBaseSha = null;
     const v3RuntimePath = resolve(absRoot, 'backend/src/knowledge/v3Release/v3Runtime.js');
     if (existsSync(v3RuntimePath)) {
@@ -512,10 +705,9 @@ export function deriveTrustedRepoState({
         acceptedBaseIsAncestorOfCurrentMain = anc.ok;
     }
 
-    // Check whether delegation file is pinned on trusted baseRef
     let delegationPinnedOnTrustedBase = false;
     const pinnedDelegationDigests = {};
-    if (delegationPath && currentMainSha) {
+    if (delegationPath && currentMainSha && remoteRepositoryVerified) {
         const normDel = normalizeRelPath(delegationPath);
         const showRes = tryGit(absRoot, ['show', `${baseRef}:${normDel}`]);
         if (showRes.ok && showRes.stdout) {
@@ -539,11 +731,22 @@ export function deriveTrustedRepoState({
     });
 
     const auditChain = auditDir
-        ? verifyAppendOnlyAuditChain({ repoRoot: absRoot, auditDir })
+        ? verifyAppendOnlyAuditChain({ repoRoot: absRoot, auditDir, expectedDelegationId })
         : deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
 
+    // B1: Derive gate statuses strictly from authenticated gateEvidence records (ignore any raw booleans!)
+    const ev = isObj(gateEvidence) ? gateEvidence : {};
+    const checkGate = (name) =>
+        validateGateEvidenceRecord(ev[name], {
+            expectedGateName: name,
+            expectedHeadSha: currentHeadSha,
+            proposerId,
+        }).valid;
+
     return deepFreeze({
-        repository: CANONICAL_REPOSITORY,
+        repository: remoteRepositoryVerified ? CANONICAL_REPOSITORY : 'UNTRUSTED_REMOTE_REPOSITORY',
+        remoteUrl,
+        remoteRepositoryVerified,
         derivedIndependentlyFromGit: true,
         currentHeadSha,
         currentMainSha,
@@ -558,18 +761,18 @@ export function deriveTrustedRepoState({
         requireStrictLiveGates: true,
         gates: {
             strictLiveGates: true,
-            testsPassed: liveGates.testsPassed === true,
-            releaseBuildCheckPassed: liveGates.releaseBuildCheckPassed === true,
-            privacyPassed: liveGates.privacyPassed === true,
-            trustRootsPassed: liveGates.trustRootsPassed === true,
-            docLinksPassed: liveGates.docLinksPassed === true,
-            mergePolicyCompliant: policyAudit.privilegedAutoMergePermitted === false && auditChain.valid,
+            testsPassed: checkGate('tests'),
+            releaseBuildCheckPassed: checkGate('releaseBuildCheck'),
+            privacyPassed: checkGate('privacy'),
+            trustRootsPassed: checkGate('trustRoots'),
+            docLinksPassed: checkGate('docLinks'),
+            mergePolicyCompliant: remoteRepositoryVerified && policyAudit.privilegedAutoMergePermitted === false && auditChain.valid,
             autoMergeEnabled: policyAudit.policy?.auto_merge === 'authorized',
             ordinaryAutoMergeOnly: policyAudit.policy?.auto_merge === 'authorized' && policyAudit.policy?.allow_protected_paths === false,
             protectedPathsExcludedFromAutoMerge: policyAudit.protectedPathsExcludedFromAutoMerge,
-            prAutoMergeEnabled: liveGates.prAutoMergeEnabled === true,
-            rightsGateCleared: liveGates.rightsGateCleared,
-            expertVerified: liveGates.expertVerified,
+            prAutoMergeEnabled: false,
+            rightsGateCleared: undefined,
+            expertVerified: undefined,
         },
     });
 }
@@ -581,18 +784,18 @@ function isIsolatedTempWorkspace(repoRoot) {
     if (relFromTmp.startsWith('..') || isAbsolute(relFromTmp)) {
         return false;
     }
-    // Also refuse if origin remote points to canonical production repo
     const remoteRes = tryGit(absRoot, ['remote', 'get-url', 'origin']);
-    if (remoteRes.ok && remoteRes.stdout.includes('hptbee/b3_tuvi')) {
+    if (remoteRes.ok && remoteRes.stdout.includes(CANONICAL_REPOSITORY)) {
         return false;
     }
     return true;
 }
 
 /**
- * Authenticated production execution engine (Workstream A).
- * Connects verified authority decisions to real repository materialization, PR adapters,
- * TOCTOU live HEAD checks, hash-chained append-only audit logs, and safe resume.
+ * Workstreams A1–A4 & B1–B5: Hardened Authenticated Stage Execution Engine.
+ * - Eliminates no-op false execution success (requires stage-specific mandatory capabilities & postcondition verification).
+ * - Rejects arbitrary caller callbacks in LIVE_PRODUCTION.
+ * - Enforces empty allowlist = ZERO WRITES, exact vs directory matching, symlink escape checks, and cross-delegation audit replay protection.
  */
 export function executeAuthenticatedStage({
     repoRoot,
@@ -606,9 +809,10 @@ export function executeAuthenticatedStage({
     executionMode = EXECUTION_MODES.LIVE_PRODUCTION,
     delegationPath = null,
     researchPolicyPath = '.b3/research-policy.json',
-    liveGates = {},
+    gateEvidence = {},
     stageMaterializer = null,
     prAdapter = null,
+    mergeAdapter = null,
     writeAudit = false,
     syntheticTestHarness = null,
     auditDirOverride = null,
@@ -625,6 +829,7 @@ export function executeAuthenticatedStage({
         return deepFreeze({
             ok: false,
             executed: false,
+            lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
             executionMode,
             authorizationMode: 'LIVE_PRODUCTION',
             productionAuthorityGranted: false,
@@ -635,6 +840,49 @@ export function executeAuthenticatedStage({
             }],
             exitCode: 1,
         });
+    }
+
+    // Workstream A2: Reject arbitrary caller-provided callbacks in LIVE_PRODUCTION
+    if (executionMode === EXECUTION_MODES.LIVE_PRODUCTION && mode === 'execute') {
+        if (stageMaterializer && !isCanonicalProductionAdapter(stageMaterializer)) {
+            return deepFreeze({
+                ok: false,
+                executed: false,
+                lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                executionMode,
+                authorizationMode: 'LIVE_PRODUCTION',
+                productionAuthorityGranted: false,
+                decisionClass: DECISION_CLASS.HARD_BLOCK,
+                reasons: [{ code: 'ARBITRARY_PRODUCTION_CALLBACK_FORBIDDEN', detail: 'stageMaterializer must be a canonical production adapter' }],
+                exitCode: 1,
+            });
+        }
+        if (prAdapter && !isCanonicalProductionAdapter(prAdapter)) {
+            return deepFreeze({
+                ok: false,
+                executed: false,
+                lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                executionMode,
+                authorizationMode: 'LIVE_PRODUCTION',
+                productionAuthorityGranted: false,
+                decisionClass: DECISION_CLASS.HARD_BLOCK,
+                reasons: [{ code: 'ARBITRARY_PRODUCTION_CALLBACK_FORBIDDEN', detail: 'prAdapter must be a canonical production adapter' }],
+                exitCode: 1,
+            });
+        }
+        if (mergeAdapter && !isCanonicalProductionAdapter(mergeAdapter)) {
+            return deepFreeze({
+                ok: false,
+                executed: false,
+                lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                executionMode,
+                authorizationMode: 'LIVE_PRODUCTION',
+                productionAuthorityGranted: false,
+                decisionClass: DECISION_CLASS.HARD_BLOCK,
+                reasons: [{ code: 'ARBITRARY_PRODUCTION_CALLBACK_FORBIDDEN', detail: 'mergeAdapter must be a canonical production adapter' }],
+                exitCode: 1,
+            });
+        }
     }
 
     // Hard boundary: TEST_ONLY_SYNTHETIC_ISOLATED must run ONLY inside an isolated temp workspace
@@ -649,13 +897,14 @@ export function executeAuthenticatedStage({
 
     const auditDir = auditDirOverride ?? delegation?.auditAndRollback?.appendOnlyAuditDir ?? null;
     const priorAuditChain = auditDir
-        ? verifyAppendOnlyAuditChain({ repoRoot, auditDir })
+        ? verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId: delegation?.delegationId ?? null })
         : deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
 
     if (!priorAuditChain.valid) {
         return deepFreeze({
             ok: false,
             executed: false,
+            lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
             executionMode,
             productionAuthorityGranted: false,
             decisionClass: DECISION_CLASS.HARD_BLOCK,
@@ -664,17 +913,18 @@ export function executeAuthenticatedStage({
         });
     }
 
-    // Derive repoState independently in LIVE_PRODUCTION (never trusting caller repoState!)
     const repoState = executionMode === EXECUTION_MODES.LIVE_PRODUCTION
         ? deriveTrustedRepoState({
             repoRoot,
             baseRef,
             delegationPath,
+            expectedDelegationId: delegation?.delegationId ?? null,
+            proposerId: actionRequest?.proposerId ?? null,
             stage: actionRequest?.stage ?? null,
             changedPaths: actionRequest?.targetPaths ?? [],
             researchPolicyPath,
             auditDir,
-            liveGates,
+            gateEvidence,
         })
         : deepFreeze({
             ...syntheticTestHarness.repoState,
@@ -683,11 +933,13 @@ export function executeAuthenticatedStage({
                 : priorAuditChain.completedStages,
         });
 
-    // Validate verifier & editorial receipts independently
     const verifierValidation = receipts?.independentVerifier
         ? validateVerifierReceipt(receipts.independentVerifier, {
             proposerId: actionRequest?.proposerId ?? null,
             expectedHeadSha: actionRequest?.targetHeadSha ?? null,
+            expectedBranch: actionRequest?.branch ?? null,
+            registeredVerifiers: repoState?.registeredVerifiers ?? null,
+            revokedReceiptDigests: repoState?.revokedReceiptDigests ?? null,
         })
         : null;
     const editorialValidation = receipts?.editorialReview
@@ -695,6 +947,8 @@ export function executeAuthenticatedStage({
             proposerId: actionRequest?.proposerId ?? null,
             verifierId: receipts?.independentVerifier?.verifierId ?? null,
             expectedUnitDigests: actionRequest?.unitDigests ?? null,
+            registeredEditorialReviewers: repoState?.registeredEditorialReviewers ?? null,
+            revokedReceiptDigests: repoState?.revokedReceiptDigests ?? null,
         })
         : null;
 
@@ -732,13 +986,23 @@ export function executeAuthenticatedStage({
     const effectiveAllowed = decision.decisionClass === DECISION_CLASS.AUTO_EXECUTE && extraHardBlocks.length === 0;
     const effectiveDecisionClass = extraHardBlocks.length > 0 ? DECISION_CLASS.HARD_BLOCK : decision.decisionClass;
 
+    let lifecycleState = effectiveAllowed ? EXECUTION_LIFECYCLE_STATES.PLANNED : EXECUTION_LIFECYCLE_STATES.BLOCKED;
     let materializedFiles = [];
+    const materializedDigests = {};
     let prResult = null;
+    let mergeResult = null;
     let headRevalidation = null;
     let executed = false;
+    const postconditionFailures = [];
 
     if (mode === 'execute' && effectiveAllowed) {
-        // Pre-execution TOCTOU live HEAD revalidation (if Git repo exists)
+        const stage = actionRequest.stage;
+        const reqs = STAGE_EXECUTION_REQUIREMENTS[stage];
+        if (!reqs) {
+            throw new Error(`STAGE_REQUIREMENTS_UNKNOWN: ${String(stage)}`);
+        }
+
+        // Pre-execution TOCTOU live HEAD revalidation
         if (existsSync(resolve(repoRoot, '.git')) && actionRequest?.targetHeadSha) {
             headRevalidation = revalidateLiveHeadBeforeExecution({
                 repoRoot,
@@ -748,57 +1012,150 @@ export function executeAuthenticatedStage({
             });
         }
 
-        // Materialize stage changes with strict path allowlist & forbidden-prefix enforcement
-        if (typeof stageMaterializer === 'function') {
-            const stage = actionRequest.stage;
-            const allowedPatterns = STAGE_ALLOWED_PATH_PATTERNS[stage] ?? [];
-            const forbiddenPatterns = STAGE_FORBIDDEN_PATHS[stage] ?? FORBIDDEN_TOUCH_PREFIXES;
-            const proposedWrites = stageMaterializer({
-                repoRoot,
-                stage,
-                delegation,
-                actionRequest,
-                prPlan,
-                authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
-                    ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
-                    : 'LIVE_PRODUCTION',
-            });
+        // A1 & A3: Mandatory Materialization & Empty-Allowlist = NO WRITES
+        const allowedPatterns = STAGE_ALLOWED_PATH_PATTERNS[stage] ?? [];
+        const forbiddenPatterns = STAGE_FORBIDDEN_PATHS[stage] ?? FORBIDDEN_TOUCH_PREFIXES;
 
-            if (!Array.isArray(proposedWrites)) {
-                throw new Error('STAGE_MATERIALIZER_MUST_RETURN_WRITE_ARRAY');
+        if (reqs.mustMaterialize) {
+            if (typeof stageMaterializer !== 'function') {
+                postconditionFailures.push({
+                    code: 'NOOP_EXECUTION_FORBIDDEN',
+                    detail: `Stage ${stage} requires a stageMaterializer; refusing false no-op execution`,
+                });
+            } else {
+                const proposedWrites = stageMaterializer({
+                    repoRoot,
+                    stage,
+                    delegation,
+                    actionRequest,
+                    prPlan,
+                    authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
+                        ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
+                        : 'LIVE_PRODUCTION',
+                });
+                if (!Array.isArray(proposedWrites) || proposedWrites.length === 0) {
+                    postconditionFailures.push({
+                        code: 'NOOP_MATERIALIZATION_FORBIDDEN',
+                        detail: `Stage ${stage} materializer produced 0 file writes`,
+                    });
+                } else {
+                    for (const w of proposedWrites) {
+                        const { absTarget, rel } = assertSafeSubpath(repoRoot, w.path, 'MATERIALIZE_PATH');
+                        if (allowedPatterns.length === 0) {
+                            throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: ${rel} (stage=${stage})`);
+                        }
+                        if (matchesAnyPathRule(rel, forbiddenPatterns) || matchesAnyPathRule(rel, FORBIDDEN_TOUCH_PREFIXES)) {
+                            throw new Error(`MATERIALIZE_FORBIDDEN_PATH: ${rel}`);
+                        }
+                        if (!matchesAnyPathRule(rel, allowedPatterns)) {
+                            throw new Error(`MATERIALIZE_OUTSIDE_STAGE_ALLOWLIST: ${rel} (stage=${stage})`);
+                        }
+                        mkdirSync(dirname(absTarget), { recursive: true });
+                        const lfContent = String(w.content).replace(/\r\n/g, '\n');
+                        writeFileSync(absTarget, lfContent, 'utf8');
+                        // Independently verify written artifact on disk
+                        if (!existsSync(absTarget)) {
+                            throw new Error(`MATERIALIZE_POSTCONDITION_MISSING: ${rel}`);
+                        }
+                        materializedFiles.push(rel);
+                        materializedDigests[rel] = readLfSha256(absTarget);
+                    }
+                    lifecycleState = EXECUTION_LIFECYCLE_STATES.MATERIALIZED;
+                }
             }
-            for (const w of proposedWrites) {
-                const { absTarget, rel } = assertSafeSubpath(repoRoot, w.path, 'MATERIALIZE_PATH');
-                if (matchesPrefix(rel, forbiddenPatterns) || matchesPrefix(rel, FORBIDDEN_TOUCH_PREFIXES)) {
-                    throw new Error(`MATERIALIZE_FORBIDDEN_PATH: ${rel}`);
-                }
-                if (allowedPatterns.length > 0 && !matchesPrefix(rel, allowedPatterns)) {
-                    throw new Error(`MATERIALIZE_OUTSIDE_STAGE_ALLOWLIST: ${rel} (stage=${stage})`);
-                }
-                mkdirSync(dirname(absTarget), { recursive: true });
-                writeFileSync(absTarget, String(w.content).replace(/\r\n/g, '\n'), 'utf8');
-                materializedFiles.push(rel);
+        } else if (typeof stageMaterializer === 'function') {
+            // Stage forbids materialization (e.g. REVIEWED_MERGE has empty allowlist)
+            const proposedWrites = stageMaterializer({ repoRoot, stage, delegation, actionRequest, prPlan });
+            if (Array.isArray(proposedWrites) && proposedWrites.length > 0) {
+                throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: stage ${stage} forbids file writes`);
             }
         }
 
-        // Invoke PR adapter (always enforcing enableAutoMerge: false for privileged authority PRs)
-        if (typeof prAdapter === 'function') {
-            prResult = prAdapter({
-                repoRoot,
-                stage: actionRequest.stage,
-                branchName: actionRequest.branchName ?? `anti1/authority-${String(actionRequest.stage).toLowerCase()}`,
-                materializedFiles,
-                prPlan,
-                enableAutoMerge: false,
-                authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
-                    ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
-                    : 'LIVE_PRODUCTION',
-            });
+        // A1: Mandatory PR Creation & Postcondition Verification
+        if (postconditionFailures.length === 0 && reqs.mustCreatePr) {
+            if (typeof prAdapter !== 'function') {
+                postconditionFailures.push({
+                    code: 'NOOP_PR_CREATION_FORBIDDEN',
+                    detail: `Stage ${stage} requires a prAdapter; refusing false no-op execution`,
+                });
+            } else {
+                prResult = prAdapter({
+                    repoRoot,
+                    stage,
+                    branchName: actionRequest.branch ?? actionRequest.branchName ?? `anti1/authority-${String(stage).toLowerCase()}`,
+                    materializedFiles,
+                    materializedDigests,
+                    prPlan,
+                    enableAutoMerge: false,
+                    authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
+                        ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
+                        : 'LIVE_PRODUCTION',
+                });
+                const validPr =
+                    isObj(prResult) &&
+                    prResult.created === true &&
+                    prResult.enableAutoMerge === false &&
+                    (typeof prResult.prNumber === 'number' || typeof prResult.prId === 'string') &&
+                    SHA40_RE.test(String(prResult.headSha ?? ''));
+                if (!validPr) {
+                    postconditionFailures.push({
+                        code: 'PR_CREATION_POSTCONDITION_FAILED',
+                        detail: `Stage ${stage} prAdapter did not return verified PR identity, 40-hex headSha, and enableAutoMerge: false`,
+                    });
+                } else {
+                    lifecycleState = EXECUTION_LIFECYCLE_STATES.PR_CREATED;
+                }
+            }
         }
 
-        executed = true;
+        // A1: Mandatory Merge Verification (REVIEWED_MERGE)
+        if (postconditionFailures.length === 0 && reqs.mustVerifyMerge) {
+            if (typeof mergeAdapter !== 'function') {
+                postconditionFailures.push({
+                    code: 'NOOP_MERGE_VERIFICATION_FORBIDDEN',
+                    detail: `Stage ${stage} requires a mergeAdapter verifying actual merge commit SHA`,
+                });
+            } else {
+                mergeResult = mergeAdapter({
+                    repoRoot,
+                    stage,
+                    delegation,
+                    actionRequest,
+                    prPlan,
+                    authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
+                        ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
+                        : 'LIVE_PRODUCTION',
+                });
+                const validMerge =
+                    isObj(mergeResult) &&
+                    mergeResult.merged === true &&
+                    SHA40_RE.test(String(mergeResult.mergeCommitSha ?? ''));
+                if (!validMerge) {
+                    postconditionFailures.push({
+                        code: 'MERGE_POSTCONDITION_FAILED',
+                        detail: `Stage ${stage} mergeAdapter did not return verified merged: true and 40-hex mergeCommitSha`,
+                    });
+                } else {
+                    lifecycleState = EXECUTION_LIFECYCLE_STATES.MERGED;
+                }
+            }
+        }
+
+        if (postconditionFailures.length === 0) {
+            executed = true;
+            lifecycleState = EXECUTION_LIFECYCLE_STATES.COMPLETED;
+        } else {
+            executed = false;
+            lifecycleState = EXECUTION_LIFECYCLE_STATES.FAILED;
+        }
     }
 
+    const finalOk = mode === 'execute' ? executed && postconditionFailures.length === 0 : effectiveAllowed;
+    const finalDecisionClass = postconditionFailures.length > 0 ? DECISION_CLASS.HARD_BLOCK : effectiveDecisionClass;
+    const allReasons = [...decision.reasons, ...extraHardBlocks, ...postconditionFailures];
+
+    // B4: Never write a COMPLETED/allowed execute audit receipt if postconditions failed!
+    const shouldWriteAudit = writeAudit === true && Boolean(auditDir) && postconditionFailures.length === 0;
     const auditArtifact = buildAppendOnlyAuditArtifact({
         delegation: auditDirOverride
             ? { ...delegation, auditAndRollback: { ...(delegation?.auditAndRollback ?? {}), appendOnlyAuditDir: auditDirOverride } }
@@ -808,29 +1165,30 @@ export function executeAuthenticatedStage({
         receipts,
         decision: {
             ...decision,
-            allowed: effectiveAllowed,
-            decisionClass: effectiveDecisionClass,
-            reasons: [...decision.reasons, ...extraHardBlocks],
+            allowed: finalOk,
+            decisionClass: finalDecisionClass,
+            reasons: allReasons,
         },
         prPlan,
         mergePolicy,
         mode,
         previousAuditDigest: priorAuditChain.headAuditDigest,
-        writeAudit: writeAudit === true && Boolean(auditDir),
+        writeAudit: shouldWriteAudit,
         repoRoot,
     });
 
     return deepFreeze({
-        ok: effectiveAllowed,
+        ok: finalOk,
         executed,
+        lifecycleState,
         mode,
         executionMode,
         authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
             ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
             : 'LIVE_PRODUCTION',
         productionAuthorityGranted: executionMode === EXECUTION_MODES.LIVE_PRODUCTION && executed,
-        decisionClass: effectiveDecisionClass,
-        reasons: [...decision.reasons, ...extraHardBlocks],
+        decisionClass: finalDecisionClass,
+        reasons: allReasons,
         discovery,
         delegationVerification,
         readiness,
@@ -842,11 +1200,11 @@ export function executeAuthenticatedStage({
         prPlan,
         headRevalidation,
         materializedFiles,
+        materializedDigests,
         prResult,
+        mergeResult,
         priorAuditChainHead: priorAuditChain.headAuditDigest,
         auditArtifact,
-        exitCode: effectiveDecisionClass === DECISION_CLASS.AUTO_EXECUTE
-            ? 0
-            : (effectiveDecisionClass === DECISION_CLASS.OWNER_REQUIRED ? 2 : 1),
+        exitCode: finalOk ? 0 : (finalDecisionClass === DECISION_CLASS.OWNER_REQUIRED ? 2 : 1),
     });
 }
