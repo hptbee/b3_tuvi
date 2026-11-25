@@ -179,7 +179,7 @@ function makeCleanFixture({ stage = 'ADOPTION_PR', completedStages = [] } = {}) 
         acceptedBaseIsAncestorOfCurrentMain: true,
         delegationPinnedOnTrustedBase: true,
         delegationDigest,
-        pinnedDelegationDigests: [delegationDigest],
+        pinnedDelegationDigests: { [delegation.delegationId]: delegationDigest },
         trustedOwnerCommitShas: [OWNER_DECISION_COMMIT_SHA],
         registeredVerifiers: ['w16-verifier', 'carbon-medium-verifier'],
         v2GenesisSha256: V2_GENESIS_SHA256,
@@ -402,6 +402,45 @@ test('Attack (1): Forged Owner approvals (untrusted channels, caller booleans, p
     assert.equal(dUnpinned.decisionClass, DECISION_CLASS.HARD_BLOCK);
     assert.ok(dUnpinned.reasons.some((r) => r.code === 'DELEGATION_NOT_PINNED_ON_TRUSTED_BASE'));
     assert.ok(dUnpinned.reasons.some((r) => r.code === 'FORGED_OWNER_APPROVAL'));
+});
+
+test('Delegation digest registry binds the actual delegation and ID, and fails closed on malformed input', () => {
+    const clean = makeCleanFixture();
+    assert.equal(evaluateAutonomousAction(clean).allowed, true);
+    const id = clean.delegation.delegationId;
+    const digest = canonicalDigest(clean.delegation);
+    const cases = [
+        ['missing', undefined], ['null', null], ['array', [digest]], ['string', digest],
+        ['empty', {}], ['unknown ID', { other: digest }], ['malformed', { [id]: 'no' }],
+        ['mismatch', { [id]: '0'.repeat(64) }], ['inherited', Object.create({ [id]: digest })],
+        ['exotic', Object.assign(new Date(), { [id]: digest })],
+    ];
+    for (const [label, pins] of cases) {
+        const f = makeCleanFixture();
+        f.repoState.pinnedDelegationDigests = pins;
+        const decision = evaluateAutonomousAction(f);
+        assert.equal(decision.allowed, false, label);
+        assert.ok(decision.reasons.some((r) => r.code === 'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS'), label);
+    }
+
+    const altered = makeCleanFixture();
+    altered.delegation.allowedActions = ['ADOPTION_PR'];
+    altered.repoState.delegationDigest = digest;
+    const alteredDecision = evaluateAutonomousAction(altered);
+    assert.equal(alteredDecision.allowed, false);
+    assert.ok(alteredDecision.reasons.some((r) => r.code === 'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS'));
+
+    const substituted = makeCleanFixture();
+    substituted.delegation.delegationId = 'OTHER-TEST-DELEGATION';
+    const substitutedDecision = evaluateAutonomousAction(substituted);
+    assert.equal(substitutedDecision.allowed, false);
+    assert.ok(substitutedDecision.reasons.some((r) => r.code === 'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS'));
+
+    const cyclic = makeCleanFixture();
+    cyclic.repoState.pinnedDelegationDigests.self = cyclic.repoState.pinnedDelegationDigests;
+    const cyclicDecision = evaluateAutonomousAction(cyclic);
+    assert.equal(cyclicDecision.allowed, false);
+    assert.ok(cyclicDecision.reasons.some((r) => r.code === 'POLICY_INPUT_INVALID'));
 });
 
 test('Attack (2): Policy-scope escalation (protected route/trust paths, undeclared contracts, forbidden artifact types) -> HARD_BLOCK', () => {

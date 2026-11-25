@@ -26,6 +26,20 @@ import {
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
 
+// The recursive scanners and canonical serializer require an acyclic input graph.
+function hasCyclicInput(value, active = new WeakSet(), visited = new WeakSet()) {
+    if (value === null || typeof value !== 'object') return false;
+    if (active.has(value)) return true;
+    if (visited.has(value)) return false;
+    active.add(value);
+    for (const child of Object.values(value)) {
+        if (hasCyclicInput(child, active, visited)) return true;
+    }
+    active.delete(value);
+    visited.add(value);
+    return false;
+}
+
 export const FORBIDDEN_TOUCH_PREFIXES = Object.freeze([
     'backend/src/routes/',
     'backend/src/app.js',
@@ -186,6 +200,13 @@ export function evaluateAutonomousAction(options) {
 
     const { delegation, revocations, actionRequest, repoState, receipts, nowIso } = options;
 
+    try {
+        if (hasCyclicInput(options)) throw new TypeError('cyclic input');
+    } catch {
+        addHardBlock('POLICY_INPUT_INVALID', 'Policy inputs must be acyclic and readable');
+        return finalizeDecision({ hardBlocks, ownerRequired, stage: null, delegationId: null, nowIso: null, targetHeadSha: null, verifiedBaseSha: null });
+    }
+
     // 1. Prompt-injection scan across all inputs (Attack 11)
     const injectionFindings = [
         ...detectPromptInjection(delegation, '$.delegation'),
@@ -285,14 +306,21 @@ export function evaluateAutonomousAction(options) {
                 `Delegation ${del.delegationId} is not pinned in the trusted base registry`,
             );
         }
-        if (Array.isArray(repoState.pinnedDelegationDigests)) {
-            const delDigest = repoState.delegationDigest ?? canonicalDigest(del);
-            if (!repoState.pinnedDelegationDigests.includes(delDigest)) {
-                addHardBlock(
-                    'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS',
-                    `Delegation digest ${delDigest} is not present in repoState.pinnedDelegationDigests`,
-                );
-            }
+        const pins = repoState.pinnedDelegationDigests;
+        const plainPins = isObj(pins) && (Object.getPrototypeOf(pins) === Object.prototype || Object.getPrototypeOf(pins) === null);
+        const pin = plainPins && typeof del.delegationId === 'string' && Object.hasOwn(pins, del.delegationId)
+            ? pins[del.delegationId] : null;
+        let digest = null;
+        try {
+            if (delValidation.valid) digest = canonicalDigest(del);
+        } catch {
+            // Malformed input must not cause a digest check to be skipped.
+        }
+        if (typeof pin !== 'string' || !SHA256_RE.test(pin) || digest === null || pin !== digest) {
+            addHardBlock(
+                'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS',
+                `Delegation ${String(del.delegationId)} does not match its trusted digest pin`,
+            );
         }
         if (
             Array.isArray(repoState.trustedOwnerCommitShas) &&

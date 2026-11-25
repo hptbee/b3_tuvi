@@ -173,6 +173,50 @@ function makeSyntheticFixture(headSha) {
 }
 
 describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters & Governance', () => {
+    it('binds the Git-derived delegation pin to the evaluated synthetic delegation', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-pin-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const delegationPath = 'delegation.json';
+            fs.writeFileSync(path.join(dir, delegationPath), JSON.stringify(delegation), 'utf8');
+            execFileSync('git', ['add', delegationPath], { cwd: dir, stdio: 'ignore' });
+            execFileSync('git', ['commit', '-m', 'Synthetic delegation fixture'], { cwd: dir, stdio: 'ignore' });
+            // This remote string only exercises the existing adapter's repository check;
+            // it is not evidence of real Owner authorization.
+            execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/hptbee/b3_tuvi.git'], { cwd: dir, stdio: 'ignore' });
+            const derived = deriveTrustedRepoState({ repoRoot: dir, baseRef: 'main', delegationPath });
+            assert.equal(derived.delegationPinnedOnTrustedBase, true);
+            assert.equal(derived.pinnedDelegationDigests[delegation.delegationId], canonicalDigest(delegation));
+            const evaluate = (candidate) => authorityApi.evaluateAutonomousAction({
+                delegation: candidate,
+                revocations,
+                // Other trust and gate values are explicitly synthetic; only the pin
+                // comes from the isolated Git adapter.
+                repoState: { ...repoState, pinnedDelegationDigests: derived.pinnedDelegationDigests },
+                actionRequest: {
+                    stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'],
+                    decisionKeys: ['MDC-SUPBR/1#SUP-BR'],
+                },
+                receipts: makeReceipts('ADOPTION_PR'),
+                nowIso: '2026-11-25T04:03:00Z',
+            });
+            for (const candidate of [delegation, JSON.stringify(delegation)]) {
+                const result = evaluate(candidate);
+                assert.equal(result.allowed, true, JSON.stringify(result.reasons));
+                assert.ok(!result.reasons.some((r) => r.code === 'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS'));
+            }
+            const changed = structuredClone(delegation);
+            changed.allowedActions = ['ADOPTION_PR'];
+            assert.equal(authorityApi.validateDelegationContract(changed).valid, true);
+            const decision = evaluate(changed);
+            assert.equal(decision.allowed, false);
+            assert.ok(decision.reasons.some((r) => r.code === 'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS'));
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it('1. Workstream B: audits live .b3/research-policy.json without mutating it and detects all 3 governance discrepancies', () => {
         const audit = auditB3ResearchMergePolicy({
             repoRoot: REPO_ROOT,
