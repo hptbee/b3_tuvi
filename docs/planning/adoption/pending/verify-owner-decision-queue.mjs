@@ -124,7 +124,7 @@ export function verifyOwnerDecisionQueue() {
     queueItemsChecked++;
   }
 
-  // 6. Strict fail-closed governance invariants
+  // 6. Strict fail-closed governance & zero double-counting invariants
   if (queueJson.ownerAuthorized !== false) {
     throw new Error('verifyOwnerDecisionQueue: ownerAuthorized must be false');
   }
@@ -138,11 +138,27 @@ export function verifyOwnerDecisionQueue() {
     throw new Error('verifyOwnerDecisionQueue: claimedReleasedDelta must be 0');
   }
 
+  // Zero double-counting and live baseline invariants
+  const sumUnique = queueJson.queue.reduce((acc, item) => acc + item.uniqueCellCount, 0);
+  if (sumUnique !== 131 || queueJson.summary.totalUniqueCellsCovered !== 131 || queueJson.summary.doubleCountedCells !== 0) {
+    throw new Error(`verifyOwnerDecisionQueue: Unique cell accounting mismatch (sum=${sumUnique})`);
+  }
+  const q3 = queueJson.queue.find((q) => q.queueId === 'QUEUE_3_DOMAIN_CLUSTERS');
+  const q3SubSum = q3.impact.subClusters.reduce((acc, sc) => acc + sc.cells, 0);
+  if (q3.uniqueCellCount !== 94 || q3SubSum !== 94) {
+    throw new Error(`verifyOwnerDecisionQueue: Queue 3 must be 94 cells (got ${q3.uniqueCellCount}, subSum=${q3SubSum})`);
+  }
+  const mdText = fs.readFileSync(QUEUE_MD_PATH, 'utf8');
+  if (/Zero-Risk/i.test(mdText) || /"riskProfile":\s*"Zero/i.test(JSON.stringify(queueJson))) {
+    throw new Error('verifyOwnerDecisionQueue: Unsupported Zero-Risk claim detected');
+  }
+
   return {
     ok: true,
     packageSha256: recordedSha,
     pinsChecked,
     queueItemsChecked,
+    uniqueCellsCovered: sumUnique,
     governanceFailClosed: true,
   };
 }
