@@ -641,6 +641,51 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('does not call the synthetic PR adapter if managed writes change the observed audit chain', () => {
+        for (const [overlap, writeAudit] of [[true, false], [true, true], [false, false]]) {
+            const { dir, headSha } = makeTempGitRepo('b3-audit-materialized-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const auditDir = 'docs/knowledge/releases/research-audit';
+                const target = overlap ? `${auditDir}/injected.audit.v1.json` : 'docs/knowledge/releases/independent.json';
+                let prCalls = 0;
+                const result = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'EDITORIAL_REVIEW', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-editorial_review', contractIds: ['MDC-SUPBR/1'],
+                        decisionKeys: ['MDC-SUPBR/1#SUP-BR'], unitDigests: ['c'.repeat(64)] },
+                    receipts: makeReceipts('EDITORIAL_REVIEW'), nowIso: '2026-11-25T03:02:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit,
+                    auditDirOverride: auditDir,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState,
+                        completedStages: STAGES.slice(0, 4), adoptionPrMergedToMain: true } },
+                    stageMaterializer: () => [{ path: target, content: '{' }],
+                    prAdapter: () => { prCalls++; return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+                });
+                if (overlap) {
+                    assert.equal(result.ok, false);
+                    assert.equal(result.executed, false);
+                    assert.ok(result.reasons.some((reason) => reason.code === 'AUDIT_CHAIN_CHANGED'));
+                    assert.equal(prCalls, 0);
+                    assert.equal(result.auditArtifact.allowed, false);
+                    // No rollback is claimed: the managed write already occurred.
+                    assert.equal(fs.readFileSync(path.join(dir, target), 'utf8'), '{');
+                    assert.equal(fs.readdirSync(path.join(dir, auditDir)).length, 1);
+                } else {
+                    assert.equal(result.ok, true);
+                    assert.equal(prCalls, 1);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const realDir = fs.realpathSync(dir);
+                const rel = path.relative(realTemp, realDir);
+                assert.ok(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
+                fs.rmSync(realDir, { recursive: true, force: true });
+            }
+        }
+    });
+
     it('preflights the whole synthetic write batch before any file, audit, or PR side effect', (t) => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-batch-');
         const outside = fs.mkdtempSync(path.join(tmpdir(), 'b3-auth-outside-'));

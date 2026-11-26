@@ -1680,6 +1680,10 @@ export function executeAuthenticatedStage({
             }
         }
 
+        // Managed writes can themselves alter the observed audit directory.
+        // Recheck before invoking a callback that may have external effects.
+        if (postconditionFailures.length === 0 && !auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed after materialization; reconciliation required' });
+
         // Recheck immediately before the PR callback, after managed writes.
         if (postconditionFailures.length === 0 && !syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed before callback; reconciliation required' });
         if (postconditionFailures.length === 0 && reqs.mustCreatePr && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
