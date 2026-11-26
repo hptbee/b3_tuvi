@@ -1018,6 +1018,119 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('requires a synthetic PR target to be this isolated Git root and an actual current commit', (t) => {
+        const scenarios = ['branch-commit', 'detached-commit', 'initial-blob', 'initial-tag', 'initial-ancestor-only', 'initial-gitfile', 'initial-git-junction', 'callback-blob', 'callback-tag', 'callback-missing-git-with-ancestor', 'callback-gitfile', 'callback-git-junction'];
+        for (const scenario of scenarios) {
+            const { dir: outer, headSha: initialCommit } = makeTempGitRepo('b3-auth-pr-local-root-');
+            const junctions = new Set();
+            try {
+                let dir = outer;
+                if (scenario === 'initial-ancestor-only') {
+                    dir = path.join(outer, 'nested');
+                    fs.mkdirSync(dir);
+                } else if (['callback-missing-git-with-ancestor', 'initial-gitfile', 'initial-git-junction', 'callback-gitfile', 'callback-git-junction'].includes(scenario)) {
+                    dir = path.join(outer, 'nested');
+                    execFileSync('git', ['clone', '--no-hardlinks', '--', outer, dir], { cwd: outer, stdio: 'ignore' });
+                }
+                let headSha = initialCommit;
+                if (scenario === 'initial-gitfile' || scenario === 'initial-git-junction') {
+                    const dotGit = path.join(dir, '.git');
+                    const savedGit = path.join(dir, '.git-disabled');
+                    fs.renameSync(dotGit, savedGit);
+                    if (scenario === 'initial-gitfile') fs.writeFileSync(dotGit, `gitdir: ${savedGit}\n`);
+                    else {
+                        try {
+                            fs.symlinkSync(savedGit, dotGit, process.platform === 'win32' ? 'junction' : 'dir');
+                            junctions.add(dotGit);
+                        } catch (err) {
+                            if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                            t.diagnostic(`Initial .git junction case not run: ${err.code}`);
+                            continue;
+                        }
+                    }
+                }
+                if (scenario === 'detached-commit') execFileSync('git', ['checkout', '--detach', headSha], { cwd: dir, stdio: 'ignore' });
+                if (scenario === 'initial-blob' || scenario === 'initial-tag') {
+                    if (scenario === 'initial-blob') headSha = execFileSync('git', ['rev-parse', 'HEAD:README.md'], { cwd: dir, encoding: 'utf8' }).trim();
+                    else {
+                        execFileSync('git', ['tag', '-a', 'synthetic-pre-tag', '-m', 'synthetic'], { cwd: dir, stdio: 'ignore' });
+                        headSha = execFileSync('git', ['rev-parse', 'refs/tags/synthetic-pre-tag'], { cwd: dir, encoding: 'utf8' }).trim();
+                    }
+                    fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${headSha}\n`);
+                }
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const file = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+                let materializerCalls = 0;
+                let prCalls = 0;
+                const result = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => { materializerCalls += 1; return [{ path: file, content: 'expected\n' }]; },
+                    prAdapter: () => {
+                        prCalls += 1;
+                        if (scenario === 'callback-blob') {
+                            const blob = execFileSync('git', ['rev-parse', 'HEAD:README.md'], { cwd: dir, encoding: 'utf8' }).trim();
+                            fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${blob}\n`);
+                        }
+                        if (scenario === 'callback-tag') {
+                            execFileSync('git', ['tag', '-a', 'synthetic-post-tag', '-m', 'synthetic'], { cwd: dir, stdio: 'ignore' });
+                            const tag = execFileSync('git', ['rev-parse', 'refs/tags/synthetic-post-tag'], { cwd: dir, encoding: 'utf8' }).trim();
+                            fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${tag}\n`);
+                        }
+                        if (scenario === 'callback-missing-git-with-ancestor') fs.renameSync(path.join(dir, '.git'), path.join(dir, '.git-disabled'));
+                        if (scenario === 'callback-gitfile' || scenario === 'callback-git-junction') {
+                            const dotGit = path.join(dir, '.git');
+                            fs.renameSync(dotGit, path.join(dir, '.git-disabled'));
+                            if (scenario === 'callback-gitfile') fs.writeFileSync(dotGit, `gitdir: ${path.join(outer, '.git')}\n`);
+                            else {
+                                try {
+                                    fs.symlinkSync(path.join(outer, '.git'), dotGit, process.platform === 'win32' ? 'junction' : 'dir');
+                                    junctions.add(dotGit);
+                                } catch (err) {
+                                    if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                                    t.diagnostic(`Callback .git junction creation not run: ${err.code}`);
+                                }
+                            }
+                        }
+                        return { created: true, prNumber: 99, headSha, enableAutoMerge: false };
+                    },
+                });
+                const preFailure = scenario.startsWith('initial-');
+                const success = scenario === 'branch-commit' || scenario === 'detached-commit';
+                assert.equal(result.productionAuthorityGranted, false, scenario);
+                assert.equal(materializerCalls, preFailure ? 0 : 1, scenario);
+                assert.equal(prCalls, preFailure ? 0 : 1, scenario);
+                if (success) {
+                    assert.equal(result.ok, true, scenario);
+                    assert.equal(result.headRevalidation.localGitRootMatched, true, scenario);
+                    assert.equal(result.postCallbackHeadRevalidation.observedCommitSha, headSha, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1, scenario);
+                } else {
+                    assert.equal(result.ok, false, scenario);
+                    assert.equal(result.executed, false, scenario);
+                    assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED, scenario);
+                    assert.ok(result.reasons.some((r) => r.code === (preFailure ? 'PR_INITIAL_HEAD_UNVERIFIABLE' : scenario === 'callback-tag' ? 'PR_HEAD_MISMATCH' : 'PR_HEAD_UNVERIFIABLE')), scenario);
+                    assert.equal(fs.existsSync(path.join(dir, file)), !preFailure, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(outer).isSymbolicLink(), false);
+                const relativeRoot = path.relative(realTemp, fs.realpathSync(outer));
+                assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+                for (const link of junctions) {
+                    assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+                    if (process.platform === 'win32') fs.rmdirSync(link); else fs.unlinkSync(link);
+                }
+                fs.rmSync(outer, { recursive: true, force: true });
+            }
+        }
+    });
+
     it('5. Adversarial Security Controls: synthetic auth in live mode, TOCTOU HEAD drift, tampered audit chain, forbidden materialization path, missing strict gates, and forged receipts', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-adv-');
         try {
