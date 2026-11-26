@@ -300,8 +300,24 @@ function snapshotPrResult(value) {
     if (value === null || typeof value !== 'object' || utilTypes.isProxy(value) || Array.isArray(value)) return null;
     const proto = Object.getPrototypeOf(value);
     if (proto !== Object.prototype && proto !== null) return null;
-    const result = {};
+    const result = Object.create(null);
     for (const key of ['created', 'enableAutoMerge', 'prNumber', 'prId', 'headSha', 'stage']) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, key);
+        if (!descriptor) continue;
+        if (!('value' in descriptor) || (descriptor.value !== null && !['string', 'number', 'boolean'].includes(typeof descriptor.value))) return null;
+        result[key] = descriptor.value;
+    }
+    return Object.freeze(result);
+}
+
+// Treat a synthetic merge callback as untrusted data, not a verified merge.
+// Only copy primitive own-data fields so getters/proxies never run later.
+function snapshotMergeResult(value) {
+    if (value === null || typeof value !== 'object' || utilTypes.isProxy(value) || Array.isArray(value)) return null;
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return null;
+    const result = Object.create(null);
+    for (const key of ['merged', 'mergeCommitSha', 'prNumber', 'headSha']) {
         const descriptor = Object.getOwnPropertyDescriptor(value, key);
         if (!descriptor) continue;
         if (!('value' in descriptor) || (descriptor.value !== null && !['string', 'number', 'boolean'].includes(typeof descriptor.value))) return null;
@@ -1390,6 +1406,7 @@ export function executeAuthenticatedStage({
     let mergeResult = null;
     let headRevalidation = null;
     let postCallbackHeadRevalidation = null;
+    let postMergeHeadRevalidation = null;
     let executed = false;
     const postconditionFailures = [];
     let expectedWrites = null;
@@ -1526,9 +1543,10 @@ export function executeAuthenticatedStage({
                 }
                 const validPr =
                     isObj(prResult) &&
+                    Object.hasOwn(prResult, 'created') && Object.hasOwn(prResult, 'enableAutoMerge') && Object.hasOwn(prResult, 'headSha') &&
                     prResult.created === true &&
                     prResult.enableAutoMerge === false &&
-                    (typeof prResult.prNumber === 'number' || typeof prResult.prId === 'string') &&
+                    ((Object.hasOwn(prResult, 'prNumber') && typeof prResult.prNumber === 'number') || (Object.hasOwn(prResult, 'prId') && typeof prResult.prId === 'string')) &&
                     SHA40_RE.test(String(prResult.headSha ?? ''));
                 if (!validPr) {
                     postconditionFailures.push({
@@ -1549,18 +1567,43 @@ export function executeAuthenticatedStage({
                     detail: `Stage ${stage} requires a mergeAdapter verifying actual merge commit SHA`,
                 });
             } else {
-                mergeResult = mergeAdapter({
-                    repoRoot,
-                    stage,
-                    delegation,
-                    actionRequest,
-                    prPlan,
-                    authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
-                        ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
-                        : 'LIVE_PRODUCTION',
+                try {
+                    const callbackResult = mergeAdapter({
+                        repoRoot,
+                        stage,
+                        delegation,
+                        actionRequest,
+                        prPlan,
+                        authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
+                            ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
+                            : 'LIVE_PRODUCTION',
+                    });
+                    mergeResult = snapshotMergeResult(callbackResult);
+                } catch {
+                    postconditionFailures.push({ code: 'MERGE_CALLBACK_FAILED', detail: 'Merge callback failed; reconciliation required' });
+                }
+                // A current commit is necessary for a synthetic check, but does
+                // not establish that any PR was reviewed or actually merged.
+                const headResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD^{commit}']);
+                const observedHeadSha = headResult.ok && SHA40_RE.test(headResult.stdout) ? headResult.stdout : null;
+                const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+                const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
+                postMergeHeadRevalidation = Object.freeze({
+                    expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
+                    observedHeadSha,
+                    callbackMergeSha: typeof mergeResult?.mergeCommitSha === 'string' ? mergeResult.mergeCommitSha : null,
+                    targetUnchanged,
+                    valid: Boolean(SHA40_RE.test(String(originalTargetHeadSha ?? '')) && observedHeadSha === originalTargetHeadSha && mergeResult?.mergeCommitSha === originalTargetHeadSha && targetUnchanged),
                 });
+                if (!postMergeHeadRevalidation.valid) {
+                    postconditionFailures.push({
+                        code: observedHeadSha ? 'MERGE_HEAD_MISMATCH' : 'MERGE_HEAD_UNVERIFIABLE',
+                        detail: 'Local commit, original target, and callback merge SHA could not be reconciled; reconciliation required',
+                    });
+                }
                 const validMerge =
                     isObj(mergeResult) &&
+                    Object.hasOwn(mergeResult, 'merged') && Object.hasOwn(mergeResult, 'mergeCommitSha') &&
                     mergeResult.merged === true &&
                     SHA40_RE.test(String(mergeResult.mergeCommitSha ?? ''));
                 if (!validMerge) {
@@ -1568,7 +1611,7 @@ export function executeAuthenticatedStage({
                         code: 'MERGE_POSTCONDITION_FAILED',
                         detail: `Stage ${stage} mergeAdapter did not return verified merged: true and 40-hex mergeCommitSha`,
                     });
-                } else {
+                } else if (postconditionFailures.length === 0) {
                     lifecycleState = EXECUTION_LIFECYCLE_STATES.MERGED;
                 }
             }
@@ -1633,6 +1676,7 @@ export function executeAuthenticatedStage({
         prPlan,
         headRevalidation,
         postCallbackHeadRevalidation,
+        postMergeHeadRevalidation,
         materializedFiles,
         materializedDigests,
         prResult,

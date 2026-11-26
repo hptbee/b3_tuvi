@@ -670,7 +670,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
     });
 
     it('rejects changed or unverifiable materialized bytes after a synthetic PR callback', () => {
-        const scenarios = ['same-length', 'crlf', 'deleted', 'directory', 'multiple', 'throw-after-change', 'result-getter', 'result-proxy', 'extra-getter', 'valid'];
+        const scenarios = ['same-length', 'crlf', 'deleted', 'directory', 'multiple', 'throw-after-change', 'result-getter', 'result-proxy', 'result-inherited', 'extra-getter', 'valid'];
         if (process.platform === 'win32') scenarios.push('second-readonly');
         for (const scenario of scenarios) {
             const { dir, headSha } = makeTempGitRepo('b3-auth-postcondition-');
@@ -687,7 +687,11 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 }
                 let sawFrozen = false;
                 let getterCalls = 0;
-                const result = executeAuthenticatedStage({
+                const inheritedKeys = ['created', 'prNumber', 'headSha', 'enableAutoMerge'];
+                const savedPrototypeFields = new Map(inheritedKeys.map((key) => [key, Object.getOwnPropertyDescriptor(Object.prototype, key)]));
+                let result;
+                try {
+                    result = executeAuthenticatedStage({
                     repoRoot: dir, delegation, revocations,
                     actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
                         branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
@@ -713,10 +717,22 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                         if (scenario === 'extra-getter') {
                             Object.defineProperty(safeResult, 'extra', { enumerable: true, get() { getterCalls += 1; fs.writeFileSync(target, 'bad\n'); return {}; } });
                         }
+                        if (scenario === 'result-inherited') {
+                            for (const [key, value] of Object.entries(safeResult)) {
+                                Object.defineProperty(Object.prototype, key, { configurable: true, get() { getterCalls += 1; return value; } });
+                            }
+                            return {};
+                        }
                         if (scenario === 'result-proxy') return new Proxy(safeResult, { get() { getterCalls += 1; fs.writeFileSync(target, 'bad\n'); return headSha; } });
                         return safeResult;
                     },
-                });
+                    });
+                } finally {
+                    for (const [key, descriptor] of savedPrototypeFields) {
+                        if (descriptor) Object.defineProperty(Object.prototype, key, descriptor);
+                        else delete Object.prototype[key];
+                    }
+                }
                 assert.equal(sawFrozen, scenario !== 'second-readonly', scenario);
                 assert.equal(getterCalls, 0, scenario);
                 assert.equal(result.materializedFiles.length, scenario === 'second-readonly' ? 1 : 2, scenario);
@@ -905,6 +921,91 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             for (const link of links.keys()) unlinkJunction(link);
             fs.rmSync(dir, { recursive: true, force: true });
             fs.rmSync(outside, { recursive: true, force: true });
+        }
+    });
+
+    it('requires a safe synthetic merge result to match the original target and actual current local commit', () => {
+        const scenarios = ['current-head', 'nonexistent', 'blob', 'orphan', 'old-ancestor', 'drift', 'broken-git', 'head-is-blob', 'target-change', 'getter', 'proxy', 'extra-getter', 'inherited-fields', 'throw'];
+        for (const scenario of scenarios) {
+            const { dir, headSha: initialHead } = makeTempGitRepo('b3-auth-merge-head-');
+            try {
+                let headSha = initialHead;
+                if (scenario === 'old-ancestor') {
+                    fs.writeFileSync(path.join(dir, 'advance.txt'), 'advance\n');
+                    execFileSync('git', ['add', '--', 'advance.txt'], { cwd: dir, stdio: 'ignore' });
+                    execFileSync('git', ['commit', '-m', 'advance'], { cwd: dir, stdio: 'ignore' });
+                    headSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
+                }
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const request = { stage: 'REVIEWED_MERGE', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-reviewed_merge', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                let getterCalls = 0;
+                const savedPrototypeFields = new Map(['merged', 'mergeCommitSha'].map((key) => [key, Object.getOwnPropertyDescriptor(Object.prototype, key)]));
+                let result;
+                try {
+                    result = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations, actionRequest: request,
+                    receipts: makeReceipts('REVIEWED_MERGE'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState, completedStages: ['ADOPTION_PR'] } },
+                    mergeAdapter: () => {
+                        let callbackSha = headSha;
+                        if (scenario === 'nonexistent') callbackSha = 'f'.repeat(40);
+                        if (scenario === 'blob' || scenario === 'head-is-blob') callbackSha = execFileSync('git', ['rev-parse', 'HEAD:README.md'], { cwd: dir, encoding: 'utf8' }).trim();
+                        if (scenario === 'orphan') callbackSha = execFileSync('git', ['commit-tree', 'HEAD^{tree}', '-m', 'synthetic orphan'], { cwd: dir, encoding: 'utf8' }).trim();
+                        if (scenario === 'old-ancestor') callbackSha = initialHead;
+                        if (scenario === 'drift') {
+                            fs.writeFileSync(path.join(dir, 'drift.txt'), 'drift\n');
+                            execFileSync('git', ['add', '--', 'drift.txt'], { cwd: dir, stdio: 'ignore' });
+                            execFileSync('git', ['commit', '-m', 'drift'], { cwd: dir, stdio: 'ignore' });
+                        }
+                        if (scenario === 'broken-git') fs.renameSync(path.join(dir, '.git'), path.join(dir, '.git-disabled'));
+                        if (scenario === 'head-is-blob') fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${callbackSha}\n`);
+                        if (scenario === 'target-change') request.targetHeadSha = 'b'.repeat(40);
+                        if (scenario === 'throw') throw new Error('synthetic callback failure');
+                        if (scenario === 'inherited-fields') {
+                            Object.defineProperty(Object.prototype, 'merged', { configurable: true, get() { getterCalls += 1; return true; } });
+                            Object.defineProperty(Object.prototype, 'mergeCommitSha', { configurable: true, get() { getterCalls += 1; return callbackSha; } });
+                            return {};
+                        }
+                        const reply = { merged: true, mergeCommitSha: callbackSha };
+                        if (scenario === 'getter') Object.defineProperty(reply, 'mergeCommitSha', { get() { getterCalls += 1; return callbackSha; } });
+                        if (scenario === 'extra-getter') Object.defineProperty(reply, 'extra', { enumerable: true, get() { getterCalls += 1; return {}; } });
+                        if (scenario === 'proxy') return new Proxy(reply, { get() { getterCalls += 1; return callbackSha; } });
+                        return reply;
+                    },
+                    });
+                } finally {
+                    for (const [key, descriptor] of savedPrototypeFields) {
+                        if (descriptor) Object.defineProperty(Object.prototype, key, descriptor);
+                        else delete Object.prototype[key];
+                    }
+                }
+                assert.equal(getterCalls, 0, scenario);
+                assert.equal(result.productionAuthorityGranted, false, scenario);
+                assert.equal(result.postMergeHeadRevalidation.expectedHeadSha, headSha, scenario);
+                if (scenario === 'current-head' || scenario === 'extra-getter') {
+                    // This is only a matching synthetic commit, not proof of a real merge.
+                    assert.equal(result.ok, true, scenario);
+                    assert.equal(result.postMergeHeadRevalidation.valid, true, scenario);
+                    assert.equal(Object.hasOwn(result.mergeResult, 'extra'), false);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1);
+                } else {
+                    assert.equal(result.ok, false, scenario);
+                    assert.equal(result.executed, false, scenario);
+                    assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED, scenario);
+                    assert.equal(result.postMergeHeadRevalidation.valid, false, scenario);
+                    assert.ok(result.reasons.some((r) => ['MERGE_HEAD_MISMATCH', 'MERGE_HEAD_UNVERIFIABLE'].includes(r.code)), scenario);
+                    if (scenario === 'throw') assert.ok(result.reasons.some((r) => r.code === 'MERGE_CALLBACK_FAILED'));
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const relativeRoot = path.relative(realTemp, fs.realpathSync(dir));
+                assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+                fs.rmSync(dir, { recursive: true, force: true });
+            }
         }
     });
 
