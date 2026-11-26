@@ -55,6 +55,56 @@ import { executeCli } from '../../scripts/trust/autonomous-authority-cli.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '../..');
 
+function seedAuditStages(root, auditDir, delegationId, stages) {
+    const target = path.join(root, auditDir);
+    fs.mkdirSync(target, { recursive: true });
+    let previousAuditDigest = '0'.repeat(64);
+    for (const [index, stage] of stages.entries()) {
+        const payload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId, stage,
+            allowed: true, mode: 'execute', previousAuditDigest };
+        const receiptDigest = canonicalDigest(payload);
+        fs.writeFileSync(path.join(target, `seed-${index}.audit.v1.json`), JSON.stringify({ ...payload, receiptDigest }));
+        previousAuditDigest = receiptDigest;
+    }
+}
+
+it('verifies successful audit stages form a contiguous prefix', () => {
+    const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-stages-'));
+    try {
+        const scenarios = [
+            { name: 'normal', records: STAGES.map((stage) => ({ stage })), expected: STAGES },
+            { name: 'skipped', records: [{ stage: STAGES[1] }], invalid: true },
+            { name: 'reversed', records: [{ stage: STAGES[1] }, { stage: STAGES[0] }], invalid: true },
+            { name: 'gap after prefix', records: [{ stage: STAGES[0] }, { stage: STAGES[2] }], invalid: true },
+            { name: 'retries', records: [{ stage: STAGES[0] }, { stage: STAGES[1] }, { stage: STAGES[0] }, { stage: STAGES[2] }], expected: STAGES.slice(0, 3) },
+            { name: 'denied and dry run', records: [{ stage: STAGES[1], allowed: false }, { stage: STAGES[1], mode: 'dry-run' }, { stage: STAGES[0] }], expected: STAGES.slice(0, 1) },
+            { name: 'unknown', records: [{ stage: 'UNKNOWN' }], invalid: true },
+            { name: 'missing', records: [{}], invalid: true },
+        ];
+        for (const scenario of scenarios) {
+            const dir = path.join(root, scenario.name);
+            fs.mkdirSync(dir);
+            let predecessor = '0'.repeat(64);
+            for (const [index, record] of scenario.records.entries()) {
+                const payload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: 'test', allowed: true, mode: 'execute', ...record, previousAuditDigest: predecessor };
+                predecessor = canonicalDigest(payload);
+                fs.writeFileSync(path.join(dir, `${index}.audit.v1.json`), JSON.stringify({ ...payload, receiptDigest: predecessor }));
+            }
+            const chain = verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: scenario.name, expectedDelegationId: 'test' });
+            assert.equal(chain.valid, !scenario.invalid, scenario.name);
+            assert.deepEqual(chain.completedStages, scenario.expected ?? [], scenario.name);
+            if (scenario.invalid) {
+                assert.equal(chain.headAuditDigest, '0'.repeat(64), scenario.name);
+                assert.ok(chain.problems.some((p) => p.startsWith('AUDIT_STAGE_SEQUENCE_INVALID:')), scenario.name);
+            } else {
+                assert.equal(chain.headAuditDigest, predecessor, scenario.name);
+            }
+        }
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
 it('direct audit verification handles missing and non-directory paths', () => {
     const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-path-'));
     try {
@@ -218,6 +268,31 @@ function makeSyntheticFixture(headSha) {
 }
 
 describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters & Governance', () => {
+    it('uses audit predecessors rather than synthetic completed-stage claims when appending', () => {
+        for (const seeded of [false, true]) {
+            const { dir, headSha } = makeTempGitRepo('b3-audit-predecessor-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const auditDir = delegation.auditAndRollback.appendOnlyAuditDir;
+                if (seeded) seedAuditStages(dir, auditDir, delegation.delegationId, [STAGES[0]]);
+                let calls = 0;
+                const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'REVIEWED_MERGE', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-reviewed_merge', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('REVIEWED_MERGE'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState, completedStages: [STAGES[0]] } },
+                    mergeAdapter: () => { calls++; return { merged: true, mergeCommitSha: headSha }; },
+                });
+                assert.equal(result.ok, seeded);
+                assert.equal(calls, seeded ? 1 : 0);
+                const chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: delegation.delegationId });
+                assert.equal(chain.valid, true);
+                assert.deepEqual(chain.completedStages, seeded ? STAGES.slice(0, 2) : []);
+                assert.equal(chain.count, seeded ? 2 : 1);
+            } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+        }
+    });
     it('blocks every live execution stage before callbacks, audit, or artifact writes', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-live-disabled-');
         try {
@@ -692,6 +767,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             try {
                 const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
                 const auditDir = 'docs/knowledge/releases/research-audit';
+                if (writeAudit) seedAuditStages(dir, auditDir, delegation.delegationId, STAGES.slice(0, 4));
                 const target = overlap ? `${auditDir}/injected.audit.v1.json` : 'docs/knowledge/releases/independent.json';
                 let prCalls = 0;
                 const result = executeAuthenticatedStage({
@@ -715,7 +791,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     assert.equal(result.auditArtifact.allowed, false);
                     // No rollback is claimed: the managed write already occurred.
                     assert.equal(fs.readFileSync(path.join(dir, target), 'utf8'), '{');
-                    assert.equal(fs.readdirSync(path.join(dir, auditDir)).length, 1);
+                    assert.equal(fs.readdirSync(path.join(dir, auditDir)).length, writeAudit ? 5 : 1);
                 } else {
                     assert.equal(result.ok, true);
                     assert.equal(prCalls, 1);
@@ -876,6 +952,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 assert.throws(() => run([{ path: first, content: 'first' }, { path: first.toLowerCase(), content: 'duplicate' }]), /MATERIALIZE/);
                 assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
             }
+            seedAuditStages(dir, delegation.auditAndRollback.appendOnlyAuditDir, delegation.delegationId, STAGES.slice(0, 4));
             const editorial = (writes) => executeAuthenticatedStage({
                 repoRoot: dir, delegation, revocations,
                 actionRequest: { stage: 'EDITORIAL_REVIEW', proposerId: 'anti1-agent', targetHeadSha: headSha,
@@ -1254,6 +1331,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     headSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
                 }
                 const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                seedAuditStages(dir, delegation.auditAndRollback.appendOnlyAuditDir, delegation.delegationId, [STAGES[0]]);
                 const request = { stage: 'REVIEWED_MERGE', proposerId: 'anti1-agent', targetHeadSha: headSha,
                     branch: 'anti1/authority-reviewed_merge', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
                 let getterCalls = 0;
@@ -1315,7 +1393,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     assert.equal(result.ok, true, scenario);
                     assert.equal(result.postMergeHeadRevalidation.valid, true, scenario);
                     assert.equal(Object.hasOwn(result.mergeResult, 'extra'), false);
-                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 2);
                 } else {
                     assert.equal(result.ok, false, scenario);
                     assert.equal(result.executed, false, scenario);
@@ -1323,7 +1401,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     assert.equal(result.postMergeHeadRevalidation.valid, false, scenario);
                     assert.ok(result.reasons.some((r) => ['MERGE_HEAD_MISMATCH', 'MERGE_HEAD_UNVERIFIABLE'].includes(r.code)), scenario);
                     if (scenario === 'throw') assert.ok(result.reasons.some((r) => r.code === 'MERGE_CALLBACK_FAILED'));
-                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1, scenario);
                 }
             } finally {
                 const realTemp = fs.realpathSync(tmpdir());
@@ -1482,6 +1560,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
                 const request = { stage: 'REVIEWED_MERGE', proposerId: 'anti1-agent', targetHeadSha: headSha,
                     branch: 'anti1/authority-reviewed_merge', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                seedAuditStages(dir, delegation.auditAndRollback.appendOnlyAuditDir, delegation.delegationId, [STAGES[0]]);
                 let materializerCalls = 0;
                 let mergeCalls = 0;
                 const result = executeAuthenticatedStage({
@@ -1526,7 +1605,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     assert.equal(result.headRevalidation.localGitRootMatched, true, scenario);
                     assert.equal(result.preMergeCallbackHeadRevalidation.valid, true, scenario);
                     assert.equal(result.postMergeHeadRevalidation.localGitRootMatched, true, scenario);
-                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 2, scenario);
                 } else {
                     assert.equal(result.ok, false, scenario);
                     assert.equal(result.executed, false, scenario);
@@ -1534,7 +1613,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     const code = scenario === 'materializer-target-change' ? 'SYNTHETIC_INPUT_DRIFT' : preFailure ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : materializerFailure ? 'MERGE_PRE_CALLBACK_HEAD_UNVERIFIABLE' : 'MERGE_HEAD_UNVERIFIABLE';
                     assert.ok(result.reasons.some((r) => r.code === code), scenario);
                     if (materializerFailure && scenario !== 'materializer-target-change') assert.equal(result.preMergeCallbackHeadRevalidation.valid, false, scenario);
-                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1, scenario);
                 }
             } finally {
                 const realTemp = fs.realpathSync(tmpdir());
@@ -1633,6 +1712,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             try {
                 const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
                 const isMerge = ['merge-revocation', 'merge-proxy'].includes(scenario);
+                if (isMerge) seedAuditStages(dir, delegation.auditAndRollback.appendOnlyAuditDir, delegation.delegationId, [STAGES[0]]);
                 const stage = isMerge ? 'REVIEWED_MERGE' : 'ADOPTION_PR';
                 const request = { stage, proposerId: 'anti1-agent', targetHeadSha: headSha,
                     branch: `anti1/authority-${stage.toLowerCase()}`, contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
@@ -1685,7 +1765,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 if (!success) {
                     const reason = scenario === 'frozen-throw' ? 'MATERIALIZER_CALLBACK_FAILED' : scenario === 'merge-proxy' ? 'MATERIALIZE_BATCH_INVALID' : 'SYNTHETIC_INPUT_DRIFT';
                     assert.ok(result.reasons.some((r) => r.code === reason), scenario);
-                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'docs/engineering/authority-audit-test' }).count, 0, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'docs/engineering/authority-audit-test' }).count, isMerge ? 1 : 0, scenario);
                     if (!['pr-delegation', 'merge-revocation'].includes(scenario)) {
                         assert.equal(prCalls, 0, scenario);
                         assert.equal(fs.existsSync(path.join(dir, file)), false, scenario);

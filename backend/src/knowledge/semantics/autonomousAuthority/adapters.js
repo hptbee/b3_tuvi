@@ -975,16 +975,21 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegat
         head = digest;
     }
     if (visited.size !== files.length) problems.push('AUDIT_CHAIN_BROKEN:disconnected or missing predecessor');
-    const valid = problems.length === 0;
     // Never advertise an invalid chain as a valid predecessor or as completed work.
     const completedStages = [];
-    if (valid) {
-        for (const { parsed } of ordered) {
-            if (parsed.allowed === true && parsed.mode === 'execute' && STAGES.includes(parsed.stage) && !completedStages.includes(parsed.stage)) {
-                completedStages.push(parsed.stage);
+    if (problems.length === 0) {
+        for (const { file, parsed } of ordered) {
+            if (parsed.allowed !== true || parsed.mode !== 'execute') continue;
+            const stageIndex = STAGES.indexOf(parsed.stage);
+            if (stageIndex < 0 || stageIndex > completedStages.length) {
+                problems.push(`AUDIT_STAGE_SEQUENCE_INVALID:${file}`);
+                break;
             }
+            if (stageIndex === completedStages.length) completedStages.push(parsed.stage);
         }
     }
+    const valid = problems.length === 0;
+    if (!valid) completedStages.length = 0;
     return deepFreeze({
         valid,
         count: files.length,
@@ -1530,7 +1535,11 @@ export function executeAuthenticatedStage({
         })
         : deepFreeze({
             ...syntheticTestHarness.repoState,
-            completedStages: Array.isArray(syntheticTestHarness.repoState?.completedStages)
+            // An execution that appends a receipt must derive its predecessors
+            // from that same chain, never from a caller-supplied synthetic claim.
+            completedStages: mode === 'execute' && writeAudit
+                ? priorAuditChain.completedStages
+                : Array.isArray(syntheticTestHarness.repoState?.completedStages)
                 ? syntheticTestHarness.repoState.completedStages
                 : priorAuditChain.completedStages,
         });
