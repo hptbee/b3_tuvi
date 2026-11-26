@@ -910,54 +910,82 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegat
         .sort();
 
     const entries = [];
+    const problems = [];
+    const genesis = '0'.repeat(64);
+    const byDigest = new Map();
+    const byPredecessor = new Map();
     for (const file of files) {
-        const { absTarget: absFile } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${file}`, 'AUDIT_FILE');
-        const parsed = JSON.parse(readFileSync(absFile, 'utf8'));
-        entries.push({ file, parsed });
+        try {
+            const { absTarget: absFile } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${file}`, 'AUDIT_FILE');
+            const parsed = JSON.parse(readFileSync(absFile, 'utf8'));
+            if (!isObj(parsed)) {
+                problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
+                continue;
+            }
+            const entry = { file, parsed };
+            entries.push(entry);
+            if (parsed.schema !== AUTONOMOUS_AUDIT_RECEIPT_SCHEMA) problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
+            if (expectedDelegationId !== null &&
+                (typeof expectedDelegationId !== 'string' || !expectedDelegationId.trim() ||
+                 typeof parsed.delegationId !== 'string' || !parsed.delegationId.trim() ||
+                 parsed.delegationId !== expectedDelegationId)) {
+                problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${expectedDelegationId}:actual=${String(parsed.delegationId)}`);
+            }
+            const { receiptDigest: recorded, ...payload } = parsed;
+            if (typeof recorded !== 'string' || !SHA256_RE.test(recorded) || recorded !== canonicalDigest(payload)) {
+                problems.push(`AUDIT_DIGEST_TAMPERED:${file}`);
+                continue;
+            }
+            if (recorded === genesis || byDigest.has(recorded)) {
+                problems.push(`AUDIT_CHAIN_BROKEN:${file}:duplicate receipt digest`);
+                continue;
+            }
+            const previous = parsed.previousAuditDigest;
+            if (typeof previous !== 'string' || !SHA256_RE.test(previous)) {
+                problems.push(`AUDIT_CHAIN_BROKEN:${file}:invalid predecessor`);
+                continue;
+            }
+            byDigest.set(recorded, entry);
+            if (byPredecessor.has(previous)) problems.push(`AUDIT_CHAIN_BROKEN:${file}:multiple successors`);
+            else byPredecessor.set(previous, entry);
+        } catch {
+            problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
+        }
     }
 
-    entries.sort((a, b) => {
-        const ta = String(a.parsed.evaluatedAt ?? '');
-        const tb = String(b.parsed.evaluatedAt ?? '');
-        return ta === tb ? a.file.localeCompare(b.file) : ta.localeCompare(tb);
-    });
-
-    const problems = [];
-    let expectedPrev = '0'.repeat(64);
+    // The digest links, not timestamp spelling or file names, determine order.
+    // This only checks internal consistency; it does not authenticate a receipt.
+    const ordered = [];
+    const visited = new Set();
+    let head = genesis;
+    while (byPredecessor.has(head)) {
+        const entry = byPredecessor.get(head);
+        const digest = entry.parsed.receiptDigest;
+        if (visited.has(digest)) {
+            problems.push(`AUDIT_CHAIN_BROKEN:${entry.file}:cycle`);
+            break;
+        }
+        visited.add(digest);
+        ordered.push(entry);
+        head = digest;
+    }
+    if (visited.size !== files.length) problems.push('AUDIT_CHAIN_BROKEN:disconnected or missing predecessor');
+    const valid = problems.length === 0;
+    // Never advertise an invalid chain as a valid predecessor or as completed work.
     const completedStages = [];
-
-    for (const { file, parsed } of entries) {
-        if (parsed.schema !== AUTONOMOUS_AUDIT_RECEIPT_SCHEMA) {
-            problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
-            continue;
-        }
-        if (expectedDelegationId && parsed.delegationId && parsed.delegationId !== expectedDelegationId) {
-            problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${expectedDelegationId}:actual=${String(parsed.delegationId)}`);
-        }
-        const copy = { ...parsed };
-        const recorded = copy.receiptDigest;
-        delete copy.receiptDigest;
-        const computed = canonicalDigest(copy);
-        if (recorded !== computed) {
-            problems.push(`AUDIT_DIGEST_TAMPERED:${file}`);
-        }
-        if (parsed.previousAuditDigest !== expectedPrev) {
-            problems.push(`AUDIT_CHAIN_BROKEN:${file}:expected=${expectedPrev}:actual=${String(parsed.previousAuditDigest)}`);
-        }
-        expectedPrev = recorded ?? expectedPrev;
-        if (parsed.allowed === true && parsed.mode === 'execute' && STAGES.includes(parsed.stage)) {
-            if (!completedStages.includes(parsed.stage)) {
+    if (valid) {
+        for (const { parsed } of ordered) {
+            if (parsed.allowed === true && parsed.mode === 'execute' && STAGES.includes(parsed.stage) && !completedStages.includes(parsed.stage)) {
                 completedStages.push(parsed.stage);
             }
         }
     }
-
     return deepFreeze({
-        valid: problems.length === 0,
-        count: entries.length,
-        headAuditDigest: expectedPrev,
+        valid,
+        count: files.length,
+        headAuditDigest: valid ? head : genesis,
         completedStages,
-        entries: entries.map((e) => ({
+        entries: (valid ? ordered : entries).map((e) => ({
             file: e.file,
             stage: e.parsed.stage,
             mode: e.parsed.mode,

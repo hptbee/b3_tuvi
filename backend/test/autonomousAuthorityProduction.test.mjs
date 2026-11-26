@@ -620,7 +620,10 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 if (scenario === 'empty-unchanged') { assert.equal(result.ok, true, scenario); continue; }
                 assert.equal(result.ok, false, scenario);
                 assert.equal(result.executed, false, scenario);
-                assert.ok(result.reasons.some((reason) => ['AUDIT_CHAIN_CHANGED', 'AUDIT_CHAIN_UNVERIFIABLE'].includes(reason.code)), scenario);
+                const expectedCodes = scenario === 'initial-invalid'
+                    ? ['AUDIT_CHAIN_TAMPERED', 'AUDIT_CHAIN_UNVERIFIABLE']
+                    : ['AUDIT_CHAIN_CHANGED', 'AUDIT_CHAIN_UNVERIFIABLE'];
+                assert.ok(result.reasons.some((reason) => expectedCodes.includes(reason.code)), scenario);
                 if (scenario === 'initial-invalid' || scenario === 'initial-oversized' || scenario === 'missing-leaf-junction' || scenario === 'root-directory') assert.equal(materializerCalls, 0, scenario);
                 if (scenario === 'materializer-add') {
                     assert.equal(downstreamCalls, 0);
@@ -683,6 +686,94 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 assert.ok(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
                 fs.rmSync(realDir, { recursive: true, force: true });
             }
+        }
+    });
+
+    it('reconstructs audit order from digest links and rejects forks or disconnected receipts', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-digest-order-');
+        try {
+            const makeRecord = (previousAuditDigest, evaluatedAt, stage = 'ADOPTION_PR') => {
+                const payload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, mode: 'execute', allowed: true,
+                    decisionClass: DECISION_CLASS.AUTO_EXECUTE, delegationId: 'synthetic-delegation',
+                    stage, evaluatedAt, previousAuditDigest };
+                return { ...payload, receiptDigest: canonicalDigest(payload) };
+            };
+            const first = makeRecord('0'.repeat(64), '2026-11-25T03:02:00Z');
+            const second = makeRecord(first.receiptDigest, '2026-11-25T03:01:00Z', 'REVIEWED_MERGE');
+            const third = makeRecord(second.receiptDigest, '2026-11-25T03:01:00.001Z', 'RUNTIME_BASE_MOVE');
+            const fourth = makeRecord(third.receiptDigest, '2026-11-25T03:01:00.001Z', 'WITHHELD_REGISTRATION');
+            const writeCase = (name, records) => {
+                const auditDir = `audit-${name}`;
+                const abs = path.join(dir, auditDir);
+                fs.mkdirSync(abs);
+                records.forEach(([file, record]) => fs.writeFileSync(path.join(abs, `${file}.audit.v1.json`),
+                    typeof record === 'string' ? record : JSON.stringify(record)));
+                return verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: 'synthetic-delegation' });
+            };
+            // Reverse lexical filenames, earlier timestamps, mixed fractional spelling and equal timestamps.
+            const valid = writeCase('valid', [['z', first], ['y', second], ['b', third], ['a', fourth]]);
+            assert.equal(valid.valid, true);
+            assert.equal(valid.headAuditDigest, fourth.receiptDigest);
+            assert.deepEqual(valid.completedStages, ['ADOPTION_PR', 'REVIEWED_MERGE', 'RUNTIME_BASE_MOVE', 'WITHHELD_REGISTRATION']);
+            assert.deepEqual(valid.entries.map((entry) => entry.file), ['z.audit.v1.json', 'y.audit.v1.json', 'b.audit.v1.json', 'a.audit.v1.json']);
+            const fork = makeRecord(first.receiptDigest, '2026-11-25T03:03:00Z', 'EDITORIAL_REVIEW');
+            const anotherRoot = makeRecord('0'.repeat(64), '2026-11-25T03:04:00Z', 'EDITORIAL_REVIEW');
+            const orphan = makeRecord('a'.repeat(64), '2026-11-25T03:05:00Z', 'PUBLIC_RELEASE');
+            const tampered = { ...second, stage: 'PUBLIC_RELEASE' };
+            const foreign = { ...makeRecord(first.receiptDigest, '2026-11-25T03:06:00Z', 'PUBLIC_RELEASE'), delegationId: 'foreign' };
+            const foreignPayload = { ...foreign }; delete foreignPayload.receiptDigest;
+            foreign.receiptDigest = canonicalDigest(foreignPayload);
+            const withDelegation = (value, omit = false) => {
+                const payload = { ...first };
+                delete payload.receiptDigest;
+                if (omit) delete payload.delegationId;
+                else payload.delegationId = value;
+                return { ...payload, receiptDigest: canonicalDigest(payload) };
+            };
+            for (const [name, records] of [
+                ['fork', [['a', first], ['b', second], ['c', fork]]],
+                ['roots', [['a', first], ['b', anotherRoot]]],
+                ['duplicate', [['a', first], ['b', first]]],
+                ['orphan', [['a', first], ['b', orphan]]],
+                ['tampered', [['a', first], ['b', tampered]]],
+                ['foreign', [['a', first], ['b', foreign]]],
+                ['missing-delegation', [['a', withDelegation(null, true)]]],
+                ['null-delegation', [['a', withDelegation(null)]]],
+                ['empty-delegation', [['a', withDelegation('')]]],
+                ['nonstring-delegation', [['a', withDelegation(42)]]],
+                ['wrong-delegation', [['a', withDelegation('other')]]],
+                ['invalid-json', [['a', first], ['b', '{']]],
+            ]) {
+                const result = writeCase(name, records);
+                assert.equal(result.valid, false, name);
+                assert.equal(result.headAuditDigest, '0'.repeat(64), name);
+                assert.deepEqual(result.completedStages, [], name);
+                assert.ok(result.problems.length > 0, name);
+            }
+            // Exercise real synthetic appends as well as hand-built chain fixtures.
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const request = { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+            const run = (nowIso) => executeAuthenticatedStage({ repoRoot: dir, delegation, revocations,
+                actionRequest: request, receipts: makeReceipts('ADOPTION_PR'), nowIso, mode: 'execute',
+                executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                stageMaterializer: () => [{ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json', content: 'approved' }],
+                prAdapter: () => ({ created: true, prNumber: 99, headSha, enableAutoMerge: false }) });
+            assert.equal(run('2026-11-25T03:02:00Z').ok, true);
+            assert.equal(run('2026-11-25T03:01:00Z').ok, true);
+            assert.equal(run('2026-11-25T03:01:00.001Z').ok, true);
+            const written = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir,
+                expectedDelegationId: delegation.delegationId });
+            assert.equal(written.valid, true);
+            assert.equal(written.count, 3);
+        } finally {
+            const temp = fs.realpathSync(tmpdir());
+            assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+            const real = fs.realpathSync(dir);
+            const rel = path.relative(temp, real);
+            assert.ok(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
+            fs.rmSync(real, { recursive: true, force: true });
         }
     });
 
