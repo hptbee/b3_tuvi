@@ -1232,6 +1232,82 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('binds synthetic PR branch and local Git before writes and before and after its callback', () => {
+        const scenarios = ['valid', 'initial-branch-getter', 'initial-branch-inherited', 'initial-target-getter', 'materializer-missing-git', 'materializer-head-drift', 'materializer-target-change', 'materializer-branch-change', 'materializer-branch-getter', 'callback-branch-change', 'callback-branch-getter'];
+        for (const scenario of scenarios) {
+            const { dir, headSha } = makeTempGitRepo('b3-auth-pr-request-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const file = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+                const initialBranch = 'anti1/authority-adoption_pr';
+                let getterCalls = 0;
+                let materializerCalls = 0;
+                let prCalls = 0;
+                let request = { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: initialBranch, contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                if (scenario === 'initial-branch-getter') Object.defineProperty(request, 'branch', { configurable: true, get() { getterCalls += 1; return initialBranch; } });
+                if (scenario === 'initial-target-getter') Object.defineProperty(request, 'targetHeadSha', { configurable: true, get() { getterCalls += 1; return headSha; } });
+                if (scenario === 'initial-branch-inherited') {
+                    const { branch: _branch, ...own } = request;
+                    request = Object.assign(Object.create({ branch: initialBranch }), own);
+                }
+                const result = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations, actionRequest: request,
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => {
+                        materializerCalls += 1;
+                        if (scenario === 'materializer-missing-git') fs.renameSync(path.join(dir, '.git'), path.join(dir, '.git-disabled'));
+                        if (scenario === 'materializer-head-drift') {
+                            fs.writeFileSync(path.join(dir, 'drift.txt'), 'drift\n');
+                            execFileSync('git', ['add', '--', 'drift.txt'], { cwd: dir, stdio: 'ignore' });
+                            execFileSync('git', ['commit', '-m', 'drift'], { cwd: dir, stdio: 'ignore' });
+                        }
+                        if (scenario === 'materializer-target-change') request.targetHeadSha = 'b'.repeat(40);
+                        if (scenario === 'materializer-branch-change') request.branch = 'anti1/other';
+                        if (scenario === 'materializer-branch-getter') Object.defineProperty(request, 'branch', { configurable: true, get() { getterCalls += 1; return initialBranch; } });
+                        return [{ path: file, content: 'expected\n' }];
+                    },
+                    prAdapter: (args) => {
+                        prCalls += 1;
+                        assert.equal(args.branchName, initialBranch);
+                        if (scenario === 'callback-branch-change') request.branch = 'anti1/other';
+                        if (scenario === 'callback-branch-getter') Object.defineProperty(request, 'branch', { configurable: true, get() { getterCalls += 1; return initialBranch; } });
+                        return { created: true, prNumber: 99, headSha, enableAutoMerge: false };
+                    },
+                });
+                const initialFailure = scenario.startsWith('initial-');
+                const materializerFailure = scenario.startsWith('materializer-');
+                const success = scenario === 'valid';
+                assert.equal(getterCalls, 0, scenario);
+                assert.equal(result.productionAuthorityGranted, false, scenario);
+                assert.equal(materializerCalls, initialFailure ? 0 : 1, scenario);
+                assert.equal(prCalls, initialFailure || materializerFailure ? 0 : 1, scenario);
+                assert.equal(fs.existsSync(path.join(dir, file)), !(initialFailure || materializerFailure), scenario);
+                if (success) {
+                    assert.equal(result.ok, true);
+                    assert.equal(result.postMaterializerPrContext.valid, true);
+                    assert.equal(result.prePrCallbackContext.valid, true);
+                    assert.equal(result.postCallbackHeadRevalidation.branchUnchanged, true);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1);
+                } else {
+                    assert.equal(result.ok, false, scenario);
+                    assert.equal(result.executed, false, scenario);
+                    const code = initialFailure ? 'PR_INITIAL_REQUEST_UNVERIFIABLE' : materializerFailure ? 'PR_POST_MATERIALIZER_CONTEXT_UNVERIFIABLE' : 'PR_HEAD_MISMATCH';
+                    assert.ok(result.reasons.some((r) => r.code === code), scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const relativeRoot = path.relative(realTemp, fs.realpathSync(dir));
+                assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+                fs.rmSync(dir, { recursive: true, force: true });
+            }
+        }
+    });
+
     it('5. Adversarial Security Controls: synthetic auth in live mode, TOCTOU HEAD drift, tampered audit chain, forbidden materialization path, missing strict gates, and forged receipts', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-adv-');
         try {

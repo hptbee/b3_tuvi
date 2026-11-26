@@ -997,6 +997,15 @@ function inspectSyntheticRepositoryHead(repoRoot, expectedHeadSha) {
     });
 }
 
+function inspectSyntheticPrContext(repoRoot, expectedHeadSha, expectedBranch, actionRequest) {
+    const observed = inspectSyntheticRepositoryHead(repoRoot, expectedHeadSha);
+    const target = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+    const branch = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'branch');
+    const targetUnchanged = Boolean(target && 'value' in target && target.value === expectedHeadSha);
+    const branchUnchanged = Boolean(branch && 'value' in branch && branch.value === expectedBranch);
+    return Object.freeze({ ...observed, targetUnchanged, branchUnchanged, valid: observed.valid && targetUnchanged && branchUnchanged });
+}
+
 /**
  * Workstream B3: Consumes Anti 2's Evidence-Readiness Contract & 241-cell ledger.
  * Pins contractModulePath strictly to the canonical repo path (forbids untrusted dynamic imports!).
@@ -1344,6 +1353,33 @@ export function executeAuthenticatedStage({
         }
     }
 
+    let syntheticPrBranch = null;
+    let syntheticPrTarget = null;
+    if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED && mode === 'execute') {
+        const requestIsUnsafe = actionRequest === null || typeof actionRequest !== 'object' || utilTypes.isProxy(actionRequest);
+        const stageDescriptor = requestIsUnsafe ? null : Object.getOwnPropertyDescriptor(actionRequest, 'stage');
+        if (!stageDescriptor || !('value' in stageDescriptor)) {
+            throw new Error('SYNTHETIC_REQUEST_STAGE_INVALID');
+        }
+        const requestStage = stageDescriptor.value;
+        if (typeof requestStage === 'string' && Object.hasOwn(STAGE_EXECUTION_REQUIREMENTS, requestStage) && STAGE_EXECUTION_REQUIREMENTS[requestStage].mustCreatePr) {
+            const branch = Object.getOwnPropertyDescriptor(actionRequest, 'branch');
+            const target = Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+            if (!branch || !('value' in branch) || typeof branch.value !== 'string' || !branch.value.trim() ||
+                !target || !('value' in target) || typeof target.value !== 'string' || !SHA40_RE.test(target.value)) {
+                return deepFreeze({
+                    ok: false, executed: false, lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                    mode, executionMode, authorizationMode: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', productionAuthorityGranted: false,
+                    decisionClass: DECISION_CLASS.HARD_BLOCK,
+                    reasons: [{ code: 'PR_INITIAL_REQUEST_UNVERIFIABLE', detail: 'Synthetic PR branch and target must be own data values' }],
+                    exitCode: 1,
+                });
+            }
+            syntheticPrBranch = branch.value;
+            syntheticPrTarget = target.value;
+        }
+    }
+
     const auditDir = auditDirOverride ?? delegation?.auditAndRollback?.appendOnlyAuditDir ?? null;
     const priorAuditChain = auditDir
         ? verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId: delegation?.delegationId ?? null })
@@ -1447,6 +1483,8 @@ export function executeAuthenticatedStage({
     let postCallbackHeadRevalidation = null;
     let postMergeHeadRevalidation = null;
     let preMergeCallbackHeadRevalidation = null;
+    let postMaterializerPrContext = null;
+    let prePrCallbackContext = null;
     let executed = false;
     const postconditionFailures = [];
     let expectedWrites = null;
@@ -1454,7 +1492,7 @@ export function executeAuthenticatedStage({
     if (mode === 'execute' && effectiveAllowed) {
         const stage = actionRequest.stage;
         // Snapshot the validated target before any caller-provided callback runs.
-        const originalTargetHeadSha = actionRequest?.targetHeadSha;
+        const originalTargetHeadSha = syntheticPrTarget ?? actionRequest?.targetHeadSha;
         const reqs = STAGE_EXECUTION_REQUIREMENTS[stage];
         if (!reqs) {
             throw new Error(`STAGE_REQUIREMENTS_UNKNOWN: ${String(stage)}`);
@@ -1498,8 +1536,17 @@ export function executeAuthenticatedStage({
                         ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
                         : 'LIVE_PRODUCTION',
                 });
-                if (utilTypes.isProxy(proposedWrites)) throw new Error('MATERIALIZE_BATCH_INVALID');
-                if (!Array.isArray(proposedWrites) || proposedWrites.length === 0) {
+                if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED && reqs.mustCreatePr) {
+                    postMaterializerPrContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
+                    if (!postMaterializerPrContext.valid) {
+                        postconditionFailures.push({ code: 'PR_POST_MATERIALIZER_CONTEXT_UNVERIFIABLE', detail: 'Synthetic repository, target, or branch changed after materializer; reconciliation required' });
+                    }
+                }
+                if (postconditionFailures.length > 0) {
+                    // Do not inspect callback-provided writes or mutate files after context drift.
+                } else if (utilTypes.isProxy(proposedWrites)) {
+                    throw new Error('MATERIALIZE_BATCH_INVALID');
+                } else if (!Array.isArray(proposedWrites) || proposedWrites.length === 0) {
                     postconditionFailures.push({
                         code: 'NOOP_MATERIALIZATION_FORBIDDEN',
                         detail: `Stage ${stage} materializer produced 0 file writes`,
@@ -1540,6 +1587,14 @@ export function executeAuthenticatedStage({
             }
         }
 
+        // Recheck immediately before the PR callback, after managed writes.
+        if (postconditionFailures.length === 0 && reqs.mustCreatePr && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
+            prePrCallbackContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
+            if (!prePrCallbackContext.valid) {
+                postconditionFailures.push({ code: 'PR_PRE_CALLBACK_CONTEXT_UNVERIFIABLE', detail: 'Synthetic repository, target, or branch changed before PR callback; reconciliation required' });
+            }
+        }
+
         // A1: Mandatory PR Creation & Postcondition Verification
         if (postconditionFailures.length === 0 && reqs.mustCreatePr) {
             if (typeof prAdapter !== 'function') {
@@ -1552,7 +1607,7 @@ export function executeAuthenticatedStage({
                     const callbackResult = prAdapter({
                         repoRoot,
                         stage,
-                        branchName: actionRequest.branch ?? actionRequest.branchName ?? `anti1/authority-${String(stage).toLowerCase()}`,
+                        branchName: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED ? syntheticPrBranch : (actionRequest.branch ?? actionRequest.branchName ?? `anti1/authority-${String(stage).toLowerCase()}`),
                         materializedFiles: Object.freeze([...materializedFiles]),
                         materializedDigests: Object.freeze({ ...materializedDigests }),
                         prPlan,
@@ -1567,7 +1622,7 @@ export function executeAuthenticatedStage({
                 }
                 // A callback can commit or return a different SHA. Local Git is
                 // observed independently; it is not proof of an actual PR.
-                const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
+                const observed = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
                 const observedHeadSha = observed.observedHeadSha;
                 const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
@@ -1578,6 +1633,7 @@ export function executeAuthenticatedStage({
                     localGitRootMatched: observed.localGitRootMatched,
                     callbackHeadSha: typeof prResult?.headSha === 'string' ? prResult.headSha : null,
                     targetUnchanged,
+                    branchUnchanged: observed.branchUnchanged,
                     valid: Boolean(observed.valid && prResult?.headSha === originalTargetHeadSha && targetUnchanged),
                 });
                 if (!postCallbackHeadRevalidation.valid) {
@@ -1742,6 +1798,8 @@ export function executeAuthenticatedStage({
         postCallbackHeadRevalidation,
         postMergeHeadRevalidation,
         preMergeCallbackHeadRevalidation,
+        postMaterializerPrContext,
+        prePrCallbackContext,
         materializedFiles,
         materializedDigests,
         prResult,
