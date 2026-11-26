@@ -274,9 +274,40 @@ function preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedP
             throw new Error('MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH');
         }
         keys.add(key);
-        prepared.push({ absRoot, absTarget, rel, content: contentDescriptor.value.replace(/\r\n/g, '\n') });
+        prepared.push(Object.freeze({ absRoot, absTarget, rel, content: contentDescriptor.value.replace(/\r\n/g, '\n') }));
     }
-    return prepared;
+    return Object.freeze(prepared);
+}
+
+// The expected strings are private immutable snapshots; never derive the expected
+// digest from bytes read back from a callback-controlled filesystem.
+function verifyMaterializedBytes(expectedWrites) {
+    for (const { absRoot, absTarget, rel, content } of expectedWrites) {
+        try {
+            assertMaterializationPathNoLinks(absRoot, absTarget);
+            if (!readFileSync(absTarget).equals(Buffer.from(content, 'utf8'))) {
+                return { code: 'MATERIALIZED_BYTES_MISMATCH', detail: `Materialized bytes changed for ${rel}; reconciliation required` };
+            }
+        } catch {
+            return { code: 'MATERIALIZED_BYTES_UNVERIFIABLE', detail: `Cannot verify safe regular file ${rel}; reconciliation required` };
+        }
+    }
+    return null;
+}
+
+// Never access callback-controlled getters or return nested callback objects.
+function snapshotPrResult(value) {
+    if (value === null || typeof value !== 'object' || utilTypes.isProxy(value) || Array.isArray(value)) return null;
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) return null;
+    const result = {};
+    for (const key of ['created', 'enableAutoMerge', 'prNumber', 'prId', 'headSha', 'stage']) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, key);
+        if (!descriptor) continue;
+        if (!('value' in descriptor) || (descriptor.value !== null && !['string', 'number', 'boolean'].includes(typeof descriptor.value))) return null;
+        result[key] = descriptor.value;
+    }
+    return Object.freeze(result);
 }
 
 function requirePathSeparator() {
@@ -1360,6 +1391,7 @@ export function executeAuthenticatedStage({
     let headRevalidation = null;
     let executed = false;
     const postconditionFailures = [];
+    let expectedWrites = null;
 
     if (mode === 'execute' && effectiveAllowed) {
         const stage = actionRequest.stage;
@@ -1406,21 +1438,31 @@ export function executeAuthenticatedStage({
                         detail: `Stage ${stage} materializer produced 0 file writes`,
                     });
                 } else {
-                    const preparedWrites = preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedPatterns, forbiddenPatterns);
-                    for (const { absRoot, absTarget, rel, content } of preparedWrites) {
+                    expectedWrites = preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedPatterns, forbiddenPatterns);
+                    for (const { absRoot, absTarget, rel, content } of expectedWrites) {
                         // Recheck immediately before the write; this narrows but does not eliminate races.
-                        assertMaterializationPathNoLinks(absRoot, absTarget);
-                        mkdirSync(dirname(absTarget), { recursive: true });
-                        assertMaterializationPathNoLinks(absRoot, absTarget);
-                        writeFileSync(absTarget, content, 'utf8');
-                        // Independently verify written artifact on disk
-                        if (!existsSync(absTarget)) {
-                            throw new Error(`MATERIALIZE_POSTCONDITION_MISSING: ${rel}`);
+                        try {
+                            assertMaterializationPathNoLinks(absRoot, absTarget);
+                            mkdirSync(dirname(absTarget), { recursive: true });
+                            assertMaterializationPathNoLinks(absRoot, absTarget);
+                            writeFileSync(absTarget, content, 'utf8');
+                        } catch {
+                            postconditionFailures.push({ code: 'MATERIALIZATION_WRITE_FAILED', detail: `Cannot safely write ${rel}; reconciliation required` });
+                            break;
                         }
                         materializedFiles.push(rel);
-                        materializedDigests[rel] = readLfSha256(absTarget);
+                        materializedDigests[rel] = createHash('sha256').update(content, 'utf8').digest('hex');
+                        const justWrittenMismatch = verifyMaterializedBytes([{ absRoot, absTarget, rel, content }]);
+                        if (justWrittenMismatch) {
+                            postconditionFailures.push(justWrittenMismatch);
+                            break;
+                        }
                     }
-                    lifecycleState = EXECUTION_LIFECYCLE_STATES.MATERIALIZED;
+                    if (postconditionFailures.length === 0) {
+                        const mismatch = verifyMaterializedBytes(expectedWrites);
+                        if (mismatch) postconditionFailures.push(mismatch);
+                        else lifecycleState = EXECUTION_LIFECYCLE_STATES.MATERIALIZED;
+                    }
                 }
             }
         } else if (typeof stageMaterializer === 'function') {
@@ -1439,18 +1481,27 @@ export function executeAuthenticatedStage({
                     detail: `Stage ${stage} requires a prAdapter; refusing false no-op execution`,
                 });
             } else {
-                prResult = prAdapter({
-                    repoRoot,
-                    stage,
-                    branchName: actionRequest.branch ?? actionRequest.branchName ?? `anti1/authority-${String(stage).toLowerCase()}`,
-                    materializedFiles,
-                    materializedDigests,
-                    prPlan,
-                    enableAutoMerge: false,
-                    authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
-                        ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
-                        : 'LIVE_PRODUCTION',
-                });
+                try {
+                    const callbackResult = prAdapter({
+                        repoRoot,
+                        stage,
+                        branchName: actionRequest.branch ?? actionRequest.branchName ?? `anti1/authority-${String(stage).toLowerCase()}`,
+                        materializedFiles: Object.freeze([...materializedFiles]),
+                        materializedDigests: Object.freeze({ ...materializedDigests }),
+                        prPlan,
+                        enableAutoMerge: false,
+                        authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
+                            ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
+                            : 'LIVE_PRODUCTION',
+                    });
+                    prResult = snapshotPrResult(callbackResult);
+                } catch {
+                    postconditionFailures.push({ code: 'PR_CALLBACK_FAILED', detail: 'PR callback failed; materialized files may need reconciliation' });
+                }
+                if (expectedWrites) {
+                    const mismatch = verifyMaterializedBytes(expectedWrites);
+                    if (mismatch) postconditionFailures.push(mismatch);
+                }
                 const validPr =
                     isObj(prResult) &&
                     prResult.created === true &&
@@ -1462,7 +1513,7 @@ export function executeAuthenticatedStage({
                         code: 'PR_CREATION_POSTCONDITION_FAILED',
                         detail: `Stage ${stage} prAdapter did not return verified PR identity, 40-hex headSha, and enableAutoMerge: false`,
                     });
-                } else {
+                } else if (postconditionFailures.length === 0) {
                     lifecycleState = EXECUTION_LIFECYCLE_STATES.PR_CREATED;
                 }
             }

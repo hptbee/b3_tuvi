@@ -7,6 +7,7 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -663,6 +664,90 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             for (const linkPath of createdLinks.keys()) unlinkCreatedLink(linkPath);
             fs.rmSync(dir, { recursive: true, force: true });
             fs.rmSync(outside, { recursive: true, force: true });
+        }
+    });
+
+    it('rejects changed or unverifiable materialized bytes after a synthetic PR callback', () => {
+        const scenarios = ['same-length', 'crlf', 'deleted', 'directory', 'multiple', 'throw-after-change', 'result-getter', 'result-proxy', 'extra-getter', 'valid'];
+        if (process.platform === 'win32') scenarios.push('second-readonly');
+        for (const scenario of scenarios) {
+            const { dir, headSha } = makeTempGitRepo('b3-auth-postcondition-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const first = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+                const second = 'docs/planning/adoption/v2/SUPBR.adoption.v2.json';
+                const files = [{ path: first, content: 'abc\n' }, { path: second, content: 'def\n' }];
+                const secondAbs = path.join(dir, second);
+                if (scenario === 'second-readonly') {
+                    fs.mkdirSync(path.dirname(secondAbs), { recursive: true });
+                    fs.writeFileSync(secondAbs, 'readonly sentinel\n');
+                    fs.chmodSync(secondAbs, 0o444);
+                }
+                let sawFrozen = false;
+                let getterCalls = 0;
+                const result = executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => files,
+                    prAdapter: (args) => {
+                        sawFrozen = Object.isFrozen(args.materializedFiles) && Object.isFrozen(args.materializedDigests);
+                        assert.throws(() => args.materializedFiles.push('unexpected'));
+                        assert.throws(() => { args.materializedDigests[first] = '0'.repeat(64); });
+                        const target = path.join(dir, first);
+                        if (scenario === 'same-length') fs.writeFileSync(target, 'xyz\n');
+                        if (scenario === 'crlf') fs.writeFileSync(target, 'abc\r\n');
+                        if (scenario === 'deleted') fs.unlinkSync(target);
+                        if (scenario === 'directory') { fs.unlinkSync(target); fs.mkdirSync(target); }
+                        if (scenario === 'multiple') fs.writeFileSync(path.join(dir, second), 'uvw\n');
+                        if (scenario === 'throw-after-change') { fs.writeFileSync(target, 'xyz\n'); throw new Error('synthetic callback failure'); }
+                        const safeResult = { created: true, prNumber: 99, headSha, enableAutoMerge: false };
+                        if (scenario === 'result-getter') {
+                            Object.defineProperty(safeResult, 'headSha', { get() { getterCalls += 1; fs.writeFileSync(target, 'bad\n'); return headSha; } });
+                        }
+                        if (scenario === 'extra-getter') {
+                            Object.defineProperty(safeResult, 'extra', { enumerable: true, get() { getterCalls += 1; fs.writeFileSync(target, 'bad\n'); return {}; } });
+                        }
+                        if (scenario === 'result-proxy') return new Proxy(safeResult, { get() { getterCalls += 1; fs.writeFileSync(target, 'bad\n'); return headSha; } });
+                        return safeResult;
+                    },
+                });
+                assert.equal(sawFrozen, scenario !== 'second-readonly', scenario);
+                assert.equal(getterCalls, 0, scenario);
+                assert.equal(result.materializedFiles.length, scenario === 'second-readonly' ? 1 : 2, scenario);
+                assert.equal(result.materializedDigests[first], createHash('sha256').update('abc\n').digest('hex'), scenario);
+                if (scenario === 'valid' || scenario === 'extra-getter') {
+                    assert.equal(result.ok, true);
+                    assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.COMPLETED);
+                    assert.equal(Object.hasOwn(result.prResult, 'extra'), false);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1);
+                } else {
+                    assert.equal(result.ok, false, scenario);
+                    assert.equal(result.executed, false, scenario);
+                    assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED, scenario);
+                    assert.equal(result.productionAuthorityGranted, false, scenario);
+                    const expectedCodes = scenario.startsWith('result-') ? ['PR_CREATION_POSTCONDITION_FAILED'] : scenario === 'second-readonly' ? ['MATERIALIZATION_WRITE_FAILED'] : ['MATERIALIZED_BYTES_MISMATCH', 'MATERIALIZED_BYTES_UNVERIFIABLE'];
+                    assert.ok(result.reasons.some((r) => expectedCodes.includes(r.code)), scenario);
+                    if (scenario === 'throw-after-change') assert.ok(result.reasons.some((r) => r.code === 'PR_CALLBACK_FAILED'));
+                    if (scenario === 'second-readonly') assert.equal(fs.readFileSync(secondAbs, 'utf8'), 'readonly sentinel\n');
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const resolvedRoot = fs.realpathSync(dir);
+                const relativeRoot = path.relative(realTemp, resolvedRoot);
+                assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+                const secondAbs = path.join(dir, 'docs/planning/adoption/v2/SUPBR.adoption.v2.json');
+                if (scenario === 'second-readonly' && fs.existsSync(secondAbs)) {
+                    assert.equal(fs.lstatSync(secondAbs).isSymbolicLink(), false);
+                    fs.chmodSync(secondAbs, 0o666);
+                }
+                fs.rmSync(dir, { recursive: true, force: true });
+            }
         }
     });
 
