@@ -18,6 +18,7 @@ test('authority and private multi-plate regressions are registered exactly once 
         ['test/multiPlatePipelineDiagnostic.test.mjs', integrationTests],
         ['test/multiPlateTemporalPilotDiagnostic.test.mjs', integrationTests],
         ['test/combo21TemporalWitness.test.mjs', integrationTests],
+        ['test/eighteenFlyingStarPlacement.test.mjs', integrationTests],
         ['test/supportingCanonical948Successor.test.mjs', integrationTests],
         ['test/m6TemporalObservation.test.mjs', integrationTests],
         ['test/anti3Wave5FdP328Pilot.test.mjs', integrationTests],
