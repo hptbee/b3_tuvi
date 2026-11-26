@@ -1132,7 +1132,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
     });
 
     it('requires the synthetic merge to keep its own isolated Git root before and after callbacks', (t) => {
-        const scenarios = ['branch', 'detached', 'initial-ancestor', 'initial-gitfile', 'initial-junction', 'callback-missing-git', 'callback-gitfile', 'callback-junction'];
+        const scenarios = ['branch', 'detached', 'initial-ancestor', 'initial-gitfile', 'initial-junction', 'materializer-missing-git', 'materializer-target-change', 'callback-missing-git', 'callback-gitfile', 'callback-junction'];
         for (const scenario of scenarios) {
             const { dir: outer, headSha } = makeTempGitRepo('b3-auth-merge-local-root-');
             const junctions = new Set();
@@ -1141,7 +1141,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 if (scenario === 'initial-ancestor') {
                     dir = path.join(outer, 'nested');
                     fs.mkdirSync(dir);
-                } else if (['initial-gitfile', 'initial-junction', 'callback-missing-git', 'callback-gitfile', 'callback-junction'].includes(scenario)) {
+                } else if (['initial-gitfile', 'initial-junction', 'materializer-missing-git', 'callback-missing-git', 'callback-gitfile', 'callback-junction'].includes(scenario)) {
                     dir = path.join(outer, 'nested');
                     execFileSync('git', ['clone', '--no-hardlinks', '--', outer, dir], { cwd: outer, stdio: 'ignore' });
                 }
@@ -1172,7 +1172,12 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     receipts: makeReceipts('REVIEWED_MERGE'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
                     executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
                     syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState, completedStages: ['ADOPTION_PR'] } },
-                    stageMaterializer: () => { materializerCalls += 1; return []; },
+                    stageMaterializer: () => {
+                        materializerCalls += 1;
+                        if (scenario === 'materializer-missing-git') fs.renameSync(path.join(dir, '.git'), path.join(dir, '.git-disabled'));
+                        if (scenario === 'materializer-target-change') request.targetHeadSha = 'b'.repeat(40);
+                        return [];
+                    },
                     mergeAdapter: () => {
                         mergeCalls += 1;
                         if (['callback-missing-git', 'callback-gitfile', 'callback-junction'].includes(scenario)) {
@@ -1193,21 +1198,24 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     },
                 });
                 const preFailure = scenario.startsWith('initial-');
+                const materializerFailure = scenario.startsWith('materializer-');
                 const success = scenario === 'branch' || scenario === 'detached';
                 assert.equal(result.productionAuthorityGranted, false, scenario);
                 assert.equal(materializerCalls, preFailure ? 0 : 1, scenario);
-                assert.equal(mergeCalls, preFailure ? 0 : 1, scenario);
+                assert.equal(mergeCalls, preFailure || materializerFailure ? 0 : 1, scenario);
                 if (success) {
                     // Matching local Git state does not verify a real PR merge.
                     assert.equal(result.ok, true, scenario);
                     assert.equal(result.headRevalidation.localGitRootMatched, true, scenario);
+                    assert.equal(result.preMergeCallbackHeadRevalidation.valid, true, scenario);
                     assert.equal(result.postMergeHeadRevalidation.localGitRootMatched, true, scenario);
                     assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 1, scenario);
                 } else {
                     assert.equal(result.ok, false, scenario);
                     assert.equal(result.executed, false, scenario);
                     assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED, scenario);
-                    assert.ok(result.reasons.some((r) => r.code === (preFailure ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : 'MERGE_HEAD_UNVERIFIABLE')), scenario);
+                    assert.ok(result.reasons.some((r) => r.code === (preFailure ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : materializerFailure ? 'MERGE_PRE_CALLBACK_HEAD_UNVERIFIABLE' : 'MERGE_HEAD_UNVERIFIABLE')), scenario);
+                    if (materializerFailure) assert.equal(result.preMergeCallbackHeadRevalidation.valid, false, scenario);
                     assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
                 }
             } finally {

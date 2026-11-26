@@ -1446,6 +1446,7 @@ export function executeAuthenticatedStage({
     let headRevalidation = null;
     let postCallbackHeadRevalidation = null;
     let postMergeHeadRevalidation = null;
+    let preMergeCallbackHeadRevalidation = null;
     let executed = false;
     const postconditionFailures = [];
     let expectedWrites = null;
@@ -1607,6 +1608,18 @@ export function executeAuthenticatedStage({
             }
         }
 
+        // A synthetic no-op materializer is still a callback and may have
+        // changed Git state or the request after the initial stage check.
+        if (postconditionFailures.length === 0 && reqs.mustVerifyMerge && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
+            const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
+            const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+            const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
+            preMergeCallbackHeadRevalidation = Object.freeze({ ...observed, targetUnchanged, valid: observed.valid && targetUnchanged });
+            if (!preMergeCallbackHeadRevalidation.valid) {
+                postconditionFailures.push({ code: 'MERGE_PRE_CALLBACK_HEAD_UNVERIFIABLE', detail: 'Synthetic repository or target changed before merge callback; reconciliation required' });
+            }
+        }
+
         // A1: Mandatory Merge Verification (REVIEWED_MERGE)
         if (postconditionFailures.length === 0 && reqs.mustVerifyMerge) {
             if (typeof mergeAdapter !== 'function') {
@@ -1728,6 +1741,7 @@ export function executeAuthenticatedStage({
         headRevalidation,
         postCallbackHeadRevalidation,
         postMergeHeadRevalidation,
+        preMergeCallbackHeadRevalidation,
         materializedFiles,
         materializedDigests,
         prResult,
