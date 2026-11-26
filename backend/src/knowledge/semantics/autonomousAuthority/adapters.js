@@ -200,9 +200,7 @@ function assertSafeSubpath(repoRoot, relPath, label = 'PATH', { allowDotGit = fa
     return { absRoot, realRoot, absTarget, rel };
 }
 
-// Capture only audit receipt names and exact bytes. A missing directory is distinct
-// from an empty directory; fingerprints are observations, not authentication.
-function captureAuditReceiptFiles(repoRoot, auditDir) {
+function inspectAuditDirectory(repoRoot, auditDir) {
     const { absRoot, absTarget } = assertSafeSubpath(repoRoot, auditDir, 'AUDIT_DIR');
     if (absTarget === absRoot) throw new Error('AUDIT_DIR_UNSAFE');
     let targetExists = false;
@@ -217,6 +215,13 @@ function captureAuditReceiptFiles(repoRoot, auditDir) {
         if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('AUDIT_DIR_UNSAFE');
         if (probe === absTarget) targetExists = true;
     }
+    return { absRoot, absTarget, targetExists };
+}
+
+// Capture only audit receipt names and exact bytes. A missing directory is distinct
+// from an empty directory; fingerprints are observations, not authentication.
+function captureAuditReceiptFiles(repoRoot, auditDir) {
+    const { absRoot, absTarget, targetExists } = inspectAuditDirectory(repoRoot, auditDir);
     if (!targetExists) return Object.freeze({ state: 'MISSING', entries: Object.freeze([]) });
     // Non-receipt files are not part of the append-only chain. Bound receipt
     // count and total bytes so validation cannot consume unbounded resources.
@@ -893,8 +898,8 @@ export function validateEditorialReceipt(
  * Detects tampered receipts, broken hash links, cross-delegation audit replay, and symlink escapes.
  */
 export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId = null } = {}) {
-    const { absTarget } = assertSafeSubpath(repoRoot, auditDir, 'AUDIT_DIR');
-    if (!existsSync(absTarget)) {
+    const { absTarget, targetExists } = inspectAuditDirectory(repoRoot, auditDir);
+    if (!targetExists) {
         return deepFreeze({
             valid: true,
             count: 0,

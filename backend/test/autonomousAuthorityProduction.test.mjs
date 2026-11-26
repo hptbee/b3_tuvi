@@ -55,6 +55,48 @@ import { executeCli } from '../../scripts/trust/autonomous-authority-cli.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const REPO_ROOT = path.resolve(path.dirname(__filename), '../..');
 
+it('direct audit verification handles missing and non-directory paths', () => {
+    const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-path-'));
+    try {
+        assert.equal(verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'missing/child' }).valid, true);
+        fs.mkdirSync(path.join(root, 'ordinary'));
+        assert.equal(verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'ordinary' }).valid, true);
+        assert.throws(() => verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: '.' }), /AUDIT_DIR_UNSAFE/);
+        fs.writeFileSync(path.join(root, 'file'), 'x');
+        assert.throws(() => verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'file' }));
+        assert.throws(() => verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'file/child' }));
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
+it('direct audit verification rejects directory links', (t) => {
+    const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-link-'));
+    const links = [];
+    try {
+        fs.mkdirSync(path.join(root, 'ordinary'));
+        for (const [name, target] of [['dangling', 'absent'], ['live', 'ordinary']]) {
+            const link = path.join(root, name);
+            try {
+                fs.symlinkSync(path.join(root, target), link, process.platform === 'win32' ? 'junction' : 'dir');
+                links.push(link);
+            } catch (err) {
+                if (['EPERM', 'EACCES', 'ENOTSUP'].includes(err.code)) {
+                    t.skip(`Directory links unavailable: ${err.code}`);
+                    return;
+                }
+                throw err;
+            }
+            for (const auditDir of [name, `${name}/child`]) {
+                assert.throws(() => verifyAppendOnlyAuditChain({ repoRoot: root, auditDir }), undefined, auditDir);
+            }
+        }
+    } finally {
+        for (const link of links) fs.unlinkSync(link);
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
 function makeTempGitRepo(prefix = 'b3-auth-prod-') {
     const dir = fs.mkdtempSync(path.join(tmpdir(), prefix));
     execFileSync('git', ['init', '-b', 'main'], { cwd: dir, stdio: 'ignore' });
