@@ -28,6 +28,7 @@ import {
 } from './policyEngine.js';
 import {
     STAGE_ALLOWED_PATH_PATTERNS,
+    AUDIT_MAX_RECEIPTS, AUDIT_MAX_RECEIPT_BYTES, AUDIT_MAX_TOTAL_BYTES, assertAuditCapacity,
     buildAppendOnlyAuditArtifact,
     checkDelegationAndRuleConflicts,
     discoverCandidateActions,
@@ -226,7 +227,7 @@ function readAuditReceiptFiles(repoRoot, auditDir, inspected = inspectAuditDirec
     // Non-receipt files are not part of the append-only chain. Bound receipt
     // count and total bytes so validation cannot consume unbounded resources.
     const names = readdirSync(absTarget).filter((name) => name.endsWith('.audit.v1.json')).sort();
-    if (names.length > 4096) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+    if (names.length > AUDIT_MAX_RECEIPTS) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
     let totalBytes = 0;
     const entries = names.map((name) => {
         const { absTarget: file } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${name}`, 'AUDIT_FILE');
@@ -234,7 +235,7 @@ function readAuditReceiptFiles(repoRoot, auditDir, inspected = inspectAuditDirec
         const stat = lstatSync(file);
         if (!stat.isFile() || stat.nlink > 1) throw new Error('AUDIT_FILE_UNSAFE');
         totalBytes += stat.size;
-        if (stat.size > 4 * 1024 * 1024 || totalBytes > 32 * 1024 * 1024) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+        if (stat.size > AUDIT_MAX_RECEIPT_BYTES || totalBytes > AUDIT_MAX_TOTAL_BYTES) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
         const fd = openSync(file, fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0));
         try {
             const opened = fstatSync(fd);
@@ -259,7 +260,7 @@ function readAuditReceiptFiles(repoRoot, auditDir, inspected = inspectAuditDirec
 function captureAuditReceiptFiles(repoRoot, auditDir) {
     const snapshot = readAuditReceiptFiles(repoRoot, auditDir);
     return Object.freeze({ state: snapshot.state, entries: Object.freeze(snapshot.entries.map(({ name, bytes }) =>
-        Object.freeze({ name, bytesSha256: createHash('sha256').update(bytes).digest('hex') }))) });
+        Object.freeze({ name, byteLength: bytes.length, bytesSha256: createHash('sha256').update(bytes).digest('hex') }))) });
 }
 
 function observeAuditChain(repoRoot, auditDir, expectedDelegationId) {
@@ -1622,6 +1623,29 @@ export function executeAuthenticatedStage({
 
     const effectiveAllowed = decision.decisionClass === DECISION_CLASS.AUTO_EXECUTE && extraHardBlocks.length === 0;
     const effectiveDecisionClass = extraHardBlocks.length > 0 ? DECISION_CLASS.HARD_BLOCK : decision.decisionClass;
+
+    // Reserve space for the exact successful (or denied) receipt before any callback.
+    // Failed postconditions do not append a receipt. The writer checks again before creation.
+    if (writeAudit === true && auditDir) {
+        const predicted = buildAppendOnlyAuditArtifact({
+            delegation: auditDirOverride
+                ? { ...delegation, auditAndRollback: { ...(delegation?.auditAndRollback ?? {}), appendOnlyAuditDir: auditDirOverride } }
+                : delegation,
+            actionRequest, repoState, receipts,
+            decision: { ...decision, allowed: effectiveAllowed, decisionClass: effectiveDecisionClass,
+                reasons: [...decision.reasons, ...extraHardBlocks] },
+            prPlan, mergePolicy, mode, previousAuditDigest: priorAuditChain.headAuditDigest,
+        });
+        const entries = initialAuditObservation.files.entries;
+        try {
+            assertAuditCapacity(entries.length, entries.reduce((sum, entry) => sum + entry.byteLength, 0),
+                Buffer.byteLength(`${JSON.stringify(predicted, null, 2)}\n`));
+        } catch {
+            return deepFreeze({ ok: false, executed: false, lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                mode, executionMode, productionAuthorityGranted: false, decisionClass: DECISION_CLASS.HARD_BLOCK,
+                reasons: [{ code: 'AUDIT_CHAIN_LIMIT_EXCEEDED', detail: 'Audit chain has insufficient capacity for this receipt' }], exitCode: 1 });
+        }
+    }
 
     let lifecycleState = effectiveAllowed ? EXECUTION_LIFECYCLE_STATES.PLANNED : EXECUTION_LIFECYCLE_STATES.BLOCKED;
     let materializedFiles = [];

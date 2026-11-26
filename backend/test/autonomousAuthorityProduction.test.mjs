@@ -341,6 +341,93 @@ function makeSyntheticFixture(headSha) {
 }
 
 describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters & Governance', () => {
+    it('blocks a full audit chain before callbacks and preserves it for denied and allowed requests', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-audit-capacity-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const auditDir = delegation.auditAndRollback.appendOnlyAuditDir;
+            seedAuditStages(dir, auditDir, delegation.delegationId, Array(4096).fill(STAGES[0]));
+            let callbacks = 0;
+            for (const mode of ['dry-run', 'execute']) {
+                const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: mode === 'dry-run' ? 'denied-proposer' : 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode,
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => { callbacks++; return []; }, prAdapter: () => { callbacks++; },
+                });
+                assert.equal(result.executed, false);
+                assert.equal(result.reasons[0].code, 'AUDIT_CHAIN_LIMIT_EXCEEDED');
+            }
+            assert.equal(callbacks, 0);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ delegation, repoRoot: dir, writeAudit: true,
+                actionRequest: {}, repoState: {}, receipts: {}, decision: { stage: 'ADOPTION_PR', allowed: false, reasons: [] },
+                prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run' }), /AUDIT_CHAIN_LIMIT_EXCEEDED/);
+            const chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: delegation.delegationId });
+            assert.equal(chain.valid, true);
+            assert.equal(chain.count, 4096);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
+
+    it('blocks near-full byte capacity before a materializer and preserves the valid chain', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-audit-bytes-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const auditDir = delegation.auditAndRollback.appendOnlyAuditDir;
+            const target = path.join(dir, auditDir);
+            fs.mkdirSync(target, { recursive: true });
+            let previousAuditDigest = '0'.repeat(64);
+            for (let i = 0; i < 8; i++) {
+                const body = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: delegation.delegationId,
+                    stage: STAGES[0], allowed: true, mode: 'execute', previousAuditDigest, padding: '' };
+                const size = 4 * 1024 * 1024 - (i === 7 ? 256 : 0);
+                const template = JSON.stringify({ ...body, receiptDigest: '0'.repeat(64) });
+                body.padding = 'x'.repeat(size - Buffer.byteLength(template));
+                const receiptDigest = canonicalDigest(body);
+                const bytes = JSON.stringify({ ...body, receiptDigest });
+                assert.equal(Buffer.byteLength(bytes), size);
+                fs.writeFileSync(path.join(target, `${i}.audit.v1.json`), bytes);
+                previousAuditDigest = receiptDigest;
+            }
+            let callbacks = 0;
+            const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations,
+                actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                stageMaterializer: () => { callbacks++; return []; }, prAdapter: () => { callbacks++; },
+            });
+            assert.equal(result.executed, false);
+            assert.equal(result.reasons[0].code, 'AUDIT_CHAIN_LIMIT_EXCEEDED');
+            assert.equal(callbacks, 0);
+            const chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: delegation.delegationId });
+            assert.equal(chain.valid, true);
+            assert.equal(chain.count, 8);
+            assert.equal(chain.headAuditDigest, previousAuditDigest);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
+
+    it('direct audit writer enforces file and aggregate byte limits', () => {
+        const dir = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-writer-capacity-'));
+        try {
+            const base = { delegation: { auditAndRollback: { appendOnlyAuditDir: 'audit' } }, actionRequest: {},
+                repoState: {}, receipts: {}, decision: { stage: 'ADOPTION_PR', allowed: false, reasons: [] },
+                prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run', repoRoot: dir, writeAudit: true };
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base,
+                decision: { ...base.decision, reasons: [{ detail: 'x'.repeat(4 * 1024 * 1024) }] } }), /AUDIT_CHAIN_LIMIT_EXCEEDED/);
+            const audit = path.join(dir, 'audit');
+            assert.deepEqual(fs.readdirSync(audit), []);
+            const candidate = buildAppendOnlyAuditArtifact({ ...base, writeAudit: false });
+            const candidateBytes = Buffer.byteLength(`${JSON.stringify(candidate, null, 2)}\n`);
+            for (let i = 0; i < 7; i++) fs.writeFileSync(path.join(audit, `${i}.audit.v1.json`), Buffer.alloc(4 * 1024 * 1024));
+            fs.writeFileSync(path.join(audit, '7.audit.v1.json'), Buffer.alloc(4 * 1024 * 1024 - candidateBytes));
+            assert.doesNotThrow(() => buildAppendOnlyAuditArtifact(base)); // exactly 32 MiB total
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, decision: { ...base.decision, evaluatedAt: 'next' } }), /AUDIT_CHAIN_LIMIT_EXCEEDED/);
+            assert.equal(fs.readdirSync(audit).length, 9);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
     it('uses audit predecessors rather than synthetic completed-stage claims when appending', () => {
         for (const seeded of [false, true]) {
             const { dir, headSha } = makeTempGitRepo('b3-audit-predecessor-');

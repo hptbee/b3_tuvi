@@ -2,7 +2,7 @@
 // Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
 // Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
 
-import { closeSync, constants, lstatSync, mkdirSync, openSync, realpathSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, win32 } from 'node:path';
 import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
 import { CONTRACTS, specOf } from '../domainContracts/contracts.js';
@@ -31,6 +31,15 @@ import {
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
+
+export const AUDIT_MAX_RECEIPTS = 4096;
+export const AUDIT_MAX_RECEIPT_BYTES = 4 * 1024 * 1024;
+export const AUDIT_MAX_TOTAL_BYTES = 32 * 1024 * 1024;
+
+export function assertAuditCapacity(count, existingBytes, candidateBytes) {
+    if (count >= AUDIT_MAX_RECEIPTS || candidateBytes > AUDIT_MAX_RECEIPT_BYTES ||
+        existingBytes + candidateBytes > AUDIT_MAX_TOTAL_BYTES) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+}
 
 // Audit files never belong inside code, authority, release, or Git metadata.
 // This is a conservative writer boundary, not an authority or release decision.
@@ -422,12 +431,22 @@ export function buildAppendOnlyAuditArtifact({
         inspectAuditPath(absRoot, absFile, realRoot);
         try { mkdirSync(dirname(absFile), { recursive: true }); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
         inspectAuditPath(absRoot, absFile, realRoot);
+        const serialized = `${JSON.stringify(artifact, null, 2)}\n`;
+        const names = readdirSync(dirname(absFile)).filter((name) => name.endsWith('.audit.v1.json'));
+        assertAuditCapacity(names.length, 0, Buffer.byteLength(serialized));
+        let existingBytes = 0;
+        for (const name of names) {
+            const stat = lstatSync(resolve(dirname(absFile), name));
+            if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink > 1 || stat.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+            existingBytes += stat.size;
+        }
+        assertAuditCapacity(names.length, existingBytes, Buffer.byteLength(serialized));
         let fd;
         try {
             // Exclusive creation avoids replacing an existing receipt. O_NOFOLLOW
             // is used where supported; parent-path swaps remain a platform race.
             fd = openSync(absFile, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
-            writeFileSync(fd, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
+            writeFileSync(fd, serialized, 'utf8');
         } catch (err) {
             if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_APPEND_ONLY_VIOLATION');
             throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
