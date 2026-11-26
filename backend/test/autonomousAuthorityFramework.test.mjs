@@ -831,11 +831,17 @@ test('4. Staged Executor & CLI: executes all 10 capabilities, enforces append-on
         repoRoot: tmp,
     });
     assert.equal(written.exitCode, 0);
-    // Writing the identical audit receipt a second time must fail closed (append-only)
+    const auditDir = join(tmp, fixture.delegation.auditAndRollback.appendOnlyAuditDir);
+    const filesBefore = readdirSync(auditDir);
+    assert.equal(filesBefore.length, 1);
+    const bytesBefore = readFileSync(join(auditDir, filesBefore[0]));
+    // The default genesis predecessor no longer matches the existing chain head.
     assert.throws(
         () => runStagedAutonomousExecutor({ ...fixture, writeAudit: true, repoRoot: tmp }),
-        /AUDIT_WRITE_APPEND_ONLY_VIOLATION/,
+        /AUDIT_CHAIN_PREDECESSOR_MISMATCH/,
     );
+    assert.deepEqual(readdirSync(auditDir), filesBefore);
+    assert.deepEqual(readFileSync(join(auditDir, filesBefore[0])), bytesBefore);
 
     // Conflict detection across overlapping active delegations
     const d1 = makeSyntheticDelegation({ delegationId: 'OD-DEL-TIER1-01A' });

@@ -341,6 +341,40 @@ function makeSyntheticFixture(headSha) {
 }
 
 describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters & Governance', () => {
+    it('direct writer requires the verified chain head and matching delegation', () => {
+        const dir = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-direct-chain-'));
+        try {
+            const base = { delegation: { delegationId: 'chain-a', auditAndRollback: { appendOnlyAuditDir: 'audit' } },
+                repoRoot: dir, writeAudit: true, actionRequest: {}, repoState: {}, receipts: {},
+                decision: { delegationId: 'chain-a', stage: STAGES[0], decisionClass: 'DENY', allowed: false, reasons: [], evaluatedAt: 'one', targetHeadSha: null, verifiedBaseSha: null, auditDigest: null },
+                prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run' };
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, decision: { ...base.decision, delegationId: 'chain-b' } }), /AUDIT_DELEGATION_MISMATCH/);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, delegation: { ...base.delegation, delegationId: '' } }), /AUDIT_DELEGATION_MISMATCH/);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: 'not-a-digest' }), /AUDIT_CHAIN_PREDECESSOR_INVALID/);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: null }), /AUDIT_CHAIN_PREDECESSOR_INVALID/);
+            const first = buildAppendOnlyAuditArtifact(base);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, decision: { ...base.decision, evaluatedAt: 'two' } }), /AUDIT_CHAIN_PREDECESSOR_MISMATCH/);
+            const second = buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: first.receiptDigest, decision: { ...base.decision, evaluatedAt: 'two' } });
+            let chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'audit', expectedDelegationId: 'chain-a' });
+            assert.equal(chain.valid, true);
+            assert.equal(chain.headAuditDigest, second.receiptDigest);
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: second.receiptDigest,
+                decision: { ...base.decision, evaluatedAt: 'three', allowed: true, stage: STAGES[1] }, mode: 'execute' }), /AUDIT_CHAIN_CANDIDATE_INVALID/);
+            const completed = buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: second.receiptDigest,
+                decision: { ...base.decision, evaluatedAt: 'three', allowed: true }, mode: 'execute' });
+            const retry = buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: completed.receiptDigest,
+                decision: { ...base.decision, evaluatedAt: 'four', allowed: true }, mode: 'execute' });
+            chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'audit', expectedDelegationId: 'chain-a' });
+            assert.equal(chain.valid, true);
+            assert.deepEqual(chain.completedStages, [STAGES[0]]);
+            assert.equal(chain.headAuditDigest, retry.receiptDigest);
+            const foreign = { ...base, delegation: { ...base.delegation, delegationId: 'chain-b' },
+                decision: { ...base.decision, delegationId: 'chain-b' }, previousAuditDigest: retry.receiptDigest };
+            assert.throws(() => buildAppendOnlyAuditArtifact(foreign), /AUDIT_CHAIN_PREDECESSOR_MISMATCH/);
+            fs.writeFileSync(path.join(dir, 'audit', 'bad.audit.v1.json'), '{');
+            assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: retry.receiptDigest }), /AUDIT_CHAIN_PREDECESSOR_MISMATCH/);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
     it('blocks a full audit chain before callbacks and preserves it for denied and allowed requests', () => {
         const { dir, headSha } = makeTempGitRepo('b3-audit-capacity-');
         try {
@@ -412,8 +446,8 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
     it('direct audit writer enforces file and aggregate byte limits', () => {
         const dir = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-writer-capacity-'));
         try {
-            const base = { delegation: { auditAndRollback: { appendOnlyAuditDir: 'audit' } }, actionRequest: {},
-                repoState: {}, receipts: {}, decision: { stage: 'ADOPTION_PR', allowed: false, reasons: [] },
+            const base = { delegation: { delegationId: 'capacity-test', auditAndRollback: { appendOnlyAuditDir: 'audit' } }, actionRequest: {},
+                repoState: {}, receipts: {}, decision: { delegationId: 'capacity-test', stage: 'ADOPTION_PR', decisionClass: 'DENY', allowed: false, reasons: [], evaluatedAt: 'one', targetHeadSha: null, verifiedBaseSha: null, auditDigest: null },
                 prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run', repoRoot: dir, writeAudit: true };
             assert.throws(() => buildAppendOnlyAuditArtifact({ ...base,
                 decision: { ...base.decision, reasons: [{ detail: 'x'.repeat(4 * 1024 * 1024) }] } }), /AUDIT_CHAIN_LIMIT_EXCEEDED/);
@@ -421,9 +455,17 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.deepEqual(fs.readdirSync(audit), []);
             const candidate = buildAppendOnlyAuditArtifact({ ...base, writeAudit: false });
             const candidateBytes = Buffer.byteLength(`${JSON.stringify(candidate, null, 2)}\n`);
-            for (let i = 0; i < 7; i++) fs.writeFileSync(path.join(audit, `${i}.audit.v1.json`), Buffer.alloc(4 * 1024 * 1024));
-            fs.writeFileSync(path.join(audit, '7.audit.v1.json'), Buffer.alloc(4 * 1024 * 1024 - candidateBytes));
-            assert.doesNotThrow(() => buildAppendOnlyAuditArtifact(base)); // exactly 32 MiB total
+            let predecessor = '0'.repeat(64);
+            for (let i = 0; i < 8; i++) {
+                const payload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: 'capacity-test', stage: STAGES[0], mode: 'dry-run', allowed: false, previousAuditDigest: predecessor, padding: '' };
+                const size = 4 * 1024 * 1024 - (i === 7 ? candidateBytes : 0);
+                payload.padding = 'x'.repeat(size - Buffer.byteLength(JSON.stringify({ ...payload, receiptDigest: '0'.repeat(64) })));
+                predecessor = canonicalDigest(payload);
+                const bytes = JSON.stringify({ ...payload, receiptDigest: predecessor });
+                assert.equal(Buffer.byteLength(bytes), size);
+                fs.writeFileSync(path.join(audit, `${i}.audit.v1.json`), bytes);
+            }
+            assert.doesNotThrow(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: predecessor })); // exactly 32 MiB total
             assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, decision: { ...base.decision, evaluatedAt: 'next' } }), /AUDIT_CHAIN_LIMIT_EXCEEDED/);
             assert.equal(fs.readdirSync(audit).length, 9);
         } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -1385,9 +1427,9 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         try {
             fs.writeFileSync(path.join(outside, 'sentinel.txt'), 'outside sentinel\n');
             const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
-            const decision = { stage: 'ADOPTION_PR', allowed: true, evaluatedAt: '2026-11-25T03:01:00Z' };
+            const decision = { delegationId: delegation.delegationId, stage: 'ADOPTION_PR', decisionClass: 'DENY', allowed: true, reasons: [], evaluatedAt: '2026-11-25T03:01:00Z', targetHeadSha: null, verifiedBaseSha: null, auditDigest: null };
             const base = { actionRequest: {}, repoState: {}, receipts: {}, decision, prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run', repoRoot: dir };
-            const direct = (auditDir, writeAudit = true) => buildAppendOnlyAuditArtifact({ ...base, delegation: { auditAndRollback: { appendOnlyAuditDir: auditDir } }, writeAudit });
+            const direct = (auditDir, writeAudit = true) => buildAppendOnlyAuditArtifact({ ...base, delegation: { delegationId: delegation.delegationId, auditAndRollback: { appendOnlyAuditDir: auditDir } }, writeAudit });
             const invalid = ['/absolute', 'C:\\outside', '\\\\server\\share', '../escape', 'audit/../escape', 'audit:stream', 'audit/bad?.json', 'audit/NUL.txt', 'audit/COM¹.txt', 'audit/end. ', '.GiT/nested', 'docs/.GIT/nested', 'BACKEND/SRC/ROUTES/audit', 'docs/knowledge/releases/audit'];
             for (const name of invalid) assert.throws(() => direct(name), /AUDIT_WRITE_(DIR_INVALID|FORBIDDEN_PATH)/, name);
             assert.doesNotThrow(() => direct('../invalid-but-not-written', false));
@@ -1398,7 +1440,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             const auditDir = path.join(dir, 'docs/engineering/safe-audit');
             const [receipt] = fs.readdirSync(auditDir);
             const before = fs.readFileSync(path.join(auditDir, receipt));
-            assert.throws(() => direct('docs/engineering/safe-audit'), /AUDIT_WRITE_APPEND_ONLY_VIOLATION/);
+            assert.throws(() => direct('docs/engineering/safe-audit'), /AUDIT_CHAIN_PREDECESSOR_MISMATCH|AUDIT_WRITE_APPEND_ONLY_VIOLATION/);
             assert.deepEqual(fs.readFileSync(path.join(auditDir, receipt)), before);
 
             // Both direct audit and dry-run caller reject an existing outside junction.

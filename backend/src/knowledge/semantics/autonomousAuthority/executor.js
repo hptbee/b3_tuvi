@@ -2,7 +2,8 @@
 // Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
 // Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
 
-import { closeSync, constants, lstatSync, mkdirSync, openSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, writeFileSync } from 'node:fs';
+import { verifyAuditReceiptBytes } from './auditChain.js';
 import { dirname, isAbsolute, relative, resolve, win32 } from 'node:path';
 import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
 import { CONTRACTS, specOf } from '../domainContracts/contracts.js';
@@ -384,6 +385,9 @@ export function buildAppendOnlyAuditArtifact({
     writeAudit = false,
     repoRoot = null,
 }) {
+    if (writeAudit === true && (typeof previousAuditDigest !== 'string' || !SHA256_RE.test(previousAuditDigest))) {
+        throw new Error('AUDIT_CHAIN_PREDECESSOR_INVALID');
+    }
     const delegationDigest = isObj(delegation) ? canonicalDigest(delegation) : null;
     const verifierReceiptDigest = isObj(receipts?.independentVerifier) ? canonicalDigest(receipts.independentVerifier) : null;
     const editorialReceiptDigest = isObj(receipts?.editorialReview) ? canonicalDigest(receipts.editorialReview) : null;
@@ -441,6 +445,35 @@ export function buildAppendOnlyAuditArtifact({
             existingBytes += stat.size;
         }
         assertAuditCapacity(names.length, existingBytes, Buffer.byteLength(serialized));
+        if (!nonEmptyStr(delegation?.delegationId) || !nonEmptyStr(decision?.delegationId) || delegation.delegationId !== decision.delegationId) {
+            throw new Error('AUDIT_DELEGATION_MISMATCH');
+        }
+        let readBytes = 0;
+        const files = names.map((name) => {
+            const file = resolve(dirname(absFile), name);
+            const before = lstatSync(file);
+            if (!before.isFile() || before.isSymbolicLink() || before.nlink > 1 || before.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+            readBytes += before.size;
+            assertAuditCapacity(names.length, readBytes, Buffer.byteLength(serialized));
+            const fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+            try {
+                const st = fstatSync(fd);
+                if (!st.isFile() || st.nlink > 1 || st.dev !== before.dev || st.ino !== before.ino || st.size !== before.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                const bytes = Buffer.allocUnsafe(st.size + 1);
+                let length = 0;
+                while (length < bytes.length) {
+                    const n = readSync(fd, bytes, length, bytes.length - length, null);
+                    if (!n) break;
+                    length += n;
+                }
+                if (length !== st.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                return { name, bytes: bytes.subarray(0, length) };
+            } finally { closeSync(fd); }
+        });
+        assertAuditCapacity(files.length, files.reduce((sum, entry) => sum + entry.bytes.length, 0), Buffer.byteLength(serialized));
+        const chain = verifyAuditReceiptBytes(files, delegation.delegationId);
+        if (!chain.valid || chain.headAuditDigest !== artifact.previousAuditDigest) throw new Error('AUDIT_CHAIN_PREDECESSOR_MISMATCH');
+        if (!verifyAuditReceiptBytes([...files, { name: fileName, bytes: Buffer.from(serialized) }], delegation.delegationId).valid) throw new Error('AUDIT_CHAIN_CANDIDATE_INVALID');
         let fd;
         try {
             // Exclusive creation avoids replacing an existing receipt. O_NOFOLLOW
