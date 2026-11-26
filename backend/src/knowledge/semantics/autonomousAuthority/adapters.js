@@ -1584,20 +1584,23 @@ export function executeAuthenticatedStage({
                 }
                 // A current commit is necessary for a synthetic check, but does
                 // not establish that any PR was reviewed or actually merged.
-                const headResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD^{commit}']);
+                const headResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD']);
+                const commitResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD^{commit}']);
                 const observedHeadSha = headResult.ok && SHA40_RE.test(headResult.stdout) ? headResult.stdout : null;
+                const observedCommitSha = commitResult.ok && SHA40_RE.test(commitResult.stdout) ? commitResult.stdout : null;
                 const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
                 postMergeHeadRevalidation = Object.freeze({
                     expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
                     observedHeadSha,
+                    observedCommitSha,
                     callbackMergeSha: typeof mergeResult?.mergeCommitSha === 'string' ? mergeResult.mergeCommitSha : null,
                     targetUnchanged,
-                    valid: Boolean(SHA40_RE.test(String(originalTargetHeadSha ?? '')) && observedHeadSha === originalTargetHeadSha && mergeResult?.mergeCommitSha === originalTargetHeadSha && targetUnchanged),
+                    valid: Boolean(SHA40_RE.test(String(originalTargetHeadSha ?? '')) && observedHeadSha === originalTargetHeadSha && observedCommitSha === originalTargetHeadSha && mergeResult?.mergeCommitSha === originalTargetHeadSha && targetUnchanged),
                 });
                 if (!postMergeHeadRevalidation.valid) {
                     postconditionFailures.push({
-                        code: observedHeadSha ? 'MERGE_HEAD_MISMATCH' : 'MERGE_HEAD_UNVERIFIABLE',
+                        code: observedHeadSha && observedCommitSha ? 'MERGE_HEAD_MISMATCH' : 'MERGE_HEAD_UNVERIFIABLE',
                         detail: 'Local commit, original target, and callback merge SHA could not be reconciled; reconciliation required',
                     });
                 }

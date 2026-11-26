@@ -925,7 +925,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
     });
 
     it('requires a safe synthetic merge result to match the original target and actual current local commit', () => {
-        const scenarios = ['current-head', 'nonexistent', 'blob', 'orphan', 'old-ancestor', 'drift', 'broken-git', 'head-is-blob', 'target-change', 'getter', 'proxy', 'extra-getter', 'inherited-fields', 'throw'];
+        const scenarios = ['current-head', 'nonexistent', 'blob', 'orphan', 'old-ancestor', 'drift', 'broken-git', 'head-is-blob', 'head-is-tag', 'target-change', 'getter', 'proxy', 'extra-getter', 'inherited-fields', 'throw'];
         for (const scenario of scenarios) {
             const { dir, headSha: initialHead } = makeTempGitRepo('b3-auth-merge-head-');
             try {
@@ -961,6 +961,11 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                         }
                         if (scenario === 'broken-git') fs.renameSync(path.join(dir, '.git'), path.join(dir, '.git-disabled'));
                         if (scenario === 'head-is-blob') fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${callbackSha}\n`);
+                        if (scenario === 'head-is-tag') {
+                            execFileSync('git', ['tag', '-a', 'synthetic-tag', '-m', 'synthetic'], { cwd: dir, stdio: 'ignore' });
+                            const tagSha = execFileSync('git', ['rev-parse', 'refs/tags/synthetic-tag'], { cwd: dir, encoding: 'utf8' }).trim();
+                            fs.writeFileSync(path.join(dir, '.git', 'HEAD'), `${tagSha}\n`);
+                        }
                         if (scenario === 'target-change') request.targetHeadSha = 'b'.repeat(40);
                         if (scenario === 'throw') throw new Error('synthetic callback failure');
                         if (scenario === 'inherited-fields') {
@@ -984,6 +989,10 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 assert.equal(getterCalls, 0, scenario);
                 assert.equal(result.productionAuthorityGranted, false, scenario);
                 assert.equal(result.postMergeHeadRevalidation.expectedHeadSha, headSha, scenario);
+                if (scenario === 'head-is-tag') {
+                    assert.notEqual(result.postMergeHeadRevalidation.observedHeadSha, headSha);
+                    assert.equal(result.postMergeHeadRevalidation.observedCommitSha, headSha);
+                }
                 if (scenario === 'current-head' || scenario === 'extra-getter') {
                     // This is only a matching synthetic commit, not proof of a real merge.
                     assert.equal(result.ok, true, scenario);
