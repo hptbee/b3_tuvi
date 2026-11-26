@@ -2,8 +2,8 @@
 // Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
 // Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve, relative } from 'node:path';
+import { closeSync, constants, lstatSync, mkdirSync, openSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, relative, resolve, win32 } from 'node:path';
 import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
 import { CONTRACTS, specOf } from '../domainContracts/contracts.js';
 import {
@@ -31,6 +31,71 @@ import {
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
+
+// Audit files never belong inside code, authority, release, or Git metadata.
+// This is a conservative writer boundary, not an authority or release decision.
+const AUDIT_PROTECTED_PATHS = Object.freeze([
+    ...FORBIDDEN_TOUCH_PREFIXES,
+    ...Object.values(STAGE_FORBIDDEN_PATHS).flat(),
+    'backend/src/knowledge/v3Release/', 'backend/src/knowledge/stars/aiReleasePolicy.js',
+    'backend/src/knowledge/semantics/domainContracts/', 'backend/src/knowledge/semantics/autonomousAuthority/',
+    'scripts/trust/', 'docs/planning/adoption/', 'docs/knowledge/releases/',
+    'docs/tuvi/RELEASE_GOVERNANCE_V2.md', 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md', '.github/', '.b3/',
+]);
+
+function assertAuditRelativePath(relDir) {
+    if (typeof relDir !== 'string' || !relDir.trim() || isAbsolute(relDir) || win32.isAbsolute(relDir) ||
+        /[<>:"|?*\x00-\x1f]/.test(relDir)) throw new Error('AUDIT_WRITE_DIR_INVALID');
+    const parts = relDir.replace(/\\/g, '/').split('/');
+    if (parts.some((part) => !part || part === '.' || part.includes('..') || /[. ]$/.test(part) ||
+        /^\.git$/i.test(part) || /^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])[ ]*(?:\.|$)/i.test(part))) {
+        throw new Error('AUDIT_WRITE_DIR_INVALID');
+    }
+    return parts.join('/');
+}
+
+function assertAuditAllowedPath(rel) {
+    const norm = rel.replace(/\\/g, '/').toLowerCase();
+    if (!norm || norm.startsWith('../') || isAbsolute(norm) || norm.split('/').some((part) => part === '.git')) {
+        throw new Error('AUDIT_WRITE_FORBIDDEN_PATH');
+    }
+    for (const protectedPath of AUDIT_PROTECTED_PATHS) {
+        const base = protectedPath.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+        if (norm === base || norm.startsWith(`${base}/`)) throw new Error('AUDIT_WRITE_FORBIDDEN_PATH');
+    }
+}
+
+function inspectAuditPath(root, target, realRoot) {
+    let rootStat;
+    let currentRealRoot;
+    try { rootStat = lstatSync(root); currentRealRoot = realpathSync(root); } catch { throw new Error('AUDIT_WRITE_ROOT_INVALID'); }
+    if (rootStat.isSymbolicLink() || !rootStat.isDirectory() || currentRealRoot !== realRoot) {
+        throw new Error('AUDIT_WRITE_ROOT_INVALID');
+    }
+    let probe = target;
+    let nearest = null;
+    while (probe !== root && probe !== dirname(probe)) {
+        try {
+            const stat = lstatSync(probe);
+            if (stat.isSymbolicLink()) throw new Error('AUDIT_WRITE_SYMLINK_FORBIDDEN');
+            if (probe !== target && !stat.isDirectory()) throw new Error('AUDIT_WRITE_PARENT_INVALID');
+            if (!nearest) nearest = probe;
+        } catch (err) {
+            if (err?.code !== 'ENOENT') {
+                if (String(err?.message ?? '').startsWith('AUDIT_WRITE_')) throw err;
+                throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+            }
+        }
+        probe = dirname(probe);
+    }
+    // Resolve existing ancestor spellings (e.g. Windows 8.3 aliases) before
+    // applying the same protected-path rules to the eventual destination.
+    nearest ??= root;
+    let realTarget;
+    try { realTarget = resolve(realpathSync(nearest), relative(nearest, target)); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
+    const canonicalRel = relative(realRoot, realTarget);
+    assertAuditAllowedPath(canonicalRel);
+}
 
 export const EXECUTOR_CAPABILITIES = Object.freeze([
     '1_DISCOVERY',
@@ -345,23 +410,32 @@ export function buildAppendOnlyAuditArtifact({
         if (typeof repoRoot !== 'string' || !repoRoot.trim()) {
             throw new Error('AUDIT_WRITE_REPO_ROOT_REQUIRED');
         }
-        const relDir = delegation?.auditAndRollback?.appendOnlyAuditDir;
-        if (typeof relDir !== 'string' || !relDir.trim() || relDir.includes('..') || relDir.startsWith('/')) {
-            throw new Error('AUDIT_WRITE_DIR_INVALID');
-        }
+        const relDir = assertAuditRelativePath(delegation?.auditAndRollback?.appendOnlyAuditDir);
         const safeStage = String(decision.stage ?? 'UNKNOWN_STAGE').replace(/[^A-Z0-9_-]/gi, '_');
         const fileName = `${safeStage}-${receiptDigest.slice(0, 16)}.audit.v1.json`;
         const absRoot = resolve(repoRoot);
         const absFile = resolve(absRoot, relDir, fileName);
         const relCheck = relative(absRoot, absFile).replace(/\\/g, '/');
-        if (relCheck.startsWith('..') || FORBIDDEN_TOUCH_PREFIXES.some((p) => relCheck.startsWith(p))) {
-            throw new Error(`AUDIT_WRITE_FORBIDDEN_PATH: ${relCheck}`);
+        assertAuditAllowedPath(relCheck);
+        let realRoot;
+        try { realRoot = realpathSync(absRoot); } catch { throw new Error('AUDIT_WRITE_ROOT_INVALID'); }
+        inspectAuditPath(absRoot, absFile, realRoot);
+        try { mkdirSync(dirname(absFile), { recursive: true }); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
+        inspectAuditPath(absRoot, absFile, realRoot);
+        let fd;
+        try {
+            // Exclusive creation avoids replacing an existing receipt. O_NOFOLLOW
+            // is used where supported; parent-path swaps remain a platform race.
+            fd = openSync(absFile, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+            writeFileSync(fd, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
+        } catch (err) {
+            if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_APPEND_ONLY_VIOLATION');
+            throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+        } finally {
+            if (fd !== undefined) {
+                try { closeSync(fd); } catch { throw new Error('AUDIT_WRITE_CLOSE_FAILED: reconciliation required'); }
+            }
         }
-        if (existsSync(absFile)) {
-            throw new Error(`AUDIT_WRITE_APPEND_ONLY_VIOLATION: ${relCheck} already exists`);
-        }
-        mkdirSync(dirname(absFile), { recursive: true });
-        writeFileSync(absFile, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
     }
 
     return artifact;

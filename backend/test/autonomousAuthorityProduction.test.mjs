@@ -33,6 +33,7 @@ import {
     STAGES,
     V2_GENESIS_SHA256,
     auditB3ResearchMergePolicy,
+    buildAppendOnlyAuditArtifact,
     canonicalDigest,
     deriveTrustedRepoState,
     discoverEligibleCandidatesFromArtifacts,
@@ -41,6 +42,7 @@ import {
     isCanonicalProductionAdapter,
     matchesPathRule,
     revalidateLiveHeadBeforeExecution,
+    runStagedAutonomousExecutor,
     validateEditorialReceipt,
     validateGateEvidenceRecord,
     validateVerifierReceipt,
@@ -800,6 +802,109 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
                 fs.rmSync(dir, { recursive: true, force: true });
             }
+        }
+    });
+
+    it('contains audit writes, rejects aliases and junction swaps, and exclusively creates receipts', (t) => {
+        const { dir, headSha } = makeTempGitRepo('b3-audit-contained-');
+        const outside = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-outside-'));
+        const links = new Map();
+        const unlinkJunction = (link) => {
+            if (!links.has(link)) return;
+            const kind = links.get(link);
+            assert.equal(fs.lstatSync(link).isSymbolicLink(), true);
+            if (kind === 'junction' && process.platform === 'win32') fs.rmdirSync(link); else fs.unlinkSync(link);
+            links.delete(link);
+        };
+        try {
+            fs.writeFileSync(path.join(outside, 'sentinel.txt'), 'outside sentinel\n');
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const decision = { stage: 'ADOPTION_PR', allowed: true, evaluatedAt: '2026-11-25T03:01:00Z' };
+            const base = { actionRequest: {}, repoState: {}, receipts: {}, decision, prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run', repoRoot: dir };
+            const direct = (auditDir, writeAudit = true) => buildAppendOnlyAuditArtifact({ ...base, delegation: { auditAndRollback: { appendOnlyAuditDir: auditDir } }, writeAudit });
+            const invalid = ['/absolute', 'C:\\outside', '\\\\server\\share', '../escape', 'audit/../escape', 'audit:stream', 'audit/bad?.json', 'audit/NUL.txt', 'audit/COM¹.txt', 'audit/end. ', '.GiT/nested', 'docs/.GIT/nested', 'BACKEND/SRC/ROUTES/audit', 'docs/knowledge/releases/audit'];
+            for (const name of invalid) assert.throws(() => direct(name), /AUDIT_WRITE_(DIR_INVALID|FORBIDDEN_PATH)/, name);
+            assert.doesNotThrow(() => direct('../invalid-but-not-written', false));
+            assert.equal(fs.readdirSync(outside).join(','), 'sentinel.txt');
+
+            // A valid dry-run audit remains supported; duplicate creation never replaces it.
+            direct('docs/engineering/safe-audit');
+            const auditDir = path.join(dir, 'docs/engineering/safe-audit');
+            const [receipt] = fs.readdirSync(auditDir);
+            const before = fs.readFileSync(path.join(auditDir, receipt));
+            assert.throws(() => direct('docs/engineering/safe-audit'), /AUDIT_WRITE_APPEND_ONLY_VIOLATION/);
+            assert.deepEqual(fs.readFileSync(path.join(auditDir, receipt)), before);
+
+            // Both direct audit and dry-run caller reject an existing outside junction.
+            const junction = path.join(dir, 'redirect');
+            let canLink = false;
+            try {
+                fs.symlinkSync(outside, junction, process.platform === 'win32' ? 'junction' : 'dir');
+                links.set(junction, 'junction'); canLink = true;
+            } catch (err) {
+                if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                t.diagnostic(`Directory junction cases not run: ${err.code}`);
+            }
+            if (canLink) {
+                assert.throws(() => direct('redirect'), /AUDIT_WRITE_SYMLINK_FORBIDDEN/);
+                const redirected = { ...delegation, auditAndRollback: { ...delegation.auditAndRollback, appendOnlyAuditDir: 'redirect' } };
+                assert.throws(() => runStagedAutonomousExecutor({ delegation: redirected, revocations, repoState,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha },
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'dry-run', writeAudit: true, repoRoot: dir }), /AUDIT_WRITE_SYMLINK_FORBIDDEN/);
+                unlinkJunction(junction);
+
+                // Swap in a junction from the PR callback, after the initial audit scan.
+                const auditRel = delegation.auditAndRollback.appendOnlyAuditDir;
+                const callbackJunction = path.join(dir, auditRel);
+                assert.throws(() => executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations,
+                    actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                        branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => [{ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json', content: 'expected\n' }],
+                    prAdapter: () => {
+                        fs.mkdirSync(path.dirname(callbackJunction), { recursive: true });
+                        fs.symlinkSync(outside, callbackJunction, process.platform === 'win32' ? 'junction' : 'dir');
+                        links.set(callbackJunction, 'junction');
+                        return { created: true, prNumber: 99, headSha, enableAutoMerge: false };
+                    },
+                }), /AUDIT_WRITE_SYMLINK_FORBIDDEN/);
+                assert.deepEqual(fs.readdirSync(outside), ['sentinel.txt']);
+                assert.equal(fs.readFileSync(path.join(outside, 'sentinel.txt'), 'utf8'), 'outside sentinel\n');
+                unlinkJunction(callbackJunction);
+            }
+            // existsSync is false for a dangling link; lstat must still reject it.
+            const danglingDir = 'docs/engineering/dangling-audit';
+            const pending = direct(danglingDir, false);
+            const danglingAbsDir = path.join(dir, danglingDir);
+            fs.mkdirSync(danglingAbsDir, { recursive: true });
+            const dangling = path.join(danglingAbsDir, `ADOPTION_PR-${pending.receiptDigest.slice(0, 16)}.audit.v1.json`);
+            const absentOutside = path.join(outside, 'absent.json');
+            let fileLink = false;
+            try {
+                fs.symlinkSync(absentOutside, dangling, 'file');
+                links.set(dangling, 'file'); fileLink = true;
+            } catch (err) {
+                if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                t.diagnostic(`Dangling audit-file link case not run: ${err.code}`);
+            }
+            if (fileLink) {
+                assert.throws(() => direct(danglingDir), /AUDIT_WRITE_SYMLINK_FORBIDDEN/);
+                assert.equal(fs.existsSync(absentOutside), false);
+                unlinkJunction(dangling);
+            }
+        } finally {
+            const realTemp = fs.realpathSync(tmpdir());
+            for (const target of [dir, outside]) {
+                assert.equal(fs.lstatSync(target).isSymbolicLink(), false);
+                const relativeTarget = path.relative(realTemp, fs.realpathSync(target));
+                assert.ok(relativeTarget && !relativeTarget.startsWith('..') && !path.isAbsolute(relativeTarget));
+            }
+            for (const link of links.keys()) unlinkJunction(link);
+            fs.rmSync(dir, { recursive: true, force: true });
+            fs.rmSync(outside, { recursive: true, force: true });
         }
     });
 
