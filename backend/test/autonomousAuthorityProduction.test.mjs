@@ -1214,8 +1214,9 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                     assert.equal(result.ok, false, scenario);
                     assert.equal(result.executed, false, scenario);
                     assert.equal(result.lifecycleState, EXECUTION_LIFECYCLE_STATES.FAILED, scenario);
-                    assert.ok(result.reasons.some((r) => r.code === (preFailure ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : materializerFailure ? 'MERGE_PRE_CALLBACK_HEAD_UNVERIFIABLE' : 'MERGE_HEAD_UNVERIFIABLE')), scenario);
-                    if (materializerFailure) assert.equal(result.preMergeCallbackHeadRevalidation.valid, false, scenario);
+                    const code = scenario === 'materializer-target-change' ? 'SYNTHETIC_INPUT_DRIFT' : preFailure ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : materializerFailure ? 'MERGE_PRE_CALLBACK_HEAD_UNVERIFIABLE' : 'MERGE_HEAD_UNVERIFIABLE';
+                    assert.ok(result.reasons.some((r) => r.code === code), scenario);
+                    if (materializerFailure && scenario !== 'materializer-target-change') assert.equal(result.preMergeCallbackHeadRevalidation.valid, false, scenario);
                     assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
                 }
             } finally {
@@ -1294,7 +1295,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 } else {
                     assert.equal(result.ok, false, scenario);
                     assert.equal(result.executed, false, scenario);
-                    const code = initialFailure ? 'PR_INITIAL_REQUEST_UNVERIFIABLE' : materializerFailure ? 'PR_POST_MATERIALIZER_CONTEXT_UNVERIFIABLE' : 'PR_HEAD_MISMATCH';
+                    const code = initialFailure ? 'SYNTHETIC_INPUT_UNVERIFIABLE' : materializerFailure ? 'PR_POST_MATERIALIZER_CONTEXT_UNVERIFIABLE' : 'PR_HEAD_MISMATCH';
                     assert.ok(result.reasons.some((r) => r.code === code), scenario);
                     assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0, scenario);
                 }
@@ -1305,6 +1306,113 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
                 fs.rmSync(dir, { recursive: true, force: true });
             }
+        }
+    });
+
+    it('binds synthetic callback inputs to the evaluated detached scope', () => {
+        const scenarios = ['unchanged', 'delegation-status', 'delegation-contracts', 'delegation-audit-path', 'request-stage', 'request-contracts', 'request-paths', 'revocations', 'receipt', 'repo-state', 'gate-evidence', 'accessor', 'undefined-removed', 'frozen-args', 'frozen-throw', 'pr-delegation', 'merge-revocation', 'merge-proxy'];
+        for (const scenario of scenarios) {
+            const { dir, headSha } = makeTempGitRepo('b3-auth-scope-binding-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const isMerge = ['merge-revocation', 'merge-proxy'].includes(scenario);
+                const stage = isMerge ? 'REVIEWED_MERGE' : 'ADOPTION_PR';
+                const request = { stage, proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: `anti1/authority-${stage.toLowerCase()}`, contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                const receipts = makeReceipts(stage);
+                const gateEvidence = {};
+                if (scenario === 'undefined-removed') request.optional = undefined;
+                const harness = { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: isMerge ? { ...repoState, completedStages: ['ADOPTION_PR'] } : repoState };
+                const originalDigest = canonicalDigest(delegation);
+                const file = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+                let prCalls = 0;
+                let getterCalls = 0;
+                const mutate = () => {
+                    if (scenario === 'delegation-status' || scenario === 'pr-delegation') delegation.status = 'REVOKED';
+                    if (scenario === 'delegation-contracts') delegation.allowedContractIds.push('UNAUTHORIZED_FAKE');
+                    if (scenario === 'delegation-audit-path') delegation.auditAndRollback.appendOnlyAuditDir = 'other-audit';
+                    if (scenario === 'request-stage') request.stage = 'PUBLIC_RELEASE';
+                    if (scenario === 'request-contracts') request.contractIds.push('UNAUTHORIZED_FAKE');
+                    if (scenario === 'request-paths') request.targetPaths = ['unexpected'];
+                    if (scenario === 'revocations' || scenario === 'merge-revocation') revocations.revokedDelegationIds.push(delegation.delegationId);
+                    if (scenario === 'receipt') receipts.independentVerifier.verdict = 'FAIL';
+                    if (scenario === 'repo-state') harness.repoState.gates.testsPassed = false;
+                    if (scenario === 'gate-evidence') gateEvidence.unexpected = true;
+                    if (scenario === 'accessor') Object.defineProperty(request, 'branch', { configurable: true, enumerable: true, get() { getterCalls++; return 'invalid'; } });
+                    if (scenario === 'undefined-removed') delete request.optional;
+                };
+                const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations, actionRequest: request, receipts,
+                    nowIso: '2026-11-25T03:01:00Z', mode: 'execute', executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED,
+                    writeAudit: true, syntheticTestHarness: harness, gateEvidence,
+                    stageMaterializer: (args) => {
+                        if (scenario === 'merge-proxy') return new Proxy([], { get() { getterCalls++; throw new Error('must not run'); } });
+                        if (scenario === 'frozen-throw') args.delegation.status = 'REVOKED';
+                        if (scenario === 'frozen-args') {
+                            assert.equal(Object.isFrozen(args.delegation), true);
+                            assert.equal(Object.isFrozen(args.actionRequest.contractIds), true);
+                            assert.throws(() => { args.delegation.status = 'REVOKED'; }, TypeError);
+                            assert.throws(() => args.actionRequest.contractIds.push('UNAUTHORIZED_FAKE'), TypeError);
+                        }
+                    if (!['pr-delegation', 'merge-revocation'].includes(scenario)) mutate();
+                        return isMerge ? [] : [{ path: file, content: 'expected\n' }];
+                    },
+                    prAdapter: () => { prCalls++; if (scenario === 'pr-delegation') mutate(); return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+                    mergeAdapter: () => { if (scenario === 'merge-revocation') mutate(); return { merged: true, mergeCommitSha: headSha }; },
+                });
+                const success = ['unchanged', 'frozen-args'].includes(scenario);
+                assert.equal(getterCalls, 0, scenario);
+                assert.equal(result.ok, success, scenario);
+                assert.equal(result.executed, success, scenario);
+                assert.equal(result.productionAuthorityGranted, false, scenario);
+                assert.equal(result.auditArtifact.delegationDigest, originalDigest, scenario);
+                if (!success) {
+                    const reason = scenario === 'frozen-throw' ? 'MATERIALIZER_CALLBACK_FAILED' : scenario === 'merge-proxy' ? 'MATERIALIZE_BATCH_INVALID' : 'SYNTHETIC_INPUT_DRIFT';
+                    assert.ok(result.reasons.some((r) => r.code === reason), scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'docs/engineering/authority-audit-test' }).count, 0, scenario);
+                    if (!['pr-delegation', 'merge-revocation'].includes(scenario)) {
+                        assert.equal(prCalls, 0, scenario);
+                        assert.equal(fs.existsSync(path.join(dir, file)), false, scenario);
+                    }
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const relativeRoot = path.relative(realTemp, fs.realpathSync(dir));
+                assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+                fs.rmSync(dir, { recursive: true, force: true });
+            }
+        }
+    });
+
+    it('rejects unsafe initial synthetic scope without invoking callbacks or proxy traps', () => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-unsafe-scope-');
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            let calls = 0;
+            let traps = 0;
+            for (const kind of ['proxy', 'cycle', 'oversize']) {
+                let request = { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                if (kind === 'proxy') request = new Proxy(request, { ownKeys() { traps++; throw new Error('must not run'); } });
+                if (kind === 'cycle') request.cycle = request;
+                if (kind === 'oversize') request.extra = 'x'.repeat((1 << 20) + 1);
+                const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations, actionRequest: request,
+                    receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => { calls++; return []; }, prAdapter: () => { calls++; return {}; } });
+                assert.equal(result.ok, false, kind);
+                assert.ok(result.reasons.some((r) => r.code === 'SYNTHETIC_INPUT_UNVERIFIABLE'), kind);
+            }
+            assert.equal(calls, 0);
+            assert.equal(traps, 0);
+            assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: delegation.auditAndRollback.appendOnlyAuditDir }).count, 0);
+        } finally {
+            const realTemp = fs.realpathSync(tmpdir());
+            assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+            const relativeRoot = path.relative(realTemp, fs.realpathSync(dir));
+            assert.ok(relativeRoot && !relativeRoot.startsWith('..') && !path.isAbsolute(relativeRoot));
+            fs.rmSync(dir, { recursive: true, force: true });
         }
     });
 

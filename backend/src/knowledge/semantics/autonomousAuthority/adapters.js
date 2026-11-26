@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { types as utilTypes } from 'node:util';
+import { isDeepStrictEqual, types as utilTypes } from 'node:util';
+import { snapshotData } from '../plainSnapshot.js';
 
 import {
     AUTONOMOUS_AUDIT_RECEIPT_SCHEMA,
@@ -1343,6 +1344,29 @@ export function executeAuthenticatedStage({
         }
     }
 
+    // Synthetic callbacks and policy receive detached data; never freeze caller-owned input.
+    let originalSyntheticBundle = null;
+    let frozenSyntheticBundle = null;
+    if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
+        originalSyntheticBundle = { delegation, revocations, actionRequest, receipts, syntheticTestHarness, gateEvidence };
+        const snapshot = snapshotData(originalSyntheticBundle, { nodes: 65536, depth: 48, keys: 4096, string: 1 << 20, allowUndefined: true });
+        if (!snapshot.ok) {
+            return deepFreeze({ ok: false, executed: false, lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+                executionMode, productionAuthorityGranted: false, decisionClass: DECISION_CLASS.HARD_BLOCK,
+                reasons: [{ code: 'SYNTHETIC_INPUT_UNVERIFIABLE', detail: 'Synthetic inputs must be bounded plain own-data values' }], exitCode: 1 });
+        }
+        frozenSyntheticBundle = deepFreeze(snapshot.value);
+        ({ delegation, revocations, actionRequest, receipts, syntheticTestHarness, gateEvidence } = frozenSyntheticBundle);
+    }
+    const syntheticInputsUnchanged = () => {
+        if (!originalSyntheticBundle) return true;
+        const current = snapshotData(originalSyntheticBundle, { nodes: 65536, depth: 48, keys: 4096, string: 1 << 20, allowUndefined: true });
+        return current.ok && isDeepStrictEqual(current.value, frozenSyntheticBundle);
+    };
+    // Context diagnostics inspect the caller's request without invoking its getters;
+    // decision and audit continue to use the frozen snapshot.
+    const observedRequest = () => originalSyntheticBundle ? originalSyntheticBundle.actionRequest : actionRequest;
+
     // Hard boundary: TEST_ONLY_SYNTHETIC_ISOLATED must run ONLY inside an isolated temp workspace
     if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
         if (!isIsolatedTempWorkspace(repoRoot)) {
@@ -1526,7 +1550,8 @@ export function executeAuthenticatedStage({
                     detail: `Stage ${stage} requires a stageMaterializer; refusing false no-op execution`,
                 });
             } else {
-                const proposedWrites = stageMaterializer({
+                let proposedWrites;
+                try { proposedWrites = stageMaterializer({
                     repoRoot,
                     stage,
                     delegation,
@@ -1535,9 +1560,10 @@ export function executeAuthenticatedStage({
                     authorizationMode: executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED
                         ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
                         : 'LIVE_PRODUCTION',
-                });
+                }); } catch { postconditionFailures.push({ code: 'MATERIALIZER_CALLBACK_FAILED', detail: 'Materializer failed; reconciliation required' }); }
+                if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during callback; reconciliation required' });
                 if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED && reqs.mustCreatePr) {
-                    postMaterializerPrContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
+                    postMaterializerPrContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, observedRequest());
                     if (!postMaterializerPrContext.valid) {
                         postconditionFailures.push({ code: 'PR_POST_MATERIALIZER_CONTEXT_UNVERIFIABLE', detail: 'Synthetic repository, target, or branch changed after materializer; reconciliation required' });
                     }
@@ -1581,15 +1607,21 @@ export function executeAuthenticatedStage({
             }
         } else if (postconditionFailures.length === 0 && typeof stageMaterializer === 'function') {
             // Stage forbids materialization (e.g. REVIEWED_MERGE has empty allowlist)
-            const proposedWrites = stageMaterializer({ repoRoot, stage, delegation, actionRequest, prPlan });
-            if (Array.isArray(proposedWrites) && proposedWrites.length > 0) {
+            let proposedWrites;
+            try { proposedWrites = stageMaterializer({ repoRoot, stage, delegation, actionRequest, prPlan }); }
+            catch { postconditionFailures.push({ code: 'MATERIALIZER_CALLBACK_FAILED', detail: 'Materializer failed; reconciliation required' }); }
+            if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during callback; reconciliation required' });
+            if (postconditionFailures.length === 0 && utilTypes.isProxy(proposedWrites)) {
+                postconditionFailures.push({ code: 'MATERIALIZE_BATCH_INVALID', detail: 'Materializer returned an unsafe batch' });
+            } else if (postconditionFailures.length === 0 && Array.isArray(proposedWrites) && proposedWrites.length > 0) {
                 throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: stage ${stage} forbids file writes`);
             }
         }
 
         // Recheck immediately before the PR callback, after managed writes.
+        if (postconditionFailures.length === 0 && !syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed before callback; reconciliation required' });
         if (postconditionFailures.length === 0 && reqs.mustCreatePr && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
-            prePrCallbackContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
+            prePrCallbackContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, observedRequest());
             if (!prePrCallbackContext.valid) {
                 postconditionFailures.push({ code: 'PR_PRE_CALLBACK_CONTEXT_UNVERIFIABLE', detail: 'Synthetic repository, target, or branch changed before PR callback; reconciliation required' });
             }
@@ -1620,11 +1652,13 @@ export function executeAuthenticatedStage({
                 } catch {
                     postconditionFailures.push({ code: 'PR_CALLBACK_FAILED', detail: 'PR callback failed; materialized files may need reconciliation' });
                 }
+                if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during PR callback; reconciliation required' });
                 // A callback can commit or return a different SHA. Local Git is
                 // observed independently; it is not proof of an actual PR.
-                const observed = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, actionRequest);
+                const observed = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, observedRequest());
                 const observedHeadSha = observed.observedHeadSha;
-                const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+                const originalRequest = observedRequest();
+                const targetDescriptor = !originalRequest || utilTypes.isProxy(originalRequest) ? null : Object.getOwnPropertyDescriptor(originalRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
                 postCallbackHeadRevalidation = Object.freeze({
                     expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
@@ -1666,9 +1700,13 @@ export function executeAuthenticatedStage({
 
         // A synthetic no-op materializer is still a callback and may have
         // changed Git state or the request after the initial stage check.
+        if (postconditionFailures.length === 0 && reqs.mustVerifyMerge && !syntheticInputsUnchanged()) {
+            postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed before merge callback; reconciliation required' });
+        }
         if (postconditionFailures.length === 0 && reqs.mustVerifyMerge && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
             const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
-            const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+            const originalRequest = observedRequest();
+            const targetDescriptor = !originalRequest || utilTypes.isProxy(originalRequest) ? null : Object.getOwnPropertyDescriptor(originalRequest, 'targetHeadSha');
             const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
             preMergeCallbackHeadRevalidation = Object.freeze({ ...observed, targetUnchanged, valid: observed.valid && targetUnchanged });
             if (!preMergeCallbackHeadRevalidation.valid) {
@@ -1699,12 +1737,14 @@ export function executeAuthenticatedStage({
                 } catch {
                     postconditionFailures.push({ code: 'MERGE_CALLBACK_FAILED', detail: 'Merge callback failed; reconciliation required' });
                 }
+                if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during merge callback; reconciliation required' });
                 // A current commit is necessary for a synthetic check, but does
                 // not establish that any PR was reviewed or actually merged.
                 const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
                 const observedHeadSha = observed.observedHeadSha;
                 const observedCommitSha = observed.observedCommitSha;
-                const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+                const originalRequest = observedRequest();
+                const targetDescriptor = !originalRequest || utilTypes.isProxy(originalRequest) ? null : Object.getOwnPropertyDescriptor(originalRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
                 postMergeHeadRevalidation = Object.freeze({
                     expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
@@ -1737,6 +1777,7 @@ export function executeAuthenticatedStage({
             }
         }
 
+        if (postconditionFailures.length === 0 && !syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed before completion; reconciliation required' });
         if (postconditionFailures.length === 0) {
             executed = true;
             lifecycleState = EXECUTION_LIFECYCLE_STATES.COMPLETED;
