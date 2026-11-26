@@ -958,10 +958,10 @@ export function revalidateLiveHeadBeforeExecution({
     });
 }
 
-// A synthetic PR check must observe this temp repository's own local Git
+// A synthetic stage check must observe this temp repository's own local Git
 // directory, not an ancestor repository or externally redirected metadata.
 // Linked-worktree .git files are deliberately not accepted by this fixture path.
-function inspectSyntheticPrHead(repoRoot, expectedHeadSha) {
+function inspectSyntheticRepositoryHead(repoRoot, expectedHeadSha) {
     let observedHeadSha = null;
     let observedCommitSha = null;
     let localGitRootMatched = false;
@@ -1459,13 +1459,13 @@ export function executeAuthenticatedStage({
             throw new Error(`STAGE_REQUIREMENTS_UNKNOWN: ${String(stage)}`);
         }
 
-        // A synthetic PR must have its own local Git commit before any
+        // Synthetic PR and merge stages must have their own local Git commit before any
         // materializer runs; missing .git must not fall back to an ancestor.
-        if (reqs.mustCreatePr && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
-            const observed = inspectSyntheticPrHead(repoRoot, originalTargetHeadSha);
+        if ((reqs.mustCreatePr || reqs.mustVerifyMerge) && executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED) {
+            const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
             headRevalidation = Object.freeze({ ...observed, currentHeadSha: observed.observedHeadSha, currentBaseSha: null });
             if (!observed.valid) {
-                postconditionFailures.push({ code: 'PR_INITIAL_HEAD_UNVERIFIABLE', detail: 'Synthetic local repository and target commit could not be reconciled' });
+                postconditionFailures.push({ code: reqs.mustVerifyMerge ? 'MERGE_INITIAL_HEAD_UNVERIFIABLE' : 'PR_INITIAL_HEAD_UNVERIFIABLE', detail: 'Synthetic local repository and target commit could not be reconciled' });
             }
         } else if (existsSync(resolve(repoRoot, '.git')) && actionRequest?.targetHeadSha) {
             headRevalidation = revalidateLiveHeadBeforeExecution({
@@ -1566,7 +1566,7 @@ export function executeAuthenticatedStage({
                 }
                 // A callback can commit or return a different SHA. Local Git is
                 // observed independently; it is not proof of an actual PR.
-                const observed = inspectSyntheticPrHead(repoRoot, originalTargetHeadSha);
+                const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
                 const observedHeadSha = observed.observedHeadSha;
                 const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
@@ -1632,23 +1632,23 @@ export function executeAuthenticatedStage({
                 }
                 // A current commit is necessary for a synthetic check, but does
                 // not establish that any PR was reviewed or actually merged.
-                const headResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD']);
-                const commitResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD^{commit}']);
-                const observedHeadSha = headResult.ok && SHA40_RE.test(headResult.stdout) ? headResult.stdout : null;
-                const observedCommitSha = commitResult.ok && SHA40_RE.test(commitResult.stdout) ? commitResult.stdout : null;
+                const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
+                const observedHeadSha = observed.observedHeadSha;
+                const observedCommitSha = observed.observedCommitSha;
                 const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
                 const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
                 postMergeHeadRevalidation = Object.freeze({
                     expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
                     observedHeadSha,
                     observedCommitSha,
+                    localGitRootMatched: observed.localGitRootMatched,
                     callbackMergeSha: typeof mergeResult?.mergeCommitSha === 'string' ? mergeResult.mergeCommitSha : null,
                     targetUnchanged,
-                    valid: Boolean(SHA40_RE.test(String(originalTargetHeadSha ?? '')) && observedHeadSha === originalTargetHeadSha && observedCommitSha === originalTargetHeadSha && mergeResult?.mergeCommitSha === originalTargetHeadSha && targetUnchanged),
+                    valid: Boolean(observed.valid && mergeResult?.mergeCommitSha === originalTargetHeadSha && targetUnchanged),
                 });
                 if (!postMergeHeadRevalidation.valid) {
                     postconditionFailures.push({
-                        code: observedHeadSha && observedCommitSha ? 'MERGE_HEAD_MISMATCH' : 'MERGE_HEAD_UNVERIFIABLE',
+                        code: observed.localGitRootMatched && observedHeadSha && observedCommitSha ? 'MERGE_HEAD_MISMATCH' : 'MERGE_HEAD_UNVERIFIABLE',
                         detail: 'Local commit, original target, and callback merge SHA could not be reconciled; reconciliation required',
                     });
                 }
