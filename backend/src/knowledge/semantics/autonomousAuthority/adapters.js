@@ -4,7 +4,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { closeSync, constants as fsConstants, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { isDeepStrictEqual, types as utilTypes } from 'node:util';
@@ -220,8 +220,8 @@ function inspectAuditDirectory(repoRoot, auditDir) {
 
 // Capture only audit receipt names and exact bytes. A missing directory is distinct
 // from an empty directory; fingerprints are observations, not authentication.
-function captureAuditReceiptFiles(repoRoot, auditDir) {
-    const { absRoot, absTarget, targetExists } = inspectAuditDirectory(repoRoot, auditDir);
+function readAuditReceiptFiles(repoRoot, auditDir, inspected = inspectAuditDirectory(repoRoot, auditDir)) {
+    const { absRoot, absTarget, targetExists } = inspected;
     if (!targetExists) return Object.freeze({ state: 'MISSING', entries: Object.freeze([]) });
     // Non-receipt files are not part of the append-only chain. Bound receipt
     // count and total bytes so validation cannot consume unbounded resources.
@@ -232,14 +232,34 @@ function captureAuditReceiptFiles(repoRoot, auditDir) {
         const { absTarget: file } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${name}`, 'AUDIT_FILE');
         assertMaterializationPathNoLinks(absRoot, file);
         const stat = lstatSync(file);
-        if (!stat.isFile()) throw new Error('AUDIT_FILE_UNSAFE');
+        if (!stat.isFile() || stat.nlink > 1) throw new Error('AUDIT_FILE_UNSAFE');
         totalBytes += stat.size;
         if (stat.size > 4 * 1024 * 1024 || totalBytes > 32 * 1024 * 1024) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
-        const bytes = readFileSync(file);
-        if (bytes.length !== stat.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
-        return Object.freeze({ name, bytesSha256: createHash('sha256').update(bytes).digest('hex') });
+        const fd = openSync(file, fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0));
+        try {
+            const opened = fstatSync(fd);
+            if (!opened.isFile() || opened.nlink > 1 || opened.dev !== stat.dev || opened.ino !== stat.ino || opened.size !== stat.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+            // Read at most the checked size plus one byte; growth cannot cause an unbounded read.
+            const buffer = Buffer.allocUnsafe(stat.size + 1);
+            let length = 0;
+            while (length < buffer.length) {
+                const n = readSync(fd, buffer, length, buffer.length - length, null);
+                if (n === 0) break;
+                length += n;
+            }
+            if (length !== stat.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+            return { name, bytes: buffer.subarray(0, length) };
+        } finally {
+            closeSync(fd);
+        }
     });
-    return Object.freeze({ state: 'PRESENT', entries: Object.freeze(entries) });
+    return { state: 'PRESENT', entries };
+}
+
+function captureAuditReceiptFiles(repoRoot, auditDir) {
+    const snapshot = readAuditReceiptFiles(repoRoot, auditDir);
+    return Object.freeze({ state: snapshot.state, entries: Object.freeze(snapshot.entries.map(({ name, bytes }) =>
+        Object.freeze({ name, bytesSha256: createHash('sha256').update(bytes).digest('hex') }))) });
 }
 
 function observeAuditChain(repoRoot, auditDir, expectedDelegationId) {
@@ -898,7 +918,8 @@ export function validateEditorialReceipt(
  * Detects tampered receipts, broken hash links, cross-delegation audit replay, and symlink escapes.
  */
 export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId = null } = {}) {
-    const { absTarget, targetExists } = inspectAuditDirectory(repoRoot, auditDir);
+    const inspected = inspectAuditDirectory(repoRoot, auditDir);
+    const { targetExists } = inspected;
     if (!targetExists) {
         return deepFreeze({
             valid: true,
@@ -910,19 +931,21 @@ export function verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegat
         });
     }
 
-    const files = readdirSync(absTarget)
-        .filter((f) => f.endsWith('.audit.v1.json'))
-        .sort();
+    let files;
+    try {
+        files = readAuditReceiptFiles(repoRoot, auditDir, inspected).entries;
+    } catch {
+        return deepFreeze({ valid: false, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], entries: [], problems: ['AUDIT_CHAIN_UNVERIFIABLE'] });
+    }
 
     const entries = [];
     const problems = [];
     const genesis = '0'.repeat(64);
     const byDigest = new Map();
     const byPredecessor = new Map();
-    for (const file of files) {
+    for (const { name: file, bytes } of files) {
         try {
-            const { absTarget: absFile } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${file}`, 'AUDIT_FILE');
-            const parsed = JSON.parse(readFileSync(absFile, 'utf8'));
+            const parsed = JSON.parse(bytes.toString('utf8'));
             if (!isObj(parsed)) {
                 problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
                 continue;

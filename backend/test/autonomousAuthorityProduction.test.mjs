@@ -120,6 +120,79 @@ it('direct audit verification handles missing and non-directory paths', () => {
     }
 });
 
+it('direct audit verification refuses linked and oversized receipts', (t) => {
+    const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-bounded-'));
+    const verify = (auditDir) => verifyAppendOnlyAuditChain({ repoRoot: root, auditDir, expectedDelegationId: 'test' });
+    const assertClosed = (result) => {
+        assert.equal(result.valid, false);
+        assert.deepEqual(result.completedStages, []);
+        assert.equal(result.headAuditDigest, '0'.repeat(64));
+        assert.deepEqual(result.problems, ['AUDIT_CHAIN_UNVERIFIABLE']);
+    };
+    try {
+        seedAuditStages(root, 'normal', 'test', [STAGES[0]]);
+        assert.deepEqual(verify('normal').completedStages, [STAGES[0]]);
+        fs.mkdirSync(path.join(root, 'boundary'));
+        const base = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: 'test', stage: STAGES[0],
+            allowed: true, mode: 'execute', previousAuditDigest: '0'.repeat(64), padding: '' };
+        const template = JSON.stringify({ ...base, receiptDigest: '0'.repeat(64) });
+        const atLimit = { ...base, padding: 'x'.repeat(4 * 1024 * 1024 - Buffer.byteLength(template)) };
+        const atLimitBytes = JSON.stringify({ ...atLimit, receiptDigest: canonicalDigest(atLimit) });
+        assert.equal(Buffer.byteLength(atLimitBytes), 4 * 1024 * 1024);
+        fs.writeFileSync(path.join(root, 'boundary', 'exact.audit.v1.json'), atLimitBytes);
+        assert.deepEqual(verify('boundary').completedStages, [STAGES[0]]);
+        fs.mkdirSync(path.join(root, 'large'));
+        const payload = { schema: AUTONOMOUS_AUDIT_RECEIPT_SCHEMA, delegationId: 'test', stage: STAGES[0],
+            allowed: true, mode: 'execute', previousAuditDigest: '0'.repeat(64), padding: 'x'.repeat(4 * 1024 * 1024) };
+        fs.writeFileSync(path.join(root, 'large', 'large.audit.v1.json'), JSON.stringify({ ...payload, receiptDigest: canonicalDigest(payload) }));
+        assertClosed(verify('large'));
+
+        fs.mkdirSync(path.join(root, 'linked'));
+        const original = path.join(root, 'normal', 'seed-0.audit.v1.json');
+        const hardlink = path.join(root, 'linked', 'hard.audit.v1.json');
+        fs.linkSync(original, hardlink);
+        assertClosed(verify('linked'));
+        fs.unlinkSync(hardlink);
+        const symlink = path.join(root, 'linked', 'sym.audit.v1.json');
+        try {
+            fs.symlinkSync(original, symlink, 'file');
+            assertClosed(verify('linked'));
+            fs.unlinkSync(symlink);
+        } catch (err) {
+            if (!['EPERM', 'EACCES', 'ENOTSUP'].includes(err.code)) throw err;
+            t.diagnostic(`File symlink case NOT_RUN: ${err.code}`);
+        }
+        assert.deepEqual(verify('normal').completedStages, [STAGES[0]]);
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
+it('direct audit verification applies aggregate byte and receipt-count limits', () => {
+    const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-limits-'));
+    try {
+        const aggregate = path.join(root, 'aggregate');
+        fs.mkdirSync(aggregate);
+        for (let i = 0; i < 9; i++) {
+            const file = path.join(aggregate, `${i}.audit.v1.json`);
+            fs.writeFileSync(file, '');
+            fs.truncateSync(file, i === 8 ? 1 : 4 * 1024 * 1024);
+        }
+        const result = verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'aggregate' });
+        assert.equal(result.valid, false);
+        assert.deepEqual(result.problems, ['AUDIT_CHAIN_UNVERIFIABLE']);
+        assert.deepEqual(result.completedStages, []);
+        assert.equal(result.headAuditDigest, '0'.repeat(64));
+
+        const count = path.join(root, 'count');
+        fs.mkdirSync(count);
+        for (let i = 0; i < 4097; i++) fs.writeFileSync(path.join(count, `${i}.audit.v1.json`), '');
+        assert.deepEqual(verifyAppendOnlyAuditChain({ repoRoot: root, auditDir: 'count' }).problems, ['AUDIT_CHAIN_UNVERIFIABLE']);
+    } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+    }
+});
+
 it('direct audit verification rejects directory links', (t) => {
     const root = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-link-'));
     const links = [];
