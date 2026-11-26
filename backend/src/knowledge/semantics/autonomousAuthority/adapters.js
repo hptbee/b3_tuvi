@@ -200,6 +200,51 @@ function assertSafeSubpath(repoRoot, relPath, label = 'PATH', { allowDotGit = fa
     return { absRoot, realRoot, absTarget, rel };
 }
 
+// Capture only audit receipt names and exact bytes. A missing directory is distinct
+// from an empty directory; fingerprints are observations, not authentication.
+function captureAuditReceiptFiles(repoRoot, auditDir) {
+    const { absRoot, absTarget } = assertSafeSubpath(repoRoot, auditDir, 'AUDIT_DIR');
+    if (absTarget === absRoot) throw new Error('AUDIT_DIR_UNSAFE');
+    let targetExists = false;
+    // Check all existing components even if the leaf is absent; lstat also sees
+    // dangling links that existsSync would treat as absent.
+    for (let probe = absTarget; probe !== absRoot && probe !== dirname(probe); probe = dirname(probe)) {
+        let stat;
+        try { stat = lstatSync(probe); } catch (err) {
+            if (err?.code === 'ENOENT') continue;
+            throw err;
+        }
+        if (stat.isSymbolicLink() || !stat.isDirectory()) throw new Error('AUDIT_DIR_UNSAFE');
+        if (probe === absTarget) targetExists = true;
+    }
+    if (!targetExists) return Object.freeze({ state: 'MISSING', entries: Object.freeze([]) });
+    // Non-receipt files are not part of the append-only chain. Bound receipt
+    // count and total bytes so validation cannot consume unbounded resources.
+    const names = readdirSync(absTarget).filter((name) => name.endsWith('.audit.v1.json')).sort();
+    if (names.length > 4096) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+    let totalBytes = 0;
+    const entries = names.map((name) => {
+        const { absTarget: file } = assertSafeSubpath(repoRoot, `${normalizeRelPath(auditDir)}/${name}`, 'AUDIT_FILE');
+        assertMaterializationPathNoLinks(absRoot, file);
+        const stat = lstatSync(file);
+        if (!stat.isFile()) throw new Error('AUDIT_FILE_UNSAFE');
+        totalBytes += stat.size;
+        if (stat.size > 4 * 1024 * 1024 || totalBytes > 32 * 1024 * 1024) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+        const bytes = readFileSync(file);
+        if (bytes.length !== stat.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+        return Object.freeze({ name, bytesSha256: createHash('sha256').update(bytes).digest('hex') });
+    });
+    return Object.freeze({ state: 'PRESENT', entries: Object.freeze(entries) });
+}
+
+function observeAuditChain(repoRoot, auditDir, expectedDelegationId) {
+    const before = captureAuditReceiptFiles(repoRoot, auditDir);
+    const chain = verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId });
+    const after = captureAuditReceiptFiles(repoRoot, auditDir);
+    if (!isDeepStrictEqual(before, after)) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+    return Object.freeze({ files: after, chain });
+}
+
 // Synthetic materialization must not follow a link, including a dangling link.
 // lstat (rather than existsSync) detects links whose destination is absent.
 function assertMaterializationPathNoLinks(absRoot, absTarget) {
@@ -1405,9 +1450,24 @@ export function executeAuthenticatedStage({
     }
 
     const auditDir = auditDirOverride ?? delegation?.auditAndRollback?.appendOnlyAuditDir ?? null;
-    const priorAuditChain = auditDir
-        ? verifyAppendOnlyAuditChain({ repoRoot, auditDir, expectedDelegationId: delegation?.delegationId ?? null })
-        : deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
+    let initialAuditObservation = null;
+    let priorAuditChain;
+    try {
+        initialAuditObservation = auditDir ? observeAuditChain(repoRoot, auditDir, delegation?.delegationId ?? null) : null;
+        priorAuditChain = initialAuditObservation?.chain ?? deepFreeze({ valid: true, count: 0, headAuditDigest: '0'.repeat(64), completedStages: [], problems: [] });
+    } catch {
+        return deepFreeze({ ok: false, executed: false, lifecycleState: EXECUTION_LIFECYCLE_STATES.BLOCKED,
+            executionMode, productionAuthorityGranted: false, decisionClass: DECISION_CLASS.HARD_BLOCK,
+            reasons: [{ code: 'AUDIT_CHAIN_UNVERIFIABLE', detail: 'Audit chain cannot be observed safely' }], exitCode: 1 });
+    }
+    const auditChainUnchanged = () => {
+        if (!auditDir) return true;
+        try {
+            const current = observeAuditChain(repoRoot, auditDir, delegation?.delegationId ?? null);
+            return current.chain.valid && isDeepStrictEqual(current, initialAuditObservation);
+        }
+        catch { return false; }
+    };
 
     if (!priorAuditChain.valid) {
         return deepFreeze({
@@ -1562,6 +1622,7 @@ export function executeAuthenticatedStage({
                         : 'LIVE_PRODUCTION',
                 }); } catch { postconditionFailures.push({ code: 'MATERIALIZER_CALLBACK_FAILED', detail: 'Materializer failed; reconciliation required' }); }
                 if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during callback; reconciliation required' });
+                if (!auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed during callback; reconciliation required' });
                 if (executionMode === EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED && reqs.mustCreatePr) {
                     postMaterializerPrContext = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, observedRequest());
                     if (!postMaterializerPrContext.valid) {
@@ -1611,6 +1672,7 @@ export function executeAuthenticatedStage({
             try { proposedWrites = stageMaterializer({ repoRoot, stage, delegation, actionRequest, prPlan }); }
             catch { postconditionFailures.push({ code: 'MATERIALIZER_CALLBACK_FAILED', detail: 'Materializer failed; reconciliation required' }); }
             if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during callback; reconciliation required' });
+            if (!auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed during callback; reconciliation required' });
             if (postconditionFailures.length === 0 && utilTypes.isProxy(proposedWrites)) {
                 postconditionFailures.push({ code: 'MATERIALIZE_BATCH_INVALID', detail: 'Materializer returned an unsafe batch' });
             } else if (postconditionFailures.length === 0 && Array.isArray(proposedWrites) && proposedWrites.length > 0) {
@@ -1653,6 +1715,7 @@ export function executeAuthenticatedStage({
                     postconditionFailures.push({ code: 'PR_CALLBACK_FAILED', detail: 'PR callback failed; materialized files may need reconciliation' });
                 }
                 if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during PR callback; reconciliation required' });
+                if (!auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed during PR callback; reconciliation required' });
                 // A callback can commit or return a different SHA. Local Git is
                 // observed independently; it is not proof of an actual PR.
                 const observed = inspectSyntheticPrContext(repoRoot, originalTargetHeadSha, syntheticPrBranch, observedRequest());
@@ -1738,6 +1801,7 @@ export function executeAuthenticatedStage({
                     postconditionFailures.push({ code: 'MERGE_CALLBACK_FAILED', detail: 'Merge callback failed; reconciliation required' });
                 }
                 if (!syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed during merge callback; reconciliation required' });
+                if (!auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed during merge callback; reconciliation required' });
                 // A current commit is necessary for a synthetic check, but does
                 // not establish that any PR was reviewed or actually merged.
                 const observed = inspectSyntheticRepositoryHead(repoRoot, originalTargetHeadSha);
@@ -1778,6 +1842,7 @@ export function executeAuthenticatedStage({
         }
 
         if (postconditionFailures.length === 0 && !syntheticInputsUnchanged()) postconditionFailures.push({ code: 'SYNTHETIC_INPUT_DRIFT', detail: 'Synthetic inputs changed before completion; reconciliation required' });
+        if (postconditionFailures.length === 0 && !auditChainUnchanged()) postconditionFailures.push({ code: 'AUDIT_CHAIN_CHANGED', detail: 'Audit chain changed before completion; reconciliation required' });
         if (postconditionFailures.length === 0) {
             executed = true;
             lifecycleState = EXECUTION_LIFECYCLE_STATES.COMPLETED;

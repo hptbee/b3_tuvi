@@ -506,6 +506,141 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('refuses synthetic completion when callbacks change the observed audit chain', () => {
+        const scenarios = [
+            ['missing-to-empty', false, true], ['missing-to-invalid-json', false, true],
+            ['empty-to-missing', false, true], ['seed-delete', true, true],
+            ['seed-rewrite', true, true], ['seed-valid-append', true, true],
+            ['seed-delete-no-write-audit', true, false], ['unchanged', true, true],
+        ];
+        for (const [scenario, seed, writeAudit] of scenarios) {
+            const { dir, headSha } = makeTempGitRepo('b3-audit-drift-');
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                const auditDir = delegation.auditAndRollback.appendOnlyAuditDir;
+                const auditAbs = path.join(dir, auditDir);
+                const target = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+                const actionRequest = { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                const run = (callback, time, enabled) => executeAuthenticatedStage({
+                    repoRoot: dir, delegation, revocations, actionRequest, receipts: makeReceipts('ADOPTION_PR'),
+                    nowIso: time, mode: 'execute', executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED,
+                    writeAudit: enabled, syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                    stageMaterializer: () => [{ path: target, content: 'approved' }],
+                    prAdapter: () => { callback(); return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+                });
+                if (seed) {
+                    assert.equal(run(() => {}, '2026-11-25T03:01:00Z', true).ok, true);
+                } else if (scenario === 'empty-to-missing') {
+                    fs.mkdirSync(auditAbs, { recursive: true });
+                }
+                let beforeCallbackNames;
+                const result = run(() => {
+                    beforeCallbackNames = fs.existsSync(auditAbs) ? fs.readdirSync(auditAbs).sort() : [];
+                    if (scenario === 'missing-to-empty') fs.mkdirSync(auditAbs, { recursive: true });
+                    if (scenario === 'empty-to-missing') fs.rmdirSync(auditAbs);
+                    if (scenario === 'missing-to-invalid-json') {
+                        fs.mkdirSync(auditAbs, { recursive: true });
+                        fs.writeFileSync(path.join(auditAbs, 'injected.audit.v1.json'), '{');
+                    }
+                    if (scenario === 'seed-delete' || scenario === 'seed-delete-no-write-audit') fs.unlinkSync(path.join(auditAbs, beforeCallbackNames[0]));
+                    if (scenario === 'seed-rewrite') fs.appendFileSync(path.join(auditAbs, beforeCallbackNames[0]), ' ');
+                    if (scenario === 'seed-valid-append') {
+                        const previous = JSON.parse(fs.readFileSync(path.join(auditAbs, beforeCallbackNames[0]), 'utf8'));
+                        const next = { ...previous, evaluatedAt: '2026-11-25T03:01:30Z', previousAuditDigest: previous.receiptDigest };
+                        delete next.receiptDigest;
+                        next.receiptDigest = canonicalDigest(next);
+                        fs.writeFileSync(path.join(auditAbs, 'inserted.audit.v1.json'), JSON.stringify(next));
+                        assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: delegation.delegationId }).valid, true);
+                    }
+                }, '2026-11-25T03:02:00Z', writeAudit);
+                if (scenario === 'unchanged') {
+                    assert.equal(result.ok, true, scenario);
+                    assert.equal(verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir, expectedDelegationId: delegation.delegationId }).valid, true);
+                } else {
+                    assert.equal(result.ok, false, scenario);
+                    assert.equal(result.executed, false, scenario);
+                    assert.ok(result.reasons.some((reason) => reason.code === 'AUDIT_CHAIN_CHANGED'), scenario);
+                    const names = fs.existsSync(auditAbs) ? fs.readdirSync(auditAbs).filter((name) => name.endsWith('.audit.v1.json')) : [];
+                    assert.equal(names.some((name) => name.includes(result.auditArtifact.receiptDigest.slice(0, 16))), false, scenario);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                const stat = fs.lstatSync(dir);
+                assert.equal(stat.isSymbolicLink(), false);
+                const realDir = fs.realpathSync(dir);
+                const rel = path.relative(realTemp, realDir);
+                assert.ok(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
+                fs.rmSync(realDir, { recursive: true, force: true });
+            }
+        }
+    });
+
+    it('checks audit chain before managed writes and merge callbacks, and fails closed on unsafe initial paths', (t) => {
+        for (const scenario of ['materializer-add', 'merge-add', 'initial-invalid', 'initial-oversized', 'empty-unchanged', 'missing-leaf-junction', 'root-directory']) {
+            const { dir, headSha } = makeTempGitRepo('b3-audit-boundary-');
+            let junction = null;
+            try {
+                const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+                if (scenario === 'root-directory') delegation.auditAndRollback.appendOnlyAuditDir = '.';
+                const auditDir = delegation.auditAndRollback.appendOnlyAuditDir;
+                const auditAbs = path.join(dir, auditDir);
+                const stage = scenario === 'merge-add' ? 'REVIEWED_MERGE' : 'ADOPTION_PR';
+                if (scenario === 'initial-invalid' || scenario === 'initial-oversized' || scenario === 'empty-unchanged') {
+                    fs.mkdirSync(auditAbs, { recursive: true });
+                    if (scenario === 'initial-invalid') fs.writeFileSync(path.join(auditAbs, 'invalid.audit.v1.json'), '{');
+                    if (scenario === 'initial-oversized') fs.writeFileSync(path.join(auditAbs, 'large.audit.v1.json'), Buffer.alloc(4 * 1024 * 1024 + 1));
+                }
+                if (scenario === 'missing-leaf-junction') {
+                    const parent = path.dirname(auditAbs);
+                    fs.mkdirSync(path.dirname(parent), { recursive: true });
+                    junction = parent;
+                    try { fs.symlinkSync(path.join(dir, 'missing-target'), junction, process.platform === 'win32' ? 'junction' : 'dir'); }
+                    catch (err) {
+                        junction = null;
+                        if (['EPERM', 'EACCES', 'ENOTSUP'].includes(err.code)) { t.diagnostic(`Dangling audit-ancestor link case not run: ${err.code}`); continue; }
+                        throw err;
+                    }
+                }
+                let materializerCalls = 0;
+                let downstreamCalls = 0;
+                const inject = () => { fs.mkdirSync(auditAbs, { recursive: true }); fs.writeFileSync(path.join(auditAbs, 'injected.audit.v1.json'), '{'); };
+                const request = { stage, proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: `anti1/authority-${stage.toLowerCase()}`, contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] };
+                const result = executeAuthenticatedStage({ repoRoot: dir, delegation, revocations, actionRequest: request,
+                    receipts: makeReceipts(stage), nowIso: '2026-11-25T03:02:00Z', mode: 'execute',
+                    executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: false,
+                    syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState,
+                        completedStages: stage === 'REVIEWED_MERGE' ? ['ADOPTION_PR'] : [] } },
+                    stageMaterializer: () => { materializerCalls++; if (scenario === 'materializer-add') inject();
+                        return stage === 'REVIEWED_MERGE' ? [] : [{ path: 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json', content: 'approved' }]; },
+                    prAdapter: () => { downstreamCalls++; return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+                    mergeAdapter: () => { downstreamCalls++; inject(); return { merged: true, mergeCommitSha: headSha }; },
+                });
+                if (scenario === 'empty-unchanged') { assert.equal(result.ok, true, scenario); continue; }
+                assert.equal(result.ok, false, scenario);
+                assert.equal(result.executed, false, scenario);
+                assert.ok(result.reasons.some((reason) => ['AUDIT_CHAIN_CHANGED', 'AUDIT_CHAIN_UNVERIFIABLE'].includes(reason.code)), scenario);
+                if (scenario === 'initial-invalid' || scenario === 'initial-oversized' || scenario === 'missing-leaf-junction' || scenario === 'root-directory') assert.equal(materializerCalls, 0, scenario);
+                if (scenario === 'materializer-add') {
+                    assert.equal(downstreamCalls, 0);
+                    assert.equal(fs.existsSync(path.join(dir, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json')), false);
+                }
+            } finally {
+                const realTemp = fs.realpathSync(tmpdir());
+                assert.equal(fs.lstatSync(dir).isSymbolicLink(), false);
+                const realDir = fs.realpathSync(dir);
+                const rel = path.relative(realTemp, realDir);
+                assert.ok(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
+                if (junction) {
+                    assert.equal(fs.lstatSync(junction).isSymbolicLink(), true);
+                    if (process.platform === 'win32') fs.rmdirSync(junction); else fs.unlinkSync(junction);
+                }
+                fs.rmSync(realDir, { recursive: true, force: true });
+            }
+        }
+    });
+
     it('preflights the whole synthetic write batch before any file, audit, or PR side effect', (t) => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-batch-');
         const outside = fs.mkdtempSync(path.join(tmpdir(), 'b3-auth-outside-'));
@@ -872,7 +1007,7 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                 // Swap in a junction from the PR callback, after the initial audit scan.
                 const auditRel = delegation.auditAndRollback.appendOnlyAuditDir;
                 const callbackJunction = path.join(dir, auditRel);
-                assert.throws(() => executeAuthenticatedStage({
+                const changedChain = executeAuthenticatedStage({
                     repoRoot: dir, delegation, revocations,
                     actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
                         branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
@@ -886,7 +1021,11 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
                         links.set(callbackJunction, 'junction');
                         return { created: true, prNumber: 99, headSha, enableAutoMerge: false };
                     },
-                }), /AUDIT_WRITE_SYMLINK_FORBIDDEN/);
+                });
+                assert.equal(changedChain.ok, false);
+                assert.equal(changedChain.executed, false);
+                assert.ok(changedChain.reasons.some((reason) => reason.code === 'AUDIT_CHAIN_CHANGED'));
+                assert.equal(changedChain.auditArtifact.allowed, false);
                 assert.deepEqual(fs.readdirSync(outside), ['sentinel.txt']);
                 assert.equal(fs.readFileSync(path.join(outside, 'sentinel.txt'), 'utf8'), 'outside sentinel\n');
                 unlinkJunction(callbackJunction);
