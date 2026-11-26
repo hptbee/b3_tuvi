@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { types as utilTypes } from 'node:util';
 
 import {
     AUTONOMOUS_AUDIT_RECEIPT_SCHEMA,
@@ -196,6 +197,90 @@ function assertSafeSubpath(repoRoot, relPath, label = 'PATH', { allowDotGit = fa
     }
 
     return { absRoot, realRoot, absTarget, rel };
+}
+
+// Synthetic materialization must not follow a link, including a dangling link.
+// lstat (rather than existsSync) detects links whose destination is absent.
+function assertMaterializationPathNoLinks(absRoot, absTarget) {
+    let probe = absTarget;
+    while (probe !== absRoot && probe !== dirname(probe)) {
+        let st;
+        try {
+            st = lstatSync(probe);
+        } catch (err) {
+            if (err?.code !== 'ENOENT') throw err;
+            probe = dirname(probe);
+            continue;
+        }
+        if (st.isSymbolicLink()) throw new Error('MATERIALIZE_SYMLINK_FORBIDDEN');
+        if (probe === absTarget && st.isFile() && st.nlink > 1) throw new Error('MATERIALIZE_HARDLINK_FORBIDDEN');
+        if (probe === absTarget ? !st.isFile() : !st.isDirectory()) {
+            throw new Error('MATERIALIZE_PATH_TYPE_INVALID');
+        }
+        probe = dirname(probe);
+    }
+}
+
+function materializationTargetKey(absRoot, absTarget) {
+    let existing = absTarget;
+    while (existing !== absRoot) {
+        try {
+            lstatSync(existing);
+            break;
+        } catch (err) {
+            if (err?.code !== 'ENOENT') throw err;
+            existing = dirname(existing);
+        }
+    }
+    // Resolve existing ancestor spellings, including Windows short-name aliases.
+    const canonical = resolve(realpathSync(existing), relative(existing, absTarget));
+    return process.platform === 'win32' ? canonical.toLowerCase() : canonical;
+}
+
+// This preflight prevents invalid later entries from following earlier writes.
+// It is not a transaction: later filesystem errors or races may leave writes.
+function preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedPatterns, forbiddenPatterns) {
+    if (utilTypes.isProxy(proposedWrites)) throw new Error('MATERIALIZE_BATCH_INVALID');
+    const prepared = [];
+    const keys = new Set();
+    for (let index = 0; index < proposedWrites.length; index += 1) {
+        const itemDescriptor = Object.getOwnPropertyDescriptor(proposedWrites, String(index));
+        if (!itemDescriptor || !('value' in itemDescriptor)) throw new Error('MATERIALIZE_ITEM_INVALID');
+        const w = itemDescriptor.value;
+        if (!isObj(w) || utilTypes.isProxy(w) || ![Object.prototype, null].includes(Object.getPrototypeOf(w))) {
+            throw new Error('MATERIALIZE_ITEM_INVALID');
+        }
+        const pathDescriptor = Object.getOwnPropertyDescriptor(w, 'path');
+        const contentDescriptor = Object.getOwnPropertyDescriptor(w, 'content');
+        if (!pathDescriptor || !('value' in pathDescriptor) || typeof pathDescriptor.value !== 'string' ||
+            !contentDescriptor || !('value' in contentDescriptor) || typeof contentDescriptor.value !== 'string') {
+            throw new Error('MATERIALIZE_ITEM_INVALID');
+        }
+        const rawPath = pathDescriptor.value;
+        // Reject Windows alternate streams and path components that Windows aliases.
+        if (/[<>:"|?*\x00-\x1f]/.test(rawPath) || rawPath.split(/[\\/]/).some((part) =>
+            (part !== '.' && /[. ]$/.test(part)) || /^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])[ ]*(?:\.|$)/i.test(part))) {
+            throw new Error('MATERIALIZE_PATH_ALIAS_FORBIDDEN');
+        }
+        const { absRoot, absTarget, rel } = assertSafeSubpath(repoRoot, rawPath, 'MATERIALIZE_PATH');
+        if (allowedPatterns.length === 0) throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: ${rel} (stage=${stage})`);
+        if (matchesAnyPathRule(rel, forbiddenPatterns) || matchesAnyPathRule(rel, FORBIDDEN_TOUCH_PREFIXES)) {
+            throw new Error(`MATERIALIZE_FORBIDDEN_PATH: ${rel}`);
+        }
+        if (!matchesAnyPathRule(rel, allowedPatterns)) throw new Error(`MATERIALIZE_OUTSIDE_STAGE_ALLOWLIST: ${rel} (stage=${stage})`);
+        assertMaterializationPathNoLinks(absRoot, absTarget);
+        const key = materializationTargetKey(absRoot, absTarget);
+        if ([...keys].some((existing) => key === existing || key.startsWith(`${existing}${requirePathSeparator()}`) || existing.startsWith(`${key}${requirePathSeparator()}`))) {
+            throw new Error('MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH');
+        }
+        keys.add(key);
+        prepared.push({ absRoot, absTarget, rel, content: contentDescriptor.value.replace(/\r\n/g, '\n') });
+    }
+    return prepared;
+}
+
+function requirePathSeparator() {
+    return process.platform === 'win32' ? '\\' : '/';
 }
 
 /**
@@ -1314,26 +1399,20 @@ export function executeAuthenticatedStage({
                         ? 'TEST_ONLY_SYNTHETIC_AUTHORIZATION'
                         : 'LIVE_PRODUCTION',
                 });
+                if (utilTypes.isProxy(proposedWrites)) throw new Error('MATERIALIZE_BATCH_INVALID');
                 if (!Array.isArray(proposedWrites) || proposedWrites.length === 0) {
                     postconditionFailures.push({
                         code: 'NOOP_MATERIALIZATION_FORBIDDEN',
                         detail: `Stage ${stage} materializer produced 0 file writes`,
                     });
                 } else {
-                    for (const w of proposedWrites) {
-                        const { absTarget, rel } = assertSafeSubpath(repoRoot, w.path, 'MATERIALIZE_PATH');
-                        if (allowedPatterns.length === 0) {
-                            throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: ${rel} (stage=${stage})`);
-                        }
-                        if (matchesAnyPathRule(rel, forbiddenPatterns) || matchesAnyPathRule(rel, FORBIDDEN_TOUCH_PREFIXES)) {
-                            throw new Error(`MATERIALIZE_FORBIDDEN_PATH: ${rel}`);
-                        }
-                        if (!matchesAnyPathRule(rel, allowedPatterns)) {
-                            throw new Error(`MATERIALIZE_OUTSIDE_STAGE_ALLOWLIST: ${rel} (stage=${stage})`);
-                        }
+                    const preparedWrites = preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedPatterns, forbiddenPatterns);
+                    for (const { absRoot, absTarget, rel, content } of preparedWrites) {
+                        // Recheck immediately before the write; this narrows but does not eliminate races.
+                        assertMaterializationPathNoLinks(absRoot, absTarget);
                         mkdirSync(dirname(absTarget), { recursive: true });
-                        const lfContent = String(w.content).replace(/\r\n/g, '\n');
-                        writeFileSync(absTarget, lfContent, 'utf8');
+                        assertMaterializationPathNoLinks(absRoot, absTarget);
+                        writeFileSync(absTarget, content, 'utf8');
                         // Independently verify written artifact on disk
                         if (!existsSync(absTarget)) {
                             throw new Error(`MATERIALIZE_POSTCONDITION_MISSING: ${rel}`);

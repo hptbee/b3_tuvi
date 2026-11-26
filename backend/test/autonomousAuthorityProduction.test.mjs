@@ -503,6 +503,169 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         }
     });
 
+    it('preflights the whole synthetic write batch before any file, audit, or PR side effect', (t) => {
+        const { dir, headSha } = makeTempGitRepo('b3-auth-batch-');
+        const outside = fs.mkdtempSync(path.join(tmpdir(), 'b3-auth-outside-'));
+        const createdLinks = new Map();
+        const unlinkCreatedLink = (linkPath) => {
+            const kind = createdLinks.get(linkPath);
+            if (!kind) return;
+            assert.equal(fs.lstatSync(linkPath).isSymbolicLink(), true);
+            if (kind === 'junction' && process.platform === 'win32') fs.rmdirSync(linkPath);
+            else fs.unlinkSync(linkPath);
+            createdLinks.delete(linkPath);
+        };
+        try {
+            const { delegation, revocations, repoState, makeReceipts } = makeSyntheticFixture(headSha);
+            const first = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
+            const second = 'docs/planning/adoption/v2/SUPBR.adoption.v2.json';
+            const firstAbs = path.join(dir, first);
+            fs.mkdirSync(path.dirname(firstAbs), { recursive: true });
+            fs.writeFileSync(firstAbs, 'sentinel\n');
+            let prCalls = 0;
+            const run = (writes) => executeAuthenticatedStage({
+                repoRoot: dir, delegation, revocations,
+                actionRequest: { stage: 'ADOPTION_PR', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-adoption_pr', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'] },
+                receipts: makeReceipts('ADOPTION_PR'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState },
+                stageMaterializer: () => writes,
+                prAdapter: () => { prCalls += 1; return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+            });
+            let getterCalls = 0;
+            const getterItem = { path: second, get content() { getterCalls += 1; return 'bad'; } };
+            for (const item of [
+                { path: 'backend/src/routes/starRoutes.js', content: 'bad' },
+                { path: '../outside', content: 'bad' },
+                { path: 'unrelated/new/file.json', content: 'bad' },
+                { path: `./${first}`, content: 'bad' },
+                { path: 'docs/planning/adoption/v2/CON.json', content: 'bad' },
+                { path: 'docs/planning/adoption/v2/lpt1.txt', content: 'bad' },
+                { path: second, content: null },
+                getterItem,
+            ]) {
+                assert.throws(() => run([{ path: first, content: 'changed' }, item]), /MATERIALIZE|UNSAFE/);
+                assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
+                assert.equal(fs.existsSync(path.join(dir, 'unrelated')), false);
+                assert.equal(fs.existsSync(path.join(dir, delegation.auditAndRollback.appendOnlyAuditDir)), false);
+                assert.equal(prCalls, 0);
+            }
+            assert.equal(getterCalls, 0);
+            // Invalid later entries must not create an initially absent parent for the first.
+            const absentFirst = 'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json';
+            assert.throws(() => run([{ path: absentFirst, content: 'first' }, { path: '../bad', content: 'bad' }]), /UNSAFE|MATERIALIZE/);
+            assert.equal(fs.existsSync(path.join(dir, 'backend')), false);
+            if (process.platform === 'win32') {
+                assert.throws(() => run([{ path: first, content: 'first' }, { path: first.toLowerCase(), content: 'duplicate' }]), /MATERIALIZE/);
+                assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
+            }
+            const editorial = (writes) => executeAuthenticatedStage({
+                repoRoot: dir, delegation, revocations,
+                actionRequest: { stage: 'EDITORIAL_REVIEW', proposerId: 'anti1-agent', targetHeadSha: headSha,
+                    branch: 'anti1/authority-editorial_review', contractIds: ['MDC-SUPBR/1'], decisionKeys: ['MDC-SUPBR/1#SUP-BR'], unitDigests: ['c'.repeat(64)] },
+                receipts: makeReceipts('EDITORIAL_REVIEW'), nowIso: '2026-11-25T03:01:00Z', mode: 'execute',
+                executionMode: EXECUTION_MODES.TEST_ONLY_SYNTHETIC_ISOLATED, writeAudit: true,
+                syntheticTestHarness: { label: 'TEST_ONLY_SYNTHETIC_AUTHORIZATION', repoState: { ...repoState, completedStages: STAGES.slice(0, 4), adoptionPrMergedToMain: true } },
+                stageMaterializer: () => writes,
+                prAdapter: () => { prCalls += 1; return { created: true, prNumber: 99, headSha, enableAutoMerge: false }; },
+            });
+            assert.throws(() => editorial([
+                { path: 'docs/knowledge/releases/synthetic', content: 'first' },
+                { path: 'docs/knowledge/releases/synthetic/child.json', content: 'second' },
+            ]), /MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH/);
+            assert.throws(() => editorial([
+                { path: 'docs/knowledge/releases/synthetic/child.json', content: 'first' },
+                { path: 'docs/knowledge/releases/synthetic', content: 'second' },
+            ]), /MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH/);
+            for (const invalidName of ['bad?.json', 'bad*.json', 'bad".json', 'bad<.json', 'bad>.json', 'bad|.json', 'bad\u0001.json', 'COM¹.json', 'lpt³.txt', 'NUL .txt']) {
+                assert.throws(() => editorial([
+                    { path: 'docs/knowledge/releases/safe.json', content: 'first' },
+                    { path: `docs/knowledge/releases/${invalidName}`, content: 'second' },
+                ]), /MATERIALIZE_PATH_ALIAS_FORBIDDEN/);
+            }
+            if (process.platform === 'win32') {
+                assert.throws(() => editorial([
+                    { path: 'docs/knowledge/releases/Synthetic.json', content: 'first' },
+                    { path: 'docs/knowledge/releases/synthetic.json', content: 'second' },
+                ]), /MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH/);
+            }
+            assert.equal(fs.existsSync(path.join(dir, 'docs/knowledge')), false);
+            assert.equal(prCalls, 0);
+
+            // A dangling target link must not create its absent destination outside the repo.
+            const secondAbs = path.join(dir, second);
+            const outsideTarget = path.join(outside, 'absent.json');
+            let linkCreated = false;
+            try {
+                fs.symlinkSync(outsideTarget, secondAbs, 'file');
+                linkCreated = true;
+                createdLinks.set(secondAbs, 'file');
+            } catch (err) {
+                if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                t.diagnostic(`Dangling file symlink case not run: ${err.code}`);
+            }
+            if (linkCreated) {
+                assert.throws(() => run([{ path: first, content: 'changed' }, { path: second, content: 'bad' }]), /SYMLINK/);
+                assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
+                assert.equal(fs.existsSync(outsideTarget), false);
+                assert.equal(prCalls, 0);
+                unlinkCreatedLink(secondAbs);
+            }
+            const ancestor = path.join(dir, 'backend/src/knowledge/semantics/domainContracts');
+            fs.mkdirSync(path.dirname(ancestor), { recursive: true });
+            let junctionCreated = false;
+            try {
+                fs.symlinkSync(outside, ancestor, process.platform === 'win32' ? 'junction' : 'dir');
+                junctionCreated = true;
+                createdLinks.set(ancestor, 'junction');
+            } catch (err) {
+                if (!['EPERM', 'EACCES', 'ENOSYS'].includes(err.code)) throw err;
+                t.diagnostic(`Directory junction case not run: ${err.code}`);
+            }
+            if (junctionCreated) {
+                assert.throws(() => run([{ path: first, content: 'changed' }, { path: absentFirst, content: 'bad' }]), /SYMLINK/);
+                assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
+                assert.equal(fs.existsSync(path.join(outside, 'adoptionPins.v2.json')), false);
+                assert.equal(prCalls, 0);
+                unlinkCreatedLink(ancestor);
+            }
+            const outsideExisting = path.join(outside, 'existing.json');
+            fs.writeFileSync(outsideExisting, 'outside sentinel\n');
+            let hardlinkCreated = false;
+            try {
+                fs.linkSync(outsideExisting, secondAbs);
+                hardlinkCreated = true;
+            } catch (err) {
+                if (!['EPERM', 'EACCES', 'ENOSYS', 'EXDEV', 'ENOTSUP'].includes(err.code)) throw err;
+                t.diagnostic(`Hardlink case not run: ${err.code}`);
+            }
+            if (hardlinkCreated) {
+                assert.throws(() => run([{ path: first, content: 'changed' }, { path: second, content: 'bad' }]), /HARDLINK/);
+                assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'sentinel\n');
+                assert.equal(fs.readFileSync(outsideExisting, 'utf8'), 'outside sentinel\n');
+                assert.equal(prCalls, 0);
+                fs.unlinkSync(secondAbs);
+            }
+            const valid = run([{ path: first, content: 'first\r\n' }, { path: second, content: 'second\n' }]);
+            assert.equal(valid.executed, true);
+            assert.equal(fs.readFileSync(firstAbs, 'utf8'), 'first\n');
+            assert.equal(fs.readFileSync(secondAbs, 'utf8'), 'second\n');
+            assert.equal(prCalls, 1);
+        } finally {
+            const realTemp = fs.realpathSync(tmpdir());
+            for (const target of [dir, outside]) {
+                const realTarget = fs.realpathSync(target);
+                const relativeTarget = path.relative(realTemp, realTarget);
+                assert.ok(relativeTarget && !relativeTarget.startsWith('..') && !path.isAbsolute(relativeTarget));
+            }
+            // Never recursively remove a test root while any created junction remains.
+            for (const linkPath of createdLinks.keys()) unlinkCreatedLink(linkPath);
+            fs.rmSync(dir, { recursive: true, force: true });
+            fs.rmSync(outside, { recursive: true, force: true });
+        }
+    });
+
     it('5. Adversarial Security Controls: synthetic auth in live mode, TOCTOU HEAD drift, tampered audit chain, forbidden materialization path, missing strict gates, and forged receipts', () => {
         const { dir, headSha } = makeTempGitRepo('b3-auth-adv-');
         try {
