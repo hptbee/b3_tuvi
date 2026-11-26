@@ -1389,12 +1389,15 @@ export function executeAuthenticatedStage({
     let prResult = null;
     let mergeResult = null;
     let headRevalidation = null;
+    let postCallbackHeadRevalidation = null;
     let executed = false;
     const postconditionFailures = [];
     let expectedWrites = null;
 
     if (mode === 'execute' && effectiveAllowed) {
         const stage = actionRequest.stage;
+        // Snapshot the validated target before any caller-provided callback runs.
+        const originalTargetHeadSha = actionRequest?.targetHeadSha;
         const reqs = STAGE_EXECUTION_REQUIREMENTS[stage];
         if (!reqs) {
             throw new Error(`STAGE_REQUIREMENTS_UNKNOWN: ${String(stage)}`);
@@ -1497,6 +1500,25 @@ export function executeAuthenticatedStage({
                     prResult = snapshotPrResult(callbackResult);
                 } catch {
                     postconditionFailures.push({ code: 'PR_CALLBACK_FAILED', detail: 'PR callback failed; materialized files may need reconciliation' });
+                }
+                // A callback can commit or return a different SHA. Local Git is
+                // observed independently; it is not proof of an actual PR.
+                const headResult = tryGit(repoRoot, ['rev-parse', '--verify', 'HEAD']);
+                const observedHeadSha = headResult.ok && SHA40_RE.test(headResult.stdout) ? headResult.stdout : null;
+                const targetDescriptor = utilTypes.isProxy(actionRequest) ? null : Object.getOwnPropertyDescriptor(actionRequest, 'targetHeadSha');
+                const targetUnchanged = Boolean(targetDescriptor && 'value' in targetDescriptor && targetDescriptor.value === originalTargetHeadSha);
+                postCallbackHeadRevalidation = Object.freeze({
+                    expectedHeadSha: typeof originalTargetHeadSha === 'string' ? originalTargetHeadSha : null,
+                    observedHeadSha,
+                    callbackHeadSha: typeof prResult?.headSha === 'string' ? prResult.headSha : null,
+                    targetUnchanged,
+                    valid: Boolean(SHA40_RE.test(String(originalTargetHeadSha ?? '')) && observedHeadSha === originalTargetHeadSha && prResult?.headSha === originalTargetHeadSha && targetUnchanged),
+                });
+                if (!postCallbackHeadRevalidation.valid) {
+                    postconditionFailures.push({
+                        code: observedHeadSha ? 'PR_HEAD_MISMATCH' : 'PR_HEAD_UNVERIFIABLE',
+                        detail: 'Local HEAD, original target, and callback head could not be reconciled; reconciliation required',
+                    });
                 }
                 if (expectedWrites) {
                     const mismatch = verifyMaterializedBytes(expectedWrites);
@@ -1610,6 +1632,7 @@ export function executeAuthenticatedStage({
         mergePolicy,
         prPlan,
         headRevalidation,
+        postCallbackHeadRevalidation,
         materializedFiles,
         materializedDigests,
         prResult,
