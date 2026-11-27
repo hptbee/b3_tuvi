@@ -107,19 +107,15 @@ function verifyProofReceipt(obj, label) {
 function checkOwnedGitScopeNulDelimited() {
   const isPathAllowed = (rel) => {
     const clean = rel.replace(/\\/g, '/').replace(/\/+$/, '');
-    if (!clean) return true;
+    if (!clean) return false;
     return ALLOWED_OWNED_PATHS.has(clean);
   };
 
-  try {
-    execFileSync('git', ['rev-parse', '--verify', 'origin/main'], { cwd: REPO_ROOT, stdio: 'ignore' });
-    const diffBuf = execFileSync('git', ['diff', '-z', '--name-only', 'origin/main...HEAD'], { cwd: REPO_ROOT });
-    for (const entry of diffBuf.toString('utf8').split('\0')) {
-      if (!entry) continue;
-      assertCondition(isPathAllowed(entry), `Unexpected committed path outside Wave 24 WS-E/F scope: ${entry}`);
-    }
-  } catch (err) {
-    if (String(err.message || '').startsWith('Unexpected committed path')) throw err;
+  execFileSync('git', ['rev-parse', '--verify', 'origin/main^{commit}'], { cwd: REPO_ROOT, stdio: 'ignore' });
+  const diffBuf = execFileSync('git', ['diff', '-z', '--name-only', 'origin/main...HEAD'], { cwd: REPO_ROOT });
+  for (const entry of diffBuf.toString('utf8').split('\0')) {
+    if (!entry) continue;
+    assertCondition(isPathAllowed(entry), `Unexpected committed path outside Wave 24 WS-E/F scope: ${entry}`);
   }
 
   const statusBuf = execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], { cwd: REPO_ROOT });
@@ -132,9 +128,7 @@ function checkOwnedGitScopeNulDelimited() {
     assertCondition(isPathAllowed(filePath), `Unexpected working-tree path outside Wave 24 WS-E/F scope: ${filePath}`);
     if (statusCode.includes('R') || statusCode.includes('C')) {
       i += 1;
-      if (parts[i]) {
-        assertCondition(isPathAllowed(parts[i]), `Unexpected rename/copy path outside Wave 24 WS-E/F scope: ${parts[i]}`);
-      }
+      assertCondition(typeof parts[i] === 'string' && isPathAllowed(parts[i]), `Unexpected rename/copy path outside Wave 24 WS-E/F scope: ${parts[i]}`);
     }
   }
 }
