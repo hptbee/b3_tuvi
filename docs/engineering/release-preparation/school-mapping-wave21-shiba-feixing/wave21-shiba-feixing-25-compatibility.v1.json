@@ -1,0 +1,2434 @@
+{
+  "schema": "b3.school-mapping-wave21-shiba-feixing/1",
+  "wave": "wave21",
+  "workstream": "C_SHIBA_FEIXING_SCHOOL_MAPPING_COMPATIBILITY",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "rightsProvenanceNote": "Derived strictly for INERT school-mapping compatibility research from Wave 20 primary classical passages (《紫微斗數》萬曆續道藏本, 1607, archived on Chinese Wikisource under CC-BY-SA 4.0 editorial wrapper and ctext.org). Formal sourceAuthentication and rights remain UNRESOLVED.",
+  "governanceDisclaimer": "STRICTLY INERT / WITHHELD SCHOOL-MAPPING COMPATIBILITY ARTIFACT. Does not modify canonical natal engine, does not authorize V3 release or serving, and does not merge Shiba Feixing (十八飛星) with Quanshu / Nam Phái (B3).",
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json",
+      "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93",
+      "lfSha256": "05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f",
+      "wanli1607RecordCount": 25
+    }
+  ],
+  "priorComparisonReference": {
+    "prNumber": 963,
+    "commit": "62e22acb090041cf8376457be5244b083412b401",
+    "file": "backend/test/eighteenFlyingStarPlacement.test.mjs",
+    "summary": "Anti 1 already proved on ordinary lunar months 1..12 that 1607 天姚 (姚, 丑順) matches B3 thien_dieu branch while 天杖 (杖, 子逆) and 天異 (異, one branch backward from 杖) do NOT match B3 Thiên Y. Referenced here without duplicating its loop."
+  },
+  "dispositionTaxonomy": [
+    "VERIFIED_EQUIVALENT",
+    "CONDITIONAL_EQUIVALENCE",
+    "SCHOOL_SPECIFIC",
+    "NAME_COLLISION",
+    "PLACEMENT_CONFLICT",
+    "PALACE_SCOPE_CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "accounting": {
+    "totalWanli1607Records": 25,
+    "uniqueStarsCovered": 8,
+    "dispositionCounts": {
+      "VERIFIED_EQUIVALENT": 0,
+      "CONDITIONAL_EQUIVALENCE": 5,
+      "SCHOOL_SPECIFIC": 0,
+      "NAME_COLLISION": 8,
+      "PLACEMENT_CONFLICT": 9,
+      "PALACE_SCOPE_CONFLICT": 3,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "byStarCounts": {
+      "hong_loan": 1,
+      "thien_dieu": 1,
+      "thien_hinh": 1,
+      "thien_hu": 3,
+      "thien_khong": 1,
+      "thien_phuc": 6,
+      "thien_quy": 4,
+      "thien_tho": 8
+    }
+  },
+  "palaceSystemComparison": {
+    "wanli1607PalaceSequence": [
+      {
+        "slot": 1,
+        "nameZh": "一命宮",
+        "b3PalaceId": "menh",
+        "domainEquivalent": true,
+        "note": "Mệnh placement formula differs: 1607 uses 6 - M - H (from 杖 + hour forward to 卯) vs B3 3 + M - H."
+      },
+      {
+        "slot": 2,
+        "nameZh": "二財帛宮",
+        "b3PalaceId": "tai_bach",
+        "domainEquivalent": true,
+        "note": "Same wealth domain; slot #2 in 1607 text vs slot #9 clockwise (#5 counter-clockwise) in B3."
+      },
+      {
+        "slot": 3,
+        "nameZh": "三兄弟宮",
+        "b3PalaceId": "huynh_de",
+        "domainEquivalent": true,
+        "note": "Same siblings domain; slot #3 in 1607 text vs slot #12 clockwise (#2 counter-clockwise) in B3."
+      },
+      {
+        "slot": 4,
+        "nameZh": "四田宅宮",
+        "b3PalaceId": "dien_trach",
+        "domainEquivalent": true,
+        "note": "Same real estate domain; slot #4 in 1607 text vs slot #4 clockwise (#10 counter-clockwise) in B3."
+      },
+      {
+        "slot": 5,
+        "nameZh": "五男女宮",
+        "b3PalaceId": "tu_tuc",
+        "domainEquivalent": true,
+        "note": "Children domain (男女宮 = 子女/Tử Tức); slot #5 in 1607 text vs slot #10 clockwise (#4 counter-clockwise) in B3."
+      },
+      {
+        "slot": 6,
+        "nameZh": "六奴僕宮",
+        "b3PalaceId": "no_boc",
+        "domainEquivalent": true,
+        "note": "Subordinates/servants domain; slot #6 in 1607 text vs slot #6 clockwise (#8 counter-clockwise) in B3."
+      },
+      {
+        "slot": 7,
+        "nameZh": "七妻妾宮",
+        "b3PalaceId": "phu_the",
+        "domainEquivalent": true,
+        "note": "Spouse domain; slot #7 in 1607 text (opposite slot 1 Mệnh!) vs slot #11 clockwise (#3 counter-clockwise) in B3."
+      },
+      {
+        "slot": 8,
+        "nameZh": "八疾厄宮",
+        "b3PalaceId": "tat_ach",
+        "domainEquivalent": true,
+        "note": "Illness/affliction domain; slot #8 in 1607 text vs slot #8 clockwise (#6 counter-clockwise) in B3."
+      },
+      {
+        "slot": 9,
+        "nameZh": "九遷移宮",
+        "b3PalaceId": "thien_di",
+        "domainEquivalent": true,
+        "note": "Travel/external domain; slot #9 in 1607 text vs slot #7 clockwise (opposite Mệnh) in B3."
+      },
+      {
+        "slot": 10,
+        "nameZh": "十官祿宮",
+        "b3PalaceId": "quan_loc",
+        "domainEquivalent": true,
+        "note": "Career/office domain; slot #10 in 1607 text vs slot #5 clockwise (#9 counter-clockwise) in B3."
+      },
+      {
+        "slot": 11,
+        "nameZh": "十一福德宮",
+        "b3PalaceId": "phuc_duc",
+        "domainEquivalent": true,
+        "note": "Fortune/virtue domain; slot #11 in 1607 text vs slot #3 clockwise (#11 counter-clockwise) in B3."
+      },
+      {
+        "slot": 12,
+        "nameZh": "十二相貌宮",
+        "b3PalaceId": "phu_mau",
+        "domainEquivalent": false,
+        "note": "PALACE_SCOPE_CONFLICT: 1607 12th palace is 相貌宮 (facial physiognomy & bodily appearance: 美貌/古貌/破相), NOT 父母宮 (Parents)."
+      }
+    ],
+    "structuralRuleDivergences": {
+      "menhFormula": {
+        "wanli1607": "fixChi(6 - lunarMonth - hourBranch) — moves backward with month",
+        "b3": "fixChi(3 + anSaoMonth - hourBranch) — moves forward with month"
+      },
+      "thanFormula": {
+        "wanli1607": "From 天杖 backward 2.5 days per palace (初三、初八、十三、十八、二十三、二十八 — 3rd/8th/13th/18th/23rd/28th — stay before transition at 午時 and cross to the next palace at 未時)",
+        "b3": "fixChi(1 + anSaoMonth + hourBranch)"
+      },
+      "tenStemYinYang": {
+        "wanli1607": "卷一·十乾所屬陰陽: 甲丙戊庚壬屬陰，乙丁己辛癸屬陽 (inverted polarity!)",
+        "b3": "Standard: 甲丙戊庚壬 (even indices 0,2,4,6,8) are Dương; 乙丁己辛癸 are Âm"
+      },
+      "auxiliaryStarsSample": {
+        "tamTai": "1607: 戌起正月順至生月，再起初一順至生日 (vs B3: Tả Phù 辰順 + day - 1)",
+        "batToa": "1607: 辰起正月順至生月，再起初一數至生日 (vs B3: Hữu Bật 戌逆 - day + 1)",
+        "longTri": "1607: 辰起子時順至生時 (vs B3: 辰起子年順至生年)",
+        "phuongCac": "1607: 戌起子時逆至生時 (vs B3: 戌起子年逆至生年)"
+      }
+    }
+  },
+  "shibaFeixingAbbreviationLexicon": [
+    {
+      "abbr": "杖",
+      "fullNameZh": "天杖",
+      "group": "4-Month Backward Ring",
+      "yangYin": "陽",
+      "element": "木",
+      "wanli1607Formula": "fixChi(2 - lunarMonth) [子起正月逆]",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (absent from B3)"
+    },
+    {
+      "abbr": "異",
+      "fullNameZh": "天異",
+      "group": "4-Month Backward Ring",
+      "yangYin": "陰",
+      "element": "土",
+      "wanli1607Formula": "fixChi(1 - lunarMonth) [杖後一宮逆]",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (NOT B3 Thiên Y)"
+    },
+    {
+      "abbr": "毛",
+      "fullNameZh": "毛頭",
+      "group": "4-Month Backward Ring",
+      "yangYin": "陰",
+      "element": "水",
+      "wanli1607Formula": "fixChi(12 - lunarMonth) [杖後二宮逆]",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (absent from B3)"
+    },
+    {
+      "abbr": "刃",
+      "fullNameZh": "天刃",
+      "group": "4-Month Backward Ring",
+      "yangYin": "陰",
+      "element": "金",
+      "wanli1607Formula": "fixChi(11 - lunarMonth) [杖後三宮逆]",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (distinct from stem-based B3 Kình Dương)"
+    },
+    {
+      "abbr": "哭",
+      "fullNameZh": "天哭",
+      "group": "Year-Harmony Star",
+      "yangYin": "陰",
+      "element": "金",
+      "wanli1607Formula": "fixChi(3 - chiYearIndex) [生年六合: 子丑合等]",
+      "b3MatchStatus": "PLACEMENT_CONFLICT (B3 Thiên Khốc is fixChi(8 - chiYearIndex))"
+    },
+    {
+      "abbr": "貫",
+      "fullNameZh": "天貫 (貫索)",
+      "group": "12-Palace Year Ring (-8)",
+      "yangYin": "陰",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex - 1)",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (absent from B3)"
+    },
+    {
+      "abbr": "印",
+      "fullNameZh": "天印",
+      "group": "12-Palace Year Ring (-3)",
+      "yangYin": "陽",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex + 4)",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (distinct from B3 Quốc Ấn at Lộc Tồn - 4)"
+    },
+    {
+      "abbr": "薇",
+      "fullNameZh": "紫微 (別簡稱)",
+      "group": "12-Palace Year Ring (0)",
+      "yangYin": "陽",
+      "element": "木",
+      "wanli1607Formula": "fixChi(chiYearIndex + 7) [未起子順至生年]",
+      "b3MatchStatus": "NAME_COLLISION / PLACEMENT_CONFLICT (alternate single-char abbr of 紫微; B3 Tử Vi uses Cục + Day)"
+    },
+    {
+      "abbr": "庫",
+      "fullNameZh": "天庫",
+      "group": "12-Palace Year Ring (-7)",
+      "yangYin": "陽",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex)",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (absent from B3)"
+    },
+    {
+      "abbr": "姚",
+      "fullNameZh": "天姚",
+      "group": "Month Forward Star",
+      "yangYin": "陽",
+      "element": "木/水",
+      "wanli1607Formula": "fixChi(2 + lunarMonth - 1) [丑起正月順]",
+      "b3MatchStatus": "CONDITIONAL_EQUIVALENCE (matches B3 Thiên Diêu in ordinary months)"
+    },
+    {
+      "abbr": "紫",
+      "fullNameZh": "紫微",
+      "group": "12-Palace Year Ring (0)",
+      "yangYin": "陽",
+      "element": "木",
+      "wanli1607Formula": "fixChi(chiYearIndex + 7) [未起子順至生年]",
+      "b3MatchStatus": "NAME_COLLISION / PLACEMENT_CONFLICT (B3 Tử Vi uses Cục + Day)"
+    },
+    {
+      "abbr": "壽",
+      "fullNameZh": "天壽",
+      "group": "12-Palace Year Ring (-4)",
+      "yangYin": "陽",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex + 3)",
+      "b3MatchStatus": "PLACEMENT_CONFLICT (B3 Thiên Thọ uses Thân + yearChi)"
+    },
+    {
+      "abbr": "福",
+      "fullNameZh": "天福",
+      "group": "12-Palace Year Ring (-10)",
+      "yangYin": "陽",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex + 9)",
+      "b3MatchStatus": "NAME_COLLISION / PLACEMENT_CONFLICT (B3 Thiên Phúc uses yearCan)"
+    },
+    {
+      "abbr": "貴",
+      "fullNameZh": "天貴",
+      "group": "12-Palace Year Ring (-2)",
+      "yangYin": "陰",
+      "element": "土",
+      "wanli1607Formula": "fixChi(chiYearIndex + 5)",
+      "b3MatchStatus": "NAME_COLLISION / PLACEMENT_CONFLICT (B3 Thiên Quý uses Văn Khúc + day)"
+    },
+    {
+      "abbr": "虛",
+      "fullNameZh": "天虛",
+      "group": "12-Palace Year Ring (-1)",
+      "yangYin": "陰",
+      "element": "水",
+      "wanli1607Formula": "fixChi(chiYearIndex + 6)",
+      "b3MatchStatus": "CONDITIONAL_EQUIVALENCE (matches B3 Thiên Hư across all 12 year branches)"
+    },
+    {
+      "abbr": "空",
+      "fullNameZh": "天空",
+      "group": "12-Palace Year Ring (-5)",
+      "yangYin": "Omitted from 9陽/9陰 tally (void slot)",
+      "element": "N/A (空亡)",
+      "wanli1607Formula": "fixChi(chiYearIndex + 2)",
+      "b3MatchStatus": "PLACEMENT_CONFLICT (B3 Thiên Không is chiYearIndex + 1; Địa Không is 12 - hour + 1)"
+    },
+    {
+      "abbr": "刑",
+      "fullNameZh": "天刑",
+      "group": "Month Forward Star",
+      "yangYin": "陰",
+      "element": "火",
+      "wanli1607Formula": "fixChi(10 + lunarMonth - 1) [酉起正月順]",
+      "b3MatchStatus": "CONDITIONAL_EQUIVALENCE (matches B3 Thiên Hình in ordinary months)"
+    },
+    {
+      "abbr": "紅",
+      "fullNameZh": "紅鸞 (亦稱鸞)",
+      "group": "12-Palace Year Ring (-6)",
+      "yangYin": "陰",
+      "element": "金",
+      "wanli1607Formula": "fixChi(chiYearIndex + 1)",
+      "b3MatchStatus": "PLACEMENT_CONFLICT (B3 Hồng Loan is 5 - chiYearIndex backward)"
+    },
+    {
+      "abbr": "文",
+      "fullNameZh": "文昌 (補列全組)",
+      "group": "12-Palace Year Ring (-9)",
+      "yangYin": "陽",
+      "element": "木",
+      "wanli1607Formula": "fixChi(chiYearIndex - 2)",
+      "b3MatchStatus": "NAME_COLLISION / PLACEMENT_CONFLICT (B3 Văn Xương is hour-based 11 - hour + 1)"
+    },
+    {
+      "abbr": "祿",
+      "fullNameZh": "天祿 (補列全組)",
+      "group": "12-Palace Year Ring (-11)",
+      "yangYin": "陽",
+      "element": "木",
+      "wanli1607Formula": "fixChi(chiYearIndex - 4)",
+      "b3MatchStatus": "SCHOOL_SPECIFIC (distinct from stem-based B3 Lộc Tồn)"
+    }
+  ],
+  "starProfiles": [
+    {
+      "starId": "thien_dieu",
+      "historicalName": "天姚 (Thiên Diêu)",
+      "alternativeNamesAndAbbreviations": [
+        "姚",
+        "鹹池 (line 1259: 天姚，即鹹池也)",
+        "天淫玄娼"
+      ],
+      "starIdentity": "1607: One of 九凶星 / 十八飛星 (陽木 / 水), a lust/peach-blossom malefic. B3: Phụ tinh Thiên Diêu (Thủy), peach-blossom / charm / temptation star.",
+      "wanli1607PlacementFormula": "天姚在丑順行；刑酉姚丑皆順行，數至生月是其星 -> fixChi(2 + lunarMonth - 1)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L198: addBad(fixChi(2 + anSaoMonth - 1), \"Thiên Diêu\")",
+      "parameterDependencies": {
+        "wanli1607": [
+          "lunarMonth (ordinary month)"
+        ],
+        "b3": [
+          "anSaoMonth (lunarMonth + leap day-15 split)"
+        ]
+      },
+      "branchMatchSummary": "12/12 ordinary lunar months match (verified in PR #963 backend/test/eighteenFlyingStarPlacement.test.mjs); leap-month equivalence unresolved.",
+      "functionalPalaceEquivalence": "六奴僕宮 maps functionally to no_boc, though 1607 Mệnh (6-M-H) differs from B3 Mệnh (3+M-H).",
+      "natalVsTemporalScope": "Natal static seat + 12-branch & limit/annual transits (星行限).",
+      "requiredCombinations": [
+        "tian_yi (天異, 1607: fixChi(1 - month) — NOT B3 Thiên Y)"
+      ],
+      "schoolSpecificSemanticMeaning": "In 六奴僕宮: 姚異須婢得力 (female servants capable/helpful when paired with 天異); in 命宮/身宮: 貪色欲/淫奔; mitigated in 卯辰戌亥."
+    },
+    {
+      "starId": "thien_hinh",
+      "historicalName": "天刑 (Thiên Hình)",
+      "alternativeNamesAndAbbreviations": [
+        "刑",
+        "天炮、火星、死符、始擊、計都、虛空、火德、天狗、天權、天害 (計都星異名)"
+      ],
+      "starIdentity": "1607: One of 九凶星 (陰火), explicitly identified as Ketu (計都 / 天尾星) governing military/penal authority. B3: Phụ tinh Thiên Hình (Hỏa), punishment/law/discipline/surgery.",
+      "wanli1607PlacementFormula": "起天刑例: 從酉上起，正月順數，至本人生月安天刑 -> fixChi(10 + lunarMonth - 1)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L197: addBad(fixChi(10 + anSaoMonth - 1), \"Thiên Hình\")",
+      "parameterDependencies": {
+        "wanli1607": [
+          "lunarMonth (ordinary month)"
+        ],
+        "b3": [
+          "anSaoMonth (lunarMonth + leap day-15 split)"
+        ]
+      },
+      "branchMatchSummary": "12/12 ordinary lunar months match (verified via castLocalChart); leap-month equivalence unresolved.",
+      "functionalPalaceEquivalence": "六奴僕宮 maps functionally to no_boc, though 1607 Mệnh (6-M-H) differs from B3 Mệnh (3+M-H).",
+      "natalVsTemporalScope": "Natal static seat + limit/annual transits.",
+      "requiredCombinations": [
+        "mao_tou (毛頭)",
+        "tian_zhang (天杖)",
+        "tian_ren (天刃) — all absent from B3"
+      ],
+      "schoolSpecificSemanticMeaning": "In 六奴僕宮: 毛刑主凶惡 / 天刑毛頭奴僕無 (malicious or absent subordinates when with 毛頭, contrasting with 杖刃); in 卯/寅/酉/戌庙旺 turns martial/literary."
+    },
+    {
+      "starId": "thien_hu",
+      "historicalName": "天虛 (Thiên Hư)",
+      "alternativeNamesAndAbbreviations": [
+        "虛",
+        "無實、空亡、孝服、泉黑道"
+      ],
+      "starIdentity": "1607: 1st step backward from 1607 紫微; one of 九凶星 (陰水), major star of emptiness, mourning garments (孝服), and dissipation. B3: Phụ tinh Thiên Hư (Thủy), paired with Thiên Khốc (Khốc-Hư).",
+      "wanli1607PlacementFormula": "起紫微例: 未起子順至生年安紫 (chiYearIndex + 7), 逆布虛 -> fixChi(chiYearIndex + 6)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L193: addBad(fixChi(7 + chiYearIndex - 1), \"Thiên Hư\") = fixChi(chiYearIndex + 6)",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex"
+        ],
+        "b3": [
+          "chiYearIndex"
+        ]
+      },
+      "branchMatchSummary": "12/12 birth-year earthly branches match identically (verified via castLocalChart).",
+      "functionalPalaceEquivalence": "三兄弟宮->huynh_de, 七妻妾宮->phu_the, 九遷移宮->thien_di; domain aligns, but slot order & Mệnh geometry differ.",
+      "natalVsTemporalScope": "Natal static seat + 運限/流年 (strong death/mourning omen when meeting 1607 天哭).",
+      "requiredCombinations": [
+        "tian_yi (天異) in huynh_de verse",
+        "mao_tou/tian_ren in thien_di verse"
+      ],
+      "schoolSpecificSemanticMeaning": "兄弟宮: 喧爭多見刑; 妻妾宮: 剋害宜遲免損; 遷移宮: 單守出祖外才益, 會毛頭刑刃防盜客死."
+    },
+    {
+      "starId": "thien_khong",
+      "historicalName": "天空 (Thiên Không)",
+      "alternativeNamesAndAbbreviations": [
+        "空",
+        "天中 (line 373: 天空，又曰天中)"
+      ],
+      "starIdentity": "1607: 5th step backward from 1607 紫微 (omitted from 9-Yang/9-Yin 18-star tally as void/空亡 marker). B3: Year-based Thiên Không (Hỏa) at Thái Tuế + 1, distinct from hour-based Địa Không.",
+      "wanli1607PlacementFormula": "起紫微例: 紫(0), 虛(1), 貴(2), 印(3), 壽(4), 空(5) -> fixChi(chiYearIndex + 2)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L228: addBad(fixChi(thaiTuePos + 1), \"Thiên Không\") = fixChi(chiYearIndex + 1)",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex"
+        ],
+        "b3": [
+          "chiYearIndex (Thiên Không); hour (Địa Không)"
+        ]
+      },
+      "branchMatchSummary": "0/12 birth-year earthly branches match! 1607 天空 is always 1 branch ahead of B3 Thiên Không (same branch as B3 Tang Môn).",
+      "functionalPalaceEquivalence": "八疾厄宮 maps functionally to tat_ach.",
+      "natalVsTemporalScope": "Natal static seat; emptiness/monasticism in 命宮 (身命四空，非道即僧).",
+      "requiredCombinations": [
+        "1607 co-star list 紫虛貴壽姚毛空 in tat_ach"
+      ],
+      "schoolSpecificSemanticMeaning": "八疾厄宮: 紫虛貴壽姚毛空，異疾纏身，目手足之災，肺經喘滿."
+    },
+    {
+      "starId": "thien_phuc",
+      "historicalName": "天福 (Thiên Phúc)",
+      "alternativeNamesAndAbbreviations": [
+        "福",
+        "善祥、帝符賜福吉神 (房西三宿)"
+      ],
+      "starIdentity": "1607: 10th step backward from 1607 紫微; one of 九吉星 (陽土), paired with 天祿 in the 18-star annual ring. B3: Thiên Phúc Quý Nhân (Thổ), minor noble star paired with Thiên Quan Quý Nhân.",
+      "wanli1607PlacementFormula": "起紫微例: 逆數第10位 -> fixChi(chiYearIndex + 9)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L234: tPhucMap = {0:10, 1:9, 2:1, 3:12, 4:4, 5:3, 6:7, 7:6, 8:7, 9:6}[canYearIndex]",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex (year branch)"
+        ],
+        "b3": [
+          "canYearIndex (year stem)"
+        ]
+      },
+      "branchMatchSummary": "4/60 (6.67%) accidental coincidences in 60-Jiazi cycle (甲子, 乙亥, 戊午, 己巳). Parameter type itself is incompatible.",
+      "functionalPalaceEquivalence": "dien_trach, no_boc, phuc_duc, tat_ach, thien_di align in domain; 十二相貌宮 vs phu_mau is PALACE_SCOPE_CONFLICT.",
+      "natalVsTemporalScope": "Natal static seat + 運限 (favorable prosperity/mitigation).",
+      "requiredCombinations": [
+        "tian_ku (天庫) in dien_trach",
+        "1607 紫微/天印/天壽/紅鸞/天祿 in other palaces"
+      ],
+      "schoolSpecificSemanticMeaning": "Benevolent fortune/wealth/longevity pillar across 18-star palaces; in 相貌宮: 福祿在高強宮，白手榮華富貴."
+    },
+    {
+      "starId": "thien_quy",
+      "historicalName": "天貴 (Thiên Quý)",
+      "alternativeNamesAndAbbreviations": [
+        "貴",
+        "天乙始泰君棋"
+      ],
+      "starIdentity": "1607: 2nd step backward from 1607 紫微; one of 九吉星 (陰土), primary noble/literary star. B3: Thiên Quý (Thổ), minor star paired with Ân Quang derived from Văn Khúc & birth day.",
+      "wanli1607PlacementFormula": "起紫微例: 逆數第2位 -> fixChi(chiYearIndex + 5)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L207: addGood(fixChi(vanKhuc - day + 2), \"Thiên Quý\") = fixChi(6 + hour - day)",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex (year branch)"
+        ],
+        "b3": [
+          "hour",
+          "lunarDay"
+        ]
+      },
+      "branchMatchSummary": "Incompatible input dimensions (year branch vs hour+day); 1/12 (8.33%) accidental coincidence across (hour, day) per year branch.",
+      "functionalPalaceEquivalence": "no_boc, tat_ach, thien_di align in domain; 十二相貌宮 vs phu_mau is PALACE_SCOPE_CONFLICT.",
+      "natalVsTemporalScope": "Natal static seat + 運限.",
+      "requiredCombinations": [
+        "tian_yin (天印) in no_boc",
+        "van_xuong (文昌) in tat_ach",
+        "hong_loan in phu_mau"
+      ],
+      "schoolSpecificSemanticMeaning": "In 1607: noble support, examination honors, beauty (相貌宮: 見貴大吉，貴紅文美貌), cautions in 奴僕宮 (貴印不宜私進走)."
+    },
+    {
+      "starId": "thien_tho",
+      "historicalName": "天壽 (Thiên Thọ)",
+      "alternativeNamesAndAbbreviations": [
+        "壽",
+        "老人、尚父"
+      ],
+      "starIdentity": "1607: 4th step backward from 1607 紫微; one of 九吉星 (陽土), Canopus / Old Man star of longevity. B3: Thiên Thọ (Thổ), paired with Thiên Tài from Thân/Mệnh.",
+      "wanli1607PlacementFormula": "起紫微例: 逆數第4位 -> fixChi(chiYearIndex + 3)",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L231: addGood(fixChi(than + chiYearIndex - 1), \"Thiên Thọ\")",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex (year branch only)"
+        ],
+        "b3": [
+          "anSaoMonth",
+          "hour",
+          "chiYearIndex"
+        ]
+      },
+      "branchMatchSummary": "Coincides only when B3 Thân palace lands in 卯 (4), i.e., 1/12 (8.33%) of (month, hour) combinations.",
+      "functionalPalaceEquivalence": "dien_trach, huynh_de, no_boc, phuc_duc, tai_bach, tat_ach, thien_di align in domain; 十二相貌宮 (壽古貌) vs phu_mau is PALACE_SCOPE_CONFLICT.",
+      "natalVsTemporalScope": "Natal static seat + 運限 (longevity & protection, mitigated only by 哭虛).",
+      "requiredCombinations": [
+        "1607 紫微/紅鸞 in tai_bach and phuc_duc",
+        "1607 天杖/天福 in tat_ach"
+      ],
+      "schoolSpecificSemanticMeaning": "Broad longevity/stability star across 8 palaces; in 相貌宮 specifically denotes venerable/archaic facial appearance (壽古貌)."
+    },
+    {
+      "starId": "hong_loan",
+      "historicalName": "紅鸞 (Hồng Loan)",
+      "alternativeNamesAndAbbreviations": [
+        "紅",
+        "鸞",
+        "太陰、天驚、儀鳳和鳴 (喜則紅鸞，怒則計都)"
+      ],
+      "starIdentity": "1607: 6th step backward from 1607 紫微; one of 九吉星 (陰金), explicitly aliased to 太陰 (marriage, beauty, literary grace). B3: Hồng Loan (Thủy), minor marriage/joy star paired with Thiên Hỷ, distinct from Thái Âm.",
+      "wanli1607PlacementFormula": "起紫微例: 逆數第6位 -> fixChi(chiYearIndex + 1) [子年丑起順行]",
+      "quanshuB3PlacementFormula": "tuviRules.mjs L184: let hongLoan = fixChi(4 - chiYearIndex + 1) = fixChi(5 - chiYearIndex) [子年卯起逆行]",
+      "parameterDependencies": {
+        "wanli1607": [
+          "chiYearIndex (forward from 丑)"
+        ],
+        "b3": [
+          "chiYearIndex (backward from 卯)"
+        ]
+      },
+      "branchMatchSummary": "2/12 birth-year earthly branches match (丑 and 未 only); opposite direction causing conflict in 10/12 birth years.",
+      "functionalPalaceEquivalence": "六奴僕宮 (with 妻妾宮 cross-reference) maps functionally to no_boc.",
+      "natalVsTemporalScope": "Natal static seat + 運限流年.",
+      "requiredCombinations": [
+        "1607 天貴/天杖/天刃/天壽/天福/天祿/天哭/天貫"
+      ],
+      "schoolSpecificSemanticMeaning": "In 六奴僕宮: subordinates respectful/orderly with auspicious 18-star cluster (七妻妾宮 adds noble spouse and servants)."
+    }
+  ],
+  "records": [
+    {
+      "cell": "hong_loan:no_boc",
+      "starId": "hong_loan",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮（參七妻妾宮）",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。（七妻妾宮亦云：宜紅鸞天貴照臨，主有美貴之妻及奴婢。）",
+      "classicalTextSha256": "5d463f98682ac1ea23241ccb5e50249495caa7c91dd15b084c5fc6b47625045e",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [
+        "STAR_IDENTITY_DRIFT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [
+        {
+          "id": "hong_loan",
+          "inB3": true,
+          "b3StarId": "hong_loan",
+          "note": "Hồng Loan (B3 5-chiYear vs 1607 chiYear+1)"
+        },
+        {
+          "id": "thien_quy",
+          "inB3": true,
+          "b3StarId": "thien_quy",
+          "note": "Thiên Quý (B3 hour+day vs 1607 year-branch)"
+        }
+      ],
+      "dispositionRationale": "Direct placement conflict (2/12 match): Wanli 1607 紅鸞 is placed at the 6th step backward from 紫微, moving FORWARD from 丑 (fixChi(chiYearIndex + 1)), whereas B3 Hồng Loan moves BACKWARD from 卯 (fixChi(5 - chiYearIndex)). They coincide only in 丑 and 未 years (2/12) and conflict in 10/12 birth years; 1607 also aliases 紅鸞 to 太陰 (陰金).",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=寅(3) vs B3 Mệnh=亥(12).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 3,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 3,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 5,
+          "starBranchZh": "辰",
+          "starBranchVi": "Thìn",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 1,
+          "starBranchZh": "子",
+          "starBranchVi": "Tí",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_dieu:no_boc",
+      "starId": "thien_dieu",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "classicalText": "六奴僕宮：姚異須婢得力。",
+      "classicalTextSha256": "e29a04ebeebd941d615170822b399387057bbbacd6ee2801942d51fdd2db341a",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "CONDITIONAL_EQUIVALENCE",
+      "secondaryDispositions": [
+        "CO_STAR_SCHOOL_SPECIFIC"
+      ],
+      "starPlacementMatch": true,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_dieu",
+          "inB3": true,
+          "b3StarId": "thien_dieu",
+          "note": "Thiên Diêu"
+        },
+        {
+          "id": "tian_yi",
+          "inB3": false,
+          "b3StarId": null,
+          "note": "天異 (1607: fixChi(1 - month)); NOT B3 Thiên Y (fixChi(2 + month - 1))"
+        }
+      ],
+      "dispositionRationale": "Ordinary-month branch placement of 天姚 (丑 forward by month: fixChi(2 + month - 1)) matches B3 thien_dieu (verified in PR #963 backend/test/eighteenFlyingStarPlacement.test.mjs), and 六奴僕宮 maps functionally to no_boc. Remains CONDITIONAL_EQUIVALENCE because leap-month handling in 1607 is unresolved, the clause requires co-star 天異 (fixChi(1 - month), NOT B3 Thiên Y), and 1607 Mệnh/palace geometry (6 - M - H) differs from B3 (3 + M - H).",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=戌(11) vs B3 Mệnh=未(8).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 11,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 7,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 1,
+          "starBranchZh": "子",
+          "starBranchVi": "Tí",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 8,
+          "menhBranchZh": "未"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 1,
+          "starBranchZh": "子",
+          "starBranchVi": "Tí",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_hinh:no_boc",
+      "starId": "thien_hinh",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "classicalText": "六奴僕宮：毛刑主凶惡意是然也。（歌訣亦云：若逢杖刃須得力，天刑毛頭奴僕無。）",
+      "classicalTextSha256": "15b88aa83c67dc320f539dae6d82abfbcb5a98bbff03df6cc631bbd5b26bfa8f",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "CONDITIONAL_EQUIVALENCE",
+      "secondaryDispositions": [
+        "CO_STAR_SCHOOL_SPECIFIC"
+      ],
+      "starPlacementMatch": true,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_hinh",
+          "inB3": true,
+          "b3StarId": "thien_hinh",
+          "note": "Thiên Hình"
+        },
+        {
+          "id": "mao_tou",
+          "inB3": false,
+          "b3StarId": null,
+          "note": "毛頭 (1607: fixChi(12 - month)); absent from B3"
+        }
+      ],
+      "dispositionRationale": "Ordinary-month branch placement of 天刑 (酉 forward by month: fixChi(10 + month - 1)) matches B3 thien_hinh across all 12 ordinary lunar months, and 六奴僕宮 maps functionally to no_boc. Remains CONDITIONAL_EQUIVALENCE because 1607 leap-month rules are unresolved, the clause invokes Shiba Feixing co-stars 毛頭/天杖/天刃 absent from B3, and 1607 identifies 天刑 with 計都 inside a different Mệnh/palace geometry.",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=午(7) vs B3 Mệnh=卯(4).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 19,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 11,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 7,
+          "menhBranchZh": "午"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_hu:huynh_de",
+      "starId": "thien_hu",
+      "palaceId": "huynh_de",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·三兄弟宮",
+      "classicalText": "三兄弟宮：天虛主喧爭多見刑。歌曰：兄弟宮中分貴賤，虛異刑姚不喜見。",
+      "classicalTextSha256": "2e4d6a79e967c7aa0b1d7fd9ef99d439ab8377cb66a3a5e40393d4ae885bbb47",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "CONDITIONAL_EQUIVALENCE",
+      "secondaryDispositions": [
+        "CO_STAR_SCHOOL_SPECIFIC"
+      ],
+      "starPlacementMatch": true,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "三兄弟宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Annual-branch placement of 天虛 (紫微 at chiYearIndex + 7 minus 1 = fixChi(chiYearIndex + 6)) matches B3 thien_hu across all 12 birth-year earthly branches, and 三兄弟宮 maps functionally to huynh_de. Remains CONDITIONAL_EQUIVALENCE: The verse also invokes Shiba Feixing co-stars (天異 or 毛頭/天刃) absent from B3, inside a 6 - M - H Mệnh and different 12-palace sequence.",
+      "schoolConflictNotes": [
+        "Siblings; domain aligns with B3 huynh_đệ, though 1607 places it at slot 3 rather than B3 slot 12 (clockwise).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=酉(10) vs B3 Mệnh=午(7).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 13,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 8,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "huynh_de",
+          "menhBranchId": 7,
+          "menhBranchZh": "午"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 10,
+          "menhBranchZh": "酉"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_hu:phu_the",
+      "starId": "thien_hu",
+      "palaceId": "phu_the",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·七妻妾宮",
+      "classicalText": "七妻妾宮：虛主剋害，宜遲免損。",
+      "classicalTextSha256": "b7ac6a11cef1713713f7df90f056ffaa1ed32a117d8998d2d377d6cd1bbd98e2",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "CONDITIONAL_EQUIVALENCE",
+      "secondaryDispositions": [],
+      "starPlacementMatch": true,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "七妻妾宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Annual-branch placement of 天虛 (紫微 at chiYearIndex + 7 minus 1 = fixChi(chiYearIndex + 6)) matches B3 thien_hu across all 12 birth-year earthly branches, and 七妻妾宮 maps functionally to phu_the. Remains CONDITIONAL_EQUIVALENCE: No foreign co-stars are required in the core clause, yet 1607 天虛 is one of the 18 primary flying stars (陰水, paired with 天哭=合太歲) inside a 6 - M - H Mệnh and 7th-slot 妻妾宮 layout rather than Quanshu minor Khốc-Hư.",
+      "schoolConflictNotes": [
+        "Spouse/marriage; domain aligns with B3 phu_thê, though 1607 places it at slot 7 (opposite Mệnh) rather than B3 slot 11 clockwise.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=戌(11) vs B3 Mệnh=未(8).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 11,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 7,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "phu_the",
+          "menhBranchId": 8,
+          "menhBranchZh": "未"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_hu:thien_di",
+      "starId": "thien_hu",
+      "palaceId": "thien_di",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·九遷移宮",
+      "classicalText": "九遷移宮：虛出祖外才益。歌曰：毛頭刑刃虛防盜，也作他鄉客鬼人。",
+      "classicalTextSha256": "8fb30079437fb13cca077d1fe9f1db5a1496067265e70c74f6b692fd82c77ae4",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "CONDITIONAL_EQUIVALENCE",
+      "secondaryDispositions": [
+        "CO_STAR_SCHOOL_SPECIFIC"
+      ],
+      "starPlacementMatch": true,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "九遷移宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Annual-branch placement of 天虛 (紫微 at chiYearIndex + 7 minus 1 = fixChi(chiYearIndex + 6)) matches B3 thien_hu across all 12 birth-year earthly branches, and 九遷移宮 maps functionally to thien_di. Remains CONDITIONAL_EQUIVALENCE: The verse also invokes Shiba Feixing co-stars (天異 or 毛頭/天刃) absent from B3, inside a 6 - M - H Mệnh and different 12-palace sequence.",
+      "schoolConflictNotes": [
+        "Travel/external affairs; domain aligns with B3 thiên_di, though 1607 places it at slot 9 rather than opposite Mệnh (slot 7).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=寅(3) vs B3 Mệnh=亥(12).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 3,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 3,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "thien_di",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_khong:tat_ach",
+      "starId": "thien_khong",
+      "palaceId": "tat_ach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "classicalText": "八疾厄宮：紫虛貴壽姚毛空，異疾纏身，目手足之災，肺經喘滿。",
+      "classicalTextSha256": "e4fe2f987097b62f0be2e5dff6ace20c57fe8082ffcc092c27cb9a8210ce27d4",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [
+        "CO_STAR_SCHOOL_SPECIFIC"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "八疾厄宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (0/12 match): Wanli 1607 天空 is placed at the 5th step backward from 紫微 (fixChi(chiYearIndex + 2), i.e., 寅 for 子-year), whereas B3 Thiên Không (thien_khong) is placed at Thái Tuế + 1 (fixChi(chiYearIndex + 1), i.e., 丑 for 子-year) and B3 Địa Không (dia_khong) is hour-based (12 - hour + 1). Never coincides on any chart.",
+      "schoolConflictNotes": [
+        "Illness/affliction; domain aligns with B3 tật_ách, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=申(9) vs B3 Mệnh=巳(6).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "THIEN_KHONG_IS_NOT_HOUR_BASED_DIA_KHONG",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 15,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 9,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 1,
+          "starBranchZh": "子",
+          "starBranchVi": "Tí",
+          "palaceFunctionId": "tat_ach",
+          "menhBranchId": 6,
+          "menhBranchZh": "巳"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 2,
+          "starBranchZh": "丑",
+          "starBranchVi": "Sửu",
+          "menhBranchId": 9,
+          "menhBranchZh": "申"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:dien_trach",
+      "starId": "thien_phuc",
+      "palaceId": "dien_trach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·四田宅宮",
+      "classicalText": "四田宅宮：福庫福才，上奮發多惡剋父。",
+      "classicalTextSha256": "415f0be0d48b388bae8e14b171f90dbe6e54bdcfee8df4a6a8345c8412409b07",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "四田宅宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_phuc",
+          "inB3": true,
+          "b3StarId": "thien_phuc",
+          "note": "Thiên Phúc (B3 year-stem vs 1607 year-branch)"
+        },
+        {
+          "id": "tian_ku",
+          "inB3": false,
+          "b3StarId": null,
+          "note": "天庫 (1607: chiYearIndex); absent from B3"
+        }
+      ],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天福 (善祥/帝符賜福, 房西三宿, 陽土) is placed by birth-year earthly branch (fixChi(chiYearIndex + 9), 10th step backward from 紫微), whereas B3 Thiên Phúc (Thiên Phúc Quý Nhân) is placed by birth-year heavenly stem (tPhucMap[canYearIndex]). They coincide on only 4/60 Jiazi years (甲子, 乙亥, 戊午, 己巳).",
+      "schoolConflictNotes": [
+        "Real estate / household estate; domain aligns with B3 điền_trạch, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=巳(6) vs B3 Mệnh=寅(3).",
+        "Transcription variance note (Wave 20 classicalText & classicalTextSha256 preserved verbatim): Wikisource 卷一·四田宅宮 reads 「福庫福才已上奮發多惡剋父」 whereas Wave 20 records 「四田宅宮：福庫福才，上奮發多惡剋父。」.",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 21,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 12,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "dien_trach",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 6,
+          "menhBranchZh": "巳"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:no_boc",
+      "starId": "thien_phuc",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。",
+      "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天福 (善祥/帝符賜福, 房西三宿, 陽土) is placed by birth-year earthly branch (fixChi(chiYearIndex + 9), 10th step backward from 紫微), whereas B3 Thiên Phúc (Thiên Phúc Quý Nhân) is placed by birth-year heavenly stem (tPhucMap[canYearIndex]). They coincide on only 4/60 Jiazi years (甲子, 乙亥, 戊午, 己巳).",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=卯(4) vs B3 Mệnh=子(1).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 1,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 2,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:phu_mau",
+      "starId": "thien_phuc",
+      "palaceId": "phu_mau",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "classicalText": "十二相貌宮：福祿在高強宮，白手榮華富貴。",
+      "classicalTextSha256": "e6848c106d379782df768871994656db6954830f6df4ea82e97ccfc45ef18a17",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PALACE_SCOPE_CONFLICT",
+      "secondaryDispositions": [
+        "NAME_COLLISION",
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": false,
+      "wanliPalaceLabel": "十二相貌宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Wanli 1607 places this clause in 卷一·十二相貌宮 (Physiognomy/Appearance Palace), not 父母宮 (Parents). Wave 20 mapped the 12th palace slot to phu_mau, creating a direct palace-domain scope conflict; additionally, thien_phuc carries star-level NAME_COLLISION + PLACEMENT_CONFLICT divergences from B3.",
+      "schoolConflictNotes": [
+        "PALACE_SCOPE_CONFLICT: Wanli 1607 12th palace is 相貌宮 (personal physical appearance/physiognomy), whereas B3 phu_mau is Phụ Mẫu (Parents).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=未(8) vs B3 Mệnh=辰(5).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 17,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 10,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "phu_mau",
+          "menhBranchId": 5,
+          "menhBranchZh": "辰"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 8,
+          "menhBranchZh": "未"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:phuc_duc",
+      "starId": "thien_phuc",
+      "palaceId": "phuc_duc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·十一福德宮",
+      "classicalText": "十一福德宮：宜見福壽印吉星，更宜廟旺。福堅固。",
+      "classicalTextSha256": "a2c9c113412cff131efae3ef503f045b6c52f47bb9e5a2d7125c4cd7757e0eb6",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "十一福德宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天福 (善祥/帝符賜福, 房西三宿, 陽土) is placed by birth-year earthly branch (fixChi(chiYearIndex + 9), 10th step backward from 紫微), whereas B3 Thiên Phúc (Thiên Phúc Quý Nhân) is placed by birth-year heavenly stem (tPhucMap[canYearIndex]). They coincide on only 4/60 Jiazi years (甲子, 乙亥, 戊午, 己巳).",
+      "schoolConflictNotes": [
+        "Fortune/well-being; domain aligns with B3 phúc_đức, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=午(7) vs B3 Mệnh=卯(4).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 19,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 11,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "phuc_duc",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 7,
+          "menhBranchZh": "午"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:tat_ach",
+      "starId": "thien_phuc",
+      "palaceId": "tat_ach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "classicalText": "八疾厄宮：姚異毛刑須帶疾，杖微福壽總無災。",
+      "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "八疾厄宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天福 (善祥/帝符賜福, 房西三宿, 陽土) is placed by birth-year earthly branch (fixChi(chiYearIndex + 9), 10th step backward from 紫微), whereas B3 Thiên Phúc (Thiên Phúc Quý Nhân) is placed by birth-year heavenly stem (tPhucMap[canYearIndex]). They coincide on only 4/60 Jiazi years (甲子, 乙亥, 戊午, 己巳).",
+      "schoolConflictNotes": [
+        "Illness/affliction; domain aligns with B3 tật_ách, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=丑(2) vs B3 Mệnh=戌(11).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 5,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 4,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "tat_ach",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 2,
+          "menhBranchZh": "丑"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_phuc:thien_di",
+      "starId": "thien_phuc",
+      "palaceId": "thien_di",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·九遷移宮",
+      "classicalText": "九遷移宮歌曰：天貴遊行遇貴頻，印薇福祿可相親。",
+      "classicalTextSha256": "4904324cc6642be5a64abbb1ef07235ec042387009b8b6926e3bfc6c5674fa3f",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "九遷移宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_quy",
+          "inB3": true,
+          "b3StarId": "thien_quy",
+          "note": "Thiên Quý (B3 hour+day vs 1607 year-branch)"
+        },
+        {
+          "id": "thien_phuc",
+          "inB3": true,
+          "b3StarId": "thien_phuc",
+          "note": "Thiên Phúc (B3 year-stem vs 1607 year-branch)"
+        }
+      ],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天福 (善祥/帝符賜福, 房西三宿, 陽土) is placed by birth-year earthly branch (fixChi(chiYearIndex + 9), 10th step backward from 紫微), whereas B3 Thiên Phúc (Thiên Phúc Quý Nhân) is placed by birth-year heavenly stem (tPhucMap[canYearIndex]). They coincide on only 4/60 Jiazi years (甲子, 乙亥, 戊午, 己巳).",
+      "schoolConflictNotes": [
+        "Travel/external affairs; domain aligns with B3 thiên_di, though 1607 places it at slot 9 rather than opposite Mệnh (slot 7).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=寅(3) vs B3 Mệnh=亥(12).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 3,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 3,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "thien_di",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 9,
+          "starBranchZh": "申",
+          "starBranchVi": "Thân",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_quy:no_boc",
+      "starId": "thien_quy",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "classicalText": "六奴僕宮：貴印不宜私進走。",
+      "classicalTextSha256": "b98146a3f60d2d80f1cdc2e610ad8312313217efcaf1fd8cb0c9475ffab5738a",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_quy",
+          "inB3": true,
+          "b3StarId": "thien_quy",
+          "note": "Thiên Quý (B3 hour+day vs 1607 year-branch)"
+        },
+        {
+          "id": "tian_yin",
+          "inB3": false,
+          "b3StarId": null,
+          "note": "天印 (1607: fixChi(chiYearIndex + 4)); distinct from B3 Quốc Ấn (locPos - 4)"
+        }
+      ],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天貴 (天乙始泰, 陰土) is a birth-year-branch primary flying star (fixChi(chiYearIndex + 5), 2nd step backward from 紫微), whereas B3 Thiên Quý is the hour+day Ân Quang–Thiên Quý pair derived from Văn Khúc (fixChi(vanKhuc - day + 2) = fixChi(6 + hour - day)). They coincide by accident in only 1/12 of (hour, day) combinations per year branch.",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=戌(11) vs B3 Mệnh=丑(2).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 4,
+          "day": 15,
+          "hour": 5,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 3,
+          "lunarDay": 15,
+          "hourBranch": 4,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 7,
+          "starBranchZh": "午",
+          "starBranchVi": "Ngọ",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 2,
+          "menhBranchZh": "丑"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_quy:phu_mau",
+      "starId": "thien_quy",
+      "palaceId": "phu_mau",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "classicalText": "十二相貌宮：見貴大吉。貴紅文美貌。",
+      "classicalTextSha256": "2e1709afd462ad031962284104f86410b6afb4ef3a7742b9c4edb3b8eba0ece3",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PALACE_SCOPE_CONFLICT",
+      "secondaryDispositions": [
+        "NAME_COLLISION",
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": false,
+      "wanliPalaceLabel": "十二相貌宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Wanli 1607 places this clause in 卷一·十二相貌宮 (Physiognomy/Appearance Palace), not 父母宮 (Parents). Wave 20 mapped the 12th palace slot to phu_mau, creating a direct palace-domain scope conflict; additionally, thien_quy carries star-level NAME_COLLISION + PLACEMENT_CONFLICT divergences from B3.",
+      "schoolConflictNotes": [
+        "PALACE_SCOPE_CONFLICT: Wanli 1607 12th palace is 相貌宮 (personal physical appearance/physiognomy), whereas B3 phu_mau is Phụ Mẫu (Parents).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=子(1) vs B3 Mệnh=卯(4).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 4,
+          "day": 15,
+          "hour": 1,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 3,
+          "lunarDay": 15,
+          "hourBranch": 2,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 5,
+          "starBranchZh": "辰",
+          "starBranchVi": "Thìn",
+          "palaceFunctionId": "phu_mau",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_quy:tat_ach",
+      "starId": "thien_quy",
+      "palaceId": "tat_ach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "classicalText": "八疾厄宮：刑刃見之多疾病，天貴文昌可解饒。",
+      "classicalTextSha256": "7b3b92b347de5d47381ee205f5a37981e76b6b981efa7386321e93076f6644c0",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "八疾厄宮",
+      "coStarDependencies": [
+        {
+          "id": "thien_quy",
+          "inB3": true,
+          "b3StarId": "thien_quy",
+          "note": "Thiên Quý (B3 hour+day vs 1607 year-branch)"
+        },
+        {
+          "id": "van_xuong",
+          "inB3": true,
+          "b3StarId": "van_xuong",
+          "note": "Văn Xương (B3 hour-based vs 1607 year-branch)"
+        }
+      ],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天貴 (天乙始泰, 陰土) is a birth-year-branch primary flying star (fixChi(chiYearIndex + 5), 2nd step backward from 紫微), whereas B3 Thiên Quý is the hour+day Ân Quang–Thiên Quý pair derived from Văn Khúc (fixChi(vanKhuc - day + 2) = fixChi(6 + hour - day)). They coincide by accident in only 1/12 of (hour, day) combinations per year branch.",
+      "schoolConflictNotes": [
+        "Illness/affliction; domain aligns with B3 tật_ách, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=酉(10) vs B3 Mệnh=子(1).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 4,
+          "day": 15,
+          "hour": 7,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 3,
+          "lunarDay": 15,
+          "hourBranch": 5,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 8,
+          "starBranchZh": "未",
+          "starBranchVi": "Mùi",
+          "palaceFunctionId": "tat_ach",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "menhBranchId": 10,
+          "menhBranchZh": "酉"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_quy:thien_di",
+      "starId": "thien_quy",
+      "palaceId": "thien_di",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·九遷移宮",
+      "classicalText": "九遷移宮：貴出入得貴人力。歌曰：天貴遊行遇貴頻，印薇福祿可相親。",
+      "classicalTextSha256": "97b26564bc5333900f8e7e3e8596a812ba40480a248418f4706a3f5cbcc8de92",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "NAME_COLLISION",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "九遷移宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Name collision between two distinct stars: Wanli 1607 天貴 (天乙始泰, 陰土) is a birth-year-branch primary flying star (fixChi(chiYearIndex + 5), 2nd step backward from 紫微), whereas B3 Thiên Quý is the hour+day Ân Quang–Thiên Quý pair derived from Văn Khúc (fixChi(vanKhuc - day + 2) = fixChi(6 + hour - day)). They coincide by accident in only 1/12 of (hour, day) combinations per year branch.",
+      "schoolConflictNotes": [
+        "Travel/external affairs; domain aligns with B3 thiên_di, though 1607 places it at slot 9 rather than opposite Mệnh (slot 7).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=卯(4) vs B3 Mệnh=子(1).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 1,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 2,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 7,
+          "starBranchZh": "午",
+          "starBranchVi": "Ngọ",
+          "palaceFunctionId": "thien_di",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 5,
+          "starBranchZh": "辰",
+          "starBranchVi": "Thìn",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:dien_trach",
+      "starId": "thien_tho",
+      "palaceId": "dien_trach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·四田宅宮",
+      "classicalText": "四田宅宮：壽平。",
+      "classicalTextSha256": "55e31b9a144ff866179c3a3da5b9694780f397cbb46215b274e96fac0cca212b",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "四田宅宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Real estate / household estate; domain aligns with B3 điền_trạch, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=寅(3) vs B3 Mệnh=亥(12).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 3,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 3,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "palaceFunctionId": "dien_trach",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:huynh_de",
+      "starId": "thien_tho",
+      "palaceId": "huynh_de",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·三兄弟宮",
+      "classicalText": "三兄弟宮：天壽荊萼聯芳得壽。",
+      "classicalTextSha256": "e06f4c1593e09444878f52f9813455cdc45fd4d44152be329c8ac75a5283bf46",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "三兄弟宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Siblings; domain aligns with B3 huynh_đệ, though 1607 places it at slot 3 rather than B3 slot 12 (clockwise).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=戌(11) vs B3 Mệnh=未(8).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 11,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 7,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 7,
+          "starBranchZh": "午",
+          "starBranchVi": "Ngọ",
+          "palaceFunctionId": "huynh_de",
+          "menhBranchId": 8,
+          "menhBranchZh": "未"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:no_boc",
+      "starId": "thien_tho",
+      "palaceId": "no_boc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·六奴僕宮",
+      "classicalText": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。",
+      "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "六奴僕宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Servants/subordinates; domain aligns with B3 nô_bộc, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=丑(2) vs B3 Mệnh=戌(11).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 5,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 4,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 4,
+          "starBranchZh": "卯",
+          "starBranchVi": "Mão",
+          "palaceFunctionId": "no_boc",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "menhBranchId": 2,
+          "menhBranchZh": "丑"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:phu_mau",
+      "starId": "thien_tho",
+      "palaceId": "phu_mau",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+      "classicalText": "十二相貌宮：壽古貌。",
+      "classicalTextSha256": "f29a0063c5b1bfd8a1336a64c52b0f2c9c93b1056e969e07c12cc358ff90140d",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PALACE_SCOPE_CONFLICT",
+      "secondaryDispositions": [
+        "PLACEMENT_CONFLICT"
+      ],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": false,
+      "wanliPalaceLabel": "十二相貌宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Wanli 1607 places this clause in 卷一·十二相貌宮 (Physiognomy/Appearance Palace), not 父母宮 (Parents). Wave 20 mapped the 12th palace slot to phu_mau, creating a direct palace-domain scope conflict; additionally, thien_tho carries star-level PLACEMENT_CONFLICT divergences from B3.",
+      "schoolConflictNotes": [
+        "PALACE_SCOPE_CONFLICT: Wanli 1607 12th palace is 相貌宮 (personal physical appearance/physiognomy), whereas B3 phu_mau is Phụ Mẫu (Parents).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=卯(4) vs B3 Mệnh=子(1).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "CLASSICAL_12TH_PALACE_CALLED_XIANGMAO_CORRESPONDS_TO_PHU_MAU"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 1,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 2,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 2,
+          "starBranchZh": "丑",
+          "starBranchVi": "Sửu",
+          "palaceFunctionId": "phu_mau",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "menhBranchId": 4,
+          "menhBranchZh": "卯"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:phuc_duc",
+      "starId": "thien_tho",
+      "palaceId": "phuc_duc",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·十一福德宮",
+      "classicalText": "十一福德宮：宜見福壽印吉星，更宜廟旺。紫壽紅一生衣食安康。",
+      "classicalTextSha256": "c3e2097997c4b482925b43755bf57e5b9b0050dfa71aaccc2f9c2268f48ad1fa",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "十一福德宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Fortune/well-being; domain aligns with B3 phúc_đức, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=寅(3) vs B3 Mệnh=丑(2).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 2,
+          "day": 15,
+          "hour": 1,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 1,
+          "lunarDay": 14,
+          "hourBranch": 2,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 4,
+          "starBranchZh": "卯",
+          "starBranchVi": "Mão",
+          "palaceFunctionId": "phuc_duc",
+          "menhBranchId": 2,
+          "menhBranchZh": "丑"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 4,
+          "starBranchZh": "卯",
+          "starBranchVi": "Mão",
+          "menhBranchId": 3,
+          "menhBranchZh": "寅"
+        },
+        "starBranchCoincidesOnWitness": true,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:tai_bach",
+      "starId": "thien_tho",
+      "palaceId": "tai_bach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·二財帛宮",
+      "classicalText": "二財帛宮：紫微、紅鸞、天壽入廟旺臨財帛，俱富。",
+      "classicalTextSha256": "445d9b80db9e87ba860b1c7aa701b13fa5c25ee771bd827fcffbfc6c9c907657",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "二財帛宮",
+      "coStarDependencies": [
+        {
+          "id": "ziwei",
+          "inB3": true,
+          "b3StarId": "tu_vi",
+          "note": "Tử Vi (B3 Cuc+Day vs 1607 year-branch chiYear+7)"
+        },
+        {
+          "id": "hong_loan",
+          "inB3": true,
+          "b3StarId": "hong_loan",
+          "note": "Hồng Loan (B3 5-chiYear vs 1607 chiYear+1)"
+        },
+        {
+          "id": "thien_tho",
+          "inB3": true,
+          "b3StarId": "thien_tho",
+          "note": "Thiên Thọ (B3 than+year vs 1607 year-branch)"
+        }
+      ],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Wealth/finances; domain aligns with B3 tài_bạch, though 1607 places it at slot 2 rather than B3 slot 9 (clockwise).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=亥(12) vs B3 Mệnh=戌(11).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 2,
+          "day": 15,
+          "hour": 7,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 1,
+          "lunarDay": 14,
+          "hourBranch": 5,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 7,
+          "starBranchZh": "午",
+          "starBranchVi": "Ngọ",
+          "palaceFunctionId": "tai_bach",
+          "menhBranchId": 11,
+          "menhBranchZh": "戌"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 4,
+          "starBranchZh": "卯",
+          "starBranchVi": "Mão",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:tat_ach",
+      "starId": "thien_tho",
+      "palaceId": "tat_ach",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·八疾厄宮",
+      "classicalText": "八疾厄宮：姚異毛刑須帶疾，杖微福壽總無災。",
+      "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "八疾厄宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Illness/affliction; domain aligns with B3 tật_ách, though 1607 Mệnh/palace slot order differs.",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=子(1) vs B3 Mệnh=酉(10).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE",
+        "DO_NOT_MAKE_CERTAIN_MEDICAL_OR_MORTALITY_PREDICTION"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 1,
+          "day": 15,
+          "hour": 7,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 9,
+          "chiIndex": 12,
+          "ganZhiZh": "癸亥",
+          "lunarMonth": 12,
+          "lunarDay": 13,
+          "hourBranch": 5,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 5,
+          "starBranchZh": "辰",
+          "starBranchVi": "Thìn",
+          "palaceFunctionId": "tat_ach",
+          "menhBranchId": 10,
+          "menhBranchZh": "酉"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 3,
+          "starBranchZh": "寅",
+          "starBranchVi": "Dần",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    },
+    {
+      "cell": "thien_tho:thien_di",
+      "starId": "thien_tho",
+      "palaceId": "thien_di",
+      "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+      "chapterOrSection": "卷一·九遷移宮",
+      "classicalText": "九遷移宮：壽出入外方吉利。",
+      "classicalTextSha256": "9a84b140a936cf3a579519d97ec1d0cd7e0ffa8e2e0c75c98c1a76cc4c20ffef",
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "disposition": "PLACEMENT_CONFLICT",
+      "secondaryDispositions": [],
+      "starPlacementMatch": false,
+      "palaceDomainMatch": true,
+      "wanliPalaceLabel": "九遷移宮",
+      "coStarDependencies": [],
+      "dispositionRationale": "Direct placement conflict (1/12 accidental match): Wanli 1607 天壽 (老人星, 陽土) depends solely on birth-year earthly branch (fixChi(chiYearIndex + 3), 4th step backward from 紫微), whereas B3 Thiên Thọ depends on month + hour + year-branch via the Body Palace (fixChi(than + chiYearIndex - 1)). They coincide only when B3 Thân lands in 卯 (1/12 of charts).",
+      "schoolConflictNotes": [
+        "Travel/external affairs; domain aligns with B3 thiên_di, though 1607 places it at slot 9 rather than opposite Mệnh (slot 7).",
+        "1607 Mệnh formula (6 - M - H) vs B3 Mệnh formula (3 + M - H); on positive witness cast, 1607 Mệnh=子(1) vs B3 Mệnh=亥(12).",
+        "SHIBA_FEIXING_PLACEMENT_SYSTEM_DIFFERS_FROM_NANBEIDOU_QUANSHU",
+        "REQUIRES_OWNER_SCHOOL_RECONCILIATION_BEFORE_V3_RUNTIME_ADOPTION",
+        "DO_NOT_SUBSTITUTE_AS_MODERN_TAN_BIEN_OR_UNATTRIBUTED_PROSE"
+      ],
+      "placementWitness": {
+        "mode": "ENGINE_CAST_VS_WANLI_1607_FORMULA",
+        "cast": {
+          "year": 1984,
+          "month": 2,
+          "day": 15,
+          "hour": 5,
+          "gender": 1
+        },
+        "lunarResolved": {
+          "canIndex": 0,
+          "chiIndex": 1,
+          "ganZhiZh": "甲子",
+          "lunarMonth": 1,
+          "lunarDay": 14,
+          "hourBranch": 4,
+          "isLeapMonth": false
+        },
+        "b3EngineResult": {
+          "starBranchId": 6,
+          "starBranchZh": "巳",
+          "starBranchVi": "Tị",
+          "palaceFunctionId": "thien_di",
+          "menhBranchId": 12,
+          "menhBranchZh": "亥"
+        },
+        "wanli1607FormulaResult": {
+          "starBranchId": 4,
+          "starBranchZh": "卯",
+          "starBranchVi": "Mão",
+          "menhBranchId": 1,
+          "menhBranchZh": "子"
+        },
+        "starBranchCoincidesOnWitness": false,
+        "menhBranchCoincidesOnWitness": false
+      }
+    }
+  ],
+  "packageSha256": "94f3ebf1b811f8a9a31fa00e4fdc60f3da893f6582dcd035578060feefb2a6d3"
+}
