@@ -713,21 +713,46 @@ function getStaticD3LayerChecks() {
  * already-validated natal cast, viewDate conversion, and default `buildTemporalEvaluation`
  * across temporal sub-evaluators within a single pipeline call. Never cached across calls.
  */
+function formatNatalKey({ day, month, year, hour, gender }) {
+  return `${year}-${month}-${day}-${hour}-${gender}`;
+}
+
+function formatViewKey({ day, month, year }) {
+  return `${year}-${month}-${day}`;
+}
+
+function canSeedChart(input, chart, digest) {
+  if (!chart || typeof chart !== 'object' || chart.ok !== true || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
+    return false;
+  }
+  if (chart.lunarYearUncertain === true || chart.calendarBoundaryUncertain === true) return false;
+  if (chart.calendar?.certainty !== 'COMPUTED') return false;
+  if (isB3LunarYearUncertain({ day: input.day, month: input.month, year: input.year })) return false;
+  return typeof digest === 'string' && /^[a-f0-9]{64}$/.test(digest) && chartDigest(chart) === digest;
+}
+
 export function createTemporalEvalContext({ input, chart, digest, viewDate = undefined, safeAuthority = undefined } = {}) {
   const handle = Object.freeze({ kind: 'b3-private-temporal-eval-context/1' });
+  const snapInput = input !== undefined ? natalInputKey(input) : null;
+  const seededNatal = snapInput && canSeedChart(snapInput.value, chart, digest) ? snapInput : null;
+  const seededView = viewDate !== undefined ? viewDateInputKey(viewDate) : null;
   const state = {
-    natalRes:
-      input && chart && typeof digest === 'string'
-        ? { ok: true, input, chart, digest }
-        : null,
-    viewDateKey: viewDate ? `${viewDate.year}-${viewDate.month}-${viewDate.day}` : null,
+    natalRes: seededNatal ? { ok: true, input: seededNatal.value, chart, digest } : null,
+    natalKey: seededNatal ? seededNatal.key : null,
+    viewDateKey: seededView ? seededView.key : null,
     viewRes: null,
     evalNatal: null,
+    evalNatalDigest: null,
     tempNatal: null,
+    tempNatalDigest: null,
     safeAuthority,
     defaultEv: null,
+    defaultEvHandle: null,
+    defaultEvViewKey: null,
     defaultEvChecked: false,
     ln1Dated: null,
+    ln1DatedChart: null,
+    ln1DatedViewKey: null,
   };
   TEMPORAL_EVAL_CONTEXTS.set(handle, state);
   return handle;
@@ -737,48 +762,106 @@ function getCtxState(ctxHandle) {
   return ctxHandle && typeof ctxHandle === 'object' ? TEMPORAL_EVAL_CONTEXTS.get(ctxHandle) ?? null : null;
 }
 
+function clearCtxViewDependents(ctxState) {
+  ctxState.defaultEv = null;
+  ctxState.defaultEvHandle = null;
+  ctxState.defaultEvViewKey = null;
+  ctxState.defaultEvChecked = false;
+  ctxState.ln1Dated = null;
+  ctxState.ln1DatedChart = null;
+  ctxState.ln1DatedViewKey = null;
+}
+
+function clearCtxNatalDependents(ctxState) {
+  ctxState.evalNatal = null;
+  ctxState.evalNatalDigest = null;
+  ctxState.tempNatal = null;
+  ctxState.tempNatalDigest = null;
+  clearCtxViewDependents(ctxState);
+}
+
+function natalInputKey(rawInput) {
+  const snap = snapshotData(rawInput, { nodes: 32, depth: 3, keys: 10, string: 64 });
+  if (!snap.ok || !exactKeys(snap.value, ['day', 'month', 'year', 'hour', 'gender'])) return null;
+  const { day, month, year, hour, gender } = snap.value;
+  if (![day, month, year, hour, gender].every(Number.isSafeInteger)) return null;
+  return { key: formatNatalKey(snap.value), value: snap.value };
+}
+
+function viewDateInputKey(rawViewDate) {
+  const snap = snapshotData(rawViewDate, { nodes: 16, depth: 2, keys: 8, string: 64 });
+  if (!snap.ok || !isPlainRecord(snap.value) || !exactKeys(snap.value, ['day', 'month', 'year'])) return null;
+  const { day, month, year } = snap.value;
+  if (![day, month, year].every(Number.isSafeInteger)) return null;
+  return { key: formatViewKey(snap.value), value: snap.value };
+}
+
 function resolveCtxNatal(rawInput, ctxState) {
-  if (ctxState?.natalRes) return ctxState.natalRes;
+  const parsed = ctxState ? natalInputKey(rawInput) : null;
+  if (ctxState?.natalRes?.ok && parsed && parsed.key === ctxState.natalKey) {
+    return ctxState.natalRes;
+  }
   const res = validateNatalInput(rawInput);
-  if (ctxState && res.ok) ctxState.natalRes = res;
+  if (ctxState && res.ok) {
+    const nextKey = formatNatalKey(res.input);
+    if (nextKey !== ctxState.natalKey) {
+      clearCtxNatalDependents(ctxState);
+    }
+    ctxState.natalKey = nextKey;
+    ctxState.natalRes = res;
+  }
   return res;
 }
 
 function resolveCtxView(rawViewDate, ctxState) {
-  if (
-    ctxState?.viewRes &&
-    rawViewDate &&
-    typeof rawViewDate === 'object' &&
-    `${rawViewDate.year}-${rawViewDate.month}-${rawViewDate.day}` === ctxState.viewDateKey
-  ) {
+  const parsed = ctxState ? viewDateInputKey(rawViewDate) : null;
+  if (ctxState?.viewRes?.ok && parsed && parsed.key === ctxState.viewDateKey) {
     return ctxState.viewRes;
   }
   const res = validateViewingDate(rawViewDate);
   if (ctxState && res.ok) {
-    ctxState.viewDateKey = `${res.date.year}-${res.date.month}-${res.date.day}`;
+    const nextKey = formatViewKey(res.date);
+    if (nextKey !== ctxState.viewDateKey) {
+      clearCtxViewDependents(ctxState);
+    }
+    ctxState.viewDateKey = nextKey;
     ctxState.viewRes = res;
   }
   return res;
 }
 
 function resolveCtxEvalNatal(committed, ctxState) {
-  if (ctxState?.evalNatal) return ctxState.evalNatal;
+  if (ctxState?.evalNatal && ctxState.evalNatalDigest === committed.chartDigest) {
+    return ctxState.evalNatal;
+  }
   const res = prepareTemporalEvaluationNatal(committed);
-  if (ctxState && res.valid) ctxState.evalNatal = res;
+  if (ctxState && res.valid) {
+    ctxState.evalNatal = res;
+    ctxState.evalNatalDigest = committed.chartDigest;
+  }
   return res;
 }
 
 function resolveCtxTempNatal(committed, ctxState) {
-  if (ctxState?.tempNatal) return ctxState.tempNatal;
+  if (ctxState?.tempNatal && ctxState.tempNatalDigest === committed.chartDigest) {
+    return ctxState.tempNatal;
+  }
   const res = prepareTemporalNatal(committed);
-  if (ctxState && res.valid) ctxState.tempNatal = res;
+  if (ctxState && res.valid) {
+    ctxState.tempNatal = res;
+    ctxState.tempNatalDigest = committed.chartDigest;
+  }
   return res;
 }
 
 function resolveCtxDefaultEv(evalNatalHandle, viewDate, safeAuthority, ctxState) {
+  const viewKey = formatViewKey(viewDate);
   const sameAuth = ctxState && ctxState.safeAuthority === safeAuthority;
   const sameView =
-    ctxState && `${viewDate.year}-${viewDate.month}-${viewDate.day}` === ctxState.viewDateKey;
+    ctxState &&
+    ctxState.defaultEvHandle === evalNatalHandle &&
+    viewKey === ctxState.defaultEvViewKey &&
+    viewKey === ctxState.viewDateKey;
   if (sameAuth && sameView && ctxState.defaultEv) {
     return { ev: ctxState.defaultEv, datedProblemsOk: ctxState.defaultEvChecked };
   }
@@ -790,22 +873,32 @@ function resolveCtxDefaultEv(evalNatalHandle, viewDate, safeAuthority, ctxState)
   const evOpts = safeAuthority !== undefined ? { authority: safeAuthority } : {};
   const ev = buildTemporalEvaluation(evalNatalHandle, evReq, evOpts);
   const datedProblemsOk = datedEventProblems(ev).length === 0;
-  if (sameAuth && sameView) {
+  if (sameAuth && ctxState && viewKey === ctxState.viewDateKey) {
     ctxState.defaultEv = ev;
+    ctxState.defaultEvHandle = evalNatalHandle;
+    ctxState.defaultEvViewKey = viewKey;
     ctxState.defaultEvChecked = datedProblemsOk;
   }
   return { ev, datedProblemsOk };
 }
 
 function resolveCtxLn1Dated(chart, viewDate, ctxState) {
+  const viewKey = formatViewKey(viewDate);
   const sameView =
-    ctxState && `${viewDate.year}-${viewDate.month}-${viewDate.day}` === ctxState.viewDateKey;
+    ctxState &&
+    ctxState.ln1DatedChart === chart &&
+    viewKey === ctxState.ln1DatedViewKey &&
+    viewKey === ctxState.viewDateKey;
   if (sameView && ctxState.ln1Dated) return ctxState.ln1Dated;
   const res = luuThaiTuePosition(chart, {
     view: { date: viewDate, timezone: 'Asia/Ho_Chi_Minh' },
     conventions: { yearBoundary: 'lunar_new_year' },
   });
-  if (sameView) ctxState.ln1Dated = res;
+  if (ctxState && viewKey === ctxState.viewDateKey) {
+    ctxState.ln1Dated = res;
+    ctxState.ln1DatedChart = chart;
+    ctxState.ln1DatedViewKey = viewKey;
+  }
   return res;
 }
 
@@ -816,6 +909,8 @@ function resolveCtxLn1Dated(chart, viewDate, ctxState) {
 export function getContextTemporalEvaluation(ctxHandle, viewDate, safeAuthority = undefined) {
   const ctxState = getCtxState(ctxHandle);
   if (!ctxState || !ctxState.natalRes) return null;
+  const viewRes = resolveCtxView(viewDate, ctxState);
+  if (!viewRes.ok) return null;
   const committed = {
     input: ctxState.natalRes.input,
     chartDigest: ctxState.natalRes.digest,
@@ -823,10 +918,7 @@ export function getContextTemporalEvaluation(ctxHandle, viewDate, safeAuthority 
   };
   const evalNatal = resolveCtxEvalNatal(committed, ctxState);
   if (!evalNatal.valid) return null;
-  if (ctxState.viewDateKey === null && viewDate) {
-    ctxState.viewDateKey = `${viewDate.year}-${viewDate.month}-${viewDate.day}`;
-  }
-  return resolveCtxDefaultEv(evalNatal.handle, viewDate, safeAuthority, ctxState);
+  return resolveCtxDefaultEv(evalNatal.handle, viewRes.date, safeAuthority, ctxState);
 }
 
 /**
