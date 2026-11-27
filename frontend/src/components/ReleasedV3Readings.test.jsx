@@ -38,6 +38,19 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(screen.queryByText(UNDETERMINED_NOTE)).not.toBeInTheDocument();
   });
 
+  it('keeps long source-supported context and qualifiers visible in full', () => {
+    const longRelation = 'SYN_PHAM_VI_CHUA_THONG_NHAT '.repeat(120).trim();
+    const content = { ...first(), relationNoticeVi: longRelation };
+    const { container } = render(<ReleasedV3Readings interpretations={[content]} starName="Phá Quân" palaceName="Mệnh" />);
+    const article = container.querySelector('.released-v3-reading');
+    expect(within(article).getByText(content.paragraphs[0])).toBeVisible();
+    expect(within(article).getByText(content.conditionVi)).toBeVisible();
+    expect(within(article).getByText(content.exclusionVi)).toBeVisible();
+    expect(within(article).getByText(content.cautionVi)).toBeVisible();
+    expect(article.querySelector('.released-v3-attribution')).toHaveTextContent(content.attributionVi);
+    expect(article.querySelector('.released-v3-relation')).toHaveTextContent(longRelation);
+    expect(article.querySelector('.released-v3-relation')).toBeVisible();
+  });
   it('renders the real committed released Vũ Khúc x Mệnh item with its named co-hosts under Vũ Khúc / Mệnh', () => {
     const real = committedReleased.find(c => c.publicContent.starId === 'vu_khuc' && c.publicContent.palace === 'menh' && c.publicContent.cohostStarIds.includes('hoa_tinh'));
     expect(real).toBeDefined();

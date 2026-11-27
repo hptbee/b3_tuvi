@@ -3,7 +3,7 @@
   .released-v3-readings { min-width: 0; line-height: 1.7; overflow-wrap: anywhere; }
   .released-v3-readings > h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
   .released-v3-context { margin: 0 0 .5rem; color: var(--muted, #5b6660); font-size: var(--text-meta, .875rem); }
-  .released-v3-reading { border-top: 1px solid var(--line, #e0d8c7); padding-top: var(--space-4, 1rem); margin-top: var(--space-4, 1rem); }
+  .released-v3-reading { max-width: var(--reading-max, 68ch); border-top: 1px solid var(--line, #e0d8c7); padding-top: var(--space-4, 1rem); margin-top: var(--space-4, 1rem); }
   .released-v3-reading-title { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin: 0 0 .75rem; font-size: 1rem; font-weight: 400; }
   .released-v3-position { color: var(--muted, #5b6660); font-size: var(--text-label, .8125rem); font-weight: 600; }
   .released-v3-reading .contextual-polarity { display: inline-block; border: 1px solid var(--line-strong, #958870); border-radius: var(--radius-sm, 6px); padding: .1rem .45rem; font-size: .85rem; font-weight: 600; }
