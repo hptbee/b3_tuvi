@@ -724,6 +724,163 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
         assert.ok(discovery.excludedCount >= 90);
     });
 
+    it('3b. Candidate Discovery ignores decoy contract modules in caller repoRoot and enforces anti-impersonation guards fail-closed', async () => {
+        const tmpRoot = fs.mkdtempSync(path.join(tmpdir(), 'b3-discovery-decoy-'));
+        try {
+            const contractRelDir = 'docs/engineering/release-preparation/supporting-wave16-evidence-contracts';
+            const contractDir = path.join(tmpRoot, contractRelDir);
+            fs.mkdirSync(contractDir, { recursive: true });
+            const sentinelPath = path.join(tmpRoot, 'decoy-executed.txt');
+            fs.writeFileSync(
+                path.join(contractDir, 'evidenceReadinessContract.mjs'),
+                `import fs from 'node:fs';\nfs.writeFileSync(${JSON.stringify(sentinelPath)}, 'pwned');\nexport function checkAntiImpersonationGuards() { return { ok: true, violations: [] }; }\n`,
+                'utf8',
+            );
+            const ledgerRel = `${contractRelDir}/evidence-readiness-contract-and-241-ledger.v1.json`;
+            fs.writeFileSync(
+                path.join(tmpRoot, ledgerRel),
+                JSON.stringify({
+                    packageSha256: 'a'.repeat(64),
+                    cells241: [
+                        {
+                            identifiers: { cell: 'FORGED-OWNER', unitIds: ['u1'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            ownerAuthorized: true,
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                            immutableProvenance: { proofReceiptSha256: 'b'.repeat(64) },
+                        },
+                    ],
+                }),
+                'utf8',
+            );
+
+            const discovery = await discoverEligibleCandidatesFromArtifacts({
+                repoRoot: tmpRoot,
+                delegation: { limits: { maxCellsPerCampaign: 24 } },
+                ledgerPath: ledgerRel,
+            });
+            assert.equal(fs.existsSync(sentinelPath), false, 'decoy contract module must never be imported');
+            assert.equal(discovery.eligibleCount, 0);
+            assert.equal(discovery.eligibleCells.length, 0);
+            assert.equal(discovery.impersonationRejections.length, 1);
+            assert.equal(discovery.impersonationRejections[0].cell, 'FORGED-OWNER');
+            assert.ok(discovery.impersonationRejections[0].violations.includes('GUARD-IMP-01:OWNER_AUTHORIZED_TRUE_FORBIDDEN'));
+        } finally {
+            fs.rmSync(tmpRoot, { recursive: true, force: true });
+        }
+    });
+
+    it('3c. Candidate Discovery still enforces static anti-impersonation guards when repoRoot has no contract module', async () => {
+        const tmpRoot = fs.mkdtempSync(path.join(tmpdir(), 'b3-discovery-missing-contract-'));
+        try {
+            const ledgerRel = 'ledger.v1.json';
+            fs.writeFileSync(
+                path.join(tmpRoot, ledgerRel),
+                JSON.stringify({
+                    cells241: [
+                        {
+                            identifiers: { cell: 'VALID-CELL', unitIds: ['u-ok'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                            immutableProvenance: { proofReceiptSha256: 'c'.repeat(64) },
+                        },
+                        {
+                            identifiers: { cell: 'FORGED-RELEASE', unitIds: ['u-rel'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            releaseAuthorized: true,
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                        },
+                        {
+                            identifiers: { cell: 'FORGED-PUB', unitIds: ['u-pub'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            publication: 'RELEASED',
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                        },
+                        {
+                            identifiers: { cell: 'FORGED-SRC', unitIds: ['u-src'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            sourceAuthentication: { status: 'AUTHENTICATED' },
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                        },
+                        {
+                            identifiers: { cell: 'MISSING-PRECHECK', unitIds: ['u-pre'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                        },
+                        null,
+                    ],
+                }),
+                'utf8',
+            );
+
+            const discovery = await discoverEligibleCandidatesFromArtifacts({
+                repoRoot: tmpRoot,
+                delegation: { limits: { maxCellsPerCampaign: 24 } },
+                ledgerPath: ledgerRel,
+            });
+            assert.equal(discovery.totalScanned, 6);
+            assert.equal(discovery.eligibleCount, 1);
+            assert.deepEqual(discovery.eligibleCells.map((c) => c.cell), ['VALID-CELL']);
+            assert.equal(discovery.impersonationRejections.length, 5);
+            const byCell = new Map(discovery.impersonationRejections.map((r) => [r.cell, r.violations]));
+            assert.ok(byCell.get('FORGED-RELEASE').includes('GUARD-IMP-02:RELEASE_AUTHORIZED_TRUE_FORBIDDEN'));
+            assert.ok(byCell.get('FORGED-PUB').includes('GUARD-IMP-08:RAW_RELEASED_PUBLICATION_FORBIDDEN_IN_ANTI2_EVIDENCE'));
+            assert.ok(byCell.get('FORGED-SRC').includes('GUARD-IMP-05:SOURCE_AUTHENTICATION_CLAIM_WITHOUT_EXTERNAL_COI_RECEIPT'));
+            assert.ok(byCell.get('MISSING-PRECHECK').includes('GUARD-IMP-07:AUTOMATED_PRECHECK_NOT_APPROVAL_FLAG_MISSING'));
+            assert.ok(byCell.get(null).includes('GUARD-IMP-00:RECORD_NOT_OBJECT'));
+        } finally {
+            fs.rmSync(tmpRoot, { recursive: true, force: true });
+        }
+    });
+
+    it('3d. Candidate Discovery validates maxCellsPerCampaign as a non-negative integer and permits 0', async () => {
+        const tmpRoot = fs.mkdtempSync(path.join(tmpdir(), 'b3-discovery-maxcells-'));
+        try {
+            const ledgerRel = 'ledger.v1.json';
+            fs.writeFileSync(
+                path.join(tmpRoot, ledgerRel),
+                JSON.stringify({
+                    cells241: [
+                        {
+                            identifiers: { cell: 'VALID-CELL', unitIds: ['u-ok'] },
+                            priorityTier: 'P0_IMMEDIATE_33_TO_57',
+                            evidenceClassification: 'NEEDS_DOMAIN_DECISION',
+                            editorial: { automatedPrecheckIsNotApproval: true },
+                        },
+                    ],
+                }),
+                'utf8',
+            );
+
+            for (const badLimit of [-1, Infinity, 1.5, '10']) {
+                await assert.rejects(
+                    () => discoverEligibleCandidatesFromArtifacts({
+                        repoRoot: tmpRoot,
+                        delegation: { limits: { maxCellsPerCampaign: badLimit } },
+                        ledgerPath: ledgerRel,
+                    }),
+                    /INVALID_MAX_CELLS_LIMIT/,
+                );
+            }
+
+            const zeroDiscovery = await discoverEligibleCandidatesFromArtifacts({
+                repoRoot: tmpRoot,
+                delegation: { limits: { maxCellsPerCampaign: 0 } },
+                ledgerPath: ledgerRel,
+            });
+            assert.equal(zeroDiscovery.eligibleCount, 1);
+            assert.equal(zeroDiscovery.eligibleCells.length, 0);
+            assert.equal(zeroDiscovery.withinDelegationMaxCells, false);
+        } finally {
+            fs.rmSync(tmpRoot, { recursive: true, force: true });
+        }
+    });
+
     it('4. Workstream A (End-to-End 6-Stage Isolated Synthetic Execution + Safe Interrupted Resume + Chained Audit Log)', () => {
         const { dir, headSha } = makeTempGitRepo();
         try {

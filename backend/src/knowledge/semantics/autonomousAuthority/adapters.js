@@ -1,4 +1,5 @@
 import { verifyAuditReceiptBytes } from './auditChain.js';
+import { checkAntiImpersonationGuards } from './evidenceGuards.js';
 // Authenticated production execution adapters & risk-sensitive B3 governance compatibility
 // for Autonomous Authority (Wave 19 Hardened — Workstreams A & B).
 // Fail-closed by default. Never treats synthetic test authorization or no-op callbacks as production authority.
@@ -88,18 +89,11 @@ export const CANONICAL_PRIVILEGED_PROTECTED_PATHS = Object.freeze([
     '.b3/',
 ]);
 
-const CANONICAL_EVIDENCE_CONTRACT_REL =
-    'docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidenceReadinessContract.mjs';
-
 const CANONICAL_ADAPTER_BRAND = Symbol('B3_CANONICAL_PRODUCTION_ADAPTER');
 const SHA40_RE = /^[0-9a-f]{40}$/;
 
 function lfSha256(text) {
     return createHash('sha256').update(String(text).replace(/\r\n/g, '\n'), 'utf8').digest('hex');
-}
-
-function readLfSha256(absPath) {
-    return lfSha256(readFileSync(absPath, 'utf8'));
 }
 
 function normalizeRelPath(p) {
@@ -1025,7 +1019,8 @@ function inspectSyntheticPrContext(repoRoot, expectedHeadSha, expectedBranch, ac
 
 /**
  * Workstream B3: Consumes Anti 2's Evidence-Readiness Contract & 241-cell ledger.
- * Pins contractModulePath strictly to the canonical repo path (forbids untrusted dynamic imports!).
+ * Uses a static protected import of `checkAntiImpersonationGuards` from `./evidenceGuards.js`
+ * (never dynamically importing executable code from caller-supplied `repoRoot`).
  */
 export async function discoverEligibleCandidatesFromArtifacts({
     repoRoot,
@@ -1033,32 +1028,32 @@ export async function discoverEligibleCandidatesFromArtifacts({
     ledgerPath = 'docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidence-readiness-contract-and-241-ledger.v1.json',
 } = {}) {
     const { absTarget: absLedger } = assertSafeSubpath(repoRoot, ledgerPath, 'LEDGER_PATH');
-    const { absTarget: absContract } = assertSafeSubpath(repoRoot, CANONICAL_EVIDENCE_CONTRACT_REL, 'CONTRACT_MODULE_PATH');
     if (!existsSync(absLedger)) {
         throw new Error(`CANDIDATE_LEDGER_MISSING: ${ledgerPath}`);
     }
-    const ledger = JSON.parse(readFileSync(absLedger, 'utf8'));
-    const ledgerFileSha256 = readLfSha256(absLedger);
-
-    let contractMod = null;
-    if (existsSync(absContract)) {
-        const modUrl = new URL(`file:///${absContract.replace(/\\/g, '/')}`);
-        contractMod = await import(modUrl.href);
-    }
+    const rawLedger = readFileSync(absLedger, 'utf8');
+    const ledger = JSON.parse(rawLedger);
+    const ledgerFileSha256 = lfSha256(rawLedger);
 
     const cells = Array.isArray(ledger.cells241) ? ledger.cells241 : [];
-    const maxCells = delegation?.limits?.maxCellsPerCampaign ?? 24;
+    const rawMaxCells = delegation?.limits?.maxCellsPerCampaign;
+    if (rawMaxCells !== undefined && (!Number.isInteger(rawMaxCells) || rawMaxCells < 0)) {
+        throw new Error(`INVALID_MAX_CELLS_LIMIT: ${String(rawMaxCells)}`);
+    }
+    const maxCells = rawMaxCells ?? 24;
     const eligible = [];
     const excluded = [];
     const impersonationRejections = [];
 
     for (const rec of cells) {
-        if (contractMod?.checkAntiImpersonationGuards) {
-            const guardViolations = contractMod.checkAntiImpersonationGuards(rec);
-            if (Array.isArray(guardViolations) && guardViolations.length > 0) {
-                impersonationRejections.push({ cell: rec?.identifiers?.cell ?? null, violations: guardViolations });
-                continue;
-            }
+        const guardResult = checkAntiImpersonationGuards(rec);
+        const guardViolations = Array.isArray(guardResult?.violations) ? guardResult.violations : [];
+        if (guardResult?.ok !== true || guardViolations.length > 0) {
+            impersonationRejections.push({
+                cell: rec?.identifiers?.cell ?? null,
+                violations: guardViolations.length > 0 ? guardViolations : ['GUARD-IMP-INVALID-RESULT'],
+            });
+            continue;
         }
         const cellId = rec?.identifiers?.cell ?? '';
         const tier = rec?.priorityTier ?? '';
