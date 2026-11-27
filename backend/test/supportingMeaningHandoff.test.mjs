@@ -21,10 +21,11 @@ const inputs=readSupportingInputs(root),effective=JSON.parse(inputs.packet),deri
 const NO_DECISION={reasons:['AI_NO_DECISION'],checks:{integrity:true,regression:true,aiVerification:false}};
 const CLAIM_KEYS=['nameVi','nameHan','aliases','classification','attributes','themes','conditions','limitationsVi','excludedScopes','gaps','sourceCorrections'];
 const revisionChain=id=>Object.values(inputs.revisions).flatMap(t=>JSON.parse(t).revisions).filter(r=>r.starId===id);
-// The review bundle as it was built for the handoff record before any decision or revision.
+// The review bundle as it was built for the handoff record before any decision, revision, or later reviewer-profile template updates.
 function historicalBundle(id){
     const b=buildBundle('supporting',id,{root}),r=packet.records.find(r=>r.starId===id);
-    return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
+    const historicalProfilePrompt='<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>';
+    return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest,profileId:historicalProfilePrompt}};
 }
 
 test('the safe handoff binds exact existing meaning/editorial/source versions, not a new interpretation',()=>{

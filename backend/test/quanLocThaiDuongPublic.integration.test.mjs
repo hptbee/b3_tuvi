@@ -1,7 +1,5 @@
-// End-to-end behaviour of P2:thai_duong:quan_loc:1 through the real public route, with real engine casts and the committed release (no
-// synthetic records, no ledger or approval written). Its text was revised after release (the source disclosure no longer states the rights status,
-// wording polish), so its digest changed: the approval of the old digest is stale (AI_DIGEST_MISMATCH) and the record is withheld, serving nothing,
-// until a fresh review of the new digest is recorded. Witness casts come from the frozen Quan Lộc units packet.
+// End-to-end behaviour of P2:thai_duong:quan_loc:1 (released under r2 + REVISIONS-30 V3-QA-10) through the real public route, with
+// real engine casts and the committed release. Witness casts come from the frozen Quan Lộc r2/batch-1 packets.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +12,7 @@ import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const UNIT='P2:thai_duong:quan_loc:1',SELECTION=Object.freeze({starId:'thai_duong',palaceId:'quan_loc'});
-const packet=JSON.parse(fs.readFileSync(root+'docs/knowledge/research/v3-p2-quan-loc-units/quan-loc-units.json','utf8'));
+const packet=JSON.parse(fs.readFileSync(root+'docs/engineering/release-preparation/quan-loc-thai-duong-r2-units/quan-loc-thai-duong-units-r2.json','utf8'));
 const witness=role=>packet.units.find(u=>u.unitId===UNIT).witnesses.find(w=>w.role===role).cast;
 const records=JSON.parse(readV3Inputs().packet).records;
 const record=records.find(r=>r.starId===tokenOf(UNIT));
@@ -39,38 +37,43 @@ async function host(t){
  };
 }
 
-test('five Quan Lộc batch-1 units are withheld (thai_duong:1 has no decision for its revised digest); the Thất Sát:2 / Liêm Trinh:2 pair is released',()=>{
+test('four blocked Quan Lộc batch-1 units remain withheld; Thái Dương:1 (REVISIONS-30 V3-QA-10) and the Thất Sát:2 / Liêm Trinh:2 pair are released',()=>{
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
- for(const id of [UNIT,'P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
- for(const id of ['P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'])assert.equal(state(id),'released',id);
- // The stale approval of the pre-revision digest was removed from this unmerged branch: no decision is on file for the revised digest.
+ for(const id of ['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ for(const id of [UNIT,'P2:that_sat:quan_loc:2','P2:liem_trinh:quan_loc:2'])assert.equal(state(id),'released',id);
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8')),entry=ledger.entries.find(e=>e.starId===tokenOf(UNIT));
  assert.equal(entry.contentDigest,record.contentDigest);
- assert.equal(entry.aiVerification.length,0);
- assert.deepEqual(Object.keys(art.candidates.find(c=>c.candidateId===tokenOf(UNIT))).sort(),['candidateId','publication'],'a withheld candidate carries no public content');
+ assert.equal(entry.aiVerification.at(-1).decision,'approved');
+ assert.equal(entry.aiVerification.at(-1).reviewedDigest,record.contentDigest);
+ const cand=art.candidates.find(c=>c.candidateId===tokenOf(UNIT));
+ assert.equal(cand.contentDigest,record.contentDigest);
+ assert.equal(cand.publicContent.relationNoticeVi,record.publicContent.relationNoticeVi);
 });
 
-test('real POST /api/released-interpretations/v3: Thái Dương + Thái Âm in Quan Lộc serves nothing while the revised text awaits re-review; other charts serve nothing too',async t=>{
+test('real POST /api/released-interpretations/v3: Thái Dương + Thái Âm in Quan Lộc serves the released V3-QA-10 reading; negative/uncertain charts serve nothing',async t=>{
  const post=await host(t);
  for(const role of ['positive_a','positive_b']){
   const palace=normalizedChartOf({...witness(role),name:''}).palaces.find(p=>p.functionId==='quan_loc');
   assert.ok([2,8].includes(palace.branchId),`${role}: Quan Lộc is Sửu or Mùi`);
   assert.deepEqual(palace.stars.map(s=>s.starId).filter(s=>['thai_duong','thai_am'].includes(s)).sort(),['thai_am','thai_duong']);
   const {res,dto}=await post(witness(role));
-  assert.equal(res.status,200,role);assert.notEqual(dto.availability,'released',role);assert.equal(dto.selection.starId,'thai_duong');
-  assert.deepEqual(dto.interpretations,[],role);
+  assert.equal(res.status,200,role);assert.equal(dto.availability,'released',role);assert.equal(dto.selection.starId,'thai_duong');
+  assert.equal(dto.interpretations.length,1,role);
+  const [item]=dto.interpretations;
+  assert.equal(item.starId,'thai_duong');assert.equal(item.palace,'quan_loc');assert.equal(item.applicability,'APPLIES');
+  assert.deepEqual(item.paragraphs,record.publicContent.paragraphs);
  }
  for(const role of ['negative_host_only','negative_cohost_opposite','negative_host_absent']){
   const {res,dto}=await post(witness(role));
-  assert.equal(res.status,200,role);assert.deepEqual(dto.interpretations,[],role);assert.notEqual(dto.availability,'released',role);
+  assert.equal(res.status,200,role);assert.deepEqual(dto.interpretations,[],role);
  }
- // An uncertain birth boundary never serves the natal reading (and no record is released for this cell now).
+ // An uncertain birth boundary never serves the natal reading.
  const uncertain=await post(witness('uncertain'));
- assert.notEqual(uncertain.dto.availability,'released');assert.deepEqual(uncertain.dto.interpretations,[]);// the cell has no released record now, so it is not even evaluated
+ assert.deepEqual(uncertain.dto.interpretations,[]);
  // The co-host's own Quan Lộc selection serves nothing (its Thái Âm record is withheld).
  const cohost=await post(witness('positive_a'),{starId:'thai_am',palaceId:'quan_loc'});
- assert.deepEqual(cohost.dto.interpretations,[]);assert.notEqual(cohost.dto.availability,'released');
+ assert.deepEqual(cohost.dto.interpretations,[]);
  // This chart has no Thất Sát / Liêm Trinh pair in Quan Lộc, so those released readings are not served on it.
  for(const starId of ['that_sat','liem_trinh']){const o=await post(witness('positive_a'),{starId,palaceId:'quan_loc'});assert.deepEqual(o.dto.interpretations,[]);}
 });
