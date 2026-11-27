@@ -2,8 +2,10 @@
 // Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
 // Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve, relative } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { closeSync, constants, fstatSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
+import { verifyAuditReceiptBytes } from './auditChain.js';
+import { dirname, isAbsolute, relative, resolve, win32 } from 'node:path';
 import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
 import { CONTRACTS, specOf } from '../domainContracts/contracts.js';
 import {
@@ -31,6 +33,80 @@ import {
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
+
+export const AUDIT_MAX_RECEIPTS = 4096;
+export const AUDIT_MAX_RECEIPT_BYTES = 4 * 1024 * 1024;
+export const AUDIT_MAX_TOTAL_BYTES = 32 * 1024 * 1024;
+
+export function assertAuditCapacity(count, existingBytes, candidateBytes) {
+    if (count >= AUDIT_MAX_RECEIPTS || candidateBytes > AUDIT_MAX_RECEIPT_BYTES ||
+        existingBytes + candidateBytes > AUDIT_MAX_TOTAL_BYTES) throw new Error('AUDIT_CHAIN_LIMIT_EXCEEDED');
+}
+
+// Audit files never belong inside code, authority, release, or Git metadata.
+// This is a conservative writer boundary, not an authority or release decision.
+const AUDIT_PROTECTED_PATHS = Object.freeze([
+    ...FORBIDDEN_TOUCH_PREFIXES,
+    ...Object.values(STAGE_FORBIDDEN_PATHS).flat(),
+    'backend/src/knowledge/v3Release/', 'backend/src/knowledge/stars/aiReleasePolicy.js',
+    'backend/src/knowledge/semantics/domainContracts/', 'backend/src/knowledge/semantics/autonomousAuthority/',
+    'scripts/trust/', 'docs/planning/adoption/', 'docs/knowledge/releases/',
+    'docs/tuvi/RELEASE_GOVERNANCE_V2.md', 'docs/tuvi/INTERPRETATION_EDITORIAL_POLICY.md', '.github/', '.b3/',
+]);
+
+function assertAuditRelativePath(relDir) {
+    if (typeof relDir !== 'string' || !relDir.trim() || isAbsolute(relDir) || win32.isAbsolute(relDir) ||
+        /[<>:"|?*\x00-\x1f]/.test(relDir)) throw new Error('AUDIT_WRITE_DIR_INVALID');
+    const parts = relDir.replace(/\\/g, '/').split('/');
+    if (parts.some((part) => !part || part === '.' || part.includes('..') || /[. ]$/.test(part) ||
+        /^\.git$/i.test(part) || /^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])[ ]*(?:\.|$)/i.test(part))) {
+        throw new Error('AUDIT_WRITE_DIR_INVALID');
+    }
+    return parts.join('/');
+}
+
+function assertAuditAllowedPath(rel) {
+    const norm = rel.replace(/\\/g, '/').toLowerCase();
+    if (!norm || norm.startsWith('../') || isAbsolute(norm) || norm.split('/').some((part) => part === '.git')) {
+        throw new Error('AUDIT_WRITE_FORBIDDEN_PATH');
+    }
+    for (const protectedPath of AUDIT_PROTECTED_PATHS) {
+        const base = protectedPath.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+        if (norm === base || norm.startsWith(`${base}/`)) throw new Error('AUDIT_WRITE_FORBIDDEN_PATH');
+    }
+}
+
+function inspectAuditPath(root, target, realRoot) {
+    let rootStat;
+    let currentRealRoot;
+    try { rootStat = lstatSync(root); currentRealRoot = realpathSync(root); } catch { throw new Error('AUDIT_WRITE_ROOT_INVALID'); }
+    if (rootStat.isSymbolicLink() || !rootStat.isDirectory() || currentRealRoot !== realRoot) {
+        throw new Error('AUDIT_WRITE_ROOT_INVALID');
+    }
+    let probe = target;
+    let nearest = null;
+    while (probe !== root && probe !== dirname(probe)) {
+        try {
+            const stat = lstatSync(probe);
+            if (stat.isSymbolicLink()) throw new Error('AUDIT_WRITE_SYMLINK_FORBIDDEN');
+            if (probe !== target && !stat.isDirectory()) throw new Error('AUDIT_WRITE_PARENT_INVALID');
+            if (!nearest) nearest = probe;
+        } catch (err) {
+            if (err?.code !== 'ENOENT') {
+                if (String(err?.message ?? '').startsWith('AUDIT_WRITE_')) throw err;
+                throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+            }
+        }
+        probe = dirname(probe);
+    }
+    // Resolve existing ancestor spellings (e.g. Windows 8.3 aliases) before
+    // applying the same protected-path rules to the eventual destination.
+    nearest ??= root;
+    let realTarget;
+    try { realTarget = resolve(realpathSync(nearest), relative(nearest, target)); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
+    const canonicalRel = relative(realRoot, realTarget);
+    assertAuditAllowedPath(canonicalRel);
+}
 
 export const EXECUTOR_CAPABILITIES = Object.freeze([
     '1_DISCOVERY',
@@ -143,15 +219,15 @@ export function verifySourceAndDomainReadiness({ delegation, repoState, actionRe
         });
     }
 
-    const rightsGateCleared = repoState?.gates?.rightsGateCleared !== false && !actionRequest?.unresolvedRightsGate;
-    const sourceExpertVerified = repoState?.gates?.expertVerified !== false && actionRequest?.expertVerified !== false;
+    const rightsGateCleared = repoState?.gates?.rightsGateCleared === true && !actionRequest?.unresolvedRightsGate;
+    const sourceExpertVerified = repoState?.gates?.expertVerified === true && actionRequest?.expertVerified !== false;
 
     return deepFreeze({
         v2GenesisSha256: V2_GENESIS_SHA256,
         contractReadiness,
         rightsGateCleared,
         sourceExpertVerified,
-        ready: contractReadiness.every((r) => r.registeredInContractsJs && r.contractDigestMatchesCanonical) && rightsGateCleared && sourceExpertVerified,
+        ready: contractReadiness.length > 0 && contractReadiness.every((r) => r.registeredInContractsJs && r.contractDigestMatchesCanonical) && rightsGateCleared && sourceExpertVerified,
     });
 }
 
@@ -310,6 +386,9 @@ export function buildAppendOnlyAuditArtifact({
     writeAudit = false,
     repoRoot = null,
 }) {
+    if (writeAudit === true && (typeof previousAuditDigest !== 'string' || !SHA256_RE.test(previousAuditDigest))) {
+        throw new Error('AUDIT_CHAIN_PREDECESSOR_INVALID');
+    }
     const delegationDigest = isObj(delegation) ? canonicalDigest(delegation) : null;
     const verifierReceiptDigest = isObj(receipts?.independentVerifier) ? canonicalDigest(receipts.independentVerifier) : null;
     const editorialReceiptDigest = isObj(receipts?.editorialReview) ? canonicalDigest(receipts.editorialReview) : null;
@@ -345,23 +424,101 @@ export function buildAppendOnlyAuditArtifact({
         if (typeof repoRoot !== 'string' || !repoRoot.trim()) {
             throw new Error('AUDIT_WRITE_REPO_ROOT_REQUIRED');
         }
-        const relDir = delegation?.auditAndRollback?.appendOnlyAuditDir;
-        if (typeof relDir !== 'string' || !relDir.trim() || relDir.includes('..') || relDir.startsWith('/')) {
-            throw new Error('AUDIT_WRITE_DIR_INVALID');
-        }
+        const relDir = assertAuditRelativePath(delegation?.auditAndRollback?.appendOnlyAuditDir);
         const safeStage = String(decision.stage ?? 'UNKNOWN_STAGE').replace(/[^A-Z0-9_-]/gi, '_');
         const fileName = `${safeStage}-${receiptDigest.slice(0, 16)}.audit.v1.json`;
         const absRoot = resolve(repoRoot);
         const absFile = resolve(absRoot, relDir, fileName);
         const relCheck = relative(absRoot, absFile).replace(/\\/g, '/');
-        if (relCheck.startsWith('..') || FORBIDDEN_TOUCH_PREFIXES.some((p) => relCheck.startsWith(p))) {
-            throw new Error(`AUDIT_WRITE_FORBIDDEN_PATH: ${relCheck}`);
+        assertAuditAllowedPath(relCheck);
+        let realRoot;
+        try { realRoot = realpathSync(absRoot); } catch { throw new Error('AUDIT_WRITE_ROOT_INVALID'); }
+        inspectAuditPath(absRoot, absFile, realRoot);
+        try { mkdirSync(dirname(absFile), { recursive: true }); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
+        inspectAuditPath(absRoot, absFile, realRoot);
+        const serialized = `${JSON.stringify(artifact, null, 2)}\n`;
+        const auditDirPath = dirname(absFile);
+        const lockPath = resolve(auditDirPath, '.audit-chain.lock');
+        let lockFd;
+        try {
+            lockFd = openSync(lockPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+            writeFileSync(lockFd, `${process.pid}\n`, 'utf8');
+        } catch (err) {
+            if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_LOCK_CONTENTION');
+            throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+        } finally {
+            if (lockFd !== undefined) {
+                try { closeSync(lockFd); } catch {}
+            }
         }
-        if (existsSync(absFile)) {
-            throw new Error(`AUDIT_WRITE_APPEND_ONLY_VIOLATION: ${relCheck} already exists`);
+        try {
+            const names = readdirSync(auditDirPath).filter((name) => name.endsWith('.audit.v1.json'));
+            assertAuditCapacity(names.length, 0, Buffer.byteLength(serialized));
+            let existingBytes = 0;
+            for (const name of names) {
+                const stat = lstatSync(resolve(auditDirPath, name));
+                if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink > 1 || stat.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                existingBytes += stat.size;
+            }
+            assertAuditCapacity(names.length, existingBytes, Buffer.byteLength(serialized));
+            if (!nonEmptyStr(delegation?.delegationId) || !nonEmptyStr(decision?.delegationId) || delegation.delegationId !== decision.delegationId) {
+                throw new Error('AUDIT_DELEGATION_MISMATCH');
+            }
+            let readBytes = 0;
+            const files = names.map((name) => {
+                const file = resolve(auditDirPath, name);
+                const before = lstatSync(file);
+                if (!before.isFile() || before.isSymbolicLink() || before.nlink > 1 || before.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                readBytes += before.size;
+                assertAuditCapacity(names.length, readBytes, Buffer.byteLength(serialized));
+                const fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+                try {
+                    const st = fstatSync(fd);
+                    if (!st.isFile() || st.nlink > 1 || st.dev !== before.dev || st.ino !== before.ino || st.size !== before.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                    const bytes = Buffer.allocUnsafe(st.size + 1);
+                    let length = 0;
+                    while (length < bytes.length) {
+                        const n = readSync(fd, bytes, length, bytes.length - length, null);
+                        if (!n) break;
+                        length += n;
+                    }
+                    if (length !== st.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                    return { name, bytes: bytes.subarray(0, length) };
+                } finally { closeSync(fd); }
+            });
+            assertAuditCapacity(files.length, files.reduce((sum, entry) => sum + entry.bytes.length, 0), Buffer.byteLength(serialized));
+            const chain = verifyAuditReceiptBytes(files, delegation.delegationId);
+            if (!chain.valid || chain.headAuditDigest !== artifact.previousAuditDigest) throw new Error('AUDIT_CHAIN_PREDECESSOR_MISMATCH');
+            if (!verifyAuditReceiptBytes([...files, { name: fileName, bytes: Buffer.from(serialized) }], delegation.delegationId).valid) throw new Error('AUDIT_CHAIN_CANDIDATE_INVALID');
+            const tmpPath = resolve(auditDirPath, `.audit-tmp-${process.pid}-${randomBytes(8).toString('hex')}.partial`);
+            let fd;
+            let tmpCreated = false;
+            try {
+                // Write and fsync a non-.audit.v1.json temp file, then atomically linkSync
+                // without overwriting any existing receipt (EEXIST fails closed).
+                fd = openSync(tmpPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+                tmpCreated = true;
+                writeFileSync(fd, serialized, 'utf8');
+                fsyncSync(fd);
+                closeSync(fd);
+                fd = undefined;
+                linkSync(tmpPath, absFile);
+                unlinkSync(tmpPath);
+                tmpCreated = false;
+            } catch (err) {
+                if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_APPEND_ONLY_VIOLATION');
+                throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+            } finally {
+                if (fd !== undefined) {
+                    try { closeSync(fd); } catch {}
+                }
+                if (tmpCreated) {
+                    try { unlinkSync(tmpPath); } catch {}
+                }
+            }
+        } finally {
+            try { unlinkSync(lockPath); } catch {}
         }
-        mkdirSync(dirname(absFile), { recursive: true });
-        writeFileSync(absFile, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
     }
 
     return artifact;

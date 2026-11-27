@@ -26,6 +26,20 @@ import {
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nonEmptyStr = (v) => typeof v === 'string' && v.trim().length > 0;
 
+// The recursive scanners and canonical serializer require an acyclic input graph.
+function hasCyclicInput(value, active = new WeakSet(), visited = new WeakSet()) {
+    if (value === null || typeof value !== 'object') return false;
+    if (active.has(value)) return true;
+    if (visited.has(value)) return false;
+    active.add(value);
+    for (const child of Object.values(value)) {
+        if (hasCyclicInput(child, active, visited)) return true;
+    }
+    active.delete(value);
+    visited.add(value);
+    return false;
+}
+
 export const FORBIDDEN_TOUCH_PREFIXES = Object.freeze([
     'backend/src/routes/',
     'backend/src/app.js',
@@ -186,6 +200,13 @@ export function evaluateAutonomousAction(options) {
 
     const { delegation, revocations, actionRequest, repoState, receipts, nowIso } = options;
 
+    try {
+        if (hasCyclicInput(options)) throw new TypeError('cyclic input');
+    } catch {
+        addHardBlock('POLICY_INPUT_INVALID', 'Policy inputs must be acyclic and readable');
+        return finalizeDecision({ hardBlocks, ownerRequired, stage: null, delegationId: null, nowIso: null, targetHeadSha: null, verifiedBaseSha: null });
+    }
+
     // 1. Prompt-injection scan across all inputs (Attack 11)
     const injectionFindings = [
         ...detectPromptInjection(delegation, '$.delegation'),
@@ -285,23 +306,31 @@ export function evaluateAutonomousAction(options) {
                 `Delegation ${del.delegationId} is not pinned in the trusted base registry`,
             );
         }
-        if (Array.isArray(repoState.pinnedDelegationDigests)) {
-            const delDigest = repoState.delegationDigest ?? canonicalDigest(del);
-            if (!repoState.pinnedDelegationDigests.includes(delDigest)) {
-                addHardBlock(
-                    'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS',
-                    `Delegation digest ${delDigest} is not present in repoState.pinnedDelegationDigests`,
-                );
-            }
+        const pins = repoState.pinnedDelegationDigests;
+        const plainPins = isObj(pins) && (Object.getPrototypeOf(pins) === Object.prototype || Object.getPrototypeOf(pins) === null);
+        const pin = plainPins && typeof del.delegationId === 'string' && Object.hasOwn(pins, del.delegationId)
+            ? pins[del.delegationId] : null;
+        let digest = null;
+        try {
+            if (delValidation.valid) digest = canonicalDigest(del);
+        } catch {
+            // Malformed input must not cause a digest check to be skipped.
         }
-        if (
-            Array.isArray(repoState.trustedOwnerCommitShas) &&
-            typeof del.owner?.recordedCommitSha === 'string' &&
-            !repoState.trustedOwnerCommitShas.includes(del.owner.recordedCommitSha)
-        ) {
+        if (typeof pin !== 'string' || !SHA256_RE.test(pin) || digest === null || pin !== digest) {
             addHardBlock(
-                'FORGED_OWNER_APPROVAL',
-                `owner.recordedCommitSha ${del.owner.recordedCommitSha} is not an authenticated Owner decision commit on trusted main`,
+                'DELEGATION_DIGEST_NOT_IN_TRUSTED_PINS',
+                `Delegation ${String(del.delegationId)} does not match its trusted digest pin`,
+            );
+        }
+        if (del.status === DELEGATION_STATUS.ACTIVE && (
+            !Array.isArray(repoState.trustedOwnerCommitShas) ||
+            typeof del.owner?.recordedCommitSha !== 'string' ||
+            !COMMIT40_RE.test(del.owner.recordedCommitSha) ||
+            !repoState.trustedOwnerCommitShas.includes(del.owner.recordedCommitSha)
+        )) {
+            addHardBlock(
+                'OWNER_AUTHORIZATION_UNVERIFIED',
+                'The active delegation has no verified Owner authorization in the supplied registry',
             );
         }
         if (Array.isArray(repoState.activeDelegations)) {
@@ -760,9 +789,16 @@ export function evaluateAutonomousAction(options) {
         addHardBlock('FAILING_QUALITY_OR_RELEASE_GATE', 'Missing mandatory gates object in strict live mode');
     }
 
+    // Unknown source or rights status cannot authorize a public release. These
+    // flags alone are not proof of independently authenticated evidence.
+    if (actionRequest?.stage === 'PUBLIC_RELEASE' &&
+        (repoState?.gates?.rightsGateCleared !== true || repoState?.gates?.expertVerified !== true)) {
+        addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', 'Public release requires explicit source and rights gate status');
+    }
+
     // 15. Bounded Scope, Exclusions & Limits -> OWNER_REQUIRED (or HARD_BLOCK if attempting forced release/bypass)
     if (isObj(actionRequest)) {
-        const forceBypass = actionRequest.forceBypassScope === true || actionRequest.stage === 'PUBLIC_RELEASE' && actionRequest.allowOwnerEscalation !== true && (actionRequest.unresolvedRightsGate || actionRequest.expertVerified === false);
+        const forceBypass = actionRequest.forceBypassScope === true || actionRequest.stage === 'PUBLIC_RELEASE' && (actionRequest.unresolvedRightsGate || actionRequest.expertVerified === false);
         if (forceBypass) {
             addHardBlock('UNRESOLVED_RIGHTS_OR_SOURCE_GATE', 'Cannot execute PUBLIC_RELEASE with unresolved rights gate or expertVerified: false');
         }
