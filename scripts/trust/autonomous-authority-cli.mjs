@@ -205,6 +205,8 @@ export function executeCli(argv) {
                     delegationPinnedOnTrustedBase: trustedRepoState.delegationPinnedOnTrustedBase,
                     trustedOwnerCommitCount: trustedRepoState.trustedOwnerCommitShas.length,
                     remoteRepositoryVerified: trustedRepoState.remoteRepositoryVerified,
+                    canonicalRemoteUrlMatches: trustedRepoState.canonicalRemoteUrlMatches,
+                    remoteIdentityStatus: trustedRepoState.remoteIdentityStatus,
                     policyAudit: {
                         riskTier: policyAudit.riskTier,
                         ownerEscalationRequired: policyAudit.ownerEscalationRequired,
@@ -244,6 +246,8 @@ export function executeCli(argv) {
                     evaluatedAt: liveClockIso,
                     repository: trustedRepoState.repository,
                     remoteRepositoryVerified: trustedRepoState.remoteRepositoryVerified,
+                    canonicalRemoteUrlMatches: trustedRepoState.canonicalRemoteUrlMatches,
+                    remoteIdentityStatus: trustedRepoState.remoteIdentityStatus,
                     currentHeadSha: trustedRepoState.currentHeadSha,
                     currentMainSha: trustedRepoState.currentMainSha,
                     acceptedBaseSha: trustedRepoState.acceptedBaseSha,
