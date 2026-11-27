@@ -1,0 +1,478 @@
+{
+  "schema": "b3.research-wave24.formations-gaps-and-parity/1",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "d2Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false,
+    "scoring": "NONE",
+    "netting": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false
+  },
+  "upstreamHandoffPin": {
+    "relativePath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+    "packageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+    "d01ProofReceiptSha256": "1d1349c8ac454f906bec1ec02ea72bd45c68a6cacbd85a89e8438e79657d7a32",
+    "verified": true,
+    "gapMatrixCount": 24,
+    "upstreamGapClassificationCounts": {
+      "IMPLEMENTED": 11,
+      "PARTIAL": 8,
+      "DUPLICATED": 3,
+      "MISSING": 2
+    },
+    "wave24DispositionCounts": {
+      "REMEDIATED_PARTIAL": 8,
+      "CONSOLIDATED_DUPLICATE": 3,
+      "IMPLEMENTED_MISSING": 2,
+      "REGRESSION_VERIFIED_IMPLEMENTED": 11
+    },
+    "actionableSpecsCount": 14,
+    "validatedAstCount": 42,
+    "verifiedWitnessCount": 30
+  },
+  "gapMatrixReconciliation24": [
+    {
+      "gapId": "GAP-WM22-01",
+      "wm22Ref": "WM22-01",
+      "combinationId": "combo_01",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B01",
+      "specId": "A3-SPEC-WM22-01",
+      "canonicalEvaluator": "evaluateWm22Combo01TuPhu",
+      "countsInCanonical63Via": "MODELED_V3_CATALOG"
+    },
+    {
+      "gapId": "GAP-WM22-02",
+      "wm22Ref": "WM22-02",
+      "combinationId": "combo_03",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B02",
+      "specId": "A3-SPEC-WM22-02",
+      "canonicalEvaluator": "evaluateWm22Combo03CoNguyetDongLuong",
+      "countsInCanonical63Via": "MODELED_V3_CATALOG"
+    },
+    {
+      "gapId": "GAP-WM22-03",
+      "wm22Ref": "WM22-03",
+      "combinationId": "combo_13 / combo_14",
+      "upstreamClassification": "DUPLICATED",
+      "wave24Disposition": "CONSOLIDATED_DUPLICATE",
+      "workstreamItem": "C01",
+      "specId": "A3-SPEC-WM22-03",
+      "canonicalEvaluator": "evaluateWm22HoaLinhThamCanonical",
+      "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-04",
+      "wm22Ref": "WM22-04",
+      "combinationId": "combo_10",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B03",
+      "specId": "A3-SPEC-WM22-04",
+      "canonicalEvaluator": "evaluateWm22Combo10NhatChieuLoiMon",
+      "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-05",
+      "wm22Ref": "WM22-05",
+      "combinationId": "combo_09",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B04",
+      "specId": "A3-SPEC-WM22-05",
+      "canonicalEvaluator": "evaluateWm22Combo09NguyetLangThienMon",
+      "countsInCanonical63Via": "MODELED_V3_CATALOG"
+    },
+    {
+      "gapId": "GAP-WM22-06",
+      "wm22Ref": "WM22-06",
+      "combinationId": "combo_15",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": "A3-SPEC-WM22-06",
+      "canonicalEvaluator": "evaluateWave12Formation(WF12-06)",
+      "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-07",
+      "wm22Ref": "WM22-07",
+      "combinationId": "combo_22",
+      "upstreamClassification": "DUPLICATED",
+      "wave24Disposition": "CONSOLIDATED_DUPLICATE",
+      "workstreamItem": "C02",
+      "specId": "A3-SPEC-WM22-07",
+      "canonicalEvaluator": "evaluateWm22Combo22ThienTuongFlankCanonical",
+      "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-08",
+      "wm22Ref": "WM22-08",
+      "combinationId": "combo_18 + combo_25",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B05",
+      "specId": "A3-SPEC-WM22-08",
+      "canonicalEvaluator": "evaluateWm22CoexistenceCombo18And25",
+      "countsInCanonical63Via": "MODELED_V3_CATALOG"
+    },
+    {
+      "gapId": "GAP-WM22-09",
+      "wm22Ref": "WM22-09",
+      "combinationId": "combo_11 (Thất Sát Triều Đẩu) / combo_04 (WF12-02 Sát Phá Tham overlap)",
+      "upstreamClassification": "DUPLICATED",
+      "wave24Disposition": "CONSOLIDATED_DUPLICATE",
+      "workstreamItem": "C03",
+      "specId": "A3-SPEC-WM22-09",
+      "canonicalEvaluator": "evaluateWm22ThatSatVsSatPhaThamCanonical",
+      "countsInCanonical63Via": "MODELED_V3_CATALOG_AND_WAVE12_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-10",
+      "wm22Ref": "WM22-10",
+      "combinationId": "combo_32 / combo_23 / combo_63",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B06",
+      "specId": "A3-SPEC-WM22-10",
+      "canonicalEvaluator": "evaluateWm22VoChinhDieuCanonical",
+      "countsInCanonical63Via": "MODELED_V3_AND_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-WM22-11",
+      "wm22Ref": "WM22-11",
+      "combinationId": "menh_than_phuc_di_ext",
+      "upstreamClassification": "MISSING",
+      "wave24Disposition": "IMPLEMENTED_MISSING",
+      "workstreamItem": "C04",
+      "specId": "A3-SPEC-WM22-11",
+      "canonicalEvaluator": "evaluateWm22MenhThanPhucDiExt",
+      "countsInCanonical63Via": "NON_63_AUXILIARY_INTERACTION"
+    },
+    {
+      "gapId": "GAP-WM22-12",
+      "wm22Ref": "WM22-12",
+      "combinationId": "combo_41b + multi_coexistence_d7",
+      "upstreamClassification": "MISSING",
+      "wave24Disposition": "IMPLEMENTED_MISSING",
+      "workstreamItem": "C05",
+      "specId": "A3-SPEC-WM22-12",
+      "canonicalEvaluator": "evaluateWm22Combo41bTemporalCoexistence",
+      "countsInCanonical63Via": "SUB_VARIANT_OF_COMBO_41_AND_D7_GATED"
+    },
+    {
+      "gapId": "GAP-W16-01",
+      "wm22Ref": null,
+      "combinationId": "combo_17",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-01)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-02",
+      "wm22Ref": null,
+      "combinationId": "combo_23",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-02)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-03",
+      "wm22Ref": null,
+      "combinationId": "combo_35",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-03)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-04",
+      "wm22Ref": null,
+      "combinationId": "combo_37",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-04)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-05",
+      "wm22Ref": "WM22-12 (combo_41b)",
+      "combinationId": "combo_41 (combo_41a / combo_41b)",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B07",
+      "specId": "A3-W16-COMBO41-SPLIT",
+      "canonicalEvaluator": "evaluateCombo41SplitFormations",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-06",
+      "wm22Ref": null,
+      "combinationId": "combo_45",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-06)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-07",
+      "wm22Ref": null,
+      "combinationId": "combo_46",
+      "upstreamClassification": "PARTIAL",
+      "wave24Disposition": "REMEDIATED_PARTIAL",
+      "workstreamItem": "B08",
+      "specId": "A3-W16-COMBO46-PARITY",
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-07)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-08",
+      "wm22Ref": null,
+      "combinationId": "combo_47",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-08)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-09",
+      "wm22Ref": null,
+      "combinationId": "combo_50",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-09)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-10",
+      "wm22Ref": null,
+      "combinationId": "combo_62",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave16Formation(WF16-10)",
+      "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE"
+    },
+    {
+      "gapId": "GAP-W16-11",
+      "wm22Ref": null,
+      "combinationId": "combo_21",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C06",
+      "specId": null,
+      "canonicalEvaluator": "evaluateWave24Combo21Consumption",
+      "countsInCanonical63Via": "TEMPORALLY_DEPENDENT_D7"
+    },
+    {
+      "gapId": "GAP-W16-12",
+      "wm22Ref": null,
+      "combinationId": "combo_31, combo_42, combo_51, combo_52",
+      "upstreamClassification": "IMPLEMENTED",
+      "wave24Disposition": "REGRESSION_VERIFIED_IMPLEMENTED",
+      "workstreamItem": "C07",
+      "specId": null,
+      "canonicalEvaluator": "verifyTrungChau63CatalogDisposition",
+      "countsInCanonical63Via": "CATALOG_REMAPPED_OR_DEPRECATED"
+    }
+  ],
+  "mathematicalInvariantsSummary": {
+    "allElevenPassed": true,
+    "b01LocTonKinhDaExclusion": true,
+    "b03MaoThaiDuongThienLuongCohost": true,
+    "b04HoiThaiAmSoleOppCo": true,
+    "b05NhiHopBranchSumMod3": true,
+    "b06VcdZeroDoubleEmpty": true,
+    "b07Combo41SplitProofs": {
+      "passed": true,
+      "duongHoaTuMoTotal": 60,
+      "axisKhongOrKiepForced": 60,
+      "hostCleanWithoutKhongKiep": 30,
+      "maKinhSamePalaceCount": 0,
+      "kinhNgoStems": [
+        "Bính",
+        "Mậu"
+      ]
+    },
+    "b08Combo46OppositeTrineAlgebra": {
+      "passed": true,
+      "oppositeImpliesTrineTwin": true,
+      "daLaAtNgoStems": 0
+    },
+    "c01ThinTuatSoleVsSuuMuiCohost": true,
+    "c02PhuRingDirectedWrapAround": true,
+    "c03TuongSatZeroOverlap": true,
+    "c04TaPhuThanImpossibleConjunction": {
+      "passed": true,
+      "totalChartsChecked": 518400,
+      "taPhuInThanTptcWhenRestrictedCount": 0
+    }
+  },
+  "workstreamBVerification": {
+    "B01_combo_01": {
+      "passed": true,
+      "establishmentState": "THANH_CACH",
+      "breakerState": "PHA_CACH_BROKEN",
+      "restorationClosedD3State": "UNRESOLVED",
+      "restorationProbeState": "CUU_GIAI_RESTORED",
+      "bothKeptOnRestoration": true
+    },
+    "B02_combo_03": {
+      "passed": true,
+      "unassignedGateState": "UNRESOLVED",
+      "assignedEstablishmentState": "THANH_CACH",
+      "stabilizerActive": true,
+      "assignedTargetHoaKyBreakerState": "PHA_CACH_BROKEN"
+    },
+    "B03_combo_10": {
+      "passed": true,
+      "dayUpgradedState": "THANH_CACH",
+      "strictNightBoundaryState": "UNRESOLVED",
+      "civilNightBreakerState": "PHA_CACH_BROKEN",
+      "upgraderOverridesBreaker": false
+    },
+    "B04_combo_09": {
+      "passed": true,
+      "strictHoiHour22State": "UNRESOLVED",
+      "civilNightProfileState": "CUU_GIAI_RESTORED",
+      "civilDayBreakerState": "PHA_CACH_BROKEN",
+      "timezoneSubstitutionRejected": true
+    },
+    "B05_combo_18_25": {
+      "passed": true,
+      "combo18WitnessState": "THANH_CACH",
+      "combo25WitnessState": "PHA_CACH_BROKEN",
+      "simultaneousCoexistenceActive": true,
+      "sharedWitnessFactsCount": 1,
+      "deduplicatedClaimsCount": 3
+    },
+    "B06_vo_chinh_dieu": {
+      "passed": true,
+      "establishmentState": "THANH_CACH",
+      "sp01ClosedState": "UNRESOLVED",
+      "borrowedStarsMutateOccupancy": false
+    },
+    "B07_combo_41_split": {
+      "passed": true,
+      "zeroKeyCollision": true,
+      "combo41aPositiveState": "THANH_CACH",
+      "combo41aHostBreakerState": "PHA_CACH_BROKEN",
+      "combo41bPositiveState": "THANH_CACH",
+      "combo41bHoaKyBreakerState": "PHA_CACH_BROKEN"
+    },
+    "B08_combo_46_parity": {
+      "passed": true,
+      "rootCauseSummary": "WF16-07 procedural evaluator at wave16FormationsExt.js L3378 checked kinh_duong/da_la only on coHostPalace.stars (at=\"target\"), diverging from embedded 49-node astProfiles[0].breakingConditions.ast (at=\"tam_phuong_tu_chinh\") and WS1:367 (午戌之地，巨門羊陀沖破); additionally evaluateTreeV3Ext at evaluateExt.js L909 capped guardSafePlainData at maxNodes=256 JSON nodes (< ~340 JSON nodes of a valid 49-AST-node tree). Both fixed.",
+      "geometriesVerified": {
+        "samePalace": {
+          "geometry": "SAME_PALACE",
+          "wave16State": "PHA_CACH",
+          "parity": true
+        },
+        "trineOnly": {
+          "geometry": "TRINE_ONLY",
+          "wave16State": "PHA_CACH",
+          "parity": true,
+          "targetOnlyDiverges": true
+        },
+        "oppositeAndTrine": {
+          "geometry": "OPPOSITE_AND_TRINE",
+          "wave16State": "PHA_CACH",
+          "parity": true,
+          "targetOnlyDiverges": true
+        },
+        "outsideTptc": {
+          "geometry": "OUTSIDE_TPTC",
+          "wave16State": "DAC_CACH",
+          "parity": true
+        },
+        "noCohost": {
+          "geometry": "NO_COHOST",
+          "wave16State": "KHONG_THANH_CACH",
+          "parity": true
+        }
+      }
+    }
+  },
+  "workstreamCVerification": {
+    "C01_combo_13_14": {
+      "passed": true,
+      "thinTuatTransformState": "BIEN_CACH",
+      "thinTuatBreakerReversionState": "PHA_CACH_BROKEN",
+      "duplicateProceduralPathEliminated": true
+    },
+    "C02_combo_22": {
+      "passed": true,
+      "taiAmGiapAnState": "THANH_CACH",
+      "hinhKyWithCoResidentLocTonState": "CUU_GIAI_RESTORED",
+      "bothKept": true
+    },
+    "C03_combo_11_vs_04": {
+      "passed": true,
+      "doctrinesCollapsed": false,
+      "combo11EstablishmentState": "THANH_CACH",
+      "combo11Rst01ContainmentState": "CUU_GIAI_RESTORED"
+    },
+    "C04_menh_than_phuc_di": {
+      "passed": true,
+      "thanPhucState": "THANH_CACH",
+      "thanDiState": "THANH_CACH"
+    },
+    "C05_combo_41b_d7_coexistence": {
+      "passed": true,
+      "temporalState": "UNRESOLVED",
+      "natalCombo41bState": "THANH_CACH",
+      "datedEventPredictionEmitted": false
+    },
+    "C06_combo_21_d7_prototype": {
+      "passed": true,
+      "defaultState": "UNRESOLVED",
+      "simulationState": "UNRESOLVED",
+      "adverseEventInterpretationEmitted": false
+    },
+    "C07_catalog_partition_and_isolation": {
+      "passed": true,
+      "canonical63Formula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
+      "extendedEvaluatedCount": 22,
+      "countsInflatedByAliases": false,
+      "publicPrivateIsolation": {
+        "nonEmptyPublicTreesVerified": true,
+        "backendViolationCount": 0,
+        "frontendViolationCount": 0,
+        "passed": true
+      }
+    }
+  },
+  "allChecksPassed": true,
+  "packageSha256": "8ab829e533212fcf019e7585b2678088393e04907bf9a4f356eca0ab58b922f5"
+}
