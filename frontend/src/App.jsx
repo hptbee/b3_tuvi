@@ -154,7 +154,7 @@ function App() {
         <NavLink to="/kien-thuc">Kiến thức</NavLink>
         <NavLink to="/tai-lieu">Tài liệu</NavLink>
       </nav>
-      <Link className="nav-cta" to="/la-so">Lập lá số <span aria-hidden="true">→</span></Link>
+      <NavLink className="nav-cta" to="/la-so" end>Lập lá số <span aria-hidden="true">→</span></NavLink>
     </header>
     <div className="app-workspace">
       <main id="main-content" className="app-main"><Routes>

@@ -36,6 +36,22 @@ describe('keyboard: app shell', () => {
     expect(seen).toEqual(expected);
   });
 
+  it.each([
+    ['/', true, false],
+    ['/la-so', false, true],
+    ['/la-so?day=15&month=6&year=1990&hour=8&gender=1', false, true],
+    ['/than-so-hoc', false, false]
+  ])('identifies the actual current page on %s', async (path, homeCurrent, chartCurrent) => {
+    start(path);
+    if (path.includes('?day=')) await screen.findByTestId('rendered-chart');
+    const header = screen.getByRole('banner');
+    const home = within(header).getByRole('link', { name: 'Tử Vi', exact: true });
+    const chart = within(header).getByRole('link', { name: 'Lập lá số', exact: true });
+    if (homeCurrent) expect(home).toHaveAttribute('aria-current', 'page');
+    else expect(home).not.toHaveAttribute('aria-current');
+    if (chartCurrent) expect(chart).toHaveAttribute('aria-current', 'page');
+    else expect(chart).not.toHaveAttribute('aria-current');
+  });
   it('the skip link target is the focusable-by-fragment main landmark', () => {
     start('/tai-lieu');
     const skip = screen.getAllByRole('link', { name: 'Đến nội dung chính' })[0];
