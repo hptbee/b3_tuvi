@@ -71,6 +71,7 @@ import {
     evaluateDaiVanAndTrangSinhProfileWithContext,
     evaluateTieuVanAndLuuTinhOverlayWithContext,
     evaluateTrungChauThreePlateOverlayWithContext,
+    evaluateMultiPlatePhiTinhInteractions,
     validateTemporalPhiTinhAuthority,
 } from '../phiTinh/index.js';
 
@@ -1982,7 +1983,7 @@ function resolveSafeBirthAndViewDates(chart, opts) {
     return { ok: true, hasSafeBirth: true, birthInput, viewDate, nominalAge };
 }
 
-function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, rawCapability, opts, preflightTemporal = null) {
+function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, rawCapability, opts, preflightTemporal = null, includeMultiPlateDiagnostic = false) {
     const canIndex = chart?.lunar?.canIndex;
     const palaceStems = canIndex != null
         ? resolvePalaceStems(canIndex, chart)
@@ -2122,6 +2123,14 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
             daiVanAndTrangSinh,
             tieuVanAndLuuTinh,
             trungChauThreePlate,
+              ...(includeMultiPlateDiagnostic ? {
+                  multiPlateDiagnostic: evaluateMultiPlatePhiTinhInteractions(
+                      chart,
+                      temporalContext.hasSafeBirth && temporalContext.viewDate
+                          ? { viewDate: temporalContext.viewDate, ...(temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : {}) }
+                          : null,
+                  ),
+              } : {}),
         },
     });
 }
@@ -2582,6 +2591,12 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     }
     const safeOpts = optSnap.value;
 
+    const diagnosticOption = safeOpts.includeMultiPlateDiagnostic;
+    if (diagnosticOption !== undefined && typeof diagnosticOption !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeMultiPlateDiagnostic = diagnosticOption === true;
+
     if (chart === null || typeof chart !== 'object' || Array.isArray(chart) || types.isProxy(chart)) {
         return buildEmptyFailClosedReport({ reasonCode: 'INVALID_CHART' });
     }
@@ -2669,7 +2684,7 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     // Execute Layer 1..4 on immutable snapshot
     const layer1 = evaluateLayer1NatalAndGeometry(safeChart, schoolProfileInfo, chartDigest);
     const layer2 = evaluateLayer2TrungChauAndFormations(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability);
-    const layer3 = evaluateLayer3PhiTinhAndTemporal(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability, safeOpts, temporalPreflight);
+    const layer3 = evaluateLayer3PhiTinhAndTemporal(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability, safeOpts, temporalPreflight, includeMultiPlateDiagnostic);
     const layer4Bundle = evaluateLayer4EvidenceIntegration({
         chart: safeChart,
         chartDigest,
@@ -2723,11 +2738,14 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     );
     const allLayersOk = Boolean(
         layer1.ok && layer2.ok && layer3.ok && layer4Bundle.layer4.ok && temporalPointersOk
+        && (!includeMultiPlateDiagnostic || layer3.temporalPointers.multiPlateDiagnostic?.ok === true)
     );
     const derivedFailureReason = allLayersOk
         ? null
         : (
-            layer3.temporalPointers?.trungChauThreePlate?.reasonCode
+            (includeMultiPlateDiagnostic && layer3.temporalPointers.multiPlateDiagnostic?.ok === false
+                ? layer3.temporalPointers.multiPlateDiagnostic.reasonCode : null)
+            ?? layer3.temporalPointers?.trungChauThreePlate?.reasonCode
             ?? layer3.temporalPointers?.tieuVanAndLuuTinh?.reasonCode
             ?? layer3.temporalPointers?.daiVanAndTrangSinh?.reasonCode
             ?? layer3.phiHoa?.graph?.reasonCode

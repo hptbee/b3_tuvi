@@ -49,7 +49,7 @@ import {
   buildTemporalEvaluation,
   datedEventProblems,
 } from '../../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
-import { resolvePalaceStems, identifyLaiNhanCung } from '../phiTinh/index.js';
+import { resolvePalaceStems, identifyLaiNhanCung, evaluateMultiPlatePhiTinhInteractions } from '../phiTinh/index.js';
 import {
   TEMPORAL_THREE_PLATE_SCHEMA,
   TRUNG_CHAU_THREE_PLATE_SCHOOL_MODE,
@@ -490,6 +490,7 @@ const ALLOWED_PILOT_OPTION_KEYS = new Set([
   'schoolMode',
   'lane',
   'simulateD7Ln1InV2Lane',
+  'includeMultiPlateDiagnostic',
   'activateTemporal',
 ]);
 
@@ -565,6 +566,9 @@ function extractPilotOptions(rawOptions = undefined) {
   }
   const safeOpts = snap.value;
 
+  if (safeOpts.includeMultiPlateDiagnostic !== undefined && typeof safeOpts.includeMultiPlateDiagnostic !== 'boolean') {
+    return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+  }
   if (safeOpts.nominalAge !== undefined) {
     if (!Number.isSafeInteger(safeOpts.nominalAge) || safeOpts.nominalAge < 1 || safeOpts.nominalAge > 120) {
       return { ok: false, reasonCode: 'INVALID_NOMINAL_AGE' };
@@ -1696,12 +1700,34 @@ export function evaluateTemporalPilotOnChartWithContext(
       ? 'EVALUATED_PRE_DAI_HAN_WITHHELD'
       : 'EVALUATED_INERT_WITHHELD';
 
+  // The shared output audit forbids scoring keys even when null.
+  let multiPlateDiagnostic;
+  if (optsRes.options.includeMultiPlateDiagnostic === true) {
+    const requestedAge = optsRes.options.nominalAge ?? queryRes.nominalAge;
+    const rawDiagnostic = evaluateMultiPlatePhiTinhInteractions(chart, {
+      viewDate,
+      ...(requestedAge !== undefined ? { nominalAge: requestedAge } : {}),
+    });
+    const allowedKeys = [
+      'ok', 'status', 'reasonCode', 'schemaVersion', 'publication', 'editorialRelease',
+      'interpretationAllowed', 'publicExposure', 'temporalActivation',
+      'definitePersonalPredictionsAllowed', 'netting', 'winner', 'decisionOutcome',
+      'sourceAuthentication', 'rights', 'plates', 'referenceSchool',
+      'songKyOverlaps', 'songLocOverlaps', 'tuHoaTriggerChains', 'crossSchoolComparison',
+    ];
+    multiPlateDiagnostic = Object.fromEntries(allowedKeys
+      .filter((key) => Object.hasOwn(rawDiagnostic, key))
+      .map((key) => [key, rawDiagnostic[key]]));
+  }
+
   const result = deepFreeze({
     ok: true,
     schemaVersion: TEMPORAL_PILOT_VERSION,
     temporalThreePlateSchema: TEMPORAL_THREE_PLATE_SCHEMA,
-    status: overallStatus,
-    reasonCode: queryRes.yearUncertain ? stage3Res.stage.reasonCode : null,
+    status: multiPlateDiagnostic?.ok === false ? 'UNRESOLVED' : overallStatus,
+    reasonCode: multiPlateDiagnostic?.ok === false
+      ? multiPlateDiagnostic.reasonCode
+      : queryRes.yearUncertain ? stage3Res.stage.reasonCode : null,
     ...TEMPORAL_PILOT_GOVERNANCE_LOCKS,
     presentation: PRESENTATION_LOCK,
     d5BorrowingHold: D5_BORROWING_HOLD,
@@ -1724,6 +1750,7 @@ export function evaluateTemporalPilotOnChartWithContext(
     luuNienPointer: stage3Res.stage,
     profileTransformations: stage4Res.stage,
     unresolvedBoundaries: stage5,
+    ...(multiPlateDiagnostic !== undefined ? { multiPlateDiagnostic } : {}),
   });
 
   const audit = auditTemporalThreePlateOutput(result);

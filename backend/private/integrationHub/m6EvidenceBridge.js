@@ -40,6 +40,7 @@ import { TRUSTED_FORMATION_DEFINITIONS } from '../../src/knowledge/semantics/for
 import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import { auditTemporalThreePlateOutput } from '../phiTinh/temporalAndThreePlate.js';
 import {
     activeDecisions,
     decisionLanes,
@@ -83,6 +84,7 @@ import {
     buildPhiHoaGraph,
     analyzePhiHoaStructuralRelations,
     evaluateD3NatalGuardVector,
+    evaluateMultiPlatePhiTinhInteractions,
 } from '../phiTinh/index.js';
 
 import {
@@ -155,6 +157,7 @@ const ALLOWED_BRIDGE_OPTION_KEYS = Object.freeze(new Set([
     'formationEvaluator',
     'm6RuntimeHandle',
     'releasedSynthesis',
+    'multiPlateObservation',
     'schoolProfileId',
     'authorityCapability',
     'authority',
@@ -429,6 +432,7 @@ function extractBridgeOptions(rawOptions) {
     let formationEvaluator = null;
     let m6RuntimeHandle = null;
     let releasedSynthesis = null;
+    let multiPlateObservation;
     const hubOptions = {};
     const spoofSet = new Set();
 
@@ -460,6 +464,15 @@ function extractBridgeOptions(rawOptions) {
             m6RuntimeHandle = prop.value;
         } else if (key === 'releasedSynthesis') {
             releasedSynthesis = prop.value;
+        } else if (key === 'multiPlateObservation') {
+            const snap = snapshotData(prop.value, { nodes: 16, depth: 3, keys: 8, string: 64 });
+            const value = snap.ok ? snap.value : null;
+            if (!isPlainRecord(value) || Object.keys(value).length !== 1 || !Object.hasOwn(value, 'viewDate')
+                || !isPlainRecord(value.viewDate) || Object.keys(value.viewDate).length !== 3
+                || !['day', 'month', 'year'].every((k) => Object.hasOwn(value.viewDate, k) && Number.isSafeInteger(value.viewDate[k]))) {
+                return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+            }
+            multiPlateObservation = value;
         } else if (
             key === 'schoolProfileId'
             || key === 'authorityCapability'
@@ -488,6 +501,7 @@ function extractBridgeOptions(rawOptions) {
         formationEvaluator,
         m6RuntimeHandle,
         releasedSynthesis,
+        multiPlateObservation,
         hubOptions,
         spoofFlags: [...spoofSet].sort(),
     };
@@ -1414,7 +1428,7 @@ function buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection) {
     });
 }
 
-function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId, liveV3AuthoritySync = null) {
+function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileId, liveV3AuthoritySync = null, multiPlateObservation = undefined) {
     const envelope = {
         envelopeId: 'EXPERIMENTAL_STRUCTURAL_ENVELOPE',
         schema: INTEGRATION_HUB_VERSION,
@@ -1461,6 +1475,7 @@ function buildExperimentalStructuralEnvelope(hubResult, extWave4, schoolProfileI
             laiNhan: extWave4.laiNhan,
             graph: extWave4.phiHoaGraph,
             structuralRelations: extWave4.phiHoaRelations,
+            ...(multiPlateObservation !== undefined ? { multiPlateObservation } : {}),
             d3NatalGuard: extWave4.d3NatalGuard,
             d3NatalStatus: hubResult.authorityContext.d3Natal,
             d3NonNatalStatus: 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED',
@@ -2463,6 +2478,43 @@ export function propagateUnknowns(bridgeReport) {
     });
 }
 
+// A diagnostic must never enter any depth of the released payload.
+function containsMultiPlateObservation(value) {
+    const snap = snapshotData(value, { nodes: 200000, depth: 48, keys: 2048, string: 65536 });
+    if (!snap.ok) return true; // Unknown, hostile or oversized payload fails isolation.
+    const pending = [snap.value];
+    while (pending.length) {
+        const node = pending.pop();
+        if (!node || typeof node !== 'object') continue;
+        for (const [key, child] of Object.entries(node)) {
+            if (key === 'multiPlateObservation') return true;
+            pending.push(child);
+        }
+    }
+    return false;
+}
+
+function multiPlateLocksValid(diagnostic) {
+    const snap = snapshotData(diagnostic, { nodes: 32768, depth: 20, keys: 512, string: 8192 });
+    if (!snap.ok || !auditTemporalThreePlateOutput(snap.value).ok) return false;
+    const expected = {
+        publication: 'WITHHELD', editorialRelease: 'WITHHELD', interpretationAllowed: false,
+        publicExposure: false, definitePersonalPredictionsAllowed: false,
+        sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED',
+        temporalActivation: 'BLOCKED_UNADOPTED', winner: null, netting: false,
+    };
+    const pending = [snap.value];
+    while (pending.length) {
+        const node = pending.pop();
+        if (!node || typeof node !== 'object') continue;
+        for (const [key, value] of Object.entries(node)) {
+            if (Object.hasOwn(expected, key) && value !== expected[key]) return false;
+            pending.push(value);
+        }
+    }
+    return Object.entries(expected).every(([key, value]) => Object.hasOwn(snap.value, key) && snap.value[key] === value);
+}
+
 // ---- Envelope Isolation Verifier ----
 
 /**
@@ -2523,11 +2575,14 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         if (!syn || syn.schema !== RELEASED_SYNTHESIS_SCHEMA || syn.ok !== true) {
             violations.push('INVALID_RELEASED_SYNTHESIS_PAYLOAD');
         } else {
-            const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations'];
+            const forbiddenExperimentalKeys = ['formationsV3Ext', 'trungChau60', 'phiTinh', 'formationParity', 'extendedFormations', 'multiPlateObservation'];
             for (const k of forbiddenExperimentalKeys) {
                 if (Object.hasOwn(syn, k) || (syn.wholeChart && Object.hasOwn(syn.wholeChart, k))) {
                     violations.push(`EXPERIMENTAL_KEY_LEAKED_INTO_RELEASED_SYNTHESIS:${k}`);
                 }
+            }
+            if (containsMultiPlateObservation(syn)) {
+                violations.push('MULTI_PLATE_OBSERVATION_LEAKED_INTO_RELEASED_SYNTHESIS');
             }
             // Verify every served unit in releasedSynthesis has kind === 'RELEASED_UNIT' and non-mutated paragraphs
             for (const p of syn.palaces ?? []) {
@@ -2578,6 +2633,16 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
         }
         if (expEnv.phiTinh?.d3NonNatalStatus !== 'BLOCKED_D3_NON_NATAL_NOT_ADOPTED') {
             violations.push('EXPERIMENTAL_PHI_TINH_D3_NON_NATAL_NOT_BLOCKED');
+        }
+        const observation = expEnv.phiTinh?.multiPlateObservation;
+        if (observation !== undefined) {
+            const d = observation?.diagnostic;
+            if (observation.publication !== 'WITHHELD' || observation.editorialRelease !== 'WITHHELD'
+                || observation.interpretationAllowed !== false || observation.publicExposure !== false
+                || observation.promotedToApprovedClaim !== false || observation.concatenationWithReleasedProse !== 'FORBIDDEN'
+                || !d || !multiPlateLocksValid(d)) {
+                violations.push('MULTI_PLATE_OBSERVATION_GOVERNANCE_BREACH');
+            }
         }
     }
 
@@ -2657,10 +2722,6 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
 function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis) {
     const parsed = validateChartInput(birthInput);
     if (!parsed.ok) {
-        if (!releasedSynthesis || releasedSynthesis.ok !== true) {
-            const code = releasedSynthesis?.code ?? 'INVALID_CHART_INPUT';
-            return refusedBridgeReport(code, [code]);
-        }
         return refusedBridgeReport('INVALID_CHART_INPUT', ['INVALID_CHART_INPUT']);
     }
     const { day, month, year, hour, gender } = parsed.value;
@@ -2686,9 +2747,20 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
         return refusedBridgeReport('NOT_EVALUABLE_CALENDAR', ['NOT_EVALUABLE_CALENDAR']);
     }
 
-    if (!releasedSynthesis || releasedSynthesis.ok !== true) {
-        const code = releasedSynthesis?.code ?? 'SYNTHESIS_FAILED';
+    // Caller-supplied prebuilt synthesis is untrusted; snapshot before reading fields.
+    const safeSynthesis = snapshotData(releasedSynthesis, {
+        nodes: 200000, depth: 48, keys: 2048, string: 65536, allowUndefined: true,
+    });
+    if (!safeSynthesis.ok || !isPlainRecord(safeSynthesis.value)) {
+        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
+    }
+    releasedSynthesis = safeSynthesis.value;
+    if (releasedSynthesis.ok !== true) {
+        const code = releasedSynthesis.code ?? 'SYNTHESIS_FAILED';
         return refusedBridgeReport(code, [code]);
+    }
+    if (containsMultiPlateObservation(releasedSynthesis)) {
+        return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
     }
 
     const castResult = normalizedChartCastOf({ ...normalizedBirth, name: '' });
@@ -2743,11 +2815,33 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
 
     // Build strictly isolated envelopes
     const releasedEditorialEnvelope = buildReleasedEditorialEnvelope(releasedSynthesis, m6Projection);
+    let multiPlateObservation;
+    if (extractedOpts.multiPlateObservation !== undefined) {
+        const result = evaluateMultiPlatePhiTinhInteractions(normalizedBirth, {
+            viewDate: extractedOpts.multiPlateObservation.viewDate,
+        });
+        // Project only known inert fields; never carry a scoring key into the bridge.
+        const keys = [
+            'ok', 'status', 'reasonCode', 'schemaVersion', 'publication', 'editorialRelease',
+            'interpretationAllowed', 'publicExposure', 'temporalActivation',
+            'definitePersonalPredictionsAllowed', 'netting', 'winner', 'decisionOutcome',
+            'sourceAuthentication', 'rights', 'plates', 'referenceSchool',
+            'songKyOverlaps', 'songLocOverlaps', 'tuHoaTriggerChains', 'crossSchoolComparison',
+        ];
+        const diagnostic = Object.fromEntries(keys.filter((key) => Object.hasOwn(result, key)).map((key) => [key, result[key]]));
+        multiPlateObservation = {
+            publication: 'WITHHELD', editorialRelease: 'WITHHELD',
+            interpretationAllowed: false, publicExposure: false,
+            promotedToApprovedClaim: false, concatenationWithReleasedProse: 'FORBIDDEN',
+            diagnostic,
+        };
+    }
     const experimentalStructuralEnvelope = buildExperimentalStructuralEnvelope(
         hubResult,
         extWave4,
         schoolProfileId,
-        liveV3AuthoritySync
+        liveV3AuthoritySync,
+        multiPlateObservation
     );
 
     // Build 9 required linkage dimensions
@@ -2784,14 +2878,15 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
         schema: M6_EVIDENCE_BRIDGE_VERSION,
         version: M6_EVIDENCE_BRIDGE_VERSION,
         ok: true,
-        status: (!anyAuthorityGateBlocked && !isClaimRejected) ? 'EVALUATED' : 'PARTIAL_GATED',
+        status: (!anyAuthorityGateBlocked && !isClaimRejected && multiPlateObservation?.diagnostic?.ok !== false) ? 'EVALUATED' : 'PARTIAL_GATED',
         code: null,
-        reasonCode: hubResult.reasonCode,
+        reasonCode: multiPlateObservation?.diagnostic?.ok === false ? multiPlateObservation.diagnostic.reasonCode : hubResult.reasonCode,
         reasonCodes: Object.freeze([
             ...(extractedOpts.spoofFlags.length > 0 && !hubResult.reasonCodes.includes('CALLER_AUTHORITY_CLAIM_REJECTED')
                 ? ['CALLER_AUTHORITY_CLAIM_REJECTED']
                 : []),
             ...hubResult.reasonCodes,
+            ...(multiPlateObservation?.diagnostic?.ok === false ? [multiPlateObservation.diagnostic.reasonCode] : []),
         ]),
         ...M6_BRIDGE_GOVERNANCE_LOCKS,
         input: Object.freeze({ ...normalizedBirth }),
@@ -2811,6 +2906,9 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
     };
 
     const envelopeIsolation = verifyM6EnvelopeIsolation(draftReport);
+    if (!envelopeIsolation.valid) {
+        return refusedBridgeReport('ENVELOPE_ISOLATION_FAILED', ['ENVELOPE_ISOLATION_FAILED']);
+    }
     const fullReport = {
         ...draftReport,
         envelopeIsolation,
