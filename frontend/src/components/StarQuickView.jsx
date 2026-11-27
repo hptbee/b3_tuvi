@@ -92,12 +92,17 @@ export default function StarQuickView({ star, palace, client, formations = [], o
   const canRetryContext=v3Retryable||legacyRetryable;
   const handleContextRetry=()=>{
    // The retry button disappears during loading; retain focus inside the contextual section.
-   pendingContextFocus.current = true;
-   contextHeading.current?.focus();
+   const hasReading = v3.interpretations.length > 0 || readings.length > 0;
+   pendingContextFocus.current = !hasReading;
+   (hasReading ? (releasedHeading.current || legacyHeading.current) : contextHeading.current)?.focus();
    if(v3Retryable)retryContext();
    if(legacyRetryable)legacyRetry();
   };
-  const contextState=v3.status==='uncertain'?'uncertain':v3.status==='error'?'error':legacyContextState==='loading'||v3.status==='loading'?'loading':legacyContextState;
+  const contextState=v3.status==='error'||legacyContextState==='error'?'error':legacyContextState==='loading'||v3.status==='loading'?'loading':v3.status==='uncertain'?'uncertain':'ready';
+  const hasContextReadings = v3.interpretations.length > 0 || readings.length > 0;
+  const partialError = v3.status === 'error' || legacyContextState === 'error';
+  const partialLoading = v3.status === 'loading' || legacyContextState === 'loading';
+  const partialUncertain = v3.status === 'uncertain';
   const hasGeneralLibrary = Boolean(mapStarKnowledgeIdentity(star));
   const classification = CATEGORY_LABELS[star.category] || (star.list === 'major' ? 'Chính tinh' : 'Sao trên lá số');
   const retryable = RETRYABLE.includes(status);
@@ -123,13 +128,21 @@ export default function StarQuickView({ star, palace, client, formations = [], o
     {readings.length > 0
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
         context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} headingRef={legacyHeading} />
-      : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={contextState === 'loading'}>
+      : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={partialLoading}>
         <h3 ref={contextHeading} tabIndex={-1}>{star.name} tại cung {palaceName}</h3>
         <p className="star-quick-status" role={contextState === 'error' ? 'alert' : 'status'} aria-live={contextState === 'error' ? 'assertive' : 'polite'}>{CONTEXT_MESSAGES[contextState]}</p>
+        {partialLoading && contextState !== 'loading' && <p className="star-quick-status" role="status">{CONTEXT_MESSAGES.loading}</p>}
+        {partialUncertain && contextState !== 'uncertain' && <p className="star-quick-status" role="status">{CONTEXT_MESSAGES.uncertain}</p>}
         {contextState === 'error' && canRetryContext && (
           <button type="button" className="explorer-action" onClick={handleContextRetry}>Thử lại</button>
         )}
       </section>}
+    {hasContextReadings && (partialError || partialLoading || partialUncertain) && <div className="star-quick-contextual-status" aria-busy={partialLoading}>
+      {partialError && <p className="star-quick-status" role="alert">Một phần diễn giải chưa tải được.{canRetryContext && ' Bạn có thể thử lại.'}</p>}
+      {partialLoading && <p className="star-quick-status" role="status">Đang tải thêm diễn giải theo sách cổ…</p>}
+      {partialUncertain && <p className="star-quick-status" role="status">Một số diễn giải chưa đủ dữ liệu chắc chắn để xác định áp dụng.</p>}
+      {partialError && canRetryContext && <button type="button" className="explorer-action" onClick={handleContextRetry}>Thử lại</button>}
+    </div>}
     {!hasGeneralLibrary && <p className="star-quick-note">{MESSAGES.unsupported}</p>}
     {hasGeneralLibrary &&     <section className="star-quick-general" aria-labelledby={`${id}-general`} aria-busy={generalOpen && status === 'loading'}>
       <h3 id={`${id}-general`} ref={heading} tabIndex={-1} className="star-quick-general-heading">
