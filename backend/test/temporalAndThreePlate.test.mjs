@@ -35,10 +35,16 @@ import {
   lookupSixtyStarSystem,
   computeStartAgeDivergenceMatrix,
   auditTemporalThreePlateOutput,
+  createTemporalEvalContext,
+  getContextTemporalEvaluation,
   evaluateDaiVanAndTrangSinhProfile,
+  evaluateDaiVanAndTrangSinhProfileWithContext,
   evaluateTieuVanAndLuuTinhOverlay,
+  evaluateTieuVanAndLuuTinhOverlayWithContext,
   evaluateTrungChauThreePlateOverlay,
+  evaluateTrungChauThreePlateOverlayWithContext,
   validateTemporalPhiTinhAuthority,
+  validateTemporalPhiTinhAuthorityWithContext,
 } from '../private/phiTinh/temporalAndThreePlate.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -726,4 +732,104 @@ test('defensive input hardening: Proxies, getters, circular objects, and __proto
   assert.equal(auditTemporalThreePlateOutput({ palaceScore: 10, proseAllowed: false }).ok, false);
   assert.equal(auditTemporalThreePlateOutput({ confidenceLevel: 'HIGH', proseAllowed: false }).ok, false);
   assert.equal(auditTemporalThreePlateOutput({ proseAllowed: true }).ok, false);
+});
+
+// ===============================================================================================================
+// 8. Cross-Context Reuse Validation & Invalidation Matrix (Workstream D / PR #976 Defects 1-3)
+// ===============================================================================================================
+
+test('context reuse matrix: alternating view dates, mutable birth/view inputs, invalid extra keys, and seeded contexts', async () => {
+  const birthA = { day: 15, month: 6, year: 1990, hour: 8, gender: 1 };
+  const birthB = { day: 15, month: 6, year: 1991, hour: 8, gender: 1 };
+  const date2026 = { day: 1, month: 6, year: 2026 };
+  const date2027 = { day: 1, month: 6, year: 2027 };
+  const preTet = { day: 16, month: 2, year: 2026 };
+  const uncertainView = { day: 1, month: 2, year: 2117 };
+  const uncertainNatal = { day: 7, month: 7, year: 1967, hour: 12, gender: 1 };
+
+  // 1. Alternating view dates on shared context never reuse stale defaultEv or ln1Dated
+  const ctx1 = createTemporalEvalContext();
+  const r1a = evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, date2026, undefined, ctx1);
+  const r1b = evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, date2027, undefined, ctx1);
+  assert.deepEqual(r1a, evaluateTieuVanAndLuuTinhOverlay(birthA, date2026));
+  assert.deepEqual(r1b, evaluateTieuVanAndLuuTinhOverlay(birthA, date2027));
+  assert.equal(r1b.viewingLunarYear, 2027);
+  assert.equal(r1b.nominalAge, 38);
+
+  // Switch back and forth including pre-Tet and uncertain boundary
+  const r1Pre = evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, preTet, undefined, ctx1);
+  assert.deepEqual(r1Pre, evaluateTieuVanAndLuuTinhOverlay(birthA, preTet));
+  assert.equal(r1Pre.viewingLunarYear, 2025);
+  const r1Unc = evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, uncertainView, undefined, ctx1);
+  assert.deepEqual(r1Unc, evaluateTieuVanAndLuuTinhOverlay(birthA, uncertainView));
+  assert.equal(r1Unc.status, 'UNRESOLVED');
+
+  // 2. Switching natal input (including in-place mutation) recomputes chart digest and dependent stages
+  const ctx2 = createTemporalEvalContext();
+  const mutableBirth = { ...birthA };
+  const mutableDate = { ...date2026 };
+  assert.deepEqual(evaluateDaiVanAndTrangSinhProfileWithContext(mutableBirth, undefined, ctx2), evaluateDaiVanAndTrangSinhProfile(birthA));
+  assert.deepEqual(evaluateTieuVanAndLuuTinhOverlayWithContext(mutableBirth, mutableDate, undefined, ctx2), evaluateTieuVanAndLuuTinhOverlay(birthA, date2026));
+  assert.deepEqual(evaluateTrungChauThreePlateOverlayWithContext(mutableBirth, mutableDate, undefined, ctx2), evaluateTrungChauThreePlateOverlay(birthA, date2026));
+
+  mutableBirth.year = birthB.year;
+  mutableDate.year = date2027.year;
+  const r2Tieu = evaluateTieuVanAndLuuTinhOverlayWithContext(mutableBirth, mutableDate, undefined, ctx2);
+  const r2Trung = evaluateTrungChauThreePlateOverlayWithContext(mutableBirth, mutableDate, undefined, ctx2);
+  const r2Dai = evaluateDaiVanAndTrangSinhProfileWithContext(mutableBirth, undefined, ctx2);
+  assert.deepEqual(r2Tieu, evaluateTieuVanAndLuuTinhOverlay(birthB, date2027));
+  assert.deepEqual(r2Trung, evaluateTrungChauThreePlateOverlay(birthB, date2027));
+  assert.deepEqual(r2Dai, evaluateDaiVanAndTrangSinhProfile(birthB));
+  assert.notEqual(r2Tieu.chartDigest, r1a.chartDigest);
+
+  // Valid independently allocated equal input still hits cleanly and preserves parity
+  assert.deepEqual(evaluateTieuVanAndLuuTinhOverlayWithContext({ ...birthB }, { ...date2027 }, undefined, ctx2), r2Tieu);
+
+  // 3. Cached date/birth must never bypass validation of invalid or boundary-uncertain inputs
+  const invalidView = { ...date2027, extra: true };
+  assert.deepEqual(
+    evaluateTieuVanAndLuuTinhOverlayWithContext(birthB, invalidView, undefined, ctx2),
+    evaluateTieuVanAndLuuTinhOverlay(birthB, invalidView),
+  );
+  assert.equal(evaluateTieuVanAndLuuTinhOverlayWithContext(birthB, invalidView, undefined, ctx2).reasonCode, 'INVALID_VIEW_DATE');
+  assert.equal(evaluateTrungChauThreePlateOverlayWithContext(birthB, invalidView, undefined, ctx2).reasonCode, 'INVALID_VIEW_DATE');
+  assert.equal(validateTemporalPhiTinhAuthorityWithContext({ input: birthB, viewDate: invalidView }, ctx2).reasonCode, 'INVALID_VIEW_DATE');
+  assert.equal(validateTemporalPhiTinhAuthorityWithContext({ input: { ...birthB, extra: true }, viewDate: date2027 }, ctx2).reasonCode, 'INVALID_CHART_INPUT');
+  assert.equal(evaluateTieuVanAndLuuTinhOverlayWithContext(uncertainNatal, date2027, undefined, ctx2).status, 'UNRESOLVED');
+
+  // 4. Pre-seeded context: identical input reuses cleanly, viewDate/birth switches stay accurate, and invalid/Proxy seeds are rejected
+  const castA = castLocalChart(birthA);
+  const seededCtx = createTemporalEvalContext({ input: birthA, chart: castA.normalizedChart, digest: chartDigest(castA.normalizedChart), viewDate: date2026 });
+  assert.deepEqual(evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, date2026, undefined, seededCtx), evaluateTieuVanAndLuuTinhOverlay(birthA, date2026));
+  assert.deepEqual(evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, date2027, undefined, seededCtx), evaluateTieuVanAndLuuTinhOverlay(birthA, date2027));
+  assert.deepEqual(evaluateTieuVanAndLuuTinhOverlayWithContext(birthB, date2026, undefined, seededCtx), evaluateTieuVanAndLuuTinhOverlay(birthB, date2026));
+
+  let seedTraps = 0;
+  const trapView = new Proxy({ ...date2026 }, {
+    ownKeys() { seedTraps += 1; throw new Error('PROXY_VIEW_OWNKEYS'); },
+    get() { seedTraps += 1; throw new Error('PROXY_VIEW_GET'); },
+  });
+  const uncertainCast = castLocalChart(uncertainNatal);
+  const badSeedCtx = createTemporalEvalContext({ input: uncertainNatal, chart: uncertainCast.normalizedChart, digest: chartDigest(uncertainCast.normalizedChart), viewDate: trapView });
+  assert.equal(seedTraps, 0);
+  assert.equal(evaluateTieuVanAndLuuTinhOverlayWithContext(uncertainNatal, date2026, undefined, badSeedCtx).status, 'UNRESOLVED');
+
+  // 5. getContextTemporalEvaluation validates viewDate, updates on view switches, and ignores invalid/Proxy dates
+  const evCtx = createTemporalEvalContext({ input: birthA, chart: castA.normalizedChart, digest: chartDigest(castA.normalizedChart) });
+  const ev2026 = getContextTemporalEvaluation(evCtx, date2026);
+  const ev2027 = getContextTemporalEvaluation(evCtx, date2027);
+  assert.ok(ev2026?.ev && ev2027?.ev);
+  assert.notEqual(ev2026.ev.evaluationId, ev2027.ev.evaluationId);
+  assert.equal(getContextTemporalEvaluation(evCtx, { ...date2027, extra: true }), null);
+  assert.equal(getContextTemporalEvaluation(evCtx, trapView), null);
+  assert.equal(seedTraps, 0);
+  assert.equal(getContextTemporalEvaluation(evCtx, date2027).ev.evaluationId, ev2027.ev.evaluationId);
+
+  // 6. Concurrent independent async calls remain isolated
+  const [concA, concB] = await Promise.all([
+    Promise.resolve().then(() => evaluateTrungChauThreePlateOverlayWithContext({ ...birthA }, { ...date2026 }, undefined, createTemporalEvalContext())),
+    Promise.resolve().then(() => evaluateTrungChauThreePlateOverlayWithContext({ ...birthB }, { ...date2027 }, undefined, createTemporalEvalContext())),
+  ]);
+  assert.deepEqual(concA, evaluateTrungChauThreePlateOverlay(birthA, date2026));
+  assert.deepEqual(concB, evaluateTrungChauThreePlateOverlay(birthB, date2027));
 });
