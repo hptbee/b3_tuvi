@@ -215,7 +215,9 @@ it('offers a traditional 12-palace overview in single-palace reading that moves 
   expect(screen.queryByRole('group', { name: 'Sơ đồ 12 cung' })).not.toBeInTheDocument();
   await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc từng cung' }));
+  await user.click(screen.getByText('Cách xem lá số', { selector: 'summary' }));
   const overview = screen.getByRole('group', { name: 'Sơ đồ 12 cung' });
+  expect(overview).toBeVisible();
   const cells = within(overview).getAllByRole('button');
   expect(cells).toHaveLength(12);
   // Traditional order: Tị (6) first, Hợi (12) last; centre label stays decorative.

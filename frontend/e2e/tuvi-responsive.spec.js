@@ -135,6 +135,8 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
     }
     if (width <= 600) {
       await expect(page.locator('.palace-box:visible')).toHaveCount(1);
+      await expect(page.getByRole('group', { name: 'Sơ đồ 12 cung' })).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Sơ đồ 12 cung' }).getByRole('button')).toHaveCount(12);
       const choice = page.getByRole('combobox', { name: 'Cung đang xem' });
       const original = await choice.inputValue();
       await page.getByRole('button', { name: 'Cung tiếp theo' }).click();

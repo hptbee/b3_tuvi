@@ -188,8 +188,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" aria-pressed={mode === 'focused'} onClick={() => setMode('focused')}>Đọc từng cung</button>
                     <button type="button" aria-pressed={mode === 'reading'} onClick={enterReading}>Đọc liên tục</button>
                 </div>
-                {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
-                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
+
                 </details>
                 {mode !== 'traditional' && <div className="chart-palace-nav">
                     <button type="button" aria-label="Cung trước" onClick={() => movePalace(-1)}>←</button>
@@ -199,6 +198,8 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" aria-label="Cung tiếp theo" onClick={() => movePalace(1)}>→</button>
                 </div>}
             </div>
+                {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
+                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
             {available.length < 12 && <p className="chart-partial-notice" role="status">Dữ liệu lá số chưa đủ 12 cung. Chỉ hiển thị và in những cung đã được cung cấp.</p>}
             {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && internalPreviewContext &&
                 <button type="button" onClick={selectWholeChart}>Tổng quan lá số</button>}
