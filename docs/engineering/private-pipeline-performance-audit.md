@@ -1,0 +1,47 @@
+# Private pipeline performance and cache audit
+
+Starting main: `c6bd21f81a6ec9e7707e66f535a4d4e7e8b33b96`. Pre-PR #961: `899ab31d3a090b168760987b2628239d7d2af72f` (first parent of merge `0e088bd26ed183876f149f12a95a8ddf29ca8d84`). These revisions differ by subsequent changes as well as #961. The baseline process used the current checkout as its working directory; no process.cwd() calls were found in the baseline private and knowledge/data directories, but transitive cwd dependence was not ruled out.
+
+## Reproduction and measurements
+
+Use two separate checkouts with installed backend dependencies. Replace the quoted example paths below with their actual paths. Run from this checkout, sequentially and without other heavy workloads:
+
+```powershell
+node --expose-gc backend/scripts/benchmarkPrivatePipeline.mjs --root="C:/path/to/baseline" --warmup=1 --rounds=3 > baseline.json
+node --expose-gc backend/scripts/benchmarkPrivatePipeline.mjs --root="C:/path/to/current" --warmup=1 --rounds=3 > current.json
+$b = Get-Content -Raw baseline.json | ConvertFrom-Json
+$a = Get-Content -Raw current.json | ConvertFrom-Json
+foreach ($n in $b.workloads.PSObject.Properties.Name) { "$n : " + (($b.workloads.$n.outputSha256ByCase | ForEach-Object -Begin { $i = 0 } -Process { $_ -eq $a.workloads.$n.outputSha256ByCase[$i++] }) -join ',') }
+node --test backend/test/privatePipelineCacheCorrectness.test.mjs
+```
+
+Node v22.23.2, Windows 10.0.26300.0 x64, Intel Core i7-12700K. Seven fixed real-cast inputs; one warm-up cohort; three measured cohorts (21 observations per function). Median / P95 milliseconds and call-time-derived throughput per second:
+
+| Workload | Baseline median / P95 | Main median / P95 | Baseline / main calls/s |
+| --- | --- | --- | --- |
+| Whole chart | 462.567 / 716.095 | 292.838 / 363.825 | 2.010 / 3.247 |
+| Temporal pilot | 438.723 / 517.178 | 113.303 / 144.444 | 2.280 / 8.430 |
+| Consistency auditor | 2225.652 / 2739.231 | 1149.572 / 1300.915 | 0.437 / 0.877 |
+
+First invocations in workload order were 1722 / 629 ms, 350 / 217 ms, and 33804 / 40832 ms (baseline / main). These are not independent process-cold measurements: module imports and earlier workload initialization are excluded, and OS caches are uncontrolled. P95 is coarse with 21 samples. Throughput excludes digesting, garbage collection, and harness gaps.
+
+Forced-GC heap samples in bytes after warm-up and each measured cohort were: whole chart baseline 48227288, 48809224, 48913664, 49133248; main 48142936, 48704536, 48908824, 49118224. Temporal baseline 48815904, 48001904, 48077384, 48150304; main 48775000, 48894760, 48849648, 48937912. Auditor baseline 156990488, 158089320, 158342416, 158187560; main 156447896, 157333840, 157663152, 157967496. These limited checkpoints do not establish leak freedom.
+
+Complete JSON output SHA-256 matched all seven baseline/main cases for whole-chart and temporal workloads. All seven auditor output hashes differed; subsequent main changes mean this comparison alone does not attribute the difference to #961. Do not claim full digest parity. The test also independently compares current pipeline layer/result digests with the pre-optimization sorted-JSON hash algorithm.
+
+## Anti 1 handoff: context reuse
+
+`backend/private/phiTinh/temporalAndThreePlate.js` has three reproducible failures in its exported context-taking API. Severity is unclassified pending an assessment of whether reuse is supported; ordinary pipeline entry points construct call-scoped contexts, and cross-request leakage is not established.
+
+1. `resolveCtxView` updates the view key without invalidating dependent cached calculations. Evaluate birth `1990-06-15 08:00`, gender 1, for 2026-06-01 and then 2027-06-01 with the same context: the latter reports viewing lunar year 2026 and age 37; fresh evaluation reports 2027 and age 38.
+2. `resolveCtxNatal` does not bind its cached natal result to birth input. Reuse a context for that birth, then change the birth year to 1991: the old digest `05e2a1f295a61205cbd8a1ada64521830fc2fd888ce6b42574e299631ebf7525` and age 37 persist; fresh evaluation yields `8087be700324a6cb64ce1b084c48d21844fb9338e45daec912b1af77448717fd` and age 36.
+3. A date with matching day/month/year and an extra property bypasses validation on a cache hit: reused context returns success; fresh evaluation returns `INVALID_VIEW_DATE`.
+
+The three executable TODO cases in the test file are minimal regression specifications. Node reports these as TODO even when assertions fail; remove TODO markers once fixed so they enforce the corrected behavior. Consider binding the context to validated chart/date inputs or invalidating all dependent entries and revalidating each new input. The suite is not registered in `backend/scripts/runTests.mjs`, which is in PR #963's active scope; Anti 1 should register it after coordinating that overlap. No runtime files are changed here.
+
+
+## Existing consistency validation failure
+
+At `c6bd21f`, `node docs/engineering/research-wave12/m6m7-private-consistency/build-and-verify.mjs --check` exited 1 with `DRIFT detected`. The targeted five-file integration run had 38 passes and one failure: `wave16CalendarAndRuntimeIntegration.test.mjs` compares a recomputed digest `c4084f2d5a9a772acffe5d8e6ea1cf9fca053001a3e2289a42fc5a1c997d5652` to recorded `9403917ad9dbabfdddf603473cf4c905a8007cfb0aa7de7aad5159910ee367c3`. The public/private HTTP isolation subtest passed within that run. Neither the artifact nor the expected hash was changed.
+
+In a field-level comparison of the first benchmark auditor case across the two revisions, only `chartIdentity.bridgeDigest` and `auditDigest` differed; all other auditor fields matched. PR #965 subsequently modified the bridge and the consistency report predates that change, but causation has not been isolated. Anti 1 should trace the bridge digest input and determine whether behavior or the recorded artifact is wrong before updating any expectation. The 7/7 auditor digest mismatch remains unresolved.
