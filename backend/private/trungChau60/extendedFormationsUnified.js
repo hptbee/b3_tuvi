@@ -15,6 +15,11 @@ import {
     WAVE16_TO_CANONICAL_STATE,
     evaluateAllWave16Formations,
 } from './wave16FormationsExt.js';
+import {
+    WAVE24_COMBO41_SPLIT_CATALOG,
+    evaluateCombo41SplitFormations,
+    evaluateAllWave24ReconciledFormations,
+} from './wave24FormationsReconciliation.js';
 
 const deepFreeze = (value, seen = new WeakSet()) => {
     if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -527,6 +532,35 @@ export function evaluateAllPrivateExtendedFormations(rawChart, rawOptions = {}) 
         entries,
         byFormationKey,
         byCombinationId,
+        wave24SplitSubFormations: {
+            parentFormationKey: 'WF16-05',
+            parentCombinationId: 'combo_41',
+            countsTowardCanonical63: false,
+            subCatalog: WAVE24_COMBO41_SPLIT_CATALOG,
+            evaluated: ok ? evaluateCombo41SplitFormations(rawChart) : null,
+        },
+        ...EXTENDED_FORMATIONS_GOVERNANCE_LOCKS,
+    });
+}
+
+/**
+ * Evaluates the canonical 22 private extended formations alongside the Wave 24
+ * reconciled Workstream B & Workstream C suite without inflating the 58/63 partition.
+ */
+export function evaluatePrivateExtendedAndWave24Formations(rawChart, rawOptions = {}) {
+    if (arguments.length > 2) {
+        return evaluateAllPrivateExtendedFormations(rawChart, rawOptions, arguments[2]);
+    }
+    const extended22 = evaluateAllPrivateExtendedFormations(rawChart, rawOptions);
+    const wave24Reconciled = evaluateAllWave24ReconciledFormations(rawChart, rawOptions);
+    return deepFreeze({
+        schema: EXTENDED_FORMATIONS_UNIFIED_SCHEMA,
+        ok: Boolean(extended22.ok && wave24Reconciled.ok),
+        coverage: EXTENDED_FORMATIONS_PARTITION_INVARIANT,
+        canonicalDispositionFormula: TRUNG_CHAU_63_CATALOG_DISPOSITION.formula,
+        countsInflatedByAliases: false,
+        extended22,
+        wave24Reconciled,
         ...EXTENDED_FORMATIONS_GOVERNANCE_LOCKS,
     });
 }
