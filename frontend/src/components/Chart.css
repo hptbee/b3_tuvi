@@ -161,6 +161,15 @@
 .tuvi-chart .chart-balance p + p { margin-top: 2px; }
 .tuvi-chart .chart-source-note { margin-top: var(--space-3); font-size: var(--text-micro); color: var(--chart-muted); }
 
+/* Use the wide centre without changing the twelve-palace grid or print layout. */
+@media screen {
+  @container (min-width: 1050px) {
+    .tuvi-chart .center-info { max-width: 31rem; }
+    .tuvi-chart .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); }
+    .tuvi-chart .info-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--space-2); }
+    .tuvi-chart .info-row-divider { grid-column: 1 / -1; }
+  }
+}
 /* ---------- Focused (one palace) mode ---------- */
 .tuvi-chart .grid-container.chart-focused { display: flex; flex-direction: column; min-width: 0; padding: 0; background: var(--chart-paper); box-shadow: var(--shadow-md); }
 /* One palace at a time, with the chart summary kept below it instead of hidden. */

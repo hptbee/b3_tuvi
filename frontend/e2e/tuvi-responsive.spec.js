@@ -51,6 +51,26 @@ test('chart inspectors retain space on tablet and desktop without changing star 
   }
 });
 
+test('wide chart center uses space without losing facts or changing print layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.goto(`${chartUrl}&name=${encodeURIComponent('Nguyễn Thị Thanh Hương')}`);
+  const center = page.locator('.center-info');
+  await expect(center).toContainText('Nguyễn Thị Thanh Hương');
+  await expect(center).toContainText('Dương lịch');
+  await expect(center).toContainText('Thân cư');
+  expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
+  expect(await center.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const chart = page.locator('.tuvi-chart');
+  for (const [width, columns] of [[1049, 1], [1050, 2]]) {
+    await chart.evaluate((node, value) => { node.style.width = `${value}px`; }, width);
+    expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(columns);
+    expect(await center.locator('.info-row').evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth))).toBe(true);
+  }
+  await chart.evaluate(node => { node.style.width = ''; });
+  await page.emulateMedia({ media: 'print' });
+  expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1);
+  await expect(page.locator('.palace-box:visible')).toHaveCount(12);
+});
 // Browser-only layout/print/download regressions; not domain reference fixtures.
 test('focused and traditional charts fit realistic phone/tablet/desktop layouts', async ({ page }) => {
   for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
