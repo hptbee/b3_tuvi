@@ -6,7 +6,7 @@ import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
 import { getStarById } from '../../src/engine/starCatalog.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { D3_CONTRACT, createD3Hook } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
-import { castLocalChart, chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, TU_HOA_STEMS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import {
   LAI_NHAN_BRANCH_BY_STEM,
@@ -1721,7 +1721,7 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
     );
   }
 
-  const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: MAX_CHAIN_DEPTH });
+  const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: hopCheck.maxHops });
   if (!structuralRelations.ok) {
     return buildBlockedCrossSchoolMatrixReport(structuralRelations.reasonCode);
   }
