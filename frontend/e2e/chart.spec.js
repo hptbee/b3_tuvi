@@ -179,3 +179,35 @@ test('chart precedes readings and the keyboard skip link reaches those readings'
   await page.keyboard.press('Enter');
   await expect(readings.getByRole('heading', { name: 'Diễn giải theo cung', exact: true })).toBeFocused();
 });
+
+test('chart readings have breathing room and visible keyboard focus on mobile and desktop', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+    const panel = page.getByRole('region', { name: 'Diễn giải theo cung', exact: true });
+    await expect(panel).toBeVisible();
+    const heading = panel.getByRole('heading', { name: 'Diễn giải theo cung', exact: true });
+    const layout = await panel.evaluate(node => {
+      const panelBox = node.getBoundingClientRect();
+      const headingBox = node.querySelector('h2').getBoundingClientRect();
+      return { left: headingBox.left - panelBox.left, top: headingBox.top - panelBox.top,
+        right: panelBox.right - headingBox.right, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
+    });
+    expect(layout.left).toBeGreaterThanOrEqual(16);
+    expect(layout.top).toBeGreaterThanOrEqual(16);
+    expect(layout.right).toBeGreaterThanOrEqual(16);
+    expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
+    await page.getByRole('link', { name: 'Bỏ qua lá số' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(heading).toBeFocused();
+    const outline = await heading.evaluate(node => {
+      const style = getComputedStyle(node);
+      return { width: parseFloat(style.outlineWidth), style: style.outlineStyle, offset: parseFloat(style.outlineOffset) };
+    });
+    expect(outline.style).not.toBe('none');
+    expect(outline.width).toBeGreaterThanOrEqual(2);
+    expect(layout.left).toBeGreaterThan(outline.width + outline.offset);
+    expect(layout.top).toBeGreaterThan(outline.width + outline.offset);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});

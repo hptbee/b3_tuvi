@@ -28,7 +28,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   return count?[{palaceId:p.palaceId,count}]:[];
  }):[];
  const focus=temporalFocus&&Object.hasOwn(PALACE_LABELS,temporalFocus.functionPalaceId)?temporalFocus:null;
- return <section className="panel evidence-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
+ return <section className="panel evidence-panel chart-readings-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
   <h2 id="chart-readings-heading" ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
   {availablePalaces.length>0&&<details className="released-palace-shortcuts">
    <summary>Xem các cung có diễn giải ({availablePalaces.length})</summary>
