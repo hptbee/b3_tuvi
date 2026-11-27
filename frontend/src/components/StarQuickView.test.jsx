@@ -284,6 +284,18 @@ describe('partial contextual availability', () => {
     selection: { starId: 'tu_vi', palaceId: 'menh' }, availability: 'released',
     interpretations: [{ ...v3Item(), starId: 'tu_vi', palace: 'menh', cohostStarIds: [], paragraphs: ['SYN V3 matched reading'] }]
   }] }] });
+  it.each([true, false])('moves retry focus only when the user remains at the waiting heading (stay: %s)', async stay => {
+    const user = userEvent.setup(), retry = vi.fn(), client = noFetch();
+    const view = render(<StarQuickView star={star} palace={palace} client={client} contextualByPalace={{}} releasedChartResource={{ status: 'unavailable', retry }} />);
+    await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+    const waitingHeading = screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' });
+    expect(waitingHeading).toHaveFocus();
+    const otherControl = screen.getByRole('button', { name: /Kiến thức chung về sao/ });
+    if (!stay) otherControl.focus();
+    view.rerender(<StarQuickView star={star} palace={palace} client={client} contextualByPalace={{}} releasedChartResource={v3Reading()} />);
+    if (stay) expect(screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' })).toHaveFocus();
+    else expect(otherControl).toHaveFocus();
+  });
   it('keeps a legacy reading visible and retries only the failed V3 source', async () => {
     const user = userEvent.setup(), retry = vi.fn();
     render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={contextual} releasedChartResource={{ status: 'unavailable', retry }} />);

@@ -183,6 +183,36 @@ describe('birth input and result flow', () => {
     await waitFor(() => expect(screen.getByTestId('rendered-chart')).toHaveTextContent('2/1/1990'));
     expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
   });
+  it.each(['success', 'error'])('preserves the active birth field and draft when a pending request ends in %s', async outcome => {
+    let finish;
+    fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    start('/la-so?name=An&day=1&month=1&year=1990&hour=1&gender=1');
+    const name = screen.getByRole('textbox', { name: /Họ và tên/ });
+    await userEvent.click(name);
+    await userEvent.type(name, ' Bình');
+    expect(name).toHaveFocus();
+    finish(outcome === 'success'
+      ? { ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }
+      : { ok: false, status: 503, json: async () => ({}) });
+    if (outcome === 'success') await screen.findByTestId('rendered-chart');
+    else await screen.findByRole('alert');
+    expect(name).toBeVisible();
+    expect(name).toHaveValue('An Bình');
+    expect(name).toHaveFocus();
+  });
+  it.each(['success', 'error'])('does not steal navigation focus when a pending request ends in %s', async outcome => {
+    let finish;
+    fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    start('/la-so?day=1&month=1&year=1990&hour=1&gender=1');
+    const navigation = screen.getByRole('link', { name: /Về trang bắt đầu/ });
+    navigation.focus();
+    finish(outcome === 'success'
+      ? { ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }
+      : { ok: false, status: 503, json: async () => ({}) });
+    if (outcome === 'success') await screen.findByTestId('rendered-chart');
+    else await screen.findByRole('alert');
+    expect(navigation).toHaveFocus();
+  });
   it('keeps loading/error/retry recoverable without retaining a previous chart', async () => {
     fetch.mockResolvedValueOnce({ ok: false, json: async () => ({ error: 'Service unavailable' }) });
     start('/la-so?day=1&month=1&year=1990&hour=1&gender=1');

@@ -129,7 +129,7 @@ export default function StarQuickView({ star, palace, client, formations = [], o
       ? <ContextualReadings interpretations={readings} title={`${star.name} tại cung ${palaceName}`}
         context="Diễn giải theo sách cổ cho sao này tại cung này, kèm điều kiện áp dụng." showStarName={false} headingRef={legacyHeading} />
       : !v3.interpretations.length && <section className="star-quick-contextual-empty" aria-label={`${star.name} tại cung ${palaceName}`} aria-busy={partialLoading}>
-        <h3 ref={contextHeading} tabIndex={-1}>{star.name} tại cung {palaceName}</h3>
+        <h3 ref={contextHeading} tabIndex={-1} onBlur={() => { pendingContextFocus.current = false; }}>{star.name} tại cung {palaceName}</h3>
         <p className="star-quick-status" role={contextState === 'error' ? 'alert' : 'status'} aria-live={contextState === 'error' ? 'assertive' : 'polite'}>{CONTEXT_MESSAGES[contextState]}</p>
         {partialLoading && contextState !== 'loading' && <p className="star-quick-status" role="status">{CONTEXT_MESSAGES.loading}</p>}
         {partialUncertain && contextState !== 'uncertain' && <p className="star-quick-status" role="status">{CONTEXT_MESSAGES.uncertain}</p>}
