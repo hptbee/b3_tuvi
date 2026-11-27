@@ -664,3 +664,210 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - thaiDuongMenhCalendar.integration.test.mjs: Real ENGINE_CAST uncertainty controls for the private Sun/Menh 20a unit; genuine uncertain natal inputs, not invented positive witnesses.
 - v3ServedUnderV2Citation.test.mjs: Property/invariant test of servedUnder citations of AUTHORITY_V2 records (exact path, pinned LF sha, genesis and record scope; v1 citations unchanged, lanes never mixed).
 - v3TrineDisclosure.test.mjs: Property/invariant lint over every V3 P2 palace candidate: adverse trine/opposite stars are disclosed or UNRESOLVED, never dropped.
+
+## Wave 4–22 engineering, authority, private-layer & Anti-2/3 suites (classified 2026-11-27)
+
+- `advancedWave15FormationsAndTuHoa.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `advancedWave16RightsAndFormations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `aiReviewerCarbonMedium.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): OD-REV-CARBON-01: Gemini 4 Carbon (Medium) (provider: google) replacing Claude Fable Low as escalation reviewer. Every p
+- `anti2Wave21AdvancedDossiers.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave21DomainAndMajorStars.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave21ShibaFeixingCompatibility.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Research-only school-mapping compatibility test; no interpretation, authority, or release.
+- `anti2Wave21SupportingAcquisition.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave22AccountingAndSchool44.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Research-only accounting correction & 44-record Shiba Feixing test suite; zero runtime/release authority.
+- `anti2Wave22BacPhaiTuHoaTemporal.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave22Ct13SynthesisHandoffs.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave22SupportingFamiliesAndRings.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti2Wave22TrungChauNamPhaiFormations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3CrossSchoolParity.test.mjs`: Property/invariant or adversarial fixture: [Anti3] Cross-school parity verification test suite. Verifies deterministic results, correct conflict classification, no
+- `anti3E2eDemo.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Private end-to-end structural demonstration tests (Phase E). Validates determinism, governance locks, absence of interpr
+- `anti3FormationExtCompleteness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Anti3] Comprehensive formation V3-ext evaluator completeness test suite. Covers every EXT operator (EXT-01..10), tree s
+- `anti3IntegrationHub.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Independent integration hub governance, determinism, authority-gate, and isolation test suite. Zero wall-clock timing as
+- `anti3P1RemediationAdversarial.test.mjs`: Property/invariant or adversarial fixture: [Anti3] Independent Adversarial QA Regression Suite (WS-G) Challenges all P1 remediations across WS-A (#751), WS-B (#752
+- `anti3PhiTinhAdversarial.test.mjs`: Property/invariant or adversarial fixture: Independent Adversarial QA — Phase 2 Layer-3 Bắc Phái Phi Tinh, Lai Nhân, Tự Hóa, Temporal & Trung Châu Three-Plate Secu
+- `anti3Supporting150BatchesQ1Q2.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3Supporting150BatchesQ3Q4AndHandoff.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3Supporting150PartitionAndWitnesses.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3TrungChau60Adversarial.test.mjs`: Property/invariant or adversarial fixture: Independent Adversarial QA — Phase 2 Trung Châu 60-Star-System, 6-State Machine, Lục Bân Triệu vs Vương Đình Chi Diverge
+- `anti3Wave14FourLayerAdversarial.test.mjs`: Property/invariant or adversarial fixture: Anti 3 Wave 14 (Workstream D) — Four-Layer Integration & Golden-Chart Adversarial QA Suite. Reuses existing golden fixtu
+- `anti3Wave15FormationsCrossSchool.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Anti 3 Wave-15 Workstream D — Formation & Cross-School Stabilization Suite Verifies: 1. Committed Wave-15 stabilization 
+- `anti3Wave15SecurityAdversarialQa.test.mjs`: Property/invariant or adversarial fixture: Anti 3 Wave 15 (Workstream E) — Post-Merge Security, Adversarial QA & Stabilization Suite. Closes genuinely uncovered se
+- `anti3Wave15TemporalCalendar.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Anti 3 Wave 15 — Workstream B (P0) Temporal & Calendar Edge Cases Hardening Test Suite. Verifies clean fail-closed behav
+- `anti3Wave4AstExtAndParityAdversarial.test.mjs`: Property/invariant or adversarial fixture: Independent Wave 4 Phase 2 adversarial QA & governance security suite for formationsV3Ext and formationParity (WS-E1). Z
+- `anti3Wave4BaselineAndPublicIsolation.test.mjs`: Property/invariant or adversarial fixture: Independent Wave 4 baseline, public-isolation, non-regression, and governance lock suite (WS-E1 Phase 1). Zero wall-cloc
+- `anti3Wave4BoundaryAttacks.test.mjs`: Property/invariant or adversarial fixture: Independent Adversarial QA — Phase 1 Boundary & Governance Attack Suite (Wave 4 / Layer 1-3 Surfaces). Challenges B3 cal
+- `anti3Wave4DeepAdversarial.test.mjs`: Property/invariant or adversarial fixture: Independent Wave 4 Phase 3 deep adversarial and edge-case QA for all four private engines. Formation V3-ext: tree limits
+- `anti3Wave4SecurityHardening.test.mjs`: Property/invariant or adversarial fixture: Independent Wave 4 Phase 3 security hardening QA for all four private engines. Covers: prototype pollution, Proxy object
+- `anti3Wave5CrossSchoolVerification.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3Wave5FdP328Pilot.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `anti3Wave5FourLayerPipeline.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Comprehensive Wave 5 Four-Layer Real-Chart Integration Pipeline test suite. Validates Layer 1..4 execution across real B
+- `anti3Wave5GoldenCorpus.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave-5 unit & parity tests for the Real-Chart Golden Corpus and verifier (`backend/private/integrationHub/goldenChartCor
+- `anti3Wave5HandoffsAndIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 5 Actionable Integration Handoffs & Cross-Module Verification Suite (Anti 3 W5-8). Verifies: 1. All 3 Wave 5 handof
+- `anti3Wave5M6EvidenceBridge.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Comprehensive tests for the private M6 Four-Layer Evidence Bridge (Wave 5 P1). Verifies strict two-envelope separation, 
+- `anti3Wave5SecurityAdversarialQa.test.mjs`: Property/invariant or adversarial fixture: Independent Security & Adversarial QA Suite Across All Merged Wave-5 Modules (W5-7). Exhaustively challenges: 1. wholeCh
+- `anti3Wave5TemporalPilot.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Comprehensive verification suite for Wave-5 Private Temporal Structural Pilot (P1 Temporal Pilot).
+- `anti3Wave6IndependentMathOracle.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * Anti 3 Wave 6 — WS-10: Independent Mathematical Oracle & Perturbation Verification Suite *
+- `anti3Wave6SupportingWitnesses.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 6 WS-06 — Supporting-Star Structural Witnesses & 14-Batch Wave 5 Verification Test Suite.
+- `autonomousAuthorityFramework.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Comprehensive Unit & 11-Vector Adversarial Security Test Suite for the Wave 16 Autonomous Authority Framework. All activ
+- `autonomousAuthorityProduction.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * backend/test/[suite] *
+- `chinhTinhWave12Remediation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `chinhTinhWave14Remediation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `chinhTinhWave15ThatSat19Successor.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `chinhTinhWave16IsolatedLoader.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `chinhtinhWave5BlockersAndReadiness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 5 Chính Tinh & Supporting Withheld Blockers, Source-Successor Readiness, and Q-BR-01A Turnkey Package Verification
+- `combo21TemporalWitness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Test-only same-person/date witnesses of current engine geometry. These comparisons do not establish historical star, sch
+- `controlledSynthesisDiagnostic.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * backend/test/[suite] *
+- `eighteenFlyingStarPlacement.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Research-only structural comparison; no interpretation, authority or release. Source transcription, 卷一: 凶十八星於十二宮歌 / 起天杖例
+- `formationConflictGroups.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationCrossSchoolParity.test.mjs`: Property/invariant or adversarial fixture
+- `formationWitnessesAndHistograms.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationsV3Catalog.test.mjs`: Property/invariant or adversarial fixture: P3 formation catalog V1 and the structural evaluators added with it (flank_any, cluster, gated scoped marker, markersKno
+- `formationsV3CatalogV2.test.mjs`: Property/invariant or adversarial fixture: P3 formation catalog V2: conflict variants (variant_of, attribution, conflictHold) and capture-bound PASSAGE_NOT_LOCATED
+- `formationsV3ExtBasicOps.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationsV3ExtEvaluator.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationsV3ExtGatedOps.test.mjs`: Property/invariant or adversarial fixture
+- `formationsV3ExtSchemaAndAuth.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationsV3ExtSpecCorpus.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `formationsV3Wave15Fixes.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `locTonDienTrachLineage.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `m6TemporalObservation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `m6m7Wave12Consistency.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 12 Track H — Private M6/M7 Consistency & Public-Route Leak-Guard Test Suite. Verifies: 1. Strict PRIVATE & WITHHELD
+- `m6m7Wave14Remediation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Anti 3 Wave 14 — Workstream A (P0) M6/M7 Consistency Defect Remediation Test Suite. Verifies all 5 PR #903 M6/M7 finding
+- `m6m7Wave15SharedIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 15 Workstream A1 — M6/M7 Shared Synthesis Runtime Integration Test Suite. Verifies end-to-end integration of anti1-
+- `multiPlatePipelineDiagnostic.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `multiPlateTemporalPilotDiagnostic.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `numerologyProxyMultiInstance.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `numerologySmoke.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `ownerDecisionQueue.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * backend/test/[suite] *
+- `ownerWave5DecisionPackage.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `p2BatchEServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch E palace cohorts (*-e-cohort, research packets docs/knowledge/research/v3-p2-batch-e-units): end to end on real en
+- `p2BatchFServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch F palace cohorts (*-f-cohort, research packets docs/knowledge/research/v3-p2-batch-f-units): end to end on real en
+- `p2BatchGServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch G palace cohorts (*-g-cohort, research packets docs/knowledge/research/v3-p2-batch-g-units): end to end on real en
+- `p2BatchHServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Batch H palace cohorts (*-h-cohort, research packets docs/knowledge/research/v3-p2-batch-h-units): end to end on real en
+- `p3FormationPilotFdP328.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `palaceSourceSuccessors.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): General same-ID palace source successor mechanism (palaceSuccessors.js, sameIdSuccessors.js, v3Inputs V3_PALACE_SOURCE_S
+- `phiTinhCyclesAndRelations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `phiTinhGraph.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `phiTinhLaiNhan.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `phiTinhWave12CrossSchool.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `phiTinhWave14Hardening.test.mjs`: Property/invariant or adversarial fixture
+- `releasedSynthesis.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Private released-unit synthesis (docs/engineering/M6_RELEASED_SYNTHESIS.md). Uses an injected fake runtime so no release
+- `releasedSynthesisSections.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Increment 2 of the private released-unit synthesis (docs/engineering/M6_RELEASED_SYNTHESIS.md): chart-wide dedup and cro
+- `releasedSynthesisWave5.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 5 Minimal Controlled M6 Synthesis test suite. Verifies Mệnh–Thân–Cục, Phúc–Tài–Quan, Tam Phương Tứ Chính, fail-clos
+- `supBrContractPrep.test.mjs`: Property/invariant or adversarial fixture
+- `supBrPreparedBugfixes.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supCtxContractPrep.test.mjs`: Property/invariant or adversarial fixture
+- `supGrpGeometry.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supGrpPackage.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supGrpUnit.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supSetEval.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supSetPackage.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supporting150PublicAcceptance.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingCanonical948Successor.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingCensusWave3.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingDecisionPackages.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingIdentityPlacementAudit.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingKiepSatP2.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Source-bound literal clauses and ENGINE_CAST controls for Kiếp Sát (§3.53); no canonical or editorial authority.
+- `supportingKiepSatV3Registration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Canonical V3 registration, tamper closure, review-bundle binding, and SYNTHETIC HTTP execution for Kiếp Sát ×2 (§3.53). 
+- `supportingPreparedWitnesses.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingQ1AndS4DecisionSpecs.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingSourceReproducibility.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Source-context reproducibility (Path B): tracked manifest of locators, transforms and hashes only. Synthetic fixtures fo
+- `supportingSupCtxRuntimeHook.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingSupSetSupGrpHooks.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingTier1ActivationReadiness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingToanThuSupCtxW7.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 7.6 WAVE_7_1_SUPCTX_CLEAN_J2 Supporting-Star contextual registration, compilation, 3-valued authority equivalence, 
+- `supportingToanThuWave3B.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingToanThuWave3C.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingToanThuWave3P2.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): SUPPORTING_TOAN_THU (J2) source family: three host-only Toàn Thư quyển 2 supporting clauses (Đà La × Phụ Mẫu, Đà La × Tậ
+- `supportingToanThuWave3V3Registration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Canonical V3 registration of the three SUPPORTING_TOAN_THU (J2) units and their committed release state: Đà La × Phụ Mẫu
+- `supportingWave10.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave10Tier1Readiness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave11.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave11ReadinessAudit.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave12.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave12Candidates.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave12Tier1Remediation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave13.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave13Candidates.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave13CarbonDecisionReview.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave13Cohorts.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave13SourceExpansion.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14AuthorityReadiness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14Cohorts.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14RemediationAndQueue.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14RightsAndTier1Closure.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave14Tier1Prereqs.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave15.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave15AuthorityReadiness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave15RightsAndBlockers.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave15Tier1Remediation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave16AutonomousPilot.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave16EvidenceContracts.test.mjs`: Property/invariant or adversarial fixture
+- `supportingWave17DomainClusters.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * backend/test/[suite] *
+- `supportingWave18Expansion.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave19Canonical948Census.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave20ExternalAcquisition.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave4.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5Adversarial.test.mjs`: Property/invariant or adversarial fixture
+- `supportingWave5Anti3Bridge.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5BatchesBlockedOverlap.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5BatchesExtGated.test.mjs`: Property/invariant or adversarial fixture
+- `supportingWave5BatchesReady.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5ExtBlockers.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5Queue.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave5Semantics.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Cohorts.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa01SupctxAb.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa02SupbrC.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa03SupsetDe.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa04SupgrpK.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa05ExtBatchFg.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa06ExtBatchHij.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa07BatchLm.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa08BatchNMenh6.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa09Remaining12.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa10ClassicalSourceExpansion.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa11BrightnessPlacement.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa12SemanticPredicates.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa13SourceRights.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa14ReleaseOptimizer.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave6Sa15AdversarialWitnessQa.test.mjs`: Property/invariant or adversarial fixture: Anti 2 Wave 6 SA-15 — Independent Chart Witness and Adversarial QA Suite. Exhaustive cross-engine witness and adversaria
+- `supportingWave6Sa16CoverageAccounting.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave7.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave7Next6Cohorts.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave8.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave8BatchesP1P4Validation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave8BlockerBoundaries.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave8Handoff.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave8SupSetCohorts.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave9.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWave9SupctxEvidence.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `supportingWithheldBundles.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `temporalAndThreePlate.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `thai-duong-geometry.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `thaiAmNoBocResearchWitness.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Intrinsic research witnesses only: this does not establish runtime authority or editorial readiness.
+- `thienDongTuTucWitness.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Exercises a WITHHELD record through the real runtime with a synthetic, in-memory editorial approval. This is not an edit
+- `trungChau58PipelineIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Anti1 Wave 18] Integration, adversarial hardening, and 58/63 formation coverage tests across Wave-12 + Wave-16 unified 
+- `trungChau60Geometry.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `trungChau60StatesAndVariants.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `trungChau60VcdComparator.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `trungChauWave12Formations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Track F Wave-12] Comprehensive unit, mathematical-invariant, real ENGINE_CAST witness, cross-school divergence, adversa
+- `trungChauWave14FormationsHardening.test.mjs`: Property/invariant or adversarial fixture: [Anti-3 Wave-14 Workstream B] Comprehensive regression, state-machine invariant, false-positive guard, cross-school attr
+- `trungChauWave16Formations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Anti 1 Wave 17] Comprehensive unit, mathematical-invariant, real ENGINE_CAST witness, cross-school divergence, adversar
+- `tuHoaLaiNhan120Engine.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): /** * backend/test/[suite] *
+- `v3ChartReadingsParityAndPerf.test.mjs`: Property/invariant or adversarial fixture: Regression parity, fail-closed domain capability, frontend DTO normalization, and boot/chart latency check for PR #2 (ca
+- `v3DualAuthorityThaiDuong.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `v3PalaceCohortQaCitation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Opt-in Toàn Thư Q&A secondary citations of a prepared palace cohort (v3Inputs.js V3_QA_SOURCES, PREPARED_PALACE_SOURCES 
+- `v3Wave72ChinhTinhServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Chart-to-runtime and real HTTP POST /api/released-interpretations/v3 integration tests for the 3 Wave 7.2 Anti 1 release
+- `v3Wave74RuntimeReliability.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 7.4 Anti 1 end-to-end runtime reliability verification on real server-cast charts: - Mệnh/Thân mapping (12 function
+- `v3Wave75ReleaseIntegrity.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 7.5 Anti 1 release integrity, pre-warm & leak-guard parity verification: - Backend/frontend leak-guard regex parity
+- `v3Wave7ChinhTinhServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Chart-to-runtime and real HTTP POST /api/released-interpretations/v3 integration tests for the 5 Wave 7 Anti 1 released 
+- `v3WaveABCServed.integration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Chart-to-API integration tests across Wave A, Wave B (REVISIONS-27), and Wave C (REVISIONS-28) using the real committed 
+- `vnTamHopFoundation.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `wave14MergeAuditAndDocs.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
+- `wave16CalendarAndRuntimeIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 16 Workstream E — PR #932 Calendar-Certainty Shared-Runtime Integration, Post-Merge M6/M7 Zero-Gap Consistency Refr
+- `wave20AdvancedEngines.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Anti1 Wave 20] Isolated Private `combo_21` (*Linh Xương Đà Vũ* D-7 Prototype) & Multi-Plate Natal <-> Đại Vận <-> Lưu N
+- `wave6ProductIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 6 WS-F M6/M7 Product Integration test suite. Verifies buildReleasedChartSynthesis on real server-cast charts, M7 La

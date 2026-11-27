@@ -1,0 +1,1364 @@
+{
+  "schema": "b3.anti2-wave22-archives-paleography-provenance/1",
+  "wave": "ANTI2_WAVE_22",
+  "cohort": "COHORT_M2_ARCHIVES_PALEOGRAPHY_PROVENANCE",
+  "workstreams": [
+    "C",
+    "D",
+    "E",
+    "U"
+  ],
+  "builtAt": "2026-11-27",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false
+  },
+  "workstreamC": {
+    "workstreamId": "WORKSTREAM_C_IA_PALEOGRAPHY_VOLS_4_7",
+    "title": "《新鋟希夷陳先生紫微斗數全書》 Vols. 4-7 Visual Woodblock Plate Recovery via ia:20260506_20260506_1217",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+    "ocrLayerExcluded": true,
+    "ocrExclusionNote": "Archive.org DjVu/Tesseract OCR layer is excluded due to severe woodblock character corruption; every entry below was visually inspected directly from downloaded JPEG plate images.",
+    "exemplarIdentityProof": {
+      "iaIdentifier": "20260506_20260506_1217",
+      "iaUrl": "https://archive.org/details/20260506_20260506_1217",
+      "iaPdfByteLength": 853249683,
+      "totalLeaves": 266,
+      "leafRange": "n0..n265",
+      "antiDoubleCountingStatus": "DERIVATIVE_REUPLOAD_OF_NAJ_Z060_0001_NEVER_INDEPENDENT",
+      "visualProofFromPlates": [
+        {
+          "iaLeaf": 0,
+          "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n0_w1200.jpg",
+          "observedSlipText": "紫微斗數全書 上 | 內閣文庫 番號 漢 15856 冊數 2(1) 函號 [子] 60 1 | 漢 子六十 一五八五六號 全二 一",
+          "equipmentObserved": "Kodak Gray Scale + X-Rite ColorChecker"
+        },
+        {
+          "iaLeaf": 1,
+          "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n1_w1200.jpg",
+          "observedTitlePage": "陳希夷先生著 | 紫微斗數全書 | 南陽堂較梓 (with red seal)"
+        },
+        {
+          "iaLeaf": 4,
+          "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n4_w1200.jpg",
+          "observedOpeningColophon": "新鋟希夷陳先生紫微斗數全書卷之一 | 江西負鼎子潘希尹補輯 / 閩關西後裔楊一宇參閱 / 書林葆和堂葉　函實梓行",
+          "uncertainMarkers": [
+            "col 5 leaves a blank horizontal space between surname 葉 and 函實 directly above 梓行."
+          ]
+        },
+        {
+          "iaLeaf": 129,
+          "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n129_w1200.jpg",
+          "observedSlipText": "紫微斗數全書 下 | 內閣文庫 番號 漢 15856 冊數 2(2) 函號 [子] 60 1"
+        }
+      ],
+      "mandatoryAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787"
+    },
+    "fascicleAndVolumeLeafMap": {
+      "fascicle1Range": "n0..n128 (冊1 上, 129 leaves)",
+      "fascicle2Range": "n129..n265 (冊2 下, 137 leaves; exact mapping iaLeaf = 128 + najV2Frame)",
+      "volumes": [
+        {
+          "volume": "目錄 (Table of Contents)",
+          "iaLeafStart": 1,
+          "iaLeafEnd": 4,
+          "folioLabels": "目錄 一..三 (ends n4 R)",
+          "visuallyInspectedLeaves": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "tocEntriesConfirmed": {
+            "juan1": "太微賦, 形性賦, 星垣論, 斗數準繩, 續形性賦, 發微論, 斗數彀率, 增補太微賦, 星垣問答論",
+            "juan2": "斗數骨髓賦註解, 女命骨髓賦註解, 增補太微賦註解, 補遺骨髓賦註解, 定富貴貧賤等訣, 定富貴貧賤十等論, 十二宮諸星得地訣, 十二宮諸星失陷訣, 諸星得地富貴論, 諸星失陷貧賤論, 定富局, 定貴局, 定貧賤局, 定雜局",
+            "juan3": "安身命例..定十二宮星辰落閉宮, 安流祿流羊流陀訣, 論星辰生剋制化, 論諸星分屬南北斗并分屬五行, 定金木水火土局, 安紫微天府圖, 傷使禍福緊慢圖, 祿權科忌圖",
+            "juan4": "十二宮廟旺落陷圖, 論命宮訣, 論兄弟訣, 論妻妾訣, 論子女訣, 論財帛訣, 論疾厄訣, 論遷移訣, 論奴僕訣, 論官祿訣, 論田宅訣, 論福德訣, 論父母訣",
+            "juan5": "譚星要論, 論人命入格, 論格星數高下, 論人性格何如, 論男女命同異, 論小兒命, 定小兒生時訣, 論人生時安命吉凶, 論人生時要審的確, 論小兒剋親, 論命先貧後富, 論大限十年禍福何如, 論二限太歲吉凶, 論行限分南北斗, 論流年太歲吉凶星殺, 論陰騭延壽, 論羊陀迭併, 論七殺重逢, 論大小二限星辰過十二宮遇十二支人所忌訣, 論立命行限宮歌, 論太歲小限星辰廟陷遇十二宮中吉凶, 論諸星同位垣各司所宜分別富貴貧賤夭壽",
+            "juan6": "古今富貴貧賤夭壽命圖",
+            "juan7": "附批命活套 (目錄終)"
+          }
+        },
+        {
+          "volume": "卷之一",
+          "iaLeafStart": 4,
+          "iaLeafEnd": 38,
+          "folioLabels": "卷之一 一..三十四 (opens n4 L, blank frame n37 L, n38 R show-through)",
+          "visuallyInspectedLeaves": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            30,
+            35,
+            37,
+            38
+          ]
+        },
+        {
+          "volume": "卷之二",
+          "iaLeafStart": 38,
+          "iaLeafEnd": 72,
+          "folioLabels": "卷之二 一..三十六 (opens n38 L, continues sequentially through n70 三十四 & n71 三十五, ends n72 R 定雜局)",
+          "visuallyInspectedLeaves": [
+            38,
+            40,
+            55,
+            60,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ]
+        },
+        {
+          "volume": "卷之三",
+          "iaLeafStart": 72,
+          "iaLeafEnd": 127,
+          "folioLabels": "卷之三 一..五十五 (opens n72 L 安身命例, continues sequentially n73..n82 = folios 二..十一, ends n126 L; n127 R is double-struck duplicate of 五十五v; n127 L blank; n128 back cover)",
+          "visuallyInspectedLeaves": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            90,
+            110,
+            115,
+            120,
+            126,
+            127
+          ]
+        },
+        {
+          "volume": "卷之四",
+          "iaLeafStart": 130,
+          "iaLeafEnd": 157,
+          "folioLabels": "卷之四 四..二十七 (opens n130 L 〇二兄弟, ends n157 R 〇十二父母; folios 一..三 十二宮廟旺落陷圖 & 〇一命宮 are physically absent)",
+          "visuallyInspectedLeaves": [
+            130,
+            131,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            157
+          ]
+        },
+        {
+          "volume": "卷之五",
+          "iaLeafStart": 157,
+          "iaLeafEnd": 192,
+          "folioLabels": "卷之五 一..三十五 (opens n157 L 〇譚星要論, ends n192 R 五卷終)",
+          "visuallyInspectedLeaves": [
+            157,
+            158,
+            160,
+            162,
+            170,
+            175,
+            177,
+            185,
+            186,
+            187,
+            188,
+            190,
+            192
+          ]
+        },
+        {
+          "volume": "卷之六",
+          "iaLeafStart": 192,
+          "iaLeafEnd": 249,
+          "folioLabels": "卷之六 一..五十八 (opens n192 L 孔仲尼命, ends n249 R 張侍郎命)",
+          "visuallyInspectedLeaves": [
+            192,
+            193,
+            195,
+            210,
+            230,
+            240,
+            241,
+            242,
+            243,
+            249
+          ]
+        },
+        {
+          "volume": "卷之七",
+          "iaLeafStart": 249,
+          "iaLeafEnd": 264,
+          "folioLabels": "卷之七 一..十五 (opens n249 L 新鋟紫微斗數全書譚命活套卷之七 〇批貴命, ends n264 R 卷之七終; n264 L blank; n265 back cover)",
+          "visuallyInspectedLeaves": [
+            249,
+            250,
+            251,
+            254,
+            258,
+            263,
+            264,
+            265
+          ]
+        }
+      ],
+      "codicologicalFindings": [
+        {
+          "findingId": "COD-01_CANCELLED_END_LEAF_N127",
+          "summary": "Leaf n127 R (end of 冊1) carries a double-struck/smeared duplicate impression of 卷之三 folio 五十五 verso (matching n126 L text), followed by blank n127 L and back cover n128.",
+          "evidenceLeaves": [
+            126,
+            127,
+            128
+          ]
+        },
+        {
+          "findingId": "COD-02_MISSING_JUAN4_FOLIOS_1_TO_3",
+          "summary": "Fascicle 2 (冊2 下) begins after cover n129 and blank flyleaf n130 R directly on n130 L (margin: 卷之四 四) with heading 新鋟希夷陳先生紫微斗數全書卷之四 〇二兄弟; TOC items 十二宮廟旺落陷圖 and 論命宮訣 (folios 1-3) are physically absent from this copy.",
+          "evidenceLeaves": [
+            3,
+            129,
+            130
+          ]
+        }
+      ]
+    },
+    "targetedTranscriptionsVols4To7": [
+      {
+        "transcriptionId": "W22-C-J4-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "四 (4v)",
+        "iaLeaf": 130,
+        "najV2Frame": "v2_f0002 L",
+        "columnLine": "cols 1-10",
+        "topic": "卷之四 opening — 〇二兄弟 (Major-star & auxiliary brother counts; confirms missing 命宮 folios 1-3)",
+        "originalGlyphs": "新鋟希夷陳先生紫微斗數全書卷之四 | 〇二兄弟 | 紫微有倚靠年長之兄天府同三人天相同三四人破軍同亦有三[人]或各胞生加羊陀火鈴空劫尅害有則欠和 天機廟旺有二人與巨門同[?]人陷地相背不一心天梁同二人太陰同二三人見羊陀火鈴雖有而尅 太陽廟旺三人與巨門同無殺加有三人太陰同五人陷地不和欠力加羊陀火鈴空劫更尅減半 武曲廟旺有二人更不合陷宮加殺只一人天相同二人破軍七殺同有一人不和睦加昌曲左右有三人見羊陀火",
+        "normalizedTranscription": "新鋟希夷陳先生紫微斗數全書卷之四\n〇二兄弟\n紫微有倚靠年長之兄，天府同三人，天相同三四人，破軍同亦有三[人]或各胞生，加羊陀火鈴空劫尅害有則欠和。\n天機廟旺有二人，與巨門同[一]人，陷地相背不一心，天梁同二人，太陰同二三人，見羊陀火鈴雖有而尅。\n太陽廟旺三人，與巨門同無殺加有三人，太陰同五人，陷地不和欠力，加羊陀火鈴空劫更尅減半。\n武曲廟旺有二人更不合，陷宮加殺只一人，天相同二人，破軍七殺同有一人不和睦，加昌曲左右有三人，見羊陀火[鈴…]",
+        "uncertainMarkers": [
+          "col 5 天機與巨門同[?]人: glyph worn/thin, context and parallel J2:554 suggest 一."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n130_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "五 (5v)",
+        "iaLeaf": 134,
+        "najV2Frame": "v2_f0006 L",
+        "columnLine": "cols 7-15",
+        "topic": "〇三妻妾 — Supporting stars (祿存, 左輔右弼, 羊陀, 火鈴, 天魁天鉞, 天馬, 斗君) — HW-06 locus",
+        "originalGlyphs": "祿存相生無尅妻宜年少並頭遲娶者吉加羊陀火鈴空劫〔見截路空亡孤單〕 左輔右弼諧老加羊陀火鈴空刼貪廉同宜年長剛強之妻 羊陀入廟加吉星遲娶免刑或欠和陷地早尅加日月巨机〔火鈴武殺主生離〕 火鈴星入廟加吉無刑陷地助尅 天魁天鉞多主夫婦美麗 天馬坐妻宮必主得妻才加吉星同主貴美夫婦 斗君過度在妻宮逢吉星妻妾美無災尅逢惡星主妻妾有",
+        "normalizedTranscription": "祿存相生無尅，妻宜年少並頭遲娶者吉，加羊陀火鈴空劫，見截路空亡孤單。\n左輔右弼諧老，加羊陀火鈴空刼、貪廉同，宜年長剛強之妻。\n羊陀入廟加吉星遲娶免刑或欠和，陷地早尅，加日月巨機火鈴武殺主生離。\n火鈴星入廟加吉無刑，陷地助尅。\n天魁天鉞多主夫婦美麗。\n天馬坐妻宮必主得妻才，加吉星同主貴美夫婦。\n斗君過度在妻宮，逢吉星妻妾美無災尅，逢惡星主妻妾有[災…]",
+        "uncertainMarkers": [
+          "col 14 prints 妻才 (variant of 妻財 in DJ2:598); cols 13-14 prove 天魁天鉞 and 天馬 are separate entries."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n134_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-03",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "八 (8v) & 九 (9r)",
+        "iaLeaf": 137,
+        "najV2Frame": "v2_f0009 L (plus n138 / v2_f0010 R c1-3)",
+        "columnLine": "n137 L cols 1-7; n138 R cols 1-3",
+        "topic": "〇四子女 — Supporting stars (左輔 武殺, 右弼, 文昌, 文曲 羅陀, 祿存, 擎羊, 鈴星, 魁鉞)",
+        "originalGlyphs": "左輔單居男三女一見紫微天府諸吉星主貴子見武殺羊陀火鈴空劫止二人有也不成器 右弼三人加吉星有貴子見羊陀火鈴空劫減半 文昌三人加吉星更多有擎陀火鈴空劫只可一子之分 文曲廟旺有四人陷地有二三人加擎羊羅陀火鈴子少 祿存主孤宜庶出一螟蛉之子加吉星有一人加火星諸殺孤刑 羊陀陷宮孤單加吉星廟旺有一人如對宮有吉星多無殺冲亦有三四人見耗殺忌在本宮絕嗣 火星逢吉同不孤陷宮加殺刑傷 | [n138 R] 鈴星獨守孤單加吉星入廟許庶出看對宮吉多二三人 魁鉞單守主有貴子 斗君在子女宮過度逢吉子女昌盛逢凶刑剋或子破家",
+        "normalizedTranscription": "左輔單居男三女一，見紫微天府諸吉星主貴子，見武殺羊陀火鈴空劫止二人，有也不成器。\n右弼三人，加吉星有貴子，見羊陀火鈴空劫減半。\n文昌三人，加吉星更多，有擎陀火鈴空劫只可一子之分。\n文曲廟旺有四人，陷地有二三人，加擎羊羅陀火鈴子少。\n祿存主孤，宜庶出一螟蛉之子，加吉星有一人，加火星諸殺孤刑。\n羊陀陷宮孤單，加吉星廟旺有一人，如對宮有吉星多無殺沖亦有三四人，見耗殺忌在本宮絕嗣。\n火星逢吉同不孤，陷宮加殺刑傷。\n鈴星獨守孤單，加吉星入廟許庶出，看對宮吉多二三人。\n魁鉞單守主有貴子。\n斗君在子女宮過度，逢吉子女昌盛，逢凶刑剋或子破家。",
+        "uncertainMarkers": [
+          "n137 L col 1 explicitly carves 武殺 (not 破殺 of DJ2:623); n137 L col 5 explicitly carves 羅陀 (block transposition of 陀羅); n138 R col 2 clearly carves 魁鉞."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n137_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n138_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-04",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "九 (9v) & 十 (10r)",
+        "iaLeaf": 139,
+        "najV2Frame": "v2_f0011 L c10 & v2_f0012 R c1-5",
+        "columnLine": "n139 L col 10; n140 R cols 1-5",
+        "topic": "〇五財帛 — 文曲 / 左輔右弼 / 祿存 (`耗忌` resolving `J2:654 家忌`)",
+        "originalGlyphs": "文曲入廟富足加吉星得貴人財加羊陀火鈴空劫耗忌東來西去成敗不遂 左輔右弼諸宮富足會諸吉星得貴人財加羊陀火鈴空劫耗忌成敗不聚 祿存富足倉箱堆金積玉加吉美不待勞而財自足加羊陀火鈴空劫耗忌先無後有",
+        "normalizedTranscription": "文曲入廟富足，加吉星得貴人財，加羊陀火鈴空劫耗忌，東來西去成敗不遂。\n左輔右弼諸宮富足，會諸吉星得貴人財，加羊陀火鈴空劫耗忌，成敗不聚。\n祿存富足倉箱堆金積玉，加吉美不待勞而財自足，加羊陀火鈴空劫耗忌，先無後有。",
+        "uncertainMarkers": [
+          "n139 L col 10 clearly carves 耗忌 (proving J2:654 家忌 is a graphic corruption); n140 R col 4 prints 財自足加羊陀 (vs J2:656 財自加，羊陀)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n139_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n140_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-05",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十二 (12v)",
+        "iaLeaf": 142,
+        "najV2Frame": "v2_f0014 L",
+        "columnLine": "cols 1-3",
+        "topic": "〇六疾厄 closing — 魁鉞 (`魁鉞` vs Qing `J2:685 羊鈴`) & 〇七遷移 opening",
+        "originalGlyphs": "魁鉞主一生災少身躰健旺伶俐 斗君遇吉其身安寧其年無災遇凶殺本生人有畏忌其年災多",
+        "normalizedTranscription": "魁鉞主一生災少，身體健旺伶俐。\n斗君遇吉其身安寧，其年無災；遇凶殺，本生人有畏忌，其年災多。",
+        "uncertainMarkers": [
+          "col 1 clearly carves 魁鉞 (resolving OD-SUP-KV-01 Point 4 疾厄 魁鉞 / 羊鈴 discrepancy); col 2 prints 其身安寧 vs J2:686 身心安寧."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n142_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-06",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十五 (15r-v) & 十六 (16r)",
+        "iaLeaf": 145,
+        "najV2Frame": "v2_f0017 R-L & v2_f0018 R",
+        "columnLine": "n145 R col 10, L cols 7-8; n146 R cols 6-7",
+        "topic": "〇八奴僕 — 廉貞 (`天府同`), 巨門 (`天机同`), 右弼 (`耗忌`), 祿存 (`忌耗`)",
+        "originalGlyphs": "七殺同背主天府同多奴多婢加羊陀火鈴不旺會走 | [145 L] 巨門入廟早年不得力招是非不能久居太陽同助主衛家天机同不一心天同同末年招得 | [146 R] 右弼獨守成行加羊陀火鈴空劫耗忌背主盜財而走 祿存奴僕多加吉星衛主起家見羊陀火鈴忌耗欠力",
+        "normalizedTranscription": "七殺同背主，天府同多奴多婢，加羊陀火鈴不旺會走。\n巨門入廟早年不得力，招是非不能久居；太陽同助主衛家，天機同不一心，天同同末年招得。\n右弼獨守成行，加羊陀火鈴空劫耗忌，背主盜財而走。\n祿存奴僕多，加吉星衛主起家，見羊陀火鈴忌耗欠力。",
+        "uncertainMarkers": [
+          "n146 R col 7 prints 忌耗 (inverted order vs J2:731 耗忌)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n145_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n146_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-07",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十七 (17v) & 十八 (18v)",
+        "iaLeaf": 147,
+        "najV2Frame": "v2_f0019 L & v2_f0020 L",
+        "columnLine": "n147 L cols 5-6; n148 L cols 3-4",
+        "topic": "〇九官祿 — 天同 (`太陰同陷宮胥吏論`) & 文曲 (`近君顏而執政`)",
+        "originalGlyphs": "天同入廟文武皆宜無羊陀火鈴吉巨門同先小後大太陰同加權祿吉美天梁同權貴太陰同陷宮胥吏論 | [148 L] 文曲廟旺文武皆宜陷宮與天機太陰同官胥吏權貴會紫府左右近君顏而執政同羊陀火鈴空劫平常",
+        "normalizedTranscription": "天同入廟文武皆宜，無羊陀火鈴吉，巨門同先小後大，太陰同加權祿吉美，天梁同權貴，太陰同陷宮胥吏論。\n文曲廟旺文武皆宜，陷宮與天機太陰同官，胥吏權貴，會紫府左右近君顏而執政，同羊陀火鈴空劫平常。",
+        "uncertainMarkers": [
+          "n148 L col 3 clearly prints 同官 (for 同宮) and 近君顏 (classical idiom vs J2:756 近君頻)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n147_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n148_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-08",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十四 (24v)",
+        "iaLeaf": 153,
+        "najV2Frame": "v2_f0025 L",
+        "columnLine": "cols 4-9",
+        "topic": "〇十一福德 — 文昌, 文曲 (HW-02 restoration locus), 左輔, 右弼",
+        "originalGlyphs": "文昌加吉星入廟享福快樂陷地遇羊陀火鈴空劫心身不得寧靜 文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜 左輔加吉星享福獨守晚年安寧加羊陀火鈴空劫辛勤 右弼生平福祿全美加吉星一生少憂羊陀火鈴空劫湊勞心欠安",
+        "normalizedTranscription": "文昌加吉星入廟享福快樂，陷地遇羊陀火鈴空劫心身不得寧靜。\n文曲廟旺享福，一世安逸，加吉星福壽雙全，見羊陀火鈴空劫心身也不寧靜。\n左輔加吉星享福獨守，晚年安寧，加羊陀火鈴空劫辛勤。\n右弼生平福祿全美，加吉星一生少憂，羊陀火鈴空劫湊勞心欠安。",
+        "uncertainMarkers": [
+          "Zero uncertain characters; cols 6-7 clearly restore standalone 文曲 omitted in WS2/DJ2 L806-807; col 8 has unpunctuated 享福獨守晚年安寧."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n153_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J4-09",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十七 (27v)",
+        "iaLeaf": 157,
+        "najV2Frame": "v2_f0029 R",
+        "columnLine": "cols 1-5",
+        "topic": "〇十二父母 closing — 火星, 鈴星, `魁鈴` carving typo, 斗君",
+        "originalGlyphs": "火星獨守孤尅二姓延生加吉星平和 鈴星刑尅孤單二姓安居重拜父母入贅過房 魁鈴主父母榮貴同吉星雙全 斗君過度逢吉父母吉利無災傷得安逸內外有喜遇凶則父母不利",
+        "normalizedTranscription": "火星獨守孤尅，二姓延生，加吉星平和。\n鈴星刑尅孤單，二姓安居，重拜父母，入贅過房。\n魁鈴[＝魁鉞]主父母榮貴，同吉星雙全。\n斗君過度逢吉，父母吉利無災傷，得安逸，內外有喜，遇凶則父母不利。",
+        "uncertainMarkers": [
+          "col 3 carves 魁鈴 (woodblock carving error for 魁鉞 under OD-SUP-KV-01 Point 4, cf. J2:845 魁鉞)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n157_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "一 (1r)",
+        "iaLeaf": 157,
+        "najV2Frame": "v2_f0029 L",
+        "columnLine": "cols 1-10",
+        "topic": "卷之五 opening — 〇譚星要論 (`先看身命` / `第一看命主` / `八座` six-palace idiom)",
+        "originalGlyphs": "新鋟希夷陳先生紫微斗數全書卷之五 | 〇譚星要論 | 先看身命祿馬不落空亡天空截空最緊旬空次之第一看命主吉凶廟旺化吉化忌生尅次看身主吉凶生尅三看遷移財帛官祿三方星辰刑沖尅破四看福德宮權祿刼空廟陷以福德對財帛宮也身命遷移財官福德六宮名曰八座俱在廟旺聚吉化吉富貴高壽六宮俱陷聚凶化忌夭壽貧孤若卯酉時生人者尤緊外有田宅疾厄[已/己]録于后又看父毋妻子三宮俱有刼空殺忌則僧之命否則孤獨貧窮若命宮無正曜者財官二宮有吉星拱照富貴",
+        "normalizedTranscription": "新鋟希夷陳先生紫微斗數全書卷之五\n〇譚星要論\n先看身命祿馬，不落空亡、天空、截空最緊，旬空次之。第一看命主吉凶廟旺、化吉化忌生尅，次看身主吉凶生尅，三看遷移、財帛、官祿三方星辰刑沖尅破，四看福德宮權祿劫空廟陷，以福德對財帛宮也。身、命、遷移、財、官、福德六宮，名曰八座，俱在廟旺聚吉化吉，富貴高壽；六宮俱陷聚凶化忌，夭壽貧孤，若卯酉時生人者尤緊。外有田宅、疾厄已錄於後。又看父母妻子三宮，俱有劫空殺忌，則僧[道]之命，否則孤獨貧窮。若命宮無正曜者，財官二宮有吉星拱照，富貴[…]",
+        "uncertainMarkers": [
+          "col 1 鋟/鍥 has dense ink on 金 radical; col 8 [已/己] prints indistinguishable 己/巳/已 form; col 9 母 printed 毋-like."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n157_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三 (3v)",
+        "iaLeaf": 160,
+        "najV2Frame": "v2_f0032 R",
+        "columnLine": "cols 1-6",
+        "topic": "〇論男女命同異 — Female-chart polarity verses (HW-07 / 6 R1C polarity-inversion locus)",
+        "originalGlyphs": "女命先看身命吉凶如貪狼七殺擎羊則不美次看福德宮吉凶若七殺單居福德必為娼婢三看夫君四看子媳財帛田宅若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴格反無用以子媳夫君福德為正強田宅財帛為次強以官祿遷移七宮為陷",
+        "normalizedTranscription": "女命先看身命吉凶，如貪狼、七殺、擎羊則不美；次看福德宮吉凶，若七殺單居福德必為娼婢；三看夫君，四看子媳、財帛、田宅。若桃花刑殺，要敗絕空亡為吉；若諸吉廟旺，不佳，雖是艱辛貧困，亦不為下賤夭折論。女因夫貴，女命貴格反無用，以子媳、夫君、福德為正強，田宅、財帛為次強，以官祿、遷移七宮為陷。",
+        "uncertainMarkers": [
+          "Zero uncertain characters; directly confirms W1 為吉/不佳/七宮 vs Qing WS3/J3 為兇/則佳/七殺."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n160_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-03",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "五 (5v) & 六 (6r)",
+        "iaLeaf": 162,
+        "najV2Frame": "v2_f0034 R-L",
+        "columnLine": "n162 L cols 3-6",
+        "topic": "〇論大限十年禍福何如 — 天傷/天使 flanking limit (`傷使夾限`)",
+        "originalGlyphs": "凡大小二限及太歲怕行天傷天使夾地怕行天空地劫之地怕行擎羊陀羅之地及羊陀冲照怕脫凶限怕逢凶限又怕傷使劫空羊陀併夾歲限[?]天傷在子天使在寅歲限在丑宮乃併夾也羊陀命尚且無用况夾限乎若逃得過須看壽星紫微天同天梁貪狼坐命可解",
+        "normalizedTranscription": "凡大小二限及太歲，怕行天傷、天使夾地，怕行天空、地劫之地，怕行擎羊、陀羅之地及羊陀沖照，怕脫凶限，怕逢凶限，又怕傷使劫空羊陀併夾歲限。[如]天傷在子，天使在寅，歲限在丑宮，乃併夾也。羊陀命尚且無用，況夾限乎！若逃得過，須看壽星紫微、天同、天梁、貪狼坐命可解。",
+        "uncertainMarkers": [
+          "col 6 character after 歲限 before 天傷 is smudged/worn ([?] / possibly 迎 or 如)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n162_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-04",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十一 (21r-v)",
+        "iaLeaf": 177,
+        "najV2Frame": "v2_f0049 R-L",
+        "columnLine": "R cols 2-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 太陽 & 太陰 brightness tables and passages",
+        "originalGlyphs": "太陽 | （廟）卯午 （旺）寅辰巳 （陷）戌亥子丑 | 日照雷門子辰卯地晝生富貴聲揚 太陽居午庚辛丁巳人富貴雙全 太陽文昌於官祿皇殿朝班〔文曲同亦然〕 太陽化忌是非日有目還傷 日落未申在命位為人先勤後懶 女命端正太陽星早配賢夫信可憑〔女人太陽守命陷平常居卯辰巳午無殺旺夫益子封贈夫人〕 | [177 L] 太陰 | （廟）亥子[丑?] （旺）酉戌 （陷）午寅辰巳卯 | 太陰居子丙丁富貴忠良〔夜生人合局〕 太陰同文曲於妻宮蟾宮折桂〔文昌同亦然在身命乃藝之人〕 太陰武曲祿存同左右相逢富貴翁 太陰羊陀必主人離財散 月朗天門於亥地登雲職掌大權〔子生人夜時生合局不貴則大富〕 月曜天梁女淫貧〔太陰寅申巳淫貧偏房侍婢若會文曲同夫宮招配賢明之夫〕 太陽太陰拱照 日巳月酉丑宮安命步蟾宮",
+        "normalizedTranscription": "太陽：（廟）卯午、（旺）寅辰巳、（陷）戌亥子丑。\n日照雷門子辰卯地，晝生富貴聲揚。太陽居午，庚辛丁巳人富貴雙全。太陽文昌於官祿，皇殿朝班（文曲同亦然）。太陽化忌，是非日有，目還傷。日落未申在命位，為人先勤後懶。女命端正太陽星，早配賢夫信可憑。\n太陰：（廟）亥子[丑]、（旺）酉戌、（陷）午寅辰巳卯。\n太陰居子丙丁富貴忠良（夜生人合局）。太陰同文曲於妻宮蟾宮折桂（文昌同亦然）。太陰武曲祿存同，左右相逢富貴翁。太陰羊陀，必主人離財散。月朗天門於亥地，登雲職掌大權。月曜天梁女淫貧。太陽太陰拱照：日巳月酉，丑宮安命步蟾宮。",
+        "uncertainMarkers": [
+          "n177 L col 2 has 丑 carved slightly offset below 亥 in the 太陰 廟 entry."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n177_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-05",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三十 (30v) & 三十一 (31r)",
+        "iaLeaf": 186,
+        "najV2Frame": "v2_f0058 L & v2_f0059 R",
+        "columnLine": "n186 L cols 5-10; n187 R cols 1-8",
+        "topic": "〇論諸星同位垣 — 火星/鈴星 brightness tables & 魁鉞 (`痼疾烟霞`, OD-SUP-KV-01 Point 4)",
+        "originalGlyphs": "火星 | （廟）寅午[戌] （地）巳酉丑 （陷）申子[辰] | 火鈴相遇名振諸邦 火鈴夾命為敗局〔如命安寅宮火星在丑鈴星在卯吉多尚可惟夾忌尤凶歲限迎逰到此亦吉〕 鈴星 | [187 R] （廟）寅卯午戌 （地）辰巳未申 （陷）子丑酉亥 | 火鈴旺宮亦為福論 擎羊火星為下格 女人廟旺尤可陷地下賤貧窮夭拆 魁鉞 | 魁鉞夾命為奇格〔如命安在辰宮魁在卯鉞在巳宮是也〕 魁鉞命身多折桂〔加吉方論在命身最妙三方次之〕 魁鉞昌曲祿存扶刑殺無冲台輔貴〔命身妙三方次見刑殺冲會平常宜僧道〕 魁鉞重逢殺湊痼疾烟霞〔殺乃羊鈴空劫〕 魁鉞輔星為福壽〔二星在命諸宮福壽雙全〕",
+        "normalizedTranscription": "火星：（廟）寅午戌、（地）丑巳酉、（陷）申子辰〔卯未亥不列〕。\n火鈴相遇名振諸邦。火鈴夾命為敗局。\n鈴星：（廟）寅卯午戌、（地）辰巳未申、（陷）子丑酉亥。\n火鈴旺宮亦為福論。擎羊火星為下格。女人廟旺尤可，陷地下賤貧窮夭折。\n魁鉞：魁鉞夾命為奇格（如命安在辰宮，魁在卯，鉞在巳宮是也）。魁鉞命身多折桂。魁鉞昌曲祿存扶，刑殺無沖台輔貴。魁鉞重逢殺湊，痼疾烟霞（殺乃羊鈴空劫）。魁鉞輔星為福壽（二星在命諸宮福壽雙全）。",
+        "uncertainMarkers": [
+          "n186 L col 6 戌/辰 are tight against lower frame line; n187 R col 7 clearly carves 痼疾烟霞 (not 痼疾尤多 of J3:495)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n187_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n186_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-06",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三十二 (32r-v)",
+        "iaLeaf": 188,
+        "najV2Frame": "v2_f0060 R-L",
+        "columnLine": "R col 6; L cols 1-3",
+        "topic": "〇論諸星同位垣 — 天馬 verses (`祿馬最喜交馳`, `天馬四生妻宮`, `馬遇空亡`)",
+        "originalGlyphs": "天馬 | [188 L] 祿馬最喜交馳〔忌見殺羊火截路空亡主勞苦〕 天馬四生妻宮富貴還當封贈 馬遇空亡終身奔走",
+        "normalizedTranscription": "天馬：\n祿馬最喜交馳（忌見殺羊火、截路空亡，主勞苦）。\n天馬四生妻宮，富貴還當封贈。\n馬遇空亡，終身奔走。",
+        "uncertainMarkers": [
+          "Zero uncertain characters."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n188_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J5-07",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三十四 (34r-v) & 三十五 (35v)",
+        "iaLeaf": 190,
+        "najV2Frame": "v2_f0062 R-L (plus n192 R / v2_f0064 R)",
+        "columnLine": "n190 R cols 7-10, L cols 1-10; n192 R cols 1-8",
+        "topic": "卷之五 closing palace-summary section (身宮, 納音, 財帛, 財宅, 妻妾, 奴僕, 疾厄, 五卷終 — absent from Qing WS3/J3)",
+        "originalGlyphs": "身宮 | 三夾身凶六夾吉〔夾忌劫空火鈴羊陀凶六夾貴逢吉甚妙〕 身命俱吉富貴雙全 身吉命凶亦為美論 命強身弱財源不聚 貪武守身無吉命反不為良 | [190 L] 納音 | 納音墓庫看何宮〔如水生人庫在辰遇財官或祿存尤妙遇遷移耗殺同不美〕 生逢敗地發也虛花〔如年納音水土長生居申申乃金星為本宮之主若安命在酉敗地又羊〕 絕處逢生花而不敗〔如水土絕在巳安命在巳為絕地却得金星在巳生水不絕方佳餘倣此 / 得祿存吉 / 耗殺同不美 / 吉同吉〕 財帛 | 日月夾財加吉曜不權則富〔如財帛宮在未天府星守日在午月在申夾財是也〕 左右財官兼夾拱衣祿豐隆〔如左右同財帛宮又或財官在丑日在子月在寅是夾也〕 財宅 […] | [192 R] 妻妾 太陰文曲於妻宮蟾宮折桂 天馬四生妻宮富貴還當封贈 奴僕 權祿吉星奴僕位縱然官守也奔波 疾厄 日月疾厄命宮空腰駝目暗 巨門羊陀於疾厄羸黃貧乏 五卷終",
+        "normalizedTranscription": "身宮：三夾身凶，六夾吉。身命俱吉富貴雙全。身吉命凶亦為美論。命強身弱財源不聚。貪武守身，無吉命反不為良。\n納音：納音墓庫看何宮。生逢敗地發也虛花。絕處逢生花而不敗。\n財帛：日月夾財加吉曜不權則富。左右財官兼夾拱衣祿豐隆。\n[n192 R closing] 妻妾 / 奴僕 / 疾厄 … 五卷終。",
+        "uncertainMarkers": [
+          "n190 R-L and n192 R establish that Ming 卷之五 includes the 11-palace summary epilogue missing from truncated Qing WS3/J3."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n190_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n192_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J6-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之六",
+        "folio": "一 (1r)",
+        "iaLeaf": 192,
+        "najV2Frame": "v2_f0064 L",
+        "columnLine": "Chart 1 (孔仲尼命)",
+        "topic": "卷之六 opening — 孔仲尼命 (古今富貴貧賤夭壽命圖 first specimen chart)",
+        "originalGlyphs": "命圖 | 孔仲尼命 | 庚戌年十一月初一日子時 | 陽男 土五局 | 壬戌年七十三歲四月初二故 | 申(長): 太陰 天機 祿存 天馬 博士 | 財帛(沐): 貪狼 紫微 擎羊 力士 | 子女(冠): 文昌 巨門 太歲 青龍 | 夫妻(臨): 天相 地劫 | 兄弟(帝): 天空(忌) 小耗 | 命垣 / 父母(衰): 右弼 天梁 八座 鳳閣 / 七殺 廉貞 天魁 火星 將軍 奏書 | 福德 / 病: 左輔 三台 龍池 喜神 飛廉 | 官祿 / 田宅(厄): 鈴星 病符 | 奴僕(墓): 文曲(科) 天同 小限 | 巳(絕): 破軍 武曲 天傷 大耗 | 遷移(胎): 太陽(祿) 伏兵 | 疾厄(養): 陀羅 天鉞 天刑 天使 大限 官府 | 判語: 活祿逢迎夫子文章冠世辛亥年六十二歲在陳絕糧蓋因太歲有劫空小限逢天傷七十三歲小限在天羅太歲入地網戌生人有忌故死",
+        "normalizedTranscription": "命圖：孔仲尼命 — 庚戌年十一月初一日子時生，陽男土五局，壬戌年七十三歲四月初二日故。盤中列十二宮星曜：太陰天機祿存天馬（長）／財帛：貪狼紫微擎羊（沐）／子女：文昌巨門太歲青龍（冠）／夫妻：天相地劫（臨）／兄弟：天空(忌)小耗（帝）／命宮・父母（衰）：右弼天梁八座鳳閣・七殺廉貞天魁火星／福德（病）：左輔三台龍池喜神飛廉／官祿・田宅（厄）：鈴星病符／奴僕（墓）：文曲(科)天同小限／絕：破軍武曲天傷大耗／遷移（胎）：太陽(祿)伏兵／疾厄（養）：陀羅天鉞天刑天使大限官府。判語：活祿逢迎，夫子文章冠世；辛亥年六十二歲在陳絕糧，蓋因太歲有劫空，小限逢天傷；七十三歲小限在天羅、太歲入地網，戌生人有忌故死。",
+        "uncertainMarkers": [
+          "Printed grid positions 破軍/武曲 in top-left (絕) box above 奴僕, 太陰/天機/祿存/天馬 in top-right (長) box above 財帛, and pairs 命宮/父母 in the lower-middle cells; top birth-year character is cut with a hook (庚戌)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n192_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J6-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之六",
+        "folio": "五十三 (53r)",
+        "iaLeaf": 243,
+        "najV2Frame": "v2_f0115 L",
+        "columnLine": "Chart 廩生之命",
+        "topic": "卷之六 — 廩生之命 (explicit 無正曜 specimen chart with direct 對宮 + 福德 reading, NO 借星安宮)",
+        "originalGlyphs": "廩生之命 | 甲午年四月二十日子時生 | 陽男 木三局 | 命垣(辰): 身 命垣 天姚 鳳閣 病 小耗 | 父(巳): 天機 台輔 死 將軍 | 福(午): 天鉞 破軍(權) 紫微 左輔 右弼 墓 奏書 | 田(未): 天馬 絕 蜚廉 | 官(申): 天府 胎 喜神 | 奴(酉): 太陰 文昌 龍池 天傷 養 | 遷(戌): 貪狼(祿) 廉貞 地劫 天空 長生 大耗 | 疾(亥): 八座 巨門 天刑 天使 沐 伏兵 | 才(子): 天魁 天相 冠 官府 | 子(丑): 天同 天梁 祿存 封誥 火星 陀羅 臨 博士 | 妻(寅): 七殺 武曲(科) 鈴星 擎羊 旺 力士 | 兄(卯): 太陽(忌) 文曲 衰 青龍 | 判語: 此命無正曜多主庶母所生得府相朝垣兼祿拱冲福德宮吉集故亦受朝廷作養但壽終不得長以劫空沖命文昌陷于天傷故也",
+        "normalizedTranscription": "廩生之命 — 甲午年四月二十日子時生，陽男木三局。命垣（辰）：身、命垣、天姚、鳳閣（零正曜）；父母（巳）：天機、台輔；福德（午）：天鉞、破軍(權)、紫微、左輔、右弼；田宅（未）：天馬；官祿（申）：天府；奴僕（酉）：太陰、文昌、龍池、天傷；遷移（戌）：貪狼(祿)、廉貞、地劫、天空；疾厄（亥）：八座、巨門、天刑、天使；財帛（子）：天魁、天相；子女（丑）：天同、天梁、祿存、封誥、火星、陀羅；妻妾（寅）：七殺、武曲(科)、鈴星、擎羊；兄弟（卯）：太陽(忌)、文曲。判語：此命無正曜，多主庶母所生，得府相朝垣兼祿拱沖，福德宮吉集，故亦受朝廷作養；但壽終不得長，以劫空沖命、文昌陷於天傷故也。",
+        "uncertainMarkers": [
+          "Zero uncertain characters on n243 L; 命垣 (辰) holds only 身/命垣/天姚/鳳閣 (zero 14 major stars), read directly with opposite 遷移 (戌) and 三方 without 借星安宮."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n243_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      },
+      {
+        "transcriptionId": "W22-C-J7-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之七",
+        "folio": "一 (1r) & 十五 (15v)",
+        "iaLeaf": 249,
+        "najV2Frame": "v2_f0121 L (plus n264 R / v2_f0136 R)",
+        "columnLine": "n249 L cols 1-10; n264 R cols 1-8",
+        "topic": "卷之七 opening & closing — 新鋟紫微斗數全書譚命活套卷之七 (〇批貴命 & female-chart 批命活套 closing)",
+        "originalGlyphs": "新鋟紫微斗數全書譚命活套卷之七 | 〇批貴命 | 紫微守命坐寅方天府同宮最妙左右昌曲合加會兩相幫七殺朝拱掌握威揚寅午戌合星斗明朗再詳命主某星循良壽元乘旺富壽無疆台輔暗拱景星鳳凰天門月照声價琳瑯光射斗牛普照四方身星坐某福履康莊五行無尅藍田玉生光注人現瑋邦家柱梁佳人破軍重卜坤裳四宮坐貴三傑傳芳茲行某限吉星之鄉名登仕籍日出扶桑崢嶸頭角烏帽錦裳双南溢笥九粟盈倉維皇眷德福壽陵岡蟾從蝕後愈暢輝光來春某月左輔文昌化科 | [n264 R closing] 羊腸[?]徑滑金蓮緩步移臨此星限行入某宮福有萬端災無半點夫榮興子成名悠〻五福卅年洋〻喜氣藹禎祥不但助夫金玉廣喜看貴子出朝堂某年陡然一吓撞入某星有所不吉花落自離枝非干風雨催幸不倒限可以到某年而不可以出某年週流八卦鏡破儀分 | 新鐫陳希夷先生紫微斗數全書卷之七終",
+        "normalizedTranscription": "新鋟紫微斗數全書譚命活套卷之七\n〇批貴命\n紫微守命坐寅方，天府同宮最妙，左右昌曲合加會兩相幫……茲行某限吉星之鄉，名登仕籍日出扶桑……來春某月，左輔文昌化科……\n[卷終] ……入某宮福有萬端，災無半點，夫榮興，子成名，悠悠五福……某年陡然一[嚇/吓]撞入某星有所不吉……可以到某年，而不可以出某年，週流八卦鏡破儀分。\n新鐫陳希夷先生紫微斗數全書卷之七終",
+        "uncertainMarkers": [
+          "n264 R col 4 after 羊腸: glyph partially worn/ink-blotted ([?], context suggests 苔 or 石)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n249_w1500.jpg",
+        "companionImageUrl": "https://archive.org/download/20260506_20260506_1217/page/n264_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH"
+      }
+    ],
+    "proofReceiptSha256": "ee691aa8a2824bc2e197fad07025b3632d6513220ed1f32184a9bb1907d50518"
+  },
+  "workstreamD": {
+    "workstreamId": "WORKSTREAM_D_QUANJI_AND_ALTERNATIVE_EDITIONS",
+    "title": "《紫微斗數全集》 / 《十八飛星策天紫微斗數全集》 & Historical Edition Lineage Map",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "catalogQueriesExecuted": [
+      {
+        "platform": "Archive.org AdvancedSearch API",
+        "query": "title:(\"紫微斗數\" OR \"紫微斗数\" OR \"十八飛星\") AND mediatype:texts",
+        "quanjiMatchesCount": 0,
+        "observedItems": [
+          {
+            "identifier": "20260506_20260506_1217",
+            "title": "新鋟希夷陳先生紫微斗數全書 (NAJ 子060-0001 re-upload)",
+            "lineageClass": "DERIVATIVE_REUPLOAD_OF_NAJ_W1"
+          },
+          {
+            "identifier": "20210924_20210924_0431",
+            "title": "南北山人 紫微斗数全书",
+            "lineageClass": "DERIVATIVE_MODERN_COMPILATION"
+          },
+          {
+            "identifier": "20210923_20210923_0241",
+            "title": "南北山人 紫微斗数全书(明版今注)",
+            "lineageClass": "DERIVATIVE_MODERN_COMPILATION"
+          },
+          {
+            "identifier": "20210924_20210924_0443",
+            "title": "顾祥弘 飞星紫微斗数全书",
+            "lineageClass": "DERIVATIVE_MODERN_COMPILATION"
+          },
+          {
+            "identifier": "20210924_20210924_0445",
+            "title": "大德山人 紫微斗数精成",
+            "lineageClass": "DERIVATIVE_MODERN_COMPILATION"
+          },
+          {
+            "identifier": "20210924_20210924_0447",
+            "title": "邵康节 康节说易全书 紫微斗数",
+            "lineageClass": "DERIVATIVE_MODERN_COMPILATION"
+          }
+        ]
+      },
+      {
+        "platform": "ctext.org Chinese Text Project",
+        "result": "Houses digitized 3-juan 《紫微斗數》 from 萬曆續道藏 (DZ1485) at https://ctext.org/library.pl?if=gb&file=2351114&page=1; no 《紫微斗數全集》 or 7-juan Ming 《全書》."
+      },
+      {
+        "platform": "Toyo Bunko / NII CiNii / Kyoto Jinbun 全国漢籍データベース (reused from toyo-bunko-jielan-research-v2)",
+        "result": "Toyo Bunko Kanseki DB 106001887 (VII-3-157, 前閒 collection): 《新刊希夷陳先生紫微斗數全集》 cataloged as 不分卷, 1冊, 鈔本 (manuscript, hasImage=false), plus Tagawa 1970 microfilm metadata records/7031 (no PDF); zero indexed hits in Kyoto Jinbun 全国漢籍データベース or CiNii Books."
+      },
+      {
+        "platform": "Taiwan NCL / National Taiwan Library / Harvard-Yenching / WorldCat",
+        "result": "Secondary bibliographic & library leads document Qing Tongzhi 9 (1870) 羊城明經閣 6-juan woodblock 《十八飛星策天紫微斗數全集》, Jinling Yixuan Tang Qian 6-juan print (Chen 2021 p. 60 Row 4 無〈序〉), Qing 連元閣 全集, Taipei 集文書局/大元書局 reprints (有〈序〉), and modern commentary 清朝木刻陳希夷紫微斗數全集現代評註 (National Taiwan Library); zero public full-plate IIIF scans or B3-acquired physical copies verified."
+      }
+    ],
+    "textualRelationshipAndLineageMap": [
+      {
+        "lineageId": "LINEAGE_01_WANLI_XU_DAOZANG_1607",
+        "workTitle": "《紫微斗數》（萬曆續道藏 DZ1485, 3 juan, 1607）",
+        "traditionClassification": "INDEPENDENT_SHIBA_FEIXING_BAZI_HYBRID_TRADITION",
+        "luoPrefacePresent": false,
+        "physicalOrDigitalWitnesses": [
+          "Toyo Bunko 103019720 (III-13-7, hasImage=false)",
+          "ctext.org file=2351114 (續道藏)",
+          "zh.wikisource.org/wiki/紫微斗數 (oldid=11135824, sha1=39f9407b166d40e8235ae471f4c362dfbe022d5f)"
+        ],
+        "keyTextualMarkers": "18-flying-star / Bazi-hybrid star mechanics; 5 occurrences of 天空 (no 地空); zero Luo preface; explicitly excluded from B3 V3 Toàn Thư synthesis under OD-SUP-PAIR-01 & MDC-SUPGRP/1."
+      },
+      {
+        "lineageId": "LINEAGE_02_TIEP_LAM_1581_CLAIM",
+        "workTitle": "《新刻纂集紫微斗數捷覽》（claimed Wanli 9 / 1581 金陵王氏洛川, 4 juan）",
+        "traditionClassification": "DISTINCT_EARLY_PRINT_TRADITION_WITH_DEPENDENT_MODERN_LAYERS",
+        "luoPrefacePresent": null,
+        "luoPrefaceNote": "UNVERIFIED against original colophon or full 2016 心一堂 color facsimile; only 7 NCC seller preview images inspected in repo.",
+        "physicalOrDigitalWitnesses": [
+          "Claimed 1581 copy (Anhui Museum vs Anhui Provincial Library holding discrepancy unresolved)",
+          "心一堂 2016 commercial facsimile + punctuated edition (ISBN 9789888317127, 462 pp., edited by 馮一 with 虛白廬 Qing 文誠堂/連元閣 collations — DEPENDENT HYBRID)",
+          "7 repo preview plates (12865_P_1655225484638.jpg etc.)",
+          "shixingji.club (5 juan with supplemented 卷五) & qiankunyoushu.com — DEPENDENT WEB DERIVATIVES"
+        ],
+        "keyTextualMarkers": "Preview plates confirm 安恩光天貴訣, 安天才天壽台輔封誥訣, and 地空 (alongside 安天空訣), all absent from NAJ W1 (10 col x 22 chars/half-leaf). Online 5-juan versions are contaminated with Qing supplements."
+      },
+      {
+        "lineageId": "LINEAGE_03_MING_TOAN_THU_7JUAN_NAJ_W1",
+        "workTitle": "《新鋟希夷陳先生紫微斗數全書》（7 juan, 潘希尹補輯 / 楊一宇參閱 / 書林葆和堂葉□□梓行 / 南陽堂較梓）",
+        "traditionClassification": "INDEPENDENT_MING_NANBEIDOU_7JUAN_TRADITION",
+        "luoPrefacePresent": false,
+        "physicalOrDigitalWitnesses": [
+          "NAJ 內閣文庫 子060-0001 (漢15856, 2冊, 266 leaves; https://www.digital.archives.go.jp/file/1078787)",
+          "ia:20260506_20260506_1217 — DERIVATIVE RE-UPLOAD of NAJ 子060-0001 (COUNT AS ONE WITNESS ONLY)"
+        ],
+        "keyTextualMarkers": "7-juan architecture (Vol 1 賦論問答, Vol 2 賦註諸局, Vol 3 安星表圖, Vol 4 十二宮訣 [fols 1-3 missing in NAJ copy], Vol 5 譚星要論/太歲/諸星同垣 + 11-palace summary epilogue, Vol 6 古今命圖, Vol 7 批命活套). No Luo preface; 天空 = 地空; 痼疾烟霞; 武殺; 耗忌."
+      },
+      {
+        "lineageId": "LINEAGE_04_QUANJI_6JUAN_COMPOSITE",
+        "workTitle": "《紫微斗數全集》 / 《十八飛星策天紫微斗數全集》（6 juan & MS traditions）",
+        "traditionClassification": "DISTINCT_COMPOSITE_SHIBA_FEIXING_PLUS_DOUSHU_TRADITION",
+        "luoPrefacePresent": false,
+        "luoPrefaceNote": "Chen Chao-Yin (2021 pp. 60-62 Rows 3-4) classifies Toyo Bunko 1942-06 全集 and 6-juan 金陵益軒唐謙 全集 as 無〈序〉 (conflicting with p. 36 fn. 7); modern Taipei 集文 reprint (Row 7) adds 〈序〉.",
+        "physicalOrDigitalWitnesses": [
+          "Toyo Bunko 106001887 (VII-3-157, 不分卷 1冊 鈔本, hasImage=false; Tagawa 1970 records/7031)",
+          "金陵益軒唐謙 6-juan 《合併十八飛星策天紫微斗數全集》(Vols 1-2 十八飛星, Vols 3-6 紫微斗數)",
+          "Tongzhi 9 (1870) 羊城明經閣 6-juan woodblock & 連元閣 《全集》",
+          "Modern reprints: 集文書局 / 大元書局 精鈔本 (黃家騁校) — DERIVATIVE MODERN REPRINTS"
+        ],
+        "keyTextualMarkers": "Combines 十八飛星 (Vols 1-2) with 紫微斗數 (Vols 3-6) under 大宋陳圖南著 / 白玉蟾增 / 了然陳道校; physical leaves unacquired in B3."
+      },
+      {
+        "lineageId": "LINEAGE_05_QING_MODERN_REORGANIZED_TOAN_THU",
+        "workTitle": "Qing–Modern Reorganized 3/4-Juan 《紫微斗數全書》（文誠堂 / 廣益書局 / 校經山房 / NLK 1129884 & 1303038693 / WS1-WS3 / iztro）",
+        "traditionClassification": "REORGANIZED_RECENSION_AND_DEPENDENT_DIGITAL_MIRRORS",
+        "luoPrefacePresent": true,
+        "luoPrefaceNote": "1550 Luo Hongxian preface appears in post-1904 Shanghai lithographs (廣益書局/校經山房) and modern digital editions; demonstrated pseudepigraphic by Chen Chao-Yin (2021,成大中文學報 75).",
+        "physicalOrDigitalWitnesses": [
+          "Qing 文誠堂 / Shanghai 廣益書局 & 校經山房 lithographs",
+          "Chinese Wikisource 紫微斗數全書/卷一..卷三 (revid=13706661, 1963110, 2268626)",
+          "SylarLong/iztro@2f00e2ab0c80 ancientBook-2.html -> derived-juan2.txt & derived-juan3.txt (OpenCC s2tw from shared simplified ancestor)",
+          "Archive.org 南北山人 / 顧祥弘 / 大德山人 / 邵康節現代編印本"
+        ],
+        "keyTextualMarkers": "Reorganizes W1 卷四 into Qing 卷二 and truncates W1 卷五 into Qing 卷三 (omitting 11-palace summary epilogue); exhibits J2:559 modern tail interpolation, J2:598 天馬 fusion, J2:806-807 文曲 omission, J2:623 破殺, J2:654 家忌, J2:685 羊鈴, J3:99 female-chart polarity inversions, and J3:495 痼疾尤多."
+      },
+      {
+        "lineageId": "LINEAGE_06_MODERN_VIETNAMESE_TRADITION",
+        "workTitle": "20th-Century Vietnamese Treatises (T1 Tân Biên, V1 Vũ Tài Lục, H1 Nguyễn Phát Lộc, Thiên Lương)",
+        "traditionClassification": "SECONDARY_MODERN_VIETNAMESE_TRADITIONS",
+        "luoPrefacePresent": null,
+        "physicalOrDigitalWitnesses": [
+          "T1: Vân Đằng Thái Thứ Lang 《Tử Vi Đẩu Số Tân Biên》 (external PDF 941b1045...)",
+          "V1: Vũ Tài Lục 《Tử Vi Đẩu Số Toàn Thư》 (external PDF 38ca2325..., translated from Taiwan Trúc Lâm print)",
+          "H1: Nguyễn Phát Lộc 《Tử Vi Hàm Số》 / 《Tử Vi Tổng Hợp》",
+          "Vũ Tuyết / Thiên Lương 《Tử Vi Nghiệm Lý》"
+        ],
+        "keyTextualMarkers": "Secondary modern Vietnamese layer; T1/V1/H1 carry strict \"Không chép nguyên văn.\" under sources.json and OD-SRC-TB-01."
+      }
+    ],
+    "proofReceiptSha256": "b85b0e97fc4baa1cbb67def5889ad3fc0b3a15edcdd2ceb869031d61aca226fa"
+  },
+  "workstreamE": {
+    "workstreamId": "WORKSTREAM_E_VISUAL_PLATE_VERIFICATION_DOSSIERS",
+    "title": "Human-Review-Ready Paleographic Dossiers (5 Disputed Loci)",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+    "dossiers": [
+      {
+        "dossierId": "PALEO-E1_KV_GUJI_YANXIA_AND_POINT4_VARIANTS",
+        "title": "《魁鉞》 `痼疾烟霞` vs `痼疾尤多` & All 4 `OD-SUP-KV-01` Point 4 Ming/Qing Variants",
+        "gateRef": "OD-SUP-KV-01 (Point 4) / GATE-PLATE-NAJ-03",
+        "expertVerified": false,
+        "affectedCells": [
+          "thien_khoi:tat_ach",
+          "thien_khoi:phu_the",
+          "thien_khoi:phu_mau",
+          "thien_viet:phu_mau"
+        ],
+        "visuallyInspectedPlates": [
+          {
+            "locus": "痼疾烟霞 (卷之五 三十一r)",
+            "iaLeaf": 187,
+            "najV2Frame": "v2_f0059 R c7",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n187_w1500.jpg",
+            "mingReading": "魁鉞重逢殺湊痼疾烟霞〔殺乃羊鈴空劫〕",
+            "qingComparator": {
+              "ref": "derived-juan3.txt:495",
+              "text": "魁鉞重逢殺湊痼疾尤多 殺乃羊鈴空劫。",
+              "sha256Lf": "0961c3091447bd8c38e0295f797b048d9084ec7bc64eec790b52ac2f2b65e3a2"
+            },
+            "paleographicNote": "Ming plate n187 clearly carves 烟霞 (variant of 煙霞). Qing J3:495 prints 尤多."
+          },
+          {
+            "locus": "疾厄宮 魁鉞 vs 羊鈴 (卷之四 十二v)",
+            "iaLeaf": 142,
+            "najV2Frame": "v2_f0014 L c1",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n142_w1500.jpg",
+            "mingReading": "魁鉞主一生災少身躰健旺伶俐",
+            "qingComparator": {
+              "ref": "derived-juan2.txt:685",
+              "text": "羊鈴主一生災少，身體健旺伶俐。",
+              "sha256Lf": "7ccf37847a4457509d634a3b41a48f84f308a56f2fa88a9dc572986a70572273"
+            },
+            "paleographicNote": "Ming plate n142 clearly carves 魁鉞; Qing J2:685 reads 羊鈴."
+          },
+          {
+            "locus": "妻妾宮 得妻才 vs 得妻財 (卷之四 五v)",
+            "iaLeaf": 134,
+            "najV2Frame": "v2_f0006 L c13-14",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n134_w1500.jpg",
+            "mingReading": "天魁天鉞多主夫婦美麗 | 天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+            "qingComparator": {
+              "ref": "derived-juan2.txt:598",
+              "text": "天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。",
+              "sha256Lf": "dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1"
+            },
+            "paleographicNote": "Proves 得妻才 belongs to 天馬 (col 14), NOT 天魁天鉞 (col 13), and shows graphic variant 才 vs 財."
+          },
+          {
+            "locus": "父母宮 魁鈴 typo vs 魁鉞 (卷之四 二十七v)",
+            "iaLeaf": 157,
+            "najV2Frame": "v2_f0029 R c3",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n157_w1500.jpg",
+            "mingReading": "魁鈴主父母榮貴同吉星雙全",
+            "qingComparator": {
+              "ref": "derived-juan2.txt:845",
+              "text": "魁鉞主父母榮貴同吉星雙全。",
+              "sha256Lf": "154b5c630723a591e242b446f48287ff65f49f53e2ef9c32361bd1f0c851d17d"
+            },
+            "paleographicNote": "n157 R c3 carves woodblock typo 魁鈴 immediately following 火星 (c1) and 鈴星 (c2), whereas n138 R c2 and n142 L c1 carve 魁鉞 cleanly."
+          }
+        ],
+        "humanReviewQuestions": [
+          "Confirm visual reading of n187 (v2_f0059 R c7) as 痼疾烟霞 and n142 (v2_f0014 L c1) as 魁鉞.",
+          "Submit signed attestation so Owner may decide under OD-SUP-KV-01 Point 4 whether both Ming (烟霞) and Qing (尤多) readings are displayed without precedence."
+        ],
+        "proofReceiptSha256": "9e4df04ba1a3e40ca5ab3d3e92cd19f3362f9290491bd42459141baae6d10237"
+      },
+      {
+        "dossierId": "PALEO-E2_HOA_LINH_BRIGHTNESS_MING_VS_QING",
+        "title": "Hỏa Tinh & Linh Tinh Brightness Tables (Ming NAJ W1 vs Qing J2/WQC/WS3)",
+        "gateRef": "OD-SUPBR-EXT-01 (FORBIDDEN_BRIGHTNESS_5)",
+        "expertVerified": false,
+        "affectedStars": [
+          "hoa_tinh",
+          "linh_tinh"
+        ],
+        "visuallyInspectedPlates": [
+          {
+            "locus": "火星 brightness circle table (卷之五 三十v)",
+            "iaLeaf": 186,
+            "najV2Frame": "v2_f0058 L c5",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n186_w1500.jpg",
+            "mingTableObserved": {
+              "miao": [
+                "寅(3)",
+                "午(7)",
+                "戌(11)"
+              ],
+              "di": [
+                "丑(2)",
+                "巳(6)",
+                "酉(10)"
+              ],
+              "xian": [
+                "申(9)",
+                "子(1)",
+                "辰(5)"
+              ],
+              "omitted": [
+                "卯(4)",
+                "未(8)",
+                "亥(12)"
+              ]
+            },
+            "qingComparator": {
+              "j2BirthYearTriadRef": "derived-juan2.txt:480",
+              "j2BirthYearTriadText": "寅午戌人宜，申子辰人陷災吝困頓，巳酉丑人得地吉，亥卯未人利益，吉多發福。",
+              "j2BirthYearTriadSha256Lf": "cc4a91eb20f900012ff89062d4459fee6345d82aefb2aa1d11fdb7f52e1c98b3",
+              "wqcWs3PalaceTable": "WQC lists all 12 branches (寅午戌=廟, 丑巳酉=得地, 卯未亥=利益, 子辰申=落陷); zero polarity conflict on 火星 against Ming W1."
+            }
+          },
+          {
+            "locus": "鈴星 brightness circle table (卷之五 三十一r)",
+            "iaLeaf": 187,
+            "najV2Frame": "v2_f0059 R c1",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n187_w1500.jpg",
+            "mingTableObserved": {
+              "miao": [
+                "寅(3)",
+                "卯(4)",
+                "午(7)",
+                "戌(11)"
+              ],
+              "di": [
+                "辰(5)",
+                "巳(6)",
+                "未(8)",
+                "申(9)"
+              ],
+              "xian": [
+                "子(1)",
+                "丑(2)",
+                "酉(10)",
+                "亥(12)"
+              ]
+            },
+            "qingComparator": {
+              "j2TableStatus": "derived-juan2.txt:485 prints prose/year-triad only; ZERO 12-branch palace brightness table in J2.",
+              "wqcWs3Conflict": "Qing WQC/WS3 grades 丑巳酉=得地, 卯未亥=利益, 子辰申=落陷 — clashing with Ming n187 across 6 branches [2,4,5,9,10,12] with 5 hard polarity inversions at 丑(2), 辰(5), 申(9), 酉(10), 亥(12) + 卯(4) tier split."
+            }
+          }
+        ],
+        "humanReviewQuestions": [
+          "Confirm the circled brightness glyph assignments on n186 L c5 (火星) and n187 R c1 (鈴星).",
+          "Maintain FORBIDDEN_BRIGHTNESS_5 lock until Owner rules on Ming vs Qing 鈴星 brightness polarity divergence."
+        ],
+        "proofReceiptSha256": "29cab27aff33ad5bca3ba21a79a8cb35c24566392b079ac4831276f581e85554"
+      },
+      {
+        "dossierId": "PALEO-E3_HW02_AND_HW06_RESTORATIONS",
+        "title": "`HW-02` (`van_khuc:phuc_duc`) and `HW-06` (`thien_ma:phu_the`) Visual Plate Verification",
+        "gateRef": "GATE-PLATE-NAJ-03 (Stage 4 Tier-1D HW-02 / HW-06)",
+        "expertVerified": false,
+        "affectedCells": [
+          "van_khuc:phuc_duc",
+          "thien_ma:phu_the"
+        ],
+        "repoPlateRecords": {
+          "restorationsTxt": {
+            "path": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+            "lfSha256": "4d738791342337298b8274f6cd97df3bf5dc1ddf929daabfd796f731ecc8d7cd",
+            "lineCount": 44
+          },
+          "najV2F0025Sha256": "63a473e8936c6ead6cfbe2db258c3f16c25340223aa2c68fc918184497569c87",
+          "najV2F0006Sha256": "470fa0ebc8bfa336ed0c361c1ce009316aa78857347589894e39a1896f0d1b48"
+        },
+        "visuallyInspectedPlates": [
+          {
+            "locus": "HW-02: 福德宮 文曲 solo entry (卷之四 二十四v)",
+            "iaLeaf": 153,
+            "najV2Frame": "v2_f0025 L c6-7",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n153_w1500.jpg",
+            "mingReading": "文曲廟旺享福一世安逸加吉星福壽雙全見羊陀火鈴空劫心身也不寧靜",
+            "qingComparator": {
+              "omissionBetween": [
+                "derived-juan2.txt:806",
+                "derived-juan2.txt:807"
+              ],
+              "j2L806Sha256Lf": "577e8bcb6ccf0c93d7ad007c8eeac8128bcab2f088559fa08957f200a2c72119",
+              "j2L807Sha256Lf": "89a5e37c54e26002da67427c5f4bfca510e8a1c127e81488cd29a1dbc1365246"
+            },
+            "paleographicNote": "Visually confirmed carved directly between 文昌 (c4-5) and 左輔 (c8) on n153; proves WS2/DJ2 omission is eye-skip, not classical silence."
+          },
+          {
+            "locus": "HW-06: 妻妾宮 天馬 separate heading (卷之四 五v)",
+            "iaLeaf": 134,
+            "najV2Frame": "v2_f0006 L c13-14",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n134_w1500.jpg",
+            "mingReading": "c13: 天魁天鉞多主夫婦美麗 | c14: 天馬坐妻宮必主得妻才加吉星同主貴美夫婦",
+            "qingComparator": {
+              "ref": "derived-juan2.txt:598",
+              "text": "天魁天鉞多主夫婦美麗，坐妻宮必主得妻財，加吉星同主貴美夫婦。",
+              "sha256Lf": "dfa84821878d3b1c1b7918b875d8c324fb260c2ca905ea84074f1f3329b42ca1"
+            },
+            "paleographicNote": "Visually confirmed two separate columns on n134; proves DJ2:598 fused heading c13 with c14 body after dropping 天馬."
+          }
+        ],
+        "humanReviewQuestions": [
+          "Human paleographer sign-off on NAJ IIIF frames v2_f0025.jpg (HW-02) and v2_f0006.jpg (HW-06) with mandatory NAJ attribution."
+        ],
+        "proofReceiptSha256": "39b24e67fa52ac2cf596cccc9dbcfa2d43fe64725633666fcdc7407d2a9b48e2"
+      },
+      {
+        "dossierId": "PALEO-E4_R1C_6_FEMALE_POLARITY_INVERSIONS",
+        "title": "6 R1C Female-Chart Polarity Inversions (`w1_juan5a_I.txt` vs `derived-juan3.txt`)",
+        "gateRef": "GATE-EDITION-VARIANT-04 / HW-07",
+        "expertVerified": false,
+        "affectedCells": [
+          "dao_hoa:dien_trach",
+          "dao_hoa:phu_the",
+          "dao_hoa:tai_bach",
+          "dao_hoa:tu_tuc",
+          "thien_hinh:phu_the",
+          "thien_hinh:tai_bach"
+        ],
+        "repoPlateRecords": {
+          "w1Juan5aTxt": {
+            "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+            "lfSha256": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+            "lineCount": 204
+          },
+          "najV2F0032Sha256": "804a6a3d0641... (pinned in NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md)"
+        },
+        "visuallyInspectedPlates": [
+          {
+            "locus": "論男女命同異 female-chart polarity rule (卷之五 三v)",
+            "iaLeaf": 160,
+            "najV2Frame": "v2_f0032 R c1-6",
+            "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n160_w1500.jpg",
+            "mingReading": "若桃花刑殺要敗絕空亡為吉若諸吉廟旺不佳雖是艱辛貧困亦不為下賤夭折論女因夫貴女命貴格反無用以子媳夫君福德為正強田宅財帛為次強以官祿遷移七宮為陷",
+            "qingComparator": {
+              "ref": "derived-juan3.txt:99",
+              "text": "女命先看身命吉兇，如貪狼七殺擎羊則不美。 次看福德宮吉兇，若七殺單居福德必為娼婢。 三看夫君，四看子媳財帛田宅。 若桃花刑殺要敗絕空亡為兇，若諸吉廟旺則佳，雖是艱辛貧困亦不為下濺夭折論。 女因夫貴，女命貴格反為無用，以子媳夫君福德為正強。 田宅財帛為次強。宮祿遷移七殺為陷。",
+              "sha256Lf": "9535ff4aa0b37955eeb9ffad8411b1e54fae1f3f456e725a8bced4cbfc412495"
+            },
+            "polarityDivergenceSummary": "Double polarity reversal + palace-vs-star split: Ming W1 prints 為吉 / 不佳 / 七宮為陷 vs Qing WS3/J3 為兇 / 則佳 / 七殺為陷."
+          }
+        ],
+        "humanReviewQuestions": [
+          "Human paleographer verification of v2_f0032 R c3-6 (n160) alongside WS3/J3.",
+          "Owner policy decision under GATE-EDITION-VARIANT-04 on dual-witness display for the 6 R1C female-chart cells."
+        ],
+        "proofReceiptSha256": "534f37ae67f8de89a9c2721b3ecf1c580296062ee740d838cef75fa73c4c130d"
+      },
+      {
+        "dossierId": "PALEO-E5_AMBIGUOUS_COMPOUND_STAR_NAMES",
+        "title": "Ambiguous Compound-Star Names & Carving Variants (`耗忌/家忌`, `破殺/武殺`, `羅陀`, `天空/地空`, `魁鈴`)",
+        "gateRef": "OD-SUP-VERB-HAO-01 (VH-2/VH-3) & Q-734-01 (`天空` vs `地空`)",
+        "expertVerified": false,
+        "items": [
+          {
+            "token": "耗忌 / 家忌 / 忌耗",
+            "iaLeaves": [
+              139,
+              140,
+              146
+            ],
+            "najV2Frames": [
+              "v2_f0011 L c10",
+              "v2_f0012 R c2-5",
+              "v2_f0018 R c6-7"
+            ],
+            "imageUrls": [
+              "https://archive.org/download/20260506_20260506_1217/page/n139_w1500.jpg",
+              "https://archive.org/download/20260506_20260506_1217/page/n140_w1500.jpg",
+              "https://archive.org/download/20260506_20260506_1217/page/n146_w1500.jpg"
+            ],
+            "finding": "n139 L c10 clearly carves 加羊陀火鈴空劫耗忌 (resolving J2:654 家忌 as a modern graphic corruption of 耗忌!); n140 R c2-5 carves 耗忌 on 左輔右弼 and 祿存; n146 R c7 carves inverted order 忌耗 on 祿存奴僕 (vs J2:731 耗忌).",
+            "j2Comparators": [
+              {
+                "ref": "derived-juan2.txt:654",
+                "sha256Lf": "998ac7b2d1de8005c14be9e85c7ea8f4b853e9fa4614e2ad4ad56f57109820e0"
+              },
+              {
+                "ref": "derived-juan2.txt:655",
+                "sha256Lf": "aa310df3b02a0b9b35f2b0dab451ae4253630252e9c6943a3acd54e612fa64bc"
+              },
+              {
+                "ref": "derived-juan2.txt:656",
+                "sha256Lf": "2159c437b482049978e105c5b64b60970861e386a76a6520338453062c55fea1"
+              },
+              {
+                "ref": "derived-juan2.txt:730",
+                "sha256Lf": "7c0e005758fad98243e33dba7164fbbaad8bcd90319a0d9c4e05dba8be338125"
+              },
+              {
+                "ref": "derived-juan2.txt:731",
+                "sha256Lf": "f20c80ab8065b177f2d3bd8cb6fc3165faef679e06c0131d5d97c520fe7218f1"
+              }
+            ]
+          },
+          {
+            "token": "破殺 vs 武殺",
+            "iaLeaves": [
+              137
+            ],
+            "najV2Frames": [
+              "v2_f0009 L c1-2"
+            ],
+            "imageUrls": [
+              "https://archive.org/download/20260506_20260506_1217/page/n137_w1500.jpg"
+            ],
+            "finding": "n137 L c1-2 (子女宮 左輔) clearly carves 見武殺羊陀火鈴空劫止二人 (武殺 = 武曲+七殺, matching 卷五 53L c2 武殺羊陀), proving J2:623 破殺 is a downstream textual corruption!",
+            "j2Comparators": [
+              {
+                "ref": "derived-juan2.txt:623",
+                "sha256Lf": "031ea0c2e41bc701ceba1b57cf2076fd7070a4652c658347306a977549a92176"
+              }
+            ]
+          },
+          {
+            "token": "羅陀",
+            "iaLeaves": [
+              137
+            ],
+            "najV2Frames": [
+              "v2_f0009 L c5"
+            ],
+            "imageUrls": [
+              "https://archive.org/download/20260506_20260506_1217/page/n137_w1500.jpg"
+            ],
+            "finding": "n137 L c5 (子女宮 文曲) carves 加擎羊羅陀火鈴子少 verbatim on the Ming block, proving 羅陀 is a Ming-era carver transposition of 陀羅 (not an iztro OCR error).",
+            "j2Comparators": [
+              {
+                "ref": "derived-juan2.txt:626",
+                "sha256Lf": "89705bd2f7e380262109baf10693906386305ca54b23af0440596393752b8e76"
+              }
+            ]
+          },
+          {
+            "token": "天空 vs 地空",
+            "iaLeaves": [
+              76
+            ],
+            "najV2Frames": [
+              "冊1 卷之三 五r (v1_f0076 R)"
+            ],
+            "imageUrls": [
+              "https://archive.org/download/20260506_20260506_1217/page/n76_w1500.jpg"
+            ],
+            "finding": "n76 R (卷之三 5r, v1_f0076 R col 3) prints 〇天空地劫訣: 亥上起子順安劫 遞回便是天空鄉, confirming 全書 天空 is hour-based dia_khong (never Thái Tuế+1 thien_khong). Note J2/iztro silently rewrites 4 WS2 天空 occurrences to 地空."
+          },
+          {
+            "token": "魁鈴 carving typo",
+            "iaLeaves": [
+              157,
+              138,
+              142
+            ],
+            "najV2Frames": [
+              "v2_f0029 R c3",
+              "v2_f0010 R c2",
+              "v2_f0014 L c1"
+            ],
+            "imageUrls": [
+              "https://archive.org/download/20260506_20260506_1217/page/n157_w1500.jpg",
+              "https://archive.org/download/20260506_20260506_1217/page/n138_w1500.jpg",
+              "https://archive.org/download/20260506_20260506_1217/page/n142_w1500.jpg"
+            ],
+            "finding": "n157 R c3 (父母宮) carves woodblock typo 魁鈴 after 火星/鈴星, contrasted with clear 魁鉞 carvings at n138 R c2 (子女宮) and n142 L c1 (疾厄宮).",
+            "j2Comparators": [
+              {
+                "ref": "derived-juan2.txt:845",
+                "sha256Lf": "154b5c630723a591e242b446f48287ff65f49f53e2ef9c32361bd1f0c851d17d"
+              }
+            ]
+          }
+        ],
+        "proofReceiptSha256": "5f4aa5c1312c342bc766645a981913cc0bfcbf1a51f0aad5eaab2c275e3013e0"
+      }
+    ],
+    "proofReceiptSha256": "6e2bdf42eb951cedda008ea90d6b201ef234957a8a03af6f5ffb136531e48575"
+  },
+  "workstreamU": {
+    "workstreamId": "WORKSTREAM_U_PROVENANCE_AUTH_AND_RIGHTS",
+    "title": "Structured Legal & Provenance Evidence Dossiers (5 Gates / Decisions)",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "notLegalAdviceNotice": "Structured engineering & archival provenance record only; reaches zero legal conclusions, grants zero copyright clearances, and authenticates zero historical print editions.",
+    "pinnedRepoAnchors": [
+      {
+        "path": "docs/knowledge/sources.json",
+        "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+        "lineCount": 368
+      },
+      {
+        "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+        "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+        "lineCount": 169
+      },
+      {
+        "path": "docs/planning/adoption/OD-SRC-TB-01.decision.md",
+        "lfSha256": "8d0c311a5cc22cb6c4c3f82aa42085c73920f18f181dad92a026fc123fde740a",
+        "lineCount": 34
+      },
+      {
+        "path": "docs/planning/adoption/OD-SUP-KV-01.decision.md",
+        "lfSha256": "fcbca401b9be30652b7c61ab8d84a7d53f3c97673241a26c3b6230e535257293",
+        "lineCount": 58
+      },
+      {
+        "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+        "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+        "lineCount": 3313
+      },
+      {
+        "path": "docs/engineering/release-preparation/advanced-wave16-rights-and-formations/rights-and-auth-external-receipt-contracts.v1.json",
+        "lfSha256": "306242621d9a906602b9b25048b39019b32167c973260ceb9c42225fdeb9b29d",
+        "lineCount": 3582
+      }
+    ],
+    "dossiers": [
+      {
+        "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+        "evidenceOutcome": "NEEDS_RIGHTS_CLEARANCE",
+        "historicalTextStatus": "Classical pre-modern 《紫微斗數全書》 / 《紫微斗數》 underlying text is historically out of copyright, but specific physical Qing/Republican base exemplars behind WS1-WS3 remain UNIDENTIFIED and UNREVIEWED (sourceAuthentication: \"UNRESOLVED\").",
+        "modernReproductionRightsStatus": "UNRESOLVED — Chinese Wikisource revisions (WS1 rev=7913704, WS2 rev=1963110, WS3 rev=2268626, DZ1485 rev=11135824) carry CC BY-SA 3.0 / 4.0 + GFDL contributor rights (share-alike boundary WS-LEG-01..05 open), plus docs/knowledge/sources.json:21 (\"Không chép nguyên văn.\") conflict on ziwei-quanshu-tradition.",
+        "affectedScope": "30 WS_CONTRIB_GATE_02 supporting cells (4 Batch K1 + 26 downstream) + 10 mixed-edition cross-refs + Wave 21 Workstream F/Supporting WS passages.",
+        "requiredReceiptContract": "wikisource-rights-and-attribution-receipt.v1",
+        "unresolvedBlockers": [
+          "Legal ruling on CC BY-SA 3.0/4.0 + GFDL share-alike vs Vietnamese paraphrases",
+          "Owner amendment to sources.json line 21 preserving strict rule on T1/V1/H1",
+          "Physical Qing exemplar identification"
+        ],
+        "proofReceiptSha256": "80307bc73e8a6e7c68dcdd244818bac4cd7ef6f3c412c2691ca8dc1eeb76587b"
+      },
+      {
+        "gateId": "GATE-RIGHTS-IZTRO-01",
+        "evidenceOutcome": "NEEDS_RIGHTS_CLEARANCE",
+        "historicalTextStatus": "Underlying 《紫微斗數全書》 classical content is pre-modern, but iztro derived-juan2.txt / derived-juan3.txt derive via OpenCC s2tw from an unidentified simplified digital ancestor shared with WS2/WS3 (omitting 4,206 Han chars vs WS2 and carrying post-Ming corruptions at J2:559, 598, 623, 654, 718, 790, 806-807).",
+        "modernReproductionRightsStatus": "UNRESOLVED — Upstream SylarLong/iztro@2f00e2ab0c80 declares MIT in LICENSE (sha256 e6c7b6e3...) while docs/zh_TW/learn/ancientBook-2.html (sha256 438d8a20...) states \"© 2025 iztro.com All rights reserved.\"",
+        "affectedScope": "226 released J2 V3 units + 131 unreleased supporting J2 cells + 1 HW-06:1 unit.",
+        "requiredReceiptContract": "iztro-legal-or-upstream-receipt.v1",
+        "unresolvedBlockers": [
+          "Owner decision OD-RIGHTS-IZTRO-01 (OPT-A vs B1 upstream @SylarLong clarification vs B2 migration vs C)",
+          "Legal counsel review or documented Owner risk acceptance"
+        ],
+        "proofReceiptSha256": "8fd6a94680ffd7d92c335148ef2ce0a83de2ad12d1a0c4b44d39e666798c3eb0"
+      },
+      {
+        "gateId": "GATE-PLATE-NAJ-03",
+        "evidenceOutcome": "NEEDS_SOURCE_AUTHENTICATION",
+        "historicalTextStatus": "UNRESOLVED — Undated Ming 7-juan 葆和堂 / 南陽堂 woodblock (NAJ 子060-0001) lacks Luo Hongxian 1550 preface and requires AUTH-PREREQ-01..05 (Jianyang publisher dating, resolving 2 blank glyphs after 葉, collation against independent exemplars). Wave 22 visually proves ia:20260506_20260506_1217 is a derivative re-upload of NAJ 子060-0001 (n0 & n129 show 內閣文庫 漢15856 / 子60 1).",
+        "modernReproductionRightsStatus": "UNRESOLVED — NAJ metadata is CC0 and NAJ Terms allow free secondary reuse with mandatory attribution (「国立公文書館所蔵」 + item URL), while frozen docs/knowledge/research/evidence-integration/source-identity.json:30 still carries imageReuseTermsChecked: false and IA re-upload terms are unverified.",
+        "affectedScope": "37 NAJ plate-gated supporting cells (22 unique NAJ loci, 0/22 expertVerified) + 1 released V3 AI-check + 6 adjacent Chính Tinh plates.",
+        "requiredReceiptContract": "naj-paleographer-signoff-receipt.v1",
+        "unresolvedBlockers": [
+          "Named human paleographer verification & signed attestations",
+          "Owner adoption of additive source-identity.naj-terms-addendum.v1.json",
+          "Strict ban on citing ia:20260506_20260506_1217 in place of NAJ-IIIF"
+        ],
+        "proofReceiptSha256": "4df9a6a17b8dd302397c9bb8f1b3658387f89c303cccf802fc0a9ffc2624d547"
+      },
+      {
+        "gateId": "OD-SRC-TB-01",
+        "evidenceOutcome": "NEEDS_RIGHTS_CLEARANCE",
+        "historicalTextStatus": "Modern 20th-century Vietnamese treatise (Vân Đằng Thái Thứ Lang, 《Tử Vi Đẩu Số Tân Biên》); working 277-page PDF (941b1045...) bears Adobe InDesign CC 2014 metadata and unverified \"SÀI GÒN - 1956\" cover claim; library record VV 3328/2012 (2012) and IA scan not text-collated.",
+        "modernReproductionRightsStatus": "UNRESOLVED — Strict \"Không chép nguyên văn.\" under sources.json; OD-SRC-TB-01 (2026-11-14) forbids adding any new Tân Biên text, requiring locator + hash manifests rebuilt locally into gitignored .b3/ from authorized PDF (6 REPRODUCIBLE_WITH_AUTHORIZED_SOURCE + 1 pha_toai SOURCE_BLOCKED).",
+        "affectedScope": "10 released Tân Biên V3 units across 9 supporting cells + pre-decision legacy evidence files.",
+        "requiredReceiptContract": "locator-and-hash-reproducibility-plus-rights-clearance",
+        "unresolvedBlockers": [
+          "Rights clearance / estate status of Thái Thứ Lang treatise",
+          "Legacy pre-2026-11-14 committed Tân Biên excerpt disposition",
+          "Uncollated 1956/2012 physical editions"
+        ],
+        "proofReceiptSha256": "c9291d8d0fe21282209c94a86503c3dba514bed51d6f228df5164678284e4ed0"
+      },
+      {
+        "gateId": "OD-SUP-KV-01",
+        "evidenceOutcome": "NEEDS_SOURCE_AUTHENTICATION",
+        "historicalTextStatus": "UNRESOLVED — Point 4 bars encoding any Ming/Qing variant (妻妾 得妻財/才, 疾厄 魁鉞/羊鈴, 父母 魁鈴/魁鉞, 痼疾烟霞/痼疾尤多) until the Ming reading is verified by a human paleographer from the page image. Wave 22 supplies AI_ASSISTED_PRELIMINARY visual plate readings (n134, n142, n157, n187) only; expertVerified remains false.",
+        "modernReproductionRightsStatus": "UNRESOLVED — Inherits NAJ/IA, WS1/WS2/WS3, and iztro mixed-edition rights locks; Point 5 explicitly states OD-SUP-KV-01 does not authenticate any edition or clear rights, and excludes Nghê Hải Hạ statements as classical support.",
+        "affectedScope": "2 released general records (thien_khoi, thien_viet) + 12 barred palace cells (Point 2) + thien_khoi:tat_ach (Point 4 bar).",
+        "requiredReceiptContract": "naj-paleographer-signoff-receipt.v1 + GATE-RIGHTS-IZTRO-01 + GATE-RIGHTS-WIKISOURCE-02",
+        "unresolvedBlockers": [
+          "Human paleographic sign-off on n187 (痼疾烟霞) & n142 (疾厄 魁鉞)",
+          "Owner decision on dual-reading display without precedence",
+          "Unpinned adoption status (chat record without GitHub ownerStatement pin)"
+        ],
+        "proofReceiptSha256": "bbf5482373b4bc28afa7265229b0bfb5ec3a7f4b8c732b62df7360257b669757"
+      }
+    ],
+    "proofReceiptSha256": "94ddf8822cf274f1903d95eeeecea90a40242a75bfe0a6fdc4ec31c75b114e99"
+  },
+  "packageSha256": "454a9f8760f82c4b981ea390f09af092f7dc7aaf709747fdb7d2123d49846fc1"
+}
