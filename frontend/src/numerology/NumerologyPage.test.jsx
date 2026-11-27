@@ -182,6 +182,7 @@ it('submits date-only without a name and explains unavailable metrics', async ()
   expect(screen.getByText(/Ngày lập 13\/10\/2026/)).toBeVisible();
   expect(screen.getByText(/Quy ước Pythagorean/)).toBeVisible();
   expect(screen.getByText(/Hồ sơ pythagorean-vn-v1 1\.2\.0/)).toBeVisible();
+  expect(screen.getByText(/Nhóm này không thay đổi các số đã tính trong báo cáo/)).toBeVisible();
 });
 
 it.each([

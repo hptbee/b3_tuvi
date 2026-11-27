@@ -10,6 +10,7 @@ it('offers working calculator guidance with published conventions and limits', (
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   expect(screen.getByRole('link', { name: /Lập lá số Tử Vi/ })).toHaveAttribute('href', '/la-so');
   expect(screen.getByRole('link', { name: /Tính chỉ số Thần số học/ })).toHaveAttribute('href', '/than-so-hoc');
+  expect(screen.getByText(/Quy ước Pythagorean của ứng dụng/)).toHaveTextContent('cộng toàn bộ chữ số ngày sinh cho Đường đời');
   expect(screen.getByText(/Y luôn là phụ âm/)).toBeVisible();
   expect(screen.getByText(/chưa được chuyên gia hoặc ấn bản sách xác minh/)).toBeVisible();
   expect(screen.getByRole('complementary', { name: 'Dữ liệu riêng tư' })).toHaveTextContent('Đường dẫn chia sẻ lá số Tử Vi chứa thông tin sinh');
