@@ -220,6 +220,10 @@ it('offers a traditional 12-palace overview in single-palace reading that moves 
   expect(overview).toBeVisible();
   const cells = within(overview).getAllByRole('button');
   expect(cells).toHaveLength(12);
+  const boardOrder = [...container.querySelectorAll('.grid-container > .palace-box')].map(node => node.dataset.position);
+  const overviewOrder = cells.map(node => node.className.match(/overview-pos-(\d+)/)?.[1]);
+  expect(boardOrder).toEqual(['6', '7', '8', '9', '5', '10', '4', '11', '3', '2', '1', '12']);
+  expect(overviewOrder).toEqual(boardOrder);
   // Traditional order: Tị (6) first, Hợi (12) last; centre label stays decorative.
   expect(cells[0]).toHaveAccessibleName(/^Cung 6, Chi 6/);
   expect(cells.at(-1)).toHaveAccessibleName(/^Cung 12, Chi 12/);

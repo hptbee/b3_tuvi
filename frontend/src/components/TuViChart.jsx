@@ -6,6 +6,7 @@ import PalaceBox from './PalaceBox';
 import PalaceDetails from './PalaceDetails';
 import CenterInfo from './CenterInfo';
 import ChartOverview from './ChartOverview';
+import { CHART_GRID, CHART_NAV_ORDER } from './chartGridOrder';
 import StarExplorer from './StarExplorer';
 import ChartPrintSummary from './ChartPrintSummary';
 import { chartInteractionReducer, INITIAL_INTERACTION } from '../tuvi/chartInteraction';
@@ -21,9 +22,6 @@ const InternalV3ChartInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../pr
 const InternalV3PalaceInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3PalaceInspector')) : null;
 const InternalV3Inspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3Inspector')) : null;
 
-// Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
-const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
-const NAV_ORDER = [6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12];
 const NO_OVERLAYS = [];
 const NO_CONTEXT = Object.freeze({});
 
@@ -146,7 +144,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
 
     if (!chart || !Object.keys(chart.palaces).length) return <p role="status">Chưa có dữ liệu cung để đọc hoặc in lá số.</p>;
     const { palaces } = chart;
-    const available = NAV_ORDER.filter(position => palaces[position]);
+    const available = CHART_NAV_ORDER.filter(position => palaces[position]);
     const focusPosition = available.includes(owned.focusedPosition) ? owned.focusedPosition : timePalace ?? (available.includes(chart.menhId) ? chart.menhId : null) ?? available.find(position => palaces[position].isMenh) ?? available[0];
     const focusPalace = position => { if (mode === 'reading') { select(position); return; } onClearTimeFocus?.(); dispatch({ type: 'focus', chart, palaceId: position }); };
     const movePalace = offset => {
@@ -259,7 +257,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
-                {GRID.map(position => position === 'center'
+                {CHART_GRID.map(position => position === 'center'
                     ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} calendar={calendar} /></div>
                     : <PalaceBox key={position} palace={palaces[position]} position={position}
                         onStarClick={select} onPalaceClick={select}
