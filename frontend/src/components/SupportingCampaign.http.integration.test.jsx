@@ -56,7 +56,7 @@ beforeAll(async()=>{
  const {name:_name,...warmInput}=birth;
  const warm=await fetchHttp(`${url}/api/released-interpretations/v3`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({input:warmInput,selection:{starId:'vu_khuc',palaceId:'thien_di'}})});
  expect(warm.ok).toBe(true);exchanges.length=0;
-},35000);
+},60000);
 afterAll(async()=>{await host?.close();});
 afterEach(()=>{vi.unstubAllGlobals();exchanges.length=0;});
 

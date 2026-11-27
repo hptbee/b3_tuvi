@@ -11,8 +11,8 @@ import StarQuickView from './StarQuickView';
 import {createStarKnowledgeClient} from '../tuvi/starKnowledge';
 const ARTIFACT=JSON.parse(readFileSync(fileURLToPath(new NodeURL('../../../backend/src/knowledge/stars/supporting-star-release.v1.json',import.meta.url)),'utf8'));
 let host,url;
-// Cold start of the real backend loads the committed V3 release (~11 s on feature/chinhtinh); same deadline as B19D19Preparation.
-beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;},35000);
+// Cold start loads the committed V3 release and verifies trusted Git history.
+beforeAll(async()=>{host=startSupportingHost();url=(await host.ready).url;},60000);
 afterAll(async()=>{await host?.close();});
 it.each([['thai_tue','Thái Tuế'],['quan_phu_f9','Quan Phù'],['thieu_am','Thiếu Âm']])('serves canonical %s exactly as the committed artifact through real HTTP and React',async(starId,name)=>{
  const responses=[];

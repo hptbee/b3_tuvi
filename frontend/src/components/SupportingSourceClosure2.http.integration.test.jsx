@@ -43,12 +43,12 @@ function selected(raw,starId) {
  return {star:palace.stars.find(s=>s.starId===starId),palace};
 }
 const client=()=>createStarKnowledgeClient({fetcher:fetchHttp,endpointForSupportingStar:id=>`${url}/api/supporting-stars/${id}`});
-// Cold start of the real backend loads the committed V3 release (~11 s on feature/chinhtinh); same deadline as B19D19Preparation.
+// Cold start loads the committed V3 release and verifies trusted Git history.
 beforeAll(async()=>{
  host=startSupportingHost();url=(await host.ready).url;
  const response=await fetchHttp(`${url}/api/charts/generate`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(birth)});
  expect(response.ok).toBe(true);chart=await response.json();exchanges.length=0;
-},35000);
+},60000);
 afterAll(async()=>{await host?.close();});
 afterEach(()=>{vi.unstubAllGlobals();exchanges.length=0;});
 function expectNoLeaks(view) {
