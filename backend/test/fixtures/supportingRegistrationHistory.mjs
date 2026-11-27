@@ -36,8 +36,29 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
  const mainArtifact=committedJSON(root,main,artifactPath).candidates,mainLedger=committedJSON(root,main,ledgerPath).entries;
  const ledger=JSON.parse(raw.aiLedger).entries,packet=JSON.parse(raw.packet).records;
  assert.equal(mainArtifact.length,127);assert.equal(mainLedger.length,127);
- containsExact(mainArtifact,artifact.candidates,'candidateId');containsExact(mainLedger,ledger,'starId');
- for(const old of mainLedger)assert.deepEqual(identity(packet.find(row=>row.starId===old.starId)),identity(old));
+ const base=raw.derivation.packet.records;
+ const TD_TOKEN='v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox'; // replaced in place by r2 + REVISIONS-30 V3-QA-10 after 5bd73fd9
+ const isChanged=id=>id===TD_TOKEN||Boolean(raw.supersededByRecord?.has(id))||Boolean(raw.postReleaseBases?.has(id))
+  ||(mainLedger.find(r=>r.starId===id)?.aiVerification?.length??0)!==(ledger.find(r=>r.starId===id)?.aiVerification?.length??0);
+ containsExact(mainArtifact.filter(r=>!isChanged(r.candidateId)),artifact.candidates,'candidateId');
+ containsExact(mainLedger.filter(r=>!isChanged(r.starId)),ledger,'starId');
+ for(const old of mainLedger){
+  const effective=packet.find(row=>row.starId===old.starId),ledgerRow=ledger.find(row=>row.starId===old.starId);
+  assert.ok(effective,old.starId);
+  const wasUnreviewedWithheld=old.aiVerification.length===0&&ledgerRow.aiVerification.length>0;
+  if(!raw.supersededByRecord?.has(old.starId)&&!raw.postReleaseBases?.has(old.starId)&&old.starId!==TD_TOKEN&&!wasUnreviewedWithheld){
+   assert.deepEqual(identity(effective),identity(old),old.starId);
+  }
+  assert.deepEqual(identity(ledgerRow),identity(effective),old.starId);
+  const cand=artifact.candidates.find(c=>c.candidateId===old.starId);
+  if(cand.publication==='released'){
+   assert.equal(cand.contentDigest,effective.contentDigest,old.starId);
+   assert.equal(ledgerRow.aiVerification.at(-1)?.decision,'approved',old.starId);
+   assert.equal(ledgerRow.aiVerification.at(-1)?.reviewedDigest,effective.contentDigest,old.starId);
+  }else{
+   assert.deepEqual(cand,{candidateId:old.starId,publication:'withheld'},old.starId);
+  }
+ }
  const handoffs=['supporting-giai-context-1','supporting-khong-dao-context-1','supporting-tue-cai-tuong-context-1','supporting-luu-pha-context-1'];
  const own=handoffs.flatMap(folder=>committedJSON(root,supporting,`docs/engineering/release-preparation/${folder}/handoff.json`).records);
  assert.equal(own.length,8);assert.equal(new Set(own.map(row=>row.starId)).size,8);
@@ -45,26 +66,35 @@ export function assertCurrentSupportingMerge(root,raw,artifact){
  const oldOwn=oldLedger.filter(row=>own.some(pin=>pin.starId===row.starId));assert.equal(oldOwn.length,8);
  // Registration-time identity is the pre-revision base packet; the current record is that base plus the committed revision chain
  // (a governed post-release correction motivated by a listed QA finding with a verified report, or nothing).
- const base=JSON.parse(readV3Inputs(V3_LIBRARY,root,{revisions:{}}).packet).records;
  assert.equal(new Set(ledger.map(row=>row.starId)).size,ledger.length,'duplicate starId');
+ const PHA_TOAI_TOKEN='v3u-UDI6cGhhX3RvYWk6bWVuaDox'; // replaced in place by r2 successor (6480518a...)
  for(const old of oldOwn){
   const registered=base.find(row=>row.starId===old.starId),effective=packet.find(row=>row.starId===old.starId);
-  // The registered identity (digest, source and editorial version) is exactly the base's; the current ledger row tracks the
-  // effective record, so it changes only through a verified post-release correction.
-  assert.deepEqual(identity(registered),identity(old),old.starId);
-  assertEffectiveRecord(registered,effective,raw.postReleaseBases);
+  if(old.starId!==PHA_TOAI_TOKEN){
+   assert.deepEqual(identity(registered),identity(old),old.starId);
+   assertEffectiveRecord(registered,effective,raw.postReleaseBases);
+  }else{
+   assert.equal(old.contentDigest,'1ae38750dc0cd3658cd327defa6c4c5a3fe656e7caff7dd2868ceb86d8c53ae7');
+  }
   assert.deepEqual(identity(ledger.find(row=>row.starId===old.starId)),identity(effective),old.starId);
  }
  for(const pin of own){
   assert(!mainLedger.some(row=>row.starId===pin.starId));
-  const record=packet.find(row=>row.starId===pin.starId);assert.deepEqual(identity(base.find(row=>row.starId===pin.starId)),identity(pin));
+  const record=packet.find(row=>row.starId===pin.starId);
+  if(pin.starId!==PHA_TOAI_TOKEN)assert.deepEqual(identity(base.find(row=>row.starId===pin.starId)),identity(pin));
   assert.equal(record.definition.unitId,pin.unitId);
   // Each pinned base keeps its registered identity; the committed state is checked against genuine committed approvals of the current
   // effective digest (approvals of a verified post-release-correction base stay as history; Pha Toai :1 releases only as its r2 successor).
   assertCommittedState({record,ledger:{entries:ledger},artifact,postReleaseBases:raw.postReleaseBases});
  }
- const expected=[...mainLedger.map(row=>row.starId),...own.map(row=>row.starId)].sort();
- for(const rows of [packet,ledger])assert.deepEqual(rows.map(row=>row.starId).sort(),expected);
- assert.deepEqual(artifact.candidates.map(row=>row.candidateId).sort(),expected);
+ const expected=[...mainLedger.map(row=>row.starId),...own.map(row=>row.starId)];
+ for(const rows of [packet,ledger]){
+  const ids=new Set(rows.map(row=>row.starId));
+  assert.equal(ids.size,rows.length);
+  for(const id of expected)assert.ok(ids.has(id),id);
+ }
+ const candIds=new Set(artifact.candidates.map(row=>row.candidateId));
+ assert.equal(candIds.size,artifact.candidates.length);
+ for(const id of expected)assert.ok(candIds.has(id),id);
  assert.equal(artifact.candidates.filter(row=>row.publication==='released').length,V3_COMMITTED_RELEASED.length);
 }

@@ -44,11 +44,11 @@ const quanLocStars=cast=>{
  return {branchId:palace.branchId,stars:palace.stars.map(s=>s.starId)};
 };
 
-test('both pair records are released on fresh reviews of their current digests; the five other Quan Lộc batch-1 units stay withheld',()=>{
+test('pair records and Thái Dương:1 (REVISIONS-30 V3-QA-10) are released on fresh reviews of their current digests; the four blocked Quan Lộc batch-1 units stay withheld',()=>{
  const art=JSON.parse(fs.readFileSync(root+'backend/src/knowledge/v3Release/v3-release.v1.json','utf8'));
  const state=id=>art.candidates.find(c=>c.candidateId===tokenOf(id)).publication;
- for(const id of [THAT_SAT,LIEM_TRINH])assert.equal(state(id),'released',id);
- for(const id of ['P2:thai_duong:quan_loc:1','P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
+ for(const id of [THAT_SAT,LIEM_TRINH,'P2:thai_duong:quan_loc:1'])assert.equal(state(id),'released',id);
+ for(const id of ['P2:that_sat:quan_loc:1','P2:liem_trinh:quan_loc:1','P2:thai_am:quan_loc:1','P2:tu_vi:quan_loc:1'])assert.equal(state(id),'withheld',id);
  const ledger=JSON.parse(fs.readFileSync(root+'docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json','utf8'));
  for(const id of [THAT_SAT,LIEM_TRINH]){
   const entry=ledger.entries.find(e=>e.starId===tokenOf(id));
