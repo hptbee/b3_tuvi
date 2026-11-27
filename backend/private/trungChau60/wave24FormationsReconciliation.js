@@ -409,6 +409,38 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
                 };
             }
         }
+        if (rawOptions.conventionAssignment !== undefined && rawOptions.conventionAssignment !== null) {
+            if (!isPlainRecord(rawOptions.conventionAssignment) || hasHostileDescriptors(rawOptions.conventionAssignment)) {
+                return {
+                    ok: false,
+                    reasonCodes: ['INVALID_OPTIONS'],
+                    blockingContracts: [],
+                };
+            }
+            if (hasSpoofKeysShallow(rawOptions.conventionAssignment)) {
+                return {
+                    ok: false,
+                    reasonCodes: ['CALLER_AUTHORITY_BYPASS_REJECTED'],
+                    blockingContracts: ['AUTHORITY_BOUNDARY'],
+                };
+            }
+        }
+        if (rawOptions.temporalContext !== undefined && rawOptions.temporalContext !== null) {
+            if (!isPlainRecord(rawOptions.temporalContext) || hasHostileDescriptors(rawOptions.temporalContext)) {
+                return {
+                    ok: false,
+                    reasonCodes: ['INVALID_OPTIONS'],
+                    blockingContracts: [],
+                };
+            }
+            if (hasSpoofKeysShallow(rawOptions.temporalContext)) {
+                return {
+                    ok: false,
+                    reasonCodes: ['CALLER_AUTHORITY_BYPASS_REJECTED'],
+                    blockingContracts: ['AUTHORITY_BOUNDARY'],
+                };
+            }
+        }
         if (rawOptions.birthTimeOverride !== undefined && rawOptions.birthTimeOverride !== null) {
             if (!isPlainRecord(rawOptions.birthTimeOverride) || hasHostileDescriptors(rawOptions.birthTimeOverride)) {
                 return {
@@ -427,6 +459,28 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
                 }
             }
         }
+    }
+
+    let sanitizedOptions = Object.freeze({});
+    if (rawOptions !== undefined) {
+        const plainOptionFields = {};
+        for (const k of Object.keys(rawOptions)) {
+            if (k !== 'probeToken') {
+                plainOptionFields[k] = rawOptions[k];
+            }
+        }
+        const snappedOpts = snapshotData(plainOptionFields, SNAPSHOT_LIMITS);
+        if (!snappedOpts.ok || !isPlainRecord(snappedOpts.value)) {
+            return {
+                ok: false,
+                reasonCodes: ['INVALID_OPTIONS'],
+                blockingContracts: [],
+            };
+        }
+        const frozenPlainOpts = deepFreeze(snappedOpts.value);
+        sanitizedOptions = rawOptions.probeToken !== undefined
+            ? Object.freeze({ ...frozenPlainOpts, probeToken: rawOptions.probeToken })
+            : frozenPlainOpts;
     }
 
     const snapped = snapshotData(rawChart, SNAPSHOT_LIMITS);
@@ -494,7 +548,7 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
         }
     }
 
-    const birthCtx = rawOptions?.birthTimeOverride ?? undefined;
+    const birthCtx = sanitizedOptions.birthTimeOverride ?? undefined;
     let prepExt = prepareFormationChartV3Ext({
         chart,
         provenance: { kind: 'ENGINE_CAST' },
@@ -534,7 +588,7 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
         castStarSet,
         isSyntheticPartial,
         computedCalendar: cal.computedCalendar ?? null,
-        options: rawOptions ?? {},
+        options: sanitizedOptions,
     };
 }
 
@@ -2098,7 +2152,7 @@ export function evaluateWm22VoChinhDieuCanonical(rawChart, rawOptions = {}) {
     let state = 'KHONG_THANH_CACH';
     if (!isVcd) {
         state = 'KHONG_THANH_CACH';
-    } else if (brkEval.status === M && sp01Eval.status === U && !probeActive) {
+    } else if (brkEval.status === M && sp01Eval.status === U) {
         state = 'UNRESOLVED';
     } else if (activeBreakers.length > 0 && rescues.length > 0) {
         state = 'CUU_GIAI_RESTORED';
@@ -2305,6 +2359,18 @@ export function evaluateCombo41SplitFormations(rawChart, rawOptions = {}) {
         env.handle,
         treeOpts
     );
+    const c41aHostHoaKy = evaluateTreeV3Ext(
+        {
+            op: 'and',
+            items: [
+                { op: 'branch', target: 'menh', branches: ['Sửu', 'Thìn', 'Mùi', 'Tuất'] },
+                { op: 'stars_in_zone', target: 'menh', starIds: ['kinh_duong'], at: 'target', quantifier: 'all' },
+                { op: 'tu_hoa_on_star', huaId: 'hoa_ky', target: 'menh', at: 'target' },
+            ],
+        },
+        env.handle,
+        treeOpts
+    );
 
     let state41a = 'KHONG_THANH_CACH';
     const breakers41a = [];
@@ -2316,12 +2382,12 @@ export function evaluateCombo41SplitFormations(rawChart, rawOptions = {}) {
         if (c41aHostKhongKiep.status === M) {
             breakers41a.push('BRK_COMBO41A_HOST_KHONG_KIEP');
         }
-        if (c41aBrk.status === M && c41aHostKhongKiep.status !== M) {
+        if (c41aHostHoaKy.status === M) {
             breakers41a.push('BRK_COMBO41A_HOST_HOA_KY');
         }
         if (breakers41a.length > 0) {
             state41a = 'PHA_CACH_BROKEN';
-        } else if (c41aBrk.status === U && !probeActive) {
+        } else if (c41aBrk.status === U || c41aHostHoaKy.status === U) {
             state41a = 'UNRESOLVED';
             reasons41a.push('BLOCKED_OPERAND:tu_hoa_on_star');
             blocks41a.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');

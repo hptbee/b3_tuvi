@@ -585,6 +585,23 @@ test('B06 (WM22-10 / Vô Chính Diệu): reconciles FD-02, FD-C63, WF16-02, SP-0
     assert.equal(sp01Probe.state, 'CUU_GIAI_RESTORED');
     assert.equal(sp01Probe.bothKept, true);
 
+    // 3b. P2 regression: when probeToken is supplied with sp01MarkerActive=false, sp01Eval.status === U MUST stay fail-closed UNRESOLVED
+    const d3OnlyNoSp01Token = createInertSpecProbeToken({
+        mode: 'INERT_SPEC_PROBE',
+        d1BrightnessActive: true,
+        d3TuHoaActive: true,
+        sp01MarkerActive: false,
+        d7TemporalAdopted: false,
+    });
+    const sp01StillUnresolvedWithToken = evaluateWm22VoChinhDieuCanonical(sp01Chart, {
+        probeToken: d3OnlyNoSp01Token,
+    });
+    assert.equal(sp01StillUnresolvedWithToken.astPhases.sp01Gate, 'UNRESOLVED');
+    assert.equal(sp01StillUnresolvedWithToken.state, 'UNRESOLVED');
+    assert.equal(sp01StillUnresolvedWithToken.ok, false);
+    assert.ok(sp01StillUnresolvedWithToken.reasonCodes.includes('BLOCKED_OPERAND:marker'));
+    assert.ok(sp01StillUnresolvedWithToken.blockingContracts.includes('SP01_TUAN_TRIET_SCOPE'));
+
     // 4. Incomplete main-star inventory fails closed (never falsely reports VCD)
     const missingMainStarsChart = perturbChart(vcdChart, (c) => {
         for (const p of c.palaces) {
@@ -645,6 +662,23 @@ test('B07 (WF16-05 / combo_41a & combo_41b): separates Tứ Mộ & Ngọ variant
         probeToken: PROBE_TOKEN,
     });
     assert.equal(brk41a.combo_41a.state, 'PHA_CACH_BROKEN');
+    assert.deepEqual(brk41a.combo_41a.activeBreakers, ['BRK_COMBO41A_HOST_KHONG_KIEP']);
+
+    // NIT regression: when BOTH host Không/Kiếp AND host Hóa Kỵ hit combo_41a, record BOTH breakers without suppression
+    const bothHostBreakers41a = perturbChart(castChart({ year: 1975, month: 9, day: 10, hour: 10, gender: 1 }), (c) => {
+        for (const p of c.palaces) {
+            p.stars = p.stars.filter((s) => s.starId !== 'thai_am');
+            if (p.functionId === 'menh') {
+                p.stars.push({ starId: 'thai_am', category: 'chinh_tinh' }); // Ất consensus hoa_ky = thai_am
+            }
+        }
+    });
+    const bothBrk41aRes = evaluateCombo41SplitFormations(bothHostBreakers41a, { probeToken: PROBE_TOKEN });
+    assert.equal(bothBrk41aRes.combo_41a.state, 'PHA_CACH_BROKEN');
+    assert.deepEqual(bothBrk41aRes.combo_41a.activeBreakers, [
+        'BRK_COMBO41A_HOST_KHONG_KIEP',
+        'BRK_COMBO41A_HOST_HOA_KY',
+    ]);
 
     // combo_41b Ngọ Mã Đầu Đới Tiễn positive (1976-05-12 H22) vs Hóa Kỵ breaker (1976-05-02 H22)
     const pos41b = evaluateCombo41SplitFormations(castChart({ year: 1976, month: 5, day: 12, hour: 22, gender: 1 }), {
@@ -910,6 +944,69 @@ test('C07-C08: 11 implemented + 4 deprecated, non-inflated 63/63 partition, dete
 
     const proxyRes = evaluateAllWave24ReconciledFormations(new Proxy(sampleChart, {}));
     assert.equal(proxyRes.ok, false);
+
+    // P1 regression: hostile Proxy / throwing getter on options.conventionAssignment fails closed with INVALID_OPTIONS and trapCount === 0
+    let trapCount = 0;
+    const hostileConventionProxy = new Proxy(
+        {},
+        {
+            get() {
+                trapCount += 1;
+                throw new Error('hostile Proxy get trap should never execute');
+            },
+            ownKeys() {
+                trapCount += 1;
+                throw new Error('hostile Proxy ownKeys trap should never execute');
+            },
+            getPrototypeOf() {
+                trapCount += 1;
+                throw new Error('hostile Proxy getPrototypeOf trap should never execute');
+            },
+            getOwnPropertyDescriptor() {
+                trapCount += 1;
+                throw new Error('hostile Proxy descriptor trap should never execute');
+            },
+        }
+    );
+    const hostileProxyB02 = evaluateWm22Combo03CoNguyetDongLuong(sampleChart, {
+        conventionAssignment: hostileConventionProxy,
+    });
+    assert.equal(hostileProxyB02.ok, false);
+    assert.equal(hostileProxyB02.state, 'UNRESOLVED');
+    assert.ok(hostileProxyB02.reasonCodes.includes('INVALID_OPTIONS'));
+    assert.equal(trapCount, 0);
+
+    const hostileProxyAll = evaluateAllWave24ReconciledFormations(sampleChart, {
+        conventionAssignment: hostileConventionProxy,
+    });
+    assert.equal(hostileProxyAll.ok, false);
+    assert.ok(hostileProxyAll.reasonCodes.includes('INVALID_OPTIONS'));
+    assert.equal(trapCount, 0);
+
+    let getterCount = 0;
+    const hostileGetterConvention = {};
+    Object.defineProperty(hostileGetterConvention, 'CONV-HOI-HOP-ZONE', {
+        enumerable: true,
+        get() {
+            getterCount += 1;
+            throw new Error('hostile getter should never execute');
+        },
+    });
+    const hostileGetterB02 = evaluateWm22Combo03CoNguyetDongLuong(sampleChart, {
+        conventionAssignment: hostileGetterConvention,
+    });
+    assert.equal(hostileGetterB02.ok, false);
+    assert.equal(hostileGetterB02.state, 'UNRESOLVED');
+    assert.ok(hostileGetterB02.reasonCodes.includes('INVALID_OPTIONS'));
+    assert.equal(getterCount, 0);
+
+    const nestedHostileConvention = { 'CONV-HOI-HOP-ZONE': hostileConventionProxy };
+    const nestedHostileB02 = evaluateWm22Combo03CoNguyetDongLuong(sampleChart, {
+        conventionAssignment: nestedHostileConvention,
+    });
+    assert.equal(nestedHostileB02.ok, false);
+    assert.ok(nestedHostileB02.reasonCodes.includes('INVALID_OPTIONS'));
+    assert.equal(trapCount, 0);
 
     const monthUncertainChart = { ...sampleChart, input: { year: 1967, month: 7, day: 7, hour: 12, gender: 1 } };
     const monthUncRes = evaluateAllWave24ReconciledFormations(monthUncertainChart);
