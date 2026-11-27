@@ -1,0 +1,3982 @@
+{
+  "schema": "b3.anti2.wave22-bacphai-khamthien-tuhoa-temporal/1",
+  "wave": "WAVE_22",
+  "cohort": "M3B",
+  "workstreams": [
+    "N",
+    "O",
+    "P",
+    "Q"
+  ],
+  "title": "Bắc Phái Phi Tinh, Khâm Thiên Môn, Tứ Hóa Comparative Doctrine & Đại Vận / Tiểu Vận / Lưu Niên Temporal Semantics",
+  "sourceAnti": "Cohort M3B (Anti 2 Classical & Cross-School Research)",
+  "targetAntis": [
+    "Anti 1 (Core Runtime & Governance)",
+    "Anti 3 (Advanced Interpretation Engineering)"
+  ],
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false
+  },
+  "nonDuplicationAndReadOnlyAudit": {
+    "inspectedReadOnlyArtifacts": [
+      "backend/private/phiTinh/index.js",
+      "backend/private/phiTinh/palaceStemsAndLaiNhan.js",
+      "backend/private/phiTinh/flyingAndGraph.js",
+      "backend/private/phiTinh/cyclesAndRelations.js",
+      "backend/private/phiTinh/temporalAndThreePlate.js",
+      "backend/private/phiTinh/crossSchoolTuHoaMatrixExt.js",
+      "backend/private/phiTinh/multiPlateInteractions.js",
+      "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/",
+      "docs/engineering/release-preparation/advanced-wave15-formations-and-tuhoa/",
+      "docs/engineering/classical-source-research/tu-hoa-phi-tinh-temporal-v1/",
+      "docs/engineering/classical-source-research/cross-school-comparative-v1/",
+      "docs/knowledge/research/v3-p7-temporal-domain/",
+      "docs/knowledge/research/knowledge-wave-3/temporal/"
+    ],
+    "zeroMutationEnforced": [
+      "canonical_main_repo (untouched)",
+      "CURRENT_STATUS.md",
+      "MASTER_ROADMAP.md",
+      "backend/private/*",
+      "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "backend/src/**"
+    ],
+    "policy": "Builds atop Wave 21 WF21-07..14 and backend/private/phiTinh/* without duplicating Wave 21 Wikisource excerpts; adds post-Ming lineage stratification, 10-stem x 10-profile cross-school matrix + live graph implications + Owner options, and full cross-school temporal predicate specs with live structural witnesses."
+  },
+  "onDiskComplementarySpans": [
+    {
+      "spanId": "W22-SPAN-W1K-TUHOA",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "witness": "MING_W1_AI",
+      "note": "Ming W1 卷三 安祿權科忌四星變化訣 (GYWTX Canh row, Kỷ [己/巳] glyph ambiguity, 論生年干挨次而化)",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "lineRange": [
+        51,
+        59
+      ],
+      "fileSha256Lf": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "excerpt": "7 ### ○安祿權科忌四星變化訣〔論生年干挨次而化〕\n8 甲廉破武陽為伴　乙機梁紫月交侵　丙同機昌廉貞位\n9 丁月同機巨門尋　戊貪月弼機為主　[己/巳]武貪梁曲最平\n10 庚日武同相為首　辛巨陽曲昌至臨　壬梁紫府武宿是\n\n== 冊1 frame 77 R (margin: 紫微斗數全書 卷之三 [folio no. illegible, ~五]) ==\n1 癸破巨陰貪狼停\n2 如甲生人廉貞化祿破軍化權武曲化科太陽化忌是也\n3 餘倣此",
+      "excerptSha256Lf": "e4e86ddf885d8ccc443fc16687be404ed9de76a840b2007ef9c72416ab00b25e"
+    },
+    {
+      "spanId": "W22-SPAN-W1K-LIMITS",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "witness": "MING_W1_AI",
+      "note": "Ming W1 卷三 安大限訣 / 安小限訣 / 安童限訣 (adjacent palace start without direction/start-age sentence, triad Tiểu Hạn, childhood 1..6 + 十五命宮)",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "lineRange": [
+        77,
+        88
+      ],
+      "fileSha256Lf": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "excerpt": "8 ### ○安大限訣\n9 陽男陰女從命前一宮起是父母宮\n10 陰男陽女從命後一宮起是兄弟宮\n   (cols 9-10 are enclosed in a ruled box; remainder of page blank)\n\n== 冊1 frame 80 L (margin: 紫微斗數全書 卷之三 八) ==\n1 ### ○安小限訣〔不論陰陽男俱順數／不論陰陽女俱逆數〕\n2 寅午戌人起辰宮　申子辰人起戌宮　[己/巳]酉丑人起未宮\n3 亥卯未人起丑宮\n4 ### ○安童限訣\n5 一命二財三疾厄　四妻五福六官祿　餘年一派[派/泒]順流行\n6 十五命宮看端的",
+      "excerptSha256Lf": "373b8cdaa0095e90d0a0f0698ae09b913f4e100710375367b2eb702d30e668ba"
+    },
+    {
+      "spanId": "W22-SPAN-W1K-LUULOC",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "witness": "MING_W1_AI",
+      "note": "Ming W1 卷三 安流祿流羊流陀訣 (example-only 己丑 year, 羊陀疊併 & 七殺重逢)",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+      "lineRange": [
+        106,
+        110
+      ],
+      "fileSha256Lf": "91ac7fe5ba50de134586d0d417b2ea2882c57ef5789cb89490414b70f5fdd5a6",
+      "excerpt": "4 ### ○安流祿流羊流陀訣\n5 論流年太歲假如[己/巳]丑年流祿在午流羊在未流陀在[己/巳]如\n6 甲子生人安命在[己/巳]小限又行在亥或七殺坐小限擎羊\n7 又在卯宮却是三方四正俱見擎羊流羊流陀又七殺重\n8 逢必遭毒禍此乃[參/叅]試之驗訣也",
+      "excerptSha256Lf": "c70c71fd846040e7585be79a9435094c9f5ec473af75c4d20ef5d5a00e7de231"
+    },
+    {
+      "spanId": "W22-SPAN-W1F79-ANNUAL",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "witness": "MING_W1_AI",
+      "note": "Ming W1 卷三 f79 四飛星 (annual spirits, NOT Phi Hóa), 安斗君訣 (流年太歲 start), 天德/月德/解神, 飛天三殺",
+      "path": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+      "lineRange": [
+        10,
+        30
+      ],
+      "fileSha256Lf": "ec1fc7f6aff60265a0e08e7e9eaf11bac7543b8154ba930665f3bd6e18318179",
+      "excerpt": "3 ### ○安喪門白虎吊客官府四飛星訣\n4 流年太歲前二位是喪門後二位是吊客喪門對照安白虎\n5 吊客對照安官府\n6 歲君前二是喪門　後二宮中吊客存　對照喪門安白虎\n7 吊客對照安官府\n8 ### ○安斗君訣〔即月將星〕\n9 於流年太歲宮起正月逆至本生月又從本生月起子順數\n10 至本生時安斗君\n   (cols 1-2 = end of the 紅鸞天喜 verse begun on frame 78; transcribed only as page context. The last two glyphs of col 1 are cut by the gutter crop.)\n\n== 冊1 frame 79 L (margin: illegible in crop) ==\n1 太歲宮中便起正　逆尋生月即留停　又從生月宮輪子\n2 順到生時鎮斗星\n3 ### ○安天德月德解神訣\n4 天德星從酉上起子順數至流年太歲上是也\n5 月德星從子上起子順數至流年太歲上是也\n6 解神從戌上起子逆數至當生年太歲上是也\n7 ### ○安飛天三殺訣〔即奏書將軍直符〕\n8 寅午戌年飛入亥卯未宮　申子辰年飛入巳酉丑宮\n9 亥卯未年飛入申子辰宮　巳酉丑年飛入寅午戌宮\n10 奏書口舌禍來侵　將軍飛入悔心驚　直符官災終不免",
+      "excerptSha256Lf": "772a98e0fd9db2abb98582279f4c03935f3d8e469b91009cb6d9c7e3e1843e22"
+    },
+    {
+      "spanId": "W22-SPAN-W1I-NAMBACDAU",
+      "sourceClass": "AI_TRANSCRIPTION_NOT_HUMAN_VERIFIED",
+      "witness": "MING_W1_AI",
+      "note": "Ming W1 卷五 論二限太歲吉凶, 論行限分南北斗 (5-year split), 論流年太歲逢吉凶星殺",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+      "lineRange": [
+        142,
+        157
+      ],
+      "fileSha256Lf": "5d76db4cf5f4bd57b6dcb47d9dcdbbe94c35691d7af7c70c07e5e75841b26198",
+      "excerpt": "5 ### ○論二限太歲吉凶\n6 須詳大限獨守吉凶何如小限獨守吉凶何如太歲獨守吉\n7 凶何如歲限俱凶則凶又看大限與小限相逢吉凶何如\n8 太限逢太歲吉凶何如小限逢太歲吉凶何如禍福尤緊\n9 又看太歲冲大限小限太歲冲羊陀七殺然後可斷壽夭\n10 榮枯\n\n== 冊2 frame 35 L (margin: 紫微斗数全書 卷之五, folio 七) ==\n1 ### ○論行限分南北斗\n2 陽男陰女南斗為福　陰男陽女北斗為福\n3 北斗諸星吉凶大限斷上五年應小限斷上半年應\n4 南斗諸星吉凶大限斷下五年應小限斷下半年應\n5 ### ○論流年太歲逢吉凶星殺\n6 凡太歲看三方對照星辰吉凶何如以定禍福太歲在命宮\n7 行者禍福尤緊如命在子宮　太歲到子又癸生人逢吉則\n8 吉遇凶則凶",
+      "excerptSha256Lf": "e02c0044b218785cc8e1021db129c63ada2059349a6cffaceb59e4d3ce4133ce"
+    },
+    {
+      "spanId": "W22-SPAN-WS2-DAUQUAN-LIMITS",
+      "sourceClass": "UNAUTHENTICATED_TRANSCRIPTION",
+      "witness": "QING_WS2",
+      "note": "Qing WS2 卷二 revid 1963110 四飛星, 安斗君訣, 安大限訣 (with 順行/逆行), 安小限訣",
+      "path": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt",
+      "lineRange": [
+        51,
+        85
+      ],
+      "fileSha256Lf": "e280c5e4089e833561182123adb2e20ed7dfb1c70f7069d5db40f58b47d87875",
+      "excerpt": "'''安丧门白虎吊客官府四飞星诀'''\n\n流年太岁前二位是丧门，后二位是吊客，丧门对照安白虎，吊客对照安官府。\n\n岁君前二是丧门，后二宫中吊客存，对照丧门安白虎，吊客对照安官府。\n\n安斗君诀 即月将星是也\n\n于流年太岁宫起正月逆至本生月，又从本生月起子顺数至本生时安斗君。\n\n大岁宫中便起正，逆寻生月即留停，又从生月宫轮子，顺至生时镇斗星。\n\n安天德月德解神诀\n\n天德星从酉上起子，顺数至流年太岁上是也。月德星从子上起子，顺数至流年太岁上是也。\n\n解神从戌上起子，逆数至当生年太岁上是也。\n@@ rev=1963110 lines=164-171 sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400\n安截路空亡诀 论本生年\n\n甲己申酉宫，乙庚午未宫，丙辛辰巳宫，丁壬寅卯宫，戊癸子丑宫。\n\n安旬中空亡诀 论本生年\n<poem>\n甲子旬中空戌亥，甲寅旬中空子丑，甲辰旬中空寅卯，\n甲午旬中空辰巳，甲申旬中空午未，甲戌旬中空申酉。\n@@ rev=1963110 lines=173-179 sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400\n安大限诀\n\n阳男阴女从命前一宫起顺行 是父母宫。阴男阳女从命后一宫起逆行 是兄弟宫\n\n安小限诀 不论阴阳男俱顺数不论阴阳女俱逆数\n\n寅午戌人起辰宫，申子辰人自戌宫，巳酉丑人起未宫，亥卯未人起丑宫。 \n@@ rev=1963110 lines=489-513 sha1=0e567caa9f0f1235b9b06a172d9b8b23a8b5b400",
+      "excerptSha256Lf": "e5412273f1abff4ca3fc90e2b5ddb61f9516d2dd7bc3e72379efbb8daa1c527e"
+    },
+    {
+      "spanId": "W22-SPAN-T1-TUHOA-LIMITS",
+      "sourceClass": "DIGITAL_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL",
+      "witness": "T1_TANBIEN",
+      "note": "Tân Biên §8.23 10-stem Tứ Hóa (Tân Quyền Thiên Lương, Nhâm Khoa Tả Phù) & §10.1/§10.3 Đại Hạn Method 1/2 & Tiểu Hạn",
+      "path": "docs/knowledge/research/v3-f01-independent-placement-audit/evidence/t1-calculation-spans.txt",
+      "lineRange": [
+        18,
+        87
+      ],
+      "fileSha256Lf": "c44b78eebe208ed7d3d97df429d7a638ef3eb7ea19ce8a06f66bafe5c15526e9",
+      "excerpt": "    Giáp          Liêm Trinh     Phá Quân         Vũ Khúc           Thái Dương\n     Ất            Thiên Cơ     Thiên Lương        Tử Vi             Thái Âm\n    Bính         Thiên Đồng       Thiên Cơ       Văn Xương          Liêm Trinh\n    Đinh           Thái Âm      Thiên Đồng        Thiên Cơ            Cự Môn\n    Mậu           Tham Lang       Thái Âm         Hữu Bật            Thiên Cơ\n     Kỷ            Vũ Khúc       Tham Lang      Thiên Lương          Văn Khúc\n   Canh          Thái Dương       Vũ Khúc         Thái Âm           Thiên Đồng\n    Tân            Cự Môn       Thiên Lương      Văn Khúc           Văn Xương\n   Nhâm          Thiên Lương       Tử Vi           Tả Phụ            Vũ Khúc\n    Qúy           Phá Quân        Cự Môn          Thái Âm           Tham Lang\n\n      8.27. Sao Thiên Mã\n   Tùy theo hàng Chi của năm sinh, coi bảng dưới đây:\n   Năm sinh                Thiên Mã            Năm sinh             Thiên Mã\n  Tỵ, Dậu, Sửu               Hợi              Tân, Tý, Thìn           Dần\n Hợi, Mão, Mùi                Tỵ             Dần, Ngọ, Tuất           Thân\n   Thí dụ: Sinh năm Tý an Thiên Mã ở cung Dần.\n\n Năm Sinh Trong Khoảng      Cung An Tuần      Năm Sinh Trong Khoảng      Cung An Tuần\n từ Giáp Tý đến Qúy Dậu       Tuất - Hợi      từ Giáp Ngọ đến Qúy Mão       Thìn - Tỵ\n từ Giáp Tuất đến Qúy Mùi     Thân - Dậu      từ Giáp Thìn đến Qúy Sửu     Dần - Mão\n từ Giáp Thân đến Qúy Tỵ      Ngọ - Mùi       từ Giáp Dần đến Qúy Hợi       Tý - Sửu\n     Thí dụ: Sinh năm Bính Dần, tức là trong khoảng từ Giáp Tý đến Qúy Dậu,\nvậy phải an Tuần ở giữa cung Tuất và cung Hợi.\n\n           8.37.2. Triệt Lộ không vong\n     Tùy theo hàng Can của năm sinh, coi bảng nơi đây:\n  Sinh thuộc Can          Cung an Triệt           Sinh thuộc Can      Cung an Triệt\n     Giáp Kỷ               Thân - Dậu               Đinh Nhâm          Dần - Mão\n     Ất Canh               Mùi - Ngọ                 Mậu Qúy            Tý - Sửu\n     Bính Tân               Thìn - Tỵ\n     Thí dụ: Sinh năm Canh Ngọ an Triệt ở giữa cung Thân và cung Dậu.\n     Vị trí của Triệt ở trên bảng đồ 12 cung, tùy theo hàng Can của năm sinh.\n\n        10.1. Đại hạn (10 năm)\n     - Bắt đầu ghi số Cục ở cung an Mệnh, đoạn dương nam, âm nữ theo chiều\nthuận, âm nam, dương nữ theo chiều nghịch, lần lượt ghi số tiếp theo, từ cung\nnày chuyển sang cung khác phải cộng thêm mười.\n      Thí dụ: Dương nam, Hỏa lục cục, bắt đầu ghi số 6 ở cung Mệnh, rồi ghi số\n16 ở cung Phụ Mẫu, 26 ở cung Phúc Đức...\n                                        -20-\n\f Vân Đằng Thái Thứ Lang                                     Tử Vi đẩu số tân biên\n       - Không ghi số Cục ở cung an Mệnh, dương nam, âm nữ theo chiều thuận,\nghi liên tiếp, từ cung này chuyển sang cung khách phải cộng theo mười, âm nam,\ndương nữ theo chiều nghịch, ghi số Cục ở cung Huynh Đệ, đoạn ghi liên tiếp, từ\ncung này chuyển sang cung khác phải cộng thêm mười.\n      Thí dụ: Âm nam, Thổ ngũ cục, bắt đầu ghi số 5 ở cung Huynh đệ, rồi ghi số\n15 ở cung Thiên Thiếp, 25 ở cung Tử Tức...\n     Đây là hai cách khởi đại hạn. Nhưng thường người ta hay dùng cách thứ\nnhất vì nó chính xác hơn. Một cung đã được ghi đại hạn, tức là vận hạn trong\nmười năm phải được xem trong cung đó.\n      Thí dụ: Hỏa lục cục, bắt đầu ghi số 6 ở cung Mệnh. Như vậy trong khoảng từ\n6 tuổi đến 15 tuổi phải xem vận hạn ở cung Mệnh. Đến năm 16 tuổi, đại hạn mới\nchuyển sang cung bên cạnh.\n\n        10.3. Lưu niên tiểu hạn\n      Sau khi khởi đại hạn lưu đại hạn, lại phải tính lưu niên tiểu hạn để xem\nvận hạn từng năm một. Muốn tính lưu niên tiểu hạn, trước hết phải khởi lưu\nniên, tùy theo nam nữ và năm sinh.\n      - Nam khởi lưu theo chiều thuận.\n      - Nữ khởi lưu theo chiều nghịch. Coi bảng dưới đây:\n                        Cung khởi lưu\n     Năm sinh                                 Năm sinh         Cung khởi lưu niên\n                            niên\n  Dân, Ngọ, Tuất            Thìn             Tỵ, Dậu, Sửu               Mùi\n  Thân, Tý, Thìn            Tuất            Hợi, Mão, Mùi               Sửu\n     Thí dụ: Con trai sinh năm Tý, vậy phải khởi Tý từ cung Tuất, ghi chữ Tý bên\ncung Tuất, rồi theo chiều thuận, ghi chữ Sửu bên cung Hợi, chữ Dần bên cung Tý,\nđoạn lần lượt ghi vào bên những cung liên tiếp thứ tự 12 Chi.\n",
+      "excerptSha256Lf": "2651c4e256b6e02bcbf351447d01fec432d221914b32f2968383425eedeed5ed"
+    },
+    {
+      "spanId": "W22-SPAN-T1-ANNUAL",
+      "sourceClass": "DIGITAL_WORKING_EDITION_NOT_AUTHENTICATED_ORIGINAL",
+      "witness": "T1_TANBIEN",
+      "note": "Tân Biên §4.1-4.4 Lưu Thái Tuế, Tang/Hổ, Khốc/Hư, complete 10-stem Lưu Lộc/Kình/Đà, Lưu Thiên Mã",
+      "path": "docs/knowledge/research/v3-p7-temporal-domain/evidence/t1-annual-spans.txt",
+      "lineRange": [
+        4,
+        68
+      ],
+      "fileSha256Lf": "b1354d721d4eeeefe24daf4e7dee83cfab3523e8ede5fa0fcdbda2bca1bf8d38",
+      "excerpt": "4.1. Lưu Thái Tuế, Lưu Tang Môn, Lưu Bạch Hổ\nTiểu hạn năm nào, tất có Lưu Thái Tuế tại cung có tên của năm đó, theo\nthứ tự 12 địa chi. Lưu Thái Tuế tại cung nào, phải đặc biệt chú ý đến cung đó.\nMọi sự hay dở của năm xem Hạn đều có liên quan mật thiết đến cung có Lưu\nThái Tuế. Lưu Thái Tuế gặp nhiều sao sáng sủa tốt đẹp lại càng rực rỡ. Trái lại\nmờ ám nếu gặp nhiều sao xấu xa.\nLưu Thái Tuế tại cung nào, Lưu Tang Môn sau đó hai cung theo chiều\nthuận, Lưu Bạch Hổ tại cung xung chiếu cung có Lưu Tang Môn. Nếu Lưu Tang\nMôn, Lưu Bạch Hổ gặp nhiều Sát tinh hay Bại tinh, tất trong Hạn phải gặp nhiều\nsự chẳng lành như ốm đau, tang tóc. Nguy hại nhất là Luu Tang Môn gặp Tang\nMôn cố định đồng cung, hay Lưu Bạch Hổ gặp Bạch Hổ cố định đồng cung.\nTrong trường hợp này, nếu gốc đại hạn xấu xa mờ ám, tiểu hạn cũng đen tối tất\nphải mạng vong, không thể cứu giải được.\nThí dụ: Tiểu hạn năm Mùi, Lưu Thái Tuế tại cung Mùi, Lưu Tang Môn tại\ncung Dậu, Lưu Bạch Hổ tại cung Mão. Lưu Thái Tuế tại cung Mùi là cung Tài\nBạch, vậy trong năm Mùi những sự hay dở xảy ra đều có liên quan đến tiền bạc,\ncủa cải.\n4.2. Lưu Thiên Khốc, Lưu Thiên Hư\nBắt đầu từ cung Ngọ, kể là năm Tý, đếm theo chiều nghịch đến cung có tên\ncủa năm xem Hạn (theo thứ tự 12 địa chi) đến cung nào Lưu Thiên Khốc tại\ncung đó, đếm theo chiều thuận đến cung có tên của năm xem Hạn (theo thứ tự\n12 địa chi) đến cung nào Lưu Thiên Hư tại cung đó.\nLưu Thiên Khốc, Lưu Thiên Hư, giống như Sát tinh hay Bại tinh, thường\ngây nên những sự buồn phiền, đau ốm. Nguy hại nhất là Lưu Thiên Khốc lại gặp\nThiên Khốc cố định đồng cung, hay Lưu Thiên Hư lại gặp Thiên Hư cố định\nđồng cung, thật là khó tránh được tai ương, họa hại, nếu không gặp nhiều sao\ntốt đẹp hội hợp cứu giải.\nThí dụ: Tiểu hạn năm Mùi, Lưu Thiên Khốc tại cung Hợi, Lưu Thiên Hư tại\ncung Sửu.\n4.3. Lưu Lộc Tồn, Lưu Kình Dương, Lưu Đà La\nĐể tìm Lưu Lộc Tồn, phải biết rõ tên của năm xem Hạn (theo thứ tự 10\nCan). Nếu Lưu Lộc Tồn gặp nhiều sao sáng sủa tốt đẹp hội hợp, nhất là Lộc Tồn\nvà Thiên Mã cố định, tất mọi sự hành thông, danh tài hưng vượng. Trái lại, gặp\nnhiều Sát tinh hay Bại tinh như Không, Kiếp, Song Hao, tất bị hao tán tiền bạc,\nvà gặp nhiều sự phiền lòng. Coi bảng dưới đây:\nTên Năm Xem Hạn Lưu Lộc Tồn Tên Năm Xem Hạn Lưu Lộc Tồn\nGiáp Dần Canh Thân\nẤt Mão Tân Dậu\nBính, Mậu Tỵ Nhâm Hợi\nĐinh, Kỷ Ngọ Qúy Tý\n@@ PDF/printed page 269\n-269-\nVân Đằng Thái Thứ Lang Tử Vi đẩu số tân biên\nLưu Kình Dường tại cung đằng trước cung có Lưu Lộc Tồn. Lưu Đà La\ntại cung đằng sau cung có Lưu Lộc Tồn. Lưu Kình Dương, Lưu Đà La gặp nhiều\nSát tinh hay Bại tinh, thường gây nên tai ương họa hại. Lưu Kình Dương gặp\nKình Dương cố định đồng cung, hay Lưu Đà La gặp Đà La cố định đồng cung,\nthật là khó tránh được những tai họa khủng khiếp. Đáng lo ngại nhất là Lưu\nKình Dương hay Lưu Đà La gặp Thất Sát đồng cung.\nThí dụ: Tiểu hạn năm Ất Mùi, Lưu Lộc Tồn tại cung Mão, Lưu Kình Dương\ntại cung Thìn, Lưu Đà La tại cung Dần\n4.4. Lưu Thiên Mã\nĐể tìm Lưu Thiên Mã, phải biết rõ tên của năm xem Hạn (theo thứ tự 12\nChi). Coi bảng dưới đây:\nTên Năm Xem Hạn Lưu Thiên Mã Tên Năm Xem Hạn Lưu Thiên Mã\nDần, Ngọ, Tuất Thân Tỵ, Dậu, Sửu Hợi\nThân, Tý, Thìn Dần Hợi, Mão, Mùi Tỵ\nLưu Thiên Mã cũng như Thiên Mã cố định, rất cần gặp Lộc và rất kỵ gặp\nTuần, Triệt án ngữ, Lưu Thiên Mã gặp Thiên Mã cố định đồng cung, hay gặp\nLộc Tồn cố định đồng cung, hay Lưu Lộc Tồn đồng cung, tất danh tài hưng\nvượng. Lưu Thiên Mã tại cung nào, tất trong tiểu hạn có sự di chuyển hay thay\nđổi có liên quan đến cung đó.\nThí dụ: Tiểu hạn năm Tý, Lưu Thiên Mã tại cung Dần là cung Phụ Mẫu.\nVậy trong năm Tý thường có sự di chuyển hay thay đổi có liên quan đến cha mẹ,\nnhư đổi chỗ ở, đổi nghề nghiệp hay đi xa.",
+      "excerptSha256Lf": "f8d925ec548e60db95464717dc754f331cbcca0f616a7e17bdc0025e54d1cc7d"
+    }
+  ],
+  "workstreamsNO": {
+    "workstreams": [
+      "N",
+      "O"
+    ],
+    "title": "Bắc Phái Phi Tinh & Khâm Thiên Môn Comparative Doctrine and Structural Mechanics",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "epistemicSummary": {
+      "overallPrimaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+      "mingAntecedentPolicy": "Ming/Qing Toàn Thư (W1/WS*) & Wanli Daozang contain ZERO 宮干飛化, ZERO 自化 (離心/向心), ZERO 來因宮, and ZERO 一六共宗 palace-ring mechanics. Post-Ming lineages developed these systematically in 20th-century Taiwan atop classical 10-stem/Ngũ Hổ Độn/Hà Đồ substrates.",
+      "fourEpistemicStrata": [
+        {
+          "stratumId": "STRATUM_1_MING_QING_ANTECEDENTS",
+          "epistemicClass": "PRIMARY_VERIFIED_WITNESS",
+          "items": [
+            "Ngũ Hổ Độn (甲己之歲起丙寅...) in Toàn Thư 卷二 used strictly for Nạp Âm Cục, mathematically identical across 120 states to modern palace-stem calculation.",
+            "生年干 Tứ Hóa (安祿權科忌四星變化訣〔論生年干挨次而化〕) — birth-year stem ONLY.",
+            "Single natal Hóa Kỵ + Đà La (化氣曰忌) + 羊陀疊併 (natal Kình + annual Lưu Kình/Đà) as classical antecedent for multi-layer Kỵ collision.",
+            "Lộc Tồn + Hóa Lộc (重逢 / 明祿暗祿 / 祿逢沖破) as classical antecedent for Song Lộc.",
+            "四飛星 in W1 f79R means 喪門/白虎/吊客/官符 annual spirits — NOT Bắc Phái Phi Hóa."
+          ]
+        },
+        {
+          "stratumId": "STRATUM_2_POST_MING_SCHOOL_DEVELOPMENT",
+          "epistemicClass": "ATTRIBUTED_PUBLISHED_DOCTRINE_STRUCTURAL_SUMMARY",
+          "unauthenticatedReason": "CLASS_D_COPYRIGHTED_TAIWANESE_CORPUS_NOT_INGESTED_OR_CLEARED",
+          "lineages": [
+            {
+              "lineageId": "CHU_THANH_HA_TU_TINH_QUAN",
+              "mastersZh": "周清河 / 徐靜觀",
+              "mastersVi": "Chu Thanh Hà / Từ Tĩnh Quan",
+              "eraAndLocale": "Taiwan (Taipei/Zhonghe), active through 1982 (Chu Thanh Hà d. 1982); oral/notebook transmission via Từ Tĩnh Quan",
+              "coreContribution": "Pioneered dynamic Phi Tinh (飛星) evaluation treating Tứ Hóa as active 用神 (Dụng) across palaces via Ngũ Hổ Độn palace stems rather than static star brightness/formations."
+            },
+            {
+              "lineageId": "LUONG_NHUOC_DU_PHI_TINH",
+              "mastersZh": "梁若瑜 (張世賢等)",
+              "mastersVi": "Lương Nhược Du",
+              "worksAttributed": [
+                "《飛星紫微斗數：專論四化》",
+                "《飛星紫微斗數「十二宮六七二象」》 (2012)"
+              ],
+              "eraAndLocale": "Taiwan (Hsinchu, b. 1951); studied under Chu Thanh Hà & Từ Tĩnh Quan",
+              "coreContribution": "Systematized recursive transformation chasing: 祿轉忌 (Lộc Chuyển Kỵ), 忌轉忌 (Kỵ Chuyển Kỵ), 祿隨忌走 (Lộc Tùy Kỵ Tẩu), 氣數位 (9th CCW / Quan Lộc of any focal palace), 飛入 vs 飛出, and 672 palace-to-palace structural states (12 × 12 × 4 + self-palaces)."
+            },
+            {
+              "lineageId": "THAI_MINH_HONG_KHAM_THIEN_MON",
+              "mastersZh": "蔡明宏 (華山欽天門第三十六代) / 袁阿詳 / 陳永瑜 / 徐曾生",
+              "mastersVi": "Thái Minh Hồng (Thái Minh Hoành) / Khâm Thiên Môn",
+              "worksAttributed": [
+                "《華山欽天四化紫微斗數飛星秘儀》",
+                "《紫微六玄經脈》",
+                "《欽天九紫－銅人十八巷》",
+                "《Tử Vi Đẩu Số Mệnh Vận Phân Tích》 (Từ Tăng Sinh, 2010)"
+              ],
+              "eraAndLocale": "Taiwan, public teaching from 1981 (Thái Minh Hồng d. 2014)",
+              "coreContribution": "Strict 18-star minimalist core (14 major stars + 胎內四星 Tả Phù, Hữu Bật, Văn Xương, Văn Khúc), discards brightness/Tiểu Hạn/Tuần-Triệt/minor stars, centers on 來因宮 (Dần..Hợi bijection), 生年四化 (Thể) vs 離心/向心自化 (Dụng), 法象 (mirroring back to natal Tứ Hóa), and 串聯."
+            },
+            {
+              "lineageId": "HA_LAC_NHAT_LUC_CONG_TONG",
+              "mastersZh": "河洛紫微斗數 (一六共宗)",
+              "mastersVi": "Hà Lạc Tử Vi Đẩu Số & Nhất Lục Cộng Tông",
+              "classicalAntecedent": "Hà Đồ (河圖: 天一生水，地六成之 — 1-6, 2-7, 3-8, 4-9, 5-10)",
+              "coreContribution": "Adapts Hà Đồ 1-6 generative-completion pairing onto the CCW 12-palace ring (Mệnh(1) ↔ Tật Ách(6), Huynh Đệ(2) ↔ Tài Bạch(7), Phu Thê(3) ↔ Tử Tức(8), etc.), separating Nội Cục (1,5,6,9,10,11) vs Ngoại Cục (2,3,4,7,8,12) and combining with Tứ Chính Vị (1-4-7-10)."
+            }
+          ]
+        },
+        {
+          "stratumId": "STRATUM_3_MODERN_TEACHING_AND_SOFTWARE",
+          "epistemicClass": "INSPECTED_EXTERNAL_SOFTWARE_RULE",
+          "items": [
+            "Renhuai123/ziwei-doushu@d4ae2ac (lib/ziwei/sihua.ts): detects ONLY Ly Tâm Tự Hóa while omitting 1-7 Hướng Tâm Tự Hóa, and mislabels arbitrary incoming Phi Hóa sources as 來因宮.",
+            "iztro@2f00e2ab0c80: implements decadal (Đại Hạn) and annual (Lưu Niên) mutagen lookups without palace-stem Tự Hóa, Lai Nhân Cung, or 1-6 resonance."
+          ]
+        },
+        {
+          "stratumId": "STRATUM_4_UNSUPPORTED_EXTRAPOLATIONS_AND_QUARANTINE",
+          "epistemicClass": "UNRESOLVED_OR_GATED",
+          "items": [
+            "Online claims attributing Tự Hóa, Cung Can Phi Hóa, or Lai Nhân Cung directly to Ming Toàn Thư / Trần Đoàn without textual witness.",
+            "Deterministic date-of-event claims, numeric polarity scoring, or weighted star/Phi Hóa arithmetic.",
+            "Quarantined exclusion: Zero Nghê Hải Hạ (Thiên Kỷ) lecture modules, CC BY-NC-SA Tianji-Ziwei transcripts, or generated fortune prose."
+          ]
+        }
+      ]
+    },
+    "mechanicsDossiers": [
+      {
+        "dossierId": "WN-01",
+        "topic": "Cung Can Phi Hóa (宮干飛化 — Thể vs Dụng)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "formula": "canDan = (2 * birthStem + 2) % 10; palaceStem(b) = (canDan + ((b + 9) % 12)) % 10; 48 directed edges = 12 palaces * 4 slots",
+        "invariantVerified": "120/120 Ngũ Hổ Độn state parity across tuviRules.mjs, normalizeChart.js, modernMajorStem(), and resolvePalaceStems().",
+        "d3Gate": "BLOCKED in runtime under MDC-D3/1#L-10 (NATAL birth-year stem only)."
+      },
+      {
+        "dossierId": "WN-02",
+        "topic": "Tự Hóa Ly Tâm vs Tự Hóa Hướng Tâm (離心自化 vs 向心自化)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "formula": {
+          "lyTam": "edge.toBranchId === edge.fromBranchId (outward self-discharge from focal palace own stem onto occupant star)",
+          "huongTam": "edge.toBranchId === opposite17(edge.fromBranchId) (inward pull emitted by 1-7 opposite palace stem onto focal palace occupant star)"
+        },
+        "softwareBugGuard": "Prevents Renhuai123/ziwei-doushu defect where detectSelfSihua() omits all Hướng Tâm edges."
+      },
+      {
+        "dossierId": "WN-03",
+        "topic": "Phi Nhập vs Phi Xuất (飛入 / 飛出 / 飛入不出)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "formula": {
+          "phiXuat": "Outgoing edge from focal palace A (Ly Tâm on A, or cross-palace A -> B); Lộc Xuất = Ly Tâm Hóa Lộc, Kỵ Xuất = Ly Tâm Hóa Kỵ",
+          "phiNhapBatXuat": "Incoming non-self edge A -> B where target palace B has NO Ly Tâm of the same hoaType (retained inside B)",
+          "phiNhapDischarged": "Incoming non-self edge A -> B where target palace B ALSO has Ly Tâm of the same hoaType (discharged outward)"
+        }
+      },
+      {
+        "dossierId": "WN-04",
+        "topic": "Song Lộc (雙祿: Toàn Thư Lộc Tồn+Hóa Lộc vs Phi Tinh Trùng Điệp Hóa Lộc)",
+        "primaryTextStatus": "CLASSICAL_PRIMARY_ATTESTED_WITH_SCHOOL_SPLIT",
+        "variants": [
+          "Toàn Thư (Ming/Qing): Lộc Tồn + natal Hóa Lộc (重逢 / 明祿暗祿 / 祿逢沖破), strictly natal/static.",
+          "Phi Tinh / Trung Châu multi-plate: Trùng Điệp Hóa Lộc (2+ Hóa Lộc layers landing on same palace) and Đối Cung Song Lộc (across 1-7 axis), gated under D-3 & D-7."
+        ]
+      },
+      {
+        "dossierId": "WN-05",
+        "topic": "Song Kỵ (雙忌: Toàn Thư 羊陀疊併 antecedent vs Phi Tinh Trùng Điệp / Xung Kỵ)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "variants": [
+          "Toàn Thư antecedent: only 1 natal Hóa Kỵ exists; Đà La (化氣曰忌) and 羊陀疊併 (natal Kình + Lưu Kình/Đà) create multi-layer Kỵ-like pressure.",
+          "Phi Tinh / Khâm Thiên / Multi-plate: Trùng Điệp Hóa Kỵ (2+ Hóa Kỵ landing on same palace), Xung Bản Mệnh / Xung Đại Vận (landing on opposite17), and Kỵ Phá Lộc (Hóa Kỵ colliding with natal/flying Hóa Lộc)."
+        ]
+      },
+      {
+        "dossierId": "WN-06",
+        "topic": "Transformation Chains (Kỵ Chuyển Kỵ / Lộc Chuyển Kỵ / Lộc Tùy Kỵ Tẩu)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "mechanics": {
+          "kyChuyenKy": "Follow target(B, KY) recursively up to maxHops=12 until SELF_LOOP_LY_TAM_KY (b === next) or CYCLE_DETECTED (bounded finite-ring termination on 12 branches).",
+          "locTuyKyTau": "From palace P, follow Kỵ edge P -> Q, then inspect Lộc edge from Q -> R (convergesWithOriginLoc, returnsToOrigin, hitsOppositeOfOrigin, or kyDestSelfLocXuat).",
+          "locChuyenKy": "From palace P, follow Lộc edge P -> Q, then inspect Kỵ edge from Q -> R to test whether gain converts to entanglement."
+        }
+      },
+      {
+        "dossierId": "WN-07",
+        "topic": "Lai Nhân Cung (來因宮)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "formula": "Unique branch b in [3..12] (Dần..Hợi) where palaceStem(b) === birthYearStemIndex. Excludes Tí(1) and Sửu(2) strictly.",
+        "mathematicalProof": "Avoids 2-hit collision on Tân ([Sửu=2, Mão=4] -> 4) and Nhâm ([Tí=1, Dần=3] -> 3). Total 120 chart states: 100% unique Lai Nhân; 10/120 (8.33%) yield Lai Nhân === Mệnh (NOI_CUC_TU_LAP_MENH)."
+      },
+      {
+        "dossierId": "WN-08",
+        "topic": "Nhất Lục Cộng Tông & Khí Số Vị (一六共宗 / 氣數位)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "mechanics": {
+          "nhatLucCongTong": "1-6 CCW pairing on 12-palace ring (Mệnh 1 <-> Tật Ách 6, Huynh Đệ 2 <-> Tài Bạch 7, Phu Thê 3 <-> Tử Tức 8, etc.), adapting Hà Đồ 天一生水，地六成之.",
+          "khiSoVi": "1-9 CCW pairing (Quan Lộc of any focal palace = (forwardIndex + 4) % 12), attributed to Lương Nhược Du / Phi Tinh.",
+          "noiVsNgoaiCuc": "Nội Cục {Mệnh, Tài, Quan, Điền, Tật, Phúc} vs Ngoại Cục {Phụ, Nô, Di, Tử, Phối, Huynh}; Tứ Chính Vị {Mệnh, Điền, Di, Tử}."
+        }
+      },
+      {
+        "dossierId": "WN-09",
+        "topic": "Multi-Plate Interactions (Bản Mệnh ↔ Đại Vận ↔ Lưu Niên & Pháp Tượng)",
+        "primaryTextStatus": "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+        "mechanics": {
+          "phapTuong": "Khâm Thiên rule mapping any Tự Hóa or flying transformation on star S back to natal 生年四化 on S or natal Lai Nhân Cung.",
+          "multiPlateOverlap": "Structural overlap of Bản Mệnh + Đại Vận + Lưu Niên Phi Hóa edges (Song Lộc, Song Kỵ, Trigger Chains). Strictly INERT and gated under MDC-D3/1#L-10 and MDC-D7/1#D7-LN1."
+        }
+      },
+      {
+        "dossierId": "WN-10",
+        "topic": "Cross-School Terminology & Structural Comparison Matrix",
+        "primaryTextStatus": "COMPARATIVE_SYNTHESIS",
+        "comparisonMatrix": [
+          {
+            "dimension": "Core Star Inventory",
+            "khamThienMon": "Strictly 18 stars (14 majors + Tả/Hữu/Xương/Khúc)",
+            "bacPhaiPhiTinhTamHopLai": "Hybrid: 18 core + selected minor/auxiliary stars (varies by master)",
+            "trungChauPhai": "60 Star Systems (14 majors + full auxiliary/sát/Lưu Diệu)",
+            "namPhaiToanThu": "93 natal stars + annual spirits (Phú & 12-palace prose)",
+            "vietNamTamHop": "93+ natal stars + 9 Lưu stars (T1/V1)"
+          },
+          {
+            "dimension": "Star Brightness (廟旺利陷)",
+            "khamThienMon": "DISCARDED (brightnessUsed: false)",
+            "bacPhaiPhiTinhTamHopLai": "OPTIONAL / SECONDARY",
+            "trungChauPhai": "CORE (5-tier ZZ + opposite-brightness preservation on VCD)",
+            "namPhaiToanThu": "CORE (7-tier table, W1 88L-89R / WS*)",
+            "vietNamTamHop": "CORE (5-tier M/V/Đ/B/H, T1)"
+          },
+          {
+            "dimension": "Tứ Hóa Stem Source",
+            "khamThienMon": "Birth-year stem (Thể) + 12 palace stems (Dụng) + Tự Hóa",
+            "bacPhaiPhiTinhTamHopLai": "Birth-year stem + 12 palace stems + Đại/Lưu stems",
+            "trungChauPhai": "3-layer temporal: Nguyên Cục + Đại Hạn + Lưu Niên (no full 12-palace Tự Hóa system)",
+            "namPhaiToanThu": "Birth-year stem ONLY (論生年干)",
+            "vietNamTamHop": "Birth-year stem ONLY (T1/V1)"
+          },
+          {
+            "dimension": "Vô Chính Diệu (VCD)",
+            "khamThienMon": "借星不借干 (may reference opposite stars, NEVER borrow opposite stem)",
+            "bacPhaiPhiTinhTamHopLai": "借星不借干 (own physical palace stem flies)",
+            "trungChauPhai": "Universal mandatory 借星安宮 preserving opposite brightness",
+            "namPhaiToanThu": "Read opposite palace directly (Tử Tức J2:602; Mệnh split)",
+            "vietNamTamHop": "VCD Đắc Tam Không / opposite main-star borrow (V1/T1)"
+          },
+          {
+            "dimension": "Đại Hạn Start Anchor",
+            "khamThienMon": "Mệnh-start (Cục age, isThuan)",
+            "bacPhaiPhiTinhTamHopLai": "Mệnh-start (Cục age, isThuan)",
+            "trungChauPhai": "Mệnh-start (Cục age, isThuan)",
+            "namPhaiToanThu": "Adjacent palace DV-1 (Phụ Mẫu / Huynh Đệ, start age=Cục implied in W1 卷六)",
+            "vietNamTamHop": "Mệnh-start primary (T1 Method 1); Method 2 adjacent preserved"
+          },
+          {
+            "dimension": "Tiểu Hạn (小限)",
+            "khamThienMon": "DISCARDED (不看小限)",
+            "bacPhaiPhiTinhTamHopLai": "OPTIONAL / MINOR",
+            "trungChauPhai": "Triad-start, sex-only (secondary to Lưu Niên Mệnh)",
+            "namPhaiToanThu": "Triad-start, sex-only (W1/WS2 安小限訣)",
+            "vietNamTamHop": "Triad-start, sex-only (conflated as lưu niên tiểu hạn in T1 §10.3)"
+          },
+          {
+            "dimension": "Tuần / Triệt (旬中 / 截路空亡)",
+            "khamThienMon": "DISCARDED (stripped in 18-star mode)",
+            "bacPhaiPhiTinhTamHopLai": "OPTIONAL",
+            "trungChauPhai": "Classified under 四大空亡 (no VN waning/inversion)",
+            "namPhaiToanThu": "Placed in 卷三 (positive/secondary split, no VN age-30 waning)",
+            "vietNamTamHop": "CORE (age-30 Triệt waning, 70/30, brightness inversion; REFUSED by B3 SP-01)"
+          },
+          {
+            "dimension": "Lai Nhân Cung & Nhất Lục Cộng Tông",
+            "khamThienMon": "CORE MANDATORY",
+            "bacPhaiPhiTinhTamHopLai": "ADOPTED (varying emphasis)",
+            "trungChauPhai": "ABSENT (uses 3-plate Mệnh/Thân/Phúc)",
+            "namPhaiToanThu": "ABSENT (0 occurrences)",
+            "vietNamTamHop": "ABSENT (0 occurrences in classical T1/V1)"
+          },
+          {
+            "dimension": "B3 Runtime & Domain Contract Status",
+            "khamThienMon": "OUT OF P0/D-3/D-7 SCOPE (private inert research only)",
+            "bacPhaiPhiTinhTamHopLai": "OUT OF P0/D-3/D-7 SCOPE (private inert research only)",
+            "trungChauPhai": "BLOCKED / UNREGISTERED (TSV-02, LN-4, D-7)",
+            "namPhaiToanThu": "Natal W2/J2 active under D-1/D-3/D-8; D-7 temporal NOT_ADOPTED",
+            "vietNamTamHop": "Calculation hybrid (vn-tam-hop-default); D-6 & D-7 boundary locks active"
+          }
+        ]
+      }
+    ],
+    "laiNhan120StateInvariant": {
+      "totalStates": 120,
+      "allBranchesInDanToHoi": true,
+      "menhCoincidesCount": 10,
+      "laiNhanCollisionAudit": [
+        {
+          "stemIndex": 0,
+          "stemName": "Giáp",
+          "canDanName": "Bính",
+          "canonicalLaiNhanBranchId": 11,
+          "canonicalLaiNhanBranchName": "Tuất",
+          "naive12BranchHits": [
+            11
+          ],
+          "canonicalDanToHoiHits": [
+            11
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 1,
+          "stemName": "Ất",
+          "canDanName": "Mậu",
+          "canonicalLaiNhanBranchId": 10,
+          "canonicalLaiNhanBranchName": "Dậu",
+          "naive12BranchHits": [
+            10
+          ],
+          "canonicalDanToHoiHits": [
+            10
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 2,
+          "stemName": "Bính",
+          "canDanName": "Canh",
+          "canonicalLaiNhanBranchId": 9,
+          "canonicalLaiNhanBranchName": "Thân",
+          "naive12BranchHits": [
+            9
+          ],
+          "canonicalDanToHoiHits": [
+            9
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 3,
+          "stemName": "Đinh",
+          "canDanName": "Nhâm",
+          "canonicalLaiNhanBranchId": 8,
+          "canonicalLaiNhanBranchName": "Mùi",
+          "naive12BranchHits": [
+            8
+          ],
+          "canonicalDanToHoiHits": [
+            8
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 4,
+          "stemName": "Mậu",
+          "canDanName": "Giáp",
+          "canonicalLaiNhanBranchId": 7,
+          "canonicalLaiNhanBranchName": "Ngọ",
+          "naive12BranchHits": [
+            7
+          ],
+          "canonicalDanToHoiHits": [
+            7
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 5,
+          "stemName": "Kỷ",
+          "canDanName": "Bính",
+          "canonicalLaiNhanBranchId": 6,
+          "canonicalLaiNhanBranchName": "Tị",
+          "naive12BranchHits": [
+            6
+          ],
+          "canonicalDanToHoiHits": [
+            6
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 6,
+          "stemName": "Canh",
+          "canDanName": "Mậu",
+          "canonicalLaiNhanBranchId": 5,
+          "canonicalLaiNhanBranchName": "Thìn",
+          "naive12BranchHits": [
+            5
+          ],
+          "canonicalDanToHoiHits": [
+            5
+          ],
+          "hasTiSuuCollision": false
+        },
+        {
+          "stemIndex": 7,
+          "stemName": "Tân",
+          "canDanName": "Canh",
+          "canonicalLaiNhanBranchId": 4,
+          "canonicalLaiNhanBranchName": "Mão",
+          "naive12BranchHits": [
+            2,
+            4
+          ],
+          "canonicalDanToHoiHits": [
+            4
+          ],
+          "hasTiSuuCollision": true
+        },
+        {
+          "stemIndex": 8,
+          "stemName": "Nhâm",
+          "canDanName": "Nhâm",
+          "canonicalLaiNhanBranchId": 3,
+          "canonicalLaiNhanBranchName": "Dần",
+          "naive12BranchHits": [
+            1,
+            3
+          ],
+          "canonicalDanToHoiHits": [
+            3
+          ],
+          "hasTiSuuCollision": true
+        },
+        {
+          "stemIndex": 9,
+          "stemName": "Quý",
+          "canDanName": "Giáp",
+          "canonicalLaiNhanBranchId": 12,
+          "canonicalLaiNhanBranchName": "Hợi",
+          "naive12BranchHits": [
+            12
+          ],
+          "canonicalDanToHoiHits": [
+            12
+          ],
+          "hasTiSuuCollision": false
+        }
+      ]
+    },
+    "nhatLucAndKhiSoTable": [
+      {
+        "functionId": "menh",
+        "canonicalName": "Mệnh",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": true,
+        "ccwOrdinal": 1,
+        "nhatLucPartnerCcw6th": "tat_ach",
+        "nhatLucPartnerCcwOrdinal": 6,
+        "khiSoViQuanLocPartner": "quan_loc"
+      },
+      {
+        "functionId": "phu_mau",
+        "canonicalName": "Phụ Mẫu",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 12,
+        "nhatLucPartnerCcw6th": "tai_bach",
+        "nhatLucPartnerCcwOrdinal": 5,
+        "khiSoViQuanLocPartner": "no_boc"
+      },
+      {
+        "functionId": "phuc_duc",
+        "canonicalName": "Phúc Đức",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 11,
+        "nhatLucPartnerCcw6th": "tu_tuc",
+        "nhatLucPartnerCcwOrdinal": 4,
+        "khiSoViQuanLocPartner": "thien_di"
+      },
+      {
+        "functionId": "dien_trach",
+        "canonicalName": "Điền Trạch",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": true,
+        "ccwOrdinal": 10,
+        "nhatLucPartnerCcw6th": "phu_the",
+        "nhatLucPartnerCcwOrdinal": 3,
+        "khiSoViQuanLocPartner": "tat_ach"
+      },
+      {
+        "functionId": "quan_loc",
+        "canonicalName": "Quan Lộc",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 9,
+        "nhatLucPartnerCcw6th": "huynh_de",
+        "nhatLucPartnerCcwOrdinal": 2,
+        "khiSoViQuanLocPartner": "tai_bach"
+      },
+      {
+        "functionId": "no_boc",
+        "canonicalName": "Nô Bộc",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 8,
+        "nhatLucPartnerCcw6th": "menh",
+        "nhatLucPartnerCcwOrdinal": 1,
+        "khiSoViQuanLocPartner": "tu_tuc"
+      },
+      {
+        "functionId": "thien_di",
+        "canonicalName": "Thiên Di",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": true,
+        "ccwOrdinal": 7,
+        "nhatLucPartnerCcw6th": "phu_mau",
+        "nhatLucPartnerCcwOrdinal": 12,
+        "khiSoViQuanLocPartner": "phu_the"
+      },
+      {
+        "functionId": "tat_ach",
+        "canonicalName": "Tật Ách",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 6,
+        "nhatLucPartnerCcw6th": "phuc_duc",
+        "nhatLucPartnerCcwOrdinal": 11,
+        "khiSoViQuanLocPartner": "huynh_de"
+      },
+      {
+        "functionId": "tai_bach",
+        "canonicalName": "Tài Bạch",
+        "cucPolarity": "NOI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 5,
+        "nhatLucPartnerCcw6th": "dien_trach",
+        "nhatLucPartnerCcwOrdinal": 10,
+        "khiSoViQuanLocPartner": "menh"
+      },
+      {
+        "functionId": "tu_tuc",
+        "canonicalName": "Tử Tức",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": true,
+        "ccwOrdinal": 4,
+        "nhatLucPartnerCcw6th": "quan_loc",
+        "nhatLucPartnerCcwOrdinal": 9,
+        "khiSoViQuanLocPartner": "phu_mau"
+      },
+      {
+        "functionId": "phu_the",
+        "canonicalName": "Phu Thê",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 3,
+        "nhatLucPartnerCcw6th": "no_boc",
+        "nhatLucPartnerCcwOrdinal": 8,
+        "khiSoViQuanLocPartner": "phuc_duc"
+      },
+      {
+        "functionId": "huynh_de",
+        "canonicalName": "Huynh Đệ",
+        "cucPolarity": "NGOAI_CUC",
+        "isTuChinhVi": false,
+        "ccwOrdinal": 2,
+        "nhatLucPartnerCcw6th": "thien_di",
+        "nhatLucPartnerCcwOrdinal": 7,
+        "khiSoViQuanLocPartner": "dien_trach"
+      }
+    ],
+    "liveGraphWitnesses": [
+      {
+        "role": "MAU_1988_NGOAI_CUC",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 15,
+          "month": 6,
+          "year": 1988,
+          "hour": 10,
+          "gender": 1
+        },
+        "lunarCanChi": "Mậu Thìn",
+        "birthYearStemIndex": 4,
+        "menh": {
+          "branchId": 2,
+          "branchName": "Sửu",
+          "daiHanStartAge": 4
+        },
+        "laiNhanCung": {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "functionId": "no_boc",
+          "classification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+          "isTuChinhVi": false,
+          "naive12BranchHits": [
+            7
+          ],
+          "canonicalDanToHoiHits": [
+            7
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 27,
+          "failedClosedEdgeCount": 21,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "fcbfcb5850ab2a6ddf6fc8d32d0be409d473336ff98c2f6ff3569bf7d6d0ce63",
+          "lyTamCount": 5,
+          "huongTamCount": 4,
+          "renhuai123OmittedHuongTamCount": 4,
+          "phiNhapBatXuatCount": 37,
+          "phiNhapDischargedCount": 6,
+          "maxKyChuyenKyHops": 5,
+          "distinctKyCycles": [
+            [
+              2
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 4
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "c58e54827a6ec7c8d2da291e85ec52bd8adf30d1f19a312492aa526dd4799f7a",
+          "lyTamCount": 5,
+          "huongTamCount": 4,
+          "phiNhapBatXuatCount": 37,
+          "phiNhapDischargedCount": 6,
+          "maxKyChuyenKyHops": 5,
+          "distinctKyCycles": [
+            [
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "role": "CANH_1990_PHU_MAU",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 12,
+          "month": 8,
+          "year": 1990,
+          "hour": 8,
+          "gender": 1
+        },
+        "lunarCanChi": "Canh Ngọ",
+        "birthYearStemIndex": 6,
+        "menh": {
+          "branchId": 4,
+          "branchName": "Mão",
+          "daiHanStartAge": 5
+        },
+        "laiNhanCung": {
+          "branchId": 5,
+          "branchName": "Thìn",
+          "functionId": "phu_mau",
+          "classification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+          "isTuChinhVi": false,
+          "naive12BranchHits": [
+            5
+          ],
+          "canonicalDanToHoiHits": [
+            5
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 25,
+          "failedClosedEdgeCount": 23,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "4307d2f32c878279d2a1b3e697a90393343aa100ba2868f2a172732a6e868792",
+          "lyTamCount": 5,
+          "huongTamCount": 2,
+          "renhuai123OmittedHuongTamCount": 2,
+          "phiNhapBatXuatCount": 37,
+          "phiNhapDischargedCount": 6,
+          "maxKyChuyenKyHops": 10,
+          "distinctKyCycles": [
+            [
+              3
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 7
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "7433f38cdf2c9231c3a8765289cf2dfdba7e0b397e5ce78293ba9f5b87230189",
+          "lyTamCount": 5,
+          "huongTamCount": 2,
+          "phiNhapBatXuatCount": 37,
+          "phiNhapDischargedCount": 6,
+          "maxKyChuyenKyHops": 10,
+          "distinctKyCycles": [
+            [
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "role": "TAN_1991_COLLISION_RESOLVED",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 20,
+          "month": 5,
+          "year": 1991,
+          "hour": 14,
+          "gender": -1
+        },
+        "lunarCanChi": "Tân Mùi",
+        "birthYearStemIndex": 7,
+        "menh": {
+          "branchId": 11,
+          "branchName": "Tuất",
+          "daiHanStartAge": 3
+        },
+        "laiNhanCung": {
+          "branchId": 4,
+          "branchName": "Mão",
+          "functionId": "no_boc",
+          "classification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+          "isTuChinhVi": false,
+          "naive12BranchHits": [
+            2,
+            4
+          ],
+          "canonicalDanToHoiHits": [
+            4
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 25,
+          "failedClosedEdgeCount": 23,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "cea031cb74b6514c1635807a04b53c0ced41e61aa1569dae6269f87bda7a80fa",
+          "lyTamCount": 5,
+          "huongTamCount": 1,
+          "renhuai123OmittedHuongTamCount": 1,
+          "phiNhapBatXuatCount": 35,
+          "phiNhapDischargedCount": 8,
+          "maxKyChuyenKyHops": 6,
+          "distinctKyCycles": [
+            [
+              4
+            ],
+            [
+              12
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 7
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "455be046bef451f8b0f7e68e97f5cf67b2a74ec83db64ffb6c864d451136ffd7",
+          "lyTamCount": 5,
+          "huongTamCount": 1,
+          "phiNhapBatXuatCount": 35,
+          "phiNhapDischargedCount": 8,
+          "maxKyChuyenKyHops": 6,
+          "distinctKyCycles": [
+            [
+              4
+            ],
+            [
+              12
+            ]
+          ]
+        }
+      },
+      {
+        "role": "NHAM_1992_NOI_CUC_TAI_BACH",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 10,
+          "month": 9,
+          "year": 1992,
+          "hour": 6,
+          "gender": 1
+        },
+        "lunarCanChi": "Nhâm Thân",
+        "birthYearStemIndex": 8,
+        "menh": {
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "daiHanStartAge": 2
+        },
+        "laiNhanCung": {
+          "branchId": 3,
+          "branchName": "Dần",
+          "functionId": "tai_bach",
+          "classification": "NOI_CUC_INTERNAL_SPHERE",
+          "isTuChinhVi": false,
+          "naive12BranchHits": [
+            1,
+            3
+          ],
+          "canonicalDanToHoiHits": [
+            3
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 25,
+          "failedClosedEdgeCount": 23,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "8e2780e5cd0c26850743d9e025bfa925314b5866c2cc28c2c84af683d33e2a85",
+          "lyTamCount": 3,
+          "huongTamCount": 5,
+          "renhuai123OmittedHuongTamCount": 5,
+          "phiNhapBatXuatCount": 43,
+          "phiNhapDischargedCount": 2,
+          "maxKyChuyenKyHops": 7,
+          "distinctKyCycles": [
+            [
+              8,
+              12
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 3
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "0b151197ae8a95847fe17c20a678a837bdcdf795626f800c900591be29962060",
+          "lyTamCount": 3,
+          "huongTamCount": 5,
+          "phiNhapBatXuatCount": 43,
+          "phiNhapDischargedCount": 2,
+          "maxKyChuyenKyHops": 7,
+          "distinctKyCycles": [
+            [
+              8,
+              12
+            ],
+            [
+              4,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "role": "QUY_1993_TU_TUC",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 18,
+          "month": 10,
+          "year": 1993,
+          "hour": 16,
+          "gender": -1
+        },
+        "lunarCanChi": "Quý Dậu",
+        "birthYearStemIndex": 9,
+        "menh": {
+          "branchId": 3,
+          "branchName": "Dần",
+          "daiHanStartAge": 2
+        },
+        "laiNhanCung": {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "functionId": "tu_tuc",
+          "classification": "NGOAI_CUC_EXTERNAL_RELATIONAL",
+          "isTuChinhVi": true,
+          "naive12BranchHits": [
+            12
+          ],
+          "canonicalDanToHoiHits": [
+            12
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 27,
+          "failedClosedEdgeCount": 21,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "84428b3f179152cb0e68003424e5b8daaf75a31a35b5be32021353d12a1003e7",
+          "lyTamCount": 3,
+          "huongTamCount": 2,
+          "renhuai123OmittedHuongTamCount": 2,
+          "phiNhapBatXuatCount": 41,
+          "phiNhapDischargedCount": 4,
+          "maxKyChuyenKyHops": 6,
+          "distinctKyCycles": [
+            [
+              1
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 5
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "ccecd405e98c84b538dede062f16cf0cbedb64010d69ed4e48c745d4b85ccd07",
+          "lyTamCount": 3,
+          "huongTamCount": 2,
+          "phiNhapBatXuatCount": 41,
+          "phiNhapDischargedCount": 4,
+          "maxKyChuyenKyHops": 6,
+          "distinctKyCycles": [
+            [
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "role": "GIAP_1984_NOI_CUC_TU_LAP_MENH",
+        "castSource": "ENGINE_CAST",
+        "calendarCertainty": "COMPUTED",
+        "input": {
+          "day": 15,
+          "month": 1,
+          "year": 1984,
+          "hour": 4,
+          "gender": 1
+        },
+        "lunarCanChi": "Quý Hợi",
+        "birthYearStemIndex": 9,
+        "menh": {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "daiHanStartAge": 2
+        },
+        "laiNhanCung": {
+          "branchId": 12,
+          "branchName": "Hợi",
+          "functionId": "menh",
+          "classification": "NOI_CUC_TU_LAP_MENH",
+          "isTuChinhVi": true,
+          "naive12BranchHits": [
+            12
+          ],
+          "canonicalDanToHoiHits": [
+            12
+          ]
+        },
+        "khamThienPartial18Graph": {
+          "status": "PARTIAL_UNRESOLVED",
+          "resolvedEdgeCount": 27,
+          "failedClosedEdgeCount": 21,
+          "retainedStarCount": 18,
+          "strippedAuxStarCount": 75,
+          "strippedTuanTrietFlags": 4
+        },
+        "khamThien18RuntimeRefPatterns": {
+          "edgesSha256": "dc249d5721b58579424a56736c6f6a4a1f275d1dae5bf24bcb0deca1525f25da",
+          "lyTamCount": 2,
+          "huongTamCount": 2,
+          "renhuai123OmittedHuongTamCount": 2,
+          "phiNhapBatXuatCount": 44,
+          "phiNhapDischargedCount": 2,
+          "maxKyChuyenKyHops": 5,
+          "distinctKyCycles": [
+            [
+              12
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              7
+            ]
+          ],
+          "locTuyKyTauHighlightCount": 4
+        },
+        "phiTinh93FullPatterns": {
+          "edgesSha256": "0e0c4451245a4359f11ea93bb60a36621a7c9f23a32f2508a586ed68e0413d25",
+          "lyTamCount": 2,
+          "huongTamCount": 2,
+          "phiNhapBatXuatCount": 44,
+          "phiNhapDischargedCount": 2,
+          "maxKyChuyenKyHops": 5,
+          "distinctKyCycles": [
+            [
+              12
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      }
+    ],
+    "proofReceiptSha256": "10d9c30f70bb76a289e39f4c353f67da83045dedc4c1c94029a2eb9e8c7752e6"
+  },
+  "workstreamP": {
+    "workstream": "P",
+    "title": "Tứ Hóa Comparative Doctrine — 10-Stem Cross-School Matrix, Graph Implications & Owner Decision Options",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "b3RegistryBaselinePins": {
+      "profilesJsonPath": "backend/src/knowledge/tuHoa/profiles.v1.json",
+      "profileSetSha256": "c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea",
+      "verifyRuntimeEngineProfile": {
+        "ok": true,
+        "mismatches": []
+      },
+      "activeD3Contract": "MDC-D3/1",
+      "activeD3DecisionKey": "MDC-D3/1#L-10",
+      "defaultChartCastingProfileId": "RUNTIME_ENGINE",
+      "profilesV1Untouched": true
+    },
+    "profileCount": 10,
+    "tenStemDecisionMatrix": [
+      {
+        "stemIndex": 0,
+        "stemName": "Giáp",
+        "classification": "CONSENSUS_ACROSS_ALL_COMPLETE_PROFILES",
+        "disputedSlots": [],
+        "slots": [
+          {
+            "cellKey": "Giáp:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "liem_trinh"
+            ],
+            "distinctCompleteCarriers": [
+              "liem_trinh"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "liem_trinh",
+              "quanshu-qing-ws2": "liem_trinh",
+              "t1-tan-bien-8-23": "liem_trinh",
+              "iztro-nanpai-2f00e2ab": "liem_trinh",
+              "RUNTIME_ENGINE": "liem_trinh",
+              "vn-thien-luong-canh": "liem_trinh",
+              "trung-chau-vuong-dinh-chi-gywft": "liem_trinh",
+              "trung-chau-luc-ban-trieu-gywty": "liem_trinh",
+              "bac-phai-kham-thien-attested-partial": "liem_trinh",
+              "bac-phai-phi-tinh-18-star-ref": "liem_trinh"
+            }
+          },
+          {
+            "cellKey": "Giáp:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "pha_quan"
+            ],
+            "distinctCompleteCarriers": [
+              "pha_quan"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "pha_quan",
+              "quanshu-qing-ws2": "pha_quan",
+              "t1-tan-bien-8-23": "pha_quan",
+              "iztro-nanpai-2f00e2ab": "pha_quan",
+              "RUNTIME_ENGINE": "pha_quan",
+              "vn-thien-luong-canh": "pha_quan",
+              "trung-chau-vuong-dinh-chi-gywft": "pha_quan",
+              "trung-chau-luc-ban-trieu-gywty": "pha_quan",
+              "bac-phai-kham-thien-attested-partial": "pha_quan",
+              "bac-phai-phi-tinh-18-star-ref": "pha_quan"
+            }
+          },
+          {
+            "cellKey": "Giáp:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "vu_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "vu_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "vu_khuc",
+              "quanshu-qing-ws2": "vu_khuc",
+              "t1-tan-bien-8-23": "vu_khuc",
+              "iztro-nanpai-2f00e2ab": "vu_khuc",
+              "RUNTIME_ENGINE": "vu_khuc",
+              "vn-thien-luong-canh": "vu_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "vu_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "vu_khuc",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "vu_khuc"
+            }
+          },
+          {
+            "cellKey": "Giáp:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thai_duong"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_duong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_duong",
+              "quanshu-qing-ws2": "thai_duong",
+              "t1-tan-bien-8-23": "thai_duong",
+              "iztro-nanpai-2f00e2ab": "thai_duong",
+              "RUNTIME_ENGINE": "thai_duong",
+              "vn-thien-luong-canh": "thai_duong",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_duong",
+              "trung-chau-luc-ban-trieu-gywty": "thai_duong",
+              "bac-phai-kham-thien-attested-partial": "thai_duong",
+              "bac-phai-phi-tinh-18-star-ref": "thai_duong"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 1,
+        "stemName": "Ất",
+        "classification": "CONSENSUS_ACROSS_ALL_COMPLETE_PROFILES",
+        "disputedSlots": [],
+        "slots": [
+          {
+            "cellKey": "Ất:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_co"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_co"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_co",
+              "quanshu-qing-ws2": "thien_co",
+              "t1-tan-bien-8-23": "thien_co",
+              "iztro-nanpai-2f00e2ab": "thien_co",
+              "RUNTIME_ENGINE": "thien_co",
+              "vn-thien-luong-canh": "thien_co",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_co",
+              "trung-chau-luc-ban-trieu-gywty": "thien_co",
+              "bac-phai-kham-thien-attested-partial": "thien_co",
+              "bac-phai-phi-tinh-18-star-ref": "thien_co"
+            }
+          },
+          {
+            "cellKey": "Ất:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_luong"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_luong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_luong",
+              "quanshu-qing-ws2": "thien_luong",
+              "t1-tan-bien-8-23": "thien_luong",
+              "iztro-nanpai-2f00e2ab": "thien_luong",
+              "RUNTIME_ENGINE": "thien_luong",
+              "vn-thien-luong-canh": "thien_luong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_luong",
+              "trung-chau-luc-ban-trieu-gywty": "thien_luong",
+              "bac-phai-kham-thien-attested-partial": "thien_luong",
+              "bac-phai-phi-tinh-18-star-ref": "thien_luong"
+            }
+          },
+          {
+            "cellKey": "Ất:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "tu_vi"
+            ],
+            "distinctCompleteCarriers": [
+              "tu_vi"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "tu_vi",
+              "quanshu-qing-ws2": "tu_vi",
+              "t1-tan-bien-8-23": "tu_vi",
+              "iztro-nanpai-2f00e2ab": "tu_vi",
+              "RUNTIME_ENGINE": "tu_vi",
+              "vn-thien-luong-canh": "tu_vi",
+              "trung-chau-vuong-dinh-chi-gywft": "tu_vi",
+              "trung-chau-luc-ban-trieu-gywty": "tu_vi",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "tu_vi"
+            }
+          },
+          {
+            "cellKey": "Ất:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thai_am"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_am",
+              "quanshu-qing-ws2": "thai_am",
+              "t1-tan-bien-8-23": "thai_am",
+              "iztro-nanpai-2f00e2ab": "thai_am",
+              "RUNTIME_ENGINE": "thai_am",
+              "vn-thien-luong-canh": "thai_am",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_am",
+              "trung-chau-luc-ban-trieu-gywty": "thai_am",
+              "bac-phai-kham-thien-attested-partial": "thai_am",
+              "bac-phai-phi-tinh-18-star-ref": "thai_am"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 2,
+        "stemName": "Bính",
+        "classification": "CONSENSUS_ACROSS_ALL_COMPLETE_PROFILES",
+        "disputedSlots": [],
+        "slots": [
+          {
+            "cellKey": "Bính:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_dong"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_dong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_dong",
+              "quanshu-qing-ws2": "thien_dong",
+              "t1-tan-bien-8-23": "thien_dong",
+              "iztro-nanpai-2f00e2ab": "thien_dong",
+              "RUNTIME_ENGINE": "thien_dong",
+              "vn-thien-luong-canh": "thien_dong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_dong",
+              "trung-chau-luc-ban-trieu-gywty": "thien_dong",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_dong"
+            }
+          },
+          {
+            "cellKey": "Bính:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_co"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_co"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_co",
+              "quanshu-qing-ws2": "thien_co",
+              "t1-tan-bien-8-23": "thien_co",
+              "iztro-nanpai-2f00e2ab": "thien_co",
+              "RUNTIME_ENGINE": "thien_co",
+              "vn-thien-luong-canh": "thien_co",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_co",
+              "trung-chau-luc-ban-trieu-gywty": "thien_co",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_co"
+            }
+          },
+          {
+            "cellKey": "Bính:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "van_xuong"
+            ],
+            "distinctCompleteCarriers": [
+              "van_xuong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "van_xuong",
+              "quanshu-qing-ws2": "van_xuong",
+              "t1-tan-bien-8-23": "van_xuong",
+              "iztro-nanpai-2f00e2ab": "van_xuong",
+              "RUNTIME_ENGINE": "van_xuong",
+              "vn-thien-luong-canh": "van_xuong",
+              "trung-chau-vuong-dinh-chi-gywft": "van_xuong",
+              "trung-chau-luc-ban-trieu-gywty": "van_xuong",
+              "bac-phai-kham-thien-attested-partial": "van_xuong",
+              "bac-phai-phi-tinh-18-star-ref": "van_xuong"
+            }
+          },
+          {
+            "cellKey": "Bính:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "liem_trinh"
+            ],
+            "distinctCompleteCarriers": [
+              "liem_trinh"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "liem_trinh",
+              "quanshu-qing-ws2": "liem_trinh",
+              "t1-tan-bien-8-23": "liem_trinh",
+              "iztro-nanpai-2f00e2ab": "liem_trinh",
+              "RUNTIME_ENGINE": "liem_trinh",
+              "vn-thien-luong-canh": "liem_trinh",
+              "trung-chau-vuong-dinh-chi-gywft": "liem_trinh",
+              "trung-chau-luc-ban-trieu-gywty": "liem_trinh",
+              "bac-phai-kham-thien-attested-partial": "liem_trinh",
+              "bac-phai-phi-tinh-18-star-ref": "liem_trinh"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 3,
+        "stemName": "Đinh",
+        "classification": "CONSENSUS_ACROSS_ALL_COMPLETE_PROFILES",
+        "disputedSlots": [],
+        "slots": [
+          {
+            "cellKey": "Đinh:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thai_am"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_am",
+              "quanshu-qing-ws2": "thai_am",
+              "t1-tan-bien-8-23": "thai_am",
+              "iztro-nanpai-2f00e2ab": "thai_am",
+              "RUNTIME_ENGINE": "thai_am",
+              "vn-thien-luong-canh": "thai_am",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_am",
+              "trung-chau-luc-ban-trieu-gywty": "thai_am",
+              "bac-phai-kham-thien-attested-partial": "thai_am",
+              "bac-phai-phi-tinh-18-star-ref": "thai_am"
+            }
+          },
+          {
+            "cellKey": "Đinh:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_dong"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_dong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_dong",
+              "quanshu-qing-ws2": "thien_dong",
+              "t1-tan-bien-8-23": "thien_dong",
+              "iztro-nanpai-2f00e2ab": "thien_dong",
+              "RUNTIME_ENGINE": "thien_dong",
+              "vn-thien-luong-canh": "thien_dong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_dong",
+              "trung-chau-luc-ban-trieu-gywty": "thien_dong",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_dong"
+            }
+          },
+          {
+            "cellKey": "Đinh:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_co"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_co"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_co",
+              "quanshu-qing-ws2": "thien_co",
+              "t1-tan-bien-8-23": "thien_co",
+              "iztro-nanpai-2f00e2ab": "thien_co",
+              "RUNTIME_ENGINE": "thien_co",
+              "vn-thien-luong-canh": "thien_co",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_co",
+              "trung-chau-luc-ban-trieu-gywty": "thien_co",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_co"
+            }
+          },
+          {
+            "cellKey": "Đinh:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "cu_mon"
+            ],
+            "distinctCompleteCarriers": [
+              "cu_mon"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "cu_mon",
+              "quanshu-qing-ws2": "cu_mon",
+              "t1-tan-bien-8-23": "cu_mon",
+              "iztro-nanpai-2f00e2ab": "cu_mon",
+              "RUNTIME_ENGINE": "cu_mon",
+              "vn-thien-luong-canh": "cu_mon",
+              "trung-chau-vuong-dinh-chi-gywft": "cu_mon",
+              "trung-chau-luc-ban-trieu-gywty": "cu_mon",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "cu_mon"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 4,
+        "stemName": "Mậu",
+        "classification": "DISPUTED_EXTENDED_CROSS_SCHOOL",
+        "disputedSlots": [
+          "hoa_khoa"
+        ],
+        "slots": [
+          {
+            "cellKey": "Mậu:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "tham_lang"
+            ],
+            "distinctCompleteCarriers": [
+              "tham_lang"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "tham_lang",
+              "quanshu-qing-ws2": "tham_lang",
+              "t1-tan-bien-8-23": "tham_lang",
+              "iztro-nanpai-2f00e2ab": "tham_lang",
+              "RUNTIME_ENGINE": "tham_lang",
+              "vn-thien-luong-canh": "tham_lang",
+              "trung-chau-vuong-dinh-chi-gywft": "tham_lang",
+              "trung-chau-luc-ban-trieu-gywty": "tham_lang",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "tham_lang"
+            }
+          },
+          {
+            "cellKey": "Mậu:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thai_am"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_am",
+              "quanshu-qing-ws2": "thai_am",
+              "t1-tan-bien-8-23": "thai_am",
+              "iztro-nanpai-2f00e2ab": "thai_am",
+              "RUNTIME_ENGINE": "thai_am",
+              "vn-thien-luong-canh": "thai_am",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_am",
+              "trung-chau-luc-ban-trieu-gywty": "thai_am",
+              "bac-phai-kham-thien-attested-partial": "thai_am",
+              "bac-phai-phi-tinh-18-star-ref": "thai_am"
+            }
+          },
+          {
+            "cellKey": "Mậu:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "huu_bat"
+            ],
+            "distinctCompleteCarriers": [
+              "huu_bat",
+              "thai_duong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "huu_bat",
+              "quanshu-qing-ws2": "huu_bat",
+              "t1-tan-bien-8-23": "huu_bat",
+              "iztro-nanpai-2f00e2ab": "huu_bat",
+              "RUNTIME_ENGINE": "huu_bat",
+              "vn-thien-luong-canh": "huu_bat",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_duong",
+              "trung-chau-luc-ban-trieu-gywty": "huu_bat",
+              "bac-phai-kham-thien-attested-partial": "huu_bat",
+              "bac-phai-phi-tinh-18-star-ref": "huu_bat"
+            }
+          },
+          {
+            "cellKey": "Mậu:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_co"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_co"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_co",
+              "quanshu-qing-ws2": "thien_co",
+              "t1-tan-bien-8-23": "thien_co",
+              "iztro-nanpai-2f00e2ab": "thien_co",
+              "RUNTIME_ENGINE": "thien_co",
+              "vn-thien-luong-canh": "thien_co",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_co",
+              "trung-chau-luc-ban-trieu-gywty": "thien_co",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_co"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 5,
+        "stemName": "Kỷ",
+        "classification": "CONSENSUS_ACROSS_ALL_COMPLETE_PROFILES",
+        "disputedSlots": [],
+        "slots": [
+          {
+            "cellKey": "Kỷ:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "vu_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "vu_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "vu_khuc",
+              "quanshu-qing-ws2": "vu_khuc",
+              "t1-tan-bien-8-23": "vu_khuc",
+              "iztro-nanpai-2f00e2ab": "vu_khuc",
+              "RUNTIME_ENGINE": "vu_khuc",
+              "vn-thien-luong-canh": "vu_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "vu_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "vu_khuc",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "vu_khuc"
+            }
+          },
+          {
+            "cellKey": "Kỷ:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "tham_lang"
+            ],
+            "distinctCompleteCarriers": [
+              "tham_lang"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "tham_lang",
+              "quanshu-qing-ws2": "tham_lang",
+              "t1-tan-bien-8-23": "tham_lang",
+              "iztro-nanpai-2f00e2ab": "tham_lang",
+              "RUNTIME_ENGINE": "tham_lang",
+              "vn-thien-luong-canh": "tham_lang",
+              "trung-chau-vuong-dinh-chi-gywft": "tham_lang",
+              "trung-chau-luc-ban-trieu-gywty": "tham_lang",
+              "bac-phai-kham-thien-attested-partial": "tham_lang",
+              "bac-phai-phi-tinh-18-star-ref": "tham_lang"
+            }
+          },
+          {
+            "cellKey": "Kỷ:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_luong"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_luong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_luong",
+              "quanshu-qing-ws2": "thien_luong",
+              "t1-tan-bien-8-23": "thien_luong",
+              "iztro-nanpai-2f00e2ab": "thien_luong",
+              "RUNTIME_ENGINE": "thien_luong",
+              "vn-thien-luong-canh": "thien_luong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_luong",
+              "trung-chau-luc-ban-trieu-gywty": "thien_luong",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_luong"
+            }
+          },
+          {
+            "cellKey": "Kỷ:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "van_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "van_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "van_khuc",
+              "quanshu-qing-ws2": "van_khuc",
+              "t1-tan-bien-8-23": "van_khuc",
+              "iztro-nanpai-2f00e2ab": "van_khuc",
+              "RUNTIME_ENGINE": "van_khuc",
+              "vn-thien-luong-canh": "van_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "van_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "van_khuc",
+              "bac-phai-kham-thien-attested-partial": "van_khuc",
+              "bac-phai-phi-tinh-18-star-ref": "van_khuc"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 6,
+        "stemName": "Canh",
+        "classification": "DISPUTED_PRIMARY_B3_AND_CROSS_SCHOOL",
+        "disputedSlots": [
+          "hoa_khoa",
+          "hoa_ky"
+        ],
+        "slots": [
+          {
+            "cellKey": "Canh:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thai_duong"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_duong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_duong",
+              "quanshu-qing-ws2": "thai_duong",
+              "t1-tan-bien-8-23": "thai_duong",
+              "iztro-nanpai-2f00e2ab": "thai_duong",
+              "RUNTIME_ENGINE": "thai_duong",
+              "vn-thien-luong-canh": "thai_duong",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_duong",
+              "trung-chau-luc-ban-trieu-gywty": "thai_duong",
+              "bac-phai-kham-thien-attested-partial": "thai_duong",
+              "bac-phai-phi-tinh-18-star-ref": "thai_duong"
+            }
+          },
+          {
+            "cellKey": "Canh:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "vu_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "vu_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "vu_khuc",
+              "quanshu-qing-ws2": "vu_khuc",
+              "t1-tan-bien-8-23": "vu_khuc",
+              "iztro-nanpai-2f00e2ab": "vu_khuc",
+              "RUNTIME_ENGINE": "vu_khuc",
+              "vn-thien-luong-canh": "vu_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "vu_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "vu_khuc",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "vu_khuc"
+            }
+          },
+          {
+            "cellKey": "Canh:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "DISPUTED_B3_D3",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "thai_am",
+              "thien_dong"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am",
+              "thien_dong",
+              "thien_phu"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_dong",
+              "quanshu-qing-ws2": "thai_am",
+              "t1-tan-bien-8-23": "thai_am",
+              "iztro-nanpai-2f00e2ab": "thai_am",
+              "RUNTIME_ENGINE": "thai_am",
+              "vn-thien-luong-canh": "thien_dong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_phu",
+              "trung-chau-luc-ban-trieu-gywty": "thien_dong",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thai_am"
+            }
+          },
+          {
+            "cellKey": "Canh:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "DISPUTED_B3_D3",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "thien_dong",
+              "thien_tuong"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am",
+              "thien_dong",
+              "thien_tuong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_tuong",
+              "quanshu-qing-ws2": "thien_dong",
+              "t1-tan-bien-8-23": "thien_dong",
+              "iztro-nanpai-2f00e2ab": "thien_dong",
+              "RUNTIME_ENGINE": "thien_dong",
+              "vn-thien-luong-canh": "thai_am",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_dong",
+              "trung-chau-luc-ban-trieu-gywty": "thai_am",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_dong"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 7,
+        "stemName": "Tân",
+        "classification": "DISPUTED_PRIMARY_B3_AND_CROSS_SCHOOL",
+        "disputedSlots": [
+          "hoa_quyen"
+        ],
+        "slots": [
+          {
+            "cellKey": "Tân:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "cu_mon"
+            ],
+            "distinctCompleteCarriers": [
+              "cu_mon"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "cu_mon",
+              "quanshu-qing-ws2": "cu_mon",
+              "t1-tan-bien-8-23": "cu_mon",
+              "iztro-nanpai-2f00e2ab": "cu_mon",
+              "RUNTIME_ENGINE": "cu_mon",
+              "vn-thien-luong-canh": "cu_mon",
+              "trung-chau-vuong-dinh-chi-gywft": "cu_mon",
+              "trung-chau-luc-ban-trieu-gywty": "cu_mon",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "cu_mon"
+            }
+          },
+          {
+            "cellKey": "Tân:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "DISPUTED_B3_D3",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "thai_duong",
+              "thien_luong"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_duong",
+              "thien_luong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_duong",
+              "quanshu-qing-ws2": "thai_duong",
+              "t1-tan-bien-8-23": "thien_luong",
+              "iztro-nanpai-2f00e2ab": "thai_duong",
+              "RUNTIME_ENGINE": "thai_duong",
+              "vn-thien-luong-canh": "thai_duong",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_duong",
+              "trung-chau-luc-ban-trieu-gywty": "thai_duong",
+              "bac-phai-kham-thien-attested-partial": "thai_duong",
+              "bac-phai-phi-tinh-18-star-ref": "thai_duong"
+            }
+          },
+          {
+            "cellKey": "Tân:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "van_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "van_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "van_khuc",
+              "quanshu-qing-ws2": "van_khuc",
+              "t1-tan-bien-8-23": "van_khuc",
+              "iztro-nanpai-2f00e2ab": "van_khuc",
+              "RUNTIME_ENGINE": "van_khuc",
+              "vn-thien-luong-canh": "van_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "van_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "van_khuc",
+              "bac-phai-kham-thien-attested-partial": "van_khuc",
+              "bac-phai-phi-tinh-18-star-ref": "van_khuc"
+            }
+          },
+          {
+            "cellKey": "Tân:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "van_xuong"
+            ],
+            "distinctCompleteCarriers": [
+              "van_xuong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "van_xuong",
+              "quanshu-qing-ws2": "van_xuong",
+              "t1-tan-bien-8-23": "van_xuong",
+              "iztro-nanpai-2f00e2ab": "van_xuong",
+              "RUNTIME_ENGINE": "van_xuong",
+              "vn-thien-luong-canh": "van_xuong",
+              "trung-chau-vuong-dinh-chi-gywft": "van_xuong",
+              "trung-chau-luc-ban-trieu-gywty": "van_xuong",
+              "bac-phai-kham-thien-attested-partial": "van_xuong",
+              "bac-phai-phi-tinh-18-star-ref": "van_xuong"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 8,
+        "stemName": "Nhâm",
+        "classification": "DISPUTED_PRIMARY_B3_AND_CROSS_SCHOOL",
+        "disputedSlots": [
+          "hoa_khoa"
+        ],
+        "slots": [
+          {
+            "cellKey": "Nhâm:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "thien_luong"
+            ],
+            "distinctCompleteCarriers": [
+              "thien_luong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_luong",
+              "quanshu-qing-ws2": "thien_luong",
+              "t1-tan-bien-8-23": "thien_luong",
+              "iztro-nanpai-2f00e2ab": "thien_luong",
+              "RUNTIME_ENGINE": "thien_luong",
+              "vn-thien-luong-canh": "thien_luong",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_luong",
+              "trung-chau-luc-ban-trieu-gywty": "thien_luong",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "thien_luong"
+            }
+          },
+          {
+            "cellKey": "Nhâm:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "tu_vi"
+            ],
+            "distinctCompleteCarriers": [
+              "tu_vi"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "tu_vi",
+              "quanshu-qing-ws2": "tu_vi",
+              "t1-tan-bien-8-23": "tu_vi",
+              "iztro-nanpai-2f00e2ab": "tu_vi",
+              "RUNTIME_ENGINE": "tu_vi",
+              "vn-thien-luong-canh": "tu_vi",
+              "trung-chau-vuong-dinh-chi-gywft": "tu_vi",
+              "trung-chau-luc-ban-trieu-gywty": "tu_vi",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "tu_vi"
+            }
+          },
+          {
+            "cellKey": "Nhâm:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "DISPUTED_B3_D3",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "ta_phu",
+              "thien_phu"
+            ],
+            "distinctCompleteCarriers": [
+              "ta_phu",
+              "thien_phu"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thien_phu",
+              "quanshu-qing-ws2": "thien_phu",
+              "t1-tan-bien-8-23": "ta_phu",
+              "iztro-nanpai-2f00e2ab": "ta_phu",
+              "RUNTIME_ENGINE": "ta_phu",
+              "vn-thien-luong-canh": "ta_phu",
+              "trung-chau-vuong-dinh-chi-gywft": "thien_phu",
+              "trung-chau-luc-ban-trieu-gywty": "thien_phu",
+              "bac-phai-kham-thien-attested-partial": "ta_phu",
+              "bac-phai-phi-tinh-18-star-ref": "ta_phu"
+            }
+          },
+          {
+            "cellKey": "Nhâm:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "vu_khuc"
+            ],
+            "distinctCompleteCarriers": [
+              "vu_khuc"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "vu_khuc",
+              "quanshu-qing-ws2": "vu_khuc",
+              "t1-tan-bien-8-23": "vu_khuc",
+              "iztro-nanpai-2f00e2ab": "vu_khuc",
+              "RUNTIME_ENGINE": "vu_khuc",
+              "vn-thien-luong-canh": "vu_khuc",
+              "trung-chau-vuong-dinh-chi-gywft": "vu_khuc",
+              "trung-chau-luc-ban-trieu-gywty": "vu_khuc",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "vu_khuc"
+            }
+          }
+        ]
+      },
+      {
+        "stemIndex": 9,
+        "stemName": "Quý",
+        "classification": "DISPUTED_EXTENDED_CROSS_SCHOOL",
+        "disputedSlots": [
+          "hoa_khoa"
+        ],
+        "slots": [
+          {
+            "cellKey": "Quý:hoa_loc",
+            "slot": "hoa_loc",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "pha_quan"
+            ],
+            "distinctCompleteCarriers": [
+              "pha_quan"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "pha_quan",
+              "quanshu-qing-ws2": "pha_quan",
+              "t1-tan-bien-8-23": "pha_quan",
+              "iztro-nanpai-2f00e2ab": "pha_quan",
+              "RUNTIME_ENGINE": "pha_quan",
+              "vn-thien-luong-canh": "pha_quan",
+              "trung-chau-vuong-dinh-chi-gywft": "pha_quan",
+              "trung-chau-luc-ban-trieu-gywty": "pha_quan",
+              "bac-phai-kham-thien-attested-partial": "pha_quan",
+              "bac-phai-phi-tinh-18-star-ref": "pha_quan"
+            }
+          },
+          {
+            "cellKey": "Quý:hoa_quyen",
+            "slot": "hoa_quyen",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "cu_mon"
+            ],
+            "distinctCompleteCarriers": [
+              "cu_mon"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "cu_mon",
+              "quanshu-qing-ws2": "cu_mon",
+              "t1-tan-bien-8-23": "cu_mon",
+              "iztro-nanpai-2f00e2ab": "cu_mon",
+              "RUNTIME_ENGINE": "cu_mon",
+              "vn-thien-luong-canh": "cu_mon",
+              "trung-chau-vuong-dinh-chi-gywft": "cu_mon",
+              "trung-chau-luc-ban-trieu-gywty": "cu_mon",
+              "bac-phai-kham-thien-attested-partial": "UNRESOLVED_OR_GATED",
+              "bac-phai-phi-tinh-18-star-ref": "cu_mon"
+            }
+          },
+          {
+            "cellKey": "Quý:hoa_khoa",
+            "slot": "hoa_khoa",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "DISPUTED_CROSS_SCHOOL",
+            "distinctB3Carriers": [
+              "thai_am"
+            ],
+            "distinctCompleteCarriers": [
+              "thai_am",
+              "thai_duong"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "thai_am",
+              "quanshu-qing-ws2": "thai_am",
+              "t1-tan-bien-8-23": "thai_am",
+              "iztro-nanpai-2f00e2ab": "thai_am",
+              "RUNTIME_ENGINE": "thai_am",
+              "vn-thien-luong-canh": "thai_am",
+              "trung-chau-vuong-dinh-chi-gywft": "thai_am",
+              "trung-chau-luc-ban-trieu-gywty": "thai_duong",
+              "bac-phai-kham-thien-attested-partial": "thai_am",
+              "bac-phai-phi-tinh-18-star-ref": "thai_am"
+            }
+          },
+          {
+            "cellKey": "Quý:hoa_ky",
+            "slot": "hoa_ky",
+            "b3AgreementStatus": "UNANIMOUS_B3_5",
+            "extendedAgreementStatus": "UNANIMOUS_COMPLETE_9",
+            "distinctB3Carriers": [
+              "tham_lang"
+            ],
+            "distinctCompleteCarriers": [
+              "tham_lang"
+            ],
+            "byProfile": {
+              "quanshu-ming-w1-ai": "tham_lang",
+              "quanshu-qing-ws2": "tham_lang",
+              "t1-tan-bien-8-23": "tham_lang",
+              "iztro-nanpai-2f00e2ab": "tham_lang",
+              "RUNTIME_ENGINE": "tham_lang",
+              "vn-thien-luong-canh": "tham_lang",
+              "trung-chau-vuong-dinh-chi-gywft": "tham_lang",
+              "trung-chau-luc-ban-trieu-gywty": "tham_lang",
+              "bac-phai-kham-thien-attested-partial": "tham_lang",
+              "bac-phai-phi-tinh-18-star-ref": "tham_lang"
+            }
+          }
+        ]
+      }
+    ],
+    "disputedStemsDeepDive": [
+      {
+        "stemName": "Mậu",
+        "stemIndex": 4,
+        "b3PinnedStatus": "UNANIMOUS_B3_5 (huu_bat Khoa)",
+        "crossSchoolDisputedSlots": [
+          "hoa_khoa"
+        ],
+        "variants": [
+          {
+            "code": "MAU_HUU_BAT",
+            "hoaKhoa": "huu_bat",
+            "witnesses": [
+              "quanshu-ming-w1-ai",
+              "quanshu-qing-ws2",
+              "t1-tan-bien-8-23",
+              "iztro-nanpai-2f00e2ab",
+              "RUNTIME_ENGINE",
+              "bac-phai-kham-thien-attested-partial",
+              "bac-phai-phi-tinh-18-star-ref",
+              "vn-thien-luong-canh"
+            ]
+          },
+          {
+            "code": "MAU_THAI_DUONG",
+            "hoaKhoa": "thai_duong",
+            "witnesses": [
+              "trung-chau-vuong-dinh-chi-gywft (secondary doctrinal summary, TSV-02 / SHB_ARR_WTYYANGJ)"
+            ]
+          }
+        ],
+        "folkAndExternalVariantAudit": "Unanimous across all 10 profiles on Tham Lang (Lộc), Thái Âm (Quyền), Thiên Cơ (Kỵ). Secondary/folk swaps attributing Thiên Cơ to Hóa Khoa or Thái Dương to Hóa Kỵ are UNATTESTED_IN_PINNED_WITNESSES; Toàn Thư W1/WS2 print bare 弼 (Hữu Bật) while Vương Đình Chi rejects auxiliary Tả/Hữu Tứ Hóa in favor of Thái Dương."
+      },
+      {
+        "stemName": "Canh",
+        "stemIndex": 6,
+        "b3PinnedStatus": "DISPUTED_B3_D3 (hoa_khoa, hoa_ky)",
+        "crossSchoolDisputedSlots": [
+          "hoa_khoa",
+          "hoa_ky"
+        ],
+        "variants": [
+          {
+            "code": "GYWYT",
+            "hoaKhoa": "thai_am",
+            "hoaKy": "thien_dong",
+            "witnesses": [
+              "quanshu-qing-ws2",
+              "t1-tan-bien-8-23",
+              "iztro-nanpai-2f00e2ab",
+              "RUNTIME_ENGINE",
+              "bac-phai-phi-tinh-18-star-ref",
+              "W1 卷五 戌 list L177-181 (天同庚生人不宜) & 未 list L133"
+            ]
+          },
+          {
+            "code": "GYWTX",
+            "hoaKhoa": "thien_dong",
+            "hoaKy": "thien_tuong",
+            "witnesses": [
+              "quanshu-ming-w1-ai (w1_juan3_K.txt:54 庚日武同相為首 & 卷六 孔仲尼/孟軻, HW-01 pending)"
+            ]
+          },
+          {
+            "code": "GYWFT",
+            "hoaKhoa": "thien_phu",
+            "hoaKy": "thien_dong",
+            "witnesses": [
+              "trung-chau-vuong-dinh-chi-gywft (TSV-02 / secondary Trung Châu)"
+            ]
+          },
+          {
+            "code": "GYWTY",
+            "hoaKhoa": "thien_dong",
+            "hoaKy": "thai_am",
+            "witnesses": [
+              "vn-thien-luong-canh",
+              "trung-chau-luc-ban-trieu-gywty"
+            ]
+          }
+        ],
+        "folkAndExternalVariantAudit": "All 10 complete profiles agree on Thái Dương (Lộc) and Vũ Khúc (Quyền). Khâm Thiên partial witness attests Canh:hoa_loc=thai_duong and leaves Quyền/Khoa/Kỵ UNRESOLVED_OR_GATED pending primary Class D corpus. Rare folk variants assigning Vũ Khúc Khoa or Thái Âm Quyền are UNATTESTED_IN_PINNED_WITNESSES."
+      },
+      {
+        "stemName": "Tân",
+        "stemIndex": 7,
+        "b3PinnedStatus": "DISPUTED_B3_D3 (hoa_quyen only)",
+        "crossSchoolDisputedSlots": [
+          "hoa_quyen"
+        ],
+        "variants": [
+          {
+            "code": "TAN_QUYEN_THAI_DUONG",
+            "hoaQuyen": "thai_duong",
+            "witnesses": [
+              "quanshu-ming-w1-ai",
+              "quanshu-qing-ws2",
+              "iztro-nanpai-2f00e2ab",
+              "RUNTIME_ENGINE",
+              "vn-thien-luong-canh",
+              "trung-chau-vuong-dinh-chi-gywft",
+              "trung-chau-luc-ban-trieu-gywty",
+              "bac-phai-kham-thien-attested-partial",
+              "bac-phai-phi-tinh-18-star-ref"
+            ]
+          },
+          {
+            "code": "TAN_QUYEN_THIEN_LUONG",
+            "hoaQuyen": "thien_luong",
+            "witnesses": [
+              "t1-tan-bien-8-23 (2014 PDF & dv01, HW-09 / A2-ESC-01 physical 1956/2012 collation pending)"
+            ]
+          }
+        ],
+        "folkAndExternalVariantAudit": "Cự Môn (Lộc), Văn Khúc (Khoa), and Văn Xương (Kỵ) are 10/10 unanimous across all pinned and comparative profiles. Online swaps exchanging Văn Xương and Văn Khúc between Khoa and Kỵ are UNATTESTED_IN_PINNED_WITNESSES."
+      },
+      {
+        "stemName": "Nhâm",
+        "stemIndex": 8,
+        "b3PinnedStatus": "DISPUTED_B3_D3 (hoa_khoa only)",
+        "crossSchoolDisputedSlots": [
+          "hoa_khoa"
+        ],
+        "variants": [
+          {
+            "code": "NHAM_KHOA_THIEN_PHU",
+            "hoaKhoa": "thien_phu",
+            "witnesses": [
+              "quanshu-ming-w1-ai",
+              "quanshu-qing-ws2",
+              "trung-chau-vuong-dinh-chi-gywft",
+              "trung-chau-luc-ban-trieu-gywty",
+              "VN Thiên Lương p.209 prose / Lê Quang Lăng"
+            ]
+          },
+          {
+            "code": "NHAM_KHOA_TA_PHU",
+            "hoaKhoa": "ta_phu",
+            "witnesses": [
+              "t1-tan-bien-8-23",
+              "iztro-nanpai-2f00e2ab",
+              "RUNTIME_ENGINE",
+              "vn-thien-luong-canh (p.195 table / HTHC)",
+              "bac-phai-kham-thien-attested-partial",
+              "bac-phai-phi-tinh-18-star-ref"
+            ]
+          }
+        ],
+        "folkAndExternalVariantAudit": "Thiên Lương (Lộc), Tử Vi (Quyền), and Vũ Khúc (Kỵ) are unanimous across all 9 complete profiles. In Khâm Thiên 18-star topology, Nhâm Khoa = Tả Phù pairs with Mậu Khoa = Hữu Bật so Thiên Phủ/Thiên Tướng/Thất Sát hold zero Tứ Hóa (exact structural inverse of Vương Đình Chi). Confusion placing Vũ Khúc at Khoa is UNATTESTED_IN_PINNED_WITNESSES (Vũ Khúc is Nhâm Hóa Kỵ)."
+      },
+      {
+        "stemName": "Quý",
+        "stemIndex": 9,
+        "b3PinnedStatus": "UNANIMOUS_B3_5 (thai_am Khoa)",
+        "crossSchoolDisputedSlots": [
+          "hoa_khoa"
+        ],
+        "variants": [
+          {
+            "code": "QUY_KHOA_THAI_AM",
+            "hoaKhoa": "thai_am",
+            "witnesses": [
+              "quanshu-ming-w1-ai",
+              "quanshu-qing-ws2",
+              "t1-tan-bien-8-23",
+              "iztro-nanpai-2f00e2ab",
+              "RUNTIME_ENGINE",
+              "vn-thien-luong-canh",
+              "trung-chau-vuong-dinh-chi-gywft",
+              "bac-phai-kham-thien-attested-partial",
+              "bac-phai-phi-tinh-18-star-ref"
+            ]
+          },
+          {
+            "code": "QUY_KHOA_THAI_DUONG",
+            "hoaKhoa": "thai_duong",
+            "witnesses": [
+              "trung-chau-luc-ban-trieu-gywty (secondary split SHB_ARR_GPJYT2)"
+            ]
+          }
+        ],
+        "folkAndExternalVariantAudit": "Phá Quân (Lộc), Cự Môn (Quyền), and Tham Lang (Kỵ) are unanimous across all 9 complete profiles (Tham Lang is always Quý Hóa Kỵ, never Hóa Khoa)."
+      }
+    ],
+    "liveGraphImplications": [
+      {
+        "stemName": "Mậu",
+        "role": "MAU_1988",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 15,
+          "month": 6,
+          "year": 1988,
+          "hour": 10,
+          "gender": 1
+        },
+        "lunarCanChi": "Mậu Thìn",
+        "d3HookSummary": [
+          {
+            "slot": "hoa_loc",
+            "probeCarrierStarId": "tham_lang",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_quyen",
+            "probeCarrierStarId": "thai_am",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_khoa",
+            "probeCarrierStarId": "huu_bat",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_ky",
+            "probeCarrierStarId": "thien_co",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          }
+        ],
+        "byProfile": {
+          "RUNTIME_ENGINE": {
+            "edgesSha256": "c58e54827a6ec7c8d2da291e85ec52bd8adf30d1f19a312492aa526dd4799f7a",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "tham_lang",
+                "palaceBranchId": 3,
+                "palaceBranchName": "Dần",
+                "palaceFunctionId": "phu_mau"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "thai_am",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "menh"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "huu_bat",
+                "palaceBranchId": 7,
+                "palaceBranchName": "Ngọ",
+                "palaceFunctionId": "no_boc"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thien_co",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "phuc_duc"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 4,
+            "phiNhapBatXuatCount": 37,
+            "phiNhapDischargedCount": 6,
+            "maxKyChuyenKyHops": 5,
+            "distinctKyCycles": [
+              [
+                2
+              ]
+            ]
+          },
+          "trung-chau-vuong-dinh-chi-gywft": {
+            "edgesSha256": "5136d23797e5e5deb8d79678fcbf0c6851abedf7a1216cc63568feeaeaf9c1d2",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "tham_lang",
+                "palaceBranchId": 3,
+                "palaceBranchName": "Dần",
+                "palaceFunctionId": "phu_mau"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "thai_am",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "menh"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thai_duong",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "menh"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thien_co",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "phuc_duc"
+              }
+            ],
+            "lyTamCount": 4,
+            "huongTamCount": 4,
+            "phiNhapBatXuatCount": 36,
+            "phiNhapDischargedCount": 8,
+            "maxKyChuyenKyHops": 5,
+            "distinctKyCycles": [
+              [
+                2
+              ]
+            ]
+          }
+        },
+        "profileEdgeDiffsFromRuntime": [
+          {
+            "profileId": "trung-chau-vuong-dinh-chi-gywft",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": -1,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": 0
+          }
+        ]
+      },
+      {
+        "stemName": "Canh",
+        "role": "CANH_1990",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 12,
+          "month": 8,
+          "year": 1990,
+          "hour": 8,
+          "gender": 1
+        },
+        "lunarCanChi": "Canh Ngọ",
+        "d3HookSummary": [
+          {
+            "slot": "hoa_loc",
+            "probeCarrierStarId": "thai_duong",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_quyen",
+            "probeCarrierStarId": "vu_khuc",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_khoa",
+            "probeCarrierStarId": "thai_am",
+            "mergedD3Outcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "NO_MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_ky",
+            "probeCarrierStarId": "thien_dong",
+            "mergedD3Outcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "NO_MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          }
+        ],
+        "byProfile": {
+          "RUNTIME_ENGINE": {
+            "edgesSha256": "7433f38cdf2c9231c3a8765289cf2dfdba7e0b397e5ce78293ba9f5b87230189",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thai_duong",
+                "palaceBranchId": 1,
+                "palaceBranchName": "Tí",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "vu_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tai_bach"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thai_am",
+                "palaceBranchId": 3,
+                "palaceBranchName": "Dần",
+                "palaceFunctionId": "huynh_de"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thien_dong",
+                "palaceBranchId": 11,
+                "palaceBranchName": "Tuất",
+                "palaceFunctionId": "tat_ach"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 37,
+            "phiNhapDischargedCount": 6,
+            "maxKyChuyenKyHops": 10,
+            "distinctKyCycles": [
+              [
+                3
+              ]
+            ]
+          },
+          "quanshu-ming-w1-ai": {
+            "edgesSha256": "639f49b9fe4b4149ea347c869e43aff500374f60332a52691bcae339c552d4ae",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thai_duong",
+                "palaceBranchId": 1,
+                "palaceBranchName": "Tí",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "vu_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tai_bach"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thien_dong",
+                "palaceBranchId": 11,
+                "palaceBranchName": "Tuất",
+                "palaceFunctionId": "tat_ach"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thien_tuong",
+                "palaceBranchId": 6,
+                "palaceBranchName": "Tị",
+                "palaceFunctionId": "phuc_duc"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 37,
+            "phiNhapDischargedCount": 6,
+            "maxKyChuyenKyHops": 6,
+            "distinctKyCycles": [
+              [
+                3
+              ],
+              [
+                5,
+                6,
+                7,
+                12
+              ]
+            ]
+          },
+          "trung-chau-vuong-dinh-chi-gywft": {
+            "edgesSha256": "64727e04e1d3951b201578bbedb62f57a729d73c2008dbb260f962ae0d7296cf",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thai_duong",
+                "palaceBranchId": 1,
+                "palaceBranchName": "Tí",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "vu_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tai_bach"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thien_phu",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "phu_the"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thien_dong",
+                "palaceBranchId": 11,
+                "palaceBranchName": "Tuất",
+                "palaceFunctionId": "tat_ach"
+              }
+            ],
+            "lyTamCount": 6,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 35,
+            "phiNhapDischargedCount": 7,
+            "maxKyChuyenKyHops": 10,
+            "distinctKyCycles": [
+              [
+                3
+              ]
+            ]
+          },
+          "vn-thien-luong-canh": {
+            "edgesSha256": "1476b3b582093f4cd5a26d51600026f5424c98328b5393263f30da3be06244f0",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thai_duong",
+                "palaceBranchId": 1,
+                "palaceBranchName": "Tí",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "vu_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tai_bach"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thien_dong",
+                "palaceBranchId": 11,
+                "palaceBranchName": "Tuất",
+                "palaceFunctionId": "tat_ach"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "thai_am",
+                "palaceBranchId": 3,
+                "palaceBranchName": "Dần",
+                "palaceFunctionId": "huynh_de"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 36,
+            "phiNhapDischargedCount": 7,
+            "maxKyChuyenKyHops": 6,
+            "distinctKyCycles": [
+              [
+                3
+              ]
+            ]
+          }
+        },
+        "profileEdgeDiffsFromRuntime": [
+          {
+            "profileId": "quanshu-ming-w1-ai",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 0,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": -4
+          },
+          {
+            "profileId": "trung-chau-vuong-dinh-chi-gywft",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 1,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": 0
+          },
+          {
+            "profileId": "vn-thien-luong-canh",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 0,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": -4
+          }
+        ]
+      },
+      {
+        "stemName": "Tân",
+        "role": "TAN_1991",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 20,
+          "month": 5,
+          "year": 1991,
+          "hour": 14,
+          "gender": -1
+        },
+        "lunarCanChi": "Tân Mùi",
+        "d3HookSummary": [
+          {
+            "slot": "hoa_loc",
+            "probeCarrierStarId": "cu_mon",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_quyen",
+            "probeCarrierStarId": "thai_duong",
+            "mergedD3Outcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "NO_MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_khoa",
+            "probeCarrierStarId": "van_khuc",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_ky",
+            "probeCarrierStarId": "van_xuong",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          }
+        ],
+        "byProfile": {
+          "RUNTIME_ENGINE": {
+            "edgesSha256": "455be046bef451f8b0f7e68e97f5cf67b2a74ec83db64ffb6c864d451136ffd7",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "cu_mon",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "dien_trach"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "thai_duong",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "no_boc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "van_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "phu_mau"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "van_xuong",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "no_boc"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 1,
+            "phiNhapBatXuatCount": 35,
+            "phiNhapDischargedCount": 8,
+            "maxKyChuyenKyHops": 6,
+            "distinctKyCycles": [
+              [
+                4
+              ],
+              [
+                12
+              ]
+            ]
+          },
+          "t1-tan-bien-8-23": {
+            "edgesSha256": "1713d539f8f731e912edbeb5a8d85ee2973ad5dca261039779de67b6904eb7a4",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "cu_mon",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "dien_trach"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "thien_luong",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "no_boc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "van_khuc",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "phu_mau"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "van_xuong",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "no_boc"
+              }
+            ],
+            "lyTamCount": 5,
+            "huongTamCount": 1,
+            "phiNhapBatXuatCount": 35,
+            "phiNhapDischargedCount": 8,
+            "maxKyChuyenKyHops": 6,
+            "distinctKyCycles": [
+              [
+                4
+              ],
+              [
+                12
+              ]
+            ]
+          }
+        },
+        "profileEdgeDiffsFromRuntime": [
+          {
+            "profileId": "t1-tan-bien-8-23",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 0,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": 0
+          }
+        ]
+      },
+      {
+        "stemName": "Nhâm",
+        "role": "NHAM_1992",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 10,
+          "month": 9,
+          "year": 1992,
+          "hour": 6,
+          "gender": 1
+        },
+        "lunarCanChi": "Nhâm Thân",
+        "d3HookSummary": [
+          {
+            "slot": "hoa_loc",
+            "probeCarrierStarId": "thien_luong",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_quyen",
+            "probeCarrierStarId": "tu_vi",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_khoa",
+            "probeCarrierStarId": "ta_phu",
+            "mergedD3Outcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "NO_MATCH",
+              "quanshu-qing-ws2": "NO_MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_ky",
+            "probeCarrierStarId": "vu_khuc",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          }
+        ],
+        "byProfile": {
+          "RUNTIME_ENGINE": {
+            "edgesSha256": "0b151197ae8a95847fe17c20a678a837bdcdf795626f800c900591be29962060",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thien_luong",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "tat_ach"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "tu_vi",
+                "palaceBranchId": 9,
+                "palaceBranchName": "Thân",
+                "palaceFunctionId": "phuc_duc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "ta_phu",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "no_boc"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "vu_khuc",
+                "palaceBranchId": 5,
+                "palaceBranchName": "Thìn",
+                "palaceFunctionId": "phu_the"
+              }
+            ],
+            "lyTamCount": 3,
+            "huongTamCount": 5,
+            "phiNhapBatXuatCount": 43,
+            "phiNhapDischargedCount": 2,
+            "maxKyChuyenKyHops": 7,
+            "distinctKyCycles": [
+              [
+                8,
+                12
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          },
+          "quanshu-qing-ws2": {
+            "edgesSha256": "38d5d956ae88a4e974cf7f8544848a857325cbad79358469e9672963393c16f7",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "thien_luong",
+                "palaceBranchId": 2,
+                "palaceBranchName": "Sửu",
+                "palaceFunctionId": "tat_ach"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "tu_vi",
+                "palaceBranchId": 9,
+                "palaceBranchName": "Thân",
+                "palaceFunctionId": "phuc_duc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thien_phu",
+                "palaceBranchId": 9,
+                "palaceBranchName": "Thân",
+                "palaceFunctionId": "phuc_duc"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "vu_khuc",
+                "palaceBranchId": 5,
+                "palaceBranchName": "Thìn",
+                "palaceFunctionId": "phu_the"
+              }
+            ],
+            "lyTamCount": 3,
+            "huongTamCount": 6,
+            "phiNhapBatXuatCount": 43,
+            "phiNhapDischargedCount": 2,
+            "maxKyChuyenKyHops": 7,
+            "distinctKyCycles": [
+              [
+                8,
+                12
+              ],
+              [
+                4,
+                11
+              ]
+            ]
+          }
+        },
+        "profileEdgeDiffsFromRuntime": [
+          {
+            "profileId": "quanshu-qing-ws2",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 0,
+            "huongTamDelta": 1,
+            "maxKyHopsDelta": 0
+          }
+        ]
+      },
+      {
+        "stemName": "Quý",
+        "role": "QUY_1993",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 18,
+          "month": 10,
+          "year": 1993,
+          "hour": 16,
+          "gender": -1
+        },
+        "lunarCanChi": "Quý Dậu",
+        "d3HookSummary": [
+          {
+            "slot": "hoa_loc",
+            "probeCarrierStarId": "pha_quan",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_quyen",
+            "probeCarrierStarId": "cu_mon",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_khoa",
+            "probeCarrierStarId": "thai_am",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          },
+          {
+            "slot": "hoa_ky",
+            "probeCarrierStarId": "tham_lang",
+            "mergedD3Outcome": "MATCH",
+            "perB3ProfileHookStatus": {
+              "quanshu-ming-w1-ai": "MATCH",
+              "quanshu-qing-ws2": "MATCH",
+              "t1-tan-bien-8-23": "MATCH",
+              "iztro-nanpai-2f00e2ab": "MATCH",
+              "RUNTIME_ENGINE": "MATCH"
+            }
+          }
+        ],
+        "byProfile": {
+          "RUNTIME_ENGINE": {
+            "edgesSha256": "ccecd405e98c84b538dede062f16cf0cbedb64010d69ed4e48c745d4b85ccd07",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "pha_quan",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "cu_mon",
+                "palaceBranchId": 5,
+                "palaceBranchName": "Thìn",
+                "palaceFunctionId": "phuc_duc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thai_am",
+                "palaceBranchId": 3,
+                "palaceBranchName": "Dần",
+                "palaceFunctionId": "menh"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "tham_lang",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "phu_mau"
+              }
+            ],
+            "lyTamCount": 3,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 41,
+            "phiNhapDischargedCount": 4,
+            "maxKyChuyenKyHops": 6,
+            "distinctKyCycles": [
+              [
+                1
+              ]
+            ]
+          },
+          "trung-chau-luc-ban-trieu-gywty": {
+            "edgesSha256": "b1b52cbc848d7694ceec3030ad2885c378338303b04baa5fa27b61226f0579df",
+            "natalCarriers": [
+              {
+                "slot": "hoa_loc",
+                "starId": "pha_quan",
+                "palaceBranchId": 12,
+                "palaceBranchName": "Hợi",
+                "palaceFunctionId": "tu_tuc"
+              },
+              {
+                "slot": "hoa_quyen",
+                "starId": "cu_mon",
+                "palaceBranchId": 5,
+                "palaceBranchName": "Thìn",
+                "palaceFunctionId": "phuc_duc"
+              },
+              {
+                "slot": "hoa_khoa",
+                "starId": "thai_duong",
+                "palaceBranchId": 1,
+                "palaceBranchName": "Tí",
+                "palaceFunctionId": "phu_the"
+              },
+              {
+                "slot": "hoa_ky",
+                "starId": "tham_lang",
+                "palaceBranchId": 4,
+                "palaceBranchName": "Mão",
+                "palaceFunctionId": "phu_mau"
+              }
+            ],
+            "lyTamCount": 3,
+            "huongTamCount": 2,
+            "phiNhapBatXuatCount": 41,
+            "phiNhapDischargedCount": 4,
+            "maxKyChuyenKyHops": 5,
+            "distinctKyCycles": [
+              [
+                1
+              ]
+            ]
+          }
+        },
+        "profileEdgeDiffsFromRuntime": [
+          {
+            "profileId": "trung-chau-luc-ban-trieu-gywty",
+            "graphChangedVsRuntime": true,
+            "lyTamDelta": 0,
+            "huongTamDelta": 0,
+            "maxKyHopsDelta": -1
+          }
+        ]
+      }
+    ],
+    "ownerDecisionOptions": [
+      {
+        "optionId": "D3-A",
+        "recommendationStatus": "RECOMMENDED_CURRENT_BASELINE",
+        "description": "Retain strict all-pinned-tables-agree rule (MDC-D3/1#L-10): 36/40 cells determinate, 4/40 cells (Canh Khoa/Kỵ, Tân Quyền, Nhâm Khoa) fail-closed UNRESOLVED whenever decisive.",
+        "profilesJsonMutationRequired": false,
+        "impact": "Zero silent winner; zero risk of misattributing disputed stem carriers."
+      },
+      {
+        "optionId": "D3-B",
+        "recommendationStatus": "FUTURE_MULTI_PROFILE_OPTION",
+        "description": "School-selectable Tứ Hóa profile registry (separating Nam Phái Toàn Thư WS2, T1 Tân Biên, VN Tam Hợp RUNTIME_ENGINE, Trung Châu Vương Đình Chi / Lục Bân Triệu, and Bắc Phái Khâm Thiên 18-star) under explicit UI/API school tags.",
+        "profilesJsonMutationRequired": true,
+        "prerequisites": [
+          "Physical print collation (HW-01, HW-09)",
+          "Class D book acquisition for Trung Châu & Khâm Thiên (TSV-02, BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED)",
+          "Formal Owner adoption record superseding MDC-D3/1#L-10"
+        ]
+      },
+      {
+        "optionId": "D3-C",
+        "recommendationStatus": "NARROW_CANH_UNBLOCK_OPTION",
+        "description": "Upon human paleographic check HW-01 resolving Ming W1 internal Canh contradiction (w1_juan3_K GYWTX vs w1_juan5b_J GYWYT), optionally retire unauthenticated Ming AI transcription table from active consensus.",
+        "profilesJsonMutationRequired": true,
+        "prerequisites": [
+          "Human paleography sign-off HW-01, HWF-13, HW31-B-03"
+        ]
+      },
+      {
+        "optionId": "D3-EXT-01",
+        "recommendationStatus": "MANDATORY_ISOLATION_LOCK",
+        "description": "Keep Cung Can Phi Hóa, Tự Hóa (Ly Tâm / Hướng Tâm), Đại Vận Tứ Hóa, and Lưu Niên Tứ Hóa strictly isolated from natal D-3 evaluation regardless of which natal stem table is selected.",
+        "profilesJsonMutationRequired": false,
+        "prerequisites": [
+          "Requires separate Owner D-7 + school-mode governance ruling"
+        ]
+      }
+    ],
+    "proofReceiptSha256": "0ef2bfb3170a9810770746f5ace3cceb35f89076db8ffcdb93c3584e6ce3d2ed"
+  },
+  "workstreamQ": {
+    "workstream": "Q",
+    "title": "Đại Vận, Tiểu Vận & Lưu Niên Temporal Predicate Specifications & D-7 Boundary Verification",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "temporalBoundaryLocks": {
+      "d7Contract": "MDC-D7/1",
+      "d7DecisionKey": "MDC-D7/1#D7-LN1",
+      "d7Status": "INERT_NOT_ADOPTED",
+      "adoptionWithNull": "NOT_ADOPTED",
+      "adoptionWithForgedCapability": "NOT_ADOPTED",
+      "dauQuanBoundaryLock": {
+        "contract": "MDC-D7/1",
+        "boundaryId": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "status": "INERT_NOT_ADOPTED",
+        "adoptedByD7Ln1": false,
+        "natalEngineFormula": {
+          "file": "backend/src/engine/tuviRules.mjs",
+          "expression": "fixChi(thaiTuePos - anSaoMonth + hour)",
+          "sourceConvention": "Tan Bien section 8.35 (birth-year Thai Tue anchor, fixed natal palace)",
+          "reachableBranches": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "defaultUnchanged": true
+        },
+        "classicalAnnualTransitFormula": {
+          "expression": "fixChi(viewingYearBranch - anSaoMonth + hour)",
+          "sourceWitness": "Toan Thu quyen 2 (11 non-Menh transit clauses)",
+          "coincidesWithNatalYearsPer12": 1,
+          "divergesFromNatalYearsPer12": 11,
+          "implicatesBlockedNguyetHan": [
+            "tai_bach",
+            "quan_loc"
+          ]
+        },
+        "gatedPalaces": [
+          "huynh_de",
+          "phu_the",
+          "tu_tuc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "no_boc",
+          "quan_loc",
+          "dien_trach",
+          "phuc_duc",
+          "phu_mau"
+        ],
+        "crossPalaceNatalReferences": {
+          "phu_the": "NATAL_PHU_THE_CROSS_PALACE_CONDITION",
+          "tat_ach": "BEN_SHENG_REN_YOU_WEI_JI_OPERAND"
+        },
+        "sa09QuanLocSplit": {
+          "cell": "dau_quan:quan_loc",
+          "classicalTemporalLine": 764,
+          "tanBienNatalId": "SUP-CTX2:dau_quan:quan_loc:T1-3.51",
+          "tanBienStatus": "METADATA_ONLY_OD_SRC_TB_01"
+        }
+      },
+      "claimKind": "PERIOD_POSITION_NOT_EVENT",
+      "datedEvents": "FORBIDDEN",
+      "noticeCode": "POSITIONS_ARE_NOT_LIFE_EVENTS",
+      "definiteFutureEventPredictionsAllowed": false
+    },
+    "temporalPredicateSpecs": [
+      {
+        "specId": "WPQ-01",
+        "topic": "Đại Vận / Đại Hạn (大限) — Anchor, Start Age, Direction, Transitions & Đồng Hạn",
+        "d7Status": "NOT_ADOPTED (DV-5_PARALLEL_NAMED_CANDIDATES)",
+        "bySchool": {
+          "toanThu": "Starts at adjacent palace (DV-1: 陽男陰女 Phụ Mẫu cw, 陰男陽女 Huynh Đệ ccw per W1-K L77-79 & WS2 L175). No start-age sentence in 卷二; startAge=Cục & 10-year span CLASSICAL_IMPLIED across 8/9 W1 卷六 charts (1 anomaly 項濟川). Đồng Hạn (1..6 + 十五命宮) handover unresolved.",
+          "vietNamTamHop": "T1 §10.1 Method 1 (preferred): starts at Mệnh (DV-4), startAge=Cục, isThuan=(yang==male). Method 2 adjacent preserved. Childhood ages <=12 vs adult >=13 (§21.3); Lưu Đại Hạn (§10.2) opposite-palace step.",
+          "trungChau": "Mệnh-start (DV-4), startAge=Cục, isThuan, rotates 12 Đại Mệnh functions + Đại Hạn Tứ Hóa + Lưu Diệu.",
+          "bacPhai": "Kham Thien & Phi Tinh: Mệnh-start (DV-4), startAge=Cục, isThuan; Đại Hạn palace stem flies Phi Hóa (Dụng) onto natal chart (Thể) & Lai Nhân Cung. Strictly gated under D-3/D-7."
+        },
+        "liveEngineRef": "classicalMajor.js (quanshu-classical-major-v1) vs modernMajor.js (iztro-pinned-menh-cuc-decadal)"
+      },
+      {
+        "specId": "WPQ-02",
+        "topic": "Tiểu Vận / Tiểu Hạn (小限) — Triad Anchors, Direction & Khâm Thiên Exclusion",
+        "d7Status": "NOT_ADOPTED (BLOCKED)",
+        "bySchool": {
+          "toanThu": "Triad anchors {DầnNgọTuất->Thìn, ThânTýThìn->Tuất, TịDậuSửu->Mùi, HợiMãoMùi->Sửu}; male forward (+1), female backward (-1) regardless of Yin/Yang (W1-K L83-85, WS2 L177-179). Age 1 on anchor implied by W1 卷六.",
+          "vietNamTamHop": "T1 §10.3: same triad anchors and sex-only direction, but mislabels it \"lưu niên tiểu hạn\" (LN-2 REJECTED in B3 D-7 review because it conflates Tiểu Hạn with Thái Tuế).",
+          "trungChau": "Same triad anchors and sex-only direction; subordinated to Lưu Niên Mệnh + 3-plate rotation.",
+          "bacPhai": "Khâm Thiên Môn DISCARDS Tiểu Hạn completely (不看小限); Phi Tinh Tam Hợp Lai branches treat it optionally as secondary trigger."
+        },
+        "liveEngineRef": "modernMinor.js (iztro-pinned-age1-sex-triad)"
+      },
+      {
+        "specId": "WPQ-03",
+        "topic": "Lưu Niên (流年) & Thái Tuế (太歲) — Fixed Branch Pointer vs 12-Palace Rotation",
+        "d7Status": "LN-1 NOT_ADOPTED (P7-T01 SCOPE_APPROVED_CONTRACT_PENDING); LN-3/LN-4 BLOCKED",
+        "bySchool": {
+          "toanThu": "Non-rotating physical year-branch pointer (Thái Tuế sits at viewYearBranch on natal grid; 太歲看三方對照星辰, 太歲在命宮 emphasis; 歲限 term undefined U-16).",
+          "vietNamTamHop": "T1 §4.1 agrees Lưu Thái Tuế sits at year branch; T1 §10.3 LN-2 conflation rejected.",
+          "trungChau": "Rotates Lưu Mệnh (Lưu Niên Mệnh) at viewYearBranch with all 12 functional palaces + Lưu Tứ Hóa (LN-3/LN-4 BLOCKED).",
+          "bacPhai": "Rotates Lưu Niên Mệnh at viewYearBranch and flies Lưu Niên stem + Lưu Mệnh palace stem (LN-4 BLOCKED)."
+        },
+        "liveEngineRef": "temporalStructure.js#luuThaiTuePosition (quanshu-ming-qing-year-branch-palace-v1)"
+      },
+      {
+        "specId": "WPQ-04",
+        "topic": "Đẩu Quân (斗君) — Three-Profile Split",
+        "d7Status": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL UNRESOLVED",
+        "bySchool": {
+          "toanThu": "Annual moving pointer starting 正月 at 流年太歲 palace, backward to birth month, forward from Tý to birth hour (W1 f79R-L, WS2 L145-149). Governs from 1st day of month 1 (斗君過度).",
+          "vietNamTamHopAndRuntime": "T1 §8.35 & tuviRules.mjs L224 compute Đẩu Quân as a NATAL star anchored on birth-year Thái Tuế: fixChi(thaiTuePos - anSaoMonth + hour). Coincides with Toàn Thư only 1/12 years.",
+          "t1LuuNguyetHan": "T1 §10.4 Method 1 starts the same -month +hour count from the Tiểu Hạn palace to locate tháng giêng (Lưu Nguyệt Hạn).",
+          "bacPhaiKhamThien": "Excluded from 18-star Khâm Thiên core."
+        },
+        "liveEngineRef": "d7Temporal.js#computeNatalVsAnnualDauQuanBoundary"
+      },
+      {
+        "specId": "WPQ-05",
+        "topic": "Lưu Lộc / Lưu Kình / Lưu Đà & Annual Spirits (流年諸星)",
+        "d7Status": "BLOCKED / PROPOSED_ONLY (ANNUAL_THIEN_MA_T1)",
+        "bySchool": {
+          "toanThu": "Example-only for Lưu Lộc/Dương/Đà (己丑 year in W1-K/WS2, 庚 in W1-I; no 10-stem table U-08). Places 四飛星 (喪門/白虎/吊客/官府), 天德/月德/解神, and 飛天三殺 (奏書/將軍/直符 triads). No Lưu Khốc/Hư/Mã/Xương/Khúc rules.",
+          "vietNamTamHop": "T1 §4.1-4.4 supplies complete 10-stem Lưu Lộc Tồn + Lưu Kình (+1) / Lưu Đà (-1), Lưu Tang (+2), Lưu Bạch Hổ (+8), Lưu Khốc/Hư (6 ∓ branch), Lưu Thiên Mã (triad). Drops Phi Thiên Tam Sát.",
+          "trungChau": "Adds 9+ Lưu Diệu including Lưu Xương, Lưu Khúc, Lưu Khôi, Lưu Việt across 3 layers.",
+          "bacPhai": "Khâm Thiên 18-star core excludes all Lưu Diệu minor stars; Phi Tinh Tam Hợp Lai selectively retains Lưu Lộc/Kình/Đà/Mã."
+        }
+      },
+      {
+        "specId": "WPQ-06",
+        "topic": "Nam/Bắc Đẩu 5-Year Split (論行限分南北斗)",
+        "d7Status": "BLOCKED (STAR_MEMBERSHIP_AND_DUAL_STARS_UNRESOLVED)",
+        "bySchool": {
+          "toanThu": "W1-I L150-153 / IZ3 L145-147: 陽男陰女 南斗為福, 陰男陽女 北斗為福; Bắc Đẩu stars govern first 5 years of Đại Hạn / first half of Tiểu Hạn; Nam Đẩu stars govern latter 5 years / latter half. Dual-membership stars (紫微, 太陽, 太陰, 文昌, 輔弼) lack a split rule.",
+          "vietNamTamHop": "T1 §3.1 classifies Tuần & Triệt as Bắc Đẩu for half-period timing (absent from Toàn Thư), and §3.3 adds child-sex reversal (excluded under B3 policy).",
+          "trungChau": "Uses Nam/Bắc Đẩu primarily in star-system character, rarely as rigid 5-year binary cutoff.",
+          "bacPhai": "Discarded in Khâm Thiên Tứ Hóa (uses Phi Hóa triggers instead of 5-year Nam/Bắc Đẩu split)."
+        }
+      },
+      {
+        "specId": "WPQ-07",
+        "topic": "Natal vs Temporal Stars & Period Transformations (Thể/Dụng vs 逢之)",
+        "d7Status": "BLOCKED under MDC-D3/1#L-10 & MDC-D7/1#D7-LN1",
+        "bySchool": {
+          "toanThu": "ZERO Đại Hạn Tứ Hóa and ZERO Lưu Niên Tứ Hóa (TC-45). Temporal pointers evaluate natal star occupants in the visited palace (逢之 / 行至此), plus limited star-pair rules (羊陀疊並, 七殺重逢, 鈴昌陀武).",
+          "vietNamTamHop": "Zero Đại/Lưu Tứ Hóa (T1 §4 lists 9 Lưu stars without Lưu Tứ Hóa). Adds T1 hierarchy Đại > Tiểu > Nguyệt (TI-09).",
+          "trungChau": "3-layer Tứ Hóa (Nguyên Cục + Đại Hạn + Lưu Niên) + 3-layer Lưu Diệu modulating 60 Star Systems.",
+          "bacPhai": "Sinh Niên Tứ Hóa (Thể) + Đại Hạn / Lưu Niên stem Phi Hóa & Tự Hóa triggering Pháp Tượng (Dụng)."
+        }
+      },
+      {
+        "specId": "WPQ-08",
+        "topic": "Leap-Month, Year-Boundary (Tết vs Lập Xuân) & Nominal Age Conventions",
+        "d7Status": "CONVENTION_GATED (CALENDAR_V4_CERTAINTY_REQUIRED)",
+        "rules": {
+          "natalLeapMonth": "Toàn Thư places Mệnh by following month for all leap days (W1 f73L, WS2 L10; classicalMajor.js blocks leap days 1..14). B3 tuviRules.mjs splits at day 15 (lunarDay < 15 keeps month, day >= 15 advances), diverging from Renhuai123 (>15) on 72/72 day=15 leap rows.",
+          "temporalYearBoundary": "B3 luuThaiTuePosition enforces Tết (lunar_new_year, Asia/Ho_Chi_Minh) and refuses bare civil years (CIVIL_YEAR_NOT_ACCEPTED). Lập Xuân (E-4b) remains unadopted.",
+          "calendarV4Uncertainty": "Dates in ambiguous solar/lunar boundary windows (2117-02-01, 2175-01-22, 2179-02-06, 2199-01-26) return BOUNDARY_UNCERTAIN / UNRESOLVED.",
+          "ageConvention": "Nominal age (虛歲 / tuổi mụ = viewLunarYear - birthLunarYear + 1) vs birthday-split (ageDivide); temporal outputs strictly enforce POSITIONS_ARE_NOT_LIFE_EVENTS and zero dated future-event claims."
+        }
+      }
+    ],
+    "liveTemporalWitnesses": [
+      {
+        "role": "TEMP_MAU_1988_VIEW_2028",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 15,
+          "month": 6,
+          "year": 1988,
+          "hour": 10,
+          "gender": 1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2028
+        },
+        "nominalAge": 41,
+        "lunarNatal": {
+          "canChi": "Mậu Thìn",
+          "lunarYear": 1988,
+          "lunarMonth": 5,
+          "lunarDay": 2,
+          "isLeapMonth": false
+        },
+        "cucNumber": 4,
+        "natalMenhBranch": "Sửu",
+        "classicalMajorQuanshu": {
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "branch": "Tị",
+          "startAge": 34,
+          "endAge": 43,
+          "direction": 1
+        },
+        "modernMajorIztro": {
+          "branch": "Thìn",
+          "branchId": 5,
+          "decadeStem": "Bính",
+          "decadeStartAge": 34,
+          "decadeEndAge": 43
+        },
+        "modernMinorBranch": "Dần",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Thân",
+          "functionId": "tat_ach",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 6,
+          "annualBranchId": 10,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "role": "TEMP_CANH_1990_VIEW_2025",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 12,
+          "month": 8,
+          "year": 1990,
+          "hour": 8,
+          "gender": 1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2025
+        },
+        "nominalAge": 36,
+        "lunarNatal": {
+          "canChi": "Canh Ngọ",
+          "lunarYear": 1990,
+          "lunarMonth": 6,
+          "lunarDay": 22,
+          "isLeapMonth": false
+        },
+        "cucNumber": 5,
+        "natalMenhBranch": "Mão",
+        "classicalMajorQuanshu": {
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "branch": "Mùi",
+          "startAge": 35,
+          "endAge": 44,
+          "direction": 1
+        },
+        "modernMajorIztro": {
+          "branch": "Ngọ",
+          "branchId": 7,
+          "decadeStem": "Nhâm",
+          "decadeStartAge": 35,
+          "decadeEndAge": 44
+        },
+        "modernMinorBranch": "Mão",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Tị",
+          "functionId": "phuc_duc",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 6,
+          "annualBranchId": 5,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "role": "TEMP_TAN_1991_VIEW_2026",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 20,
+          "month": 5,
+          "year": 1991,
+          "hour": 14,
+          "gender": -1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2026
+        },
+        "nominalAge": 36,
+        "lunarNatal": {
+          "canChi": "Tân Mùi",
+          "lunarYear": 1991,
+          "lunarMonth": 4,
+          "lunarDay": 7,
+          "isLeapMonth": false
+        },
+        "cucNumber": 3,
+        "natalMenhBranch": "Tuất",
+        "classicalMajorQuanshu": {
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "branch": "Dần",
+          "startAge": 33,
+          "endAge": 42,
+          "direction": 1
+        },
+        "modernMajorIztro": {
+          "branch": "Sửu",
+          "branchId": 2,
+          "decadeStem": "Tân",
+          "decadeStartAge": 33,
+          "decadeEndAge": 42
+        },
+        "modernMinorBranch": "Dần",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Ngọ",
+          "functionId": "tai_bach",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 12,
+          "annualBranchId": 11,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "role": "TEMP_NHAM_1992_VIEW_2027",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 10,
+          "month": 9,
+          "year": 1992,
+          "hour": 6,
+          "gender": 1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2027
+        },
+        "nominalAge": 36,
+        "lunarNatal": {
+          "canChi": "Nhâm Thân",
+          "lunarYear": 1992,
+          "lunarMonth": 8,
+          "lunarDay": 14,
+          "isLeapMonth": false
+        },
+        "cucNumber": 2,
+        "natalMenhBranch": "Ngọ",
+        "classicalMajorQuanshu": {
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "branch": "Tuất",
+          "startAge": 32,
+          "endAge": 41,
+          "direction": 1
+        },
+        "modernMajorIztro": {
+          "branch": "Dậu",
+          "branchId": 10,
+          "decadeStem": "Kỷ",
+          "decadeStartAge": 32,
+          "decadeEndAge": 41
+        },
+        "modernMinorBranch": "Dậu",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Mùi",
+          "functionId": "phu_mau",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 5,
+          "annualBranchId": 4,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "role": "TEMP_QUY_1993_VIEW_2028",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 18,
+          "month": 10,
+          "year": 1993,
+          "hour": 16,
+          "gender": -1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2028
+        },
+        "nominalAge": 36,
+        "lunarNatal": {
+          "canChi": "Quý Dậu",
+          "lunarYear": 1993,
+          "lunarMonth": 9,
+          "lunarDay": 4,
+          "isLeapMonth": false
+        },
+        "cucNumber": 2,
+        "natalMenhBranch": "Dần",
+        "classicalMajorQuanshu": {
+          "status": "SUPPORTED_WITH_CONVENTION",
+          "branch": "Ngọ",
+          "startAge": 32,
+          "endAge": 41,
+          "direction": 1
+        },
+        "modernMajorIztro": {
+          "branch": "Tị",
+          "branchId": 6,
+          "decadeStem": "Đinh",
+          "decadeStartAge": 32,
+          "decadeEndAge": 41
+        },
+        "modernMinorBranch": "Thân",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Thân",
+          "functionId": "thien_di",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 10,
+          "annualBranchId": 9,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "role": "TEMP_LEAP_DAY10_1995_GATE",
+        "castSource": "ENGINE_CAST",
+        "input": {
+          "day": 3,
+          "month": 10,
+          "year": 1995,
+          "hour": 10,
+          "gender": 1
+        },
+        "viewDate": {
+          "day": 15,
+          "month": 6,
+          "year": 2025
+        },
+        "nominalAge": 31,
+        "lunarNatal": {
+          "canChi": "Ất Hợi",
+          "lunarYear": 1995,
+          "lunarMonth": 8,
+          "lunarDay": 10,
+          "isLeapMonth": true
+        },
+        "cucNumber": 4,
+        "natalMenhBranch": "Thìn",
+        "classicalMajorQuanshu": {
+          "status": "BLOCKED",
+          "reason": "LEAP_MONTH_NATAL_CONVENTION_CONFLICT"
+        },
+        "modernMajorIztro": {
+          "branch": "Dần",
+          "branchId": 3,
+          "decadeStem": "Mậu",
+          "decadeStartAge": 24,
+          "decadeEndAge": 33
+        },
+        "modernMinorBranch": "Mùi",
+        "luuThaiTueQuanshu": {
+          "status": "SUPPORTED",
+          "branch": "Tị",
+          "functionId": "phu_mau",
+          "publicRelease": "withheld"
+        },
+        "dauQuanNatalVsAnnualBoundary": {
+          "natalBranchId": 10,
+          "annualBranchId": 4,
+          "coincides": false,
+          "resolution": "UNRESOLVED",
+          "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL"
+        },
+        "d3DecadeTuHoaGateStatus": "UNRESOLVED",
+        "d3DecadeTuHoaGateReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "lifeEventPredictionsEmitted": 0
+      }
+    ],
+    "calendarUncertaintyWitness2117": {
+      "date": {
+        "day": 1,
+        "month": 2,
+        "year": 2117
+      },
+      "isB3LunarYearUncertain": true,
+      "convertB3Certainty": "BOUNDARY_UNCERTAIN",
+      "phiTinhStatus": "UNRESOLVED",
+      "phiTinhReason": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+      "luuThaiTueStatus": "UNRESOLVED",
+      "luuThaiTueReason": "CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+    },
+    "proofReceiptSha256": "9a52b34c7d12d1a311a393f756f74bb9a96e983e3f36433708957a327e5fe7da"
+  },
+  "packageSha256": "42def6b6e8f6d4ae9fc4de87bb3452db4b473bb1d2bb04af89de4cbf8ed03d5d"
+}
