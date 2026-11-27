@@ -7075,7 +7075,7 @@
           ],
           "candidateEditorialSha256": "028e7ea140a8238735bce4ae6a4c02a974a7c23a9559b6fc2a682ebed1db6fc0",
           "candidatePublicContentSha256": "104130f84eac923c267164850704a7028588ef48831c01a2020e42ba312e2966",
-          "candidateContentSha256": "3d721ad91ccc39773bc5a0fe13d83e94942dea8a8c82dba379b58cdb55724582",
+          "candidateContentSha256": "876e8d06a5274588a05f135025b1f3f2c47a600637c91dc142e74fc463e3f8b8",
           "stagedRevisionPreview": {
             "starId": "v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ",
             "baseDigest": "c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d",
@@ -7084,7 +7084,21 @@
               "kind": "post_release_correction",
               "findingId": "UNASSIGNED_ANTI1_POST_V3_QA_26"
             },
-            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision."
+            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision.",
+            "preservedAddedSourceRefs": [
+              {
+                "id": "J2-604",
+                "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+                "startLine": 604,
+                "endLine": 604,
+                "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+                "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+                "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+                "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED"
+              }
+            ]
           }
         },
         "candidateVerification": {
@@ -7117,7 +7131,7 @@
           "scoring": "NONE",
           "netting": false
         },
-        "proofReceiptSha256": "c8ae0de5945c0312cfff28c1a4aeda0e76365de96e771b2fdf8a977b3982c163"
+        "proofReceiptSha256": "ef71864ab2ea91558cc1da7a24d52fc0fab9c24fd7fa34bbf38c1b1a34ffe60c"
       },
       {
         "unitId": "P2:pha_quan:dien_trach:1",
@@ -22791,7 +22805,7 @@
           ],
           "candidateEditorialSha256": "f65f7af505a53dfe9e455fd4d806bfe7280a3b0a3a67a988bdd6eebab27635b4",
           "candidatePublicContentSha256": "66ac910596b6d3895b285b3f9dc1bc193edbd8536ed968a9c4180138b838d3f8",
-          "candidateContentSha256": "26fdca6b111ff353f80610f57165cb2f588ae67ae8d79331796ff4e378667184",
+          "candidateContentSha256": "662ad9c6c5a30a4237b4a1636221516bd065df17f47ab14c18b2f5741859eb7c",
           "stagedRevisionPreview": {
             "starId": "v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE",
             "baseDigest": "189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684",
@@ -22800,7 +22814,21 @@
               "kind": "post_release_correction",
               "findingId": "UNASSIGNED_ANTI1_POST_V3_QA_26"
             },
-            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision."
+            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision.",
+            "preservedAddedSourceRefs": [
+              {
+                "id": "J2-604",
+                "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+                "startLine": 604,
+                "endLine": 604,
+                "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+                "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+                "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+                "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED"
+              }
+            ]
           }
         },
         "candidateVerification": {
@@ -22833,7 +22861,7 @@
           "scoring": "NONE",
           "netting": false
         },
-        "proofReceiptSha256": "125889c44fd0e339297f4bd9aa74869fe65336ac33a9903d7372f18a764f8e47"
+        "proofReceiptSha256": "d300ab08f6243a3dad858c5a8171057631e4b9c229e358126b1961c39885331f"
       },
       {
         "unitId": "P2:thien_phu:dien_trach:1",
@@ -27447,7 +27475,7 @@
           ],
           "candidateEditorialSha256": "bedd75ec109ae1a4de4b8e04f38089873f1581277a78a38682077f8e26bd9d29",
           "candidatePublicContentSha256": "feb1cbbad53694d231cb285c4dd99a845800dd3917ff15c87e9d02aaca66c5d6",
-          "candidateContentSha256": "c7905d85c884d7d51ddf26120dec78936f3f4361fd6f4ed1ba6ac69e790e8bbc",
+          "candidateContentSha256": "10da2836af5205a7b0cd0cadc6e648f42e2fa17bc0f40c0749ce33c5089d6335",
           "stagedRevisionPreview": {
             "starId": "v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox",
             "baseDigest": "b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e",
@@ -27456,7 +27484,21 @@
               "kind": "post_release_correction",
               "findingId": "UNASSIGNED_ANTI1_POST_V3_QA_26"
             },
-            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision."
+            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision.",
+            "preservedAddedSourceRefs": [
+              {
+                "id": "J2-604",
+                "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+                "startLine": 604,
+                "endLine": 604,
+                "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+                "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+                "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+                "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED"
+              }
+            ]
           }
         },
         "candidateVerification": {
@@ -27489,7 +27531,7 @@
           "scoring": "NONE",
           "netting": false
         },
-        "proofReceiptSha256": "84c956e5be200f13871a0d115272ed6e6b4d9589363aa4ac21b38f359b4df695"
+        "proofReceiptSha256": "7dca1563a17e68cf29246bf128e51af283cebd91bde5dc342d67132ac0fa5843"
       },
       {
         "unitId": "P2:thien_tuong:dien_trach:1",
@@ -38775,7 +38817,7 @@
           ],
           "candidateEditorialSha256": "ac634b9a14972f0594083f9a74066324e580c906be87819fabce4955d5f1097a",
           "candidatePublicContentSha256": "6b364c92db6ffced93c6917f2a795a80b1c2ed98674c76e6149f8bd6682f0600",
-          "candidateContentSha256": "c08f21a9c7e14b35b3787fb1b31b6b9d5365929bf6ca355dc75df0e506e7a57f",
+          "candidateContentSha256": "a33d44da726030d97207a46d7d08589cd223cba84be9f5d869488c27ccfd3850",
           "stagedRevisionPreview": {
             "starId": "v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ",
             "baseDigest": "d5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4",
@@ -38784,7 +38826,21 @@
               "kind": "post_release_correction",
               "findingId": "UNASSIGNED_ANTI1_POST_V3_QA_26"
             },
-            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision."
+            "rationale": "Staged Anti 2 Wave 24 baseline correction (assigned canonical QA ID by Anti 1 after V3-QA-26): add AST-accurate tam hợp non-evaluation disclosure and eliminate uncomputed opposite-palace suppression claim in exclusionVi while preserving classical citations and sourceRevision.",
+            "preservedAddedSourceRefs": [
+              {
+                "id": "J2-604",
+                "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+                "startLine": 604,
+                "endLine": 604,
+                "sha256": "fc3af239638eb0a3fd0b7d0ca7734b432325b2cf95fc7c0e88f425e31c81b12d",
+                "fullFileSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7",
+                "hashMethod": "LF_SPAN_NO_TERMINAL_LF",
+                "original": "專看刑殺守本宮無製化相生，必然絕祀。日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒。",
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED"
+              }
+            ]
           }
         },
         "candidateVerification": {
@@ -38817,10 +38873,10 @@
           "scoring": "NONE",
           "netting": false
         },
-        "proofReceiptSha256": "0c16e0ed01f7616b317777c1168e7d8e69d3c4ac066021ed32a2523b2461678c"
+        "proofReceiptSha256": "8a1ca99fc1f8c6f7212e54fbd0f63952f5aa4689771ca56ccf746c859b34f8a6"
       }
     ],
-    "proofReceiptSha256": "db2908ca737e94017bf83833f259cad113ad37e878adc7a2a3711415eea04f1f"
+    "proofReceiptSha256": "f954930f47bd5035736ceb2aa1a0af82d0ce258adfdd57451186b6b57246ec50"
   },
   "workstreamA08TerminologyAudit": {
     "auditScope": "All 75 baseline units across COHORT_A1..COHORT_A5",
@@ -40615,7 +40671,7 @@
             "predecessorContentDigest": "d5e99f3195b03738d77c9d0d0deb7221a591a0f490ffc4ec1436cd454a3838c4",
             "candidateEditorialSha256": "ac634b9a14972f0594083f9a74066324e580c906be87819fabce4955d5f1097a",
             "candidatePublicContentSha256": "6b364c92db6ffced93c6917f2a795a80b1c2ed98674c76e6149f8bd6682f0600",
-            "candidateContentSha256Preview": "c08f21a9c7e14b35b3787fb1b31b6b9d5365929bf6ca355dc75df0e506e7a57f",
+            "candidateContentSha256Preview": "a33d44da726030d97207a46d7d08589cd223cba84be9f5d869488c27ccfd3850",
             "servedUnderDecisions": [],
             "ownerDecisionPrerequisite": "none"
           }
@@ -40821,7 +40877,7 @@
             "predecessorContentDigest": "b369e5b12b822a3b76a5d02021b98c7bfab0e5a243d49b757f0342a0389f032e",
             "candidateEditorialSha256": "bedd75ec109ae1a4de4b8e04f38089873f1581277a78a38682077f8e26bd9d29",
             "candidatePublicContentSha256": "feb1cbbad53694d231cb285c4dd99a845800dd3917ff15c87e9d02aaca66c5d6",
-            "candidateContentSha256Preview": "c7905d85c884d7d51ddf26120dec78936f3f4361fd6f4ed1ba6ac69e790e8bbc",
+            "candidateContentSha256Preview": "10da2836af5205a7b0cd0cadc6e648f42e2fa17bc0f40c0749ce33c5089d6335",
             "servedUnderDecisions": [],
             "ownerDecisionPrerequisite": "none"
           }
@@ -41311,7 +41367,7 @@
             "predecessorContentDigest": "c62cde61d9685ad5de9ac373c8da928f287bacac5711badaba91e82a084d2a6d",
             "candidateEditorialSha256": "028e7ea140a8238735bce4ae6a4c02a974a7c23a9559b6fc2a682ebed1db6fc0",
             "candidatePublicContentSha256": "104130f84eac923c267164850704a7028588ef48831c01a2020e42ba312e2966",
-            "candidateContentSha256Preview": "3d721ad91ccc39773bc5a0fe13d83e94942dea8a8c82dba379b58cdb55724582",
+            "candidateContentSha256Preview": "876e8d06a5274588a05f135025b1f3f2c47a600637c91dc142e74fc463e3f8b8",
             "servedUnderDecisions": [],
             "ownerDecisionPrerequisite": "none"
           },
@@ -41444,7 +41500,7 @@
             "predecessorContentDigest": "189101be16e0352927056cdb9bf44b2cbcd2e030b422fd483c59f95696aa4684",
             "candidateEditorialSha256": "f65f7af505a53dfe9e455fd4d806bfe7280a3b0a3a67a988bdd6eebab27635b4",
             "candidatePublicContentSha256": "66ac910596b6d3895b285b3f9dc1bc193edbd8536ed968a9c4180138b838d3f8",
-            "candidateContentSha256Preview": "26fdca6b111ff353f80610f57165cb2f588ae67ae8d79331796ff4e378667184",
+            "candidateContentSha256Preview": "662ad9c6c5a30a4237b4a1636221516bd065df17f47ab14c18b2f5741859eb7c",
             "servedUnderDecisions": [],
             "ownerDecisionPrerequisite": "none"
           }
@@ -41473,7 +41529,7 @@
       "scoring": "NONE",
       "netting": false
     },
-    "proofReceiptSha256": "f4836f10171b840303f7708b5eff442f7e83d48f00b740fdae1c5f3a8fabdb92"
+    "proofReceiptSha256": "bdbfd3a744ca0794617aa1bcb60d6d3479a4e151e9239e82d24304df977b5bcc"
   },
-  "packageSha256": "391b1d99cb73ebdcced88f2e50a85ccfbfe9e284a08b39e4fd9427cd118dbe1d"
+  "packageSha256": "befa50a7c000d1bace487838874439dc6e76a2444604b78fdcf0bbff36eed2a7"
 }

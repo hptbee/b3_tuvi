@@ -15,7 +15,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { canonicalJson, RELEASE_POLICY } from '../../../../backend/src/knowledge/stars/starContent.js';
 import { readV3Inputs, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import {
+  EDITORIAL_FIELDS,
   digestOf,
+  exact,
   recordOf,
   rightsWordingIn,
   servedTexts,
@@ -240,6 +242,24 @@ function verifyChartWitness(unitRecord, witness, expectedResults, label) {
   assertCondition(result === witness.result && expectedResults.includes(result), `${label} expected ${expectedResults.join('/')} got ${result}`);
 }
 
+export function buildStagedCandidateRecord(baseRecord, stagedCandidate) {
+  const priorAdded = baseRecord.editorialDefinition.revision?.addedSourceRefs ?? [];
+  const rev = stagedCandidate.stagedRevisionPreview;
+  return recordOf(baseRecord.definition, {
+    candidateVersion: stagedCandidate.candidateVersion,
+    editorial: stagedCandidate.editorial,
+    sentenceMap: stagedCandidate.sentenceMap,
+    revision: {
+      revision: rev.revision,
+      baseDigest: rev.baseDigest,
+      motivatedBy: rev.motivatedBy,
+      rationale: rev.rationale,
+      ...(priorAdded.length ? { addedSourceRefs: priorAdded } : {}),
+    },
+    ...(baseRecord.editorialDefinition.servedUnder ? { servedUnder: baseRecord.editorialDefinition.servedUnder } : {}),
+  });
+}
+
 export function verifyWave24Editorial75Remediation() {
   const trackedFiles = [__filename, PACKAGE_JSON_PATH, README_PATH, AUDIT_MD_PATH, HANDOFF_MD_PATH];
   for (const fp of trackedFiles) {
@@ -365,24 +385,34 @@ export function verifyWave24Editorial75Remediation() {
 
     const candEd = item.stagedCandidate.editorial;
     assertCondition(validPublicEditorial(candEd), `${item.unitId} invalid public editorial`);
-    for (const entry of item.stagedCandidate.sentenceMap) {
-      assertCondition(entry.sha256 === digestOf(candEd[entry.field]), `${item.unitId} sentenceMap sha mismatch on ${entry.field}`);
+    const priorAdded = baseRecord.editorialDefinition.revision?.addedSourceRefs ?? [];
+    const citable = new Set([
+      ...baseRecord.definition.lineage.sourceRefs.map((s) => s.id),
+      ...priorAdded.map((s) => s.id),
+    ]);
+    const sMap = item.stagedCandidate.sentenceMap;
+    assertCondition(
+      Array.isArray(sMap) &&
+        sMap.length === EDITORIAL_FIELDS.length &&
+        new Set(sMap.map((m) => m.field)).size === EDITORIAL_FIELDS.length &&
+        sMap.every(
+          (m) =>
+            exact(m, ['field', 'sha256', 'sourceIds']) &&
+            EDITORIAL_FIELDS.includes(m.field) &&
+            m.sha256 === digestOf(candEd[m.field]) &&
+            Array.isArray(m.sourceIds) &&
+            m.sourceIds.every((id) => citable.has(id)),
+        ),
+      `${item.unitId} invalid sentenceMap or uncitable sourceIds`,
+    );
+    if (priorAdded.length) {
+      assertCondition(
+        JSON.stringify(item.stagedCandidate.stagedRevisionPreview.preservedAddedSourceRefs ?? []) === JSON.stringify(priorAdded),
+        `${item.unitId} stagedRevisionPreview.preservedAddedSourceRefs mismatch`,
+      );
     }
 
-    const rev = item.stagedCandidate.stagedRevisionPreview;
-    const nextEdDef = {
-      candidateVersion: item.stagedCandidate.candidateVersion,
-      editorial: candEd,
-      sentenceMap: item.stagedCandidate.sentenceMap,
-      revision: {
-        revision: rev.revision,
-        baseDigest: rev.baseDigest,
-        motivatedBy: rev.motivatedBy,
-        rationale: rev.rationale,
-      },
-      ...(baseRecord.editorialDefinition.servedUnder ? { servedUnder: baseRecord.editorialDefinition.servedUnder } : {}),
-    };
-    const candRec = recordOf(baseRecord.definition, nextEdDef);
+    const candRec = buildStagedCandidateRecord(baseRecord, item.stagedCandidate);
     assertCondition(candRec.sourceRevision === baseRecord.sourceRevision, `${item.unitId} sourceRevision mutated`);
     assertCondition(digestOf(candEd) === item.stagedCandidate.candidateEditorialSha256, `${item.unitId} candidateEditorialSha256 mismatch`);
     assertCondition(digestOf(candRec.publicContent) === item.stagedCandidate.candidatePublicContentSha256, `${item.unitId} candidatePublicContentSha256 mismatch`);

@@ -8,6 +8,7 @@ import {
   HANDOFF_MD_PATH,
   PACKAGE_JSON_PATH,
   README_PATH,
+  buildStagedCandidateRecord,
   evalPredicateAst,
   mainTrineDisclosureOf,
   pr968TrineDisclosureOf,
@@ -15,7 +16,7 @@ import {
   verifyWave24Editorial75Remediation,
 } from '../../docs/engineering/release-preparation/editorial-wave24-75-baseline-remediation/verify.mjs';
 import { readV3Inputs, V3_LIBRARY } from '../scripts/buildV3Release.mjs';
-import { recordOf } from '../src/knowledge/v3Release/v3Content.js';
+import { EDITORIAL_FIELDS, digestOf, exact } from '../src/knowledge/v3Release/v3Content.js';
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { adaptChartFacts } from '../src/knowledge/conditional/chartFacts.js';
 
@@ -84,21 +85,31 @@ describe('Anti 2 Wave 24 (A01-A10) — 75-Unit Baseline Trine & Opposite-Palace 
     const packet = JSON.parse(inputs.packet);
     const byStar = new Map(packet.records.map((r) => [r.starId, r]));
 
+    const preservedAddedUnits = [];
     for (const item of doc.workstreamA02ToA07Cohorts.records) {
       const base = byStar.get(item.starId);
-      const rev = item.stagedCandidate.stagedRevisionPreview;
-      const cand = recordOf(base.definition, {
-        candidateVersion: item.stagedCandidate.candidateVersion,
-        editorial: item.stagedCandidate.editorial,
-        sentenceMap: item.stagedCandidate.sentenceMap,
-        revision: {
-          revision: rev.revision,
-          baseDigest: rev.baseDigest,
-          motivatedBy: rev.motivatedBy,
-          rationale: rev.rationale,
-        },
-        ...(base.editorialDefinition.servedUnder ? { servedUnder: base.editorialDefinition.servedUnder } : {}),
-      });
+      const priorAdded = base.editorialDefinition.revision?.addedSourceRefs ?? [];
+      const citable = new Set([
+        ...base.definition.lineage.sourceRefs.map((s) => s.id),
+        ...priorAdded.map((s) => s.id),
+      ]);
+      const sMap = item.stagedCandidate.sentenceMap;
+      assert.equal(Array.isArray(sMap) && sMap.length === EDITORIAL_FIELDS.length, true, `${item.unitId} sentenceMap length`);
+      assert.equal(new Set(sMap.map((m) => m.field)).size, EDITORIAL_FIELDS.length, `${item.unitId} sentenceMap unique fields`);
+      for (const m of sMap) {
+        assert.equal(exact(m, ['field', 'sha256', 'sourceIds']), true, `${item.unitId} sentenceMap keys`);
+        assert.equal(EDITORIAL_FIELDS.includes(m.field), true, `${item.unitId} sentenceMap field`);
+        assert.equal(m.sha256, digestOf(item.stagedCandidate.editorial[m.field]), `${item.unitId} sentenceMap sha`);
+        assert.equal(Array.isArray(m.sourceIds) && m.sourceIds.every((id) => citable.has(id)), true, `${item.unitId} citable sourceIds`);
+      }
+
+      const cand = buildStagedCandidateRecord(base, item.stagedCandidate);
+      assert.equal(cand.contentDigest, item.stagedCandidate.candidateContentSha256, `${item.unitId} contentDigest match`);
+      if (priorAdded.length) {
+        assert.deepEqual(cand.editorialDefinition.revision.addedSourceRefs, priorAdded);
+        preservedAddedUnits.push(item.unitId);
+      }
+
       const vMain = mainTrineDisclosureOf(cand);
       const vPr968 = pr968TrineDisclosureOf(cand);
       assert.ok(vMain && vMain.opposite && vMain.trine, `${item.unitId} must pass main trine disclosure`);
@@ -106,6 +117,12 @@ describe('Anti 2 Wave 24 (A01-A10) — 75-Unit Baseline Trine & Opposite-Palace 
       assert.deepEqual(trineFindingsWith([cand], [], mainTrineDisclosureOf), { hard: [], offenders: [], newOffenders: [] });
       assert.deepEqual(trineFindingsWith([cand], [], pr968TrineDisclosureOf), { hard: [], offenders: [], newOffenders: [] });
     }
+    assert.deepEqual(preservedAddedUnits.sort(), [
+      'P2:liem_trinh:tu_tuc:1',
+      'P2:thien_luong:tu_tuc:1',
+      'P2:thien_phu:tu_tuc:1',
+      'P2:vu_khuc:tu_tuc:1',
+    ]);
 
     // Re-verify one dual-disclosure witness directly via evalPredicateAst
     const phaQuanWitness = doc.workstreamA09SimulationAndWitnesses.evalPredicateAstWitnesses.find(

@@ -1,7 +1,7 @@
 # Workstream A10 — Anti 1 `post_release_correction` Handoff (`75` Baseline Units)
 
 > **Canonical Package:** [`wave24-editorial-75-baseline-remediation.v1.json`](wave24-editorial-75-baseline-remediation.v1.json)
-> **Pinned `packageSha256`:** `391b1d99cb73ebdcced88f2e50a85ccfbfe9e284a08b39e4fd9427cd118dbe1d`
+> **Pinned `packageSha256`:** `befa50a7c000d1bace487838874439dc6e76a2444604b78fdcf0bbff36eed2a7`
 > **Governance Lock:** `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `registeredInV3Release: false` | `interpretationAllowed: false` | `publicExposure: false` | `promotedToCatalog: false` | `runtimeActivated: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `isPermissionToPublish: false` | `claimedReleasedDelta: 0` | `sourceAuthentication: "UNRESOLVED"` | `rights: "UNRESOLVED"` | `expertVerified: false` | `winnerProfileId: null` | `decisionOutcome: "AI_NO_DECISION"` | `definiteFutureEventPredictionsAllowed: false` | `scoring: "NONE"` | `netting: false`.
 
 ---
