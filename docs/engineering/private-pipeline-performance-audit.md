@@ -29,7 +29,9 @@ Forced-GC heap samples in bytes after warm-up and each measured cohort were: who
 
 Complete JSON output SHA-256 matched all seven baseline/main cases for whole-chart and temporal workloads. All seven auditor output hashes differed; subsequent main changes mean this comparison alone does not attribute the difference to #961. Do not claim full digest parity. The test also independently compares current pipeline layer/result digests with the pre-optimization sorted-JSON hash algorithm.
 
-## Anti 1 handoff: context reuse
+## Historical Anti 1 handoff: context reuse
+
+PR #983 (`556ab2da`) subsequently fixed the context-reuse defects described below. The three regression cases in this PR now run as required tests rather than TODOs. The M6/M7 report reconciliation remains separate.
 
 `backend/private/phiTinh/temporalAndThreePlate.js` has three reproducible failures in its exported context-taking API. Severity is unclassified pending an assessment of whether reuse is supported; ordinary pipeline entry points construct call-scoped contexts, and cross-request leakage is not established.
 
@@ -37,7 +39,7 @@ Complete JSON output SHA-256 matched all seven baseline/main cases for whole-cha
 2. `resolveCtxNatal` does not bind its cached natal result to birth input. Reuse a context for that birth, then change the birth year to 1991: the old digest `05e2a1f295a61205cbd8a1ada64521830fc2fd888ce6b42574e299631ebf7525` and age 37 persist; fresh evaluation yields `8087be700324a6cb64ce1b084c48d21844fb9338e45daec912b1af77448717fd` and age 36.
 3. A date with matching day/month/year and an extra property bypasses validation on a cache hit: reused context returns success; fresh evaluation returns `INVALID_VIEW_DATE`.
 
-The three executable TODO cases in the test file are minimal regression specifications. Node reports these as TODO even when assertions fail; remove TODO markers once fixed so they enforce the corrected behavior. Consider binding the context to validated chart/date inputs or invalidating all dependent entries and revalidating each new input. The suite is not registered in `backend/scripts/runTests.mjs`, which is in PR #963's active scope; Anti 1 should register it after coordinating that overlap. No runtime files are changed here.
+The three cases in the test file are enforced regression specifications. Consider binding the context to validated chart/date inputs or invalidating all dependent entries and revalidating each new input. The suite is not registered in `backend/scripts/runTests.mjs`, which is in PR #963's active scope; Anti 1 should register it after coordinating that overlap. No runtime files are changed here.
 
 
 ## Existing consistency validation failure

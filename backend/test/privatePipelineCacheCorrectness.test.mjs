@@ -96,10 +96,8 @@ test('independent asynchronous audits match sequential audits and retain private
   }
 });
 
-// The following tests are executable known-defect specifications, not passing regression claims.
-// Each TODO executes and shows the failing comparison. Remove the TODO marker after the owning team fixes the defect,
-// so the assertion becomes a required regression gate.
-test('context must not reuse a prior query year', { todo: 'Anti 1 handoff: date-dependent cached entries are not invalidated' }, () => {
+// Context-reuse regressions fixed by PR #983 remain enforced below.
+test('context must not reuse a prior query year', () => {
   const context = createTemporalEvalContext();
   evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, dateA, undefined, context);
   const actual = evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, dateB, undefined, context);
@@ -107,7 +105,7 @@ test('context must not reuse a prior query year', { todo: 'Anti 1 handoff: date-
   assert.equal(actual.viewingLunarYear, expected.viewingLunarYear);
 });
 
-test('context must not reuse a prior natal input', { todo: 'Anti 1 handoff: natal cache is not bound to the supplied input' }, () => {
+test('context must not reuse a prior natal input', () => {
   const context = createTemporalEvalContext();
   evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, dateA, undefined, context);
   const actual = evaluateTieuVanAndLuuTinhOverlayWithContext(birthB, dateA, undefined, context);
@@ -115,7 +113,7 @@ test('context must not reuse a prior natal input', { todo: 'Anti 1 handoff: nata
   assert.equal(actual.chartDigest, expected.chartDigest);
 });
 
-test('cached date must not bypass validation of new input', { todo: 'Anti 1 handoff: matching date fields bypass date validation' }, () => {
+test('cached date must not bypass validation of new input', () => {
   const context = createTemporalEvalContext();
   evaluateTieuVanAndLuuTinhOverlayWithContext(birthA, dateA, undefined, context);
   const invalid = { ...dateA, extra: true };
