@@ -1,6 +1,16 @@
 # Tử Vi frontend chart integration
 
-**Status:** frontend handoff for the chart page (`/la-so`). It records which public API fields the UI shows, which it deliberately does not show, and the API changes the frontend would need for the remaining features. It changes no backend contract, and no roadmap status.
+## Current frontend behavior
+
+The `/la-so` journey starts with a Gregorian birth form. A new form has empty required fields; incomplete older links retain their existing defaults only for explicit confirmation. The submitted birth data and server-cast chart stay associated while edits remain a draft. The frontend does not calculate a replacement chart.
+
+`TuViWorkspace` presents the chart before chart-wide readings. Its skip link moves keyboard focus to the readings heading. The canonical twelve-palace board and its focused and continuous-reading modes use the same chart data. A palace selection opens a contextual inspector: on screens below 1200px it uses a bottom sheet, and at 1200px and above a side panel; the star inspector has its own layout. Escape closes the inspector and returns focus to the originating control when available. Tứ Hóa source-star markers also have an accessible description.
+
+`useChartReadings` requests the public V3 chart-reading projection from `POST /api/released-interpretations/v3/chart` for the committed birth input; the selection client uses `POST /api/released-interpretations/v3`. Normalizers validate the returned public contracts. The chart-wide view lists released star readings matching the function palace being read; the star inspector shows released readings matching both the selected star and its function palace. Missing, uncertain or unavailable content has an appropriate neutral state; it is not replaced with general star knowledge. General star knowledge remains optional and collapsed. Internal preview components retain their build and mode guards. Structural formation or time placement does not itself authorize interpretation prose.
+
+## Historical handoff
+
+The material below is an earlier handoff snapshot, retained for context rather than as a current feature inventory or API roadmap. In particular, its statements that no interpretation text is displayed and that a future release contract is needed predate the V3 public reading flow described above. Historical proposals do not authorize backend, domain or release changes.
 
 ## Data flow
 
