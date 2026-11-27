@@ -24,14 +24,15 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-it('keeps committed uncertainty in birth summary, chart and reading while drafts and analysis cannot replace it', async () => {
+it('keeps committed uncertainty in chart and reading while drafts and analysis cannot replace it', async () => {
   const user = userEvent.setup();
   const view = start();
   await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
-  const summary = view.container.querySelector('.birth-calendar-summary');
+  expect(view.container.querySelector('.birth-calendar-summary')).toBeNull();
   const notice = view.container.querySelector('.chart-view > .calendar-notice');
   const center = view.container.querySelector('.center-info .calendar-notice');
-  for (const node of [summary, notice, center]) expect(node.querySelector('[data-calendar-status]') || node).toHaveAttribute('data-calendar-status', 'uncertain');
+  for (const node of [notice, center]) expect(node).toHaveAttribute('data-calendar-status', 'uncertain');
+  expect(view.container.querySelectorAll('.calendar-notice')).toHaveLength(2);
   expect(notice).toHaveTextContent('Ngày âm lịch này nằm gần thời điểm chuyển tháng.');
   await openViewOptions(user);
   await user.click(screen.getByRole('button', { name: 'Đọc liên tục' }));
@@ -57,7 +58,7 @@ it('replaces all chart metadata only when a new submitted chart succeeds', async
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Ngày' }), { target: { value: '8' } });
   await user.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
   await waitFor(() => expect(view.container.querySelector('.chart-view > .calendar-notice')).toHaveAttribute('data-calendar-status', 'computed'));
-  expect(view.container.querySelector('.birth-calendar-summary .calendar-notice')).toHaveAttribute('data-calendar-status', 'computed');
+  expect(view.container.querySelector('.birth-calendar-summary')).toBeNull();
   expect(view.container.querySelector('.center-info .calendar-notice')).toHaveAttribute('data-calendar-status', 'computed');
 });
 
