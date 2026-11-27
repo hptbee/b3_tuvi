@@ -23,7 +23,7 @@ test('opening a palace on tablets keeps the full chart frame usable', async ({ p
   }
 });
 
-test('chart inspectors retain space on tablet and desktop without changing star layout', async ({ page }) => {
+test('chart inspectors retain space on tablet and desktop', async ({ page }) => {
   for (const width of [768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(chartUrl);
@@ -44,13 +44,36 @@ test('chart inspectors retain space on tablet and desktop without changing star 
     } else {
       expect(await layout.evaluate(node => parseFloat(getComputedStyle(node).marginRight))).toBeGreaterThan(0);
     }
-    await inspector.evaluate(node => node.classList.replace('chart-inspector--chart', 'chart-inspector--star'));
-    expect(await layout.evaluate(node => parseFloat(getComputedStyle(node).marginRight))).toBe(0);
-    expect(await chart.evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBe(0);
-    expect((await inspector.boundingBox()).width).toBeLessThan(width);
+
   }
 });
 
+test('star inspector keeps the chart usable and restores focus across screen sizes', async ({ page }) => {
+  for (const width of [768, 1024, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    const origin = page.locator('.major-star:visible').first();
+    await origin.click();
+    const inspector = page.locator('.chart-inspector--star');
+    await expect(inspector).toBeVisible();
+    const panel = await inspector.boundingBox();
+    const frame = page.locator('.chart-scroll');
+    expect(await frame.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width < 1200) {
+      expect(panel.x).toBe(0);
+      expect(panel.width).toBe(width);
+      expect(await page.locator('.tuvi-chart').evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeGreaterThan(500);
+    } else {
+      const board = await frame.boundingBox();
+      expect(board.x + board.width).toBeLessThanOrEqual(panel.x + 1);
+      expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+    }
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+    await expect(origin).toBeFocused();
+  }
+});
 test('wide chart center uses space without losing facts or changing print layout', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 900 });
   await page.goto(`${chartUrl}&name=${encodeURIComponent('Nguyễn Thị Thanh Hương')}`);
