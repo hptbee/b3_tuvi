@@ -158,6 +158,7 @@ const ALLOWED_BRIDGE_OPTION_KEYS = Object.freeze(new Set([
     'm6RuntimeHandle',
     'releasedSynthesis',
     'multiPlateObservation',
+    'includeWave24Reconciliation',
     'schoolProfileId',
     'authorityCapability',
     'authority',
@@ -473,6 +474,13 @@ function extractBridgeOptions(rawOptions) {
                 return { ok: false, reasonCode: 'INVALID_OPTIONS' };
             }
             multiPlateObservation = value;
+        } else if (key === 'includeWave24Reconciliation') {
+            if (prop.value !== undefined && typeof prop.value !== 'boolean') {
+                return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+            }
+            if (prop.value === true) {
+                hubOptions.includeWave24Reconciliation = true;
+            }
         } else if (
             key === 'schoolProfileId'
             || key === 'authorityCapability'
@@ -1250,7 +1258,12 @@ function evaluateExtendedWave4Structural(chart, hubResult, schoolProfileId) {
     // and Lục Bân Triệu vs Vương Đình Chi 6-state formation conditions across all 12 palaces.
     const starSystems = hubResult.sections?.trungChau60?.data?.starSystems ?? evaluateAll12PalaceStarSystems(chart);
     const orbit = hubResult.sections?.trungChau60?.data?.orbit ?? identifyChartOrbit(chart);
-    const extendedFormations = hubResult.sections?.trungChau60?.data?.extendedFormations ?? evaluateAllPrivateExtendedFormations(chart);
+    let extendedFormations = hubResult.sections?.trungChau60?.data?.extendedFormations;
+    if (!extendedFormations) {
+        const rawExt = evaluateAllPrivateExtendedFormations(chart);
+        const { wave24SplitSubFormations: _w24Split, ...legacyExt } = rawExt;
+        extendedFormations = deepFreeze(legacyExt);
+    }
     const vcdVirtual = compareAll12PalacesVcdVirtual(chart);
 
     const trungChauFormationStatesByPalace = {};
