@@ -45,14 +45,33 @@ describe('birth input and result flow', () => {
     expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveValue('An');
     expect(fetch).not.toHaveBeenCalled();
   });
-  it.each([[31, 2, 2000], [29, 2, 1900], [31, 4, 1990], [1, 1, 1199], [1, 1, 2200]])('rejects invalid Gregorian input %s/%s/%s before requesting', async (day, month, year) => {
+  it.each([[31, 2, 2000, 'Ngày'], [29, 2, 1900, 'Năm'], [31, 4, 1990, 'Ngày'], [1, 1, 1199, 'Năm'], [1, 1, 2200, 'Năm']])('rejects invalid Gregorian input %s/%s/%s before requesting', async (day, month, year, invalidField) => {
     start();
     fillDate(day, month, year);
     fillBirthOptions();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getByRole('alert')).toHaveFocus();
-    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveAttribute('aria-describedby', 'birth-date-hint birth-validation');
+    for (const field of ['Ngày', 'Tháng', 'Năm']) {
+      expect(screen.getByRole('spinbutton', { name: field })).toHaveAttribute('aria-describedby',
+        field === invalidField ? 'birth-date-hint birth-validation' : 'birth-date-hint');
+    }
+    expect(screen.getByRole('textbox', { name: /Họ và tên/ })).not.toHaveAttribute('aria-describedby');
+  });
+  it.each([
+    ['Giờ sinh', 'birth-hour-hint', 'Giới tính', 'birth-gender-hint'],
+    ['Giới tính', 'birth-gender-hint', 'Giờ sinh', 'birth-hour-hint']
+  ])('associates a missing %s error only with that field', async (missing, hint, other, otherHint) => {
+    start();
+    fillDate(1, 1, 1990);
+    if (missing === 'Giới tính') fireEvent.change(screen.getByRole('combobox', { name: 'Giờ sinh' }), { target: { value: '1' } });
+    await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+    expect(screen.getByRole('alert')).toHaveFocus();
+    expect(screen.getByRole('combobox', { name: missing })).toHaveAttribute('aria-describedby', `${hint} birth-validation`);
+    expect(screen.getByRole('combobox', { name: other })).toHaveAttribute('aria-describedby', otherHint);
+    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveAttribute('aria-describedby', 'birth-date-hint');
+    expect(screen.getByRole('textbox', { name: /Họ và tên/ })).not.toHaveAttribute('aria-describedby');
+    expect(fetch).not.toHaveBeenCalled();
   });
   it.each([[1, 1, 1960], [29, 2, 2000], [29, 2, 1960], [31, 12, 2199]])('accepts supported Gregorian boundaries %s/%s/%s unchanged', async (day, month, year) => {
     start();
