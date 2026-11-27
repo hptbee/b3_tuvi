@@ -3373,9 +3373,9 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         }
 
         if (coHostPalace) {
-            const s = coHostPalace.stars.map((x) => x.starId);
-            const isNgoTuat = ['Ngọ', 'Tuất'].includes(coHostPalace.branchName);
-            const hasKinhDa = s.includes('kinh_duong') || s.includes('da_la');
+            const coHostTptc = getTptcStarIds(chart, coHostPalace.functionId);
+            const isNgoTuat = [7, 11].includes(Number(coHostPalace.branchId)) || ['Ngọ', 'Tuất'].includes(coHostPalace.branchName);
+            const hasKinhDa = coHostTptc.includes('kinh_duong') || coHostTptc.includes('da_la');
             const palaceState = (isNgoTuat && hasKinhDa) ? 'PHA_CACH' : 'DAC_CACH';
             rawByProfile.NAM_PHAI_W1 = palaceState;
             rawByProfile.LUC_BAN_TRIEU = coHostPalace.functionId === 'menh' ? palaceState : 'KHONG_THANH_CACH';

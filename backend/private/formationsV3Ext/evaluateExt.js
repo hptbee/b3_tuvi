@@ -906,7 +906,7 @@ function evaluateTreeInternal(tree, extChartEnv, assignment, leafGates, temporal
  * Fails closed on malformed ASTs, unprepared/forged chart handles, and spoofed caller authority flags.
  */
 export function evaluateTreeV3Ext(tree, chartOrHandle, options = {}) {
-    const safeTree = guardSafePlainData(tree, { maxDepth: 16, maxNodes: 256 });
+    const safeTree = guardSafePlainData(tree, { maxDepth: 24, maxNodes: 2048 });
     if (!safeTree.ok || !safeTree.value || typeof safeTree.value !== 'object' || Array.isArray(safeTree.value)) {
         return deepFreeze({
             status: U,
