@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useId } from 'react';
 import { getStarColor } from '../engine/constants';
 import { brightnessProvenance } from '../tuvi/brightnessProvenance';
 
@@ -26,6 +26,7 @@ const RELATION_LABEL = { tamHop: 'Tam hợp', xungChieu: 'Xung chiếu', giap: '
  */
 function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = false, selectedStar = null, focused = false,
     overlays = [], relation = null, formationStars = null, tuHoaBySource = null, timeFocused = false }) {
+    const descriptionId = useId();
     if (!palace) return <div className={`palace-box empty pos-${position}`} />;
 
     const { id, cungName, canChi, branchName, stars, trangSinh, daiHan, thang, isTuan, isTriet, isMenh, isThan } = palace;
@@ -33,6 +34,7 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
     const inFormation = Boolean(formationStars);
     const starButton = star => {
         const hoa = tuHoaBySource?.[star.starId] || tuHoaBySource?.[star.name];
+        const hoaDescriptionId = `${descriptionId}-${stars.indexOf(star)}`;
         const classes = [
             star.list === 'major' ? 'major-star' : 'minor-star', 'clickable',
             star.tuHoaShort ? 'tu-hoa-star' : '',
@@ -46,12 +48,13 @@ function PalaceBox({ palace, position, onStarClick, onPalaceClick, selected = fa
                 type="button"
                 className={classes}
                 aria-pressed={selectedStar === star.key}
+                aria-describedby={hoa ? hoaDescriptionId : undefined}
                 style={{ color: chartStarColor(star.displayName) }}
                 onClick={() => onStarClick?.(id, star.key)}
                 title={brightnessProvenance(star) ? `Độ sáng ${brightnessProvenance(star)}` : undefined}
             >
                 {starLabel(star.displayName)}
-                {hoa && <span className="tu-hoa-badge" aria-hidden="true">{hoa}</span>}
+                {hoa && <><span className="tu-hoa-badge" aria-hidden="true">{hoa}</span><span id={hoaDescriptionId} className="visually-hidden" aria-hidden="true">Hóa {hoa}</span></>}
             </button>
         );
     };
