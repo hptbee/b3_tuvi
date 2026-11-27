@@ -285,22 +285,35 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // palaceSuccessors.js (#530, palace same-ID source successors) reads only P2_REACHABLE_DECISION_KEYS from the pure contracts.js data
     // to refuse a successor blocked on a non-P2 key (e.g. MDC-D1-D6/1#D1); it activates nothing (domainContractBatch.js decides that).
     const PSUCC = 'backend/src/knowledge/semantics/interpretationV3/palaceSuccessors.js';
-    // releasedSynthesis.js reads pure contract key constants (DK, P2BR_DN_PALACES) from contracts.js; no authority code.
+    // releasedSynthesis.js & releasedSynthesisSections.js read pure contract key constants from contracts.js; no authority code.
     const SYNTH = 'backend/src/interpretation/releasedSynthesis.js';
+    const SYNTH_SEC = 'backend/src/interpretation/releasedSynthesisSections.js';
     // temporalEvaluation.js (#728 Layer 3) queries pure d7ConventionAdoption from d7Temporal.js; no authority code.
     const TEMPORAL = 'backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
     // p3FormationPilotReadiness.js (#769) imports only pure contracts.js data, d245Authority, and pure D-2 eligibility/digest helpers; no authority loader.
     const P3PILOT = 'backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
-    assert.deepEqual(importers.sort(), [APP, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, TEMPORAL].sort());
-    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js']])
+    // Unrouted autonomousAuthority/* reads pure contracts.js constants and non-minter authorityV2.js constants/parsers only.
+    const AUTH_ADAPTERS = 'backend/src/knowledge/semantics/autonomousAuthority/adapters.js';
+    const AUTH_EXEC = 'backend/src/knowledge/semantics/autonomousAuthority/executor.js';
+    const AUTH_POLICY = 'backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js';
+    const AUTH_SCHEMA = 'backend/src/knowledge/semantics/autonomousAuthority/schema.js';
+    assert.deepEqual(importers.sort(), [APP, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA, BATCH, INPUTS, P2ENC, P3PILOT, PSUCC, RUNTIME, SYNTH, SYNTH_SEC, TEMPORAL].sort());
+    for (const [f, only] of [[INPUTS, '../semantics/domainContracts/contracts.js'], [P2ENC, '../domainContracts/contracts.js'], [PSUCC, '../domainContracts/contracts.js'], [SYNTH, '../knowledge/semantics/domainContracts/contracts.js'], [SYNTH_SEC, '../knowledge/semantics/domainContracts/contracts.js'], [TEMPORAL, '../domainContracts/d7Temporal.js'], [AUTH_SCHEMA, '../domainContracts/contracts.js']])
         assert.deepEqual([...readFileSync(join(root, f), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]), [only], f);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
         ['../domainContracts/contracts.js', '../domainContracts/d245Contracts.js', '../domainContracts/d2FormationAuthority.js'], P3PILOT);
-    // Exact named binding for the successor, synthesis, temporal and P3 pilot edges, so widening them is a test change, not a silent one.
+    assert.deepEqual([...readFileSync(join(root, AUTH_EXEC), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../domainContracts/authorityV2.js', '../domainContracts/contracts.js'], AUTH_EXEC);
+    assert.deepEqual([...readFileSync(join(root, AUTH_POLICY), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].map((m) => m[1]),
+        ['../domainContracts/authorityV2.js', '../domainContracts/contracts.js'], AUTH_POLICY);
+    assert.equal([...readFileSync(join(root, AUTH_ADAPTERS), 'utf8').matchAll(/from\s+['"]([^'"]*domainContracts\/[^'"]*)['"]/g)].length, 0, AUTH_ADAPTERS);
+    // Exact named binding for the successor, synthesis, temporal, P3 pilot and unrouted autonomousAuthority edges.
     assert.deepEqual([...readFileSync(join(root, PSUCC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['P2_REACHABLE_DECISION_KEYS'], PSUCC);
     assert.deepEqual([...readFileSync(join(root, SYNTH), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
         ['DK, P2BR_DN_PALACES'], SYNTH);
+    assert.deepEqual([...readFileSync(join(root, SYNTH_SEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
+        ['DK'], SYNTH_SEC);
     assert.deepEqual([...readFileSync(join(root, TEMPORAL), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d7Temporal\.js['"]/g)].map((m) => m[1].trim()),
         ['d7ConventionAdoption'], TEMPORAL);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/contracts\.js['"]/g)].map((m) => m[1].trim()),
@@ -309,7 +322,16 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
         ['d245Authority'], P3PILOT);
     assert.deepEqual([...readFileSync(join(root, P3PILOT), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].trim()),
         ['applyD2Policy, d2UnitEligibility, definitionDigestV1'], P3PILOT);
-    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, SYNTH, TEMPORAL]) assert.ok(!/domainContracts\/(authority|loadAuthority|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    assert.deepEqual([...readFileSync(join(root, AUTH_EXEC), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authorityV2\.js['"]/g)].map((m) => m[1].trim()),
+        ['V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH'], AUTH_EXEC);
+    assert.deepEqual([...readFileSync(join(root, AUTH_POLICY), 'utf8').matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*domainContracts\/authorityV2\.js['"]/g)].map((m) => m[1].trim()),
+        ['V2_GENESIS_SHA256, parseV2Genesis, parseV2ScopeExtension'], AUTH_POLICY);
+    for (const f of [INPUTS, P2ENC, P3PILOT, PSUCC, SYNTH, SYNTH_SEC, TEMPORAL, AUTH_ADAPTERS, AUTH_EXEC, AUTH_POLICY, AUTH_SCHEMA]) assert.ok(!/domainContracts\/(authority|loadAuthority|loadAuthorityV2|authorityCombined|simulation|delegatedDecision)\.js/.test(readFileSync(join(root, f), 'utf8')), `${f} takes no authority code`);
+    // Neither routes, app.js, nor server.js may import autonomousAuthority/.
+    for (const f of files) {
+        const r = rel(f);
+        if (!r.startsWith('backend/src/knowledge/semantics/autonomousAuthority/')) assert.ok(!/autonomousAuthority/.test(readFileSync(f, 'utf8')), `${r} references autonomousAuthority`);
+    }
     const code = (f) => readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
     // The runtime also takes the AUTHORITY_V2 lane (#548, switched on at the reviewed V3_DOMAIN_AUTHORITY_V2_BASE): only the v2 loader and the
     // combiner, never authorityV2.js internals, the trusted-base registry (whose minter only scripts/trust/authority-v2-adapter.mjs claims)
@@ -332,15 +354,15 @@ test('production reachability: exactly the reviewed edges reach the domain-contr
     // The same count on the raw text: comment stripping is a regex, so a string holding '//' or '/*' could hide code from code(); the
     // raw text has nowhere to hide it (a comment naming import( would only make this stricter).
     assert.equal([...readFileSync(join(root, RUNTIME), 'utf8').matchAll(/\bimport\s*\(/g)].length, 2, 'no other dynamic import in the runtime (raw text)');
-    // No production module outside domainContracts/ names a minter or the v2 trusted-base registry (the adapter claims the v2 minter at
-    // import; authorityCombined.js claims the combined minter; simulation.js claims the simulation minter).
-    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && /__claim[A-Za-z]*Minter|trustedBaseV2Registry|authorityV2\.js/.test(code(f))).map(rel), [],
+    // No production module outside domainContracts/ names a minter or the v2 trusted-base registry (unrouted autonomousAuthority/{executor,policyEngine}.js are exempted ONLY for non-minter authorityV2.js constants/parsers checked above).
+    const AUTH_V2_EXEMPT = new Set([AUTH_EXEC, AUTH_POLICY]);
+    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && (/__claim[A-Za-z]*Minter|trustedBaseV2Registry/.test(code(f)) || (!AUTH_V2_EXEMPT.has(rel(f)) && /authorityV2\.js/.test(code(f))))).map(rel), [],
         'no production module outside domainContracts/ reaches a minter, the v2 registry or the v2 internals');
     // Raw-text variant (nothing stripped): a minter or registry name anywhere, or authorityV2.js as a quoted module specifier (matched
     // case-insensitively: a case-folding file system such as Windows/macOS resolves 'AuthorityV2.JS' to the same module). A prose
     // mention of authorityV2.js in a comment (v3Inputs.js documents the v2 citation identity) is not a specifier and stays allowed.
     const raw = (f) => readFileSync(f, 'utf8');
-    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && (/__claim[A-Za-z]*Minter|trustedBaseV2Registry/.test(raw(f)) || /['"`](?:[^'"`\n]*[/\\])?authorityV2\.[cm]?js['"`]/i.test(raw(f)))).map(rel), [],
+    assert.deepEqual(files.filter((f) => !rel(f).startsWith(DC) && (/__claim[A-Za-z]*Minter|trustedBaseV2Registry/.test(raw(f)) || (!AUTH_V2_EXEMPT.has(rel(f)) && /['"`](?:[^'"`\n]*[/\\])?authorityV2\.[cm]?js['"`]/i.test(raw(f))))).map(rel), [],
         'no production module outside domainContracts/ names a minter, the v2 registry or the v2 internals (raw text)');
     // Within domainContracts/, the v2 registry is imported only by authorityV2.js, and only for the membership check (never the minter).
     assert.deepEqual(walk(join(src, 'knowledge/semantics/domainContracts')).filter((f) => /trustedBaseV2Registry/.test(code(f)) && !/trustedBaseV2Registry\.js$/.test(f)).map(rel),
