@@ -5,6 +5,24 @@ import path from 'node:path';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
+test('opening a palace on tablets keeps the full chart frame usable', async ({ page }) => {
+  for (const width of [768, 1024, 1199, 1200]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    const origin = page.locator('.cung-name-group:visible').first();
+    await origin.click();
+    const inspector = page.getByRole('dialog');
+    await expect(inspector).toBeVisible();
+    await expect(inspector.getByRole('button', { name: 'Đóng thông tin' })).toBeInViewport();
+    const frame = page.locator('.chart-scroll');
+    expect(await frame.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+    await expect(origin).toBeFocused();
+  }
+});
+
 // Browser-only layout/print/download regressions; not domain reference fixtures.
 test('focused and traditional charts fit realistic phone/tablet/desktop layouts', async ({ page }) => {
   for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
