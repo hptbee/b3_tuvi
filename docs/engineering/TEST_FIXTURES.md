@@ -751,6 +751,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `phiTinhLaiNhan.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `phiTinhWave12CrossSchool.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `phiTinhWave14Hardening.test.mjs`: Property/invariant or adversarial fixture
+- `privatePipelineCacheCorrectness.test.mjs`: Property/invariant or adversarial fixture: Private-pipeline temporal-context cache correctness, in-place birth/viewDate mutation isolation, strict pre-cache input validation, seeded-context checks, and concurrent Promise.all parity against uncached baselines (PR #976 / PR #983).
 - `releasedSynthesis.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Private released-unit synthesis (docs/engineering/M6_RELEASED_SYNTHESIS.md). Uses an injected fake runtime so no release
 - `releasedSynthesisSections.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Increment 2 of the private released-unit synthesis (docs/engineering/M6_RELEASED_SYNTHESIS.md): chart-wide dedup and cro
 - `releasedSynthesisWave5.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 5 Minimal Controlled M6 Synthesis test suite. Verifies Mệnh–Thân–Cục, Phúc–Tài–Quan, Tam Phương Tứ Chính, fail-clos

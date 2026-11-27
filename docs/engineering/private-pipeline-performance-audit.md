@@ -47,3 +47,31 @@ The three cases in the test file are enforced regression specifications. Conside
 At `c6bd21f`, `node docs/engineering/research-wave12/m6m7-private-consistency/build-and-verify.mjs --check` exited 1 with `DRIFT detected`. The targeted five-file integration run had 38 passes and one failure: `wave16CalendarAndRuntimeIntegration.test.mjs` compares a recomputed digest `c4084f2d5a9a772acffe5d8e6ea1cf9fca053001a3e2289a42fc5a1c997d5652` to recorded `9403917ad9dbabfdddf603473cf4c905a8007cfb0aa7de7aad5159910ee367c3`. The public/private HTTP isolation subtest passed within that run. Neither the artifact nor the expected hash was changed.
 
 In a field-level comparison of the first benchmark auditor case across the two revisions, only `chartIdentity.bridgeDigest` and `auditDigest` differed; all other auditor fields matched. PR #965 subsequently modified the bridge and the consistency report predates that change, but causation has not been isolated. Anti 1 should trace the bridge digest input and determine whether behavior or the recorded artifact is wrong before updating any expectation. The 7/7 auditor digest mismatch remains unresolved.
+
+## Post-PR #983 / PR #986 / Wave 23 verification & measurements (2026-11-27)
+
+Merged `origin/main` (`d822dc7b`, incorporating PR #983 `556ab2da` and PR #986 `9831420e`) into `anti2/wave23-pr976-finalize` (`9763e519`) cleanly with zero conflicts. Note that `backend/private/**` and `backend/src/**` on the merged branch are identical to `origin/main` (`d822dc7b`).
+
+### M6/M7 consistency reconciliation (PR #986)
+
+- `node docs/engineering/research-wave12/m6m7-private-consistency/build-and-verify.mjs --check` passed without regenerating digests: `7 charts, 0 private gaps, 0 Anti 1 shared-runtime gaps, 0 invariant violations, digest=b6fc74549cce9c4d...`.
+- `backend/test/m6m7Wave12Consistency.test.mjs`, `backend/test/m6m7Wave15SharedIntegration.test.mjs`, and `backend/test/wave16CalendarAndRuntimeIntegration.test.mjs` all passed on the merged tree.
+
+### Temporal context cache verification & runner registration (PR #983)
+
+- `backend/test/privatePipelineCacheCorrectness.test.mjs` is registered in `backend/scripts/runTests.mjs` (`integrationTests`, 0 `todo`/`skip` markers) and passes alongside `backend/test/runTestsScheduling.test.mjs`, `backend/test/runTestsPool.test.mjs`, and `backend/test/temporalAndThreePlate.test.mjs`.
+- Verified scenarios: view-date cache invalidation across Tết and uncertain boundaries, natal input identity binding, in-place mutation of both `birth` and `viewDate`, strict validation before cache hit, seeded `createTemporalEvalContext` validation (including rejection of malformed/mismatched seeds), cross-request `Promise.all` isolation, and fail-closed rejection of non-plain, circular, unexpected-key, getter, `__proto__`, and `Proxy` inputs with zero traps fired.
+- Caveat observed during read-only inspection of `backend/private/phiTinh/temporalAndThreePlate.js`: `createTemporalEvalContext(null)` throws `TypeError` on parameter destructuring, and `canSeedChart(input, chart, digest)` does not check `convertB3(input)`, `hour`/`gender` bounds, `snapshotData(chart)` / Proxy-safety on `chart`, or `chart`-to-`input` structural binding if an arbitrary `chart` + matching `chartDigest(chart)` pair is supplied directly to `createTemporalEvalContext`.
+
+### Controlled benchmark run (`9763e519`, 2026-11-27)
+
+Command: `node --expose-gc backend/scripts/benchmarkPrivatePipeline.mjs --warmup=1 --rounds=3`
+Environment: Node `v22.23.2`, Windows `10.0.26300` x64, `12th Gen Intel(R) Core(TM) i7-12700K`. Seven fixed real-cast inputs, 1 warm-up cohort, 3 measured cohorts (21 observations per workload):
+
+| Workload | First invocation (ms) | Warm median / P95 (ms) | Throughput (calls/s) | Post-GC heap checkpoints (bytes) |
+| --- | --- | --- | --- | --- |
+| Whole chart (`evaluateWholeChartPipeline`) | 1315.758 | 486.989 / 676.716 | 1.867 | 48109192, 48649256, 48881024, 49084088 |
+| Temporal pilot (`evaluateTemporalPilotOnChart`) | 158.522 | 130.833 / 222.038 | 7.263 | 48753240, 48867744, 48830480, 48902576 |
+| Consistency auditor (`auditM6M7ConsistencyOnChart`) | 19486.141 | 697.019 / 789.608 | 1.449 | 156492656, 157455864, 157053160, 157929112 |
+
+Single-subject `temporalAndThreePlate.js` 4-entrypoint check (`1982-08-15 16:00 M`, `2026-06-15`, 21 warm samples): uncached cold `222.37 ms`, `createTemporalEvalContext` first pass `53.204 ms`, warm context-reuse median `5.017 ms` / P95 `5.473 ms`, with bit-identical complete JSON SHA-256 digests (`2435bdcd...`, `325d1464...`, `eccff072...`, `e2e6091e...`) across uncached, cold-context, and warm-context calls.
