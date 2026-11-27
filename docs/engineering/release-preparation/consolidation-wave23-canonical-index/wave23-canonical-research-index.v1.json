@@ -1,0 +1,1013 @@
+{
+  "schema": "b3.anti2-wave23-consolidation-index/1",
+  "wave": "Wave 23",
+  "cohort": "Cohort E (Workstreams E01-E02)",
+  "baselineCommitSha": "bd2d56806acda485d5dffedaa2e56717f8b36749",
+  "baselineShortSha": "bd2d5680",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "governanceDisclaimer": "STRICTLY INERT / WITHHELD / AI_NO_DECISION. Read-only consolidation index and Anti 1 reconciliation specification. Zero mutations to backend/src/**, backend/private/**, v3-release.v1.json, adoptionPins*, CURRENT_STATUS.md, or MASTER_ROADMAP.md.",
+  "wave17To23ArtifactCatalog": [
+    {
+      "artifactId": "W17-DOMAIN-CLUSTERS",
+      "wave": "Wave 17",
+      "prNumber": 942,
+      "mergeCommitSha": "e13b43c9",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave17-domain-clusters/supporting-wave17-domain-clusters.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave17-domain-clusters/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave17-domain-clusters/verify.mjs",
+      "testPath": "backend/test/supportingWave17DomainClusters.test.mjs",
+      "schema": "b3.supporting-domain-clusters/1",
+      "lfSha256": "7b8ab2a7bdee8ecd60d329b5fc1d1a30d78a5d0f59594096ac089ac4c37d4716",
+      "packageSha256": "bbde19927a776ecc23e3c175a577e79aa35321e4d51a67179ecf7c17fed58822",
+      "role": "Clusters 118 NEEDS_DOMAIN_DECISION cells into 5 disjoint packets (24 Tier-1 pure-J2 / 33 atomic units + 94 non-Tier-1)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE_FOR_TIER1_PURE_J2"
+    },
+    {
+      "artifactId": "W18-WAVE3-EXPANSION",
+      "wave": "Wave 18",
+      "prNumber": 947,
+      "mergeCommitSha": "311dd34b",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/supporting-wave18-wave3-expansion.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/verify.mjs",
+      "testPath": "backend/test/supportingWave18Expansion.test.mjs",
+      "schema": "b3.supporting-wave18-wave3-expansion/1",
+      "lfSha256": "fab473dd1a47a0209b69a393ccbbc064d521754b2f1f9ce36b69e6e359d292ac",
+      "packageSha256": "7ee5ea41b9b68b2c6649b4f0340af5e39822d9cd15e785ef4966d712ff3725c9",
+      "role": "Converts 49 non-Tan-Bien Wave 3 cells (6 W3_SOURCE_READY + 43 W3_SOURCE_LIMITED), expanding pipeline 241 -> 290/948",
+      "consolidationState": "CONSUMED_AND_SUPERSEDED_IN_COUNTING_BY_W19_W22"
+    },
+    {
+      "artifactId": "W19-CANONICAL-948-CENSUS",
+      "wave": "Wave 19",
+      "prNumber": 955,
+      "mergeCommitSha": "f3312be0",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/supporting-948-canonical-classification.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/verify.mjs",
+      "testPath": "backend/test/supportingWave19Canonical948Census.test.mjs",
+      "schema": "b3.supporting-wave19-canonical-948-census/1",
+      "lfSha256": "d71acd2dce7ab87fe0d4c4c07fbba687dc7b1f27887ae186e3b747daca1237fa",
+      "packageSha256": "15015adb19e322ada13acc4e75c14695de085b11b9521660340f8272283bf22f",
+      "role": "Mutually exclusive 10-category 948-cell Supporting-Star baseline census + 43 W3_SOURCE_LIMITED primary-text audit",
+      "consolidationState": "FROZEN_BASELINE_SUPERSEDED_IN_COUNTS_BY_W22_PR978"
+    },
+    {
+      "artifactId": "W19-CENSUS-SUCCESSOR-V1",
+      "wave": "Phase 5 (Wave 20 delta)",
+      "prNumber": 964,
+      "mergeCommitSha": "b8fab1fb",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/README.md",
+      "verifyScriptPath": "scripts/build-supporting-948-successor.mjs",
+      "testPath": "backend/test/supportingCanonical948Successor.test.mjs",
+      "schema": "b3.supporting-948-census-successor/1",
+      "lfSha256": "a306d35f47ea0882d9637e50b63a2a5567ae6df108d28fc6ec374b729227e046",
+      "packageSha256": "b35bd317f90ee18a9784c0360d2a0b5f3d9599f66a94a7dc74c0f80a9f1f2c8c",
+      "role": "Inert accounting successor folding Wave 20 (+30 records, 290 -> 316/948) onto Wave 19 census",
+      "consolidationState": "SUPERSEDED_BY_W22_PR978_AWAITING_NEXT_SUCCESSOR_DELTA"
+    },
+    {
+      "artifactId": "W20-EXTERNAL-ACQUISITION",
+      "wave": "Wave 20",
+      "prNumber": 960,
+      "mergeCommitSha": "899ab31d",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/verify.mjs",
+      "testPath": "backend/test/supportingWave20ExternalAcquisition.test.mjs",
+      "schema": "b3.supporting-wave20-external-classical-acquisition/1",
+      "lfSha256": "05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f",
+      "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93",
+      "role": "Acquires 30 verbatim public-domain classical passages (25 Wanli 1607 + 5 Quanshu), advancing pipeline 290 -> 316/948",
+      "consolidationState": "ACTIVE_SOURCE_RECORDS_SCHOOL_AND_COUNTS_CONSOLIDATED_IN_W22_PR978"
+    },
+    {
+      "artifactId": "W21-EXTERNAL-ACQUISITION",
+      "wave": "Wave 21",
+      "prNumber": 974,
+      "mergeCommitSha": "d06c7aa5",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/supporting-wave21-external-classical-acquisition.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/verify.mjs",
+      "testPath": "backend/test/anti2Wave21SupportingAcquisition.test.mjs",
+      "schema": "b3.supporting-wave21-external-classical-acquisition/1",
+      "lfSha256": "bec42d3444d96221b5b2642d2e9f6649c7071ddb9a97de4a974c90f3a3c56f8c",
+      "packageSha256": "cb9963fc89d96c086c5f99de8f3a69c6d697d5e0a2dddd6b30bd8294defe18a0",
+      "role": "Acquires 28 classical records (19 NO_SOURCE + 4 locator upgrades + 5 V3 backups), flags thien_khoi:tat_ach Pt 4 & 20 fixed-seat unreachable cells (reported erroneous 339)",
+      "consolidationState": "ACTIVE_SOURCE_RECORDS_COUNT_SUPERSEDED_339_TO_335_334_BY_W22_PR978"
+    },
+    {
+      "artifactId": "W21-SHIBA-FEIXING-25",
+      "wave": "Wave 21",
+      "prNumber": 970,
+      "mergeCommitSha": "c6bd21f8",
+      "jsonPath": "docs/engineering/release-preparation/school-mapping-wave21-shiba-feixing/wave21-shiba-feixing-25-compatibility.v1.json",
+      "readmePath": "docs/engineering/release-preparation/school-mapping-wave21-shiba-feixing/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/school-mapping-wave21-shiba-feixing/verify.mjs",
+      "testPath": "backend/test/anti2Wave21ShibaFeixingCompatibility.test.mjs",
+      "schema": "b3.school-mapping-wave21-shiba-feixing/1",
+      "lfSha256": "d7ae7ba5229a39c3f832f95f63398f8c337f56b75c9d433f91daca3496457795",
+      "packageSha256": "94f3ebf1b811f8a9a31fa00e4fdc60f3da893f6582dcd035578060feefb2a6d3",
+      "role": "25-record Shiba Feixing 1607 compatibility study over Wave 20 Wanli records",
+      "consolidationState": "SUPERSEDED_BY_W22_PR978_44_RECORD_MATRIX"
+    },
+    {
+      "artifactId": "W21-DOMAIN-94-AND-CT13",
+      "wave": "Wave 21",
+      "prNumber": 971,
+      "mergeCommitSha": "6e44f3fb",
+      "jsonPath": "docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/wave21-domain-94-and-ct13-evidence.v1.json",
+      "readmePath": "docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/verify.mjs",
+      "testPath": "backend/test/anti2Wave21DomainAndMajorStars.test.mjs",
+      "schema": "b3.anti2-wave21-domain-94-and-ct13-evidence/1",
+      "lfSha256": "acf94587ed646685fc523167e222f72390160e377e9ea7711199a5a81a0aa51e",
+      "packageSha256": "f0057528f3037304ee796d2613415383bffc54de29d21f1d7cd93396e567c9f7",
+      "role": "94 non-Tier-1 supporting predicate specs/witnesses + base 14 Major-Star (CT13 + that_sat:19) comparative evidence",
+      "consolidationState": "ACTIVE_FOR_94_CELL_SPECS_DEEPENED_AND_RESOLVED_IN_W22_PR981"
+    },
+    {
+      "artifactId": "W21-ADVANCED-DOSSIERS",
+      "wave": "Wave 21",
+      "prNumber": 973,
+      "mergeCommitSha": "73059949",
+      "jsonPath": "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/wave21-advanced-classical-dossiers.v1.json",
+      "readmePath": "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/verify.mjs",
+      "testPath": "backend/test/anti2Wave21AdvancedDossiers.test.mjs",
+      "schema": "b3.anti2.wave21-advanced-classical-dossiers/1",
+      "lfSha256": "96947a5a7bc6cd78e5d25efbeebc9f173c4732c54102776552a4b9684f852f1e",
+      "packageSha256": "243763a3d332e14ae780a2dbc98d439b212f0cb63c0432d515457fd3b2e5d8bd",
+      "role": "14 advanced classical dossiers (WF21-01..WF21-14), 42 non-duplicating Wikisource spans, 15 ASTs, 24 live witnesses",
+      "consolidationState": "FOUNDATION_EXTENDED_BY_W22_PR979_PR980_AND_W23_PR989"
+    },
+    {
+      "artifactId": "W22-ACCOUNTING-AND-SCHOOL44",
+      "wave": "Wave 22",
+      "prNumber": 978,
+      "mergeCommitSha": "9951b97b",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/verify.mjs",
+      "testPath": "backend/test/anti2Wave22AccountingAndSchool44.test.mjs",
+      "schema": "b3.supporting-wave22-accounting-and-school44/1",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1",
+      "role": "Canonical set-based 948-cell accounting correction (335 historical / 334 active / 400 NO_SOURCE / 34 locator / 22 unreachable) + unified 44-record Shiba Feixing 1607 matrix",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W22-TRUNGCHAU-NAMPHAI-FORMATIONS",
+      "wave": "Wave 22",
+      "prNumber": 979,
+      "mergeCommitSha": "e4f2f745",
+      "jsonPath": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json",
+      "readmePath": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/verify.mjs",
+      "testPath": "backend/test/anti2Wave22TrungChauNamPhaiFormations.test.mjs",
+      "schema": "b3.anti2.wave22-trungchau-namphai-formations/1",
+      "lfSha256": "894f626f225288f4b3b8d0c15286b9bcbd23294ed7224b7a25a97cffec721952",
+      "packageSha256": "bcfc8b60ecbd5c0ccc23b656686afc0de33cd2bb770faaaa2fe736b3984c3136",
+      "role": "Trung Chau (Luc vs Vuong 16 axes + 9 specs), VN Nam Phai (7 works + 9 pillars), Thanh-Pha-Bien AST formations (12 specs / 36 ASTs)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE_COMPANION_TO_W23_PR989"
+    },
+    {
+      "artifactId": "W22-BACPHAI-KHAMTHIEN-TUHOA-TEMPORAL",
+      "wave": "Wave 22",
+      "prNumber": 980,
+      "mergeCommitSha": "061dd6bf",
+      "jsonPath": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/wave22-bacphai-khamthien-tuhoa-temporal.v1.json",
+      "readmePath": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/verify.mjs",
+      "testPath": "backend/test/anti2Wave22BacPhaiTuHoaTemporal.test.mjs",
+      "schema": "b3.anti2.wave22-bacphai-khamthien-tuhoa-temporal/1",
+      "lfSha256": "bc01dd54229c6429e9ca1f0ea344fd81ec708a92f8180ad4bd603d4923b5bd42",
+      "packageSha256": "42def6b6e8f6d4ae9fc4de87bb3452db4b473bb1d2bb04af89de4cbf8ed03d5d",
+      "role": "Bac Phai Phi Tinh & Kham Thien (10 dossiers, 120 Lai Nhan), 10x10 Tu Hoa matrix, and Dai Van / Tieu Van / Luu Nien temporal specs (WPQ-01..08)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE_COMPANION_TO_W23_PR989"
+    },
+    {
+      "artifactId": "W22-SUPPORTING-FAMILIES-AND-RINGS",
+      "wave": "Wave 22",
+      "prNumber": 982,
+      "mergeCommitSha": "6ddd2e7d",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave22-families-and-rings/wave22-supporting-families-and-rings.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave22-families-and-rings/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave22-families-and-rings/verify.mjs",
+      "testPath": "backend/test/anti2Wave22SupportingFamiliesAndRings.test.mjs",
+      "schema": "b3.supporting-wave22-families-and-rings/1",
+      "lfSha256": "83904e1c6c8b758479931bdb2b35360cf6a2d24cfcbc1496e7a9717daab579d8",
+      "packageSha256": "dc1b3de895515b9bd2c46ca9c8d1be5704ad8465b3fffa25c4015658b5f05964",
+      "role": "Full 79/79 catalog supporting-star specs, Three Rings 2,880-state sweep, 4 homonym audits, 4 fixed-seat AST specs, and 400 NO_SOURCE exhaustion audit",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W22-CT13-SYNTHESIS-CONTRADICTIONS-HANDOFFS",
+      "wave": "Wave 22",
+      "prNumber": 981,
+      "mergeCommitSha": "28e769a4",
+      "jsonPath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/wave22-ct13-synthesis-contradictions-handoffs.v1.json",
+      "readmePath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/verify.mjs",
+      "testPath": "backend/test/anti2Wave22Ct13SynthesisHandoffs.test.mjs",
+      "schema": "b3.anti2-wave22-ct13-synthesis-contradictions-handoffs/1",
+      "lfSha256": "b371ae0a567e8b0782259978987c03186d900ef989e96f3bc2b41b3adf3d25f9",
+      "packageSha256": "4f321cee2a9fae5e39e8e38a27c6c27d02237d0f023b280f57d5f742d502bc06",
+      "role": "Final-13 deepening + that_sat:19, 7-axis Controlled Synthesis, 94-cell DISP-S1..S7 contradiction resolution, 10 math proofs, and 10-class Anti 1 handoffs (HV-01..HV-14)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W22-ARCHIVES-PALEOGRAPHY-PROVENANCE",
+      "wave": "Wave 22",
+      "prNumber": 987,
+      "mergeCommitSha": "d822dc7b",
+      "jsonPath": "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/wave22-archives-paleography-provenance.v1.json",
+      "readmePath": "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/verify.mjs",
+      "testPath": "backend/test/anti2Wave22ArchivesPaleography.test.mjs",
+      "schema": "b3.anti2-wave22-archives-paleography-provenance/1",
+      "lfSha256": "ce0a64b4316e472701963c9c5c8f53d2ac8f56243450783091b9415d9bbadb91",
+      "packageSha256": "454a9f8760f82c4b981ea390f09af092f7dc7aaf709747fdb7d2123d49846fc1",
+      "role": "ia:20260506_20260506_1217 == NAJ 子060-0001 single-witness proof, Vols. 4-7 plates, 6 edition lineages, PALEO-E1..E5, and 5 legal/provenance dossiers",
+      "consolidationState": "ACTIVE_BASELINE_EXTENDED_BY_W23_PR988_AND_PR993"
+    },
+    {
+      "artifactId": "W23-C2-EDITIONS-PALEOGRAPHY",
+      "wave": "Wave 23",
+      "prNumber": 988,
+      "mergeCommitSha": "5af1b89b2b5295277caa990e3fc53eecc6a02f8e",
+      "jsonPath": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/wave23-editions-and-paleography.v1.json",
+      "readmePath": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/verify.mjs",
+      "testPath": "backend/test/anti2Wave23EditionsAndPaleography.test.mjs",
+      "schema": "b3.anti2-wave23-editions-and-paleography/1",
+      "lfSha256": "8e370df75284934190dcaab09388a894a4968645a5fd297b71cabc3bb4caf614",
+      "packageSha256": "4033591b66fa1c479e3e477eb0fdbd1a61e7f4fe647c1e93c9d84a8cffc3a7cd",
+      "role": "Cohort C2: 13 independent witnesses vs 8 derivative reproductions + live 2026-11-27 API survey, 10 paleographic review packets (PALEO-W23-01..10, incl. v1_f0077 R / 逆回 erratum), and 5 legal/provenance escalation dossiers",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W23-D-ADVANCED-ANTI3-HANDOFFS",
+      "wave": "Wave 23",
+      "prNumber": 989,
+      "mergeCommitSha": "17ddd6a162bdb9b8af295b8a504dc530b5c4319e",
+      "jsonPath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+      "readmePath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/verify.mjs",
+      "testPath": "backend/test/anti2Wave23AdvancedAnti3Handoffs.test.mjs",
+      "schema": "b3.anti2.wave23-advanced-anti3-handoffs/1",
+      "lfSha256": "cff37d1e8669ff1cac46dff93d869dad4c2da39e16108750f8cada2779fa1213",
+      "packageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+      "role": "Cohort D (D01-D03): 24-entry formation gap matrix + 14 actionable AST specs (42 ASTs / 30 witnesses), 10x10 Tu Hoa + Phi Tinh + WPQ-01..08 contracts (17 witnesses), and 7-axis / 18-rule Controlled Synthesis contracts (15 witnesses)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W23-B-SUPPORTING-ACTIVATION",
+      "wave": "Wave 23",
+      "prNumber": 990,
+      "mergeCommitSha": "b406cc4ab15e47760b87954b8026ea6a06ec73fc",
+      "jsonPath": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json",
+      "readmePath": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/verify.mjs",
+      "testPath": "backend/test/anti2Wave23SupportingActivationReadiness.test.mjs",
+      "schema": "b3.supporting-wave23-activation-readiness/1",
+      "lfSha256": "c19b6ec1182a2b25d491ec47cebdecc2d2e939f8005bb2e3b4904a1bde2e4f14",
+      "packageSha256": "729d675475bbee5496545795567049f4975c3fa933aac12081128789481db5f2",
+      "role": "Cohort B (B01-B06): 334-cell actionable blocker matrix (0/301 eligible today under S1-S3), batch consolidation, 25 editorial-ready Vietnamese drafts, 75 live ENGINE_CAST witnesses, and 16-track Owner Decision roadmap",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W23-A2-EDITORIAL-TRINE-REMEDIATION",
+      "wave": "Wave 23",
+      "prNumber": 991,
+      "mergeCommitSha": "a1e05d35cccc1cf6ce795e26f9ed67ebded2d33e",
+      "jsonPath": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/wave23-trine-disclosure-remediation.v1.json",
+      "readmePath": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/verify.mjs",
+      "testPath": "backend/test/anti2Wave23EditorialTrineRemediation.test.mjs",
+      "schema": "b3.wave23-trine-disclosure-remediation/1",
+      "lfSha256": "08465571a62f7b3668818a24be5f3c8fb278c5c0e88a0ca26ab5e51f07b4bca7",
+      "packageSha256": "d20a3a4677023bcb9187ca34de88b5554174685982102b73ae73de8114c376f7",
+      "role": "Cohort A2 (A06-A08): PR #968 trine-disclosure forensics (25 cleared false positives + 16 remaining defects = 12 hard + 4 new), staged REVISIONS-33 (V3-QA-11..26) payloads, and 64 live ENGINE_CAST witnesses",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    },
+    {
+      "artifactId": "W23-C1-MING-QUANSHU-EXPANSION",
+      "wave": "Wave 23",
+      "prNumber": 993,
+      "mergeCommitSha": "711261c9a64d647a3629f054ecf615245dc31103",
+      "jsonPath": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json",
+      "readmePath": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/README.md",
+      "verifyScriptPath": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/verify.mjs",
+      "testPath": "backend/test/anti2Wave23MingQuanshuExpansion.test.mjs",
+      "schema": "b3.sources-wave23-ming-quanshu-expansion/1",
+      "lfSha256": "0a8b62ecddd0f2ba805763696978e2564575ece8620bde1c3b771de105e8c7d9",
+      "packageSha256": "f2412450f1ebd90094128652b98bdb33b75c9cc1ce6329e7a613ae697f2de74c",
+      "role": "Cohort C1 (C01-C03): 35 newly visually inspected NAJ 子060-0001 Vols. 4-7 plates (0 overlap with W22), 13 codicological/variant findings (COD-03, VAR-J4-01..07, VAR-J5-01..05), and exhaustive 34 locator / 400 NO_SOURCE audit (0 new cells)",
+      "consolidationState": "ACTIVE_AUTHORITATIVE"
+    }
+  ],
+  "stalePinsAudit": {
+    "wave17To22PinsChecked": 71,
+    "wave23SiblingPinsChecked": 206,
+    "totalInternalPinsChecked": 277,
+    "stalePinsCount": 0,
+    "canonicalArtifactsVerified": 20,
+    "allVerifyScriptsPass": true,
+    "note": "Verified across all 20 Wave 17-23 JSON manifests (71 Wave 17-22 full/package pins + 206 Wave 23 full/package/line-span pins) on origin/main bd2d5680."
+  },
+  "canonicalResearchIndex": {
+    "supporting_948_census_and_accounting": {
+      "authoritativeArtifactId": "W22-ACCOUNTING-AND-SCHOOL44",
+      "authoritativePath": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "confirmedByArtifactIds": [
+        "W22-SUPPORTING-FAMILIES-AND-RINGS",
+        "W23-B-SUPPORTING-ACTIVATION",
+        "W23-C1-MING-QUANSHU-EXPANSION"
+      ],
+      "supersedes": [
+        "W18-WAVE3-EXPANSION",
+        "W19-CANONICAL-948-CENSUS",
+        "W19-CENSUS-SUCCESSOR-V1",
+        "W20-EXTERNAL-ACQUISITION",
+        "W21-EXTERNAL-ACQUISITION"
+      ],
+      "summary": "335 historical / 334 active supporting scope (33 released + 301 unreleased), 400 NO_SOURCE, 34 SOURCE_LOCATOR_ONLY, 22 MATHEMATICALLY_UNREACHABLE, 184 barred (171+12+1), 8 quarantined, 24 Tier-1 evidence-complete; 0/301 immediate activation under S1-S3 (W23 PR #990) and 0/34 / 0/400 upgrades across Ming Vols. 4-7 (W23 PR #993)."
+    },
+    "supporting_activation_readiness_and_drafts": {
+      "authoritativeArtifactId": "W23-B-SUPPORTING-ACTIVATION",
+      "authoritativePath": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/supporting-wave17-domain-clusters/supporting-wave17-domain-clusters.v1.json",
+        "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json"
+      ],
+      "supersedes": [],
+      "summary": "Cohort B (PR #990): deep blocker matrix over all 334 active cells (0/301 eligible today under S1-S3), 25 unique Vietnamese editorial drafts, 75 live ENGINE_CAST positive/negative/boundary witnesses, and 16-track Owner Decision roadmap (33 -> 57 -> ... -> 334)."
+    },
+    "supporting_shiba_feixing_1607_compatibility": {
+      "authoritativeArtifactId": "W22-ACCOUNTING-AND-SCHOOL44",
+      "authoritativePath": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "supersedes": [
+        "W21-SHIBA-FEIXING-25"
+      ],
+      "summary": "Unified 44-record (25 W20 + 19 W21) Wanli Xu Daozang 1607 matrix across 12 B3 stars: 0 VERIFIED_EQUIVALENT, 6 CONDITIONAL_EQUIVALENCE, 0 SCHOOL_SPECIFIC, 10 NAME_COLLISION, 23 PLACEMENT_CONFLICT, 5 PALACE_SCOPE_CONFLICT, 0 INSUFFICIENT_EVIDENCE."
+    },
+    "supporting_79_stars_families_and_three_rings": {
+      "authoritativeArtifactId": "W22-SUPPORTING-FAMILIES-AND-RINGS",
+      "authoritativePath": "docs/engineering/release-preparation/supporting-wave22-families-and-rings/wave22-supporting-families-and-rings.v1.json",
+      "supersedes": [],
+      "summary": "Complete 79/79 catalog supporting-star partition (14 core + 7 combos + 24 three-ring stars via 2,880-state sweep + 41 auxiliary stars), 4 homonym audits, 4 fixed-seat AST specs, and 400 NO_SOURCE exhaustion audit."
+    },
+    "supporting_tier1_pure_j2_remediation": {
+      "authoritativeArtifactId": "W17-DOMAIN-CLUSTERS",
+      "authoritativePath": "docs/engineering/release-preparation/supporting-wave17-domain-clusters/supporting-wave17-domain-clusters.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+        "docs/engineering/release-preparation/supporting-wave16-autonomous-pilot/tier1-autonomous-pilot-dryrun.v1.json",
+        "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "24 Tier-1 pure-J2 cells (33 atomic remediated units: 20 single-regime + 13 split-regime) gated on OD-SUP-TIER1-01 (scope-003) + OD-DEL-TIER1-01; confirmed non-activable on S1-S3 alone in PR #990."
+    },
+    "supporting_non_tier1_94_domain_specs": {
+      "authoritativeArtifactId": "W21-DOMAIN-94-AND-CT13",
+      "authoritativePath": "docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/wave21-domain-94-and-ct13-evidence.v1.json",
+      "supersedes": [],
+      "summary": "Canonical raw 94 non-Tier-1 cell predicate specs & 94/94 live ENGINE_CAST witnesses across CLUSTER_HAO_INTERPRETATION (8), CLUSTER_COSTAR_PAIRING (46), CLUSTER_EXTENDED_BRIGHTNESS (26), and CLUSTER_SPECIAL_AUXILIARY_AND_VARIANTS (14)."
+    },
+    "supporting_94_contradiction_resolution": {
+      "authoritativeArtifactId": "W22-CT13-SYNTHESIS-CONTRADICTIONS-HANDOFFS",
+      "authoritativePath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/wave22-ct13-synthesis-contradictions-handoffs.v1.json",
+      "supersedes": [],
+      "summary": "Workstream S DISP-S1..S7 contradiction resolution across all 94 PR #971 dispute cells with verbatim passages, distinguishing witnesses, and Owner option gates."
+    },
+    "editorial_v3_trine_disclosure_remediation": {
+      "authoritativeArtifactId": "W23-A2-EDITORIAL-TRINE-REMEDIATION",
+      "authoritativePath": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/wave23-trine-disclosure-remediation.v1.json",
+      "supersedes": [],
+      "summary": "Cohort A2 (PR #991): independent forensics of PR #968 (5b8c1ec8: 25 cleared false positives + 16 remaining defects = 12 hard + 4 new), staged REVISIONS-33 (V3-QA-11..26) payloads, and 64 live witnesses bringing simulated #968 failures to 0."
+    },
+    "major_stars_final_13_and_that_sat_19": {
+      "authoritativeArtifactId": "W22-CT13-SYNTHESIS-CONTRADICTIONS-HANDOFFS",
+      "authoritativePath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/wave22-ct13-synthesis-contradictions-handoffs.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/domain-evidence-wave21-clusters-and-ct13/wave21-domain-94-and-ct13-evidence.v1.json",
+        "docs/engineering/release-preparation/chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "Deepens 8 Group A + 5 Group B Final-13 Major-Star cells + M3:menh:that_sat:19 (isolated loader, 0/237 V3 drift); all 13/13 stay blocked on OD-CT13-01..06 & human HW-* plate verification."
+    },
+    "formations_trung_chau_nam_phai_thanh_pha_bien": {
+      "authoritativeArtifactId": "W22-TRUNGCHAU-NAMPHAI-FORMATIONS",
+      "authoritativePath": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+        "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/wave21-advanced-classical-dossiers.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "9 Trung Chau specs (WKL22-01..09), 16 Luc vs Vuong axes, 7 VN Nam Phai works + 9 pillars (OD-SRC-TB-01 compliant), 12 AST formation specs (WM22-01..12); Anti 3 implementation gaps & 14 actionable AST specs delivered in W23 PR #989 (D01)."
+    },
+    "phi_tinh_bac_phai_tu_hoa_and_temporal": {
+      "authoritativeArtifactId": "W22-BACPHAI-KHAMTHIEN-TUHOA-TEMPORAL",
+      "authoritativePath": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/wave22-bacphai-khamthien-tuhoa-temporal.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+        "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/wave21-advanced-classical-dossiers.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "10 Bac Phai / Kham Thien dossiers (WN-01..10), 120-state Lai Nhan audit, 10x10 Tu Hoa matrix, and 8 temporal specs (WPQ-01..08); Anti 3 machine-readable D02 contracts & 17 live witnesses delivered in W23 PR #989."
+    },
+    "advanced_anti3_implementation_handoffs": {
+      "authoritativeArtifactId": "W23-D-ADVANCED-ANTI3-HANDOFFS",
+      "authoritativePath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json",
+        "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/wave22-bacphai-khamthien-tuhoa-temporal.v1.json",
+        "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/wave22-ct13-synthesis-contradictions-handoffs.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "Cohort D (PR #989): bridges W22 research into Anti 3 implementation contracts across D01 (24-entry gap matrix, 14 specs / 42 ASTs / 30 witnesses), D02 (10x10 Tu Hoa, Phi Tinh, WPQ-01..08 / 17 witnesses), and D03 (7-axis / 18-rule Controlled Synthesis contracts / 15 witnesses)."
+    },
+    "controlled_synthesis_math_and_handoffs": {
+      "authoritativeArtifactId": "W22-CT13-SYNTHESIS-CONTRADICTIONS-HANDOFFS",
+      "authoritativePath": "docs/engineering/release-preparation/synthesis-wave22-ct13-contradictions-handoffs/wave22-ct13-synthesis-contradictions-handoffs.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "7-axis Controlled Synthesis (SYNTH-AX-01..07, zero scoring/netting), 10 math proofs (MATH-01..10), and 10-class Anti 1 handoffs (HV-01..HV-14); D03 18-rule implementation contracts delivered in W23 PR #989."
+    },
+    "archives_paleography_editions_and_rights": {
+      "authoritativeArtifactId": "W23-C2-EDITIONS-PALEOGRAPHY",
+      "authoritativePath": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/wave23-editions-and-paleography.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/wave22-archives-paleography-provenance.v1.json",
+        "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "W22 PR #987 (ia:20260506_20260506_1217 == NAJ 子060-0001 single-witness proof) + W23 C2 PR #988 (13 independent witnesses vs 8 derivatives, 10 paleographic dossiers PALEO-W23-01..10 incl. v1_f0077 R / 逆回 erratum, 5 legal escalations) + W23 C1 PR #993 (35 new Vols. 4-7 plates, 13 variant findings)."
+    },
+    "supporting_ming_quanshu_vols4_7_expansion": {
+      "authoritativeArtifactId": "W23-C1-MING-QUANSHU-EXPANSION",
+      "authoritativePath": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json",
+      "companionPaths": [
+        "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/wave22-archives-paleography-provenance.v1.json"
+      ],
+      "supersedes": [],
+      "summary": "Cohort C1 (PR #993): 35 newly visually inspected Vols. 4-7 plates from NAJ 子060-0001 (0 overlap with W22), 13 findings (COD-03, VAR-J4-01..07, VAR-J5-01..05), and 0/34 locator + 0/400 NO_SOURCE exhaustion confirmation."
+    },
+    "owner_decision_queue": {
+      "authoritativeArtifactId": "W18-OWNER-DECISION-QUEUE",
+      "authoritativePath": "docs/planning/adoption/pending/OWNER_DECISION_QUEUE.md",
+      "companionPaths": [
+        "docs/planning/adoption/pending/owner-decision-queue.v1.json",
+        "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json"
+      ],
+      "supersedes": [
+        "PR-943-INITIAL-OWNER-QUEUE"
+      ],
+      "summary": "Reconciled queue (PR #946): 131 distinct cells / 144 additional units across Queue 1-4, extended with 16-track supporting decision roadmap in W23 PR #990."
+    }
+  },
+  "supersessionLineageChains": [
+    {
+      "chainId": "CHAIN-01-CENSUS-AND-ACCOUNTING",
+      "title": "948-Cell Supporting Census, Readiness & Source Exhaustion",
+      "steps": [
+        {
+          "stage": "Wave 16",
+          "ref": "PR #937 (supporting-wave16-evidence-contracts)",
+          "state": "241-cell evidence ledger established"
+        },
+        {
+          "stage": "Wave 17",
+          "ref": "PR #942 (supporting-wave17-domain-clusters)",
+          "state": "118 NEEDS_DOMAIN_DECISION cells clustered + 33 pure-J2 units embedded"
+        },
+        {
+          "stage": "Wave 18",
+          "ref": "PR #947 (supporting-wave18-wave3-expansion)",
+          "state": "241 -> 290/948 (+49 Wave 3 cells)"
+        },
+        {
+          "stage": "Wave 19",
+          "ref": "PR #955 (supporting-wave19-canonical-948-census)",
+          "state": "Mutually exclusive 10-category 948-cell baseline (465 NO_SOURCE, 43 locator-only)"
+        },
+        {
+          "stage": "Wave 20 + Phase 5",
+          "ref": "PR #960 + PR #964 (successor.v1.json)",
+          "state": "+30 external records (26 NO_SOURCE + 4 locator-only) -> 316/948"
+        },
+        {
+          "stage": "Wave 21",
+          "ref": "PR #974 (supporting-wave21-external-classical-acquisition)",
+          "state": "+28 records (19 NO_SOURCE + 4 locator-only + 5 V3 backups); erroneously reported 339 by double-counting 4 locator upgrades"
+        },
+        {
+          "stage": "Wave 22 (Canonical)",
+          "ref": "PR #978 (supporting-wave22-accounting-and-school44) + PR #982 (supporting-wave22-families-and-rings)",
+          "state": "Set-based correction: 335 historical / 334 active (excluding thien_khoi:tat_ach Pt 4), 400 NO_SOURCE, 34 locator-only, 22 unreachable, 184 barred (171+12+1)"
+        },
+        {
+          "stage": "Wave 23 (Readiness & Vols. 4-7 Exhaustion)",
+          "ref": "PR #990 (Cohort B) + PR #993 (Cohort C1)",
+          "state": "Confirms 334 active / 301 unreleased with 0/301 immediately eligible under S1-S3 (#990), 25 drafts + 75 witnesses (#990), and 0/34 locator + 0/400 NO_SOURCE upgrades across Ming Vols. 4-7 (#993)"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-02-SHIBA-FEIXING-COMPATIBILITY",
+      "title": "Wanli Xu Daozang (1607) Thap Bat Phi Tinh Compatibility",
+      "steps": [
+        {
+          "stage": "Wave 20",
+          "ref": "PR #960 (supporting-wave20-external-classical-acquisition)",
+          "state": "25 Wanli 1607 passages acquired"
+        },
+        {
+          "stage": "Wave 21",
+          "ref": "PR #970 (school-mapping-wave21-shiba-feixing) + PR #974 (+19 Wanli records)",
+          "state": "25-record compatibility study (0/5/0/8/9/3/0) + 19 additional Wanli acquisitions"
+        },
+        {
+          "stage": "Wave 22 (Canonical)",
+          "ref": "PR #978 (supporting-wave22-accounting-and-school44)",
+          "state": "Unified 44-record matrix across 12 B3 stars (0/6/0/10/23/5/0) + research-only representation spec"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-03-CLUSTERS-94-CT13-THATSAT19",
+      "title": "94 Non-Tier-1 Clusters, Final-13 Major Stars & M3:menh:that_sat:19",
+      "steps": [
+        {
+          "stage": "Wave 14-17",
+          "ref": "PR #919 + PR #931 + PR #935 (isolated loader) + PR #942 (94 clusters)",
+          "state": "CT13 baseline + that_sat:19 isolated loader + 94 non-Tier-1 clusters"
+        },
+        {
+          "stage": "Wave 21",
+          "ref": "PR #971 (domain-evidence-wave21-clusters-and-ct13)",
+          "state": "94 predicate specs/witnesses + CT13/that_sat:19 comparative evidence"
+        },
+        {
+          "stage": "Wave 22 (Canonical)",
+          "ref": "PR #981 (synthesis-wave22-ct13-contradictions-handoffs)",
+          "state": "Deepens CT13 (8 Group A + 5 Group B) + that_sat:19, resolves 94-cell contradictions (DISP-S1..S7), and publishes 10-class HV-01..14 handoffs"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-04-DOCTRINE-AND-ANTI3-HANDOFFS",
+      "title": "Trung Chau, Nam Phai, Bac Phai, Tu Hoa, Temporal & Controlled Synthesis -> Anti 3 Contracts",
+      "steps": [
+        {
+          "stage": "Wave 15-16",
+          "ref": "PR #930 + PR #938",
+          "state": "15 missing Trung Chau specs + 63/63 catalog disposition + cross-school Tu Hoa dossiers"
+        },
+        {
+          "stage": "Wave 21",
+          "ref": "PR #973 (advanced-wave21-classical-dossiers)",
+          "state": "14 classical dossiers (WF21-01..14) with 42 non-duplicating Wikisource spans"
+        },
+        {
+          "stage": "Wave 22 (Canonical Split)",
+          "ref": "PR #979 (Trung Chau / Nam Phai / 12 AST formations) + PR #980 (Bac Phai / Kham Thien / 10x10 Tu Hoa / WPQ-01..08) + PR #981 (Controlled Synthesis)",
+          "state": "Authoritative school-separated formation, Phi Tinh, Tu Hoa, temporal, and synthesis research specs"
+        },
+        {
+          "stage": "Wave 23 (Implementation Handoffs)",
+          "ref": "PR #989 (advanced-wave23-anti3-handoffs)",
+          "state": "Cohort D (D01-D03) bridges W22 into Anti 3 implementation contracts: 24-entry formation gap matrix + 14 AST specs (42 ASTs / 30 witnesses), D02 contracts (17 witnesses), and D03 18-rule synthesis contracts (15 witnesses)"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-05-ARCHIVES-PALEOGRAPHY",
+      "title": "Ming 7-Vol Quanshu Archive Identity, Visual Plates, Editions & Paleography/Rights",
+      "steps": [
+        {
+          "stage": "Wave 15-16",
+          "ref": "PR #929 + PR #938",
+          "state": "GATE-RIGHTS-IZTRO-01, GATE-RIGHTS-WIKISOURCE-02, GATE-PLATE-NAJ-03 contracts"
+        },
+        {
+          "stage": "Wave 21",
+          "ref": "PR #974",
+          "state": "Flagged ia:20260506_20260506_1217 & ia:20210924_20210924_0431 DjVu OCR as EXCLUDED_GARBLED_OCR"
+        },
+        {
+          "stage": "Wave 22",
+          "ref": "PR #987 (archives-wave22-paleography-and-provenance)",
+          "state": "Proves ia:20260506_20260506_1217 == NAJ 子060-0001 (1 witness, iaLeaf = 128 + najV2Frame), transcribes 19 Vols. 4-7 plates, builds PALEO-E1..E5 & Workstream U dossiers"
+        },
+        {
+          "stage": "Wave 23 (Editions, Paleography & Vols. 4-7 Expansion)",
+          "ref": "PR #988 (Cohort C2) + PR #993 (Cohort C1)",
+          "state": "PR #988 separates 13 independent witnesses vs 8 derivatives, promotes PALEO-W23-01..10 (correcting W22 v1_f0076 R / 遞回 -> v1_f0077 R / 逆回 via PALEO-W23-07) + 5 legal packets; PR #993 adds 35 new Vols. 4-7 plates + 13 variant findings"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-06-SUPPORTING-FAMILIES-RINGS",
+      "title": "Supporting 79-Star Partition, Three Rings & Exhaustion Audit",
+      "steps": [
+        {
+          "stage": "Wave 19-22",
+          "ref": "PR #955 + PR #978",
+          "state": "Canonical 79-star universe & corrected 948-cell accounting"
+        },
+        {
+          "stage": "Wave 22 (Canonical)",
+          "ref": "PR #982 (supporting-wave22-families-and-rings)",
+          "state": "79/79 full partition, 2,880-state Three Rings sweep, 4 homonym audits, 4 fixed-seat AST specs, 400 NO_SOURCE exhaustion audit"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-07-OWNER-QUEUE",
+      "title": "Owner Decision Queue Accounting",
+      "steps": [
+        {
+          "stage": "Wave 17",
+          "ref": "PR #943",
+          "state": "Initial Owner Decision Queue (contained accounting defects)"
+        },
+        {
+          "stage": "Wave 18 + Wave 23",
+          "ref": "PR #946 (OWNER_DECISION_QUEUE.md) + PR #990 (B06)",
+          "state": "Reconciled zero-double-counting queue (131 distinct cells / 144 units) + 16-track supporting roadmap in W23 PR #990"
+        }
+      ]
+    },
+    {
+      "chainId": "CHAIN-08-V3-TRINE-REMEDIATION",
+      "title": "PR #968 V3 P2 Trine-Disclosure Lint & Staged REVISIONS-33 Remediation",
+      "steps": [
+        {
+          "stage": "Origin/Main Pre-Wave 23",
+          "ref": "backend/test/v3TrineDisclosure.test.mjs + PR #968 (5b8c1ec8)",
+          "state": "Main lint failed 41 items (14 hard + 27 new); PR #968 cleared 25 false positives leaving 16 genuine defects (12 hard + 4 new) + 75 grandfathered baseline"
+        },
+        {
+          "stage": "Wave 23 (Staged Remediation)",
+          "ref": "PR #991 (editorial-wave23-trine-disclosure-remediation)",
+          "state": "Delivers staged REVISIONS-33 (V3-QA-11..26) + 64 witnesses reducing simulated PR #968 failures from 16 to 0 pending Anti 1 rebase + b3-release-policy/3 dual-review"
+        }
+      ]
+    }
+  ],
+  "duplicatedPassagesAudit": {
+    "crossWaveAndIntraWavePassages": [
+      {
+        "passageKey": "QUANSHU_J3_LUN_DAXIAOXIAN_POCAI",
+        "passageSha12": "bf449f537a1d",
+        "title": "卷三·論大小限星辰過十二宮遇十二支所忌訣 (天羅地網/破財)",
+        "occurrences": [
+          "supporting-wave20-external-classical-acquisition.v1.json (dia_vong:tat_ach, thien_la:tat_ach)",
+          "supporting-wave21-external-classical-acquisition.v1.json (dia_vong:tai_bach, thien_la:tai_bach)"
+        ],
+        "disposition": "EXPLICIT_REUSE_LOGGED_1_SHARED_PASSAGE",
+        "notes": "Wave 21 reused this Wave 20 Quanshu Vol. 3 clause for Xu/Chen financial limit hazards (24 new + 1 reused = 25 distinct passages in W21)."
+      },
+      {
+        "passageKey": "QUANSHU_J1_GUSUI_JUMEN_JI",
+        "passageSha12": "4f791a40538d",
+        "title": "卷一·斗數骨髓賦 (巨門忌星皆不吉 / 弔客喪門又相遇)",
+        "occurrences": [
+          "supporting-wave21-external-classical-acquisition.v1.json (dieu_khach:tat_ach, tang_mon:tat_ach)"
+        ],
+        "disposition": "INTRA_WAVE_SHARED_DUAL_STAR_CLAUSE",
+        "notes": "Single Wikisource Vol. 1 Gusui Fu couplet grounding both tang_mon:tat_ach and dieu_khach:tat_ach; counted once in W21 distinct-passage tally."
+      },
+      {
+        "passageKey": "QUANSHU_J1_SANTAI_RUZUO",
+        "passageSha12": "8c4bf5879632",
+        "title": "卷一·三台入座 (為左輔右弼之神號，曰三合八座)",
+        "occurrences": [
+          "supporting-wave21-external-classical-acquisition.v1.json (bat_toa:phu_the, tam_thai:phu_the)",
+          "wave22-corrected-948-accounting-and-school44.v1.json (bat_toa:phu_the, tam_thai:phu_the)"
+        ],
+        "disposition": "CONSOLIDATED_IN_W22_SCHOOL44",
+        "notes": "Multi-star Daozang 1607 passage captured in W21 PR #974 and carried into W22 PR #978 unified 44-record compatibility matrix."
+      },
+      {
+        "passageKey": "WANLI_1607_PALACE_VERSES_25_PLUS_19",
+        "passageSha12": "5d463f98682a",
+        "title": "萬曆續道藏本《紫微斗數》1607 44 records (incl. 六奴僕宮 / 八疾厄宮 / 十一福德宮 / 十二相貌宮)",
+        "occurrences": [
+          "supporting-wave20-external-classical-acquisition.v1.json (25 records)",
+          "wave21-shiba-feixing-25-compatibility.v1.json (25 records copied for analysis)",
+          "supporting-wave21-external-classical-acquisition.v1.json (19 records)",
+          "wave22-corrected-948-accounting-and-school44.v1.json (44 records unified)"
+        ],
+        "disposition": "UNIFIED_44_RECORD_MATRIX_IN_W22_PR978",
+        "notes": "PR #978 consolidates W20 (25) + W21 (19) and supersedes PR #970 (25) as canonical Shiba Feixing matrix; multi-star verses share provenance across sibling cells."
+      },
+      {
+        "passageKey": "NAJ_WS3_KUIYUE_QIGUI_COMPARATOR",
+        "passageSha12": "dfa84821878d",
+        "title": "Quanshu Tian Kui/Tian Yue wife-palace comparator & 痼疾烟霞/尤多 cross-references + W22/W23 v1_f0077 R erratum",
+        "occurrences": [
+          "wave22-archives-paleography-provenance.v1.json (PALEO-E1 & PALEO-E3 qingComparator; historical v1_f0076 R / 遞回 note)",
+          "wave23-editions-and-paleography.v1.json (PALEO-W23-07 corrects to v1_f0077 R / 逆回 without mutating frozen W22)",
+          "supporting-wave21-external-classical-acquisition.v1.json / wave22-ct13-synthesis-contradictions-handoffs.v1.json (痼疾烟霞 vs 尤多)"
+        ],
+        "disposition": "CROSS_DOSSIER_REFERENCE_AND_NON_MUTATING_ERRATUM_PRESERVED",
+        "notes": "W23 PR #988 (PALEO-W23-07) and PR #993 (35 disjoint Vols. 4-7 plates) maintain strict non-overlap with W22 PR #987 while correcting v1_f0077 R / 逆回 non-destructively."
+      }
+    ],
+    "supersededReadinessCounts": [
+      {
+        "metric": "Wave 21 postWave21StructuredPipelineCount",
+        "supersededValue": 339,
+        "supersededSource": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/supporting-wave21-external-classical-acquisition.v1.json",
+        "correctedHistoricalValue": 335,
+        "correctedActiveValue": 334,
+        "authoritativeSource": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+        "reason": "Wave 21 added 19 NO_SOURCE + 4 SOURCE_LOCATOR_ONLY upgrades (316 + 19 + 4 = 339), double-counting the 4 locator cells already in Wave 19 (290) and Wave 20 (316). Excluding thien_khoi:tat_ach (OD-SUP-KV-01 Pt 4) gives 334 active eligible scope, re-confirmed in W23 PR #990 and PR #993."
+      }
+    ],
+    "legacyResearchUtilities": [
+      {
+        "path": "scripts/build-supporting-948-successor.mjs",
+        "wave": "Phase 5 (PR #964)",
+        "disposition": "SUPERSEDED_IN_ACCOUNTING_PENDING_NEXT_DELTA",
+        "notes": "Built successor.v1.json (316/948); accounting logic superseded by Wave 22 PR #978 set-based audit and awaiting Anti 1 update for 335/334/400/34/22/1."
+      },
+      {
+        "path": "scripts/build-wave17-domain-clusters.mjs",
+        "wave": "Wave 17 (PR #942)",
+        "disposition": "HISTORICAL_GENERATOR_PRESERVED",
+        "notes": "Generated supporting-wave17-domain-clusters.v1.json; verification handled by supporting-wave17-domain-clusters/verify.mjs."
+      },
+      {
+        "path": "scripts/build-wave18-supporting-expansion.mjs",
+        "wave": "Wave 18 (PR #947)",
+        "disposition": "HISTORICAL_GENERATOR_PRESERVED",
+        "notes": "Generated supporting-wave18-wave3-expansion.v1.json; verification handled by supporting-wave18-wave3-expansion/verify.mjs."
+      },
+      {
+        "path": "scripts/build-wave19-canonical-948-census.mjs",
+        "wave": "Wave 19 (PR #955)",
+        "disposition": "FROZEN_BASELINE_GENERATOR_PRESERVED",
+        "notes": "Imported directly by supporting-wave19-canonical-948-census/verify.mjs for deterministic regeneration parity."
+      },
+      {
+        "path": "scripts/build-wave20-external-classical-acquisition.mjs",
+        "wave": "Wave 20 (PR #960)",
+        "disposition": "HISTORICAL_GENERATOR_PRESERVED",
+        "notes": "Generated supporting-wave20-external-classical-acquisition.v1.json; verification handled by supporting-wave20-external-classical-acquisition/verify.mjs."
+      },
+      {
+        "path": "scripts/research/",
+        "wave": "Waves 1-15",
+        "disposition": "FROZEN_LEGACY_RESEARCH_CI_PRESERVED",
+        "notes": "Early research CI scripts (freeze-research.mjs, validate-research.mjs, validate-trung-chau-research.mjs, verify-supporting-blessing-source.py, verify-supporting-d-capture.mjs); keep untouched for frozen-research-manifest.json integrity."
+      },
+      {
+        "path": "docs/engineering/release-preparation/d2-cohort-v2.mjs",
+        "wave": "Waves 1-6",
+        "disposition": "LEGACY_MAJOR_COHORT_HELPER_PRESERVED",
+        "notes": "Early V3 decisions-2 palace cohort builder; keep untouched for historical cohort provenance."
+      },
+      {
+        "path": "docs/engineering/release-preparation/g3-br-cohort-lib.mjs",
+        "wave": "Waves 1-6",
+        "disposition": "LEGACY_MAJOR_COHORT_HELPER_PRESERVED",
+        "notes": "Early G3 brightness-gated Major-Star cohort library; keep untouched for historical cohort provenance."
+      }
+    ]
+  },
+  "anti1ReconciliationPackage": {
+    "currentRepoBaseline": {
+      "originMainCommitSha": "bd2d56806acda485d5dffedaa2e56717f8b36749",
+      "currentStatusLastSyncedSha": "3455a367",
+      "masterRoadmapLastSyncedSha": "3455a367",
+      "successorV1LfSha256": "a306d35f47ea0882d9637e50b63a2a5567ae6df108d28fc6ec374b729227e046",
+      "successorV1RecordedResearchScopePipeline": 316
+    },
+    "liveReleasedTruth": {
+      "commitSha": "bd2d56806acda485d5dffedaa2e56717f8b36749",
+      "v3ReleaseLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+      "v3TotalRegistered": 248,
+      "v3ReleasedUnits": 237,
+      "v3WithheldUnits": 11,
+      "majorStarsReleasedCells": 155,
+      "majorStarsTotalCells": 168,
+      "majorStarsReleasedUnits": 203,
+      "majorStarsWithheldUnits": 10,
+      "menhMajorStarsReleased": 14,
+      "menhMajorStarsTotal": 14,
+      "supportingReleasedCells": 33,
+      "supportingTotalCells": 948,
+      "supportingReleasedUnits": 34,
+      "supportingWithheldUnits": 1,
+      "supportingReleasedDistinctStars": 16,
+      "generalMajorStarsReleased": 14,
+      "generalMajorStarsTotal": 14,
+      "generalSupportingStarsReleased": 79,
+      "generalSupportingStarsTotal": 79,
+      "authorityV2BaseSha": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "authorityV2ActiveContracts": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "authorityV2InertStaged": [
+        "AUTHORITY_V2.scope-003.staged.json",
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-SUPBR/1",
+        "MDC-SUPSET/1",
+        "MDC-SUPGRP/1",
+        "MDC-D2/1",
+        "MDC-D4/1",
+        "D-5",
+        "MDC-D7/1"
+      ]
+    },
+    "reconciledResearchMetricsPostWave23": {
+      "historicalCumulativeSupportingScope": 335,
+      "activeEligibleSupportingScope": 334,
+      "categoryBreakdown948": {
+        "RELEASED": 33,
+        "AUTHORED_CANDIDATE_EVIDENCE_COMPLETE": 24,
+        "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": 184,
+        "SOURCE_READY_CANDIDATE": 6,
+        "WAVE20_EXTERNAL_ACQUIRED": 30,
+        "WAVE21_EXTERNAL_ACQUIRED": 23,
+        "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": 34,
+        "BARRED_TAN_BIEN_OD_SRC_TB_01": 171,
+        "BARRED_KV_POINT2_OD_SUP_KV_01": 12,
+        "BARRED_KV_POINT4_OD_SUP_KV_01": 1,
+        "QUARANTINED": 8,
+        "MATHEMATICALLY_UNREACHABLE": 22,
+        "NO_SOURCE": 400
+      },
+      "barredTotal": 184,
+      "tier1EvidenceCompleteCells": 24,
+      "tier1EvidenceCompleteAtomicUnits": 33,
+      "supportingWave23Readiness": {
+        "unreleasedActiveCells": 301,
+        "eligibleToProgressNow": 0,
+        "editorialDraftsCount": 25,
+        "verifiedWitnessesCount": 75,
+        "mingVols4To7NewPlates": 35,
+        "mingVols4To7NewFindings": 13,
+        "locatorUpgradesFound": 0,
+        "noSourceAdditionsFound": 0
+      },
+      "wanli1607CompatibilityDispositions44": {
+        "VERIFIED_EQUIVALENT": 0,
+        "CONDITIONAL_EQUIVALENCE": 6,
+        "SCHOOL_SPECIFIC": 0,
+        "NAME_COLLISION": 10,
+        "PLACEMENT_CONFLICT": 23,
+        "PALACE_SCOPE_CONFLICT": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "final13MajorStarsStatus": {
+        "totalRemainingCells": 13,
+        "groupANoNewPrimaryEvidenceDeepened": 8,
+        "groupBNewlyContextualized": 5,
+        "nonAbsentJ2WithheldSuccessor": 8,
+        "absentOwnEntryInJ2AndW1J4": 5,
+        "thatSat19IsolatedLoaderUnits": 1,
+        "actionableWithoutOwnerOrPaleography": 0
+      },
+      "advancedAnti3Handoffs": {
+        "trungChauPrivatelyModeled": 58,
+        "trungChauCatalogTotal": 63,
+        "wave22WorkstreamMAsts": 12,
+        "wave22BacPhaiDossiers": 10,
+        "wave22LaiNhanStates": 120,
+        "wave22TuHoaMatrixStems": 10,
+        "wave22TuHoaMatrixProfiles": 10,
+        "wave22TemporalPredicateSpecs": 8,
+        "wave22SynthesisAxes": 7,
+        "wave22MathProofs": 10,
+        "wave22HandoffRegistryEntries": 14,
+        "wave22PaleographicDossiers": 5,
+        "wave22RightsProvenanceGates": 5,
+        "wave23D01GapEntries": 24,
+        "wave23D01ActionableFormationSpecs": 14,
+        "wave23D01AstTrees": 42,
+        "wave23D01LiveWitnesses": 30,
+        "wave23D02LiveWitnesses": 17,
+        "wave23D03RuleContracts": 18,
+        "wave23D03LiveWitnesses": 15,
+        "wave23C2IndependentWitnesses": 13,
+        "wave23C2DerivativeReproductions": 8,
+        "wave23C2PaleographicDossiers": 10,
+        "wave23C2LegalEscalationPackets": 5
+      },
+      "ownerDecisionDependencies": {
+        "queueDistinctNewCells": 131,
+        "queueAdditionalUnits": 144,
+        "supportingAdvisoryRoadmapTracks": 16,
+        "immediateTier1DecisionKeys": [
+          "OD-SUP-TIER1-01",
+          "OD-DEL-TIER1-01"
+        ],
+        "immediateThatSat19Key": "M3:menh:that_sat:19",
+        "nearTermClustersKey": "OD-DOM-CLUSTERS-94-01",
+        "majorStarsFinal13Keys": [
+          "OD-CT13-01",
+          "OD-CT13-02",
+          "OD-CT13-03",
+          "OD-CT13-04",
+          "OD-CT13-05",
+          "OD-CT13-06"
+        ],
+        "externalAndSchoolGates": [
+          "GATE-RIGHTS-WIKISOURCE-02",
+          "GATE-RIGHTS-IZTRO-01",
+          "GATE-PLATE-NAJ-03",
+          "OD-SRC-TB-01",
+          "OD-SUP-KV-01",
+          "SHIBA_FEIXING_SCHOOL_PROFILE_DECISION",
+          "MDC-D2/1",
+          "MDC-D4/1",
+          "MDC-D7/1",
+          "MDC-D3/1#D3-HUA-AGREE",
+          "D-5",
+          "MDC-SUPCTX-S4_DEADLOCK"
+        ]
+      },
+      "prStatusOnOriginMain": {
+        "pr976": {
+          "prNumber": 976,
+          "mergedOnOriginMain": true,
+          "mergeCommitSha": "bd2d56806acda485d5dffedaa2e56717f8b36749",
+          "registeredInRunTests": true,
+          "registeredInTestFixtures": true,
+          "scope": "Private four-layer pipeline cache correctness tests and benchmark script (benchmarkPrivatePipeline.mjs, privatePipelineCacheCorrectness.test.mjs, private-pipeline-performance-audit.md)",
+          "readOnlyCaveatsInTemporalAndThreePlateJs": [
+            "createTemporalEvalContext(null) throws TypeError on parameter destructuring",
+            "canSeedChart(input, chart, digest) does not check convertB3(input), hour/gender bounds, snapshotData(chart)/Proxy-safety on chart, or chart-to-input structural binding if an arbitrary chart + matching chartDigest(chart) pair is supplied directly to createTemporalEvalContext"
+          ],
+          "statusAtBd2d5680": "MERGED_ON_MAIN"
+        },
+        "pr968": {
+          "prNumber": 968,
+          "mergedOnOriginMain": false,
+          "branchRef": "origin/anti1/phase5-backend-test-fixes",
+          "remediationStagedInPr991": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/wave23-trine-disclosure-remediation.v1.json",
+          "scope": "V3 P2 trine (tam hop) disclosure lint tightening (clears 25 false positives, leaving 16 defects = 12 hard + 4 new); PR #991 staged REVISIONS-33 (V3-QA-11..26) bringing simulated PR #968 failures to 0",
+          "statusAtBd2d5680": "OPEN_AWAITING_ANTI1_REBASE_AND_REVISIONS33_DUAL_REVIEW"
+        }
+      }
+    },
+    "successorV1NextDeltaSpec": {
+      "targetPath": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v1.json",
+      "generatorPath": "scripts/build-supporting-948-successor.mjs",
+      "mustBeExecutedBy": "Anti 1",
+      "previousResearchScopePipeline": 316,
+      "nextHistoricalResearchScopePipeline": 335,
+      "nextActiveEligibleResearchScope": 334,
+      "nextCategoryCountsDelta": {
+        "RELEASED": 33,
+        "AUTHORED_CANDIDATE_EVIDENCE_COMPLETE": 24,
+        "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": 184,
+        "SOURCE_READY_CANDIDATE": 6,
+        "WAVE20_EXTERNAL_ACQUIRED": 30,
+        "WAVE21_EXTERNAL_ACQUIRED": 23,
+        "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": 34,
+        "BARRED_TAN_BIEN_OD_SRC_TB_01": 171,
+        "BARRED_KV_POINT2_OD_SUP_KV_01": 12,
+        "BARRED_KV_POINT4_OD_SUP_KV_01": 1,
+        "QUARANTINED": 8,
+        "MATHEMATICALLY_UNREACHABLE": 22,
+        "NO_SOURCE": 400
+      },
+      "note": "Do not overwrite successor.v1.json directly from Cohort E; Anti 1 updates build-supporting-948-successor.mjs to pin PR #974 and PR #978 and regenerate successor.v1.json preserving 33 RELEASED / 34 units."
+    },
+    "testRegistryFollowUpForAnti1": {
+      "testFixturesMdClassificationComplete": true,
+      "optionalRunTestsRegistration": "Cohort E classified all 7 Wave 22/23 anti2Wave*.test.mjs files in docs/engineering/TEST_FIXTURES.md so fixtureClasses.test.mjs is 100% green on bd2d5680; registering anti2Wave*.test.mjs suites in backend/scripts/runTests.mjs remains an Anti 1 integration choice (note privatePipelineCacheCorrectness.test.mjs from PR #976 is already registered in runTests.mjs)."
+    }
+  },
+  "packageSha256": "b1b9cbd724aaf5fc8c8bb457caf143c52982a8c0bfea1cd99eb1b717720242d3"
+}
