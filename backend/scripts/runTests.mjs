@@ -399,6 +399,7 @@ export const integrationTests = [
     'test/eighteenFlyingStarPlacement.test.mjs',
     'test/supportingCanonical948Successor.test.mjs',
     'test/m6TemporalObservation.test.mjs',
+    'test/privatePipelineCacheCorrectness.test.mjs',
     'test/anti3Wave5FdP328Pilot.test.mjs',
     'test/thienDongTuTucWitness.integration.test.mjs',
     'test/thaiDuongMenhCalendar.integration.test.mjs',
