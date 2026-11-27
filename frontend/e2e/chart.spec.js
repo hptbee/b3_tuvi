@@ -6,7 +6,8 @@ test('generates a chart, evidence, and export controls', async ({ page }) => {
   await page.getByPlaceholder('Ngày dương').fill('15');
   await page.getByPlaceholder('Tháng dương').fill('6');
   await page.getByPlaceholder('Năm dương').fill('1990');
-  await page.getByRole('combobox').first().selectOption('8');
+  await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('8');
+  await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('1');
   await page.getByRole('button', { name: 'Lập Lá Số' }).click();
   await expect(page.getByRole('heading', { name: 'Lá số Tử Vi' })).toBeVisible();
   await expect(page.locator('.palace-box').filter({ hasText: 'MỆNH' })).toBeVisible();

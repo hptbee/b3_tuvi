@@ -36,6 +36,21 @@ describe('public Gregorian input boundary (synthetic contract fixtures)', () => 
   it.each(['calendar', 'calendarMode', 'dateType', 'isLunar', 'isLeapMonth', 'leapMonth'])('rejects unsupported link option %s instead of ignoring its meaning', field => {
     expect(birthQueryIssue(new URLSearchParams(`${complete}&${field}=true`))).toMatchObject({ field: 'calendar' });
   });
+  it('starts fresh forms empty while keeping an optional name and ignoring unrelated query parameters', () => {
+    expect(readBirthInput(new URLSearchParams())).toEqual(EMPTY_BIRTH_INPUT);
+    expect(readBirthInput(new URLSearchParams('utm_source=test&name=An'))).toEqual({ ...EMPTY_BIRTH_INPUT, name: 'An' });
+  });
+  it('retains explicitly supplied hour and gender without filling missing dates', () => {
+    const params = new URLSearchParams('name=An&hour=0&gender=-1');
+    expect(hasBirthQuery(params)).toBe(false);
+    expect(readBirthInput(params)).toEqual({ ...EMPTY_BIRTH_INPUT, name: 'An', hour: 0, gender: -1 });
+    expect(readBirthInput(new URLSearchParams('hour=1e1&gender= '))).toEqual({ ...EMPTY_BIRTH_INPUT, hour: '1e1', gender: ' ' });
+  });
+  it('retains calendar-only link defaults for explicit confirmation', () => {
+    const params = new URLSearchParams('calendar=lunar');
+    expect(readBirthInput(params)).toEqual(DEFAULT_BIRTH_INPUT);
+    expect(birthQueryIssue(params)).toMatchObject({ field: 'calendar' });
+  });
   it('does not fill an absent date component in a partial link', () => {
     const params = new URLSearchParams('day=1&year=1990&hour=0&gender=1');
     expect(hasBirthQuery(params)).toBe(true);

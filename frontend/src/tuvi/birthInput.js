@@ -16,6 +16,12 @@ function integerValue(value) {
 }
 
 export function readBirthInput(params) {
+  if (!hasBirthQuery(params)) return {
+    ...EMPTY_BIRTH_INPUT,
+    name: params.get('name') ?? '',
+    hour: params.has('hour') ? integerValue(params.get('hour')) : '',
+    gender: params.has('gender') ? integerValue(params.get('gender')) : ''
+  };
   const hasDate = DATE_KEYS.some(key => params.has(key));
   return Object.fromEntries(Object.entries(DEFAULT_BIRTH_INPUT).map(([key, fallback]) => [key,
     key === 'name' ? (params.get(key) ?? fallback)

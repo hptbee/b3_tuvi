@@ -16,6 +16,10 @@ vi.mock('./tuvi/useChartReadings', () => ({ default: () => ({status:'available',
 function start(path = '/la-so') {
   return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 }
+function fillBirthOptions() {
+  fireEvent.change(screen.getByRole('combobox', { name: 'Giờ sinh' }), { target: { value: '1' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Giới tính' }), { target: { value: '1' } });
+}
 function fillDate(day, month, year) {
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Ngày' }), { target: { value: day } });
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Tháng' }), { target: { value: month } });
@@ -25,9 +29,26 @@ beforeEach(() => vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, js
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('birth input and result flow', () => {
+  it.each(['/', '/la-so'])('starts with empty birth fields and rejects an untouched submission on %s', async path => {
+    start(path);
+    for (const field of ['Ngày', 'Tháng', 'Năm']) expect(screen.getByRole('spinbutton', { name: field })).toHaveValue(null);
+    for (const field of ['Giờ sinh', 'Giới tính']) expect(screen.getByRole('combobox', { name: field })).toHaveValue('');
+    await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Vui lòng nhập hoặc chọn ngày sinh');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it('preserves explicit hour and gender without auto-casting a partial link', () => {
+    start('/la-so?name=An&hour=0&gender=-1');
+    expect(screen.getByRole('spinbutton', { name: 'Ngày' })).toHaveValue(null);
+    expect(screen.getByRole('combobox', { name: 'Giờ sinh' })).toHaveValue('0');
+    expect(screen.getByRole('combobox', { name: 'Giới tính' })).toHaveValue('-1');
+    expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveValue('An');
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it.each([[31, 2, 2000], [29, 2, 1900], [31, 4, 1990], [1, 1, 1199], [1, 1, 2200]])('rejects invalid Gregorian input %s/%s/%s before requesting', async (day, month, year) => {
     start();
     fillDate(day, month, year);
+    fillBirthOptions();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getByRole('alert')).toHaveFocus();
@@ -36,6 +57,7 @@ describe('birth input and result flow', () => {
   it.each([[1, 1, 1960], [29, 2, 2000], [29, 2, 1960], [31, 12, 2199]])('accepts supported Gregorian boundaries %s/%s/%s unchanged', async (day, month, year) => {
     start();
     fillDate(day, month, year);
+    fillBirthOptions();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     await screen.findByTestId('rendered-chart');
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day, month, year, hour: 1, gender: 1 });
@@ -63,7 +85,7 @@ describe('birth input and result flow', () => {
     expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day: 1, month: 1, year: 1990, hour: query.includes('hour=0') ? 0 : 1, gender: 1 });
   });
   it('rejects the lower date boundary, marks only its field and retains the entered values', async () => {
-    start(); fillDate(31, 12, 1959);
+    start(); fillDate(31, 12, 1959); fillBirthOptions();
     await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
     expect(screen.getByRole('alert')).toHaveTextContent('Ngày sinh nằm ngoài phạm vi hỗ trợ');
     expect(screen.getByRole('spinbutton', { name: 'Năm' })).toHaveAttribute('aria-invalid', 'true');
