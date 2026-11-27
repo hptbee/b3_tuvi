@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+// Accounting successor to the frozen Wave 19 census. This is not release authority.
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { canonicalJson } from '../backend/src/knowledge/stars/starContent.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const INPUT_PINS = Object.freeze({
+  'docs/engineering/release-preparation/supporting-wave19-canonical-948-census/supporting-948-canonical-classification.v1.json': 'd71acd2dce7ab87fe0d4c4c07fbba687dc7b1f27887ae186e3b747daca1237fa',
+  'docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json': '05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f',
+  'docs/engineering/supporting-campaign/contextual-wave-14/census-wave14.generated.json': 'dd1976f27255d661164c927926c322d74a785743fbdd9e70b684e337912f1714',
+  'backend/src/knowledge/v3Release/v3-release.v1.json': 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421',
+});
+export const OUTPUT_REL = 'docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v1.json';
+const [W19, W20, GRID, RELEASE] = Object.keys(INPUT_PINS);
+// Independently fixed canonical-content pins also protect the exported pure
+// builder from callers who alter an object and recompute its self-hash.
+const CONTENT_PINS = Object.freeze({
+  wave19: 'eb7e3dfcfefd6b242cea619273ecfec47f42fb3d26b9838d4d3aa4df5a9cc56d',
+  wave20: '9fc0e39de1dbb066591949061928a8767fa77ecbeb2db5558afd845d8c2ba76e',
+  grid: '1f7559fcc609ce7d8fc6464f21f52ca36d0fac4ab9a6c3e01f4ed73c13ecca9a',
+  release: '15def63bbf3a56721359a5d0e80086f616312103db5fde5253de598ef88961d0',
+});
+const PALACES = Object.freeze(['menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc', 'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de']);
+const CATEGORIES = Object.freeze(['RELEASED', 'AUTHORED_CANDIDATE_EVIDENCE_COMPLETE', 'AUTHORED_CANDIDATE_BLOCKED_OR_GATED', 'SOURCE_READY_CANDIDATE', 'SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE', 'BARRED_TAN_BIEN_OD_SRC_TB_01', 'BARRED_KV_POINT2_OD_SUP_KV_01', 'QUARANTINED', 'MATHEMATICALLY_UNREACHABLE', 'NO_SOURCE', 'SCHOOL_RECONCILIATION_REQUIRED', 'SOURCE_REVIEW_REQUIRED']);
+const WANLI = 'EXT_WANLI_XU_DAOZANG_ZWDSS_1607';
+const QUANSHU = new Set(['EXT_ZWDSS_QUANSHU_JUAN1', 'EXT_ZWDSS_QUANSHU_JUAN2', 'EXT_ZWDSS_QUANSHU_JUAN3']);
+const sha = (value) => createHash('sha256').update(value, 'utf8').digest('hex');
+const lf = (value) => value.replaceAll('\r\n', '\n');
+const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+function requireThat(condition, message) { if (!condition) throw new Error(`SUPPORTING_948_SUCCESSOR: ${message}`); }
+function checkPackage(pkg, schema) {
+  requireThat(pkg && pkg.schema === schema, `invalid schema ${schema}`);
+  const { packageSha256, ...body } = pkg;
+  requireThat(typeof packageSha256 === 'string' && packageSha256 === sha(canonicalJson(body)), `package digest mismatch ${schema}`);
+  for (const key of ['registeredInV3Release', 'interpretationAllowed', 'ownerAuthorized', 'releaseAuthorized', 'isPermissionToPublish']) requireThat(pkg[key] === false, `invalid ${schema} lock ${key}`);
+  requireThat(pkg.publication === 'WITHHELD' && pkg.sourceAuthentication === 'UNRESOLVED' && pkg.rights === 'UNRESOLVED' && pkg.claimedReleasedDelta === 0, `invalid ${schema} governance`);
+}
+export function readPinnedInputs(root = ROOT) {
+  const docs = {};
+  for (const [file, expected] of Object.entries(INPUT_PINS)) {
+    const text = readFileSync(path.join(root, file), 'utf8');
+    requireThat(sha(text) === expected, `input pin mismatch ${file}`);
+    docs[file] = JSON.parse(text);
+  }
+  return { wave19: docs[W19], wave20: docs[W20], grid: docs[GRID], release: docs[RELEASE] };
+}
+
+export function buildSuccessor(inputs) {
+  const { wave19, wave20, grid, release } = inputs;
+  for (const [name, value] of Object.entries({ wave19, wave20, grid, release })) {
+    requireThat(value && sha(canonicalJson(value)) === CONTENT_PINS[name], `input content pin mismatch ${name}`);
+  }
+  return buildFromStructurallyValidatedInputs(inputs);
+}
+
+// Non-authoritative validation hook for adversarial tests. It returns no census,
+// bypasses independent pins, and must never be used as provenance evidence.
+export function testOnlyValidateStructuralInputs(inputs) {
+  buildFromStructurallyValidatedInputs(inputs);
+}
+
+function buildFromStructurallyValidatedInputs({ wave19, wave20, grid, release }) {
+  checkPackage(wave19, 'b3.supporting-wave19-canonical-948-census/1');
+  checkPackage(wave20, 'b3.supporting-wave20-external-classical-acquisition/1');
+  requireThat(wave20.status === 'INERT', 'Wave20 status must remain inert');
+  requireThat(Array.isArray(wave20.inputArtifactPins) && wave20.inputArtifactPins.some((p) => p.path === W19 && p.lfSha256 === INPUT_PINS[W19]), 'Wave20 census pin mismatch');
+  requireThat(Array.isArray(grid?.cells) && grid.cells.length === 948 && Array.isArray(wave19.cells948) && wave19.cells948.length === 948, 'invalid grid size');
+  const stars = new Set(grid.cells.map((c) => c.starId));
+  requireThat(stars.size === 79 && [...stars].every((s) => typeof s === 'string' && s.length > 0), 'invalid star identities');
+  const expected = new Set();
+  for (const star of stars) for (const palace of PALACES) expected.add(`${star}:${palace}`);
+  const gridSeen = new Set();
+  for (const cell of grid.cells) {
+    requireThat(cell.cell === `${cell.starId}:${cell.palaceId}` && expected.has(cell.cell) && !gridSeen.has(cell.cell), `invalid grid cell ${cell.cell}`);
+    gridSeen.add(cell.cell);
+  }
+  requireThat(gridSeen.size === expected.size, 'grid omission');
+  const oldByCell = new Map();
+  for (const cell of wave19.cells948) {
+    requireThat(cell.cell === `${cell.starId}:${cell.palaceId}` && expected.has(cell.cell) && !oldByCell.has(cell.cell), `invalid historical cell ${cell.cell}`);
+    requireThat(CATEGORIES.includes(cell.canonicalCategory) && !['SCHOOL_RECONCILIATION_REQUIRED', 'SOURCE_REVIEW_REQUIRED'].includes(cell.canonicalCategory), `invalid historical category ${cell.cell}`);
+    oldByCell.set(cell.cell, cell);
+  }
+  requireThat(oldByCell.size === 948 && Array.isArray(release?.candidates), 'historical omission or invalid release');
+  const released = new Set();
+  let releasedUnits = 0;
+  for (const item of release.candidates) {
+    if (item.publication !== 'released') continue;
+    requireThat(item.publicContent && typeof item.publicContent.starId === 'string', 'released record missing identity');
+    if (!stars.has(item.publicContent.starId)) continue;
+    const cell = `${item.publicContent.starId}:${item.publicContent.palace}`;
+    requireThat(expected.has(cell), `released cell outside grid ${cell}`);
+    released.add(cell); releasedUnits += 1;
+  }
+  const historicReleased = new Set([...oldByCell.values()].filter((c) => c.canonicalCategory === 'RELEASED').map((c) => c.cell));
+  requireThat(released.size === historicReleased.size && [...released].every((c) => historicReleased.has(c)), 'current release differs from historical census; explicit reconciliation required');
+  for (const cell of oldByCell.values()) requireThat(cell.inV3Released === released.has(cell.cell), `historical release flag mismatch ${cell.cell}`);
+  requireThat(Array.isArray(wave20.records) && wave20.records.length === 30, 'invalid Wave20 record count');
+  requireThat(Array.isArray(wave20.sourcesAcquired) && wave20.sourcesAcquired.length === 4, 'invalid source registry');
+  const sourceMap = new Map();
+  for (const source of wave20.sourcesAcquired) {
+    requireThat(source && (source.sourceId === WANLI || QUANSHU.has(source.sourceId)) && !sourceMap.has(source.sourceId), 'unknown or duplicate source');
+    requireThat(source.schoolAttribution === (source.sourceId === WANLI ? 'WANLI_XU_DAOZANG_SHIBA_FEIXING_1607' : 'CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU'), 'source school mismatch');
+    sourceMap.set(source.sourceId, source);
+  }
+  const acquisition = new Map();
+  let newFromNoSource = 0;
+  let upgradesFromLocator = 0;
+  for (const rec of wave20.records) {
+    const previous = oldByCell.get(rec.cell);
+    requireThat(previous && !acquisition.has(rec.cell) && rec.cell === `${rec.starId}:${rec.palaceId}`, `duplicate or unknown acquisition ${rec.cell}`);
+    requireThat(['NO_SOURCE', 'SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE'].includes(previous.canonicalCategory) && !previous.inLedger241 && !previous.inV3Released && !released.has(rec.cell), `prohibited transition ${rec.cell}`);
+    requireThat(rec.previousWave19Category === previous.canonicalCategory && rec.previousWave19SubBucket === previous.subBucket, `historical category mismatch ${rec.cell}`);
+    requireThat(rec.publication === 'WITHHELD' && rec.ownerAuthorized === false && rec.releaseAuthorized === false && rec.isPermissionToPublish === false && rec.sourceAuthentication === 'UNRESOLVED' && rec.rights === 'UNRESOLVED', `invalid record locks ${rec.cell}`);
+    requireThat(typeof rec.classicalText === 'string' && rec.classicalTextSha256 === sha(lf(rec.classicalText)), `record text digest mismatch ${rec.cell}`);
+    requireThat(rec.conditions && rec.conditions.palaceScope === rec.palaceId, `record palace mismatch ${rec.cell}`);
+    const source = sourceMap.get(rec.sourceId);
+    requireThat(source && ['sourceTitle', 'edition', 'sourceUrl', 'schoolAttribution'].every((key) => typeof rec[key] === 'string' && rec[key].length > 0 && rec[key] === source[key]), `source metadata mismatch ${rec.cell}`);
+    const schoolRequired = rec.sourceId === WANLI;
+    requireThat(schoolRequired ? rec.conditions.requiresSchoolReconciliationRuling === true : QUANSHU.has(rec.sourceId), `unknown or unflagged source ${rec.cell}`);
+    if (previous.canonicalCategory === 'NO_SOURCE') newFromNoSource += 1;
+    else upgradesFromLocator += 1;
+    acquisition.set(rec.cell, { category: schoolRequired ? 'SCHOOL_RECONCILIATION_REQUIRED' : 'SOURCE_REVIEW_REQUIRED', sourceId: rec.sourceId, recordDigest: sha(canonicalJson(rec)) });
+  }
+  const counts = Object.fromEntries(CATEGORIES.map((key) => [key, 0]));
+  const cells = [...oldByCell.values()].sort((a, b) => compare(a.cell, b.cell)).map((old) => {
+    const added = acquisition.get(old.cell);
+    const category = added?.category ?? old.canonicalCategory;
+    counts[category] += 1;
+    return { cell: old.cell, starId: old.starId, palaceId: old.palaceId, category, historicalCategory: old.canonicalCategory,
+      ...(added ? { sourceId: added.sourceId, acquisitionRecordDigest: added.recordDigest,
+        publication: 'WITHHELD', registeredInV3Release: false, interpretationAllowed: false, ownerAuthorized: false, releaseAuthorized: false, isPermissionToPublish: false,
+        blockers: {
+        sourceAuthentication: 'UNRESOLVED', rights: 'UNRESOLVED', originalPassageAndLocator: 'UNRESOLVED',
+        semanticApplicability: 'UNRESOLVED', schoolCompatibility: 'UNRESOLVED', starIdentity: 'UNRESOLVED', functionPalaceEquivalence: 'UNRESOLVED',
+      } } : {}) };
+  });
+  requireThat(cells.length === 948 && Object.values(counts).reduce((a, b) => a + b, 0) === 948, 'partition mismatch');
+  requireThat(counts.SCHOOL_RECONCILIATION_REQUIRED === 25 && counts.SOURCE_REVIEW_REQUIRED === 5, 'unexpected source partition');
+  requireThat(newFromNoSource === 26 && upgradesFromLocator === 4, 'unexpected historical transition counts');
+  const historicalPipelineCategories = new Set(['RELEASED', 'AUTHORED_CANDIDATE_EVIDENCE_COMPLETE', 'AUTHORED_CANDIDATE_BLOCKED_OR_GATED', 'SOURCE_READY_CANDIDATE', 'SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE']);
+  const historicalPipeline = [...oldByCell.values()].filter((cell) => historicalPipelineCategories.has(cell.canonicalCategory)).length;
+  const researchScopePipeline = historicalPipeline + newFromNoSource;
+  const body = {
+    schema: 'b3.supporting-948-census-successor/1', status: 'INERT_ACCOUNTING',
+    disclaimer: 'Historical accounting only; no source authentication, rights clearance, editorial approval, adoption, or release authorization is granted. Existing released cells retain their actual release state.',
+    inputPins: INPUT_PINS, accounting: { total: cells.length, categoryCounts: counts, releasedSupportingCells: released.size, releasedSupportingUnits: releasedUnits,
+      historicalResearchScopePipeline: historicalPipeline, additionsFromNoSource: newFromNoSource, locatorUpgrades: upgradesFromLocator, researchScopePipeline,
+      researchScopeNote: 'Historical structured scope plus newly researched NO_SOURCE cells; includes unresolved records and is not an eligibility count.' },
+    cells,
+  };
+  return { ...body, packageSha256: sha(canonicalJson(body)) };
+}
+
+export function renderSuccessor(inputs) { return `${JSON.stringify(buildSuccessor(inputs), null, 2)}\n`; }
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  requireThat(args.length === 1 && (args[0] === '--check' || args[0] === '--write'), 'choose --check or --write');
+  const text = renderSuccessor(readPinnedInputs());
+  const output = path.join(ROOT, OUTPUT_REL);
+  if (args[0] === '--check') requireThat(readFileSync(output, 'utf8') === text, 'successor output drift');
+  else writeFileSync(output, text, { encoding: 'utf8', flag: 'wx' });
+  process.stdout.write('SUPPORTING_948_SUCCESSOR_OK\n');
+}
