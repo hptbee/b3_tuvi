@@ -28,7 +28,9 @@ test('missing, stale, oversized and nonregular source files fail before any text
 });
 test('symlinked files, ancestor links and hardlinks cannot supply private review inputs',t=>{
  for(const kind of ['file','directory','hardlink']){const f=fixture(t),external=path.join(f.root,'external.txt');fs.writeFileSync(external,f.text);fs.unlinkSync(f.file);
-  if(kind==='file')fs.symlinkSync(external,f.file);else if(kind==='hardlink')fs.linkSync(external,f.file);else{fs.rmdirSync(f.directory);const outside=path.join(f.root,'external');fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,path.basename(f.file)),f.text);fs.symlinkSync(outside,f.directory);}
+  if(kind==='file'){try{fs.symlinkSync(external,f.file);}catch(err){if(process.platform==='win32'&&err?.code==='EPERM'){t.diagnostic('File symlink case NOT_RUN: EPERM');continue;}throw err;}}
+  else if(kind==='hardlink')fs.linkSync(external,f.file);
+  else{fs.rmdirSync(f.directory);const outside=path.join(f.root,'external');fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,path.basename(f.file)),f.text);fs.symlinkSync(outside,f.directory,process.platform==='win32'?'junction':'dir');}
   assert.throws(()=>withCompleteSourceContext(f.bundle,{root:f.root}),/SOURCE_CONTEXT_UNAVAILABLE|unsafe review output directory/,kind);
  }
 });
@@ -46,33 +48,45 @@ test('the option cannot complete other libraries, a nonblocked bundle or an empt
  assert.throws(()=>runPrepare(['--library','supporting','--star','thai_tue','--complete-source-context','--complete-source-context']),/Usage/);
  assert.throws(()=>runPrepare(['--library','main','--star','tu_vi','--complete-source-context','--dry-run']),/SOURCE_CONTEXT_SELECTION/);
 });
-test('six real handoff identities/digests/source pins match current canonical records and grant nothing',()=>{
+test('six real handoff identities/digests/source pins match canonical lineage (five revised and released, tuong_quan withheld primary)',()=>{
  const root=fileURLToPath(new URL('../../',import.meta.url));
  const h=JSON.parse(fs.readFileSync(path.join(root,'docs/engineering/release-preparation/supporting-complete-source-handoffs/handoff.json'),'utf8'));
  const inputs=readSupportingInputs(root),packet=JSON.parse(inputs.packet),ledger=JSON.parse(inputs.aiLedger);
  const {artifact,evaluation}=deriveSupportingStarRelease(inputs);
  assert.deepEqual(h.records.map(r=>r.starId),['thai_tue','quan_phu_f9','thieu_am','tuong_quan','dau_quan','pha_toai']);
+ const revisedReleased=new Set(['thai_tue','quan_phu_f9','thieu_am','dau_quan','pha_toai']);
  for(const row of h.records){
-  // The handoff names each star's primary record (a declared secondary record, OD-SUP-TQ-01, is a separate record).
+  // The handoff names each star's primary record at pre-review intake (commit 16aff555).
   const r=packet.records.find(r=>r.recordId===`supporting-stars-v1.${row.starId}`),e=ledger.entries.find(x=>x.recordId===r.recordId);
-  for(const key of ['recordId','contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],r[key]);
+  assert.equal(row.recordId,r.recordId);
   assert.deepEqual(row.sourceContextSha256,[r.sourceEvidence.completeParsedSectionLfSha256]);
   assert.equal(row.privateBundle,`.b3/ai-review/supporting/${row.starId}.json`);assert.match(row.canonicalBundleSha256,/^[a-f0-9]{64}$/);
-  assert.equal(row.registeredReview,'REVIEW_NOT_PERFORMED');assert.equal(row.publication,'WITHHELD');assert.equal(row.sourceAuthentication,'UNRESOLVED');assert.equal(row.rights,'UNRESOLVED');assert.deepEqual(e.aiVerification,[]);
-  const ev=evaluation.records.find(x=>x.recordKey===row.starId);assert.equal(ev.eligible,false);
-  // This record is never served: the star's item is withheld, or served from another (declared secondary) eligible record.
+  assert.equal(row.registeredReview,'REVIEW_NOT_PERFORMED');assert.equal(row.publication,'WITHHELD');assert.equal(row.sourceAuthentication,'UNRESOLVED');assert.equal(row.rights,'UNRESOLVED');
+  const ev=evaluation.records.find(x=>x.recordKey===row.starId);
   const item=artifact.stars.find(s=>s.starId===row.starId),other=servedResultOf(evaluation.records,row.starId);
-  if(other){assert.notEqual(other.recordKey,row.starId);assert.equal(item.contentDigest,other.contentDigest);assert.notEqual(item.contentDigest,r.contentDigest);}
-  else assert.deepEqual(item,{starId:row.starId,publication:'withheld'});
-  if(/\p{Script=Han}/u.test(JSON.stringify(r.publicContent))){
-   // Release boundary: Han-bearing public content is not intact, so no review bundle is ever built or written.
-   assert.deepEqual(ev.reasons,['RECORD_MALFORMED']);assert.equal(ev.checks.integrity,false);
-   assert.throws(()=>buildBundle('supporting',row.starId,{root}),/RECORD_MALFORMED/);
-   assert.throws(()=>runPrepare(['--library','supporting','--star',row.starId],{root}),/RECORD_MALFORMED/);
+  if(revisedReleased.has(row.starId)){
+   // Legitimately revised and approved after the 16aff555 handoff (commit 21f6f330).
+   assert.notEqual(r.contentDigest,row.contentDigest);
+   assert.ok(r.editorialVersion.startsWith(row.editorialVersion+'+'));
+   assert.ok(e.aiVerification.some(v=>v.decision==='rejected'&&v.reviewedDigest===row.contentDigest));
+   assert.equal(e.aiVerification.at(-1)?.decision,'approved');
+   assert.equal(e.aiVerification.at(-1)?.reviewedDigest,r.contentDigest);
+   assert.equal(ev.eligible,true);
+   assert.equal(item.publication,'released');
+   assert.equal(item.contentDigest,r.contentDigest);
    continue;
   }
-  // Even a local complete-source cache never silently changes default preparation.
-  assert.throws(()=>runPrepare(['--library','supporting','--star',row.starId],{root}),/Full original source context/);
+  for(const key of ['contentDigest','sourceRevision','editorialVersion'])assert.equal(row[key],r[key]);
+  assert.deepEqual(e.aiVerification,[]);
+  assert.equal(ev.eligible,false);
+  // This record is never served: the star's item is withheld, or served from another (declared secondary) eligible record.
+  assert.ok(other);
+  assert.notEqual(other.recordKey,row.starId);assert.equal(item.contentDigest,other.contentDigest);assert.notEqual(item.contentDigest,r.contentDigest);
+  // Release boundary: Han-bearing public content is not intact, so no review bundle is ever built or written.
+  assert.ok(/\p{Script=Han}/u.test(JSON.stringify(r.publicContent)));
+  assert.deepEqual(ev.reasons,['RECORD_MALFORMED']);assert.equal(ev.checks.integrity,false);
+  assert.throws(()=>buildBundle('supporting',row.starId,{root}),/RECORD_MALFORMED/);
+  assert.throws(()=>runPrepare(['--library','supporting','--star',row.starId],{root}),/RECORD_MALFORMED/);
  }
  // Publication follows the evaluator for every record; withheld records stay metadata-only.
  // A star is served from its only eligible record (primary or declared secondary).

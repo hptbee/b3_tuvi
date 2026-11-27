@@ -74,7 +74,7 @@ export function publicStarEntry(library, starId, policy) {
                 dipper: { value: dipper.value, disputed: disputed.dipper },
                 transformation: { termVi: transformation?.termVi ?? null, disputed: disputed.transformation },
                 governs: { palaceIds: [...(governs?.palaceIds ?? [])], otherVi: governs?.otherVi ?? null, disputed: disputed.governs },
-                themes: record.themes.map((theme) => ({ key: theme.key, labelVi: theme.labelVi, polarity: theme.polarity }))
+                themes: record.themes.map((theme) => ({ key: theme.key, labelVi: theme.labelVi, polarity: theme.polarity, disputed: Boolean(theme.disputed) }))
             }
         },
         contentVersion: 'star-library-v1'

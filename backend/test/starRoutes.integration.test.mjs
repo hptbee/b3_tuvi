@@ -262,8 +262,8 @@ test("adapter client against the server: available for each released star with t
         assert.deepEqual([...loaded.record.paragraphs], record.publicContent.paragraphs);
         assert.deepEqual({ ...loaded.record.provenance }, PROVENANCE, `${starId}: the client surfaces the disclosure`);
     }
-    assert.equal(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)).length, 13, 'non-vacuous: thirteen released catalog stars');
-    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thien_luong']);
+    assert.equal(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)).length, 14, 'non-vacuous: fourteen released catalog stars');
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), []);
     assert.deepEqual(await live.load('loc_ton'), { status: 'unsupported' });
     // A real 404 from the route maps to not_found.
     assert.deepEqual(await client(base, () => `${base}/api/stars/not_a_star`).load('tu_vi'), { status: 'not_found' });

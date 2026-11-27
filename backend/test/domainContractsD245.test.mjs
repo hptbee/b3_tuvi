@@ -74,7 +74,10 @@ function jsFiles(dir) {
 }
 const OWN = ['d245Contracts', 'd2FormationAuthority', 'd4Synthesis', 'd5VoChinhDieu'];
 
-test('static isolation: nothing outside the four modules imports them; they use no fs/env/clock/network', () => {
+const P3_PILOT_REL = 'knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js';
+const P3_PILOT_ALLOWED = new Set(['d245Contracts', 'd2FormationAuthority']);
+
+test('static isolation: nothing outside the four modules imports them (except unrouted p3FormationPilotReadiness D-2 pins); they use no fs/env/clock/network', () => {
     const files = jsFiles(srcRoot);
     assert.ok(files.length > 50);
     for (const f of files) {
@@ -83,8 +86,15 @@ test('static isolation: nothing outside the four modules imports them; they use 
         const isOwn = OWN.some((n) => rel === `knowledge/semantics/domainContracts/${n}.js`);
         if (isOwn) {
             for (const bad of ['process.env', 'node:fs', 'child_process', 'Date.now', 'fetch(']) assert.ok(!text.includes(bad), `${rel} contains ${bad}`);
+        } else if (rel === P3_PILOT_REL) {
+            for (const n of OWN) {
+                if (!P3_PILOT_ALLOWED.has(n)) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
+            }
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/domainContracts\/d245Contracts\.js['"]/g)].map((m) => m[1].trim()), ['d245Authority']);
+            assert.deepEqual([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]\.\.\/domainContracts\/d2FormationAuthority\.js['"]/g)].map((m) => m[1].trim()), ['applyD2Policy, d2UnitEligibility, definitionDigestV1']);
         } else {
             for (const n of OWN) assert.ok(!new RegExp(`${n}(\\.js)?['"]`).test(text), `${rel} imports ${n}`);
+            assert.ok(!/p3FormationPilotReadiness(\.js)?['"]/.test(text), `${rel} imports ${P3_PILOT_REL}`);
         }
     }
     assert.ok(!/d245|d2Formation|d4Synthesis|d5Vo/.test(readFileSync(join(srcRoot, 'knowledge/semantics/domainContracts/index.js'), 'utf8')));
