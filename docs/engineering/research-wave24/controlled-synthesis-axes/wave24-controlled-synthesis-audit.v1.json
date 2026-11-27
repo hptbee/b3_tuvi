@@ -1,0 +1,722 @@
+{
+  "schema": "b3.research-wave24.controlled-synthesis-axes/1",
+  "wave": "WAVE_24",
+  "workstream": "G",
+  "workstreamRange": "G01-G11",
+  "engineSchema": "b3.private-controlled-synthesis-diagnostic/1",
+  "axesContractSchema": "b3.private-controlled-synthesis-axes-v24/1",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winner": null,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definitePersonalPredictionsAllowed": false,
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": false,
+    "d2Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false
+  },
+  "legacyPolicyNullLocksVerified": true,
+  "enumerations": {
+    "conclusionCategories7": [
+      "INDEPENDENTLY_SUPPORTED",
+      "COMPATIBLE",
+      "CONDITIONAL_INTERACTION",
+      "CONFLICTING_SCHOOL",
+      "CONTEXT_DEPENDENT_PRECEDENCE",
+      "UNRESOLVED_PRECEDENCE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "provenanceTiers5": [
+      "DIRECTLY_SOURCE_ATTESTED",
+      "SCHOOL_SPECIFIC_INTERPRETATION",
+      "RESEARCH_SUPPORTED_COMBINATION",
+      "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+      "UNRESOLVED_INFERENCE"
+    ],
+    "implementationStatuses3": [
+      "IMPLEMENTED",
+      "PARTIAL",
+      "BLOCKED_BY_GATE"
+    ],
+    "epistemicStates3": [
+      "EVALUATED",
+      "UNKNOWN",
+      "NOT_EVALUATED"
+    ]
+  },
+  "sectionG01ContractMapping": {
+    "handoffPackageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+    "d03ProofReceiptSha256": "189d324b79a1a9c7f3b56776b621fd85d5ff8cd8835b3ae2848dd595e2a72bb2",
+    "packageShaMatchesPin": true,
+    "d03ProofReceiptMatchesPin": true,
+    "conclusionCategoriesCount": 7,
+    "categoriesMatch": true,
+    "axesCount": 7,
+    "axisReceiptsAndScopesMatch": true,
+    "rulesCount": 18,
+    "all18RuleContractsExact": true,
+    "legacyPairedAxesCount": 6,
+    "legacyPairedAxesBackwardCompatible": true,
+    "passed": true
+  },
+  "sectionG02ToG08AxesAnd15LiveWitnesses": {
+    "witnessCount": 15,
+    "all15WitnessesPassed": true,
+    "axisInvariantChecks": {
+      "g02MenhThanCheck": true,
+      "g03MenhTaiQuanDiCheck": true,
+      "g04PhucDienCheck": true,
+      "g05PhuTuCheck": true,
+      "g06DiNoCheck": true,
+      "g07PhuHuynhCheck": true,
+      "g08TatAchCheck": true
+    },
+    "witnessResults": [
+      {
+        "witnessIndex": 1,
+        "axisId": "SYNTH-AX-01",
+        "role": "menh_than_same_ty_hour",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 2,
+        "thanFunctionId": "menh",
+        "thanBranchId": 2,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "25ddeb1ee2fefb737761e837c7a696b2aa5e727f46a7b7ab591f434a98fa470a",
+        "claimsDigestSha256": "93defda74f8b49806728d906caa0186a0fea5d7d0b996dc27053c02c6521a6a6",
+        "passed": true
+      },
+      {
+        "witnessIndex": 2,
+        "axisId": "SYNTH-AX-01",
+        "role": "than_at_phuc_duc_suu_hour",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 2,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 1,
+        "thanFunctionId": "phuc_duc",
+        "thanBranchId": 3,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "a5c16f5da03d8d0d02a1b4fcca95088ee2b793e127261d2262a52a61c6b29470",
+        "claimsDigestSha256": "0ef6437307a833fd45625a913daf65ae69eb9327a606d645ba7d71393052a602",
+        "passed": true
+      },
+      {
+        "witnessIndex": 3,
+        "axisId": "SYNTH-AX-01",
+        "role": "than_at_phu_the_ti_hour",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 10,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 9,
+        "thanFunctionId": "phu_the",
+        "thanBranchId": 7,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "001ce2f9fa2bcecc2e7da95fdc3ae32812e8f7d22ce5747e040ca1f4229fe7ee",
+        "claimsDigestSha256": "149a066e2d65c88febd6f2aafb8e2aa66e881de94fc96375990035ca13da9278",
+        "passed": true
+      },
+      {
+        "witnessIndex": 4,
+        "axisId": "SYNTH-AX-02",
+        "role": "tptc_menh_thien_phu_suu",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 2,
+        "thanFunctionId": "menh",
+        "thanBranchId": 2,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "25ddeb1ee2fefb737761e837c7a696b2aa5e727f46a7b7ab591f434a98fa470a",
+        "claimsDigestSha256": "93defda74f8b49806728d906caa0186a0fea5d7d0b996dc27053c02c6521a6a6",
+        "passed": true
+      },
+      {
+        "witnessIndex": 5,
+        "axisId": "SYNTH-AX-02",
+        "role": "tptc_liem_pha_thien_di",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 20,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 4,
+        "thanFunctionId": "tai_bach",
+        "thanBranchId": 12,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "52a1d3e6fa34ae40c4d6d19496460edfc2b327cf8dfd4263e0a356464d9865a3",
+        "claimsDigestSha256": "5f926d1abd9d6eafdc4e1591cf4afbd268e2615581f38ee0f27c95918eb251c9",
+        "passed": true
+      },
+      {
+        "witnessIndex": 6,
+        "axisId": "SYNTH-AX-03",
+        "role": "phuc_duc_thien_luong_dau",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 12,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 8,
+        "thanFunctionId": "menh",
+        "thanBranchId": 8,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "58a3474c7f5665bd41b6ef9aa3f4e7b57a6f8e0b85f8375a8a78cf9dd17a396d",
+        "claimsDigestSha256": "5c5cb7282fa2a51e5d92f774e8f8953d56bc2ceb3e5df6db4b9153e3647d17a3",
+        "passed": true
+      },
+      {
+        "witnessIndex": 7,
+        "axisId": "SYNTH-AX-03",
+        "role": "dien_trach_dai_hao_pha_quan",
+        "birthTuple": {
+          "year": 1974,
+          "month": 3,
+          "day": 1,
+          "hour": 14,
+          "gender": 1
+        },
+        "stemName": "Giáp",
+        "branchName": "Dần",
+        "menhBranchId": 9,
+        "thanFunctionId": "phuc_duc",
+        "thanBranchId": 11,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "9e5f33bc82ca00c5d9b2685ced63c5f7ab76cb5a44cd778ef8675bdd686fa54b",
+        "claimsDigestSha256": "5f46f6d97d7b6cf37ef1a3d42d648f55c41141769237e31d9b62793d9fe5d240",
+        "passed": true
+      },
+      {
+        "witnessIndex": 8,
+        "axisId": "SYNTH-AX-04",
+        "role": "phu_the_female_dao_hoa",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 10,
+          "gender": -1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 9,
+        "thanFunctionId": "phu_the",
+        "thanBranchId": 7,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "e050964635a96e291fdad710a20e7faeee39fd96c0910dff7cf871520ed0d962",
+        "claimsDigestSha256": "5c178a684a6466be763af40e872b56e9b30040a8ed93d83be5ade2705c50ceb4",
+        "passed": true
+      },
+      {
+        "witnessIndex": 9,
+        "axisId": "SYNTH-AX-04",
+        "role": "tu_tuc_thai_duong_ti",
+        "birthTuple": {
+          "year": 1974,
+          "month": 2,
+          "day": 9,
+          "hour": 12,
+          "gender": 1
+        },
+        "stemName": "Giáp",
+        "branchName": "Dần",
+        "menhBranchId": 9,
+        "thanFunctionId": "menh",
+        "thanBranchId": 9,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "ea309a824b9050c9b9024971312fb15dff5a7f5db8881e18d137c980f48738bd",
+        "claimsDigestSha256": "d6e81e1dc1dafff863b9f1e7d48964e23b104e78a073c382e629c63115a526bc",
+        "passed": true
+      },
+      {
+        "witnessIndex": 10,
+        "axisId": "SYNTH-AX-05",
+        "role": "no_boc_thien_thuong_fixed",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 4,
+          "gender": -1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 12,
+        "thanFunctionId": "quan_loc",
+        "thanBranchId": 4,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "792b9fd633e47cb16b0603b7671aabe66fa34d5f2d3cd520ec4c369a216cabec",
+        "claimsDigestSha256": "0be74750209355144fbce48db74e496f5f2662264f7bad0c9a64bfac638d17aa",
+        "passed": true
+      },
+      {
+        "witnessIndex": 11,
+        "axisId": "SYNTH-AX-05",
+        "role": "thien_di_liem_trinh_dau",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 20,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 4,
+        "thanFunctionId": "tai_bach",
+        "thanBranchId": 12,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "52a1d3e6fa34ae40c4d6d19496460edfc2b327cf8dfd4263e0a356464d9865a3",
+        "claimsDigestSha256": "5f926d1abd9d6eafdc4e1591cf4afbd268e2615581f38ee0f27c95918eb251c9",
+        "passed": true
+      },
+      {
+        "witnessIndex": 12,
+        "axisId": "SYNTH-AX-06",
+        "role": "huynh_de_thai_duong_dan",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 20,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 4,
+        "thanFunctionId": "tai_bach",
+        "thanBranchId": 12,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "52a1d3e6fa34ae40c4d6d19496460edfc2b327cf8dfd4263e0a356464d9865a3",
+        "claimsDigestSha256": "5f926d1abd9d6eafdc4e1591cf4afbd268e2615581f38ee0f27c95918eb251c9",
+        "passed": true
+      },
+      {
+        "witnessIndex": 13,
+        "axisId": "SYNTH-AX-06",
+        "role": "phu_mau_adjacent_flank",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 9,
+          "hour": 0,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 2,
+        "thanFunctionId": "menh",
+        "thanBranchId": 2,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "73f363c5b011fe5d32f3c6fb3c0727dcbce3354eb08050933f61b802d24a2ef0",
+        "claimsDigestSha256": "5a644d898c793da219039062b9ace0b164eb4b0a0abb44aedf597baf96de023d",
+        "passed": true
+      },
+      {
+        "witnessIndex": 14,
+        "axisId": "SYNTH-AX-07",
+        "role": "tat_ach_thien_luong_than",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 2,
+        "thanFunctionId": "menh",
+        "thanBranchId": 2,
+        "menhThanCoResident": true,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "25ddeb1ee2fefb737761e837c7a696b2aa5e727f46a7b7ab591f434a98fa470a",
+        "claimsDigestSha256": "93defda74f8b49806728d906caa0186a0fea5d7d0b996dc27053c02c6521a6a6",
+        "passed": true
+      },
+      {
+        "witnessIndex": 15,
+        "axisId": "SYNTH-AX-07",
+        "role": "tat_ach_thai_duong_hoi",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 18,
+          "gender": 1
+        },
+        "stemName": "Quý",
+        "branchName": "Sửu",
+        "menhBranchId": 5,
+        "thanFunctionId": "thien_di",
+        "thanBranchId": 11,
+        "menhThanCoResident": false,
+        "snapshotPalaceChecks": true,
+        "diagnosticAuditPassed": true,
+        "axesDigestSha256": "ad53caa72bc9a0808de16506449f3254c1bd4e24b530b20d166d72bd8b650ce7",
+        "claimsDigestSha256": "ac5e2ca668a812d381603cbc4df99e56d3d22b4a8f675e0204211b3170693dfc",
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "sectionG09ConclusionCategoriesAndConflicts": {
+    "all7ConclusionCategoriesEmitted": true,
+    "conclusionCategoryCountsOnSample": {
+      "INDEPENDENTLY_SUPPORTED": 5,
+      "COMPATIBLE": 2,
+      "CONDITIONAL_INTERACTION": 2,
+      "CONFLICTING_SCHOOL": 3,
+      "CONTEXT_DEPENDENT_PRECEDENCE": 2,
+      "UNRESOLVED_PRECEDENCE": 1,
+      "INSUFFICIENT_EVIDENCE": 3
+    },
+    "contractConclusionCategoryCounts": {
+      "INDEPENDENTLY_SUPPORTED": 5,
+      "COMPATIBLE": 2,
+      "CONDITIONAL_INTERACTION": 4,
+      "CONFLICTING_SCHOOL": 3,
+      "CONTEXT_DEPENDENT_PRECEDENCE": 2,
+      "UNRESOLVED_PRECEDENCE": 1,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "opposingEvidencePreserved": true,
+    "passed": true
+  },
+  "sectionG10ClaimIdentityAndDeduplication": {
+    "canonicalTupleFields": [
+      "source",
+      "star",
+      "condition",
+      "anchor",
+      "profile",
+      "period"
+    ],
+    "collapsedDuplicateOnly": true,
+    "mergedAxisRefsAccurate": true,
+    "permutationDigestIdentical": true,
+    "equivalentInputDigestsIdentical": true,
+    "sampleClaimsDigestSha256": "555ef5834717cba55d58c4aef34d72ab31cc5177b3231e194b3e73b0dcd02414",
+    "passed": true
+  },
+  "sectionG11HonestRuleStatusAndBoundaries": {
+    "ruleImplementationStatusSummary": {
+      "IMPLEMENTED": 5,
+      "PARTIAL": 8,
+      "BLOCKED_BY_GATE": 5
+    },
+    "honestTrackingVerified": true,
+    "calendarUncertaintyHandled": true,
+    "notEvaluatedDistinctFromUnknown": true,
+    "spoofRejected": true,
+    "d2d4d5d7Inactive": true,
+    "publicPrivateIsolation": {
+      "backendSrcScannedCount": 375,
+      "frontendSrcScannedCount": 96,
+      "violationCount": 0,
+      "passed": true
+    },
+    "fileHygiene": {
+      "engineModulePassed": true,
+      "verifierScriptPassed": true,
+      "wave24TestSuitePassed": true
+    },
+    "ruleTrackingTable": [
+      {
+        "ruleId": "R-AX01-01",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "COMPATIBLE",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-2"
+        ],
+        "additionalBlockingGates": [
+          "AM-BODY",
+          "OQ-5"
+        ]
+      },
+      {
+        "ruleId": "R-AX01-02",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-2",
+          "D-4"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX01-03",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "requiredGatingContracts": [],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX02-01",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "COMPATIBLE",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-5"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX02-02",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-3",
+          "D-4"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX02-03",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "requiredGatingContracts": [],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX03-01",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-2"
+        ],
+        "additionalBlockingGates": [
+          "GATE-EDITION-VARIANT-04"
+        ]
+      },
+      {
+        "ruleId": "R-AX03-02",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "RESEARCH_SUPPORTED_COMBINATION",
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "requiredGatingContracts": [
+          "D-2",
+          "D-4"
+        ],
+        "additionalBlockingGates": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ]
+      },
+      {
+        "ruleId": "R-AX03-03",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "UNRESOLVED_INFERENCE",
+        "contractConclusionCategory": "UNRESOLVED_PRECEDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "requiredGatingContracts": [
+          "D-4"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX04-01",
+        "axisId": "SYNTH-AX-04",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-5"
+        ],
+        "additionalBlockingGates": [
+          "GATE-EDITION-VARIANT-04",
+          "OD-INTERP-01"
+        ]
+      },
+      {
+        "ruleId": "R-AX04-02",
+        "axisId": "SYNTH-AX-04",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "requiredGatingContracts": [],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX05-01",
+        "axisId": "SYNTH-AX-05",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "requiredGatingContracts": [],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX05-02",
+        "axisId": "SYNTH-AX-05",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-2"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX06-01",
+        "axisId": "SYNTH-AX-06",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "requiredGatingContracts": [
+          "D-1"
+        ],
+        "additionalBlockingGates": [
+          "DN_BOUNDARY_OPEN",
+          "OD-INTERP-01",
+          "QUARANTINE_1607_SHIBA_FEIXING_XIANGMAO"
+        ]
+      },
+      {
+        "ruleId": "R-AX06-02",
+        "axisId": "SYNTH-AX-06",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "requiredGatingContracts": [],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX07-01",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "implementationStatus": "PARTIAL",
+        "requiredGatingContracts": [
+          "D-4"
+        ],
+        "additionalBlockingGates": [
+          "OD-INTERP-01"
+        ]
+      },
+      {
+        "ruleId": "R-AX07-02",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "contractConclusionCategory": "INSUFFICIENT_EVIDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "requiredGatingContracts": [
+          "D-1",
+          "D-5",
+          "SP-01"
+        ],
+        "additionalBlockingGates": []
+      },
+      {
+        "ruleId": "R-AX07-03",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "requiredGatingContracts": [
+          "D-3",
+          "D-4"
+        ],
+        "additionalBlockingGates": [
+          "BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED"
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "passed": true,
+  "artifactSha256": "cb835730c1c9466a607e1c80211a72ede4f17ab91b14a3f09fa9ada8b40e6d4c"
+}

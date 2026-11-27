@@ -54,6 +54,7 @@ import {
     compareLucVuongVariantsOnChart,
     compareAll12PalacesVcdVirtual,
     evaluateAllPrivateExtendedFormations,
+    evaluateAllWave24ReconciledFormations,
 } from '../trungChau60/index.js';
 
 import {
@@ -73,6 +74,9 @@ import {
     evaluateTrungChauThreePlateOverlayWithContext,
     evaluateMultiPlatePhiTinhInteractions,
     validateTemporalPhiTinhAuthority,
+    evaluateAllWpqTemporalPredicates,
+    evaluateSongLocAndSongKyContract,
+    compareChartAgainstWanli1607Provenance,
 } from '../phiTinh/index.js';
 
 import {
@@ -91,7 +95,10 @@ import {
     isInertSimulationToken,
     deriveAuthorityScopeFromDecisions,
 } from './index.js';
-import { buildControlledSynthesisDiagnostic } from './controlledSynthesisDiagnostic.js';
+import {
+    buildControlledSynthesisDiagnostic,
+    evaluateControlledSynthesisAxes,
+} from './controlledSynthesisDiagnostic.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || typeof value !== 'object' || seen.has(value)) {
@@ -1279,7 +1286,13 @@ function summarizeDefinitionPredicate(def) {
     };
 }
 
-function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authority, rawCapability) {
+function evaluateLayer2TrungChauAndFormations(
+    chart,
+    schoolProfileInfo,
+    authority,
+    rawCapability,
+    includeWave24Reconciliation = false
+) {
     const orbit = identifyChartOrbit(chart);
     const starSystems = evaluateAll12PalaceStarSystems(chart);
 
@@ -1472,6 +1485,9 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
         entries: gatedExtendedEntries,
         byFormationKey: Object.fromEntries(gatedExtendedEntries.map((e) => [e.formationKey, e])),
         byCombinationId: Object.fromEntries(gatedExtendedEntries.map((e) => [e.combinationId, e])),
+        ...(includeWave24Reconciliation
+            ? { wave24SplitSubFormations: rawExtendedFormations.wave24SplitSubFormations }
+            : {}),
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
         interpretationAllowed: false,
@@ -1480,10 +1496,40 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
         winner: null,
     };
 
+    const rawWave24Reconciliation = includeWave24Reconciliation
+        ? evaluateAllWave24ReconciledFormations(chart)
+        : null;
+    const wave24FormationsReconciliation = rawWave24Reconciliation
+        ? {
+            ...rawWave24Reconciliation,
+            d2GateStatus,
+            authorizedStatus: d2Active
+                ? (authority.d2Struct === 'SIMULATED_INERT' ? 'SIMULATED_INERT' : 'EVALUATED')
+                : 'UNRESOLVED',
+            reasonCode: rawWave24Reconciliation.ok
+                ? (d2Active ? null : 'D2_NOT_ADOPTED')
+                : (rawWave24Reconciliation.reasonCodes?.[0] ?? 'WAVE24_RECONCILIATION_UNRESOLVED'),
+            traceClassification: d2Active ? 'D2_AUTHORIZED_OR_SIMULATED_TRACE' : 'UNADOPTED_STRUCTURAL_TRACE_ONLY',
+            publication: 'WITHHELD',
+            editorialRelease: 'WITHHELD',
+            interpretationAllowed: false,
+            publicExposure: false,
+            netting: false,
+            winner: null,
+        }
+        : undefined;
+
     return deepFreeze({
         layerId: 'LAYER_2_TRUNG_CHAU_60_AND_FORMATION_AST',
         title: 'Trung Châu 60 Systems & Formation AST',
-        ok: Boolean(orbit.ok && starSystems.ok && v1Batch.valid && v3ExtBatch.valid && extendedFormations.ok),
+        ok: Boolean(
+            orbit.ok
+            && starSystems.ok
+            && v1Batch.valid
+            && v3ExtBatch.valid
+            && extendedFormations.ok
+            && (!includeWave24Reconciliation || wave24FormationsReconciliation?.ok === true)
+        ),
         status: d2Active && d5Active ? 'EVALUATED' : 'GATED_STRUCTURAL_TRACE',
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
@@ -1514,8 +1560,10 @@ function evaluateLayer2TrungChauAndFormations(chart, schoolProfileInfo, authorit
             transformations: allTrungChauTransforms,
             catalysts: allTrungChauCatalysts,
             extendedFormations,
+            ...(includeWave24Reconciliation ? { wave24FormationsReconciliation } : {}),
         },
         extendedFormations,
+        ...(includeWave24Reconciliation ? { wave24FormationsReconciliation } : {}),
         formationsAst: {
             governanceLocks: GOVERNANCE_LOCKS_V3_EXT,
             schoolProfileId: schoolProfileInfo.v3ExtProfileId,
@@ -1983,7 +2031,16 @@ function resolveSafeBirthAndViewDates(chart, opts) {
     return { ok: true, hasSafeBirth: true, birthInput, viewDate, nominalAge };
 }
 
-function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, rawCapability, opts, preflightTemporal = null, includeMultiPlateDiagnostic = false) {
+function evaluateLayer3PhiTinhAndTemporal(
+    chart,
+    schoolProfileInfo,
+    authority,
+    rawCapability,
+    opts,
+    preflightTemporal = null,
+    includeMultiPlateDiagnostic = false,
+    includeTemporalWpqContracts = false
+) {
     const canIndex = chart?.lunar?.canIndex;
     const palaceStems = canIndex != null
         ? resolvePalaceStems(canIndex, chart)
@@ -2053,11 +2110,13 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
         rawCapability ? { authority: rawCapability } : undefined
     );
 
+    let sharedTemporalCtx = null;
     if (temporalContext.hasSafeBirth) {
         const temporalCtx = createTemporalEvalContext({
             viewDate: temporalContext.viewDate ?? undefined,
             safeAuthority: rawCapability ?? undefined,
         });
+        sharedTemporalCtx = temporalCtx;
         daiVanAndTrangSinh = evaluateDaiVanAndTrangSinhProfileWithContext(
             temporalContext.birthInput,
             temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : undefined,
@@ -2079,10 +2138,44 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
         }
     }
 
+    const temporalWpqContracts = includeTemporalWpqContracts
+        ? evaluateAllWpqTemporalPredicates(
+            chart,
+            temporalContext.hasSafeBirth ? temporalContext.viewDate : opts.viewDate,
+            {},
+            sharedTemporalCtx ?? undefined
+        )
+        : undefined;
+    const songLocAndSongKyContract = includeTemporalWpqContracts
+        ? evaluateSongLocAndSongKyContract(
+            chart,
+            temporalContext.hasSafeBirth && temporalContext.viewDate
+                ? {
+                    viewDate: temporalContext.viewDate,
+                    ...(temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : {}),
+                }
+                : null,
+            {},
+            sharedTemporalCtx ?? undefined
+        )
+        : undefined;
+    const wanli1607Comparison = includeTemporalWpqContracts
+        ? compareChartAgainstWanli1607Provenance(chart)
+        : undefined;
+
     return deepFreeze({
         layerId: 'LAYER_3_TU_HOA_PHI_TINH_AND_TEMPORAL',
         title: 'Tứ Hóa, Phi Tinh, Lai Nhân & Temporal Pointers',
-        ok: Boolean(palaceStems.ok && laiNhan.ok && graph.ok),
+        ok: Boolean(
+            palaceStems.ok
+            && laiNhan.ok
+            && graph.ok
+            && (!includeTemporalWpqContracts || (
+                temporalWpqContracts?.ok === true
+                && songLocAndSongKyContract?.ok === true
+                && wanli1607Comparison?.ok === true
+            ))
+        ),
         status: d3NatalActive ? 'EVALUATED' : 'GATED_STRUCTURAL_TRACE',
         publication: 'WITHHELD',
         editorialRelease: 'WITHHELD',
@@ -2113,6 +2206,12 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
             locTuyKyTau,
             kyChuyenKyFromMenh,
         },
+        ...(includeTemporalWpqContracts
+            ? {
+                songLocAndSongKyContract,
+                wanli1607Comparison,
+            }
+            : {}),
         temporalPointers: {
             d7Status: authority.d7,
             d7ContractKey: 'MDC-D7/1#D7-LN1',
@@ -2123,14 +2222,15 @@ function evaluateLayer3PhiTinhAndTemporal(chart, schoolProfileInfo, authority, r
             daiVanAndTrangSinh,
             tieuVanAndLuuTinh,
             trungChauThreePlate,
-              ...(includeMultiPlateDiagnostic ? {
-                  multiPlateDiagnostic: evaluateMultiPlatePhiTinhInteractions(
-                      chart,
-                      temporalContext.hasSafeBirth && temporalContext.viewDate
-                          ? { viewDate: temporalContext.viewDate, ...(temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : {}) }
-                          : null,
-                  ),
-              } : {}),
+            ...(includeTemporalWpqContracts ? { temporalWpqContracts } : {}),
+            ...(includeMultiPlateDiagnostic ? {
+                multiPlateDiagnostic: evaluateMultiPlatePhiTinhInteractions(
+                    chart,
+                    temporalContext.hasSafeBirth && temporalContext.viewDate
+                        ? { viewDate: temporalContext.viewDate, ...(temporalContext.nominalAge !== undefined ? { nominalAge: temporalContext.nominalAge } : {}) }
+                        : null,
+                ),
+            } : {}),
         },
     });
 }
@@ -2597,6 +2697,30 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
     }
     const includeMultiPlateDiagnostic = diagnosticOption === true;
 
+    const wave24ReconOption = safeOpts.includeWave24Reconciliation;
+    if (wave24ReconOption !== undefined && typeof wave24ReconOption !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeWave24Reconciliation = wave24ReconOption === true;
+
+    const temporalWpqOption = safeOpts.includeTemporalWpqContracts;
+    if (temporalWpqOption !== undefined && typeof temporalWpqOption !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeTemporalWpqContracts = temporalWpqOption === true;
+
+    const synthesisAxesOption = safeOpts.includeControlledSynthesisAxes;
+    if (synthesisAxesOption !== undefined && typeof synthesisAxesOption !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeControlledSynthesisAxes = synthesisAxesOption === true;
+
+    const includeDiagOption = safeOpts.includeControlledSynthesisDiagnostic;
+    if (includeDiagOption !== undefined && typeof includeDiagOption !== 'boolean') {
+        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
+    }
+    const includeControlledSynthesisDiagnostic = includeDiagOption === true;
+
     if (chart === null || typeof chart !== 'object' || Array.isArray(chart) || types.isProxy(chart)) {
         return buildEmptyFailClosedReport({ reasonCode: 'INVALID_CHART' });
     }
@@ -2683,8 +2807,23 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
 
     // Execute Layer 1..4 on immutable snapshot
     const layer1 = evaluateLayer1NatalAndGeometry(safeChart, schoolProfileInfo, chartDigest);
-    const layer2 = evaluateLayer2TrungChauAndFormations(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability);
-    const layer3 = evaluateLayer3PhiTinhAndTemporal(safeChart, schoolProfileInfo, resolvedAuthority, rawCapability, safeOpts, temporalPreflight, includeMultiPlateDiagnostic);
+    const layer2 = evaluateLayer2TrungChauAndFormations(
+        safeChart,
+        schoolProfileInfo,
+        resolvedAuthority,
+        rawCapability,
+        includeWave24Reconciliation
+    );
+    const layer3 = evaluateLayer3PhiTinhAndTemporal(
+        safeChart,
+        schoolProfileInfo,
+        resolvedAuthority,
+        rawCapability,
+        safeOpts,
+        temporalPreflight,
+        includeMultiPlateDiagnostic,
+        includeTemporalWpqContracts
+    );
     const layer4Bundle = evaluateLayer4EvidenceIntegration({
         chart: safeChart,
         chartDigest,
@@ -2700,20 +2839,17 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         layer3,
     });
 
-    const includeDiagProp = safeProp(safeOpts, 'includeControlledSynthesisDiagnostic');
-    if (includeDiagProp.present && includeDiagProp.value !== undefined && typeof includeDiagProp.value !== 'boolean') {
-        return buildEmptyFailClosedReport({ reasonCode: 'INVALID_OPTIONS' });
-    }
-    const includeControlledSynthesisDiagnostic = includeDiagProp.present && includeDiagProp.value === true;
-
+    const v3RtOpt = carriers.hasV3Runtime && carriers.v3Runtime ? { v3Runtime: carriers.v3Runtime } : {};
     const layer4Base = layer4Bundle.layer4;
-    const layer4 = includeControlledSynthesisDiagnostic
+    const layer4 = (includeControlledSynthesisDiagnostic || includeControlledSynthesisAxes)
         ? deepFreeze({
             ...layer4Base,
-            controlledSynthesisDiagnostic: buildControlledSynthesisDiagnostic(
-                safeChart,
-                carriers.hasV3Runtime && carriers.v3Runtime ? { v3Runtime: carriers.v3Runtime } : {}
-            ),
+            ...(includeControlledSynthesisDiagnostic
+                ? { controlledSynthesisDiagnostic: buildControlledSynthesisDiagnostic(safeChart, v3RtOpt) }
+                : {}),
+            ...(includeControlledSynthesisAxes
+                ? { controlledSynthesisAxes: evaluateControlledSynthesisAxes(safeChart, v3RtOpt) }
+                : {}),
         })
         : layer4Base;
 
@@ -2737,14 +2873,35 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         && layer3.temporalPointers.trungChauThreePlate?.ok === true
     );
     const allLayersOk = Boolean(
-        layer1.ok && layer2.ok && layer3.ok && layer4Bundle.layer4.ok && temporalPointersOk
+        layer1.ok
+        && layer2.ok
+        && layer3.ok
+        && layer4Bundle.layer4.ok
+        && temporalPointersOk
         && (!includeMultiPlateDiagnostic || layer3.temporalPointers.multiPlateDiagnostic?.ok === true)
+        && (!includeWave24Reconciliation || layer2.wave24FormationsReconciliation?.ok === true)
+        && (!includeTemporalWpqContracts || (
+            layer3.temporalPointers.temporalWpqContracts?.ok === true
+            && layer3.songLocAndSongKyContract?.ok === true
+            && layer3.wanli1607Comparison?.ok === true
+        ))
+        && (!includeControlledSynthesisAxes || layer4.controlledSynthesisAxes?.ok === true)
     );
     const derivedFailureReason = allLayersOk
         ? null
         : (
             (includeMultiPlateDiagnostic && layer3.temporalPointers.multiPlateDiagnostic?.ok === false
                 ? layer3.temporalPointers.multiPlateDiagnostic.reasonCode : null)
+            ?? (includeTemporalWpqContracts && layer3.songLocAndSongKyContract?.ok === false
+                ? layer3.songLocAndSongKyContract.reasonCode : null)
+            ?? (includeTemporalWpqContracts && layer3.temporalPointers.temporalWpqContracts?.ok === false
+                ? layer3.temporalPointers.temporalWpqContracts.reasonCode : null)
+            ?? (includeTemporalWpqContracts && layer3.wanli1607Comparison?.ok === false
+                ? layer3.wanli1607Comparison.reasonCode : null)
+            ?? (includeWave24Reconciliation && layer2.wave24FormationsReconciliation?.ok === false
+                ? layer2.wave24FormationsReconciliation.reasonCode : null)
+            ?? (includeControlledSynthesisAxes && layer4.controlledSynthesisAxes?.ok === false
+                ? layer4.controlledSynthesisAxes.reasonCode : null)
             ?? layer3.temporalPointers?.trungChauThreePlate?.reasonCode
             ?? layer3.temporalPointers?.tieuVanAndLuuTinh?.reasonCode
             ?? layer3.temporalPointers?.daiVanAndTrangSinh?.reasonCode
@@ -3478,4 +3635,3 @@ export {
     TRUSTED_FORMATION_CONVENTIONS,
     TRUSTED_FORMATION_RELATIONS,
 };
-

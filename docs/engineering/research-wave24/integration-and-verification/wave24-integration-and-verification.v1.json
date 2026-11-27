@@ -1,0 +1,239 @@
+{
+  "schema": "b3.research-wave24.integration-and-verification/1",
+  "wave": "WAVE_24",
+  "cohort": "COHORT_4_INTEGRATION_AND_VERIFICATION",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "d2Activated": false,
+  "d4Activated": false,
+  "d5Activated": false,
+  "d7Activated": false,
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "universalPrecedence": false,
+  "decisionOutcome": "AI_NO_DECISION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "allChecksPassed": true,
+  "sections": {
+    "H01_barrelAndOptInPipeline": {
+      "checks": {
+        "allWave24BarrelSymbolsExported": true,
+        "hubDefaultBitIdenticalToExplicitFalse": true,
+        "hubOptInAttachesWave24Formations": true,
+        "pipelineDefaultBitIdenticalToExplicitFalse": true,
+        "optInWave24ReconciliationOrthogonalToLayer2": true,
+        "optInTemporalWpqOrthogonalToLayer3": true,
+        "optInControlledSynthesisAxesOrthogonalToLayer4": true,
+        "combinedAllWave24OptInAndCompletenessClean": true,
+        "m6BridgeDefaultPreservedAndOptInIsolated": true,
+        "invalidNonBooleanFlagsRejectedFailClosed": true
+      },
+      "exportedWave24SymbolCount": 93,
+      "missingWave24SymbolCount": 0,
+      "passed": true
+    },
+    "H02_H03_m6m7ConsistencyAndDigestLineage": {
+      "checks": {
+        "cohortSizeSevenVerified": true,
+        "zeroPrivateGaps": true,
+        "zeroAnti1SharedRuntimeGaps": true,
+        "zeroInvariantViolations": true,
+        "allHoldsAndZeroDatedEventsPreserved": true,
+        "pr986ReportDigestParityOnDefaultOff": true,
+        "wave23HandoffAndAllThreeCohortPinsIntact": true
+      },
+      "cohortSize": 7,
+      "privateGapCount": 0,
+      "anti1SharedRuntimeGapCount": 0,
+      "totalInvariantViolations": 0,
+      "pinnedDigests": {
+        "wave23HandoffPackageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+        "d01ProofReceiptSha256": "1d1349c8ac454f906bec1ec02ea72bd45c68a6cacbd85a89e8438e79657d7a32",
+        "d02ProofReceiptSha256": "5567dcca05f74f5bd631c202473f357a26cc3b68cae38c2d74554f61a8674c6d",
+        "d03ProofReceiptSha256": "189d324b79a1a9c7f3b56776b621fd85d5ff8cd8835b3ae2848dd595e2a72bb2",
+        "cohort1FormationsPackageSha256": "8ab829e533212fcf019e7585b2678088393e04907bf9a4f356eca0ab58b922f5",
+        "cohort2PhiTinhArtifactSha256": "659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8",
+        "cohort3SynthesisArtifactSha256": "cb835730c1c9466a607e1c80211a72ede4f17ab91b14a3f09fa9ada8b40e6d4c",
+        "wanli1607PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+      },
+      "passed": true
+    },
+    "H04_publicPrivateIsolationAndHttpGuard": {
+      "checks": {
+        "backendSrcScannedNonEmpty": true,
+        "frontendSrcScannedNonEmpty": true,
+        "zeroBackendViolations": true,
+        "zeroFrontendViolations": true,
+        "dockerfileClean": true,
+        "expected200RoutesSucceeded": true,
+        "expected403MeaningsWithheld": true,
+        "expected404UnexposedPrivateRoutes": true,
+        "spoofedWave24FlagsRejected400": true,
+        "calendarUncertainHttpNotEvaluable": true,
+        "noStoreHeaderOnAllApiResponses": true,
+        "zeroPrivateWave24Leaks": true,
+        "zeroWithheldCandidateLeaks": true,
+        "noGeneralStarSubstitution": true,
+        "d2D4D5D7StrictlyInactive": true
+      },
+      "passed": true
+    },
+    "H05_pr976CacheAndContextPreservation": {
+      "checks": {
+        "alternatingDefaultAndOptInZeroCrossContamination": true,
+        "inPlaceCallerMutationInvalidatesCleanly": true,
+        "pr983CallScopedTemporalContextMatchesUncached": true
+      },
+      "passed": true
+    },
+    "I01_stateSpaceAndGoldenCorpus": {
+      "checks": {
+        "theoretical518400TupleAlgebraVerified": true,
+        "structural8640OrbitStateAlgebraVerified": true,
+        "all10GoldenCorpusDimensionsVerified": true
+      },
+      "theoreticalTupleCount": 518400,
+      "structuralOrbitStateCount": 8640,
+      "goldenDimensionsVerifiedCount": 10,
+      "goldenEntriesEvaluatedCount": 106,
+      "passed": true
+    },
+    "I02_impossibilityAndAlgebraicTheorems": {
+      "checks": {
+        "all11Wave24MathematicalInvariantsVerified": true,
+        "locTonKinhDaZeroCoTptcVerified": true,
+        "combo46OppositeTrineAlgebraVerified": true,
+        "taPhuThanThienDiImpossibilityVerified": true,
+        "tuongSatZeroMutualTptcOverlapVerified": true,
+        "vcdZeroDoubleEmptyOppositeVerified": true,
+        "natalThanConfinedToSixEvenOffsetsZeroOddPalaces": true,
+        "canonical63CatalogDispositionPartitionVerified": true
+      },
+      "canonicalDispositionFormula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
+      "oddOffsetThanOccurrences": 0,
+      "passed": true
+    },
+    "I03_laiNhanTuHoaAndWanli1607": {
+      "checks": {
+        "all120LaiNhanStatesEnumeratedWithZeroTiSuu": true,
+        "tuHoa400CellMatrixAndFolkSwapRejectionVerified": true,
+        "wanli1607FortyFourRecordsIsolatedFromNamPhai": true
+      },
+      "laiNhanStateCount": 120,
+      "tiSuuLaiNhanCount": 0,
+      "wanli1607TotalRecords": 44,
+      "passed": true
+    },
+    "I04_all62Wave23LiveWitnesses": {
+      "checks": {
+        "d01All30FormationWitnessesVerified": true,
+        "d02All17PhiTinhTemporalWitnessesVerified": true,
+        "d03All15ControlledSynthesisWitnessesVerified": true,
+        "total62LiveWitnessesVerified": true
+      },
+      "d01WitnessCount": 30,
+      "d02WitnessCount": 17,
+      "d03WitnessCount": 15,
+      "totalWitnessCount": 62,
+      "passed": true
+    },
+    "I05_calendarAndBoundaryParity": {
+      "checks": {
+        "allFourLunarYearUncertainDatesDetected": true,
+        "yearUncertain2117FailsClosedAcrossHub": true,
+        "monthUncertain1967FailsClosedAcrossHub": true,
+        "leapDay10BlockedVsLeapDay15DauQuanNatalMatch": true
+      },
+      "passed": true
+    },
+    "I06_hostileJsAndResourcePayloads": {
+      "checks": {
+        "allHostilePayloadsFailedClosedWithoutThrow": true,
+        "zeroProxyTrapInvocations": true,
+        "zeroHostileGetterInvocations": true,
+        "globalObjectPrototypeUnpolluted": true,
+        "allHostileFailuresRetainWithheldLock": true
+      },
+      "hostileCaseCount": 22,
+      "trapCount": 0,
+      "getterCount": 0,
+      "passed": true
+    },
+    "I07_forgedAuthorityAndGovernanceLocks": {
+      "checks": {
+        "crossModuleTokenConfusionRejected": true,
+        "forgedOwnerCapabilityRejected": true,
+        "fakeV3RuntimeUnadoptedHoldsStripped": true,
+        "synthesisSelfAuditorZeroViolations": true
+      },
+      "passed": true
+    },
+    "I08_artifactHygieneAndCheckpoint": {
+      "checks": {
+        "allCohort4SourceFilesLfOnlyAndZeroPathLeaks": true,
+        "readmeLinksValid": true,
+        "all12FunctionalPalacesCanonical": true
+      },
+      "passed": true
+    }
+  },
+  "resumableCheckpoint": {
+    "wave": "WAVE_24",
+    "stream": "ANTI_3_ADVANCED_INTERPRETATION_ENGINEERING",
+    "cohort": "COHORT_4_SINGLE_INTEGRATION_WRITER",
+    "workstreamsCompleted": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I"
+    ],
+    "mergedCohortArtifacts": {
+      "wave23HandoffPath": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+      "cohort1FormationsAuditPath": "docs/engineering/research-wave24/formations-gaps-and-parity/wave24-formations-reconciliation.v1.json",
+      "cohort2PhiTinhTemporalAuditPath": "docs/engineering/research-wave24/phitinh-tuhoa-temporal/wave24-phitinh-temporal-audit.v1.json",
+      "cohort3ControlledSynthesisAuditPath": "docs/engineering/research-wave24/controlled-synthesis-axes/wave24-controlled-synthesis-audit.v1.json",
+      "wave12M6M7ConsistencyReportPath": "docs/engineering/research-wave12/m6m7-private-consistency/m6m7-consistency-report.v1.json"
+    },
+    "crossAntiHandoff": {
+      "sourceAndTarget": "Anti 3 Wave 24 Cohort 4 ([Anti3][Integration]) -> Anti 1 Release Commander & Anti 2 Knowledge Production",
+      "ownedIntegrationFiles": [
+        "backend/private/integrationHub/index.js",
+        "backend/private/integrationHub/wholeChartPipeline.js",
+        "backend/private/integrationHub/m6EvidenceBridge.js",
+        "backend/test/anti3Wave24IntegrationAndQa.test.mjs",
+        "docs/engineering/research-wave24/integration-and-verification/README.md",
+        "docs/engineering/research-wave24/integration-and-verification/wave24-integration-and-verification.v1.json",
+        "docs/engineering/research-wave24/integration-and-verification/build-and-verify.mjs"
+      ],
+      "unrunDeferredChecks": [
+        "NOT_RUN — Docker image build & container packaging (DEFERRED per Owner Docker directive)",
+        "NOT_RUN — Hosted GitHub Actions CI & attestation provenance (M0/M1 DEFERRED per Owner governance directive)",
+        "UNRESOLVED — Classical primary source authentication and legal rights clearance"
+      ],
+      "pendingOwnerDecisions": [
+        "MDC-D2/1 (formation structural/digest/unit release authority)",
+        "MDC-D3/1 extensions (Canh/Tân/Nhâm/Mậu/Quý multi-profile & Class D Bắc Phái / Khâm Thiên ingestion)",
+        "MDC-D4/1 (whole-chart synthesis method & cross-school profile selection)",
+        "MDC-D5/1 (Vô Chính Diệu opposite-palace borrowing)",
+        "MDC-D7/1 & MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL (temporal WPQ-01..07 runtime adoption)",
+        "SP-01 (Tuần/Triệt marker scope) & OD-SUP-J3-COMPOUND-PALACE-01"
+      ],
+      "nextActionableStep": "Anti 1 reviews and merges Wave 24 single-writer integration branch onto main with zero public runtime activation while D-2/D-4/D-5/D-7 remain unadopted."
+    }
+  },
+  "artifactSha256": "e5b35cbbba601cf094d1611ee5ac2818b59ac2ea85345cad116ade0c56caede9"
+}

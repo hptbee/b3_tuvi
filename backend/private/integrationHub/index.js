@@ -27,6 +27,7 @@ import {
     identifyChartOrbit,
     compareAll12PalacesVcdVirtual,
     evaluateAllPrivateExtendedFormations,
+    evaluateAllWave24ReconciledFormations,
 } from '../trungChau60/index.js';
 
 import {
@@ -1029,6 +1030,13 @@ export function evaluatePrivateStructural(chart, options) {
         rawCapability,
     } = authResolution;
 
+    // Validate optional Wave 24 opt-in flag (default-off preserves exact pre-Wave-24 digests)
+    const incW24Prop = safeProp(opts, 'includeWave24Reconciliation');
+    if (incW24Prop.present && incW24Prop.value !== undefined && typeof incW24Prop.value !== 'boolean') {
+        return invalidOptionsReturn();
+    }
+    const includeWave24Reconciliation = incW24Prop.ok && incW24Prop.present && incW24Prop.value === true;
+
     // Validate school profile
     const profileProp = safeProp(opts, 'schoolProfileId');
     const profileId = profileProp.ok && profileProp.present
@@ -1069,7 +1077,7 @@ export function evaluatePrivateStructural(chart, options) {
     );
 
     // Section 2: Trung Châu 60 star system geometry (unconditional) + VCD borrowing (requires D-5)
-    sections.trungChau60 = evaluateTrungChauSection(safeChart, resolvedAuthority);
+    sections.trungChau60 = evaluateTrungChauSection(safeChart, resolvedAuthority, includeWave24Reconciliation);
 
     // Section 3: Phi Tinh Phi Hóa graph construction (requires natal D-3; non-natal D-3 stays blocked)
     sections.phiTinh = evaluatePhiTinhSection(safeChart, resolvedAuthority);
@@ -1210,12 +1218,19 @@ function evaluateFormationsSection(chart, schoolProfileId, authority, rawCapabil
     }
 }
 
-function evaluateTrungChauSection(chart, authority) {
+function evaluateTrungChauSection(chart, authority, includeWave24Reconciliation = false) {
     // 60-star-system host geometry and chart orbit are pure structural geometry independent of D-5 VCD borrowing!
     try {
         const starSystems = evaluateAll12PalaceStarSystems(chart);
         const orbit = identifyChartOrbit(chart);
-        const extendedFormations = evaluateAllPrivateExtendedFormations(chart);
+        const rawExtendedFormations = evaluateAllPrivateExtendedFormations(chart);
+        const { wave24SplitSubFormations: _w24SplitSubFormations, ...legacyExtendedFormations } = rawExtendedFormations;
+        const extendedFormations = includeWave24Reconciliation
+            ? rawExtendedFormations
+            : deepFreeze(legacyExtendedFormations);
+        const wave24Reconciliation = includeWave24Reconciliation
+            ? evaluateAllWave24ReconciledFormations(chart)
+            : undefined;
         const d5Active = authority.d5 === 'ADOPTED' || authority.d5 === 'SIMULATED_INERT';
 
         if (!d5Active) {
@@ -1223,6 +1238,7 @@ function evaluateTrungChauSection(chart, authority) {
                 starSystems,
                 orbit,
                 extendedFormations,
+                ...(includeWave24Reconciliation ? { wave24Reconciliation } : {}),
                 geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
                 vcdComparison: null,
                 vcdBorrowingStatus: 'UNRESOLVED_D5_NOT_ADOPTED',
@@ -1249,6 +1265,7 @@ function evaluateTrungChauSection(chart, authority) {
             starSystems,
             orbit,
             extendedFormations,
+            ...(includeWave24Reconciliation ? { wave24Reconciliation } : {}),
             geometryAuthority: 'STRUCTURAL_GEOMETRY_INDEPENDENT_OF_D5',
             vcdComparison,
             vcdBorrowingAuthority: authority.d5,
@@ -1582,13 +1599,107 @@ export {
     verifySupportingWave5BatchesStructuralParity,
 } from './supportingStructuralWitnesses.js';
 
-// 8. controlledSynthesisDiagnostic.js (Workstream H — single canonical private synthesis diagnostic entrypoint)
+// 8. controlledSynthesisDiagnostic.js (Workstream H & Wave 24 Workstream G — single canonical private synthesis diagnostic entrypoint)
 export {
     CONTROLLED_SYNTHESIS_DIAGNOSTIC_SCHEMA,
+    CONTROLLED_SYNTHESIS_AXES_CONTRACT_SCHEMA,
+    WAVE23_D03_HANDOFF_PIN,
     CONTROLLED_SYNTHESIS_POLICY_INVARIANTS,
     CONTROLLED_SYNTHESIS_PAIRED_AXES,
+    CONTROLLED_SYNTHESIS_CONCLUSION_CATEGORY_SPECS,
+    CONTROLLED_SYNTHESIS_CONCLUSION_CATEGORIES,
+    CONTROLLED_SYNTHESIS_PROVENANCE_TIERS,
+    CONTROLLED_SYNTHESIS_RULE_IMPLEMENTATION_STATUSES,
+    CONTROLLED_SYNTHESIS_EPISTEMIC_STATES,
+    CONTROLLED_SYNTHESIS_AXIS_CONTRACTS,
+    CONTROLLED_SYNTHESIS_RULE_CONTRACTS,
+    buildCanonicalSynthesisClaimIdentity,
+    deduplicateSynthesisClaims,
+    evaluateControlledSynthesisAxes,
+    evaluateControlledSynthesisRule,
     buildControlledSynthesisDiagnostic,
     auditControlledSynthesisDiagnostic,
 } from './controlledSynthesisDiagnostic.js';
 
+// 9. Wave 24 Cohort 1 — Private Formations Gaps, Duplicate Consolidation & Parity (trungChau60)
+export {
+    WAVE24_RECONCILIATION_SCHEMA,
+    WAVE23_HANDOFF_RELATIVE_PATH,
+    WAVE23_HANDOFF_PACKAGE_SHA256,
+    WAVE23_D01_PROOF_RECEIPT_SHA256,
+    FROZEN_COMBO41_REVIEW_B_RELATIVE_PATH,
+    WAVE24_GOVERNANCE_LOCKS,
+    WAVE24_GAP_RECONCILIATION_MATRIX_24,
+    WAVE24_COMBO41_SPLIT_CATALOG,
+    loadPinnedWave23D01Handoff,
+    verifyWave23FormationHandoffPin,
+    verifyCombo01LocTonKinhDaInvariant,
+    evaluateWm22Combo01TuPhu,
+    evaluateWm22Combo03CoNguyetDongLuong,
+    verifyCombo10MaoCoHostInvariant,
+    evaluateWm22Combo10NhatChieuLoiMon,
+    verifyCombo09HoiSoleMajorInvariant,
+    evaluateWm22Combo09NguyetLangThienMon,
+    verifyCombo18NhiHopInvariant,
+    evaluateWm22CoexistenceCombo18And25,
+    verifyVcdZeroDoubleEmptyInvariant,
+    evaluateWm22VoChinhDieuCanonical,
+    verifyCombo41MathematicalProofs,
+    evaluateCombo41SplitFormations,
+    verifyCombo46OppositeTrineAlgebraicTheorem,
+    evaluateCombo46ParityAudit,
+    verifyCombo13And14ThinTuatSoleInvariant,
+    evaluateWm22HoaLinhThamCanonical,
+    verifyCombo22PhuRingWrapAroundInvariant,
+    evaluateWm22Combo22ThienTuongFlankCanonical,
+    verifyTuongSatZeroOverlapInvariant,
+    evaluateWm22ThatSatVsSatPhaThamCanonical,
+    verifyTaPhuThanImpossibleConjunction,
+    evaluateWm22MenhThanPhucDiExt,
+    evaluateWm22Combo41bTemporalCoexistence,
+    evaluateWave24Combo21Consumption,
+    verifyWave24Implemented11AndDeprecated4,
+    verifyAllWave24MathematicalInvariants,
+    evaluateAllWave24ReconciledFormations,
+    evaluatePrivateExtendedAndWave24Formations,
+} from '../trungChau60/index.js';
 
+// 10. Wave 24 Cohort 2 — Tứ Hóa, Phi Tinh, Song Lộc/Song Kỵ, Wanli 1607 & Temporal WPQ-01..08 Contracts (phiTinh)
+export {
+    TEMPORAL_WPQ_CONTRACT_ID,
+    TEMPORAL_WPQ_SCHEMA,
+    TEMPORAL_WPQ_GOVERNANCE_LOCKS,
+    WPQ_PREDICATE_CONTRACT_REGISTRY,
+    NAM_BAC_DAU_STAR_CLASSIFICATION,
+    NHAT_LUC_VS_KHI_SO_VI_12,
+    D3_OWNER_DECISION_OPTIONS_4,
+    UNATTESTED_FOLK_TU_HOA_SWAPS,
+    auditUnattestedFolkTuHoaVariants,
+    inspectWpqTemporalContractMapping,
+    evaluateClassicalFiveYearNamBacDauSplit,
+    evaluateDauQuanAndLeapBoundaryContract,
+    evaluateAllWpqTemporalPredicates,
+    SONG_LOC_SONG_KY_CONTRACT_ID,
+    SONG_LOC_SONG_KY_SCHEMA,
+    NHI_HOP_BRANCH_PARTNERS,
+    SONG_LOC_SONG_KY_GOVERNANCE_LOCKS,
+    evaluateNatalStaticSongLocAndKyAntecedents,
+    evaluateSongLocAndSongKyContract,
+    WANLI_1607_COMPARISON_SCHEMA,
+    WANLI_1607_SOURCE_ID,
+    WANLI_1607_UPSTREAM_SCHEMA,
+    WANLI_1607_PACKAGE_SHA256,
+    WANLI_1607_DISPOSITION_COUNTS,
+    WANLI_1607_GOVERNANCE_LOCKS,
+    loadWanli1607ComparisonCorpus,
+    computeWanli1607StarAndMenhPositions,
+    inspectWanli1607HistoricalMatrix,
+    lookupWanli1607RecordByCell,
+    compareChartAgainstWanli1607Provenance,
+    MULTI_PLATE_PHI_TINH_SCHEMA,
+    MULTI_PLATE_SCHOOL_IDS,
+    MULTI_PLATE_GOVERNANCE_LOCKS,
+    evaluateMultiPlatePhiTinhInteractions,
+    evaluateMultiPlatePhiTinhInteractionsWithContext,
+    chartDigestLocal,
+} from '../phiTinh/index.js';
