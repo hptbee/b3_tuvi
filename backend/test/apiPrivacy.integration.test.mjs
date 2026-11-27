@@ -150,11 +150,9 @@ try {
             assert.equal(events.length, 2, 'exactly two sanitized log events');
             assert.ok(events.every(args => args.length === 1), 'each log event has exactly one argument');
             assert.equal(events.filter(args => args[0] === 'API request failed').length, 1);
-            const safeError = events.find(args => args[0] instanceof Error && args[0].message === 'API response failed');
-            assert.ok(safeError, 'already-sent response logs a sanitized Error');
-            assert.equal(safeError[0].name, 'Error');
-            assert.equal(safeError[0].stack, 'API response failed');
-            assert.deepEqual(Reflect.ownKeys(safeError[0]).sort(), ['message', 'stack']);
+            // Express logs the forwarded sanitized Error's stack as a string.
+            assert.equal(events.filter(args => args[0] === 'API response failed').length, 1,
+                'already-sent response logs exactly the sanitized stack');
             const rendered = events.flat().map(value => value instanceof Error ? [value.name, value.message, value.stack].join(' ') : String(value)).join('\n');
             assert.doesNotMatch(rendered, /SYNTHETIC_PRIVATE|private\/source|\.js:/);
         } finally { console.error = originalError; await close(server); }
