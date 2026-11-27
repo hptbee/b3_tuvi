@@ -140,16 +140,23 @@ try {
         });
         app.use(apiErrorHandler);
         const server = await listen(app), base = `http://127.0.0.1:${server.address().port}`;
-        const lines = [], originalError = console.error;
-        console.error = (...args) => lines.push(args.join(' '));
+        const events = [], originalError = console.error;
+        console.error = (...args) => events.push(args);
         try {
             const r = await fetch(base + '/api/throw');
             assert.equal(r.status, 500); safeJson(r, await r.json());
             await assert.rejects(async () => { const partial = await fetch(base + '/api/partial'); await partial.text(); });
             await new Promise(resolve => setImmediate(resolve));
-            assert.ok(lines.includes('API request failed'));
-            assert.ok(lines.includes('API response failed'));
-            assert.doesNotMatch(lines.join('\n'), /SYNTHETIC_PRIVATE|private\/source|\.js:/);
+            assert.equal(events.length, 2, 'exactly two sanitized log events');
+            assert.ok(events.every(args => args.length === 1), 'each log event has exactly one argument');
+            assert.equal(events.filter(args => args[0] === 'API request failed').length, 1);
+            const safeError = events.find(args => args[0] instanceof Error && args[0].message === 'API response failed');
+            assert.ok(safeError, 'already-sent response logs a sanitized Error');
+            assert.equal(safeError[0].name, 'Error');
+            assert.equal(safeError[0].stack, 'API response failed');
+            assert.deepEqual(Reflect.ownKeys(safeError[0]).sort(), ['message', 'stack']);
+            const rendered = events.flat().map(value => value instanceof Error ? [value.name, value.message, value.stack].join(' ') : String(value)).join('\n');
+            assert.doesNotMatch(rendered, /SYNTHETIC_PRIVATE|private\/source|\.js:/);
         } finally { console.error = originalError; await close(server); }
     });
 } finally {
