@@ -375,6 +375,46 @@ describe('Wave 18 Workstreams A & B — Autonomous Authority Production Adapters
             assert.throws(() => buildAppendOnlyAuditArtifact({ ...base, previousAuditDigest: retry.receiptDigest }), /AUDIT_CHAIN_PREDECESSOR_MISMATCH/);
         } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     });
+    it('direct writer fails closed on lock contention without overwriting or deleting foreign lock', () => {
+        const dir = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-lock-contention-'));
+        try {
+            const auditDir = path.join(dir, 'audit');
+            fs.mkdirSync(auditDir, { recursive: true });
+            const lockPath = path.join(auditDir, '.audit-chain.lock');
+            fs.writeFileSync(lockPath, 'foreign-owner\n', 'utf8');
+            const base = {
+                delegation: { delegationId: 'chain-lock', auditAndRollback: { appendOnlyAuditDir: 'audit' } },
+                repoRoot: dir, writeAudit: true, actionRequest: {}, repoState: {}, receipts: {},
+                decision: { delegationId: 'chain-lock', stage: STAGES[0], decisionClass: 'DENY', allowed: false, reasons: [], evaluatedAt: 'one', targetHeadSha: null, verifiedBaseSha: null, auditDigest: null },
+                prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run',
+            };
+            assert.throws(() => buildAppendOnlyAuditArtifact(base), /AUDIT_WRITE_LOCK_CONTENTION/);
+            assert.equal(fs.readFileSync(lockPath, 'utf8'), 'foreign-owner\n');
+            assert.deepEqual(fs.readdirSync(auditDir).filter((n) => n.endsWith('.audit.v1.json')), []);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
+    it('direct writer publishes atomically with nlink === 1 and leaves zero lock or temp residue', () => {
+        const dir = fs.mkdtempSync(path.join(tmpdir(), 'b3-audit-atomic-publish-'));
+        try {
+            const auditDir = path.join(dir, 'audit');
+            const base = {
+                delegation: { delegationId: 'chain-atomic', auditAndRollback: { appendOnlyAuditDir: 'audit' } },
+                repoRoot: dir, writeAudit: true, actionRequest: {}, repoState: {}, receipts: {},
+                decision: { delegationId: 'chain-atomic', stage: STAGES[0], decisionClass: 'DENY', allowed: false, reasons: [], evaluatedAt: 'one', targetHeadSha: null, verifiedBaseSha: null, auditDigest: null },
+                prPlan: { singleStageOnly: true }, mergePolicy: { compliant: true }, mode: 'dry-run',
+            };
+            const artifact = buildAppendOnlyAuditArtifact(base);
+            const entries = fs.readdirSync(auditDir);
+            const receipts = entries.filter((n) => n.endsWith('.audit.v1.json'));
+            assert.equal(receipts.length, 1);
+            assert.deepEqual(entries, receipts);
+            const st = fs.lstatSync(path.join(auditDir, receipts[0]));
+            assert.equal(st.nlink, 1);
+            const chain = verifyAppendOnlyAuditChain({ repoRoot: dir, auditDir: 'audit', expectedDelegationId: 'chain-atomic' });
+            assert.equal(chain.valid, true);
+            assert.equal(chain.headAuditDigest, artifact.receiptDigest);
+        } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    });
     it('blocks a full audit chain before callbacks and preserves it for denied and allowed requests', () => {
         const { dir, headSha } = makeTempGitRepo('b3-audit-capacity-');
         try {

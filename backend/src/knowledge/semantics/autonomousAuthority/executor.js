@@ -2,7 +2,8 @@
 // Implements all 10 required governance capabilities with strict single-stage progression and dry-run default.
 // Never collapses stages; never auto-mutates adoption/v2/, adoptionPins.v2.json, v3Runtime.js, or v3-release.v1.json.
 
-import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { closeSync, constants, fstatSync, fsyncSync, linkSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { verifyAuditReceiptBytes } from './auditChain.js';
 import { dirname, isAbsolute, relative, resolve, win32 } from 'node:path';
 import { V2_GENESIS_SHA256, V2_GENESIS_PATH, V2_PINS_PATH } from '../domainContracts/authorityV2.js';
@@ -436,57 +437,87 @@ export function buildAppendOnlyAuditArtifact({
         try { mkdirSync(dirname(absFile), { recursive: true }); } catch { throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required'); }
         inspectAuditPath(absRoot, absFile, realRoot);
         const serialized = `${JSON.stringify(artifact, null, 2)}\n`;
-        const names = readdirSync(dirname(absFile)).filter((name) => name.endsWith('.audit.v1.json'));
-        assertAuditCapacity(names.length, 0, Buffer.byteLength(serialized));
-        let existingBytes = 0;
-        for (const name of names) {
-            const stat = lstatSync(resolve(dirname(absFile), name));
-            if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink > 1 || stat.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
-            existingBytes += stat.size;
-        }
-        assertAuditCapacity(names.length, existingBytes, Buffer.byteLength(serialized));
-        if (!nonEmptyStr(delegation?.delegationId) || !nonEmptyStr(decision?.delegationId) || delegation.delegationId !== decision.delegationId) {
-            throw new Error('AUDIT_DELEGATION_MISMATCH');
-        }
-        let readBytes = 0;
-        const files = names.map((name) => {
-            const file = resolve(dirname(absFile), name);
-            const before = lstatSync(file);
-            if (!before.isFile() || before.isSymbolicLink() || before.nlink > 1 || before.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
-            readBytes += before.size;
-            assertAuditCapacity(names.length, readBytes, Buffer.byteLength(serialized));
-            const fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
-            try {
-                const st = fstatSync(fd);
-                if (!st.isFile() || st.nlink > 1 || st.dev !== before.dev || st.ino !== before.ino || st.size !== before.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
-                const bytes = Buffer.allocUnsafe(st.size + 1);
-                let length = 0;
-                while (length < bytes.length) {
-                    const n = readSync(fd, bytes, length, bytes.length - length, null);
-                    if (!n) break;
-                    length += n;
-                }
-                if (length !== st.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
-                return { name, bytes: bytes.subarray(0, length) };
-            } finally { closeSync(fd); }
-        });
-        assertAuditCapacity(files.length, files.reduce((sum, entry) => sum + entry.bytes.length, 0), Buffer.byteLength(serialized));
-        const chain = verifyAuditReceiptBytes(files, delegation.delegationId);
-        if (!chain.valid || chain.headAuditDigest !== artifact.previousAuditDigest) throw new Error('AUDIT_CHAIN_PREDECESSOR_MISMATCH');
-        if (!verifyAuditReceiptBytes([...files, { name: fileName, bytes: Buffer.from(serialized) }], delegation.delegationId).valid) throw new Error('AUDIT_CHAIN_CANDIDATE_INVALID');
-        let fd;
+        const auditDirPath = dirname(absFile);
+        const lockPath = resolve(auditDirPath, '.audit-chain.lock');
+        let lockFd;
         try {
-            // Exclusive creation avoids replacing an existing receipt. O_NOFOLLOW
-            // is used where supported; parent-path swaps remain a platform race.
-            fd = openSync(absFile, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
-            writeFileSync(fd, serialized, 'utf8');
+            lockFd = openSync(lockPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+            writeFileSync(lockFd, `${process.pid}\n`, 'utf8');
         } catch (err) {
-            if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_APPEND_ONLY_VIOLATION');
+            if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_LOCK_CONTENTION');
             throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
         } finally {
-            if (fd !== undefined) {
-                try { closeSync(fd); } catch { throw new Error('AUDIT_WRITE_CLOSE_FAILED: reconciliation required'); }
+            if (lockFd !== undefined) {
+                try { closeSync(lockFd); } catch {}
             }
+        }
+        try {
+            const names = readdirSync(auditDirPath).filter((name) => name.endsWith('.audit.v1.json'));
+            assertAuditCapacity(names.length, 0, Buffer.byteLength(serialized));
+            let existingBytes = 0;
+            for (const name of names) {
+                const stat = lstatSync(resolve(auditDirPath, name));
+                if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink > 1 || stat.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                existingBytes += stat.size;
+            }
+            assertAuditCapacity(names.length, existingBytes, Buffer.byteLength(serialized));
+            if (!nonEmptyStr(delegation?.delegationId) || !nonEmptyStr(decision?.delegationId) || delegation.delegationId !== decision.delegationId) {
+                throw new Error('AUDIT_DELEGATION_MISMATCH');
+            }
+            let readBytes = 0;
+            const files = names.map((name) => {
+                const file = resolve(auditDirPath, name);
+                const before = lstatSync(file);
+                if (!before.isFile() || before.isSymbolicLink() || before.nlink > 1 || before.size > AUDIT_MAX_RECEIPT_BYTES) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                readBytes += before.size;
+                assertAuditCapacity(names.length, readBytes, Buffer.byteLength(serialized));
+                const fd = openSync(file, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0));
+                try {
+                    const st = fstatSync(fd);
+                    if (!st.isFile() || st.nlink > 1 || st.dev !== before.dev || st.ino !== before.ino || st.size !== before.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                    const bytes = Buffer.allocUnsafe(st.size + 1);
+                    let length = 0;
+                    while (length < bytes.length) {
+                        const n = readSync(fd, bytes, length, bytes.length - length, null);
+                        if (!n) break;
+                        length += n;
+                    }
+                    if (length !== st.size) throw new Error('AUDIT_CHAIN_UNVERIFIABLE');
+                    return { name, bytes: bytes.subarray(0, length) };
+                } finally { closeSync(fd); }
+            });
+            assertAuditCapacity(files.length, files.reduce((sum, entry) => sum + entry.bytes.length, 0), Buffer.byteLength(serialized));
+            const chain = verifyAuditReceiptBytes(files, delegation.delegationId);
+            if (!chain.valid || chain.headAuditDigest !== artifact.previousAuditDigest) throw new Error('AUDIT_CHAIN_PREDECESSOR_MISMATCH');
+            if (!verifyAuditReceiptBytes([...files, { name: fileName, bytes: Buffer.from(serialized) }], delegation.delegationId).valid) throw new Error('AUDIT_CHAIN_CANDIDATE_INVALID');
+            const tmpPath = resolve(auditDirPath, `.audit-tmp-${process.pid}-${randomBytes(8).toString('hex')}.partial`);
+            let fd;
+            let tmpCreated = false;
+            try {
+                // Write and fsync a non-.audit.v1.json temp file, then atomically linkSync
+                // without overwriting any existing receipt (EEXIST fails closed).
+                fd = openSync(tmpPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+                tmpCreated = true;
+                writeFileSync(fd, serialized, 'utf8');
+                fsyncSync(fd);
+                closeSync(fd);
+                fd = undefined;
+                linkSync(tmpPath, absFile);
+                unlinkSync(tmpPath);
+                tmpCreated = false;
+            } catch (err) {
+                if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_APPEND_ONLY_VIOLATION');
+                throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+            } finally {
+                if (fd !== undefined) {
+                    try { closeSync(fd); } catch {}
+                }
+                if (tmpCreated) {
+                    try { unlinkSync(tmpPath); } catch {}
+                }
+            }
+        } finally {
+            try { unlinkSync(lockPath); } catch {}
         }
     }
 
