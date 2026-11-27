@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (FAIL-CLOSED):** `status: "INERT"`, `publication: "WITHHELD"`, `registeredInV3Release: false`, `interpretationAllowed: false`, `ownerAuthorized: false`, `releaseAuthorized: false`, `isPermissionToPublish: false`, `claimedReleasedDelta: 0`, `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`, `expertVerified: false`, `winnerProfileId: null`, `decisionOutcome: "AI_NO_DECISION"`.
 
 - **Schema:** `b3.supporting-wave24-quality-and-cohorts/1`
-- **Canonical `packageSha256`:** `acc74a101ced233b3e01aed42cfd6070a88c5b184470abd3d58c63dd11760cf5`
+- **Canonical `packageSha256`:** `0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9`
 - **Baseline Commit:** `28f083d383a003682edf5632090edb47705f8b92` (`anti2/wave24-supporting-quality-and-cohorts`)
 - **Consumed Wave 23 Package (`#990`):** `wave23-supporting-activation-readiness.v1.json` (`packageSha256`: `729d675475bbee5496545795567049f4975c3fa933aac12081128789481db5f2`, `lfSha256`: `c19b6ec1182a2b25d491ec47cebdecc2d2e939f8005bb2e3b4904a1bde2e4f14`)
 - **All `12` Wave 23 `inputArtifactPins` Verified (`lfSha256` + `packageSha256`):**
@@ -35,7 +35,7 @@
    - `75/75` pass Wave 23 syntactic `castLocalChart` + `evalPredicateAst` execution, but use only `23` unique casts (`1976-01-17 h=1 gender=1` reused `25` times).
    - `9` drafts (`27` witnesses) achieve genuine boundary separation with doctrinally valid positive casts; `1` draft (`3` witnesses, `DRAFT-13`) has a doctrinally invalid positive cast (`liem_trinh="H"` violating `入廟`); `15` drafts (`45` witnesses) fail genuine boundary separation (`10` single-clause `star_present`-only + `5` multi-clause where boundary fails clause `0` due to natal tautologies or missing clauses).
    - `8` live `castLocalChart`-verified adversarial counterexamples (`W24-ADV-01`..`W24-ADV-08`) document each structural gap.
-4. **B04–B08 — `184` Non-Tier-1 Authored Gated Cells (`187` Atomic Units):** Exact partition across `16` ledger cohorts and `5` cohort families (`0` overlap with `24` Tier-1 pure-`J2` or `33` released; `0` forced to review-ready). See [GATED_184_AND_RANKED_QUEUE.md](./GATED_184_AND_RANKED_QUEUE.md).
+4. **B04–B08 — `184` Non-Tier-1 Authored Gated Cells (`187` Atomic Units):** Exact partition across `16` ledger cohorts and `6` cohort families (`0` overlap with `24` Tier-1 pure-`J2` or `33` released; `0` forced to review-ready). See [GATED_184_AND_RANKED_QUEUE.md](./GATED_184_AND_RANKED_QUEUE.md).
 5. **B09 — Wave 18 `6` `W3_SOURCE_READY` Cells (`7` Proposals):** `0/6` ready for un-gated implementation (`BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT`: `3` Ch.14 `T1_PHU_THE_CH14_CONTEXT_UNRESOLVED`, `2` Ch.11 `T1_TAT_ACH_CH11_CONTEXT_UNRESOLVED`, `1` `OD-SUP-THAN-01:THAN_SCOPE_MENH_COMMA_THAN`, plus `T1_WORKING_TRANSCRIPTION` rights/auth).
 6. **B10 — Wave 20/21 `53` Pipeline + `5` Backups vs `44`-Record 1607 Matrix:** Exact reconciliation (`43` 1607 pipeline + `1` 1607 backup = `44` matrix; `10` Quanshu pipeline [`9` temporal + `1` natal] + `4` Quanshu backups = `14`; `0` reintroduction of `339`; `0` folding into Nam Phái).
 7. **B11 — `5` Already-Released V3 Cells with Wave 21 Alternatives:** `0` replacement specs authorized; all `5` classified `SEPARATE_RESEARCH_ALTERNATIVE` (`rejectDropInReplacement: true`, zero `v3-release.v1.json` text/pin edits).

@@ -23,6 +23,14 @@ describe('Anti 2 Wave 24 (Cohort B, B01-B12) — Independent Quality Audit & Coh
     const res = verifyWave24SupportingQuality();
     assert.equal(res.ok, true);
     assert.equal(res.verifiedPinsCount, 14);
+    assert.equal(res.totalCanonicalCells, 948);
+    assert.equal(res.activeResearchScopeCells, 334);
+    assert.equal(res.releasedCellsCount, 33);
+    assert.equal(res.unreleasedActiveCells, 301);
+    assert.equal(res.excludedOutsideActiveCells, 614);
+    assert.equal(res.releasedCellsCount + res.unreleasedActiveCells, res.activeResearchScopeCells);
+    assert.equal(res.activeResearchScopeCells + res.excludedOutsideActiveCells, res.totalCanonicalCells);
+    assert.equal(res.tier1PureJ2CellsCount, 24);
     assert.equal(res.draftsAuditedCount, 25);
     assert.equal(res.witnessesAuditedCount, 75);
     assert.equal(res.adversarialCounterexamplesCount, 8);

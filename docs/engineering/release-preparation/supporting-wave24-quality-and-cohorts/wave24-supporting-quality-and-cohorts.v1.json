@@ -9924,10 +9924,11 @@
         "missingContractGates": [
           "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED"
         ],
+        "primaryDomainBlocker": "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED",
         "sourceAuthentication": "UNRESOLVED",
         "rightsStatus": "UNRESOLVED",
         "verdict": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
-        "rationale": "T1 Ch.14 preamble mandates multi-palace synthesis (Mệnh/Thân/Phúc Đức/Quan Lộc/Nô Bộc) with no adopted predicate contract (undefined) plus T1_WORKING_TRANSCRIPTION rights/auth."
+        "rationale": "T1 Ch.14 preamble mandates multi-palace synthesis (Mệnh/Thân/Phúc Đức/Quan Lộc/Nô Bộc) with no adopted predicate contract (T1_PHU_THE_CH14_CONTEXT_UNRESOLVED) plus T1_WORKING_TRANSCRIPTION rights/auth."
       }
     ]
   },
@@ -10128,7 +10129,7 @@
       },
       {
         "rank": 5,
-        "queueId": "W24-Q05-P4-CLASSICAL-COSTAR-EDITION-NAJ-WS-78",
+        "queueId": "W24-Q05-P4-CLASSICAL-COSTAR-EDITION-NAJ-WS-80",
         "cellCount": 80,
         "unitCount": 80,
         "readinessTier": "P4_CLASSICAL_MIXED_GATES",
@@ -10273,5 +10274,5 @@
       }
     ]
   },
-  "packageSha256": "acc74a101ced233b3e01aed42cfd6070a88c5b184470abd3d58c63dd11760cf5"
+  "packageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9"
 }

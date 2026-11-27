@@ -215,21 +215,36 @@ export function verifyWave24SupportingQuality() {
     const astVal = evalPredicateAst(d.semanticPredicate.ast, normalizedChart, adv.cast);
     assert(astVal === adv.astEvaluatedOnW23Ast, `Adversarial AST mismatch on ${adv.counterexampleId}`);
     if (adv.counterexampleId === 'W24-ADV-01') {
-      assert(adv.targetLiemTrinhBrightness === 'H', 'W24-ADV-01 must verify liem_trinh brightness=H');
+      const menhPalace = getPalace(normalizedChart, 'menh');
+      const liem = menhPalace?.stars.find((s) => s.starId === 'liem_trinh');
+      assert(liem && liem.brightness === 'H', 'W24-ADV-01 must verify live liem_trinh brightness=H');
+      assert(adv.targetLiemTrinhBrightness === liem.brightness, 'W24-ADV-01 brightness field drift');
     }
     if (adv.counterexampleId === 'W24-ADV-02') {
-      assert(adv.targetLiemTrinhBrightness === 'M', 'W24-ADV-02 must verify liem_trinh brightness=M');
+      const menhPalace = getPalace(normalizedChart, 'menh');
+      const liem = menhPalace?.stars.find((s) => s.starId === 'liem_trinh');
+      assert(liem && liem.brightness === 'M', 'W24-ADV-02 must verify live liem_trinh brightness=M');
+      assert(adv.targetLiemTrinhBrightness === liem.brightness, 'W24-ADV-02 brightness field drift');
     }
   }
 
-  // 6. B04-B08: Exact 184 gated cell partition (0 overlap with 24 Tier-1 and 33 released)
+  // 6. B04-B08: Exact 948/334/301/614/24/184 partition invariants (0 overlap with 24 Tier-1 and 33 released)
   const b04b08 = pkg.b04ToB08Gated184CohortAudit;
   const cells948 = w23.b01Canonical948ReadinessAudit.mutuallyExclusivePartition948.cells948;
+  assert(cells948.length === 948, `Expected 948 canonical cells, got ${cells948.length}`);
+  const active334Set = new Set(cells948.filter((c) => c.inActiveResearchScope334).map((c) => c.cell));
+  const excluded614Set = new Set(cells948.filter((c) => !c.inActiveResearchScope334).map((c) => c.cell));
   const expected184 = new Set(cells948.filter((c) => c.readinessCategory === 'AUTHORED_CANDIDATE_BLOCKED_OR_GATED').map((c) => c.cell));
   const tier1Set = new Set(cells948.filter((c) => c.readinessCategory === 'AUTHORED_CANDIDATE_EVIDENCE_COMPLETE').map((c) => c.cell));
   const releasedSet = new Set(cells948.filter((c) => c.readinessCategory === 'RELEASED').map((c) => c.cell));
   const audited184Set = new Set(b04b08.cells184.map((c) => c.cell));
 
+  assert(releasedSet.size === 33, `Expected 33 released cells, got ${releasedSet.size}`);
+  assert(tier1Set.size === 24, `Expected 24 Tier-1 pure-J2 cells, got ${tier1Set.size}`);
+  assert(active334Set.size === 334, `Expected 334 active cells, got ${active334Set.size}`);
+  assert(excluded614Set.size === 614, `Expected 614 excluded cells, got ${excluded614Set.size}`);
+  assert(releasedSet.size + 301 === active334Set.size, '33 + 301 must equal 334');
+  assert(active334Set.size + excluded614Set.size === cells948.length, '334 + 614 must equal 948');
   assert(b04b08.totalGatedCells === 184 && b04b08.cells184.length === 184, 'Expected 184 gated cells');
   assert(setsEqual(audited184Set, expected184), '184 gated cell set mismatch against Wave 23');
   assert(setIntersect(audited184Set, tier1Set).size === 0, '184 cells must have 0 overlap with 24 Tier-1');
@@ -251,6 +266,10 @@ export function verifyWave24SupportingQuality() {
   const expectedW18 = new Set(w18.candidates49.filter((c) => c.w3Status === 'W3_SOURCE_READY').map((c) => c.cell));
   assert(setsEqual(new Set(b09.cells6.map((c) => c.cell)), expectedW18), 'B09 cells6 mismatch against Wave 18');
   assert(b09.cells6.every((c) => c.evidenceFileShaVerified === true), 'Wave 18 evidence SHA check failed');
+  assert(
+    b09.cells6.every((c) => typeof c.primaryDomainBlocker === 'string' && c.primaryDomainBlocker.length > 0 && !c.rationale.includes('undefined')),
+    'B09 cells6 primaryDomainBlocker and rationale must be populated without undefined',
+  );
 
   // 8. B10: Wave 20/21 53+5 vs 44-record 1607 matrix
   const b10 = pkg.b10Wave2021And1607MatrixAudit;
@@ -280,14 +299,40 @@ export function verifyWave24SupportingQuality() {
   assert(qSum === 301 && b12.totalPipelineUnreleasedCellsCovered === 301, `Ranked queue sum ${qSum} != 301`);
   assert(b12.queueEntries.every((q) => q.ownerAuthorized === false), 'Queue entries must have ownerAuthorized: false');
 
-  // 11. Protected-path non-mutation check
-  const gitStatus = execFileSync('git', ['status', '--porcelain'], { cwd: REPO_ROOT, encoding: 'utf8' });
-  const touchedPaths = gitStatus
+  // 11. Protected-path non-mutation check (working tree + committed diff vs origin/main)
+  const ALLOWED_WAVE24_PREFIXES = [
+    'docs/engineering/release-preparation/supporting-wave24-quality-and-cohorts/',
+    'backend/test/anti2Wave24SupportingQuality.test.mjs',
+  ];
+  const gitStatus = execFileSync('git', ['status', '--porcelain', '-uall'], { cwd: REPO_ROOT, encoding: 'utf8' });
+  const workingTreePaths = gitStatus
     .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => line.slice(3).trim().replace(/^"(.*)"$/, '$1'));
-  for (const p of touchedPaths) {
+    .filter((line) => line.length >= 4)
+    .map((line) => {
+      const rawPath = line.slice(3).replace(/\r$/, '').replace(/^"(.*)"$/, '$1');
+      const arrowIdx = rawPath.indexOf(' -> ');
+      return arrowIdx >= 0 ? rawPath.slice(arrowIdx + 4) : rawPath;
+    });
+  let committedDiffPaths = [];
+  try {
+    const diffOut = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    committedDiffPaths = diffOut
+      .split('\n')
+      .map((l) => l.replace(/\r$/, '').trim())
+      .filter(Boolean);
+  } catch {
+    // origin/main ref may be unavailable in isolated test clones
+  }
+  const allTouchedPaths = [...new Set([...workingTreePaths, ...committedDiffPaths])];
+  for (const p of allTouchedPaths) {
+    assert(
+      ALLOWED_WAVE24_PREFIXES.some((prefix) => p.startsWith(prefix)),
+      `Unexpected file outside Wave 24 owned paths: ${p}`,
+    );
     for (const prefix of PROTECTED_PATH_PREFIXES) {
       assert(!p.startsWith(prefix), `Protected path modified: ${p}`);
     }
@@ -297,6 +342,12 @@ export function verifyWave24SupportingQuality() {
     ok: true,
     packageSha256: recordedSha,
     verifiedPinsCount: pkg.inputArtifactPins.length,
+    totalCanonicalCells: cells948.length,
+    activeResearchScopeCells: active334Set.size,
+    releasedCellsCount: releasedSet.size,
+    unreleasedActiveCells: active334Set.size - releasedSet.size,
+    excludedOutsideActiveCells: excluded614Set.size,
+    tier1PureJ2CellsCount: tier1Set.size,
     draftsAuditedCount: b02.totalDraftsAudited,
     draftVerdictCounts: b02.verdictCounts,
     witnessesAuditedCount: b03.totalWitnessesAudited,
