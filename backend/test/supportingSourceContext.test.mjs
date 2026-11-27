@@ -28,7 +28,9 @@ test('missing, stale, oversized and nonregular source files fail before any text
 });
 test('symlinked files, ancestor links and hardlinks cannot supply private review inputs',t=>{
  for(const kind of ['file','directory','hardlink']){const f=fixture(t),external=path.join(f.root,'external.txt');fs.writeFileSync(external,f.text);fs.unlinkSync(f.file);
-  if(kind==='file')fs.symlinkSync(external,f.file);else if(kind==='hardlink')fs.linkSync(external,f.file);else{fs.rmdirSync(f.directory);const outside=path.join(f.root,'external');fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,path.basename(f.file)),f.text);fs.symlinkSync(outside,f.directory);}
+  if(kind==='file'){try{fs.symlinkSync(external,f.file);}catch(err){if(process.platform==='win32'&&err?.code==='EPERM'){t.diagnostic('File symlink case NOT_RUN: EPERM');continue;}throw err;}}
+  else if(kind==='hardlink')fs.linkSync(external,f.file);
+  else{fs.rmdirSync(f.directory);const outside=path.join(f.root,'external');fs.mkdirSync(outside);fs.writeFileSync(path.join(outside,path.basename(f.file)),f.text);fs.symlinkSync(outside,f.directory,process.platform==='win32'?'junction':'dir');}
   assert.throws(()=>withCompleteSourceContext(f.bundle,{root:f.root}),/SOURCE_CONTEXT_UNAVAILABLE|unsafe review output directory/,kind);
  }
 });
