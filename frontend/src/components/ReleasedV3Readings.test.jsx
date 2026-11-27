@@ -135,6 +135,8 @@ describe('ReleasedV3Readings (contract /2)', () => {
     expect(details()).not.toHaveAttribute('open');
     await user.click(within(details()).getByText('Chi tiết và nguồn'));
     expect(details()).toHaveAttribute('open');
+    expect(view.container.querySelector('.released-v3-attribution')).toHaveTextContent(first().attributionVi);
+    expect(details()).not.toHaveTextContent(first().attributionVi);
     view.rerender(<ReleasedV3Readings interpretations={[{ ...first(), starId: 'tu_vi', palace: 'quan_loc' }]} starName="Tử Vi" palaceName="Quan Lộc" />);
     expect(details()).not.toHaveAttribute('open');
   });

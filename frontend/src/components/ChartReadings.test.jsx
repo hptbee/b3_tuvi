@@ -52,6 +52,9 @@ describe('chart reading product presentation',()=>{
   const user=userEvent.setup(),x=body();
   const menh=x.palaces[0].readings[0];menh.availability='not_evaluable';menh.interpretations=[];
   const resource=normalizeChartReadings(x),view=render(<ChartReadings resource={resource}/>);
+  const shortcuts=screen.getByText(/Xem các cung có diễn giải/);
+  expect(shortcuts.closest('details')).not.toHaveAttribute('open');
+  shortcuts.focus();await user.keyboard('{Enter}');
   const navigation=screen.getByRole('navigation',{name:'Cung có diễn giải đã phát hành'});
   expect(within(navigation).queryByRole('button',{name:/Mệnh/})).not.toBeInTheDocument();
   const button=within(navigation).getByRole('button',{name:'Quan lộc · 1 mục đã phát hành'});
@@ -67,10 +70,16 @@ describe('chart reading product presentation',()=>{
   const focus={id:'dai_han_modern',label:'Đại hạn',detail:'tuổi mụ 12',profile:'hồ sơ phần mềm iztro',functionPalaceId:'quan_loc'};
   const view=render(<ChartReadings resource={resource} temporalFocus={focus} onClearTimeFocus={clear}/>);
   expect(screen.getByText(/Hồ sơ tính vị trí: hồ sơ phần mềm iztro/)).toBeVisible();
+  expect(screen.queryByText('Cách đối chiếu vận hạn')).not.toBeInTheDocument();
   await user.click(screen.getByRole('button',{name:'Bỏ đối chiếu vận hạn'}));expect(clear).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('heading',{name:'Diễn giải vận hạn'})).toHaveFocus();
   view.rerender(<ChartReadings resource={resource} temporalFocus={{...focus,functionPalaceId:'branch_9'}}/>);
   expect(screen.queryByText(/Hồ sơ tính vị trí/)).not.toBeInTheDocument();
+  const help=screen.getByText('Cách đối chiếu vận hạn');
+  expect(help.closest('details')).not.toHaveAttribute('open');
+  expect(screen.getByText(/Chọn hồ sơ và tuổi mụ/)).not.toBeVisible();
+  await user.click(help);
+  expect(screen.getByText(/Chọn hồ sơ và tuổi mụ/)).toBeVisible();
   expect(screen.queryByText(/Đối chiếu nguyên cục tại cung/)).not.toBeInTheDocument();
  });
  it('rejects forged synthesis, withheld prose, duplicate identities, wrong palace and private content',()=>{
