@@ -23,6 +23,34 @@ test('opening a palace on tablets keeps the full chart frame usable', async ({ p
   }
 });
 
+test('chart inspectors retain space on tablet and desktop without changing star layout', async ({ page }) => {
+  for (const width of [768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    await page.locator('.cung-name-group:visible').first().click();
+    const inspector = page.getByRole('dialog');
+    await expect(inspector).toBeVisible();
+    // The chart-wide inspector is available only in internal preview. Exercise
+    // its presentation class without enabling or exposing preview content.
+    await inspector.evaluate(node => node.classList.replace('chart-inspector--palace', 'chart-inspector--chart'));
+    const layout = page.locator('.tuvi-results-layout.has-chart');
+    const chart = page.locator('.tuvi-chart');
+    if (width < 1200) {
+      const panel = await inspector.boundingBox();
+      expect(panel.x).toBe(0);
+      expect(panel.width).toBe(width);
+      expect(await chart.evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeGreaterThan(500);
+      expect(await page.locator('.chart-scroll').evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    } else {
+      expect(await layout.evaluate(node => parseFloat(getComputedStyle(node).marginRight))).toBeGreaterThan(0);
+    }
+    await inspector.evaluate(node => node.classList.replace('chart-inspector--chart', 'chart-inspector--star'));
+    expect(await layout.evaluate(node => parseFloat(getComputedStyle(node).marginRight))).toBe(0);
+    expect(await chart.evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBe(0);
+    expect((await inspector.boundingBox()).width).toBeLessThan(width);
+  }
+});
+
 // Browser-only layout/print/download regressions; not domain reference fixtures.
 test('focused and traditional charts fit realistic phone/tablet/desktop layouts', async ({ page }) => {
   for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {

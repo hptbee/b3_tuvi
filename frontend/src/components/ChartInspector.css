@@ -16,11 +16,11 @@
   /* The full board needs at least 690px. On tablets, use a bottom sheet
      rather than squeezing the board into the space beside the inspector. */
   @media (min-width: 768px) and (max-width: 1199px) {
-    .chart-inspector--palace { top: auto; right: 0; bottom: 0; width: 100%; max-height: 58dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
-    body:has(.chart-inspector--palace) .tuvi-chart { padding-bottom: 60dvh; }
+    .chart-inspector:is(.chart-inspector--palace, .chart-inspector--chart) { top: auto; right: 0; bottom: 0; width: 100%; max-height: 58dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    body:has(.chart-inspector:is(.chart-inspector--palace, .chart-inspector--chart)) .tuvi-chart { padding-bottom: 60dvh; }
   }
   @media (min-width: 1200px) {
-    body:has(.chart-inspector--palace) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
+    body:has(.chart-inspector:is(.chart-inspector--palace, .chart-inspector--chart)) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
   }
   .chart-inspector .palace-details section { margin: 1rem 0; }
   .chart-inspector .detail-star-group ul { list-style: none; padding: 0; }
