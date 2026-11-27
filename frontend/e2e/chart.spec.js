@@ -87,21 +87,58 @@ test('editing the form keeps the chart tied to the submitted birth time', async 
 });
 
 test('a slow chart cannot replace the latest chart after navigation', async ({ page }) => {
+  let releaseOld;
+  let markOldReady;
+  let markOldSettled;
+  const oldGate = new Promise(resolve => { releaseOld = resolve; });
+  const oldReady = new Promise(resolve => { markOldReady = resolve; });
+  const oldSettled = new Promise(resolve => { markOldSettled = resolve; });
   await page.route('**/api/charts/generate', async route => {
-    if (route.request().postDataJSON().hour === 8) await new Promise(resolve => setTimeout(resolve, 800));
-    try { await route.continue(); } catch { /* Navigation cancels the old request. */ }
+    if (route.request().postDataJSON().hour !== 8) return route.continue();
+    let response;
+    try {
+      response = await route.fetch();
+      if (!response.ok()) throw new Error(`Old chart request failed: HTTP ${response.status()}`);
+      markOldReady({ response });
+    } catch (error) {
+      markOldReady({ error });
+      markOldSettled('fetch-failed');
+      return;
+    }
+    await oldGate;
+    try {
+      await route.fulfill({ response });
+      markOldSettled({ state: 'delivered' });
+    } catch (error) {
+      // Only treat a failed request as navigation cancellation; surface other errors.
+      const failure = route.request().failure();
+      markOldSettled(failure ? { state: 'aborted', failure: failure.errorText } : { error });
+    }
   });
-  await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
-  await page.getByRole('link', { name: '← Về trang bắt đầu' }).click();
-  await expect(page).toHaveURL(/\/$/);
-  const hour = page.getByRole('combobox', { name: 'Giờ sinh', exact: true });
-  await expect(hour).toHaveValue('1');
-  await hour.selectOption('10');
-  await expect(hour).toHaveValue('10');
-  await page.getByRole('button', { name: 'Lập Lá Số' }).click();
-  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
-  await page.waitForTimeout(1000);
-  await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
+  try {
+    await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
+    const old = await oldReady;
+    if (old.error) throw old.error;
+    await page.getByRole('link', { name: '← Về trang bắt đầu' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await page.getByPlaceholder('Ngày dương').fill('15');
+    await page.getByPlaceholder('Tháng dương').fill('6');
+    await page.getByPlaceholder('Năm dương').fill('1990');
+    await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('1');
+    const hour = page.getByRole('combobox', { name: 'Giờ sinh', exact: true });
+    await expect(hour).toHaveValue('');
+    await hour.selectOption('10');
+    await expect(hour).toHaveValue('10');
+    await page.getByRole('button', { name: 'Lập Lá Số' }).click();
+    await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
+    releaseOld();
+    const outcome = await oldSettled;
+    if (outcome.error) throw outcome.error;
+    expect(['delivered', 'aborted']).toContain(outcome.state);
+    await expect(page.locator('.center-info')).toContainText('10:00 · Tị');
+  } finally {
+    releaseOld();
+  }
 });
 
 test('mobile navigation separates the disciplines without page overflow', async ({ page }) => {
