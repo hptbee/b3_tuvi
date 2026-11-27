@@ -49,11 +49,13 @@ describe('keyboard: app shell', () => {
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Ngày' }), { target: { value: '15' } });
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Tháng' }), { target: { value: '6' } });
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Năm' }), { target: { value: '1990' } });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Giờ sinh' }), '8');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Giới tính' }), '1');
     screen.getByRole('spinbutton', { name: 'Năm' }).focus();
     await user.keyboard('{Enter}');
     await screen.findByTestId('rendered-chart');
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day: 15, month: 6, year: 1990 });
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ day: 15, month: 6, year: 1990, hour: 8, gender: 1 });
   });
 
   it('Enter on an invalid date shows the alert and requests nothing', async () => {
@@ -62,9 +64,12 @@ describe('keyboard: app shell', () => {
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Ngày' }), { target: { value: '31' } });
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Tháng' }), { target: { value: '2' } });
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Năm' }), { target: { value: '2000' } });
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Giờ sinh' }), '8');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Giới tính' }), '1');
     screen.getByRole('spinbutton', { name: 'Năm' }).focus();
     await user.keyboard('{Enter}');
     expect(within(document.body).getByRole('alert')).toHaveFocus();
+    expect(within(document.body).getByRole('alert')).toHaveTextContent('Ngày sinh không tồn tại');
     expect(fetch).not.toHaveBeenCalled();
   });
 });
