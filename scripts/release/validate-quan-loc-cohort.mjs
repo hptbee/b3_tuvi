@@ -24,9 +24,9 @@ const NAMES=Object.freeze({that_sat:'Thất Sát',vu_khuc:'Vũ Khúc',liem_trinh
 const BOOK='Tử Vi Đẩu Số Toàn Thư';
 const CERTAIN=/(chắc chắn (sẽ|bạn|người)|nhất định (sẽ|phải)|bạn sẽ|người xem sẽ|đảm bảo (rằng )?(bạn|người xem)|chắc chắn thành|ắt (sẽ )?(được|có))/iu;
 const OTHER_PALACES=/(Mệnh|Thiên Di|Tài Bạch|Phu Thê|Phúc Đức|Điền Trạch|Tật Ách|Tử Tức|Huynh Đệ|Nô Bộc|Phụ Mẫu|Điền Sản)/u;
-// Units released: the Thất Sát:2 (r2 successor digest 6349d685, CO-1 supporting-star arms) / Liêm Trinh:2 (6af9af25) pair, on fresh registered reviews.
-// The five others stay withheld (D-1 grade-keyed co-host/host clauses; 耗 in J2:745; 忌 in J2:742).
-const RELEASED_UNIT_IDS=["P2:that_sat:quan_loc:2","P2:liem_trinh:quan_loc:2"];
+// Units released: Thất Sát:2 (r2 successor digest 6349d685, CO-1 supporting-star arms) / Liêm Trinh:2 (6af9af25) pair, and Thái Dương:1 (r2 + REVISIONS-30 V3-QA-10 successor 79e3efd2).
+// The four blocked units stay withheld (exclusion:null taking unadopted CO-1/EX-1/R-GRADE defaults).
+const RELEASED_UNIT_IDS=["P2:that_sat:quan_loc:2","P2:liem_trinh:quan_loc:2","P2:thai_duong:quan_loc:1"];
 const FAVOUR=/(quyền|quý|hiển|đạt|hợp|rạng rỡ|trọn vẹn)/iu;
 const NEUTRAL_FORBIDDEN=/(cát|hung|tốt|xấu|quý|hiển|đạt|bất lợi|thành công|thất bại)/iu;
 const PRIVATE=/(P[1-7]:|P2M3:|M3:|v3u-|REL-R-|CSI-D?-?v?\d*-?|\bfile:|[\\/]|\.b3)/u;

@@ -11,8 +11,7 @@ const mutate = change => {const copy = structuredClone(input); change(copy); ret
 // (supporting-pha-toai-context-2), on approvals of the successor digest only; Kiep Sat x2 (#641); the two Toan Thu Phu Mau units on
 // the wave-3 reviews (873b85e1). Da La Tat Ach :1 is canonical but withheld on its recorded rejection (AI_REJECTED).
 // The inventory reads publication from the committed V3 artifact; these expectations name the committed release state.
-const RELEASED_CONTEXTUAL = ['P2:giai_than:dien_trach:1','P2:giai_than:tai_bach:1','P2:thien_khong:menh:1','P2:thai_tue:menh:1','P2:tuong_quan:menh:1','P2:luu_ha:menh:1','P2:luu_ha:menh:2','P2:pha_toai:menh:1',
-  'P2:kiep_sat:menh:1','P2:kiep_sat:tat_ach:1','P2:da_la:phu_mau:1','P2:linh_tinh:phu_mau:1'];
+const RELEASED_CONTEXTUAL = ["P2:da_la:phu_mau:1","P2:da_la:quan_loc:1","P2:da_la:tat_ach:1","P2:hoa_tinh:phuc_duc:1","P2:linh_tinh:phu_mau:1","P2:dia_kiep:menh:2","P2:thien_khong:menh:1","P2:thai_tue:menh:1","P2:loc_ton:phu_mau:1","P2:loc_ton:phuc_duc:1","P2:loc_ton:dien_trach:2","P2:loc_ton:thien_di:1","P2:tuong_quan:menh:1","P2:van_xuong:thien_di:1","P2:van_xuong:tat_ach:1","P2:van_khuc:thien_di:1","P2:ta_phu:phu_mau:1","P2:ta_phu:dien_trach:1","P2:ta_phu:thien_di:1","P2:ta_phu:tat_ach:1","P2:ta_phu:huynh_de:1","P2:huu_bat:phu_mau:1","P2:huu_bat:phuc_duc:1","P2:huu_bat:thien_di:1","P2:huu_bat:tat_ach:1","P2:huu_bat:tu_tuc:1","P2:huu_bat:huynh_de:1","P2:giai_than:dien_trach:1","P2:giai_than:tai_bach:1","P2:luu_ha:menh:1","P2:luu_ha:menh:2","P2:kiep_sat:menh:1","P2:kiep_sat:tat_ach:1","P2:pha_toai:menh:1"];
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
 test('current 79-identity and 948-cell census is deterministic and preserves general/contextual separation', () => {
@@ -133,7 +132,7 @@ test('private Thien Khong cohost proposals enrich one existing cell without prom
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='dao_hoa').operandBinding,'SCOPED_SOURCE_READING_NOT_REGISTERED');
  assert.equal(claims.find(c=>c.cohostStarIds[0]==='hong_loan').operandBinding,'SOURCE_PROFILE_AMBIGUOUS');
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.contextualClaims.find(c=>c.cohostStarIds).cohostStarIds=['nonexistent'])),/cohost identity/);
- assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,13);
+ assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);assert.equal(r.totals.contextualCanonicalUnits,35);
 });
 
 
@@ -147,14 +146,14 @@ test('private typed-source compilation remains separate from canonical registrat
  assert.deepEqual(ksTat.privateCompiledUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.canonicalUnitIds,['P2:kiep_sat:tat_ach:1']);assert.deepEqual(ksTat.releasedUnitIds,['P2:kiep_sat:tat_ach:1']);
  // SUPPORTING_TOAN_THU (J2) wave 3: three host-only cells; the two Phu Mau units are released on committed approvals of their
  // digests, Da La Tat Ach :1 stays unreleased on its recorded rejection. Registration alone never releases.
- for(const [star,palace,released] of [['da_la','phu_mau',true],['da_la','tat_ach',false],['linh_tinh','phu_mau',true]]){
+ for(const [star,palace,released] of [['da_la','phu_mau',true],['da_la','tat_ach',true],['linh_tinh','phu_mau',true]]){
   const cell=r.cells.find(c=>c.starId===star&&c.palaceId===palace),id=`P2:${star}:${palace}:1`;
   assert.equal(RELEASED_CONTEXTUAL.includes(id),released,id);
   assert.deepEqual(cell.privateCompiledUnitIds,[id]);assert.deepEqual(cell.canonicalUnitIds,[id]);assert.deepEqual(cell.releasedUnitIds,released?[id]:[]);
   assert.equal(cell.executionStatus,'REGISTERED_UNVERIFIED');
  }
- assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').canonicalUnitIds,[],'held: CO-1 L795');
- assert.equal(r.totals.contextualCanonicalUnits,13);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
+ assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').canonicalUnitIds,['P2:hoa_tinh:phuc_duc:1']);assert.deepEqual(r.cells.find(c=>c.starId==='hoa_tinh'&&c.palaceId==='phuc_duc').releasedUnitIds,['P2:hoa_tinh:phuc_duc:1']);
+ assert.equal(r.totals.contextualCanonicalUnits,35);assert.equal(r.totals.contextualReleasedUnits,RELEASED_CONTEXTUAL.length);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits.push(x.compiledSourceUnits[0]))),/Duplicate compiled source unit/);
  assert.throws(()=>buildSupportingCampaign(mutate(x=>x.compiledSourceUnits[0].starId='unknown')),/Compiled source identity/);
 });

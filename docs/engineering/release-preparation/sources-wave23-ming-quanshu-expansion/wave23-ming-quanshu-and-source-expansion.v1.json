@@ -1,0 +1,2362 @@
+{
+  "schema": "b3.sources-wave23-ming-quanshu-expansion/1",
+  "wave": "ANTI2_WAVE_23",
+  "cohort": "COHORT_C1_MING_QUANSHU_AND_SOURCE_EXPANSION",
+  "workstreams": [
+    "C01",
+    "C02",
+    "C03"
+  ],
+  "builtAt": "2026-11-27",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false
+  },
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/wave22-archives-paleography-provenance.v1.json",
+      "lfSha256": "ce0a64b4316e472701963c9c5c8f53d2ac8f56243450783091b9415d9bbadb91",
+      "packageSha256": "454a9f8760f82c4b981ea390f09af092f7dc7aaf709747fdb7d2123d49846fc1"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+    },
+    {
+      "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+      "lfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+    },
+    {
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "lfSha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    }
+  ],
+  "workstreamC01": {
+    "workstreamId": "WORKSTREAM_C01_MING_QUANSHU_VOLS_4_7_VISUAL_EXPANSION",
+    "title": "《新鋟希夷陳先生紫微斗數全書》 Vols. 4–7 Visual Woodblock Plate Expansion (`ia:20260506_20260506_1217` / `NAJ 子060-0001`)",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+    "ocrLayerExcluded": true,
+    "exemplarIdentityAndAntiDoubleCounting": {
+      "iaIdentifier": "20260506_20260506_1217",
+      "najItem": "NAJ 子060-0001 (漢 15856)",
+      "iaToNajParityFormula": "iaLeaf = 128 + najV2Frame",
+      "antiDoubleCountingStatus": "DERIVATIVE_REUPLOAD_OF_NAJ_Z060_0001_NEVER_INDEPENDENT",
+      "mandatoryAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787"
+    },
+    "wave22ExcludedLeavesCount": 24,
+    "wave22ExcludedLeaves": [
+      130,
+      134,
+      137,
+      138,
+      139,
+      140,
+      142,
+      145,
+      146,
+      147,
+      148,
+      153,
+      157,
+      160,
+      162,
+      177,
+      186,
+      187,
+      188,
+      190,
+      192,
+      243,
+      249,
+      264
+    ],
+    "newPlatesInspectedCount": 35,
+    "overlapWithWave22Count": 0,
+    "byVolumePlateCounts": {
+      "juan4": 15,
+      "juan5": 16,
+      "juan7": 4
+    },
+    "visuallyInspectedPlatesVols4To7": [
+      {
+        "transcriptionId": "W23-C01-J4-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "四 (4v–5r)",
+        "iaLeaf": 131,
+        "najV2Frame": "v2_f0003",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇二兄弟 — 武曲 end through 七殺 (proves J2:559 廉貞 modern interpolation absent)",
+        "originalGlyphs": "[R] …鈴空劫孤單 天同入廟四五人天梁同二三人巨門同無殺三人太陰同四五人陷地只二人見羊陀火鈴空劫忌少宜分居不和 廉貞入廟二人貪狼同招怨天相同二人七殺同一人天府同加左右昌曲有三人見羊陀火鈴空劫有尅且不和 天府有五人紫微同加左右昌曲有六七人廉貞同三人見羊陀火鈴空劫只二人 太陰入廟兄弟五人太陽同亦五六人天机同二人天同同五人見羊陀火鈴空劫減半且尅宜分居相背 貪狼廟旺二人陷地宜各胞廉貞同不和紫微同有三人加[L]羊陀火鈴空劫孤單 巨門廟旺二人陷地各胞有宜分居太陽同加左右昌曲有三人天机同有二人更乖違不一心天同〻三人加羊陀火鈴空劫孤尅不和 天相和平有二三人見殺全無紫微同有三四人武曲同二人廉貞同二人見羊陀火鈴空劫孤單 天梁廟旺二人和順或多不同胞且不和陷宮全無天同〻三人天机同二人見羊陀火鈴空劫少 七殺主孤尅在子午寅申宮方有三人也不和宜各人加昌曲左右更好",
+        "normalizedTranscription": "…[火]鈴空劫孤單。\n天同入廟四五人，天梁同二三人，巨門同無殺三人，太陰同四五人，陷地只二人，見羊陀火鈴空劫忌少，宜分居不和。\n廉貞入廟二人，貪狼同招怨，天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有尅且不和。\n天府有五人，紫微同加左右昌曲有六七人，廉貞同三人，見羊陀火鈴空劫只二人。\n太陰入廟兄弟五人，太陽同亦五六人，天機同二人，天同同五人，見羊陀火鈴空劫減半且尅，宜分居相背。\n貪狼廟旺二人，陷地宜各胞，廉貞同不和，紫微同有三人，加羊陀火鈴空劫孤單。\n巨門廟旺二人，陷地各胞，有宜分居，太陽同加左右昌曲有三人，天機同有二人，更乖違不一心，天同同三人，加羊陀火鈴空劫孤尅不和。\n天相和平有二三人，見殺全無，紫微同有三四人，武曲同二人，廉貞同二人，見羊陀火鈴空劫孤單。\n天梁廟旺二人和順，或多不同胞且不和，陷宮全無，天同同三人，天機同二人，見羊陀火鈴空劫少。\n七殺主孤尅，在子午寅申宮方有三人，也不和，宜各人，加昌曲左右更好。",
+        "uncertainMarkers": [
+          "R col 4 cleanly ends 廉貞 at 有尅且不和 (zero modern interpolation as in J2:559); R col 8 carves 天同同五人 (vs J2:561 科權同四五人); L cols 3 & 7 use repetition mark 〻 for 同."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n131_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "五 (5r–5v)",
+        "iaLeaf": 132,
+        "najV2Frame": "v2_f0004",
+        "columnLine": "R cols 1-9; L cols 1-10",
+        "topic": "〇二兄弟 closing (破軍..斗君; 羊陀 vs J2:572 羊玲) & 〇三妻妾 opening",
+        "originalGlyphs": "[R] 破軍入廟三人陷地加殺孤單武曲同二人紫微同二人廉貞同一人加昌曲左右有三人和睦加羊陀火鈴空劫孤單 文昌文曲諸宮皆有三人見羊陀火鈴廟旺不尅陷宮孤單加空劫全無 左輔有三人同天同昌曲有四五人加羊陀火鈴二人有空劫欠力不和 右弼三人同府相紫微昌曲有四五人加羊陀火鈴欠力不和睦 祿存相生有兄弟見殺尅害招怨 羊陀尅害入廟一人眾吉星加有二三人陷地全無 [L] 火星入廟逢有吉星有一二人加廉殺破鈴孤尅 鈴星入廟相生有兄弟加羊陀火空劫全無 斗君逢在兄弟宮過度逢吉星兄弟一年和睦逢凶殺有刑若不見刑主有兄弟爭闘 〇三妻妾 紫微晚聘諧老性剛天府同諧老天相同宜年少破軍同尅二加羊陀火鈴亦刑貪狼同有吉星免刑 天机宜年少剛強之妻可配夫宜長加羊陀火鈴主生離晚娶吉天梁同宜年長太陰同內助美容 太陽[奮?]遲娶吉早娶尅因妻得貴與天梁同加左右招賢明",
+        "normalizedTranscription": "破軍入廟三人，陷地加殺孤單，武曲同二人，紫微同二人，廉貞同一人，加昌曲左右有三人和睦，加羊陀火鈴空劫孤單。\n文昌文曲諸宮皆有三人，見羊陀火鈴廟旺不尅，陷宮孤單，加空劫全無。\n左輔有三人，同天同昌曲有四五人，加羊陀火鈴二人，有空劫欠力不和。\n右弼三人，同府相紫微昌曲有四五人，加羊陀火鈴欠力不和睦。\n祿存相生有兄弟，見殺尅害招怨。\n羊陀尅害，入廟一人，眾吉星加有二三人，陷地全無。\n火星入廟逢有吉星有一二人，加廉殺破鈴孤尅。\n鈴星入廟相生有兄弟，加羊陀火空劫全無。\n斗君逢在兄弟宮過度，逢吉星兄弟一年和睦，逢凶殺有刑，若不見刑主有兄弟爭闘。\n〇三妻妾\n紫微晚聘諧老性剛，天府同諧老，天相同宜年少，破軍同尅二，加羊陀火鈴亦刑，貪狼同有吉星免刑。\n天機宜年少剛強之妻可配，夫宜長，加羊陀火鈴主生離，晚娶吉，天梁同宜年長，太陰同內助美容。\n太陽[奮?]遲娶吉，早娶尅，因妻得貴，與天梁同加左右招賢明[之妻]。",
+        "uncertainMarkers": [
+          "R col 7 cleanly carves 羊陀 (proving J2:572 羊玲 is a Qing/digital typo); L col 10 glyph after 太陽 is worn/crowded ([奮?], comparator J2:579 prints 廟旺)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n132_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-03",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "六 (6r–6v)",
+        "iaLeaf": 133,
+        "najV2Frame": "v2_f0005",
+        "columnLine": "R cols 1-7; L cols 1-10",
+        "topic": "〇三妻妾 continuation — 太陽 end, 武曲, 天同, 廉貞, 天府, 太陰, 貪狼, 巨門, 天相",
+        "originalGlyphs": "[R] 夫妻太陰同內助巨門同無羊陀火鈴空劫不尅有此四殺及空劫定尅遇耗非禮成婚 武曲背尅宜遲娶同年夫婦也相當加吉星因妻得財凶娶因妻去產貪狼同招遲無刑七殺同尅二三妻加羊陀火鈴空劫更尅 天同遲娶諧老夫宜長妻宜少加四殺欠和生離巨門同加四殺亦尅太陰同助美容天梁同極美夫婦 廉貞三度作新郎貪狼同愈尅七殺同亦刑且欠和加羊陀火鈴主生離天府同諧老性剛者無尅 天府相生寵愛夫主貴見羊陀火鈴空劫遲娶免刑紫微同諧老 [L] 太陰入廟男女得貴美夫婦加昌曲極美加羊陀火鈴空劫耗忌不尅主生離太陽同諧老天同〻內助天机同美好宜年少 貪狼男女不得美三次作新郎入廟宜遲娶廉貞同主尅加羊陀火鈴主生離紫微同年長方可對 巨門宜年長定尅欠和太陽同無四殺加諧老天机同內助美貌天同〻性聰之妻並頭加羊陀火鈴空劫定尅二妻或主生離 天相貌美賢淑夫宜年長親上成親紫微同諧老武曲少和…",
+        "normalizedTranscription": "夫妻太陰同內助，巨門同無羊陀火鈴空劫不尅，有此四殺及空劫定尅，遇耗非禮成婚。\n武曲背尅宜遲娶，同年夫婦也相當，加吉星因妻得財，凶娶因妻去產，貪狼同招遲無刑，七殺同尅二三妻，加羊陀火鈴空劫更尅。\n天同遲娶諧老，夫宜長妻宜少，加四殺欠和生離，巨門同加四殺亦尅，太陰同助美容，天梁同極美夫婦。\n廉貞三度作新郎，貪狼同愈尅，七殺同亦刑且欠和，加羊陀火鈴主生離，天府同諧老，性剛者無尅。\n天府相生寵愛夫主貴，見羊陀火鈴空劫遲娶免刑，紫微同諧老。\n太陰入廟男女得貴美夫婦，加昌曲極美，加羊陀火鈴空劫耗忌不尅主生離，太陽同諧老，天同同內助，天機同美好宜年少。\n貪狼男女不得美，三次作新郎，入廟宜遲娶，廉貞同主尅，加羊陀火鈴主生離，紫微同年長方可對。\n巨門宜年長定尅欠和，太陽同無四殺加諧老，天機同內助美貌，天同同性聰之妻並頭，加羊陀火鈴空劫定尅二妻或主生離。\n天相貌美賢淑，夫宜年長，親上成親，紫微同諧老，武曲少和…",
+        "uncertainMarkers": [
+          "R col 1 carves 及空劫定尅 (vs J2:580 反空劫); L col 3-4 carves 天同〻 (vs J2:585 夫同同 typo)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n133_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-04",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "七 (7r–7v)",
+        "iaLeaf": 135,
+        "najV2Frame": "v2_f0007",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇三妻妾 斗君 closing; 〇四子女 opening (intro, 紫微, 天機)",
+        "originalGlyphs": "[R] 災又看人本命妻宮若尅妻者[的?]主其年刑傷妻妾若不尅者只斷其年有災 〇四子女 凡看子女先看本宮星宿主有幾子若加羊陀火鈴空劫耗忌主生子女有刑尅次看對宮有沖刑否專看對宮有何星宿主有幾子若善星貴星守子女宮必主其人生子昌盛貴顯若惡星又同刑殺守子女宮不是刑尅主生強橫破蕩之子又看三方四正得南斗星多主生男北斗星多主生女若太陽落在陽宮主先生男太陰落在陰宮主先生女專看刑殺守本宮無制化相生 [L] 必然絕祀 日生最怕太陰臨夜生最怕太陽照此星若在兒女宮教君到老無兒叫 紫微廟旺男三女二加左右昌曲有五人加羊陀火鈴空劫只一雙不然偏室生者多或招祀子居長破軍同三人天府同加吉星四五人加昌曲左右有貴子若獨守再加空劫為孤君 天机廟旺二人或庶生多巨門同二人天梁同在寅宮有二三人申宮女多男少只可一子太陰同二三人加羊陀",
+        "normalizedTranscription": "…災，又看人本命妻宮，若尅妻者的主其年刑傷妻妾，若不尅者只斷其年有災。\n〇四子女\n凡看子女，先看本宮星宿主有幾子，若加羊陀火鈴空劫耗忌，主生子女有刑尅；次看對宮有沖刑否，專看對宮有何星宿主有幾子。若善星貴星守子女宮，必主其人生子昌盛貴顯；若惡星又同刑殺守子女宮，不是刑尅，主生強橫破蕩之子。又看三方四正，得南斗星多主生男，北斗星多主生女，若太陽落在陽宮主先生男，太陰落在陰宮主先生女。專看刑殺守本宮，無制化相生必然絕祀。\n日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮，教君到老無兒叫。\n紫微廟旺男三女二，加左右昌曲有五人，加羊陀火鈴空劫只一雙，不然偏室生者多或招祀子居長，破軍同三人，天府同加吉星四五人，加昌曲左右有貴子，若獨守再加空劫為孤君。\n天機廟旺二人，或庶生多，巨門同[一]人，天梁同在寅宮有二三人，申宮女多男少，只可一子，太陰同二三人，加羊陀…",
+        "uncertainMarkers": [
+          "R col 1 [的?] faint; L col 3 clearly prints 教君到老無兒叫 (vs J2:604 方恐無兒); L col 7 shows 巨門同一人 (thin 一)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n135_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-05",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "八 (8r)",
+        "iaLeaf": 136,
+        "najV2Frame": "v2_f0008",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇四子女 continuation — 太陽, 武曲 (側室 vs J2:609 成至), 天同, 廉貞, 天府, 太陰, 貪狼, 巨門",
+        "originalGlyphs": "[R] 太陽入廟男三女二晚子貴巨門同三人太陰同五人陷地有三子不成器再加羊陀火鈴空劫止留一子送終 武曲主一子或側室生者多破軍同主刑止有一人加羊陀火鈴空劫絕祀貪狼同晚招二子天相同先招外子後親生一子七殺同主孤或傷殘之子 天同廟旺五子有貴巨門同三人太陰同五人在午宮陷地減半天梁同先女後男有二子守在申宮只可留一子送終在寅宮加吉星有三子加羊陀火鈴空劫見刑尅子少送終 廉貞一人天府同主貴子三人若貪狼破軍七殺同主孤再[L]加羊陀火鈴空劫全無天相同有二子 天府五人武曲同二人紫微同四五人廉貞同三人加羊陀火鈴空劫止二人 太陰女三男二先女後男廟旺有貴子陷地減半招軟弱之子或虛花不成器太陽同五人天机同二人天同同五人廟地無尅陷宮有尅加羊陀火鈴空劫子少 貪狼廟旺二人早有刑尅紫微同三人廉貞同子少加吉星一人武曲同二人先難後易 巨門入廟二人先難後易太陽同居頭一二子易養加羊陀火鈴子少天机同二人有吉星同二人加空劫全無",
+        "normalizedTranscription": "太陽入廟男三女二，晚子貴，巨門同三人，太陰同五人，陷地有三子不成器，再加羊陀火鈴空劫止留一子送終。\n武曲主一子或側室生者多，破軍同主刑止有一人，加羊陀火鈴空劫絕祀，貪狼同晚招二子，天相同先招外子後親生一子，七殺同主孤或傷殘之子。\n天同廟旺五子有貴，巨門同三人，太陰同五人在午宮，陷地減半，天梁同先女後男有二子，守在申宮只可留一子送終，在寅宮加吉星有三子，加羊陀火鈴空劫見刑尅，子少送終。\n廉貞一人，天府同主貴子三人，若貪狼破軍七殺同主孤，再加羊陀火鈴空劫全無，天相同有二子。\n天府五人，武曲同二人，紫微同四五人，廉貞同三人，加羊陀火鈴空劫止二人。\n太陰女三男二，先女後男，廟旺有貴子，陷地減半，招軟弱之子或虛花不成器，太陽同五人，天機同二人，天同同五人，廟地無尅，陷宮有尅，加羊陀火鈴空劫子少。\n貪狼廟旺二人，早有刑尅，紫微同三人，廉貞同子少，加吉星一人，武曲同二人先難後易。\n巨門入廟二人先難後易，太陽同居頭一二子易養，加羊陀火鈴子少，天機同[一]人，有吉星同二人，加空劫全無。",
+        "uncertainMarkers": [
+          "R col 3 clearly carves 側室 (resolving J2:609 成至 corruption); L col 10 巨門 天机同[一]人 slightly thin ink."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n136_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-06",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十二 (12r)",
+        "iaLeaf": 141,
+        "najV2Frame": "v2_f0013",
+        "columnLine": "R cols 1-7; L cols 1-8",
+        "topic": "〇六疾厄 continuation — 太陽 end through 七殺 (before n142 魁鉞)",
+        "originalGlyphs": "[R] 太陽頭瘋太陰同加化忌羊陀主眼目有傷陷宮亦主目疾欠光明 武曲襁褓災屯手足頭面有傷羊陀同一生常有災天相同招暗疾七殺同血疾貪狼同廟旺無疾陷地加四殺眼手足疾或痔疾瘋瘡 天同入廟災少巨門同心氣疾太陰同加羊火血氣疾天梁同加四殺心氣疾 廉貞襁褓災瘡腰足之疾入廟加吉平和遇貪狼同陷地眼疾災多七殺破軍天府同災少 天府災少臨災有救紫微同災少加羊陀火鈴空劫有瘋疾[L]廉貞同加劫殺空亡半途傷殘破相 太陰廟旺無災陷地災多主癆傷之症女人主血氣不和太陽同加吉一生災少同羊陀火鈴眼目疾天机同心氣疾天同同加羊陀陷宮主瘡症同火鈴一生常有災 巨門少年濃血之厄太陽同有頭瘋症天同同下部疾氣瘋症加羊火酒色之疾加忌有耳目之憂 天相災少面皮黃腫血氣之疾紫微同災少武曲同加四殺破相廉貞同加空劫手足傷殘 七殺幼年多災長主痔疾武曲同加四殺手足傷殘廉貞同目疾加擎羊四肢有傷殘",
+        "normalizedTranscription": "太陽頭瘋，太陰同加化忌羊陀主眼目有傷，陷宮亦主目疾欠光明。\n武曲襁褓災屯，手足頭面有傷，羊陀同一生常有災，天相同招暗疾，七殺同血疾，貪狼同廟旺無疾，陷地加四殺眼手足疾或痔疾瘋瘡。\n天同入廟災少，巨門同心氣疾，太陰同加羊火血氣疾，天梁同加四殺心氣疾。\n廉貞襁褓災瘡，腰足之疾，入廟加吉平和，遇貪狼同陷地眼疾災多，七殺破軍天府同災少。\n天府災少，臨災有救，紫微同災少，加羊陀火鈴空劫有瘋疾，廉貞同加劫殺空亡半途傷殘破相。\n太陰廟旺無災，陷地災多，主癆傷之症，女人主血氣不和，太陽同加吉一生災少，同羊陀火鈴眼目疾，天機同心氣疾，天同同加羊陀陷宮主瘡症，同火鈴一生常有災。\n巨門少年濃血之厄，太陽同有頭瘋症，天同同下部疾氣瘋症，加羊火酒色之疾，加忌有耳目之憂。\n天相災少，面皮黃腫，血氣之疾，紫微同災少，武曲同加四殺破相，廉貞同加空劫手足傷殘。\n七殺幼年多災，長主痔疾，武曲同加四殺手足傷殘，廉貞同目疾，加擎羊四肢有傷殘。",
+        "uncertainMarkers": [
+          "L col 1 matches J2:675 (廉貞同加劫殺空亡半途傷殘破相); R col 2 襁褓災屯 clearly legible."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n141_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-07",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十四 (14r)",
+        "iaLeaf": 143,
+        "najV2Frame": "v2_f0015",
+        "columnLine": "R cols 1-7; L cols 1-10",
+        "topic": "〇七遷移 continuation — 武曲 through 七殺",
+        "originalGlyphs": "[R] 心加羊陀火鈴空劫在外心身不清閑 武曲鬧忙中進少不宜靜守貪狼同作巨商七殺破軍同身心不得靜守加羊陀火鈴在外招是非 天同出外遇貴人扶持巨門同勞心太陰同辛苦天梁同貴人見愛加羊陀火鈴空劫在外少遂志 廉貞出外通達近貴在家日少貪狼同鬧中立腳七殺同在外廣招財天相同動中則吉加羊陀併三方有凶殺死于外道 天府出外遇貴人扶持同紫微發福廉貞武曲鬧中取財作巨商 [L] 太陰入廟出外遇貴[發?]財陷宮招是非太陽同極美[太陽同?]欠寧靜天同同在[廟?]旺地出外白手生財成家 貪狼獨守在外勞碌鬧中橫進財廉貞同加四殺在外艱難武曲同作巨商加羊陀火鈴空劫耗殺流年遭兵盜劫掠 巨門出外勞心不安與人不足多是非加羊陀火鈴空劫愈甚 天相出外貴人提攜紫微同吉利武曲同在外發財廉貞同加羊陀火鈴招是非小人不足 天梁出外近貴〻人成就天同同福厚天机同藝術途中走 七殺在外日多在家日少武曲同動中則吉廉貞同在外生財紫微同在外多遂志加羊陀火鈴空劫又操心不寧或",
+        "normalizedTranscription": "…[清閑]…\n武曲鬧忙中進少不宜靜守，貪狼同作巨商，七殺破軍同身心不得靜守，加羊陀火鈴在外招是非。\n天同出外遇貴人扶持，巨門同勞心，太陰同辛苦，天梁同貴人見愛，加羊陀火鈴空劫在外少遂志。\n廉貞出外通達近貴，在家日少，貪狼同鬧中立腳，七殺同在外廣招財，天相同動中則吉，加羊陀併三方有凶殺死于外道。\n天府出外遇貴人扶持，同紫微發福，廉貞武曲鬧中取財作巨商。\n太陰入廟出外遇貴發財，陷宮招是非，太陽同極美，[天機同?]欠寧靜，天同同在廟旺地出外白手生財成家。\n貪狼獨守在外勞碌，鬧中橫進財，廉貞同加四殺在外艱難，武曲同作巨商，加羊陀火鈴空劫耗殺流年遭兵盜劫掠。\n巨門出外勞心不安，與人不足多是非，加羊陀火鈴空劫愈甚。\n天相出外貴人提攜，紫微同吉利，武曲同在外發財，廉貞同加羊陀火鈴招是非小人不足。\n天梁出外近貴貴人成就，天同同福厚，天機同藝術途中走。\n七殺在外日多，在家日少，武曲同動中則吉，廉貞同在外生財，紫微同在外多遂志，加羊陀火鈴空劫又操心不寧或[流蕩天涯]。",
+        "uncertainMarkers": [
+          "L col 1–2 has paper/ink abrasion obscuring 發財/太陽同 vs 天同同在廟旺地 ([?]); R col 6–7 cleanly preserves 遭兵盜劫掠 vs J2:696 遭兵劫掠."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n143_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-08",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "十四v–十五r",
+        "iaLeaf": 144,
+        "najV2Frame": "v2_f0016",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇七遷移 closing (破軍..斗君; confirms zero 天馬 in 遷移) & 〇八奴僕 opening",
+        "originalGlyphs": "[R] 流蕩天涯 破軍出外勞心不寧入廟在外崢嶸加羊陀火鈴奔馳巧藝走途中加文昌曲武曲相會優倫之人 文昌出外遇貴發達小人不足加羊陀火鈴空劫在外欠寧 文曲在外近貴加吉星得財羊陀火鈴少遂志 左輔動中貴人扶持發福加羊陀火鈴下人不足多招是非 右弼出外遇貴人扶持發達不宜靜守加羊陀火鈴空劫在外與人有爭競 祿存出外衣祿遂心會羊陀火鈴空劫與人多不足意 擎羊入廟在外衣祿遂心加吉星鬧中發財陷地有成敗小[L]人多不足 陀羅會吉星在外遇貴得財陷地加羊火鈴星空劫下人不足多招是非 火星獨守出外不安加吉星鬧中進財加羊陀空劫招是非在外少遂志 鈴星有吉星同出外吉加羊陀空劫不足招是非 斗君過度遇吉動中吉遇凶殺動中有口舌 〇八奴僕 紫微成行得力旺主生財加擎羊火鈴陀羅欠力破軍同先難後有招天相同得力如空劫招怨逃走",
+        "normalizedTranscription": "…流蕩天涯。\n破軍出外勞心不寧，入廟在外崢嶸，加羊陀火鈴奔馳巧藝走途中，加文昌曲武曲相會優倫之人。\n文昌出外遇貴發達，小人不足，加羊陀火鈴空劫在外欠寧。\n文曲在外近貴，加吉星得財，羊陀火鈴少遂志。\n左輔動中貴人扶持發福，加羊陀火鈴下人不足，多招是非。\n右弼出外遇貴人扶持發達，不宜靜守，加羊陀火鈴空劫在外與人有爭競。\n祿存出外衣祿遂心，會羊陀火鈴空劫與人多不足意。\n擎羊入廟在外衣祿遂心，加吉星鬧中發財，陷地有成敗，小人多不足。\n陀羅會吉星在外遇貴得財，陷地加羊火鈴星空劫，下人不足，多招是非。\n火星獨守出外不安，加吉星鬧中進財，加羊陀空劫招是非，在外少遂志。\n鈴星有吉星同出外吉，加羊陀空劫不足招是非。\n斗君過度遇吉動中吉，遇凶殺動中有口舌。\n〇八奴僕\n紫微成行得力，旺主生財，加擎羊火鈴陀羅欠力，破軍同先難後有招，天相同得力，如空劫招怨逃走。",
+        "uncertainMarkers": [
+          "Zero uncertain glyphs; R col 3 prints 優倫 (vs J2:701 優伶); R col 10–L col 1 preserves 陷地有成敗小人多不足 (vs J2:707 陷地有成下人); confirms zero 天馬 entry in 遷移."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n144_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-09",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十 (20r–20v)",
+        "iaLeaf": 149,
+        "najV2Frame": "v2_f0021",
+        "columnLine": "R cols 1-10; L cols 1-8",
+        "topic": "〇九官祿 closing (羊陀火鈴/斗君) & 定公卿/定兩官府/定文官/定武官 (將軍武曜最為良)/定曹吏",
+        "originalGlyphs": "[R] 擎羊入廟最利武職同吉星權貴陷地平常虛名而已 陀羅獨守平常加吉星亦虛名而已 火星晚年功名逐心早年成敗會紫微貪狼吉陷地不美 鈴星獨守旺宮吉陷地不美加諸吉星權貴 斗君遇吉其年月財官旺逢凶忌財官不顯達有勞祿奔波 定公卿 輔弼星纏帝座中 高官三品入朝中 空亡惡殺三方見 只是虛名受蔭封 定兩官府 昌曲二曜最難逢 建節封侯笑語中 若然凶殺來臨破 [L] 須然好處也成凶 定文官 文官昌曲掛朝衣 官祿之中喜有之 紫相更兼權祿左 定居風憲肅朝儀 定武官 將軍武曜最為良 帝座權衡在祿鄉 輔弼二星兼拱照 金魚玉帶佐皇王 定曹吏 太陽化吉在陽宮 更有光輝始不凶 若逢紫微兼左右 一生曹吏逞英雄",
+        "normalizedTranscription": "擎羊入廟最利武職，同吉星權貴，陷地平常虛名而已。\n陀羅獨守平常，加吉星亦虛名而已。\n火星晚年功名逐心，早年成敗，會紫微貪狼吉，陷地不美。\n鈴星獨守旺宮吉，陷地不美，加諸吉星權貴。\n斗君遇吉，其年月財官旺，逢凶忌財官不顯達，有勞祿奔波。\n定公卿：輔弼星纏帝座中，高官三品入朝中，空亡惡殺三方見，只是虛名受蔭封。\n定兩官府：昌曲二曜最難逢，建節封侯笑語中，若然凶殺來臨破，須然好處也成凶。\n定文官：文官昌曲掛朝衣，官祿之中喜有之，紫相更兼權祿左，定居風憲肅朝儀。\n定武官：將軍武曜最為良，帝座權衡在祿鄉，輔弼二星兼拱照，金魚玉帶佐皇王。\n定曹吏：太陽化吉在陽宮，更有光輝始不凶，若逢紫微兼左右，一生曹吏逞英雄。",
+        "uncertainMarkers": [
+          "R col 6 carves 定兩官府 (matching qs_j2:L1553); L col 5 (定武官) clearly carves 金魚玉帶 (vs J2:122 金章玉帶)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n149_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-10",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十一 (21r–21v)",
+        "iaLeaf": 150,
+        "najV2Frame": "v2_f0022",
+        "columnLine": "R cols 1-7; L cols 1-8",
+        "topic": "〇十田宅 opening — 紫微 through 太陰",
+        "originalGlyphs": "[R] 〇十田宅 紫微茂盛自置旺相加羊陀火鈴空劫有置有去破軍同退祖天相同有見成家業得左右昌曲夾輔大富田庄 天機退祖新創置巨門同在卯宮有田園在酉宮不守祖業先大後小天梁同有置晚年富太陰同自置旺相 太陽入廟得祖業初旺末平太陰同加吉星田多巨門同在寅宮旺盛在申宮退祖不為無田產陷地逢羊陀火鈴空劫全無 武曲單居旺地得祖父大業陷地退後方成破軍夫耗同破蕩家產有也不耐天相同先見破後方有七殺同心不欲 [L] 天府同守見成家業貪狼同晚置見火鈴星同極美田產茂盛同空劫有進有退 天同先少後多自置甚旺巨門同田少太陰同入廟大富天梁同先退後進加羊陀火鈴空全無 廉貞破祖貪狼同有祖業不耐久七殺同自置天府同守見成家業天相同先無後有 天府田園茂盛守祖自置旺相紫微同大富廉貞武曲同守祖業榮昌見羊陀火鈴空劫更少有成敗 太陰入廟田多陷地加忌及羊陀火鈴空劫田全無天机同自創置天同同白手自置同左右權祿及祿存主多田產",
+        "normalizedTranscription": "〇十田宅\n紫微茂盛自置旺相，加羊陀火鈴空劫有置有去，破軍同退祖，天相同有見成家業，得左右昌曲夾輔，大富田庄。\n天機退祖新創置，巨門同在卯宮有田園，在酉宮不守祖業先大後小，天梁同有置晚年富，太陰同自置旺相。\n太陽入廟得祖業，初旺末平，太陰同加吉星田多，巨門同在寅宮旺盛，在申宮退祖，不為無田產，陷地逢羊陀火鈴空劫全無。\n武曲單居旺地得祖父大業，陷地退後方成，破軍大耗同破蕩家產，有也不耐，天相同先見破後方有，七殺同心不欲，天府同守見成家業，貪狼同晚置，見火鈴星同極美，田產茂盛，同空劫有進有退。\n天同先少後多，自置甚旺，巨門同田少，太陰同入廟大富，天梁同先退後進，加羊陀火鈴空[劫]全無。\n廉貞破祖，貪狼同有祖業不耐久，七殺同自置，天府同守見成家業，天相同先無後有。\n天府田園茂盛，守祖自置旺相，紫微同大富，廉貞武曲同守祖業榮昌，見羊陀火鈴空劫更少，有成敗。\n太陰入廟田多，陷地加忌及羊陀火鈴空劫田全無，天機同自創置，天同同白手自置，同左右權祿及祿存主多田產。",
+        "uncertainMarkers": [
+          "R col 6 prints 夫耗 (block variant of 大耗, J2:770 drops phrase); L col 3 drops 劫 after 空."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n150_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-11",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十二 (22r–22v)",
+        "iaLeaf": 151,
+        "najV2Frame": "v2_f0023",
+        "columnLine": "R cols 1-7; L cols 1-10",
+        "topic": "〇十田宅 continuation — 貪狼 through 火星 (proves 右弼 omission in 田宅 is Ming-level; 破軍 耗忌)",
+        "originalGlyphs": "[R] 貪狼陷退一世田少廟旺有祖業也去中末自有置廉貞同無分紫微同有祖業武曲同晚置見火鈴星守祖業有自創但恐火焚屋宅 巨門廟旺橫發置買陷地無分因田產招非太陽同先無後有加羊陀火鈴空劫田宅全無 天相廟旺有分紫微同自置武曲同無分廉貞加羊陀火鈴空劫飄零祖業 天梁入廟旺有祖業天同同先難後易天机同不見羊陀火鈴終有田宅 破軍在子午宮守祖業榮昌但見有進退加羊陀火鈴退祖田[L]少紫微同有見成家業廉貞同先破後有置耗忌全無 文昌會諸吉田園廣置加羊陀火鈴空劫敗祖 文曲旺地有分守祖業加吉星自置同羊陀火鈴空劫湊有進有退 左輔有祖業加羊鈴火陀空劫退祖田地少會吉星多 祿存田園多旺自置會吉星承祖業榮昌加羊陀火鈴空劫田宅少 擎羊入廟先破後成陷地加空劫退祖業 陀羅退祖辛勤度日加吉星先無後有加空劫全無 火星獨守退祖業會吉星先無後有加空劫全無",
+        "normalizedTranscription": "貪狼陷退一世田少，廟旺有祖業也，去中末自有置，廉貞同無分，紫微同有祖業，武曲同晚置，見火鈴星守祖業，有自創但恐火焚屋宅。\n巨門廟旺橫發置買，陷地無分，因田產招非，太陽同先無後有，加羊陀火鈴空劫田宅全無。\n天相廟旺有分，紫微同自置，武曲同無分，廉貞加羊陀火鈴空劫飄零祖業。\n天梁入廟旺有祖業，天同同先難後易，天機同不見羊陀火鈴終有田宅。\n破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。\n文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。\n文曲旺地有分守祖業，加吉星自置，同羊陀火鈴空劫湊有進有退。\n左輔有祖業，加羊鈴火陀空劫退祖，田地少，會吉星多。\n祿存田園多，旺自置，會吉星承祖業榮昌，加羊陀火鈴空劫田宅少。\n擎羊入廟先破後成，陷地加空劫退祖業。\n陀羅退祖辛勤度日，加吉星先無後有，加空劫全無。\n火星獨守退祖業，會吉星先無後有，加空劫全無。",
+        "uncertainMarkers": [
+          "L col 1 cleanly carves 耗忌全無 (matching J2:779); L cols 4–5 jump directly from 左輔 to 祿存, proving the omission of 右弼 in 田宅宮 goes back to the Ming woodblock."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n151_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-12",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十三 (23r–23v)",
+        "iaLeaf": 152,
+        "najV2Frame": "v2_f0024",
+        "columnLine": "R cols 1-7; L cols 1-7",
+        "topic": "〇十田宅 closing (鈴星, 斗君 忌耗) & 〇十一福德 opening (紫微..天府)",
+        "originalGlyphs": "[R] 鈴星退祖入廟加吉星自有置見空劫全無 斗君過度逢吉星其年田產倍進逢凶殺忌耗退敗 〇十一福德 紫微福厚享福安樂府相同終身獲吉破軍同勞心費力不安加羊陀火鈴空劫福薄天机同享福終身 天机先勞後逸巨門同勞力欠安天梁同享福太陰同主快樂加羊陀火鈴空劫奔走不得寧靜 太陽忙中發福太陰同快樂巨門同費力欠安天梁同快樂女人會吉星招賢明之夫享福加羊陀火鈴空劫忌耗終身不美之論 [L] 武曲勞心費力入廟安然享福破軍同東走西行不寧靜天相同老境安康七殺同欠安康貪狼同晚年享福見火鈴星全無[?]羊陀操心得力 天同快樂有福有壽巨門同多憂少喜太陰同享福天梁同清閑快樂 廉貞獨守忙中生福天相同有福有壽天府同安樂無憂破軍同不守靜勞心費力再加羊陀火鈴勞苦終身末年如意 天府安靜享福紫微同快樂廉貞同身安心忙武曲同早年更辛苦中晚安樂享福加羊陀火鈴空劫勞苦過日",
+        "normalizedTranscription": "鈴星退祖，入廟加吉星自有置，見空劫全無。\n斗君過度逢吉星，其年田產倍進，逢凶殺忌耗退敗。\n〇十一福德\n紫微福厚享福安樂，府相同終身獲吉，破軍同勞心費力不安，加羊陀火鈴空劫福薄，天機同享福終身。\n天機先勞後逸，巨門同勞力欠安，天梁同享福，太陰同主快樂，加羊陀火鈴空劫奔走不得寧靜。\n太陽忙中發福，太陰同快樂，巨門同費力欠安，天梁同快樂，女人會吉星招賢明之夫享福，加羊陀火鈴空劫忌耗終身不美之論。\n武曲勞心費力，入廟安然享福，破軍同東走西行不寧靜，天相同老境安康，七殺同欠安康，貪狼同晚年享福，見火鈴星全無[?][加]羊陀操心得力。\n天同快樂有福有壽，巨門同多憂少喜，太陰同享福，天梁同清閑快樂。\n廉貞獨守忙中生福，天相同有福有壽，天府同安樂無憂，破軍同不守靜，勞心費力，再加羊陀火鈴勞苦終身，末年如意。\n天府安靜享福，紫微同快樂，廉貞同身安心忙，武曲同早年更辛苦，中晚安樂享福，加羊陀火鈴空劫勞苦過日。",
+        "uncertainMarkers": [
+          "L col 3 characters after 見火鈴星 are smudged/ink-blotted ([?], J2:795 prints 安逸加羊陀)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n152_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-13",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十五 (25r–25v)",
+        "iaLeaf": 154,
+        "najV2Frame": "v2_f0026",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇十一福德 closing (祿存, 魁鉞, 羊陀火鈴, 斗君, 歲君) & 〇十二父母 opening",
+        "originalGlyphs": "[R] 祿存終身福厚安靜處世加吉星有壽有福羊陀火鈴空劫心身不為寧靜 魁鉞有貴人為伴享福快樂 擎羊廟動中有福陷宮勞心欠力得吉星同減憂獨守身心不安 陀羅獨守辛勤入廟有福祿陷地奔馳加吉星晚年有福 火星欠安勞力辛勤加吉星晚年逐志 鈴星勞苦加吉星平和獨守辛勤 斗君遇吉其年安靜逢凶殺欠寧 歲君大小二限不過逢吉則享福逢凶則勞力辛苦 [L] 〇十二父母 凡看父母以太陽星為父太陰星為母太陽在陷宮主先尅父太陰星在陷宮主先尅母如二星俱在陷地只以人之本生時日生者主父存夜生者主母在若夜生者太陰星主母存反背不明主母先尅日生時者主父在反背暗晦主父先尅余試之屢驗矣學者宜細心識之先看本宮某星主刑尅又加惡殺的以刑尅斷之據理參詳在乎人之自悟耳 紫微無尅天府同亦無刑加羊陀火鈴空劫亦尅天相同無刑貪狼同無殺加亦無刑破軍同早尅",
+        "normalizedTranscription": "祿存終身福厚安靜處世，加吉星有壽有福，羊陀火鈴空劫心身不為寧靜。\n魁鉞有貴人為伴享福快樂。\n擎羊廟動中有福，陷宮勞心欠力，得吉星同減憂，獨守身心不安。\n陀羅獨守辛勤，入廟有福祿，陷地奔馳，加吉星晚年有福。\n火星欠安，勞力辛勤，加吉星晚年逐志。\n鈴星勞苦，加吉星平和，獨守辛勤。\n斗君遇吉其年安靜，逢凶殺欠寧。\n歲君大小二限不過，逢吉則享福，逢凶則勞力辛苦。\n〇十二父母\n凡看父母，以太陽星為父，太陰星為母。太陽在陷宮主先尅父，太陰星在陷宮主先尅母。如二星俱在陷地，只以人之本生時，日生者主父存，夜生者主母在…\n紫微無尅，天府同亦無刑，加羊陀火鈴空劫亦尅，天相同無刑，貪狼同無殺加亦無刑，破軍同早尅。",
+        "uncertainMarkers": [
+          "R col 2 confirms Ming block carves 魁鉞 in 福德 (subject to OD-SUP-KV-01 Pt 2 bar); R col 8 carves 不過 (vs J2:816 過)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n154_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-14",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十六 (26r–26v)",
+        "iaLeaf": 155,
+        "najV2Frame": "v2_f0027",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "〇十二父母 continuation — 天機 through 巨門",
+        "originalGlyphs": "[R] 天機廟旺無刑陷地逢羊陀火鈴空劫二姓寄居重拜父母或過房入贅太陰同免刑天梁同無刑俱要無殺加有殺加也刑傷巨門同早刑 太陽入廟無尅陷地尅父加羊陀火鈴空劫尅父母早太陰同看無羊陀湊父母全遲刑巨門同加四殺空劫早尅天梁同無刑 武曲尅早退祖業不刑貪狼同刑尅七殺同有刑天相同加羊陀火鈴空劫刑傷 天同獨守廟旺無刑加四殺重拜父母巨門同欠和太陰雙全天梁同無刑或退祖業加羊陀火鈴空劫父母不全 [L] 廉貞難為父母棄祖重拜貪狼同早刑七殺孤尅天府同免刑破軍同早刑加羊陀火鈴空劫父母不周全 天府父母雙全紫微同亦無刑廉貞武曲同在廟旺地無刑加羊陀火鈴空劫主傷 太陰入廟無尅加羊陀火鈴尅母不然過房棄祖太陽同無四殺雙全天机同無刑天同同極美 貪狼陷地早棄祖重拜過房入贅廉貞同早刑主孤單紫微同無殺加雙全 巨門陷地傷尅棄祖過太陽同少和天机同重拜天同同或退祖無刑加羊陀火鈴空劫父母不周全",
+        "normalizedTranscription": "天機廟旺無刑，陷地逢羊陀火鈴空劫二姓寄居，重拜父母或過房入贅，太陰同免刑，天梁同無刑，俱要無殺加，有殺加也刑傷，巨門同早刑。\n太陽入廟無尅，陷地尅父，加羊陀火鈴空劫尅父母早，太陰同看，無羊陀湊父母全遲刑，巨門同加四殺空劫早尅，天梁同無刑。\n武曲尅早，退祖業不刑，貪狼同刑尅，七殺同有刑，天相同加羊陀火鈴空劫刑傷。\n天同獨守廟旺無刑，加四殺重拜父母，巨門同欠和，太陰雙全，天梁同無刑或退祖業，加羊陀火鈴空劫父母不全。\n廉貞難為父母，棄祖重拜，貪狼同早刑，七殺孤尅，天府同免刑，破軍同早刑，加羊陀火鈴空劫父母不周全。\n天府父母雙全，紫微同亦無刑，廉貞武曲同在廟旺地無刑，加羊陀火鈴空劫主傷。\n太陰入廟無尅，加羊陀火鈴尅母，不然過房棄祖，太陽同無四殺雙全，天機同無刑，天同同極美。\n貪狼陷地早棄祖，重拜過房入贅，廉貞同早刑主孤單，紫微同無殺加雙全。\n巨門陷地傷尅棄祖，過[房]，太陽同少和，天機同重拜，天同同或退祖無刑，加羊陀火鈴空劫父母不周全。",
+        "uncertainMarkers": [
+          "L col 6–7 clean; L col 4 confirms 貪狼陷地 (vs J2:829 dittography 貪狼狼陷地)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n155_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J4-15",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之四",
+        "folio": "二十七 (27r)",
+        "iaLeaf": 156,
+        "najV2Frame": "v2_f0028",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "〇十二父母 continuation — 天相 through 陀羅 (祿存 中末 vs J2:840 中不 polarity flip)",
+        "originalGlyphs": "[R] 天相廟旺無刑紫微同無刑武曲同刑尅廉貞同亦刑加羊陀火鈴空劫早刑 天梁陷地加羊陀火鈴孤尅棄祖入贅更名寄人保養免刑天同同加四殺有刑無殺無刑天机同無刑太陽同尅遲加四殺空劫亦尅早 七殺尅早離祖六親骨肉孤獨武曲同亦刑廉貞同刑早紫微同加吉星無刑加羊陀火鈴空劫父母不周全 破軍尅早離祖更名寄養免刑武曲同尅早廉貞同亦早尅紫微同無刑 文昌加吉星入廟無刑加羊陀火鈴有刑或退祖二姓延生 [L] 文曲獨守入廟無刑加羊陀火鈴空劫父母俱不周全 左輔獨守無刑廉貞同早刑加文昌相生無刑加羊陀火鈴刑傷退祖二姓延生 右弼獨守無刑加吉星得父母庇蔭見羊陀火鈴湊離祖二姓安居 祿存無尅加空劫羊陀火鈴早年有破父財且刑傷中末自成家計 擎羊刑尅早會日月重〻退祖加吉星眾免刑 陀羅幼年刑傷會日月重〻退祖二姓安居加吉星入贅過房或重拜二姓延生",
+        "normalizedTranscription": "天相廟旺無刑，紫微同無刑，武曲同刑尅，廉貞同亦刑，加羊陀火鈴空劫早刑。\n天梁陷地加羊陀火鈴孤尅，棄祖入贅，更名寄人保養免刑，天同同加四殺有刑，無殺無刑，天機同無刑，太陽同尅遲，加四殺空劫亦尅早。\n七殺尅早離祖，六親骨肉孤獨，武曲同亦刑，廉貞同刑早，紫微同加吉星無刑，加羊陀火鈴空劫父母不周全。\n破軍尅早離祖，更名寄養免刑，武曲同尅早，廉貞同亦早尅，紫微同無刑。\n文昌加吉星入廟無刑，加羊陀火鈴有刑或退祖二姓延生。\n文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。\n左輔獨守無刑，廉貞同早刑，加文昌相生無刑，加羊陀火鈴刑傷退祖二姓延生。\n右弼獨守無刑，加吉星得父母庇蔭，見羊陀火鈴湊離祖二姓安居。\n祿存無尅，加空劫羊陀火鈴早年有破父財，且刑傷，中末自成家計。\n擎羊刑尅早，會日月重重退祖，加吉星眾免刑。\n陀羅幼年刑傷，會日月重重退祖，二姓安居，加吉星入贅過房，或重拜二姓延生。",
+        "uncertainMarkers": [
+          "L col 6-c7 clearly carves 且刑傷中末自成家計 (proving J2:840 中不自成家計 is a polarity-flipping typo)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n156_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "一v–二r",
+        "iaLeaf": 158,
+        "najV2Frame": "v2_f0030",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇譚星要論 closing (折六畜之命), 〇論人命入格, 〇論格星數高下 opening",
+        "originalGlyphs": "[R] 全美或偏房庶母所生三方有惡星沖照或二姓可延生離祖可保成家如命宮有正曜吉星廟旺化吉三方又有吉宿會合上上之命如無正曜吉星三方有吉上次之命命宮星辰無吉無凶或吉凶相半者如三方亦有中等星辰為中格及命宮星辰入廟旺三方有惡星守照破格及命星陷背加羊火化忌卻得十千祿元來相守化吉亦為中等之命若命無吉星返有凶殺化忌無祿落陷為下格之命三方有吉星亦可為中等先小後大不能久遠終為成敗夭折論若安命星纏陷地又加凶殺化忌三方又會羊陀火鈴空劫為下格貧賤二姓延生奴僕之命否則夭[L]折六畜之命 〇論人命入格 如命入格廟旺聚吉科權祿守上上之命不入廟加吉化吉科權祿上次之命不入廟不加吉平常命入廟不加吉中等若居陷地又加殺化忌為下格之命不以入格而論也又入格不化吉而化凶只以本命吉凶多寡而斷之 〇論格星數高下 紫府與數相合何如紫微南北斗中天帝王天府乃南斗主又有陰陽相半者若陰陽不相半又數不相生為下格陰陽純一為中格又三方四正皆吉星為上格吉凶相半守",
+        "normalizedTranscription": "…上上之命，如無正曜吉星，三方有吉，上次之命…若安命星纏陷地又加凶殺化忌，三方又會羊陀火鈴空劫，為下格貧賤二姓延生奴僕之命，否則夭折六畜之命。\n〇論人命入格\n如命入格，廟旺聚吉，科權祿守，上上之命…\n〇論格星數高下\n紫府與數相合何如？紫微南北斗中天帝王，天府乃南斗主…",
+        "uncertainMarkers": [
+          "R col 7 has 返有 (Ming orthography for 反有); zero uncertain chars."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n158_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二v–三r",
+        "iaLeaf": 159,
+        "najV2Frame": "v2_f0031",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇論格星數高下 closing, 〇論人性格何如, 〇論男女命同異 opening (male chart)",
+        "originalGlyphs": "[R] 照為中格純是惡殺為下格凶徒論凡星得上格而數得上格為第一人臣星得上格而數得中格為第二位至三公星得上格而數得下格為第三位至六卿皆為上格上壽之人星得中格而數得上格為第四位至監司星中數中為第五位至縣令星中數下為第六異路前程貴顯皆為中等享福之人也又星得下格而數得上格為第七衣祿豐足富比陶朱子孫蕃盛壽享遐齡以星雖凶而叉入格合局故也再否虛名虛利星下數中為第八衣食無虧星下數下為第九辛苦奔波貪窮夭折上中下三等依理而斷也則上可以知祖宗之源流下可以知子孫之昌盛[L]〇論人性格何如 如身命一星緊一星緩則稟性不常喜怒不一善惡隨風逐波若善星守命則賦性仁慈公直凶殺守命稟性惡虐狂妄又看金木水火土生尅制化推詳 〇論男女命同異 男女命不同星辰各別男命先看身命次看財帛官祿遷移俱要廟旺為吉落陷聚凶為凶三看福德權祿劫空廟陷吉忌外看田宅妻妾疾厄宮吉凶已錄于後又看父母妻子三宮俱有劫空殺忌則僧道之命否則貧窮孤独須要仔細參詳方可斷人禍福榮枯",
+        "normalizedTranscription": "…星得上格而數得上格為第一人臣…\n〇論人性格何如\n如身命一星緊一星緩，則稟性不常…\n〇論男女命同異\n男女命不同，星辰各別。男命先看身命，次看財帛、官祿、遷移…三看福德…外看田宅、妻妾、疾厄宮吉凶已錄於後，又看父母妻子三宮…",
+        "uncertainMarkers": [
+          "R col 6 has [叉]入格 (woodblock form of 又); L col 10 榮枯 cleanly legible."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n159_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-03",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "六v–七r",
+        "iaLeaf": 163,
+        "najV2Frame": "v2_f0035",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論二限太歲吉凶, 〇論行限分南北斗, 〇論流年太歲吉凶星殺, 〇論陰騭延壽",
+        "originalGlyphs": "[R] 財散疾病哭泣之兆若歲限犯重月日一二位又逢忌星合者官吏遭謫常人招橫事婦人損胎病者死亡若惡殺在不得地如風雨暴過若歲限臨無吉星命中無故其年難過必死 〇論二限太歲吉凶 須詳大限獨守吉凶何如小限獨守吉凶何如太歲獨守吉凶何如歲限俱凶則凶又看大限與小限相逢吉凶何如大限逢太歲吉凶何如小限逢太歲吉凶何如禍福尤緊又看太歲沖大限小限太歲沖羊陀七殺然後可斷壽夭榮枯 [L] 〇論行限分南北斗 陽男陰女南斗為福 陰男陽女北斗為福 北斗諸星吉凶大限斷上五年應小限斷上半年應 南斗諸星吉凶大限斷下五年應小限斷下半年應 〇論流年太歲吉凶星殺 凡太歲看三方對照星辰吉凶何如以定禍福太歲在命宮行者禍福尤緊如命在子宮太歲到子又癸生人逢吉則吉逢凶則凶 〇論陰騭延壽 陰騭延壽生百福雖然倒限不遭傷假如有人大小二限及",
+        "normalizedTranscription": "…〇論二限太歲吉凶…〇論行限分南北斗：陽男陰女南斗為福，陰男陽女北斗為福…〇論流年太歲吉凶星殺…〇論陰騭延壽：陰騭延壽生百福，雖然倒限不遭傷…",
+        "uncertainMarkers": [
+          "L col 5–6 cleanly states 陽男陰女南斗為福 / 陰男陽女北斗為福; R col 3 無故 for 無救."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n163_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-04",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "七v–八r",
+        "iaLeaf": 164,
+        "najV2Frame": "v2_f0036",
+        "columnLine": "R cols 1-10; L cols 1-10",
+        "topic": "〇論陰騭延壽 closing, 〇論羊陀迭併, 〇論七殺重逢, 〇論大小二限過十二宮遇十二支人所忌訣 opening",
+        "originalGlyphs": "[R] 太歲到凶陷地有延過壽去不死者還是其人曾行陰騭平日利物濟人反身修德以作善降祥雖凶不害如宋郊編荻橋渡蟻是也又如諸葛亮火燒藤甲軍傷人太毒減壽一紀當以此參詳 〇論羊陀迭併 如庚生人命在卯宮遷移在酉宮如遇羊陀流年亦庚祿居申流羊在酉流陀在未是命在卯宮原有酉宮擎羊沖合流年又遇流羊流陀謂之羊陀迭併 〇論七殺重逢 如命中三合原有七殺守照而流年又遇流羊流陀沖照謂[L]之七殺重逢二者為禍最毒入廟災晦減輕如陷地逢忌及卯酉遇擎羊為閑宮午生人不利也然七殺逢吉曜眾亦轉凶化吉不可一槩論凶擎羊陀羅七殺逢紫微天相祿存三合拱照可解 詩曰 羊陀迭併命難逃 七殺重逢禍必遭 太歲二限臨此地 十生九死不堅牢 〇論大小二限星辰過十二宮遇十二支人所忌訣 人生子命忌寅申 假如子生人切忌寅申歲限災晦至重及忌子午歲限遇此主災晦官非孝服火盜破財刑傷死亡立見",
+        "normalizedTranscription": "…〇論羊陀迭併…〇論七殺重逢…詩曰：羊陀迭併命難逃，七殺重逢禍必遭，太歲二限臨此地，十生九死不堅牢。\n〇論大小二限星辰過十二宮遇十二支人所忌訣\n人生子命忌寅申…",
+        "uncertainMarkers": [
+          "R col 3 編荻橋渡蟻 (classic exemplum); L col 10 small-note lists 官非孝服火盜破財刑傷死亡立見."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n164_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-05",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "八v–九r",
+        "iaLeaf": 165,
+        "najV2Frame": "v2_f0037",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "〇論大小二限過十二宮遇十二支人所忌訣 — proves 水厄之險 vs Qing J3:166 疾厄之險",
+        "originalGlyphs": "[R] 丑午生人丑午嗔 假如丑生人忌午丑歲限午生人亦忌丑午歲限及忌七殺星災晦極重 寅卯之人防巳亥 假如寅卯人忌巳亥歲限及忌卯酉寅申相沖 蛇龍切忌本身臨 假如巳生人忌逢巳年及忌行到巳限辰生人忌行辰年又忌行到辰限為天羅又忌行到戌為地網限遇此主災晦水厄之險官非破財憂制連〻 [L] 申人鈴火災殃重 假如申生人忌逢火鈴二星必主災晦至重及巳寅年沖 未遇豬鷄墓患殷 假如未生忌逢酉亥歲限又忌見擎羊在四墓宮 戌亥羊陀須避忌 假如戌亥生人忌遇羊陀災重戌生人又行到戌宮歲限為地網又忌行到辰宮歲限為天羅為之辰戌相沖不美 酉人陀刃亦非親 假如酉生人亦忌羊陀星歲限及忌行卯宮限及卯年歲君相沖",
+        "normalizedTranscription": "丑午生人丑午嗔…\n寅卯之人防巳亥…\n蛇龍切忌本身臨：假如巳生人忌逢巳年及忌行到巳限，辰生人忌行辰年，又忌行到辰限為天羅，又忌行到戌為地網，限遇此主災晦水厄之險，官非破財憂制連連。\n申人鈴火災殃重…\n未遇豬鷄墓患殷…\n戌亥羊陀須避忌…\n酉人陀刃亦非親…",
+        "uncertainMarkers": [
+          "R col 6 explicitly carves 主災晦水厄之險 (water calamity), whereas Qing J3:166 / qs_j3:L135 prints 災晦疾厄之險; L col 1 carves 申人鈴火."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n165_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-06",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "九v–十r",
+        "iaLeaf": 166,
+        "najV2Frame": "v2_f0038",
+        "columnLine": "R cols 1-9; L cols 1-8",
+        "topic": "〇論立命行限宮歌 & 〇論太歲小限星辰廟陷遇十二宮中吉凶 opening",
+        "originalGlyphs": "[R] 歌曰 豬犬生人莫遇陀 辰戌切忌到網羅 預先整頓衣冠木 未免生人唱挽歌 〇論立命行限宮歌 歌曰 金人遇坎命須傷 木命逢離有禍殃 水遇艮宮應蹇滯 火來兌上禍難藏 土到東南逢震巽 須防膿血及驚慌 縱然吉曜相逢照 未免官災鬧一場 〇論太歲小限星辰廟陷遇十二宮中吉凶〇依此判斷入行年災患響應如神 子年太歲併小限到子宮入廟化吉 [L] 七殺破軍在子宮守歲限癸庚巳人發福 巨門天機乙癸生人發福 天府天相天梁丁巳癸生人財旺逐心 天同丙丁生人財官雙美 子年太歲併小限到子宮不入廟化凶 紫微在子宮守命及歲限丙戊壬生人悔吝破財災殃 子年太歲所值吉凶星 祿存天機天同太陰昌曲輔弼破軍天相廉貞武曲天府巨門七殺可斷其年人財兩美事〻逐心若遇貪狼紫微天梁忌星太陽擎羊便斷人財耗散官災孝服口舌本身",
+        "normalizedTranscription": "豬犬生人莫遇陀，辰戌切忌到網羅…\n〇論立命行限宮歌：金人遇坎命須傷，木命逢離有禍殃…\n〇論太歲小限星辰廟陷遇十二宮中吉凶：子年太歲併小限到子宮入廟化吉…不入廟化凶…子年太歲所值吉凶星…",
+        "uncertainMarkers": [
+          "R col 2 has 衣冠木 (vs 棺木); L col 1–9 cleanly lays out 子年太歲併小限 criteria."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n166_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-07",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十一v / 二十二r",
+        "iaLeaf": 178,
+        "najV2Frame": "v2_f0050",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 日卯月亥 (二十二r) + 太陰 brightness (二十一v) — COD-03 duplicate 22r locus",
+        "originalGlyphs": "[R] 日卯月亥安命未宮多折桂 日月同未命安丑侯伯之材 日月丑宮安命未公侯之器 日月命身居丑未三方無吉反為凶 日月守命不如照合並明守命吉多主吉凶多主凶若吉少亦為不美之論 日辰月戌並爭耀權祿非淺 日月夾命夾財加吉曜不權則富 日月最嫌反背 陰陽左右家為佳 [L] 太陰 (廟)亥子[丑] (旺)酉戌 (陷)午寅辰巳卯 太陰居子丙丁富貴忠良…",
+        "normalizedTranscription": "日卯月亥安命未宮多折桂…陰陽左右家為佳。\n[L] 太陰：（廟）亥子丑、（旺）酉戌、（陷）午寅辰巳卯…",
+        "uncertainMarkers": [
+          "Codicological anomaly COD-03: n178 R (卷之五 二十二) is identical to n179 R (卷之五 二十二), while n178 L repeats 太陰 (cf. n177 L)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n178_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-08",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十二r–二十二v",
+        "iaLeaf": 179,
+        "najV2Frame": "v2_f0051",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 日卯月亥 (22r), 日月羊陀/日月疾厄, & 文昌 brightness table (22v)",
+        "originalGlyphs": "[R] 日卯月亥安命未宮多折桂 … 陰陽左右家為佳 [L] 日月羊陀多尅親〔男尅婦女尅夫加忌又損目〕 日月陷宮逢惡殺勞碌奔波 日月更兼貪殺會男多奸盜女多淫 日月疾厄命宮空腰陀目瞽〔如日月在疾厄宮逢空亡必主腰陀目瞽命宮亦然〕 文昌 （廟）丑巳酉 （地）申子辰 （失陷）寅午戌 文昌武曲為人多學多能〔四墓卯酉巳亥身命論三方〕 左輔文昌位至三台 文科拱照賈誼年少登科〔論三方〕 文昌武曲於身命文武兼備〔孫臏命是也〕 文曲",
+        "normalizedTranscription": "日月羊陀多尅親…日月疾厄命宮空腰陀目瞽。\n文昌：（廟）丑巳酉、（地）申子辰、（失陷）寅午戌。\n文昌武曲為人多學多能。左輔文昌位至三台。文科拱照賈誼年少登科。文昌武曲於身命文武兼備（孫臏命是也）。",
+        "uncertainMarkers": [
+          "L col 8 prints 文武兼備 (vs J3:353 文正兼備 typo); R duplicates n178 R (COD-03)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n179_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-09",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十三r–二十三v",
+        "iaLeaf": 180,
+        "najV2Frame": "v2_f0052",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 文曲 3-tier brightness table (distinct from J3:355!), 文昌文曲, & 武曲 table",
+        "originalGlyphs": "[R] （廟）子辰巳丑酉 （旺）亥卯未 （陷）午戌 二曲廟垣逢左右將相之材〔文曲宜子卯酉武曲宜四墓〕 二曲旺宮威名赫奕〔文曲子宮第一卯酉宮次之武曲辰丑未宮次之〕 二曲貪狼午丑限防溺水之憂 文昌文曲 昌曲夾命最為奇〔假若命在丑宮文昌在寅文曲在子是也不貴即富吉多方論〕 昌曲臨於丑未時逢卯酉近天顏〔賈誼卜商昌曲未命丑時是也〕 昌曲巳亥臨不貴即當大富 昌曲吉星居福德謂之玉袖天香〔更得紫微居午妙〕 昌曲陷宮凶殺破虛譽之隆〔凶殺即羊陀劫空〕 [L] 昌曲陷于天傷顏回夭折〔命有劫空羊陀到七殺羊陀迭併〕 昌曲巳辛壬生人限逢辰戌慮投河 昌曲廉貞於巳亥遭刑不善且虛誇 昌曲祿存猶為奇特 昌曲破軍臨虎兔殺羊沖破定奔波〔虎兔即午卯宮是也〕 昌曲左右會羊陀當生異痣 女人昌曲聰明富貴只多淫 武曲 （廟）丑未辰戌 （旺）子午 （平）巳亥 （無失陷）",
+        "normalizedTranscription": "文曲：（廟）子辰巳丑酉、（旺）亥卯未、（陷）午戌。\n二曲廟垣逢左右，將相之材…昌曲吉星居福德謂之玉袖天香…昌曲陷于天傷顏回夭折…\n武曲：（廟）丑未辰戌、（旺）子午、（平）巳亥、（無失陷）。",
+        "uncertainMarkers": [
+          "R col 1 proves Ming 文曲 has distinct brightness (廟 子辰巳丑酉 / 旺 亥卯未 / 陷 午戌) vs Qing J3:355 (copies 文昌 table); R col 2 carves 將相之材 (vs J3:356 將相之財); L col 5 glosses 虎兔即午卯宮 (woodblock typo 午 for 寅)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n180_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-10",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十四r–二十四v",
+        "iaLeaf": 181,
+        "najV2Frame": "v2_f0053",
+        "columnLine": "R cols 1-8; L cols 1-8",
+        "topic": "〇論諸星同位垣 — 武曲 verses (incl. 財宅位, 寡宿) & 貪狼 brightness table",
+        "originalGlyphs": "[R] 武曲廟垣威名赫奕〔辰戌丑未生人安命在辰戌丑未宮為四墓佳辰戌丑未次之〕 武破相遇昌曲逢聰明巧藝定無窮〔武曲或與天相同垣逢昌曲〕 武曲祿馬交馳發財遠郡 武曲魁鉞居廟旺財賦之官 武曲遷移巨商高賈〔吉多方論〕 武曲貪狼財宅位橫發資財〔最忌空亡〕 武曲貪狼加殺忌技藝之人 武貞貪殺作經商 武曲破軍破祖破家勞碌 [L] 武曲破貞於卯地木壓雷驚 武曲七殺會擎羊因財持刀 武殺羊陀兼火宿喪命因財 武曲之星為寡宿〔夫柔婦奪夫權方免尅如兩剛相敵必主刑尅生離〕 貪狼 （廟）辰戌丑未 （旺）子午 （陷）巳亥 貪狼遇鈴火四墓宮豪富家資侯伯貴… 貪狼入廟壽元長 貪狼會殺無吉曜屠宰之人 貪狼子午卯酉鼠竊狗偷之輩終身不能有為…",
+        "normalizedTranscription": "武曲廟垣威名赫奕…武破相遇昌曲逢，聰明巧藝定無窮…武曲貪狼財宅位橫發資財（最忌空亡）…武曲之星為寡宿…\n貪狼：（廟）辰戌丑未、（旺）子午、（陷）巳亥…",
+        "uncertainMarkers": [
+          "R col 2 carves 武破相遇 (vs J3:375 武曲相遇); R col 6 carves 財宅位 (matching J3:382)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n181_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-11",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十五r–二十五v",
+        "iaLeaf": 182,
+        "najV2Frame": "v2_f0054",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 貪狼 closing & 廉貞 brightness table + verses",
+        "originalGlyphs": "[R] 貪狼加吉坐長生壽考永如彭祖〔寅午戌火生人命坐寅水申金〕 貪貞巳亥加殺不為屠戶亦遭刑〔享福不久〕 貪武同行晚景邊夷臣服〔三十年後發財坐命武曲守照辰戌佳丑未次之〕 貪武先貧而後富〔利己損人命有紫府日月左右昌曲限逢祿權科則貴顯論〕 貪武申宮為下格〔化忌方論〕 貪狼加殺同鄉女偷香而男鼠竊 貪武四生四墓宮破軍忌殺百工通〔忌星照〕 貪狼武曲同守身無吉命反不長〔命無吉曜身有貪武孤貧〕 貪武破軍無吉曜迷戀酒以忘身〔或作手藝〕 貪月同殺會機梁貪財無厭作經商〔俱看守照貪與殺月與梁同與機〕 [L] 貪貞同度男多浪蕩女多淫 貪遇羊陀居亥子名為泛水桃花〔男女花酒喪身有吉曜則吉〕 貪狼陀羅在寅宮號曰風流彩杖 女命貪狼多嫉妒〔在亥子遇羊陀娼妓逢祿馬不美〕 廉貞 （廟）寅申 （利）辰戌丑未 （陷）巳亥 廉貞申未宮無殺富貴聲揚播遠名〔雄宿朝元格加殺平常〕 廉貞卯酉宮加殺公胥無面官人〔或巧藝人〕 廉貞暗臣曹吏貪婪 廉貞貪殺破軍逢武曲遷移作且戎〔恐是文曲〕",
+        "normalizedTranscription": "貪狼加吉坐長生，壽考永如彭祖…貪遇羊陀居亥子名為泛水桃花…\n廉貞：（廟）寅申、（利）辰戌丑未、（陷）巳亥。\n廉貞申未宮無殺富貴聲揚播遠名…廉貞貪殺破軍逢，武曲遷移作且戎（恐是文曲）。",
+        "uncertainMarkers": [
+          "R col 2 carves 貪貞巳亥 (vs J3:394 貪狼巳亥) and 寅水申金 (typo for 木); L col 9 carves 作且戎 (vs J3:412 作具戎)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n182_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-12",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十六r–二十六v",
+        "iaLeaf": 183,
+        "najV2Frame": "v2_f0055",
+        "columnLine": "R cols 1-7; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 廉貞 closing (廉貞白虎, 仲由威猛會將軍) & 巨門 brightness table + verses",
+        "originalGlyphs": "[R] 廉貞七殺居廟旺反為積富之人〔殺居午奇格若陷地化忌貧賤殘疾〕 廉貞破火居陷地自縊投河 廉貞七殺居巳亥流蕩天涯〔加忌夭不善終官吏經商在外艱辛〕 仲由威猛廉貞入廟會將軍〔甲生人坐酉乙生人坐亥丙戊生人坐酉丁己生人坐寅庚生人坐子辛生人坐卯癸生人坐申〕 廉貞四殺遭刑戮〔同羊陀火鈴是也若安佈此星同必遭刑戮終身〕 廉貞白虎刑杖難逃〔如流年太歲併小限坐宮又值白虎加臨主官非遭刑杖〕 廉貞破殺會遷移死于外道 廉貞羊殺居官祿枷杻難逃 廉貞清白能相守〔女人甲己庚癸安命坐子宮甲庚人坐辰宮命坐寅不貴即富餘宮勿論〕 [L] 巨門 （廟）卯寅申酉 （旺）午子亥 （平）未辰巳 巨日寅宮立命申先馳名而食祿 巨日命宮寅位食祿馳名 巨日申宮立命寅馳名食祿 巨日命立申宮亦妙 巨門子午科權祿石中隱玉福興隆〔辛癸人上格丁己人次之丙戊主困〕 巨在亥宮日命巳食祿馳名 巨在巳宮日命亥反為不佳 巨日拱照亦為奇〔假如日在午宮巨在戌宮是也吉多方論日忌陷〕",
+        "normalizedTranscription": "廉貞七殺居廟旺反為積富之人…仲由威猛廉貞入廟會將軍…廉貞白虎刑杖難逃…廉貞清白能相守…\n巨門：（廟）卯寅申酉、（旺）午子亥、（平）未辰巳…",
+        "uncertainMarkers": [
+          "L col 1 carves 巨門 平 未辰巳 (vs J3:423 陷辰戌); R col 4 癸生人坐申 confirms tuong_quan:menh natal seat table."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n183_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-13",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十七r–二十七v",
+        "iaLeaf": 184,
+        "najV2Frame": "v2_f0056",
+        "columnLine": "R cols 1-7; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 巨門 closing & 七殺 brightness table + verses",
+        "originalGlyphs": "[R] 巨機居卯乙辛己丙至公卿〔不貴即富甲人平常何也因甲祿到寅卯宮有擎羊破格耳〕 巨機酉上化吉者縱有財官也不終〔如值孤貧多有壽巨富即夭亡加化忌尤凶若太歲坐遷移財官化祿利權橫發〕 巨門辰宮化忌辛人命遇反為奇 巨機丑未為下格 巨門陀羅必生異痣 巨門羊陀於身命疾厄羸黃困弱盜而娼 巨門四殺陷而凶 巨火擎羊防縊死投河〔有救無傷孤單不免〕 巨火鈴星逢惡限死于外道 [L] 巨宿天機為破蕩〔女命巨機于卯酉雖富貴不免淫佚陷地下賤〕 七殺 （廟）丑寅未申戌 （旺）卯酉子午 （平）巳亥 （無陷） 七殺寅申子午一生爵祿榮昌為七殺朝斗格 七殺破軍專依羊鈴之虐 七殺廉貞同位路上埋屍〔觀廉貞內註會耗於遷移亦然陷地加化忌尤凶〕 七殺破軍宜出外諸般手藝不能精 殺臨身命流年刑忌災傷〔逢紫相祿存可解〕 殺臨絕地會羊陀顏回夭折 七殺重逢四殺腰陀背曲陣中亡〔殺與鈴火主陣亡又有疾厄〕",
+        "normalizedTranscription": "巨機居卯乙辛己丙至公卿…巨機酉上化吉者縱有財官也不終…巨宿天機為破蕩。\n七殺：（廟）丑寅未申戌、（旺）卯酉子午、（平）巳亥、（無陷）…",
+        "uncertainMarkers": [
+          "L col 2 七殺 廟 list omits 辰 (carving 丑寅未申戌 vs J3:443 辰戌丑未寅申); R col 2 利權橫發 (vs J3:433 omitting phrase)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n184_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-14",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "二十八r–二十八v",
+        "iaLeaf": 185,
+        "najV2Frame": "v2_f0057",
+        "columnLine": "R cols 1-7; L cols 1-9",
+        "topic": "〇論諸星同位垣 — 七殺 closing, 破軍, & 羊鈴 (carving typo for 擎羊) 3-tier 12-branch brightness table",
+        "originalGlyphs": "[R] 七殺火羊貪且賤屠宰之人〔七殺羊陀會生鄉為屠宰〕 七殺羊鈴流年白虎刑戮災迍 七殺流羊二官符離鄉遭配〔歲限俱到〕 七殺守照歲限擎羊午生人命安卯酉宮主凶亡〔餘宮亦忌命與三合有殺流年羊刃到命即七殺重逢申酉宮忌多忌限〕 七殺沉吟福不榮〔男有威權女無所施〕 七殺臨身終是夭 破軍 （廟）子午 （旺）辰戌丑未 （陷）寅申 [L] 破軍子午宮無殺官資清顯至三公〔甲癸人合格丁巳人主困?丙戌人主困〕 破軍貪狼逢祿馬男多浪蕩女多淫 破軍暗巨同鄉水中作塚〔破與巨不同垣恐照命宮或在遷移〕 破軍火鈴奔波勞碌 破軍一曜性難明〔男女命論〕 破耗羊鈴官祿位到處乞求〔又貪狼在子午卯酉者看貪狼內註〕 羊鈴 （廟）辰戌丑未 （旺）子申酉亥 （陷）寅卯巳午 擎羊入廟宮貴聲揚〔加吉方論〕 羊火同宮威權壓眾〔辰戌佳丑未次之〕",
+        "normalizedTranscription": "七殺火羊貪且賤屠宰之人…\n破軍：（廟）子午、（旺）辰戌丑未、（陷）寅申。\n破軍子午宮無殺官資清顯至三公…\n羊鈴[＝擎羊]：（廟）辰戌丑未、（旺）子申酉亥、（陷）寅卯巳午。\n擎羊入廟富貴聲揚…羊火同宮威權壓眾…",
+        "uncertainMarkers": [
+          "L col 7 carves 羊鈴 (woodblock typo for 擎羊) with 3 tiers across all 12 branches (旺 子申酉亥, 陷 寅卯巳午), whereas J3:467 collapses 旺 and places 子 in 陷 (廟辰戌丑未 陷子午卯酉); L col 8 prints 宮貴 (typo for 富貴)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n185_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-15",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三十二r–三十二v",
+        "iaLeaf": 189,
+        "najV2Frame": "v2_f0061",
+        "columnLine": "R cols 1-8; L cols 1-9",
+        "topic": "〇論諸星同位垣 closing — 科權祿, 劫空, 傷使, 命宮",
+        "originalGlyphs": "[R] 科權祿夾為貴格〔如命安在子宮祿在亥宮權在丑宮為夾貴餘倣此〕 權祿重逢殺湊虛譽之隆 科名陷于凶神苗而不秀〔如日戌月卯化科陷地或又加羊陀劫空〕 祿主纏於弱地命不主財 權祿守財福之位處世榮華 權祿吉星奴僕位縱然官貴也奔波 劫空 劫空夾命為敗局〔如安命在亥宮劫在子宮空在亥宮是也歲限行到亦凶夾忌尤凶孤貧刑傷〕 劫空臨限楚王喪國綠珠亡 [L] 生處劫空猶如半天折翅 劫空臨財福之鄉生來貧賤 傷使 天傷加惡曜仲尼絕糧鄧通亡 命宮 三夾命凶六夾吉〔三夾是劫空火鈴羊陀是也六夾是紫府左右昌曲魁鉞科權祿日月是也在命凶多吉少雖吉也凶吉多凶少雖凶也吉身命三方仍看廟旺〕 命無正曜二姓延生〔或過房出維隨母繼拜入贅或又是庶母所生者〕 命逢吉曜松青柏秀以難凋〔身命官有吉星太歲大小二限不利未為凶必太歲二限有凶又且本生人所忌方凶〕",
+        "normalizedTranscription": "科權祿夾為貴格…權祿守財福之位處世榮華…劫空夾命為敗局…天傷加惡曜仲尼絕糧鄧通亡…三夾命凶六夾吉…命無正曜二姓延生…命逢吉曜松青柏秀以難凋…",
+        "uncertainMarkers": [
+          "R col 7 already has Ming woodblock typo 空在亥宮 (inherited by J3:532); L col 5 interlinear gloss carves 或過房出維隨母繼拜入贅 (出維 already matches J3:540, contrasting with 繼 two chars later)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n189_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J5-16",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之五",
+        "folio": "三十四v–三十五r",
+        "iaLeaf": 191,
+        "najV2Frame": "v2_f0063",
+        "columnLine": "R cols 1-9; L cols 1-7",
+        "topic": "卷之五 closing palace-summary epilogue — 財宅/財福/福德/遷移/官祿 (missing from Qing WS3/J3)",
+        "originalGlyphs": "[R] 紫微輔弼多為財賦之官 武曲太陰多居財賦之任〔不是武曲太陰同宮只取財帛宮遇武曲或遇太陰星主為人多居財賦之任〕 財帛 紫府武曲居財帛更兼權祿富奢翁 武曲貪狼財宅橫發資財忌空亡 祿存守於財宅堆金積玉 財福 權祿守財福之位出世榮華 劫空二臨財福之鄉生來貧賤 福德 [L] 七殺單居福德女人娼妓無疑 遷移 活祿子午位遷移材名冠世 祿存子午位遷移身命逢之利祿宜 梁武會吉于遷移巨商高賈加刑忌平常 廉貞破殺會遷移死于外道 七殺羊刃二官符離鄉遭配〔當生及流年官符是也又行歲限在遷移宮〕 四殺遷移父母宮身危祖蕩 官祿 太陽文曲昌於官祿皇殿朝班",
+        "normalizedTranscription": "紫微輔弼多為財賦之官。\n武曲太陰多居財賦之任（不是武曲太陰同宮，只取財帛宮遇武曲或遇太陰星，主為人多居財賦之任）。\n財帛：紫府武曲居財帛，更兼權祿富奢翁…\n財福：權祿守財福之位出世榮華，劫空二臨財福之鄉生來貧賤。\n福德：七殺單居福德，女人娼妓無疑。\n遷移：活祿子午位遷移，材名冠世…七殺羊刃二官符離鄉遭配（當生及流年官符是也，又行歲限在遷移宮）…\n官祿：太陽文曲昌於官祿皇殿朝班。",
+        "uncertainMarkers": [
+          "R col 7 carves 劫空二臨財福之鄉生來貧賤; L col 1 (folio 三十五r) cleanly carves 七殺單居福德女人娼妓無疑 (vs J3:457 幅德...切忌賤無疑); L col 6 explicitly defines 二官符 as natal + annual 官符 in 遷移宮."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n191_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J7-01",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之七",
+        "folio": "二 (2r–2v)",
+        "iaLeaf": 250,
+        "najV2Frame": "v2_f0122",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "批貴命 continuation — incl. 身宮魁鉞 & 小限恩光台輔 rhymed template",
+        "originalGlyphs": "[R] …得令政績著揚某年某星夜雨瀟湘財丁損抑骨肉參商…命坐午垣巨門石中隱玉明彰逢生無尅理參詳三方四正 [L] 吉福壽等陵岡右弼歸垣互守化權掌握鏗鏘身宮魁鉞拱貴格豈尋常…小限步正輝光早奪焚舟計雷劍吐光芒小限恩光台輔文宗取試名揚觀場補廩喜洋〻流昌曲星集誰識一穿揚…",
+        "normalizedTranscription": "…[批貴命活套] 命坐午垣巨門，石中隱玉明彰…身宮魁鉞拱貴格豈尋常…小限恩光台輔，文宗取試名揚，觀場補廩喜洋洋，流昌曲星集誰識一穿揚…",
+        "uncertainMarkers": [
+          "L col 8 confirms 卷之七 rhymed template mentions 小限恩光台輔 (exam-success prose template, not a 12-palace static seat rule)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n250_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J7-02",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之七",
+        "folio": "五 (5v–6r)",
+        "iaLeaf": 254,
+        "najV2Frame": "v2_f0126",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "批貴命 continuation — 合身命內科祿夾命 & 天梁守命 template",
+        "originalGlyphs": "[R] 合身命內科祿夾命主希賢前後星曜有循序何憂富貴不雙全…某限文星光射斗牛邊芹宮水暖魚龍化名掛儒林翰墨鮮…[L] 十餘年重握職佇看金帶繫腰纏壽元某歲裡譚笑入桃源 又 命旺身強格理良三方四正吉星彰天梁苗午守命局化祿清高貴莫當天壽旺台輔強左右夾局喜非常…",
+        "normalizedTranscription": "…合身命內科祿夾命主希賢…某限文星光射斗牛邊…[又] 命旺身強格理良，三方四正吉星彰，天梁居午守命局，化祿清高貴莫當，天壽旺、台輔強，左右夾局喜非常…",
+        "uncertainMarkers": [
+          "L col 4 carves 苗午 (graphic slip for 居午 or 廟午); R col 5 mentions 某限文星; L col 5 mentions 天壽旺台輔強 (generic template)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n254_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J7-03",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之七",
+        "folio": "九v–十r",
+        "iaLeaf": 258,
+        "najV2Frame": "v2_f0130",
+        "columnLine": "R cols 1-9; L cols 1-9",
+        "topic": "批貧賤 / 雜命活套 — 天空才得失田宮 & 流年恩光鸞喜至",
+        "originalGlyphs": "[R] …因三合有凶星破軍殺守憂刑重莊卜難免鼓盆聲財犯天空才得失田宮貫索囊到頭才發無凶耗富厚家肥定莫量…流年恩光鸞喜至不意天緣到洞房須知某限星交戰猶可敵福當崇…[L] 桂蘭香馥郁秋風殘菊綻芳叢某限之中八九西落紅滿地亂鶯啼…某限中惡星欺南極光沉日又西高堂[?]讀書忠厚幾度人看涕淚悲",
+        "normalizedTranscription": "…財犯天空才得失，田宮貫索囊到頭…流年恩光鸞喜至，不意天緣到洞房…某限中惡星欺，南極光沉日又西…",
+        "uncertainMarkers": [
+          "L col 9 two characters after 高堂 are worn/blotted ([?], context suggests 願 or 嚴)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n258_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      },
+      {
+        "transcriptionId": "W23-C01-J7-04",
+        "edition": "《新鋟希夷陳先生紫微斗數全書》（明代南陽堂/葆和堂刊本, NAJ 子060-0001 / ia:20260506_20260506_1217）",
+        "volume": "卷之七",
+        "folio": "十三v–十四r",
+        "iaLeaf": 262,
+        "najV2Frame": "v2_f0134",
+        "columnLine": "R cols 1-9; L cols 1-10",
+        "topic": "批貴命 closing & 〇批女命 opening",
+        "originalGlyphs": "[R] 稀忘俗世 又 命星宜為落陷論未弱地無光於中三合昌曲左右扶持的當…某星在身宮安身傍貴不為寧攝理六親冰炭衡陽鴈陣成群佳人鷄警近賢能四宮某星守三四好麒麟 [L] 假如限行某星劫空忌耗之鄉正如月色帶浮雲有羣人玩賞不見虜寒明佇此交生之後宜室宜家喜忻主持家務事立志善經營某限燁〻星曜隨君所欲利和名功名應唾手財帛乃如心…某限之首尾星陷有虛驚膠舟休向翻湖駕免得驚慌隔舵人脫過此限入某星一團晚景享安寧田連阡陌廣金銀壽元花甲上七十日西沉 〇批女命",
+        "normalizedTranscription": "…[又] 命星宜為落陷論…假如限行某星劫空忌耗之鄉，正如月色帶浮雲…脫過此限入某星，一團晚景享安寧…\n〇批女命",
+        "uncertainMarkers": [
+          "L col 10 explicitly opens 〇批女命 section; R col 6 鷄警 (likely 鷄鳴戒旦 idiom)."
+        ],
+        "imageUrl": "https://archive.org/download/20260506_20260506_1217/page/n262_w1500.jpg",
+        "najAttribution": "「国立公文書館所蔵」《新鋟希夷陳先生紫微斗數全書》（子060-0001）, https://www.digital.archives.go.jp/file/1078787",
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false
+      }
+    ],
+    "codicologicalAndVariantFindings": [
+      {
+        "findingId": "COD-03_DUPLICATE_22R_N178_N179",
+        "type": "CODICOLOGICAL_ANOMALY",
+        "iaLeaves": [
+          178,
+          179
+        ],
+        "summary": "n178 R (v2_f0050 R) and n179 R (v2_f0051 R) carry identical folio 卷之五 二十二r (日卯月亥…陰陽左右家為佳), while n178 L carries 太陰 (二十一v) and n179 L carries 日月羊陀…文昌 (二十二v)."
+      },
+      {
+        "findingId": "VAR-J4-01_J2_559_MODERN_INTERPOLATION",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          131
+        ],
+        "locus": "卷之四 〇二兄弟 — 廉貞 (n131 R c4)",
+        "mingReading": "廉貞入廟二人貪狼同招怨天相同二人七殺同一人天府同加左右昌曲有三人見羊陀火鈴空劫有尅且不和",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:559",
+          "text": "廉貞入廟二人，貪狼同招怨天相同二人，七殺同一人，天府同加左右昌曲有三人，見羊陀火鈴空劫有克且不和。兄弟感情融洽，但兄弟不多。",
+          "sha256Lf": "396eac041916c3d2c8c0f6098c6bd36fe700c335ec85826f6fa7df180886133a"
+        },
+        "note": "Proves J2:559 final clause \"兄弟感情融洽，但兄弟不多。\" is a modern simplified-era interpolation absent from Ming block n131 R c4."
+      },
+      {
+        "findingId": "VAR-J4-02_J2_561_THIEN_DONG_VS_KHOA_QUYEN",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          131
+        ],
+        "locus": "卷之四 〇二兄弟 — 太陰 (n131 R c8)",
+        "mingReading": "太陰入廟兄弟五人太陽同亦五六人天机同二人天同同五人",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:561",
+          "text": "太陰入廟兄弟五人，太陽同亦五六人，天機同二人，科權同四五人，見羊陀火鈴空劫減半，且克宜分居相背。",
+          "sha256Lf": "9218c4c628eea829b58acb36ce5cb7f21bbf5d31103a1cd5fa9237d083f3fd04"
+        },
+        "note": "Ming n131 R c8 reads 天同同五人 vs J2:561 科權同四五人."
+      },
+      {
+        "findingId": "VAR-J4-03_J2_572_YANG_TUO_VS_YANG_LING",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          132
+        ],
+        "locus": "卷之四 〇二兄弟 — 羊陀 (n132 R c7)",
+        "mingReading": "羊陀尅害入廟一人眾吉星加有二三人陷地全無",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:572",
+          "text": "羊玲克害入廟一人，眾吉星加有二三人，陷地全無。",
+          "sha256Lf": "a8341c01bcb7955cc69f92ce932961990e6507797dcbdc778bdb2c785247bf87"
+        },
+        "note": "Resolves J2:572 graphic corruption 羊玲 back to Ming 羊陀."
+      },
+      {
+        "findingId": "VAR-J4-04_J2_609_CE_SHI_VS_CHENG_ZHI",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          136
+        ],
+        "locus": "卷之四 〇四子女 — 武曲 (n136 R c2)",
+        "mingReading": "武曲主一子或側室生者多",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:609",
+          "text": "武曲主一子或成至生者多，破軍同主刑，止有一人，加羊陀火鈴空劫絕祀，貪狼晚招二子，天相同先招外子，後親生一子，七殺同主孤或傷殘之子。",
+          "sha256Lf": "ee9205b244b798e9df247742b5da84ff09a736e3062bd183dfbf798c9a9235aa"
+        },
+        "note": "Resolves J2:609 garbled 成至 back to Ming 側室."
+      },
+      {
+        "findingId": "VAR-J4-05_N149_JIN_YU_YU_DAI",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          149
+        ],
+        "locus": "卷之四 定武官 (n149 L c5)",
+        "mingReading": "定武官 將軍武曜最為良 帝座權衡在祿鄉 輔弼二星兼拱照 金魚玉帶佐皇王",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:122",
+          "text": "將軍武曜最為良，帝座權衡在祿鄉，輔弼二星兼拱照，金章玉帶佐皇王。",
+          "sha256Lf": "a56f05b9409485370d0267602d05086791bd0a6847eb8aa8a74bc6b42553659e"
+        },
+        "note": "Ming n149 L c5 carves 金魚玉帶 (vs J2:122 金章玉帶), while n149 R c6 定兩官府 matches qs_j2:L1553."
+      },
+      {
+        "findingId": "VAR-J4-06_N151_DIEN_TRACH_HUU_BAT_OMISSION",
+        "type": "SHARED_OMISSION",
+        "iaLeaves": [
+          151
+        ],
+        "locus": "卷之四 〇十田宅 — 破軍 耗忌 & 左輔..祿存 (n151 L c1, c4-5)",
+        "mingReading": "廉貞同先破後有置耗忌全無 … 左輔有祖業… 祿存田園多…",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:779",
+          "text": "破軍在子午宮守祖業榮昌，但見有進退，加羊陀火鈴退祖田少，紫微同有見成家業，廉貞同先破後有置，耗忌全無。",
+          "sha256Lf": "53778b07e3161973d4a3c0a2c8d7abdf909c1131925bdd90077ffada7e9a2d83"
+        },
+        "note": "Confirms both 耗忌 on 破軍 and the omission of standalone 右弼 in 田宅宮 originate on Ming block n151 L."
+      },
+      {
+        "findingId": "VAR-J4-07_N156_LOC_TON_PHU_MAU_POLARITY",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          156
+        ],
+        "locus": "卷之四 〇十二父母 — 祿存 (n156 L c6-c7)",
+        "mingReading": "祿存無尅加空劫羊陀火鈴早年有破父財且刑傷中末自成家計",
+        "qingComparator": {
+          "ref": "derived-juan2.txt:840",
+          "text": "祿存無克，加空劫羊陀火鈴，早年有破父財，且刑傷中不自成家計。",
+          "sha256Lf": "ac896b012d5ed58bca01342e4320631c4c0e40e71cb4aa21df62e59c015d00ff"
+        },
+        "note": "Ming 中末自成家計 flips to negative 中不自成家計 in J2:840."
+      },
+      {
+        "findingId": "VAR-J5-01_N165_SHUI_E_VS_JI_E",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          165
+        ],
+        "locus": "卷之五 論大小二限過十二宮 — 天羅地網 (n165 R c6)",
+        "mingReading": "限遇此主災晦水厄之險官非破財憂制連〻",
+        "qingComparator": {
+          "ref": "derived-juan3.txt:166",
+          "text": "龍蛇切忌本身臨 假如巳生人忌逢巳年及忌行到巳限、辰生人忌行辰年又忌行到辰限為天羅，又忌行到戌為地網，限遇此災晦疾厄之險，官非破財憂製連連矣。",
+          "sha256Lf": "b98ef0cfb17602d3ac966a2b42526c378ba8117aceabdf9ba2f3739ef42b07a6"
+        },
+        "note": "Ming n165 R c6 carves 水厄之險 (water calamity) vs Qing J3:166 疾厄之險 (illness calamity)."
+      },
+      {
+        "findingId": "VAR-J5-02_N180_VAN_KHUC_BRIGHTNESS",
+        "type": "BRIGHTNESS_TABLE_DIVERGENCE",
+        "iaLeaves": [
+          180
+        ],
+        "locus": "卷之五 諸星同位垣 — 文曲 brightness table (n180 R c1)",
+        "mingReading": "文曲：（廟）子辰巳丑酉、（旺）亥卯未、（陷）午戌",
+        "qingComparator": {
+          "ref": "derived-juan3.txt:355",
+          "text": "廟巳酉丑 地申子辰 陷寅午戌",
+          "sha256Lf": "bb0277371e4f26692d70ebd90d063699341fa14ab9b610074831fd28c6367d1f"
+        },
+        "note": "Ming n180 R c1 assigns a distinct 10-branch 3-tier table for 文曲, whereas J3:355 erroneously copies 文昌 (廟巳酉丑 地申子辰 陷寅午戌)."
+      },
+      {
+        "findingId": "VAR-J5-03_N183_CU_MON_BRIGHTNESS",
+        "type": "BRIGHTNESS_TABLE_DIVERGENCE",
+        "iaLeaves": [
+          183
+        ],
+        "locus": "卷之五 諸星同位垣 — 巨門 brightness table (n183 L c1)",
+        "mingReading": "巨門：（廟）卯寅申酉、（旺）午子亥、（平）未辰巳",
+        "qingComparator": {
+          "ref": "derived-juan3.txt:423",
+          "text": "廟寅申卯酉 旺子午巳亥 陷辰戌",
+          "sha256Lf": "e4c0918ccbce23021036117ace100e9d9d23f09fd14862bf308ec05a78979eb0"
+        },
+        "note": "Ming n183 L c1 prints (平) 未辰巳 with no 陷 row vs J3:423 廟寅申卯酉 旺子午巳亥 陷辰戌."
+      },
+      {
+        "findingId": "VAR-J5-04_N185_YANG_LING_AND_KINH_DUONG_BRIGHTNESS",
+        "type": "BRIGHTNESS_TABLE_DIVERGENCE",
+        "iaLeaves": [
+          185
+        ],
+        "locus": "卷之五 諸星同位垣 — 羊鈴 [擎羊] brightness table (n185 L c7-8)",
+        "mingReading": "羊鈴：（廟）辰戌丑未、（旺）子申酉亥、（陷）寅卯巳午",
+        "qingComparator": {
+          "ref": "derived-juan3.txt:467",
+          "text": "廟辰戌丑未 陷子午卯酉",
+          "sha256Lf": "499a5bc254f4788b3e88f8294dd9e0d78593b4adf80e115449d8e2e4a88b5c46"
+        },
+        "note": "Ming n185 L carves block typo 羊鈴 for 擎羊 with all 12 branches across 3 tiers (旺 子申酉亥), whereas J3:467 collapses 旺 and shifts 子 to 陷 (廟辰戌丑未 陷子午卯酉)."
+      },
+      {
+        "findingId": "VAR-J5-05_N191_EPILOGUE_VS_J3_457",
+        "type": "TEXTUAL_VARIANT",
+        "iaLeaves": [
+          191
+        ],
+        "locus": "卷之五 closing epilogue — 福德 七殺 (n191 L c1, folio 三十五r)",
+        "mingReading": "七殺單居福德女人娼妓無疑",
+        "qingComparator": {
+          "ref": "derived-juan3.txt:457",
+          "text": "七殺單居幅德女人切忌賤無疑",
+          "sha256Lf": "f49d82f0ee4f9ac9831e684a47f9ed30e24125da68ec32dcc093b5a2bfbf06bd"
+        },
+        "note": "Ming n191 L c1 (folio 三十五r) cleanly preserves 福德 and 娼妓 vs J3:457 幅德 and 切忌賤."
+      }
+    ],
+    "proofReceiptSha256": "d77828fe8b7fa2c0f6555c8fcf08cb1c880ba059defd867db8c43362f01f520f"
+  },
+  "workstreamC02": {
+    "workstreamId": "WORKSTREAM_C02_LOCATOR_ONLY_34_AUDIT",
+    "title": "Exhaustive Audit of 34 `SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE` Cells Against Ming Vols. 4–7 Plates & Public Classical Texts",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "auditedCount": 34,
+    "upgradedCount": 0,
+    "exhaustedCount": 34,
+    "honestExhaustionStatement": "All 34 SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE cells were cross-checked against the 35 newly inspected Ming Quanshu Vols. 4-7 plates (n131-n262) and full Wikisource Vols. 1-3 + 1607 Wanli Xu Daozang; 0 legitimate non-barred palace-scoped passages exist. Zero cells fabricated or stretched.",
+    "locatorOnlyAudit34": [
+      {
+        "cell": "bac_si:tat_ach",
+        "starId": "bac_si",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_PALACE_SPECIFIC_CLASSICAL_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "bach_ho:tat_ach",
+        "starId": "bach_ho",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_SUBJECT_STAR_IS_THIEN_LUONG_NOT_STANDALONE_BACH_HO",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "dao_hoa:no_boc",
+        "starId": "dao_hoa",
+        "palaceId": "no_boc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_ZERO_CLASSICAL_NO_BOC_PASSAGES",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "dia_giai:tat_ach",
+        "starId": "dia_giai",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "dieu_khach:tai_bach",
+        "starId": "dieu_khach",
+        "palaceId": "tai_bach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_TAI_BACH_CLASSICAL_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "giai_than:tat_ach",
+        "starId": "giai_than",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PROSE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "hoa_cai:menh",
+        "starId": "hoa_cai",
+        "palaceId": "menh",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_FORMATION_NAME_ONLY_NO_HOA_CAI_STAR",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "hoa_cai:tat_ach",
+        "starId": "hoa_cai",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_ZERO_CLASSICAL_PASSAGES",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "kiep_sat:thien_di",
+        "starId": "kiep_sat",
+        "palaceId": "thien_di",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_THIEN_DI_CLASSICAL_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "long_tri:dien_trach",
+        "starId": "long_tri",
+        "palaceId": "dien_trach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_GENERAL_STRONG_PALACE_RULE_ONLY_NO_DIEN_TRACH_CLAUSE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "long_tri:tat_ach",
+        "starId": "long_tri",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "luu_ha:tai_bach",
+        "starId": "luu_ha",
+        "palaceId": "tai_bach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "luu_ha:tat_ach",
+        "starId": "luu_ha",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "luu_ha:thien_di",
+        "starId": "luu_ha",
+        "palaceId": "thien_di",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "pha_toai:quan_loc",
+        "starId": "pha_toai",
+        "palaceId": "quan_loc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "phuc_binh:no_boc",
+        "starId": "phuc_binh",
+        "palaceId": "no_boc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_NO_BOC_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "phuc_binh:tai_bach",
+        "starId": "phuc_binh",
+        "palaceId": "tai_bach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_TAI_BACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "phuc_duc:tat_ach",
+        "starId": "phuc_duc",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_THAI_TUE_RING_PHUC_DUC_STAR_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "quan_phu_f9:tat_ach",
+        "starId": "quan_phu_f9",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_WRONG_RING_OR_NO_TAT_ACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thanh_long:dien_trach",
+        "starId": "thanh_long",
+        "palaceId": "dien_trach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_XIAOER_AND_GENERAL_GLOSS_ONLY",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thanh_long:phu_the",
+        "starId": "thanh_long",
+        "palaceId": "phu_the",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_PHU_THE_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thanh_long:tat_ach",
+        "starId": "thanh_long",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_TAT_ACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_duc:tat_ach",
+        "starId": "thien_duc",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_giai:tat_ach",
+        "starId": "thien_giai",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_khong:tai_bach",
+        "starId": "thien_khong",
+        "palaceId": "tai_bach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_QUANSHU_IS_DIA_KHONG_AND_WANLI_OMITS_TAI_BACH",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_ma:dien_trach",
+        "starId": "thien_ma",
+        "palaceId": "dien_trach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_DIEN_TRACH_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_ma:huynh_de",
+        "starId": "thien_ma",
+        "palaceId": "huynh_de",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_HUYNH_DE_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_ma:phu_mau",
+        "starId": "thien_ma",
+        "palaceId": "phu_mau",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_PHU_MAU_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_ma:phuc_duc",
+        "starId": "thien_ma",
+        "palaceId": "phuc_duc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_PHUC_DUC_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_ma:thien_di",
+        "starId": "thien_ma",
+        "palaceId": "thien_di",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_NO_THIEN_DI_PASSAGE_UNPALACED_THIEN_LUONG_APHORISM",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thien_quan:phuc_duc",
+        "starId": "thien_quan",
+        "palaceId": "phuc_duc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thieu_am:tat_ach",
+        "starId": "thieu_am",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "thieu_duong:tat_ach",
+        "starId": "thieu_duong",
+        "palaceId": "tat_ach",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      },
+      {
+        "cell": "tuong_quan:no_boc",
+        "starId": "tuong_quan",
+        "palaceId": "no_boc",
+        "wave22Category": "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE",
+        "wave23Outcome": "EXHAUSTED_NO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGE",
+        "reasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_NO_BOC_PASSAGE",
+        "checkedCorpora": [
+          "NAJ 子060-0001 / ia:20260506_20260506_1217 Vols. 4-7 (35 new plates)",
+          "zh.wikisource.org 紫微斗數全書 Vols. 1-3",
+          "zh.wikisource.org 萬曆續道藏 《紫微斗數》(1607)"
+        ]
+      }
+    ],
+    "upgradedRecords": [],
+    "proofReceiptSha256": "5f5f5ebf6fb1034b8212b2f08311d4808c12a29d67fafb3390d4c39ec6b5c8e0"
+  },
+  "workstreamC03": {
+    "workstreamId": "WORKSTREAM_C03_NO_SOURCE_400_AND_EXTERNAL_ARCHIVE_AUDIT",
+    "title": "Exhaustive Audit of 400 `NO_SOURCE` Cells & External Classical Archives",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "externalArchivesSurveyed": [
+      {
+        "archiveId": "ia:20260506_20260506_1217 / NAJ 子060-0001",
+        "scopeChecked": "35 newly inspected Vols. 4-7 woodblock plates (n131-n262)",
+        "outcome": "Rich textual/brightness variants recovered (C01); 0 new eligible supporting-star cells unlocked from the 34/400 target sets."
+      },
+      {
+        "archiveId": "zh.wikisource.org 紫微斗數全書 (Vols. 1-3) & 萬曆續道藏 《紫微斗數》(1607)",
+        "scopeChecked": "Full search across all 4 pages (qs_j1, qs_j2, qs_j3, wanli_1607) plus prefix/title search",
+        "outcome": "No additional unacquired 卷四-七 Wikisource pages exist; 0 non-barred, non-stretched palace-scoped passages found for the 34+400 targets."
+      },
+      {
+        "archiveId": "ctext.org (《紫微斗數》 DZ1485 & 《春在堂全書·游藝錄五》)",
+        "scopeChecked": "Cloudflare Turnstile anti-scraping gate respected (not scraped); bibliographic metadata confirms DZ1485 matches Wikisource 1607 text and Yu Yue 游藝錄 is a Qing theoretical essay without 12-palace star prose.",
+        "outcome": "RESPECTED_ANTI_BOT_BOUNDARY_AND_NO_NEW_PALACE_PROSE"
+      }
+    ],
+    "auditedNoSourceCount": 400,
+    "newEntriesCount": 0,
+    "exhaustedNoSourceCount": 400,
+    "newAcquiredRecords": [],
+    "noSourceAuditByStar52": [
+      {
+        "starId": "an_quang",
+        "palaceCount": 4,
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "tat_ach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Only general blessing verse in Vol. 1 (恩光) and generic 小限/流年 template mentions in Vol. 7 n250/n258; 0 palace entries for these 4 cells."
+      },
+      {
+        "starId": "bac_si",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Doctor-12 general glosses only (Vol. 2 L104/L265, Vol. 3 Xiaoer L82); absent from Vol. 4 12-palace sections and Wanli 1607."
+      },
+      {
+        "starId": "bach_ho",
+        "palaceCount": 2,
+        "palaces": [
+          "huynh_de",
+          "no_boc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Vol. 1 L331-332 mentions 白虎 inside Thiên Lương mitigation; Vol. 3 L485/521/545 cover 官非/命宮; 0 passages for huynh_de or no_boc."
+      },
+      {
+        "starId": "bat_toa",
+        "palaceCount": 6,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "tai_bach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Wanli 1607 L299 covers 妻宮 (W21) and 命身; Quanshu Vol. 1 L219/qs_j3 L12 use 八座 as six-palace/rank idiom; 0 hits for these 6 palaces."
+      },
+      {
+        "starId": "benh_phu",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Vol. 2 L105 病符帶疾 covered tat_ach (W20); 0 palace passages for remaining 9 palaces."
+      },
+      {
+        "starId": "co_than",
+        "palaceCount": 3,
+        "palaces": [
+          "no_boc",
+          "quan_loc",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu Vol. 1 L342 孤辰 refers to 七殺; Wanli 1607 孤神 refers to 紫微; 0 co_than passages for no_boc, quan_loc, thien_di."
+      },
+      {
+        "starId": "dia_giai",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across Ming Vols. 4-7 plates, Quanshu Vols. 1-3, and Wanli 1607."
+      },
+      {
+        "starId": "dia_vong",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu Vol. 3 / Ming n165 R (水厄之險) covers 戌=地網 (W20 tat_ach, W21 tai_bach); 0 passages for remaining 9 palaces."
+      },
+      {
+        "starId": "dieu_khach",
+        "palaceCount": 7,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 hits in remaining 7 palaces across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607 (L2879 子 is 天姚 section corruption)."
+      },
+      {
+        "starId": "duong_phu",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "giai_than",
+        "palaceCount": 8,
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula only (Vol. 2 L155); 0 interpretive prose for remaining 8 palaces."
+      },
+      {
+        "starId": "hi_than",
+        "palaceCount": 8,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Doctor-12 general gloss (喜神屬火主喜氣) only; 0 palace clauses for these 8 palaces."
+      },
+      {
+        "starId": "hoa_cai",
+        "palaceCount": 6,
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Only formation name 兩重華蓋 (Vol. 1 L859); 0 star-palace prose."
+      },
+      {
+        "starId": "kiep_sat",
+        "palaceCount": 7,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 hits for remaining 7 palaces across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607."
+      },
+      {
+        "starId": "long_duc",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Listed in Wanli 1607 12-god sequence (L205/L273) without palace interpretation."
+      },
+      {
+        "starId": "long_tri",
+        "palaceCount": 4,
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula (Vol. 2 L120) and general palace-strength rule (Wanli L307); 0 specific hits for these 4 palaces."
+      },
+      {
+        "starId": "luc_si",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "General glosses (力士權) and 李廣難封 (menh); 0 hits for remaining 9 palaces."
+      },
+      {
+        "starId": "luu_ha",
+        "palaceCount": 8,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "nguyet_duc",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula only (Vol. 2 L153); 0 interpretive prose."
+      },
+      {
+        "starId": "pha_toai",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "phi_liem",
+        "palaceCount": 7,
+        "palaces": [
+          "dien_trach",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "General glosses (蜚廉屬火主孤) only; 0 hits for remaining 7 palaces."
+      },
+      {
+        "starId": "phong_cao",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement heading only (Vol. 2 L126); 0 interpretive prose."
+      },
+      {
+        "starId": "phuc_binh",
+        "palaceCount": 1,
+        "palaces": [
+          "phu_mau"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "General glosses (伏兵口舌) only; 0 hits for phu_mau."
+      },
+      {
+        "starId": "phuc_duc",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "All 福德/福星 hits in Quanshu/Wanli denote 11th palace 福德宮, Hóa Lộc/Thiên Đồng, or Shiba Feixing 天福 (W20/W21); 0 Thái Tuế-ring 福德 star prose."
+      },
+      {
+        "starId": "phuong_cac",
+        "palaceCount": 4,
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula (Vol. 2 L120) and general palace-strength rule (Wanli L307); 0 hits for these 4 palaces."
+      },
+      {
+        "starId": "qua_tu",
+        "palaceCount": 3,
+        "palaces": [
+          "no_boc",
+          "quan_loc",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu 武曲之宿為寡宿 refers to 武曲; 0 qua_tu prose for no_boc, quan_loc, thien_di."
+      },
+      {
+        "starId": "quan_phu_1ee7",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "官符 covers 遷移 (W19) and 官符星遇有官符 (W19 NM-02); 0 valid prose for remaining 10 palaces."
+      },
+      {
+        "starId": "quan_phu_f9",
+        "palaceCount": 8,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Vol. 2 L1417 官府中破財 means government/yamen, not star 官府; 0 hits for remaining 8 palaces."
+      },
+      {
+        "starId": "quoc_an",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "tam_thai",
+        "palaceCount": 7,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Wanli 1607 L299 covers 妻宮 (W21) and 命身; 0 hits for remaining 7 palaces."
+      },
+      {
+        "starId": "tang_mon",
+        "palaceCount": 1,
+        "palaces": [
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 hits for thien_di across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607."
+      },
+      {
+        "starId": "tau_thu",
+        "palaceCount": 6,
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "tai_bach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "General glosses and 飛天三殺 (Vol. 2 L162) without palace scope; 0 hits for these 6 palaces."
+      },
+      {
+        "starId": "thai_phu",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu 臺輔 denotes ministerial rank; Wanli 1607 L2419 aliases 文昌 as 台輔; 0 hour-star 台輔 prose for these 10 palaces."
+      },
+      {
+        "starId": "thai_tue",
+        "palaceCount": 2,
+        "palaces": [
+          "dien_trach",
+          "no_boc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu Vol. 3 L102 奴僕成行 describes pre-limit wealth, not 太歲 in 奴僕宮; 0 hits for dien_trach or no_boc."
+      },
+      {
+        "starId": "thanh_long",
+        "palaceCount": 7,
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "General glosses (青龍喜氣) and Xiaoer only; 0 hits for remaining 7 palaces."
+      },
+      {
+        "starId": "thien_duc",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula only (Vol. 2 L153); 0 interpretive prose."
+      },
+      {
+        "starId": "thien_giai",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "thien_hy",
+        "palaceCount": 5,
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Placement formula (Vol. 2 L136); Vol. 1 L511 refers to 天刑; Wanli L1907 refers to 紫微 at 戌; 0 hits for these 5 palaces."
+      },
+      {
+        "starId": "thien_khong",
+        "palaceCount": 4,
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu 天空 is hour-based dia_khong (n76 R); Wanli 1607 omits 天空 from 奴僕/父母/官祿/男女."
+      },
+      {
+        "starId": "thien_la",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Quanshu Vol. 3 / Ming n165 R covers 辰=天羅 (W20 tat_ach, W21 tai_bach); 0 passages for remaining 9 palaces."
+      },
+      {
+        "starId": "thien_ma",
+        "palaceCount": 2,
+        "palaces": [
+          "no_boc",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Ming Vol. 4 confirms 天馬 appears only in 妻妾 (n134 HW-06), absent from 奴僕 and 子女."
+      },
+      {
+        "starId": "thien_quan",
+        "palaceCount": 8,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "tai_bach",
+          "tat_ach",
+          "thien_di"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "thien_tai",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "thien_tru",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Wanli 1607 L2573 uses 天廚 as an epithet inside 天祿星; 0 annual-stem Thiên Trù prose."
+      },
+      {
+        "starId": "thien_y",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Wanli 1607 L2059 uses 天醫 as branch gloss under 天貴星; 0 month-star Thiên Y prose."
+      },
+      {
+        "starId": "thieu_am",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "thieu_duong",
+        "palaceCount": 9,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "0 occurrences across checked classical corpora."
+      },
+      {
+        "starId": "truc_phu",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "飛天三殺 (Vol. 2 L162) without palace scope; 0 hits for remaining 11 palaces."
+      },
+      {
+        "starId": "tu_phu",
+        "palaceCount": 11,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Xiaoer L82 and Wanli 1607 L2835 alias of 天刑; 0 Thái Tuế-ring 死符 palace prose."
+      },
+      {
+        "starId": "tue_pha",
+        "palaceCount": 10,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Listed in Wanli 1607 12-god list (L205/L273) without palace interpretation."
+      },
+      {
+        "starId": "tuong_quan",
+        "palaceCount": 2,
+        "palaces": [
+          "phu_mau",
+          "tat_ach"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "Vol. 2 定武官 (n149 L) covers quan_loc; 0 passages for phu_mau or tat_ach."
+      },
+      {
+        "starId": "van_tinh",
+        "palaceCount": 12,
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "wave23Outcome": "EXHAUSTED_ZERO_LEGITIMATE_NON_BARRED_CLASSICAL_PASSAGES",
+        "auditNote": "All 文星 hits in Quanshu/Wanli denote 文昌/文曲 or 天相, not annual-stem Lưu Niên Văn Tinh."
+      }
+    ],
+    "nonOverlappingAccountingSummary": {
+      "totalCanonicalCells": 948,
+      "wave22HistoricalCumulativeDistinctResearchScope": 335,
+      "wave22ActiveEligibleResearchScope": 334,
+      "wave23NewFromNoSource": 0,
+      "wave23UpgradesFromLocatorOnly": 0,
+      "wave23CumulativeDistinctResearchScope": 335,
+      "wave23ActiveEligibleResearchScope": 334,
+      "remainingSourceLocatorOnlyCount": 34,
+      "remainingNoSourceCount": 400,
+      "quarantinedCount": 8,
+      "mathematicallyUnreachableCount": 22,
+      "barredTanBienCount": 171,
+      "barredKvPoint2Count": 12,
+      "barredKvPoint4Count": 1,
+      "overlapWithW19W20W21Count": 0,
+      "overlapWithBarredQuarantinedUnreachableCount": 0
+    },
+    "proofReceiptSha256": "ba93b25413e2762744305e4e5a2072737a623b1eab21ae09517570c1c97cad0c"
+  },
+  "packageSha256": "f2412450f1ebd90094128652b98bdb33b75c9cc1ce6329e7a613ae697f2de74c"
+}
