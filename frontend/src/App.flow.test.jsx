@@ -168,6 +168,19 @@ describe('birth input and result flow', () => {
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({ hour: 23, gender: -1, name: 'Bình' });
     expect(screen.getByRole('heading', { name: 'Lá số đã sẵn sàng' })).toHaveFocus();
   });
+  it('opens birth details when navigating back to the form from a ready chart', async () => {
+    start('/la-so?day=29&month=2&year=2000&name=An&hour=23&gender=-1');
+    await screen.findByTestId('rendered-chart');
+    const details = screen.getByText('Chỉnh sửa thông tin').closest('details');
+    expect(details).not.toHaveAttribute('open');
+    const link = screen.getByRole('link', { name: 'Thông tin sinh' });
+    expect(link).toHaveAttribute('href', '#birth-details');
+    link.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(details).toHaveAttribute('open');
+    expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveValue('An');
+    expect(screen.getByTestId('rendered-chart')).toHaveTextContent('An 29/2/2000');
+  });
   it('keeps in-flight edits separate from the submitted result before a second request', async () => {
     let finishFirst;
     fetch.mockImplementationOnce(() => new Promise(resolve => { finishFirst = resolve; }));
