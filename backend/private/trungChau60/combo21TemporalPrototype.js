@@ -2,12 +2,11 @@
 // Strictly PRIVATE & WITHHELD under `backend/private/trungChau60/`:
 // - Default live behavior (`d7Adopted !== true`): fails closed to `UNRESOLVED` (`D7_NOT_ADOPTED`).
 // - Explicit isolated test-only D-7 simulation requires BOTH `simulateD7TemporalContext === true`
-//   AND `label === 'TEST_ONLY_D7_SIMULATION'`, never granting production authority or allowing prose.
+//   AND `label === 'TEST_ONLY_D7_SIMULATION'`; source and temporal evidence still remain unresolved.
 // - Zero polarity netting (`netting: false`), zero silent winner (`winner: null`),
 //   zero definite personal prediction (`definitePersonalPredictionAllowed: false`).
 
 import { types } from 'node:util';
-import { DIA_CHI } from '../../src/engine/constants.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
@@ -22,15 +21,6 @@ function deepFreeze(value, seen = new WeakSet()) {
     }
     return value;
 }
-
-const fix12 = (branchId) => ((((branchId - 1) % 12) + 12) % 12) + 1;
-const opposite17 = (branchId) => fix12(branchId + 6);
-const tamPhuongTuChinh = (branchId) => Object.freeze([
-    branchId,
-    opposite17(branchId),
-    fix12(branchId + 4),
-    fix12(branchId + 8),
-]);
 
 const compareStrings = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const uniqueSorted = (items) => [...new Set(items)].sort(compareStrings);
@@ -150,13 +140,6 @@ const OPTIONS_SNAPSHOT_LIMITS = Object.freeze({
     truncate: false,
 });
 
-const TEMPORAL_STAR_ALIASES = Object.freeze({
-    luu_da_la: 'da_la',
-    luu_loc_ton: 'loc_ton',
-    luu_van_xuong: 'van_xuong',
-    luu_linh_tinh: 'linh_tinh',
-});
-
 function buildClosedResult(reasonCode, extra = {}) {
     return deepFreeze({
         ok: false,
@@ -167,8 +150,8 @@ function buildClosedResult(reasonCode, extra = {}) {
         simulationLabel: null,
         convergence: null,
         temporalArrival: null,
-        mitigators: [],
-        warningPreserved: false,
+        mitigators: null,
+        warningPreserved: null,
         ...extra,
     });
 }
@@ -370,175 +353,6 @@ function validateAndSnapshotTemporalContext(rawTemporalContext) {
     return { ok: true, value: ctx };
 }
 
-function collectStarsAndHoaLocByBranch(chart, temporalContext) {
-    const natalStarsByBranch = new Map();
-    const temporalStarsByBranch = new Map();
-    const hoaLocBranches = new Set();
-    const palaceByBranch = new Map();
-
-    for (let b = 1; b <= 12; b += 1) {
-        natalStarsByBranch.set(b, new Set());
-        temporalStarsByBranch.set(b, new Set());
-    }
-
-    for (const palace of chart.palaces) {
-        palaceByBranch.set(palace.branchId, palace);
-        const starSet = natalStarsByBranch.get(palace.branchId);
-        for (const star of palace.stars) {
-            if (!isPlainRecord(star) || typeof star.starId !== 'string') continue;
-            starSet.add(star.starId);
-            if (star.starId === 'hoa_loc') {
-                hoaLocBranches.add(palace.branchId);
-            }
-            if (Array.isArray(star.tuHoa) && star.tuHoa.includes('hoa_loc')) {
-                hoaLocBranches.add(palace.branchId);
-            }
-            if (star.hoa === 'hoa_loc' || star.hoaSlot === 'hoa_loc') {
-                hoaLocBranches.add(palace.branchId);
-            }
-        }
-    }
-
-    if (isPlainRecord(temporalContext.temporalStarsByBranch)) {
-        for (const [branchKey, stars] of Object.entries(temporalContext.temporalStarsByBranch)) {
-            const b = Number(branchKey);
-            const tSet = temporalStarsByBranch.get(b);
-            for (const rawStarId of stars) {
-                tSet.add(rawStarId);
-                if (Object.hasOwn(TEMPORAL_STAR_ALIASES, rawStarId)) {
-                    tSet.add(TEMPORAL_STAR_ALIASES[rawStarId]);
-                }
-                if (rawStarId === 'hoa_loc' || rawStarId === 'luu_hoa_loc') {
-                    hoaLocBranches.add(b);
-                }
-            }
-        }
-    }
-
-    if (Array.isArray(temporalContext.temporalTuHoa)) {
-        for (const entry of temporalContext.temporalTuHoa) {
-            if (entry.slot === 'hoa_loc') {
-                hoaLocBranches.add(entry.branchId);
-            }
-        }
-    }
-
-    return { natalStarsByBranch, temporalStarsByBranch, hoaLocBranches, palaceByBranch };
-}
-
-function evaluateAnchorBranch(anchorBranchId, collected, temporalContext) {
-    const scopeBranches = tamPhuongTuChinh(anchorBranchId);
-    const oppositeBranchId = opposite17(anchorBranchId);
-    const palace = collected.palaceByBranch.get(anchorBranchId);
-
-    const hasStarInBranch = (starId, branchId) =>
-        collected.natalStarsByBranch.get(branchId).has(starId)
-        || collected.temporalStarsByBranch.get(branchId).has(starId);
-
-    const starSourceInBranch = (starId, branchId) => {
-        const inNatal = collected.natalStarsByBranch.get(branchId).has(starId);
-        const inTemporal = collected.temporalStarsByBranch.get(branchId).has(starId);
-        if (inNatal && inTemporal) return 'NATAL_AND_TEMPORAL';
-        if (inNatal) return 'NATAL';
-        if (inTemporal) return 'TEMPORAL';
-        return null;
-    };
-
-    const vuKhucInAnchor = hasStarInBranch('vu_khuc', anchorBranchId);
-    const matchedStars = {};
-    const missingCoreStars = [];
-
-    for (const starId of COMBO21_CORE_STAR_IDS) {
-        let found = null;
-        if (starId === 'vu_khuc') {
-            if (vuKhucInAnchor) {
-                found = {
-                    branchId: anchorBranchId,
-                    branchName: DIA_CHI[anchorBranchId],
-                    relation: 'SAME_PALACE',
-                    source: starSourceInBranch(starId, anchorBranchId),
-                };
-            }
-        } else {
-            for (const b of scopeBranches) {
-                if (hasStarInBranch(starId, b)) {
-                    found = {
-                        branchId: b,
-                        branchName: DIA_CHI[b],
-                        relation: b === anchorBranchId
-                            ? 'SAME_PALACE'
-                            : b === oppositeBranchId
-                                ? 'OPPOSITE_AXIS'
-                                : 'TRINE_TAM_HOP',
-                        source: starSourceInBranch(starId, b),
-                    };
-                    break;
-                }
-            }
-        }
-        if (found) {
-            matchedStars[starId] = found;
-        } else {
-            missingCoreStars.push(starId);
-        }
-    }
-
-    const coreConverged = vuKhucInAnchor && missingCoreStars.length === 0;
-
-    // Check `限至` (Đại Vận or Lưu Niên palace arriving at the convergence palace or opposite axis).
-    const arrivalTriggers = [];
-    const { daiVanBranchId, luuNienBranchId } = temporalContext;
-    if (daiVanBranchId === anchorBranchId) {
-        arrivalTriggers.push('DAI_VAN_ARRIVAL_SAME_PALACE');
-    } else if (daiVanBranchId === oppositeBranchId) {
-        arrivalTriggers.push('DAI_VAN_ARRIVAL_OPPOSITE_AXIS');
-    }
-    if (luuNienBranchId === anchorBranchId) {
-        arrivalTriggers.push('LUU_NIEN_ARRIVAL_SAME_PALACE');
-    } else if (luuNienBranchId === oppositeBranchId) {
-        arrivalTriggers.push('LUU_NIEN_ARRIVAL_OPPOSITE_AXIS');
-    }
-    const hanChiTriggered = arrivalTriggers.length > 0;
-
-    // Check mitigators in convergence palace or Tam Phương Tứ Chính: Hóa Lộc, Lộc Tồn, Tả Phù / Hữu Bật.
-    const mitigators = [];
-    for (const b of scopeBranches) {
-        if (collected.hoaLocBranches.has(b)) {
-            mitigators.push({
-                mitigatorId: 'hoa_loc',
-                branchId: b,
-                branchName: DIA_CHI[b],
-                relation: b === anchorBranchId ? 'SAME_PALACE' : b === oppositeBranchId ? 'OPPOSITE_AXIS' : 'TRINE_TAM_HOP',
-            });
-        }
-        for (const mitId of COMBO21_MITIGATOR_STAR_IDS) {
-            if (hasStarInBranch(mitId, b)) {
-                mitigators.push({
-                    mitigatorId: mitId,
-                    branchId: b,
-                    branchName: DIA_CHI[b],
-                    relation: b === anchorBranchId ? 'SAME_PALACE' : b === oppositeBranchId ? 'OPPOSITE_AXIS' : 'TRINE_TAM_HOP',
-                });
-            }
-        }
-    }
-
-    return {
-        anchorBranchId,
-        anchorBranchName: DIA_CHI[anchorBranchId],
-        anchorFunctionId: palace.functionId,
-        oppositeBranchId,
-        oppositeBranchName: DIA_CHI[oppositeBranchId],
-        scopeBranches,
-        coreConverged,
-        matchedStars,
-        missingCoreStars,
-        hanChiTriggered,
-        arrivalTriggers,
-        mitigators,
-    };
-}
-
 /**
  * Evaluates isolated private `combo_21` (*Linh Xương Đà Vũ* `鈴昌陀武`, `W1 G:72 限至`).
  * Fails closed (`D7_NOT_ADOPTED`) by default when D-7 is unadopted; only evaluates under
@@ -581,65 +395,9 @@ export function evaluateCombo21LinhXuongDaVu(rawChart, rawTemporalContext = {}, 
         return buildClosedResult('D7_NOT_ADOPTED');
     }
 
-    const chart = chartRes.value;
-    const temporalContext = ctxRes.value;
-    const collected = collectStarsAndHoaLocByBranch(chart, temporalContext);
-
-    const anchorEvaluations = COMBO21_THIN_TUAT_BRANCHES.map((branchId) =>
-        evaluateAnchorBranch(branchId, collected, temporalContext),
-    );
-
-    // Select the primary anchor: prefer one where coreConverged && hanChiTriggered,
-    // then coreConverged, else the anchor where vu_khuc resides (or Thìn by default).
-    const activeAnchor =
-        anchorEvaluations.find((e) => e.coreConverged && e.hanChiTriggered)
-        ?? anchorEvaluations.find((e) => e.coreConverged)
-        ?? anchorEvaluations.find((e) => Boolean(e.matchedStars.vu_khuc))
-        ?? anchorEvaluations[0];
-
-    let state = 'KHONG_THANH_CACH';
-    let reasonCode = 'CORE_STARS_NOT_CONVERGED_IN_THIN_TUAT';
-    let warningPreserved = false;
-
-    if (activeAnchor.coreConverged && activeAnchor.hanChiTriggered) {
-        warningPreserved = true;
-        if (activeAnchor.mitigators.length > 0) {
-            state = 'BIEN_CACH_MITIGATED';
-            reasonCode = 'CONVERGED_WITH_MITIGATORS_WARNING_PRESERVED';
-        } else {
-            state = 'THANH_CACH_TEMPORAL_TRIGGER';
-            reasonCode = 'CONVERGED_AND_HAN_CHI_TRIGGERED';
-        }
-    } else if (activeAnchor.coreConverged && !activeAnchor.hanChiTriggered) {
-        state = 'KHONG_THANH_CACH';
-        reasonCode = 'HAN_CHI_TEMPORAL_ARRIVAL_NOT_MET';
-    }
-
-    return deepFreeze({
-        ok: true,
-        ...COMBO21_GOVERNANCE_LOCKS,
-        state,
-        reasonCode,
+    // A caller-supplied fixture does not settle source or temporal evidence.
+    return buildClosedResult('SOURCE_AND_TEMPORAL_EVIDENCE_UNRESOLVED', {
         simulationMode: true,
         simulationLabel: 'TEST_ONLY_D7_SIMULATION',
-        warningPreserved,
-        convergence: {
-            anchorBranchId: activeAnchor.anchorBranchId,
-            anchorBranchName: activeAnchor.anchorBranchName,
-            anchorFunctionId: activeAnchor.anchorFunctionId,
-            oppositeBranchId: activeAnchor.oppositeBranchId,
-            oppositeBranchName: activeAnchor.oppositeBranchName,
-            coreConverged: activeAnchor.coreConverged,
-            matchedStars: activeAnchor.matchedStars,
-            missingCoreStars: activeAnchor.missingCoreStars,
-        },
-        temporalArrival: {
-            daiVanBranchId: temporalContext.daiVanBranchId ?? null,
-            luuNienBranchId: temporalContext.luuNienBranchId ?? null,
-            hanChiTriggered: activeAnchor.hanChiTriggered,
-            arrivalTriggers: activeAnchor.arrivalTriggers,
-        },
-        mitigators: activeAnchor.mitigators,
-        anchorEvaluations,
     });
 }

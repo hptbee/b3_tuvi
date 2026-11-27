@@ -8,6 +8,7 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
+import { evaluateHypotheticalCombo21Fixture } from './fixtures/combo21HypotheticalReference.mjs';
 import {
     COMBO21_CORE_STAR_IDS,
     COMBO21_GOVERNANCE_LOCKS,
@@ -170,68 +171,169 @@ describe('Workstream F — Isolated Private combo_21 (Linh Xương Đà Vũ) D-7
         assert.equal(uncertainRes.temporalActivation, 'BLOCKED_UNADOPTED');
     });
 
-    it('evaluates real ENGINE_CAST positive, mitigated, and negative witnesses under TEST_ONLY_D7_SIMULATION', () => {
+    it('retains natal cast witness geometry without inferring temporal formation status', () => {
+        const starsAt = (chart, branch) => chart.palaces.find((p) => p.branchId === branch).stars.map((s) => s.starId);
+        const positive = castLocalChart(COMBO21_POSITIVE_WITNESS).normalizedChart;
+        assert.ok(starsAt(positive, 5).includes('vu_khuc'));
+        assert.ok(starsAt(positive, 1).includes('linh_tinh'));
+        assert.ok(starsAt(positive, 9).includes('van_xuong'));
+        assert.ok(starsAt(positive, 9).includes('da_la'));
+        const additionalStars = castLocalChart(COMBO21_MITIGATED_WITNESS).normalizedChart;
+        assert.ok(starsAt(additionalStars, 5).includes('ta_phu'));
+        assert.ok(starsAt(additionalStars, 11).includes('huu_bat'));
+        const comparison = castLocalChart(COMBO21_NEGATIVE_WITNESS).normalizedChart;
+        assert.equal(starsAt(comparison, 5).includes('vu_khuc'), false);
+        assert.equal(starsAt(comparison, 11).includes('vu_khuc'), false);
+    });
+
+    it('preserves old geometry only as a labelled hypothetical test fixture', () => {
+        const positive = castLocalChart(COMBO21_POSITIVE_WITNESS).normalizedChart;
+        const same = evaluateHypotheticalCombo21Fixture(positive, { daiVanBranchId: 5 });
+        assert.equal(same.hypotheticalFixtureOnly, true);
+        assert.equal(same.sourceRuleEstablished, false);
+        assert.equal(same.state, 'THANH_CACH_TEMPORAL_TRIGGER');
+        assert.equal(same.convergence.anchorBranchId, 5);
+        assert.equal(same.convergence.coreConverged, true);
+        assert.deepEqual(Object.keys(same.convergence.matchedStars).sort(), [...COMBO21_CORE_STAR_IDS].sort());
+        assert.ok(same.temporalArrival.arrivalTriggers.includes('DAI_VAN_ARRIVAL_SAME_PALACE'));
+        const opposite = evaluateHypotheticalCombo21Fixture(positive, { luuNienBranchId: 11 });
+        assert.ok(opposite.temporalArrival.arrivalTriggers.includes('LUU_NIEN_ARRIVAL_OPPOSITE_AXIS'));
+        const noArrival = evaluateHypotheticalCombo21Fixture(positive, { daiVanBranchId: 3, luuNienBranchId: 7 });
+        assert.equal(noArrival.reasonCode, 'HAN_CHI_TEMPORAL_ARRIVAL_NOT_MET');
+        const mitigated = evaluateHypotheticalCombo21Fixture(castLocalChart(COMBO21_MITIGATED_WITNESS).normalizedChart, { daiVanBranchId: 5 });
+        assert.equal(mitigated.state, 'BIEN_CACH_MITIGATED');
+        assert.ok(mitigated.mitigators.length > 0);
+        const negative = evaluateHypotheticalCombo21Fixture(castLocalChart(COMBO21_NEGATIVE_WITNESS).normalizedChart, { daiVanBranchId: 5, luuNienBranchId: 11 });
+        assert.equal(negative.reasonCode, 'CORE_STARS_NOT_CONVERGED_IN_THIN_TUAT');
+        for (const result of [same, opposite, noArrival, mitigated, negative]) {
+            assert.equal(result.publication, 'WITHHELD');
+            assert.equal(result.productionAuthorityGranted, false);
+            assert.equal(result.sourceRuleEstablished, false);
+        }
+    });
+
+    it('keeps incomplete and positive-looking simulated contexts unresolved without asserting absence', () => {
         const simOpts = { simulateD7TemporalContext: true, label: 'TEST_ONLY_D7_SIMULATION' };
-
-        // 1. Positive witness -> THANH_CACH_TEMPORAL_TRIGGER (same palace & opposite axis 11)
-        const posChart = castLocalChart(COMBO21_POSITIVE_WITNESS).normalizedChart;
-        const posSame = evaluateCombo21LinhXuongDaVu(posChart, { daiVanBranchId: 5 }, simOpts);
-        assert.equal(posSame.ok, true);
-        assert.equal(posSame.state, 'THANH_CACH_TEMPORAL_TRIGGER');
-        assert.equal(posSame.warningPreserved, true);
-        assert.equal(posSame.convergence.anchorBranchId, 5);
-        assert.equal(posSame.convergence.coreConverged, true);
-        assert.deepEqual(Object.keys(posSame.convergence.matchedStars).sort(), [...COMBO21_CORE_STAR_IDS].sort());
-        assert.equal(posSame.temporalArrival.hanChiTriggered, true);
-        assert.ok(posSame.temporalArrival.arrivalTriggers.includes('DAI_VAN_ARRIVAL_SAME_PALACE'));
-        assert.equal(posSame.mitigators.length, 0);
-        assert.equal(posSame.netting, false);
-        assert.equal(posSame.winner, null);
-        assert.equal(posSame.definitePersonalPredictionAllowed, false);
-        assert.equal(posSame.productionAuthorityGranted, false);
-        assert.equal(posSame.publication, 'WITHHELD');
-        assert.equal(posSame.interpretationAllowed, false);
-        assert.equal(posSame.publicExposure, false);
-        assert.equal(posSame.temporalActivation, 'BLOCKED_UNADOPTED');
-
-        // Opposite axis Lưu Niên arrival (Tuất = 11 opposite Thìn = 5) also triggers `限至`
-        const posOpp = evaluateCombo21LinhXuongDaVu(posChart, { luuNienBranchId: 11 }, simOpts);
-        assert.equal(posOpp.state, 'THANH_CACH_TEMPORAL_TRIGGER');
-        assert.ok(posOpp.temporalArrival.arrivalTriggers.includes('LUU_NIEN_ARRIVAL_OPPOSITE_AXIS'));
-
-        // Same positive chart without temporal arrival at Thìn/Tuất -> KHONG_THANH_CACH
-        const posNoArrival = evaluateCombo21LinhXuongDaVu(posChart, { daiVanBranchId: 3, luuNienBranchId: 7 }, simOpts);
-        assert.equal(posNoArrival.state, 'KHONG_THANH_CACH');
-        assert.equal(posNoArrival.reasonCode, 'HAN_CHI_TEMPORAL_ARRIVAL_NOT_MET');
-
-        // 2. Mitigated witness -> BIEN_CACH_MITIGATED (mitigators present without erasing warning)
-        const mitChart = castLocalChart(COMBO21_MITIGATED_WITNESS).normalizedChart;
-        const mitRes = evaluateCombo21LinhXuongDaVu(mitChart, { daiVanBranchId: 5 }, simOpts);
-        assert.equal(mitRes.ok, true);
-        assert.equal(mitRes.state, 'BIEN_CACH_MITIGATED');
-        assert.equal(mitRes.warningPreserved, true);
-        assert.ok(mitRes.mitigators.length > 0);
-        assert.equal(mitRes.netting, false);
-        assert.equal(mitRes.winner, null);
-        assert.equal(mitRes.definitePersonalPredictionAllowed, false);
-        assert.equal(mitRes.productionAuthorityGranted, false);
-
-        // 3. Negative witness -> KHONG_THANH_CACH (core stars do not converge in Thìn/Tuất)
-        const negChart = castLocalChart(COMBO21_NEGATIVE_WITNESS).normalizedChart;
-        const negRes = evaluateCombo21LinhXuongDaVu(negChart, { daiVanBranchId: 5, luuNienBranchId: 11 }, simOpts);
-        assert.equal(negRes.ok, true);
-        assert.equal(negRes.state, 'KHONG_THANH_CACH');
-        assert.equal(negRes.reasonCode, 'CORE_STARS_NOT_CONVERGED_IN_THIN_TUAT');
-        assert.equal(negRes.warningPreserved, false);
-
-        // Verify exported constants
+        for (const birth of [COMBO21_POSITIVE_WITNESS, COMBO21_MITIGATED_WITNESS, COMBO21_NEGATIVE_WITNESS]) {
+            const chart = castLocalChart(birth).normalizedChart;
+            const before = structuredClone(chart);
+            for (const context of [
+                {},
+                { daiVanBranchId: 5 },
+                { luuNienBranchId: 11 },
+                { daiVanBranchId: 3, luuNienBranchId: 7 },
+                { daiVanBranchId: 5, luuNienBranchId: 11,
+                  temporalStarsByBranch: { 5: ['linh_tinh', 'van_xuong', 'da_la', 'vu_khuc', 'loc_ton'] },
+                  temporalTuHoa: [{ slot: 'hoa_loc', branchId: 5 }] },
+            ]) {
+                const r = evaluateCombo21LinhXuongDaVu(chart, context, simOpts);
+                assert.equal(r.ok, false);
+                assert.equal(r.state, 'UNRESOLVED');
+                assert.equal(r.reasonCode, 'SOURCE_AND_TEMPORAL_EVIDENCE_UNRESOLVED');
+                assert.equal(r.simulationMode, true);
+                assert.equal(r.convergence, null);
+                assert.equal(r.temporalArrival, null);
+                assert.equal(r.mitigators, null);
+                assert.equal(r.warningPreserved, null);
+                assert.equal(r.netting, false);
+                assert.equal(r.winner, null);
+                assert.equal(r.definitePersonalPredictionAllowed, false);
+                assert.equal(r.productionAuthorityGranted, false);
+                assert.equal(r.publication, 'WITHHELD');
+                assert.equal(r.interpretationAllowed, false);
+                assert.equal(r.publicExposure, false);
+                assert.equal(r.temporalActivation, 'BLOCKED_UNADOPTED');
+            }
+            assert.deepEqual(chart, before);
+        }
+        const chart = castLocalChart(COMBO21_POSITIVE_WITNESS).normalizedChart;
+        assert.equal(evaluateCombo21LinhXuongDaVu(chart, { daiVanBranchId: 13 }, simOpts).reasonCode, 'INVALID_DAI_VAN_BRANCH_ID');
+        assert.equal(evaluateCombo21LinhXuongDaVu(chart, { temporalStarsByBranch: { 5: 'da_la' } }, simOpts).reasonCode, 'INVALID_TEMPORAL_STARS_BY_BRANCH');
         assert.deepEqual(COMBO21_THIN_TUAT_BRANCHES, [5, 11]);
+        assert.equal(COMBO21_CORE_STAR_IDS.length, 4);
         assert.equal(COMBO21_STATES.length, 4);
         assert.equal(COMBO21_GOVERNANCE_LOCKS.publication, 'WITHHELD');
     });
 });
 
 describe('Workstream G — Multi-Plate Natal <-> Đại Vận <-> Lưu Niên Phi Tinh Interaction Engine', () => {
+    it('rejects natal charts inconsistent with their independently recast birth input', () => {
+        const birth = MULTI_PLATE_CHARTS[0].birthInput;
+        const chart = castLocalChart(birth).normalizedChart;
+        const original = structuredClone(chart);
+        const baseline = evaluateMultiPlatePhiTinhInteractions(chart, { viewDate: '2029-06-15' });
+        assert.equal(baseline.ok, true);
+        assert.deepEqual(evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2029-06-15' }), baseline);
+        const named = { ...Object.fromEntries(Object.entries(chart).reverse()), input: { ...chart.input, name: 'Test name' } };
+        assert.deepEqual(evaluateMultiPlatePhiTinhInteractions(named, { viewDate: '2029-06-15' }), baseline);
+
+        const alteredInput = structuredClone(chart);
+        alteredInput.input.year += 1;
+        const alteredLunar = structuredClone(chart);
+        alteredLunar.lunar.canIndex = alteredLunar.lunar.canIndex === 10 ? 1 : alteredLunar.lunar.canIndex + 1;
+        const alteredStars = structuredClone(chart);
+        const from = alteredStars.palaces.find((p) => p.stars.length > 0);
+        const to = alteredStars.palaces.find((p) => p !== from);
+        to.stars.push(from.stars.pop());
+        for (const candidate of [alteredInput, alteredLunar, alteredStars]) {
+            const result = evaluateMultiPlatePhiTinhInteractions(candidate, { viewDate: '2029-06-15' });
+            assert.equal(result.ok, false);
+            assert.equal(result.reasonCode, 'CHART_INPUT_MISMATCH');
+            assert.equal(result.publication, 'WITHHELD');
+            assert.equal(result.interpretationAllowed, false);
+        }
+        assert.deepEqual(chart, original);
+
+        const uncertainNatal = castLocalChart({ day: 1, month: 2, year: 2117, hour: 14, gender: 1 }).normalizedChart;
+        assert.notEqual(uncertainNatal.calendar.certainty, 'COMPUTED');
+        const forgedCalendar = structuredClone(uncertainNatal);
+        forgedCalendar.calendar.certainty = 'COMPUTED';
+        forgedCalendar.calendar.lunarYearUncertain = false;
+        const unresolved = evaluateMultiPlatePhiTinhInteractions(forgedCalendar, { viewDate: '2150-06-15' });
+        assert.equal(unresolved.ok, false);
+        assert.equal(unresolved.reasonCode, 'NATAL_CALENDAR_UNCERTAIN');
+    });
+
+    it('requires the viewing date and nominal age to describe the same resolved annual plate', () => {
+        const birth = MULTI_PLATE_CHARTS[0].birthInput;
+        const date = '2029-06-15';
+        const baseline = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date });
+        assert.equal(baseline.ok, true);
+        const age = baseline.plates.daiVan.nominalAge;
+        const matching = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: age });
+        assert.deepEqual(matching, baseline);
+        const mismatch = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: age - 1 });
+        assert.equal(mismatch.ok, false);
+        assert.equal(mismatch.reasonCode, 'NOMINAL_AGE_VIEW_DATE_MISMATCH');
+        assert.equal(mismatch.publication, 'WITHHELD');
+        assert.equal(mismatch.netting, false);
+        assert.equal(mismatch.winner, null);
+
+        const uncertainBirth = { day: 28, month: 3, year: 2000, hour: 14, gender: 1 };
+        for (const input of [{ viewDate: '2117-02-01' }, { viewDate: '2117-02-01', nominalAge: 118 }]) {
+            const unresolved = evaluateMultiPlatePhiTinhInteractions(uncertainBirth, input);
+            assert.equal(unresolved.ok, false);
+            assert.match(unresolved.reasonCode, /UNCERTAIN|UNRESOLVED/);
+            assert.equal(unresolved.temporalActivation, 'BLOCKED_UNADOPTED');
+            assert.equal(unresolved.interpretationAllowed, false);
+        }
+        const beforeBirth = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '1970-03-27' });
+        assert.equal(beforeBirth.ok, false);
+        assert.equal(beforeBirth.reasonCode, 'VIEW_DATE_BEFORE_BIRTH');
+        const beforeFirstPeriod = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '1970-03-28' });
+        assert.equal(beforeFirstPeriod.ok, false);
+        assert.equal(beforeFirstPeriod.reasonCode, 'before_first_period');
+        const tooOld = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2090-06-15' });
+        assert.equal(tooOld.ok, false);
+        assert.equal(tooOld.reasonCode, 'INVALID_NOMINAL_AGE');
+        const invalidDate = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: '2029-02-30' });
+        assert.equal(invalidDate.ok, false);
+        assert.equal(invalidDate.reasonCode, 'INVALID_VIEW_DATE');
+        const invalidAge = evaluateMultiPlatePhiTinhInteractions(birth, { viewDate: date, nominalAge: 121 });
+        assert.equal(invalidAge.ok, false);
+        assert.equal(invalidAge.reasonCode, 'INVALID_NOMINAL_AGE');
+    });
+
     it('evaluates 3 real ENGINE_CAST charts across distinct Đại Vận / Lưu Niên years with cross-school preservation and D-7 locks', () => {
         for (const item of MULTI_PLATE_CHARTS) {
             const cast = castLocalChart(item.birthInput);

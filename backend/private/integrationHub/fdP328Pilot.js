@@ -3,6 +3,7 @@
 // Pure deterministic module: zero filesystem writes, zero network/env/logging/storage access,
 // publication strictly WITHHELD, editorialRelease strictly WITHHELD, interpretationAllowed strictly false.
 import { types } from 'node:util';
+import { loadTrustRoots, covered } from '../../../scripts/trust/trust-roots.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -1631,6 +1632,20 @@ export function evaluateP3PilotStructuralMatch(chartOrBirthInput, options = {}) 
  * against Anti 3's private verifier (`fdP328Pilot.js` + `FD-P3-28.interpretation-candidate.withheld.json`)
  * across 7 exact parity dimensions.
  */
+// Diagnostic only: this reads a working-tree manifest and grants no authority.
+export function inspectFdP328TrustRootCoverage(manifestText) {
+    try {
+        const manifest = loadTrustRoots(manifestText);
+        return Object.freeze({
+            manifestValid: true,
+            trustRootsRegistersPilotReadiness: covered('backend/src/knowledge/semantics/interpretationV3/p3FormationPilotReadiness.js', manifest),
+            trustRootsRegistersAuthoredCandidate: covered(FD_P3_28_AUTHORED_PACKAGE_PATH, manifest),
+        });
+    } catch {
+        return Object.freeze({ manifestValid: false, trustRootsRegistersPilotReadiness: false, trustRootsRegistersAuthoredCandidate: false });
+    }
+}
+
 export function verifyFdP328PublicPrivateParity(options = {}) {
     if (
         options === null
@@ -2191,8 +2206,7 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
     } catch {
         trustRootsRaw = '';
     }
-    const trustRootsRegistersPilotReadiness = trustRootsRaw.includes('p3FormationPilotReadiness.js');
-    const trustRootsRegistersAuthoredCandidate = trustRootsRaw.includes('candidate.authored.json');
+    const { manifestValid, trustRootsRegistersPilotReadiness, trustRootsRegistersAuthoredCandidate } = inspectFdP328TrustRootCoverage(trustRootsRaw);
 
     const handoffObservations = Object.freeze([
         Object.freeze({
@@ -2221,12 +2235,12 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
             severity: 'INFO_PRE_ADOPTION_GATE',
             targetOwner: 'Anti 1',
             summary:
-                'scripts/trust/trust-roots.json intentionally omits p3FormationPilotReadiness.js and candidate.authored.json while D-2 remains UNADOPTED and P3C-28-02 remains WITHHELD; registration in trust-roots.json is required only upon owner adoption and release promotion.',
+                'Working-tree trust-root coverage is a protection observation only; it neither authenticates the manifest nor grants D-2 adoption or publication authority.',
             trustRootsPath: FD_P3_28_TRUST_ROOTS_PATH,
             p3FormationPilotReadinessRegistered: trustRootsRegistersPilotReadiness,
             candidateAuthoredJsonRegistered: trustRootsRegistersAuthoredCandidate,
             recommendedAction:
-                'Keep p3FormationPilotReadiness.js and candidate.authored.json out of live release trust-roots until MDC-D2/1 owner adoption and AI editorial review approval are completed.',
+                'Verify trusted-base protection independently and retain the existing adoption and editorial gates.',
         }),
         Object.freeze({
             observationId: 'OBS-FD-P3-28-03',
@@ -2246,14 +2260,15 @@ export function verifyFdP328PublicPrivateParity(options = {}) {
     const dim7Ok = Boolean(
         handoffObservations.length === 3
         && handoffObservations.every((o) => typeof o.observationId === 'string' && o.summary.length > 0)
-        && trustRootsRegistersPilotReadiness === false
-        && trustRootsRegistersAuthoredCandidate === false
+        && manifestValid
+        && trustRootsRegistersPilotReadiness
     );
 
     const governanceObservationTracking = Object.freeze({
         dimensionId: 'DIM_7_GOVERNANCE_OBSERVATION_TRACKING',
         ok: dim7Ok,
         trustRootsPath: FD_P3_28_TRUST_ROOTS_PATH,
+        manifestValid,
         trustRootsRegistersPilotReadiness,
         trustRootsRegistersAuthoredCandidate,
         observationCount: handoffObservations.length,
