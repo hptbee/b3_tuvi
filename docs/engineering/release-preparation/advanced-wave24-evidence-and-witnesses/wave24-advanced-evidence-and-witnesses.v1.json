@@ -121,7 +121,7 @@
       {
         "combinationId": "combo_01",
         "canonicalId": "A3-SPEC-WM22-01",
-        "formationTitle": "Tử Phủ Triều Viên",
+        "formationTitle": "Tử Phủ Đồng Cung",
         "committedStateOnBaseSha": "FD-01 partial; absent from WF12/WF16",
         "astAuditFinding": "Breaker AST omits hoa_tinh and linh_tinh. Because Loc Ton never shares TPTC with Kinh/Da (0/518,400) and Ta+Huu in Dan/Than TPTC fixes hourBranch in {3,5} (forcing Khong/Kiep outside TPTC), est + loc_ton + kdkk = 0/7 whereas est + loc_ton + hoa/linh = 5/7.",
         "quantitativeProof": {
@@ -134,7 +134,7 @@
       {
         "combinationId": "combo_03",
         "canonicalId": "A3-SPEC-WM22-02",
-        "formationTitle": "Quân Thần Khánh Hội",
+        "formationTitle": "Cơ Nguyệt Đồng Lương",
         "committedStateOnBaseSha": "FD-06 uses unapproved CONV-HOI-HOP-ZONE; absent from WF12/WF16",
         "astAuditFinding": "Requires tam_phuong_tu_chinh vs tam_hop zone boundary and fail-closed D-3 gate on tu_hoa_on_star(hoa_ky); Van Xuong + Van Khuc acts as non-erasing coexistence stabilizer.",
         "anti3RequiredAction": "Implement combo_03 under D-3 closed default without erasing Hoa Ky breaker."
@@ -154,7 +154,7 @@
       {
         "combinationId": "combo_10",
         "canonicalId": "A3-SPEC-WM22-04",
-        "formationTitle": "Nhật Xuất Lôi Môn",
+        "formationTitle": "Nhật Chiếu Lôi Môn",
         "committedStateOnBaseSha": "Absent from WF12/WF16; WF12-03 evaluates PHA_CACH_BROKEN on 1978-09-12 h=12 and lacks EXT-04 stem & sourceStarId",
         "astAuditFinding": "Wave 23 breaker witness (hour=20 Tuat) hit DN_BOUNDARY_OPEN under DN_AGREE_STRICT; Wave 24 adds clean Ty-hour (hour=0) NIGHT breaker witness 1975-03-25.",
         "anti3RequiredAction": "Implement WF12-03 EXT-04 stem and sourceStarId scoping plus explicit DAY/NIGHT boundary handling."
@@ -162,7 +162,7 @@
       {
         "combinationId": "combo_41",
         "canonicalId": "A3-W16-COMBO41-SPLIT",
-        "formationTitle": "Mã Đầu Đới Tiễn (combo_41a Tu Mo vs combo_41b Ngo)",
+        "formationTitle": "Kình Dương Nhập Miếu (combo_41a Tứ Mộ) vs Mã Đầu Đới Tiễn (combo_41b Ngọ)",
         "committedStateOnBaseSha": "WF16-05 bundles 41a and 41b and checks host-only dia_kiep/dia_khong/hoa_ky",
         "astAuditFinding": "Committed WF16-05 procedural evaluator diverges from classical split: combo_41b requires Ngo + Kinh Duong + Binh/Mau stem + (Thien Dong or Tham Lang) in TPTC plus D-3 Hoa Ky breaker.",
         "anti3RequiredAction": "Split WF16-05 into combo_41a and combo_41b evaluators matching Wave 23 split ASTs."
@@ -170,7 +170,7 @@
       {
         "combinationId": "combo_46",
         "canonicalId": "A3-W16-COMBO46-PARITY",
-        "formationTitle": "Hỏa Linh Giáp Thân / Mệnh",
+        "formationTitle": "Khúc Ám Đồng Cung",
         "committedStateOnBaseSha": "WF16-07 procedural check is target-only whereas astProfiles[0] breaker uses 12-palace TPTC disjunction",
         "astAuditFinding": "CRITICAL ENGINE BUG: 49-AST-node disjunction passes validateTreeV3Ext (nodeCount=49<=64, maxDepth=3<=8) yet fails closed inside evaluateTreeV3Ext (evaluateExt.js:909) because guardSafePlainData(tree,{maxDepth:16,maxNodes:256}) counts 257>256 raw JSON nodes and emits UNRESOLVED(TREE_LIMIT_OR_SHAPE).",
         "anti3RequiredAction": "Align guardSafePlainData node budget with 64-AST-node limit or rewrite combo_46 breaker using co_host_any_palace, and resolve TPTC vs target-only parity."
@@ -1336,7 +1336,7 @@
         ]
       }
     ],
-    "proofReceiptSha256": "ea5e9b48e08cc3e505b8322bbddc2940bc13e49f0efc69d198fc1cab4e5d4c60"
+    "proofReceiptSha256": "d9edcb46bca230fa516036f10c9a1071fe2278cd2fe9b5dd81c80cf8254b57e6"
   },
   "workstreamD02_breakerRestorationAndCoexistence": {
     "status": "INERT",
@@ -1395,7 +1395,7 @@
         "category": "SUPPORTED_ESTABLISHMENT",
         "specId": "A3-SPEC-WM22-01",
         "combinationId": "combo_01",
-        "note": "Clean unbroken Tu Phu Trieu Vien establishment without KDKK breaker in TPTC.",
+        "note": "Clean unbroken Tu Phu Dong Cung establishment without KDKK breaker in TPTC.",
         "snapshot": {
           "input": {
             "day": 25,
@@ -1770,7 +1770,7 @@
         "category": "COEXISTENCE_NON_NETTING",
         "specId": "A3-SPEC-WM22-02",
         "combinationId": "combo_03",
-        "note": "Quan Than Khanh Hoi with Van Xuong + Van Khuc stabilizer while Hoa Ky breaker stays D-3 gated (bothKept: true, netting: false).",
+        "note": "Co Nguyet Dong Luong with Van Xuong + Van Khuc stabilizer while Hoa Ky breaker stays D-3 gated (bothKept: true, netting: false).",
         "snapshot": {
           "input": {
             "day": 12,
@@ -1889,7 +1889,7 @@
         }
       }
     ],
-    "proofReceiptSha256": "8bdc49ea5b5e5ab9787e2511e2e57fc1208736f6074499014e025ec5827eb706"
+    "proofReceiptSha256": "50e8ab9c0e5c10ddcc4077d8c2c80654b0a6b2c5dcfded80730a2570186282b6"
   },
   "workstreamD03_vcdAndMenhThanGeometry": {
     "status": "INERT",
@@ -2835,7 +2835,7 @@
                 ],
                 "discriminatingWitness": {
                   "witnessId": "W24-R-AX01-03",
-                  "structuralNote": "Than at Phu The Hoi (even offset 10); odd offsets are 0/518,400.",
+                  "structuralNote": "Than at Phu The Ngo (even offset 10 from Menh Than); odd offsets are 0/518,400.",
                   "snapshot": {
                     "input": {
                       "day": 1,
@@ -2866,10 +2866,10 @@
                     "thanEvenOffsetFromMenh": 10
                   }
                 },
-                "proofReceiptSha256": "5970857b58244774154959c89d4bf966b29b8e1ebaa9e0a1f36d00fb9ee73031"
+                "proofReceiptSha256": "a33fdecfbb9da47c063ac943aeb2faea5621dbcfd390481adb202334c9f4bedc"
               }
             ],
-            "proofReceiptSha256": "4fc3c4160f48a82a4952ac12a1a7026d91705ca7281475024344de8d8c904d1d"
+            "proofReceiptSha256": "714a0f2a7f3e171fb91e4328b732f3b2603914bcb149f3d841a61635822a4357"
           },
           {
             "status": "INERT",
@@ -3005,7 +3005,7 @@
                 ],
                 "discriminatingWitness": {
                   "witnessId": "W24-R-AX02-02",
-                  "structuralNote": "Menh Hoi, Quan Loc Mao (Khi So Vi 9th), Thien Di Ti; D-3 inactive.",
+                  "structuralNote": "Menh Mao, Quan Loc Mui (Khi So Vi 9th), Thien Di Dau; D-3 inactive.",
                   "snapshot": {
                     "input": {
                       "day": 1,
@@ -3036,7 +3036,7 @@
                     "thanEvenOffsetFromMenh": 8
                   }
                 },
-                "proofReceiptSha256": "5d449dd68b2b3f39620b3b2b42a67a34f13fa8617248630aad7ff573991b2b29"
+                "proofReceiptSha256": "69e80e706fb7b7922e6ce9e9cd0dedb5d5fcc30e44590d7d6ab2242b850610fa"
               },
               {
                 "status": "INERT",
@@ -3107,10 +3107,10 @@
                 "proofReceiptSha256": "dafccabea0d0c358bb91ec7206dd6a6bc34f1b5ea5720cdd5384c3f1b2dcd75c"
               }
             ],
-            "proofReceiptSha256": "e84046e831927d1fa0f4c68f3765572346b2504c893ade22065a880f7b941918"
+            "proofReceiptSha256": "cda725803610c55f7ed30ea5ef7a5be4764baacfd6b6631bb8a79793a98d3477"
           }
         ],
-        "proofReceiptSha256": "acb93a6d603f7c238deee6d03deec0283444163e996494db640024daae1761bc"
+        "proofReceiptSha256": "cde4c9ed028064fe8489f0c22683d9d8e174e28ff68aaacd8894c70f36ad834b"
       },
       {
         "status": "INERT",
@@ -4038,7 +4038,7 @@
                 ],
                 "discriminatingWitness": {
                   "witnessId": "W24-R-AX07-02",
-                  "structuralNote": "Tat Ach TPTC {7,11,3,1} lacking primary prose resolution -> INSUFFICIENT_EVIDENCE abstention.",
+                  "structuralNote": "Menh Thin Tat Ach@Hoi TPTC {Hoi, Mao, Mui, Ti} (offsets +7,+11,+3,+1 from Menh) lacking primary prose resolution -> INSUFFICIENT_EVIDENCE abstention.",
                   "snapshot": {
                     "input": {
                       "day": 1,
@@ -4069,7 +4069,7 @@
                     "thanEvenOffsetFromMenh": 6
                   }
                 },
-                "proofReceiptSha256": "792533bba7ba608f62d9415bb1688bd4696f6c248e2b3dae2a803af709d319ea"
+                "proofReceiptSha256": "507ed4c66de22108619ebe083487a7e163ad37d4856250a6e0e853e7d580db89"
               },
               {
                 "status": "INERT",
@@ -4140,13 +4140,13 @@
                 "proofReceiptSha256": "1ec7847c5151be82d95bf769bbd72a63e883a3e72ae61d9d6122e9d4120c0480"
               }
             ],
-            "proofReceiptSha256": "b0828119780ca370a372a0d80e985670dceaa13bb822f107da02b5f2e3efd0d9"
+            "proofReceiptSha256": "e1357108f054c74ac10b3b2727bd7e93f32b16e8166e6ceb61f444ef43889228"
           }
         ],
-        "proofReceiptSha256": "3ef4da6d63530f9a0f7931190cd9c6d6ae70ba29bf5db401a408596271342a07"
+        "proofReceiptSha256": "40ecc7ed71e359108a5ebda7e351bf8eb1b84c221315379a58e9d4f8882f9b89"
       }
     ],
-    "proofReceiptSha256": "8b77a358c13d1cd7cb5af5c6cd66686bdc57b59373d1586a3f4a1a9fc163ac65"
+    "proofReceiptSha256": "baa076aaaf31c7a7c7d8252edf0548bccc7a9dab75a5ca0618b21e2857b54de8"
   },
   "workstreamD09_crossSchoolGoldenEvidenceCorpus": {
     "status": "INERT",
@@ -4284,7 +4284,7 @@
           "inputKind": "SYNTHETIC_ANONYMIZED",
           "abstractEnumerationSeparated": true
         },
-        "structuralNote": "Clean Tu Phu Trieu Vien establishment without KDKK breaker.",
+        "structuralNote": "Clean Tu Phu Dong Cung establishment without KDKK breaker.",
         "liveSnapshot": {
           "input": {
             "day": 25,
@@ -4450,7 +4450,7 @@
           "inputKind": "SYNTHETIC_ANONYMIZED",
           "abstractEnumerationSeparated": true
         },
-        "structuralNote": "True NIGHT Ty-hour breaker for Nhat Xuat Loi Mon.",
+        "structuralNote": "True NIGHT Ty-hour breaker for Nhat Chieu Loi Mon.",
         "liveSnapshot": {
           "input": {
             "day": 25,
@@ -4534,7 +4534,7 @@
           "inputKind": "SYNTHETIC_ANONYMIZED",
           "abstractEnumerationSeparated": true
         },
-        "structuralNote": "Canh 4-way Khoa/Ky split + classical Thin vs modern Mao major period divergence at age 16.",
+        "structuralNote": "Canh Ngọ (Menh Dan, Cuc 5) 4-way Khoa/Ky split + classical Thin vs modern Mao major period divergence at age 16.",
         "liveSnapshot": {
           "input": {
             "day": 15,
@@ -4813,7 +4813,7 @@
         }
       }
     ],
-    "proofReceiptSha256": "e052443d181babe6f751cca15edf30c72ee224dd6cba1d209df4a2198eec03e8"
+    "proofReceiptSha256": "c5dee07bde85ca74a1e2fbbfb4f9e8f8357735eb37a78dc6fcd79e49202a2184"
   },
   "workstreamD10_rollingIndependentReviewStatus": {
     "status": "INERT",
@@ -4920,5 +4920,5 @@
     ],
     "proofReceiptSha256": "ca27a79b55c7989b525b92a36a7572c8933b5db84a806b4926988d0943663121"
   },
-  "packageSha256": "aacbb753ae2df942ca22dfec2d4c80a36d75d54bc71c5398964ccc5ac2210169"
+  "packageSha256": "d00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b"
 }

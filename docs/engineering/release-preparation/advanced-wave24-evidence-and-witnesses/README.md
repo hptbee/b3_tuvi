@@ -3,7 +3,7 @@
 - **Workstream:** `[Anti2][SchoolEvidence]` Wave 24 Workstream D (`D01–D10`, `P1`)
 - **Pinned Base SHA:** `28f083d383a003682edf5632090edb47705f8b92`
 - **Canonical Package:** [wave24-advanced-evidence-and-witnesses.v1.json](./wave24-advanced-evidence-and-witnesses.v1.json)
-- **Pinned `packageSha256`:** `aacbb753ae2df942ca22dfec2d4c80a36d75d54bc71c5398964ccc5ac2210169`
+- **Pinned `packageSha256`:** `d00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b`
 - **Audit Reports:**
   - [FORMATION_AND_SCHOOL_EVIDENCE_AUDIT.md](./FORMATION_AND_SCHOOL_EVIDENCE_AUDIT.md) (`D01–D05`, `D10`)
   - [SEVEN_AXIS_AND_GOLDEN_WITNESSES.md](./SEVEN_AXIS_AND_GOLDEN_WITNESSES.md) (`D06–D09`)
