@@ -23,7 +23,7 @@ import {
   D7_WAVE2_BOUNDARY_LOCKS,
   d7ConventionAdoption,
 } from '../../src/knowledge/semantics/domainContracts/d7Temporal.js';
-import { castLocalChart, chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import {
   TEMPORAL_CONVENTIONS,
   TEMPORAL_PRESENTATION,

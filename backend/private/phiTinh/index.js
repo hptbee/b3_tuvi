@@ -107,4 +107,46 @@ export {
     MULTI_PLATE_SCHOOL_IDS,
     MULTI_PLATE_GOVERNANCE_LOCKS,
     evaluateMultiPlatePhiTinhInteractions,
+    evaluateMultiPlatePhiTinhInteractionsWithContext,
 } from './multiPlateInteractions.js';
+
+export { chartDigestLocal } from './chartDigestLocal.js';
+
+export {
+    WANLI_1607_COMPARISON_SCHEMA,
+    WANLI_1607_DISPOSITION_COUNTS,
+    WANLI_1607_GOVERNANCE_LOCKS,
+    WANLI_1607_PACKAGE_SHA256,
+    WANLI_1607_SOURCE_ID,
+    WANLI_1607_UPSTREAM_SCHEMA,
+    compareChartAgainstWanli1607Provenance,
+    computeWanli1607StarAndMenhPositions,
+    inspectWanli1607HistoricalMatrix,
+    loadWanli1607ComparisonCorpus,
+    lookupWanli1607RecordByCell,
+} from './wanli1607HistoricalComparison.js';
+
+export {
+    NHI_HOP_BRANCH_PARTNERS,
+    SONG_LOC_SONG_KY_CONTRACT_ID,
+    SONG_LOC_SONG_KY_GOVERNANCE_LOCKS,
+    SONG_LOC_SONG_KY_SCHEMA,
+    evaluateNatalStaticSongLocAndKyAntecedents,
+    evaluateSongLocAndSongKyContract,
+} from './songLocAndSongKyContracts.js';
+
+export {
+    D3_OWNER_DECISION_OPTIONS_4,
+    NAM_BAC_DAU_STAR_CLASSIFICATION,
+    NHAT_LUC_VS_KHI_SO_VI_12,
+    TEMPORAL_WPQ_CONTRACT_ID,
+    TEMPORAL_WPQ_GOVERNANCE_LOCKS,
+    TEMPORAL_WPQ_SCHEMA,
+    UNATTESTED_FOLK_TU_HOA_SWAPS,
+    WPQ_PREDICATE_CONTRACT_REGISTRY,
+    auditUnattestedFolkTuHoaVariants,
+    evaluateAllWpqTemporalPredicates,
+    evaluateClassicalFiveYearNamBacDauSplit,
+    evaluateDauQuanAndLeapBoundaryContract,
+    inspectWpqTemporalContractMapping,
+} from './temporalWpqContracts.js';

@@ -11,15 +11,15 @@
 
 import { types } from 'node:util';
 import { DIA_CHI, THIEN_CAN } from '../../src/engine/constants.js';
-import { castLocalChart } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
-import { chartDigest } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { TU_HOA_SLOTS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { resolvePalaceStems } from './palaceStemsAndLaiNhan.js';
 import { PHI_TINH_MODES, buildPhiHoaGraph } from './flyingAndGraph.js';
 import {
-    evaluateDaiVanAndTrangSinhProfile,
-    evaluateTieuVanAndLuuTinhOverlay,
+    createTemporalEvalContext,
+    evaluateDaiVanAndTrangSinhProfileWithContext,
+    evaluateTieuVanAndLuuTinhOverlayWithContext,
     opposite17,
 } from './temporalAndThreePlate.js';
 import { EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
@@ -526,10 +526,16 @@ function computeSongKyOverlaps(natalPlate, daiVanPlate, luuNienPlate, anchors, p
         if (eA.status === 'RESOLVED' && eB.status === 'RESOLVED' && eA.targetBranchId === eB.targetBranchId) {
             overlaps.push({
                 overlapType: 'TRUNG_DIEP_HOA_KY',
+                periodKey: `${pA}+${pB}`,
                 plates: [pA, pB],
                 ...branchInfo(eA.targetBranchId),
                 stars: [eA.starId, eB.starId],
+                carrierRelation:
+                    eA.starId === eB.starId ? 'DUPLICATE_CARRIER_SAME_STAR' : 'DISTINCT_CARRIERS_CO_LOCATED',
+                edgeOrientation: 'SAME_PALACE',
                 relation: 'SAME_PALACE_CO_LANDING',
+                sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+                gatingContracts: ['D-3', 'D-7'],
             });
         }
     }
@@ -541,12 +547,19 @@ function computeSongKyOverlaps(natalPlate, daiVanPlate, luuNienPlate, anchors, p
         && nKy.targetBranchId === dvKy.targetBranchId
         && dvKy.targetBranchId === lnKy.targetBranchId
     ) {
+        const distinctKyCarriers = new Set([nKy.starId, dvKy.starId, lnKy.starId]);
         overlaps.push({
             overlapType: 'TRUNG_DIEP_HOA_KY',
+            periodKey: 'NATAL+DAI_VAN+LUU_NIEN',
             plates: ['NATAL', 'DAI_VAN', 'LUU_NIEN'],
             ...branchInfo(nKy.targetBranchId),
             stars: [nKy.starId, dvKy.starId, lnKy.starId],
+            carrierRelation:
+                distinctKyCarriers.size === 1 ? 'DUPLICATE_CARRIER_SAME_STAR' : 'DISTINCT_CARRIERS_CO_LOCATED',
+            edgeOrientation: 'SAME_PALACE',
             relation: 'TRIPLE_PLATE_CO_LANDING',
+            sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+            gatingContracts: ['D-3', 'D-7'],
         });
     }
 
@@ -556,6 +569,7 @@ function computeSongKyOverlaps(natalPlate, daiVanPlate, luuNienPlate, anchors, p
         if (opposite17(edge.targetBranchId) === targetBranchId) {
             overlaps.push({
                 overlapType,
+                periodKey: `${sourcePlate}->${targetLabel}`,
                 plates: [sourcePlate],
                 sourceBranchId: edge.targetBranchId,
                 sourceBranchName: edge.targetBranchName,
@@ -563,7 +577,11 @@ function computeSongKyOverlaps(natalPlate, daiVanPlate, luuNienPlate, anchors, p
                 clashedTargetLabel: targetLabel,
                 ...branchInfo(targetBranchId),
                 stars: [edge.starId],
+                carrierRelation: 'SINGLE_PLATE_OPPOSITE_CLASH',
+                edgeOrientation: 'OPPOSITE_1_7_AXIS',
                 relation: 'OPPOSITE_1_7_CLASH',
+                sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+                gatingContracts: ['D-3', 'D-7'],
             });
         }
     };
@@ -604,21 +622,34 @@ function computeSongLocOverlaps(natalPlate, daiVanPlate, luuNienPlate, palaceByB
         if (eA.targetBranchId === eB.targetBranchId) {
             overlaps.push({
                 overlapType: 'TRUNG_DIEP_HOA_LOC',
+                periodKey: `${pA}+${pB}`,
                 plates: [pA, pB],
                 ...branchInfo(eA.targetBranchId),
                 stars: [eA.starId, eB.starId],
+                carrierRelation:
+                    eA.starId === eB.starId ? 'DUPLICATE_CARRIER_SAME_STAR' : 'DISTINCT_CARRIERS_CO_LOCATED',
+                edgeOrientation: 'SAME_PALACE',
                 relation: 'SAME_PALACE_CONVERGENCE',
+                classicalStaticSongLocConflated: false,
+                sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+                gatingContracts: ['D-3', 'D-7'],
             });
         } else if (opposite17(eA.targetBranchId) === eB.targetBranchId) {
             overlaps.push({
                 overlapType: 'DOI_CUNG_SONG_LOC',
+                periodKey: `${pA}+${pB}`,
                 plates: [pA, pB],
                 branchAId: eA.targetBranchId,
                 branchAName: eA.targetBranchName,
                 branchBId: eB.targetBranchId,
                 branchBName: eB.targetBranchName,
                 stars: [eA.starId, eB.starId],
+                carrierRelation: 'DISTINCT_CARRIERS_OPPOSITE_1_7',
+                edgeOrientation: 'OPPOSITE_1_7_AXIS',
                 relation: 'OPPOSITE_1_7_CONVERGENCE',
+                classicalStaticSongLocConflated: false,
+                sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+                gatingContracts: ['D-3', 'D-7'],
             });
         }
     }
@@ -630,19 +661,27 @@ function computeSongLocOverlaps(natalPlate, daiVanPlate, luuNienPlate, palaceByB
         && nLoc.targetBranchId === dvLoc.targetBranchId
         && dvLoc.targetBranchId === lnLoc.targetBranchId
     ) {
+        const distinctLocCarriers = new Set([nLoc.starId, dvLoc.starId, lnLoc.starId]);
         overlaps.push({
             overlapType: 'TRUNG_DIEP_HOA_LOC',
+            periodKey: 'NATAL+DAI_VAN+LUU_NIEN',
             plates: ['NATAL', 'DAI_VAN', 'LUU_NIEN'],
             ...branchInfo(nLoc.targetBranchId),
             stars: [nLoc.starId, dvLoc.starId, lnLoc.starId],
+            carrierRelation:
+                distinctLocCarriers.size === 1 ? 'DUPLICATE_CARRIER_SAME_STAR' : 'DISTINCT_CARRIERS_CO_LOCATED',
+            edgeOrientation: 'SAME_PALACE',
             relation: 'TRIPLE_PLATE_CONVERGENCE',
+            classicalStaticSongLocConflated: false,
+            sourceStratum: 'POST_MING_MULTI_PLATE_SCHOOL_TRANSMISSION',
+            gatingContracts: ['D-3', 'D-7'],
         });
     }
 
     return overlaps;
 }
 
-function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate) {
+function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate, anchors) {
     // Collect Natal Tự Hóa events indexed by source palace branchId.
     const natalTuHoaByBranch = new Map();
     if (phiHoaGraph?.ok && Array.isArray(phiHoaGraph.edges)) {
@@ -665,19 +704,28 @@ function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate) {
 
     const chains = [];
     const temporalPlates = [
-        { plateName: 'DAI_VAN', plate: daiVanPlate },
-        { plateName: 'LUU_NIEN', plate: luuNienPlate },
+        { plateName: 'DAI_VAN', plate: daiVanPlate, originBranchId: anchors.daiVanBranchId },
+        { plateName: 'LUU_NIEN', plate: luuNienPlate, originBranchId: anchors.luuNienBranchId },
     ];
 
-    for (const { plateName, plate } of temporalPlates) {
+    for (const { plateName, plate, originBranchId } of temporalPlates) {
         for (const slot of TU_HOA_SLOTS) {
             const edge = plate.slots[slot];
             if (edge.status !== 'RESOLVED' || edge.targetBranchId === null) continue;
             const natalEvents = natalTuHoaByBranch.get(edge.targetBranchId);
             if (!natalEvents || natalEvents.length === 0) continue;
 
+            const triggerSelfEdge = edge.targetBranchId === originBranchId;
+            const triggerOppositeEdge = opposite17(originBranchId) === edge.targetBranchId;
+            const triggerEdgeOrientation = triggerSelfEdge
+                ? 'SELF_LY_TAM_FROM_PERIOD_ANCHOR'
+                : triggerOppositeEdge
+                  ? 'OPPOSITE_1_7_HUONG_TAM_FROM_PERIOD_ANCHOR'
+                  : 'CROSS_PALACE_FROM_PERIOD_ANCHOR';
+
             chains.push({
                 triggerPlate: plateName,
+                triggerOriginBranchId: originBranchId,
                 triggerStem: plate.stemName,
                 triggerHoaSlot: slot,
                 triggerHoaType: edge.hoaType,
@@ -685,6 +733,10 @@ function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate) {
                 targetBranchId: edge.targetBranchId,
                 targetBranchName: edge.targetBranchName,
                 targetFunctionId: edge.targetFunctionId,
+                triggerSelfEdge,
+                triggerOppositeEdge,
+                triggerEdgeOrientation,
+                natalTuHoaOrientations: uniqueSorted(natalEvents.map((ev) => ev.tuHoaAxis)),
                 chainType: `${edge.hoaType}_TRIGGERS_NATAL_TU_HOA`,
                 natalTuHoaEvents: natalEvents,
             });
@@ -694,6 +746,64 @@ function computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate) {
     return {
         natalTuHoaPalaceCount: natalTuHoaByBranch.size,
         chains,
+    };
+}
+
+function summarizeUnresolvedPlateOutcomes(natalPlate, daiVanPlate, luuNienPlate) {
+    const unresolvedSlots = [];
+    for (const [plateKey, plateObj] of [
+        ['natal', natalPlate],
+        ['daiVan', daiVanPlate],
+        ['luuNien', luuNienPlate],
+    ]) {
+        for (const slot of TU_HOA_SLOTS) {
+            const cell = plateObj.slots[slot];
+            if (cell.status !== 'RESOLVED') {
+                unresolvedSlots.push({
+                    plateKey,
+                    plate: cell.plate,
+                    stemName: cell.stemName,
+                    slot,
+                    status: cell.status,
+                    reasonCode: cell.reasonCode,
+                });
+            }
+        }
+    }
+    return {
+        hasUnresolvedSlots: unresolvedSlots.length > 0,
+        totalUnresolvedSlots: unresolvedSlots.length,
+        unresolvedByPlate: {
+            natal: natalPlate.unresolvedSlotCount,
+            daiVan: daiVanPlate.unresolvedSlotCount,
+            luuNien: luuNienPlate.unresolvedSlotCount,
+        },
+        unresolvedSlots,
+    };
+}
+
+function summarizeDistinctPeriods(stemsAndAnchors) {
+    const repeatedPeriodStems = [];
+    if (stemsAndAnchors.natalStemName === stemsAndAnchors.daiVanStemName) {
+        repeatedPeriodStems.push('NATAL+DAI_VAN');
+    }
+    if (stemsAndAnchors.natalStemName === stemsAndAnchors.luuNienStemName) {
+        repeatedPeriodStems.push('NATAL+LUU_NIEN');
+    }
+    if (stemsAndAnchors.daiVanStemName === stemsAndAnchors.luuNienStemName) {
+        repeatedPeriodStems.push('DAI_VAN+LUU_NIEN');
+    }
+    const distinctStems = new Set([
+        stemsAndAnchors.natalStemName,
+        stemsAndAnchors.daiVanStemName,
+        stemsAndAnchors.luuNienStemName,
+    ]);
+    return {
+        natalStemName: stemsAndAnchors.natalStemName,
+        daiVanStemName: stemsAndAnchors.daiVanStemName,
+        luuNienStemName: stemsAndAnchors.luuNienStemName,
+        distinctPeriodStemCount: distinctStems.size,
+        repeatedPeriodStems,
     };
 }
 
@@ -739,7 +849,9 @@ function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOver
         luuNienPlate,
         starIndex.palaceByBranch,
     );
-    const tuHoaRes = computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate);
+    const tuHoaRes = computeTuHoaTriggerChains(phiHoaGraph, daiVanPlate, luuNienPlate, stemsAndAnchors);
+    const unresolvedOutcomeSummary = summarizeUnresolvedPlateOutcomes(natalPlate, daiVanPlate, luuNienPlate);
+    const distinctPeriodSummary = summarizeDistinctPeriods(stemsAndAnchors);
 
     return {
         schoolId,
@@ -747,6 +859,8 @@ function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOver
         graphMode: mode,
         phiHoaGraphOk: Boolean(phiHoaGraph?.ok),
         natalTuHoaPalaceCount: tuHoaRes.natalTuHoaPalaceCount,
+        distinctPeriodSummary,
+        unresolvedOutcomeSummary,
         plates: {
             natal: natalPlate,
             daiVan: daiVanPlate,
@@ -765,6 +879,22 @@ function evaluateForSchool(schoolId, chart, starIndex, stemsAndAnchors, modeOver
  */
 export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput, rawOptions = {}) {
     if (arguments.length > 3) {
+        return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
+    }
+    return evaluateMultiPlatePhiTinhInteractionsWithContext(rawChart, rawTemporalInput, rawOptions, undefined);
+}
+
+/**
+ * Call-scoped context-reusing variant of `evaluateMultiPlatePhiTinhInteractions` (#983).
+ * Shares validated natal cast and viewDate conversion via `TemporalEvalContext` with zero global mutable cache.
+ */
+export function evaluateMultiPlatePhiTinhInteractionsWithContext(
+    rawChart,
+    rawTemporalInput,
+    rawOptions = {},
+    ctxHandle = undefined,
+) {
+    if (arguments.length > 4) {
         return buildBlockedResult('EXTRA_ARGUMENTS_FORBIDDEN');
     }
 
@@ -799,8 +929,17 @@ export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput
         return buildBlockedResult(palaceStemsRes.reasonCode ?? 'PALACE_STEMS_RESOLUTION_FAILED');
     }
 
+    const evalCtx =
+        ctxHandle
+        ?? createTemporalEvalContext({
+            input: birthInput,
+            chart,
+            digest: chartDigest(chart),
+            viewDate,
+        });
+
     // 2. Resolve Lưu Niên overlay for `viewDate` (also provides canonical `nominalAge`).
-    const luuNienRes = evaluateTieuVanAndLuuTinhOverlay(birthInput, viewDate);
+    const luuNienRes = evaluateTieuVanAndLuuTinhOverlayWithContext(birthInput, viewDate, undefined, evalCtx);
     if (!luuNienRes.ok) {
         return buildBlockedResult(luuNienRes.reasonCode ?? 'LUU_NIEN_OVERLAY_FAILED');
     }
@@ -831,8 +970,8 @@ export function evaluateMultiPlatePhiTinhInteractions(rawChart, rawTemporalInput
         return buildBlockedResult('NOMINAL_AGE_VIEW_DATE_MISMATCH');
     }
 
-    // 3. Resolve Đại Vận profile for `nominalAge`.
-    const daiVanRes = evaluateDaiVanAndTrangSinhProfile(birthInput, { nominalAge });
+    // 3. Resolve Đại Vận profile for `nominalAge` reusing the same call-scoped temporal context.
+    const daiVanRes = evaluateDaiVanAndTrangSinhProfileWithContext(birthInput, { nominalAge }, evalCtx);
     if (!daiVanRes.ok) {
         return buildBlockedResult(daiVanRes.reasonCode ?? 'DAI_VAN_PROFILE_FAILED');
     }

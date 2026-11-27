@@ -1,0 +1,629 @@
+{
+  "schema": "b3.wave24.anti3.phitinh-tuhoa-temporal-audit/1",
+  "cohort": "[Anti3][PhiTinh][Temporal]",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "d3NonNatalActivated": false,
+    "d7TemporalActivated": false,
+    "namPhaiCastRulesUnchanged": true,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "netting": false,
+    "proseAllowed": false
+  },
+  "allChecksPassed": true,
+  "upstreamAndPackagingPins": {
+    "passed": true,
+    "checks": {
+      "wave23HandoffShaMatches": true,
+      "wave23D02ProofShaMatches": true,
+      "wave22School44ShaMatches": true,
+      "wave22M3bShaMatches": true,
+      "tuHoaMapUnchanged": true,
+      "profilesV1Unchanged": true,
+      "phiTinhDecoupledFromPreviewAjv": true
+    },
+    "wave23PackageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+    "wave23D02ProofReceiptSha256": "5567dcca05f74f5bd631c202473f357a26cc3b68cae38c2d74554f61a8674c6d",
+    "wave22School44PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1",
+    "wave22M3bPackageSha256": "42def6b6e8f6d4ae9fc4de87bb3452db4b473bb1d2bb04af89de4cbf8ed03d5d",
+    "tuHoaMapLfSha256": "9701e02c33471ecccdc60b070e6a419b172e9e86928151230fe92979fcbc7494",
+    "profilesV1LfSha256": "b6688669eaa12d6bef8a4f0b3f50ee6194302bf1c2913300a9693f7c6da75ac8",
+    "d3ProfileSetSha256": "c7e0aaed7c45a8c13f3e06676a0cd68836efdce52953e88458ba4df9182ea2ea",
+    "phiTinhModuleCount": 11,
+    "previewEvaluateImportCount": 0,
+    "ajvDirectImportCount": 0
+  },
+  "workstreamD": {
+    "passed": true,
+    "items": {
+      "D01": {
+        "passed": true,
+        "exactCellMatches400": 400,
+        "attestedCellsCount": 381,
+        "unresolvedCellsCount": 19,
+        "consensusStems": [
+          "Giáp",
+          "Ất",
+          "Bính",
+          "Đinh",
+          "Kỷ"
+        ],
+        "disputedStems": [
+          "Mậu",
+          "Canh",
+          "Tân",
+          "Nhâm",
+          "Quý"
+        ],
+        "matrixSha256": "9dafec3fcaf1e2af57bdda2a54d40f03a8292ccdbac4204d3f26803925d623eb"
+      },
+      "D02": {
+        "passed": true,
+        "disputedCellsB3D3": [
+          "Canh:hoa_khoa",
+          "Canh:hoa_ky",
+          "Tân:hoa_quyen",
+          "Nhâm:hoa_khoa"
+        ],
+        "disputedCellsExtended6": [
+          "Mậu:hoa_khoa",
+          "Canh:hoa_khoa",
+          "Canh:hoa_ky",
+          "Tân:hoa_quyen",
+          "Nhâm:hoa_khoa",
+          "Quý:hoa_khoa"
+        ],
+        "unattestedFolkSwapsRejectedCount": 9,
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION"
+      },
+      "D03": {
+        "passed": true,
+        "partialProfileId": "bac-phai-kham-thien-attested-partial",
+        "attestedCellCount": 21,
+        "unresolvedCellCount": 19,
+        "sampleGraphResolvedEdges": 25,
+        "sampleGraphFailedClosedEdges": 23,
+        "unresolvedEdgesNeverFilledFromOtherProfile": true
+      },
+      "D04": {
+        "passed": true,
+        "ownerDecisionOptionsCount": 4,
+        "validConsensusOutcome": "MATCH",
+        "disputedCanhKhoaReason": "TU_HOA_PROFILE_DEPENDENT",
+        "unassignedCellReason": "TU_HOA_UNASSIGNED_CELL",
+        "nonNatalRefusedLayerCount": 11,
+        "forgedSpoofReason": "AUTHORITY_SPOOFING_FORBIDDEN"
+      },
+      "D05": {
+        "passed": true,
+        "upstreamPackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1",
+        "totalRecords": 44,
+        "dispositionCounts": {
+          "VERIFIED_EQUIVALENT": 0,
+          "CONDITIONAL_EQUIVALENCE": 6,
+          "SCHOOL_SPECIFIC": 0,
+          "NAME_COLLISION": 10,
+          "PLACEMENT_CONFLICT": 23,
+          "PALACE_SCOPE_CONFLICT": 5,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "conditionalEquivalenceAutoPromoted": false,
+        "namPhaiChartDigestImmutable": true
+      }
+    }
+  },
+  "workstreamE": {
+    "passed": true,
+    "items": {
+      "E01": {
+        "passed": true,
+        "edgeCount": 48,
+        "uniqueEdgeKeysCount": 48,
+        "uncertainCalendarGraphStatus": "UNRESOLVED"
+      },
+      "E02": {
+        "passed": true,
+        "totalStates": 120,
+        "tiSuuSelectedCount": 0,
+        "tanCollisionStates": 12,
+        "nhamCollisionStates": 12,
+        "selfOriginMenhCount": 10,
+        "fixedMenhBijections": 12
+      },
+      "E03": {
+        "passed": true,
+        "sampleLyTamCount": 5,
+        "sampleHuongTamCount": 2,
+        "lyTamEdgesValid": true,
+        "huongTamEdgesValid": true
+      },
+      "E04": {
+        "passed": true,
+        "classicalAndMultiPlateKeptSeparate": true,
+        "duplicatePathCount": 0
+      },
+      "E05": {
+        "passed": true,
+        "disputedStemNatalKyStatus": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+        "maxSingleNatalHoaKyCount": 1,
+        "multiPlateTemporalActivation": "BLOCKED_UNADOPTED"
+      },
+      "E06": {
+        "passed": true,
+        "maxHopsDefault": 12,
+        "selfLoopHopCount": 1,
+        "twoCycleHopCount": 2,
+        "ring12HopCount": 12,
+        "truncatedStatus": "TRUNCATED_MAX_HOPS",
+        "duplicateKyReasonCode": "DUPLICATE_OUTGOING_HOA_KY_EDGE",
+        "unresolvedSlotStatus": "UNRESOLVED"
+      },
+      "E07": {
+        "passed": true,
+        "directEqualsContextReuse": true,
+        "khamThienUnresolvedSlots": 7,
+        "repeatedStemDetectedOn2030": true
+      }
+    }
+  },
+  "workstreamF": {
+    "passed": true,
+    "wpq01To08Mapping": [
+      {
+        "specId": "WPQ-01",
+        "implementationStatus": "PARTIAL_PRIVATE_GATED",
+        "d7Status": "NOT_ADOPTED (DV-5_PARALLEL_NAMED_CANDIDATES)",
+        "boundProfileIds": [
+          "quanshu-classical-major-v1",
+          "iztro-pinned-menh-cuc-decadal",
+          "iztro-pinned-menh-cuc-decadal-stem",
+          "iztro-pinned-menh-cuc-decadal-mutagen"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-02",
+        "implementationStatus": "PRIVATE_GATED",
+        "d7Status": "NOT_ADOPTED (BLOCKED)",
+        "boundProfileIds": [
+          "iztro-pinned-age1-sex-triad",
+          "BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-03",
+        "implementationStatus": "PRIVATE_GATED",
+        "d7Status": "LN-1 NOT_ADOPTED (P7-T01 SCOPE_APPROVED_CONTRACT_PENDING); LN-3/LN-4 BLOCKED",
+        "boundProfileIds": [
+          "quanshu-ming-qing-year-branch-palace-v1",
+          "TRUNG_CHAU_THREE_PLATE_INERT_RESEARCH"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-04",
+        "implementationStatus": "PRIVATE_GATED",
+        "d7Status": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL UNRESOLVED",
+        "boundProfileIds": [
+          "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+          "quanshuAnnualThaiTue",
+          "t1NatalThaiTue",
+          "t1TieuHanAnchor",
+          "BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-05",
+        "implementationStatus": "PARTIAL_PRIVATE_GATED",
+        "d7Status": "BLOCKED / PROPOSED_ONLY (ANNUAL_THIEN_MA_T1)",
+        "boundProfileIds": [
+          "tan-bien-annual-ma-working-edition-v1",
+          "P7-C-T1-ANNUAL",
+          "BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-06",
+        "implementationStatus": "PARTIAL_PRIVATE_GATED",
+        "d7Status": "BLOCKED (STAR_MEMBERSHIP_AND_DUAL_STARS_UNRESOLVED)",
+        "boundProfileIds": [
+          "quanshu-classical-major-v1",
+          "iztro-pinned-menh-cuc-decadal",
+          "BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-07",
+        "implementationStatus": "PRIVATE_GATED",
+        "d7Status": "BLOCKED under MDC-D3/1#L-10 & MDC-D7/1#D7-LN1",
+        "boundProfileIds": [
+          "MDC-D3/1#L-10",
+          "MDC-D7/1#D7-LN1",
+          "TRUNG_CHAU_THREE_PLATE_INERT_RESEARCH",
+          "b3.private.phi-tinh-multi-plate-interactions/1"
+        ],
+        "silentSubstitutionAllowed": false
+      },
+      {
+        "specId": "WPQ-08",
+        "implementationStatus": "IMPLEMENTED_PRIVATE_INERT",
+        "d7Status": "CONVENTION_GATED (CALENDAR_V4_CERTAINTY_REQUIRED)",
+        "boundProfileIds": [
+          "b3-vietnamese-utc7/v1",
+          "quanshu-classical-major-v1",
+          "quanshu-ming-qing-year-branch-palace-v1"
+        ],
+        "silentSubstitutionAllowed": false
+      }
+    ],
+    "items": {
+      "F01": {
+        "passed": true,
+        "mappedPredicatesCount": 8,
+        "statusCounts": {
+          "PARTIAL_PRIVATE_GATED": 3,
+          "PRIVATE_GATED": 4,
+          "IMPLEMENTED_PRIVATE_INERT": 1
+        },
+        "silentSubstitutionAllowedAnywhere": false
+      },
+      "F02": {
+        "passed": true,
+        "startAgeDivergenceRows": 5,
+        "prePeriodReason": "before_first_period",
+        "postPeriodReason": "after_last_period",
+        "outOfBoundsAgeReason": "INVALID_NOMINAL_AGE",
+        "preBirthReason": "VIEW_DATE_BEFORE_BIRTH",
+        "wpq06FirstHalfWindow": "FIRST_5_YEARS_BAC_DAU_WINDOW",
+        "wpq06SecondHalfWindow": "LATTER_5_YEARS_NAM_DAU_WINDOW",
+        "wpq06KhamThienStatus": "EXCLUDED_BY_SCHOOL_DOCTRINE"
+      },
+      "F03": {
+        "passed": true,
+        "minorProfileId": "iztro-pinned-age1-sex-triad",
+        "ln2ConflationStatus": "BLOCKED",
+        "khamThienMinorStatus": "EXCLUDED_BY_SCHOOL_DOCTRINE"
+      },
+      "F04": {
+        "passed": true,
+        "luuThaiTueProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+        "alternatingYearNoStateLeak": true,
+        "p7T01EmphasisVerifiedYear": 2021
+      },
+      "F05": {
+        "passed": true,
+        "dauQuanBoundaryStatus": "INERT_NOT_ADOPTED",
+        "leapDay10ClassicalStatus": "BLOCKED",
+        "leapDay15ClassicalStatus": "SUPPORTED_WITH_CONVENTION",
+        "leapDay15NatalDauQuanBranchId": 7,
+        "leapDay15DauQuanMatchesNatal": true
+      },
+      "F06": {
+        "passed": true,
+        "calendarV4AmbiguousTuplesVerified": 4,
+        "monthUncertain1967Reason": "CALENDAR_CERTAINTY_NOT_COMPUTED",
+        "lateTiRolloverFlagged": true
+      },
+      "F07": {
+        "passed": true,
+        "d3DecadeRefusalReason": "TU_HOA_DECADAL_OUT_OF_SCOPE",
+        "trungChauStatus": "EVALUATED_INERT_WITHHELD",
+        "bacPhaiMultiPlateStatus": "EVALUATED_INERT_WITHHELD"
+      },
+      "F08": {
+        "passed": true,
+        "forgedD7Outcome": "NOT_ADOPTED",
+        "hostileTrapCount": 0
+      },
+      "F09": {
+        "passed": true,
+        "seededMatchesFreshOriginal": true,
+        "mutatedAlternatingMatchesFresh": true
+      }
+    }
+  },
+  "liveWitnesses17": {
+    "totalWitnesses": 17,
+    "passedCount": 17,
+    "passed": true,
+    "phiTinhAndLaiNhanWitnesses6": [
+      {
+        "role": "MAU_1988_NGOAI_CUC",
+        "stemName": "Mậu",
+        "laiNhanBranchId": 7,
+        "laiNhanFunctionId": "no_boc",
+        "partialResolvedEdges": 27,
+        "partialFailedClosedEdges": 21,
+        "khamThien18EdgesSha256": "fcbfcb5850ab2a6ddf6fc8d32d0be409d473336ff98c2f6ff3569bf7d6d0ce63",
+        "phiTinh93EdgesSha256": "c58e54827a6ec7c8d2da291e85ec52bd8adf30d1f19a312492aa526dd4799f7a",
+        "passed": true
+      },
+      {
+        "role": "CANH_1990_PHU_MAU",
+        "stemName": "Canh",
+        "laiNhanBranchId": 5,
+        "laiNhanFunctionId": "phu_mau",
+        "partialResolvedEdges": 25,
+        "partialFailedClosedEdges": 23,
+        "khamThien18EdgesSha256": "4307d2f32c878279d2a1b3e697a90393343aa100ba2868f2a172732a6e868792",
+        "phiTinh93EdgesSha256": "7433f38cdf2c9231c3a8765289cf2dfdba7e0b397e5ce78293ba9f5b87230189",
+        "passed": true
+      },
+      {
+        "role": "TAN_1991_COLLISION_RESOLVED",
+        "stemName": "Tân",
+        "laiNhanBranchId": 4,
+        "laiNhanFunctionId": "no_boc",
+        "partialResolvedEdges": 25,
+        "partialFailedClosedEdges": 23,
+        "khamThien18EdgesSha256": "cea031cb74b6514c1635807a04b53c0ced41e61aa1569dae6269f87bda7a80fa",
+        "phiTinh93EdgesSha256": "455be046bef451f8b0f7e68e97f5cf67b2a74ec83db64ffb6c864d451136ffd7",
+        "passed": true
+      },
+      {
+        "role": "NHAM_1992_NOI_CUC_TAI_BACH",
+        "stemName": "Nhâm",
+        "laiNhanBranchId": 3,
+        "laiNhanFunctionId": "tai_bach",
+        "partialResolvedEdges": 25,
+        "partialFailedClosedEdges": 23,
+        "khamThien18EdgesSha256": "8e2780e5cd0c26850743d9e025bfa925314b5866c2cc28c2c84af683d33e2a85",
+        "phiTinh93EdgesSha256": "0b151197ae8a95847fe17c20a678a837bdcdf795626f800c900591be29962060",
+        "passed": true
+      },
+      {
+        "role": "QUY_1993_TU_TUC",
+        "stemName": "Quý",
+        "laiNhanBranchId": 12,
+        "laiNhanFunctionId": "tu_tuc",
+        "partialResolvedEdges": 27,
+        "partialFailedClosedEdges": 21,
+        "khamThien18EdgesSha256": "84428b3f179152cb0e68003424e5b8daaf75a31a35b5be32021353d12a1003e7",
+        "phiTinh93EdgesSha256": "ccecd405e98c84b538dede062f16cf0cbedb64010d69ed4e48c745d4b85ccd07",
+        "passed": true
+      },
+      {
+        "role": "GIAP_1984_NOI_CUC_TU_LAP_MENH",
+        "stemName": "Quý",
+        "laiNhanBranchId": 12,
+        "laiNhanFunctionId": "menh",
+        "partialResolvedEdges": 27,
+        "partialFailedClosedEdges": 21,
+        "khamThien18EdgesSha256": "dc249d5721b58579424a56736c6f6a4a1f275d1dae5bf24bcb0deca1525f25da",
+        "phiTinh93EdgesSha256": "0e0c4451245a4359f11ea93bb60a36621a7c9f23a32f2508a586ed68e0413d25",
+        "passed": true
+      }
+    ],
+    "disputedStemD3AndGraphWitnesses5": [
+      {
+        "role": "MAU_1988",
+        "stemName": "Mậu",
+        "runtimeEdgesSha256": "c58e54827a6ec7c8d2da291e85ec52bd8adf30d1f19a312492aa526dd4799f7a",
+        "slotChecks": [
+          {
+            "slot": "hoa_loc",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_khoa",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_ky",
+            "observedOutcome": "MATCH",
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "role": "CANH_1990",
+        "stemName": "Canh",
+        "runtimeEdgesSha256": "7433f38cdf2c9231c3a8765289cf2dfdba7e0b397e5ce78293ba9f5b87230189",
+        "slotChecks": [
+          {
+            "slot": "hoa_loc",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_khoa",
+            "observedOutcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "matches": true
+          },
+          {
+            "slot": "hoa_ky",
+            "observedOutcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "role": "TAN_1991",
+        "stemName": "Tân",
+        "runtimeEdgesSha256": "455be046bef451f8b0f7e68e97f5cf67b2a74ec83db64ffb6c864d451136ffd7",
+        "slotChecks": [
+          {
+            "slot": "hoa_loc",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "observedOutcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "matches": true
+          },
+          {
+            "slot": "hoa_khoa",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_ky",
+            "observedOutcome": "MATCH",
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "role": "NHAM_1992",
+        "stemName": "Nhâm",
+        "runtimeEdgesSha256": "0b151197ae8a95847fe17c20a678a837bdcdf795626f800c900591be29962060",
+        "slotChecks": [
+          {
+            "slot": "hoa_loc",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_khoa",
+            "observedOutcome": "UNRESOLVED_TU_HOA_PROFILE_DEPENDENT",
+            "matches": true
+          },
+          {
+            "slot": "hoa_ky",
+            "observedOutcome": "MATCH",
+            "matches": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "role": "QUY_1993",
+        "stemName": "Quý",
+        "runtimeEdgesSha256": "ccecd405e98c84b538dede062f16cf0cbedb64010d69ed4e48c745d4b85ccd07",
+        "slotChecks": [
+          {
+            "slot": "hoa_loc",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_quyen",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_khoa",
+            "observedOutcome": "MATCH",
+            "matches": true
+          },
+          {
+            "slot": "hoa_ky",
+            "observedOutcome": "MATCH",
+            "matches": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "temporalAndGateWitnesses6": [
+      {
+        "role": "TEMP_MAU_1988_VIEW_2028",
+        "nominalAge": 41,
+        "classicalMajorStatus": "SUPPORTED_WITH_CONVENTION",
+        "classicalMajorBranch": "Tị",
+        "modernMajorBranch": "Thìn",
+        "modernMajorDecadeStem": "Bính",
+        "modernMinorBranch": "Dần",
+        "luuThaiTueBranch": "Thân",
+        "annualDauQuanBranchId": 10,
+        "passed": true
+      },
+      {
+        "role": "TEMP_CANH_1990_VIEW_2025",
+        "nominalAge": 36,
+        "classicalMajorStatus": "SUPPORTED_WITH_CONVENTION",
+        "classicalMajorBranch": "Mùi",
+        "modernMajorBranch": "Ngọ",
+        "modernMajorDecadeStem": "Nhâm",
+        "modernMinorBranch": "Mão",
+        "luuThaiTueBranch": "Tị",
+        "annualDauQuanBranchId": 5,
+        "passed": true
+      },
+      {
+        "role": "TEMP_TAN_1991_VIEW_2026",
+        "nominalAge": 36,
+        "classicalMajorStatus": "SUPPORTED_WITH_CONVENTION",
+        "classicalMajorBranch": "Dần",
+        "modernMajorBranch": "Sửu",
+        "modernMajorDecadeStem": "Tân",
+        "modernMinorBranch": "Dần",
+        "luuThaiTueBranch": "Ngọ",
+        "annualDauQuanBranchId": 11,
+        "passed": true
+      },
+      {
+        "role": "TEMP_NHAM_1992_VIEW_2027",
+        "nominalAge": 36,
+        "classicalMajorStatus": "SUPPORTED_WITH_CONVENTION",
+        "classicalMajorBranch": "Tuất",
+        "modernMajorBranch": "Dậu",
+        "modernMajorDecadeStem": "Kỷ",
+        "modernMinorBranch": "Dậu",
+        "luuThaiTueBranch": "Mùi",
+        "annualDauQuanBranchId": 4,
+        "passed": true
+      },
+      {
+        "role": "TEMP_QUY_1993_VIEW_2028",
+        "nominalAge": 36,
+        "classicalMajorStatus": "SUPPORTED_WITH_CONVENTION",
+        "classicalMajorBranch": "Ngọ",
+        "modernMajorBranch": "Tị",
+        "modernMajorDecadeStem": "Đinh",
+        "modernMinorBranch": "Thân",
+        "luuThaiTueBranch": "Thân",
+        "annualDauQuanBranchId": 9,
+        "passed": true
+      },
+      {
+        "role": "TEMP_LEAP_DAY10_1995_GATE",
+        "nominalAge": 31,
+        "classicalMajorStatus": "BLOCKED",
+        "classicalMajorBranch": null,
+        "modernMajorBranch": "Dần",
+        "modernMajorDecadeStem": "Mậu",
+        "modernMinorBranch": "Mùi",
+        "luuThaiTueBranch": "Tị",
+        "annualDauQuanBranchId": 4,
+        "passed": true
+      }
+    ]
+  },
+  "artifactSha256": "659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8"
+}
