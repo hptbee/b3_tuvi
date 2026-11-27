@@ -26,10 +26,11 @@ it('links actual primary resources and distinguishes their relevance from approv
   expect(screen.getByRole('complementary', { name: 'Trạng thái kiểm chứng' })).toHaveTextContent('chưa chứng minh đúng mọi trường phái');
 });
 
-it('keeps public Tu Vi prose gated while offering structured evidence and numerology entry', () => {
+it('explains conditional availability of released Tu Vi readings', () => {
   show(<LuanGiai />);
-  expect(screen.getByText(/Chưa có lời luận Tử Vi công khai đã được duyệt/)).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Mở lá số và chứng cứ' })).toHaveAttribute('href', '/la-so');
+  expect(screen.getByText(/Một số diễn giải đã phát hành/)).toHaveTextContent('hiển thị khi lá số đáp ứng các điều kiện áp dụng cho sao và cung');
+  expect(screen.getByText(/Một số diễn giải đã phát hành/)).toHaveTextContent('Khi chưa có diễn giải phù hợp, ứng dụng sẽ thông báo');
+  expect(screen.getByRole('link', { name: 'Mở lá số và diễn giải' })).toHaveAttribute('href', '/la-so');
   expect(screen.getByRole('link', { name: 'Mở báo cáo Thần số học' })).toHaveAttribute('href', '/than-so-hoc');
 });
 
