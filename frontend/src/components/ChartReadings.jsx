@@ -29,7 +29,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
  }):[];
  const focus=temporalFocus&&Object.hasOwn(PALACE_LABELS,temporalFocus.functionPalaceId)?temporalFocus:null;
  return <section className="panel evidence-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
-  <h2 ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
+  <h2 id="chart-readings-heading" ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
   {availablePalaces.length>0&&<nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
    {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
   </nav>}

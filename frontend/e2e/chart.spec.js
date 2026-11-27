@@ -125,18 +125,19 @@ test('mobile navigation separates the disciplines without page overflow', async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('skip link appears on keyboard focus and jumps past the chart to optional tools', async ({ page }) => {
+test('chart precedes readings and the keyboard skip link reaches those readings', async ({ page }) => {
   const loadedReadings = page.waitForResponse(response => response.url().endsWith('/api/released-interpretations/v3/chart'));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   await loadedReadings;
   const readings = page.getByRole('region', { name: 'Diễn giải theo cung', exact: true });
   await expect(readings.getByText('Đang tải diễn giải đã phát hành…')).toHaveCount(0);
-  // Palace reading controls now precede the chart; tab from their actual final visible control.
-  await readings.locator('button:visible, select:visible, summary:visible, a[href]:visible').last().focus();
+  const chart = page.locator('.chart-scroll');
+  expect(await chart.evaluate((node, panel) => Boolean(node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING), await readings.elementHandle())).toBe(true);
+  await page.getByRole('button', { name: 'Tải JSON' }).focus();
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Bỏ qua lá số' });
   await expect(skip).toBeFocused();
   expect(await skip.evaluate(link => link.getBoundingClientRect().width)).toBeGreaterThan(40);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.chart-more-tools > summary')).toBeFocused();
+  await expect(readings.getByRole('heading', { name: 'Diễn giải theo cung', exact: true })).toBeFocused();
 });

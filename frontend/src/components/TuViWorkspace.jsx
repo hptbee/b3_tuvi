@@ -53,13 +53,13 @@ function TuViWorkspace({ chartData, userInfo }) {
     <div className="chart-view">
       <ChartActions chartData={chartData} />
       <CalendarNotice calendar={chartData.calendar} />
-      <ChartReadings resource={chartReadings} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} onClearTimeFocus={() => onTimeFocus(null)} />
-      <ChartScroll skipTargetId="chart-more-tools">
+      <ChartScroll skipTargetId="chart-readings-heading">
         <TuViChart internalPreviewContext={__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' ? { chartData, userInfo } : undefined} lunarInfo={chartData.lunarInfo} tuviInfo={chartData.tuviInfo} normalizedChart={chartData.normalizedChart} userInfo={userInfo} calendar={chartData.calendar}
           contextualByPalace={contextualByPalace} releasedChartResource={chartReadings} analysis={analysis} analysisStatus={current.status} formations={formations} formationsStatus={formationsStatus} formation={formation} onClearFormation={() => onHighlight(null)}
           timeFocus={timeFocus} onClearTimeFocus={() => onTimeFocus(null)} onSelectionChange={onSelectionChange}
           onHighlightFormation={onHighlight} navigation={navigation?.chart === chartData ? navigation : null} />
       </ChartScroll>
+      <ChartReadings resource={chartReadings} temporalFocus={temporalPalace ? {...timeFocus,functionPalaceId:temporalPalace.functionId} : null} onClearTimeFocus={() => onTimeFocus(null)} />
     </div>
     <details className="chart-more-tools evidence-panel">
       <summary id="chart-more-tools">Khám phá thêm</summary>
