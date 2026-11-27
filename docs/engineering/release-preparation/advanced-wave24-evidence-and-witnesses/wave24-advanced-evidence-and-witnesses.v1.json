@@ -1,0 +1,4924 @@
+{
+  "schema": "b3.anti2.wave24-advanced-evidence-and-witnesses/1",
+  "wave": "wave24",
+  "cohort": "anti2-advanced-evidence-and-witnesses",
+  "workstreams": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10"
+  ],
+  "title": "Wave 24 Workstream D: Formation & School Evidence Audit, 7-Axis Synthesis Witnesses & Golden Corpus",
+  "sourceAnti": "Anti2",
+  "targetAntis": [
+    "Anti3",
+    "Anti1"
+  ],
+  "inspectedBaseSha": "28f083d383a003682edf5632090edb47705f8b92",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null
+  },
+  "overviewMetrics": {
+    "d01ActionableSpecsAuditedCount": 14,
+    "d01ValidatedAstCount": 42,
+    "d01PriorityDisputedCombosCount": 6,
+    "d02DiscriminatingWitnessesCount": 12,
+    "d03EvenThanOffsetsCount": 6,
+    "d04ProfilesAuditedCount": 10,
+    "d04DisputedStemsCount": 5,
+    "d04KhamThienAttestedCount": 21,
+    "d04KhamThienUnresolvedCount": 19,
+    "d05TemporalPredicatesCount": 8,
+    "d06D08NaturalGroupingsCount": 3,
+    "d06D08AxesCount": 7,
+    "d06D08RulesCount": 18,
+    "d06D08RuleBoundWitnessesCount": 18,
+    "d09CommittedGoldenCorpusCount": 106,
+    "d09Wave24RepresentativeCorpusCount": 15,
+    "d10OpenAnti3PrsCount": 0,
+    "claimedReleasedDelta": 0
+  },
+  "workstreamD01_formationEvidenceAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D01",
+    "title": "Wave 24 Formation Evidence Audit (14 Wave 23 Specs & Six Priority Disputed Combinations)",
+    "consumedBaselines": [
+      "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+      "docs/engineering/release-preparation/advanced-wave21-classical-dossiers/wave21-advanced-classical-dossiers.v1.json",
+      "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json"
+    ],
+    "actionableSpecsAuditedCount": 14,
+    "validatedAstCount": 42,
+    "executedW23WitnessCount": 30,
+    "priorityDisputedCombinations6": [
+      {
+        "combinationId": "combo_01",
+        "canonicalId": "A3-SPEC-WM22-01",
+        "formationTitle": "Tử Phủ Triều Viên",
+        "committedStateOnBaseSha": "FD-01 partial; absent from WF12/WF16",
+        "astAuditFinding": "Breaker AST omits hoa_tinh and linh_tinh. Because Loc Ton never shares TPTC with Kinh/Da (0/518,400) and Ta+Huu in Dan/Than TPTC fixes hourBranch in {3,5} (forcing Khong/Kiep outside TPTC), est + loc_ton + kdkk = 0/7 whereas est + loc_ton + hoa/linh = 5/7.",
+        "quantitativeProof": {
+          "estAndLocCount": 7,
+          "estAndLocWithKdkkCount": 0,
+          "estAndLocWithHlCount": 5
+        },
+        "anti3RequiredAction": "Add hoa_tinh and linh_tinh to combo_01 breaker AST and preserve non-erasing coexistence when Loc Ton + Tam Hoa co-occur with Linh/Hoa."
+      },
+      {
+        "combinationId": "combo_03",
+        "canonicalId": "A3-SPEC-WM22-02",
+        "formationTitle": "Quân Thần Khánh Hội",
+        "committedStateOnBaseSha": "FD-06 uses unapproved CONV-HOI-HOP-ZONE; absent from WF12/WF16",
+        "astAuditFinding": "Requires tam_phuong_tu_chinh vs tam_hop zone boundary and fail-closed D-3 gate on tu_hoa_on_star(hoa_ky); Van Xuong + Van Khuc acts as non-erasing coexistence stabilizer.",
+        "anti3RequiredAction": "Implement combo_03 under D-3 closed default without erasing Hoa Ky breaker."
+      },
+      {
+        "combinationId": "combo_09",
+        "canonicalId": "A3-SPEC-WM22-05",
+        "formationTitle": "Nguyệt Lãng Thiên Môn",
+        "committedStateOnBaseSha": "Absent from WF12/WF16; WF12-03 unlinked",
+        "astAuditFinding": "At Ty hour (hb=1), Dia Khong (12-0=12) and Dia Kiep (12+0=12) always occupy Menh Hoi. Scan across 1974-1995 yields 22/22 Ty-hour Thai Am at Hoi charts broken by Khong+Kiep (0 clean). Meanwhile DN_AGREE_STRICT rejects Hoi hour (22h) with DN_BOUNDARY_OPEN.",
+        "quantitativeProof": {
+          "tyHourMenhHoiThaiAmCount": 22,
+          "tyHourUnbrokenCount": 0
+        },
+        "anti3RequiredAction": "Record geometric impossibility under DN_AGREE_STRICT and await owner/domain convention decision on NIGHT hours."
+      },
+      {
+        "combinationId": "combo_10",
+        "canonicalId": "A3-SPEC-WM22-04",
+        "formationTitle": "Nhật Xuất Lôi Môn",
+        "committedStateOnBaseSha": "Absent from WF12/WF16; WF12-03 evaluates PHA_CACH_BROKEN on 1978-09-12 h=12 and lacks EXT-04 stem & sourceStarId",
+        "astAuditFinding": "Wave 23 breaker witness (hour=20 Tuat) hit DN_BOUNDARY_OPEN under DN_AGREE_STRICT; Wave 24 adds clean Ty-hour (hour=0) NIGHT breaker witness 1975-03-25.",
+        "anti3RequiredAction": "Implement WF12-03 EXT-04 stem and sourceStarId scoping plus explicit DAY/NIGHT boundary handling."
+      },
+      {
+        "combinationId": "combo_41",
+        "canonicalId": "A3-W16-COMBO41-SPLIT",
+        "formationTitle": "Mã Đầu Đới Tiễn (combo_41a Tu Mo vs combo_41b Ngo)",
+        "committedStateOnBaseSha": "WF16-05 bundles 41a and 41b and checks host-only dia_kiep/dia_khong/hoa_ky",
+        "astAuditFinding": "Committed WF16-05 procedural evaluator diverges from classical split: combo_41b requires Ngo + Kinh Duong + Binh/Mau stem + (Thien Dong or Tham Lang) in TPTC plus D-3 Hoa Ky breaker.",
+        "anti3RequiredAction": "Split WF16-05 into combo_41a and combo_41b evaluators matching Wave 23 split ASTs."
+      },
+      {
+        "combinationId": "combo_46",
+        "canonicalId": "A3-W16-COMBO46-PARITY",
+        "formationTitle": "Hỏa Linh Giáp Thân / Mệnh",
+        "committedStateOnBaseSha": "WF16-07 procedural check is target-only whereas astProfiles[0] breaker uses 12-palace TPTC disjunction",
+        "astAuditFinding": "CRITICAL ENGINE BUG: 49-AST-node disjunction passes validateTreeV3Ext (nodeCount=49<=64, maxDepth=3<=8) yet fails closed inside evaluateTreeV3Ext (evaluateExt.js:909) because guardSafePlainData(tree,{maxDepth:16,maxNodes:256}) counts 257>256 raw JSON nodes and emits UNRESOLVED(TREE_LIMIT_OR_SHAPE).",
+        "anti3RequiredAction": "Align guardSafePlainData node budget with 64-AST-node limit or rewrite combo_46 breaker using co_host_any_palace, and resolve TPTC vs target-only parity."
+      }
+    ],
+    "additionalEngineContractFindings": [
+      {
+        "findingId": "A3-BUG-REL-OFFSET-D3-BYPASS",
+        "specId": "A3-SPEC-WM22-07",
+        "combinationId": "combo_22",
+        "modulePath": "backend/private/formationsV3Ext/operatorsBasicExt.js",
+        "detail": "evaluateRelativeOffsetBranchLeaf reads chart.byStarId directly without checking d3TuHoaActive, allowing relative_offset_branch with hoa_loc to evaluate MATCH on 1975-03-14 h=22 while D-3 is inactive.",
+        "witnessInput": {
+          "day": 14,
+          "month": 3,
+          "year": 1975,
+          "hour": 22,
+          "gender": 1
+        },
+        "observedStatusOnWitness": "MATCH"
+      }
+    ],
+    "committedEvaluatorChecks": [
+      {
+        "evaluatorId": "WF12-03",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 12,
+          "month": 9,
+          "year": 1978,
+          "hour": 12,
+          "gender": 1
+        },
+        "state": "PHA_CACH_BROKEN",
+        "reasonCodes": []
+      },
+      {
+        "evaluatorId": "WF16-05",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 1,
+          "month": 1,
+          "year": 1974,
+          "hour": 0,
+          "gender": 1
+        },
+        "state": "DAC_CACH",
+        "reasonCodes": [
+          "CROSS_SCHOOL_DISAGREEMENT_PRESERVED"
+        ]
+      },
+      {
+        "evaluatorId": "WF16-05",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 12,
+          "month": 5,
+          "year": 1976,
+          "hour": 22,
+          "gender": 1
+        },
+        "state": "DAC_CACH",
+        "reasonCodes": [
+          "CROSS_SCHOOL_DISAGREEMENT_PRESERVED"
+        ]
+      },
+      {
+        "evaluatorId": "WF16-05",
+        "schoolProfile": "NAM_PHAI_W1",
+        "input": {
+          "day": 12,
+          "month": 5,
+          "year": 1976,
+          "hour": 22,
+          "gender": 1
+        },
+        "state": "KHONG_THANH_CACH",
+        "reasonCodes": [
+          "CROSS_SCHOOL_DISAGREEMENT_PRESERVED"
+        ]
+      },
+      {
+        "evaluatorId": "WF16-07",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 1,
+          "month": 1,
+          "year": 1974,
+          "hour": 20,
+          "gender": 1
+        },
+        "state": "DAC_CACH",
+        "reasonCodes": [
+          "CROSS_SCHOOL_DISAGREEMENT_PRESERVED"
+        ]
+      },
+      {
+        "evaluatorId": "WF16-07",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 1,
+          "month": 4,
+          "year": 1976,
+          "hour": 4,
+          "gender": 1
+        },
+        "state": "PHA_CACH",
+        "reasonCodes": [
+          "CROSS_SCHOOL_DISAGREEMENT_PRESERVED"
+        ]
+      },
+      {
+        "evaluatorId": "WF16-07",
+        "schoolProfile": "TRUNG_CHAU_COMPARATIVE",
+        "input": {
+          "day": 1,
+          "month": 1,
+          "year": 1974,
+          "hour": 0,
+          "gender": 1
+        },
+        "state": "KHONG_THANH_CACH",
+        "reasonCodes": []
+      }
+    ],
+    "w23SpecAuditRecords": [
+      {
+        "canonicalId": "A3-SPEC-WM22-01",
+        "wm22Ref": "WM22-01",
+        "combinationId": "combo_01",
+        "formationTitle": "Tử Phủ Đồng Cung (TPTC Tả Hữu Establishment vs Sát-Kiếp Break vs Lộc-Hóa Restoration)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 7,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 17,
+              "month": 1,
+              "year": 1977,
+              "hour": 8,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 17,
+              "month": 1,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "restoration_witness",
+            "input": {
+              "name": "",
+              "day": 2,
+              "month": 5,
+              "year": 1974,
+              "hour": 6,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "UNRESOLVED"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-02",
+        "wm22Ref": "WM22-02",
+        "combinationId": "combo_03",
+        "formationTitle": "Cơ Nguyệt Đồng Lương (TPTC Establishment, Hóa Kỵ + Sát Breaking, & Xương Khúc Stabilization)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 3,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 23,
+              "month": 1,
+              "year": 1974,
+              "hour": 4,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 12,
+              "month": 3,
+              "year": 1975,
+              "hour": 8,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-03",
+        "wm22Ref": "WM22-03",
+        "combinationId": "combo_13 / combo_14",
+        "formationTitle": "Hỏa/Linh Tham Tứ Mộ Biến Cách (Sole Major Tham Lang vs Kình/Đà/Không/Kiếp Reversion)",
+        "gapClassification": "DUPLICATED",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 6,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "transformation_witness",
+            "input": {
+              "name": "",
+              "day": 3,
+              "month": 11,
+              "year": 1979,
+              "hour": 0,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 28,
+              "month": 9,
+              "year": 1975,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-04",
+        "wm22Ref": "WM22-04",
+        "combinationId": "combo_10",
+        "formationTitle": "Nhật Chiếu Lôi Môn (Thái Dương @ Mão + Day Birth vs Night/Kỵ Breaking)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_time"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 6,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_time",
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 5,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_stem"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 12,
+              "month": 9,
+              "year": 1978,
+              "hour": 12,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 2,
+              "month": 1,
+              "year": 1974,
+              "hour": 20,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "UNRESOLVED",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-05",
+        "wm22Ref": "WM22-05",
+        "combinationId": "combo_09",
+        "formationTitle": "Nguyệt Lãng Thiên Môn (Thái Âm @ Hợi + Night Birth vs Địa Không/Kiếp/Kỵ Break)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_time",
+              "sole_major"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 6,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major",
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_stem",
+              "sole_major"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 15,
+              "month": 11,
+              "year": 1990,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "UNRESOLVED",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 23,
+              "month": 3,
+              "year": 1974,
+              "hour": 8,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "UNRESOLVED",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-06",
+        "wm22Ref": "WM22-06",
+        "combinationId": "combo_15",
+        "formationTitle": "Thạch Trung Ẩn Ngọc (Cự Môn Sole Major @ Tý/Ngọ + Stem/Hóa Carving vs Bính/Mậu/Kỵ Break)",
+        "gapClassification": "IMPLEMENTED",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 8,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_stem",
+              "sole_major",
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 6,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_stem",
+              "sole_major",
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 12,
+              "month": 5,
+              "year": 1981,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "UNRESOLVED",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 7,
+              "month": 5,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-07",
+        "wm22Ref": "WM22-07",
+        "combinationId": "combo_22",
+        "formationTitle": "Thiên Tướng Flank Duality (Directed EXT-07 -1/+1: Tài Ấm Giáp Ấn vs Hình Kỵ Giáp Ấn)",
+        "gapClassification": "DUPLICATED",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 7,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "relative_offset_branch"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "relative_offset_branch"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "relative_offset_branch"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 14,
+              "month": 3,
+              "year": 1975,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 20,
+              "month": 5,
+              "year": 1977,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-08",
+        "wm22Ref": "WM22-08",
+        "combinationId": "combo_18 + combo_25",
+        "formationTitle": "Khoa Minh Lộc Ám (Nhị Hợp) vs Lộc Phùng Xung Phá (Non-Netting Coexistence)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 7,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 7,
+              "month": 1,
+              "year": 1974,
+              "hour": 0,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "UNRESOLVED",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "UNRESOLVED"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 28,
+              "month": 3,
+              "year": 1974,
+              "hour": 20,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "UNRESOLVED"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-09",
+        "wm22Ref": "WM22-09",
+        "combinationId": "combo_11 (Thất Sát Triều Đẩu) / combo_04 (WF12-02)",
+        "formationTitle": "Thất Sát Triều Đẩu (Sole Major @ Dần/Thân/Tý/Ngọ, Lục Sát Break, & W1 E:101 Tử/Phủ/Lộc Tồn Containment)",
+        "gapClassification": "DUPLICATED",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 5,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "sole_major"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 7,
+              "month": 1,
+              "year": 1974,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "restoration_witness",
+            "input": {
+              "name": "",
+              "day": 12,
+              "month": 3,
+              "year": 1980,
+              "hour": 12,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-10",
+        "wm22Ref": "WM22-10",
+        "combinationId": "combo_32 / combo_23 / combo_63",
+        "formationTitle": "Mệnh Vô Chính Diệu (TPTC Cat-Tinh Support vs Địa Không Break vs SP-01 Tuần/Triệt Gate)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 5,
+            "maxDepth": 3,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "establishment_witness",
+            "input": {
+              "name": "",
+              "day": 23,
+              "month": 1,
+              "year": 1974,
+              "hour": 0,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "sp01_gated_witness",
+            "input": {
+              "name": "",
+              "day": 14,
+              "month": 11,
+              "year": 1975,
+              "hour": 8,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "MATCH",
+              "transformation_or_restoration": "UNRESOLVED"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-11",
+        "wm22Ref": "WM22-11",
+        "combinationId": "menh_than_phuc_di_ext",
+        "formationTitle": "Mệnh–Thân & Phúc–Di Interactions (EXT-01 Thân Anchor, EXT-09 Co-Residence, & Lục Cát Pair Bounds)",
+        "gapClassification": "MISSING",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "palace_co_residence"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "palace_co_residence"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "palace_co_residence"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "than_phuc_witness",
+            "input": {
+              "name": "",
+              "day": 26,
+              "month": 3,
+              "year": 1974,
+              "hour": 2,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "than_di_witness",
+            "input": {
+              "name": "",
+              "day": 26,
+              "month": 3,
+              "year": 1974,
+              "hour": 6,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "NO_MATCH",
+              "transformation_or_restoration": "MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-SPEC-WM22-12",
+        "wm22Ref": "WM22-12",
+        "combinationId": "combo_41b + multi_coexistence_d7",
+        "formationTitle": "Mã Đầu Đới Tiễn & Multi-Formation Coexistence + D-7 Temporal Gate (EXT-04, EXT-06, EXT-10)",
+        "gapClassification": "MISSING",
+        "astChecks": [
+          {
+            "role": "establishment",
+            "valid": true,
+            "nodeCount": 5,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "birth_stem"
+            ]
+          },
+          {
+            "role": "breaker",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "transformation_or_restoration",
+            "valid": true,
+            "nodeCount": 4,
+            "maxDepth": 2,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "co_host_any_palace",
+              "gender",
+              "temporal_limit"
+            ]
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "transformation_witness",
+            "input": {
+              "name": "",
+              "day": 12,
+              "month": 5,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "MATCH",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "breaker_witness",
+            "input": {
+              "name": "",
+              "day": 2,
+              "month": 5,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment": "NO_MATCH",
+              "breaker": "UNRESOLVED",
+              "transformation_or_restoration": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-W16-COMBO41-SPLIT",
+        "wm22Ref": "WF16-05 / combo_41a + combo_41b",
+        "combinationId": "combo_41a / combo_41b",
+        "formationTitle": "Kình Dương Nhập Miếu (combo_41a Tứ Mộ) vs Mã Đầu Đới Tiễn (combo_41b Ngọ)",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "combo_41a_establishment",
+            "valid": true,
+            "nodeCount": 3,
+            "maxDepth": 2,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "combo_41a_breaker_host_scoped",
+            "valid": true,
+            "nodeCount": 6,
+            "maxDepth": 3,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "tu_hoa_on_star"
+            ]
+          },
+          {
+            "role": "combo_41a_duong_hoa_tumo_transform",
+            "valid": true,
+            "nodeCount": 5,
+            "maxDepth": 3,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "combo41a_positive",
+            "input": {
+              "name": "",
+              "day": 1,
+              "month": 1,
+              "year": 1974,
+              "hour": 0,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "combo_41a_establishment": "MATCH",
+              "combo_41a_breaker_host_scoped": "UNRESOLVED",
+              "combo_41a_duong_hoa_tumo_transform": "NO_MATCH"
+            }
+          },
+          {
+            "witnessRole": "combo41a_host_khong_kiep_breaker",
+            "input": {
+              "name": "",
+              "day": 10,
+              "month": 9,
+              "year": 1975,
+              "hour": 10,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "combo_41a_establishment": "MATCH",
+              "combo_41a_breaker_host_scoped": "MATCH",
+              "combo_41a_duong_hoa_tumo_transform": "NO_MATCH"
+            }
+          }
+        ]
+      },
+      {
+        "canonicalId": "A3-W16-COMBO46-PARITY",
+        "wm22Ref": "WF16-07 / L1764 vs L3378 parity delta",
+        "combinationId": "combo_46",
+        "formationTitle": "Khúc Ám Đồng Cung — AST (TPTC) vs Procedural (Same-Palace) Breaker Parity Delta",
+        "gapClassification": "PARTIAL",
+        "astChecks": [
+          {
+            "role": "establishment_any_palace",
+            "valid": true,
+            "nodeCount": 1,
+            "maxDepth": 1,
+            "v1Compatible": false,
+            "extOpsUsed": [
+              "co_host_any_palace"
+            ]
+          },
+          {
+            "role": "breaker_existing_12_palace_tptc_ast",
+            "valid": true,
+            "nodeCount": 49,
+            "maxDepth": 3,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          },
+          {
+            "role": "breaker_procedural_target_only_ast",
+            "valid": true,
+            "nodeCount": 49,
+            "maxDepth": 3,
+            "v1Compatible": true,
+            "extOpsUsed": []
+          }
+        ],
+        "witnessEvaluations": [
+          {
+            "witnessRole": "combo46_positive_cohost",
+            "input": {
+              "name": "",
+              "day": 1,
+              "month": 1,
+              "year": 1974,
+              "hour": 20,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment_any_palace": "MATCH",
+              "breaker_existing_12_palace_tptc_ast": "UNRESOLVED",
+              "breaker_procedural_target_only_ast": "UNRESOLVED"
+            }
+          },
+          {
+            "witnessRole": "combo46_ngo_tuat_kinh_da_breaker",
+            "input": {
+              "name": "",
+              "day": 1,
+              "month": 4,
+              "year": 1976,
+              "hour": 4,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment_any_palace": "MATCH",
+              "breaker_existing_12_palace_tptc_ast": "UNRESOLVED",
+              "breaker_procedural_target_only_ast": "UNRESOLVED"
+            }
+          },
+          {
+            "witnessRole": "combo46_negative_no_cohost",
+            "input": {
+              "name": "",
+              "day": 1,
+              "month": 1,
+              "year": 1974,
+              "hour": 0,
+              "gender": 1
+            },
+            "astOutcomes": {
+              "establishment_any_palace": "NO_MATCH",
+              "breaker_existing_12_palace_tptc_ast": "UNRESOLVED",
+              "breaker_procedural_target_only_ast": "UNRESOLVED"
+            }
+          }
+        ]
+      }
+    ],
+    "proofReceiptSha256": "ea5e9b48e08cc3e505b8322bbddc2940bc13e49f0efc69d198fc1cab4e5d4c60"
+  },
+  "workstreamD02_breakerRestorationAndCoexistence": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D02",
+    "title": "Breaker, Restoration, Coexistence & Classical Impossibility Witnesses",
+    "classicalImpossibilityProofs": [
+      {
+        "id": "IMP-COMBO09-TY-STRICT",
+        "combinationId": "combo_09",
+        "statement": "Unbroken Nguyet Lang Thien Mon at Ty hour under DN_AGREE_STRICT is 0/22 impossible because Dia Khong and Dia Kiep both occupy Menh Hoi at hb=1.",
+        "verifiedTyTotal": 22,
+        "verifiedTyClean": 0
+      },
+      {
+        "id": "IMP-COMBO01-LOCTON-KDKK",
+        "combinationId": "combo_01",
+        "statement": "Simultaneous Tu Phu + Ta Huu + Loc Ton + {Kinh,Da,Khong,Kiep} in TPTC is 0/7 impossible because Loc Ton excludes Kinh/Da and Ta+Huu in Dan/Than TPTC fixes hourBranch in {3,5}.",
+        "verifiedEstAndLocTotal": 7,
+        "verifiedKdkkOverlap": 0
+      },
+      {
+        "id": "NO-INVENTED-RESTORATION-SET",
+        "combinationIds": [
+          "combo_13",
+          "combo_14",
+          "combo_18",
+          "combo_25",
+          "combo_41b"
+        ],
+        "statement": "Classical Ming/Qing and Trung Chau sources do not support single-factor erasure of Cu Mon, Tuan/Triet, or Kinh+Hoa Ky breaks; coexisting benefics remain non-erasing."
+      }
+    ],
+    "discriminatingWitnesses": [
+      {
+        "witnessId": "W24-D02-COMBO01-UNBROKEN",
+        "category": "SUPPORTED_ESTABLISHMENT",
+        "specId": "A3-SPEC-WM22-01",
+        "combinationId": "combo_01",
+        "note": "Clean unbroken Tu Phu Trieu Vien establishment without KDKK breaker in TPTC.",
+        "snapshot": {
+          "input": {
+            "day": 25,
+            "month": 6,
+            "year": 1974,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "thanEvenOffsetFromMenh": 8
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "NO_MATCH",
+          "transformation_or_restoration": "UNRESOLVED"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO10-ESTABLISHMENT",
+        "category": "SUPPORTED_ESTABLISHMENT",
+        "specId": "A3-SPEC-WM22-04",
+        "combinationId": "combo_10",
+        "note": "Live #989 establishment witness (1978-09-12 h=12): establishment=MATCH, transformation_or_restoration=MATCH, D-3 breaker gated UNRESOLVED.",
+        "snapshot": {
+          "input": {
+            "day": 12,
+            "month": 9,
+            "year": 1978,
+            "hour": 12,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Mậu",
+          "branchName": "Ngọ",
+          "lunarMonth": 8,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "majorStarIds": [
+              "thai_duong",
+              "thien_luong"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "thanEvenOffsetFromMenh": 0
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "UNRESOLVED",
+          "transformation_or_restoration": "MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO22-ESTABLISHMENT",
+        "category": "SUPPORTED_ESTABLISHMENT",
+        "specId": "A3-SPEC-WM22-07",
+        "combinationId": "combo_22",
+        "note": "Live #989 establishment witness (1975-03-14 h=22): establishment=MATCH (reproducing relative_offset_branch hoa_loc D-3 bypass), breaker=NO_MATCH.",
+        "snapshot": {
+          "input": {
+            "day": 14,
+            "month": 3,
+            "year": 1975,
+            "hour": 22,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarMonth": 2,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 5,
+            "branchName": "Thìn",
+            "majorStarIds": [
+              "tu_vi",
+              "thien_tuong"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 3,
+            "branchName": "Dần"
+          },
+          "thanEvenOffsetFromMenh": 10
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "NO_MATCH",
+          "transformation_or_restoration": "MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO11-ESTABLISHMENT",
+        "category": "SUPPORTED_ESTABLISHMENT",
+        "specId": "A3-SPEC-WM22-09",
+        "combinationId": "combo_11",
+        "note": "Live #989 That Sat Trieu Dau establishment witness (1974-01-07 h=22): establishment=MATCH, breaker=NO_MATCH.",
+        "snapshot": {
+          "input": {
+            "day": 7,
+            "month": 1,
+            "year": 1974,
+            "hour": 22,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Quý",
+          "branchName": "Sửu",
+          "lunarMonth": 12,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "that_sat"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 1,
+            "branchName": "Tí"
+          },
+          "thanEvenOffsetFromMenh": 10
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "NO_MATCH",
+          "transformation_or_restoration": "NO_MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO09-TY-BREAKER",
+        "category": "BREAKING_PHA_CACH",
+        "specId": "A3-SPEC-WM22-05",
+        "combinationId": "combo_09",
+        "note": "True NIGHT Ty-hour witness at Menh Hoi: establishment=MATCH and breaker=MATCH because Dia Khong + Dia Kiep sit inside Menh Hoi.",
+        "snapshot": {
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1974,
+            "hour": 0,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarMonth": 10,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majorStarIds": [
+              "thai_am"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "thanEvenOffsetFromMenh": 0
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "MATCH",
+          "transformation_or_restoration": "NO_MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO10-TY-BREAKER",
+        "category": "BREAKING_PHA_CACH",
+        "specId": "A3-SPEC-WM22-04",
+        "combinationId": "combo_10",
+        "note": "True NIGHT Ty-hour breaker witness replacing DN_BOUNDARY_OPEN Tuat-hour witness in Wave 23.",
+        "snapshot": {
+          "input": {
+            "day": 25,
+            "month": 3,
+            "year": 1975,
+            "hour": 0,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarMonth": 2,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "majorStarIds": [
+              "thai_duong",
+              "thien_luong"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "thanEvenOffsetFromMenh": 0
+        },
+        "outcomes": {
+          "establishment": "NO_MATCH",
+          "breaker": "MATCH",
+          "transformation_or_restoration": "MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO15-BREAKER",
+        "category": "BREAKING_PHA_CACH",
+        "specId": "A3-SPEC-WM22-06",
+        "combinationId": "combo_15",
+        "note": "Live #989 breaker witness (1976-05-07 h=22): establishment=NO_MATCH, breaker=MATCH.",
+        "snapshot": {
+          "input": {
+            "day": 7,
+            "month": 5,
+            "year": 1976,
+            "hour": 22,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Bính",
+          "branchName": "Thìn",
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "majorStarIds": [
+              "cu_mon"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 5,
+            "branchName": "Thìn"
+          },
+          "thanEvenOffsetFromMenh": 10
+        },
+        "outcomes": {
+          "establishment": "NO_MATCH",
+          "breaker": "MATCH",
+          "transformation_or_restoration": "NO_MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO41A-BREAKER",
+        "category": "BREAKING_PHA_CACH",
+        "specId": "A3-W16-COMBO41-SPLIT",
+        "combinationId": "combo_41",
+        "note": "Live #989 combo_41a host Khong+Kiep breaker witness (1975-09-10 h=10): establishment=MATCH, breaker=MATCH.",
+        "snapshot": {
+          "input": {
+            "day": 10,
+            "month": 9,
+            "year": 1975,
+            "hour": 10,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarMonth": 8,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 5,
+            "branchName": "Thìn",
+            "majorStarIds": [
+              "thien_phu",
+              "liem_trinh"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 3,
+            "branchName": "Dần"
+          },
+          "thanEvenOffsetFromMenh": 10
+        },
+        "outcomes": {
+          "combo_41a_establishment": "MATCH",
+          "combo_41a_breaker_host_scoped": "MATCH",
+          "combo_41a_duong_hoa_tumo_transform": "NO_MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO01-COEXIST-LINHTINH",
+        "category": "COEXISTENCE_NON_NETTING_AND_BREAKER_GAP",
+        "specId": "A3-SPEC-WM22-01",
+        "combinationId": "combo_01",
+        "note": "Tu Phu + Ta Huu + Loc Ton coexisting with Linh Tinh inside Menh Dan; proves hoa_tinh/linh_tinh missing from AST breaker and non-erasing coexistence.",
+        "snapshot": {
+          "input": {
+            "day": 23,
+            "month": 6,
+            "year": 1977,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Đinh",
+          "branchName": "Tị",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "thanEvenOffsetFromMenh": 8
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "NO_MATCH",
+          "transformation_or_restoration": "UNRESOLVED"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO03-COEXISTENCE",
+        "category": "COEXISTENCE_NON_NETTING",
+        "specId": "A3-SPEC-WM22-02",
+        "combinationId": "combo_03",
+        "note": "Quan Than Khanh Hoi with Van Xuong + Van Khuc stabilizer while Hoa Ky breaker stays D-3 gated (bothKept: true, netting: false).",
+        "snapshot": {
+          "input": {
+            "day": 12,
+            "month": 3,
+            "year": 1975,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarMonth": 1,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 11,
+            "branchName": "Tuất",
+            "majorStarIds": [
+              "thai_am"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 7,
+            "branchName": "Ngọ"
+          },
+          "thanEvenOffsetFromMenh": 8
+        },
+        "outcomes": {
+          "establishment": "MATCH",
+          "breaker": "UNRESOLVED",
+          "transformation_or_restoration": "NO_MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO11-RESTORATION",
+        "category": "RESTORATION_OR_VARIANT_BOUNDARY",
+        "specId": "A3-SPEC-WM22-09",
+        "combinationId": "combo_11",
+        "note": "Live #989 restoration witness (1980-03-12 h=12): breaker=MATCH alongside transformation_or_restoration=MATCH.",
+        "snapshot": {
+          "input": {
+            "day": 12,
+            "month": 3,
+            "year": 1980,
+            "hour": 12,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Canh",
+          "branchName": "Thân",
+          "lunarMonth": 1,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 9,
+            "branchName": "Thân",
+            "majorStarIds": [
+              "that_sat"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 9,
+            "branchName": "Thân"
+          },
+          "thanEvenOffsetFromMenh": 0
+        },
+        "outcomes": {
+          "establishment": "NO_MATCH",
+          "breaker": "MATCH",
+          "transformation_or_restoration": "MATCH"
+        }
+      },
+      {
+        "witnessId": "W24-D02-COMBO09-HOI-DN-GATED",
+        "category": "IMPOSSIBLE_OR_CONVENTION_GATED",
+        "specId": "A3-SPEC-WM22-05",
+        "combinationId": "combo_09",
+        "note": "Clean Hoi-hour Thai Am at Menh Hoi with zero KDKK in TPTC, yet DN_AGREE_STRICT returns UNRESOLVED(DN_BOUNDARY_OPEN); unbroken Ty-hour is 0/22 impossible.",
+        "snapshot": {
+          "input": {
+            "day": 10,
+            "month": 10,
+            "year": 1976,
+            "hour": 22,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Bính",
+          "branchName": "Thìn",
+          "lunarMonth": 8,
+          "isLeapMonth": true,
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majorStarIds": [
+              "thai_am"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 10,
+            "branchName": "Dậu"
+          },
+          "thanEvenOffsetFromMenh": 10
+        },
+        "outcomes": {
+          "establishment": "UNRESOLVED",
+          "breaker": "UNRESOLVED",
+          "transformation_or_restoration": "NO_MATCH"
+        }
+      }
+    ],
+    "proofReceiptSha256": "8bdc49ea5b5e5ab9787e2511e2e57fc1208736f6074499014e025ec5827eb706"
+  },
+  "workstreamD03_vcdAndMenhThanGeometry": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D03",
+    "title": "Vô Chính Diệu (VCD), Borrowing Non-Mutation & Mệnh–Thân Even-Offset Geometry",
+    "vcdHardInvariant": {
+      "neverCopyOppositeStarsIntoNatalPlacements": true,
+      "borrowedStarsMutateOccupancy": false,
+      "geometryGrantsBorrowing": false,
+      "d5AuthorityState": "D5_NOT_ADOPTED",
+      "status": "UNRESOLVED_D5",
+      "canonicalBorrowedMainStarIds": [],
+      "witnessInput": {
+        "day": 2,
+        "month": 1,
+        "year": 1984,
+        "hour": 10,
+        "gender": 1
+      },
+      "menhBranchName": "Mùi",
+      "occupyingMainStarIds": [],
+      "oppositeBranchName": "Sửu",
+      "oppositeMainStars": [
+        "cu_mon",
+        "thien_dong"
+      ]
+    },
+    "evenOffsetThanGeometry": {
+      "allowedEvenOffsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "allowedPalaces": [
+        "menh",
+        "phuc_duc",
+        "quan_loc",
+        "thien_di",
+        "tai_bach",
+        "phu_the"
+      ],
+      "forbiddenOddOffsets": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "forbiddenOddPalaces": [
+        "phu_mau",
+        "dien_trach",
+        "no_boc",
+        "tat_ach",
+        "tu_tuc",
+        "huynh_de"
+      ],
+      "oddOffsetCountIn518400": 0,
+      "hourParityWitnesses12": [
+        {
+          "hour": 0,
+          "menhBranchId": 7,
+          "thanFunctionId": "menh",
+          "thanBranchId": 7,
+          "offsetMod12": 0
+        },
+        {
+          "hour": 2,
+          "menhBranchId": 6,
+          "thanFunctionId": "phuc_duc",
+          "thanBranchId": 8,
+          "offsetMod12": 2
+        },
+        {
+          "hour": 4,
+          "menhBranchId": 5,
+          "thanFunctionId": "quan_loc",
+          "thanBranchId": 9,
+          "offsetMod12": 4
+        },
+        {
+          "hour": 6,
+          "menhBranchId": 4,
+          "thanFunctionId": "thien_di",
+          "thanBranchId": 10,
+          "offsetMod12": 6
+        },
+        {
+          "hour": 8,
+          "menhBranchId": 3,
+          "thanFunctionId": "tai_bach",
+          "thanBranchId": 11,
+          "offsetMod12": 8
+        },
+        {
+          "hour": 10,
+          "menhBranchId": 2,
+          "thanFunctionId": "phu_the",
+          "thanBranchId": 12,
+          "offsetMod12": 10
+        },
+        {
+          "hour": 12,
+          "menhBranchId": 1,
+          "thanFunctionId": "menh",
+          "thanBranchId": 1,
+          "offsetMod12": 0
+        },
+        {
+          "hour": 14,
+          "menhBranchId": 12,
+          "thanFunctionId": "phuc_duc",
+          "thanBranchId": 2,
+          "offsetMod12": 2
+        },
+        {
+          "hour": 16,
+          "menhBranchId": 11,
+          "thanFunctionId": "quan_loc",
+          "thanBranchId": 3,
+          "offsetMod12": 4
+        },
+        {
+          "hour": 18,
+          "menhBranchId": 10,
+          "thanFunctionId": "thien_di",
+          "thanBranchId": 4,
+          "offsetMod12": 6
+        },
+        {
+          "hour": 20,
+          "menhBranchId": 9,
+          "thanFunctionId": "tai_bach",
+          "thanBranchId": 5,
+          "offsetMod12": 8
+        },
+        {
+          "hour": 22,
+          "menhBranchId": 8,
+          "thanFunctionId": "phu_the",
+          "thanBranchId": 6,
+          "offsetMod12": 10
+        }
+      ]
+    },
+    "schoolConventions": [
+      {
+        "school": "Quanshu (Ming/Qing)",
+        "treatment": "Joint Menh-Than inspection without strict age-30 handover."
+      },
+      {
+        "school": "Later / Modern Pivot",
+        "treatment": "Context-dependent age-30 Menh-to-Than focus shift (unpinned)."
+      },
+      {
+        "school": "Trung Chau (Dia Ban)",
+        "treatment": "Virtual opposite-palace borrowing as non-mutating Layer-2 lens only (D5_NOT_ADOPTED)."
+      },
+      {
+        "school": "Bac Phai (Phi Tinh)",
+        "treatment": "Primary palace-stem flying Tu Hoa emphasis over Than palace."
+      }
+    ],
+    "proofReceiptSha256": "15bbf2b72e641350b61de6c207d63d3858bcecec79677045bd3985b7269c58aa"
+  },
+  "workstreamD04_tuHoaFiveDisputedStemsAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D04",
+    "title": "Tứ Hóa Five Disputed Stems Audit & Khâm Thiên 21/40 Preservation Lock",
+    "reusedMatrixBaseline": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/wave22-bacphai-khamthien-tuhoa-temporal.v1.json",
+    "profilesAuditedCount": 10,
+    "investigatedDisputedStems": [
+      "Mậu",
+      "Canh",
+      "Tân",
+      "Nhâm",
+      "Quý"
+    ],
+    "khamThienLock": {
+      "profileId": "bac-phai-kham-thien-attested-partial",
+      "attestedCellCount": 21,
+      "unresolvedCellCount": 19,
+      "totalCellCount": 40,
+      "promotedToPrimaryAttestation": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION"
+    },
+    "fiveUnresolvedStemsMatrix": [
+      {
+        "stem": "Mậu",
+        "byProfile": {
+          "quanshu-ming-w1-ai": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "quanshu-qing-ws2": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "t1-tan-bien-8-23": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "RUNTIME_ENGINE": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "vn-thien-luong-canh": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "tham_lang",
+            "thai_am",
+            "thai_duong",
+            "thien_co"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "thai_am",
+            "huu_bat",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ]
+        }
+      },
+      {
+        "stem": "Canh",
+        "byProfile": {
+          "quanshu-ming-w1-ai": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thien_tuong"
+          ],
+          "quanshu-qing-ws2": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "t1-tan-bien-8-23": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "RUNTIME_ENGINE": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "vn-thien-luong-canh": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thai_am"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_phu",
+            "thien_dong"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thai_am"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "thai_duong",
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ]
+        }
+      },
+      {
+        "stem": "Tân",
+        "byProfile": {
+          "quanshu-ming-w1-ai": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "quanshu-qing-ws2": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "t1-tan-bien-8-23": [
+            "cu_mon",
+            "thien_luong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "RUNTIME_ENGINE": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "vn-thien-luong-canh": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ]
+        }
+      },
+      {
+        "stem": "Nhâm",
+        "byProfile": {
+          "quanshu-ming-w1-ai": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "quanshu-qing-ws2": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "t1-tan-bien-8-23": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "RUNTIME_ENGINE": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "vn-thien-luong-canh": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED",
+            "ta_phu",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ]
+        }
+      },
+      {
+        "stem": "Quý",
+        "byProfile": {
+          "quanshu-ming-w1-ai": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "quanshu-qing-ws2": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "t1-tan-bien-8-23": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "RUNTIME_ENGINE": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "vn-thien-luong-canh": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "pha_quan",
+            "cu_mon",
+            "thai_duong",
+            "tham_lang"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "pha_quan",
+            "UNRESOLVED_OR_GATED",
+            "thai_am",
+            "tham_lang"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ]
+        }
+      }
+    ],
+    "proofReceiptSha256": "1affa582c6577cbd0703c617c1142e766adc7e50587246775ee804ba5cbc3f64"
+  },
+  "workstreamD05_temporalDoctrineAndCalendarBoundaries": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D05",
+    "title": "Temporal Doctrine (WPQ-01..08), Uncertain Calendar (DEF-W15-CAL-01) & Leap-Month Boundaries",
+    "wpqPredicateScopes": [
+      {
+        "specId": "WPQ-01",
+        "topic": "Đại Vận / Đại Hạn (大限) — Anchor, Start Age, Direction, Transitions & Đồng Hạn",
+        "d7Status": "NOT_ADOPTED (DV-5_PARALLEL_NAMED_CANDIDATES)",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-02",
+        "topic": "Tiểu Vận / Tiểu Hạn (小限) — Triad Anchors, Direction & Khâm Thiên Exclusion",
+        "d7Status": "NOT_ADOPTED (BLOCKED)",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-03",
+        "topic": "Lưu Niên (流年) & Thái Tuế (太歲) — Fixed Branch Pointer vs 12-Palace Rotation",
+        "d7Status": "LN-1 NOT_ADOPTED (P7-T01 SCOPE_APPROVED_CONTRACT_PENDING); LN-3/LN-4 BLOCKED",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-04",
+        "topic": "Đẩu Quân (斗君) — Three-Profile Split",
+        "d7Status": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL UNRESOLVED",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-05",
+        "topic": "Lưu Lộc / Lưu Kình / Lưu Đà & Annual Spirits (流年諸星)",
+        "d7Status": "BLOCKED / PROPOSED_ONLY (ANNUAL_THIEN_MA_T1)",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-06",
+        "topic": "Nam/Bắc Đẩu 5-Year Split (論行限分南北斗)",
+        "d7Status": "BLOCKED (STAR_MEMBERSHIP_AND_DUAL_STARS_UNRESOLVED)",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-07",
+        "topic": "Natal vs Temporal Stars & Period Transformations (Thể/Dụng vs 逢之)",
+        "d7Status": "BLOCKED under MDC-D3/1#L-10 & MDC-D7/1#D7-LN1",
+        "lifeEventPredictionsEmitted": 0
+      },
+      {
+        "specId": "WPQ-08",
+        "topic": "Leap-Month, Year-Boundary (Tết vs Lập Xuân) & Nominal Age Conventions",
+        "d7Status": "CONVENTION_GATED (CALENDAR_V4_CERTAINTY_REQUIRED)",
+        "lifeEventPredictionsEmitted": 0
+      }
+    ],
+    "classicalVsMultiPlateWitness": {
+      "input": {
+        "day": 15,
+        "month": 6,
+        "year": 1990,
+        "hour": 8,
+        "gender": 1
+      },
+      "nominalAge": 16,
+      "classicalMajorQuanshu": {
+        "status": "SUPPORTED_WITH_CONVENTION",
+        "branch": "Thìn",
+        "startAge": 15,
+        "endAge": 24
+      },
+      "modernMajorIztro": {
+        "branch": "Mão",
+        "decadeStartAge": 15,
+        "decadeEndAge": 24
+      },
+      "modernMinorBranch": "Mùi",
+      "luuThaiTue2006": {
+        "status": "SUPPORTED",
+        "branch": "Tuất"
+      },
+      "dauQuanBoundary": {
+        "resolution": "UNRESOLVED",
+        "reasonCode": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "interpretationAllowed": false
+      },
+      "lifeEventPredictionsEmitted": 0
+    },
+    "uncertainCalendarWitness2117": {
+      "date": {
+        "day": 1,
+        "month": 2,
+        "year": 2117
+      },
+      "isB3LunarYearUncertain": true,
+      "certainty": "BOUNDARY_UNCERTAIN",
+      "reason": "NEW_MOON_NEAR_LOCAL_MIDNIGHT",
+      "phiTinhGateStatus": "UNRESOLVED",
+      "phiTinhGateReason": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+    },
+    "leapMonthWitness1995": {
+      "date": {
+        "day": 3,
+        "month": 10,
+        "year": 1995
+      },
+      "isB3LunarYearUncertain": false,
+      "certainty": "COMPUTED",
+      "lunarMonth": 8,
+      "lunarDay": 10,
+      "isLeapMonth": true
+    },
+    "d7ClosedDefaultCheck": "NOT_ADOPTED",
+    "proofReceiptSha256": "8e4576e3bbc3a5feeeb447b5e33c383d1415b44048ce45c9699690be4b420397"
+  },
+  "workstreamD06_D08_sevenAxis18RuleSynthesisAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D06-D08",
+    "title": "Three-Grouping Audit of All 7 Synthesis Axes and All 18 Synthesis Rules",
+    "totalAxesCount": 7,
+    "totalRulesCount": 18,
+    "totalRuleBoundWitnessesCount": 18,
+    "naturalGroupings3": [
+      {
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "editorialRelease": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "publicExposure": false,
+        "promotedToCatalog": false,
+        "runtimeActivated": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "isPermissionToPublish": false,
+        "claimedReleasedDelta": 0,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "definiteFutureEventPredictionsAllowed": false,
+        "scoring": "NONE",
+        "netting": false,
+        "universalPrecedence": null,
+        "groupId": "GROUP_1_CORE_IDENTITY_AND_TRIAD",
+        "workstream": "D06",
+        "title": "Menh-Than (SYNTH-AX-01) and Menh-Tai-Quan-Di (SYNTH-AX-02)",
+        "axesCount": 2,
+        "rulesCount": 6,
+        "axes": [
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-01",
+            "palacePairName": "Mệnh–Thân",
+            "palacesInScope": [
+              "menh",
+              "than"
+            ],
+            "rulesCount": 3,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX01-01",
+                "axisId": "SYNTH-AX-01",
+                "ruleTitle": "Thân–Mệnh joint assessment without age-30 handover (Quanshu)",
+                "conclusionCategory": "COMPATIBLE",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "W1-I:8 reads 第一看命主吉凶 whereas Qing WS3 reads 第一看命宮吉凶; 骨髓賦 W1-F:18 instead starts with 第一先看福德; M3 OQ-5 disputes 命身 OR vs AND evaluation across 26 M3 units.",
+                "abstentionConditions": [
+                  "Abstain from emitting a single combined Mệnh+Thân verdict when AM-BODY is UNRESOLVED or when Mệnh and Thân carry opposing classical valences (身吉命凶 / 命強身弱)."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX01-01",
+                  "structuralNote": "Menh Suu and Than@Menh Suu (even offset 0).",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 0,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "pha_quan"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 2,
+                      "branchName": "Sửu"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "86d64254a975dcc4e505dbb76380644ba916dc6fb585f17c615189aa46b60780"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX01-02",
+                "axisId": "SYNTH-AX-01",
+                "ruleTitle": "Age-30 Mệnh-to-Thân pivot vs Trung Châu Địa Bàn vs Bắc Phái sidelining",
+                "conclusionCategory": "CONFLICTING_SCHOOL",
+                "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+                "schoolScope": "CROSS_SCHOOL_SPLIT (VN_TAM_HOP_T1 | TRUNG_CHAU | BAC_PHAI)",
+                "countervailingEvidence": "Quanshu lacks the age-30 handover completely; Trung Châu treats Thân as acquired Địa Bàn temperament across the whole lifespan.",
+                "abstentionConditions": [
+                  "Abstain unless an explicit school profile is selected under D-4."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX01-02",
+                  "structuralNote": "VCD Menh Mui opposite Cu Mon+Thien Dong while D-5 remains D5_NOT_ADOPTED.",
+                  "snapshot": {
+                    "input": {
+                      "day": 2,
+                      "month": 1,
+                      "year": 1984,
+                      "hour": 10,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Hợi",
+                    "lunarMonth": 11,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 8,
+                      "branchName": "Mùi",
+                      "majorStarIds": []
+                    },
+                    "than": {
+                      "functionId": "phu_the",
+                      "branchId": 6,
+                      "branchName": "Tị"
+                    },
+                    "thanEvenOffsetFromMenh": 10
+                  }
+                },
+                "proofReceiptSha256": "0eb0e77d4ac790bcf7984e36420489e49dfab80133d78afe84b4ea890f3619d2"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX01-03",
+                "axisId": "SYNTH-AX-01",
+                "ruleTitle": "Thân confined strictly to 6 even-offset palaces (0/518,400 身臨田宅)",
+                "conclusionCategory": "INDEPENDENTLY_SUPPORTED",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "Quanshu 定富局 L814 mentions 身臨田宅 (and w1_dingju_C:9 蔭印拱身〔身臨田宅〕), which occurs 0/518,400 times under standard B3 natal Thân arithmetic (unless 身 refers to physical self/temporal limit or 1607 2.5-day Thân formula).",
+                "abstentionConditions": [
+                  "Abstain from matching natal isThan on odd-offset palaces (Phụ Mẫu, Điền Trạch, Nô Bộc, Tật Ách, Tử Tức, Huynh Đệ)."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX01-03",
+                  "structuralNote": "Than at Phu The Hoi (even offset 10); odd offsets are 0/518,400.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 10,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 9,
+                      "branchName": "Thân",
+                      "majorStarIds": [
+                        "liem_trinh"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "phu_the",
+                      "branchId": 7,
+                      "branchName": "Ngọ"
+                    },
+                    "thanEvenOffsetFromMenh": 10
+                  }
+                },
+                "proofReceiptSha256": "5970857b58244774154959c89d4bf966b29b8e1ebaa9e0a1f36d00fb9ee73031"
+              }
+            ],
+            "proofReceiptSha256": "4fc3c4160f48a82a4952ac12a1a7026d91705ca7281475024344de8d8c904d1d"
+          },
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-02",
+            "palacePairName": "Mệnh–Tài–Quan–Di (Tam Hợp + Đối Cung)",
+            "palacesInScope": [
+              "menh",
+              "tai_bach",
+              "quan_loc",
+              "thien_di"
+            ],
+            "rulesCount": 3,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX02-01",
+                "axisId": "SYNTH-AX-02",
+                "ruleTitle": "Tam Hợp (源流) + Đối Cung (體用) triad & opposition inspection",
+                "conclusionCategory": "COMPATIBLE",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "W1-I:10 places 遷移/財帛/官祿 third after 命主 & 身主, whereas W1-F:18 places 福德 first and 遷移 second; W1-I:30R also tests 命宮無正曜 via 財官二宮 without borrowing stars from Đối Cung into Mệnh.",
+                "abstentionConditions": [
+                  "Abstain from ranking 命宮 > 遷移 > 財/官 or borrowing Thiên Di stars into VCD Mệnh under D-5 (D5_NOT_ADOPTED)."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX02-01",
+                  "structuralNote": "Menh Suu TPTC triad {Suu, Ti, Dau} + opposite Mui.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 0,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "pha_quan"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 2,
+                      "branchName": "Sửu"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "193aaacfd427a290e3944c6db482ae14b46dd66ea63941fbcb9e83bd2962b29d"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX02-02",
+                "axisId": "SYNTH-AX-02",
+                "ruleTitle": "Bắc Phái Khí Số Vị (Quan Lộc = Mệnh 9th) & Tứ Hóa vector vs T1 Nhị Hợp injection",
+                "conclusionCategory": "CONFLICTING_SCHOOL",
+                "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+                "schoolScope": "BAC_PHAI_AND_VN_TAM_HOP_SPLIT",
+                "countervailingEvidence": "Toàn Thư omits Nhị Hợp from palace synthesis and contains zero palace-stem Phi Hóa.",
+                "abstentionConditions": [
+                  "Abstain from firing Phi Hóa or Nhị Hợp synthesis edges under Quanshu-bound profiles."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX02-02",
+                  "structuralNote": "Menh Hoi, Quan Loc Mao (Khi So Vi 9th), Thien Di Ti; D-3 inactive.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 20,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 4,
+                      "branchName": "Mão",
+                      "majorStarIds": [
+                        "thien_tuong"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "tai_bach",
+                      "branchId": 12,
+                      "branchName": "Hợi"
+                    },
+                    "thanEvenOffsetFromMenh": 8
+                  }
+                },
+                "proofReceiptSha256": "5d449dd68b2b3f39620b3b2b42a67a34f13fa8617248630aad7ff573991b2b29"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX02-03",
+                "axisId": "SYNTH-AX-02",
+                "ruleTitle": "TPTC geometric co-exclusion invariants (Thiên Tướng↔Thất Sát, Lộc Tồn+Kình/Đà)",
+                "conclusionCategory": "INDEPENDENTLY_SUPPORTED",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "Thiên Tướng and Thất Sát DO co-occur 12/12 inside Thiên Phủ and Phá Quân TPTCs, so Mệnh=Tướng cannot meet Sát in Tài/Quan/Di, whereas Mệnh=Phủ/Phá meets both.",
+                "abstentionConditions": [
+                  "Abstain/flag structurally impossible conjunctive TPTC clauses before evaluation."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX02-03",
+                  "structuralNote": "Countervailing witness: Menh Dan (Tu+Phu) meets Thien Tuong@Ngo and That Sat@Than inside Menh TPTC.",
+                  "snapshot": {
+                    "input": {
+                      "day": 23,
+                      "month": 6,
+                      "year": 1977,
+                      "hour": 8,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Đinh",
+                    "branchName": "Tị",
+                    "lunarMonth": 5,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 3,
+                      "branchName": "Dần",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "thien_phu"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "tai_bach",
+                      "branchId": 11,
+                      "branchName": "Tuất"
+                    },
+                    "thanEvenOffsetFromMenh": 8
+                  }
+                },
+                "proofReceiptSha256": "dafccabea0d0c358bb91ec7206dd6a6bc34f1b5ea5720cdd5384c3f1b2dcd75c"
+              }
+            ],
+            "proofReceiptSha256": "e84046e831927d1fa0f4c68f3765572346b2504c893ade22065a880f7b941918"
+          }
+        ],
+        "proofReceiptSha256": "acb93a6d603f7c238deee6d03deec0283444163e996494db640024daae1761bc"
+      },
+      {
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "editorialRelease": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "publicExposure": false,
+        "promotedToCatalog": false,
+        "runtimeActivated": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "isPermissionToPublish": false,
+        "claimedReleasedDelta": 0,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "definiteFutureEventPredictionsAllowed": false,
+        "scoring": "NONE",
+        "netting": false,
+        "universalPrecedence": null,
+        "groupId": "GROUP_2_FORTUNE_DOMESTIC_SOCIAL_AXES",
+        "workstream": "D07",
+        "title": "Phuc-Dien (SYNTH-AX-03), Phu-Tu (SYNTH-AX-04), Di-No (SYNTH-AX-05)",
+        "axesCount": 3,
+        "rulesCount": 7,
+        "axes": [
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-03",
+            "palacePairName": "Phúc Đức–Điền Trạch",
+            "palacesInScope": [
+              "phuc_duc",
+              "dien_trach"
+            ],
+            "rulesCount": 3,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX03-01",
+                "axisId": "SYNTH-AX-03",
+                "ruleTitle": "Phúc Đức as anchor opposing Tài Bạch (以福德對財帛宮也) & Eight-Seat / Female Strong-Palace ranking",
+                "conclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "Quanshu structurally pairs Phúc Đức directly opposite Tài Bạch (and couples 財福 / 財宅 in J3 couplets), NOT a direct same-axis Phúc Đức–Điền Trạch pair; Dien Trach is adjacent (+1 CCW from Phúc Đức, +3 from Mệnh) and explicitly listed after the Six/Eight Seats in W1-I:13.",
+                "abstentionConditions": [
+                  "Abstain from conflating Phúc–Tài opposition with Phúc–Điền adjacency; preserve W1-I vs J3 female polarity split."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX03-01",
+                  "structuralNote": "Phuc Duc opposes Tai Bach across chart axis.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 12,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 8,
+                      "branchName": "Mùi",
+                      "majorStarIds": [
+                        "cu_mon",
+                        "thien_dong"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 8,
+                      "branchName": "Mùi"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "132f3e5cf91a4e70791e71f009511ed5d1aed662b962a06638cae2157b6f8235"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX03-02",
+                "axisId": "SYNTH-AX-03",
+                "ruleTitle": "Cross-palace Phúc Đức–Điền Trạch–Tài Bạch ancestral/inner-foundation coupling",
+                "conclusionCategory": "CONDITIONAL_INTERACTION",
+                "provenanceTier": "RESEARCH_SUPPORTED_COMBINATION",
+                "schoolScope": "NAM_PHAI_AND_TRUNG_CHAU",
+                "countervailingEvidence": "J3 couplets treat 財福 and 財宅 as separate compound headers; OD-SUP-J3-COMPOUND-PALACE-01 has NOT resolved whether couplets require both palaces conjunctively or either disjunctively.",
+                "abstentionConditions": [
+                  "Abstain whenever OD-SUP-J3-COMPOUND-PALACE-01 is unresolved."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX03-02",
+                  "structuralNote": "Phuc Duc - Dien Trach - Tai Bach cross-palace structural boundary.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 3,
+                      "year": 1974,
+                      "hour": 14,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Giáp",
+                    "branchName": "Dần",
+                    "lunarMonth": 2,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 9,
+                      "branchName": "Thân",
+                      "majorStarIds": []
+                    },
+                    "than": {
+                      "functionId": "phuc_duc",
+                      "branchId": 11,
+                      "branchName": "Tuất"
+                    },
+                    "thanEvenOffsetFromMenh": 2
+                  }
+                },
+                "proofReceiptSha256": "e3f1663860cb89169096994d22a6a2ea8acf9713bd11c0b1f49be1fddce1a1d7"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX03-03",
+                "axisId": "SYNTH-AX-03",
+                "ruleTitle": "Direct Phúc Đức ↔ Điền Trạch non-TPTC / non-opposite adjacency caveat",
+                "conclusionCategory": "UNRESOLVED_PRECEDENCE",
+                "provenanceTier": "UNRESOLVED_INFERENCE",
+                "schoolScope": "UNRESOLVED",
+                "countervailingEvidence": "Because Phúc Đức and Điền Trạch are adjacent (+2, +3), they share zero TPTC, opposition, or Nhị Hợp geometric linkage; classical synthesis linking them passes either through Tài Bạch (opposite Phúc) / Tử Tức (opposite Điền) or modern thematic pairing (ancestral merit vs estate).",
+                "abstentionConditions": [
+                  "Must be explicitly labeled UNRESOLVED_INFERENCE if treated as a direct structural link rather than thematic/Tài-bridged pairing."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX03-03",
+                  "structuralNote": "Direct Phuc Duc (+2) vs Dien Trach (+3) adjacent offset is non-TPTC and non-opposite.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 3,
+                      "year": 1974,
+                      "hour": 14,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Giáp",
+                    "branchName": "Dần",
+                    "lunarMonth": 2,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 9,
+                      "branchName": "Thân",
+                      "majorStarIds": []
+                    },
+                    "than": {
+                      "functionId": "phuc_duc",
+                      "branchId": 11,
+                      "branchName": "Tuất"
+                    },
+                    "thanEvenOffsetFromMenh": 2
+                  }
+                },
+                "proofReceiptSha256": "83af27c2b47ba146ac00dabea6abce0b9bad10727990251b4bd3401e19cdb457"
+              }
+            ],
+            "proofReceiptSha256": "902cb3cd2cd7b8f83a7de7c9e1239531191db0c229ad959eeff5bd6b6825965c"
+          },
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-04",
+            "palacePairName": "Phu Thê–Tử Tức",
+            "palacesInScope": [
+              "phu_the",
+              "tu_tuc"
+            ],
+            "rulesCount": 2,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX04-01",
+                "axisId": "SYNTH-AX-04",
+                "ruleTitle": "Sequential isolation-affliction & female strong-palace pairing (妻妾 → 子女)",
+                "conclusionCategory": "CONDITIONAL_INTERACTION",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "W1-I:68 vs J3:99 invert female polarity (為吉 vs 為兇) for 桃花刑殺要敗絕空亡 across 夫君 & 子媳; J2:602 opposite-palace borrowing is restricted strictly to Tử Tức under D5-B/v1-narrow.",
+                "abstentionConditions": [
+                  "Abstain on female 桃花/刑殺 polarity until GATE-EDITION-VARIANT-04 clears; never emit deterministic marriage/fertility claims (OD-INTERP-01)."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX04-01",
+                  "structuralNote": "Female At-Suu chart with Than at Tai Bach Dau (even offset 8) alongside Phu The / Tu Tuc isolation boundary.",
+                  "snapshot": {
+                    "input": {
+                      "day": 15,
+                      "month": 6,
+                      "year": 1985,
+                      "hour": 8,
+                      "gender": -1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Ất",
+                    "branchName": "Sửu",
+                    "lunarMonth": 4,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "thien_phu"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "tai_bach",
+                      "branchId": 10,
+                      "branchName": "Dậu"
+                    },
+                    "thanEvenOffsetFromMenh": 8
+                  }
+                },
+                "proofReceiptSha256": "d7331332dbf5aec1c15432117e20d8e9d3c1e427baa25699e06676a8d57ca3ee"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX04-02",
+                "axisId": "SYNTH-AX-04",
+                "ruleTitle": "Structural adjacency (+9 Tử Tức, +10 Phu Thê) and Lục Hợp / Quan Lộc opposition",
+                "conclusionCategory": "INDEPENDENTLY_SUPPORTED",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "Adjacent palaces do not cast Tam Hợp or Đối Cung stars directly onto each other; any cross-palace synthesis between Phu Thê and Tử Tức relies on source sequences (W1-A:127, W1-I:68) or thematic domestic grouping, not TPTC geometry.",
+                "abstentionConditions": [
+                  "Abstain from treating Phu Thê stars as directly occupying or casting onto Tử Tức."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX04-02",
+                  "structuralNote": "Structural offsets Tu Tuc (+9), Phu The (+10), Quan Loc (+4) opposing Phu The.",
+                  "snapshot": {
+                    "input": {
+                      "day": 9,
+                      "month": 2,
+                      "year": 1974,
+                      "hour": 12,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Giáp",
+                    "branchName": "Dần",
+                    "lunarMonth": 1,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 9,
+                      "branchName": "Thân",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "thien_phu"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 9,
+                      "branchName": "Thân"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "87cde2d19811a1de148f1818a6b8f2ebdad1bcec7649bc1d3842f6ebba016d13"
+              }
+            ],
+            "proofReceiptSha256": "10227f5726180dcc70fac9096d9e63868b3cf498c5c223cfe83649ee70907f13"
+          },
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-05",
+            "palacePairName": "Thiên Di–Nô Bộc",
+            "palacesInScope": [
+              "thien_di",
+              "no_boc"
+            ],
+            "rulesCount": 2,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX05-01",
+                "axisId": "SYNTH-AX-05",
+                "ruleTitle": "Thiên Di ↔ Nô Bộc adjacent external-social polarity (遷/奴 vs 兄/僕 line)",
+                "conclusionCategory": "INDEPENDENTLY_SUPPORTED",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "In Quanshu, Thiên Di pairs geometrically with Mệnh/Tài/Quan (TPTC), whereas Nô Bộc pairs geometrically with Huynh Đệ (180° opposite) and Phụ Mẫu/Tật Ách (Tam Hợp of Nô Bộc = Nô Bộc(5), Tử Tức(9), Phụ Mẫu(1)).",
+                "abstentionConditions": [
+                  "Abstain from conflating Thiên Di TPTC (Mệnh-Tài-Quan-Di) with Nô Bộc TPTC (Phụ-Tử-Nô)."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX05-01",
+                  "structuralNote": "Thien Di (+6) opposes Menh while No Boc (+5) opposes Huynh De (+11).",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 20,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 4,
+                      "branchName": "Mão",
+                      "majorStarIds": [
+                        "thien_tuong"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "tai_bach",
+                      "branchId": 12,
+                      "branchName": "Hợi"
+                    },
+                    "thanEvenOffsetFromMenh": 8
+                  }
+                },
+                "proofReceiptSha256": "432f31eef39c26d04764c0bc7617c87b55aac7a9c322ae1af7f983066c95aec0"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX05-02",
+                "axisId": "SYNTH-AX-05",
+                "ruleTitle": "W1-I:71 female weakness vs Nô Bộc subordinate-agency & Thiên Thương constraint",
+                "conclusionCategory": "CONDITIONAL_INTERACTION",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "Even Quyền-Lộc auspicious stars in Nô Bộc carry labor/subordinate inversion in W1-H:89 (權祿吉星奴僕位縱然官守也奔波); 20 fixed-seat unreachable supporting cells cannot occur outside Nô Bộc / Tật Ách.",
+                "abstentionConditions": [
+                  "Abstain from generalizing Thiên Di outward fortune onto Nô Bộc subordinate relations."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX05-02",
+                  "structuralNote": "Female chart confirming thien_thuong fixed placement in no_boc (+5).",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 4,
+                      "gender": -1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 12,
+                      "branchName": "Hợi",
+                      "majorStarIds": [
+                        "thien_phu"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "quan_loc",
+                      "branchId": 4,
+                      "branchName": "Mão"
+                    },
+                    "thanEvenOffsetFromMenh": 4
+                  }
+                },
+                "proofReceiptSha256": "b6f7daee3da9ab68a228744fb6dfd83f7b3754cc1c21f02d0d03d3e234df1cda"
+              }
+            ],
+            "proofReceiptSha256": "1975544c89b86209baf79d6ff723225995ecfd614d51d3ef88d040fcd674c219"
+          }
+        ],
+        "proofReceiptSha256": "f9d274c0fe655f092b0c798514118cd2edf3bf8f0d6403c02ce3c31be1a58c70"
+      },
+      {
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "editorialRelease": "WITHHELD",
+        "registeredInV3Release": false,
+        "interpretationAllowed": false,
+        "publicExposure": false,
+        "promotedToCatalog": false,
+        "runtimeActivated": false,
+        "ownerAuthorized": false,
+        "releaseAuthorized": false,
+        "isPermissionToPublish": false,
+        "claimedReleasedDelta": 0,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "expertVerified": false,
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION",
+        "definiteFutureEventPredictionsAllowed": false,
+        "scoring": "NONE",
+        "netting": false,
+        "universalPrecedence": null,
+        "groupId": "GROUP_3_ORIGIN_AND_HEALTH_BOUNDARY",
+        "workstream": "D08",
+        "title": "Phu-Huynh (SYNTH-AX-06) and Tat Ach (SYNTH-AX-07)",
+        "axesCount": 2,
+        "rulesCount": 5,
+        "axes": [
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-06",
+            "palacePairName": "Phụ Mẫu–Huynh Đệ",
+            "palacesInScope": [
+              "phu_mau",
+              "huynh_de"
+            ],
+            "rulesCount": 2,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX06-01",
+                "axisId": "SYNTH-AX-06",
+                "ruleTitle": "Flanking Mệnh (Giáp Cung) & Luminary Parent Roles (太陽父 / 太陰母)",
+                "conclusionCategory": "CONDITIONAL_INTERACTION",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "J2:818 author note 余試之屢驗矣 is self-reported experience, NOT empirical validation; day/night hour boundaries outside Tý/Ngọ remain UNRESOLVED (DN_BOUNDARY_OPEN); T1 p.6 descriptive ring prose omits Phụ Mẫu; and 1607 *Shiba Feixing* puts 十二相貌宮 (Physiognomy) in slot 12 instead of 父母宮!",
+                "abstentionConditions": [
+                  "Abstain on parent mortality/loss (克父/克母) per OD-INTERP-01 and DN_BOUNDARY_OPEN; quarantine 1607 相貌宮 clauses."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX06-01",
+                  "structuralNote": "Giap-Menh Ti chart flanked by Phu Mau Suu (+1) and Huynh De Hoi (+11) with Thai Duong@Ngo DAY luminary.",
+                  "snapshot": {
+                    "input": {
+                      "day": 15,
+                      "month": 6,
+                      "year": 1984,
+                      "hour": 12,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Giáp",
+                    "branchName": "Tí",
+                    "lunarMonth": 5,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 1,
+                      "branchName": "Tí",
+                      "majorStarIds": [
+                        "thien_luong"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 1,
+                      "branchName": "Tí"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "ed11798e97f572388fae8734d0398233382f1d7327b5a19c6c68b01b5c4e035d"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX06-02",
+                "axisId": "SYNTH-AX-06",
+                "ruleTitle": "Geometric Flank Identity (Phụ Mẫu = Mệnh+1, Huynh Đệ = Mệnh-1)",
+                "conclusionCategory": "INDEPENDENTLY_SUPPORTED",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "Flanking Mệnh (三夾/六夾) requires checking Phụ Mẫu & Huynh Đệ simultaneously, which is distinct from Phụ Mẫu’s own TPTC (Phụ-Tử-Nô) and Huynh Đệ’s own TPTC (Huynh-Tật-Điền).",
+                "abstentionConditions": [
+                  "Abstain from conflating Giáp Mệnh star flanking with Phụ Mẫu or Huynh Đệ natal kin clauses."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX06-02",
+                  "structuralNote": "Exact +/-1 flank identity Phu Mau = Menh+1 and Huynh De = Menh-1 mod 12.",
+                  "snapshot": {
+                    "input": {
+                      "day": 9,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 0,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "thien_phu"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 2,
+                      "branchName": "Sửu"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "868862c63eaede8a6a7aa3f1ff3fced721e87bd8923c61fd92f5d27705cba43e"
+              }
+            ],
+            "proofReceiptSha256": "12dfba8068c610d7e7c772029cc1083cfae2eb2a289d1540d0b37704d839a914"
+          },
+          {
+            "status": "INERT",
+            "publication": "WITHHELD",
+            "editorialRelease": "WITHHELD",
+            "registeredInV3Release": false,
+            "interpretationAllowed": false,
+            "publicExposure": false,
+            "promotedToCatalog": false,
+            "runtimeActivated": false,
+            "ownerAuthorized": false,
+            "releaseAuthorized": false,
+            "isPermissionToPublish": false,
+            "claimedReleasedDelta": 0,
+            "sourceAuthentication": "UNRESOLVED",
+            "rights": "UNRESOLVED",
+            "expertVerified": false,
+            "winnerProfileId": null,
+            "decisionOutcome": "AI_NO_DECISION",
+            "definiteFutureEventPredictionsAllowed": false,
+            "scoring": "NONE",
+            "netting": false,
+            "universalPrecedence": null,
+            "axisId": "SYNTH-AX-07",
+            "palacePairName": "Tật Ách structural scope (Mệnh/Thân/Phúc interaction & Nhất Lục boundary)",
+            "palacesInScope": [
+              "tat_ach",
+              "menh",
+              "than",
+              "phuc_duc"
+            ],
+            "rulesCount": 3,
+            "auditedRules": [
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX07-01",
+                "axisId": "SYNTH-AX-07",
+                "ruleTitle": "Mệnh-before-Tật Ách inspection order (J2:664 & W1-A:141)",
+                "conclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+                "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+                "schoolScope": "NAM_PHAI_QUANSHU",
+                "countervailingEvidence": "W1-I:13 puts Tật Ách & Điền Trạch outside the Six/Eight Seats (外有田宅疾厄已錄于后); J2:664 gives inspection sequence only, NOT numeric risk addition or medical diagnosis.",
+                "abstentionConditions": [
+                  "Abstain from emitting medical-risk scores, diagnoses, or combining Mệnh+Tật into a single applicability verdict under D-4."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX07-01",
+                  "structuralNote": "Menh-before-Tat Ach inspection witness; thien_su fixed inside tat_ach (+7).",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 0,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "pha_quan"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 2,
+                      "branchName": "Sửu"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "10089862a79b3e959306db72f5845b5e79a3d142ea02e5b8fe8a078db03156b7"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX07-02",
+                "axisId": "SYNTH-AX-07",
+                "ruleTitle": "Tật Ách ↔ Huynh Đệ / Điền Trạch TPTC & Thân / Phúc interaction boundary",
+                "conclusionCategory": "INSUFFICIENT_EVIDENCE",
+                "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+                "schoolScope": "ALL_B3_QUANSHU_TRADITIONS",
+                "countervailingEvidence": "Phúc Đức (index 2) and Thân (even offsets 0,2,4,6,8,10) have ZERO direct TPTC intersection with Tật Ách (index 7, odd offset).",
+                "abstentionConditions": [
+                  "Abstain from treating Phúc Đức or natal Thân as TPTC projections onto Tật Ách."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX07-02",
+                  "structuralNote": "Tat Ach TPTC {7,11,3,1} lacking primary prose resolution -> INSUFFICIENT_EVIDENCE abstention.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 18,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 5,
+                      "branchName": "Thìn",
+                      "majorStarIds": [
+                        "tham_lang"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "thien_di",
+                      "branchId": 11,
+                      "branchName": "Tuất"
+                    },
+                    "thanEvenOffsetFromMenh": 6
+                  }
+                },
+                "proofReceiptSha256": "792533bba7ba608f62d9415bb1688bd4696f6c248e2b3dae2a803af709d319ea"
+              },
+              {
+                "status": "INERT",
+                "publication": "WITHHELD",
+                "editorialRelease": "WITHHELD",
+                "registeredInV3Release": false,
+                "interpretationAllowed": false,
+                "publicExposure": false,
+                "promotedToCatalog": false,
+                "runtimeActivated": false,
+                "ownerAuthorized": false,
+                "releaseAuthorized": false,
+                "isPermissionToPublish": false,
+                "claimedReleasedDelta": 0,
+                "sourceAuthentication": "UNRESOLVED",
+                "rights": "UNRESOLVED",
+                "expertVerified": false,
+                "winnerProfileId": null,
+                "decisionOutcome": "AI_NO_DECISION",
+                "definiteFutureEventPredictionsAllowed": false,
+                "scoring": "NONE",
+                "netting": false,
+                "universalPrecedence": null,
+                "ruleId": "R-AX07-03",
+                "axisId": "SYNTH-AX-07",
+                "ruleTitle": "Nhất Lục Cộng Tông (一六共宗: Mệnh 1 ↔ Tật Ách 6) strict school-isolation boundary",
+                "conclusionCategory": "CONFLICTING_SCHOOL",
+                "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+                "schoolScope": "BAC_PHAI_KHAM_THIEN_ONLY (NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION)",
+                "countervailingEvidence": "WF21-14 proves NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION in Toàn Thư or Wanli Daozang; blocked by BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED and AI_NO_DECISION.",
+                "abstentionConditions": [
+                  "Strictly BLOCKED_WITH_EVIDENCE outside isolated Anti 3 Bắc Phái research; never activate in Quanshu/VN Tam Hợp synthesis."
+                ],
+                "discriminatingWitness": {
+                  "witnessId": "W24-R-AX07-03",
+                  "structuralNote": "Nhat Luc Cong Tong Menh(1)@Suu <-> Tat Ach(6 counter-clockwise, +7 clockwise)@Than school-isolated boundary.",
+                  "snapshot": {
+                    "input": {
+                      "day": 1,
+                      "month": 1,
+                      "year": 1974,
+                      "hour": 0,
+                      "gender": 1
+                    },
+                    "castSource": "ENGINE_CAST",
+                    "calendarCertainty": "COMPUTED",
+                    "lunarYearUncertain": false,
+                    "stemName": "Quý",
+                    "branchName": "Sửu",
+                    "lunarMonth": 12,
+                    "isLeapMonth": false,
+                    "menh": {
+                      "branchId": 2,
+                      "branchName": "Sửu",
+                      "majorStarIds": [
+                        "tu_vi",
+                        "pha_quan"
+                      ]
+                    },
+                    "than": {
+                      "functionId": "menh",
+                      "branchId": 2,
+                      "branchName": "Sửu"
+                    },
+                    "thanEvenOffsetFromMenh": 0
+                  }
+                },
+                "proofReceiptSha256": "1ec7847c5151be82d95bf769bbd72a63e883a3e72ae61d9d6122e9d4120c0480"
+              }
+            ],
+            "proofReceiptSha256": "b0828119780ca370a372a0d80e985670dceaa13bb822f107da02b5f2e3efd0d9"
+          }
+        ],
+        "proofReceiptSha256": "3ef4da6d63530f9a0f7931190cd9c6d6ae70ba29bf5db401a408596271342a07"
+      }
+    ],
+    "proofReceiptSha256": "8b77a358c13d1cd7cb5af5c6cd66686bdc57b59373d1586a3f4a1a9fc163ac65"
+  },
+  "workstreamD09_crossSchoolGoldenEvidenceCorpus": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D09",
+    "title": "Compact Cross-School Golden Evidence Corpus",
+    "reusedCommittedCorpus": {
+      "modulePath": "backend/private/integrationHub/goldenChartCorpus.js",
+      "status": "VERIFIED",
+      "totalEntriesEvaluated": 106,
+      "passedEntriesCount": 106,
+      "failedEntriesCount": 0,
+      "verifiedDimensionsCount": 10,
+      "allNatalOccupancyUnmutated": true,
+      "corpusDigest": "298663eaa6535fa61650eea897dced3e63237fce80bf21ed747c3e763c8027ad",
+      "reportDigest": "f42d5672dcd6e6f98d928516b85926b2ead8c889ca2a1706fc7de96f923e4f5d"
+    },
+    "abstractVsLiveSeparation": {
+      "abstractSpaces": {
+        "fullChartSpace": 518400,
+        "laiNhanStates": 120,
+        "earthBranches": 12,
+        "evenThanOffsets": 6
+      },
+      "liveCastEntriesCount": 15,
+      "mixedInSameArray": false
+    },
+    "representativeEntries": [
+      {
+        "corpusEntryId": "W24-GC-01",
+        "coveredDimensions": "DIM_01/06",
+        "role": "giap_menh_ty_day",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Giap Yang Male Menh=Ti, Than=Menh, DAY luminary; baseline across all Tu Hoa profiles.",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1984,
+            "hour": 12,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Giáp",
+          "branchName": "Tí",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 1,
+            "branchName": "Tí",
+            "majorStarIds": [
+              "thien_luong"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 1,
+            "branchName": "Tí"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-02",
+        "coveredDimensions": "DIM_03/10",
+        "role": "vcd_menh_mui_d5_closed",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "VCD Menh Mui opposite Cu Mon+Thien Dong; verifies borrowedStarsMutateOccupancy=false under D5_NOT_ADOPTED.",
+        "liveSnapshot": {
+          "input": {
+            "day": 2,
+            "month": 1,
+            "year": 1984,
+            "hour": 10,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Quý",
+          "branchName": "Hợi",
+          "lunarMonth": 11,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 8,
+            "branchName": "Mùi",
+            "majorStarIds": []
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 6,
+            "branchName": "Tị"
+          },
+          "thanEvenOffsetFromMenh": 10
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-03",
+        "coveredDimensions": "DIM_04/05",
+        "role": "combo01_unbroken_1974",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Clean Tu Phu Trieu Vien establishment without KDKK breaker.",
+        "liveSnapshot": {
+          "input": {
+            "day": 25,
+            "month": 6,
+            "year": 1974,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "thanEvenOffsetFromMenh": 8
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-04",
+        "coveredDimensions": "DIM_04/05",
+        "role": "combo01_linh_tinh_coexist_1977",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Tu Phu + Ta Huu + Loc Ton + Linh Tinh inside Menh Dan; exposes combo_01 breaker omission.",
+        "liveSnapshot": {
+          "input": {
+            "day": 23,
+            "month": 6,
+            "year": 1977,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Đinh",
+          "branchName": "Tị",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "tu_vi",
+              "thien_phu"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "thanEvenOffsetFromMenh": 8
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-05",
+        "coveredDimensions": "DIM_04",
+        "role": "combo09_ty_impossible_1974",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Ty-hour Thai Am at Hoi always broken by Dia Khong+Dia Kiep.",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1974,
+            "hour": 0,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarMonth": 10,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majorStarIds": [
+              "thai_am"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-06",
+        "coveredDimensions": "DIM_04",
+        "role": "combo09_hoi_dn_open_1976",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Hoi-hour Thai Am at Hoi clean of KDKK, gated UNRESOLVED(DN_BOUNDARY_OPEN).",
+        "liveSnapshot": {
+          "input": {
+            "day": 10,
+            "month": 10,
+            "year": 1976,
+            "hour": 22,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Bính",
+          "branchName": "Thìn",
+          "lunarMonth": 8,
+          "isLeapMonth": true,
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majorStarIds": [
+              "thai_am"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 10,
+            "branchName": "Dậu"
+          },
+          "thanEvenOffsetFromMenh": 10
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-07",
+        "coveredDimensions": "DIM_04",
+        "role": "combo10_ty_breaker_1975",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "True NIGHT Ty-hour breaker for Nhat Xuat Loi Mon.",
+        "liveSnapshot": {
+          "input": {
+            "day": 25,
+            "month": 3,
+            "year": 1975,
+            "hour": 0,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarMonth": 2,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "majorStarIds": [
+              "thai_duong",
+              "thien_luong"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-08",
+        "coveredDimensions": "DIM_06/07",
+        "role": "stem_mau_1988_temporal",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Mau stem Khoa split (Huu Bat vs Thai Duong) + WPQ-01..08 temporal check.",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1988,
+            "hour": 10,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Mậu",
+          "branchName": "Thìn",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 2,
+            "branchName": "Sửu",
+            "majorStarIds": [
+              "thai_am",
+              "thai_duong"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "thanEvenOffsetFromMenh": 10
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-09",
+        "coveredDimensions": "DIM_06/08",
+        "role": "stem_canh_1990_major_split",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Canh 4-way Khoa/Ky split + classical Thin vs modern Mao major period divergence at age 16.",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1990,
+            "hour": 8,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Canh",
+          "branchName": "Ngọ",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "majorStarIds": [
+              "that_sat"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "thanEvenOffsetFromMenh": 8
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-10",
+        "coveredDimensions": "DIM_06",
+        "role": "stem_tan_1991",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Tan stem Quyen split (Thai Duong vs Thien Luong).",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1991,
+            "hour": 12,
+            "gender": -1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Tân",
+          "branchName": "Mùi",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 1,
+            "branchName": "Tí",
+            "majorStarIds": [
+              "thien_co"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 1,
+            "branchName": "Tí"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-11",
+        "coveredDimensions": "DIM_06",
+        "role": "stem_nham_1992",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Nham stem Khoa split (Ta Phu vs Thien Phu).",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1992,
+            "hour": 12,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Nhâm",
+          "branchName": "Thân",
+          "lunarMonth": 5,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 1,
+            "branchName": "Tí",
+            "majorStarIds": [
+              "tham_lang"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 1,
+            "branchName": "Tí"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-12",
+        "coveredDimensions": "DIM_06",
+        "role": "stem_quy_1993",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Quy stem Khoa split (Thai Am vs Thai Duong).",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1993,
+            "hour": 12,
+            "gender": -1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Quý",
+          "branchName": "Dậu",
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "majorStarIds": [
+              "thai_duong"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-13",
+        "coveredDimensions": "DIM_09",
+        "role": "leap_month_8_1995",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Leap 8th lunar month (isLeapMonth=true, certain).",
+        "liveSnapshot": {
+          "input": {
+            "day": 3,
+            "month": 10,
+            "year": 1995,
+            "hour": 12,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Hợi",
+          "lunarMonth": 8,
+          "isLeapMonth": true,
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "majorStarIds": [
+              "tu_vi",
+              "tham_lang"
+            ]
+          },
+          "than": {
+            "functionId": "menh",
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "thanEvenOffsetFromMenh": 0
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-14",
+        "coveredDimensions": "DIM_09/10",
+        "role": "uncertain_new_moon_2117",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "DEF-W15-CAL-01 BOUNDARY_UNCERTAIN; Phi Tinh fails closed UNRESOLVED(LUNAR_YEAR_BOUNDARY_UNCERTAIN).",
+        "liveSnapshot": {
+          "input": {
+            "day": 1,
+            "month": 2,
+            "year": 2117,
+            "hour": 10,
+            "gender": 1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "BOUNDARY_UNCERTAIN",
+          "lunarYearUncertain": true,
+          "stemName": "Bính",
+          "branchName": "Tí",
+          "lunarMonth": 12,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 9,
+            "branchName": "Thân",
+            "majorStarIds": [
+              "pha_quan"
+            ]
+          },
+          "than": {
+            "functionId": "phu_the",
+            "branchId": 7,
+            "branchName": "Ngọ"
+          },
+          "thanEvenOffsetFromMenh": 10
+        }
+      },
+      {
+        "corpusEntryId": "W24-GC-15",
+        "coveredDimensions": "DIM_01/07",
+        "role": "nhat_luc_and_than_female_1985",
+        "provenance": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarCalibration": "b3-vietnamese-utc7/v1",
+          "inputKind": "SYNTHETIC_ANONYMIZED",
+          "abstractEnumerationSeparated": true
+        },
+        "structuralNote": "Female At-Suu chart verifying Than@Tai Bach Dau (offset 8) and Nhat Luc Menh<->Tat Ach offset 7.",
+        "liveSnapshot": {
+          "input": {
+            "day": 15,
+            "month": 6,
+            "year": 1985,
+            "hour": 8,
+            "gender": -1
+          },
+          "castSource": "ENGINE_CAST",
+          "calendarCertainty": "COMPUTED",
+          "lunarYearUncertain": false,
+          "stemName": "Ất",
+          "branchName": "Sửu",
+          "lunarMonth": 4,
+          "isLeapMonth": false,
+          "menh": {
+            "branchId": 2,
+            "branchName": "Sửu",
+            "majorStarIds": [
+              "thien_phu"
+            ]
+          },
+          "than": {
+            "functionId": "tai_bach",
+            "branchId": 10,
+            "branchName": "Dậu"
+          },
+          "thanEvenOffsetFromMenh": 8
+        }
+      }
+    ],
+    "proofReceiptSha256": "e052443d181babe6f751cca15edf30c72ee224dd6cba1d209df4a2198eec03e8"
+  },
+  "workstreamD10_rollingIndependentReviewStatus": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "D10",
+    "title": "Rolling Independent Review Readiness Against Wave 23 (#989) Contracts",
+    "inspectedBaseSha": "28f083d383a003682edf5632090edb47705f8b92",
+    "githubPullRequestsSnapshot": {
+      "openAnti3FormationOrSynthesisPrsCount": 0,
+      "openPrsObserved": [
+        {
+          "number": 992,
+          "title": "[Codex] Improve chart-first frontend experience",
+          "state": "OPEN",
+          "isDraft": true,
+          "scopeRelation": "OUT_OF_ANTI3_SCOPE"
+        },
+        {
+          "number": 968,
+          "title": "[Anti1] Phase 5: tighten trine disclosure lint precision (16 editorial defects tracked)",
+          "state": "OPEN",
+          "isDraft": false,
+          "scopeRelation": "ANTI1_EDITORIAL_LINT"
+        }
+      ],
+      "historicalMergedAnti3Prs": [
+        {
+          "number": 921,
+          "state": "MERGED",
+          "note": "Merged 2026-11-24 prior to Wave 23 (#989)."
+        },
+        {
+          "number": 922,
+          "state": "MERGED",
+          "note": "Merged 2026-11-24 prior to Wave 23 (#989)."
+        },
+        {
+          "number": 923,
+          "state": "MERGED",
+          "note": "Merged 2026-11-24 prior to Wave 23 (#989)."
+        },
+        {
+          "number": 924,
+          "state": "MERGED",
+          "note": "Merged 2026-11-24 prior to Wave 23 (#989)."
+        }
+      ],
+      "wave23HandoffPr": {
+        "number": 989,
+        "state": "MERGED",
+        "note": "Consumed canonical Anti 3 handoff specification."
+      }
+    },
+    "readinessFindingsOnBaseSha": [
+      {
+        "findingId": "D10-GAP-01",
+        "area": "Wave 23 14 Formation Specs & 18 Synthesis Rules",
+        "readiness": "NOT_YET_IMPLEMENTED_ON_BASE_SHA",
+        "detail": "Committed Anti 3 modules on 28f083d3 predate #989; none of the 14 actionable formation specs or 18 synthesis rules are implemented yet."
+      },
+      {
+        "findingId": "D10-GAP-02",
+        "area": "WF12-03 / WF16-05 / WF16-07",
+        "readiness": "REQUIRES_ALIGNMENT_BEFORE_MERGE",
+        "detail": "WF12-03 lacks EXT-04/sourceStarId; WF16-05 bundles combo_41a/41b; WF16-07 target-only procedural branch disagrees with 12-palace TPTC AST."
+      },
+      {
+        "findingId": "D10-GAP-03",
+        "area": "evaluateTreeV3Ext guardSafePlainData (256 JSON nodes)",
+        "readiness": "BLOCKING_DEFECT_FOR_COMBO46",
+        "detail": "49-AST-node disjunctions pass validateTreeV3Ext yet fail closed inside evaluateTreeV3Ext with MAX_NODES_EXCEEDED -> UNRESOLVED(TREE_LIMIT_OR_SHAPE)."
+      },
+      {
+        "findingId": "D10-GAP-04",
+        "area": "operatorsBasicExt relative_offset_branch",
+        "readiness": "SECURITY_AND_GATE_DEFECT",
+        "detail": "relative_offset_branch bypasses d3TuHoaActive check when starIds contains hoa_loc (combo_22)."
+      },
+      {
+        "findingId": "D10-GAP-05",
+        "area": "combo_01 & combo_09 Wave 23 ASTs",
+        "readiness": "REQUIRES_SPEC_REVISION",
+        "detail": "combo_01 breaker omits hoa_tinh/linh_tinh; combo_09 unbroken Ty-hour is 0/22 impossible under DN_AGREE_STRICT."
+      }
+    ],
+    "proofReceiptSha256": "ca27a79b55c7989b525b92a36a7572c8933b5db84a806b4926988d0943663121"
+  },
+  "packageSha256": "aacbb753ae2df942ca22dfec2d4c80a36d75d54bc71c5398964ccc5ac2210169"
+}
