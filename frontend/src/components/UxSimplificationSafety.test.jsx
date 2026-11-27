@@ -117,8 +117,10 @@ it('keeps print and JSON direct chart actions with their original labels, handle
   const print = vi.spyOn(window, 'print').mockImplementation(() => {});
   const { container } = render(<TuViWorkspace chartData={chartData} userInfo={userInfo} />);
   const chartView = container.querySelector('.chart-view');
-  const actions = chartView.firstElementChild;
-  expect(actions).toHaveClass('chart-actions');
+  const actions = chartView.querySelector('.chart-actions');
+  expect(actions).toBeInTheDocument();
+  expect(chartView.querySelector('.chart-scroll').compareDocumentPosition(actions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(actions.compareDocumentPosition(chartView.querySelector('.evidence-panel')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(actions.closest('details, dialog')).toBeNull();
   const printButton = within(actions).getByRole('button', { name: 'In lá số', exact: true });
   const jsonButton = within(actions).getByRole('button', { name: 'Tải JSON', exact: true });

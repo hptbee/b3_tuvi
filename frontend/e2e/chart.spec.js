@@ -71,6 +71,10 @@ test('keyboard reaches and activates the print control', async ({ page }) => {
   await expect(page.locator('.birth-edit > summary')).toBeFocused();
   await expect(page.locator('.birth-edit')).not.toHaveAttribute('open', '');
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Bỏ qua lá số' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'In hoặc tải lá số' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(print).toBeFocused();
   await page.keyboard.press('Enter');
   await expect.poll(() => page.evaluate(() => window.printCalls)).toBe(1);
@@ -163,7 +167,7 @@ test('mobile navigation separates the disciplines without page overflow', async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('chart precedes readings and the keyboard skip link reaches those readings', async ({ page }) => {
+test('chart precedes actions and readings and the keyboard skip reaches the actions', async ({ page }) => {
   const loadedReadings = page.waitForResponse(response => response.url().endsWith('/api/released-interpretations/v3/chart'));
   await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
   await loadedReadings;
@@ -171,13 +175,18 @@ test('chart precedes readings and the keyboard skip link reaches those readings'
   await expect(readings.getByText('Đang tải diễn giải đã phát hành…')).toHaveCount(0);
   const chart = page.locator('.chart-scroll');
   expect(await chart.evaluate((node, panel) => Boolean(node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING), await readings.elementHandle())).toBe(true);
-  await page.getByRole('button', { name: 'Tải JSON' }).focus();
-  await page.keyboard.press('Tab');
+  const actions = page.locator('.chart-actions');
+  expect(await chart.evaluate((node, panel) => Boolean(node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING), await actions.elementHandle())).toBe(true);
+  expect(await actions.evaluate((node, panel) => Boolean(node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING), await readings.elementHandle())).toBe(true);
   const skip = page.getByRole('link', { name: 'Bỏ qua lá số' });
-  await expect(skip).toBeFocused();
+  await skip.focus();
   expect(await skip.evaluate(link => link.getBoundingClientRect().width)).toBeGreaterThan(40);
   await page.keyboard.press('Enter');
-  await expect(readings.getByRole('heading', { name: 'Diễn giải theo cung', exact: true })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'In hoặc tải lá số' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'In lá số' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Tải JSON' })).toBeFocused();
 });
 
 test('chart readings have breathing room and visible keyboard focus on mobile and desktop', async ({ page }) => {
@@ -186,6 +195,15 @@ test('chart readings have breathing room and visible keyboard focus on mobile an
     await page.goto('/la-so?day=15&month=6&year=1990&hour=8&gender=1');
     const panel = page.getByRole('region', { name: 'Diễn giải theo cung', exact: true });
     await expect(panel).toBeVisible();
+    for (const button of await page.locator('.chart-actions button').all()) {
+      const geometry = await button.evaluate(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        return { height: node.getBoundingClientRect().height, lines: range.getClientRects().length };
+      });
+      expect(geometry.height).toBeGreaterThanOrEqual(44);
+      expect(geometry.lines).toBe(1);
+    }
     const heading = panel.getByRole('heading', { name: 'Diễn giải theo cung', exact: true });
     const layout = await panel.evaluate(node => {
       const panelBox = node.getBoundingClientRect();
@@ -197,8 +215,7 @@ test('chart readings have breathing room and visible keyboard focus on mobile an
     expect(layout.top).toBeGreaterThanOrEqual(16);
     expect(layout.right).toBeGreaterThanOrEqual(16);
     expect(layout.scrollWidth).toBeLessThanOrEqual(layout.clientWidth);
-    await page.getByRole('link', { name: 'Bỏ qua lá số' }).focus();
-    await page.keyboard.press('Enter');
+    await heading.focus();
     await expect(heading).toBeFocused();
     const outline = await heading.evaluate(node => {
       const style = getComputedStyle(node);
