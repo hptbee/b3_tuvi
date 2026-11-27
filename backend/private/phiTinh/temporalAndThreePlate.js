@@ -31,7 +31,7 @@ import {
   D7_WAVE2_BOUNDARY_LOCKS,
   d7ConventionAdoption,
 } from '../../src/knowledge/semantics/domainContracts/d7Temporal.js';
-import { castLocalChart, chartDigest, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/preview/evaluate.js';
+import { castLocalChart, chartDigestLocal as chartDigest, LOCAL_PROFILE } from './chartDigestLocal.js';
 import { prepareTemporalNatal, buildProposedAnnualMa } from '../../src/knowledge/semantics/interpretationV3/temporalContext.js';
 import {
   TEMPORAL_CONVENTIONS,
