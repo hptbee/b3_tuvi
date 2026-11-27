@@ -10,7 +10,7 @@ const digest=value=>sha256Hex(canonicalJson(value));
 const PINS={
   "sources.json": "2390056aa52a84a5342904788e7b67a029f43e37ef0a6d3997ce549205d6cbe8",
   "candidates.authored.json": "0544ea53edf879925aedcc9d75189e2e39ab540905c286ceecca89950009609a",
-  "engine-controls.json": "792248adc9078bfb259a72ae9d6741c9a4f09faef00da5cab17dfab5a5b9d1b1"
+  "engine-controls.json": "ba4b4067f077d6171b48a51bde6fd8c35aa4a835251f73ae180e298fd39c302a"
 };
 export function validate(readText=read,{verifyEngine=true}={}){
  const load=name=>{const value=JSON.parse(readText(DIR+'/'+name));assert.equal(digest(value),PINS[name],'DEFINITION_PIN:'+name);return value;};

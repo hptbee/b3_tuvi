@@ -14,7 +14,7 @@ const expectedFiles={
   "docs/knowledge/research/v3-p2-supporting-luu-ha-pha-toai/evidence/t1-section-3.55.txt": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
   "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/candidates.authored.json": "3c1c13f6642ec3281c1f6b470f4fa0bad8473921ef3ab07c22240b613299ce8a",
   "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/sources.json": "8cabdd271dbfafcdaad7a12dbf35cd517636c63f6117689854582bf01f43d641",
-  "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json": "17d185b6f26fdfdf36365a9ecbdaeb7c3f7c01486afe9607a5741256d6066736",
+  "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json": "252d272e493e391aa645f01c6c9800b4720c9279f1e402af1983b5518ff084a9",
   "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt": "9e271d9e3637a743c1642e56543a825facd2652762b2cbe6c3d0b1ae6c58021c",
   "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.55.txt": "f770d38e81cdf91d2a083f7fe11be59f08b23895daf3d1cb8525088cb81978c8",
   "docs/engineering/supporting-campaign/placement/coverage.generated.json": "83dae3c0109f9a87ece83b61ad7b1ffb562ec21f23dc1df70674937794fc5cfa",

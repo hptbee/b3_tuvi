@@ -23,8 +23,8 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 16,
-    "contextualReleasedUnits": 15,
+    "contextualCanonicalUnits": 35,
+    "contextualReleasedUnits": 34,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -5188,9 +5188,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:da_la:quan_loc:1"
+      ],
+      "releasedUnitIds": [
+        "P2:da_la:quan_loc:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -9054,9 +9058,13 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:loc_ton:phu_mau:1"
+      ],
+      "releasedUnitIds": [
+        "P2:loc_ton:phu_mau:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -9072,9 +9080,13 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:loc_ton:phuc_duc:1"
+      ],
+      "releasedUnitIds": [
+        "P2:loc_ton:phuc_duc:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -9093,9 +9105,12 @@
         ]
       },
       "canonicalUnitIds": [
-        "P2:loc_ton:dien_trach:1"
+        "P2:loc_ton:dien_trach:1",
+        "P2:loc_ton:dien_trach:2"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:loc_ton:dien_trach:2"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -9148,9 +9163,13 @@
           "T1:178:33:10.20"
         ]
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:loc_ton:thien_di:1"
+      ],
+      "releasedUnitIds": [
+        "P2:loc_ton:thien_di:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -11687,9 +11706,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:van_xuong:thien_di:1"
+      ],
+      "releasedUnitIds": [
+        "P2:van_xuong:thien_di:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_xuong",
@@ -11703,9 +11726,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:van_xuong:tat_ach:1"
+      ],
+      "releasedUnitIds": [
+        "P2:van_xuong:tat_ach:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_xuong",
@@ -11879,9 +11906,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:van_khuc:thien_di:1"
+      ],
+      "releasedUnitIds": [
+        "P2:van_khuc:thien_di:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_khuc",
@@ -11991,9 +12022,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:ta_phu:phu_mau:1"
+      ],
+      "releasedUnitIds": [
+        "P2:ta_phu:phu_mau:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "ta_phu",
@@ -12023,9 +12058,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:ta_phu:dien_trach:1"
+      ],
+      "releasedUnitIds": [
+        "P2:ta_phu:dien_trach:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "ta_phu",
@@ -12045,200 +12084,6 @@
     },
     {
       "starId": "ta_phu",
-      "palaceId": "no_boc",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "GROUP_ONLY",
-        "individualHeadingIds": [],
-        "groupHeadingIds": [
-          "T1:172:10:9.2.2"
-        ]
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "thien_di",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "tat_ach",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "tai_bach",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "tu_tuc",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "phu_the",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "ta_phu",
-      "palaceId": "huynh_de",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
-      "palaceId": "menh",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
-      "palaceId": "phu_mau",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
-      "palaceId": "phuc_duc",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
-      "palaceId": "dien_trach",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
-      "palaceId": "quan_loc",
-      "sourceStatus": "UNASSESSED",
-      "sourceClaimIds": [],
-      "privateCompiledUnitIds": [],
-      "headingDiscovery": {
-        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
-        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
-        "individualHeadingIds": [],
-        "groupHeadingIds": []
-      },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
-    },
-    {
-      "starId": "huu_bat",
       "palaceId": "no_boc",
       "sourceStatus": "UNASSESSED",
       "sourceClaimIds": [],
@@ -12256,8 +12101,116 @@
       "executionStatus": "UNREGISTERED"
     },
     {
-      "starId": "huu_bat",
+      "starId": "ta_phu",
       "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:ta_phu:thien_di:1"
+      ],
+      "releasedUnitIds": [
+        "P2:ta_phu:thien_di:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "ta_phu",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:ta_phu:tat_ach:1"
+      ],
+      "releasedUnitIds": [
+        "P2:ta_phu:tat_ach:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "ta_phu",
+      "palaceId": "tai_bach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "ta_phu",
+      "palaceId": "tu_tuc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "ta_phu",
+      "palaceId": "phu_the",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "ta_phu",
+      "palaceId": "huynh_de",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:ta_phu:huynh_de:1"
+      ],
+      "releasedUnitIds": [
+        "P2:ta_phu:huynh_de:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "menh",
       "sourceStatus": "UNASSESSED",
       "sourceClaimIds": [],
       "privateCompiledUnitIds": [],
@@ -12273,7 +12226,47 @@
     },
     {
       "starId": "huu_bat",
-      "palaceId": "tat_ach",
+      "palaceId": "phu_mau",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:huu_bat:phu_mau:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:phu_mau:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "phuc_duc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:huu_bat:phuc_duc:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:phuc_duc:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "dien_trach",
       "sourceStatus": "UNASSESSED",
       "sourceClaimIds": [],
       "privateCompiledUnitIds": [],
@@ -12286,6 +12279,80 @@
       "canonicalUnitIds": [],
       "releasedUnitIds": [],
       "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "quan_loc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "no_boc",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "GROUP_ONLY",
+        "individualHeadingIds": [],
+        "groupHeadingIds": [
+          "T1:172:10:9.2.2"
+        ]
+      },
+      "canonicalUnitIds": [],
+      "releasedUnitIds": [],
+      "executionStatus": "UNREGISTERED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "thien_di",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:huu_bat:thien_di:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:thien_di:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
+    },
+    {
+      "starId": "huu_bat",
+      "palaceId": "tat_ach",
+      "sourceStatus": "UNASSESSED",
+      "sourceClaimIds": [],
+      "privateCompiledUnitIds": [],
+      "headingDiscovery": {
+        "file": "docs/engineering/supporting-campaign/palace-source-index/census.generated.json",
+        "status": "NO_EXPLICIT_ACCEPTED_HEADING_LOCATED_IN_THIS_EDITION",
+        "individualHeadingIds": [],
+        "groupHeadingIds": []
+      },
+      "canonicalUnitIds": [
+        "P2:huu_bat:tat_ach:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:tat_ach:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "huu_bat",
@@ -12315,9 +12382,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:huu_bat:tu_tuc:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:tu_tuc:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "huu_bat",
@@ -12347,9 +12418,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
-      "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "canonicalUnitIds": [
+        "P2:huu_bat:huynh_de:1"
+      ],
+      "releasedUnitIds": [
+        "P2:huu_bat:huynh_de:1"
+      ],
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "dao_hoa",
@@ -20360,7 +20435,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "739d23edeb0f65b7548e2f7c37bb3af430d4a2b035ab98b24ff1cb0392525f1c",
+    "effectiveV3PacketSha256": "fc8155edec62203cad6eb41655dcedd40606f92c556103775bbf479faca64d73",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20368,7 +20443,7 @@
       },
       {
         "file": "backend/src/engine/normalizeChart.js",
-        "sha256": "464bda45bc775357fcc13456a612603735767635c49abae847358f3107232a3b"
+        "sha256": "403af468b1f152f1b5689e4955852788b26895cd10fe15df1cbf5c9359cc669f"
       },
       {
         "file": "backend/src/engine/palaceCatalog.js",
@@ -20388,15 +20463,15 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/natalCast.js",
-        "sha256": "5b3fa734fbadb672a173b3a53540d2c67a72b9cc1c4c3e136a3764db8bd1a20c"
+        "sha256": "1f285332fdb0daf84d7f9cccff7dad8fad6b9098c3f5760c77fbcc31ccd47a82"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "d2b0e1f2585fdbddbf6bc3d8543613892b2e0cc6251dbc8518131afffb2675a5"
+        "sha256": "5fff7497d9ed5391d2a80f1f582551a4cc5ef004cd07a45d08ca1989fe646ac8"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "23223282ff572fa1127cb04cbf5fd57a634b8f5f529af3c4cb1389be41d6d5d0"
+        "sha256": "72ded4c6965683da60ec2d72aba05253a4e4e0dc6cd4ced2babd18d1abf2cfda"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20408,7 +20483,7 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-luu-ha-pha-toai-context-registry-pins.v1.json",
-        "sha256": "3f7fe6eb9134627bbf3ef014e37759dd6f83b431f1a09b8ef8e6281ff526ba95"
+        "sha256": "2bf9dfe875a70ed02db85c180d4a69008502a3d62acf1bb66706255fee7cb904"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-pha-toai-r2-context-registry-pins.v1.json",
@@ -20444,7 +20519,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "e444d1d0d5cea69832b96655af0fadeef9d90a94f5c5084775f9689688061ce5"
+        "sha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
@@ -20728,7 +20803,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/engine-controls.json",
-        "sha256": "17d185b6f26fdfdf36365a9ecbdaeb7c3f7c01486afe9607a5741256d6066736"
+        "sha256": "252d272e493e391aa645f01c6c9800b4720c9279f1e402af1983b5518ff084a9"
       },
       {
         "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/evidence/t1-section-3.54.txt",
@@ -20744,7 +20819,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/source-audit/luu-ha-pha-toai-context/validate.mjs",
-        "sha256": "17e4942c5cad4febf0f803952f316307d9e5be4030d61b50b8ff3d393eb20122"
+        "sha256": "fe37154db8914b4742eb941bfd776fc358842a0c38b9e0c464e6f2fa654ea980"
       },
       {
         "file": "docs/engineering/supporting-campaign/thien-khong-menh/candidates.authored.json",
@@ -20752,7 +20827,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/thien-khong-menh/engine-controls.json",
-        "sha256": "ab5af4e29d85d3764e73c82a3744156bdf2649db575522e1fe65b81c06e140db"
+        "sha256": "403ae77ee600277de105e427fb9e15128683b9ff6d20dc7281d20c015044c490"
       },
       {
         "file": "docs/engineering/supporting-campaign/thien-khong-menh/evidence/t1-section-3.36.txt",
@@ -20764,7 +20839,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/thien-khong-menh/validate.mjs",
-        "sha256": "7f3cfa693f97ad0d49f97479904b57829ad398c631b1f5be86de856f0b2f32d3"
+        "sha256": "6e63bd419383115ee79713b87d7092f54f46dd2793fb0e4e0464d210fd6441ad"
       },
       {
         "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/candidates.authored.json",
@@ -20772,7 +20847,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/engine-controls.json",
-        "sha256": "d726e99d785c64468249bf9059b7039184a42757c90f6a7b519f547f11c03b8c"
+        "sha256": "c9d3e8f87caea4deff90b41c8c1b90883e6d5a62113101186a6896892fb091bf"
       },
       {
         "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/evidence/t1-section-3.44.txt",
@@ -20792,7 +20867,7 @@
       },
       {
         "file": "docs/engineering/supporting-campaign/tue-cai-tuong-menh/validate.mjs",
-        "sha256": "b9e601db69c97b0f439eea533b38e2832eac8718430cebad18d185d5fc6679fa"
+        "sha256": "c44a6103a204ab4fe91230a2b9f48014f58ce800fd424875b1b642e99081add9"
       },
       {
         "file": "docs/knowledge/research/fortune/modern-decadal-mutagen/raw/src/i18n/locales/vi-VN/star.ts",
