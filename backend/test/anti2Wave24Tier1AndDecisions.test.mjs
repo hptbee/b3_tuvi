@@ -7,11 +7,15 @@ import { fileURLToPath } from 'node:url';
 
 import {
   MAJOR_AUDIT_MD_PATH,
+  OWNED_FILES_REL,
   PKG_JSON_PATH,
   README_PATH,
   REPO_ROOT,
   TIER1_AUDIT_MD_PATH,
+  checkOwnedFilesOnly,
+  evalPredicateAst,
   evaluateAntiPartialCoverageGuard,
+  parsePorcelainV1Z,
   verifyWave24Tier1AndDecisions,
 } from '../../docs/engineering/release-preparation/supporting-wave24-tier1-and-decisions/verify.mjs';
 
@@ -34,6 +38,53 @@ describe('Anti 2 Wave 24 (Workstream C, C01-C06) — Tier-1 Integrity, Decisions
     assert.equal(res.naiveCatalog16Sum, 268);
     assert.equal(res.majorReleasedDistinct, 155);
     assert.equal(res.majorMissingDistinct, 13);
+    assert.equal(res.committedDiffCheckRan, true);
+    assert.equal(res.workingTreeCheckRan, true);
+    assert.equal(res.touchedFilesCount <= OWNED_FILES_REL.length, true);
+    assert.equal(res.touchedFilesCount >= 1, true);
+  });
+
+  it('verifies committed-diff (origin/main...HEAD) + working-tree checks fail closed and parsePorcelainV1Z handles R/C records', () => {
+    const ownedCheck = checkOwnedFilesOnly({ repoRoot: REPO_ROOT, baseRef: 'origin/main', allowedPaths: OWNED_FILES_REL });
+    assert.equal(ownedCheck.committedDiffCheckRan, true);
+    assert.equal(ownedCheck.workingTreeCheckRan, true);
+    for (const f of ownedCheck.committedDiffFiles) {
+      assert.equal(OWNED_FILES_REL.includes(f), true);
+    }
+    for (const f of ownedCheck.workingTreeFiles) {
+      assert.equal(OWNED_FILES_REL.includes(f), true);
+    }
+
+    assert.throws(
+      () => checkOwnedFilesOnly({ repoRoot: REPO_ROOT, baseRef: 'refs/heads/nonexistent-branch-xyz', allowedPaths: OWNED_FILES_REL }),
+      /Cannot resolve baseRef/,
+    );
+
+    const parsed = parsePorcelainV1Z(' M path/with spaces/a.txt\0R  new/name.js\0old/name.js\0?? untracked.md\0');
+    assert.deepEqual(parsed, ['path/with spaces/a.txt', 'new/name.js', 'old/name.js', 'untracked.md']);
+  });
+
+  it('aligns evalPredicateAst native_sex gender normalization with supportingPendingEval normalizeGender', () => {
+    const fakeChart = { palaces: [] };
+    for (const femaleVal of [0, -1, '0', '-1', 'nu', 'nữ', 'NỮ', 'female']) {
+      const r = evalPredicateAst(
+        { op: 'native_sex', sex: 'female' },
+        { chart: { ...fakeChart, input: { gender: femaleVal } }, input: { gender: femaleVal }, active: new Set() },
+      );
+      assert.equal(r.status, 'MATCH', `Expected MATCH for female gender=${String(femaleVal)}`);
+    }
+    for (const maleVal of [1, '1', 'nam', 'NAM', 'male']) {
+      const r = evalPredicateAst(
+        { op: 'native_sex', sex: 'male' },
+        { chart: { ...fakeChart, input: { gender: maleVal } }, input: { gender: maleVal }, active: new Set() },
+      );
+      assert.equal(r.status, 'MATCH', `Expected MATCH for male gender=${String(maleVal)}`);
+    }
+    const unk = evalPredicateAst(
+      { op: 'native_sex', sex: 'male' },
+      { chart: { ...fakeChart, input: { gender: 'unknown' } }, input: { gender: 'unknown' }, active: new Set() },
+    );
+    assert.equal(unk.status, 'UNRESOLVED');
   });
 
   it('enforces INERT / WITHHELD governance locks and exact markdown SHA pins', () => {

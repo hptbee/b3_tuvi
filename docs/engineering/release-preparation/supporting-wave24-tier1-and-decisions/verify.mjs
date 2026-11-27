@@ -185,6 +185,17 @@ function isGateOrValidationFailure(res) {
   ));
 }
 
+function normalizeGender(raw) {
+  if (raw === 1) return 'male';
+  if (raw === 0 || raw === -1) return 'female';
+  if (typeof raw === 'string') {
+    const norm = raw.normalize('NFC').trim().toLowerCase();
+    if (norm === '1' || norm === 'nam' || norm === 'male') return 'male';
+    if (norm === '0' || norm === '-1' || norm === 'nu' || norm === 'nữ' || norm === 'female') return 'female';
+  }
+  return null;
+}
+
 /**
  * Independent deterministic AST evaluator for supporting-star pure-J2 predicates (`evalPredicateAst`).
  * Evaluates domain contract gates and all 9 AST ops used across the 33 atomic units without delegating
@@ -246,7 +257,11 @@ export function evalPredicateAst(node, { chart, input, active, profile, p2Unit, 
           : { status: 'NO_MATCH', reasons: [`HOST_ABSENT:${cur.starId}@${cur.target}`] };
       }
       case 'native_sex': {
-        const g = input?.gender === 1 ? 'male' : input?.gender === -1 ? 'female' : null;
+        if (cur.sex !== 'male' && cur.sex !== 'female') {
+          return { status: 'UNRESOLVED', reasons: [`INVALID_NATIVE_SEX:${String(cur.sex)}`] };
+        }
+        const rawGender = chart?.input?.gender ?? chart?.gender ?? chart?.meta?.gender ?? input?.gender;
+        const g = normalizeGender(rawGender);
         if (!g) return { status: 'UNRESOLVED', reasons: ['GENDER_UNKNOWN'] };
         return g === cur.sex
           ? { status: 'MATCH', reasons: [] }
@@ -1429,6 +1444,73 @@ export function buildWave24Artifact() {
   };
 }
 
+export function parsePorcelainV1Z(porcelainZ) {
+  assert(typeof porcelainZ === 'string', 'porcelainZ must be a string');
+  const tokens = porcelainZ.split('\0');
+  const paths = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const rec = tokens[i];
+    i += 1;
+    if (rec === '') continue;
+    assert(rec.length >= 4 && rec[2] === ' ', `Malformed porcelain -z record: ${JSON.stringify(rec)}`);
+    const x = rec[0];
+    const y = rec[1];
+    const p1 = rec.slice(3);
+    assert(p1.length > 0, `Empty path in porcelain -z record: ${JSON.stringify(rec)}`);
+    paths.push(p1);
+    if (x === 'R' || x === 'C' || y === 'R' || y === 'C') {
+      assert(i < tokens.length && tokens[i].length > 0, `Missing rename/copy second path after ${JSON.stringify(rec)}`);
+      paths.push(tokens[i]);
+      i += 1;
+    }
+  }
+  return paths;
+}
+
+export function checkOwnedFilesOnly({ repoRoot = REPO_ROOT, baseRef = 'origin/main', allowedPaths = OWNED_FILES_REL } = {}) {
+  const allowedSet = new Set(allowedPaths);
+
+  // (a) Committed diff against baseRef...HEAD (fail-closed if baseRef cannot be resolved)
+  try {
+    execFileSync('git', ['rev-parse', '--verify', `${baseRef}^{commit}`], { cwd: repoRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (err) {
+    throw new Error(`verifyWave24Tier1AndDecisions: Cannot resolve baseRef ${baseRef}: ${err?.message ?? err}`);
+  }
+  const diffOut = execFileSync('git', ['diff', '-z', '--name-only', `${baseRef}...HEAD`], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const committedDiffFiles = diffOut.split('\0').filter((s) => s.length > 0);
+  for (const rel of committedDiffFiles) {
+    assert(allowedSet.has(rel), `Non-owned / protected file modified in committed diff (${baseRef}...HEAD): ${rel}`);
+  }
+
+  // (b) Working tree & untracked files (git status --porcelain=v1 -z --untracked-files=all)
+  const statusOut = execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const workingTreeFiles = parsePorcelainV1Z(statusOut);
+  for (const rel of workingTreeFiles) {
+    assert(allowedSet.has(rel), `Non-owned / protected file modified in working tree: ${rel}`);
+  }
+
+  const allTouched = [...new Set([...committedDiffFiles, ...workingTreeFiles])];
+  return {
+    baseRef,
+    committedDiffCheckRan: true,
+    workingTreeCheckRan: true,
+    committedDiffFiles,
+    workingTreeFiles,
+    committedDiffFilesCount: committedDiffFiles.length,
+    workingTreeFilesCount: workingTreeFiles.length,
+    touchedFilesCount: allTouched.length,
+  };
+}
+
 export function verifyWave24Tier1AndDecisions() {
   const jsonText = checkLfAndPathHygiene(PKG_JSON_PATH);
   const readmeText = checkLfAndPathHygiene(README_PATH);
@@ -1476,22 +1558,17 @@ export function verifyWave24Tier1AndDecisions() {
   assert(majorMdText.includes(recordedSha), 'MAJOR_STAR_RESIDUALS_AUDIT.md must pin packageSha256');
   assert(tier1MdText.includes('2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616') || majorMdText.includes('2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616'), 'Major audit doc must pin REVISIONS-32 contentDigest');
 
-  // 4. Protected-path non-mutation check (only our 6 owned files allowed in git status)
-  const gitStatus = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: REPO_ROOT, encoding: 'utf8' });
-  const touched = gitStatus
-    .split('\n')
-    .map((l) => l.trimEnd())
-    .filter(Boolean)
-    .map((l) => l.slice(3).trim().replace(/^"(.*)"$/, '$1'));
-  const allowedSet = new Set(OWNED_FILES_REL);
-  for (const rel of touched) {
-    assert(allowedSet.has(rel), `Non-owned / protected file modified: ${rel}`);
-  }
+  // 4. Protected-path non-mutation check across BOTH committed diff (origin/main...HEAD) and working tree
+  const gitCheck = checkOwnedFilesOnly({ repoRoot: REPO_ROOT, baseRef: 'origin/main', allowedPaths: OWNED_FILES_REL });
 
   return {
     ok: true,
     ...rebuilt.stats,
-    touchedFilesCount: touched.length,
+    committedDiffCheckRan: gitCheck.committedDiffCheckRan,
+    workingTreeCheckRan: gitCheck.workingTreeCheckRan,
+    committedDiffFilesCount: gitCheck.committedDiffFilesCount,
+    workingTreeFilesCount: gitCheck.workingTreeFilesCount,
+    touchedFilesCount: gitCheck.touchedFilesCount,
   };
 }
 
