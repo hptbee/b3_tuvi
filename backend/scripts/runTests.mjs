@@ -38,6 +38,7 @@ export const unitTests = [
     // P2 brightness leaves compile under the /3 contract (school null), not validate.js /2 (static invariant).
     'test/p2BrightnessCompilePath.test.mjs',
     'test/runTestsScheduling.test.mjs',
+    'test/autonomousAuthorityFramework.test.mjs',
     'test/domainAuthorityHistoryRegression.test.mjs',
     'test/domainAuthorityV2.test.mjs',
     'test/domainAuthorityV2Records.test.mjs',
@@ -390,6 +391,15 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/autonomousAuthorityProduction.test.mjs',
+    'test/wave20AdvancedEngines.test.mjs',
+    'test/multiPlatePipelineDiagnostic.test.mjs',
+    'test/multiPlateTemporalPilotDiagnostic.test.mjs',
+    'test/combo21TemporalWitness.test.mjs',
+    'test/eighteenFlyingStarPlacement.test.mjs',
+    'test/supportingCanonical948Successor.test.mjs',
+    'test/m6TemporalObservation.test.mjs',
+    'test/anti3Wave5FdP328Pilot.test.mjs',
     'test/thienDongTuTucWitness.integration.test.mjs',
     'test/thaiDuongMenhCalendar.integration.test.mjs',
     'test/releaseAudit.test.mjs',
