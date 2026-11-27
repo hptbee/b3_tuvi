@@ -48,9 +48,7 @@ function assertOnlyCommittedRevisions(id,b=base.records.find(r=>r.starId===id&&i
 // The review bundle as it was built for the base record before any decision: binds historical intake digests exactly.
 function historicalBundle(id){
  const b=buildBundle('supporting',id,{root}),r=base.records.find(r=>r.starId===id);
- // Historical placeholder from fd8d01185655b5b625f668c9ef069cb75a513089:scripts/release/prepare-ai-review.mjs; it grants no review or authorization.
- assert.equal(b.reportTemplate.profileId, '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: gemini-4-carbon-high or gemini-4-hydrogen-high)>');
- return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest,profileId:'<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>'}};
+ return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:NO_DECISION,publicContent:r.publicContent,claims:Object.fromEntries(CLAIM_KEYS.filter(k=>Object.hasOwn(r,k)).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],reportPath:aiReportPath('supporting-stars-v1',id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('four exact individual clauses append after unchanged30 records with no source or permission transfer',()=>{
  assert.equal(inputs.revisionProblem,null);assert.deepEqual(primaryOf(packet).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(packet);assert.deepEqual(primaryOf(base).map(r=>r.starId),CANONICAL_SUPPORTING_STAR_IDS);assertOnlySecondaryLast(base);

@@ -27,7 +27,7 @@ function verify(data){
 }
 test('exact source scope and real ENGINE_CAST cohost positive/host-present negative controls',()=>verify(fixture));
 test('structural matches do not create canonical units or public readings',()=>{
- for(const cell of fixture.cells)assert.deepEqual(artifact.candidates.filter(c=>c.publicContent?.starId===cell.starId&&c.publicContent?.palace===cell.palaceId),[]);
+ for(const cell of fixture.cells)assert.deepEqual(artifact.candidates.filter(c=>c.publicContent?.starId===cell.starId&&c.publicContent?.palace===cell.palaceId&&(c.publicContent?.cohostStarIds??[]).includes(cell.cohost)),[]);
  assert.equal(castLocalChart(fixture.uncertainInput).calendar.certainty,'BOUNDARY_UNCERTAIN');
 });
 test('source identity, scope, fabricated placements and release promotion are rejected',()=>{

@@ -85,10 +85,8 @@ const preReviewEvaluation=lib.evaluator.evaluate({...preReviewInputs,now:Date.no
 // OD-REV-CLAIMS-01: citations cited only by a dispute a committed claimsPatch added are dropped from the canonical rebuild.
 function intakeBundle(id,b){
  const r=canonical.records.find(x=>x.recordId===`supporting-stars-v1.${id}`),e=preReviewEvaluation.records.find(x=>x.recordKey===lib.evaluator.recordKeyOf(r));
- // Historical placeholder from fd8d01185655b5b625f668c9ef069cb75a513089:scripts/release/prepare-ai-review.mjs; it grants no review or authorization.
- assert.equal(b.reportTemplate.profileId, '<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: gemini-4-carbon-high or gemini-4-hydrogen-high)>');
  return {...b,contentDigest:r.contentDigest,sourceRevision:r.sourceRevision,editorialVersion:r.editorialVersion,currentEvaluation:{reasons:e.reasons,checks:e.checks},publicContent:r.publicContent,
-  claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],citations:b.citations.map(c=>({...c,citedAt:c.citedAt.filter(at=>{const m=/^\$\.disputes\[(\d+)\]/.exec(at);return !m||Number(m[1])<(r.disputedReadings??[]).length;})})),reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest,profileId:'<registered default-tier profileId from docs/knowledge/releases/ai-reviewers.json (tier default: claude-opus-5-5 or claude-sonnet-5-5)>'}};
+  claims:Object.fromEntries(Object.keys(b.claims).map(k=>[k,r[k]])),disputes:r.disputedReadings??[],citations:b.citations.map(c=>({...c,citedAt:c.citedAt.filter(at=>{const m=/^\$\.disputes\[(\d+)\]/.exec(at);return !m||Number(m[1])<(r.disputedReadings??[]).length;})})),reportPath:aiReportPath(lib.libraryId,id,r.contentDigest),reportTemplate:{...b.reportTemplate,reviewedDigest:r.contentDigest}};
 }
 test('intact digest-bound inspection is distinct from a complete editorial bundle or approval',()=>{
  for(const row of JSON.parse(read(dir+'intake.json')).records){

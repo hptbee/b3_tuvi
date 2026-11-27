@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {createApp} from '../src/app.js';
-import {defaultV3Release} from '../src/knowledge/v3Release/v3Runtime.js';
-import {tokenOf} from '../src/knowledge/v3Release/v3Content.js';
 
 // Literal research witness birth inputs; no client-provided placement or approval fixtures.
 const cases=[
@@ -17,9 +15,8 @@ const cases=[
 // Tham Lang, Thiên Lương and Thất Sát × Mệnh have records released under the owner-adopted D-8a decision
 // (release-preparation/menh-d8a-cohort-1). Thiên Cơ and Thái Dương serve nothing on their witnesses and must stay empty.
 // Thiên Cơ 03a is authorized under D-8 since the domain-authority base advanced to the #430 merge (7f4827df); on this witness it
-// evaluates UNRESOLVED, so the cell is not_evaluable and still serves nothing. Thái Dương :02a is released,
-// but this witness remains not_evaluable; release and matching runtime serving are separate gates.
-const STILL_BLOCKED=new Map([['thien_co','not_evaluable'],['thai_duong','not_evaluable']]);
+// evaluates UNRESOLVED, so the cell is not_evaluable and still serves nothing. Thái Dương has no released Mệnh record.
+const STILL_BLOCKED=new Map([['thien_co','not_evaluable'],['thai_duong','no_applicable']]);
 const released=JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json',import.meta.url),'utf8')).candidates.filter(c=>c.publication==='released');
 test('blocked Mệnh cells stay empty; the D-8a cells serve only their released records, through the real public HTTP gateway',async t=>{
     const server=createApp({publicRateLimit:{maxRequests:100}}).listen(0,'127.0.0.1');
@@ -34,19 +31,6 @@ test('blocked Mệnh cells stay empty; the D-8a cells serve only their released 
         const dto=await res.json();
         assert.deepEqual(Object.keys(dto).sort(),['availability','interpretations','schema','selection','undetermined']);
         if(STILL_BLOCKED.has(starId)){assert.equal(dto.availability,STILL_BLOCKED.get(starId));assert.deepEqual(dto.interpretations,[]);assert.equal(dto.undetermined,false);}
-        if(starId==='thai_duong') {
-            const unitId='M3:menh:thai_duong:02a',digest='f8596560f1a0aa8d3ad596ecacb6fa7d5fc25a3795a3054aedb029e30866a0b5';
-            const artifact= released.find(c=>c.candidateId===tokenOf(unitId));
-            assert.ok(artifact,'the identity must be in the released artifact');
-            assert.equal(artifact.contentDigest,digest);
-            const trace=defaultV3Release.interpretIdentified({...input,name:''},selection);
-            assert.equal(trace.traceStatus,'COMPLETE');
-            assert.equal(trace.response.availability,'not_evaluable');
-            assert.deepEqual(trace.served,[]);
-            assert.deepEqual(trace.undetermined,[{unitId,candidateId:tokenOf(unitId),contentDigest:digest,servedUnder:['MDC-D1-D6/1#D1','MDC-D8A/1#D8A-SOLO']}]);
-            const decisions=defaultV3Release.activeDecisionIds();
-            for(const id of ['MDC-D1-D6/1#D1','MDC-D8A/1#D8A-SOLO'])assert.ok(decisions?.includes(id),id);
-        }
         else for(const item of dto.interpretations){
             const {applicability,provenance,...content}=item;assert.equal(applicability,'APPLIES');
             assert.ok(released.some(c=>isDeepStrictEqual(c.publicContent,content)&&c.publicContent.starId===starId&&c.publicContent.palace==='menh'),`${starId}: only a released record`);

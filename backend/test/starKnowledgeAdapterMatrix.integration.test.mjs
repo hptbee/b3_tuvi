@@ -77,7 +77,7 @@ test('1. the actual client returns available for each released star (with the di
         assert.deepEqual({ ...loaded.record.provenance }, { sourceAuthentication: 'unverified', noteVi: PROVENANCE_NOTE_VI }, `${starId}: disclosure surfaced`);
     }
     assert.deepEqual(STAR_IDS.filter((id) => RELEASED_STAR_IDS.includes(id)), RELEASED_STAR_IDS, 'non-vacuous: every released id is a catalog star');
-    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), ['thien_luong']);
+    assert.deepEqual(STAR_IDS.filter((id) => !RELEASED_STAR_IDS.includes(id)), []);
 });
 
 // ---- 2. per-star independent release

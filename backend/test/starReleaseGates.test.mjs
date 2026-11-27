@@ -237,8 +237,9 @@ test('fail closed: missing, malformed, duplicate-key and duplicate-entry files w
 test('build (policy V2): a complete V1 approval no longer releases anything; legacy ledger sync never touches decisions', () => {
     const ledger = ledgerText(committed.packet, approveAll(['thien_luong']));
     assert.deepEqual(evaluate({ ledger }).eligibleStarIds, ['thien_luong'], 'the V1 evaluator still evaluates its own gates');
-    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: thien_luong is not released, RELEASED_STAR_IDS are by their AI approvals');
-    assert.equal(RELEASED_STAR_IDS.includes('thien_luong'), false, 'premise: thien_luong has no committed AI approval');
+    assert.deepEqual(deriveStarRelease({ ...committed, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS, 'the build consults only the AI ledger: all RELEASED_STAR_IDS are by their AI approvals');
+    const withoutThienLuongAi = { ...committed, aiLedger: JSON.stringify({ ...JSON.parse(committed.aiLedger), entries: JSON.parse(committed.aiLedger).entries.map((e) => (e.recordId === 'star-library-v2.thien_luong' ? { ...e, aiVerification: [] } : e)) }) };
+    assert.deepEqual(deriveStarRelease({ ...withoutThienLuongAi, ledger, reviewers: reviewersText() }).evaluation.eligibleStarIds, RELEASED_STAR_IDS.filter((id) => id !== 'thien_luong'), 'with thien_luong AI approval removed in memory, a complete V1 approval still does not release thien_luong');
     // Over the committed inputs with the AI approvals removed (in memory), the complete V1 approval releases nothing.
     const { artifact, evaluation } = deriveStarRelease({ ...withoutApprovals(committed), ledger, reviewers: reviewersText() });
     assert.deepEqual(evaluation.eligibleStarIds, [], 'the build consults only the AI ledger');

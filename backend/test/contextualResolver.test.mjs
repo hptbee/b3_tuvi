@@ -510,11 +510,15 @@ test('isolation: contextual and V3 evaluation are reachable only through their g
     const allowed = new Set([...OWN, ...SCRIPTS, ...PUBLICATION, RELEASE_POLICY_V2, path.join(BACKEND, 'scripts', 'runTests.mjs')]);
     for (const f of [...scan(path.join(BACKEND, 'src')), ...scan(path.join(BACKEND, 'scripts')), path.join(BACKEND, 'server.js')].filter((x) => /\.(m?js)$/.test(x))) {
         if (allowed.has(f)) continue;
-        if (f === V3_APPLICABILITY) {
+        if (f === V3_APPLICABILITY || f === path.join(V3_ROOT, 'wave2ThatSat19IsolatedSuccessor.js')) {
             const text = readFileSync(f, 'utf8'), statement = "import { makeLeafContext, chartContextOf } from '../contextualLeaves.js';";
-            assert.equal(text.split(statement).length, 2, 'V3 has exactly its reviewed shared-leaf import');
-            assert.ok(!MARK.test(text.replace(statement, '')), 'V3 must not gain any other contextual dependency');
+            assert.equal(text.split(statement).length, 2, `${path.basename(f)} has exactly its reviewed shared-leaf import`);
+            assert.ok(!MARK.test(text.replace(statement, '')), `${path.basename(f)} must not gain any other contextual dependency`);
             for (const token of [/\bfetch\s*\(/, /node:https?/, /anthropic|openai|langchain|@ai-sdk|node:net|child_process/i, /process\.env/, /writeFileSync|appendFileSync/]) assert.ok(!token.test(text), `private V3 matches ${token}`);
+            if (f !== V3_APPLICABILITY) {
+                assert.equal(serverReachable.has(f), false, `${path.basename(f)} must never be reachable from server.js`);
+                assert.equal(appReachable.has(f), false, `${path.basename(f)} must never be reachable from src/app.js`);
+            }
             continue;
         }
         if (f === path.join(V3_ROOT, 'temporalEvaluation.js')) {
