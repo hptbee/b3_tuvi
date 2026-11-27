@@ -875,8 +875,12 @@ function buildWorkstreamFAudit(d02) {
     { day: 3, month: 10, year: 1995, hour: 10, gender: 1 },
     { day: 15, month: 6, year: 2025 },
   );
+  const leapDay15Input = { day: 5, month: 4, year: 2023, hour: 10, gender: 1 };
+  const leapDay15Chart = castLocalChart(leapDay15Input).normalizedChart;
+  const leapDay15NatalDauQuanBranchId =
+    leapDay15Chart.palaces.find((p) => p.stars.some((s) => s.starId === 'dau_quan'))?.branchId ?? null;
   const leapDay15Allow = evaluateDauQuanAndLeapBoundaryContract(
-    { day: 5, month: 4, year: 2023, hour: 10, gender: 1 },
+    leapDay15Input,
     { day: 15, month: 6, year: 2035 },
   );
 
@@ -892,7 +896,10 @@ function buildWorkstreamFAudit(d02) {
     leap1995.leapAndBoundaryContract.classicalMajorLeapGateStatus === 'BLOCKED' &&
     leap1995.leapAndBoundaryContract.classicalMajorLeapGateReason === 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT' &&
     leapDay15Allow.ok === true &&
-    leapDay15Allow.leapAndBoundaryContract.classicalMajorLeapGateStatus === 'SUPPORTED_WITH_CONVENTION';
+    leapDay15Allow.leapAndBoundaryContract.classicalMajorLeapGateStatus === 'SUPPORTED_WITH_CONVENTION' &&
+    leapDay15NatalDauQuanBranchId !== null &&
+    leapDay15Allow.dauQuanContract.canonicalBoundaryCheck.natalBranchId === leapDay15NatalDauQuanBranchId &&
+    leapDay15Allow.dauQuanContract.threeProfileBranches.t1NatalThaiTue === leapDay15NatalDauQuanBranchId;
 
   // F06: Calendar uncertainty (2117-02-01 + all 4 Calendar V4 dates, 1967-07-07, Tết, late-Tí, missing/invalid hour)
   const calV4Checks = b3LunarYearUncertainDates().map((iso) => {
@@ -1061,6 +1068,10 @@ function buildWorkstreamFAudit(d02) {
       dauQuanBoundaryStatus: leap1995.dauQuanContract.lockStatus,
       leapDay10ClassicalStatus: leap1995.leapAndBoundaryContract.classicalMajorLeapGateStatus,
       leapDay15ClassicalStatus: leapDay15Allow.leapAndBoundaryContract.classicalMajorLeapGateStatus,
+      leapDay15NatalDauQuanBranchId,
+      leapDay15DauQuanMatchesNatal:
+        leapDay15Allow.dauQuanContract.canonicalBoundaryCheck.natalBranchId === leapDay15NatalDauQuanBranchId &&
+        leapDay15Allow.dauQuanContract.threeProfileBranches.t1NatalThaiTue === leapDay15NatalDauQuanBranchId,
     },
     F06: {
       passed: f06Passed,

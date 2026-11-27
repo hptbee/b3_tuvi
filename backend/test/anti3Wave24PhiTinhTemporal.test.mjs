@@ -100,6 +100,7 @@ import {
   traceKyChuyenKyFromEdges,
   validateTemporalPhiTinhAuthority,
   validateTemporalPhiTinhAuthorityWithContext,
+  verifyTuHoaPhiTinhCrossSchoolMatrix,
 } from '../private/phiTinh/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -564,6 +565,22 @@ describe('Anti 3 Wave 24 — Workstream E: Phi Tinh Graph Correctness & Mechanic
     assert.equal(trunc4.status, 'TRUNCATED_MAX_HOPS');
     assert.equal(trunc4.reasonCode, 'MAX_HOP_GUARD_ABORT');
 
+    // Verify verifyTuHoaPhiTinhCrossSchoolMatrix forwards caller maxHops to analyzePhiHoaStructuralRelations
+    const maxHops1Matrix = verifyTuHoaPhiTinhCrossSchoolMatrix(
+      { year: 1990, month: 8, day: 12, hour: 8, gender: 1 },
+      { maxHops: 1 },
+    );
+    const maxHopsDefaultMatrix = verifyTuHoaPhiTinhCrossSchoolMatrix({
+      year: 1990,
+      month: 8,
+      day: 12,
+      hour: 8,
+      gender: 1,
+    });
+    assert.equal(maxHops1Matrix.ok, true);
+    assert.ok(maxHops1Matrix.phiTinhGraphVerification.kyChuyenKy.maxKyChuyenKyHops <= 1);
+    assert.ok(maxHopsDefaultMatrix.phiTinhGraphVerification.kyChuyenKy.maxKyChuyenKyHops > 1);
+
     const dupKy = traceKyChuyenKy(
       [
         { fromBranchId: 1, toBranchId: 3, slot: 'hoa_ky', starId: 'liem_trinh', edgeStatus: 'RESOLVED' },
@@ -733,12 +750,23 @@ describe('Anti 3 Wave 24 — Workstream F: Temporal Contracts WPQ-01..08 & Conte
     assert.equal(leap10.leapAndBoundaryContract.classicalMajorLeapGateStatus, 'BLOCKED');
     assert.equal(leap10.leapAndBoundaryContract.classicalMajorLeapGateReason, 'LEAP_MONTH_NATAL_CONVENTION_CONFLICT');
 
+    const leap15Input = { day: 5, month: 4, year: 2023, hour: 10, gender: 1 };
+    const leap15Chart = castLocalChart(leap15Input).normalizedChart;
+    const leap15NatalDauQuanBranchId =
+      leap15Chart.palaces.find((p) => p.stars.some((s) => s.starId === 'dau_quan'))?.branchId ?? null;
+    assert.ok(leap15NatalDauQuanBranchId !== null);
+
     const leap15 = evaluateDauQuanAndLeapBoundaryContract(
-      { day: 5, month: 4, year: 2023, hour: 10, gender: 1 },
+      leap15Input,
       { day: 15, month: 6, year: 2035 },
     );
     assert.equal(leap15.ok, true);
+    assert.equal(leap15.leapAndBoundaryContract.isLeapMonthBirth, true);
+    assert.equal(leap15.leapAndBoundaryContract.natalLunarDay, 15);
+    assert.equal(leap15.leapAndBoundaryContract.b3AnSaoMonth, 3);
     assert.equal(leap15.leapAndBoundaryContract.classicalMajorLeapGateStatus, 'SUPPORTED_WITH_CONVENTION');
+    assert.equal(leap15.dauQuanContract.canonicalBoundaryCheck.natalBranchId, leap15NatalDauQuanBranchId);
+    assert.equal(leap15.dauQuanContract.threeProfileBranches.t1NatalThaiTue, leap15NatalDauQuanBranchId);
   });
 
   it('F06-F08: enforces 2117-02-01 calendar uncertainty, Tết/late-Tí/missing-hour traps, cross-period locks, and D-7 adversarial controls', () => {

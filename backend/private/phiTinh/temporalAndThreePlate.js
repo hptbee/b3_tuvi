@@ -1230,10 +1230,14 @@ export function evaluateTieuVanAndLuuTinhOverlayWithContext(rawInput, rawViewDat
   const tv3Placed = tv3.status === 'branch_placed' && typeof tv3.branch === 'string';
   const tv3BranchId = tv3Placed ? DIA_CHI.indexOf(tv3.branch) : null;
 
-  const dqQuanshu = fix12(viewChi - (chart.lunar.lunarMonth - 1) + (birthHourBranchId - 1));
-  const dqT1Natal = fix12(chart.lunar.chiIndex - (chart.lunar.lunarMonth - 1) + (birthHourBranchId - 1));
+  const anSaoMonth =
+    chart.lunar.isLeapMonth && chart.lunar.lunarDay >= 15
+      ? (chart.lunar.lunarMonth % 12) + 1
+      : chart.lunar.lunarMonth;
+  const dqQuanshu = fix12(viewChi - (anSaoMonth - 1) + (birthHourBranchId - 1));
+  const dqT1Natal = fix12(chart.lunar.chiIndex - (anSaoMonth - 1) + (birthHourBranchId - 1));
   const dqT1TieuHan =
-    tv3BranchId !== null ? fix12(tv3BranchId - (chart.lunar.lunarMonth - 1) + (birthHourBranchId - 1)) : null;
+    tv3BranchId !== null ? fix12(tv3BranchId - (anSaoMonth - 1) + (birthHourBranchId - 1)) : null;
   const dqAllAgree = dqT1TieuHan !== null && dqQuanshu === dqT1Natal && dqT1Natal === dqT1TieuHan;
 
   const maProposal = buildProposedAnnualMa(tempNatal.handle, {

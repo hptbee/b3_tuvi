@@ -1721,7 +1721,7 @@ export function verifyTuHoaPhiTinhCrossSchoolMatrix(chartOrBirthInput, options =
     );
   }
 
-  const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: MAX_CHAIN_DEPTH });
+  const structuralRelations = analyzePhiHoaStructuralRelations(graph, { maxHops: hopCheck.maxHops });
   if (!structuralRelations.ok) {
     return buildBlockedCrossSchoolMatrixReport(structuralRelations.reasonCode);
   }

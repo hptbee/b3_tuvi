@@ -908,7 +908,7 @@ export function evaluateDauQuanAndLeapBoundaryContract(
   const dqCanonical = computeNatalVsAnnualDauQuanBoundary({
     birthYearBranch: chart.lunar.chiIndex,
     viewingYearBranch: DIA_CHI.indexOf(tieuVanRes.viewingChiName),
-    anSaoMonth: chart.lunar.lunarMonth,
+    anSaoMonth,
     birthHour: hourBranch,
   });
 

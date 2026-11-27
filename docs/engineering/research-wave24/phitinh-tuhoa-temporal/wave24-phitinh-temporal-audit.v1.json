@@ -308,7 +308,9 @@
         "passed": true,
         "dauQuanBoundaryStatus": "INERT_NOT_ADOPTED",
         "leapDay10ClassicalStatus": "BLOCKED",
-        "leapDay15ClassicalStatus": "SUPPORTED_WITH_CONVENTION"
+        "leapDay15ClassicalStatus": "SUPPORTED_WITH_CONVENTION",
+        "leapDay15NatalDauQuanBranchId": 7,
+        "leapDay15DauQuanMatchesNatal": true
       },
       "F06": {
         "passed": true,
@@ -623,5 +625,5 @@
       }
     ]
   },
-  "artifactSha256": "b3ae7bb670998e9eb3591a42a05d3e0b16db8356b5d6f3096993794a578a979f"
+  "artifactSha256": "659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8"
 }

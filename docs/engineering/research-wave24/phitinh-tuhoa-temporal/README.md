@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (FAIL-CLOSED):** `status: "INERT"`, `publication: "WITHHELD"`, `editorialRelease: "WITHHELD"`, `interpretationAllowed: false`, `publicExposure: false`, `promotedToCatalog: false`, `runtimeActivated: false`, `d3NonNatalActivated: false`, `d7TemporalActivated: false`, `namPhaiCastRulesUnchanged: true`, `winnerProfileId: null`, `decisionOutcome: "AI_NO_DECISION"`, `sourceAuthentication: "UNRESOLVED"`, `rights: "UNRESOLVED"`, `netting: false`, `proseAllowed: false`.
 
 - **Audit Schema:** `b3.wave24.anti3.phitinh-tuhoa-temporal-audit/1`
-- **Deterministic Audit Artifact:** [`wave24-phitinh-temporal-audit.v1.json`](./wave24-phitinh-temporal-audit.v1.json) (`artifactSha256 = b3ae7bb670998e9eb3591a42a05d3e0b16db8356b5d6f3096993794a578a979f`)
+- **Deterministic Audit Artifact:** [`wave24-phitinh-temporal-audit.v1.json`](./wave24-phitinh-temporal-audit.v1.json) (`artifactSha256 = 659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8`)
 - **Deterministic Verifier:** [`build-and-verify.mjs`](./build-and-verify.mjs)
 - **Verification Test Suite:** [`anti3Wave24PhiTinhTemporal.test.mjs`](../../../../backend/test/anti3Wave24PhiTinhTemporal.test.mjs)
 - **Pinned Read-Only Inputs:**
@@ -56,7 +56,7 @@
 
 | Spec ID | Implementation Status | D-7 Runtime Gate | Bound Profile / Contract IDs |
 | --- | --- | --- | --- |
-| `WPQ-01` | `PARTIAL_PRIVATE_GATED` | `NOT_ADOPTED` (`DV-5_PARALLEL_NAMED_CANDIDATES`) | `quanshu-classical-major-v1`, `iztro-pinned-menh-cuc-decadal`, `iztro-pinned-menh-cuc-decadal-stem-v1`, `iztro-pinned-menh-cuc-decadal-mutagen-v1` |
+| `WPQ-01` | `PARTIAL_PRIVATE_GATED` | `NOT_ADOPTED` (`DV-5_PARALLEL_NAMED_CANDIDATES`) | `quanshu-classical-major-v1`, `iztro-pinned-menh-cuc-decadal`, `iztro-pinned-menh-cuc-decadal-stem`, `iztro-pinned-menh-cuc-decadal-mutagen` |
 | `WPQ-02` | `PRIVATE_GATED` | `NOT_ADOPTED` (`BLOCKED`) | `iztro-pinned-age1-sex-triad`, `BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET` |
 | `WPQ-03` | `PRIVATE_GATED` | `LN-1 NOT_ADOPTED`; `LN-3/LN-4 BLOCKED` | `quanshu-ming-qing-year-branch-palace-v1`, `TRUNG_CHAU_THREE_PLATE` |
 | `WPQ-04` | `PRIVATE_GATED` | `MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL UNRESOLVED` | `MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL`, `quanshuAnnualThaiTue`, `t1NatalThaiTue`, `t1TieuHanAnchor`, `BAC_PHAI_KHAM_THIEN_18_STAR_SUBSET` |
