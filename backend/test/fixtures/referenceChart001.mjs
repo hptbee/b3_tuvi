@@ -54,6 +54,7 @@ export async function captureReference(input = REFERENCE_INPUT) {
         const contextual = await request('/api/contextual-interpretations', input);
         const publicAnalysis = await request('/api/interpretations/analyze', input);
         const main = await request('/api/stars/');
+        const mainDetails = await Promise.all(main.stars.map(r => request(`/api/stars/${r.starId}`)));
         const supporting = await request('/api/supporting-stars/');
         const chart = chartResponse.normalizedChart;
         const internal = interpretChart(chart, { includeInternal: true });
@@ -62,7 +63,7 @@ export async function captureReference(input = REFERENCE_INPUT) {
         const preview = resolveContextualInterpretation(chart, { enabled: true, asIfEnabled: true });
         assert.equal(resolver.ok, true);
         assert.equal(preview.ok, true);
-        return { chartResponse, contextual, publicAnalysis, formations, main, supporting,
+        return { chartResponse, contextual, publicAnalysis, formations, main, mainDetails, supporting,
             snapshot: {
                 calculation: calculationOf(chartResponse),
                 formations: formations.combinations.map(c => ({ catalogId: c.catalogId, name: c.name, sourceProfile: c.sourceProfile,

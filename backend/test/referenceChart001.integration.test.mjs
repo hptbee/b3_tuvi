@@ -18,8 +18,13 @@ test('mounted HTTP Reference 001 replays the calculation BASELINE and observes r
     assert.equal(result.chartResponse.normalizedChart.schoolId, result.snapshot.calculation.school.id);
     assert.equal(result.main.stars.length, 14);
     for (const r of result.main.stars) {
-        assert.notEqual(normalizeStarKnowledge(r, r.starId).status, 'invalid_response');
+        assert.deepEqual(Object.keys(r).sort(), ['displayName', 'publication', 'schema', 'scope', 'starId']);
         if (r.publication.state === 'withheld') assert.equal(Object.hasOwn(r, 'content'), false);
+    }
+    assert.equal(result.mainDetails.length, 14);
+    for (const detail of result.mainDetails) {
+        assert.notEqual(normalizeStarKnowledge(detail, detail.starId).status, 'invalid_response');
+        if (detail.publication.state === 'withheld') assert.equal(Object.hasOwn(detail, 'content'), false);
     }
     assert.deepEqual(result.supporting.stars.map(r => r.starId), CANONICAL_SUPPORTING_STAR_IDS);
     for (const r of result.supporting.stars) {
