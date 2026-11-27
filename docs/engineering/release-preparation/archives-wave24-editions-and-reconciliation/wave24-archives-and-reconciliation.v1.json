@@ -1,0 +1,1882 @@
+{
+  "schema": "b3.anti2-wave24-editions-and-reconciliation/1",
+  "wave": "ANTI2_WAVE_24",
+  "workstreamsCompleted": [
+    "E",
+    "F"
+  ],
+  "workstreamsPending": [],
+  "reconciliationState": "WAVE24_COMPLETE_ALL_WORKSTREAMS_E_AND_F_RECONCILED",
+  "builtAt": "2026-11-27",
+  "baselineBranch": "anti2/wave24-archives-and-reconciliation",
+  "baselineCommitSha": "28f083d383a003682edf5632090edb47705f8b92",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false
+  },
+  "pinnedUpstreamAnchors": [
+    {
+      "path": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/wave23-editions-and-paleography.v1.json",
+      "lfSha256": "8e370df75284934190dcaab09388a894a4968645a5fd297b71cabc3bb4caf614",
+      "lineCount": 1854,
+      "pr": "#988",
+      "packageSha256": "4033591b66fa1c479e3e477eb0fdbd1a61e7f4fe647c1e93c9d84a8cffc3a7cd"
+    },
+    {
+      "path": "docs/engineering/release-preparation/archives-wave22-paleography-and-provenance/wave22-archives-paleography-provenance.v1.json",
+      "lfSha256": "ce0a64b4316e472701963c9c5c8f53d2ac8f56243450783091b9415d9bbadb91",
+      "lineCount": 1364,
+      "pr": "#987",
+      "packageSha256": "454a9f8760f82c4b981ea390f09af092f7dc7aaf709747fdb7d2123d49846fc1"
+    },
+    {
+      "path": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json",
+      "lfSha256": "0a8b62ecddd0f2ba805763696978e2564575ece8620bde1c3b771de105e8c7d9",
+      "lineCount": 2362,
+      "pr": "#993",
+      "packageSha256": "f2412450f1ebd90094128652b98bdb33b75c9cc1ce6329e7a613ae697f2de74c"
+    },
+    {
+      "path": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json",
+      "lfSha256": "894f626f225288f4b3b8d0c15286b9bcbd23294ed7224b7a25a97cffec721952",
+      "lineCount": 5946,
+      "pr": "#979",
+      "packageSha256": "bcfc8b60ecbd5c0ccc23b656686afc0de33cd2bb770faaaa2fe736b3984c3136"
+    },
+    {
+      "path": "docs/engineering/release-preparation/schools-wave22-bacphai-khamthien-tuhoa-temporal/wave22-bacphai-khamthien-tuhoa-temporal.v1.json",
+      "lfSha256": "bc01dd54229c6429e9ca1f0ea344fd81ec708a92f8180ad4bd603d4923b5bd42",
+      "lineCount": 3982,
+      "pr": "#980",
+      "packageSha256": "42def6b6e8f6d4ae9fc4de87bb3452db4b473bb1d2bb04af89de4cbf8ed03d5d"
+    },
+    {
+      "path": "docs/engineering/release-preparation/advanced-wave23-anti3-handoffs/wave23-advanced-anti3-handoffs.v1.json",
+      "lfSha256": "cff37d1e8669ff1cac46dff93d869dad4c2da39e16108750f8cada2779fa1213",
+      "lineCount": 10603,
+      "pr": "#989",
+      "packageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545"
+    },
+    {
+      "path": "docs/engineering/release-preparation/consolidation-wave23-canonical-index/wave23-canonical-research-index.v1.json",
+      "lfSha256": "9b82befc2973c775471c97b40d1f348c8eaae038cda9be926fbbbb4be0e1ff06",
+      "lineCount": 1013,
+      "pr": "#995",
+      "packageSha256": "b1b9cbd724aaf5fc8c8bb457caf143c52982a8c0bfea1cd99eb1b717720242d3"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "lineCount": 14171,
+      "pr": "#978",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+      "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+      "lineCount": 3313,
+      "pr": "#929",
+      "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+    },
+    {
+      "path": "docs/engineering/release-preparation/advanced-wave16-rights-and-formations/rights-and-auth-external-receipt-contracts.v1.json",
+      "lfSha256": "306242621d9a906602b9b25048b39019b32167c973260ceb9c42225fdeb9b29d",
+      "lineCount": 3582,
+      "packageSha256": "739a9effa2cf41a9658eb4fafa39675ceb9a0ccd368bb26842d1cc818873c6e5"
+    },
+    {
+      "path": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+      "lfSha256": "ad18bc63dc2c05f760245b0265e31d07094f5126ae0d1b544b0a105251681d4a",
+      "lineCount": 980
+    },
+    {
+      "path": "docs/engineering/release-preparation/toyo-bunko-jielan-research-v2/sources.json",
+      "lfSha256": "445e7d3f18d9a78f46cb9a9ee82b58b8d96671810da7318765a0153f70d01feb",
+      "lineCount": 426
+    },
+    {
+      "path": "docs/engineering/classical-source-research/historical-editions-witness-v1/edition-witness-matrix.json",
+      "lfSha256": "81af5fb0e83bf5ec1db13b8bfedb328bdcea04b1ac120864ca9051d0a66674de",
+      "lineCount": 1224
+    },
+    {
+      "path": "docs/knowledge/sources.json",
+      "lfSha256": "15749672a8a7781db4ae6c8ccbdf06f58fe0b78f268e71f5eaa396c62b503671",
+      "lineCount": 368
+    },
+    {
+      "path": "docs/knowledge/research/evidence-integration/source-identity.json",
+      "lfSha256": "f5e64b486427b8342ea404f808b242af8020ee478f09b57b514cd3b501cfe666",
+      "lineCount": 169
+    },
+    {
+      "path": "docs/planning/adoption/OD-SRC-TB-01.decision.md",
+      "lfSha256": "8d0c311a5cc22cb6c4c3f82aa42085c73920f18f181dad92a026fc123fde740a",
+      "lineCount": 34
+    },
+    {
+      "path": "docs/planning/adoption/OD-SUP-KV-01.decision.md",
+      "lfSha256": "fcbca401b9be30652b7c61ab8d84a7d53f3c97673241a26c3b6230e535257293",
+      "lineCount": 58
+    }
+  ],
+  "workstreamE": {
+    "workstreamId": "WORKSTREAM_E_ARCHIVES_LINEAGE_PALEOGRAPHY_AND_RIGHTS",
+    "title": "Wave 24 Workstream E (E01–E10) — Edition Triage, Independent Probing, Paleography, Trung Châu/Bắc Phái Lineage & Selective Closure",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "e01EditionAccessTriage": {
+      "workstreamTaskIds": [
+        "E01"
+      ],
+      "title": "Edition Access Triage across 13 Independent & 8 Derivative Catalog Witnesses (#988)",
+      "upstreamConsumed": "docs/engineering/release-preparation/archives-wave23-editions-and-paleography/wave23-editions-and-paleography.v1.json",
+      "strictSeparationRule": "CATALOG_DISCOVERED !== TEXT_ACQUIRED !== SOURCE_AUTHENTICATED !== RIGHTS_CLEARED; derivative reproductions count as 0 independent witnesses.",
+      "counts": {
+        "totalCatalogEntriesTriaged": 21,
+        "independentWitnessEntries": 13,
+        "derivativeReproductionEntries": 8,
+        "catalogDiscoveredCount": 21,
+        "textAcquiredPublicPlatesCount": 2,
+        "textAcquiredPublicWikitextCount": 3,
+        "partialPreviewOnlyCount": 1,
+        "restrictedLocalWorkingOnlyCount": 1,
+        "accessBlockedCount": 14
+      },
+      "rankedWitnessRegistry": [
+        {
+          "bibliographicId": "WIT-IND-NAJ-Z060-0001",
+          "title": "《新鋟希夷陳先生紫微斗數全書》",
+          "archiveOrCallNumberId": "NAJ 內閣文庫 子060-0001 (漢15856; IIIF items 4468520 & 4469314)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_PUBLIC_PLATES",
+          "triageTier": "TIER_1_ACTIVE_PRIMARY_IMAGED_LACUNA_BOUND",
+          "triageOrder": 1,
+          "blockerResolutionPower": "PRIMARY_54_VOLS4_7_PLATES_PLUS_VOLS1_3_EXCERPTS_BUT_MISSING_JUAN4_FF1_3",
+          "lawfulAccessSummary": "PUBLIC_IIIF_CC0_METADATA_MANDATORY_NAJ_CREDIT",
+          "pageCompleteness": "Substantially complete EXCEPT 卷之四 folios 1–3 (十二宮廟旺落陷圖 & 〇一命宮) are physically missing; cancelled duplicate folio 55v at n127 R",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Sole Ming 7-juan Quanshu imaged in repo (54 Vols. 4-7 plates inspected across #987/#993); cannot resolve missing Juan 4 ff. 1-3 or multi-witness collation alone."
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-1129884",
+          "title": "《(新刊合倂十八飛星策)紫微斗數全集》",
+          "archiveOrCallNumberId": "NLK 1129884 / EOL000015630 / CNTS-00131696679..682 (古1490-4-1..4)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 2,
+          "blockerResolutionPower": "HIGH_PRE1904_QING_6JUAN_4FASCICLE_PRINT_COLLATION_TARGET",
+          "lawfulAccessSummary": "CLASS_D_NLK_ONSITE_TERMINAL_ONLY",
+          "pageCompleteness": "UNINSPECTED (catalog lists 4 fascicles covering 6 juan)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Highest unacquired blocker-resolution target for missing Juan 4 ff. 1-3, Hỏa/Linh brightness (PALEO-W23-01), 6 R1C female polarity (PALEO-W23-04), and compound star variants."
+        },
+        {
+          "bibliographicId": "WIT-IND-TB-VII-3-157",
+          "title": "《新刊希夷陳先生紫微斗數全集》",
+          "archiveOrCallNumberId": "Toyo Bunko 106001887 (callNumber VII-3-157; 前閒 Maema Kyōsaku collection; Tagawa 1970 records/7031)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 3,
+          "blockerResolutionPower": "HIGH_QUANJI_MANUSCRIPT_WITNESS_UNINSPECTED",
+          "lawfulAccessSummary": "CLASS_D_CLOSED_STACK_SPECIAL_REPRODUCTION_APPLICATION_REQUIRED",
+          "pageCompleteness": "UNINSPECTED (internal folios and Luo preface presence unverified; REC-TB-01..03)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Toyo Bunko API item 106001887 (HTTP 200 live, hasImage=false); requires formal 特別複写許可申請書."
+        },
+        {
+          "bibliographicId": "WIT-IND-JIELAN-1581-CLAIM",
+          "title": "《新刻纂集紫微斗數捷覽》",
+          "archiveOrCallNumberId": "Claimed 萬曆九年 (1581) 金陵王氏洛川刊本 (Anhui Museum vs Anhui Provincial Library holding split)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "PARTIAL_PREVIEW_ONLY_7_PLATES",
+          "triageTier": "TIER_3_DISTINCT_TRADITION_UNACQUIRED_OR_PARTIAL",
+          "triageOrder": 4,
+          "blockerResolutionPower": "HIGH_CHRONOLOGICAL_AND_DIKONG_TIANKONG_CONTROL_IF_FACSIMILE_ACQUIRED",
+          "lawfulAccessSummary": "COMMERCIAL_2016_FACSIMILE_OR_ANHUI_ARCHIVE_INQUIRY_REQUIRED",
+          "pageCompleteness": "UNVERIFIED_IN_FULL (only 7 public preview plates inspected in repo; original colophon uninspected)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Only 7 public NCC preview leaves inspected; full 462-page 2016 facsimile (ISBN 9789888317127) unacquired and modern 心一堂 punctuation quarantined."
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-1143448",
+          "title": "《新刊希夷陳先生紫微斗數全集》（筆寫本）",
+          "archiveOrCallNumberId": "NLK 1143448 / KOL000013406 (의산古1499-5)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 5,
+          "blockerResolutionPower": "MODERATE_TO_HIGH_71_LEAF_QUANJI_MANUSCRIPT_TARGET",
+          "lawfulAccessSummary": "CLASS_D_NLK_5F_DONOR_ROOM_ONLY",
+          "pageCompleteness": "UNINSPECTED (offline donor-room access only)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Undigitized 71-leaf manuscript (의산古1499-5); uninspected."
+        },
+        {
+          "bibliographicId": "WIT-IND-XUBAILU-QUANJI-LIANYUAN-WENCHENG",
+          "title": "虛白廬藏明末清初《全集》、清中期文誠堂《全書》、清代連元閣《全集》",
+          "archiveOrCallNumberId": "Private collection 虛白廬 (cited as collation apparatus in 2016 ISBN 9789888317127); 文誠堂 / 文光堂 / 連元閣",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 6,
+          "blockerResolutionPower": "HIGH_IF_PRIVATE_ORIGINAL_WOODBLOCKS_BECOME_ACCESSIBLE",
+          "lawfulAccessSummary": "PRIVATE_COLLECTION_OR_UNLOCATED_IN_PUBLIC_CATALOGS",
+          "pageCompleteness": "UNINSPECTED (0 original copies located in HOLLIS/NDL/NLK/NCL)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Known only via 2016 ISBN 9789888317127 collation apparatus citations; 0 original copies located in HOLLIS/NDL/NLK/NCL."
+        },
+        {
+          "bibliographicId": "WIT-IND-TANGQIAN-6JUAN-CHEN2021-ROW4",
+          "title": "《合併十八飛星策天紫微斗數全集》（金陵益軒唐謙本）",
+          "archiveOrCallNumberId": "Chen Chao-Yin (2021) pp. 60-61 Row 4 (no institutional shelfmark cited in table)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 7,
+          "blockerResolutionPower": "HIGH_IF_SHELFMARK_LOCATED_LATE_MING_6JUAN_QUANJI",
+          "lawfulAccessSummary": "UNLOCATED_IN_PUBLIC_DIGITAL_APIS",
+          "pageCompleteness": "UNINSPECTED (classified 無〈序〉 in Chen 2021 Rows 3-4 & p. 62, vs p. 36 fn. 7 tension)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Described in Chen Chao-Yin (2021) pp. 60-61 Row 4 (無〈序〉); zero open scans in IA/Wikisource/Toyo Bunko/NDL/CiNii."
+        },
+        {
+          "bibliographicId": "WIT-IND-MINGJINGGE-1870-6JUAN",
+          "title": "《十八飛星策天紫微斗數全集》（羊城明經閣刊本）",
+          "archiveOrCallNumberId": "Secondary bibliographic lead: 同治九年 (1870) 羊城明經閣刊本 (Guangzhou)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_2_HIGH_BLOCKER_POWER_UNACQUIRED_PRE1904",
+          "triageOrder": 8,
+          "blockerResolutionPower": "MODERATE_TO_HIGH_1870_QING_6JUAN_REPRINT",
+          "lawfulAccessSummary": "UNLOCATED_IN_PUBLIC_DIGITAL_APIS",
+          "pageCompleteness": "UNINSPECTED",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Tongzhi 9 (1870) Guangzhou reprint lead; 0 digital scans located."
+        },
+        {
+          "bibliographicId": "WIT-IND-DAOZANG-DZ1485",
+          "title": "《紫微斗數》（萬曆續道藏 DZ1485）",
+          "archiveOrCallNumberId": "萬曆續道藏 DZ1485 (Toyo Bunko III-13-7 / 103019720; ctext file=2351114; Wikisource pageid=254072 rev=11135824)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_PUBLIC_WIKITEXT",
+          "triageTier": "TIER_3_DISTINCT_TRADITION_UNACQUIRED_OR_PARTIAL",
+          "triageOrder": 9,
+          "blockerResolutionPower": "EXHAUSTED_FOR_14_MAJOR_STARS_ALREADY_INDEXED_44_RECORDS",
+          "lawfulAccessSummary": "PUBLIC_WIKISOURCE_CC_BY_SA_AND_TOYO_BUNKO_NO_IMAGE_AND_CTEXT_TURNSTILE",
+          "pageCompleteness": "Complete 3-juan canonical text in DZ1485",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Distinct 3-juan 18-flying-star / Bazi-hybrid canon; 44 compatibility records already exhausted in #978 and #993."
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-1303038693-GUANGYI",
+          "title": "《新鋟希夷陳先生紫微斗數全書》（上海廣益書局石印本）",
+          "archiveOrCallNumberId": "NLK 1303038693 / EOL202600025 (영산古1496-135-1..4; Chen 2021 Row 5)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_4_REORGANIZED_BRIDGE_UNACQUIRED",
+          "triageOrder": 10,
+          "blockerResolutionPower": "LOW_POST1904_REORGANIZED_LITHOGRAPH_BRIDGE_ONLY",
+          "lawfulAccessSummary": "CLASS_D_NLK_DONOR_ROOM_ONLY",
+          "pageCompleteness": "Cataloged complete 4 juan; carries pseudepigraphic 1550 Luo preface",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Post-1904 廣益書局 lithograph; tracks Lineages 05 reorganization & 1550 Luo preface insertion."
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-XIAOJING-JINZHANG",
+          "title": "《新鐫希夷陳先生紫微斗數全書》（上海校經山房 / 錦章圖書局石印本）",
+          "archiveOrCallNumberId": "NLK CNTS-00129051510..513 (校經山房) & NLK 729098135 / EOL202000097 (錦章圖書局 改良紫微斗數全書)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_4_REORGANIZED_BRIDGE_UNACQUIRED",
+          "triageOrder": 11,
+          "blockerResolutionPower": "LOW_POST1904_REORGANIZED_LITHOGRAPH_BRIDGE_ONLY",
+          "lawfulAccessSummary": "CLASS_D_NLK_TERMINAL_ONLY",
+          "pageCompleteness": "UNINSPECTED (terminal-only)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Post-1904 校經山房 / 錦章圖書局 lithographs; terminal-only."
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-15970983-FANGSHU",
+          "title": "《紫微斗數方書》&《紫微斗數》卷3（진도남）",
+          "archiveOrCallNumberId": "NLK 15970983 (CNTS-00047996572 & CNTS-00130003478, callNumber 古1490-52)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_5_UNCLASSIFIED_OR_UI_GATED_LEADS",
+          "triageOrder": 12,
+          "blockerResolutionPower": "UNKNOWN_UNINSPECTED_BROKEN_NLK_VIEWER_404",
+          "lawfulAccessSummary": "CLASS_D_BROKEN_VIEWER_HTTP_404",
+          "pageCompleteness": "UNINSPECTED (viewer.nl.go.kr/main.wviewer HTTP 404)",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Joseon/pre-modern MS lead; NLK viewer HTTP 404 and NLK OpenAPI timed out on 2026-11-27."
+        },
+        {
+          "bibliographicId": "WIT-IND-NCL-RBOOK-LEADS",
+          "title": "Taiwan NCL 《紫微斗數》（3卷本）&《華山陳希夷先生飛星紫微斗數原旨》",
+          "archiveOrCallNumberId": "Taiwan NCL Rare Books (rbook.ncl.edu.tw web-search catalog leads; exact NCL BookId unextracted via non-JS HTTP)",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "TIER_5_UNCLASSIFIED_OR_UI_GATED_LEADS",
+          "triageOrder": 13,
+          "blockerResolutionPower": "UNKNOWN_JS_UI_GATED_TAIWAN_NCL_LEADS",
+          "lawfulAccessSummary": "JS_REQUIRED_UI_NO_UNAUTHENTICATED_API",
+          "pageCompleteness": "UNINSPECTED",
+          "independentLineageConfirmed": true,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Republican 3-juan 紫微斗數 & 飛星紫微斗數原旨 catalog leads only."
+        },
+        {
+          "bibliographicId": "WIT-DER-IA-20260506-1217",
+          "title": "Archive.org `20260506_20260506_1217` (uploaded from Shuge PDF of NAJ 子060-0001)",
+          "archiveOrCallNumberId": "ia:20260506_20260506_1217 (853,249,683 byte PDF, 266 leaves n0..n265)",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_PUBLIC_PLATES",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 14,
+          "blockerResolutionPower": "ZERO_INDEPENDENT_POWER_MIRRORS_NAJ_Z060_0001",
+          "lawfulAccessSummary": "PUBLIC_IA_DERIVATIVE_REUPLOAD_COUNT_AS_ONE_WITH_NAJ",
+          "pageCompleteness": "Exact frame mirror of NAJ 子060-0001 (n0..n128 -> 冊1 frame n+1; n129..n265 -> 冊2 frame n-128)",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Must NEVER be counted as a second copy alongside NAJ 子060-0001."
+        },
+        {
+          "bibliographicId": "WIT-DER-ZIHAI-2016-HOLLIS-990147409190203941",
+          "title": "《子海珍本編. 海外卷(日本). 內閣文庫》 Vol. 8 Facsimile",
+          "archiveOrCallNumberId": "Harvard HOLLIS MMS 990147409190203941 (南京: 鳳凰出版社, 2016)",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 15,
+          "blockerResolutionPower": "ZERO_INDEPENDENT_POWER_FACSIMILE_OF_NAJ_Z060_0001",
+          "lawfulAccessSummary": "LIBRARY_CIRCULATING_PRINT_HARVARD_HOLLIS_403_API",
+          "pageCompleteness": "Facsimile reproduction of NAJ copy",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "2016 commercial facsimile of NAJ 子060-0001; Harvard API returned HTTP 403."
+        },
+        {
+          "bibliographicId": "WIT-DER-WS-QUANSHU-WS0-WS3",
+          "title": "Chinese Wikisource 《紫微斗數全書》（WS0 / WS1 / WS2 / WS3）",
+          "archiveOrCallNumberId": "zh.wikisource.org/wiki/紫微斗數全書 (rev 850736; 卷一 7913704 -> 13706661; 卷二 1963110; 卷三 2268626)",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_PUBLIC_WIKITEXT",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 16,
+          "blockerResolutionPower": "EXHAUSTED_IN_REPO_AND_GATED_BY_WS02_PLUS_LIVE_REV_13706661_DRIFT",
+          "lawfulAccessSummary": "PUBLIC_WIKISOURCE_CC_BY_SA_GFDL_RIGHTS_UNRESOLVED",
+          "pageCompleteness": "Incomplete vs 7-juan Ming W1; live rev 13706661 drift detected 2026-11-27",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Reorganized post-1904 3-juan digital transcription; live drift at 卷一 revid=13706661 persisted on 2026-11-27."
+        },
+        {
+          "bibliographicId": "WIT-DER-IZTRO-DERIVED-J2-J3",
+          "title": "SylarLong/iztro `ancientBook-2.html` -> `derived-juan2.txt` & `derived-juan3.txt`",
+          "archiveOrCallNumberId": "GitHub SylarLong/iztro@2f00e2ab0c80 (ancientBook-2.html sha256 438d8a20...)",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_PUBLIC_WIKITEXT",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 17,
+          "blockerResolutionPower": "EXHAUSTED_IN_REPO_OPENCC_MIRROR_WITH_DEFECTS_AND_IZTRO01_GATE",
+          "lawfulAccessSummary": "PUBLIC_GITHUB_LICENSE_CONFLICT_MIT_VS_ALL_RIGHTS_RESERVED",
+          "pageCompleteness": "Omits 4,206 Han chars vs WS2; contains J2:559, 598, 623, 654, 685, 718, 790, 806-807 & J3:99, 495 defects",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "OpenCC s2tw mirror sharing simplified ancestor with WS2/WS3; carries 11 documented textual defects."
+        },
+        {
+          "bibliographicId": "WIT-DER-XINYITANG-2016-AND-WEB-JIELAN",
+          "title": "心一堂 2016 《紫微斗數捷覽》 (ISBN 9789888317127) + `shixingji.club` + `qiankunyoushu.com`",
+          "archiveOrCallNumberId": "ISBN 9789888317127 (馮一, 2016-02-01, 462 pp., 2 vols); shixingji.club; qiankunyoushu.com",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 18,
+          "blockerResolutionPower": "QUARANTINED_MODERN_HYBRID_AND_COPYRIGHTED_PUNCTUATION",
+          "lawfulAccessSummary": "IN_COPYRIGHT_COMMERCIAL_PRINT_AND_WEB_TEXT_EXCLUDED",
+          "pageCompleteness": "Hybridized with 虛白廬 Qing 文誠堂/連元閣 collations; online 5-juan version adds non-original 卷5",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Punctuated text, shixingji.club (added non-original 卷5), and qiankunyoushu.com strictly barred."
+        },
+        {
+          "bibliographicId": "WIT-DER-MODERN-TAIWAN-REPRINTS-AND-IA-202109",
+          "title": "Modern Taiwan Typesets/Reprints (竹林 1958/1971, 集文/大元 精鈔本, 南北山人 1975, 了無居士 1991, 中州古籍 1995) & IA `20210923/24` PDFs",
+          "archiveOrCallNumberId": "NLK 1143483; CiNii crid/1970586434836993428, 1970304959857874991, 1970586434836911246; HOLLIS 99159244404703941; ia:20210924_20210924_0431, 0241, 0443, 0445, 0447, 0434",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 19,
+          "blockerResolutionPower": "QUARANTINED_MODERN_RETYPESETS_AND_USER_UPLOADS",
+          "lawfulAccessSummary": "IN_COPYRIGHT_OR_UNAUTHENTICATED_USER_UPLOADS",
+          "pageCompleteness": "Modern edited/re-typeset texts; Taipei 集文 adds Luo preface absent in Chen 2021 Rows 3-4",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Modern Taiwan typesets and 2021-09 user PDFs cannot serve as independent pre-1904 witnesses."
+        },
+        {
+          "bibliographicId": "WIT-DER-GUANGLING-1997-DZ1485",
+          "title": "《堪輿正經…紫微斗數 3卷》 (1997 江蘇廣陵古籍刻印社)",
+          "archiveOrCallNumberId": "CiNii crid/1970867909906607536 / BA60700365 / NDL R100000136-I1970867909906607536",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "ACCESS_BLOCKED",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 20,
+          "blockerResolutionPower": "ZERO_INDEPENDENT_POWER_REPRINT_OF_DZ1485",
+          "lawfulAccessSummary": "LIBRARY_CIRCULATING_PRINT",
+          "pageCompleteness": "Modern reprint of DZ1485",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "1997 reprint of 1607 DZ1485."
+        },
+        {
+          "bibliographicId": "WIT-DER-MODERN-VN-TREATISES",
+          "title": "20th-Century Vietnamese Treatises (T1 Tân Biên, V1 Vũ Tài Lục, H1 Nguyễn Phát Lộc, Thiên Lương, Nguyễn Mạnh Bảo 1958)",
+          "archiveOrCallNumberId": "sources.json (T1/V1/H1/TL) & LoC LCCN 90147980 / HathiTrust coo.31924123274445 (Nguyễn Mạnh Bảo 1958, rightsCode=ic)",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "catalogDiscoveryStatus": "CATALOG_DISCOVERED",
+          "textAcquisitionStatus": "TEXT_ACQUIRED_RESTRICTED_LOCAL_WORKING_ONLY",
+          "triageTier": "DERIVATIVE_NON_INDEPENDENT_QUARANTINED",
+          "triageOrder": 21,
+          "blockerResolutionPower": "SECONDARY_VN_LINEAGE_ONLY_NEVER_PRIMARY_MING_QING_WITNESS",
+          "lawfulAccessSummary": "OD_SRC_TB_01_BAR_AND_IA_LENDING_RESTRICTED_AND_HATHITRUST_IC",
+          "pageCompleteness": "Secondary Vietnamese works under strict \"Không chép nguyên văn.\"",
+          "independentLineageConfirmed": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "note": "Includes 12 cataloged VN works in vietnamese-source-provenance-v2; zero new Tân Biên prose permitted."
+        }
+      ],
+      "proofReceiptSha256": "6da1360df095a6004343089116af28eaa45fac155df398fab9292ae94f31e6ef"
+    },
+    "e02ToE04IndependentEditionsProbing": {
+      "workstreamTaskIds": [
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "title": "Independent Editions Probing (Quanshu, Quanji, Vietnamese Nam Phái) & Missing Juan 4 Folios 1–3 Hunt",
+      "antiRescanAndAntiDoubleCountingPolicy": {
+        "wave22AndWave23PlatesNotRescanned": 54,
+        "breakdownNotRescanned": "19 Wave 22 Vols. 4-7 plates (#987, 24 total inspected/companion leaves) + 35 Wave 23 Vols. 4-7 plates (#993)",
+        "zeroDerivativeCountedAsIndependent": true,
+        "zeroPaywallOrCaptchaBypassAttempted": true
+      },
+      "liveReadOnlyApiAndCatalogProbes20261127": [
+        {
+          "platform": "Chinese Wikisource MediaWiki API (zh.wikisource.org/w/api.php)",
+          "probeOutcome": "HTTP_200_JSON",
+          "findings": {
+            "juan1LiveRevid": 13706661,
+            "juan1LiveParentId": 7913704,
+            "juan1LiveTimestamp": "2026-11-27T08:57:56Z",
+            "juan1LiveSha1": "82bc45a4f97760738d6e6cee78fb8ed3ea83a1e3",
+            "juan1DriftPersistsVsPinned7913704": true,
+            "juan2Revid": 1963110,
+            "juan3Revid": 2268626,
+            "dz1485Revid": 11135824,
+            "stillMissingPagesConfirmed": [
+              "紫微斗數全書/卷四",
+              "紫微斗數全集",
+              "紫微斗數捷覽",
+              "十八飛星策天紫微斗數全集"
+            ]
+          }
+        },
+        {
+          "platform": "Archive.org AdvancedSearch & Metadata API",
+          "probeOutcome": "HTTP_200_JSON",
+          "findings": {
+            "cleanBookQueryNumFound": 4,
+            "cleanBookIdentifiers": [
+              {
+                "identifier": "bwb_Y0-CHB-767",
+                "title": "Tu-Vi Ham-So",
+                "creator": "Nguyen-Phat Loc",
+                "date": "1974-01-01T00:00:00Z"
+              },
+              {
+                "identifier": "TVnghiemlyLyMenhHoc-dv",
+                "title": "Tu Vi Nghiem Ly -Ly Menh Hoc- ThienLuong -dv",
+                "creator": null,
+                "date": null
+              },
+              {
+                "identifier": "bwb_S0-EGG-090",
+                "title": "Tu Vi Nghiem Ly Toan Thu",
+                "creator": "Thien Luong",
+                "date": "1986-01-01T00:00:00Z"
+              },
+              {
+                "identifier": "TViNghihmLToanThu-dv",
+                "title": "Tử Vi Nghiệm Lý Toan Thu, THien Luong -dv01",
+                "creator": null,
+                "date": null
+              }
+            ],
+            "newMingOrQingQuanshuOrQuanjiScansFound": 0,
+            "ziweidoushujiang0003lubiMetadataVerified": {
+              "identifier": "ziweidoushujiang0003lubi",
+              "title": "Zi wei dou shu jiang yi : xing yao xing zhi",
+              "creator": "Lu, Binzhao",
+              "publisher": "Shanghai : Fu dan da xue chu ban she",
+              "date": "2013",
+              "isbn": [
+                "9787309094718",
+                "7309094719"
+              ],
+              "accessRestrictedItem": "true",
+              "bibliographicCorrectionNote": "Proves ISBN 9787309094718 (Fudan 2013) is Luc Ban Trieu text (with Vuong Dinh Chi Bo Chu), correcting its grouping under vuongDinhChi in #979."
+            }
+          }
+        },
+        {
+          "platform": "OpenLibrary Editions API (openlibrary.org/books/*.json)",
+          "probeOutcome": "HTTP_200_JSON_7_OF_7",
+          "verifiedEditionCards": [
+            {
+              "olid": "OL58348980M",
+              "status": 200,
+              "title": "如何排命盤",
+              "publishers": [
+                "Shi bao chu ban gong si"
+              ],
+              "publishDate": "1987",
+              "pages": 188,
+              "oclc": [
+                "25352777"
+              ],
+              "lccn": []
+            },
+            {
+              "olid": "OL58348981M",
+              "status": 200,
+              "title": "星曜的特性",
+              "publishers": [
+                "Shi bao chu ban gong si"
+              ],
+              "publishDate": "1987",
+              "pages": 346,
+              "oclc": [
+                "25352894"
+              ],
+              "lccn": []
+            },
+            {
+              "olid": "OL61732989M",
+              "status": 200,
+              "title": "Tử-vi dẩu số",
+              "publishers": [
+                "Đại Nam"
+              ],
+              "publishDate": "1981",
+              "pages": 352,
+              "oclc": [
+                "41683818"
+              ],
+              "lccn": []
+            },
+            {
+              "olid": "OL59448046M",
+              "status": 200,
+              "title": "Tử-vi hàm-số",
+              "publishers": [
+                "[s.n.]"
+              ],
+              "publishDate": "1980",
+              "pages": 468,
+              "oclc": [
+                "9449353"
+              ],
+              "lccn": []
+            },
+            {
+              "olid": "OL61656821M",
+              "status": 200,
+              "title": "Tử-vi tổng hợp",
+              "publishers": [
+                "[s.n.]"
+              ],
+              "publishDate": "1980",
+              "pages": 686,
+              "oclc": [
+                "9449374"
+              ],
+              "lccn": []
+            },
+            {
+              "olid": "OL13885769M",
+              "status": 200,
+              "title": "Tu vi nghiem toan thu.",
+              "publishers": [
+                "Dai Nam"
+              ],
+              "publishDate": "1985",
+              "pages": null,
+              "oclc": [],
+              "lccn": []
+            },
+            {
+              "olid": "OL4091985M",
+              "status": 200,
+              "title": "Tử vi áo bí biện chứng học",
+              "publishers": [
+                "Lê Tư Vinh"
+              ],
+              "publishDate": "1979",
+              "pages": 729,
+              "oclc": [],
+              "lccn": [
+                "79984422"
+              ]
+            }
+          ]
+        },
+        {
+          "platform": "National Archives of Japan & Toyo Bunko Kanseki API",
+          "probeOutcome": "HTTP_200_LIVE",
+          "findings": {
+            "najRecord1078787Status": 200,
+            "toyoBunko106001887Status": 200,
+            "toyoBunko106001887HasImage": false
+          }
+        },
+        {
+          "platform": "Blocked / Gated Institutional & Text APIs (Zero Bypass Attempted)",
+          "probeOutcome": "ACCESS_BLOCKED",
+          "blockedEndpoints": [
+            {
+              "endpoint": "api.lib.harvard.edu/v2/items.json",
+              "observedStatus": "HTTP_403",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "www.loc.gov/search/",
+              "observedStatus": "HTTP_403_CLOUDFLARE_CHALLENGE",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "catalog.hathitrust.org/Search/Home",
+              "observedStatus": "HTTP_403_CLOUDFLARE_CHALLENGE",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "ctext.org/ziwei-doushu/zh",
+              "observedStatus": "HTTP_200_JS_BOT_TURNSTILE_SHELL",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "www.nl.go.kr/NL/search/openApi/search.do",
+              "observedStatus": "TIMEOUT_FETCH_ERROR",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "kanji.zinbun.kyoto-u.ac.jp/kanseki",
+              "observedStatus": "NETWORK_FAILED_FETCH_ERROR",
+              "disposition": "ACCESS_BLOCKED"
+            },
+            {
+              "endpoint": "www.googleapis.com/books/v1/volumes",
+              "observedStatus": "HTTP_429_RATE_LIMITED",
+              "disposition": "ACCESS_BLOCKED"
+            }
+          ]
+        }
+      ],
+      "juan4Folios1To3HuntOutcome": {
+        "targetFolios": "卷之四 folios 1–3 (十二宮廟旺落陷圖 & 〇一命宮)",
+        "recoveredInWave24": false,
+        "outcomeStatus": "ACCESS_BLOCKED_UNRECOVERED",
+        "existingRepoAdjacencyClarification": "Repo holds NAJ W1 卷之三 十二宮廟旺圖 (v1_f0088L-89R) and 〇一命宮 essays (w1_juan3_K.txt / v1_f0089L+) plus Qing reorganized WS2/derived-juan2.txt:545-552, which do NOT substitute for the physically missing NAJ W1 卷之四 folios 1–3.",
+        "requiredExternalWitnessToClose": "Lawful acquisition of pre-1904 independent prints/MSS (NLK 1129884 6-juan Qing print, Toyo Bunko VII-3-157 MS, 1581 Jielan 2016 color facsimile, or Xubailu Wenchengtang)."
+      },
+      "vietnameseNamPhaiProbingOutcome": {
+        "catalogedWorksCount": 12,
+        "baselinePacket": "docs/engineering/release-preparation/vietnamese-source-provenance-v2/sources.json",
+        "newIndependentPrimaryPrintsAcquiredInWave24": 0,
+        "tanBienCompliance": "OD-SRC-TB-01 enforced (0 new verbatim Tân Biên quotes; 171 cells remain barred).",
+        "iaRestrictedRecordsConfirmed": [
+          "bwb_Y0-CHB-767 (Nguyễn Phát Lộc 1974 Hàm Số, lending-restricted)",
+          "bwb_S0-EGG-090 (Thiên Lương 1986 Nghiệm Lý Toàn Thư, lending-restricted)"
+        ],
+        "hathiTrustRestrictedRecord": "coo.31924123274445 (Nguyễn Mạnh Bảo 1958 Tử-vi bổ-túc, rightsCode=ic, HTTP 403)"
+      },
+      "proofReceiptSha256": "970ec2e6de62d2a4eee6ee4726f46a7add81f7ec0b1cbc303d910d2181a3cd64"
+    },
+    "e05PaleographicEscalation": {
+      "workstreamTaskIds": [
+        "E05"
+      ],
+      "title": "Paleographic Escalation Audit across 10 PALEO-W23 Dossiers & 13 Wave 23 C01 Variants",
+      "constitutionalGuard": {
+        "aiVisualReadingIsNotHumanPaleographerAuthentication": true,
+        "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+        "expertVerified": false,
+        "zeroBlockedSourcesMarkedCleared": true,
+        "genuineAmbiguityPreserved": true
+      },
+      "consumedDossiersCount": 10,
+      "disputeClustersCovered": [
+        "KHOI_VIET_AND_PT4 (PALEO-W23-02, PALEO-W23-09, plus #993 VAR-J4-07)",
+        "HOA_LINH_BRIGHTNESS (PALEO-W23-01, plus #993 VAR-J5-04 羊鈴/擎羊)",
+        "FEMALE_POLARITY_R1C (PALEO-W23-04 — 6 R1C cells 為吉/不佳/七宮為陷 vs 為兇/則佳/七殺為陷)",
+        "HW02_HW06_RESTORATIONS (PALEO-W23-03 — n153 Văn Khúc & n134 Thiên Mã)",
+        "COMPOUND_STAR_NAMES (PALEO-W23-05 耗忌/忌耗, PALEO-W23-06 武殺/破殺, PALEO-W23-07 逆回/遞回 v1_f0077 R reconciliation, PALEO-W23-08 羅陀)",
+        "LACUNA_COMPLETENESS (PALEO-W23-10 — missing Juan 4 ff. 1–3 at n130 L)"
+      ],
+      "wave23C01CrossLinkedFindings": {
+        "sourceArtifact": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json",
+        "findingsIds": [
+          "COD-03",
+          "VAR-J4-01",
+          "VAR-J4-02",
+          "VAR-J4-03",
+          "VAR-J4-04",
+          "VAR-J4-05",
+          "VAR-J4-06",
+          "VAR-J4-07",
+          "VAR-J5-01",
+          "VAR-J5-02",
+          "VAR-J5-03",
+          "VAR-J5-04",
+          "VAR-J5-05"
+        ],
+        "platesRescannedInWave24": 0,
+        "expertVerified": false
+      },
+      "dossierEscalationMatrix": [
+        {
+          "dossierId": "PALEO-W23-01_HOA_LINH_BRIGHTNESS_CONTRADICTIONS",
+          "disputeCluster": "HOA_LINH_BRIGHTNESS",
+          "gateRef": "OD-SUPBR-EXT-01 (FORBIDDEN_BRIGHTNESS_5)",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "FORBIDDEN_BRIGHTNESS_5",
+            "OD-SUPBR-EXT-01",
+            "MDC-SUPBR/1 (isolated to van_khuc/kinh_duong/da_la)",
+            "starStatus.json isolation invariant"
+          ],
+          "affectedCanonicalCellIds": [
+            "hoa_tinh:menh",
+            "hoa_tinh:huynh_de",
+            "hoa_tinh:tu_tuc",
+            "hoa_tinh:tai_bach",
+            "hoa_tinh:no_boc",
+            "hoa_tinh:quan_loc",
+            "linh_tinh:menh",
+            "linh_tinh:huynh_de",
+            "linh_tinh:tu_tuc",
+            "linh_tinh:tai_bach",
+            "linh_tinh:no_boc",
+            "linh_tinh:quan_loc",
+            "linh_tinh:dien_trach"
+          ],
+          "alternativeReadingsCount": 4,
+          "upstreamProofReceiptSha256": "a02559228bd910bed1af9b0e01678a78731520447e2a33d81bbf6d15d63b870c",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-02_GUJI_YANXIA_AND_OD_SUP_KV_01_PT4",
+          "disputeCluster": "KHOI_VIET_AND_PT4",
+          "gateRef": "OD-SUP-KV-01 (Point 4) / GATE-PLATE-NAJ-03",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "OD-SUP-KV-01 (Point 1, Point 2, Point 4, Point 5)",
+            "OD-INTERP-01 (non-diagnostic medical hedging)",
+            "GATE-PLATE-NAJ-03"
+          ],
+          "affectedCanonicalCellIds": [
+            "thien_khoi:tat_ach",
+            "thien_khoi:phu_the",
+            "thien_khoi:phu_mau",
+            "thien_viet:phu_mau",
+            "thien_ma:phu_the",
+            "thien_khoi:tu_tuc",
+            "thien_viet:tu_tuc",
+            "thien_khoi:tai_bach",
+            "thien_viet:tai_bach"
+          ],
+          "alternativeReadingsCount": 5,
+          "upstreamProofReceiptSha256": "61742b928d0a59f92aee6334be6f34eea01f9639f4c51b1ebce427714661a4a4",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-03_HW02_AND_HW06_RESTORATIONS",
+          "disputeCluster": "HW02_HW06_RESTORATIONS",
+          "gateRef": "GATE-PLATE-NAJ-03 (NAJ-W1-LOCUS-01-HW02 & NAJ-W1-LOCUS-02-HW06)",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-SUPBR/1 (SUP-BR 廟旺 for van_khuc)",
+            "MDC-SUPSET/1 (SUP-JI 加吉星)",
+            "MDC-SUPCTX/1 (SUP-EX1 + SUP-ZONE)",
+            "OD-SUP-KV-01 Point 2 bar on col 13"
+          ],
+          "affectedCanonicalCellIds": [
+            "van_khuc:phuc_duc",
+            "thien_ma:phu_the",
+            "thien_khoi:phu_the",
+            "thien_viet:phu_the"
+          ],
+          "alternativeReadingsCount": 4,
+          "upstreamProofReceiptSha256": "b3ecd646028688b4cf5272e719efdc7495ce6d1761fc6a8a074cd2c8ab3a1d48",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-04_R1C_6_FEMALE_POLARITY_INVERSIONS",
+          "disputeCluster": "FEMALE_POLARITY_R1C",
+          "gateRef": "GATE-EDITION-VARIANT-04 / HW-07 / OD-SPEC-AUX-VAR-01",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "GATE-EDITION-VARIANT-04",
+            "OD-SPEC-AUX-VAR-01",
+            "HW-07",
+            "OD-INTERP-01 (no deterministic marriage/fertility predictions)",
+            "non-netting rule"
+          ],
+          "affectedCanonicalCellIds": [
+            "dao_hoa:dien_trach",
+            "dao_hoa:phu_the",
+            "dao_hoa:tai_bach",
+            "dao_hoa:tu_tuc",
+            "thien_hinh:phu_the",
+            "thien_hinh:tai_bach"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "323dae6eb9954d8061395b88ec730ce63b27f491edbacf4fe9791482a99396f9",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-05_HAO_JI_VS_JIA_JI",
+          "disputeCluster": "COMPOUND_STAR_NAMES",
+          "gateRef": "OD-SUP-VERB-HAO-01 (VH-2 / VH-B2-01..04) & GATE-P2-HAO-IDENTITY-05",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "OD-SUP-VERB-HAO-01 (VH-2)",
+            "GATE-P2-HAO-IDENTITY-05",
+            "MDC-P2SETS/1#P2-HAO (dai_hao vs tieu_hao, tue_pha disclosed)",
+            "MDC-D3/1#L-10 (Canh/Tân/Nhâm TU_HOA_PROFILE_DEPENDENT)"
+          ],
+          "affectedCanonicalCellIds": [
+            "van_khuc:tai_bach",
+            "ta_phu:tai_bach",
+            "huu_bat:tai_bach",
+            "loc_ton:tai_bach",
+            "huu_bat:no_boc",
+            "loc_ton:no_boc"
+          ],
+          "alternativeReadingsCount": 3,
+          "upstreamProofReceiptSha256": "46ca62b3fa936e5a3a53dbf60790328a60f5202f3b44baed81ac25dbd4965dc9",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-06_WU_SHA_VS_PO_SHA",
+          "disputeCluster": "COMPOUND_STAR_NAMES",
+          "gateRef": "OD-SUP-VERB-HAO-01 (VH-3 / VH-B1-07 PHA_SAT_TOKEN)",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "OD-SUP-VERB-HAO-01 (VH-3 / VH-B1-07 PHA_SAT_TOKEN)",
+            "MDC-SUPCTX/1"
+          ],
+          "affectedCanonicalCellIds": [
+            "ta_phu:tu_tuc"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "82275969e155dccae01383db8e935b5a83890a35d34af7adf209f0dffb858f6b",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-07_DI_HUI_VS_NI_HUI_AND_Q734_01",
+          "disputeCluster": "COMPOUND_STAR_NAMES",
+          "gateRef": "Q-734-01 / GR-01 (`天空` = `dia_khong`) & `source-identity.json:67` frame-index reconciliation",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "Q-734-01 / GR-01_THIEN_KHONG_VS_DIA_KHONG",
+            "OD-SUP-TK",
+            "RF-P3-thien_khong-vs-dia_khong-homonym",
+            "tuviRules.mjs dia_khong placement"
+          ],
+          "affectedCanonicalCellIds": [
+            "dia_khong:menh",
+            "thien_khong:menh",
+            "dia_khong:tai_bach",
+            "dia_khong:phu_the",
+            "dia_khong:phuc_duc",
+            "dia_khong:tat_ach"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "b111645d897d08f55198e7a0a4ab6e9383dedabcfeec1ba0d6b8100ff36e278e",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-08_LUO_TUO_MING_BLOCK_TRANSPOSITION",
+          "disputeCluster": "COMPOUND_STAR_NAMES",
+          "gateRef": "OD-SUP-VERB-HAO-01 (VH-3 / VH-B1-08 ODD_TOKEN_LUO_TUO)",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "OD-SUP-VERB-HAO-01 (VH-3 / VH-B1-08 ODD_TOKEN_LUO_TUO)",
+            "MDC-SUPCTX/1"
+          ],
+          "affectedCanonicalCellIds": [
+            "van_khuc:tu_tuc"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "498f8fbe5eaa76d283f5273b3310abec053b6d162c3095f822338d0db84ba6de",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-09_KUI_LING_CARVING_TYPO",
+          "disputeCluster": "KHOI_VIET_AND_PT4",
+          "gateRef": "OD-SUP-KV-01 (Point 4) & W1-W3-P12",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "OD-SUP-KV-01 (Point 2 pair-subject bar & Point 4)",
+            "GATE-PLATE-NAJ-03"
+          ],
+          "affectedCanonicalCellIds": [
+            "thien_khoi:phu_mau",
+            "thien_viet:phu_mau"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "65ddbd1c9fb93309d823bf0950f22e39d9e258e14b06b111e2b25c210d466848",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        },
+        {
+          "dossierId": "PALEO-W23-10_MISSING_JUAN4_FOLIOS_1_TO_3",
+          "disputeCluster": "LACUNA_COMPLETENESS",
+          "gateRef": "GATE-PLATE-NAJ-03 / AUTH-PREREQ-04 (Collation completeness)",
+          "readingMethod": "AI_ASSISTED_PRELIMINARY_NOT_HUMAN_PALEOGRAPHIC_AUTH",
+          "aiVisualReadingEqualsHumanAuth": false,
+          "expertVerified": false,
+          "sourceAuthentication": "UNRESOLVED",
+          "rights": "UNRESOLVED",
+          "independentPre1904SecondPrintAcquired": false,
+          "ambiguityPreserved": true,
+          "affectedSemanticRules": [
+            "AUTH-PREREQ-04 (multi-witness collation)",
+            "GATE-PLATE-NAJ-03",
+            "All Mệnh-palace (menh) 卷之四 claims"
+          ],
+          "affectedCanonicalCellIds": [
+            "menh:tu_vi_to_pha_quan_14_major_stars_and_supporting_juan4_menh_lacuna"
+          ],
+          "alternativeReadingsCount": 2,
+          "upstreamProofReceiptSha256": "ccc8a706b0338d3beff4bbc67c3e12bcee8ed24c02f48553f28bb3db81235d44",
+          "disposition": "ESCALATED_TO_HUMAN_PALEOGRAPHER_AND_OWNER_WITHHELD"
+        }
+      ],
+      "proofReceiptSha256": "d857d64ffe9376eb9d2c718d0efe9c018537693093bcb52855870fa6eab397cd"
+    },
+    "e06TrungChauLineage": {
+      "workstreamTaskIds": [
+        "E06"
+      ],
+      "title": "Trung Châu Lineage Bibliographic & Doctrinal Attribution (Lục Bân Triệu & Vương Đình Chi)",
+      "copyrightAndCitationBoundary": {
+        "verbatimCopyrightedProseCount": 0,
+        "bibliographicCitationVsPrimaryAcquisition": "BIBLIOGRAPHIC_CITATION_AND_TOC_STRUCTURE_ONLY_ZERO_FULL_PROSE_ACQUIRED",
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "winnerProfileId": null,
+        "decisionOutcome": "AI_NO_DECISION"
+      },
+      "bibliographicCorrectionToWave22Pr979": {
+        "targetArtifact": "docs/engineering/release-preparation/schools-wave22-trungchau-namphai-formations/wave22-trungchau-namphai-formations.v1.json",
+        "finding": "Live Archive.org metadata check (ia:ziweidoushujiang0003lubi) verifies ISBN 9787309094718 (《紫微斗數講義：星曜性質》, Fudan University Press, 2013, 271 pp., access_restricted_item=true) is authored by Lu, Binzhao (陸斌兆) with Vuong Dinh Chi Bo Chu (王亭之補註), matching 1987 China Times Vol. 2 (ISBN 9571300306 / OCLC 25352894 / OL58348981M), whereas ISBN 9787309096651 (《安星法及推斷實例》, Fudan 2013, 143 pp.) is Vuong Dinh Chi own companion manual."
+      },
+      "attributableEditionsCatalog": [
+        {
+          "author": "Lục Bân Triệu (陸斌兆) — annotated by Vương Đình Chi (王亭之補註)",
+          "titleZh": "《紫微斗數講義》（上／中／下；一：如何排命盤，二：星曜的特性）",
+          "editions": [
+            "1950s Hong Kong private mimeograph (油印本, unacquired)",
+            "1986 Hong Kong Boyi Publishing (博益出版集團, 3 vols., unacquired)",
+            "1987 Taipei China Times (時報文化): Vol. 1 ISBN 9571300292 / OCLC 25352777 / OL58348980M (188 pp., \"Shi chuan Qin tian jian mi ji\"); Vol. 2 ISBN 9571300306 / OCLC 25352894 / OL58348981M (346 pp.)",
+            "2013 Shanghai Fudan University Press (復旦大學出版社): 《紫微斗數講義：星曜性質》 ISBN 9787309094718 (271 pp., ia:ziweidoushujiang0003lubi lending-restricted)"
+          ],
+          "tableOfContentsLocators": "前言/概述 (天文學, 八字, 天地人三個盤圖, 星曜飛躔) -> 主星十二宮詳解 (一紫微 .. 十四破軍, each 命宮..父母宮 12 subsections) + 輔佐煞曜與王亭之補註",
+          "textAcquisitionStatus": "ACCESS_BLOCKED"
+        },
+        {
+          "author": "Vương Đình Chi (王亭之 / 談錫永, b. 1935)",
+          "titleZh": "《中州派紫微斗數初級講義》、《中州派紫微斗數深造講義》（上／下）、《安星法及推斷實例》",
+          "editions": [
+            "1980s–1990s Hong Kong Boyi / Tụ Hiền Quán / Ziwei Doushu Society serialized & print editions (unacquired)",
+            "2001–2004 Mainland Yuanfang Publishing (遠方出版社) reprints (unacquired)",
+            "2013 Shanghai Fudan University Press (斗數玄空系列): 《安星法及推斷實例》 ISBN 9787309096651 (143 pp., Google Books BT1sngEACAAJ, HTTP 429 API)"
+          ],
+          "tableOfContentsLocators": "初級講義 (第1篇 緒論, 第2篇 安星法/基本術語/星盤推斷法, 第3篇 形性賦註釋/形性, 第4篇 諸星曜入十二宮及輔佐煞曜); 深造講義 上篇 星曜論 (序論, 十四正曜, 六十星系, 輔佐煞曜總論, 化曜, 雜曜總論, 流曜總論, 星曜廟陷) & 下篇 宮垣論 (前言 + 12 palaces); 安星法及推斷實例 (一安星法/掌訣, 二推斷法, 三推斷實例二十四則)",
+          "textAcquisitionStatus": "ACCESS_BLOCKED"
+        }
+      ],
+      "targetedRuleAttributionMappingForPr979AndPr989": [
+        {
+          "unresolvedRuleIds": [
+            "LV22-03",
+            "LV22-04",
+            "LV22-05",
+            "WKL22-09",
+            "D3-Canh-Nham-Mau-Quy"
+          ],
+          "topic": "Trung Châu Tứ Hóa stems (庚陽武府同 / 壬梁紫府武 / 戊貪陰陽機 vs 輔佐化科 & 癸科 split)",
+          "attributableSectionLocator": "Lục Bân Triệu《紫微斗數講義》Vol. 1 (如何排命盤, 1987 ISBN 9571300292) & Vương Đình Chi 補註; Vương《深造講義》上篇〈化曜〉",
+          "doctrinalSummaryWithoutVerbatimProse": "Vương Đình Chi commentary argues Nam Đẩu Thiên Phủ holds credit/reputation (化科) in both Canh (陽武府同) and Nhâm (梁紫府武), rejecting Tả/Hữu auxiliary Tứ Hóa on theoretical grounds, while historical mimeograph/Boyi/China Times printings of Lục Bân Triệu show stem-table print divergence (DR-T20 on Quý and Canh).",
+          "acquisitionGap": "Physical 1986/1987/2013 pages remain unacquired; exact line-level collation pending."
+        },
+        {
+          "unresolvedRuleIds": [
+            "LV22-11",
+            "ESC-A1-02",
+            "WKL22-06"
+          ],
+          "topic": "Hỏa/Linh palm placement & Hỏa Minh / Linh Ám; Thiên Thương/Sứ swap; Khôi/Việt non-exam thesis",
+          "attributableSectionLocator": "Vương Đình Chi《初級講義》第2篇 Ch.1〈安星法〉& 第4篇〈輔佐煞曜〉;《安星法及推斷實例》Part 1〈安星口訣及掌訣〉(ISBN 9787309096651);《深造講義》上篇〈輔佐煞曜總論〉",
+          "doctrinalSummaryWithoutVerbatimProse": "Attributes palm-rule placement and Âm Nam/Dương Nữ Thiên Thương/Sứ swap; treats Lục Cát 單見 vs 雙見 systematically and separates Khôi/Việt patronage from academic-exam equivalence.",
+          "acquisitionGap": "ISBN 9787309096651 unacquired; ESC-A1-02 Hỏa/Linh palm steps uncollated against primary print."
+        },
+        {
+          "unresolvedRuleIds": [
+            "WKL22-01",
+            "WKL22-02",
+            "WKL22-03",
+            "WKL22-04",
+            "WKL22-05",
+            "D01-WM22-01..12"
+          ],
+          "topic": "Trung Thiên Đẩu, 60 Tinh Hệ dual-pole axes, Tinh Hệ Giao Thiệp, Thiên Hình & Phủ vault (Không Khố / Lộ Khố)",
+          "attributableSectionLocator": "Vương Đình Chi《深造講義》上篇〈十四正曜〉〈六十星系〉& 下篇〈宮垣論〉vs Lục Bân Triệu《紫微斗數講義》Vol. 2 (ISBN 9571300306)",
+          "doctrinalSummaryWithoutVerbatimProse": "Explains why #979/#989 D01 specs model dual-pole structures (Thành/Phá/Biến without netting), Thiên Tướng flanks (Tài Ấm / Hình Kỵ Giáp Ấn), and Thiên Phủ Không Khố vs Lộ Khố.",
+          "acquisitionGap": "Class D copyrighted editions unacquired; stays INERT Layer-2 research."
+        },
+        {
+          "unresolvedRuleIds": [
+            "WKL22-07",
+            "WKL22-08",
+            "LV22-08",
+            "LV22-14",
+            "LV22-15",
+            "LN-4"
+          ],
+          "topic": "VCD 3-step 借星安宮, 3-plate (Thiên/Địa/Nhân), and 36 流曜 annual dynamics",
+          "attributableSectionLocator": "Lục Bân Triệu《紫微斗數講義》Vol. 1〈推算紫微斗數的方法—天地人三個盤圖〉; Vương Đình Chi《初級講義》第2篇 Ch.3〈星盤推斷法〉&《深造講義》上篇〈流曜總論〉& 下篇〈前言〉",
+          "doctrinalSummaryWithoutVerbatimProse": "Grounds 借星安宮 step-ordering and Mệnh/Thân/Phúc 3-plate reading in named book chapters while keeping D-5 (D5_NOT_ADOPTED) and D-7 (LN-4 BLOCKED) strictly inert.",
+          "acquisitionGap": "Primary print collation & rights clearance pending."
+        }
+      ],
+      "proofReceiptSha256": "bc80fd4c525986d4f46a91609b73cd8f5542a89cb32289be53f86d3901c09df6"
+    },
+    "e07ToE08BacPhaiAndKhamThienLineage": {
+      "workstreamTaskIds": [
+        "E07",
+        "E08"
+      ],
+      "title": "Bắc Phái & Khâm Thiên Post-Ming Transmission Audit (3-Category Epistemic Separation)",
+      "mandatoryHistoricalNegativeGuard": {
+        "statement": "Absence of Cung Can Phi Hóa, Tự Hóa, Song Kỵ, Lai Nhân Cung, and Nhất Lục Cộng Tông from checked Ming corpora (NAJ W1, 1607 DZ1485, Qing WS1-WS3) proves NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION in checked witnesses, which is NOT proof of doctrinal invalidity and NOT a complete historical negative (unacquired MSS/prints such as NLK 1129884, Toyo Bunko VII-3-157, and oral/manuscript lineages remain uninspected).",
+        "attestedVsUnresolvedTuHoaPreserved": {
+          "profileId": "bac-phai-kham-thien-attested-partial",
+          "attestedCells": 21,
+          "unresolvedOrGatedCells": 19,
+          "totalCells": 40,
+          "preservedInWave24": true
+        }
+      },
+      "attributablePostMingBibliographicCorpus": [
+        {
+          "lineage": "Chu Thanh Hà (周清河, d. 1982) -> Từ Tĩnh Quan (徐靜觀) -> Lương Nhược Du (梁若瑜, b. 1951)",
+          "bibliographicWorks": [
+            "《飛星紫微斗數：十二宮六七二象（廣義的基礎論斷訣）》, 瑞成書局, 2007, ISBN 9789577856166 (9577856160)",
+            "《飛星紫微斗數生命解碼（周師手法）》, 育林出版社, ISBN 9789577857644",
+            "《飛星紫微斗數《說命》：生活化的斗數四化精華》(2 vols.), 瑞成書局, 2016-04, ISBN 9789577858214",
+            "《飛星紫微斗數（專論四化）》, 瑞成書局, 2021-12, ISBN 9789577858597",
+            "《飛星紫微斗數：道藏飛秘的邏輯與功法》, 瑞成書局, 2024-03, ISBN 9789577856791"
+          ],
+          "acquisitionAndRightsStatus": "CATALOG_DISCOVERED / ACCESS_BLOCKED (Class D copyrighted Taiwanese corpus; 0 verbatim prose ingested)"
+        },
+        {
+          "lineage": "Hoa Sơn Khâm Thiên Môn — Thái Minh Hồng / Thái Minh Hoành (蔡明宏, 36th gen., d. 2014) / Từ Tăng Sinh (徐曾生)",
+          "bibliographicWorks": [
+            "《華山欽天四化紫微斗數飛星秘儀》, 紫雲慈航 / 育林出版社, 2015-06, ISBN 9786668774262",
+            "《紫微六玄經脈》 & 《欽天九紫－銅人十八巷》 (bibliographic leads)",
+            "《Tử Vi Đẩu Số Mệnh Vận Phân Tích》 (Từ Tăng Sinh, 2010)"
+          ],
+          "acquisitionAndRightsStatus": "CATALOG_DISCOVERED / ACCESS_BLOCKED (Class D copyrighted corpus; 0 verbatim prose ingested)"
+        },
+        {
+          "lineage": "Quarantined Exclusions (Never Cited as Classical Support)",
+          "excludedItems": [
+            "Nghê Hải Hạ (倪海廈 / Thiên Kỷ) lectures (excluded per OD-SUP-KV-01 Pt 5 & #980)",
+            "CC BY-NC-SA Tianji-Ziwei transcripts & anonymous blog tables",
+            "Renhuai123/ziwei-doushu@d4ae2ac (static code audit only; contains 1-7 Hướng Tâm omission & Lai Nhân mislabeling)"
+          ]
+        }
+      ],
+      "epistemicThreeWayClassification": [
+        {
+          "doctrineId": "BP-01_CUNG_CAN_TU_HOA",
+          "topic": "Palace-stem transformations (Cung Can Phi Hóa / 宮干飛化)",
+          "HISTORICAL_ANTECEDENT": [
+            "Toàn Thư 卷二 Ngũ Hổ Độn (甲己之歲起丙寅…) used strictly to derive Nạp Âm Cục across 120 states.",
+            "Toàn Thư 卷三 安祿權科忌四星變化訣 explicitly scopes Tứ Hóa to birth-year stem ONLY (論生年干挨次而化)."
+          ],
+          "DOCUMENTED_DOCTRINE": [
+            "Post-Ming Taiwanese Phi Tinh & Khâm Thiên schools (Chu Thanh Hà, Lương Nhược Du ISBN 9789577858597, Thái Minh Hồng ISBN 9786668774262) treat birth-year Tứ Hóa as Thể and each palace stem flying 4 transformations via Ngũ Hổ Độn as Dụng."
+          ],
+          "ENGINEERING_INFERENCE": [
+            "backend/private/phiTinh/palaceStemsAndLaiNhan.js & flyingAndGraph.js derive 48 directed edges per chart, resolving normalizeChart() fullCanChi 1-char truncation into integer stem indices 0..9 while staying strictly INERT behind MDC-D3/1#L-10."
+          ]
+        },
+        {
+          "doctrineId": "BP-02_TU_HOA_LY_TAM_HUONG_TAM",
+          "topic": "Tự Hóa (Ly Tâm 自化離心 vs Hướng Tâm 自化向心)",
+          "HISTORICAL_ANTECEDENT": [
+            "Zero occurrences of Tự Hóa (離心 or 向心) in checked NAJ W1, 1607 DZ1485, or Qing WS1-WS3 texts."
+          ],
+          "DOCUMENTED_DOCTRINE": [
+            "Khâm Thiên Môn & Lương Nhược Du Phi Tinh define Ly Tâm Tự Hóa as a palace stem transforming a star inside the same palace (outward discharge) and Hướng Tâm Tự Hóa as the 1-7 opposite palace stem transforming a star inside the focal palace (inward pull), paired with Khâm Thiên Pháp Tượng back to natal Thể."
+          ],
+          "ENGINEERING_INFERENCE": [
+            "flyingAndGraph.js & cyclesAndRelations.js encode toBranchId === fromBranchId (Ly Tâm) and toBranchId === opposite17(fromBranchId) (Hướng Tâm), explicitly preventing Renhuai123/ziwei-doushu omission of 1-7 Hướng Tâm."
+          ]
+        },
+        {
+          "doctrineId": "BP-03_SONG_KY_AND_CHUYEN_KY",
+          "topic": "Song Kỵ (雙忌: Trùng Điệp Kỵ / Xung Kỵ / Kỵ Chuyển Kỵ)",
+          "HISTORICAL_ANTECEDENT": [
+            "Toàn Thư 卷三 & 卷五 attest single natal Hóa Kỵ + Đà La (化氣曰忌) and 羊陀疊併 (natal Kình + annual Lưu Kình/Đà) as static/annual collision antecedents."
+          ],
+          "DOCUMENTED_DOCTRINE": [
+            "Lương Nhược Du (ISBN 9789577856166) formalizes 祿轉忌, 忌轉忌, 祿隨忌走, and cumulative Kỵ convergence (explicitly rejecting \"多忌反不忌\"), while Khâm Thiên & multi-plate systems track Trùng Điệp / Xung Kỵ."
+          ],
+          "ENGINEERING_INFERENCE": [
+            "cyclesAndRelations.js implements maxHops: 12 finite-ring cycle detection (SELF_LOOP_LY_TAM_KY / CYCLE_DETECTED) and temporalAndThreePlate.js isolates multi-plate overlays under D-3/D-7 blocks."
+          ]
+        },
+        {
+          "doctrineId": "BP-04_LAI_NHAN_CUNG",
+          "topic": "Lai Nhân Cung (來因宮)",
+          "HISTORICAL_ANTECEDENT": [
+            "Ngũ Hổ Độn repeats Tí=Dần and Sửu=Mão stems on every birth year (producing 2 hits on Tân and Nhâm across 12 branches), though Toàn Thư never defines Lai Nhân Cung."
+          ],
+          "DOCUMENTED_DOCTRINE": [
+            "Thái Minh Hồng / Khâm Thiên Môn (ISBN 9786668774262) locates Lai Nhân Cung where palace stem equals birth-year stem strictly inside Dần(3)..Hợi(12), excluding Tí(1) and Sửu(2)."
+          ],
+          "ENGINEERING_INFERENCE": [
+            "palaceStemsAndLaiNhan.js proves 120/120 bijection in Dần..Hợi (preventing Tân [2,4] and Nhâm [1,3] collisions, with 10/120 NOI_CUC_TU_LAP_MENH) and guards against Renhuai123 mislabeling incoming Phi Hóa sources as Lai Nhân Cung."
+          ]
+        },
+        {
+          "doctrineId": "BP-05_NHAT_LUC_CONG_TONG",
+          "topic": "Nhất Lục Cộng Tông (一六共宗) & Khí Số Vị (1-9)",
+          "HISTORICAL_ANTECEDENT": [
+            "Classical Hà Đồ (河圖: 天一生水，地六成之 — 1-6, 2-7, 3-8, 4-9, 5-10) cosmological numerology; absent as a 12-palace Tử Vi operator in checked Toàn Thư/DZ1485."
+          ],
+          "DOCUMENTED_DOCTRINE": [
+            "Hà Lạc Tử Vi, Lương Nhược Du, and Khâm Thiên Môn map 1-6 onto CCW 12-palace pairs (Mệnh 1 ↔ Tật Ách 6, Tài Bạch 5 ↔ Điền Trạch 10, separating Nội Cục vs Ngoại Cục) and 1-9 CCW Khí Số Vị (Quan Lộc of focal palace)."
+          ],
+          "ENGINEERING_INFERENCE": [
+            "cyclesAndRelations.js computes deterministic CCW modular offsets (+5 mod 12 for 1-6, +4 mod 12 for 1-9) strictly as inert private metadata."
+          ]
+        }
+      ],
+      "proofReceiptSha256": "8a7ca76b797c2870296454cb34152c20b6ae0bbe211eb77c44a8bd353348147f"
+    },
+    "e09ToE10RightsAndSelectiveClosure": {
+      "workstreamTaskIds": [
+        "E09",
+        "E10"
+      ],
+      "title": "Rights/Provenance Selective Gate Extensions & Selective Closure Audit",
+      "selectiveExtensionRule": "Extend legal/authentication dossiers ONLY where E01-E08 produced changed evidence; preserve barred sources and #993 400+34 exhaustion without rerunning full scan.",
+      "gateDispositionUpdates": [
+        {
+          "gateId": "GATE-RIGHTS-IZTRO-01",
+          "upstreamDossier": "ESC-W23-LEGAL-IZTRO-01",
+          "evidenceChangedInWave24": false,
+          "currentClassification": "NEEDS_RIGHTS_CLEARANCE",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "No upstream SylarLong clarification or Owner OD-RIGHTS-IZTRO-01 recorded; baseline pins unchanged."
+        },
+        {
+          "gateId": "GATE-RIGHTS-WIKISOURCE-02",
+          "upstreamDossier": "ESC-W23-LEGAL-WS-02",
+          "evidenceChangedInWave24": true,
+          "currentClassification": "NEEDS_RIGHTS_CLEARANCE",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "Live 2026-11-27 probe re-verified 紫微斗數全書/卷一 persists at drifted revid=13706661 (2026-11-27T08:57:56Z, sha1=82bc45a4f97760738d6e6cee78fb8ed3ea83a1e3) vs pinned 7913704, and 卷四 remains missing. Requires WS-LEG-01..05 counsel memo, sources.json:21 amendment, and revid reconciliation."
+        },
+        {
+          "gateId": "GATE-PLATE-NAJ-03",
+          "upstreamDossier": "ESC-W23-PALEO-NAJ-03",
+          "evidenceChangedInWave24": true,
+          "currentClassification": "NEEDS_SOURCE_AUTHENTICATION",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "expertVerified": false,
+          "deltaNote": "Unified escalation scope now binds all 10 PALEO-W23-01..10 dossiers (#988) plus all 13 Wave 23 C01 findings (#993, 35 additional plates) onto NAJ-IIIF (4468520/4469314) with mandatory 「国立公文書館所蔵」 credit; 0/54 plates + 0/22 Wave 15 loci have human paleographer sign-off."
+        },
+        {
+          "gateId": "GATE-HIST-AUTH-04",
+          "upstreamDossier": "ESC-W23-HIST-AUTH-04",
+          "evidenceChangedInWave24": true,
+          "currentClassification": "NEEDS_SOURCE_AUTHENTICATION",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "Extended with 2026-11-27 OpenLibrary verified edition cards (7 OLIDs), Archive.org Lục Bân Triệu/Fudan 2013 ISBN 9787309094718 attribution fix (ia:ziweidoushujiang0003lubi), and fresh HTTP 403/timeout/Turnstile receipts for Harvard/LoC/HathiTrust/ctext/NLK/Zinbun. 0 historical editions authenticated."
+        },
+        {
+          "gateId": "OD-SRC-TB-01",
+          "upstreamDossier": "ESC-W23-LEGAL-TB-01",
+          "evidenceChangedInWave24": false,
+          "currentClassification": "NEEDS_RIGHTS_CLEARANCE",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "Unchanged: 171 Tân Biên cells barred from new verbatim text; pha_toai:menh stays SOURCE_BLOCKED."
+        },
+        {
+          "gateId": "OD-SUP-KV-01",
+          "upstreamDossier": "docs/planning/adoption/OD-SUP-KV-01.decision.md",
+          "evidenceChangedInWave24": false,
+          "currentClassification": "NEEDS_SOURCE_AUTHENTICATION",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "Unchanged: 12 KV Point 2 cells and 1 KV Point 4 cell (thien_khoi:tat_ach) remain barred; decision file unpinned."
+        },
+        {
+          "gateId": "TRUNG_CHAU_AND_BAC_PHAI_CLASS_D_RIGHTS",
+          "upstreamDossier": "NEW_WAVE24_EXTENSION",
+          "evidenceChangedInWave24": true,
+          "currentClassification": "NEEDS_RIGHTS_CLEARANCE",
+          "rights": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED",
+          "deltaNote": "Cataloged Class D copyrighted modern works of Lục Bân Triệu (1986/1987/2013 ISBN 9787309094718), Vương Đình Chi (1980s/2013 ISBN 9787309096651), Lương Nhược Du (2007/2016/2021/2024 ISBNs), and Thái Minh Hồng (2015 ISBN 9786668774262) remain unacquired and rights-uncleared; zero verbatim prose ingested."
+        }
+      ],
+      "barredAndQuarantinedPreservation": {
+        "barredTanBienCount": 171,
+        "barredKvPoint2Count": 12,
+        "barredKvPoint4Count": 1,
+        "quarantinedCount": 8,
+        "mathematicallyUnreachableCount": 22,
+        "allBarredSourcesRespected": true
+      },
+      "selectiveClosureAuditOfNoSourceAndLocatorOnly": {
+        "didRerunPr993Full400Plus34Scan": false,
+        "reasonNotRerun": "E02-E08 acquired 0 new independent pre-1904 Quanshu/Quanji/Jielan folios beyond #987/#993.",
+        "priorPr993ExhaustedCounts": {
+          "sourceLocatorOnlyCount": 34,
+          "noSourceCount": 400
+        },
+        "reopenedLocatorOnlyCount": 0,
+        "reopenedNoSourceCount": 0,
+        "reopenedCellIds": [],
+        "preservedAccountingTotals": {
+          "totalCanonicalSupportingCells": 948,
+          "historicalCumulativeDistinctResearchScope": 335,
+          "activeEligibleResearchScope": 334,
+          "remainingSourceLocatorOnlyCount": 34,
+          "remainingNoSourceCount": 400,
+          "claimedReleasedDelta": 0
+        }
+      },
+      "proofReceiptSha256": "9fa8fe9dcc0dd684e0de4675a9588bf137e241d3024b4a6114b395ed406d4960"
+    },
+    "proofReceiptSha256": "17ceae48d14697afc6a6a8b854ca31eb7083866133731ae4da2610054ff4f9ee"
+  },
+  "workstreamFReconciliation": {
+    "workstreamId": "WORKSTREAM_F_WAVE24_FINAL_RECONCILIATION",
+    "title": "Wave 24 Final Reconciliation (F01–F06) across Peer PRs #997–#1001 & PR 5",
+    "governanceLocks": {
+      "status": "INERT",
+      "publication": "WITHHELD",
+      "editorialRelease": "WITHHELD",
+      "registeredInV3Release": false,
+      "interpretationAllowed": false,
+      "publicExposure": false,
+      "promotedToCatalog": false,
+      "runtimeActivated": false,
+      "ownerAuthorized": false,
+      "releaseAuthorized": false,
+      "isPermissionToPublish": false,
+      "claimedReleasedDelta": 0,
+      "sourceAuthentication": "UNRESOLVED",
+      "rights": "UNRESOLVED",
+      "expertVerified": false,
+      "winnerProfileId": null,
+      "decisionOutcome": "AI_NO_DECISION",
+      "definiteFutureEventPredictionsAllowed": false,
+      "scoring": "NONE",
+      "netting": false
+    },
+    "f01SourceAndDigestIntegrity": {
+      "taskId": "F01",
+      "title": "Cross-Wave & Wave 24 Source, Pin & Governance Integrity Audit",
+      "baselineCommitSha": "28f083d383a003682edf5632090edb47705f8b92",
+      "localAnchorChecks": {
+        "pinnedUpstreamAnchorsCount": 17,
+        "allLocalAnchorsVerified": true,
+        "v3ReleaseLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+        "wave22AccountingLfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d"
+      },
+      "peerOpenPrIntegrityNote": "PRs #997, #998, #999, and #1001 are OPEN on GitHub atop 28f083d3 (not yet merged into this worktree); their Git branch headCommitSha values, packageSha256 digests, and Antigravity subagent session ID prefixes (Phase E PASS verifier and b3-reviewer Iter 2) are pinned from coordinated Wave 24 release-train metadata.",
+      "zeroProtectedMutationsAcrossAll5Prs": true,
+      "claimedReleasedDeltaAcrossAll5Prs": 0,
+      "proofReceiptSha256": "49df8337e56e3c0b87292cbdea434e3f7200e503bdfe907dd8d7080acbceb929"
+    },
+    "f02CohortReviewAndPeerPrLedger": {
+      "taskId": "F02",
+      "title": "Wave 24 Peer PRs (#998, #997, #999, #1001) + PR 5 Reconciliation Ledger",
+      "peerPrs": [
+        {
+          "workstream": "WS-A",
+          "prNumber": 998,
+          "githubStateAtReconciliation": "OPEN_ATOP_28F083D3",
+          "branch": "anti2/wave24-editorial-75-baseline",
+          "headCommitSha": "f05b5201248dae2d7917ac19a43c7d83aebe4899",
+          "packageSha256": "befa50a7c000d1bace487838874439dc6e76a2444604b78fdcf0bbff36eed2a7",
+          "testFilename": "anti2Wave24Editorial75Remediation.test.mjs",
+          "phaseEVerifierSessionId": "da7f72eb",
+          "phaseEStatus": "PASS",
+          "b3ReviewerIter2SessionId": "78848a29",
+          "b3ReviewerIter2Outcome": "F-01_CLOSED_ZERO_STATIC_DEFECTS",
+          "metrics": {
+            "baselineOffendersTotal": 75,
+            "trineOnlyCount": 65,
+            "a07DualDisclosureCount": 10,
+            "disjointCohortCount": 5,
+            "unitsPerCohort": 15,
+            "overlapWithPr991Sixteen": 0,
+            "simulatedOffendersMainBefore": 75,
+            "simulatedOffendersMainAfter": 0,
+            "simulatedOffendersPr968After": 0,
+            "witnessUnitsCount": 16,
+            "liveEvalPredicateAstScenarios": 64,
+            "wave24ReservedRevisionIds": [],
+            "revisions32PreservedForThatSat19": true
+          }
+        },
+        {
+          "workstream": "WS-B",
+          "prNumber": 997,
+          "githubStateAtReconciliation": "OPEN_ATOP_28F083D3",
+          "branch": "anti2/wave24-supporting-quality-and-cohorts",
+          "headCommitSha": "c90bdc12852743171a4b696e52c77a1aa026e108",
+          "packageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9",
+          "testFilename": "anti2Wave24SupportingQuality.test.mjs",
+          "phaseEVerifierSessionId": "8c16f17b",
+          "phaseEStatus": "PASS",
+          "b3ReviewerIter2SessionId": "09d14873",
+          "b3ReviewerIter2Outcome": "NO_BLOCKING_FINDINGS",
+          "metrics": {
+            "pinsVerified": 14,
+            "pinsTotal": 14,
+            "draftsAudited": 25,
+            "defectiveDrafts": 15,
+            "defectiveBreakdownNote": "Includes 10 temporal-as-natal, star_in_tam_phuong & thien_su tautologies, chiYear+2 collision, and omitted brightness",
+            "witnessesAudited": 75,
+            "genuineBoundaryWitnesses": 9,
+            "doctrinalPositiveInvalidWitnesses": 1,
+            "weakOrTautologicalBoundaryWitnesses": 15,
+            "adversarialCounterexamples": 8,
+            "gatedCells": 184,
+            "gatedUnits": 187,
+            "gatedCohorts": 16,
+            "gatedFamilies": 6,
+            "overlapWithTier1": 0,
+            "wave18ReadyCount": 0,
+            "wave18TotalCount": 6,
+            "wave20And21ReconciledWith44Matrix": 58,
+            "reintroductionOf339Count": 0,
+            "wave21ReleasedAlternativesClassifiedSeparate": 5,
+            "wave21ReleasedAlternativesTotal": 5,
+            "rankedQueueEntries": 12,
+            "unreleasedActiveScopeCovered": 301
+          }
+        },
+        {
+          "workstream": "WS-C",
+          "prNumber": 999,
+          "githubStateAtReconciliation": "OPEN_ATOP_28F083D3",
+          "branch": "anti2/wave24-tier1-and-decision-support",
+          "headCommitSha": "1b348174f763ea22cb63e65df191d2983303c182",
+          "packageSha256": "13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b",
+          "testFilename": "anti2Wave24Tier1AndDecisions.test.mjs",
+          "phaseEVerifierSessionId": "8a3c6628",
+          "phaseEStatus": "PASS",
+          "b3ReviewerIter2SessionId": "f257ed27",
+          "b3ReviewerIter2Outcome": "NO_BLOCKING_FINDINGS",
+          "metrics": {
+            "pinsVerified": 27,
+            "pinsTotal": 27,
+            "driftVsPr928": 0,
+            "tier1AtomicUnits": 33,
+            "tier1Controls": 174,
+            "tier1SplitUnits": 13,
+            "tier1SingleUnits": 20,
+            "antiPartialCoverageChecks": 11,
+            "c03EditorialSubmissionIndexCount": 33,
+            "c03ApprovedCount": 0,
+            "decisionCatalogCount": 16,
+            "decisionCatalogNaiveSum": 268,
+            "committedDecisionsNamed": [
+              "OD-SRC-TB-01",
+              "OD-SUP-KV-01"
+            ],
+            "coreferentialTier1DecisionsDistinctCells": 24,
+            "coreferentialTier1DecisionsNaiveTripleCount": 72,
+            "full334Assured": false,
+            "missingMajorCellsTotal": 13,
+            "missingMajorNoNewPrimary": 8,
+            "missingMajorContextualizedWithoutOverclaiming": 5,
+            "thatSat19RevisionId": "REVISIONS-32",
+            "thatSat19DistinctCellDelta": 0
+          }
+        },
+        {
+          "workstream": "WS-D",
+          "prNumber": 1001,
+          "githubStateAtReconciliation": "OPEN_ATOP_28F083D3",
+          "branch": "anti2/wave24-advanced-evidence-validation",
+          "headCommitSha": "41d018dcacf4a23a27295bf0109b6f347d164b81",
+          "packageSha256": "d00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b",
+          "testFilename": "anti2Wave24AdvancedEvidence.test.mjs",
+          "phaseEVerifierSessionId": "59b03af3",
+          "phaseEStatus": "PASS",
+          "b3ReviewerIter2SessionId": "62f13c63",
+          "b3ReviewerIter2Outcome": "NO_BLOCKING_FINDINGS",
+          "metrics": {
+            "pr989SpecsCount": 14,
+            "validAstsCount": 42,
+            "pr989LiveWitnesses": 30,
+            "d02LiveWitnesses": 12,
+            "criticalDefectsFound": [
+              {
+                "id": "DEF-W24-COMBO46",
+                "location": "backend/private/formationsV3Ext/evaluateExt.js:909",
+                "detail": "guardSafePlainData node limit 257 > 256 triggers TREE_LIMIT_OR_SHAPE on combo_46"
+              },
+              {
+                "id": "DEF-W24-COMBO22",
+                "location": "evaluateRelativeOffsetBranchLeaf",
+                "detail": "D-3 bypass: evaluateRelativeOffsetBranchLeaf missing d3TuHoaActive check on 1975-03-14 h=22"
+              }
+            ],
+            "d03VcdStatus": "UNRESOLVED_D5",
+            "d03BorrowedStarsMutateOccupancy": false,
+            "d03CanonicalBorrowedMainStarIds": [],
+            "d04KhamThienAttestedCells": 21,
+            "d04KhamThienUnresolvedOrGatedCells": 19,
+            "d04WinnerProfileId": null,
+            "d05WpqSpecsCount": 8,
+            "d05TemporalBoundaryDatesChecked": [
+              "2117-02-01",
+              "1995-10-03"
+            ],
+            "d06ToD08AxesCount": 7,
+            "d06ToD08RulesCount": 18,
+            "d06ToD08UniversalPrecedence": null,
+            "d06ToD08Netting": false,
+            "d06ToD08Scoring": "NONE",
+            "d09GoldenCounts": {
+              "primary": 106,
+              "secondary": 15
+            }
+          }
+        }
+      ],
+      "pr5Package": {
+        "workstream": "WS-E + WS-F",
+        "prRole": "Wave 24 Archives, Lineage, Paleography & Final Cross-PR Reconciliation",
+        "branch": "anti2/wave24-archives-and-reconciliation",
+        "baselineCommitSha": "28f083d383a003682edf5632090edb47705f8b92",
+        "testFilename": "anti2Wave24ArchivesAndReconciliation.test.mjs",
+        "claimedReleasedDelta": 0
+      },
+      "proofReceiptSha256": "6a64e7648dee0aa4d74a21ea07a903b79760d9d3a5bf5feac04206d284397711"
+    },
+    "f03Canonical948And168Accounting": {
+      "taskId": "F03",
+      "title": "Reconciled 948 Supporting & 168 Major-Star Accounting on 28f083d3",
+      "liveReleasedTruthOn28f083d3": {
+        "v3TotalRegistered": 248,
+        "v3ReleasedUnits": 237,
+        "v3WithheldUnits": 11,
+        "majorStarsReleasedCells": 155,
+        "majorStarsTotalCells": 168,
+        "majorStarsReleasedUnits": 203,
+        "majorStarsRegisteredUnits": 213,
+        "majorStarsMenhReleased": 14,
+        "supportingReleasedCells": 33,
+        "supportingTotalCells": 948,
+        "supportingReleasedUnits": 34,
+        "supportingRegisteredUnits": 35,
+        "supportingWithheldUnits": 1,
+        "generalMajorReleased": 14,
+        "generalSupportingReleased": 79
+      },
+      "supporting948Partition": {
+        "historicalCumulativeDistinctResearchScope": 335,
+        "activeEligibleResearchScope": 334,
+        "zeroReintroductionOf339Confirmed": true,
+        "activeBreakdown334": {
+          "releasedCells": 33,
+          "unreleasedActiveCells": 301,
+          "tier1PureJ2Cells": 24,
+          "tier1PureJ2AtomicUnits": 33,
+          "gatedLedgerCells": 184,
+          "gatedLedgerUnits": 187,
+          "wave18SourceReadyCells": 6,
+          "wave18ReadyNow": 0,
+          "wave20And21AcquiredCells": 53,
+          "sourceLocatorOnlyCells": 34,
+          "reopenedLocatorOnlyInWave24": 0
+        },
+        "excludedBreakdown614": {
+          "barredTanBienOdSrcTb01": 171,
+          "barredKvPoint2": 12,
+          "barredKvPoint4": 1,
+          "quarantined": 8,
+          "mathematicallyUnreachable": 22,
+          "noSourceExhausted": 400,
+          "reopenedNoSourceInWave24": 0
+        },
+        "totalCellsSumCheck": 948
+      },
+      "decisionCatalog16Audit": {
+        "totalDecisionEntries": 16,
+        "naiveSum": 268,
+        "committedIds": [
+          "OD-SRC-TB-01",
+          "OD-SUP-KV-01"
+        ],
+        "coreferentialTier1Ids": [
+          "OD-SUP-TIER1-01",
+          "AUTHORITY_V2.scope-003.staged",
+          "MDC-SUPBR/1",
+          "MDC-SUPSET/1",
+          "MDC-SUPGRP/1"
+        ],
+        "coreferentialDistinctTier1Cells": 24,
+        "coreferentialNaiveTripleCount": 72,
+        "full334Assured": false
+      },
+      "majorStars168AndTrineBaseline": {
+        "releasedCells": 155,
+        "unreleasedMissingCells": 13,
+        "nonAbsentJ2WithheldSuccessor": 8,
+        "absentOwnEntryInJ2AndW1J4": 5,
+        "thatSat19CandidateId": "M3:menh:that_sat:19",
+        "thatSat19RevisionSlot": "REVISIONS-32",
+        "thatSat19DistinctCellDelta": 0,
+        "trineDisclosure": {
+          "committedBaselineOffenders": 75,
+          "pr998Cohorts": 5,
+          "pr998UnitsPerCohort": 15,
+          "pr998OverlapWithPr991Sixteen": 0,
+          "hardOffendersOnMain": 14,
+          "newOffendersOnMain": 27,
+          "pr968RemainingNonBaseline": 16,
+          "pr991RevisionSlot": "REVISIONS-33"
+        }
+      },
+      "proofReceiptSha256": "dc0350060414fc4b4fc2db14841ee184abee4882fd0e5d49d5fa03b57179673a"
+    },
+    "f04ShippingAndTestRegistryStatus": {
+      "taskId": "F04",
+      "title": "Wave 24 Continuous PR Shipping Status & TEST_FIXTURES.md Registry Parity",
+      "shippingTrainOn28f083d3": [
+        {
+          "pr": "#998",
+          "workstream": "WS-A",
+          "branch": "anti2/wave24-editorial-75-baseline",
+          "status": "OPEN_REVIEWED_ON_GITHUB",
+          "claimedReleasedDelta": 0
+        },
+        {
+          "pr": "#997",
+          "workstream": "WS-B",
+          "branch": "anti2/wave24-supporting-quality-and-cohorts",
+          "status": "OPEN_REVIEWED_ON_GITHUB",
+          "claimedReleasedDelta": 0
+        },
+        {
+          "pr": "#999",
+          "workstream": "WS-C",
+          "branch": "anti2/wave24-tier1-and-decision-support",
+          "status": "OPEN_REVIEWED_ON_GITHUB",
+          "claimedReleasedDelta": 0
+        },
+        {
+          "pr": "#1001",
+          "workstream": "WS-D",
+          "branch": "anti2/wave24-advanced-evidence-validation",
+          "status": "OPEN_REVIEWED_ON_GITHUB",
+          "claimedReleasedDelta": 0
+        },
+        {
+          "pr": "PR_5",
+          "workstream": "WS-E+WS-F",
+          "branch": "anti2/wave24-archives-and-reconciliation",
+          "status": "LOCAL_UNCOMMITTED_FOR_PHASE_E_AND_REVIEW",
+          "claimedReleasedDelta": 0
+        }
+      ],
+      "testFixturesClassification": {
+        "registryFile": "docs/engineering/TEST_FIXTURES.md",
+        "classifiedWave24Suites": [
+          "anti2Wave24AdvancedEvidence.test.mjs",
+          "anti2Wave24ArchivesAndReconciliation.test.mjs",
+          "anti2Wave24Editorial75Remediation.test.mjs",
+          "anti2Wave24SupportingQuality.test.mjs",
+          "anti2Wave24Tier1AndDecisions.test.mjs"
+        ],
+        "fixtureClassesCheckRequired": true,
+        "zeroExpertVerifiedGoldenClaimed": true
+      },
+      "proofReceiptSha256": "e2a6d32df55ac76ce2f19a8364a59e40055a8ad4af5545382a6da21f2eb2c8bf"
+    },
+    "f05Anti1AndAnti3HandoffIndex": {
+      "taskId": "F05",
+      "title": "Cross-Team Anti 1 & Anti 3 Implementation-Ready Handoff Index",
+      "anti1ReleaseCommanderHandoffs": [
+        {
+          "id": "A1-HO-01",
+          "sourcePr": "#998 + #991 + #968",
+          "action": "Rebase PR #968 onto latest main, route PR #991 16-unit REVISIONS-33 and PR #998 75-unit (5 x 15-unit cohorts COHORT_A1..A5) through governed b3-release-policy/3 gemini-4-carbon-high editorial review; preserve REVISIONS-32 for M3:menh:that_sat:19."
+        },
+        {
+          "id": "A1-HO-02",
+          "sourcePr": "#999",
+          "action": "Await Owner adoption on OD-SUP-TIER1-01 (AUTHORITY_V2.scope-003.staged.json -> 24 distinct cells, NOT 72) before activating c03EditorialSubmissionIndex (33 atomic pure-J2 units, currently approvedCount: 0)."
+        },
+        {
+          "id": "A1-HO-03",
+          "sourcePr": "#997",
+          "action": "Enforce supporting quality gates: block 15/25 defective drafts, reject 1 DOCTRINAL_POSITIVE_INVALID & 15 weak/tautological boundary witnesses, keep 0/6 Wave 18 units promoted, and enforce 184 gated / 301 unreleased queue priorities."
+        },
+        {
+          "id": "A1-HO-04",
+          "sourcePr": "PR_5 (WS-E/F)",
+          "action": "Integrate Wave 24 reconciliation into CURRENT_STATUS.md / MASTER_ROADMAP.md / successor.v1.json only after PRs #997-#1001 and PR 5 merge; keep claimedReleasedDelta: 0 until Owner/editorial gates pass."
+        }
+      ],
+      "anti3AdvancedEngineeringHandoffs": [
+        {
+          "id": "A3-HO-01",
+          "sourcePr": "#1001",
+          "severity": "CRITICAL_DEFECT_FIX",
+          "target": "backend/private/formationsV3Ext/evaluateExt.js:909 (combo_46)",
+          "action": "Resolve guardSafePlainData 257 > 256 node-limit TREE_LIMIT_OR_SHAPE failure on combo_46 without weakening structural bounds."
+        },
+        {
+          "id": "A3-HO-02",
+          "sourcePr": "#1001",
+          "severity": "CRITICAL_D3_BYPASS_FIX",
+          "target": "evaluateRelativeOffsetBranchLeaf (combo_22)",
+          "action": "Enforce missing d3TuHoaActive check in evaluateRelativeOffsetBranchLeaf (caught on 1975-03-14 h=22) so D-3 natal-only gate cannot be bypassed."
+        },
+        {
+          "id": "A3-HO-03",
+          "sourcePr": "#1001 + PR_5",
+          "target": "backend/private/trungChau60/* & backend/private/phiTinh/*",
+          "action": "Preserve D03 VCD fail-closed isolation (UNRESOLVED_D5, borrowedStarsMutateOccupancy: false, canonicalBorrowedMainStarIds: []), D04 Khâm Thiên partial boundary (21/40 attested, 19/40 UNRESOLVED_OR_GATED, winnerProfileId: null), D05 WPQ-01..08 temporal blocks (2117-02-01/1995-10-03), D06-D08 7-axis 18-rule synthesis (universalPrecedence: null, netting: false, scoring: NONE), and D09 golden (106 + 15)."
+        }
+      ],
+      "proofReceiptSha256": "7bbb5edd308b753297b7efb8a7b06e0c81bc40f44583ed8ca25c815ec23c05cf"
+    },
+    "f06OwnerAndExternalBlockersAndNextTasks": {
+      "taskId": "F06",
+      "title": "Owner Decisions, External Paleography/Rights Blockers & Next Executable Tasks",
+      "ownerDecisionsRequired": [
+        "OD-SUP-TIER1-01 (AUTHORITY_V2.scope-003.staged.json -> 24 distinct pure-J2 cells; full334Assured: false)",
+        "OD-CT13-01..06 (13 remaining Major-Star cells) & REVISIONS-32 (M3:menh:that_sat:19)",
+        "D-2 (Formations), D-4 (Controlled Synthesis), D-5 (VCD), D-7 (Temporal), SP-01 (Tuần/Triệt markers)",
+        "OD-RIGHTS-IZTRO-01, OD-RIGHTS-WIKISOURCE-02 (plus revid=13706661 drift pin), OD-SUP-KV-01 GitHub pin, OD-SRC-TB-01 legacy excerpt disposition"
+      ],
+      "externalPaleographyAndRightsBlockers": [
+        "PALEO-W23-01..10 + 13 Wave 23 C01 NAJ findings (0/54 plates & 0/22 Wave 15 loci human-signed under GATE-PLATE-NAJ-03)",
+        "Missing Juan 4 folios 1–3 (PALEO-W23-10): requires lawful acquisition of WIT-IND-NLK-1129884, WIT-IND-TB-VII-3-157 (特別複写許可申請書), or 1581 Jielan 2016 facsimile (ISBN 9789888317127)",
+        "Class D copyrighted corpus clearance for Trung Châu (Lục Bân Triệu / Vương Đình Chi) & Bắc Phái Khâm Thiên (Lương Nhược Du / Thái Minh Hồng)"
+      ],
+      "nextExecutableTasksOrdered": [
+        "1. Merge Wave 24 PRs (#998, #997, #999, #1001, and PR 5) onto main with zero unauthorized releases.",
+        "2. Anti 3 fixes critical combo_46 (evaluateExt.js:909 257>256) and combo_22 D-3 bypass (evaluateRelativeOffsetBranchLeaf) before re-running D01–D09 validation.",
+        "3. Anti 1 rebases PR #968 and routes PR #991 (16-unit REVISIONS-33) + PR #998 (75-unit COHORT_A1..A5) through governed b3-release-policy/3 gemini-4-carbon-high editorial review.",
+        "4. Present OD-SUP-TIER1-01 & decisionCatalog16 Owner package (#999) for explicit GitHub ownerStatement adoption before activating 33 Tier-1 atomic submissions.",
+        "5. Escalate PALEO-W23-01..10 & GATE-RIGHTS-* / Class D acquisition (NLK 1129884, Toyo Bunko VII-3-157, 1581 Jielan facsimile) to human paleographers and legal counsel."
+      ],
+      "proofReceiptSha256": "7df10953045fb338598a2ca406e5db5caf3a471a55238249e2a9efffff9c75c5"
+    },
+    "proofReceiptSha256": "c67d335c80f7aa4d803a88660096ce3adb8214f74eaa34181217daff167b71de"
+  },
+  "packageSha256": "08e45950d425c7720d6466f3db840ff9da2ed8c2ca3ad23033c372e3cc84d429"
+}
