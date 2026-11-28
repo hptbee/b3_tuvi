@@ -78,17 +78,28 @@ function safeProp(obj, key) {
     }
 }
 
-function hasHostileOwnProps(obj) {
+function hasHostileOwnProps(obj, { allowNonPlainProto = false } = {}) {
     if (obj === null || typeof obj !== 'object' || types.isProxy(obj)) return true;
     try {
-        for (const k of Object.getOwnPropertyNames(obj)) {
-            if (FORBIDDEN_PROTO_KEYS.has(k)) return true;
-            const d = Object.getOwnPropertyDescriptor(obj, k);
-            if (!d || d.get !== undefined || d.set !== undefined) return true;
+        const ownProto = Object.getPrototypeOf(obj);
+        if (!allowNonPlainProto && ownProto !== Object.prototype && ownProto !== null) {
+            return true;
         }
-        for (const s of Object.getOwnPropertySymbols(obj)) {
-            const d = Object.getOwnPropertyDescriptor(obj, s);
-            if (!d || d.get !== undefined || d.set !== undefined) return true;
+        let cursor = obj;
+        let depth = 0;
+        while (cursor !== null && cursor !== Object.prototype) {
+            if (types.isProxy(cursor) || ++depth > 8) return true;
+            for (const k of Object.getOwnPropertyNames(cursor)) {
+                if (FORBIDDEN_PROTO_KEYS.has(k)) return true;
+                const d = Object.getOwnPropertyDescriptor(cursor, k);
+                if (!d || d.get !== undefined || d.set !== undefined) return true;
+            }
+            for (const s of Object.getOwnPropertySymbols(cursor)) {
+                const d = Object.getOwnPropertyDescriptor(cursor, s);
+                if (!d || d.get !== undefined || d.set !== undefined) return true;
+            }
+            cursor = Object.getPrototypeOf(cursor);
+            if (allowNonPlainProto && cursor === Map.prototype) break;
         }
         return false;
     } catch {
@@ -181,12 +192,16 @@ function blockedNodeResult(at, op, operand, reasonCode, target = null) {
 }
 
 function buildLeafGatesFromResolvedAuthority(authGates, tuHoaProfileId = null) {
+    const effectiveProfileId =
+        authGates.isInertSpecProbe === true && typeof tuHoaProfileId === 'string' && tuHoaProfileId.length > 0
+            ? tuHoaProfileId
+            : null;
     const activeAny =
         authGates.d1BrightnessActive === true ||
         authGates.d3TuHoaActive === true ||
         authGates.sp01MarkerActive === true ||
         authGates.d7TemporalAdopted === true ||
-        (typeof tuHoaProfileId === 'string' && tuHoaProfileId.length > 0);
+        effectiveProfileId !== null;
 
     if (!activeAny && authGates.isInertSpecProbe !== true) {
         return INACTIVE_EXT_GATES;
@@ -197,7 +212,7 @@ function buildLeafGatesFromResolvedAuthority(authGates, tuHoaProfileId = null) {
         d3TuHoaActive: authGates.d3TuHoaActive === true,
         sp01MarkerActive: authGates.sp01MarkerActive === true,
         d7TemporalAdopted: authGates.d7TemporalAdopted === true,
-        ...(typeof tuHoaProfileId === 'string' && tuHoaProfileId.length > 0 ? { tuHoaProfileId } : {}),
+        ...(effectiveProfileId !== null ? { tuHoaProfileId: effectiveProfileId } : {}),
     });
 }
 
@@ -657,7 +672,7 @@ export function evaluateOnePerPalaceLeaf(node, extChartHandle, assignment = {}, 
 function evaluateSingleLeafNode(node, extChartEnv, assignment, leafGates, temporalContext, at) {
     const op = node?.op;
     if (BASIC_EXT_SET.has(op)) {
-        const leaf = evaluateBasicExtLeaf(node, extChartEnv.handle, at);
+        const leaf = evaluateBasicExtLeaf(node, extChartEnv.handle, at, leafGates);
         const target = leaf.target ?? null;
         return {
             status: leaf.status,
@@ -950,9 +965,15 @@ export function evaluateTreeV3Ext(tree, chartOrHandle, options = {}) {
     }
     const spProp = options !== undefined ? safeProp(options, 'schoolProfileId') : { ok: true, present: false, value: undefined };
     const pathProp = options !== undefined ? safeProp(options, 'path') : { ok: true, present: false, value: undefined };
+    const tuHoaProfProp = options !== undefined ? safeProp(options, 'tuHoaProfileId') : { ok: true, present: false, value: undefined };
 
     const authGates = resolveV3ExtAuthorityGates(rawAuth);
-    const leafGates = buildLeafGatesFromResolvedAuthority(authGates, null);
+    const leafGates = buildLeafGatesFromResolvedAuthority(
+        authGates,
+        authGates.isInertSpecProbe === true && tuHoaProfProp.ok && typeof tuHoaProfProp.value === 'string'
+            ? tuHoaProfProp.value
+            : null,
+    );
     const assignment = safeAssign.value ?? {};
     const schoolProfileId = spProp.ok && typeof spProp.value === 'string' ? spProp.value : DEFAULT_V1_SCHOOL_PROFILE_ID;
     const profCheck = validateSchoolProfileId(schoolProfileId);
@@ -1504,15 +1525,13 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
             typeof sources !== 'object' ||
             types.isProxy(sources) ||
             Array.isArray(sources) ||
-            hasHostileOwnProps(sources)
+            !types.isMap(sources) ||
+            Object.getPrototypeOf(sources) !== Map.prototype ||
+            hasHostileOwnProps(sources, { allowNonPlainProto: true })
         ) {
             return batchFailure('INVALID_OPTIONS', null);
         }
-        const proto = Object.getPrototypeOf(sources);
-        if (!proto || proto === Object.prototype || types.isProxy(proto)) {
-            return batchFailure('INVALID_OPTIONS', null);
-        }
-        const getDesc = Object.getOwnPropertyDescriptor(proto, 'get');
+        const getDesc = Object.getOwnPropertyDescriptor(Map.prototype, 'get');
         if (!getDesc || typeof getDesc.value !== 'function') {
             return batchFailure('INVALID_OPTIONS', null);
         }
@@ -1520,10 +1539,14 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
     }
 
     const isProbeCall = internalProbeConfig !== null && internalProbeConfig.allowInertSpecProbe === true;
+    const authProp = !isProbeCall && options ? safeProp(options, 'authority') : { ok: true, present: false, value: undefined };
+    if (!authProp.ok) {
+        return batchFailure('INVALID_OPTIONS', null);
+    }
     const rawAuth = isProbeCall
         ? internalProbeConfig.probeToken
-        : options && Object.hasOwn(options, 'authority')
-            ? options.authority
+        : authProp.present
+            ? authProp.value
             : {};
     const authGates = resolveV3ExtAuthorityGates(
         rawAuth,
@@ -1544,18 +1567,26 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
         },
     };
 
+    const defsProp = options ? safeProp(options, 'definitions') : { ok: true, present: false, value: undefined };
+    const convProp = options ? safeProp(options, 'conventions') : { ok: true, present: false, value: undefined };
+    const relProp = options ? safeProp(options, 'relations') : { ok: true, present: false, value: undefined };
+    const allowIsoProp = options ? safeProp(options, 'allowIsolatedCandidateDefinitions') : { ok: true, present: false, value: undefined };
+    const schoolProfProp = options ? safeProp(options, 'schoolProfileId') : { ok: true, present: false, value: undefined };
+    if (!defsProp.ok || !convProp.ok || !relProp.ok || !allowIsoProp.ok || !schoolProfProp.ok) {
+        return batchFailure('INVALID_OPTIONS', null);
+    }
     const pools = resolvePoolsExt(
         {
-            definitions: options?.definitions,
-            conventions: options?.conventions,
-            relations: options?.relations,
+            definitions: defsProp.value,
+            conventions: convProp.value,
+            relations: relProp.value,
         },
-        isProbeCall || options?.allowIsolatedCandidateDefinitions === true,
+        isProbeCall || allowIsoProp.value === true,
     );
 
     const chartEnv = normalizeChartHandleForExt(
         chartOrHandle,
-        typeof options?.schoolProfileId === 'string' ? options.schoolProfileId : DEFAULT_V1_SCHOOL_PROFILE_ID,
+        typeof schoolProfProp.value === 'string' ? schoolProfProp.value : DEFAULT_V1_SCHOOL_PROFILE_ID,
     );
 
     const failAllAsNotEvaluable = (code) =>
@@ -1725,13 +1756,26 @@ export function evaluateFormationV3Ext(definitionIdOrDef, chartHandle, options =
             return notEvaluableEntry('UNKNOWN', null, 'DEFINITION_INVALID').result;
         }
         const def = guardedDef.value;
-        const rawDefsOpt = options ? safeProp(options, 'definitions').value : undefined;
-        if (rawDefsOpt !== undefined && !isSafeDenseArray(rawDefsOpt, 256)) {
+        const rawDefsOpt = options ? safeProp(options, 'definitions') : { ok: true, value: undefined };
+        const rawConvOpt = options ? safeProp(options, 'conventions') : { ok: true, value: undefined };
+        const rawRelOpt = options ? safeProp(options, 'relations') : { ok: true, value: undefined };
+        const rawSchoolOpt = options ? safeProp(options, 'schoolProfileId') : { ok: true, value: undefined };
+        const rawAuthOpt = options ? safeProp(options, 'authority') : { ok: true, value: undefined };
+        const rawSrcOpt = options ? safeProp(options, 'sources') : { ok: true, value: undefined };
+        if (
+            !rawDefsOpt.ok || !rawConvOpt.ok || !rawRelOpt.ok || !rawSchoolOpt.ok || !rawAuthOpt.ok || !rawSrcOpt.ok ||
+            (options !== undefined && (options === null || typeof options !== 'object' || types.isProxy(options) || Array.isArray(options) || hasHostileOwnProps(options))) ||
+            (rawDefsOpt.value !== undefined && !isSafeDenseArray(rawDefsOpt.value, 256))
+        ) {
             return notEvaluableEntry(def.definitionId, def.formationId ?? null, 'DEFINITION_INVALID').result;
         }
-        const existingDefs = rawDefsOpt ?? [];
+        const existingDefs = rawDefsOpt.value ?? [];
         const mergedOptions = {
-            ...(options ?? {}),
+            ...(rawConvOpt.value !== undefined ? { conventions: rawConvOpt.value } : {}),
+            ...(rawRelOpt.value !== undefined ? { relations: rawRelOpt.value } : {}),
+            ...(rawSchoolOpt.value !== undefined ? { schoolProfileId: rawSchoolOpt.value } : {}),
+            ...(rawAuthOpt.value !== undefined ? { authority: rawAuthOpt.value } : {}),
+            ...(rawSrcOpt.value !== undefined ? { sources: rawSrcOpt.value } : {}),
             definitions: TRUSTED_V1_DEF_MAP.get(def.definitionId) === definitionIdOrDef ? existingDefs : [...existingDefs, def],
             allowIsolatedCandidateDefinitions: true,
         };
@@ -1811,9 +1855,10 @@ export function evaluateFormationV3ExtSpecProbe(definitionOrSpec, chartOrBundle,
         const evRefProp = readDataProp(definitionOrSpec, 'evidenceRef');
         const exclProp = readDataProp(definitionOrSpec, 'exclusionAst');
         const anchorsProp = readDataProp(definitionOrSpec, 'anchors');
+        const rawSchoolProbe = readDataProp(rawOpts, 'schoolProfileId');
         rawCandidate = {
             schemaVersion: SCHEMA_ID_V3_EXT,
-            schoolProfileId: typeof rawOpts.schoolProfileId === 'string' ? rawOpts.schoolProfileId : 'W1_QUANSHU',
+            schoolProfileId: typeof rawSchoolProbe === 'string' ? rawSchoolProbe : 'W1_QUANSHU',
             definitionId: typeof defIdProp === 'string' && defIdProp.length > 0 ? defIdProp : `PROBE-${fid}`,
             formationId: fid.startsWith('synthetic_') ? fid : `synthetic_${fid}`,
             name: `synthetic_${fid}`,
@@ -1873,11 +1918,20 @@ export function evaluateFormationV3ExtSpecProbe(definitionOrSpec, chartOrBundle,
         }
     }
 
+    const rawTemporalProp = safeProp(rawOpts, 'temporalContext');
     const safeTemporal =
-        rawOpts.temporalContext !== undefined
-            ? guardSafePlainData(rawOpts.temporalContext, { maxDepth: 6, maxNodes: 128 })
-            : { ok: true, value: null };
+        rawTemporalProp.ok && rawTemporalProp.present && rawTemporalProp.value !== undefined
+            ? guardSafePlainData(rawTemporalProp.value, { maxDepth: 6, maxNodes: 128 })
+            : { ok: rawTemporalProp.ok, value: null };
     if (!safeTemporal.ok) {
+        return probeError(candidateDef.definitionId, candidateDef.formationId, 'INVALID_OPTIONS');
+    }
+
+    const rawSourcesProp = safeProp(rawOpts, 'sources');
+    const rawConvProp = safeProp(rawOpts, 'conventions');
+    const rawRelProp = safeProp(rawOpts, 'relations');
+    const rawTuHoaProfProp = safeProp(rawOpts, 'tuHoaProfileId');
+    if (!rawSourcesProp.ok || !rawConvProp.ok || !rawRelProp.ok || !rawTuHoaProfProp.ok) {
         return probeError(candidateDef.definitionId, candidateDef.formationId, 'INVALID_OPTIONS');
     }
 
@@ -1886,15 +1940,15 @@ export function evaluateFormationV3ExtSpecProbe(definitionOrSpec, chartOrBundle,
         chartTarget,
         {
             definitions: TRUSTED_V1_DEF_MAP.has(candidateDef.definitionId) ? [] : [candidateDef],
-            sources: rawOpts.sources,
-            conventions: rawOpts.conventions,
-            relations: rawOpts.relations,
+            sources: rawSourcesProp.value,
+            conventions: rawConvProp.value,
+            relations: rawRelProp.value,
             allowIsolatedCandidateDefinitions: true,
         },
         {
             allowInertSpecProbe: true,
             probeToken: token,
-            tuHoaProfileId: typeof rawOpts.tuHoaProfileId === 'string' ? rawOpts.tuHoaProfileId : null,
+            tuHoaProfileId: typeof rawTuHoaProfProp.value === 'string' ? rawTuHoaProfProp.value : null,
             temporalContext: safeTemporal.value,
         },
     );
@@ -2235,18 +2289,35 @@ function buildThanhPhaBienEnvelope({
 export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedHandle, options = {}) {
     const extractGatesFromRawDef = (rawDef) => {
         const gSet = new Set();
+        const seen = new WeakSet();
+        let visitedNodes = 0;
         const visit = (n) => {
-            if (!n || typeof n !== 'object' || Array.isArray(n)) return;
-            for (const g of mapBlockedCodeToGateIds(n.op)) gSet.add(g);
-            if (Array.isArray(n.items)) n.items.forEach(visit);
-            if (n.item) visit(n.item);
-            if (n.starCondition) visit(n.starCondition);
+            if (!n || typeof n !== 'object' || Array.isArray(n) || hasHostileOwnProps(n)) return;
+            if (seen.has(n) || ++visitedNodes > 512) return;
+            seen.add(n);
+            const opProp = safeProp(n, 'op');
+            if (opProp.ok && opProp.present) {
+                for (const g of mapBlockedCodeToGateIds(opProp.value)) gSet.add(g);
+            }
+            const itemsProp = safeProp(n, 'items');
+            if (itemsProp.ok && isSafeDenseArray(itemsProp.value, 64)) {
+                itemsProp.value.forEach(visit);
+            }
+            const itemProp = safeProp(n, 'item');
+            if (itemProp.ok && itemProp.present) visit(itemProp.value);
+            const starCondProp = safeProp(n, 'starCondition');
+            if (starCondProp.ok && starCondProp.present) visit(starCondProp.value);
         };
-        if (rawDef && typeof rawDef === 'object' && !types.isProxy(rawDef) && Array.isArray(rawDef.readings)) {
-            for (const r of rawDef.readings) {
-                if (r && typeof r === 'object') {
-                    visit(r.condition);
-                    visit(r.exclusion);
+        if (rawDef && typeof rawDef === 'object' && !Array.isArray(rawDef) && !hasHostileOwnProps(rawDef)) {
+            const readingsProp = safeProp(rawDef, 'readings');
+            if (readingsProp.ok && isSafeDenseArray(readingsProp.value, 64)) {
+                for (const r of readingsProp.value) {
+                    if (r && typeof r === 'object' && !Array.isArray(r) && !hasHostileOwnProps(r)) {
+                        const condProp = safeProp(r, 'condition');
+                        const exclProp = safeProp(r, 'exclusion');
+                        if (condProp.ok && condProp.present) visit(condProp.value);
+                        if (exclProp.ok && exclProp.present) visit(exclProp.value);
+                    }
                 }
             }
         }
@@ -2345,12 +2416,20 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const baseEval = evaluateFormationV3Ext(resolvedDefInput, preparedHandle, options);
     if (!baseEval || baseEval.status === 'NOT_EVALUABLE') {
         const rc = baseEval?.reasonCodes?.[0] ?? 'NOT_EVALUABLE';
-        return failClosedEnvelope(baseEval?.definitionId ?? 'UNKNOWN', baseEval?.formationId ?? null, rc, resolvedDefInput);
+        return failClosedEnvelope(
+            baseEval?.definitionId ?? 'UNKNOWN',
+            baseEval?.formationId ?? null,
+            rc,
+            rc === 'DEFINITION_INVALID' ? null : resolvedDefInput,
+        );
     }
 
+    const schoolPropTpb = options ? safeProp(options, 'schoolProfileId') : { ok: true, value: undefined };
+    const defsPropTpb = options ? safeProp(options, 'definitions') : { ok: true, value: undefined };
+    const authPropTpb = options ? safeProp(options, 'authority') : { ok: true, present: false, value: undefined };
     const chartEnv = normalizeChartHandleForExt(
         preparedHandle,
-        typeof options?.schoolProfileId === 'string' ? options.schoolProfileId : DEFAULT_V1_SCHOOL_PROFILE_ID,
+        schoolPropTpb.ok && typeof schoolPropTpb.value === 'string' ? schoolPropTpb.value : DEFAULT_V1_SCHOOL_PROFILE_ID,
     );
     if (!chartEnv.ok) {
         return failClosedEnvelope(baseEval.definitionId, baseEval.formationId, chartEnv.reasonCode);
@@ -2359,8 +2438,8 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const defObj =
         typeof resolvedDefInput === 'string'
             ? TRUSTED_V1_DEF_MAP.get(resolvedDefInput) ??
-              (Array.isArray(options?.definitions)
-                  ? options.definitions.find((d) => d && d.definitionId === resolvedDefInput)
+              (defsPropTpb.ok && Array.isArray(defsPropTpb.value)
+                  ? defsPropTpb.value.find((d) => d && d.definitionId === resolvedDefInput)
                   : null)
             : resolvedDefInput;
 
@@ -2372,7 +2451,7 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
                 : ['menh'];
 
     const authGates = resolveV3ExtAuthorityGates(
-        options && Object.hasOwn(options, 'authority') ? options.authority : {},
+        authPropTpb.ok && authPropTpb.present ? authPropTpb.value : {},
     );
     const zoneEv = collectAnchorZoneEvidence(chartEnv, anchorTargets);
     const isNotApplicable = (baseEval.readings ?? []).length > 0 &&
@@ -2792,9 +2871,10 @@ export function evaluateCatalogThanhPhaBienV3Ext(preparedHandle, options = {}) {
         return failCatalog('INVALID_OPTIONS');
     }
 
+    const catSchoolProp = options ? safeProp(options, 'schoolProfileId') : { ok: true, value: undefined };
     const chartEnv = normalizeChartHandleForExt(
         preparedHandle,
-        typeof options?.schoolProfileId === 'string' ? options.schoolProfileId : DEFAULT_V1_SCHOOL_PROFILE_ID,
+        catSchoolProp.ok && typeof catSchoolProp.value === 'string' ? catSchoolProp.value : DEFAULT_V1_SCHOOL_PROFILE_ID,
     );
     if (!chartEnv.ok) {
         return failCatalog(chartEnv.reasonCode);
