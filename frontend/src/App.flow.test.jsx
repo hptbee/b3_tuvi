@@ -181,6 +181,37 @@ describe('birth input and result flow', () => {
     expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveValue('An');
     expect(screen.getByTestId('rendered-chart')).toHaveTextContent('An 29/2/2000');
   });
+  it.each([['success', 'birth-details'], ['error', 'birth-details'], ['success', 'birth%2Ddetails'], ['error', 'birth%2Ddetails']])('preserves a birth-details deep link when loading ends in %s (%s)', async (outcome, hash) => {
+    let finish;
+    fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      start(`/la-so?name=An&day=1&month=1&year=1990&hour=1&gender=1#${hash}`);
+      finish(outcome === 'success'
+        ? { ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }
+        : { ok: false, status: 503, json: async () => ({}) });
+      if (outcome === 'success') await screen.findByTestId('rendered-chart');
+      else await screen.findByRole('alert');
+      expect(screen.getByRole('textbox', { name: /Họ và tên/ })).toHaveValue('An');
+      expect(document.querySelector('#birth-details details')).toHaveAttribute('open');
+      expect(document.activeElement).toBe(document.body);
+    } finally { Element.prototype.scrollIntoView = original; }
+  });
+  it('focuses a refreshed result after explicit same-query submission from birth details', async () => {
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      start('/la-so?name=An&day=1&month=1&year=1990&hour=1&gender=1#birth-details');
+      await screen.findByTestId('rendered-chart');
+      await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+      await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+      await waitFor(() => expect(screen.getByRole('heading', { name: 'Lá số đã sẵn sàng' })).toHaveFocus());
+      expect(document.querySelector('#birth-details details')).not.toHaveAttribute('open');
+      await userEvent.click(screen.getByRole('link', { name: 'Thông tin sinh' }));
+      expect(document.querySelector('#birth-details details')).toHaveAttribute('open');
+    } finally { Element.prototype.scrollIntoView = original; }
+  });
   it('keeps in-flight edits separate from the submitted result before a second request', async () => {
     let finishFirst;
     fetch.mockImplementationOnce(() => new Promise(resolve => { finishFirst = resolve; }));
