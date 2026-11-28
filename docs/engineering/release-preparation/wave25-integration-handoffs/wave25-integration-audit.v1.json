@@ -1,0 +1,209 @@
+{
+  "schema": "b3.wave25-authority-and-integration-audit/1",
+  "wave": "WAVE_25",
+  "lane": "LANE_5",
+  "workstreams": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07"
+  ],
+  "auditedMainSha": "ef398e6382d982b92acfb20c4f3b52db01718263",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "liveProductionExecution": "TEMPORARILY_UNAVAILABLE",
+    "d2Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false,
+    "dockerDeferred": true,
+    "m0M1Deferred": true
+  },
+  "workstreamF_authTechnicalCompletion": {
+    "baselinePr": 967,
+    "auditedModules": [
+      "backend/src/knowledge/semantics/autonomousAuthority/adapters.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/executor.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/index.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/policyEngine.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/schema.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/auditChain.js",
+      "backend/src/knowledge/semantics/autonomousAuthority/evidenceGuards.js",
+      "scripts/trust/autonomous-authority-cli.mjs"
+    ],
+    "items": [
+      {
+        "id": "AUTH-01",
+        "workstreamItem": "F01",
+        "title": "Verified repository identity vs remote URL string",
+        "status": "COMPLETED_FAIL_CLOSED",
+        "summary": "deriveTrustedRepoState preserves canonicalRemoteUrlMatches as structural URL shape only while keeping remoteRepositoryVerified=false, remoteIdentityStatus='UNVERIFIED', repository='UNTRUSTED_REMOTE_REPOSITORY', and delegationPinnedOnTrustedBase=false."
+      },
+      {
+        "id": "AUTH-02",
+        "workstreamItem": "F02",
+        "title": "Trusted Owner and issuer provenance",
+        "status": "COMPLETED_FAIL_CLOSED",
+        "summary": "trustedOwnerCommitShas=[], registeredVerifiers=[], registeredEditorialReviewers=[], ownerAuthorizationEvidenceStatus='UNVERIFIED', and issuerProvenanceStatus='UNVERIFIED'; strictIssuerRegistry=true rejects unverified receipts with ISSUER_PROVENANCE_UNVERIFIED."
+      },
+      {
+        "id": "AUTH-03",
+        "workstreamItem": "F03",
+        "title": "Canonical adapter registry & bounded materializer",
+        "status": "HARDENED_IN_WAVE_25",
+        "summary": "createCanonicalProductionAdapter stays unexported, getCanonicalProductionAdapters() stays frozen/branded, LIVE_PRODUCTION stays blocked with LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE; Wave 25 adds MAX_MATERIALIZE_WRITES=64, MAX_MATERIALIZE_FILE_BYTES=2097152, MAX_MATERIALIZE_TOTAL_BYTES=8388608 (MATERIALIZE_BATCH_LIMIT_EXCEEDED) and lstat+open(O_NOFOLLOW|O_NONBLOCK)+fstat+bounded read in verifyMaterializedBytes."
+      },
+      {
+        "id": "AUTH-04",
+        "workstreamItem": "F04",
+        "title": "Concurrent & cross-delegation audit-chain serialization",
+        "status": "HARDENED_IN_WAVE_25",
+        "summary": "buildAppendOnlyAuditArtifact pairs O_CREAT|O_EXCL|O_NOFOLLOW lockfile + .partial fsyncSync + linkSync with guaranteed lockAcquired cleanup in finally; Wave 25 hardens verifyAuditReceiptBytes(files, null) to reject missing delegationId or mixed-delegation chains with INVALID_AUDIT_SCHEMA / CROSS_DELEGATION_AUDIT_REPLAY."
+      },
+      {
+        "id": "AUTH-05",
+        "workstreamItem": "F05",
+        "title": "Stage lifecycle retry/abort/resume & PR/merge postconditions",
+        "status": "HARDENED_IN_WAVE_25",
+        "summary": "Supports contiguous stage prefix, idempotent retry, dry-run non-advancement, and --mode=resume; Wave 25 adds optional expectedHeadBranch on verifyGitHubPrPostcondition, expectedBaseBranch='main' on verifyGitHubMergePostcondition, and prResult.stage consistency check in executeAuthenticatedStage."
+      },
+      {
+        "id": "AUTH-06",
+        "workstreamItem": "F06",
+        "title": ".b3/research-policy.json protected-prefix escalation",
+        "status": "HARDENED_IN_WAVE_25",
+        "summary": "auditB3ResearchMergePolicy reports live 3 governance discrepancies across 11 CANONICAL_PRIVILEGED_PROTECTED_PATHS (ownerEscalationRequired=true, privilegedAutoMergePermitted=false); Wave 25 normalizes ./ and // in normalizeRelPath, applies win32 case-insensitive matchesPathRule, and passes both targetPaths and touchedPaths to deriveTrustedRepoState."
+      }
+    ]
+  },
+  "workstreamG_wave24AuditAndHandoffs": {
+    "g01_anti3Wave24DiffAudit": {
+      "mergedPrs": [
+        1000,
+        1003,
+        1004,
+        1005
+      ],
+      "catalogDispositionTotal": 63,
+      "catalogPartition": {
+        "MODELED_V3_CATALOG": 36,
+        "MODELED_WAVE12_PRIVATE": 12,
+        "MODELED_WAVE16_PRIVATE": 10,
+        "TEMPORALLY_DEPENDENT_D7": 1,
+        "CATALOG_REMAPPED_OR_DEPRECATED": 4
+      },
+      "synthesisAxes": 7,
+      "synthesisRulesTotal": 18,
+      "synthesisRuleStatusSplit": {
+        "IMPLEMENTED": 5,
+        "PARTIAL": 8,
+        "BLOCKED_BY_GATE": 5
+      },
+      "conclusionCategories": 7,
+      "optInFlagsDefaultFalse": [
+        "includeWave24Reconciliation",
+        "includeTemporalWpqContracts",
+        "includeControlledSynthesisAxes"
+      ]
+    },
+    "g02_combo22D3BypassHandoff": {
+      "issueRefPr": 1001,
+      "status": "CONFIRMED_D3_BYPASS_HANDOFF_TO_ANTI3",
+      "anti1EditedBackendPrivate": false,
+      "exactCallPath": [
+        {
+          "file": "backend/private/formationsV3Ext/evaluateExt.js",
+          "lines": "657-661",
+          "symbol": "evaluateSingleLeafNode",
+          "finding": "Calls evaluateBasicExtLeaf(node, extChartEnv.handle, at) without passing leafGates, unlike evaluateOnePerPalaceLeaf (lines 487-492) which enforces resolvedGates.d3TuHoaActive === true for HUA_SLOT_SET."
+        },
+        {
+          "file": "backend/private/formationsV3Ext/operatorsBasicExt.js",
+          "lines": "1385-1416",
+          "symbol": "evaluateRelativeOffsetBranchLeaf",
+          "finding": "Delegates to evalStarsQuantifiedInBranches (lines 1021-1045), reading chart.byStarId directly with zero check on d3TuHoaActive or HUA_SLOT_SET (consistent with FORMATION_AND_SCHOOL_EVIDENCE_AUDIT.md:29)."
+        },
+        {
+          "file": "backend/private/trungChau60/wave24FormationsReconciliation.js",
+          "lines": "2821, 2833-2845, 2873-2876",
+          "symbol": "evaluateWm22Combo22ThienTuongFlankCanonical",
+          "finding": "Evaluates estHoaLocFlank (hoa_loc), brkDirected, and brkReversed (hoa_ky) via relative_offset_branch while only explicitly gating stemName === 'Canh' && !probeActive (D3_CANH_THIEN_TUONG_HOA_KY_HOLD)."
+        },
+        {
+          "file": "backend/private/trungChau60/wave12FormationsExt.js",
+          "lines": "1798-1803",
+          "symbol": "evaluateWave12Formation (WF12-08)",
+          "finding": "Procedural check only holds Canh + NAM_PHAI_W1 while reading menhZ.m1Ids/p1Ids/tptcIds directly for hoa_loc/hoa_ky."
+        }
+      ],
+      "requiredAnti3Action": "Pass leafGates from evaluateSingleLeafNode to evaluateBasicExtLeaf, block HUA_SLOT_SET operands in evaluateRelativeOffsetBranchLeaf when d3TuHoaActive !== true (BLOCKED_OPERAND:tu_hoa), and align combo_22 reconciliation/WF12-08 guards."
+    },
+    "g03_m6m7Consistency": {
+      "status": "PASS_ON_ORIGIN_MAIN_DRIFT_DIAGNOSED_ON_BRANCH",
+      "auditedCharts": 7,
+      "privateGaps": 0,
+      "anti1SharedRuntimeGaps": 0,
+      "invariantViolations": 0,
+      "reportDigest": "b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7",
+      "postAuthHardeningRecomputedReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
+      "postAuthHardeningRecomputedCohortAuditDigest": "809dc0a474aa6d01cfd30b00b8d02db5d859278b5c087831fd85ae853c639b51",
+      "driftCause": "backend/src/knowledge/semantics/m6Evidence/fingerprint.js:22 hashes all .js/.mjs/.json files under backend/src/; hardening autonomousAuthority/{adapters,auditChain,executor}.js changes software.lfSha256 while preserving 0 private gaps, 0 shared gaps, and 0 invariant violations. Coordinate one post-merge M6/M7 + Wave 24 H02-H03 digest refresh alongside PR #992."
+    },
+    "g04_releaseAndHttpPrivacy": {
+      "starRelease": {
+        "majorGeneralReleased": 14,
+        "majorGeneralTotal": 14,
+        "supportingGeneralReleased": 79,
+        "supportingGeneralTotal": 79,
+        "withheld": 0
+      },
+      "v3Release": {
+        "released": 237,
+        "total": 248,
+        "withheld": 11,
+        "majorCells": 155,
+        "majorCellsDenominator": 168,
+        "majorUnits": 203,
+        "supportingCells": 33,
+        "supportingCellsDenominator": 948,
+        "supportingUnits": 34
+      },
+      "httpServing": {
+        "served": 234,
+        "contractHeldNotEvaluable": 3,
+        "withheldLeaked": 0,
+        "wholeChartDefaultOutput": "INERT_WITHHELD_DISABLED"
+      }
+    },
+    "g05_codexPr992Handoff": {
+      "prNumber": 992,
+      "branch": "codex/frontend-ui-redesign-refactor",
+      "state": "OPEN_DRAFT_NOT_MODIFIED",
+      "baselineFileCountDriftNote": "PR #992 adds frontend/src/components/ChartOverview.test.jsx and frontend/src/components/chartGridOrder.js (195 -> 197 scanned frontend/src files). m6m7-private-consistency/build-and-verify.mjs hashes scannedFrontendSrcFileCount into reportDigest, causing digest mismatch until refreshed cleanly post-merge; Codex must NOT blindly regenerate m6m7-consistency-report.v1.json.",
+      "loggerBaselineStatus": "On origin/main ef398e63, apiPrivacy.integration.test.mjs, logPrivacy.integration.test.mjs, safeErrorLog.test.mjs, apiErrors.test.mjs, and httpApi.test.mjs all pass cleanly. Keep safeErrorLog Error sanitization ({ message, stack } only, no birth/PII leak).",
+      "domainHttpDependencyContracts": [
+        "Optional palace relations on /api/charts/generate normalizedChart.palaces[]",
+        "Server-derived /api/combinations/match input or /charts/generate inclusion",
+        "Localized/null withheld combination placeholders",
+        "Review public projection of analyze.time.research metadata",
+        "Viewing-year nominal age derivation (requires adopted calendar/age contract)",
+        "Luu nien / Luu tinh / Tu Hoa han / leap-month capabilities (gated behind MDC-D7/1)",
+        "Versioned V3 meaning lookup contract if released"
+      ]
+    }
+  },
+  "packageSha256": "824c17ae4cdf98a3191cf603caa8d7b415db447f26d9f2354236dcaed4089497"
+}

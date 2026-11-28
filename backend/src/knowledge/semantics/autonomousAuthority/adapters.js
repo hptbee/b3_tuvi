@@ -97,7 +97,7 @@ function lfSha256(text) {
 }
 
 function normalizeRelPath(p) {
-    return String(p ?? '').replace(/\\/g, '/').replace(/^\.\//, '');
+    return String(p ?? '').replace(/\\/g, '/').replace(/\/{2,}/g, '/').replace(/^(?:\.\/)+/, '');
 }
 
 function runGit(repoRoot, args) {
@@ -120,9 +120,11 @@ function tryGit(repoRoot, args) {
  * Exact file matching vs directory-prefix matching (prevents prefix confusion like `v2` matching `v2-evil`).
  */
 export function matchesPathRule(relPath, rule) {
-    const norm = normalizeRelPath(relPath);
-    const normRule = normalizeRelPath(rule);
-    if (!norm || !normRule) return false;
+    const rawNorm = normalizeRelPath(relPath);
+    const rawRule = normalizeRelPath(rule);
+    if (!rawNorm || !rawRule) return false;
+    const norm = process.platform === 'win32' ? rawNorm.toLowerCase() : rawNorm;
+    const normRule = process.platform === 'win32' ? rawRule.toLowerCase() : rawRule;
 
     if (normRule.endsWith('/**') || normRule.endsWith('/*')) {
         const dirPrefix = normRule.replace(/\/\*\*?$/, '/');
@@ -302,12 +304,18 @@ function materializationTargetKey(absRoot, absTarget) {
     return process.platform === 'win32' ? canonical.toLowerCase() : canonical;
 }
 
+const MAX_MATERIALIZE_WRITES = 64;
+const MAX_MATERIALIZE_FILE_BYTES = 2 * 1024 * 1024;
+const MAX_MATERIALIZE_TOTAL_BYTES = 8 * 1024 * 1024;
+
 // This preflight prevents invalid later entries from following earlier writes.
 // It is not a transaction: later filesystem errors or races may leave writes.
 function preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedPatterns, forbiddenPatterns) {
-    if (utilTypes.isProxy(proposedWrites)) throw new Error('MATERIALIZE_BATCH_INVALID');
+    if (utilTypes.isProxy(proposedWrites) || !Array.isArray(proposedWrites)) throw new Error('MATERIALIZE_BATCH_INVALID');
+    if (proposedWrites.length > MAX_MATERIALIZE_WRITES) throw new Error('MATERIALIZE_BATCH_LIMIT_EXCEEDED');
     const prepared = [];
     const keys = new Set();
+    let totalBytes = 0;
     for (let index = 0; index < proposedWrites.length; index += 1) {
         const itemDescriptor = Object.getOwnPropertyDescriptor(proposedWrites, String(index));
         if (!itemDescriptor || !('value' in itemDescriptor)) throw new Error('MATERIALIZE_ITEM_INVALID');
@@ -327,6 +335,12 @@ function preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedP
             (part !== '.' && /[. ]$/.test(part)) || /^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])[ ]*(?:\.|$)/i.test(part))) {
             throw new Error('MATERIALIZE_PATH_ALIAS_FORBIDDEN');
         }
+        const normalizedContent = contentDescriptor.value.replace(/\r\n/g, '\n');
+        const contentBytes = Buffer.byteLength(normalizedContent, 'utf8');
+        totalBytes += contentBytes;
+        if (contentBytes > MAX_MATERIALIZE_FILE_BYTES || totalBytes > MAX_MATERIALIZE_TOTAL_BYTES) {
+            throw new Error('MATERIALIZE_BATCH_LIMIT_EXCEEDED');
+        }
         const { absRoot, absTarget, rel } = assertSafeSubpath(repoRoot, rawPath, 'MATERIALIZE_PATH');
         if (allowedPatterns.length === 0) throw new Error(`MATERIALIZE_EMPTY_ALLOWLIST_NO_WRITES: ${rel} (stage=${stage})`);
         if (matchesAnyPathRule(rel, forbiddenPatterns) || matchesAnyPathRule(rel, FORBIDDEN_TOUCH_PREFIXES)) {
@@ -339,7 +353,7 @@ function preflightMaterializationBatch(repoRoot, proposedWrites, stage, allowedP
             throw new Error('MATERIALIZE_DUPLICATE_OR_CONFLICTING_PATH');
         }
         keys.add(key);
-        prepared.push(Object.freeze({ absRoot, absTarget, rel, content: contentDescriptor.value.replace(/\r\n/g, '\n') }));
+        prepared.push(Object.freeze({ absRoot, absTarget, rel, content: normalizedContent }));
     }
     return Object.freeze(prepared);
 }
@@ -350,7 +364,32 @@ function verifyMaterializedBytes(expectedWrites) {
     for (const { absRoot, absTarget, rel, content } of expectedWrites) {
         try {
             assertMaterializationPathNoLinks(absRoot, absTarget);
-            if (!readFileSync(absTarget).equals(Buffer.from(content, 'utf8'))) {
+            const before = lstatSync(absTarget);
+            if (!before.isFile() || before.isSymbolicLink() || before.nlink > 1 || before.size > MAX_MATERIALIZE_FILE_BYTES) {
+                return { code: 'MATERIALIZED_BYTES_UNVERIFIABLE', detail: `Cannot verify safe regular file ${rel}; reconciliation required` };
+            }
+            const fd = openSync(absTarget, fsConstants.O_RDONLY | (fsConstants.O_NOFOLLOW ?? 0) | (fsConstants.O_NONBLOCK ?? 0));
+            let actualBytes;
+            try {
+                const opened = fstatSync(fd);
+                if (!opened.isFile() || opened.nlink > 1 || opened.dev !== before.dev || opened.ino !== before.ino || opened.size !== before.size || opened.size > MAX_MATERIALIZE_FILE_BYTES) {
+                    return { code: 'MATERIALIZED_BYTES_UNVERIFIABLE', detail: `Cannot verify safe regular file ${rel}; reconciliation required` };
+                }
+                const buffer = Buffer.allocUnsafe(opened.size + 1);
+                let length = 0;
+                while (length < buffer.length) {
+                    const n = readSync(fd, buffer, length, buffer.length - length, null);
+                    if (n === 0) break;
+                    length += n;
+                }
+                if (length !== opened.size) {
+                    return { code: 'MATERIALIZED_BYTES_UNVERIFIABLE', detail: `Cannot verify safe regular file ${rel}; reconciliation required` };
+                }
+                actualBytes = buffer.subarray(0, length);
+            } finally {
+                closeSync(fd);
+            }
+            if (!actualBytes.equals(Buffer.from(content, 'utf8'))) {
                 return { code: 'MATERIALIZED_BYTES_MISMATCH', detail: `Materialized bytes changed for ${rel}; reconciliation required` };
             }
         } catch {
@@ -429,6 +468,7 @@ export function verifyGitHubPrPostcondition({
     repoRoot,
     prNumber,
     expectedHeadSha = null,
+    expectedHeadBranch = null,
     expectedBaseBranch = 'main',
     ghRunner = null,
 } = {}) {
@@ -462,6 +502,9 @@ export function verifyGitHubPrPostcondition({
     }
     if (pr?.state !== 'OPEN' && pr?.state !== 'MERGED') {
         problems.push(`PR_STATE_INVALID:${String(pr?.state)}`);
+    }
+    if (expectedHeadBranch && pr?.headRefName !== expectedHeadBranch) {
+        problems.push(`PR_HEAD_BRANCH_MISMATCH:${String(pr?.headRefName)}`);
     }
     if (expectedBaseBranch && pr?.baseRefName !== expectedBaseBranch) {
         problems.push(`PR_BASE_BRANCH_MISMATCH:${String(pr?.baseRefName)}`);
@@ -497,6 +540,7 @@ export function verifyGitHubMergePostcondition({
     repoRoot,
     prNumber,
     baseRef = 'origin/main',
+    expectedBaseBranch = 'main',
     expectedHeadSha = null,
     ghRunner = null,
 } = {}) {
@@ -530,6 +574,9 @@ export function verifyGitHubMergePostcondition({
     }
     if (pr?.state !== 'MERGED') {
         problems.push(`PR_NOT_MERGED:${String(pr?.state)}`);
+    }
+    if (expectedBaseBranch && pr?.baseRefName !== expectedBaseBranch) {
+        problems.push(`PR_BASE_BRANCH_MISMATCH:${String(pr?.baseRefName)}`);
     }
     if (pr?.autoMergeRequest !== null && pr?.autoMergeRequest !== undefined) {
         problems.push('PR_AUTO_MERGE_ENABLED_FORBIDDEN');
@@ -1456,7 +1503,10 @@ export function executeAuthenticatedStage({
             expectedDelegationId: delegation?.delegationId ?? null,
             proposerId: actionRequest?.proposerId ?? null,
             stage: actionRequest?.stage ?? null,
-            changedPaths: actionRequest?.targetPaths ?? [],
+            changedPaths: [
+                ...(Array.isArray(actionRequest?.targetPaths) ? actionRequest.targetPaths : []),
+                ...(Array.isArray(actionRequest?.touchedPaths) ? actionRequest.touchedPaths : []),
+            ],
             researchPolicyPath,
             auditDir,
             gateEvidence,
@@ -1745,6 +1795,7 @@ export function executeAuthenticatedStage({
                     Object.hasOwn(prResult, 'created') && Object.hasOwn(prResult, 'enableAutoMerge') && Object.hasOwn(prResult, 'headSha') &&
                     prResult.created === true &&
                     prResult.enableAutoMerge === false &&
+                    (!Object.hasOwn(prResult, 'stage') || prResult.stage === null || prResult.stage === stage) &&
                     ((Object.hasOwn(prResult, 'prNumber') && typeof prResult.prNumber === 'number') || (Object.hasOwn(prResult, 'prId') && typeof prResult.prId === 'string')) &&
                     SHA40_RE.test(String(prResult.headSha ?? ''));
                 if (!validPr) {
