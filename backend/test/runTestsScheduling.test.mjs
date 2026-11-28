@@ -22,10 +22,62 @@ test('authority and private multi-plate regressions are registered exactly once 
         ['test/supportingCanonical948Successor.test.mjs', integrationTests],
         ['test/m6TemporalObservation.test.mjs', integrationTests],
         ['test/anti3Wave5FdP328Pilot.test.mjs', integrationTests],
+        ['test/aiReviewerCarbonMedium.test.mjs', unitTests],
+        ['test/v3DualAuthorityThaiDuong.test.mjs', unitTests],
+        ['test/anti2Wave24Editorial75Remediation.test.mjs', unitTests],
+        ['test/anti3Wave24ControlledSynthesis.test.mjs', unitTests],
+        ['test/anti3Wave24PhiTinhTemporal.test.mjs', unitTests],
+        ['test/anti3Wave24FormationsGapsAndParity.test.mjs', unitTests],
+        ['test/anti3Wave25ControlledSynthesisCorrectness.test.mjs', unitTests],
+        ['test/wave25AuthorityCompletion.test.mjs', unitTests],
+        ['test/wave25TestCompleteness.test.mjs', unitTests],
+        ['test/p2Decisions2Served.integration.test.mjs', integrationTests],
+        ['test/v3Wave7ChinhTinhServed.integration.test.mjs', integrationTests],
+        ['test/v3WaveABCServed.integration.test.mjs', integrationTests],
+        ['test/anti3Wave24IntegrationAndQa.test.mjs', integrationTests],
+        ['test/anti1Wave25Revisions33Submission.test.mjs', integrationTests],
     ];
     for (const [file, suite] of expected) {
         assert.equal(suite.filter((item) => item === file).length, 1, `${file} must appear in its intended suite`);
         assert.equal(registry.filter((item) => item === file).length, 1, `${file} must run exactly once overall`);
+    }
+});
+
+test('validateRegistry accepts the real registry and rejects duplicate, missing, stale, or case-mismatched paths', async () => {
+    const { validateRegistry } = await import('../scripts/runTests.mjs');
+    const summary = validateRegistry();
+    assert.equal(summary.unitCount, unitTests.length);
+    assert.equal(summary.integrationCount, integrationTests.length);
+    assert.equal(summary.totalRegistered, unitTests.length + integrationTests.length);
+
+    const dir = mkdtempSync(join(tmpdir(), 'b3-reg-val-'));
+    try {
+        mkdirSync(join(dir, 'test'), { recursive: true });
+        writeFileSync(join(dir, 'test', 'alpha.test.mjs'), '// ok\n');
+        writeFileSync(join(dir, 'test', 'beta.test.mjs'), '// ok\n');
+
+        assert.throws(
+            () => validateRegistry({ unit: ['test/alpha.test.mjs', 'test/alpha.test.mjs'], integration: [], serial: [], cwd: dir }),
+            /Duplicate test registry entry/,
+        );
+        assert.throws(
+            () => validateRegistry({ unit: ['test/alpha.test.mjs'], integration: ['test/alpha.test.mjs'], serial: [], cwd: dir }),
+            /Duplicate test registry entry/,
+        );
+        assert.throws(
+            () => validateRegistry({ unit: ['test/missing.test.mjs'], integration: [], serial: [], cwd: dir }),
+            /Missing or stale test registry entry/,
+        );
+        assert.throws(
+            () => validateRegistry({ unit: ['test/Alpha.test.mjs'], integration: [], serial: [], cwd: dir }),
+            /Case-mismatched|Missing or stale/,
+        );
+        assert.throws(
+            () => validateRegistry({ unit: ['test/alpha.test.mjs'], integration: [], serial: ['test/beta.test.mjs'], cwd: dir }),
+            /Serial test is not registered/,
+        );
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
     }
 });
 
