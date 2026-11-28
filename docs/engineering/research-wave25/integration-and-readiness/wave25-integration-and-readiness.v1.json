@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 1297.478,
-          "avgMsPerChart": 185.354,
-          "minMs": 165.347,
-          "maxMs": 209.42
+          "totalMs": 1117.233,
+          "avgMsPerChart": 159.605,
+          "minMs": 145.476,
+          "maxMs": 227.856
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 3477.799,
-          "avgMsPerChart": 496.828,
-          "minMs": 386.792,
-          "maxMs": 788.922
+          "totalMs": 2740.299,
+          "avgMsPerChart": 391.471,
+          "minMs": 323.594,
+          "maxMs": 643.144
         },
-        "heapDeltaBytesObserved": -301330968,
+        "heapDeltaBytesObserved": -310663776,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -153,8 +153,8 @@
     "F06_semanticDigestVsProvenanceDriftBoundary": {
       "driftAnalysis": {
         "semanticDigestsUnchangedAcrossCohort": true,
-        "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": true,
-        "committedWave12ReportDigest": "b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7",
+        "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
+        "committedWave12ReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
         "recomputedWave12ReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
@@ -282,5 +282,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "0bcaff1cadcb7ac5779d22421bc815a52805c575b96f3210d90b2c779224b4de"
+  "artifactSha256": "609116abf659d839897f466737f8824cdff9f8ea753b56016ee8b795b7741c6c"
 }
