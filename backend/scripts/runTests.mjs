@@ -418,6 +418,7 @@ export const unitTests = [
     'test/wave25AuthorityCompletion.test.mjs',
     'test/wave25CanonicalCensusSuccessorV2.test.mjs',
     'test/wave25TestCompleteness.test.mjs',
+    'test/m6m7LiveSuccessor.test.mjs',
     'test/wave25Tier1ActivationAndDelegation.test.mjs',
 ];
 
@@ -443,6 +444,7 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
+    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
     'test/autonomousAuthorityProduction.test.mjs',
     'test/wave20AdvancedEngines.test.mjs',
     'test/multiPlatePipelineDiagnostic.test.mjs',

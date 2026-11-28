@@ -93,3 +93,7 @@ npm --prefix backend test
 node --test backend/test/anti2Wave23*.test.mjs backend/test/anti2Wave24SupportingQuality.test.mjs backend/test/anti2Wave24ArchivesAndReconciliation.test.mjs
 node --test backend/test/anti3Supporting150*.test.mjs backend/test/ownerDecisionQueue.test.mjs backend/test/supportingWave17DomainClusters.test.mjs backend/test/supportingWave18Expansion.test.mjs backend/test/supportingWave19Canonical948Census.test.mjs backend/test/supportingWave20ExternalAcquisition.test.mjs
 ```
+
+## Live inventory successor
+
+The v1 package above records its historical inventory and retains its original digest. The separately pinned [live overlay](wave25-test-completeness.live-v2.json) (`packageSha256 = ff3f77393bdeb9775bae900bd846d718dc36d6f7bc0de102768983d6619418c8`) records two additional suites. The separately named `--check-live` verifier requires the entire live test tree and runner registry to match the historical inventory plus those explicit additions, with fixture classification and serial lanes intact. The original `--check` retains its historical exact-current-tree contract and fails if the tree differs. It does not assert that the historical snapshot is identical to the current tree. Both packages remain INERT and WITHHELD.

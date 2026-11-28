@@ -906,3 +906,6 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `wave25Tier1ActivationAndDelegation.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Tier-1 activation and delegation evidence verification; `INERT`/`WITHHELD`.
 - `wave25Wave24IntegrationAudit.test.mjs`: Property/invariant or adversarial fixture: Wave 25 integration audit package preserving pre-`#1009` `combo_22` D-3 bypass reproduction check (`UNRESOLVED` post-`#1009`).
 
+
+- `m6m7LiveSuccessor.test.mjs`: Verifies historical and refreshed report digests separately and checks the current isolation scan.
+- `anti3Wave25IntegrationCacheAndReadiness.test.mjs`: Integration and security tests for Wave 25 private-engine cache, readiness and public isolation.
