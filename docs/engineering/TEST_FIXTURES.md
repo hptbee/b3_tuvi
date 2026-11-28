@@ -670,6 +670,7 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `advancedWave15FormationsAndTuHoa.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `advancedWave16RightsAndFormations.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `aiReviewerCarbonMedium.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): OD-REV-CARBON-01: Gemini 4 Carbon (Medium) (provider: google) replacing Claude Fable Low as escalation reviewer. Every p
+- `anti1Wave25Baseline75Cohorts.test.mjs`: Property/invariant or adversarial fixture: Anti 1 Wave 25 Lane 2 Workstream B audit of `75` committed-baseline trine-disclosure units across `5 × 15`-unit cohorts (`COHORT_A1..A5`) and non-colliding `REVISIONS-34..38` / `V3-QA-27..101` allocation plan (`INERT`/`WITHHELD`; `0` overlap w/ `REVISIONS-33` `16`, `REVISIONS-32` preserved); zero runtime/release authority.
 - `anti2Wave21AdvancedDossiers.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `anti2Wave21DomainAndMajorStars.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden)
 - `anti2Wave21ShibaFeixingCompatibility.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Research-only school-mapping compatibility test; no interpretation, authority, or release.
