@@ -885,3 +885,24 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `wave16CalendarAndRuntimeIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 16 Workstream E — PR #932 Calendar-Certainty Shared-Runtime Integration, Post-Merge M6/M7 Zero-Gap Consistency Refr
 - `wave20AdvancedEngines.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): [Anti1 Wave 20] Isolated Private `combo_21` (*Linh Xương Đà Vũ* D-7 Prototype) & Multi-Plate Natal <-> Đại Vận <-> Lưu N
 - `wave6ProductIntegration.test.mjs`: Engineering regression / synthetic fixture (not an expert-verified golden): Wave 6 WS-F M6/M7 Product Integration test suite. Verifies buildReleasedChartSynthesis on real server-cast charts, M7 La
+
+## Wave 24–25 engineering & QA suites
+
+- `anti1Wave25Revisions33Submission.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 1 REVISIONS-33 real server-cast HTTP/UI trine-disclosure submission evidence and release isolation checks; `INERT`/`WITHHELD`.
+- `anti2Wave25Anti3Validation.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Workstream E pre-`#1009` independent validation of Anti 3 Wave 24 engines (preserved historical snapshot asserting pre-fix `E01` status).
+- `anti2Wave25DraftRepairAndWitnesses.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 2 draft-repair and canonical witness verification package; `INERT`/`WITHHELD`.
+- `anti2Wave25GatedAndEditorialAudit.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 2 gated-candidate and editorial audit verification package; `INERT`/`WITHHELD`.
+- `anti2Wave25SourcesAndHandoffs.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 2 sources and handoffs verification package; `INERT`/`WITHHELD`.
+- `anti3Wave24ControlledSynthesis.test.mjs`: Property/invariant or adversarial fixture: Wave 24 Cohort 3 (`#1000`) controlled synthesis 7 axes, 18 rules, 7 conclusion categories, canonical 6-tuple identity, and `#989` D03 witness parity; `INERT`/`WITHHELD`.
+- `anti3Wave24FormationsGapsAndParity.test.mjs`: Property/invariant or adversarial fixture: Wave 24 Formation (`#1004`) 24-gap reconciliation, Combo-41 split, Combo-46 opposite-trine algebraic theorems, cross-school parity, and adversarial anti-spoofing/public-isolation checks.
+- `anti3Wave24IntegrationAndQa.test.mjs`: Property/invariant or adversarial fixture: Wave 24 Cohort 4 (`#1005`) single-writer barrel integration, `#986` M6/M7 digest parity, `#976` cache & `#983` temporal-context parity, 62/62 `#989` witnesses, and adversarial HTTP leak-guard QA.
+- `anti3Wave24PhiTinhTemporal.test.mjs`: Property/invariant or adversarial fixture: Wave 24 Cohort 2 (`#1003`) 10x10 Tứ Hóa, 120 Lai Nhân Cung, Phi Tinh, Wanli 1607 44-record isolation, and WPQ-01..08 temporal contract verification.
+- `anti3Wave25ControlledSynthesisCorrectness.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 3 controlled-synthesis correctness, D-3/D-7 gates, and `#1009` witness parity verification; `INERT`/`WITHHELD`.
+- `anti3Wave25D3GatesAndFormationParity.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 3 D-3 gate enforcement and cross-school formation parity verification; `INERT`/`WITHHELD`.
+- `anti3Wave25TuHoaPhiTinhTemporal.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Anti 3 Tứ Hóa, Phi Tinh, and temporal-context correctness verification; `INERT`/`WITHHELD`.
+- `wave25AuthorityCompletion.test.mjs`: Property/invariant or adversarial fixture: Wave 25 authority-completion contract and pin parity verification; `INERT`/`WITHHELD`.
+- `wave25CanonicalCensusSuccessorV2.test.mjs`: Property/invariant or adversarial fixture: Wave 25 canonical census successor V2 completeness and schema verification; `INERT`/`WITHHELD`.
+- `wave25TestCompleteness.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Workstream C (`C01-C10`) deterministic 100% `backend/test/` inventory, runner registry validation (zero duplicate/missing/stale/case-mismatched paths), and `TEST_FIXTURES.md` completeness guard.
+- `wave25Tier1ActivationAndDelegation.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Tier-1 activation and delegation evidence verification; `INERT`/`WITHHELD`.
+- `wave25Wave24IntegrationAudit.test.mjs`: Property/invariant or adversarial fixture: Wave 25 integration audit package preserving pre-`#1009` `combo_22` D-3 bypass reproduction check (`UNRESOLVED` post-`#1009`).
+
