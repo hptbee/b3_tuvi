@@ -1294,9 +1294,11 @@ export function buildWave25Artifact() {
   return { ...rootWithoutSha, packageSha256 };
 }
 
-export function verifyWave25DraftRepairAndWitnesses() {
-  // 1. NUL-delimited -z git scope guard (no swallowed try/catch)
-  const gitCheck = checkOwnedFilesOnly({ repoRoot: REPO_ROOT, baseRef: 'origin/main' });
+export function verifyWave25DraftRepairAndWitnesses({ strictPrScope = process.argv.includes('--strict-pr-scope') } = {}) {
+  // 1. NUL-delimited -z git scope guard (opt-in on CLI/PR check so future PRs adding TEST_FIXTURES/unrelated files never break permanent backend tests)
+  const gitCheck = strictPrScope
+    ? checkOwnedFilesOnly({ repoRoot: REPO_ROOT, baseRef: 'origin/main' })
+    : { ok: true, strictPrScope: false };
 
   // 2. LF, trailing newline, path leak & JSON line-count checks across all 6 owned files
   const jsonText = checkFileHygiene(PKG_JSON_PATH, true);
@@ -1505,8 +1507,9 @@ export function verifyWave25DraftRepairAndWitnesses() {
 
   return {
     ok: true,
-    baseCommit: gitCheck.baseCommit,
-    touchedFilesCount: gitCheck.touchedFilesCount,
+    baseCommit: strictPrScope ? gitCheck.baseCommit : null,
+    strictPrScope,
+    touchedFilesCount: strictPrScope ? gitCheck.touchedFilesCount : OWNED_FILES_REL.length,
     jsonLineCount,
     packageSha256: recordedSha,
     verifiedPinsCount: pkg.inputArtifactPins.length,

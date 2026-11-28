@@ -26,7 +26,7 @@ describe('Anti 2 Wave 25 (Workstreams A01-A17 & B01-B10) — Draft Semantic Repa
     assert.equal(rawSelf.includes(0x0d), false);
     assert.equal(rawSelf.at(-1), 0x0a);
 
-    const res = verifyWave25DraftRepairAndWitnesses();
+    const res = verifyWave25DraftRepairAndWitnesses({ strictPrScope: false });
     assert.equal(res.ok, true);
     assert.equal(res.jsonLineCount < MAX_JSON_LINES, true);
     assert.equal(res.verifiedPinsCount, 12);
