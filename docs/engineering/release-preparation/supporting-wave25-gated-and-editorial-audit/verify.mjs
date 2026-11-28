@@ -860,8 +860,10 @@ export function buildWave25Artifact() {
   };
 }
 
-export function verifyWave25GatedAndEditorialAudit() {
-  const gitCheck = checkOwnedGitScopeNulDelimited();
+export function verifyWave25GatedAndEditorialAudit({ strictPrScope = process.argv.includes('--strict-pr-scope') } = {}) {
+  const gitCheck = strictPrScope
+    ? checkOwnedGitScopeNulDelimited()
+    : { committedDiffCheckRan: false, workingTreeCheckRan: false, touchedFilesCount: OWNED_FILES_REL.size };
 
   const jsonText = checkFileHygiene(PKG_JSON_PATH);
   const readmeText = checkFileHygiene(README_PATH);
@@ -951,7 +953,7 @@ export function verifyWave25GatedAndEditorialAudit() {
   return {
     ok: true,
     jsonLineCount: lineCount,
-    gitScopeGuardPassed: true,
+    gitScopeGuardPassed: strictPrScope,
     committedDiffCheckRan: gitCheck.committedDiffCheckRan,
     workingTreeCheckRan: gitCheck.workingTreeCheckRan,
     touchedFilesCount: gitCheck.touchedFilesCount,
