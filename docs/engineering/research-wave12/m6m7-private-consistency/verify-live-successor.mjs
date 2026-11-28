@@ -2,10 +2,12 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildWave12ConsistencyReport, REPORT_PATH } from './build-and-verify.mjs';
 
 export const HISTORICAL_DIGEST = 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7';
+export const REFRESHED_DIGEST = '4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868';
+export const HISTORICAL_REPORT_PATH = fileURLToPath(new URL('./m6m7-consistency-report.pr986.snapshot.json', import.meta.url));
 const canonical = value => Array.isArray(value) ? value.map(canonical)
     : value !== null && typeof value === 'object'
         ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]))
@@ -16,11 +18,14 @@ export function reportDigest(report) {
     return crypto.createHash('sha256').update(JSON.stringify(canonical(body)), 'utf8').digest('hex');
 }
 
-// Comparison excludes only the live frontend file count and its enclosing digest.
+// The original PR #986 snapshot and refreshed report are authenticated separately.
+// Live comparison excludes only the frontend file count and its enclosing digest.
 // Neither object is modified, and no historical digest is attributed to the live report.
-export function verifyLiveSuccessor(historical, live) {
+export function verifyLiveSuccessor(historical, refreshed, live) {
     const historicalAuthentic = historical?.reportDigest === HISTORICAL_DIGEST
         && reportDigest(historical) === HISTORICAL_DIGEST;
+    const refreshedAuthentic = refreshed?.reportDigest === REFRESHED_DIGEST
+        && reportDigest(refreshed) === REFRESHED_DIGEST;
     const liveDigestValid = typeof live?.reportDigest === 'string' && reportDigest(live) === live.reportDigest;
     const scan = live?.staticIsolation;
     const liveIsolationPassed = scan?.staticIsolationPassed === true
@@ -32,22 +37,25 @@ export function verifyLiveSuccessor(historical, live) {
         const { scannedFrontendSrcFileCount: count, ...isolation } = staticIsolation ?? {};
         return { ...rest, staticIsolation: isolation };
     };
-    const substantiveParity = historicalAuthentic && liveDigestValid
-        && isDeepStrictEqual(comparable(historical), comparable(live));
+    const substantiveParity = refreshedAuthentic && liveDigestValid
+        && isDeepStrictEqual(comparable(refreshed), comparable(live));
     return {
-        schema: 'b3.wave12-live-successor-verification/1',
-        historicalAuthentic, liveDigestValid, liveIsolationPassed, substantiveParity,
+        schema: 'b3.wave12-live-successor-verification/2',
+        historicalAuthentic, refreshedAuthentic, liveDigestValid, liveIsolationPassed, substantiveParity,
         historicalReportDigest: historical?.reportDigest ?? null,
+        refreshedReportDigest: refreshed?.reportDigest ?? null,
         liveReportDigest: live?.reportDigest ?? null,
         historicalFrontendFileCount: historical?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
+        refreshedFrontendFileCount: refreshed?.staticIsolation?.scannedFrontendSrcFileCount ?? null,
         liveFrontendFileCount: scan?.scannedFrontendSrcFileCount ?? null,
-        passed: historicalAuthentic && liveDigestValid && liveIsolationPassed && substantiveParity,
+        passed: historicalAuthentic && refreshedAuthentic && liveDigestValid && liveIsolationPassed && substantiveParity,
     };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const historical = JSON.parse(fs.readFileSync(REPORT_PATH, 'utf8'));
-    const result = verifyLiveSuccessor(historical, buildWave12ConsistencyReport());
+    const historical = JSON.parse(fs.readFileSync(HISTORICAL_REPORT_PATH, 'utf8'));
+    const refreshed = JSON.parse(fs.readFileSync(REPORT_PATH, 'utf8'));
+    const result = verifyLiveSuccessor(historical, refreshed, buildWave12ConsistencyReport());
     console.log(JSON.stringify(result, null, 2));
     if (!result.passed) process.exitCode = 1;
 }
