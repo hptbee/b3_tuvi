@@ -1,0 +1,2061 @@
+{
+  "schemaVersion": "b3.wave25.anti2-anti3-evidence-validation/1",
+  "workstream": "Wave 25 Workstream E (E01-E10, P0/P1) — [Anti2][SchoolEvidence]",
+  "pinnedBaseCommit": "ef398e6382d982b92acfb20c4f3b52db01718263",
+  "evaluatedAnti3PullRequests": [
+    "#1004",
+    "#1003",
+    "#1000",
+    "#1005"
+  ],
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "adjudicationAllowed": false,
+    "autoSelectionAllowed": false,
+    "mutatesBackendSrcOrPrivate": false
+  },
+  "workstreamE01_combo22D3BypassAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstreamId": "E01",
+    "topic": "combo_22 relative_offset_branch D-3 bypass audit on #1004",
+    "verdict": "OPEN_DEFECT_REPRODUCED",
+    "witnessSnapshot": {
+      "witnessId": "W25-E01-COMBO22-BYPASS",
+      "input": {
+        "day": 14,
+        "month": 3,
+        "year": 1975,
+        "hour": 22,
+        "gender": 1
+      },
+      "timezone": "Asia/Ho_Chi_Minh",
+      "calendarConvention": "b3-vietnamese-utc7/v1",
+      "calendarCertainty": "COMPUTED",
+      "stemName": "Ất",
+      "branchName": "Mão",
+      "lunarDate": {
+        "lunarYear": 1975,
+        "lunarMonth": 2,
+        "lunarDay": 2,
+        "isLeapMonth": false
+      },
+      "menh": {
+        "branchId": 5,
+        "branchName": "Thìn"
+      },
+      "than": {
+        "branchId": 3,
+        "branchName": "Dần",
+        "functionId": "phu_the"
+      },
+      "thanEvenOffsetFromMenh": 10,
+      "chartDigest": "266502bc875ff5c47ae5a5a2a81efdcf88d4f317bb0a0e010a3c6dd337b5a7d0"
+    },
+    "d3ActiveInRuntime": false,
+    "publicCallChains": {
+      "formationsV3SupportsRelativeOffsetBranch": false,
+      "fd01EvaluationStatus": "DOES_NOT_APPLY",
+      "publicExposureBlocked": true
+    },
+    "privateCallChains": {
+      "evaluateTreeV3Ext": {
+        "status": "MATCH",
+        "authorityMode": "NONE",
+        "authorityGranted": false,
+        "bypassLeafPath": "$.items[3].items[0]",
+        "matchedEntries": [
+          {
+            "leafPath": "$.items[0]",
+            "starId": "thien_tuong",
+            "palaceId": "5",
+            "branchId": 5
+          },
+          {
+            "leafPath": "$.items[1]",
+            "starId": "cu_mon",
+            "palaceId": "4",
+            "branchId": 4
+          },
+          {
+            "leafPath": "$.items[2]",
+            "starId": "thien_luong",
+            "palaceId": "6",
+            "branchId": 6
+          },
+          {
+            "leafPath": "$.items[3].items[0]",
+            "starId": "hoa_loc",
+            "palaceId": "4",
+            "branchId": 4
+          }
+        ]
+      },
+      "evaluateRelativeOffsetBranchLeaf": {
+        "status": "MATCH",
+        "matchedEntries": [
+          {
+            "leafPath": "$.items[3].items[0]",
+            "starId": "hoa_loc",
+            "palaceId": "4",
+            "branchId": 4
+          }
+        ]
+      },
+      "evaluateWave12Formation_WF12_08": {
+        "state": "CUU_GIAI_RESTORED",
+        "activeBreakers": [
+          "BRK_01_OR_02_TPTC_INTRUSION"
+        ],
+        "rescues": [
+          "RST_TAI_AM_FLANK_CONTAINMENT"
+        ],
+        "blockingContracts": []
+      },
+      "evaluateWm22Combo22ThienTuongFlankCanonical": {
+        "state": "THANH_CACH",
+        "ext07TaiAmGiapAn": "MATCH",
+        "blockingContracts": []
+      },
+      "evaluatePrivateStructural_includeWave24Reconciliation": {
+        "c02State": "THANH_CACH"
+      },
+      "evaluateWholeChartPipeline_includeWave24Reconciliation": {
+        "c02State": "THANH_CACH"
+      }
+    },
+    "rootCauseInCommittedCode": "backend/private/formationsV3Ext/operatorsBasicExt.js evaluateRelativeOffsetBranchLeaf -> evalStarsQuantifiedInBranches reads chart.byStarId[starId] directly without checking resolvedGates.d3TuHoaActive when starIds includes tu_hoa stars (hoa_loc/hoa_quyen/hoa_khoa/hoa_ky); PR #1004 did not modify operatorsBasicExt.js, and evaluateWm22Combo22ThienTuongFlankCanonical only checks stemName === Canh.",
+    "anti3RemediationRequirement": "Gate tu_hoa starIds in evaluateRelativeOffsetBranchLeaf (and co_host_any_palace) on d3TuHoaActive === true, and block D-3-dependent hoa_loc matches in evaluateWm22Combo22ThienTuongFlankCanonical & WF12-08 when D-3 is unadopted.",
+    "proofReceiptSha256": "7cfea601d9be3b4e201d52503f3d8a101f782452786db5faee99b3bd1f3bde2a"
+  },
+  "workstreamE02_combo46ParityAndBudgetAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstreamId": "E02",
+    "topic": "combo_46 49-node AST/procedural parity and adversarial plain-data budget audit",
+    "verdict": "REMEDIATED_AND_PARITY_VERIFIED",
+    "committedChangesVerified": [
+      "backend/private/formationsV3Ext/evaluateExt.js:909 guardSafePlainData maxDepth=24 maxNodes=2048",
+      "backend/private/trungChau60/wave16FormationsExt.js:3376 WF16-07 aligned to getTptcStarIds"
+    ],
+    "combo46Validation": {
+      "valid": true,
+      "nodeCount": 49,
+      "maxDepth": 3
+    },
+    "geometryParityCases": [
+      {
+        "snapshot": {
+          "witnessId": "W25-E02-SAME-PALACE",
+          "input": {
+            "day": 15,
+            "month": 2,
+            "year": 1971,
+            "hour": 12,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Tân",
+          "branchName": "Hợi",
+          "lunarDate": {
+            "lunarYear": 1971,
+            "lunarMonth": 1,
+            "lunarDay": 20,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 9,
+            "branchName": "Thân"
+          },
+          "than": {
+            "branchId": 9,
+            "branchName": "Thân",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "d2ccbf1abf09f33136f6cc8f2824bdd3afe1738dc173a7c4df6a8375ca0ac6ac"
+        },
+        "kinhDaGeometry": "SAME_PALACE",
+        "coHostBranchName": "Tuất",
+        "validateTreeNodeCount": 49,
+        "evaluateTreeV3ExtStatus": "MATCH",
+        "wf1607State": "PHA_CACH",
+        "canonical12PalaceTptc49NodeAst": "MATCH",
+        "wf16EmbeddedAstProfile0": "MATCH",
+        "legacyTargetOnly49NodeAst": "MATCH",
+        "targetOnlyDivergesFromTptc": false,
+        "proceduralMatchesCanonicalTptcAst": true
+      },
+      {
+        "snapshot": {
+          "witnessId": "W25-E02-TRINE-ONLY",
+          "input": {
+            "day": 15,
+            "month": 8,
+            "year": 1971,
+            "hour": 4,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Tân",
+          "branchName": "Hợi",
+          "lunarDate": {
+            "lunarYear": 1971,
+            "lunarMonth": 6,
+            "lunarDay": 25,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 6,
+            "branchName": "Tị"
+          },
+          "than": {
+            "branchId": 10,
+            "branchName": "Dậu",
+            "functionId": "quan_loc"
+          },
+          "thanEvenOffsetFromMenh": 4,
+          "chartDigest": "0f120c513dc4526138a3d08b608958a036ea1d8075089bfa0e213135e699875a"
+        },
+        "kinhDaGeometry": "TRINE_ONLY",
+        "coHostBranchName": "Ngọ",
+        "validateTreeNodeCount": 49,
+        "evaluateTreeV3ExtStatus": "MATCH",
+        "wf1607State": "PHA_CACH",
+        "canonical12PalaceTptc49NodeAst": "MATCH",
+        "wf16EmbeddedAstProfile0": "MATCH",
+        "legacyTargetOnly49NodeAst": "NO_MATCH",
+        "targetOnlyDivergesFromTptc": true,
+        "proceduralMatchesCanonicalTptcAst": true
+      },
+      {
+        "snapshot": {
+          "witnessId": "W25-E02-OPPOSITE-TRINE",
+          "input": {
+            "day": 15,
+            "month": 5,
+            "year": 1972,
+            "hour": 4,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Nhâm",
+          "branchName": "Tí",
+          "lunarDate": {
+            "lunarYear": 1972,
+            "lunarMonth": 4,
+            "lunarDay": 3,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "than": {
+            "branchId": 8,
+            "branchName": "Mùi",
+            "functionId": "quan_loc"
+          },
+          "thanEvenOffsetFromMenh": 4,
+          "chartDigest": "2f74d809dfed174f584582ba12b5d2818f6d55799b604da9220166004613a05c"
+        },
+        "kinhDaGeometry": "OPPOSITE_AND_TRINE",
+        "coHostBranchName": "Ngọ",
+        "validateTreeNodeCount": 49,
+        "evaluateTreeV3ExtStatus": "MATCH",
+        "wf1607State": "PHA_CACH",
+        "canonical12PalaceTptc49NodeAst": "MATCH",
+        "wf16EmbeddedAstProfile0": "MATCH",
+        "legacyTargetOnly49NodeAst": "NO_MATCH",
+        "targetOnlyDivergesFromTptc": true,
+        "proceduralMatchesCanonicalTptcAst": true
+      },
+      {
+        "snapshot": {
+          "witnessId": "W25-E02-OUTSIDE-TPTC",
+          "input": {
+            "day": 5,
+            "month": 1,
+            "year": 1970,
+            "hour": 12,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Kỷ",
+          "branchName": "Dậu",
+          "lunarDate": {
+            "lunarYear": 1969,
+            "lunarMonth": 11,
+            "lunarDay": 28,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 7,
+            "branchName": "Ngọ"
+          },
+          "than": {
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "5f08071ba58cbb6720de22e10aaa96b2d5f645aadc7d36fdf9a260ef5d004c85"
+        },
+        "kinhDaGeometry": "OUTSIDE_TPTC",
+        "coHostBranchName": "Tuất",
+        "validateTreeNodeCount": 49,
+        "evaluateTreeV3ExtStatus": "NO_MATCH",
+        "wf1607State": "DAC_CACH",
+        "canonical12PalaceTptc49NodeAst": "NO_MATCH",
+        "wf16EmbeddedAstProfile0": "NO_MATCH",
+        "legacyTargetOnly49NodeAst": "NO_MATCH",
+        "targetOnlyDivergesFromTptc": false,
+        "proceduralMatchesCanonicalTptcAst": true
+      },
+      {
+        "snapshot": {
+          "witnessId": "W25-E02-NO-COHOST",
+          "input": {
+            "day": 1,
+            "month": 1,
+            "year": 1974,
+            "hour": 0,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Quý",
+          "branchName": "Sửu",
+          "lunarDate": {
+            "lunarYear": 1973,
+            "lunarMonth": 12,
+            "lunarDay": 9,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 2,
+            "branchName": "Sửu"
+          },
+          "than": {
+            "branchId": 2,
+            "branchName": "Sửu",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "cba25d38b4407ffe5ee9d3ffad8f4d15aa4be9c76d1a34d82ab5ac228a8174f6"
+        },
+        "kinhDaGeometry": "NO_COHOST",
+        "coHostBranchName": null,
+        "validateTreeNodeCount": 49,
+        "evaluateTreeV3ExtStatus": "NO_MATCH",
+        "wf1607State": "KHONG_THANH_CACH",
+        "canonical12PalaceTptc49NodeAst": "NO_MATCH",
+        "wf16EmbeddedAstProfile0": "NO_MATCH",
+        "legacyTargetOnly49NodeAst": "NO_MATCH",
+        "targetOnlyDivergesFromTptc": false,
+        "proceduralMatchesCanonicalTptcAst": true
+      }
+    ],
+    "adversarialBudgetChecks": {
+      "valid64AstNodeTreeOver256JsonNodes": {
+        "validateValid": true,
+        "validateNodeCount": 64,
+        "evaluateStatus": "NO_MATCH"
+      },
+      "oversized81AstNodes": {
+        "validateValid": false,
+        "validateError": "TREE_NODES_EXCEEDED",
+        "evaluateStatus": "UNRESOLVED",
+        "evaluateReason": "TREE_NODES_EXCEEDED"
+      },
+      "huge300ItemPayloadOver2048JsonNodes": {
+        "validateValid": false,
+        "validateError": "DEFINITION_INVALID",
+        "evaluateStatus": "UNRESOLVED",
+        "evaluateReason": "TREE_NODES_EXCEEDED"
+      },
+      "deep16NotChainOverMaxDepth8": {
+        "validateValid": false,
+        "validateError": "TREE_DEPTH_EXCEEDED",
+        "evaluateStatus": "UNRESOLVED",
+        "evaluateReason": "TREE_DEPTH_EXCEEDED"
+      }
+    },
+    "proofReceiptSha256": "74eea75ab4b4b8cb93cf9e332342e20da2c700ffa01b5aa7632462b8a12e69d8"
+  },
+  "workstreamE03_E04_formationsAndCatalog63Audit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstreamId": "E03-E04",
+    "topic": "combo_01, 03, 09, 10, 41a/b, 63-formation disposition, unreachable states & alias deduplication",
+    "combo01Audit": {
+      "verdict": "OPEN_BREAKER_OMISSION_IN_WAVE24_ENGINE",
+      "finding": "wave24FormationsReconciliation.js:1010 and #989 spec.astTrees[1].ast both check only [kinh_duong, da_la, dia_khong, dia_kiep] and still omit hoa_tinh & linh_tinh. On live witness 1977-06-23 h=8 (linh_tinh in Menh Dan), evaluateWm22Combo01TuPhu returns THANH_CACH with matchedBreakerStars=[] and activeBreakers=[].",
+      "hoaLinhWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO01-LINH-TINH",
+          "input": {
+            "day": 23,
+            "month": 6,
+            "year": 1977,
+            "hour": 8,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Đinh",
+          "branchName": "Tị",
+          "lunarDate": {
+            "lunarYear": 1977,
+            "lunarMonth": 5,
+            "lunarDay": 7,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần"
+          },
+          "than": {
+            "branchId": 11,
+            "branchName": "Tuất",
+            "functionId": "tai_bach"
+          },
+          "thanEvenOffsetFromMenh": 8,
+          "chartDigest": "050e58e92d6b2525e0f429fdc3330c287249bb770f9fa6b4823c9a43bbd6d3ab"
+        },
+        "defaultState": "THANH_CACH",
+        "probeState": "THANH_CACH",
+        "matchedBreakerStars": [],
+        "activeBreakers": [],
+        "astBreakerPhase": "NO_MATCH"
+      },
+      "restorationWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO01-RESTORE",
+          "input": {
+            "day": 2,
+            "month": 5,
+            "year": 1974,
+            "hour": 6,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarDate": {
+            "lunarYear": 1974,
+            "lunarMonth": 4,
+            "lunarDay": 11,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 3,
+            "branchName": "Dần"
+          },
+          "than": {
+            "branchId": 9,
+            "branchName": "Thân",
+            "functionId": "thien_di"
+          },
+          "thanEvenOffsetFromMenh": 6,
+          "chartDigest": "ec384a43babb774ce4bf1c5a2510d39b7d3cd929ad5c16dfee74a2e598d983a5"
+        },
+        "defaultState": "UNRESOLVED",
+        "defaultBlocking": [
+          "D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS"
+        ],
+        "probeState": "CUU_GIAI_RESTORED",
+        "probeActiveBreakers": [
+          "BRK_TU_PHU_SAT_KIEP_TPTC"
+        ],
+        "probeRescues": [
+          "RSC_LOC_TON_TAM_HOA_TPTC"
+        ],
+        "bothKept": true
+      },
+      "locTonKinhDaInvariantOk": true
+    },
+    "combo03Audit": {
+      "verdict": "SOURCE_CONDITIONS_AND_GATES_VERIFIED",
+      "missingConventionUnresolved": true,
+      "establishmentWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO03-EST",
+          "input": {
+            "day": 23,
+            "month": 1,
+            "year": 1974,
+            "hour": 4,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarDate": {
+            "lunarYear": 1974,
+            "lunarMonth": 1,
+            "lunarDay": 1,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 1,
+            "branchName": "Tí"
+          },
+          "than": {
+            "branchId": 5,
+            "branchName": "Thìn",
+            "functionId": "quan_loc"
+          },
+          "thanEvenOffsetFromMenh": 4,
+          "chartDigest": "0d6e57df1c2985d0d11f35eac45ca39e623c81dc917cf27527a13a55d0065f4f"
+        },
+        "defaultState": "UNRESOLVED",
+        "probeState": "THANH_CACH",
+        "stabilizerActive": true
+      },
+      "targetHoaKyBreakerWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO03-KY-BRK",
+          "input": {
+            "day": 12,
+            "month": 3,
+            "year": 1975,
+            "hour": 8,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarDate": {
+            "lunarYear": 1975,
+            "lunarMonth": 1,
+            "lunarDay": 30,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 11,
+            "branchName": "Tuất"
+          },
+          "than": {
+            "branchId": 7,
+            "branchName": "Ngọ",
+            "functionId": "tai_bach"
+          },
+          "thanEvenOffsetFromMenh": 8,
+          "chartDigest": "376f2f3fd8aef47b02671fc9b38e0dc7d4f2475eba61d08c8ed9405ebb6698e7"
+        },
+        "probeState": "PHA_CACH_BROKEN",
+        "samePalaceTargetKy": "MATCH",
+        "activeBreakers": [
+          "BRK_MENH_TARGET_HOA_KY"
+        ]
+      }
+    },
+    "combo09Audit": {
+      "verdict": "TY_IMPOSSIBILITY_AND_DN_GATE_VERIFIED",
+      "hoiSoleMajorInvariantOk": true,
+      "tyHourCleanCount1974to1995": 0,
+      "tyHourWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO09-TY-BRK",
+          "input": {
+            "day": 15,
+            "month": 11,
+            "year": 1974,
+            "hour": 0,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Giáp",
+          "branchName": "Dần",
+          "lunarDate": {
+            "lunarYear": 1974,
+            "lunarMonth": 10,
+            "lunarDay": 2,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "than": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "dfb6ac806c5f02a94c00b4def027d7c2fc2fc0385839b45e653a13ea8e8f200b"
+        },
+        "probeState": "PHA_CACH_BROKEN",
+        "activeBreakers": [
+          "BRK_KHONG_KIEP_KINH_DA_TPTC"
+        ]
+      },
+      "hoiHourDnGateWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO09-HOI-DN",
+          "input": {
+            "day": 10,
+            "month": 10,
+            "year": 1976,
+            "hour": 22,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Bính",
+          "branchName": "Thìn",
+          "lunarDate": {
+            "lunarYear": 1976,
+            "lunarMonth": 8,
+            "lunarDay": 17,
+            "isLeapMonth": true
+          },
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "than": {
+            "branchId": 10,
+            "branchName": "Dậu",
+            "functionId": "phu_the"
+          },
+          "thanEvenOffsetFromMenh": 10,
+          "chartDigest": "fc2823e9d3901041422fc0e3f4cfa6f7a40a36f61caf38f1a6020892588b3e52"
+        },
+        "strictPolicyState": "UNRESOLVED",
+        "strictPolicyReasons": [
+          "DN_BOUNDARY_OPEN"
+        ],
+        "civilPolicyProbeState": "THANH_CACH"
+      }
+    },
+    "combo10Audit": {
+      "verdict": "SOURCE_STAR_SCOPING_VERIFIED",
+      "maoCoHostInvariantOk": true,
+      "dayWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO10-DAY",
+          "input": {
+            "day": 12,
+            "month": 9,
+            "year": 1978,
+            "hour": 12,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Mậu",
+          "branchName": "Ngọ",
+          "lunarDate": {
+            "lunarYear": 1978,
+            "lunarMonth": 8,
+            "lunarDay": 11,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "than": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "c8dfb58124fb2d9aa8594953e9896d82042c5ef4bdf8c37562485f35a0fd6342"
+        },
+        "probeState": "THANH_CACH",
+        "activeUpgraders": [
+          "UPG_EXT04_STEM_LUC_CAT"
+        ]
+      },
+      "nightWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO10-NIGHT",
+          "input": {
+            "day": 25,
+            "month": 3,
+            "year": 1975,
+            "hour": 0,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Ất",
+          "branchName": "Mão",
+          "lunarDate": {
+            "lunarYear": 1975,
+            "lunarMonth": 2,
+            "lunarDay": 13,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "than": {
+            "branchId": 4,
+            "branchName": "Mão",
+            "functionId": "menh"
+          },
+          "thanEvenOffsetFromMenh": 0,
+          "chartDigest": "b4fee8788b266ee1bcc9f82db846fe62c66c157cd83972f3310870823d5cae99"
+        },
+        "probeState": "PHA_CACH_BROKEN",
+        "activeBreakers": [
+          "BRK_NIGHT_BIRTH_AT_MAO"
+        ]
+      },
+      "nonThaiDuongHoaKyExclusionWitness": {
+        "snapshot": {
+          "witnessId": "W25-E03-COMBO10-NON-TD-KY",
+          "input": {
+            "day": 15,
+            "month": 8,
+            "year": 1985,
+            "hour": 8,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Ất",
+          "branchName": "Sửu",
+          "lunarDate": {
+            "lunarYear": 1985,
+            "lunarMonth": 6,
+            "lunarDay": 29,
+            "isLeapMonth": false
+          },
+          "menh": {
+            "branchId": 4,
+            "branchName": "Mão"
+          },
+          "than": {
+            "branchId": 12,
+            "branchName": "Hợi",
+            "functionId": "tai_bach"
+          },
+          "thanEvenOffsetFromMenh": 8,
+          "chartDigest": "5a2040c12b18575f9160f01f688b9661bc834032b81e62bf007a0f0a74013ef9"
+        },
+        "thaiDuongHoaKyScopedStatus": "NO_MATCH",
+        "anyStarHoaKyInTptcStatus": "MATCH",
+        "nonThaiDuongHoaKyExcluded": true
+      }
+    },
+    "combo41SplitAudit": {
+      "verdict": "SPLIT_DISTINCTION_AND_ZERO_INFLATION_VERIFIED",
+      "canonicalCombo41Count": 1,
+      "catalogSubEntriesCount": 2,
+      "subEntriesIndividuallyCountedToward63": false,
+      "mathematicalProofsOk": true,
+      "witnesses": [
+        {
+          "label": "41a_positive",
+          "snapshot": {
+            "witnessId": "W25-E03-41A-POS",
+            "input": {
+              "day": 1,
+              "month": 1,
+              "year": 1974,
+              "hour": 0,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Quý",
+            "branchName": "Sửu",
+            "lunarDate": {
+              "lunarYear": 1973,
+              "lunarMonth": 12,
+              "lunarDay": 9,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 2,
+              "branchName": "Sửu"
+            },
+            "than": {
+              "branchId": 2,
+              "branchName": "Sửu",
+              "functionId": "menh"
+            },
+            "thanEvenOffsetFromMenh": 0,
+            "chartDigest": "cba25d38b4407ffe5ee9d3ffad8f4d15aa4be9c76d1a34d82ab5ac228a8174f6"
+          },
+          "legacyWf1605State": "DAC_CACH",
+          "combo41aState": "THANH_CACH",
+          "combo41bState": "KHONG_THANH_CACH",
+          "combo41bDongThamMatched": false,
+          "zeroKeyCollision": true
+        },
+        {
+          "label": "41a_host_breaker",
+          "snapshot": {
+            "witnessId": "W25-E03-41A-BRK",
+            "input": {
+              "day": 10,
+              "month": 9,
+              "year": 1975,
+              "hour": 10,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Ất",
+            "branchName": "Mão",
+            "lunarDate": {
+              "lunarYear": 1975,
+              "lunarMonth": 8,
+              "lunarDay": 5,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 5,
+              "branchName": "Thìn"
+            },
+            "than": {
+              "branchId": 3,
+              "branchName": "Dần",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "123ecdb090f2db16a18bc3fe8585fc44846112694f5806b16d5f98c9a11b8a01"
+          },
+          "legacyWf1605State": "PHA_CACH",
+          "combo41aState": "PHA_CACH_BROKEN",
+          "combo41bState": "KHONG_THANH_CACH",
+          "combo41bDongThamMatched": false,
+          "zeroKeyCollision": true
+        },
+        {
+          "label": "41b_positive",
+          "snapshot": {
+            "witnessId": "W25-E03-41B-POS",
+            "input": {
+              "day": 12,
+              "month": 5,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Bính",
+            "branchName": "Thìn",
+            "lunarDate": {
+              "lunarYear": 1976,
+              "lunarMonth": 4,
+              "lunarDay": 14,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 7,
+              "branchName": "Ngọ"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "01e2a81ed2073e3cbe83eb3fd4b92d4cf42a30e90a4d68efae5d0dd7cb65ab47"
+          },
+          "legacyWf1605State": "DAC_CACH",
+          "combo41aState": "KHONG_THANH_CACH",
+          "combo41bState": "THANH_CACH",
+          "combo41bDongThamMatched": true,
+          "zeroKeyCollision": true
+        },
+        {
+          "label": "41b_conditional_diverges_from_wf1605",
+          "snapshot": {
+            "witnessId": "W25-E03-41B-COND",
+            "input": {
+              "day": 12,
+              "month": 5,
+              "year": 1978,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Mậu",
+            "branchName": "Ngọ",
+            "lunarDate": {
+              "lunarYear": 1978,
+              "lunarMonth": 4,
+              "lunarDay": 6,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 7,
+              "branchName": "Ngọ"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "e6019859b87a00c3747d7d4e903a4690a468356730aa9552321b30b4a5182ecb"
+          },
+          "legacyWf1605State": "DAC_CACH",
+          "combo41aState": "KHONG_THANH_CACH",
+          "combo41bState": "PHA_CACH_CONDITIONAL",
+          "combo41bDongThamMatched": false,
+          "zeroKeyCollision": true
+        },
+        {
+          "label": "41b_hoa_ky_breaker",
+          "snapshot": {
+            "witnessId": "W25-E03-41B-BRK",
+            "input": {
+              "day": 12,
+              "month": 5,
+              "year": 1986,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Bính",
+            "branchName": "Dần",
+            "lunarDate": {
+              "lunarYear": 1986,
+              "lunarMonth": 4,
+              "lunarDay": 4,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 7,
+              "branchName": "Ngọ"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "2d5321551e2e9e22fd0672bdd411d35af5e63d7e83e87326191f5fa0533b06ee"
+          },
+          "legacyWf1605State": "PHA_CACH",
+          "combo41aState": "KHONG_THANH_CACH",
+          "combo41bState": "PHA_CACH_BROKEN",
+          "combo41bDongThamMatched": false,
+          "zeroKeyCollision": true
+        }
+      ]
+    },
+    "canonical63AndAliasesAudit": {
+      "formula": "36 + 12 + 10 + 1 + 4 = 63 / 63",
+      "ok": true,
+      "countsByCategory": {
+        "MODELED_V3_CATALOG": 36,
+        "MODELED_WAVE12_PRIVATE": 12,
+        "MODELED_WAVE16_PRIVATE": 10,
+        "TEMPORALLY_DEPENDENT_D7": 1,
+        "CATALOG_REMAPPED_OR_DEPRECATED": 4
+      },
+      "overlapCount": 0,
+      "omissionCount": 0,
+      "extraCount": 0,
+      "forcedSyntheticFormationsCount": 0,
+      "gapMatrixCount": 24,
+      "consolidatedDuplicates": [
+        "combo_13 / combo_14",
+        "combo_22",
+        "combo_11 / combo_04"
+      ],
+      "deprecated4Verified": true,
+      "deprecated4Ids": [
+        "combo_31",
+        "combo_42",
+        "combo_51",
+        "combo_52"
+      ],
+      "mathematicalInvariantsCount": 11,
+      "mathematicalInvariantsAllOk": true,
+      "doubleCountingCount": 0,
+      "inventedRestorationsCount": 0
+    },
+    "proofReceiptSha256": "c46839f91d1987eb0b0b2af40ee7d47bf3f559ac5b759bcea9f0e1cdcc28e933"
+  },
+  "workstreamE05_E07_tuHoaWanliAndWpqAudit": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstreamId": "E05-E07",
+    "topic": "#1003 crossSchoolTuHoaMatrixExt (400/381/19, Kham Thien 21/40), 44 Wanli 1607, & WPQ-01..08 Temporal",
+    "tuHoaMatrixAudit": {
+      "verdict": "VERIFIED_400_CELLS_AND_ZERO_CROSS_PROFILE_FALLBACK",
+      "profileCount": 10,
+      "totalSlots": 400,
+      "attestedSlots": 381,
+      "unresolvedSlots": 19,
+      "khamThienAttested": 21,
+      "khamThienUnresolved": 19,
+      "b3D3AgreedCells": 36,
+      "b3D3DisputedCells": 4,
+      "extendedAgreedCells": 34,
+      "extendedDisputedCells": 6,
+      "canhChartKhamThienSample1990": [
+        {
+          "slot": "hoa_loc",
+          "khamThienResolution": "PLACED_ON_ENGINE_CAST_CHART",
+          "khamThienCarrier": "thai_duong"
+        },
+        {
+          "slot": "hoa_quyen",
+          "khamThienResolution": "UNRESOLVED_OR_GATED",
+          "khamThienCarrier": null
+        },
+        {
+          "slot": "hoa_khoa",
+          "khamThienResolution": "UNRESOLVED_OR_GATED",
+          "khamThienCarrier": null
+        },
+        {
+          "slot": "hoa_ky",
+          "khamThienResolution": "UNRESOLVED_OR_GATED",
+          "khamThienCarrier": null
+        }
+      ]
+    },
+    "wanli1607Audit": {
+      "verdict": "VERIFIED_44_RECORDS_ISOLATED",
+      "totalRecords": 44,
+      "dispositionCounts": {
+        "VERIFIED_EQUIVALENT": 0,
+        "CONDITIONAL_EQUIVALENCE": 6,
+        "SCHOOL_SPECIFIC": 0,
+        "NAME_COLLISION": 10,
+        "PLACEMENT_CONFLICT": 23,
+        "PALACE_SCOPE_CONFLICT": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "namPhaiCastRulesUnchanged": true,
+      "b3DigestBefore": "05e2a1f295a61205cbd8a1ada64521830fc2fd888ce6b42574e299631ebf7525",
+      "b3DigestAfter": "05e2a1f295a61205cbd8a1ada64521830fc2fd888ce6b42574e299631ebf7525",
+      "zeroNamPhaiCastMutation": true,
+      "conditionalEquivalenceAutoPromoted": false,
+      "sampleConditionalCell": {
+        "cell": "thien_dieu:no_boc",
+        "disposition": "CONDITIONAL_EQUIVALENCE",
+        "autoEquivalentToNamPhai": false,
+        "releasableInV3": false
+      }
+    },
+    "wpqTemporalAudit": {
+      "verdict": "VERIFIED_8_CONTRACTS_AND_3_BOUNDARY_WITNESSES",
+      "contractCount": 8,
+      "specIds": [
+        "WPQ-01",
+        "WPQ-02",
+        "WPQ-03",
+        "WPQ-04",
+        "WPQ-05",
+        "WPQ-06",
+        "WPQ-07",
+        "WPQ-08"
+      ],
+      "silentSubstitutionAllFalse": true,
+      "leapDay15Rollover2023": {
+        "snapshot": {
+          "witnessId": "W25-E07-LEAP-DAY15-2023",
+          "input": {
+            "day": 5,
+            "month": 4,
+            "year": 2023,
+            "hour": 10,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Quý",
+          "branchName": "Mão",
+          "lunarDate": {
+            "lunarYear": 2023,
+            "lunarMonth": 2,
+            "lunarDay": 15,
+            "isLeapMonth": true
+          },
+          "menh": {
+            "branchId": 12,
+            "branchName": "Hợi"
+          },
+          "than": {
+            "branchId": 10,
+            "branchName": "Dậu",
+            "functionId": "phu_the"
+          },
+          "thanEvenOffsetFromMenh": 10,
+          "chartDigest": "7945da8a6c39d5a6498502a3d656f5191dd73bc20b0dee9baa131bbe2d35e956"
+        },
+        "ok": true,
+        "natalLunarMonth": 2,
+        "natalLunarDay": 15,
+        "b3AnSaoMonth": 3,
+        "classicalMajorLeapGateStatus": "SUPPORTED_WITH_CONVENTION",
+        "dauQuanBoundaryResolution": "UNRESOLVED",
+        "dauQuanBoundaryReason": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL",
+        "lifeEventPredictionsEmitted": 0
+      },
+      "leapDay10Conflict1995": {
+        "snapshot": {
+          "witnessId": "W25-E07-LEAP-DAY10-1995",
+          "input": {
+            "day": 3,
+            "month": 10,
+            "year": 1995,
+            "hour": 10,
+            "gender": 1
+          },
+          "timezone": "Asia/Ho_Chi_Minh",
+          "calendarConvention": "b3-vietnamese-utc7/v1",
+          "calendarCertainty": "COMPUTED",
+          "stemName": "Ất",
+          "branchName": "Hợi",
+          "lunarDate": {
+            "lunarYear": 1995,
+            "lunarMonth": 8,
+            "lunarDay": 10,
+            "isLeapMonth": true
+          },
+          "menh": {
+            "branchId": 5,
+            "branchName": "Thìn"
+          },
+          "than": {
+            "branchId": 3,
+            "branchName": "Dần",
+            "functionId": "phu_the"
+          },
+          "thanEvenOffsetFromMenh": 10,
+          "chartDigest": "6ea2f6e42a14d3b05263dc9b426776d8fd7fcc74966c9fd4dcc9a35646731d18"
+        },
+        "ok": true,
+        "natalLunarMonth": 8,
+        "natalLunarDay": 10,
+        "b3AnSaoMonth": 8,
+        "classicalMajorLeapGateStatus": "BLOCKED",
+        "classicalMajorLeapGateReason": "LEAP_MONTH_NATAL_CONVENTION_CONFLICT",
+        "iztroModernMajorBranch": "Dần"
+      },
+      "lunarYearBoundaryUncertain2117": {
+        "date": {
+          "day": 1,
+          "month": 2,
+          "year": 2117
+        },
+        "isB3LunarYearUncertain": true,
+        "b3Certainty": "BOUNDARY_UNCERTAIN",
+        "wpqAllOk": false,
+        "wpqAllStatus": "UNRESOLVED",
+        "wpqAllReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+        "dauQuanOk": false,
+        "dauQuanStatus": "UNRESOLVED",
+        "dauQuanReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN"
+      }
+    },
+    "proofReceiptSha256": "b68b901c02c05499da210eb19abf04f7248574f456725e4500308ffc5791b279"
+  },
+  "workstreamE08_E10_synthesisAndGoldenHandoff": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstreamId": "E08-E10",
+    "topic": "#1000 7-axis / 18-rule Controlled Synthesis audit, countervailing claim witnesses & non-duplicate golden handoff",
+    "controlledSynthesisAudit": {
+      "verdict": "VERIFIED_7_AXES_18_RULES_7_CATEGORIES",
+      "totalAxesCount": 7,
+      "totalRulesCount": 18,
+      "ruleImplementationStatusCounts": {
+        "IMPLEMENTED": 5,
+        "PARTIAL": 8,
+        "BLOCKED_BY_GATE": 5
+      },
+      "conclusionCategories7": [
+        "INDEPENDENTLY_SUPPORTED",
+        "COMPATIBLE",
+        "CONDITIONAL_INTERACTION",
+        "CONFLICTING_SCHOOL",
+        "CONTEXT_DEPENDENT_PRECEDENCE",
+        "UNRESOLVED_PRECEDENCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "contractConclusionCategoryCounts": {
+        "INDEPENDENTLY_SUPPORTED": 5,
+        "COMPATIBLE": 2,
+        "CONDITIONAL_INTERACTION": 4,
+        "CONFLICTING_SCHOOL": 3,
+        "CONTEXT_DEPENDENT_PRECEDENCE": 2,
+        "UNRESOLVED_PRECEDENCE": 1,
+        "INSUFFICIENT_EVIDENCE": 1
+      },
+      "computedConclusionCategoryCounts": {
+        "INDEPENDENTLY_SUPPORTED": 5,
+        "COMPATIBLE": 2,
+        "CONDITIONAL_INTERACTION": 2,
+        "CONFLICTING_SCHOOL": 3,
+        "CONTEXT_DEPENDENT_PRECEDENCE": 2,
+        "UNRESOLVED_PRECEDENCE": 1,
+        "INSUFFICIENT_EVIDENCE": 3
+      },
+      "epistemicStateCountsOnComputedNatal": {
+        "EVALUATED": 13,
+        "UNKNOWN": 4,
+        "NOT_EVALUATED": 1
+      },
+      "ruleInventory18": [
+        {
+          "ruleId": "R-AX01-01",
+          "axisId": "SYNTH-AX-01",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "COMPATIBLE",
+          "computedConclusionCategory": "COMPATIBLE",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-2"
+          ]
+        },
+        {
+          "ruleId": "R-AX01-02",
+          "axisId": "SYNTH-AX-01",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONFLICTING_SCHOOL",
+          "computedConclusionCategory": "CONFLICTING_SCHOOL",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-2",
+            "D-4"
+          ]
+        },
+        {
+          "ruleId": "R-AX01-03",
+          "axisId": "SYNTH-AX-01",
+          "implementationStatus": "IMPLEMENTED",
+          "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": []
+        },
+        {
+          "ruleId": "R-AX02-01",
+          "axisId": "SYNTH-AX-02",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "COMPATIBLE",
+          "computedConclusionCategory": "COMPATIBLE",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-5"
+          ]
+        },
+        {
+          "ruleId": "R-AX02-02",
+          "axisId": "SYNTH-AX-02",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONFLICTING_SCHOOL",
+          "computedConclusionCategory": "CONFLICTING_SCHOOL",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-3",
+            "D-4"
+          ]
+        },
+        {
+          "ruleId": "R-AX02-03",
+          "axisId": "SYNTH-AX-02",
+          "implementationStatus": "IMPLEMENTED",
+          "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": []
+        },
+        {
+          "ruleId": "R-AX03-01",
+          "axisId": "SYNTH-AX-03",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+          "computedConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-2"
+          ]
+        },
+        {
+          "ruleId": "R-AX03-02",
+          "axisId": "SYNTH-AX-03",
+          "implementationStatus": "BLOCKED_BY_GATE",
+          "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+          "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+          "epistemicState": "UNKNOWN",
+          "requiredGatingContracts": [
+            "D-2",
+            "D-4"
+          ]
+        },
+        {
+          "ruleId": "R-AX03-03",
+          "axisId": "SYNTH-AX-03",
+          "implementationStatus": "BLOCKED_BY_GATE",
+          "contractConclusionCategory": "UNRESOLVED_PRECEDENCE",
+          "computedConclusionCategory": "UNRESOLVED_PRECEDENCE",
+          "epistemicState": "UNKNOWN",
+          "requiredGatingContracts": [
+            "D-4"
+          ]
+        },
+        {
+          "ruleId": "R-AX04-01",
+          "axisId": "SYNTH-AX-04",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+          "computedConclusionCategory": "CONDITIONAL_INTERACTION",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-5"
+          ]
+        },
+        {
+          "ruleId": "R-AX04-02",
+          "axisId": "SYNTH-AX-04",
+          "implementationStatus": "IMPLEMENTED",
+          "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": []
+        },
+        {
+          "ruleId": "R-AX05-01",
+          "axisId": "SYNTH-AX-05",
+          "implementationStatus": "IMPLEMENTED",
+          "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": []
+        },
+        {
+          "ruleId": "R-AX05-02",
+          "axisId": "SYNTH-AX-05",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+          "computedConclusionCategory": "CONDITIONAL_INTERACTION",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-2"
+          ]
+        },
+        {
+          "ruleId": "R-AX06-01",
+          "axisId": "SYNTH-AX-06",
+          "implementationStatus": "BLOCKED_BY_GATE",
+          "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+          "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+          "epistemicState": "UNKNOWN",
+          "requiredGatingContracts": [
+            "D-1"
+          ]
+        },
+        {
+          "ruleId": "R-AX06-02",
+          "axisId": "SYNTH-AX-06",
+          "implementationStatus": "IMPLEMENTED",
+          "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": []
+        },
+        {
+          "ruleId": "R-AX07-01",
+          "axisId": "SYNTH-AX-07",
+          "implementationStatus": "PARTIAL",
+          "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+          "computedConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+          "epistemicState": "EVALUATED",
+          "requiredGatingContracts": [
+            "D-4"
+          ]
+        },
+        {
+          "ruleId": "R-AX07-02",
+          "axisId": "SYNTH-AX-07",
+          "implementationStatus": "BLOCKED_BY_GATE",
+          "contractConclusionCategory": "INSUFFICIENT_EVIDENCE",
+          "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+          "epistemicState": "UNKNOWN",
+          "requiredGatingContracts": [
+            "D-1",
+            "D-5",
+            "SP-01"
+          ]
+        },
+        {
+          "ruleId": "R-AX07-03",
+          "axisId": "SYNTH-AX-07",
+          "implementationStatus": "BLOCKED_BY_GATE",
+          "contractConclusionCategory": "CONFLICTING_SCHOOL",
+          "computedConclusionCategory": "CONFLICTING_SCHOOL",
+          "epistemicState": "NOT_EVALUATED",
+          "requiredGatingContracts": [
+            "D-3",
+            "D-4"
+          ]
+        }
+      ],
+      "targetedWitnesses": {
+        "vcdNonBorrowingWitness": {
+          "snapshot": {
+            "witnessId": "W25-E08-VCD-SYNTH",
+            "input": {
+              "day": 2,
+              "month": 1,
+              "year": 1984,
+              "hour": 10,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Quý",
+            "branchName": "Hợi",
+            "lunarDate": {
+              "lunarYear": 1983,
+              "lunarMonth": 11,
+              "lunarDay": 30,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 8,
+              "branchName": "Mùi"
+            },
+            "than": {
+              "branchId": 6,
+              "branchName": "Tị",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "e28d88930a82cd571e964e2470a4107d12037992c866beff4f67682cbc7cd9a7"
+          },
+          "isMenhVcd": true,
+          "vcdOppositeStarsBorrowedIntoMenh": false,
+          "explicitBorrowRequestCategory": "INSUFFICIENT_EVIDENCE",
+          "explicitBorrowRequestReason": "D5_NOT_ADOPTED"
+        },
+        "nonNatalPeriodGateWitness": {
+          "periodScope": "DAI_HAN",
+          "epistemicStateCounts": {
+            "EVALUATED": 0,
+            "UNKNOWN": 0,
+            "NOT_EVALUATED": 18
+          }
+        },
+        "uncertainCalendar2117Witness": {
+          "calendarReasonCode": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+          "epistemicStateCounts": {
+            "EVALUATED": 0,
+            "UNKNOWN": 18,
+            "NOT_EVALUATED": 0
+          }
+        },
+        "sharedStarNonCollapseProof": {
+          "sharedStarId": "thai_am",
+          "inputClaimCount": 5,
+          "uniqueClaimCount": 4,
+          "duplicateReferencesCollapsed": 1,
+          "claimsDigestSha256": "2241a8375ceb29bb7f38ec66173d6774f4cb5410bdd39a37be2650897326b8db",
+          "preservedIdentities": [
+            {
+              "source": "W1_TONGYUAN_H",
+              "star": "thai_am",
+              "condition": "HOST_AT_HOI",
+              "anchor": "menh@HOST",
+              "profile": "TRUNG_CHAU_VUONG_DINH_CHI",
+              "period": "NATAL"
+            },
+            {
+              "source": "W1_TONGYUAN_H",
+              "star": "thai_am",
+              "condition": "HOST_AT_HOI",
+              "anchor": "menh@HOST",
+              "profile": "NAM_PHAI_QUANSHU",
+              "period": "DAI_HAN"
+            },
+            {
+              "source": "W1_TONGYUAN_H",
+              "star": "thai_am",
+              "condition": "HOST_AT_HOI",
+              "anchor": "menh@HOST",
+              "profile": "NAM_PHAI_QUANSHU",
+              "period": "NATAL"
+            },
+            {
+              "source": "W1_TONGYUAN_H",
+              "star": "thai_am",
+              "condition": "BREAKER_KHONG_KIEP",
+              "anchor": "menh@HOST",
+              "profile": "NAM_PHAI_QUANSHU",
+              "period": "NATAL"
+            }
+          ]
+        }
+      }
+    },
+    "goldenCorpusAndHandoff": {
+      "committedGoldenCorpus": {
+        "ok": true,
+        "totalEntriesEvaluated": 106,
+        "passedEntriesCount": 106,
+        "failedEntriesCount": 0,
+        "corpusDigest": "298663eaa6535fa61650eea897dced3e63237fce80bf21ed747c3e763c8027ad"
+      },
+      "wave24RepresentativeCount": 15,
+      "wave25CompactNonDuplicateAdditions10": [
+        {
+          "corpusEntryId": "W25-GC-01",
+          "role": "combo_22_d3_bypass_witness",
+          "expectedEngineProbe": "A3-SPEC-WM22-07 AST[0] MATCH while D-3 closed (defect witness)",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-01",
+            "input": {
+              "day": 14,
+              "month": 3,
+              "year": 1975,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Ất",
+            "branchName": "Mão",
+            "lunarDate": {
+              "lunarYear": 1975,
+              "lunarMonth": 2,
+              "lunarDay": 2,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 5,
+              "branchName": "Thìn"
+            },
+            "than": {
+              "branchId": 3,
+              "branchName": "Dần",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "266502bc875ff5c47ae5a5a2a81efdcf88d4f317bb0a0e010a3c6dd337b5a7d0"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-02",
+          "role": "combo_46_trine_only_parity",
+          "expectedEngineProbe": "WF16-07 PHA_CACH & targetOnlyDivergesFromTptc=true",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-02",
+            "input": {
+              "day": 15,
+              "month": 8,
+              "year": 1971,
+              "hour": 4,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Tân",
+            "branchName": "Hợi",
+            "lunarDate": {
+              "lunarYear": 1971,
+              "lunarMonth": 6,
+              "lunarDay": 25,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 6,
+              "branchName": "Tị"
+            },
+            "than": {
+              "branchId": 10,
+              "branchName": "Dậu",
+              "functionId": "quan_loc"
+            },
+            "thanEvenOffsetFromMenh": 4,
+            "chartDigest": "0f120c513dc4526138a3d08b608958a036ea1d8075089bfa0e213135e699875a"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-03",
+          "role": "combo_46_opposite_trine_parity",
+          "expectedEngineProbe": "WF16-07 PHA_CACH & OPPOSITE_AND_TRINE",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-03",
+            "input": {
+              "day": 15,
+              "month": 5,
+              "year": 1972,
+              "hour": 4,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Nhâm",
+            "branchName": "Tí",
+            "lunarDate": {
+              "lunarYear": 1972,
+              "lunarMonth": 4,
+              "lunarDay": 3,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 4,
+              "branchName": "Mão"
+            },
+            "than": {
+              "branchId": 8,
+              "branchName": "Mùi",
+              "functionId": "quan_loc"
+            },
+            "thanEvenOffsetFromMenh": 4,
+            "chartDigest": "2f74d809dfed174f584582ba12b5d2818f6d55799b604da9220166004613a05c"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-04",
+          "role": "combo_41b_thanh_cach_split",
+          "expectedEngineProbe": "combo_41b THANH_CACH vs combo_41a KHONG_THANH_CACH",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-04",
+            "input": {
+              "day": 12,
+              "month": 5,
+              "year": 1976,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Bính",
+            "branchName": "Thìn",
+            "lunarDate": {
+              "lunarYear": 1976,
+              "lunarMonth": 4,
+              "lunarDay": 14,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 7,
+              "branchName": "Ngọ"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "01e2a81ed2073e3cbe83eb3fd4b92d4cf42a30e90a4d68efae5d0dd7cb65ab47"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-05",
+          "role": "combo_41b_conditional_divergence",
+          "expectedEngineProbe": "legacy WF16-05 DAC_CACH vs combo_41b PHA_CACH_CONDITIONAL",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-05",
+            "input": {
+              "day": 12,
+              "month": 5,
+              "year": 1978,
+              "hour": 22,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Mậu",
+            "branchName": "Ngọ",
+            "lunarDate": {
+              "lunarYear": 1978,
+              "lunarMonth": 4,
+              "lunarDay": 6,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 7,
+              "branchName": "Ngọ"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "e6019859b87a00c3747d7d4e903a4690a468356730aa9552321b30b4a5182ecb"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-06",
+          "role": "combo_10_non_td_hoa_ky_excluded",
+          "expectedEngineProbe": "nonThaiDuongHoaKyExcluded=true under sourceStarId=thai_duong",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-06",
+            "input": {
+              "day": 15,
+              "month": 8,
+              "year": 1985,
+              "hour": 8,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Ất",
+            "branchName": "Sửu",
+            "lunarDate": {
+              "lunarYear": 1985,
+              "lunarMonth": 6,
+              "lunarDay": 29,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 4,
+              "branchName": "Mão"
+            },
+            "than": {
+              "branchId": 12,
+              "branchName": "Hợi",
+              "functionId": "tai_bach"
+            },
+            "thanEvenOffsetFromMenh": 8,
+            "chartDigest": "5a2040c12b18575f9160f01f688b9661bc834032b81e62bf007a0f0a74013ef9"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-07",
+          "role": "combo_01_cuu_giai_coexistence",
+          "expectedEngineProbe": "combo_01 CUU_GIAI_RESTORED with bothKept=true under probeToken",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-07",
+            "input": {
+              "day": 2,
+              "month": 5,
+              "year": 1974,
+              "hour": 6,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Giáp",
+            "branchName": "Dần",
+            "lunarDate": {
+              "lunarYear": 1974,
+              "lunarMonth": 4,
+              "lunarDay": 11,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 3,
+              "branchName": "Dần"
+            },
+            "than": {
+              "branchId": 9,
+              "branchName": "Thân",
+              "functionId": "thien_di"
+            },
+            "thanEvenOffsetFromMenh": 6,
+            "chartDigest": "ec384a43babb774ce4bf1c5a2510d39b7d3cd929ad5c16dfee74a2e598d983a5"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-08",
+          "role": "wpq08_leap_day15_rollover_2020",
+          "expectedEngineProbe": "leap month 4 day 15 -> b3AnSaoMonth=5 SUPPORTED_WITH_CONVENTION",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-08",
+            "input": {
+              "day": 6,
+              "month": 6,
+              "year": 2020,
+              "hour": 10,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Canh",
+            "branchName": "Tí",
+            "lunarDate": {
+              "lunarYear": 2020,
+              "lunarMonth": 4,
+              "lunarDay": 15,
+              "isLeapMonth": true
+            },
+            "menh": {
+              "branchId": 2,
+              "branchName": "Sửu"
+            },
+            "than": {
+              "branchId": 12,
+              "branchName": "Hợi",
+              "functionId": "phu_the"
+            },
+            "thanEvenOffsetFromMenh": 10,
+            "chartDigest": "7b06d47a9c9fc287cc405514ad970420687ab6f9b22ed85d1f90e7f5aebe7955"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-09",
+          "role": "combo_03_target_hoa_ky_breaker",
+          "expectedEngineProbe": "combo_03 PHA_CACH_BROKEN samePalaceTarget=MATCH",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-09",
+            "input": {
+              "day": 12,
+              "month": 3,
+              "year": 1975,
+              "hour": 8,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Ất",
+            "branchName": "Mão",
+            "lunarDate": {
+              "lunarYear": 1975,
+              "lunarMonth": 1,
+              "lunarDay": 30,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 11,
+              "branchName": "Tuất"
+            },
+            "than": {
+              "branchId": 7,
+              "branchName": "Ngọ",
+              "functionId": "tai_bach"
+            },
+            "thanEvenOffsetFromMenh": 8,
+            "chartDigest": "376f2f3fd8aef47b02671fc9b38e0dc7d4f2475eba61d08c8ed9405ebb6698e7"
+          }
+        },
+        {
+          "corpusEntryId": "W25-GC-10",
+          "role": "combo_03_xuong_khuc_stabilizer",
+          "expectedEngineProbe": "combo_03 THANH_CACH stabilizerActive=true",
+          "liveSnapshot": {
+            "witnessId": "W25-GC-10",
+            "input": {
+              "day": 23,
+              "month": 1,
+              "year": 1974,
+              "hour": 4,
+              "gender": 1
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "calendarConvention": "b3-vietnamese-utc7/v1",
+            "calendarCertainty": "COMPUTED",
+            "stemName": "Giáp",
+            "branchName": "Dần",
+            "lunarDate": {
+              "lunarYear": 1974,
+              "lunarMonth": 1,
+              "lunarDay": 1,
+              "isLeapMonth": false
+            },
+            "menh": {
+              "branchId": 1,
+              "branchName": "Tí"
+            },
+            "than": {
+              "branchId": 5,
+              "branchName": "Thìn",
+              "functionId": "quan_loc"
+            },
+            "thanEvenOffsetFromMenh": 4,
+            "chartDigest": "0d6e57df1c2985d0d11f35eac45ca39e623c81dc917cf27527a13a55d0065f4f"
+          }
+        }
+      ],
+      "anti1TestFixturesAndCommandsHandoff": {
+        "proposedTestFixturesCategory": "Property/invariant or adversarial fixture",
+        "proposedTestFixturesNote": "anti2Wave25Anti3Validation.test.mjs: Property/invariant or adversarial fixture: Independent Anti 2 Wave 25 Workstream E validation of Anti 3 Wave 24 engines (#1004/#1003/#1000/#1005): combo_22 D-3 bypass trace, combo_46 parity/budget checks, combo_01 Hoa/Linh breaker omission, 63-formation disposition, 400/381/19 Tu Hoa & 21/40 Kham Thien, 44 Wanli 1607, WPQ-01..08 boundaries, 7-axis/18-rule synthesis, and 10 non-duplicate live golden entries; zero runtime/release authority.",
+        "verificationCommands": [
+          "node docs/engineering/release-preparation/advanced-wave25-anti3-validation/verify.mjs --check --strict-pr-scope",
+          "node --test backend/test/anti2Wave25Anti3Validation.test.mjs",
+          "node scripts/check-doc-links.mjs"
+        ]
+      }
+    },
+    "proofReceiptSha256": "01f6e08863acc9960a16bac291f0361cd2c1ea5582ff46928162fdd0ef2bc832"
+  },
+  "packageSha256": "ec57484d6d50297ed74cd6f23a9bc9af29b44de48250fc950282f4ab1270165e"
+}
