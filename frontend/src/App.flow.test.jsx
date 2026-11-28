@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
-vi.mock('./components/TuViChart', () => ({ default: ({ userInfo }) => <div data-testid="rendered-chart">{userInfo.name} {userInfo.day}/{userInfo.month}/{userInfo.year}</div> }));
+vi.mock('./components/TuViChart', () => ({ default: ({ userInfo, lunarInfo }) => <div data-testid="rendered-chart" data-marker={lunarInfo?.marker}>{userInfo.name} {userInfo.day}/{userInfo.month}/{userInfo.year}</div> }));
 vi.mock('./components/CachCucPanel', () => ({ default: () => null }));
 vi.mock('./components/StructuredAnalysis', () => ({ default: () => null }));
 vi.mock('./components/ChartActions', () => ({ default: () => null }));
@@ -132,6 +132,7 @@ describe('birth input and result flow', () => {
     let fail;
     fetch.mockImplementationOnce(() => new Promise(resolve => { fail = resolve; }));
     start('/la-so?name=An&day=31&month=1&year=1960&hour=23&gender=-1');
+    await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
     fillDate(1, 2, 1960);
     fail({ ok: false, status: 503, json: async () => ({ error: '<html>PRIVATE</html>' }) });
     expect(await screen.findByRole('alert')).toHaveTextContent('Chưa tải được thông tin');
@@ -275,6 +276,32 @@ describe('birth input and result flow', () => {
     if (outcome === 'success') await screen.findByTestId('rendered-chart');
     else await screen.findByRole('alert');
     expect(navigation).toHaveFocus();
+  });
+  it('shows the latest committed summary and ignores old responses across A→B→A', async () => {
+    const pending = [];
+    fetch.mockImplementation(() => new Promise(resolve => pending.push(resolve)));
+    function NavigateCharts() {
+      const navigate = useNavigate();
+      return <><button onClick={() => navigate('/la-so?day=1&month=1&year=1990&hour=1&gender=1')}>Chart A</button><button onClick={() => navigate('/la-so?day=2&month=1&year=1990&hour=1&gender=1')}>Chart B</button><App /></>;
+    }
+    render(<MemoryRouter initialEntries={['/la-so?day=1&month=1&year=1990&hour=1&gender=1']}><NavigateCharts /></MemoryRouter>);
+    await waitFor(() => expect(pending).toHaveLength(1));
+    await userEvent.click(screen.getByRole('button', { name: 'Chart B' }));
+    await waitFor(() => expect(pending).toHaveLength(2));
+    expect(document.querySelector('#birth-details > details > summary')).toHaveTextContent('2/1/1990');
+    await userEvent.click(screen.getByRole('button', { name: 'Chart A' }));
+    await waitFor(() => expect(pending).toHaveLength(3));
+    expect(document.querySelector('#birth-details > details > summary')).toHaveTextContent('1/1/1990');
+    await act(async () => {
+      pending[1]({ ok: true, json: async () => ({ lunarInfo: { marker: 'old-B' }, tuviInfo: {} }) });
+      pending[0]({ ok: true, json: async () => ({ lunarInfo: { marker: 'old-A' }, tuviInfo: {} }) });
+    });
+    expect(screen.queryByTestId('rendered-chart')).not.toBeInTheDocument();
+    await act(async () => {
+      pending[2]({ ok: true, json: async () => ({ lunarInfo: { marker: 'fresh-A' }, tuviInfo: {} }) });
+    });
+    expect(await screen.findByTestId('rendered-chart')).toHaveTextContent('1/1/1990');
+    expect(screen.getByTestId('rendered-chart')).toHaveAttribute('data-marker', 'fresh-A');
   });
   it('keeps loading/error/retry recoverable without retaining a previous chart', async () => {
     fetch.mockResolvedValueOnce({ ok: false, json: async () => ({ error: 'Service unavailable' }) });
