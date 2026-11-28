@@ -53,12 +53,9 @@ export default function NumerologyPage() {
   const sameInput = request.input && JSON.stringify(request.input) === JSON.stringify(currentPayload);
   useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); }, []);
   useEffect(() => {
-    const previousTitle = document.title;
     const previousLang = document.documentElement.lang;
-    document.title = 'Thần số học · Chiêm nghiệm';
     document.documentElement.lang = 'vi';
     return () => {
-      document.title = previousTitle;
       document.documentElement.lang = previousLang;
     };
   }, []);

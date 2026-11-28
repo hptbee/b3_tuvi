@@ -5,7 +5,7 @@
 // - modal dialog open/close/Escape/focus: components/TuViChart.test.jsx; print control by keyboard: e2e/chart.spec.js
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 vi.mock('./tuvi/useContextualInterpretations', () => ({ default: () => ({}) }));
@@ -22,6 +22,64 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const start = path => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
 describe('keyboard: app shell', () => {
+  it('updates the page title on navigation and history without exposing birth details', async () => {
+    const user = userEvent.setup();
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    function Navigation() {
+      const navigate = useNavigate();
+      return <><button onClick={() => navigate('/than-so-hoc')}>Numbers route</button>
+        <button onClick={() => navigate('/la-so?name=Private&day=15&month=6&year=1990&hour=8&gender=1')}>Chart route</button>
+        <button onClick={() => navigate(-1)}>History back</button><App /></>;
+    }
+    render(<MemoryRouter initialEntries={['/kien-thuc']}><Navigation /></MemoryRouter>);
+    expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm');
+    await user.click(screen.getByRole('button', { name: 'Numbers route' }));
+    expect(document.title).toBe('Thần số học · Chiêm nghiệm');
+    await user.click(screen.getByRole('button', { name: 'Chart route' }));
+    expect(document.title).toBe('Lá số Tử Vi · Chiêm nghiệm');
+    expect(document.title).not.toMatch(/Private|1990/);
+    await user.click(screen.getByRole('button', { name: 'History back' }));
+    expect(document.title).toBe('Thần số học · Chiêm nghiệm');
+    await user.click(screen.getByRole('button', { name: 'History back' }));
+    expect(document.title).toBe('Hiểu cách đọc kết quả · Chiêm nghiệm');
+    scrollTo.mockRestore();
+  });
+
+  it.each([
+    ['/', 'Chiêm nghiệm'],
+    ['/luan-giai', 'Trạng thái luận giải · Chiêm nghiệm'],
+    ['/tai-lieu', 'Nguồn để đối chiếu · Chiêm nghiệm'],
+    ['/TAI-LIEU/', 'Nguồn để đối chiếu · Chiêm nghiệm'],
+    ['/LA-SO/', 'Lá số Tử Vi · Chiêm nghiệm'],
+    ['/%6Ca%2Dso', 'Lá số Tử Vi · Chiêm nghiệm'],
+    ['/than-so-hoc/', 'Thần số học · Chiêm nghiệm'],
+    ['/lien-he', 'Góp ý cho dự án · Chiêm nghiệm'],
+    ['/unknown-secret', 'Trang chưa có nội dung · Chiêm nghiệm'],
+  ])('sets the title for %s', (path, title) => {
+    start(path);
+    expect(document.title).toBe(title);
+  });
+
+  it.each(['/LA-SO/', '/%6Ca-so', '/la%2Dso'])('handles equivalent chart route %s securely', async path => {
+    start(`${path}?day=15&month=6&year=1990&hour=8&gender=1`);
+    await screen.findByTestId('rendered-chart');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  });
+
+  it.each(['/THAN-SO-HOC/', '/%74han-so-hoc'])('keeps the numerology theme on %s', path => {
+    const numbers = start(path);
+    expect(numbers.container.querySelector('.app-container')).toHaveClass('theme-numbers');
+  });
+
+  it('treats an invalidly encoded path as unavailable without requesting a chart', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    start('/la%2Dso%ZZ?day=15&month=6&year=1990&hour=8&gender=1');
+    expect(document.title).toBe('Trang chưa có nội dung · Chiêm nghiệm');
+    expect(screen.getByRole('heading', { name: 'Trang chưa có nội dung' })).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
   it('Tab order starts at the skip link, then brand, then the four section links in reading order, then the CTA', async () => {
     const user = userEvent.setup();
     start('/kien-thuc');

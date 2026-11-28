@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Routes, Route, Link, NavLink, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
+import { Routes, Route, Link, NavLink, useLocation, useMatch, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import './App.css';
 import './Landing.css';
 import './TuViExperience.css';
@@ -56,6 +56,15 @@ function honorBirthFragment(hash, submitted) {
 function canFocusResult(hash, submitted, routeHeading) {
   return !honorBirthFragment(hash, submitted) && (document.activeElement === document.body || document.activeElement === routeHeading || document.activeElement?.matches('button[type=submit]'));
 }
+const PAGE_TITLES = {
+  '/': 'Chiêm nghiệm',
+  '/la-so': 'Lá số Tử Vi · Chiêm nghiệm',
+  '/than-so-hoc': 'Thần số học · Chiêm nghiệm',
+  '/luan-giai': 'Trạng thái luận giải · Chiêm nghiệm',
+  '/kien-thuc': 'Hiểu cách đọc kết quả · Chiêm nghiệm',
+  '/tai-lieu': 'Nguồn để đối chiếu · Chiêm nghiệm',
+  '/lien-he': 'Góp ý cho dự án · Chiêm nghiệm',
+};
 function App() {
   const [params, setParams] = useSearchParams();
   const [draft, setDraft] = useState(() => ({ query: params.toString(), input: readInput(params) }));
@@ -72,6 +81,20 @@ function App() {
   const focusedRequest = useRef('');
   const navigate = useNavigate();
   const location = useLocation();
+  // Use the same decoded, case-insensitive route matching as the rendered routes.
+  const homeMatch = useMatch('/');
+  const chartMatch = useMatch('/la-so');
+  const numerologyMatch = useMatch('/than-so-hoc');
+  const readingsMatch = useMatch('/luan-giai');
+  const knowledgeMatch = useMatch('/kien-thuc');
+  const sourcesMatch = useMatch('/tai-lieu');
+  const contactMatch = useMatch('/lien-he');
+  const normalizedPath = chartMatch ? '/la-so' : numerologyMatch ? '/than-so-hoc'
+    : readingsMatch ? '/luan-giai' : knowledgeMatch ? '/kien-thuc'
+      : sourcesMatch ? '/tai-lieu' : contactMatch ? '/lien-he' : homeMatch ? '/' : '';
+  useLayoutEffect(() => {
+    document.title = PAGE_TITLES[normalizedPath] ?? 'Trang chưa có nội dung · Chiêm nghiệm';
+  }, [normalizedPath]);
   const fragment = useRef(location.hash);
   useLayoutEffect(() => { fragment.current = location.hash; birthFragmentSubmitted.current = false; }, [location.hash]);
   const navigationType = useNavigationType();
@@ -84,9 +107,9 @@ function App() {
     if (!changed || !location.hash || (previous && navigationType !== 'PUSH')) return;
     const id = fragmentId(location.hash);
     if (!id) return;
-    if (location.pathname === '/la-so' && id === 'birth-details' && birthDetails.current) birthDetails.current.open = true;
+    if (normalizedPath === '/la-so' && id === 'birth-details' && birthDetails.current) birthDetails.current.open = true;
     document.getElementById(id)?.scrollIntoView();
-  }, [location.pathname, location.hash, navigationType]);
+  }, [location.pathname, location.hash, navigationType, normalizedPath]);
   useLayoutEffect(() => {
     const changed = previousPath.current !== location.pathname;
     previousPath.current = location.pathname;
@@ -98,8 +121,8 @@ function App() {
     window.scrollTo(0, 0);
     heading.focus({ preventScroll: true });
   }, [location.pathname, location.hash, navigationType]);
-  const isNumerology = location.pathname === '/than-so-hoc';
-  const onChartPage = location.pathname === '/la-so';
+  const isNumerology = normalizedPath === '/than-so-hoc';
+  const onChartPage = normalizedPath === '/la-so';
   useEffect(() => {
     let robots = document.querySelector('meta[name="robots"]');
     if (!robots) {
