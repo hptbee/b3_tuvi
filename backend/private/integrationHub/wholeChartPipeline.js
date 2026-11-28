@@ -2850,7 +2850,7 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         includeControlledSynthesisAxes
         && controlledSynthesisDiagnostic?.ok === true
         && isPlainRecord(controlledSynthesisDiagnostic.layer4ControlledSynthesis?.contractSynthesisAxes)
-        && (!carriers.hasV3Runtime || carriers.v3Runtime !== null)
+        && (!carriers.hasV3Runtime || carriers.v3Runtime != null)
     );
     const controlledSynthesisAxes = includeControlledSynthesisAxes
         ? (canReuseDiagAxes

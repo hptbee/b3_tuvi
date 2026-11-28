@@ -71,19 +71,19 @@
         "nonGatingObservationalBenchmark": true,
         "defaultOffSummary": {
           "chartCount": 7,
-          "totalMs": 1117.233,
-          "avgMsPerChart": 159.605,
-          "minMs": 145.476,
-          "maxMs": 227.856
+          "totalMs": 1023.579,
+          "avgMsPerChart": 146.226,
+          "minMs": 140.528,
+          "maxMs": 162.056
         },
         "allOptInSummary": {
           "chartCount": 7,
-          "totalMs": 2740.299,
-          "avgMsPerChart": 391.471,
-          "minMs": 323.594,
-          "maxMs": 643.144
+          "totalMs": 2794.016,
+          "avgMsPerChart": 399.145,
+          "minMs": 335.195,
+          "maxMs": 627.48
         },
-        "heapDeltaBytesObserved": -310663776,
+        "heapDeltaBytesObserved": -297746096,
         "environment": {
           "nodeVersion": "v22.23.2",
           "platform": "win32",
@@ -158,8 +158,8 @@
         "recomputedWave12ReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
         "committedWave12SoftwareLfSha256": null,
         "recomputedWave12SoftwareLfSha256": null,
-        "reason": "fingerprint.js hashes all backend/src/** and frontend/src/** files into software.lfSha256; Anti 1 PR #1013 modified backend/src/knowledge/semantics/autonomousAuthority/{adapters,auditChain,executor}.js while intentionally deferring m6m7-consistency-report.v1.json regeneration.",
-        "unmodifiedGovernanceBoundary": "m6m7-consistency-report.v1.json and TEST_FIXTURES.md stay untouched in this Anti 3 integration branch."
+        "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
+        "unmodifiedGovernanceBoundary": "m6m7-consistency-report.v1.json, runTests.mjs, and TEST_FIXTURES.md stay untouched in this Anti 3 integration branch."
       },
       "passed": true
     },
@@ -239,7 +239,7 @@
         {
           "file": "backend/private/integrationHub/m6EvidenceBridge.js",
           "passed": true,
-          "lineCount": 3260,
+          "lineCount": 3296,
           "under4500Lines": true
         },
         {
@@ -251,7 +251,7 @@
         {
           "file": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
           "passed": true,
-          "lineCount": 302,
+          "lineCount": 349,
           "under4500Lines": true
         },
         {
@@ -263,7 +263,7 @@
         {
           "file": "docs/engineering/research-wave25/integration-and-readiness/ANTI1_TEST_REGISTRATION_HANDOFF.md",
           "passed": true,
-          "lineCount": 64,
+          "lineCount": 63,
           "under4500Lines": true
         },
         {
@@ -282,5 +282,5 @@
       "passed": true
     }
   },
-  "artifactSha256": "609116abf659d839897f466737f8824cdff9f8ea753b56016ee8b795b7741c6c"
+  "artifactSha256": "786738ed1f91247a21b473328fb216a67e352b35de67c86da59c22ad282c597b"
 }

@@ -395,8 +395,8 @@ export async function buildWave25IntegrationAndReadinessArtifact({
         recomputedWave12ReportDigest: recomputedWave12.reportDigest,
         committedWave12SoftwareLfSha256: committedWave12.software?.lfSha256 ?? null,
         recomputedWave12SoftwareLfSha256: recomputedWave12.software?.lfSha256 ?? null,
-        reason: 'fingerprint.js hashes all backend/src/** and frontend/src/** files into software.lfSha256; Anti 1 PR #1013 modified backend/src/knowledge/semantics/autonomousAuthority/{adapters,auditChain,executor}.js while intentionally deferring m6m7-consistency-report.v1.json regeneration.',
-        unmodifiedGovernanceBoundary: 'm6m7-consistency-report.v1.json and TEST_FIXTURES.md stay untouched in this Anti 3 integration branch.',
+        reason: 'fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...',
+        unmodifiedGovernanceBoundary: 'm6m7-consistency-report.v1.json, runTests.mjs, and TEST_FIXTURES.md stay untouched in this Anti 3 integration branch.',
     };
 
     // ---- G03: M6/M7 Consistency Audit (0/0/0 Gaps) ----

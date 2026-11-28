@@ -2736,18 +2736,25 @@ function hasValidReleasedSynthesisShape(syn) {
     if (!isPlainRecord(syn) || syn.ok !== true || syn.schema !== RELEASED_SYNTHESIS_SCHEMA) {
         return false;
     }
+    if (syn.evidenceUnits !== undefined && (!Array.isArray(syn.evidenceUnits) || !syn.evidenceUnits.every(isPlainRecord))) {
+        return false;
+    }
     const wc = syn.wholeChart;
     if (
         !isPlainRecord(wc)
         || !Array.isArray(wc.evidenceIndex)
+        || !wc.evidenceIndex.every(isPlainRecord)
         || !isPlainRecord(wc.menhThanCuc)
         || !isPlainRecord(wc.phucTaiQuanLinkage)
         || !Array.isArray(wc.phucTaiQuanLinkage.palaces)
+        || !wc.phucTaiQuanLinkage.palaces.every(isPlainRecord)
         || !isPlainRecord(wc.phucTaiQuanLinkage.geometry)
         || !isPlainRecord(wc.formationLinkage)
         || !Array.isArray(wc.formationLinkage.items)
+        || !wc.formationLinkage.items.every(isPlainRecord)
         || !isPlainRecord(wc.formationLinkage.d2Authority)
         || !Array.isArray(wc.countervailingGroups)
+        || !wc.countervailingGroups.every(isPlainRecord)
         || !isPlainRecord(wc.attributionSummary)
         || wc.temporalReadiness === undefined
         || wc.limitations === undefined
@@ -2768,11 +2775,40 @@ function hasValidReleasedSynthesisShape(syn) {
             || !isPlainRecord(p.structure.satGiai)
             || !Array.isArray(p.structure.tuHoa)
             || !Array.isArray(p.gaps)
+            || !p.gaps.every(isPlainRecord)
             || !isPlainRecord(p.groups)
             || !Array.isArray(p.groups.unresolved)
+            || !p.groups.unresolved.every(isPlainRecord)
+            || (p.groups.countervailing !== undefined && !Array.isArray(p.groups.countervailing))
+            || (p.formationLinks !== undefined && !Array.isArray(p.formationLinks))
             || !isPlainRecord(p.tamPhuongTuChinhLinkage)
             || !isPlainRecord(p.tamPhuongTuChinhLinkage.geometry)
+            || (
+                p.tamPhuongTuChinhLinkage.geometry.giap !== undefined
+                && (
+                    !Array.isArray(p.tamPhuongTuChinhLinkage.geometry.giap)
+                    || !p.tamPhuongTuChinhLinkage.geometry.giap.every((g) => typeof g === 'string')
+                )
+            )
+            || (
+                p.tamPhuongTuChinhLinkage.countervailingPolarity !== undefined
+                && (
+                    !isPlainRecord(p.tamPhuongTuChinhLinkage.countervailingPolarity)
+                    || (
+                        p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs !== undefined
+                        && (
+                            !Array.isArray(p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs)
+                            || !p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs.every(isPlainRecord)
+                        )
+                    )
+                    || (
+                        p.tamPhuongTuChinhLinkage.countervailingPolarity.polaritiesPresent !== undefined
+                        && !Array.isArray(p.tamPhuongTuChinhLinkage.countervailingPolarity.polaritiesPresent)
+                    )
+                )
+            )
             || !Array.isArray(p.evidence)
+            || !p.evidence.every(isPlainRecord)
         ) {
             return false;
         }

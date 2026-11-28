@@ -95,6 +95,36 @@ describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & R
             assert.equal(refused.interpretationAllowed, false);
         }
 
+        // Semi-valid releasedSynthesis payloads with malformed array elements or nested fields fail closed cleanly
+        const baseBridge = integrationHub.buildM6EvidenceBridgeSync(SAMPLE_BIRTH);
+        assert.equal(baseBridge.ok, true);
+        const validSyn = baseBridge.releasedEditorialEnvelope.releasedSynthesis;
+        const mutators = [
+            (s) => { s.evidenceUnits = 'not-an-array'; },
+            (s) => { s.evidenceUnits = [null]; },
+            (s) => { s.wholeChart.evidenceIndex = ['bad-element']; },
+            (s) => { s.wholeChart.phucTaiQuanLinkage.palaces = [123]; },
+            (s) => { s.wholeChart.formationLinkage.items = [null]; },
+            (s) => { s.wholeChart.countervailingGroups = ['bad-group']; },
+            (s) => { s.palaces[0].gaps = ['bad-gap']; },
+            (s) => { s.palaces[0].groups.unresolved = [null]; },
+            (s) => { s.palaces[0].evidence = [42]; },
+            (s) => { s.palaces[0].tamPhuongTuChinhLinkage.geometry.giap = 'menh'; },
+            (s) => { s.palaces[0].tamPhuongTuChinhLinkage.geometry.giap = [123]; },
+            (s) => { s.palaces[0].tamPhuongTuChinhLinkage.countervailingPolarity = { countervailingPairs: 'bad' }; },
+            (s) => { s.palaces[0].tamPhuongTuChinhLinkage.countervailingPolarity = { countervailingPairs: [null] }; },
+            (s) => { s.palaces[0].tamPhuongTuChinhLinkage.countervailingPolarity = { polaritiesPresent: 123 }; },
+        ];
+        for (const mutate of mutators) {
+            const crafted = structuredClone(validSyn);
+            mutate(crafted);
+            const refused = integrationHub.buildM6EvidenceBridgeSync(SAMPLE_BIRTH, { releasedSynthesis: crafted });
+            assert.equal(refused.ok, false);
+            assert.equal(refused.reasonCode, 'RELEASED_SYNTHESIS_ISOLATION_FAILED');
+            assert.equal(refused.publication, 'WITHHELD');
+            assert.equal(refused.interpretationAllowed, false);
+        }
+
         // wholeChartPipeline: default-off bit-identical; non-boolean opt-in fail-closed; diag+axes single evaluation parity
         const defA = integrationHub.evaluateWholeChartPipeline(SAMPLE_BIRTH, { viewDate: SAMPLE_VIEW_DATE });
         const defFalse = integrationHub.evaluateWholeChartPipeline(SAMPLE_BIRTH, {
@@ -140,6 +170,23 @@ describe('Anti 3 Wave 25 Cohort 4 — Integration Hardening, Cache Lifecycle & R
         );
         assert.equal(
             isDeepStrictEqual(both.layers.layer4.controlledSynthesisAxes, axesOnly.layers.layer4.controlledSynthesisAxes),
+            true
+        );
+
+        const axesUndef = integrationHub.evaluateWholeChartPipeline(SAMPLE_BIRTH, {
+            viewDate: SAMPLE_VIEW_DATE,
+            v3Runtime: undefined,
+            includeControlledSynthesisAxes: true,
+        });
+        const bothUndef = integrationHub.evaluateWholeChartPipeline(SAMPLE_BIRTH, {
+            viewDate: SAMPLE_VIEW_DATE,
+            v3Runtime: undefined,
+            includeControlledSynthesisDiagnostic: true,
+            includeControlledSynthesisAxes: true,
+        });
+        assert.equal(bothUndef.ok, true);
+        assert.equal(
+            isDeepStrictEqual(bothUndef.layers.layer4.controlledSynthesisAxes, axesUndef.layers.layer4.controlledSynthesisAxes),
             true
         );
 
