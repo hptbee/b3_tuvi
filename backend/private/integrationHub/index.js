@@ -1619,6 +1619,14 @@ export {
     evaluateControlledSynthesisRule,
     buildControlledSynthesisDiagnostic,
     auditControlledSynthesisDiagnostic,
+    evaluateWave25ControlledSynthesisCorrectness,
+    evaluateWave25PartialRuleStructuralPortion,
+    runWave25AdversarialClaimDedupChecks,
+    auditWave25ControlledSynthesisCorrectness,
+    WAVE25_CONTROLLED_SYNTHESIS_CORRECTNESS_SCHEMA,
+    WAVE24_EVIDENCE_1001_PIN,
+    CONTROLLED_SYNTHESIS_DISPOSITION_TYPES,
+    PARTIAL_AND_BLOCKED_REMAINING_GATES,
 } from './controlledSynthesisDiagnostic.js';
 
 // 9. Wave 24 Cohort 1 — Private Formations Gaps, Duplicate Consolidation & Parity (trungChau60)
@@ -1663,6 +1671,10 @@ export {
     evaluateAllWave24ReconciledFormations,
     evaluatePrivateExtendedAndWave24Formations,
 } from '../trungChau60/index.js';
+export {
+    WAVE25_COMBO01_BREAKER_AST,
+    evaluateWave25Combo01TuPhu,
+} from '../trungChau60/wave24FormationsReconciliation.js';
 
 // 10. Wave 24 Cohort 2 — Tứ Hóa, Phi Tinh, Song Lộc/Song Kỵ, Wanli 1607 & Temporal WPQ-01..08 Contracts (phiTinh)
 export {
@@ -1674,11 +1686,13 @@ export {
     NHAT_LUC_VS_KHI_SO_VI_12,
     D3_OWNER_DECISION_OPTIONS_4,
     UNATTESTED_FOLK_TU_HOA_SWAPS,
+    WAVE25_TEMPORAL_PREDICATE_BOUNDARIES_997_1001,
     auditUnattestedFolkTuHoaVariants,
     inspectWpqTemporalContractMapping,
     evaluateClassicalFiveYearNamBacDauSplit,
     evaluateDauQuanAndLeapBoundaryContract,
     evaluateAllWpqTemporalPredicates,
+    evaluateWave25TemporalTransitBoundaries,
     SONG_LOC_SONG_KY_CONTRACT_ID,
     SONG_LOC_SONG_KY_SCHEMA,
     NHI_HOP_BRANCH_PARTNERS,
@@ -1701,5 +1715,6 @@ export {
     MULTI_PLATE_GOVERNANCE_LOCKS,
     evaluateMultiPlatePhiTinhInteractions,
     evaluateMultiPlatePhiTinhInteractionsWithContext,
+    getContextNatalRecord,
     chartDigestLocal,
 } from '../phiTinh/index.js';

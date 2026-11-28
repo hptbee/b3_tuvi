@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **GOVERNANCE STATUS: `AWAITING_OWNER_DECISION` (`INERT` / Fail-Closed)**
 > - Machine-verified manifest: [`owner-decision-queue.v1.json`](owner-decision-queue.v1.json) (`packageSha256 = d5e98785f97afa4ca651e4e9df7db07a6eba04fe21a67644b793be34f9e926d2`).
-> - Baseline `origin/main`: `f988fd176ea9ef62231a219c33ef75b43c747f13` (post-PRs `#941`–`#945`).
+> - Baseline `origin/main`: reconciled through Wave 25 `2c3d0ce5` (canonical queue manifest pinned from `#941`–`#946`; Tier-1 brief updated in [`OWNER_DECISION_BRIEF_TIER1_OD_SUP_OD_DEL.md`](../../../engineering/release-preparation/supporting-wave25-activation-readiness/OWNER_DECISION_BRIEF_TIER1_OD_SUP_OD_DEL.md), canonical census `335`/`334`/`301` in [`successor.v2.json`](../../../engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v2.json), and `REVISIONS-33..38` [`91` staged editorial corrections] awaiting authorized `gemini-4-carbon-high` review).
 > - Governance Invariants: `ownerAuthorized: false`, `releaseAuthorized: false`, `isPermissionToPublish: false`, `claimedReleasedDelta: 0`.
 > - Current live released counts (recomputed directly from [`v3-release.v1.json`](../../../../backend/src/knowledge/v3Release/v3-release.v1.json), LF SHA-256 `ffb83a08...`):
 >   - **Total V3 contextual units:** **`237 / 248` RELEASED** (`11` WITHHELD).

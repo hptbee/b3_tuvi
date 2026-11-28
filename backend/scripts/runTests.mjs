@@ -368,7 +368,57 @@ export const unitTests = [
     'test/supportingStarContent.test.mjs',
     'test/supportingFiveKnowledge.test.mjs',
     'test/supportingPairProposal.test.mjs',
-    'test/supportingStarRelease.test.mjs'
+    'test/supportingStarRelease.test.mjs',
+    // Wave 25 test completeness & newly registered mandatory unit regressions:
+    'test/aiReviewerCarbonMedium.test.mjs',
+    'test/v3DualAuthorityThaiDuong.test.mjs',
+    'test/chinhTinhWave16IsolatedLoader.test.mjs',
+    'test/releasedSynthesisWave5.test.mjs',
+    'test/supportingToanThuWave3B.test.mjs',
+    'test/supportingToanThuWave3C.test.mjs',
+    'test/supportingWithheldBundles.test.mjs',
+    'test/supportingDecisionPackages.test.mjs',
+    'test/supportingIdentityPlacementAudit.test.mjs',
+    'test/supBrContractPrep.test.mjs',
+    'test/supBrPreparedBugfixes.test.mjs',
+    'test/supCtxContractPrep.test.mjs',
+    'test/supGrpGeometry.test.mjs',
+    'test/supGrpPackage.test.mjs',
+    'test/supGrpUnit.test.mjs',
+    'test/supSetEval.test.mjs',
+    'test/supSetPackage.test.mjs',
+    'test/anti2Wave24Editorial75Remediation.test.mjs',
+    'test/anti3CrossSchoolParity.test.mjs',
+    'test/anti3FormationExtCompleteness.test.mjs',
+    'test/anti3P1RemediationAdversarial.test.mjs',
+    'test/anti3Wave4DeepAdversarial.test.mjs',
+    'test/anti3Wave4SecurityHardening.test.mjs',
+    'test/anti3Wave5CrossSchoolVerification.test.mjs',
+    'test/anti3Wave5GoldenCorpus.test.mjs',
+    'test/anti3Wave6IndependentMathOracle.test.mjs',
+    'test/anti3Wave6SupportingWitnesses.test.mjs',
+    'test/anti3Wave24ControlledSynthesis.test.mjs',
+    'test/anti3Wave24PhiTinhTemporal.test.mjs',
+    'test/anti3Wave24FormationsGapsAndParity.test.mjs',
+    'test/controlledSynthesisDiagnostic.test.mjs',
+    'test/formationsV3Wave15Fixes.test.mjs',
+    'test/locTonDienTrachLineage.test.mjs',
+    'test/phiTinhWave12CrossSchool.test.mjs',
+    'test/phiTinhWave14Hardening.test.mjs',
+    'test/trungChauWave16Formations.test.mjs',
+    'test/tuHoaLaiNhan120Engine.test.mjs',
+    'test/vnTamHopFoundation.test.mjs',
+    'test/anti1Wave25Baseline75Cohorts.test.mjs',
+    'test/anti2Wave25DraftRepairAndWitnesses.test.mjs',
+    'test/anti2Wave25GatedAndEditorialAudit.test.mjs',
+    'test/anti2Wave25SourcesAndHandoffs.test.mjs',
+    'test/anti3Wave25ControlledSynthesisCorrectness.test.mjs',
+    'test/anti3Wave25D3GatesAndFormationParity.test.mjs',
+    'test/anti3Wave25TuHoaPhiTinhTemporal.test.mjs',
+    'test/wave25AuthorityCompletion.test.mjs',
+    'test/wave25CanonicalCensusSuccessorV2.test.mjs',
+    'test/wave25TestCompleteness.test.mjs',
+    'test/wave25Tier1ActivationAndDelegation.test.mjs',
 ];
 
 // Files that assert a wall-clock budget. Under TEST_JOBS>1 they run alone, after the concurrent phase, so CPU contention
@@ -388,6 +438,8 @@ export const serialTests = [
     'test/performanceEquivalence.test.mjs',
     // Asserts wall-clock budgets (< 2500ms warmMs / menhMs, < 300ms palaceMs); run alone to avoid CPU contention.
     'test/v3ChartReadingsParityAndPerf.test.mjs',
+    // Asserts wall-clock latency bounds (< 5000ms avgDefaultMs / avgOptInMs); run alone to avoid CPU contention.
+    'test/anti3Wave24IntegrationAndQa.test.mjs',
 ];
 
 export const integrationTests = [
@@ -484,7 +536,31 @@ export const integrationTests = [
     'test/supportingStarRoutes.integration.test.mjs',
     'test/unifiedEvidenceV2.test.mjs',
     'test/unifiedEvidenceV2V1Compat.test.mjs',
-    'test/unifiedEvidenceV2Regression.test.mjs'
+    'test/unifiedEvidenceV2Regression.test.mjs',
+    // Wave 25 newly registered mandatory integration, HTTP, private-engine & Wave 24 Anti 3 suites:
+    'test/p2Decisions2Served.integration.test.mjs',
+    'test/v3Wave7ChinhTinhServed.integration.test.mjs',
+    'test/v3WaveABCServed.integration.test.mjs',
+    'test/wave6ProductIntegration.test.mjs',
+    'test/wave16CalendarAndRuntimeIntegration.test.mjs',
+    'test/anti3E2eDemo.test.mjs',
+    'test/anti3IntegrationHub.test.mjs',
+    'test/anti3Wave5FourLayerPipeline.test.mjs',
+    'test/anti3Wave5HandoffsAndIntegration.test.mjs',
+    'test/anti3Wave5M6EvidenceBridge.test.mjs',
+    'test/anti3Wave5SecurityAdversarialQa.test.mjs',
+    'test/anti3Wave5TemporalPilot.test.mjs',
+    'test/anti3Wave14FourLayerAdversarial.test.mjs',
+    'test/anti3Wave15SecurityAdversarialQa.test.mjs',
+    'test/anti3Wave15TemporalCalendar.test.mjs',
+    'test/anti3Wave24IntegrationAndQa.test.mjs',
+    'test/m6m7Wave14Remediation.test.mjs',
+    'test/m6m7Wave15SharedIntegration.test.mjs',
+    'test/p3FormationPilotFdP328.test.mjs',
+    'test/trungChau58PipelineIntegration.test.mjs',
+    'test/trungChauWave12Formations.test.mjs',
+    'test/trungChauWave14FormationsHardening.test.mjs',
+    'test/anti1Wave25Revisions33Submission.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA
@@ -591,6 +667,51 @@ export async function runPool(list, jobs, out = process.stdout, evidence = null,
     return failed;
 }
 
+function exactCaseExists(cwd, relPath) {
+    const clean = String(relPath).replace(/\/+$/, '');
+    const segments = clean.split('/');
+    let cur = cwd;
+    for (let i = 0; i < segments.length; i++) {
+        const seg = segments[i];
+        if (!seg || seg === '.') return false;
+        if (seg === '..') { cur = path.dirname(cur); continue; }
+        let entries;
+        try { entries = fs.readdirSync(cur); } catch { return false; }
+        if (!entries.includes(seg)) return false;
+        cur = path.join(cur, seg);
+    }
+    try { return fs.statSync(cur).isFile(); } catch { return false; }
+}
+
+export function validateRegistry({ unit = unitTests, integration = integrationTests, serial = serialTests, cwd = root } = {}) {
+    const seen = new Set();
+    const repoBound = path.resolve(cwd, '..');
+    for (const [lane, list] of [['unitTests', unit], ['integrationTests', integration]]) {
+        if (!Array.isArray(list)) throw new TypeError(`${lane} must be an array`);
+        for (const entry of list) {
+            if (typeof entry !== 'string' || !entry || entry.includes('\\') || !entry.endsWith('.mjs')) {
+                throw new Error(`Invalid test registry path in ${lane}: ${String(entry)}`);
+            }
+            if (seen.has(entry)) throw new Error(`Duplicate test registry entry: ${entry}`);
+            seen.add(entry);
+            const abs = path.resolve(cwd, entry);
+            const relToBound = path.relative(repoBound, abs);
+            if (relToBound.startsWith('..') || path.isAbsolute(relToBound)) {
+                throw new Error(`Out-of-bounds test registry entry: ${entry}`);
+            }
+            if (!fs.existsSync(abs)) throw new Error(`Missing or stale test registry entry: ${entry}`);
+            if (!exactCaseExists(cwd, entry)) throw new Error(`Case-mismatched test registry entry: ${entry}`);
+        }
+    }
+    const serialSeen = new Set();
+    for (const entry of serial) {
+        if (serialSeen.has(entry)) throw new Error(`Duplicate serialTests entry: ${entry}`);
+        serialSeen.add(entry);
+        if (!seen.has(entry)) throw new Error(`Serial test is not registered: ${entry}`);
+    }
+    return { unitCount: unit.length, integrationCount: integration.length, serialCount: serial.length, totalRegistered: seen.size };
+}
+
 const mode = process.argv[2] || 'all';
 const files = mode === 'unit'
     ? unitTests
@@ -599,6 +720,7 @@ const files = mode === 'unit'
         : [...unitTests, ...integrationTests];
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    validateRegistry();
     const jobs = jobCount(process.env.TEST_JOBS);
     const phase = process.env.B3_TEST_PHASE || 'all';
     const phaseFiles = filesForPhase(files, phase);
