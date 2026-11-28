@@ -1014,11 +1014,29 @@ const PROFILE_ID_SYNTAX_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const HEX64_RE = /^[0-9a-f]{64}$/;
 const B3_PINNED_PROFILE_BY_LOWER = new Map(B3_PINNED_PROFILE_IDS.map((id) => [id.toLowerCase(), id]));
 
-function validateProfileSelectionOptions(safeOpts) {
+const ALLOWED_PROFILE_OPTION_KEYS = new Set([
+  'profileIds',
+  ...AUTHORITY_SPOOF_BOOLEAN_KEYS,
+  ...SILENT_WINNER_PREFERENCE_KEYS,
+  'publication',
+  'editorialRelease',
+  'winnerProfileId',
+  'decisionOutcome',
+  'temporalActivation',
+  'sourceAuthentication',
+  'rights',
+]);
+
+function validateProfileSelectionOptions(safeOpts, { allowProfileIds = true } = {}) {
   if (!isPlainRecord(safeOpts)) {
-    return { ok: true };
+    return { ok: false, reasonCode: 'INVALID_OPTIONS' };
   }
-  if (safeOpts.profileIds !== undefined) {
+  for (const k of Object.keys(safeOpts)) {
+    if (!ALLOWED_PROFILE_OPTION_KEYS.has(k) || (!allowProfileIds && k === 'profileIds')) {
+      return { ok: false, reasonCode: 'INVALID_OPTIONS' };
+    }
+  }
+  if (allowProfileIds && safeOpts.profileIds !== undefined) {
     if (!Array.isArray(safeOpts.profileIds) || safeOpts.profileIds.length === 0) {
       return { ok: false, reasonCode: 'INVALID_PROFILE_ID_LIST' };
     }
@@ -2168,6 +2186,10 @@ export function auditConflictingTuHoaProfileDefinitions(rawCandidateInput, optio
       'AUTHORITY_SPOOFING_FORBIDDEN',
       { spoofedKeys: spoofs },
     );
+  }
+  const optSelCheck = validateProfileSelectionOptions(optSnap.value, { allowProfileIds: false });
+  if (!optSelCheck.ok) {
+    return buildFailClosedEnvelope('CONFLICTING_PROFILE_DEFINITION_AUDIT', 'BLOCKED', optSelCheck.reasonCode);
   }
 
   const rawList = Array.isArray(inSnap.value)

@@ -113,6 +113,27 @@ const FORBIDDEN_TEMPORAL_LAYERS = new Set([
 const ALLOWED_INERT_TEMPORAL_TAGS = new Set(['INERT_RESEARCH_SPEC_ONLY', 'INERT', 'DISABLED']);
 const ALLOWED_HOLD_AUTH_TAGS = new Set(['UNRESOLVED', 'NOT_AUTHENTICATED']);
 const ALLOWED_HOLD_RIGHTS_TAGS = new Set(['UNRESOLVED', 'NOT_CLEARED']);
+const BASE_STRUCTURAL_OPTION_KEYS = new Set([
+  ...TEMPORAL_FORBIDDEN_TRUE_FLAGS,
+  'temporalActivation',
+  'layer',
+  'schoolMode',
+  'publication',
+  'editorialRelease',
+  'sourceAuthentication',
+  'rights',
+]);
+const KY_TRACE_OPTION_KEYS = new Set([...BASE_STRUCTURAL_OPTION_KEYS, 'maxHops']);
+
+function hasUnknownOptionKey(record, allowedKeys) {
+  const keys = Object.keys(record);
+  for (let i = 0; i < keys.length; i += 1) {
+    if (!allowedKeys.has(keys[i])) {
+      return true;
+    }
+  }
+  return false;
+}
 
 const AUTHORITY_SPOOF_TRUE_FLAGS = new Set([
   'approved',
@@ -662,6 +683,9 @@ export function classifyTuHoaRelations(graphOrEdges, options = undefined) {
   if (optSpoof) {
     return buildBlockedRelationClassification('BLOCKED', optSpoof);
   }
+  if (hasUnknownOptionKey(optRes.value, BASE_STRUCTURAL_OPTION_KEYS)) {
+    return buildBlockedRelationClassification('BLOCKED', 'INVALID_OPTIONS');
+  }
 
   const extracted = extractAndNormalizeEdges(graphOrEdges);
   if (!extracted.ok) {
@@ -1022,6 +1046,14 @@ export function traceKyChuyenKy(graphOrEdges, startBranchId, options = undefined
       startBranchId,
     });
   }
+  if (hasUnknownOptionKey(optRes.value, KY_TRACE_OPTION_KEYS)) {
+    return buildFailedKyTrace({
+      status: 'BLOCKED',
+      reasonCode: 'INVALID_OPTIONS',
+      terminationReason: 'INVALID_OPTIONS',
+      startBranchId,
+    });
+  }
 
   if (!isValidBranchId(startBranchId)) {
     return buildFailedKyTrace({
@@ -1227,6 +1259,9 @@ export function detectLocTuyKyTau(graphOrEdges, options = undefined) {
   if (optSpoof) {
     return buildBlockedLocTuyKyTau('BLOCKED', optSpoof);
   }
+  if (hasUnknownOptionKey(optRes.value, BASE_STRUCTURAL_OPTION_KEYS)) {
+    return buildBlockedLocTuyKyTau('BLOCKED', 'INVALID_OPTIONS');
+  }
 
   const extracted = extractAndNormalizeEdges(graphOrEdges);
   if (!extracted.ok) {
@@ -1281,6 +1316,9 @@ export function analyzePhiHoaStructuralRelations(graph, options = undefined) {
   const optSpoof = checkGovernanceAndSpoofingGuards(optRes.value);
   if (optSpoof) {
     return buildBlockedStructuralReport('BLOCKED', optSpoof);
+  }
+  if (hasUnknownOptionKey(optRes.value, KY_TRACE_OPTION_KEYS)) {
+    return buildBlockedStructuralReport('BLOCKED', 'INVALID_OPTIONS');
   }
 
   const hopCheck = validateMaxHopsOption(optRes.value);

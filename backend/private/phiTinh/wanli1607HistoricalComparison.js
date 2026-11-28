@@ -660,10 +660,12 @@ export function compareChartAgainstWanli1607Provenance(rawChartOrBirthInput, raw
       return failClosed1607('COMPARE_CHART_WANLI_1607', 'UNRESOLVED', 'CALENDAR_CERTAINTY_NOT_COMPUTED');
     }
     const recast = castLocalChart({ day, month, year, hour, gender })?.normalizedChart;
-    if (!recast?.ok || chartDigest(recast) !== chartDigest(val)) {
+    const recastDigest = recast?.ok ? chartDigest(recast) : null;
+    if (!recastDigest || recastDigest !== chartDigest(val)) {
       return failClosed1607('COMPARE_CHART_WANLI_1607', 'BLOCKED', 'CHART_INPUT_MISMATCH');
     }
     chart = recast;
+    chart._recastDigest = recastDigest;
     birthInput = { day, month, year, hour, gender };
   }
 
@@ -672,7 +674,8 @@ export function compareChartAgainstWanli1607Provenance(rawChartOrBirthInput, raw
   }
 
   const corpus = loadWanli1607ComparisonCorpus();
-  const digest = chartDigest(chart);
+  const digest = chart._recastDigest ?? chartDigest(chart);
+  if (chart._recastDigest) delete chart._recastDigest;
   const hourBranch = hourBranchIndex(birthInput.hour);
   const { chiIndex, lunarMonth, lunarDay, isLeapMonth } = chart.lunar;
 
