@@ -1323,12 +1323,45 @@ export function evaluateTemporalLimitLeaf(node, extChartData, gates, path = '$')
             });
         }
         const branches = zoneIds(limitPalace, atZone);
-        const starRes = evalStarsQuantifiedInBranches(branches, cleanNode.starIds, 'all', normChart, target, 'temporal_limit', safePath);
-        return buildLeafResult(starRes.status, target, 'temporal_limit', safePath, {
-            matched: starRes.matched,
-            missing: starRes.missing,
-            blocked: starRes.blocked,
-            reasonCode: starRes.reasonCode,
+        const tuHoaSlots = cleanNode.starIds.filter((sid) => TU_HOA_SLOTS.includes(sid));
+        const ordinaryIds = cleanNode.starIds.filter((sid) => !TU_HOA_SLOTS.includes(sid));
+        if (tuHoaSlots.length > 0 && resolvedGates.d3TuHoaActive !== true) {
+            return buildLeafResult(U, target, 'temporal_limit', safePath, {
+                blocked: tuHoaSlots.map((sid) => ({ leafPath: safePath, operand: sid, reasonCode: 'BLOCKED_OPERAND:tu_hoa', contractId: D3_CONTRACT })),
+                reasonCode: 'BLOCKED_OPERAND:tu_hoa',
+                contractId: D7_CONTRACT,
+                temporalActivation: INERT_TEMPORAL_ACTIVATION,
+            });
+        }
+        const subResults = [];
+        if (ordinaryIds.length > 0) {
+            subResults.push(evalStarsQuantifiedInBranches(branches, ordinaryIds, 'all', normChart, target, 'temporal_limit', safePath));
+        }
+        for (const huaSlot of tuHoaSlots) {
+            subResults.push(evaluateSingleHuaSlotD3({
+                huaSlot,
+                sourceStarId: null,
+                branches,
+                brightnessGrades: null,
+                normChart,
+                resolvedGates,
+                target,
+                op: 'temporal_limit',
+                safePath,
+            }));
+        }
+        const combinedStatus = kleeneAnd(subResults.map((r) => r.status));
+        const matched = combinedStatus === M ? subResults.flatMap((r) => r.matched ?? []) : [];
+        const missing = combinedStatus === U ? subResults.filter((r) => r.status === U).flatMap((r) => r.missing ?? []) : [];
+        const blocked = combinedStatus === U ? subResults.filter((r) => r.status === U).flatMap((r) => r.blocked ?? []) : [];
+        const reasonCode = combinedStatus === U
+            ? (blocked[0]?.reasonCode ?? missing[0]?.reasonCode ?? subResults.find((r) => r.status === U)?.reasonCode ?? 'UNRESOLVED')
+            : null;
+        return buildLeafResult(combinedStatus, target, 'temporal_limit', safePath, {
+            matched,
+            missing,
+            blocked,
+            reasonCode,
             contractId: D7_CONTRACT,
             temporalActivation: INERT_TEMPORAL_ACTIVATION,
         });

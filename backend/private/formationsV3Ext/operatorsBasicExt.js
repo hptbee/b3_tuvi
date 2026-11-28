@@ -15,6 +15,12 @@ import {
 } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
 import { M, N, U, kleeneOr } from '../../src/knowledge/semantics/formationsV3/status.js';
 import { snapshotData, ownData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
+import { D3_PROFILE_ORDER } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import { D3_CONTRACT, profilePinsProblem, carriersByProfile } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
+import { TU_HOA_PROFILE_IDS, TU_HOA_SLOTS, tuHoaCarrier } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
+import { resolveExtGates } from './operatorsGatedExt.js';
+
+const TU_HOA_SLOT_SET = new Set(TU_HOA_SLOTS);
 
 function deepFreeze(value, seen = new WeakSet()) {
     if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return value;
@@ -1018,29 +1024,157 @@ function placedAtBranches(chart, starId) {
     return (chart.byStarId?.[starId] ?? []).map(hit => Number(hit.palaceId));
 }
 
-function evalStarsQuantifiedInBranches(branches, starIds, quantifier, ctx, target, pathStr) {
+function resolveTuHoaSlotCarrier(huaSlot, ctx, pathStr, resolvedGates) {
+    if (resolvedGates.d3TuHoaActive !== true) {
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'BLOCKED_OPERAND:tu_hoa', contractId: D3_CONTRACT },
+            reasonCode: 'BLOCKED_OPERAND:tu_hoa',
+        };
+    }
+    const pinProblem = profilePinsProblem();
+    if (pinProblem !== null) {
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: pinProblem, contractId: D3_CONTRACT },
+            reasonCode: pinProblem,
+        };
+    }
+    const stemFact = ctx?.extFacts?.birthStem;
+    if (!stemFact || stemFact.status !== 'VALID' || !Number.isInteger(stemFact.canIndex)) {
+        const rc = stemFact?.reasonCode ?? 'BIRTH_STEM_MISSING';
+        if (rc === 'BIRTH_STEM_MISSING') {
+            return {
+                ok: false,
+                missing: { leafPath: pathStr, operand: huaSlot, reasonCode: rc },
+                reasonCode: rc,
+            };
+        }
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: rc, contractId: D3_CONTRACT },
+            reasonCode: rc,
+        };
+    }
+    const stemIndex = stemFact.canIndex;
+    if (resolvedGates.probeVerified === true && resolvedGates.tuHoaProfileId !== null) {
+        if (!TU_HOA_PROFILE_IDS.includes(resolvedGates.tuHoaProfileId)) {
+            return {
+                ok: false,
+                blocked: { leafPath: pathStr, operand: resolvedGates.tuHoaProfileId, reasonCode: 'TU_HOA_PROFILE_UNKNOWN', contractId: D3_CONTRACT },
+                reasonCode: 'TU_HOA_PROFILE_UNKNOWN',
+            };
+        }
+        return { ok: true, carrierId: tuHoaCarrier(resolvedGates.tuHoaProfileId, stemIndex, huaSlot) };
+    }
+    let byProfile;
+    try {
+        byProfile = carriersByProfile(stemIndex, huaSlot);
+    } catch {
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'TU_HOA_UNASSIGNED_CELL', contractId: D3_CONTRACT },
+            reasonCode: 'TU_HOA_UNASSIGNED_CELL',
+        };
+    }
+    const profileCarriers = D3_PROFILE_ORDER.map(pid => byProfile[pid]);
+    if (profileCarriers.some(cid => typeof cid !== 'string' || cid.length === 0)) {
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'TU_HOA_UNASSIGNED_CELL', contractId: D3_CONTRACT },
+            reasonCode: 'TU_HOA_UNASSIGNED_CELL',
+        };
+    }
+    const distinctCarriers = [...new Set(profileCarriers)];
+    if (distinctCarriers.length > 1) {
+        return {
+            ok: false,
+            blocked: { leafPath: pathStr, operand: huaSlot, reasonCode: 'TU_HOA_PROFILE_DEPENDENT', contractId: D3_CONTRACT },
+            reasonCode: 'TU_HOA_PROFILE_DEPENDENT',
+        };
+    }
+    return { ok: true, carrierId: distinctCarriers[0] };
+}
+
+function evalStarsQuantifiedInBranches(branches, starIds, quantifier, ctx, target, pathStr, gates = undefined) {
     const { chart, known } = ctx;
+    const resolvedGates = resolveExtGates(gates);
     const rows = starIds.map(starId => {
+        if (TU_HOA_SLOT_SET.has(starId)) {
+            const carrierRes = resolveTuHoaSlotCarrier(starId, ctx, pathStr, resolvedGates);
+            if (!carrierRes.ok) {
+                return {
+                    starId,
+                    carrierId: null,
+                    hit: false,
+                    hitBranch: null,
+                    isKnown: false,
+                    blocked: carrierRes.blocked ?? null,
+                    missing: carrierRes.missing ?? null,
+                    reasonCode: carrierRes.reasonCode,
+                };
+            }
+            const carrierId = carrierRes.carrierId;
+            const hits = placedAtBranches(chart, carrierId).filter(b => branches.includes(b));
+            const carrierKnown = known(carrierId);
+            return {
+                starId,
+                carrierId,
+                hit: hits.length > 0,
+                hitBranch: hits[0] ?? null,
+                isKnown: carrierKnown,
+                blocked: null,
+                missing: !hits.length && !carrierKnown
+                    ? { leafPath: pathStr, operand: carrierId, reasonCode: 'STAR_PLACEMENT_MISSING' }
+                    : null,
+                reasonCode: !hits.length && !carrierKnown ? 'STAR_PLACEMENT_MISSING' : null,
+            };
+        }
         const hits = placedAtBranches(chart, starId).filter(b => branches.includes(b));
-        return { starId, hit: hits.length > 0, hitBranch: hits[0] ?? null, isKnown: known(starId) };
+        const starKnown = known(starId);
+        return {
+            starId,
+            carrierId: null,
+            hit: hits.length > 0,
+            hitBranch: hits[0] ?? null,
+            isKnown: starKnown,
+            blocked: null,
+            missing: !hits.length && !starKnown
+                ? { leafPath: pathStr, operand: starId, reasonCode: 'STAR_PLACEMENT_MISSING' }
+                : null,
+            reasonCode: !hits.length && !starKnown ? 'STAR_PLACEMENT_MISSING' : null,
+        };
     });
+
     const matched = rows
         .filter(r => r.hit)
-        .map(r => ({ leafPath: pathStr, starId: r.starId, palaceId: String(r.hitBranch), branchId: r.hitBranch }));
-    const unknownRows = rows.filter(r => !r.hit && !r.isKnown);
-    const missing = unknownRows.map(r => ({ leafPath: pathStr, operand: r.starId, reasonCode: 'STAR_PLACEMENT_MISSING' }));
+        .map(r => ({
+            leafPath: pathStr,
+            starId: r.carrierId ?? r.starId,
+            ...(r.carrierId ? { huaId: r.starId, carrierId: r.carrierId } : {}),
+            palaceId: String(r.hitBranch),
+            branchId: r.hitBranch,
+        }));
+    const unresolvedRows = rows.filter(r => !r.hit && !r.isKnown);
+    const blocked = unresolvedRows.map(r => r.blocked).filter(Boolean);
+    const missing = unresolvedRows.map(r => r.missing).filter(Boolean);
 
     let status;
     if (quantifier === 'any') {
-        status = rows.some(r => r.hit) ? M : unknownRows.length > 0 ? U : N;
+        status = rows.some(r => r.hit) ? M : unresolvedRows.length > 0 ? U : N;
     } else {
-        status = rows.some(r => !r.hit && r.isKnown) ? N : unknownRows.length > 0 ? U : M;
+        status = rows.some(r => !r.hit && r.isKnown) ? N : unresolvedRows.length > 0 ? U : M;
     }
 
+    const primaryReason = status === U
+        ? (blocked[0]?.reasonCode ?? missing[0]?.reasonCode ?? 'UNRESOLVED')
+        : undefined;
+
     return leafResult(status, target, {
-        matched,
+        matched: status === M ? matched : [],
         missing: status === U ? missing : [],
-        reasonCode: status === U ? 'STAR_PLACEMENT_MISSING' : undefined
+        blocked: status === U ? blocked : [],
+        reasonCode: primaryReason,
     });
 }
 
@@ -1130,7 +1264,7 @@ export function evaluateSoleMajorLeaf(node, extChartData, path = '$') {
  * EXT-03 `co_host_any_palace`: checks whether any candidate palace (all 12 or `branches`/`allowedBranches`)
  * simultaneously hosts all `node.starIds` with Kleene 3-valued tracking.
  */
-export function evaluateCoHostAnyPalaceLeaf(node, extChartData, path = '$') {
+export function evaluateCoHostAnyPalaceLeaf(node, extChartData, path = '$', gates = undefined) {
     const pathStr = safePath(path);
     const snap = snapshotLeafNode(node, 'co_host_any_palace');
     if (!snap.ok) return blockedLeafResult(null, pathStr, snap.operand, snap.reasonCode);
@@ -1173,15 +1307,20 @@ export function evaluateCoHostAnyPalaceLeaf(node, extChartData, path = '$') {
 
     const perPalace = candidates.map(p => {
         const bId = Number(p.branchId);
-        return evalStarsQuantifiedInBranches([bId], clean.starIds, quantifier, ctx, null, `${pathStr}@${p.id}`);
+        return evalStarsQuantifiedInBranches([bId], clean.starIds, quantifier, ctx, null, `${pathStr}@${p.id}`, gates);
     });
     const status = kleeneOr(perPalace.map(r => r.status));
+    const unresolvedList = status === U ? perPalace.filter(r => r.status === U) : [];
+    const blocked = unresolvedList.flatMap(r => r.blocked ?? []).slice(0, clean.starIds.length);
+    const missing = unresolvedList.flatMap(r => r.missing ?? []).slice(0, clean.starIds.length);
+    const reasonCode = status === U
+        ? (blocked[0]?.reasonCode ?? missing[0]?.reasonCode ?? unresolvedList[0]?.reasonCode ?? 'STAR_PLACEMENT_MISSING')
+        : undefined;
     return leafResult(status, null, {
         matched: status === M ? perPalace.filter(r => r.status === M).flatMap(r => r.matched) : [],
-        missing: status === U
-            ? perPalace.filter(r => r.status === U).flatMap(r => r.missing).slice(0, clean.starIds.length)
-            : [],
-        reasonCode: status === U ? 'STAR_PLACEMENT_MISSING' : undefined
+        missing,
+        blocked,
+        reasonCode,
     });
 }
 
@@ -1382,7 +1521,7 @@ export function evaluateGenderLeaf(node, extChartData, path = '$') {
  * EXT-07 `relative_offset_branch`: checks `starIds` on `wrapIndex(Number(palace.branchId) + node.offset)`
  * for integer `offset` in `-11..11` with Kleene 3-valued tracking.
  */
-export function evaluateRelativeOffsetBranchLeaf(node, extChartData, path = '$') {
+export function evaluateRelativeOffsetBranchLeaf(node, extChartData, path = '$', gates = undefined) {
     const pathStr = safePath(path);
     const snap = snapshotLeafNode(node, 'relative_offset_branch');
     if (!snap.ok) return blockedLeafResult(snap.target, pathStr, snap.operand, snap.reasonCode);
@@ -1412,7 +1551,7 @@ export function evaluateRelativeOffsetBranchLeaf(node, extChartData, path = '$')
     if (!palace) return missingTargetResult(clean.target, pathStr);
 
     const targetBranch = wrapIndex(Number(palace.branchId) + clean.offset);
-    return evalStarsQuantifiedInBranches([targetBranch], clean.starIds, quantifier, ctx, clean.target, pathStr);
+    return evalStarsQuantifiedInBranches([targetBranch], clean.starIds, quantifier, ctx, clean.target, pathStr, gates);
 }
 
 /**
@@ -1475,7 +1614,7 @@ export function evaluatePalaceCoResidenceLeaf(node, extChartData, path = '$') {
 /**
  * Pure dispatcher routing all 7 basic V3-ext leaf operators (`EXT-02..07`, `EXT-09`).
  */
-export function evaluateBasicExtLeaf(node, extChartData, path = '$') {
+export function evaluateBasicExtLeaf(node, extChartData, path = '$', gates = undefined) {
     const pathStr = safePath(path);
     const snap = snapshotData(node, NODE_SNAPSHOT_LIMITS);
     if (!snap.ok || !isPlainRecord(snap.value)) {
@@ -1491,7 +1630,7 @@ export function evaluateBasicExtLeaf(node, extChartData, path = '$') {
         case 'sole_major':
             return evaluateSoleMajorLeaf(clean, extChartData, pathStr);
         case 'co_host_any_palace':
-            return evaluateCoHostAnyPalaceLeaf(clean, extChartData, pathStr);
+            return evaluateCoHostAnyPalaceLeaf(clean, extChartData, pathStr, gates);
         case 'birth_stem':
             return evaluateBirthStemLeaf(clean, extChartData, pathStr);
         case 'birth_time':
@@ -1499,7 +1638,7 @@ export function evaluateBasicExtLeaf(node, extChartData, path = '$') {
         case 'gender':
             return evaluateGenderLeaf(clean, extChartData, pathStr);
         case 'relative_offset_branch':
-            return evaluateRelativeOffsetBranchLeaf(clean, extChartData, pathStr);
+            return evaluateRelativeOffsetBranchLeaf(clean, extChartData, pathStr, gates);
         case 'palace_co_residence':
             return evaluatePalaceCoResidenceLeaf(clean, extChartData, pathStr);
         default:
