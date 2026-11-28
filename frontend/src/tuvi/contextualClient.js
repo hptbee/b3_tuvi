@@ -1,33 +1,11 @@
 import { API_BASE } from '../apiBase.js';
+import { readBoundedJson } from './readBoundedJson.js';
 import { normalizeContextualInterpretations } from './contextualInterpretations.js';
 
 // 200 items * 24000 UTF-16 units, plus JSON and provenance, fits this bounded
 // UTF-8 body. This supports the documented maximum without unbounded streaming.
 const MAX_BODY = 16 * 1024 * 1024;
-export async function readPublicJson(response, maxBody = MAX_BODY) {
-  if (Number(response.headers?.get?.('content-length')) > maxBody) throw new Error('Response limit');
-  if (!response.body?.getReader) {
-    const text = await response.text();
-    if (new TextEncoder().encode(text).byteLength > maxBody) throw new Error('Response limit');
-    return JSON.parse(text);
-  }
-  const reader = response.body.getReader();
-  const chunks = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maxBody) { await reader.cancel(); throw new Error('Response limit'); }
-      chunks.push(value);
-    }
-  } finally { reader.releaseLock(); }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
+export const readPublicJson = (response, maxBody = MAX_BODY) => readBoundedJson(response, maxBody);
 
 export async function loadContextualInterpretations(input, { signal, fetcher = globalThis.fetch } = {}) {
   const controller = new AbortController();
