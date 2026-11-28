@@ -1,5 +1,7 @@
 # Frontend API handoff (for Codex)
 
+> **Historical handoff:** This document records an earlier API/UI snapshot, not the current feature inventory. In particular, statements below that all interpretation is withheld predate the released V3 contextual-reading flow. For current chart presentation, public/private boundaries and V3 reading behavior, see [Tử Vi frontend chart integration](../tuvi/FRONTEND_CHART_INTEGRATION.md). Historical proposals do not authorize a release or domain change.
+
 Audience: whoever owns `frontend/src`. This document reads the frontend **read-only** and records what the UI can rely on, how fields map to the existing validators, gaps found, and **proposals only**. No route, source or frontend file was changed. Normative details are in [PUBLIC_API_CONTRACT_V1.md](PUBLIC_API_CONTRACT_V1.md); tests that pin them are `backend/test/publicApiContract.test.mjs`.
 
 ## 1. What the UI can rely on
