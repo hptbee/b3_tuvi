@@ -22,4 +22,3 @@ export async function readBoundedJson(response, maxBody) {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-
