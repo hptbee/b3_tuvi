@@ -33,7 +33,7 @@ function Landing({ form }) {
       </div>
     </section>
     <section id="hai-goc-nhin" className="explore-section" aria-labelledby="explore-heading">
-      <div className="landing-section-heading"><div><div className="section-kicker">CHỌN CÁCH BẠN KHÁM PHÁ</div><h2 id="explore-heading">Hai góc nhìn. Một chính bạn.</h2></div><p>Không cần có tất cả câu trả lời.<br />Chỉ cần bắt đầu bằng sự tò mò.</p></div>
+      <div className="landing-section-heading"><div><div className="section-kicker">CHỌN CÁCH BẠN KHÁM PHÁ</div><h2 id="explore-heading">Hai góc nhìn. Một chính bạn.</h2></div><p>Không cần có tất cả câu trả lời.<br />{' '}Chỉ cần bắt đầu bằng sự tò mò.</p></div>
       <div className="discipline-grid">
         <article className="discipline-card tuvi-card"><div className="discipline-art" aria-hidden="true"><span className="discipline-yin"><YinIcon /></span><span className="discipline-star">✧</span></div><span className="discipline-label">01 / TỬ VI</span><h3>Đọc những vì sao.<br />Mở thêm góc nhìn.</h3><p>Lập lá số từ ngày giờ sinh, khám phá 12 cung và tìm hiểu ý nghĩa của các sao.</p><a className="discipline-link" href="#lap-la-so">Lập lá số Tử Vi <span aria-hidden="true">→</span></a></article>
         <article className="discipline-card numbers-card"><div className="discipline-art number-composition" aria-hidden="true"><span>3</span><span>9</span><span>6</span></div><span className="discipline-label">02 / THẦN SỐ HỌC <span className="card-soon">Bản thử nghiệm</span></span><h3>Những con số.<br />Một câu chuyện riêng.</h3><p>Tính chỉ số, xem biểu đồ ngày sinh, chu kỳ cá nhân và mở lời luận gợi suy ngẫm.</p><Link className="discipline-link" to="/than-so-hoc">Khám phá không gian mới <span aria-hidden="true">→</span></Link></article>
