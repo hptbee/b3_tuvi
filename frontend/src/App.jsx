@@ -65,6 +65,16 @@ function App() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(location.pathname);
+  const previousFragmentLocation = useRef(null);
+  useLayoutEffect(() => {
+    const previous = previousFragmentLocation.current;
+    previousFragmentLocation.current = { pathname: location.pathname, hash: location.hash };
+    const changed = !previous || previous.pathname !== location.pathname || previous.hash !== location.hash;
+    if (!changed || !location.hash || (previous && navigationType !== 'PUSH')) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    document.getElementById(id)?.scrollIntoView();
+  }, [location.pathname, location.hash, navigationType]);
   useLayoutEffect(() => {
     const changed = previousPath.current !== location.pathname;
     previousPath.current = location.pathname;

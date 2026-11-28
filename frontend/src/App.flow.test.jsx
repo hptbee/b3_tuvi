@@ -273,7 +273,7 @@ describe('birth input and result flow', () => {
 describe('page navigation focus', () => {
   function NavigationProbe() {
     const navigate = useNavigate();
-    return <><button onClick={() => navigate(-1)}>Test back</button><button onClick={() => navigate('/tai-lieu#sources')}>Test hash destination</button><button onClick={() => navigate('?view=other')}>Test query</button></>;
+    return <><button onClick={() => navigate(-1)}>Test back</button><button onClick={() => navigate('/tai-lieu#sources')}>Test hash destination</button><button onClick={() => navigate('/la-so#chart-results')}>Test chart fragment</button><button onClick={() => navigate('?view=other')}>Test query</button></>;
   }
   it('focuses and scrolls to the new page on a push, while Back, query and hash navigation retain their own behavior', async () => {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -293,6 +293,31 @@ describe('page navigation focus', () => {
       expect(scroll).toHaveBeenCalledTimes(1);
       expect(screen.getByRole('heading', { name: 'Nguồn để đối chiếu' })).not.toHaveFocus();
     } finally { scroll.mockRestore(); }
+  });
+  it('scrolls an initial chart fragment after the route mounts without moving focus', () => {
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      start('/la-so#chart-results');
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      expect(document.activeElement).toBe(document.body);
+    } finally { Element.prototype.scrollIntoView = original; }
+  });
+  it('scrolls to a pushed fragment but does not interfere with query or Back', async () => {
+    const scrollIntoView = vi.fn();
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      render(<MemoryRouter initialEntries={['/kien-thuc']}><NavigationProbe /><App /></MemoryRouter>);
+      await userEvent.click(screen.getByRole('button', { name: 'Test chart fragment' }));
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      await userEvent.click(screen.getByRole('button', { name: 'Test query' }));
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      await userEvent.click(screen.getByRole('button', { name: 'Test back' }));
+      expect(scrollIntoView).toHaveBeenCalledOnce();
+      expect(screen.getByRole('heading', { name: 'Lá số của bạn' })).toBeVisible();
+    } finally { Element.prototype.scrollIntoView = original; }
   });
   it('focuses a ready chart after navigation if the user remains on its heading', async () => {
     const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
