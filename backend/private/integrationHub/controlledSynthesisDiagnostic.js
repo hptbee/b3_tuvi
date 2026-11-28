@@ -13,6 +13,27 @@ import { convertB3, isB3LunarYearUncertain } from '../../src/calendar/b3Calendar
 import { castLocalChart, LOCAL_PROFILE } from '../../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { defaultV3Release } from '../../src/knowledge/v3Release/v3Runtime.js';
 import { DK } from '../../src/knowledge/semantics/domainContracts/contracts.js';
+import { isPlainRecord, snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
+import {
+    WAVE25_CONTROLLED_SYNTHESIS_CORRECTNESS_SCHEMA,
+    WAVE24_EVIDENCE_1001_PIN,
+    CONTROLLED_SYNTHESIS_DISPOSITION_TYPES,
+    PARTIAL_AND_BLOCKED_REMAINING_GATES,
+    evaluateWave25PartialRuleStructuralPortion,
+    buildWave25CorrectnessEnvelope,
+    runWave25AdversarialClaimDedupChecks,
+    auditWave25ControlledSynthesisCorrectness,
+} from './controlledSynthesisWave25.js';
+
+export {
+    WAVE25_CONTROLLED_SYNTHESIS_CORRECTNESS_SCHEMA,
+    WAVE24_EVIDENCE_1001_PIN,
+    CONTROLLED_SYNTHESIS_DISPOSITION_TYPES,
+    PARTIAL_AND_BLOCKED_REMAINING_GATES,
+    evaluateWave25PartialRuleStructuralPortion,
+    runWave25AdversarialClaimDedupChecks,
+    auditWave25ControlledSynthesisCorrectness,
+};
 import {
     TRUNG_CHAU_GOVERNANCE_LOCKS,
     identifyChartOrbit,
@@ -1069,6 +1090,7 @@ const ALLOWED_SYNTHESIS_OPTION_KEYS = Object.freeze(new Set([
     'ruleFilter',
     'periodScope',
     'queryContext',
+    'includeWave25Correctness',
 ]));
 
 const ALLOWED_QUERY_CONTEXT_KEYS = Object.freeze(new Set([
@@ -1147,14 +1169,10 @@ function hasHostileDescriptors(obj) {
 
 function detectSpoofedFlags(value) {
     const found = new Set();
+    const seen = new WeakSet();
     const walk = (v, depth) => {
-        if (v === null || typeof v !== 'object' || types.isProxy(v) || depth > 6) return;
-        if (Array.isArray(v)) {
-            for (let i = 0; i < v.length; i += 1) {
-                walk(v[i], depth + 1);
-            }
-            return;
-        }
+        if (v === null || typeof v !== 'object' || types.isProxy(v) || depth > 24 || seen.has(v)) return;
+        seen.add(v);
         const keys = Object.getOwnPropertyNames(v);
         for (let i = 0; i < keys.length; i += 1) {
             const key = keys[i];
@@ -1171,6 +1189,35 @@ function detectSpoofedFlags(value) {
     return [...found].sort();
 }
 
+function guardBirthInputOrChart(birthInputOrChart) {
+    if (
+        birthInputOrChart === null
+        || typeof birthInputOrChart !== 'object'
+        || Array.isArray(birthInputOrChart)
+        || types.isProxy(birthInputOrChart)
+    ) {
+        return { ok: false, reasonCode: 'INVALID_INPUT', spoofedFlags: [] };
+    }
+    const spoofedFlags = detectSpoofedFlags(birthInputOrChart);
+    if (spoofedFlags.length > 0) {
+        return {
+            ok: false,
+            reasonCode: 'SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED',
+            spoofedFlags,
+        };
+    }
+    const snap = snapshotData(birthInputOrChart, {
+        nodes: 65536,
+        depth: 32,
+        keys: 4096,
+        string: 1 << 20,
+    });
+    if (!snap.ok || !isPlainRecord(snap.value)) {
+        return { ok: false, reasonCode: 'INVALID_INPUT', spoofedFlags: [] };
+    }
+    return { ok: true, value: snap.value };
+}
+
 function isNormalizedChart(candidate) {
     if (!candidate || typeof candidate !== 'object' || types.isProxy(candidate) || candidate.ok !== true) {
         return false;
@@ -1178,14 +1225,24 @@ function isNormalizedChart(candidate) {
     if (!Array.isArray(candidate.palaces) || candidate.palaces.length !== 12) {
         return false;
     }
+    if (candidate.lunar !== undefined && candidate.lunar !== null && !isPlainRecord(candidate.lunar)) {
+        return false;
+    }
+    if (candidate.input !== undefined && candidate.input !== null && !isPlainRecord(candidate.input)) {
+        return false;
+    }
     const seenBranches = new Set();
     const seenFunctions = new Set();
     for (let i = 0; i < candidate.palaces.length; i += 1) {
         const p = candidate.palaces[i];
-        if (!p || typeof p !== 'object') return false;
+        if (!isPlainRecord(p)) return false;
         if (!Number.isInteger(p.branchId) || p.branchId < 1 || p.branchId > 12) return false;
         if (typeof p.functionId !== 'string' || !PALACE_FUNCTION_ORDER.includes(p.functionId)) return false;
         if (!Array.isArray(p.stars)) return false;
+        for (let j = 0; j < p.stars.length; j += 1) {
+            const s = p.stars[j];
+            if (!isPlainRecord(s) || typeof s.starId !== 'string') return false;
+        }
         seenBranches.add(p.branchId);
         seenFunctions.add(p.functionId);
     }
@@ -1236,10 +1293,15 @@ export function buildCanonicalSynthesisClaimIdentity(rawClaim) {
     if (!rawClaim || typeof rawClaim !== 'object' || Array.isArray(rawClaim) || types.isProxy(rawClaim) || hasHostileDescriptors(rawClaim)) {
         throw new TypeError('INVALID_SYNTHESIS_CLAIM_OBJECT');
     }
-    const sourceObj = rawClaim.identity && typeof rawClaim.identity === 'object' && !Array.isArray(rawClaim.identity)
-        ? rawClaim.identity
-        : rawClaim;
-    if (types.isProxy(sourceObj) || hasHostileDescriptors(sourceObj)) {
+    const claimSnap = snapshotData(rawClaim, { nodes: 4096, depth: 8, keys: 128, string: 65536, allowUndefined: true });
+    if (!claimSnap.ok || !isPlainRecord(claimSnap.value)) {
+        throw new TypeError('INVALID_SYNTHESIS_CLAIM_OBJECT');
+    }
+    const safeClaim = claimSnap.value;
+    const sourceObj = safeClaim.identity !== undefined
+        ? safeClaim.identity
+        : safeClaim;
+    if (!isPlainRecord(sourceObj)) {
         throw new TypeError('INVALID_SYNTHESIS_CLAIM_IDENTITY');
     }
 
@@ -1280,12 +1342,17 @@ export function deduplicateSynthesisClaims(rawClaims = []) {
     if (!Array.isArray(rawClaims) || types.isProxy(rawClaims)) {
         throw new TypeError('INVALID_SYNTHESIS_CLAIMS_ARRAY');
     }
+    const claimsSnap = snapshotData(rawClaims, { nodes: 65536, depth: 12, keys: 8192, string: 65536, allowUndefined: true });
+    if (!claimsSnap.ok || !Array.isArray(claimsSnap.value)) {
+        throw new TypeError('INVALID_SYNTHESIS_CLAIMS_ARRAY');
+    }
+    const safeClaims = claimsSnap.value;
 
     const bySha = new Map();
     let duplicateReferencesCollapsed = 0;
 
-    for (let i = 0; i < rawClaims.length; i += 1) {
-        const raw = rawClaims[i];
+    for (let i = 0; i < safeClaims.length; i += 1) {
+        const raw = safeClaims[i];
         const built = buildCanonicalSynthesisClaimIdentity(raw);
         const key = built.claimIdentitySha256;
 
@@ -3316,35 +3383,70 @@ function buildContractSynthesisAxesBundle({
 
 function validateSynthesisOptions(options) {
     if (options === undefined) return { ok: true, value: {} };
-    if (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options) || hasHostileDescriptors(options)) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options)) {
         return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
     }
     const spoofed = detectSpoofedFlags(options);
     if (spoofed.length > 0) {
         return { ok: false, reasonCode: 'SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', spoofedFlags: spoofed };
     }
+    if (hasHostileDescriptors(options)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
+    }
     const keys = Object.getOwnPropertyNames(options);
+    const dataSubset = {};
+    let hasV3Runtime = false;
+    let v3RuntimeVal = undefined;
     for (const k of keys) {
         if (!ALLOWED_SYNTHESIS_OPTION_KEYS.has(k)) {
             return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
         }
+        if (k === 'v3Runtime') {
+            hasV3Runtime = true;
+            v3RuntimeVal = options.v3Runtime;
+        } else {
+            dataSubset[k] = options[k];
+        }
     }
-    if (options.axisFilter !== undefined) {
-        if (!Array.isArray(options.axisFilter) || options.axisFilter.some((a) => typeof a !== 'string' || !Object.hasOwn(AXIS_CONTRACT_BY_ID, a))) {
+    if (hasV3Runtime && v3RuntimeVal !== undefined && v3RuntimeVal !== null) {
+        if (typeof v3RuntimeVal !== 'object' || Array.isArray(v3RuntimeVal) || types.isProxy(v3RuntimeVal) || hasHostileDescriptors(v3RuntimeVal)) {
+            return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
+        }
+        const rtSpoof = detectSpoofedFlags(v3RuntimeVal);
+        if (rtSpoof.length > 0) {
+            return { ok: false, reasonCode: 'SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', spoofedFlags: rtSpoof };
+        }
+    }
+    const dataSnap = snapshotData(dataSubset, {
+        nodes: 4096,
+        depth: 12,
+        keys: 256,
+        string: 65536,
+        allowUndefined: true,
+    });
+    if (!dataSnap.ok || !isPlainRecord(dataSnap.value)) {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
+    }
+    const safeOpts = dataSnap.value;
+    if (safeOpts.axisFilter !== undefined) {
+        if (!Array.isArray(safeOpts.axisFilter) || safeOpts.axisFilter.some((a) => typeof a !== 'string' || !Object.hasOwn(AXIS_CONTRACT_BY_ID, a))) {
             return { ok: false, reasonCode: 'INVALID_AXIS_FILTER', spoofedFlags: [] };
         }
     }
-    if (options.ruleFilter !== undefined) {
-        if (!Array.isArray(options.ruleFilter) || options.ruleFilter.some((r) => typeof r !== 'string' || !Object.hasOwn(RULE_CONTRACT_BY_ID, r))) {
+    if (safeOpts.ruleFilter !== undefined) {
+        if (!Array.isArray(safeOpts.ruleFilter) || safeOpts.ruleFilter.some((r) => typeof r !== 'string' || !Object.hasOwn(RULE_CONTRACT_BY_ID, r))) {
             return { ok: false, reasonCode: 'INVALID_RULE_FILTER', spoofedFlags: [] };
         }
     }
-    if (options.periodScope !== undefined && (typeof options.periodScope !== 'string' || options.periodScope.trim().length === 0)) {
+    if (safeOpts.periodScope !== undefined && (typeof safeOpts.periodScope !== 'string' || safeOpts.periodScope.trim().length === 0)) {
         return { ok: false, reasonCode: 'INVALID_PERIOD_SCOPE', spoofedFlags: [] };
     }
-    if (options.queryContext !== undefined) {
-        const qc = options.queryContext;
-        if (!qc || typeof qc !== 'object' || Array.isArray(qc) || types.isProxy(qc) || hasHostileDescriptors(qc)) {
+    if (safeOpts.includeWave25Correctness !== undefined && typeof safeOpts.includeWave25Correctness !== 'boolean') {
+        return { ok: false, reasonCode: 'INVALID_OPTIONS', spoofedFlags: [] };
+    }
+    if (safeOpts.queryContext !== undefined) {
+        const qc = safeOpts.queryContext;
+        if (!isPlainRecord(qc)) {
             return { ok: false, reasonCode: 'INVALID_QUERY_CONTEXT', spoofedFlags: [] };
         }
         for (const qk of Object.getOwnPropertyNames(qc)) {
@@ -3353,7 +3455,10 @@ function validateSynthesisOptions(options) {
             }
         }
     }
-    return { ok: true, value: options };
+    if (hasV3Runtime) {
+        safeOpts.v3Runtime = v3RuntimeVal;
+    }
+    return { ok: true, value: safeOpts };
 }
 
 function buildRefusedAxesEvaluation(reasonCode, spoofedFlags = []) {
@@ -3379,20 +3484,22 @@ export function evaluateControlledSynthesisAxes(birthInputOrChart, options = {})
     if (!optCheck.ok) {
         return buildRefusedAxesEvaluation(optCheck.reasonCode, optCheck.spoofedFlags);
     }
+    const safeOpts = optCheck.value;
 
-    const inputSpoof = detectSpoofedFlags(birthInputOrChart);
-    if (inputSpoof.length > 0) {
-        return buildRefusedAxesEvaluation('SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', inputSpoof);
+    const inputGuard = guardBirthInputOrChart(birthInputOrChart);
+    if (!inputGuard.ok) {
+        return buildRefusedAxesEvaluation(inputGuard.reasonCode, inputGuard.spoofedFlags);
     }
+    const safeInput = inputGuard.value;
 
     let chart = null;
     let effectiveBirthInput = null;
-    if (isNormalizedChart(birthInputOrChart)) {
-        chart = birthInputOrChart;
+    if (isNormalizedChart(safeInput)) {
+        chart = safeInput;
         effectiveBirthInput = extractBirthInputFromChart(chart);
-    } else if (birthInputOrChart && typeof birthInputOrChart === 'object' && !Array.isArray(birthInputOrChart) && !types.isProxy(birthInputOrChart)) {
+    } else {
         try {
-            const cast = castLocalChart(birthInputOrChart);
+            const cast = castLocalChart(safeInput);
             if (!cast?.normalizedChart?.ok) {
                 return buildRefusedAxesEvaluation('CHART_CAST_FAILED');
             }
@@ -3401,11 +3508,9 @@ export function evaluateControlledSynthesisAxes(birthInputOrChart, options = {})
         } catch {
             return buildRefusedAxesEvaluation('INVALID_BIRTH_INPUT');
         }
-    } else {
-        return buildRefusedAxesEvaluation('INVALID_INPUT');
     }
 
-    const v3Runtime = options.v3Runtime ?? null;
+    const v3Runtime = safeOpts.v3Runtime ?? null;
     const layer1 = collectLayer1NamPhaiV3(chart, effectiveBirthInput, v3Runtime);
     const layer2 = collectLayer2TrungChau60(chart);
     const layer3 = collectLayer3TuHoaPhiTinh(chart, effectiveBirthInput);
@@ -3416,7 +3521,7 @@ export function evaluateControlledSynthesisAxes(birthInputOrChart, options = {})
     }
     const deduplicatedUnits = [...dedupMap.values()].sort((a, b) => a.unitId.localeCompare(b.unitId));
 
-    const periodScope = options.periodScope ? options.periodScope.trim() : 'NATAL';
+    const periodScope = safeOpts.periodScope ? safeOpts.periodScope.trim() : 'NATAL';
     const bundle = buildContractSynthesisAxesBundle({
         chart,
         effectiveBirthInput,
@@ -3425,10 +3530,34 @@ export function evaluateControlledSynthesisAxes(birthInputOrChart, options = {})
         layer2,
         layer3,
         periodScope,
-        axisFilter: options.axisFilter ?? null,
-        ruleFilter: options.ruleFilter ?? null,
-        queryContext: options.queryContext ?? null,
+        axisFilter: safeOpts.axisFilter ?? null,
+        ruleFilter: safeOpts.ruleFilter ?? null,
+        queryContext: safeOpts.queryContext ?? null,
     });
+
+    if (safeOpts.includeWave25Correctness === true) {
+        const evalCtx = {
+            chart,
+            chartIdx: buildChartIndex(chart),
+            effectiveBirthInput,
+            layer1,
+            layer2,
+            layer3,
+        };
+        const wave25Correctness = buildWave25CorrectnessEnvelope(
+            bundle,
+            evalCtx,
+            CONTROLLED_SYNTHESIS_CONCLUSION_CATEGORIES
+        );
+        return deepFreeze({
+            ok: true,
+            status: 'EVALUATED_INERT',
+            reasonCode: null,
+            spoofedFlags: [],
+            ...bundle,
+            wave25Correctness,
+        });
+    }
 
     return deepFreeze({
         ok: true,
@@ -3453,8 +3582,20 @@ export function evaluateControlledSynthesisRule(ruleId, birthInputOrChart, optio
             evaluation: null,
         });
     }
+    const optCheck = validateSynthesisOptions(options);
+    if (!optCheck.ok) {
+        return deepFreeze({
+            ...RULE_GOVERNANCE_BASE,
+            ok: false,
+            status: 'REFUSED',
+            reasonCode: optCheck.reasonCode,
+            spoofedFlags: optCheck.spoofedFlags,
+            ruleId,
+            evaluation: null,
+        });
+    }
     const res = evaluateControlledSynthesisAxes(birthInputOrChart, {
-        ...options,
+        ...optCheck.value,
         ruleFilter: [ruleId],
     });
     if (!res.ok) {
@@ -3476,6 +3617,54 @@ export function evaluateControlledSynthesisRule(ruleId, birthInputOrChart, optio
         ruleId,
         evaluation: res.rulesById[ruleId],
     });
+}
+
+/**
+ * Wave 25 Workstream E (E01–E10) — Evaluates full Controlled Synthesis Correctness envelope
+ * (per-rule executable dispositions, strict eligibility exclusion of PARTIAL/BLOCKED rules,
+ * E09 source-supported structural additions for the 8 PARTIAL rules, and 7-category epistemic audit).
+ */
+export function evaluateWave25ControlledSynthesisCorrectness(birthInputOrChart, options = {}) {
+    const optCheck = validateSynthesisOptions(options);
+    if (!optCheck.ok) {
+        return deepFreeze({
+            ...RULE_GOVERNANCE_BASE,
+            schema: WAVE25_CONTROLLED_SYNTHESIS_CORRECTNESS_SCHEMA,
+            ok: false,
+            status: 'REFUSED',
+            reasonCode: optCheck.reasonCode,
+            spoofedFlags: optCheck.spoofedFlags,
+            claimedActivatedCount: 0,
+            d2Adopted: false,
+            d3Adopted: false,
+            d4Adopted: false,
+            d5Adopted: false,
+            d7Adopted: false,
+            sp01Adopted: false,
+        });
+    }
+    const res = evaluateControlledSynthesisAxes(birthInputOrChart, {
+        ...optCheck.value,
+        includeWave25Correctness: true,
+    });
+    if (!res.ok) {
+        return deepFreeze({
+            ...RULE_GOVERNANCE_BASE,
+            schema: WAVE25_CONTROLLED_SYNTHESIS_CORRECTNESS_SCHEMA,
+            ok: false,
+            status: res.status,
+            reasonCode: res.reasonCode,
+            spoofedFlags: res.spoofedFlags,
+            claimedActivatedCount: 0,
+            d2Adopted: false,
+            d3Adopted: false,
+            d4Adopted: false,
+            d5Adopted: false,
+            d7Adopted: false,
+            sp01Adopted: false,
+        });
+    }
+    return res.wave25Correctness;
 }
 
 function buildLayer4ControlledSynthesis(chart, effectiveBirthInput, layer1, layer2, layer3) {
@@ -3694,29 +3883,46 @@ function buildLayer4ControlledSynthesis(chart, effectiveBirthInput, layer1, laye
  * Strictly private/inert: publication WITHHELD, interpretationAllowed false, publicExposure false.
  */
 export function buildControlledSynthesisDiagnostic(birthInputOrChart, options = {}) {
-    if (options !== undefined && (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options) || hasHostileDescriptors(options))) {
-        return buildRefusedDiagnostic('INVALID_OPTIONS');
+    if (options !== undefined) {
+        if (options === null || typeof options !== 'object' || Array.isArray(options) || types.isProxy(options)) {
+            return buildRefusedDiagnostic('INVALID_OPTIONS');
+        }
+        const optSpoof = detectSpoofedFlags(options);
+        if (optSpoof.length > 0) {
+            return buildRefusedDiagnostic('SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', { spoofedFlags: optSpoof });
+        }
+        if (hasHostileDescriptors(options)) {
+            return buildRefusedDiagnostic('INVALID_OPTIONS');
+        }
+        const rt = options.v3Runtime;
+        if (rt !== undefined && rt !== null) {
+            if (typeof rt !== 'object' || Array.isArray(rt) || types.isProxy(rt) || hasHostileDescriptors(rt)) {
+                return buildRefusedDiagnostic('INVALID_OPTIONS');
+            }
+            const rtSpoof = detectSpoofedFlags(rt);
+            if (rtSpoof.length > 0) {
+                return buildRefusedDiagnostic('SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', { spoofedFlags: rtSpoof });
+            }
+        }
     }
 
-    const spoofedFlags = [
-        ...detectSpoofedFlags(options),
-        ...detectSpoofedFlags(birthInputOrChart),
-    ];
-    if (spoofedFlags.length > 0) {
-        return buildRefusedDiagnostic('SPOOFED_AUTHORITY_OR_PUBLICATION_FLAG_REJECTED', { spoofedFlags });
+    const inputGuard = guardBirthInputOrChart(birthInputOrChart);
+    if (!inputGuard.ok) {
+        return buildRefusedDiagnostic(inputGuard.reasonCode, { spoofedFlags: inputGuard.spoofedFlags });
     }
+    const safeInput = inputGuard.value;
 
     let chart = null;
     let effectiveBirthInput = null;
     let castProvenance = 'ENGINE_CAST';
 
-    if (isNormalizedChart(birthInputOrChart)) {
-        chart = birthInputOrChart;
+    if (isNormalizedChart(safeInput)) {
+        chart = safeInput;
         effectiveBirthInput = extractBirthInputFromChart(chart);
         castProvenance = 'PRECAST_NORMALIZED_CHART';
-    } else if (birthInputOrChart && typeof birthInputOrChart === 'object' && !Array.isArray(birthInputOrChart) && !types.isProxy(birthInputOrChart)) {
+    } else {
         try {
-            const cast = castLocalChart(birthInputOrChart);
+            const cast = castLocalChart(safeInput);
             if (!cast?.normalizedChart?.ok) {
                 return buildRefusedDiagnostic('CHART_CAST_FAILED');
             }
@@ -3726,8 +3932,6 @@ export function buildControlledSynthesisDiagnostic(birthInputOrChart, options = 
         } catch {
             return buildRefusedDiagnostic('INVALID_BIRTH_INPUT');
         }
-    } else {
-        return buildRefusedDiagnostic('INVALID_INPUT');
     }
 
     const v3Runtime = options?.v3Runtime ?? defaultV3Release;
