@@ -1,0 +1,4052 @@
+{
+  "schema": "b3.supporting-wave25-draft-repair-and-witnesses/1",
+  "wave": "wave25",
+  "workstream": "A01-A17 & B01-B10",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null
+  },
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave24-quality-and-cohorts/wave24-supporting-quality-and-cohorts.v1.json",
+      "lfSha256": "e9e6eab07b059a8598bee9fe5a72ff6d399c68834d449e423c2e52aad6cabad7",
+      "packageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json",
+      "lfSha256": "c19b6ec1182a2b25d491ec47cebdecc2d2e939f8005bb2e3b4904a1bde2e4f14",
+      "packageSha256": "729d675475bbee5496545795567049f4975c3fa933aac12081128789481db5f2"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave24-tier1-and-decisions/wave24-tier1-and-decisions.v1.json",
+      "lfSha256": "57cfbaa34c7f8b09148aa2a26e4128f8f5fddc9635455abd6459fc207094d7fd",
+      "packageSha256": "13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json",
+      "lfSha256": "05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f",
+      "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/supporting-wave21-external-classical-acquisition.v1.json",
+      "lfSha256": "bec42d3444d96221b5b2642d2e9f6649c7071ddb9a97de4a974c90f3a3c56f8c",
+      "packageSha256": "cb9963fc89d96c086c5f99de8f3a69c6d697d5e0a2dddd6b30bd8294defe18a0"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+      "lfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+      "packageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+      "lfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+      "packageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/w2-iztro-juan2.v1.json",
+      "lfSha256": "854d53a49313f471b3ef9f632b542fe24ec984d139f7474bec5eda094a3b1ef7"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json",
+      "lfSha256": "d616583e093f71d1f4ed268725ecd3c4e87811e75763e6e5f05c0c88bb4f0afb"
+    },
+    {
+      "path": "backend/src/data/brightness-profiles/wqc-qing-ws2.v1.json",
+      "lfSha256": "560e7e3dde1fa80c05792e220b347985a4e24e5bc1828d35eec456185b772bdb"
+    }
+  ],
+  "workstreamA_draftSemanticRepair": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "A01-A17",
+    "a01_a02BaselineReconciliation": {
+      "pinnedW24PackageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9",
+      "pinnedW23PackageSha256": "729d675475bbee5496545795567049f4975c3fa933aac12081128789481db5f2",
+      "reproducedW23WitnessCount": 75,
+      "reproducedW24CounterexamplesCount": 8,
+      "disjoint25PartitionCounts": {
+        "DEFECTIVE_NEEDS_REMEDIATION": 15,
+        "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST": 4,
+        "PROSE_FAITHFUL_SCHOOL_ISOLATED": 2,
+        "PASS_FIDELITY_PENDING_GOVERNANCE": 2,
+        "PASS_WITH_CELL_BUNDLE_CAVEAT": 2
+      },
+      "wave25DispositionCounts": {
+        "partial": 4,
+        "blocked": 11,
+        "source-only": 7,
+        "corrected": 3
+      },
+      "forcedIntoActionableApprovalsCount": 0
+    },
+    "a03_a07TemporalTransitSummary10": {
+      "temporalDraftIds": [
+        "W23-B04-DRAFT-02",
+        "W23-B04-DRAFT-03",
+        "W23-B04-DRAFT-04",
+        "W23-B04-DRAFT-05",
+        "W23-B04-DRAFT-06",
+        "W23-B04-DRAFT-07",
+        "W23-B04-DRAFT-08",
+        "W23-B04-DRAFT-09",
+        "W23-B04-DRAFT-10",
+        "W23-B04-DRAFT-12"
+      ],
+      "staticNatalAstsEmittedCount": 0,
+      "mdcD7BlockerRetainedCount": 10,
+      "diaVongThienLaSharedJuan3Audit": {
+        "draftIds": [
+          "W23-B04-DRAFT-04",
+          "W23-B04-DRAFT-05",
+          "W23-B04-DRAFT-06",
+          "W23-B04-DRAFT-07"
+        ],
+        "sharedSource": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "distinctCells": [
+          "dia_vong:tai_bach",
+          "dia_vong:tat_ach",
+          "thien_la:tai_bach",
+          "thien_la:tat_ach"
+        ],
+        "reconciledChenBirthScopeDecision": "OD-QUANSHU-CHEN-BIRTH-SCOPE"
+      },
+      "tangMonDieuKhachAudit": {
+        "draftIds": [
+          "W23-B04-DRAFT-08",
+          "W23-B04-DRAFT-09"
+        ],
+        "natalDist4TautologyEliminated": true,
+        "certaintyOfIllnessOrDeathAllowed": false,
+        "quanPhuStarId": "quan_phu_f9"
+      },
+      "thaiTueAnnualAudit": {
+        "draft10Cell": "thai_tue:tat_ach",
+        "draft10TrucPhuFixedFromQuanPhu1ee7": true,
+        "draft10ThienSuMenhPlus7TautologyEliminated": true,
+        "draft12Cell": "thai_tue:menh",
+        "draft12LinkedProposal": "P7-T01",
+        "draft12SeparateFromReleasedV3": "v3u-UDI6dGhhaV90dWU6bWVuaDox"
+      },
+      "thienMaKiepSatTemporalAudit": {
+        "draft02Cell": "thien_ma:tat_ach",
+        "draft02RestoredClauses": [
+          "逢空亡",
+          "居絕死"
+        ],
+        "draft02LinkedProposal": "P7-T05",
+        "draft03Cell": "kiep_sat:tai_bach",
+        "draft03TokenAmbiguity": "OD-QUANSHU-KIEP-SAT-TOKEN"
+      }
+    },
+    "a08_a15NatalAndSchoolSummary": {
+      "benhPhuDaiHaoSeparatedDraft01": true,
+      "thienKhong1607CollisionIsolatedDraft11": true,
+      "tuongQuanBrightnessRepairedWithoutUnadoptedTablesDraft13": true,
+      "kiepSatDisjunctionAndKhongVongAuditDraft14_15": {
+        "draft14SamePalaceKinhDuongKiepSatImpossibleRate": "0/120",
+        "draft14DisjunctionRemoved": true,
+        "draft15ThienPhuStripped": true,
+        "draft15KhongVongRestoredViaKongA": true,
+        "distinctStarsVerified": [
+          "thien_khong",
+          "dia_khong",
+          "khong_vong(KONG-A/KONG-B)"
+        ]
+      },
+      "wanli1607MissingCostar4AndSolo2Isolated": [
+        "W23-B04-DRAFT-16",
+        "W23-B04-DRAFT-17",
+        "W23-B04-DRAFT-18",
+        "W23-B04-DRAFT-20",
+        "W23-B04-DRAFT-19",
+        "W23-B04-DRAFT-21"
+      ],
+      "tier1ConditionalPass4Verified": [
+        "W23-B04-DRAFT-22",
+        "W23-B04-DRAFT-23",
+        "W23-B04-DRAFT-24",
+        "W23-B04-DRAFT-25"
+      ]
+    },
+    "a16_a17DraftRepairRecords25": [
+      {
+        "draftId": "W23-B04-DRAFT-01",
+        "cell": "benh_phu:tat_ach",
+        "starId": "benh_phu",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc hệ Tử Vi Đẩu Số Toàn Thư (Nam Bắc Đẩu), tách biệt hoàn toàn với Thập Bát Phi Tinh 1607 và không thay thế chẩn đoán y khoa.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "partial",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (An thập nhị cung Thái Tuế sát lộc quyết – vòng Bác Sĩ): \"Bệnh Phù đái tật\" (Bệnh Phù chủ mang tật bệnh); \"Hao thoái tổ\" (Đại Hao làm hao tán cơ nghiệp tổ tiên); Phục Binh, Quan Phủ chủ khẩu thiệt quấn thân — cần xét đủ 12 thần vòng Bác Sĩ sinh niên.",
+          "contextualInterpretationVi": "Khi Bệnh Phù tọa thủ cung Tật Ách, điểm nhấn ngữ nghĩa hướng về thể trạng suy giảm nhẹ, bệnh vặt kéo dài hoặc cảm giác thiếu sinh lực trong việc chăm sóc sức khỏe.",
+          "necessaryConditionsVi": "Bệnh Phù an theo vòng Bác Sĩ từ vị trí Lộc Tồn (cách Lộc Tồn 11 cung thuận/nghịch tùy âm dương nam nữ) và phải hiện diện trực tiếp tại cung Tật Ách.",
+          "exceptionsAndExclusionsVi": "Tách bạch câu \"Bệnh Phù đái tật\" khỏi \"Hao thoái tổ\" (thuộc Đại Hao), Phục Binh và Quan Phủ; bài ca đánh giá tổng hợp 12 thần vòng Bác Sĩ và chưa chỉ định riêng cung Tật Ách nếu thiếu phán quyết phạm vi cung.",
+          "modernExplanationVi": "Có thể hiểu như xu hướng cần lưu ý nhịp sinh hoạt, nghỉ ngơi và thói quen khám sức khỏe định kỳ thay vì chủ quan trước các triệu chứng nhỏ.",
+          "uncertaintyAndLimitationsVi": "Chưa xác định mức độ tách câu độc lập cho riêng cung Tật Ách so với luận tổng hợp 12 thần vòng Bác Sĩ; văn bản Wikisource chưa qua xác thực bản khắc và chưa gỡ rào bản quyền."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-01:EXT_ZWDSS_QUANSHU_JUAN2",
+          "fieldSha256": {
+            "classicalStatementVi": "9403e4249a098c18a3b99e94f35b253034f5dd14f3c5e593057429715a33cfc2",
+            "contextualInterpretationVi": "5c4e195b370abf8c5ea40ffbd6eddf0c4ece88c633b48ee883cd82ce91d01227",
+            "necessaryConditionsVi": "ac64c547cfc380f66be8a6ab2ab9c4239c7a8f7f32c679a3bcdc5307109016d7",
+            "exceptionsAndExclusionsVi": "1334bfb96e08830467ff1085f369dc34eb1aa514fe57edb84437ac99e5acf08a",
+            "modernExplanationVi": "8e2988995c8f40c7eac05a0719c86565047fd0e62238d75f604af0146059a484",
+            "uncertaintyAndLimitationsVi": "406c97eb7023c5ee29d9fe762cf7c2620ff43dcb2a5ebc8b24f738e600e929a8"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_PALACE_SCOPE_OPEN",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "benh_phu"
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [],
+            "routedTo": "Anti1_DomainGovernance"
+          },
+          "requiredDecisions": [
+            "OD-QUANSHU-PALACE-SPECIFICITY",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-02",
+        "cell": "thien_ma:tat_ach",
+        "starId": "thien_ma",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc hệ Toàn Thư quyển 1; tách biệt khỏi cách an Mã theo Trường Sinh hay biến thể Thiên Mã Tân Biên.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 1 (Chư tinh vấn đáp luận – Thiên Mã): Thiên Mã đồng cung Hình Sát gọi là Phụ Thi Mã, đồng cung Hỏa Tinh là Chiến Mã, gặp Không Vong/Tuyệt Tử là Tử Mã/Vong Mã, gặp Đà La là Chiết Túc Mã; phạm các cách này chủ tai bệnh, lưu niên gặp cũng luận tương tự.",
+          "contextualInterpretationVi": "Thiên Mã vốn chủ sự dịch chuyển và biến động; chỉ khi đi cùng sát tinh (Thiên Hình, Hỏa Tinh, Đà La, Không Vong) tại Tật Ách hoặc vào hạn lưu niên mới nghiêng về cảnh báo chấn thương khi đi lại hoặc bệnh phát đột ngột.",
+          "necessaryConditionsVi": "Thiên Mã chỉ an tại Tứ Sinh (Dần, Thân, Tị, Hợi) theo chi năm sinh, và điều kiện bất lợi chỉ khởi phát khi có sát tinh đồng cung hoặc vào năm lưu niên ứng hạn.",
+          "exceptionsAndExclusionsVi": "Nếu Thiên Mã đồng cung Nhật Nguyệt (Thư Hùng Mã) hoặc gặp Lộc Tồn cát hóa thì không thuộc nhóm tai bệnh; không áp dụng cho bản mệnh khi thiếu sao phối hợp đi kèm.",
+          "modernExplanationVi": "Gợi ý chú trọng an toàn di chuyển, thể lực và quản lý áp lực thay đổi môi trường sống khi bước vào giai đoạn biến động mạnh.",
+          "uncertaintyAndLimitationsVi": "Nguyên văn quyển 1 đề cập trực tiếp tới hạn lưu niên (流年值之依此斷), nên vẫn bị khóa dưới hợp đồng thời gian MDC-D7/1 và chưa xác thực độ ưu tiên giữa bản mệnh với lưu niên."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-02:EXT_ZWDSS_QUANSHU_JUAN1",
+          "fieldSha256": {
+            "classicalStatementVi": "fccb2d049441a1f3a7b16f929697ce554ee825dfe7c184e9326d5f10b3e0f2ab",
+            "contextualInterpretationVi": "43b2f4fc498abf2162dd3280686db77bb5623cab21c02e275ae611fbc7d57bb7",
+            "necessaryConditionsVi": "56c522ee171d262529961de0555a3daf04369afbe7f50f4b56068f2bc761bc5d",
+            "exceptionsAndExclusionsVi": "7e22143f395562757cdacaf444461ab256f977104b5a7db9d79faf4cb9f782d0",
+            "modernExplanationVi": "a77c9282d6b19ad26c6b49806e05da63cad7f817ff9947d58e377943fe3b2a47",
+            "uncertaintyAndLimitationsVi": "cd2e28000346dcd4c7e3893f35d841b6baee1227dbf75b087b4dd91113fc8800"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "NATAL_OR_ANNUAL_TRANSIT_SPLIT",
+            "periodKind": "annual_star",
+            "wpqSpecs": [
+              "WPQ-05",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "thien_ma(natal_or_luu_ma) at tat_ach (palace specificity unstated in verse)",
+            "coStarCondition": "any_of([thien_hinh, hoa_tinh, da_la, khong_vong(dia_khong/Tuan/Triet), trang_sinh_in(Tuyet, Tu)])",
+            "mdcD7Blocker": "MDC-D7/1 (ANNUAL_THIEN_MA_T1 PROPOSED only; no D-7 meaning adoption)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "annual_thien_ma_with_costar",
+              "trang_sinh_in",
+              "khong_vong_marker_set"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "P7-T05",
+            "OD-QUANSHU-PALACE-SPECIFICITY",
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-03",
+        "cell": "kiep_sat:tai_bach",
+        "starId": "kiep_sat",
+        "palaceId": "tai_bach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Chỉ dẫn Toàn Thư quyển 1; phân biệt rõ Kiếp Sát (starId: kiep_sat) với Địa Kiếp (dia_kiep).",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 1 (Đẩu Số Cốt Tủy Phú): Trước giàu sau nghèo chỉ vì vận hạn gặp Kiếp Sát (\"先富後貧，只為運限逢劫殺\").",
+          "contextualInterpretationVi": "Câu phú nhấn mạnh biến động tài chính theo chu kỳ vận hạn khi gặp Kiếp Sát, phản ánh nguy cơ đứt gãy dòng tiền hoặc quyết định đầu tư rủi ro cao hơn bình thường.",
+          "necessaryConditionsVi": "Kiếp Sát an theo tam hợp chi năm sinh (Dần Ngọ Tuất tại Hợi, Thân Tý Thìn tại Tị, Tị Dậu Sửu tại Dần, Hợi Mão Mùi tại Thân) và câu phú gắn trực tiếp với bối cảnh vận hạn (運限).",
+          "exceptionsAndExclusionsVi": "Không đồng nhất Kiếp Sát (vòng năm sinh) với Địa Kiếp (vòng giờ sinh), và không kết luận tĩnh tại cung Tài Bạch bản mệnh như một sự suy giảm tài chính cố định suốt đời.",
+          "modernExplanationVi": "Nhắc nhở cần duy trì dự phòng tài chính và kiểm soát đòn bẩy trong các chu kỳ chuyển vận có nhiều biến cố bất ngờ.",
+          "uncertaintyAndLimitationsVi": "Cụm \"Kiếp Sát\" trong Cốt Tủy Phú cần xác nhận ngữ nghĩa vận hạn theo MDC-D7/1 trước khi đưa vào luận giải cung Tài Bạch."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-03:EXT_ZWDSS_QUANSHU_JUAN1",
+          "fieldSha256": {
+            "classicalStatementVi": "914d130cb670f645a654eefb172aa9335644c41ca3c163b98f8cee9107d4e02a",
+            "contextualInterpretationVi": "54f12c4616668ebb0f725665097834b05419d15311ecfd2fab4904710c769a51",
+            "necessaryConditionsVi": "a091ae0cf2cdd08a1cfbecf752943aeb2ffc1a460bf30b0c8992a2beac693224",
+            "exceptionsAndExclusionsVi": "6b4016fe6cbf0fb31cf75bd246d18e335dd4f6dca31f55cba699e3e6e2bf7484",
+            "modernExplanationVi": "6f8faf29f18cec55e0d99f1ef99e56de5692581d6c27eb49a8f195546bbabbfc",
+            "uncertaintyAndLimitationsVi": "f43816bb7ed9d9bd92be07e3e7d6f95067e1ff9c9e5557602882448ab892d84f"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "DAI_HAN_AND_TIEU_HAN",
+            "periodKind": "dai_han_or_tieu_han",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "limit transit encountering kiep_sat (Cốt Tủy Phú does not name tai_bach)",
+            "coStarCondition": "kiep_sat vs dia_kiep token ambiguity (OD-QUANSHU-KIEP-SAT-TOKEN)",
+            "mdcD7Blocker": "MDC-D7/1 (limit-transit calculation & meaning unadopted)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_limit_star_hit"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "OD-QUANSHU-PALACE-SPECIFICITY",
+            "OD-QUANSHU-KIEP-SAT-TOKEN",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-04",
+        "cell": "dia_vong:tai_bach",
+        "starId": "dia_vong",
+        "palaceId": "tai_bach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 3 (Nam Bắc Đẩu); giữ tách biệt với bản đồ tĩnh cung Tài Bạch ở các trường phái khác.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3 (Luận đại tiểu hạn tinh thần quá thập nhị cung ngộ thập nhị chi sở kỵ quyết): Người sinh năm Thìn kỵ hành đến năm Thìn và hạn tại Thìn gọi là Thiên La, lại kỵ hành đến Tuất gọi là Địa Võng; hạn gặp nơi này dễ sinh tai hối, bệnh tật, quan phi, phá tài.",
+          "contextualInterpretationVi": "Trong bối cảnh vận hạn qua cung Tuất đóng vai trò Tài Bạch (đặc biệt với người tuổi Thìn), Địa Võng gợi ý trạng thái tài chính dễ bị vướng mắc thủ tục, kiện tụng hoặc hao hụt do bế tắc hợp đồng.",
+          "necessaryConditionsVi": "Địa Võng cố định tại cung Tuất (branchId 11), câu văn quyển 3 đặt điều kiện người tuổi Thìn gặp hạn tại Tuất kèm ngữ cảnh đại tiểu hạn.",
+          "exceptionsAndExclusionsVi": "Không mở rộng câu hạn Địa Võng thành luận đoán tĩnh cho mọi tuổi khi chưa xét vận hạn (MDC-D7/1) và không suy diễn khi thiếu dữ kiện đại hạn.",
+          "modernExplanationVi": "Lưu ý sự rành mạch pháp lý, điều khoản hợp đồng và tránh tâm lý nóng vội gỡ vốn khi cảm thấy bế tắc tài chính.",
+          "uncertaintyAndLimitationsVi": "Bị khóa trực tiếp bởi MDC-D7/1 (chỉ LN-1 được đề xuất, chưa duyệt đại tiểu hạn); đồng thời đây là điều khoản chia sẻ ngữ liệu quyển 3 cùng Thiên La."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-04:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "d20f7f298fbdf823707548a32d0e8e6c19eee9beb0e21a036120f7ea52aa897e",
+            "contextualInterpretationVi": "1dd30936ea7772514055d735e7ecbe09f371a47a914a44790137b42c40877806",
+            "necessaryConditionsVi": "ca83d699a5c3a20747fa4fdcaeeb85f39888d0c0d9fc34b0e026a738513fa351",
+            "exceptionsAndExclusionsVi": "b47f6387815ecb88567905c6813336d3161cb93a906e7fb283f6ec66d49ef5c8",
+            "modernExplanationVi": "1a8fd9d546c2949e9a0dbc8316aa0dc65319e888f149e8436c434befe10c4454",
+            "uncertaintyAndLimitationsVi": "0ab0a7ed23c02b3261b6a3e2a7817d18889fef1d61aec945724408cf5ba910db"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_OR_LIMIT_TRANSIT",
+            "periodKind": "dai_han_tieu_han_or_luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-03"
+            ],
+            "branchOrTargetRule": "transit arriving at branch Tuất (11, Địa Võng) matching natal tai_bach; birth_year_branch=Thìn(5) scope unified across DRAFT-04..07",
+            "coStarCondition": "shared Juan 3 passage with DRAFT-05/06/07; redundant fixed-seat palace_branch_in removed",
+            "mdcD7Blocker": "MDC-D7/1 (annual/limit transit unadopted)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_limit_branch_hit",
+              "annual_thai_tue_at_branch"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "OD-QUANSHU-CHEN-BIRTH-SCOPE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-05",
+        "cell": "dia_vong:tat_ach",
+        "starId": "dia_vong",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Ngữ liệu quyển 3 Toàn Thư; giữ tách biệt với cách luận Thiên La Địa Võng của hệ Phi Tinh.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3 (Luận đại tiểu hạn ngộ thập nhị chi sở kỵ): Hạn đi qua cung Tuất (Địa Võng) dễ gặp cảnh tai hối, tật ách cùng lo âu kéo dài (\"災晦疾厄之險，官非破財憂制連連矣\").",
+          "contextualInterpretationVi": "Khi cung Tuất trùng với cung Tật Ách trong bối cảnh xét hạn, Địa Võng biểu thị tình trạng sức khỏe hoặc tinh thần dễ rơi vào thế kéo dài, khó dứt điểm nhanh.",
+          "necessaryConditionsVi": "Cung Tật Ách phải tọa tại địa chi Tuất (branchId 11) và ngữ cảnh đang xét nằm ở vận hạn đại/tiểu hạn qua cung Tuất.",
+          "exceptionsAndExclusionsVi": "Không tự động áp dụng cho lá số có Tật Ách ở 11 chi còn lại và không dự báo bệnh lý cố định ngoài phạm vi vận hạn.",
+          "modernExplanationVi": "Nhắc nhở chú ý giải tỏa căng thẳng tâm lý và kiên nhẫn điều trị dứt điểm khi có dấu hiệu suy nhược kéo dài.",
+          "uncertaintyAndLimitationsVi": "Chịu rào cản MDC-D7/1 về phạm vi đại tiểu hạn và cần xác nhận điều kiện tuổi Thìn trong nguyên văn có mang tính bắt buộc hay minh họa."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-05:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "ad63c4c1d6913686746d069247ba0249dc297d564740413efec508433fbb1d5c",
+            "contextualInterpretationVi": "6e6ba01010f6c03f726fbf9d1e8222183269ee8dacfe8f6c2cad29d51937292f",
+            "necessaryConditionsVi": "db8694dbaa9e79aa3e5fc26262f5730ced1a396825135a6b89cbcf54c5f2aa0c",
+            "exceptionsAndExclusionsVi": "530f2228b62f0dd3fd5544d5970408bc07afced4a2f356e33b58f96178112ef2",
+            "modernExplanationVi": "a074bba16d7666903428d4d58911be485f405bba0d95ca47d4e9b0ef73171cf1",
+            "uncertaintyAndLimitationsVi": "4de9edd7704e9b7610aa31421654995506bcea45334db346a34eccaecadf8b39"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_OR_LIMIT_TRANSIT",
+            "periodKind": "dai_han_tieu_han_or_luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-03"
+            ],
+            "branchOrTargetRule": "transit arriving at branch Tuất (11, Địa Võng) matching natal tat_ach; birth_year_branch=Thìn(5) reconciled with DRAFT-04",
+            "coStarCondition": "shared Juan 3 passage with DRAFT-04/06/07; fixed-seat tautology removed",
+            "mdcD7Blocker": "MDC-D7/1 (annual/limit transit unadopted)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_limit_branch_hit",
+              "annual_thai_tue_at_branch"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "OD-QUANSHU-CHEN-BIRTH-SCOPE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-06",
+        "cell": "thien_la:tai_bach",
+        "starId": "thien_la",
+        "palaceId": "tai_bach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Ngữ liệu quyển 3 Toàn Thư; không trộn lẫn với quy tắc Thiên La ở các hệ phái khác.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3 (Luận đại tiểu hạn ngộ thập nhị chi sở kỵ): Người sinh năm Thìn gặp năm Thìn hoặc hạn đến Thìn là Thiên La, chủ lo âu trói buộc, quan phi và hao tài (\"辰生人忌行辰年又忌行到辰限為天羅...官非破財憂制連連矣\").",
+          "contextualInterpretationVi": "Nếu cung Tài Bạch an tại Thìn (Thiên La) và gặp năm/hạn đồng bộ, dòng tiền có thể chịu áp lực ràng buộc pháp lý hoặc vướng bận trách nhiệm cũ.",
+          "necessaryConditionsVi": "Thiên La cố định tại chi Thìn (branchId 5), áp dụng trong ngữ cảnh vận hạn tại Thìn (nổi bật ở tuổi Thìn theo nguyên văn).",
+          "exceptionsAndExclusionsVi": "Không dùng như một kết luận tĩnh suốt đời cho mọi người có Tài Bạch tại Thìn; cần phân tách giữa Thiên La nguyên cục và Thiên La vận hạn.",
+          "modernExplanationVi": "Khuyên giữ minh bạch sổ sách, thuế phí và tránh mở rộng cam kết tài chính quá sức trong chu kỳ nhiều ràng buộc.",
+          "uncertaintyAndLimitationsVi": "Thuộc phạm vi thời gian MDC-D7/1 chưa được kích hoạt; bản text Wikisource chưa qua xác thực bản khắc và quyền sử dụng."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-06:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "b601eaeffbc50d95b076d0f7a284cdb59772edc42a03b5c01954e8340156a274",
+            "contextualInterpretationVi": "e522e7c74a30d7814c177bc5347039029693716e49bd5da07c72e3174f10ac43",
+            "necessaryConditionsVi": "bfc2345cb037bbc63bf48fe74f877a1321c577dc1bba93d74591e9168f990c94",
+            "exceptionsAndExclusionsVi": "3df496943a93d258f23fa586b0f6c5513494f43f0bea83eb2f1e153d6ec837a3",
+            "modernExplanationVi": "bcdca35cb5e8c8f675e20cf7689932a32454df7e3ed11d7a68178dd3d8a89b1d",
+            "uncertaintyAndLimitationsVi": "f43316589cbf4981d1b4ec8616ee97200e2b9742eede2c8eaebe65e76a348d62"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_OR_LIMIT_TRANSIT",
+            "periodKind": "dai_han_tieu_han_or_luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-03"
+            ],
+            "branchOrTargetRule": "transit arriving at branch Thìn (5, Thiên La) matching natal tai_bach; birth_year_branch=Thìn(5) unified across DRAFT-04..07",
+            "coStarCondition": "shared Juan 3 passage with DRAFT-04/05/07; fixed-seat tautology removed",
+            "mdcD7Blocker": "MDC-D7/1 (annual/limit transit unadopted)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_limit_branch_hit",
+              "annual_thai_tue_at_branch"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "OD-QUANSHU-CHEN-BIRTH-SCOPE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-07",
+        "cell": "thien_la:tat_ach",
+        "starId": "thien_la",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 3; tách riêng khỏi các luận giải Thiên La – Địa Võng tại cung Mệnh.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3 (Luận đại tiểu hạn ngộ thập nhị chi sở kỵ): Hạn qua cung Thìn (Thiên La) chủ tai hối, tật ách và ưu phiền kéo dài (\"災晦疾厄之險\").",
+          "contextualInterpretationVi": "Khi cung Tật Ách đặt tại Thìn (vị trí Thiên La) trong giai đoạn xét hạn, sức khỏe và tinh thần dễ có cảm giác bị dồn nén hoặc chậm hồi phục.",
+          "necessaryConditionsVi": "Cung Tật Ách tọa chi Thìn (branchId 5) và đang xét trong khuôn khổ đại hạn hoặc lưu niên đi qua Thìn.",
+          "exceptionsAndExclusionsVi": "Không áp đặt điều kiện tai ách cho các cung Tật Ách đóng ở 11 địa chi khác, và không quy kết thành chẩn đoán bệnh lý cụ thể.",
+          "modernExplanationVi": "Chú ý cân bằng giữa áp lực công việc và nghỉ ngơi, tránh tích tụ stress lâu ngày ảnh hưởng thể chất.",
+          "uncertaintyAndLimitationsVi": "Bị chặn bởi rào MDC-D7/1 đối với vận hạn và yêu cầu làm rõ ranh giới tuổi Thìn trong nguyên văn."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-07:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "b2b108fb8e189f4e6c957fbd5490f843f5a668eaeaee287f6a8c70d92970047a",
+            "contextualInterpretationVi": "5e686f38d7bea825bc4ea613ef8b08c2cb9d18ac1494c75261e28affc15bade5",
+            "necessaryConditionsVi": "ce359a6b5397d9a65ecb3141aa1f5d8826226efbab443dffc1f026a58c72f77d",
+            "exceptionsAndExclusionsVi": "205a995a2e5b28ad4e3d0e82f0ea4655335846d0c0e2916beb297f256f484e35",
+            "modernExplanationVi": "93d7193110695a7b76b428e78df1d17b09ff3d0b6399e5b202e0cdf75c5752d4",
+            "uncertaintyAndLimitationsVi": "efecfa321b2890b5b0c05e6003789906118252bbe87cec0f930e8138813c4fbe"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_OR_LIMIT_TRANSIT",
+            "periodKind": "dai_han_tieu_han_or_luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-03"
+            ],
+            "branchOrTargetRule": "transit arriving at branch Thìn (5, Thiên La) matching natal tat_ach; birth_year_branch=Thìn(5) reconciled with DRAFT-06",
+            "coStarCondition": "shared Juan 3 passage with DRAFT-04/05/06; fixed-seat tautology removed",
+            "mdcD7Blocker": "MDC-D7/1 (annual/limit transit unadopted)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_limit_branch_hit",
+              "annual_thai_tue_at_branch"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "OD-QUANSHU-CHEN-BIRTH-SCOPE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-08",
+        "cell": "dieu_khach:tat_ach",
+        "starId": "dieu_khach",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 1 (Nam Bắc Đẩu); tuyệt đối phân biệt Điếu Khách (+10) với sao Quán Tác (-1) trong bản 1607.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 1 (Thái Tuế thập nhị tinh ca / phần hạn): Cự Môn và Hóa Kỵ đều bất lợi khi vận thân mệnh hạn kỵ gặp; thêm Thái Tuế, Quan Phù tới thì khẩu thiệt khó tránh, lại gặp Điếu Khách, Tang Môn tương ngộ thì tai bệnh cùng tấn công.",
+          "contextualInterpretationVi": "Điếu Khách khi đóng tại Tật Ách luôn có Tang Môn nguyên cục nằm ở thế Tam Hợp (cách 4 cung); khi xét vào vận hạn lưu niên có Lưu Tang Môn / Lưu Điếu Khách hội nhập thì dễ gợi ý tâm trạng bất an hoặc suy giảm đề kháng.",
+          "necessaryConditionsVi": "Điếu Khách hiện diện ở cung Tật Ách với Tang Môn nguyên cục trong Tam Phương Tứ Chính (cùng bất biến hình học dist=4), còn việc \"tương ngộ\" trực tiếp trong một cung đòi hỏi kích hoạt vận hạn/lưu tinh (MDC-D7/1).",
+          "exceptionsAndExclusionsVi": "Trong nguyên cục tĩnh, Tang Môn (Thái Tuế+2) và Điếu Khách (Thái Tuế+10) luôn cách đúng 4 cung nên không bao giờ đồng cung; câu \"tương ngộ\" chỉ xét ở tầng vận hạn/lưu tinh (MDC-D7/1) và tuyệt đối không đưa ra dự báo chắc chắn về bệnh tật hay tử vong.",
+          "modernExplanationVi": "Nhắc giữ ổn định cảm xúc trước biến cố tinh thần của gia đình và theo dõi giấc ngủ, huyết áp khi bước vào chu kỳ nhạy cảm.",
+          "uncertaintyAndLimitationsVi": "Văn bản quyển 1 gộp yếu tố lưu niên/đại hạn (\"運身命限忌相逢\"), nên cần MDC-D7/1 xác lập ranh giới nguyên cục vs lưu niên."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-08:EXT_ZWDSS_QUANSHU_JUAN1",
+          "fieldSha256": {
+            "classicalStatementVi": "4bde8d66514d196ab9b4c09127c62953746dc19848d53f4962196535bdf94c77",
+            "contextualInterpretationVi": "2b1adcc9aeb459dfa153367459f7bfe0d36b2d5478d75dc04602c7ad4c7a8c98",
+            "necessaryConditionsVi": "20d3ba2820813f9a1a878c106a32312c46fe430aeea2280cf2beec547dac7bde",
+            "exceptionsAndExclusionsVi": "2d9cbe254751e9f6751a321ea9dbb7efe0ca6d9fde1622cfca6d9c815d872095",
+            "modernExplanationVi": "9533957caf57fdd4f994b5002ea268870c8f833e0215e14e13793e209ad47e73",
+            "uncertaintyAndLimitationsVi": "7b7ffc6f32e67c14ffb751b9a03ae8c2b58a96540d619464a4572fa7eb4eeeb7"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "DAI_HAN_TIEU_HAN_AND_LUU_TINH",
+            "periodKind": "limit_and_annual_star_overlay",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-05",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "natal dieu_khach vs Lưu Điếu Khách meeting Lưu/natal tang_mon in transit (dist=4 natal tautology eliminated)",
+            "coStarCondition": "cu_mon + hoa_ky + thai_tue + quan_phu_f9 + tang_mon + dieu_khach (zero certainty of illness/death)",
+            "mdcD7Blocker": "MDC-D7/1 (LUU_TINH_TANG_MON_GROUP BLOCKED)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_luu_tinh_tang_dieu_meeting",
+              "temporal_limit_star_hit"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "WPQ-05",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-09",
+        "cell": "tang_mon:tat_ach",
+        "starId": "tang_mon",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 1; không trộn lẫn với đoạn \"Tang Điếu lâm thử\" (lưu niên) ở Mão/Dậu trong văn bản 1607.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 1: Vận thân mệnh hạn kỵ gặp Cự Môn, Hóa Kỵ, Thái Tuế, Quan Phù; nếu Tang Môn và Điếu Khách lại gặp nhau thì chủ tai bệnh song hành (\"弔客喪門又相遇，管教災病兩相攻\").",
+          "contextualInterpretationVi": "Tang Môn tại Tật Ách (luôn nằm trong trục Tam Hợp với Điếu Khách nguyên cục) khi vào giai đoạn vận hạn gặp Lưu Điếu Khách – Cự Kỵ biểu thị trạng thái dễ hao tổn tinh thần và mệt mỏi thể chất.",
+          "necessaryConditionsVi": "Tang Môn (Thái Tuế+2) ở Tật Ách với Điếu Khách trong Tam Phương Tứ Chính; điều kiện đồng cung tương ngộ đòi hỏi vận hạn lưu niên theo hợp đồng MDC-D7/1.",
+          "exceptionsAndExclusionsVi": "Trong nguyên cục tĩnh, Tang Môn và Điếu Khách luôn cách đúng 4 cung nên không thể đồng cung; câu \"tương ngộ\" thuộc vận hạn/lưu tinh (MDC-D7/1) và tuyệt đối không kết luận chắc chắn về bệnh tật, tai nạn hay tang sự.",
+          "modernExplanationVi": "Phản ánh mối liên hệ giữa sang chấn tâm lý/lo âu và sức khỏe thể chất, khuyến nghị chủ động chăm sóc sức khỏe tinh thần.",
+          "uncertaintyAndLimitationsVi": "Phụ thuộc hợp đồng thời gian MDC-D7/1 (cần tách rõ Tang Môn nguyên cục và Lưu Tang Môn) và chưa qua kiểm duyệt biên tập."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-09:EXT_ZWDSS_QUANSHU_JUAN1",
+          "fieldSha256": {
+            "classicalStatementVi": "3c9fd0324bb8161af19002c1b2a4cf5515b0f8afc645fb9f69142fbfb4131128",
+            "contextualInterpretationVi": "b531cba14933815c5510e8be81dc0af4225567d9abacffb0091473a0aa1cc052",
+            "necessaryConditionsVi": "1f4fa756da300b1c68cc1e54b8d0253a377581bc1b6804f09d69ffbc26f29111",
+            "exceptionsAndExclusionsVi": "c3bafc3bdb2c5f0040b5f30a53d3575e4092986c46fd2ca647773a0bdc152183",
+            "modernExplanationVi": "bcbcbfe296763e4bcfe262a8f7579269dc2dc5bdf1813393871e1b05b62198c9",
+            "uncertaintyAndLimitationsVi": "91615d15d6d7be4cb57d8b1e44081c0b85aed62b48c2520f6613cabf8c2954ae"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "DAI_HAN_TIEU_HAN_AND_LUU_TINH",
+            "periodKind": "limit_and_annual_star_overlay",
+            "wpqSpecs": [
+              "WPQ-01",
+              "WPQ-02",
+              "WPQ-05",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "natal tang_mon vs Lưu Tang Môn meeting Lưu/natal dieu_khach in transit (dist=4 natal tautology eliminated)",
+            "coStarCondition": "cu_mon + hoa_ky + thai_tue + quan_phu_f9 + tang_mon + dieu_khach (zero certainty of illness/death)",
+            "mdcD7Blocker": "MDC-D7/1 (LUU_TINH_TANG_MON_GROUP BLOCKED)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "temporal_luu_tinh_tang_dieu_meeting",
+              "temporal_limit_star_hit"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1",
+            "WPQ-05",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-10",
+        "cell": "thai_tue:tat_ach",
+        "starId": "thai_tue",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 3 (Lưu Thái Tuế hành cung); sửa mã sao 直符 thành truc_phu (Thái Tuế+11, tách khỏi quan_phu_1ee7 Quan Phủ) và loại bỏ bất biến tĩnh Thiên Sứ (menh+7).",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3: Thái Tuế hành đến Tấu Thư, Tướng Quân, Trực Phù, Thiên Sứ, Thiên Thương, Kình Đà Hỏa Linh Không Kiếp Kỵ Tinh, chỉ cần gặp một hai vị thì chủ nhân ly tài tán, bệnh tật khóc lóc (\"太歲行至...逢一二位，主人離財散，疾病哭泣之兆\").",
+          "contextualInterpretationVi": "Khi Lưu Thái Tuế hoặc trục Thái Tuế tại Tật Ách kích hoạt đồng thời với sát/hung tinh liệt kê (như Thiên Sứ, Kình Đà, Hỏa Linh, Không Kiếp, Hóa Kỵ), năm đó sức khỏe và sự ổn định gia đạo cần được đề phòng hơn.",
+          "necessaryConditionsVi": "Thái Tuế đi qua cung Tật Ách trong bối cảnh lưu niên/vận hạn và có ít nhất 1–2 sao trong danh sách sát/thần sát nêu trên đồng hội.",
+          "exceptionsAndExclusionsVi": "Không áp dụng khi không có sát tinh phối hợp, và không dùng Thái Tuế nguyên cục thay thế hoàn toàn cho Lưu Thái Tuế khi thiếu phê duyệt MDC-D7/1.",
+          "modernExplanationVi": "Gợi ý thận trọng về sức khỏe và tránh quyết định thay đổi lớn đầy rủi ro trong năm có nhiều yếu tố bất lợi hội tụ.",
+          "uncertaintyAndLimitationsVi": "Câu văn quyển 3 mô tả Thái Tuế vận hành (\"太歲行至\"), cần MDC-D7/1 phân định rạch ròi giữa Thái Tuế năm sinh và Lưu Thái Tuế."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-10:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "4a57873d197225ab72a2f161f1d7db9524388230cfc20f84e8649f07ad70da18",
+            "contextualInterpretationVi": "d5d7aca4a92821c9e467564540e719b4a50a89a8cc67e21e700e850abc2bf09f",
+            "necessaryConditionsVi": "7b6a5fbda1ad8ecc6b9f1cf180cc0739eabcd66da78cbe36873f07defea3deea",
+            "exceptionsAndExclusionsVi": "f810f6651e9b6826531e2b67529d941a98cf55adb5c8af07de4dc4ee117f29b6",
+            "modernExplanationVi": "aa2040b55d4d78816355088630a8033f3d18e1cc260f96656b617a006fd7c71d",
+            "uncertaintyAndLimitationsVi": "b9186f3fb6651f27ba97117844eb5b9808a93c66382009a8df2f05d71d4340a3"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_LUU_THAI_TUE",
+            "periodKind": "luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-03",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "annual Lưu Thái Tuế branch == natal tat_ach.branchId (eliminates natal thien_su menh+7 tautology; upgrades locator vs natal)",
+            "coStarCondition": "any_of([tau_thu, tuong_quan, truc_phu, thien_su, thien_thuong, kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep, hoa_ky]) — fixed quan_phu_1ee7 -> truc_phu",
+            "mdcD7Blocker": "MDC-D7/1#D7-LN1 (LUU_THAI_TUE_QUANSHU_YEAR_BRANCH NOT_ADOPTED; no meaning adoption)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "annual_thai_tue_at_palace"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "MDC-D7/1#D7-LN1",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-11",
+        "cell": "thien_khong:menh",
+        "starId": "thien_khong",
+        "palaceId": "menh",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Hồ sơ dự phòng thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; giữ tách biệt khỏi V3 Quanshu/Nam Phái hiện hành.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Nhất Mệnh Cung L373): \"若身命值之天空，又日天中，主家道貧窘，業如銷雪，必主抱膫忍饑而已矣\" (Nếu Thân Mệnh gặp Thiên Không, cũng gọi Thiên Trung, chủ gia đạo bần cùng, cơ nghiệp tan như tuyết chảy, dễ lâm cảnh thiếu thốn đói rét).",
+          "contextualInterpretationVi": "Là hồ sơ cổ dự phòng (backup) ngoài Tân Biên cho ô thien_khong:menh; nguyên văn 1607 mô tả nguy cơ sa sút gia đạo và hao hụt cơ nghiệp tích lũy nếu Thân Mệnh gặp sao Thiên Không (Thiên Trung) mà thiếu cát tinh trợ lực.",
+          "necessaryConditionsVi": "Áp dụng trong hệ Thập Bát Phi Tinh 1607 (nơi Thiên Không an theo chi năm sinh từ Mùi là chiYear+2, khác B3 Nam Phái chiYear+1) khi Thiên Không đóng tại cung Mệnh hoặc Thân.",
+          "exceptionsAndExclusionsVi": "Không khẳng định chắc chắn cảnh nghèo khó hay đói rét suốt đời; tuyệt đối tách khỏi Địa Không theo giờ sinh và không gộp công thức 1607 (chiYear+2) vào B3 (chiYear+1).",
+          "modernExplanationVi": "Nhắc nhở thận trọng trong quản trị tài sản tích lũy, tránh chủ quan trước nguy cơ tiêu tán nguồn lực khi thiếu kế hoạch dự phòng dài hạn.",
+          "uncertaintyAndLimitationsVi": "Bản khắc DZ1485 có dị bản chữ \"又日\" (thay 又曰) và \"抱膫\", đồng thời xung đột an sao 0/12 chi giữa 1607 (chiYear+2) và B3 (chiYear+1) nên bắt buộc cách ly hồ sơ trường phái."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-11:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "da31caeb1ea1969de348d3c177b8c57fc7605cbb09a3dfe099efc2266cf9ea5c",
+            "contextualInterpretationVi": "1e78d86afeb7e27c8e3f9073e119ca5e1e8022d80334386d59ba70f8ca21b6a4",
+            "necessaryConditionsVi": "34fe7c8ef2d9c3af05030f407af0e24656d25becb5bb9eec0e2698b011eb3ebc",
+            "exceptionsAndExclusionsVi": "b7917d83e6df96bfc3d804b07662a981c78230d51224d7dd00cbb8a7d353546a",
+            "modernExplanationVi": "d5965557905dc77024cc11977cb1cccb9a8f0a991033e2aa0b803d3f44796c2c",
+            "uncertaintyAndLimitationsVi": "c1c2621dd459e4001fa5a7040f5222e37710514f041c1bee5fc6f390ebbe88bf"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "placementFormula": "1607 Thiên Không/Thiên Trung at chiYear+2; 1607 Mệnh at 6-M-H (0/12 collision with B3 chiYear+1 & 3+M-H)",
+            "textualVariantsDZ1485": [
+              "又日",
+              "抱膫"
+            ],
+            "historicalProfileIsolated": true,
+            "alternativeSourceStatus": "SEPARATE_RESEARCH_ALTERNATIVE"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry_and_stars"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-SRC-TB-01",
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": true,
+          "liveV3CandidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+          "liveV3ContentDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-12",
+        "cell": "thai_tue:menh",
+        "starId": "thai_tue",
+        "palaceId": "menh",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Nguồn Toàn Thư quyển 3 (Nam Bắc Đẩu), dùng làm bằng chứng cổ thay thế cho mục V3 từng gắn nguồn Tân Biên.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3: Phàm xem Thái Tuế phải xét tam phương đối chiếu tinh thần cát hung thế nào mới định họa phúc; Thái Tuế đi vào cung Mệnh thì họa phúc càng khẩn yếu, gặp cát thì cát, gặp hung thì hung (\"太歲在命宮行者禍福尤緊...逢吉則吉逢凶則凶\").",
+          "contextualInterpretationVi": "Bản dự phòng Toàn Thư thay thế nguồn Tân Biên cho thai_tue:menh; nhấn mạnh Thái Tuế đóng vai trò khuếch đại tính chất cát/hung của toàn bộ bộ sao ở Mệnh và Tam Phương Tứ Chính thay vì tự thân mang nghĩa xấu hay tốt cố định.",
+          "necessaryConditionsVi": "Áp dụng cho Lưu Thái Tuế (hoặc vòng Thái Tuế) tại Mệnh kết hợp xét tương tác cát tinh và hung tinh ở tam phương đối chiếu.",
+          "exceptionsAndExclusionsVi": "Không được luận tách rời Thái Tuế khỏi bộ sao chiếu Mệnh; văn bản quyển 3 nhấn mạnh tính chất trung tính phụ thuộc cát/hung phối hợp.",
+          "modernExplanationVi": "Biểu thị giai đoạn hoặc cá tính dễ bộc lộ rõ nét điểm mạnh lẫn điểm yếu sẵn có của bản thân tùy theo môi trường và sự chuẩn bị.",
+          "uncertaintyAndLimitationsVi": "Khác với cách hiểu Thái Tuế tĩnh của Tân Biên, nguồn Toàn Thư quyển 3 gắn với diễn tiến Thái Tuế hành cung (\"太歲在命宮行者\"), cần đối soát OD-SRC-TB-01 và MDC-D7/1."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-12:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "d90d5a9561cd2f5f0dd4981c360f637739724789c323b15c0b9fec50d19b3941",
+            "contextualInterpretationVi": "4b967dc2a4eddf2ddbcb3ac86b2b258e64d21a09663ac5156708fbc15245cb88",
+            "necessaryConditionsVi": "1c21aea1daaf5e92efc90b603eca83d67971a36ecc5659805a2a5d112f4779ed",
+            "exceptionsAndExclusionsVi": "d029da0221d7886d9afb4ca71938f14ef5475a112a31db5305ea160df6d15f08",
+            "modernExplanationVi": "97c67667152387e3d431b98c941c629a5dc0a1f4478e3be80534cfb61b726f39",
+            "uncertaintyAndLimitationsVi": "6e1db77174c7da0d2540f116e6479e2a5cc3b2ccd4ce58db45f101421a1de665"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "TEMPORAL_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "temporalPlate": "ANNUAL_LUU_THAI_TUE",
+            "periodKind": "luu_thai_tue",
+            "wpqSpecs": [
+              "WPQ-03",
+              "WPQ-07"
+            ],
+            "branchOrTargetRule": "annual Lưu Thái Tuế branch == natal menh.branchId (linked to inert P7-T01 proposal)",
+            "coStarCondition": "Tam Phương auspicious/malefic balance required (逢吉則吉逢凶則凶); separate from released natal thai_tue:menh",
+            "mdcD7Blocker": "MDC-D7/1#D7-LN1 (NOT_ADOPTED; P7-T01 PROPOSED_NOT_ADOPTED)"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "annual_thai_tue_at_palace",
+              "tam_phuong_polarity_balance"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-SRC-TB-01",
+            "MDC-D7/1#D7-LN1",
+            "P7-T01",
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": true,
+          "liveV3CandidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+          "liveV3ContentDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-13",
+        "cell": "tuong_quan:menh",
+        "starId": "tuong_quan",
+        "palaceId": "menh",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 3 (Nam Bắc Đẩu), làm hồ sơ dự phòng cho mục tuong_quan:menh.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "partial",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 3 (Đẩu Số Cách Cục – Trọng Do uy mãnh cách): Liêm Trinh nhập miếu gặp Tướng Quân đồng thủ Mệnh (kèm danh sách cung Mệnh theo thiên can năm sinh: Giáp tọa Dậu, Ất tọa Hợi, Bính Mậu tọa Dậu, Đinh Kỷ tọa Dần, Canh tọa Tí, Tân tọa Mão, Quý tọa Thân).",
+          "contextualInterpretationVi": "Nguồn dự phòng cổ điển cho tuong_quan:menh; đề cao khí chất cương trực, quyết đoán và năng lực tổ chức hành động khi Tướng Quân hội hợp cùng Liêm Trinh nhập miếu tại Mệnh.",
+          "necessaryConditionsVi": "Phải có Tướng Quân và Liêm Trinh nhập miếu đồng cung Mệnh (và theo chú giải quyển 3 còn kèm bộ thiên can – địa chi cụ thể).",
+          "exceptionsAndExclusionsVi": "Không mở rộng thành cách cục chung cho Tướng Quân thủ Mệnh đơn độc không có Liêm Trinh miếu vượng đi kèm.",
+          "modernExplanationVi": "Gợi ý phong cách hành xử thẳng thắn, dám chịu trách nhiệm và có khả năng dẫn dắt khi gặp môi trường kỷ luật.",
+          "uncertaintyAndLimitationsVi": "Danh sách can-chi trong quyển 3 thiếu can Nhâm và cần quyết định của Chủ sở hữu về phạm vi bắt buộc của điều kiện can-chi kèm theo."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-13:EXT_ZWDSS_QUANSHU_JUAN3",
+          "fieldSha256": {
+            "classicalStatementVi": "8b91ed5897aaa4c97d4a40d8776709a77a5430c6b1f76b650fdd0eb9613188c8",
+            "contextualInterpretationVi": "edb29aa9c9a536056ac966b4aa8d4b39d3fef471a3b5360f58257e0fd8bbc27a",
+            "necessaryConditionsVi": "3f5f69f8a60cb3fea1bd4f3a2140c26cf327e307e8092b82feadf1605e496bc3",
+            "exceptionsAndExclusionsVi": "5169937a3d04f53e967fa2f800094edaaf7a614c9872cfa91616a6a42f4f4372",
+            "modernExplanationVi": "0181b1e87e6a16b69b79b7a09e7f9df25fc39a9ac26481256cf15c567a8e0728",
+            "uncertaintyAndLimitationsVi": "beb80b19964cd4c99f55d0ef52feff175bfd2cd6856cb2df761633d736f8fd2f"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "UNSUPPORTED_OR_UNADOPTED_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "borrowedUnadoptedTable": false,
+            "requiredClauses": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "tuong_quan"
+              },
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "brightness",
+                "target": "menh",
+                "star": "liem_trinh",
+                "grades": [
+                  "入廟"
+                ],
+                "status": "UNRESOLVED_NO_ADOPTED_QUANSHU_J3_BRIGHTNESS_PROFILE"
+              },
+              {
+                "op": "stem_branch_note_9_stems",
+                "omitsStem": "Nhâm",
+                "status": "OPEN_DOMAIN_RULING_OD-QUANSHU-J3-TUONG-QUAN-STEMS"
+              }
+            ],
+            "brightnessProfileConflictNote": "w2-iztro-juan2 is J2-only (Thân=入廟); wqc-qing-ws2 is unregistered/unadopted (Dần/Thân=廟); starStatus.json rt-engine-convention is display-only Tân Biên (Thìn/Tuất=M); supbr-j2-wave3 lacks liem_trinh."
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "brightness_without_adopted_quanshu_j3_profile"
+            ],
+            "routedTo": "Anti1_DomainGovernance"
+          },
+          "requiredDecisions": [
+            "OD-SRC-TB-01",
+            "OD-QUANSHU-J3-BRIGHTNESS-PROFILE",
+            "OD-QUANSHU-J3-TUONG-QUAN-STEMS",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": true,
+          "liveV3CandidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+          "liveV3ContentDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-14",
+        "cell": "kiep_sat:menh",
+        "starId": "kiep_sat",
+        "palaceId": "menh",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2 (Nam Bắc Đẩu), dùng làm bằng chứng cổ thay thế nguồn Tân Biên.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "blocked",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2: Kình Dương một sao lạc nhàn cung, Đà Hỏa xung hề tiện thị hung; cánh nhược Thân Mệnh đồng Kiếp Sát, định nhiên yểu tuyệt tại đồ trung.",
+          "contextualInterpretationVi": "Nguồn dự phòng Toàn Thư quyển 2 cho kiep_sat:menh; cảnh báo tính chất xung kích mạnh khi Kiếp Sát đồng cung Mệnh hoặc Thân cùng lúc với tổ hợp Kình Dương, Đà La, Hỏa Tinh.",
+          "necessaryConditionsVi": "Kình Dương tọa tại nhàn cung (khác Tứ Chính/Bản Mệnh theo phán quyết nhàn cung), bị Đà La và Hỏa Tinh xung phá, đồng thời Thân hoặc Mệnh có Kiếp Sát; trong hệ B3, Kình Dương ({1,2,4,5,7,8,10,11}) và Kiếp Sát ({3,6,9,12}) không bao giờ đồng cung.",
+          "exceptionsAndExclusionsVi": "Cấm tuyệt đối việc khẳng định đoản thọ (\"yểu tuyệt\"); nguyên tắc biên tập B3 chỉ diễn giải đây là trạng thái sát tinh xung phá nặng cần cát tinh hóa giải, và không áp dụng khi Kiếp Sát đứng riêng lẻ.",
+          "modernExplanationVi": "Nhắc nhở tránh nóng nảy, liều lĩnh và rèn luyện kỷ luật kiểm soát rủi ro trong các tình huống xung đột.",
+          "uncertaintyAndLimitationsVi": "Có câu hỏi thuật ngữ về \"劫殺\" (Kiếp Sát vòng chi năm vs Địa Kiếp) trong thơ quyển 2; cần kiểm duyệt kỹ ngôn từ trung lập trước khi công bố."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-14:EXT_ZWDSS_QUANSHU_JUAN2",
+          "fieldSha256": {
+            "classicalStatementVi": "98b59ceaaae8dcc744806dd732963e2f76f3ea70fc36c2f1039dbbd8b4658300",
+            "contextualInterpretationVi": "4f7eaac96c885e9031412ed3b0ac56532c8377e0c1dcf06efc77ea5c5c9b0520",
+            "necessaryConditionsVi": "9750a5dae858262826fd8a93dc18367f8da2230bc0175a15fd7b3053919949b1",
+            "exceptionsAndExclusionsVi": "2a4215f6235b1d59a5371035a8c275f6d2a4769a0dca63b8c0def61e6fdbb9c2",
+            "modernExplanationVi": "2da18f2a0fae6afa7cbd16d40f4efe961e1aed9ebb90a99872886d4eec9e46f3",
+            "uncertaintyAndLimitationsVi": "b5d3f189e926975217759a96e0a4644e54a44d9ece86c89b4a0daadaaef3e51e"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "UNSUPPORTED_OR_UNADOPTED_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "disjunctionRemoved": true,
+            "samePalaceMathematicalImpossibility": "kinh_duong {1,2,4,5,7,8,10,11} and kiep_sat {3,6,9,12} share 0/120 palaces in B3",
+            "requiredClauses": [
+              {
+                "op": "idle_palace",
+                "starId": "kinh_duong",
+                "status": "UNSUPPORTED_OPERATOR_AND_DOMAIN_OPEN_NHAN_CUNG"
+              },
+              {
+                "op": "opposes_star_palace",
+                "anchorStarId": "kinh_duong",
+                "opposingStarIds": [
+                  "da_la",
+                  "hoa_tinh"
+                ],
+                "status": "UNSUPPORTED_OPERATOR"
+              },
+              {
+                "op": "than_or_menh_star_present",
+                "starId": "kiep_sat",
+                "tokenAmbiguity": "kiep_sat vs dia_kiep",
+                "status": "UNSUPPORTED_OPERATOR"
+              }
+            ]
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "idle_palace",
+              "opposes_star_palace",
+              "than_or_menh_star_present"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-SRC-TB-01",
+            "OD-QUANSHU-NHAN-CUNG",
+            "OD-QUANSHU-KIEP-SAT-TOKEN",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": true,
+          "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+          "liveV3ContentDigest": "4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8",
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-15",
+        "cell": "kiep_sat:tat_ach",
+        "starId": "kiep_sat",
+        "palaceId": "tat_ach",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2 (Nam Bắc Đẩu), đối chiếu thay thế nguồn Tân Biên cho ô kiep_sat:tat_ach.",
+        "w24AuditVerdict": "DEFECTIVE_NEEDS_REMEDIATION",
+        "disposition": "corrected",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (Tật Ách cung quyết): Thiên Phủ ít tai ách, gặp nạn có cứu; Tử Vi đồng cung ít tai; gia Dương Đà Hỏa Linh Không Kiếp có phong tật; Liêm Trinh đồng gia Kiếp Sát Không Vong dễ nửa đường thương tàn.",
+          "contextualInterpretationVi": "Bản dự phòng Toàn Thư quyển 2 cho kiep_sat:tat_ach; chỉ ra Kiếp Sát tại Tật Ách mang rủi ro chấn thương hoặc bệnh cấp tính chủ yếu khi đi cùng Liêm Trinh và Không Vong.",
+          "necessaryConditionsVi": "Bắt buộc đủ 3 điều kiện đồng cung tại Tật Ách: Liêm Trinh + Kiếp Sát + Không Vong. Theo KONG-A (J2:506), Không Vong = Địa Không (dia_khong); giữ tách biệt với Thiên Không (thien_khong, chi năm+1) và ghi chú mở phương án KONG-B (Tuần Không / Triệt Không dưới SP-01); đã loại bỏ Thiên Phủ khỏi điều kiện câu Liêm Trinh.",
+          "exceptionsAndExclusionsVi": "Nếu có Tử Vi hoặc Thiên Phủ đồng cung hóa giải thì mức độ bất lợi giảm nhẹ đáng kể; không đưa ra dự báo y khoa chắc chắn.",
+          "modernExplanationVi": "Gợi ý đề cao bảo hộ lao động, giữ an toàn thể chất và xử lý sớm các vấn đề viêm nhiễm hoặc chấn thương nhỏ.",
+          "uncertaintyAndLimitationsVi": "Cần làm rõ phạm vi ngữ nghĩa \"Kiếp Sát\" vs \"Địa Kiếp\" và quy tắc \"Không Vong\" trong câu thơ quyển 2 trước khi phát hành."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-15:EXT_ZWDSS_QUANSHU_JUAN2",
+          "fieldSha256": {
+            "classicalStatementVi": "004447b66ff665e18cfab3a45188a985e80c9b989837c12f72847bb9adf199be",
+            "contextualInterpretationVi": "df1381b194d8ee5f366991e069a30796f5b220e7b35b3bd231c0fb105f38bf25",
+            "necessaryConditionsVi": "6ca87f2255a4002efa6e50fdf5ce330a7ec2e93a764675d121c0993c58f19553",
+            "exceptionsAndExclusionsVi": "79b5974d7c3794e4dc3acca4b135f172fe6c7ae9532018ac4df0987ed26d2a6b",
+            "modernExplanationVi": "c9be36a515ba6ee40f2bbd69d46f2b810f0efb5f211ab8f5ceb33405c2a24dfa",
+            "uncertaintyAndLimitationsVi": "4f754765ee00c8fa6ee26cb06753acbbf8a93451bdcf8228fd4440384de24929"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_KONG_A_PENDING_GOVERNANCE",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "kiep_sat"
+              },
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "liem_trinh"
+              },
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "dia_khong"
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [
+              "khong_vong_marker_set_KONG_B"
+            ],
+            "routedTo": "Anti1_DomainGovernance"
+          },
+          "requiredDecisions": [
+            "OD-SRC-TB-01",
+            "MDC-P2SETS/1#P2-KONG",
+            "OD-QUANSHU-KIEP-SAT-TOKEN",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": true,
+          "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+          "liveV3ContentDigest": "11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8",
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-16",
+        "cell": "thien_dieu:no_boc",
+        "starId": "thien_dieu",
+        "palaceId": "no_boc",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; tuyệt đối giữ cách ly sau hồ sơ trường phái nghiên cứu.",
+        "w24AuditVerdict": "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Lục Nô Bộc Cung): \"姚異須婢得力\" (Thiên Diêu và Thiên Dị tại Nô Bộc chủ người giúp việc / cộng sự đắc lực).",
+          "contextualInterpretationVi": "Trong khung Thập Bát Phi Tinh 1607, Thiên Diêu ở cung Nô Bộc đi cùng Thiên Dị mang sắc thái trợ lực từ nhân sự cấp dưới hoặc người hỗ trợ việc hậu cần.",
+          "necessaryConditionsVi": "Thiên Diêu an từ cung Sửu thuận theo tháng sinh (khớp B3 ở 12/12 tháng thường; tháng nhuận chưa xử lý) và theo 1607 câu ca phối hợp thêm sao Thiên Dị (sao đặc thù không có trong B3).",
+          "exceptionsAndExclusionsVi": "Dù vị trí Thiên Diêu ở tháng thường trùng B3, cấu trúc Mệnh (6-M-H) và thứ tự 12 cung của 1607 khác B3 (3+M-H), lại phụ thuộc Thiên Dị không tồn tại trong hệ 79 phụ tinh B3.",
+          "modernExplanationVi": "Có thể liên hệ tới việc tìm được người cộng tác khéo léo, hỗ trợ tốt trong giao tiếp hoặc dịch vụ.",
+          "uncertaintyAndLimitationsVi": "Đạt tương đương có điều kiện (CONDITIONAL_EQUIVALENCE) ở nhánh tháng thường, nhưng còn mở ở tháng nhuận và phụ thuộc sao trường phái Thiên Dị."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-16:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "fd7a3bca38edd8728b457bf431b01290d92aeb0cf8cd9fd733758b3586af30bb",
+            "contextualInterpretationVi": "c3c2796c2b011f55c1fb032b7173607bd11ff446e55e1f6c1f8b8164c2c374f9",
+            "necessaryConditionsVi": "58bfcba71328bdd2a7d598fd380ffdfdbd657b0b56efc7937512aeb0405aa038",
+            "exceptionsAndExclusionsVi": "a0bf58f961a89ef8d1c285985a3e1b18ead396f5431b3b9c8ea7f41964c3d400",
+            "modernExplanationVi": "9fef9229419b3a2b5769e7b8f7338a617c5589f041b1134e7726b196c7ca4fce",
+            "uncertaintyAndLimitationsVi": "88d2d209ff87e9410a414db6ec108152b7c019327ccf9fb651b6c2a8c4d56da1"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [
+              "tian_yi (Thiên Dị)"
+            ],
+            "palaceGeometryDivergence": "1607 slot #6 Nô Bộc (6-M-H) vs B3 3+M-H; leap-month unresolved"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry_and_stars"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-17",
+        "cell": "thien_hinh:no_boc",
+        "starId": "thien_hinh",
+        "palaceId": "no_boc",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; không trộn lẫn với Toàn Thư Nam Bắc Đẩu.",
+        "w24AuditVerdict": "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Lục Nô Bộc Cung): \"毛刑主凶惡意是然也；天刑毛頭奴僕無\" (Thiên Hình cùng Mao Đầu ở Nô Bộc chủ sự bất thuận, thiếu người trợ giúp trung thành).",
+          "contextualInterpretationVi": "Theo 1607, Thiên Hình tại cung Nô Bộc phản ánh quan hệ với cấp dưới hoặc cộng sự dễ phát sinh xung khắc, thiếu gắn bó lâu dài.",
+          "necessaryConditionsVi": "Thiên Hình an từ cung Dậu thuận theo tháng sinh (khớp B3 12/12 tháng thường) và trong câu ca 1607 đi kèm sao đặc thù Mao Đầu.",
+          "exceptionsAndExclusionsVi": "Khác biệt cấu trúc Mệnh (6-M-H) và thứ tự cung của 1607 khiến cung Nô Bộc thực tế của hai hệ chỉ trùng một phần; ngoài ra tháng nhuận chưa có quy ước thống nhất.",
+          "modernExplanationVi": "Lưu ý thiết lập ranh giới trách nhiệm rõ ràng, minh bạch trong quản lý nhân sự và hợp tác đội nhóm.",
+          "uncertaintyAndLimitationsVi": "Xếp loại CONDITIONAL_EQUIVALENCE; vẫn bị chặn khỏi V3 Nam Phái do khác hệ thống cung và phụ thuộc sao Mao Đầu."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-17:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "994da9e8d3c7530279726765eedbf3321c64653bd193e13b45f558d3e40bb079",
+            "contextualInterpretationVi": "15b72485c5eaab088846fabb405c1d365fd273537cac91938cbbe4cc64ca4f41",
+            "necessaryConditionsVi": "1ff6cbd9e8699e7fb74343d33021ddcbf28e30add6e88d063342acf8d10a3a9a",
+            "exceptionsAndExclusionsVi": "2483bc579c6770072cbaf3c2b63c557437a23c484b9598786ea7d208ffc55305",
+            "modernExplanationVi": "50c9876ab6b42840577a83bd85e34c5bfea292a2b1331016ed63c5848795b4aa",
+            "uncertaintyAndLimitationsVi": "41e613252825f513461defe9d2c3d39ff24c7bfa092bc85f7900f82a79fde631"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [
+              "mao_tou (Mao Đầu)"
+            ],
+            "palaceGeometryDivergence": "1607 slot #6 Nô Bộc (6-M-H) vs B3 3+M-H; leap-month unresolved"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry_and_stars"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-18",
+        "cell": "thien_hu:huynh_de",
+        "starId": "thien_hu",
+        "palaceId": "huynh_de",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; giữ nguyên ranh giới trường phái.",
+        "w24AuditVerdict": "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Tam Huynh Đệ Cung): \"天虛主喧爭多見刑；兄弟宮中分貴賤，虛異刑姚不喜見\" (Thiên Hư ở Huynh Đệ chủ hay tranh cãi bất đồng, không ưa hội Dị, Hình, Diêu).",
+          "contextualInterpretationVi": "Thiên Hư tại cung Huynh Đệ theo 1607 biểu thị xu hướng dễ xảy ra bất đồng quan điểm hoặc thiếu hòa khí giữa anh chị em/đồng bối.",
+          "necessaryConditionsVi": "Vị trí sao Thiên Hư (chiYear+6) khớp B3 12/12 chi năm sinh, nhưng đoạn ca quyết 1607 xét thêm sự hội tụ của Thiên Dị, Thiên Hình, Thiên Diêu.",
+          "exceptionsAndExclusionsVi": "Không tự động suy ra sự chia cắt anh em khi thiếu thông tin toàn cục và lưu ý sự sai khác về vị trí Mệnh (6-M-H) giữa 1607 và B3.",
+          "modernExplanationVi": "Khuyên giữ thái độ lắng nghe, tránh tranh luận hơn thua trong quan hệ anh em hoặc bạn bè thân thiết.",
+          "uncertaintyAndLimitationsVi": "Đạt tương đương có điều kiện về an sao Thiên Hư (12/12), nhưng phải cách ly hệ cung và sao đặc thù Thiên Dị."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-18:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "97231113c1c61aa0f1514d798d9ed6b347bc5732951d2c96d0993c59e450fab8",
+            "contextualInterpretationVi": "7d7429a9e7770ecf7ef046f3dc12faaed62b772243bfc11e2e28b40334c65f02",
+            "necessaryConditionsVi": "49d352c4589993caffe4bea9b102d1a1146e0f62958b6b61497cc84c2a30827f",
+            "exceptionsAndExclusionsVi": "64cfd0e7d5b1fef46523f36ac1cdd223dfaa4098e4d5fce32acb6cb4d3567aef",
+            "modernExplanationVi": "10495ded2400175255ebb891354f587c574bbc348ed476b6a5e39dfb4b99f9d0",
+            "uncertaintyAndLimitationsVi": "dc86316041ce3a29469d4cf0f42598c3a51ca9ffd1c9086158198c954f34dd94"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [
+              "tian_yi (Thiên Dị)"
+            ],
+            "verseCoStars": [
+              "thien_hu",
+              "tian_yi",
+              "thien_hinh",
+              "thien_dieu"
+            ],
+            "palaceGeometryDivergence": "1607 slot #3 Huynh Đệ (6-M-H) vs B3 3+M-H"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry_and_stars"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-19",
+        "cell": "thien_hu:phu_the",
+        "starId": "thien_hu",
+        "palaceId": "phu_the",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; không gộp vào V3 Nam Phái.",
+        "w24AuditVerdict": "PROSE_FAITHFUL_SCHOOL_ISOLATED",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Thất Thê Thiếp Cung): \"虛主剋害，宜遲免損\" (Thiên Hư ở Thê Thiếp chủ trắc trở tình cảm, nên lập gia đình muộn để giảm tổn hao).",
+          "contextualInterpretationVi": "Trong văn bản 1607, Thiên Hư tại cung Thê Thiếp (tương ứng Phu Thê) mang hàm ý tình cảm đôi lứa dễ có cảm giác trống trải hoặc thiếu ổn định sớm, hợp với sự chín chắn trước khi gắn kết.",
+          "necessaryConditionsVi": "Thiên Hư (chiYear+6) thủ tại cung Thê Thiếp (slot 7 của 1607; lưu ý B3 đặt Phu Thê ở vị trí khác trong chuỗi 12 cung).",
+          "exceptionsAndExclusionsVi": "Tuyệt đối không diễn giải \"khắc hại\" theo nghĩa định mệnh chia lìa hay tổn thọ bạn đời; giữ sắc thái tham khảo cổ điển.",
+          "modernExplanationVi": "Gợi ý coi trọng sự thấu hiểu, trưởng thành về tâm lý và giao tiếp trước khi đưa ra cam kết hôn nhân dài lâu.",
+          "uncertaintyAndLimitationsVi": "Khớp chi sao Thiên Hư 12/12, nhưng bị giới hạn bởi vị trí cung Phu Thê (slot 7 ở 1607 vs thứ tự nghịch từ Mệnh ở B3)."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-19:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "9adcd144b3640b0b369275a3e24cd6a35418568fb2f915bb481bbe7eb3f6c36b",
+            "contextualInterpretationVi": "0c47f5e08db300aee7844b901f38eb969654def64da8cf78a1e3b6bb2c706645",
+            "necessaryConditionsVi": "782055a5da571300e18a67511cbc35c363a32388b437502b1e5b1d4249870d57",
+            "exceptionsAndExclusionsVi": "5b96309626f33241bfd900b482fd3270639562a69d8aa43e5f516de2e5033635",
+            "modernExplanationVi": "d0e938a1bff562b15805bc1790dd3201fb11c1488b64afae1e07f7a577cc2ca2",
+            "uncertaintyAndLimitationsVi": "ad39bcd658d877d3b6bdf0e736b2930e410717c989a1342382e06e98585a5a44"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [],
+            "starPlacementMatchWithB3": "12/12 birth-year branches",
+            "palaceGeometryDivergence": "1607 slot #7 Thê Thiếp (6-M-H) vs B3 3+M-H Phu Thê"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-20",
+        "cell": "thien_hu:thien_di",
+        "starId": "thien_hu",
+        "palaceId": "thien_di",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; giữ riêng dưới hồ sơ nghiên cứu.",
+        "w24AuditVerdict": "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Cửu Thiên Di Cung): \"虛出祖外才益；歌曰：毛頭刑刃虛防盜，也作他鄉客鬼人\" (Ra ngoài tự lập có tài lộc, nhưng nếu hội Mao Đầu, Thiên Hình, Thiên Nhận cần đề phòng trộm cắp và rủi ro nơi đất khách).",
+          "contextualInterpretationVi": "Bản 1607 ghi nhận hai mặt của Thiên Hư tại Thiên Di: rời quê hương lập nghiệp có cơ hội phát huy tài năng, song nếu đi kèm nhiều sát tinh (Mao Đầu, Thiên Hình, Thiên Nhận) cần chú ý an toàn khi đi xa.",
+          "necessaryConditionsVi": "Thiên Hư (chiYear+6) đóng tại Cửu Thiên Di cung; mặt bất lợi chỉ đặt ra khi có thêm bộ Mao Đầu – Thiên Hình – Thiên Nhận hội hợp.",
+          "exceptionsAndExclusionsVi": "Cấm dự báo tử vong nơi đất khách (\"khách quỷ nhân\"); phải tách rõ phần xu hướng xuất hành có lợi khi đứng độc lập với phần cảnh báo khi hội sát tinh.",
+          "modernExplanationVi": "Khuyến khích tinh thần tự lập khi học tập, làm việc xa nhà, đồng thời giữ thói quen bảo vệ tài sản và an toàn cá nhân.",
+          "uncertaintyAndLimitationsVi": "Thứ tự Thiên Di ở 1607 nằm ở slot 9 thay vì đối cung Mệnh (slot 7 ở B3), và câu thơ chứa các sao đặc thù của Phi Tinh 1607."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-20:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "8095b887fd9bb5dc793a5fb252d105e8454d1e55f0eb69cf7b21adb48217c9d3",
+            "contextualInterpretationVi": "efad0e2d0790971c4bf64fb5a2b1ae2e854904c2a510a46220653403cb8c196e",
+            "necessaryConditionsVi": "7cec49f752a5a7dc96a309ad086d524f4918cf15b7ac2aa6e4f63da26af3be2b",
+            "exceptionsAndExclusionsVi": "a80ff76e5fb40d8dac5f8005ea052af8f82848d00a6e7d0947df9366cbcef505",
+            "modernExplanationVi": "72c68efc3e9050687d46e2ccf25f3602c17f8b8c0fad09ea424bfcab27fd9cf9",
+            "uncertaintyAndLimitationsVi": "b49f92a4a84b89b68b25eb8c95c5c7cf56bbb6da94b021a616ed5b9fd2961a73"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [
+              "mao_tou (Mao Đầu)",
+              "thien_nhan (Thiên Nhận)"
+            ],
+            "splitLimbs": [
+              "solo_thien_hu_favorable",
+              "mao_tou_thien_hinh_thien_nhan_adverse"
+            ],
+            "palaceGeometryDivergence": "1607 slot #9 Thiên Di (6-M-H) vs B3 3+M-H"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry_and_stars"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-21",
+        "cell": "thien_dieu:thien_di",
+        "starId": "thien_dieu",
+        "palaceId": "thien_di",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+        "schoolBoundaryNoticeVi": "Thuộc hệ WANLI_XU_DAOZANG_SHIBA_FEIXING_1607; giữ tách khỏi V3 Nam Phái.",
+        "w24AuditVerdict": "PROSE_FAITHFUL_SCHOOL_ISOLATED",
+        "disposition": "source-only",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Vạn Lịch Tục Đạo Tạng 1607 (Quyển 1 – Cửu Thiên Di Cung): \"姚主出入得人和氣\" (Thiên Diêu ở Thiên Di chủ khi đi ra ngoài giao tế dễ được lòng người và giữ không khí ôn hòa).",
+          "contextualInterpretationVi": "Khi Thiên Diêu ở cung Thiên Di theo bản 1607, điểm nhấn tích cực nằm ở sự duyên dáng, mềm dẻo trong giao tiếp xã hội khi tiếp xúc môi trường bên ngoài.",
+          "necessaryConditionsVi": "Thiên Diêu an từ Sửu thuận theo tháng âm lịch (trùng B3 12/12 tháng thường; tháng nhuận chưa xác minh quy ước của 1607) và nằm tại Cửu Thiên Di cung.",
+          "exceptionsAndExclusionsVi": "Khác biệt vị trí Thiên Di (slot 9 của 1607 vs slot 7 đối Mệnh ở B3) và tháng nhuận vẫn chưa hợp nhất.",
+          "modernExplanationVi": "Gợi ý lợi thế về kỹ năng ứng xử thân thiện, tạo thiện cảm trong môi trường đối ngoại và hợp tác xã hội.",
+          "uncertaintyAndLimitationsVi": "Xếp loại CONDITIONAL_EQUIVALENCE do trùng công thức tháng thường 12/12 nhưng khác hình học Mệnh/Thiên Di và bỏ ngỏ tháng nhuận."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-21:EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "fieldSha256": {
+            "classicalStatementVi": "debce13b8507e0676e25d4e6259ba3f98f6c4ababe65cce82b2653fa4fce99ae",
+            "contextualInterpretationVi": "27df157e5ca46ba3a57dcad14ca6be14f3fd13d6b38653fec97e36222c5dde5b",
+            "necessaryConditionsVi": "e9cf8ba616e7129dc32dba2b40bcf6a14fb93ac4b23dab9bb8999c289e5374a5",
+            "exceptionsAndExclusionsVi": "33daae92c429da0acf7c4d887ef7e17d0427ac5b82c6a768fcbce897c7b35527",
+            "modernExplanationVi": "8d2e2da03884fcc8c8537564b69683f7ce8092e8133a75573c147894fc7d49e9",
+            "uncertaintyAndLimitationsVi": "6bcafb0a55f1ddc7bd215922e72c1516552f86e70749c8c7bb5545cd08939d31"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "SCHOOL_ISOLATED_NON_EXECUTABLE_SPEC",
+          "executableNatalAstEmitted": false,
+          "ast": null,
+          "nonExecutableSpec": {
+            "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+            "missingCatalogStars": [],
+            "starPlacementMatchWithB3": "12/12 ordinary lunar months; leap-month unresolved",
+            "palaceGeometryDivergence": "1607 slot #9 Thiên Di (6-M-H) vs B3 3+M-H"
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": false,
+            "unsupportedOperators": [
+              "wanli_1607_chart_geometry"
+            ],
+            "routedTo": "Anti1_and_Anti3"
+          },
+          "requiredDecisions": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-22",
+        "cell": "da_la:menh",
+        "starId": "da_la",
+        "palaceId": "menh",
+        "sourceId": "TOAN_THU_J2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2 (bài quyết nam mệnh); giữ tách khỏi đoạn văn tổng quát.",
+        "w24AuditVerdict": "PASS_FIDELITY_PENDING_GOVERNANCE",
+        "disposition": "corrected",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (Đà La nhập nam mệnh cát hung quyết): Câu thơ thất ngôn luận Đà La hãm địa tại Mệnh (Dần, Thân, Tị, Hợi) ở nam mệnh dễ gặp thị phi, kiện tụng, hao tài và ly tán.",
+          "contextualInterpretationVi": "Bản hợp nhất hậu hiệu đính PR #928 cho da_la:menh: giới hạn chặt chẽ phạm vi nam mệnh có Đà La ở trạng thái hãm địa tại bốn cung Tứ Sinh, tách khỏi đoạn văn tổng quát.",
+          "necessaryConditionsVi": "Nam mệnh, Đà La tọa tại Mệnh và địa chi cung Mệnh thuộc 4 chi hãm địa (Dần, Thân, Tị, Hợi) theo bảng quyển 2.",
+          "exceptionsAndExclusionsVi": "Đà La về mặt hình học an sao không bao giờ rơi vào Tứ Chính (Tí, Ngọ, Mão, Dậu); các chi Tứ Mộ (Thìn, Tuất, Sửu, Mùi) là đất nhập miếu được tách sang đơn vị tổng quát.",
+          "modernExplanationVi": "Lưu ý kiềm chế phản ứng nóng vội trước tranh chấp và quản trị cẩn trọng các cam kết tài chính, pháp lý.",
+          "uncertaintyAndLimitationsVi": "Đã hoàn tất hiệu đính tiền biên tập (\"thất ngôn\", PR #928), hiện chỉ chờ chủ sở hữu phê duyệt OD-SUP-TIER1-01 (scope-003) kích hoạt MDC-SUPBR/1#SUP-BR và duyệt biên tập."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-22:TOAN_THU_J2",
+          "fieldSha256": {
+            "classicalStatementVi": "d5cda216375fe29c209515f67b864eed4f2babf68e5b4b31622931dc6d7cabbf",
+            "contextualInterpretationVi": "cfd9c6b8c115ce76131b154916df60908944dd1e34876b15eaea14f9211fc7b7",
+            "necessaryConditionsVi": "066717f339864a9522ba99c820695799383bd125a8bb1d41d176ff21f21f02b8",
+            "exceptionsAndExclusionsVi": "4c478f04438debe6be9c78ccf7719dbf77c59c74ee449d71c0cfdc9cb94b9714",
+            "modernExplanationVi": "c3e839e025b248b665edcae97b7c3778361ddb54c6d0a9363884cd79d3610e43",
+            "uncertaintyAndLimitationsVi": "ab557b0e7cfe1db582bcc14c7318a19e8bdadf91d26a003a1cc73096a3f9595a"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_TIER1_PENDING_GOVERNANCE",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "menh",
+                "starId": "da_la"
+              },
+              {
+                "op": "palace_branch_in",
+                "target": "menh",
+                "branches": [
+                  3,
+                  6,
+                  9,
+                  12
+                ]
+              },
+              {
+                "op": "native_sex",
+                "sex": "male"
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [],
+            "routedTo": null
+          },
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "OD-SUP-TIER1-01"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-23",
+        "cell": "loc_ton:tat_ach",
+        "starId": "loc_ton",
+        "palaceId": "tat_ach",
+        "sourceId": "TOAN_THU_J2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2; giữ đúng ranh giới quy ước tự loại trừ chủ tinh và tách riêng vế Địa Không/Địa Kiếp.",
+        "w24AuditVerdict": "PASS_FIDELITY_PENDING_GOVERNANCE",
+        "disposition": "corrected",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (Lộc Tồn nhập Tật Ách): Vế nền nêu Lộc Tồn ở cung Tật Ách chủ thuở thiếu niên nhiều tai ách, gia cát tinh thì tai ách ít; các vế tách riêng tiếp theo gồm gặp Tứ Sát (Kình, Đà, Hỏa, Linh) tứ chi thương tật và thêm Địa Không, Địa Kiếp mang ám tật nhưng kéo dài tuổi thọ (\"đái tật diên sinh\").",
+          "contextualInterpretationVi": "Bản hiệu đính PR #928 (P2:loc_ton:tat_ach:1) tách bạch vế nền bất lợi khi vắng cát tinh phụ trợ với vế giảm nhẹ khi gia cát tinh, đồng thời tách riêng biến thể gặp Tứ Sát và biến thể Địa Không/Địa Kiếp (\"ám tật diên sinh\", chữ khắc \"mai\" được ghi chú nghi nhầm từ \"trí\"/\"đái\").",
+          "necessaryConditionsVi": "Lộc Tồn tọa tại cung Tật Ách; vế nền chỉ áp dụng khi không có >= 1 trong 7 cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) đồng cung tại Tật Ách (tự loại trừ Lộc Tồn).",
+          "exceptionsAndExclusionsVi": "Khi có >= 1 trong 7 cát tinh phụ nêu trên tại bản cung Tật Ách thì kích hoạt vế giảm nhẹ (tai ách ít); các vế gặp Tứ Sát hoặc Địa Không/Địa Kiếp là nhánh bất lợi tách riêng, không trộn với vế giảm nhẹ và không diễn giải thành bệnh bất trị.",
+          "modernExplanationVi": "Gợi ý coi trọng chăm sóc sức khỏe dự phòng từ sớm và duy trì nếp sinh hoạt điều độ để ổn định thể trạng dài lâu ngay cả khi có bệnh nền nhẹ.",
+          "uncertaintyAndLimitationsVi": "Hồ sơ đã hoàn thiện chứng cứ (PR #928), chỉ còn chờ OD-SUP-TIER1-01 (scope-003) mở khóa MDC-SUPSET/1#SUP-JI và bước duyệt biên tập chính thức."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-23:TOAN_THU_J2",
+          "fieldSha256": {
+            "classicalStatementVi": "9e15119f102241ebc087e804d04bb79fd1c8034aa8eb6ca35d81cb6ddb17eb03",
+            "contextualInterpretationVi": "eb62add21a62d0179e1154f09e1f958b424efa98d2ef720f084f757a35a203fc",
+            "necessaryConditionsVi": "bb1675db250b49f33d4182523f2638c6fce8da49429db439e0b183e1e9345da7",
+            "exceptionsAndExclusionsVi": "fe0fbeb6cf13db4d8471b470cb5861ca9a7a47f436d4c32d01064d6b42e64204",
+            "modernExplanationVi": "bb44143a15e019c2245a1bc4fcbdb5465c1880f333105d8eb7494e4d5e17da4a",
+            "uncertaintyAndLimitationsVi": "d9b5366da9a83f8f1b246ee5d901394843ac9b2e7d466e56ac6a6d1163013d2e"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_TIER1_PENDING_GOVERNANCE",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "tat_ach",
+                "starId": "loc_ton"
+              },
+              {
+                "op": "none_star_present",
+                "target": "tat_ach",
+                "starIds": [
+                  "ta_phu",
+                  "huu_bat",
+                  "van_xuong",
+                  "van_khuc",
+                  "thien_khoi",
+                  "thien_viet",
+                  "thien_ma"
+                ]
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [],
+            "routedTo": null
+          },
+          "requiredDecisions": [
+            "MDC-SUPSET/1#SUP-JI",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "OD-SUP-TIER1-01"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-24",
+        "cell": "van_khuc:no_boc",
+        "starId": "van_khuc",
+        "palaceId": "no_boc",
+        "sourceId": "TOAN_THU_J2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2; tách đúng 3 đơn vị nguyên tử (P2:van_khuc:no_boc:1..3) theo chuẩn PR #928.",
+        "w24AuditVerdict": "PASS_WITH_CELL_BUNDLE_CAVEAT",
+        "disposition": "partial",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (Văn Khúc nhập Nô Bộc): Phân tách 3 đơn vị nguyên tử: (1) miao_clean — nhập miếu tại Tị, Dậu, Sửu và không gia 6 sát tinh thì được người dưới đắc lực; (2) xian — hãm cung tại Ngọ, Tuất thì vô duyên không phần nhờ cậy; (3) gia_luc_sat — gia Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp tại bản cung thì tôi tớ oán chủ bỏ đi.",
+          "contextualInterpretationVi": "Bản hợp nhất 3 đơn vị nguyên tử PR #928 (P2:van_khuc:no_boc:1, :2, :3) cho van_khuc:no_boc: mã hóa nhánh thuận nhập miếu sạch sát tinh (:1) tách biệt hoàn toàn với hai nhánh bất lợi hãm cung (:2) và gia lục sát (:3).",
+          "necessaryConditionsVi": "Với đơn vị P2:van_khuc:no_boc:1 (miao_clean), Văn Khúc phải tọa tại Nô Bộc ở các chi nhập miếu (Sửu=2, Tị=6, Dậu=10) và bản cung không gia bất kỳ sao nào trong 6 sát tinh (Kình, Đà, Hỏa, Linh, Không, Kiếp); 7 chi còn lại (đắc/vượng/hòa bình) không nêu kết luận độ sáng.",
+          "exceptionsAndExclusionsVi": "Nếu Văn Khúc nhập miếu tại Nô Bộc nhưng bản cung có Kình, Đà, Hỏa, Linh, Không hoặc Kiếp thì nhánh thuận :1 bị loại trừ và chuyển sang nhánh :3 (gia_luc_sat); nếu rơi vào Ngọ/Tuất thì xét nhánh :2 (xian).",
+          "modernExplanationVi": "Phản ánh mức độ thuận lợi trong hợp tác nhân sự phụ thuộc vào tính ổn định của môi trường làm việc và việc tránh phát sinh xung đột nội bộ.",
+          "uncertaintyAndLimitationsVi": "Hoàn tất tách 3 đơn vị nguyên tử PR #928 với 0 quyết định mồ côi; chờ OD-SUP-TIER1-01 (scope-003) và phê duyệt biên tập."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-24:TOAN_THU_J2",
+          "fieldSha256": {
+            "classicalStatementVi": "74829fb62b4a000dfe51816dc707c399d3fe15740fe9f9b1add610241d639995",
+            "contextualInterpretationVi": "9124e6f7d8e97378d0e195b206d7bafb96e11d57d0082b683fdfb9eec2048468",
+            "necessaryConditionsVi": "d6c802a858844dbadee32095b90a04a5e6eb3de4a13d98f9329001bc8ca63a06",
+            "exceptionsAndExclusionsVi": "b394d62ebbf93d4b3be677d225cd87db6f3571bb37484ba7ba43f61dc258e986",
+            "modernExplanationVi": "9f228bcca5c70a69ac2c3f2632b899e25aca434513035f2eb03b8e5e1f731b4e",
+            "uncertaintyAndLimitationsVi": "c0c634542190b9869fffcbe006b1141a508cbf1b39d3a5a26e1b376d6e3865c6"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_TIER1_1_OF_3_BUNDLE",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "no_boc",
+                "starId": "van_khuc"
+              },
+              {
+                "op": "palace_branch_in",
+                "target": "no_boc",
+                "branches": [
+                  2,
+                  6,
+                  10
+                ]
+              },
+              {
+                "op": "none_star_present",
+                "target": "no_boc",
+                "starIds": [
+                  "kinh_duong",
+                  "da_la",
+                  "hoa_tinh",
+                  "linh_tinh",
+                  "dia_khong",
+                  "dia_kiep"
+                ]
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "cellBundleCaveat": {
+            "atomicUnitRepresented": "P2:van_khuc:no_boc:1",
+            "siblingUnitsRequiredByAntiPartialCoverageGuard": [
+              "P2:van_khuc:no_boc:2",
+              "P2:van_khuc:no_boc:3"
+            ]
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [],
+            "routedTo": null
+          },
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPCTX/1#SUP-EX1",
+            "MDC-SUPCTX/1#SUP-ZONE",
+            "OD-SUP-TIER1-01"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-25",
+        "cell": "kinh_duong:thien_di",
+        "starId": "kinh_duong",
+        "palaceId": "thien_di",
+        "sourceId": "TOAN_THU_J2",
+        "schoolAttribution": "CLASSICAL_ZWDSS_QUANSHU_NANBEIDOU",
+        "schoolBoundaryNoticeVi": "Thuộc Toàn Thư quyển 2; giữ nguyên tách biệt 3 đơn vị nguyên tử P2:kinh_duong:thien_di:1..3.",
+        "w24AuditVerdict": "PASS_WITH_CELL_BUNDLE_CAVEAT",
+        "disposition": "partial",
+        "forcedIntoActionableApproval": false,
+        "status": "INERT",
+        "publication": "WITHHELD",
+        "ownerAuthorized": false,
+        "sourceAuthentication": "UNRESOLVED",
+        "rights": "UNRESOLVED",
+        "repairedEditorialDraftVi": {
+          "classicalStatementVi": "Toàn Thư quyển 2 (Kình Dương nhập Thiên Di): Tách 3 đơn vị nguyên tử: (1) miao — nhập miếu tại Thìn, Tuất, Sửu, Mùi thì ra ngoài cơm áo, bổng lộc như ý; (2) miao_gia_cat — nhập miếu gia >= 1 cát tinh (trong 7 cát tinh phụ) thì phát tài giữa chốn náo nhiệt; (3) xian — hãm địa tại Tí, Ngọ, Mão, Dậu thì tuy có thành tựu nhưng kẻ dưới bất mãn.",
+          "contextualInterpretationVi": "Bản hợp nhất 3 đơn vị nguyên tử PR #928 (P2:kinh_duong:thien_di:1, :2, :3) cho kinh_duong:thien_di: phân tách rõ trạng thái nhập miếu Tứ Mộ (:1), nhập miếu gia cát tinh (:2) và hãm địa Tứ Chính (:3).",
+          "necessaryConditionsVi": "Với đơn vị P2:kinh_duong:thien_di:1 (miao), Kình Dương phải tọa tại Thiên Di ở 4 chi nhập miếu (Sửu=2, Thìn=5, Mùi=8, Tuất=11); nhánh :2 cần thêm >= 1 trong 7 cát tinh phụ (Tả, Hữu, Xương, Khúc, Khôi, Việt, Mã) đồng cung.",
+          "exceptionsAndExclusionsVi": "Kình Dương không bao giờ an tại Tứ Sinh (Dần, Tị, Thân, Hợi) nên 4 chi này giữ trạng thái bất khả thi về hình học; tại 4 chi Tứ Chính (Tí, Ngọ, Mão, Dậu) thuộc nhánh :3 (xian) chứ không áp dụng nhánh :1.",
+          "modernExplanationVi": "Nhắc nhở phát huy năng lực chủ động khi làm việc bên ngoài ở môi trường thuận lợi, đồng thời lưu tâm ứng xử công bằng với cộng sự cấp dưới khi gặp áp lực.",
+          "uncertaintyAndLimitationsVi": "Đã đóng 3 đơn vị nguyên tử (:1 miao, :2 miao_gia_cat, :3 xian) theo PR #928; chờ OD-SUP-TIER1-01 (scope-003) và duyệt biên tập."
+        },
+        "sentenceMap": {
+          "sourceRef": "W23-B04-DRAFT-25:TOAN_THU_J2",
+          "fieldSha256": {
+            "classicalStatementVi": "ba87446b37bbbd8dceca94b9d6ee23480c688780b4e6b595cef40b06f87b483c",
+            "contextualInterpretationVi": "bb9408634dd447c025a75047c411a2af3633f961f4204a78d15096e7768132e3",
+            "necessaryConditionsVi": "fe0a68e2a165d55f716af338045e03b52d240e8f2d3e6a77e5c57d25cb8c17a6",
+            "exceptionsAndExclusionsVi": "ef343e9daabac724f94478282ff5d4385d9299d0283a15aaec7aae7d40e519a0",
+            "modernExplanationVi": "05a67e3de53a4271f33e72be5ffb3c05127c03d54ed12ca481a4fc3b103f2ee4",
+            "uncertaintyAndLimitationsVi": "8e801b9515fc659fbd3c14d9b16b8235f33407fa12a304d5e73999d85bbeea1e"
+          },
+          "polarityPreserved": true,
+          "quantifiersPreserved": true,
+          "exceptionsPreserved": true,
+          "conditionScopePreserved": true
+        },
+        "successorSemanticSpec": {
+          "schema": "b3.wave25-successor-spec/1",
+          "predicateMode": "EXECUTABLE_NATAL_AST_TIER1_1_OF_3_BUNDLE",
+          "executableNatalAstEmitted": true,
+          "ast": {
+            "op": "and",
+            "items": [
+              {
+                "op": "star_present",
+                "target": "thien_di",
+                "starId": "kinh_duong"
+              },
+              {
+                "op": "palace_branch_in",
+                "target": "thien_di",
+                "branches": [
+                  2,
+                  5,
+                  8,
+                  11
+                ]
+              }
+            ]
+          },
+          "nonExecutableSpec": null,
+          "cellBundleCaveat": {
+            "atomicUnitRepresented": "P2:kinh_duong:thien_di:1",
+            "siblingUnitsRequiredByAntiPartialCoverageGuard": [
+              "P2:kinh_duong:thien_di:2",
+              "P2:kinh_duong:thien_di:3"
+            ]
+          },
+          "operatorCapability": {
+            "verified": true,
+            "supportedByCurrentEngine": true,
+            "unsupportedOperators": [],
+            "routedTo": null
+          },
+          "requiredDecisions": [
+            "MDC-SUPBR/1#SUP-BR",
+            "MDC-SUPSET/1#SUP-JI",
+            "OD-SUP-TIER1-01"
+          ]
+        },
+        "v3ReleasedAlternativeGuard": {
+          "isAlreadyReleasedInV3": false,
+          "liveV3CandidateId": null,
+          "liveV3ContentDigest": null,
+          "rejectDropInReplacement": true
+        }
+      }
+    ],
+    "proofReceiptSha256": "5f6cbfc64c15cb9f437c0b5ea7ea32dd02d3cdb45f151c16f63dab390f903f71"
+  },
+  "workstreamB_witnessQualityAndLiveVerification": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null,
+    "workstream": "B01-B10",
+    "b01ReconciliationOf75W23Witnesses": {
+      "totalW23Witnesses": 75,
+      "uniqueCastsInW23": 23,
+      "mostReusedCastCountInW23": 25,
+      "reconciledBuckets": {
+        "genuineBoundaryPass": 9,
+        "doctrinalPositiveInvalidDraft13": 1,
+        "singleClauseNotApplicable": 10,
+        "starMoveOrTautology": 5
+      }
+    },
+    "b02ToB07PerDraftWitnessMatrix25": [
+      {
+        "draftId": "W23-B04-DRAFT-01",
+        "cell": "benh_phu:tat_ach",
+        "witnessMode": "EXECUTABLE_SINGLE_CLAUSE_NO_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1980,
+            "month": 1,
+            "day": 3,
+            "hour": 9,
+            "gender": -1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 3,
+            "targetPalaceBranchName": "Dần",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 10
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1981,
+            "month": 1,
+            "day": 3,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "no_boc",
+            "targetPalaceBranchId": 7,
+            "targetPalaceBranchName": "Ngọ",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": true,
+            "targetPalaceStarCount": 7
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Single-clause star_present(tat_ach, benh_phu) has no secondary clause to isolate while keeping matchedTargetPalace=true."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-02",
+        "cell": "thien_ma:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 7,
+            "day": 23,
+            "hour": 23,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "annual_star",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 3,
+            "targetPalaceBranchName": "Dần",
+            "targetPalaceTrangSinh": "Tuyệt"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-03",
+        "cell": "kiep_sat:tai_bach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "dai_han_or_tieu_han",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tai_bach",
+            "targetPalaceBranchId": 9,
+            "targetPalaceBranchName": "Thân",
+            "targetPalaceTrangSinh": "Bệnh"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-04",
+        "cell": "dia_vong:tai_bach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 2,
+            "day": 18,
+            "hour": 23,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "dai_han_tieu_han_or_luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tai_bach",
+            "targetPalaceBranchId": 11,
+            "targetPalaceBranchName": "Tuất",
+            "targetPalaceTrangSinh": "Dưỡng"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-05",
+        "cell": "dia_vong:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 19,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "dai_han_tieu_han_or_luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 11,
+            "targetPalaceBranchName": "Tuất",
+            "targetPalaceTrangSinh": "Thai"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-06",
+        "cell": "thien_la:tai_bach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 2,
+            "day": 18,
+            "hour": 11,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "dai_han_tieu_han_or_luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tai_bach",
+            "targetPalaceBranchId": 5,
+            "targetPalaceBranchName": "Thìn",
+            "targetPalaceTrangSinh": "Quan Đới"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-07",
+        "cell": "thien_la:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 7,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "dai_han_tieu_han_or_luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 5,
+            "targetPalaceBranchName": "Thìn",
+            "targetPalaceTrangSinh": "Đế Vượng"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-08",
+        "cell": "dieu_khach:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 13,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "limit_and_annual_star_overlay",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 2,
+            "targetPalaceBranchName": "Sửu",
+            "targetPalaceTrangSinh": "Thai"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-09",
+        "cell": "tang_mon:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 5,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "limit_and_annual_star_overlay",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 6,
+            "targetPalaceBranchName": "Tị",
+            "targetPalaceTrangSinh": "Lâm Quan"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-10",
+        "cell": "thai_tue:tat_ach",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 9,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 4,
+            "targetPalaceBranchName": "Mão",
+            "targetPalaceTrangSinh": "Suy"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-11",
+        "cell": "thien_khong:menh",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 17,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Thìn",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-12",
+        "cell": "thai_tue:menh",
+        "witnessMode": "TEMPORAL_SPEC_MDC_D7_NO_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal transit passage under MDC-D7/1; static natal positive prohibited."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_NATAL_ONLY_OBSERVATION",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 19,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "luu_thai_tue",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "menh",
+            "targetPalaceBranchId": 4,
+            "targetPalaceBranchName": "Mão",
+            "targetPalaceTrangSinh": "Suy"
+          },
+          "astEvaluated": "UNRESOLVED_MDC_D7"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Temporal boundaries are tested in b09TemporalWitnessesWpqAndMdcD7."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-13",
+        "cell": "tuong_quan:menh",
+        "witnessMode": "UNSUPPORTED_NO_ADOPTED_BRIGHTNESS_TABLE_FAIL_CLOSED",
+        "positive": {
+          "mode": "ENGINE_CAST_STRUCTURAL_CANDIDATE_UNRESOLVED",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 1,
+            "hour": 9,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "menh",
+            "targetPalaceBranchId": 9,
+            "targetPalaceBranchName": "Thân",
+            "rtEngineLiemTrinhBrightness": "V",
+            "w2Juan2GradeAtBranch9": "入廟",
+            "wqcQingWs2GradeAtBranch9": "廟",
+            "targetPalaceStars": [
+              "liem_trinh",
+              "tuong_quan",
+              "quoc_an",
+              "long_duc",
+              "thien_hy",
+              "thien_hinh"
+            ]
+          },
+          "astEvaluated": "UNRESOLVED",
+          "unresolvedReason": "BRIGHTNESS_PROFILE_NOT_ADOPTED_FOR_QUANSHU_J3"
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_STRUCTURAL_CANDIDATE_CONFLICT",
+          "cast": {
+            "year": 1974,
+            "month": 2,
+            "day": 7,
+            "hour": 7,
+            "gender": -1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "menh",
+            "targetPalaceBranchId": 11,
+            "targetPalaceBranchName": "Tuất",
+            "rtEngineLiemTrinhBrightness": "M",
+            "w2Juan2GradeAtBranch11": "利益",
+            "wqcQingWs2GradeAtBranch11": "利益"
+          },
+          "astEvaluated": "UNRESOLVED",
+          "unresolvedReason": "RT_ENGINE_M_CONFLICTS_WITH_W2_AND_WQC_LI_YI"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "No authoritative live positive is certified without borrowing an unadopted brightness table; W23 positive (1976-08-24 h=21, Dậu, H) fails under all 3 profiles."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-14",
+        "cell": "kiep_sat:menh",
+        "witnessMode": "NOT_APPLICABLE_UNSUPPORTED_OPERATORS_AND_IMPOSSIBLE_SAME_PALACE",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires unsupported operators (idle_palace, opposes_star_palace, than_or_menh_star_present) routed to Anti 1/3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_DISJUNCTION_COUNTEREXAMPLE",
+          "cast": {
+            "year": 1976,
+            "month": 2,
+            "day": 18,
+            "hour": 17,
+            "gender": -1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "menhBranch": "Tị",
+            "menhStars": [
+              "thien_dong",
+              "loc_ton",
+              "bac_si",
+              "thieu_duong",
+              "thien_hy",
+              "thien_quan",
+              "hoa_loc",
+              "hoa_tinh",
+              "co_than",
+              "thien_khong",
+              "kiep_sat"
+            ],
+            "kinhDuongPalace": "phu_mau@Ngọ"
+          },
+          "astEvaluated": "UNRESOLVED",
+          "note": "W23 positive had kiep_sat+hoa_tinh at menh while kinh_duong sat in phu_mau; same-palace kinh_duong+kiep_sat is 0/120 impossible in B3."
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Conjunction operators idle_palace/opposes_star_palace/than_or_menh unsupported in B3 AST."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-15",
+        "cell": "kiep_sat:tat_ach",
+        "witnessMode": "EXECUTABLE_LIVE_POSITIVE_NEGATIVE_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1975,
+            "month": 5,
+            "day": 3,
+            "hour": 5,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 9,
+            "targetPalaceBranchName": "Thân",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 11
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1982,
+            "month": 3,
+            "day": 27,
+            "hour": 11,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "phu_mau",
+            "targetPalaceBranchId": 6,
+            "targetPalaceBranchName": "Tị",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 10
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 4,
+            "hour": 23,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 9,
+            "targetPalaceBranchName": "Thân",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 11
+          },
+          "astEvaluated": false,
+          "note": "W24-ADV-04: kiep_sat + liem_trinh in tat_ach WITHOUT dia_khong (Không Vong) -> flips W23 false-positive to false."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-16",
+        "cell": "thien_dieu:no_boc",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 11,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Tí",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-17",
+        "cell": "thien_hinh:no_boc",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 19,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Thân",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-18",
+        "cell": "thien_hu:huynh_de",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 5,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Dậu",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-19",
+        "cell": "thien_hu:phu_the",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 3,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Dậu",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-20",
+        "cell": "thien_hu:thien_di",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 19,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Dậu",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-21",
+        "cell": "thien_dieu:thien_di",
+        "witnessMode": "SCHOOL_ISOLATED_1607_NO_B3_NATAL_AST",
+        "positive": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Wanli 1607 Shiba Feixing school profile (6-M-H + school-specific co-stars) not implemented in B3."
+        },
+        "negative": {
+          "mode": "ENGINE_CAST_SCHOOL_ISOLATION_CHECK",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 17,
+            "hour": 13,
+            "gender": 1
+          },
+          "schoolProfile": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607_ISOLATED_FROM_B3",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "b3TargetPalaceBranchName": "Tí",
+            "b3MatchedTargetPalace": true
+          },
+          "astEvaluated": "UNRESOLVED_SCHOOL_PROFILE"
+        },
+        "boundary": {
+          "mode": "NOT_APPLICABLE",
+          "status": "NOT_APPLICABLE",
+          "reason": "Requires isolated Wanli 1607 engine."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-22",
+        "cell": "da_la:menh",
+        "witnessMode": "EXECUTABLE_LIVE_POSITIVE_NEGATIVE_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1983,
+            "month": 2,
+            "day": 15,
+            "hour": 5,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "menh",
+            "targetPalaceBranchId": 12,
+            "targetPalaceBranchName": "Hợi",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 6
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1984,
+            "month": 1,
+            "day": 3,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "huynh_de",
+            "targetPalaceBranchId": 1,
+            "targetPalaceBranchName": "Tí",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": true,
+            "targetPalaceIsTriet": true,
+            "targetPalaceStarCount": 8
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1983,
+            "month": 2,
+            "day": 15,
+            "hour": 5,
+            "gender": -1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "menh",
+            "targetPalaceBranchId": 12,
+            "targetPalaceBranchName": "Hợi",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 6
+          },
+          "astEvaluated": false,
+          "note": "Female negation control on native_sex=male with da_la in hãm menh."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-23",
+        "cell": "loc_ton:tat_ach",
+        "witnessMode": "EXECUTABLE_LIVE_POSITIVE_NEGATIVE_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1985,
+            "month": 1,
+            "day": 23,
+            "hour": 11,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 4,
+            "targetPalaceBranchName": "Mão",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 6
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1986,
+            "month": 1,
+            "day": 3,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "quan_loc",
+            "targetPalaceBranchId": 7,
+            "targetPalaceBranchName": "Ngọ",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": true,
+            "targetPalaceStarCount": 10
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1987,
+            "month": 3,
+            "day": 3,
+            "hour": 7,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "tat_ach",
+            "targetPalaceBranchId": 7,
+            "targetPalaceBranchName": "Ngọ",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 12
+          },
+          "astEvaluated": false,
+          "note": "loc_ton at tat_ach WITH >=1 of 7 SUP-JI stars (self-excluded) -> base limb excluded."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-24",
+        "cell": "van_khuc:no_boc",
+        "witnessMode": "EXECUTABLE_LIVE_POSITIVE_NEGATIVE_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1988,
+            "month": 5,
+            "day": 19,
+            "hour": 17,
+            "gender": -1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "no_boc",
+            "targetPalaceBranchId": 2,
+            "targetPalaceBranchName": "Sửu",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": true,
+            "targetPalaceStarCount": 13
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1989,
+            "month": 1,
+            "day": 3,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "thien_di",
+            "targetPalaceBranchId": 5,
+            "targetPalaceBranchName": "Thìn",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 8
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1976,
+            "month": 5,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "no_boc",
+            "targetPalaceBranchId": 2,
+            "targetPalaceBranchName": "Sửu",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": true,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 12
+          },
+          "astEvaluated": false,
+          "note": "W24-ADV-08: van_khuc at Sửu (miao) in no_boc WITH linh_tinh -> isolates clause 3 (gia_luc_sat)."
+        }
+      },
+      {
+        "draftId": "W23-B04-DRAFT-25",
+        "cell": "kinh_duong:thien_di",
+        "witnessMode": "EXECUTABLE_LIVE_POSITIVE_NEGATIVE_BOUNDARY",
+        "positive": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1990,
+            "month": 1,
+            "day": 3,
+            "hour": 23,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "thien_di",
+            "targetPalaceBranchId": 8,
+            "targetPalaceBranchName": "Mùi",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 4
+          },
+          "astEvaluated": true
+        },
+        "negative": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1991,
+            "month": 1,
+            "day": 3,
+            "hour": 1,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "phu_the",
+            "targetPalaceBranchId": 6,
+            "targetPalaceBranchName": "Tị",
+            "matchedTargetPalace": false,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 6
+          },
+          "astEvaluated": false
+        },
+        "boundary": {
+          "mode": "ENGINE_CAST",
+          "cast": {
+            "year": 1992,
+            "month": 2,
+            "day": 7,
+            "hour": 15,
+            "gender": 1
+          },
+          "schoolProfile": "vn-tam-hop-default",
+          "periodContext": "NATAL",
+          "predicateVersion": "b3.wave25-successor-spec/1",
+          "calendarCertainty": "COMPUTED",
+          "observedPlacements": {
+            "actualStarPalace": "thien_di",
+            "targetPalaceBranchId": 1,
+            "targetPalaceBranchName": "Tí",
+            "matchedTargetPalace": true,
+            "targetPalaceIsTuan": false,
+            "targetPalaceIsTriet": false,
+            "targetPalaceStarCount": 6
+          },
+          "astEvaluated": false,
+          "note": "kinh_duong at thien_di in Tứ Chính [1,4,7,10] (xian :3) -> excludes miao :1."
+        }
+      }
+    ],
+    "b08AdversarialCounterexamples": {
+      "tier1Controls174Ref": {
+        "artifactPath": "docs/engineering/release-preparation/supporting-wave24-tier1-and-decisions/wave24-tier1-and-decisions.v1.json",
+        "tier1RemediatedPinSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+        "totalControlsCount": 174,
+        "duplicatedInWave25": false
+      },
+      "w24AdversarialRetest8": [
+        {
+          "counterexampleId": "W24-ADV-01",
+          "targetDraftId": "W23-B04-DRAFT-13",
+          "cell": "tuong_quan:menh",
+          "cast": {
+            "year": 1976,
+            "month": 8,
+            "day": 24,
+            "hour": 21,
+            "gender": 1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-02",
+          "targetDraftId": "W23-B04-DRAFT-13",
+          "cell": "tuong_quan:menh",
+          "cast": {
+            "year": 1977,
+            "month": 2,
+            "day": 27,
+            "hour": 7,
+            "gender": -1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-03",
+          "targetDraftId": "W23-B04-DRAFT-14",
+          "cell": "kiep_sat:menh",
+          "cast": {
+            "year": 1985,
+            "month": 2,
+            "day": 15,
+            "hour": 23,
+            "gender": 1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-04",
+          "targetDraftId": "W23-B04-DRAFT-15",
+          "cell": "kiep_sat:tat_ach",
+          "cast": {
+            "year": 1976,
+            "month": 1,
+            "day": 4,
+            "hour": 23,
+            "gender": 1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": false
+        },
+        {
+          "counterexampleId": "W24-ADV-05",
+          "targetDraftId": "W23-B04-DRAFT-02",
+          "cell": "thien_ma:tat_ach",
+          "cast": {
+            "year": 1976,
+            "month": 4,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "w23AstEvaluated": false,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-06",
+          "targetDraftId": "W23-B04-DRAFT-05",
+          "cell": "dia_vong:tat_ach",
+          "cast": {
+            "year": 1977,
+            "month": 3,
+            "day": 10,
+            "hour": 21,
+            "gender": 1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-07",
+          "targetDraftId": "W23-B04-DRAFT-07",
+          "cell": "thien_la:tat_ach",
+          "cast": {
+            "year": 1977,
+            "month": 3,
+            "day": 10,
+            "hour": 9,
+            "gender": 1
+          },
+          "w23AstEvaluated": true,
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W24-ADV-08",
+          "targetDraftId": "W23-B04-DRAFT-24",
+          "cell": "van_khuc:no_boc",
+          "cast": {
+            "year": 1976,
+            "month": 5,
+            "day": 15,
+            "hour": 17,
+            "gender": 1
+          },
+          "w23AstEvaluated": false,
+          "w25Outcome": false
+        }
+      ],
+      "w25NewAdversarial8": [
+        {
+          "counterexampleId": "W25-ADV-01",
+          "targetDraftId": "W23-B04-DRAFT-15",
+          "cell": "kiep_sat:tat_ach",
+          "role": "THIEN_KHONG_NOT_DIA_KHONG",
+          "cast": {
+            "year": 1982,
+            "month": 2,
+            "day": 1,
+            "hour": 19,
+            "gender": 1
+          },
+          "observedTargetBranch": "Hợi",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Tuyệt",
+          "w25Outcome": false
+        },
+        {
+          "counterexampleId": "W25-ADV-02",
+          "targetDraftId": "W23-B04-DRAFT-15",
+          "cell": "kiep_sat:tat_ach",
+          "role": "KONG_A_VS_KONG_B_TRIET_ONLY",
+          "cast": {
+            "year": 1977,
+            "month": 3,
+            "day": 7,
+            "hour": 13,
+            "gender": 1
+          },
+          "observedTargetBranch": "Dần",
+          "observedTargetIsTriet": true,
+          "observedTargetTrangSinh": "Bệnh",
+          "w25Outcome": false
+        },
+        {
+          "counterexampleId": "W25-ADV-03",
+          "targetDraftId": "W23-B04-DRAFT-13",
+          "cell": "tuong_quan:menh",
+          "role": "BRIGHTNESS_PROFILE_CONFLICT_THAN",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 1,
+            "hour": 9,
+            "gender": 1
+          },
+          "observedTargetBranch": "Thân",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Lâm Quan",
+          "w25Outcome": "UNRESOLVED"
+        },
+        {
+          "counterexampleId": "W25-ADV-04",
+          "targetDraftId": "W23-B04-DRAFT-14",
+          "cell": "kiep_sat:menh",
+          "role": "OR_DISJUNCTION_WITHOUT_KINH_DUONG",
+          "cast": {
+            "year": 1976,
+            "month": 2,
+            "day": 18,
+            "hour": 17,
+            "gender": -1
+          },
+          "observedTargetBranch": "Tị",
+          "observedTargetIsTriet": true,
+          "observedTargetTrangSinh": "Lâm Quan",
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W25-ADV-05",
+          "targetDraftId": "W23-B04-DRAFT-10",
+          "cell": "thai_tue:tat_ach",
+          "role": "THIEN_SU_TAUTOLOGY_AND_ZERO_TRUC_PHU",
+          "cast": {
+            "year": 1974,
+            "month": 1,
+            "day": 25,
+            "hour": 13,
+            "gender": 1
+          },
+          "observedTargetBranch": "Dần",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Bệnh",
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W25-ADV-06",
+          "targetDraftId": "W23-B04-DRAFT-02",
+          "cell": "thien_ma:tat_ach",
+          "role": "OMITTED_JUE_SI_TUYET_CONDITION",
+          "cast": {
+            "year": 1975,
+            "month": 2,
+            "day": 13,
+            "hour": 7,
+            "gender": -1
+          },
+          "observedTargetBranch": "Tị",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Tuyệt",
+          "w25Outcome": "NON_EXECUTABLE_OR_BLOCKED"
+        },
+        {
+          "counterexampleId": "W25-ADV-07",
+          "targetDraftId": "W23-B04-DRAFT-22",
+          "cell": "da_la:menh",
+          "role": "FEMALE_NEGATION_CONTROL_PARITY",
+          "cast": {
+            "year": 1983,
+            "month": 2,
+            "day": 15,
+            "hour": 5,
+            "gender": -1
+          },
+          "observedTargetBranch": "Hợi",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Lâm Quan",
+          "w25Outcome": false
+        },
+        {
+          "counterexampleId": "W25-ADV-08",
+          "targetDraftId": "W23-B04-DRAFT-25",
+          "cell": "kinh_duong:thien_di",
+          "role": "SPLIT_REGIME_TU_CHINH_XIAN_BOUNDARY",
+          "cast": {
+            "year": 1992,
+            "month": 2,
+            "day": 7,
+            "hour": 15,
+            "gender": 1
+          },
+          "observedTargetBranch": "Tí",
+          "observedTargetIsTriet": false,
+          "observedTargetTrangSinh": "Đế Vượng",
+          "w25Outcome": false
+        }
+      ]
+    },
+    "b09TemporalWitnessesWpqAndMdcD7": [
+      {
+        "witnessId": "W25-TMP-01",
+        "targetDraftIds": [
+          "W23-B04-DRAFT-10",
+          "W23-B04-DRAFT-12"
+        ],
+        "wpqSpec": "WPQ-03",
+        "kind": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+        "birthInput": {
+          "day": 17,
+          "month": 1,
+          "year": 1976,
+          "hour": 9,
+          "gender": 1
+        },
+        "request": {
+          "schemaVersion": "b3.temporal-context-request/1",
+          "periodKind": "luu_thai_tue",
+          "sourceProfileId": "P7-C-TAISUI",
+          "calculationProfileId": "quanshu-ming-qing-year-branch-palace-v1",
+          "view": {
+            "date": {
+              "day": 15,
+              "month": 6,
+              "year": 2027
+            },
+            "timezone": "Asia/Ho_Chi_Minh"
+          },
+          "conventions": {
+            "yearBoundary": "lunar_new_year"
+          }
+        },
+        "expectedCalculationStatus": "SUPPORTED",
+        "expectedBranchIndexTyZero": 7,
+        "expectedFunctionId": "huynh_de",
+        "expectedD7Adoption": "NOT_ADOPTED",
+        "expectedPublicRelease": "WITHHELD"
+      },
+      {
+        "witnessId": "W25-TMP-02",
+        "targetDraftIds": [
+          "W23-B04-DRAFT-02"
+        ],
+        "wpqSpec": "WPQ-05",
+        "kind": "PROPOSED_ANNUAL_THIEN_MA_T1",
+        "birthInput": {
+          "day": 17,
+          "month": 1,
+          "year": 1976,
+          "hour": 9,
+          "gender": 1
+        },
+        "request": {
+          "schemaVersion": "b3.temporal-context-request/1",
+          "periodKind": "annual_star",
+          "sourceProfileId": "tan-bien-annual-ma-working-edition-v1",
+          "calculationProfileId": "P7-C-T1-ANNUAL",
+          "view": {
+            "date": {
+              "day": 15,
+              "month": 6,
+              "year": 2027
+            },
+            "timezone": "Asia/Ho_Chi_Minh"
+          },
+          "conventions": {
+            "yearBoundary": "lunar_new_year"
+          }
+        },
+        "expectedContractReadiness": "PROPOSED_NOT_ADOPTED",
+        "expectedExecutionReadiness": "DENIED",
+        "expectedPublicRelease": "WITHHELD"
+      },
+      {
+        "witnessId": "W25-TMP-03",
+        "targetDraftIds": [
+          "W23-B04-DRAFT-03",
+          "W23-B04-DRAFT-04",
+          "W23-B04-DRAFT-05",
+          "W23-B04-DRAFT-06",
+          "W23-B04-DRAFT-07",
+          "W23-B04-DRAFT-08",
+          "W23-B04-DRAFT-09"
+        ],
+        "wpqSpec": "WPQ-01",
+        "kind": "DAI_HAN_CLASSICAL_QUANSHU_UNADOPTED",
+        "birthInput": {
+          "day": 15,
+          "month": 6,
+          "year": 1988,
+          "hour": 10,
+          "gender": 1
+        },
+        "request": {
+          "schemaVersion": "b3.temporal-context-request/1",
+          "periodKind": "dai_han",
+          "sourceProfileId": "P7-C-CLASSICAL",
+          "calculationProfileId": "quanshu-classical-major-v1",
+          "view": {
+            "date": {
+              "day": 15,
+              "month": 6,
+              "year": 2025
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "nominalAge": 38
+          },
+          "conventions": {
+            "yearBoundary": "lunar_new_year",
+            "ageConvention": "caller_supplied_nominal_age"
+          }
+        },
+        "expectedCalculationStatus": "SUPPORTED",
+        "expectedD7Adoption": "NOT_ADOPTED",
+        "expectedPublicRelease": "WITHHELD"
+      },
+      {
+        "witnessId": "W25-TMP-04",
+        "targetDraftIds": [
+          "W23-B04-DRAFT-03",
+          "W23-B04-DRAFT-08",
+          "W23-B04-DRAFT-09"
+        ],
+        "wpqSpec": "WPQ-02",
+        "kind": "TIEU_HAN_IZTRO_UNADOPTED",
+        "birthInput": {
+          "day": 15,
+          "month": 6,
+          "year": 1988,
+          "hour": 10,
+          "gender": 1
+        },
+        "request": {
+          "schemaVersion": "b3.temporal-context-request/1",
+          "periodKind": "tieu_han",
+          "sourceProfileId": "P7-C-MINOR-IZTRO",
+          "calculationProfileId": "iztro-pinned-age1-sex-triad",
+          "view": {
+            "date": {
+              "day": 15,
+              "month": 6,
+              "year": 2025
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "nominalAge": 38
+          },
+          "conventions": {
+            "yearBoundary": "lunar_new_year",
+            "ageConvention": "caller_supplied_nominal_age"
+          }
+        },
+        "expectedCalculationStatus": "SUPPORTED",
+        "expectedD7Adoption": "NOT_ADOPTED",
+        "expectedPublicRelease": "WITHHELD"
+      },
+      {
+        "witnessId": "W25-TMP-05",
+        "targetDraftIds": [
+          "W23-B04-DRAFT-04",
+          "W23-B04-DRAFT-06"
+        ],
+        "wpqSpec": "WPQ-08",
+        "kind": "LEAP_DAY_10_BLOCK_AND_2117_UNCERTAIN_FAIL_CLOSED",
+        "leapBirthInput": {
+          "day": 3,
+          "month": 10,
+          "year": 1995,
+          "hour": 10,
+          "gender": 1
+        },
+        "leapRequest": {
+          "schemaVersion": "b3.temporal-context-request/1",
+          "periodKind": "dai_han",
+          "sourceProfileId": "P7-C-CLASSICAL",
+          "calculationProfileId": "quanshu-classical-major-v1",
+          "view": {
+            "date": {
+              "day": 15,
+              "month": 6,
+              "year": 2025
+            },
+            "timezone": "Asia/Ho_Chi_Minh",
+            "nominalAge": 31
+          },
+          "conventions": {
+            "yearBoundary": "lunar_new_year",
+            "ageConvention": "caller_supplied_nominal_age"
+          }
+        },
+        "uncertainDate2117": {
+          "day": 1,
+          "month": 2,
+          "year": 2117
+        },
+        "expectedLeapClassicalStatus": "UNSUPPORTED_CONVENTION",
+        "expectedLeapClassicalReason": "LEAP_MONTH_NATAL_CONVENTION_CONFLICT",
+        "expected2117Uncertain": true
+      }
+    ],
+    "b10OperatorCapabilityAndRouting": [
+      {
+        "operator": "star_present",
+        "supportedInB3Ast": true,
+        "routedTo": null,
+        "usedByDrafts": [
+          "DRAFT-01",
+          "DRAFT-15",
+          "DRAFT-22",
+          "DRAFT-23",
+          "DRAFT-24",
+          "DRAFT-25"
+        ]
+      },
+      {
+        "operator": "none_star_present",
+        "supportedInB3Ast": true,
+        "routedTo": null,
+        "usedByDrafts": [
+          "DRAFT-23",
+          "DRAFT-24"
+        ]
+      },
+      {
+        "operator": "palace_branch_in",
+        "supportedInB3Ast": true,
+        "routedTo": null,
+        "usedByDrafts": [
+          "DRAFT-22",
+          "DRAFT-24",
+          "DRAFT-25"
+        ]
+      },
+      {
+        "operator": "native_sex",
+        "supportedInB3Ast": true,
+        "routedTo": null,
+        "usedByDrafts": [
+          "DRAFT-22"
+        ]
+      },
+      {
+        "operator": "annual_thai_tue_at_palace",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-10",
+          "DRAFT-12"
+        ]
+      },
+      {
+        "operator": "temporal_limit_star_hit",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-03",
+          "DRAFT-04",
+          "DRAFT-05",
+          "DRAFT-06",
+          "DRAFT-07",
+          "DRAFT-08",
+          "DRAFT-09"
+        ]
+      },
+      {
+        "operator": "temporal_luu_tinh_tang_dieu_meeting",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-08",
+          "DRAFT-09"
+        ]
+      },
+      {
+        "operator": "annual_thien_ma_with_costar",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-02"
+        ]
+      },
+      {
+        "operator": "trang_sinh_in",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti3_EngineImplementation",
+        "usedByDrafts": [
+          "DRAFT-02"
+        ]
+      },
+      {
+        "operator": "khong_vong_marker_set",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-02",
+          "DRAFT-15"
+        ]
+      },
+      {
+        "operator": "brightness_quanshu_j3_liem_trinh",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_DomainGovernance",
+        "usedByDrafts": [
+          "DRAFT-13"
+        ]
+      },
+      {
+        "operator": "idle_palace_opposes_and_than_or_menh",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-14"
+        ]
+      },
+      {
+        "operator": "wanli_1607_chart_geometry_and_stars",
+        "supportedInB3Ast": false,
+        "routedTo": "Anti1_and_Anti3",
+        "usedByDrafts": [
+          "DRAFT-11",
+          "DRAFT-16",
+          "DRAFT-17",
+          "DRAFT-18",
+          "DRAFT-19",
+          "DRAFT-20",
+          "DRAFT-21"
+        ]
+      }
+    ],
+    "proofReceiptSha256": "6f7293e55ccf015c2cf2a14df2daefa11e002830589671e9be29337ca3146e08"
+  },
+  "packageSha256": "4b7cf46e1502b3fa01874312622dde19b8b3575898901d5297fb1d0283419e02"
+}

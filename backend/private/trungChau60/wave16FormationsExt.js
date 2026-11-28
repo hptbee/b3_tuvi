@@ -2995,12 +2995,13 @@ function getPalace(chart, fnId) {
 
 function getStarIds(chart, fnId) {
     const pal = getPalace(chart, fnId);
-    if (!pal) return [];
-    return pal.stars.map((s) => s.starId);
+    if (!pal || !Array.isArray(pal.stars)) return [];
+    return pal.stars.map((s) => s?.starId).filter((id) => typeof id === 'string');
 }
 
 function getTptcBranches(branchId) {
-    const b = branchId; // 1..12
+    const b = Number(branchId);
+    if (!Number.isInteger(b) || b < 1 || b > 12) return new Set();
     return new Set([b, ((b + 5) % 12) + 1, ((b + 3) % 12) + 1, ((b + 7) % 12) + 1]);
 }
 
@@ -3010,8 +3011,10 @@ function getTptcStarIds(chart, fnId) {
     const tptcBranches = getTptcBranches(pal.branchId);
     const result = [];
     for (const p of chart.palaces ?? []) {
-        if (tptcBranches.has(p.branchId)) {
-            for (const s of p.stars) result.push(s.starId);
+        if (p && tptcBranches.has(Number(p.branchId)) && Array.isArray(p.stars)) {
+            for (const s of p.stars) {
+                if (typeof s?.starId === 'string') result.push(s.starId);
+            }
         }
     }
     return result;
@@ -3132,6 +3135,9 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
     if (!isPlainRecord(chart) || chart.ok === false || !Array.isArray(chart.palaces)) {
         return makeWave16FailClosed(def, ['INVALID_CHART'], [], 'INVALID_CHART');
     }
+    if (chart.palaces.some((p) => !isPlainRecord(p) || !Array.isArray(p.stars))) {
+        return makeWave16FailClosed(def, ['INVALID_CHART'], [], 'INVALID_CHART');
+    }
     if (hasChartSpoofKey(chart)) {
         return makeWave16FailClosed(def, ['CALLER_AUTHORITY_BYPASS_REJECTED'], [], 'CALLER_AUTHORITY_BYPASS_REJECTED');
     }
@@ -3213,8 +3219,10 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         const tamHopBranches = new Set([menhBranchId, ((menhBranchId + 3) % 12) + 1, ((menhBranchId + 7) % 12) + 1]);
         const tamHopStars = [];
         for (const p of chart.palaces ?? []) {
-            if (tamHopBranches.has(p.branchId)) {
-                for (const s of p.stars) tamHopStars.push(s.starId);
+            if (p && tamHopBranches.has(Number(p.branchId)) && Array.isArray(p.stars)) {
+                for (const s of p.stars) {
+                    if (typeof s?.starId === 'string') tamHopStars.push(s.starId);
+                }
             }
         }
         const hasLucSatTamHop = ['kinh_duong', 'da_la', 'hoa_tinh', 'linh_tinh', 'dia_kiep'].some((s) => tamHopStars.includes(s));
@@ -3365,7 +3373,8 @@ export function evaluateWave16Formation(rawChart, rawFormationKey, rawOptions = 
         // Check co-host across all 12 palaces
         let coHostPalace = null;
         for (const p of chart.palaces ?? []) {
-            const s = p.stars.map((x) => x.starId);
+            if (!p || !Array.isArray(p.stars)) continue;
+            const s = p.stars.map((x) => x?.starId).filter((id) => typeof id === 'string');
             if (s.includes('van_khuc') && s.includes('cu_mon')) {
                 coHostPalace = p;
                 break;

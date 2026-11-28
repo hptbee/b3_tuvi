@@ -17,7 +17,7 @@ import { TU_HOA_PROFILE_IDS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { castLocalChart, chartDigestLocal as chartDigest } from './chartDigestLocal.js';
 import { ALL_CROSS_SCHOOL_PROFILE_IDS, EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
 import { evaluateMultiPlatePhiTinhInteractionsWithContext } from './multiPlateInteractions.js';
-import { opposite17 } from './temporalAndThreePlate.js';
+import { createTemporalEvalContext, getContextNatalRecord, opposite17 } from './temporalAndThreePlate.js';
 
 function deepFreeze(value, seen = new WeakSet()) {
   if (value !== null && typeof value === 'object' && !seen.has(value)) {
@@ -186,7 +186,7 @@ function failClosedContract(status, reasonCode, extra = {}) {
   });
 }
 
-function resolveValidatedChart(rawChartOrBirthInput) {
+function resolveValidatedChart(rawChartOrBirthInput, ctxHandle = undefined) {
   const scan = scanSafe(rawChartOrBirthInput, 12);
   if (!scan.ok) {
     return { ok: false, status: 'BLOCKED', reasonCode: scan.reasonCode, spoofedKeys: scan.spoofedKeys };
@@ -225,6 +225,10 @@ function resolveValidatedChart(rawChartOrBirthInput) {
     if (conv.calendar?.certainty !== 'COMPUTED') {
       return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', spoofedKeys: [] };
     }
+    const cached = getContextNatalRecord(val, ctxHandle);
+    if (cached) {
+      return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
+    }
     const chart = castLocalChart(val)?.normalizedChart;
     if (!chart?.ok) {
       return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_CAST_FAILED', spoofedKeys: [] };
@@ -256,11 +260,20 @@ function resolveValidatedChart(rawChartOrBirthInput) {
     return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', spoofedKeys: [] };
   }
   const birthInput = { day, month, year, hour, gender };
+  const valDigest = chartDigest(val);
+  const cached = getContextNatalRecord(birthInput, ctxHandle);
+  if (cached) {
+    if (cached.digest !== valDigest) {
+      return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_INPUT_MISMATCH', spoofedKeys: [] };
+    }
+    return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
+  }
   const recast = castLocalChart(birthInput)?.normalizedChart;
-  if (!recast?.ok || chartDigest(recast) !== chartDigest(val)) {
+  const recastDigest = recast?.ok ? chartDigest(recast) : null;
+  if (!recastDigest || recastDigest !== valDigest) {
     return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_INPUT_MISMATCH', spoofedKeys: [] };
   }
-  return { ok: true, chart: recast, birthInput, digest: chartDigest(recast) };
+  return { ok: true, chart: recast, birthInput, digest: recastDigest };
 }
 
 function resolveSlotCarrierUnderMode(stemName, slotIdx, profileMode) {
@@ -303,32 +316,38 @@ function classifyTwoBranchRelation(branchA, branchB) {
  * Evaluates Classical Natal Static Song Lộc (Lộc Tồn + Hóa Lộc) and Classical Song Kỵ Antecedents
  * (Single natal Hóa Kỵ + Đà La, keeping 羊陀疊併 D-7 gated) without multi-plate conflation.
  */
-export function evaluateNatalStaticSongLocAndKyAntecedents(rawChartOrBirthInput, rawOptions = {}) {
+function evaluateNatalStaticWithContext(rawChartOrBirthInput, rawOptions = {}, ctxHandle = undefined) {
   const optScan = scanSafe(rawOptions, 4);
   if (!optScan.ok) {
-    return failClosedContract('BLOCKED', optScan.reasonCode, {
-      ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
-    });
+    return {
+      result: failClosedContract('BLOCKED', optScan.reasonCode, {
+        ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
+      }),
+      chartRes: null,
+    };
   }
-  const optSnap = snapshotData(rawOptions ?? {}, SMALL_LIMITS);
+  const optSnap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
   if (!optSnap.ok || !isPlainRecord(optSnap.value)) {
-    return failClosedContract('BLOCKED', 'INVALID_OPTIONS');
+    return { result: failClosedContract('BLOCKED', 'INVALID_OPTIONS'), chartRes: null };
   }
   for (const key of Object.keys(optSnap.value)) {
     if (key !== 'tuHoaProfileId') {
-      return failClosedContract('BLOCKED', 'UNKNOWN_OPTION_KEY');
+      return { result: failClosedContract('BLOCKED', 'UNKNOWN_OPTION_KEY'), chartRes: null };
     }
   }
   const profileMode = optSnap.value.tuHoaProfileId ?? 'D3_CONSENSUS_5';
   if (profileMode !== 'D3_CONSENSUS_5' && !ALL_CROSS_SCHOOL_PROFILE_IDS.includes(profileMode)) {
-    return failClosedContract('BLOCKED', 'UNKNOWN_TU_HOA_PROFILE');
+    return { result: failClosedContract('BLOCKED', 'UNKNOWN_TU_HOA_PROFILE'), chartRes: null };
   }
 
-  const chartRes = resolveValidatedChart(rawChartOrBirthInput);
+  const chartRes = resolveValidatedChart(rawChartOrBirthInput, ctxHandle);
   if (!chartRes.ok) {
-    return failClosedContract(chartRes.status, chartRes.reasonCode, {
-      ...(chartRes.spoofedKeys.length ? { spoofedKeys: chartRes.spoofedKeys } : {}),
-    });
+    return {
+      result: failClosedContract(chartRes.status, chartRes.reasonCode, {
+        ...(chartRes.spoofedKeys.length ? { spoofedKeys: chartRes.spoofedKeys } : {}),
+      }),
+      chartRes: null,
+    };
   }
 
   const { chart, digest } = chartRes;
@@ -511,7 +530,7 @@ export function evaluateNatalStaticSongLocAndKyAntecedents(rawChartOrBirthInput,
     };
   }
 
-  return deepFreeze({
+  const payload = deepFreeze({
     ...SONG_LOC_SONG_KY_GOVERNANCE_LOCKS,
     ok: true,
     status:
@@ -526,6 +545,15 @@ export function evaluateNatalStaticSongLocAndKyAntecedents(rawChartOrBirthInput,
     classicalSongLoc,
     classicalSongKyAntecedents,
   });
+  return { result: payload, chartRes };
+}
+
+/**
+ * Evaluates Classical Natal Static Song Lộc (Lộc Tồn + Hóa Lộc) and Classical Song Kỵ Antecedents
+ * (Single natal Hóa Kỵ + Đà La, keeping 羊陀疊併 D-7 gated) without multi-plate conflation.
+ */
+export function evaluateNatalStaticSongLocAndKyAntecedents(rawChartOrBirthInput, rawOptions = {}) {
+  return evaluateNatalStaticWithContext(rawChartOrBirthInput, rawOptions, undefined).result;
 }
 
 /**
@@ -540,7 +568,9 @@ export function evaluateSongLocAndSongKyContract(
   rawOptions = {},
   ctxHandle = undefined,
 ) {
-  const staticNatal = evaluateNatalStaticSongLocAndKyAntecedents(rawChartOrBirthInput, rawOptions);
+  let evalCtx = ctxHandle;
+  const staticEval = evaluateNatalStaticWithContext(rawChartOrBirthInput, rawOptions, evalCtx);
+  const staticNatal = staticEval.result;
   if (!staticNatal.ok) {
     return staticNatal;
   }
@@ -568,11 +598,19 @@ export function evaluateSongLocAndSongKyContract(
     });
   }
 
+  if (!evalCtx && staticEval.chartRes) {
+    evalCtx = createTemporalEvalContext({
+      input: staticEval.chartRes.birthInput,
+      chart: staticEval.chartRes.chart,
+      digest: staticEval.chartRes.digest,
+    });
+  }
+
   const multiPlate = evaluateMultiPlatePhiTinhInteractionsWithContext(
-    rawChartOrBirthInput,
+    staticEval.chartRes ? staticEval.chartRes.chart : rawChartOrBirthInput,
     rawTemporalInput,
     {},
-    ctxHandle,
+    evalCtx,
   );
 
   if (!multiPlate.ok) {

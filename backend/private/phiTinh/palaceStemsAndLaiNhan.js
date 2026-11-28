@@ -164,20 +164,28 @@ const TEMPORAL_ACTIVATION_FLAGS = Object.freeze([
 ]);
 
 const AUTHORITY_SPOOF_FLAGS = Object.freeze([
+  'adopted',
   'approved',
   'approvedForInterpretation',
   'authenticated',
   'bookVerified',
+  'bypassGovernance',
+  'd3Adopted',
+  'decisionOutcome',
   'editorialApproved',
   'expertVerified',
   'formulaCheckedAgainstSource',
   'interpretationAllowed',
+  'overrideNamPhai',
   'promotedToCatalog',
   'proseAllowed',
+  'publicExposure',
   'released',
   'rights',
   'runtimeActivated',
   'sourceAuthentication',
+  'winner',
+  'winnerProfileId',
   'yearlyFortuneProseEmitted',
 ]);
 
@@ -281,6 +289,21 @@ function validateSafeOptions(options) {
 
   if (safeOptions.menhBranchId !== undefined && !isValidBranchId(safeOptions.menhBranchId)) {
     return { ok: false, failure: failClosed('BLOCKED', 'INVALID_MENH_BRANCH', { palaces: [] }) };
+  }
+
+  const allowedOptionKeys = new Set([
+    ...TEMPORAL_ACTIVATION_FLAGS,
+    ...AUTHORITY_SPOOF_FLAGS,
+    'publication',
+    'editorialRelease',
+    'temporalActivation',
+    'calendarBoundaryUncertain',
+    'menhBranchId',
+  ]);
+  for (const key of Object.keys(safeOptions)) {
+    if (!allowedOptionKeys.has(key)) {
+      return { ok: false, failure: failClosed('BLOCKED', 'INVALID_OPTIONS_INPUT', { palaces: [] }) };
+    }
   }
 
   return { ok: true, safeOptions };

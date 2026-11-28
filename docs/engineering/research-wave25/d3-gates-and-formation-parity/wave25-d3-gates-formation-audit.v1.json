@@ -1,0 +1,602 @@
+{
+  "schema": "b3.research-wave25.d3-gates-and-formation-parity/1",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "d2Adopted": false,
+    "d3Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false,
+    "scoring": "NONE",
+    "netting": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false
+  },
+  "workstreamA_d3GatesAndSecurity": {
+    "A01_combo22BypassReproAndFix": {
+      "passed": true,
+      "witness": {
+        "year": 1975,
+        "month": 3,
+        "day": 14,
+        "hour": 22,
+        "gender": 1,
+        "stemBranch": "At Mao"
+      },
+      "inactiveD3Results": {
+        "relativeOffsetBranchStatus": "UNRESOLVED",
+        "relativeOffsetBranchReason": "BLOCKED_OPERAND:tu_hoa",
+        "coHostAnyPalaceStatus": "UNRESOLVED",
+        "coHostAnyPalaceReason": "BLOCKED_OPERAND:tu_hoa",
+        "treeEvalStatus": "UNRESOLVED",
+        "temporalLimitWithD7OnlyStatus": "UNRESOLVED",
+        "canonicalCombo22State": "UNRESOLVED",
+        "canonicalExt07TaiAmGiapAn": "UNRESOLVED"
+      },
+      "activeProbeResults": {
+        "relativeOffsetBranchStatus": "MATCH",
+        "coHostAnyPalaceStatus": "MATCH",
+        "treeEvalStatus": "MATCH",
+        "temporalLimitWithD7AndD3Status": "MATCH",
+        "canonicalCombo22State": "THANH_CACH"
+      },
+      "controls": {
+        "ordinaryOffsetGeometryStatus": "MATCH",
+        "mixedAnyOrdinaryHitStatus": "MATCH",
+        "mixedAllOrdinaryMissStatus": "NO_MATCH",
+        "mixedAllOrdinaryHitStatus": "UNRESOLVED",
+        "forgedRawGatesStatus": "UNRESOLVED"
+      }
+    },
+    "A02_to_A05_leafAudit": {
+      "authoritativeBoundaryFiles": [
+        "backend/private/formationsV3Ext/operatorsBasicExt.js",
+        "backend/private/formationsV3Ext/operatorsGatedExt.js",
+        "backend/private/formationsV3Ext/evaluateExt.js",
+        "backend/private/trungChau60/wave24FormationsReconciliation.js"
+      ],
+      "v1InactiveParityPreserved": true,
+      "operatorsAudited": [
+        {
+          "op": "relative_offset_branch",
+          "acceptsStarIds": true,
+          "d3GatedInWave25": true
+        },
+        {
+          "op": "co_host_any_palace",
+          "acceptsStarIds": true,
+          "d3GatedInWave25": true
+        },
+        {
+          "op": "temporal_limit",
+          "acceptsStarIds": true,
+          "d3GatedInWave25": true
+        },
+        {
+          "op": "tu_hoa_on_star",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": true
+        },
+        {
+          "op": "sole_major",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": false
+        },
+        {
+          "op": "birth_stem",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": false
+        },
+        {
+          "op": "birth_time",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": false
+        },
+        {
+          "op": "gender",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": false
+        },
+        {
+          "op": "palace_co_residence",
+          "acceptsStarIds": false,
+          "d3GatedInWave25": false
+        }
+      ]
+    },
+    "A06_A07_securityHardening": {
+      "passed": true,
+      "sec01InactiveProbeTokenBypassBlocked": true,
+      "sec02NonArrayPalaceStarsFailClosed": true,
+      "sec03PrototypeGettersNeverExecuted": true
+    },
+    "A08_anti1AndAnti2Handoff": {
+      "d3FindingDisposition": "FIXED_CLOSED_DEFAULT_ACROSS_ALL_AST_AND_WRAPPER_PATHS",
+      "anti1EditorialHandoff": "D-3 remains WITHHELD; combo_22 without D-3 authority evaluates UNRESOLVED (BLOCKED_OPERAND:tu_hoa) and combo_01 breaker includes hoa_tinh/linh_tinh in Wave 25 canonical evaluation.",
+      "anti2EvidenceHandoff": "Wave 24 b01Est witness (year=1970, month=1, day=5, hour=8) carries linh_tinh in Thien Di Dan (PHA_CACH_BROKEN under 6-sat Wave 25 AST; THANH_CACH preserved on legacy 4-sat Wave 23 AST), while (year=1974, month=6, day=25, hour=8) is clean THANH_CACH under both; (year=1977, month=6, day=23, hour=8) verified as PHA_CACH_BROKEN via linh_tinh in Menh."
+    }
+  },
+  "workstreamB_formationParity": {
+    "B01_gapMatrixExecutableVsWrapper24": [
+      {
+        "gapId": "GAP-WM22-01",
+        "wm22Ref": "WM22-01",
+        "combinationId": "combo_01",
+        "specId": "A3-SPEC-WM22-01",
+        "canonicalEvaluator": "evaluateWm22Combo01TuPhu",
+        "executionTier": "CANONICAL_AST_WITH_GATE_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_CATALOG",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-02",
+        "wm22Ref": "WM22-02",
+        "combinationId": "combo_03",
+        "specId": "A3-SPEC-WM22-02",
+        "canonicalEvaluator": "evaluateWm22Combo03CoNguyetDongLuong",
+        "executionTier": "CANONICAL_AST_WITH_GATE_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_CATALOG",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-03",
+        "wm22Ref": "WM22-03",
+        "combinationId": "combo_13 / combo_14",
+        "specId": "A3-SPEC-WM22-03",
+        "canonicalEvaluator": "evaluateWm22HoaLinhThamCanonical",
+        "executionTier": "CANONICAL_AST_AND_WAVE12_RECONCILED",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-04",
+        "wm22Ref": "WM22-04",
+        "combinationId": "combo_10",
+        "specId": "A3-SPEC-WM22-04",
+        "canonicalEvaluator": "evaluateWm22Combo10NhatChieuLoiMon",
+        "executionTier": "CANONICAL_AST_WITH_GATE_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-05",
+        "wm22Ref": "WM22-05",
+        "combinationId": "combo_09",
+        "specId": "A3-SPEC-WM22-05",
+        "canonicalEvaluator": "evaluateWm22Combo09NguyetLangThienMon",
+        "executionTier": "CANONICAL_AST_WITH_GATE_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_CATALOG",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-06",
+        "wm22Ref": "WM22-06",
+        "combinationId": "combo_15",
+        "specId": "A3-SPEC-WM22-06",
+        "canonicalEvaluator": "evaluateWave12Formation(WF12-06)",
+        "executionTier": "WAVE12_PROCEDURAL_WITH_AST_PARITY",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-07",
+        "wm22Ref": "WM22-07",
+        "combinationId": "combo_22",
+        "specId": "A3-SPEC-WM22-07",
+        "canonicalEvaluator": "evaluateWm22Combo22ThienTuongFlankCanonical",
+        "executionTier": "CANONICAL_AST_WITH_D3_GATED_EXT07",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE12_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-08",
+        "wm22Ref": "WM22-08",
+        "combinationId": "combo_18 + combo_25",
+        "specId": "A3-SPEC-WM22-08",
+        "canonicalEvaluator": "evaluateWm22CoexistenceCombo18And25",
+        "executionTier": "CANONICAL_AST_WITH_COEXISTENCE_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_CATALOG",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-09",
+        "wm22Ref": "WM22-09",
+        "combinationId": "combo_11 (Thất Sát Triều Đẩu) / combo_04 (WF12-02 Sát Phá Tham overlap)",
+        "specId": "A3-SPEC-WM22-09",
+        "canonicalEvaluator": "evaluateWm22ThatSatVsSatPhaThamCanonical",
+        "executionTier": "CANONICAL_AST_AND_WAVE12_SEPARATED",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_CATALOG_AND_WAVE12_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-10",
+        "wm22Ref": "WM22-10",
+        "combinationId": "combo_32 / combo_23 / combo_63",
+        "specId": "A3-SPEC-WM22-10",
+        "canonicalEvaluator": "evaluateWm22VoChinhDieuCanonical",
+        "executionTier": "CANONICAL_AST_WITH_D5_NON_MUTATION",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_V3_AND_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-11",
+        "wm22Ref": "WM22-11",
+        "combinationId": "menh_than_phuc_di_ext",
+        "specId": "A3-SPEC-WM22-11",
+        "canonicalEvaluator": "evaluateWm22MenhThanPhucDiExt",
+        "executionTier": "CANONICAL_AST_EXT01_EXT09",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "NON_63_AUXILIARY_INTERACTION",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-WM22-12",
+        "wm22Ref": "WM22-12",
+        "combinationId": "combo_41b + multi_coexistence_d7",
+        "specId": "A3-SPEC-WM22-12",
+        "canonicalEvaluator": "evaluateWm22Combo41bTemporalCoexistence",
+        "executionTier": "CANONICAL_AST_WITH_D7_FAIL_CLOSED",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "SUB_VARIANT_OF_COMBO_41_AND_D7_GATED",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-01",
+        "wm22Ref": null,
+        "combinationId": "combo_17",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-01)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-02",
+        "wm22Ref": null,
+        "combinationId": "combo_23",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-02)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-03",
+        "wm22Ref": null,
+        "combinationId": "combo_35",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-03)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-04",
+        "wm22Ref": null,
+        "combinationId": "combo_37",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-04)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-05",
+        "wm22Ref": "WM22-12 (combo_41b)",
+        "combinationId": "combo_41 (combo_41a / combo_41b)",
+        "specId": "A3-W16-COMBO41-SPLIT",
+        "canonicalEvaluator": "evaluateCombo41SplitFormations",
+        "executionTier": "CANONICAL_SPLIT_AST_AND_LEGACY_WRAPPER",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-06",
+        "wm22Ref": null,
+        "combinationId": "combo_45",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-06)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-07",
+        "wm22Ref": null,
+        "combinationId": "combo_46",
+        "specId": "A3-W16-COMBO46-PARITY",
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-07)",
+        "executionTier": "DIRECT_AST_AND_PROCEDURAL_PARITY",
+        "astTreesCount": 3,
+        "astValidated": true,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-08",
+        "wm22Ref": null,
+        "combinationId": "combo_47",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-08)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-09",
+        "wm22Ref": null,
+        "combinationId": "combo_50",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-09)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-10",
+        "wm22Ref": null,
+        "combinationId": "combo_62",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave16Formation(WF16-10)",
+        "executionTier": "WAVE16_PROCEDURAL_WITH_EMBEDDED_AST",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "MODELED_WAVE16_PRIVATE",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-11",
+        "wm22Ref": null,
+        "combinationId": "combo_21",
+        "specId": null,
+        "canonicalEvaluator": "evaluateWave24Combo21Consumption",
+        "executionTier": "D7_GATED_PROTOTYPE_WRAPPER",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "TEMPORALLY_DEPENDENT_D7",
+        "wave25Verified": true
+      },
+      {
+        "gapId": "GAP-W16-12",
+        "wm22Ref": null,
+        "combinationId": "combo_31, combo_42, combo_51, combo_52",
+        "specId": null,
+        "canonicalEvaluator": "verifyTrungChau63CatalogDisposition",
+        "executionTier": "CATALOG_DISPOSITION_ONLY",
+        "astTreesCount": 0,
+        "astValidated": null,
+        "countsInCanonical63Via": "CATALOG_REMAPPED_OR_DEPRECATED",
+        "wave25Verified": true
+      }
+    ],
+    "B02_B03_combo46AndAstBoundary": {
+      "passed": true,
+      "treeEvaluatorBudget": {
+        "maxNodes": 2048,
+        "maxDepth": 24
+      },
+      "astValidationBudget": {
+        "maxNodes": 64,
+        "maxDepth": 8
+      },
+      "geometriesVerified": [
+        {
+          "geometry": "SAME_PALACE",
+          "wave16State": "PHA_CACH",
+          "canonicalTptcAstStatus": "MATCH",
+          "wf16EmbeddedAstStatus": "MATCH",
+          "proceduralMatchesCanonicalTptcAst": true,
+          "ok": true
+        },
+        {
+          "geometry": "TRINE_ONLY",
+          "wave16State": "PHA_CACH",
+          "canonicalTptcAstStatus": "MATCH",
+          "wf16EmbeddedAstStatus": "MATCH",
+          "proceduralMatchesCanonicalTptcAst": true,
+          "ok": true
+        },
+        {
+          "geometry": "OPPOSITE_AND_TRINE",
+          "wave16State": "PHA_CACH",
+          "canonicalTptcAstStatus": "MATCH",
+          "wf16EmbeddedAstStatus": "MATCH",
+          "proceduralMatchesCanonicalTptcAst": true,
+          "ok": true
+        },
+        {
+          "geometry": "OUTSIDE_TPTC",
+          "wave16State": "DAC_CACH",
+          "canonicalTptcAstStatus": "NO_MATCH",
+          "wf16EmbeddedAstStatus": "NO_MATCH",
+          "proceduralMatchesCanonicalTptcAst": true,
+          "ok": true
+        },
+        {
+          "geometry": "NO_COHOST",
+          "wave16State": "KHONG_THANH_CACH",
+          "canonicalTptcAstStatus": "NO_MATCH",
+          "wf16EmbeddedAstStatus": "NO_MATCH",
+          "proceduralMatchesCanonicalTptcAst": true,
+          "ok": true
+        }
+      ]
+    },
+    "B04_combo01HoaLinhBreaker": {
+      "passed": true,
+      "breakerStarIds": [
+        "kinh_duong",
+        "da_la",
+        "dia_khong",
+        "dia_kiep",
+        "hoa_tinh",
+        "linh_tinh"
+      ],
+      "witness19770623H8": {
+        "state": "PHA_CACH_BROKEN",
+        "matchedBreakerStars": [
+          "linh_tinh"
+        ],
+        "activeBreakers": [
+          "BRK_TU_PHU_SAT_KIEP_HOA_LINH_TPTC"
+        ]
+      },
+      "witness19740625H8Clean": {
+        "state": "THANH_CACH",
+        "matchedBreakerStars": []
+      },
+      "witness19700105H8LegacyVsWave25": {
+        "legacy4SatState": "THANH_CACH",
+        "wave25SixSatState": "PHA_CACH_BROKEN",
+        "wave25MatchedBreakerStars": [
+          "linh_tinh"
+        ]
+      }
+    },
+    "B05_to_B14_specsAndCombo21": {
+      "passed": true,
+      "combo10NightWitness19750325H0": {
+        "strictState": "PHA_CACH_BROKEN",
+        "civilState": "PHA_CACH_BROKEN",
+        "activeBreakers": [
+          "BRK_NIGHT_BIRTH_AT_MAO"
+        ],
+        "upgraderOverridesBreaker": false
+      },
+      "combo03State": "THANH_CACH",
+      "combo09State": "THANH_CACH",
+      "combo18And25Coexistence": true,
+      "vcdNonMutation": true,
+      "combo41bState": "THANH_CACH",
+      "combo13And14State": "BIEN_CACH",
+      "combo11And04State": "CUU_GIAI_RESTORED",
+      "combo15State": "PHA_CACH_BROKEN",
+      "wm2211State": "THANH_CACH",
+      "wm2212State": "UNRESOLVED",
+      "combo21State": "UNRESOLVED"
+    },
+    "differentialAstVsProceduralReport": {
+      "goldenChartsCount": 8,
+      "astTreesPerChart": 42,
+      "astProfilesSummary": {
+        "INACTIVE_GATES": {
+          "totalAstEvaluations": 336,
+          "counts": {
+            "MATCH": 11,
+            "NO_MATCH": 309,
+            "UNRESOLVED": 16
+          }
+        },
+        "PROBE_D1_D3_SP01": {
+          "totalAstEvaluations": 336,
+          "counts": {
+            "MATCH": 13,
+            "NO_MATCH": 323,
+            "UNRESOLVED": 0
+          }
+        },
+        "PROBE_QUANSHU_QING_WS2": {
+          "totalAstEvaluations": 336,
+          "counts": {
+            "MATCH": 13,
+            "NO_MATCH": 323,
+            "UNRESOLVED": 0
+          }
+        },
+        "PROBE_T1_TAN_BIEN": {
+          "totalAstEvaluations": 336,
+          "counts": {
+            "MATCH": 13,
+            "NO_MATCH": 323,
+            "UNRESOLVED": 0
+          }
+        },
+        "PROBE_RUNTIME_ENGINE": {
+          "totalAstEvaluations": 336,
+          "counts": {
+            "MATCH": 13,
+            "NO_MATCH": 323,
+            "UNRESOLVED": 0
+          }
+        }
+      },
+      "wave16ProfilesSummary": {
+        "NAM_PHAI_W1": {
+          "totalEvaluations": 80,
+          "counts": {
+            "DAC_CACH": 7,
+            "PHA_CACH": 0,
+            "BIEN_CACH": 0,
+            "KHONG_THANH_CACH": 73,
+            "UNRESOLVED": 0
+          },
+          "combo46AstMatchesProcedural": true
+        },
+        "TRUNG_CHAU_COMPARATIVE": {
+          "totalEvaluations": 80,
+          "counts": {
+            "DAC_CACH": 9,
+            "PHA_CACH": 0,
+            "BIEN_CACH": 0,
+            "KHONG_THANH_CACH": 71,
+            "UNRESOLVED": 0
+          },
+          "combo46AstMatchesProcedural": true
+        }
+      }
+    }
+  },
+  "publicPrivateIsolation": {
+    "nonEmptyPublicTreesVerified": true,
+    "backendViolationCount": 0,
+    "frontendViolationCount": 0,
+    "passed": true
+  },
+  "allChecksPassed": true,
+  "packageSha256": "49ae3195dcfb81720280259a7f27f321d19220be239e3bc44cac4ae07657ed39"
+}

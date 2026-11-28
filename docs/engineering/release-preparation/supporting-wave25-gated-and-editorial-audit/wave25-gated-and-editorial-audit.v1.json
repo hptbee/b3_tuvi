@@ -1,0 +1,2571 @@
+{
+  "schema": "b3.supporting-wave25-gated-and-editorial-audit/1",
+  "wave": "WAVE_25",
+  "workstream": "ANTI2_WORKSTREAMS_C_AND_D_GATED_184_AND_P2_EDITORIAL_AUDIT",
+  "baselineHeadSha": "ef398e6382d982b92acfb20c4f3b52db01718263",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "definiteFutureEventPredictionsAllowed": false,
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": null
+  },
+  "inputArtifactPins": [
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave24-quality-and-cohorts/wave24-supporting-quality-and-cohorts.v1.json",
+      "lfSha256": "e9e6eab07b059a8598bee9fe5a72ff6d399c68834d449e423c2e52aad6cabad7",
+      "packageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9"
+    },
+    {
+      "path": "docs/engineering/release-preparation/editorial-wave24-75-baseline-remediation/wave24-editorial-75-baseline-remediation.v1.json",
+      "lfSha256": "0a1d3f151d227b6583cef2309210e0af15ba197d8e2317729615f23416337a90",
+      "packageSha256": "befa50a7c000d1bace487838874439dc6e76a2444604b78fdcf0bbff36eed2a7"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave24-tier1-and-decisions/wave24-tier1-and-decisions.v1.json",
+      "lfSha256": "57cfbaa34c7f8b09148aa2a26e4128f8f5fddc9635455abd6459fc207094d7fd",
+      "packageSha256": "13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b"
+    },
+    {
+      "path": "docs/engineering/release-preparation/editorial-wave23-trine-disclosure-remediation/wave23-trine-disclosure-remediation.v1.json",
+      "lfSha256": "08465571a62f7b3668818a24be5f3c8fb278c5c0e88a0ca26ab5e51f07b4bca7",
+      "packageSha256": "d20a3a4677023bcb9187ca34de88b5554174685982102b73ae73de8114c376f7"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave23-activation-readiness/wave23-supporting-activation-readiness.v1.json",
+      "lfSha256": "c19b6ec1182a2b25d491ec47cebdecc2d2e939f8005bb2e3b4904a1bde2e4f14",
+      "packageSha256": "729d675475bbee5496545795567049f4975c3fa933aac12081128789481db5f2"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave16-evidence-contracts/evidence-readiness-contract-and-241-ledger.v1.json",
+      "lfSha256": "e4db0ef1851cb262404fdd868e158021b2d6106055a1a765f0f2ee10db7d0d49",
+      "packageSha256": "03857b6541e255870ef66caaec7349bc591509d3561c9ce25c1c09c41608953b"
+    },
+    {
+      "path": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/supporting-wave18-wave3-expansion.v1.json",
+      "lfSha256": "fab473dd1a47a0209b69a393ccbbc064d521754b2f1f9ce36b69e6e359d292ac",
+      "packageSha256": "7ee5ea41b9b68b2c6649b4f0340af5e39822d9cd15e785ef4966d712ff3725c9"
+    },
+    {
+      "path": "docs/planning/adoption/pending/CHINHTINH-FINAL-13/chinh-tinh-final-13-evidence.v1.json",
+      "lfSha256": "b761b3063d39bbb17a1e8ab21a9cd21cf4cfeb6c9ae4b2ceca07fa5d5ecb5a2e"
+    },
+    {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/supporting-extended-blockers-spec.v1.draft.json",
+      "lfSha256": "731d3a037442f3863cc7d48226e5191e278fe360e82d416611f89057e9a0a3e6"
+    },
+    {
+      "path": "docs/planning/adoption/pending/SUP-EXT-BLOCKERS/naj-w1-wave3-supporting-audit.json",
+      "lfSha256": "8b46d0e35972ef24ba12eb83eb391cb7950d43871c2bd8a553dac2958c7556a5"
+    },
+    {
+      "path": "docs/planning/adoption/pending/W1-J4-CORRECTIONS/naj-w1-classical-corrections-registry.json",
+      "lfSha256": "e3d5edc49dbb17f876b1ef31dcd2410abee7e925bf397db4d58bdfe7978b6ae1"
+    },
+    {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/DAU-QUAN-NATAL-VS-ANNUAL-D7.spec.v1.json",
+      "lfSha256": "7d53f83d4a0c79580efe8720241ce7871d9624bb085492705bd660c1c5d8a7b1"
+    },
+    {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/OD-P3-COSTARS-SUPPORTING-J2.spec.v1.json",
+      "lfSha256": "3abe668229ca8c4168ca1c02a6bd4069f84a4f2684915f42244ada4fe85fe50f"
+    },
+    {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    }
+  ],
+  "workstreamC01C02Gated105AndPr997": {
+    "consumedPr997LfSha256": "e9e6eab07b059a8598bee9fe5a72ff6d399c68834d449e423c2e52aad6cabad7",
+    "consumedPr997PackageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9",
+    "baselineHeadSha": "ef398e6382d982b92acfb20c4f3b52db01718263",
+    "zeroRedundantDoctrineSweeps": true,
+    "cohort16Counts": {
+      "BATCH_Q3_NAJ_W1_10": 10,
+      "BATCH_Q2_J2_J3_10": 10,
+      "BATCH_R1A_QING_QA_10": 10,
+      "BATCH_R2B_QING_TAIZUO_DAUQUAN_5": 5,
+      "BATCH_R1C_TRACK_A_18": 18,
+      "CAT3D_EXT_BLOCKERS_59": 59,
+      "BATCH_R1B_W1_J2_10": 10,
+      "BATCH_R2C_DAI_HAO_6": 6,
+      "CAT3E_TEMPORAL_D7_DAU_QUAN_11": 11,
+      "BATCH_Q1_KHONG_KIEP_J2_12": 12,
+      "BATCH_R2A_W1_AXIS_7": 7,
+      "CAT3C_PARTIAL_EXT_5": 5,
+      "BATCH_Q4_J1_FAWEI_W1_8": 8,
+      "TIER1_BATCH_K1_WS_4": 4,
+      "TIER1D_PLATE_GATED_HW02_HW06_2": 2,
+      "BATCH_R2D_TIEU_HAO_7": 7
+    },
+    "cohortFamilyCounts": {
+      "NAJ_W1_PLATE_AND_QING_QA_RIGHTS": 32,
+      "COSTAR_BRIGHTNESS_AND_EDITION_CLASSICAL": 46,
+      "EXTENDED_J2_P3_DOMAIN_GATED": 76,
+      "HAO_IDENTITY_AND_IMPOSSIBLE_CLAUSES": 13,
+      "TEMPORAL_D7_DAU_QUAN": 11,
+      "NEAR_TERM_TIER1_ADJACENT_RIGHTS_AND_PLATE": 6
+    },
+    "totalGatedCells": 184,
+    "totalActiveUnitsIn184": 187,
+    "rankedQueueEntriesCount": 12,
+    "rankedQueueUnreleasedCellsCovered": 301,
+    "domainGated105Count": 105,
+    "domainGatedByPrimaryGate": {
+      "OD-SUP-TIER1-01 (scope-003)": 73,
+      "GATE-P2-HAO-IDENTITY-05": 6,
+      "OD-P3-COSTARS": 7,
+      "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)": 11,
+      "GATE-EDITION-VARIANT-04": 8
+    },
+    "domainGatedByCohort": {
+      "CAT3D_EXT_BLOCKERS_59": 55,
+      "BATCH_Q2_J2_J3_10": 7,
+      "BATCH_R1B_W1_J2_10": 5,
+      "BATCH_R2C_DAI_HAO_6": 6,
+      "BATCH_R1C_TRACK_A_18": 7,
+      "BATCH_Q1_KHONG_KIEP_J2_12": 12,
+      "CAT3C_PARTIAL_EXT_5": 5,
+      "BATCH_Q4_J1_FAWEI_W1_8": 1,
+      "BATCH_R2D_TIEU_HAO_7": 7
+    },
+    "cells105": [
+      {
+        "cell": "da_la:huynh_de",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:da_la:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-QUANTITY-01,QUANTITY_THRESHOLD",
+        "decisionPackages": "OD-SUP-QUANTITY-01"
+      },
+      {
+        "cell": "da_la:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:da_la:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,OD-P3-COSTARS",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "da_la:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:da_la:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY,MDC-D3/1,OD-SUP-QUANTITY-01,OD-SUP-VERB-HAO-01,OPPOSITE_PALACE_QUANTITY_THRESHOLD,SHA_CHONG_SCOPE",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-QUANTITY-01"
+      },
+      {
+        "cell": "dai_hao:dien_trach",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:dai_hao:dien_trach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "COSTAR_MAJOR_PHA_QUAN,HAO_KY_IDENTITY",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:dai_hao:menh:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE,HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-THAN-01"
+      },
+      {
+        "cell": "dai_hao:no_boc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:no_boc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:731),COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:phu_mau",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:phu_mau:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J1:86),COHOST_DA_LA_AND_LIEM_TRINH_TU_TINH,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:phu_the",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:phu_the:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "COHOST_THAI_DUONG_THAI_AM_AND_MALEFIC_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:phuc_duc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:phuc_duc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:quan_loc",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:dai_hao:quan_loc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (W1_TONGYUAN:84 (analogous to J2:628/J1:86)),COSTAR_PHA_QUAN_KINH_DUONG_DA_LA,HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:tai_bach",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:tai_bach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:656),COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:tat_ach",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:dai_hao:tat_ach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)),COSTAR_KINH_DUONG_AND_THIEN_SU,HAO_IDENTITY_AND_XUNG_BOUNDARY",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dai_hao:tu_tuc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "unitIds": "P2:dai_hao:tu_tuc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:628),HAO_SHA_JI_COMBINATOR_AT_BEN_GONG,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "dao_hoa:dien_trach",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:dao_hoa:dien_trach:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "dao_hoa:phu_the",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:dao_hoa:phu_the:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "dao_hoa:tai_bach",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:dao_hoa:tai_bach:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "dao_hoa:tu_tuc",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:dao_hoa:tu_tuc:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "dia_khong:dien_trach",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:dien_trach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_khong:huynh_de",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_khong:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:dia_khong:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "ESSAY_BEFORE_J2_553_SCOPE,OD-SUP-THAN-01,OD-SUP-VERB-HAO-01,QUANTITY_THRESHOLD,TAIL_VERB_HUU,THAN_SCOPE_MENH_COMMA_THAN",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-QUANTITY-01,OD-SUP-THAN-01"
+      },
+      {
+        "cell": "dia_khong:no_boc",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_khong:phuc_duc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:dia_khong:phuc_duc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COMPOUND_PALACE_TOKEN_TAI_PHUC,J3_VERSE_COMPOUND_COUPLET_SCOPE,OD-SUP-J3-COMPOUND-PALACE-01",
+        "decisionPackages": "OD-SUP-J3-COMPOUND-PALACE-01"
+      },
+      {
+        "cell": "dia_khong:quan_loc",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_khong:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:dia_khong:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COMPOUND_PALACE_TOKEN_TAI_PHUC,J3_VERSE_COMPOUND_COUPLET_SCOPE,OD-SUP-J3-COMPOUND-PALACE-01",
+        "decisionPackages": "OD-SUP-J3-COMPOUND-PALACE-01"
+      },
+      {
+        "cell": "dia_khong:tat_ach",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:tat_ach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_khong:thien_di",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_khong:thien_di:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:dien_trach",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:dien_trach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:huynh_de",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:no_boc",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:phuc_duc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:dia_kiep:phuc_duc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COMPOUND_PALACE_TOKEN_TAI_PHUC,J3_VERSE_COMPOUND_COUPLET_SCOPE,OD-SUP-J3-COMPOUND-PALACE-01",
+        "decisionPackages": "OD-SUP-J3-COMPOUND-PALACE-01"
+      },
+      {
+        "cell": "dia_kiep:quan_loc",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:dia_kiep:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COMPOUND_PALACE_TOKEN_TAI_PHUC,J3_VERSE_COMPOUND_COUPLET_SCOPE,OD-SUP-J3-COMPOUND-PALACE-01",
+        "decisionPackages": "OD-SUP-J3-COMPOUND-PALACE-01"
+      },
+      {
+        "cell": "dia_kiep:tat_ach",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:tat_ach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "dia_kiep:thien_di",
+        "cohortId": "BATCH_Q1_KHONG_KIEP_J2_12",
+        "unitIds": "P2:dia_kiep:thien_di:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_MAJOR_AND_TAIL_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,Q1-COSTAR-MAJOR-TAIL"
+      },
+      {
+        "cell": "hoa_tinh:huynh_de",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,LIEM_SAT_PHA_LINH_COHOST,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_PHUNG_AND_HUU",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "hoa_tinh:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BIRTH_REGION_DONG_NAM_XI_BEI,BIRTH_YEAR_TRIAD_J2_480,BRIGHTNESS_NO_J2_TABLE:HOA_TINH,COSTAR_THAM_LANG_KINH_DUONG,ESSAY_BEFORE_J2_553_SCOPE,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "hoa_tinh:no_boc",
+        "cohortId": "CAT3C_PARTIAL_EXT_5",
+        "unitIds": "P2:hoa_tinh:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "hoa_tinh:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,BRIGHTNESS_NO_J2_TABLE:LINH_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "hoa_tinh:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "hoa_tinh:tat_ach",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:hoa_tinh:tat_ach:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,COSTAR_KINH_DUONG,COSTAR_MAJOR_THIEN_CO",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "hoa_tinh:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_PHUNG_DONG",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "huu_bat:dien_trach",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:huu_bat:dien_trach:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "COMPOUND_PALACE_TOKEN_TAI_TRACH,COSTAR_MAJOR_TU_PHU_VU",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "huu_bat:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:huu_bat:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "ESSAY_BEFORE_J2_553_SCOPE,HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_COU_UNRESOLVED",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "huu_bat:no_boc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:huu_bat:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_COMPOUND,OD-SUP-VERB-HAO-01",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "huu_bat:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:huu_bat:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,GEOMETRIC_DIA_KIEP_INVARIANT,TAIL_VERB_DONG",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "huu_bat:quan_loc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:huu_bat:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,HUU_BAT_BRIGHTNESS_NO_REPO_TABLE,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,ODD_TOKEN_MEI_TUO,TAIL_VERB_DONG_UNRESOLVED",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "huu_bat:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:huu_bat:tai_bach:1,P2:huu_bat:tai_bach:2",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "kiep_sat:tu_tuc",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:kiep_sat:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "SECTION_PREAMBLE_SHA_JI_IDENTITY,TAIL_VERB_JIA_CONFLICT",
+        "decisionPackages": "OD-SUP-VERB-HAO-01"
+      },
+      {
+        "cell": "kinh_duong:huynh_de",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-QUANTITY-01,QUANTITY_THRESHOLD",
+        "decisionPackages": "OD-SUP-QUANTITY-01"
+      },
+      {
+        "cell": "kinh_duong:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BIRTH_YEAR_BRANCH_SI_MU,COSTAR_RELATION_SCOPE,ESSAY_BEFORE_J2_553_SCOPE,OD-P3-COSTARS,OD-SUP-THAN-01,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,THAN_SCOPE_SHEN_MING,UNMAPPED_BRIGHTNESS_TOKEN:XIAN_GONG",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-THAN-01"
+      },
+      {
+        "cell": "kinh_duong:phu_mau",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:phu_mau:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,QUANTITY_THRESHOLD",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-QUANTITY-01"
+      },
+      {
+        "cell": "kinh_duong:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,OD-P3-COSTARS",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "kinh_duong:phuc_duc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:phuc_duc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,TAIL_VERB_DAC_DONG",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "kinh_duong:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:kinh_duong:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY,MDC-D3/1,OD-SUP-QUANTITY-01,OD-SUP-VERB-HAO-01,OPPOSITE_PALACE_QUANTITY_THRESHOLD,SHA_CHONG_SCOPE",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-QUANTITY-01"
+      },
+      {
+        "cell": "linh_tinh:dien_trach",
+        "cohortId": "CAT3C_PARTIAL_EXT_5",
+        "unitIds": "P2:linh_tinh:dien_trach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "linh_tinh:huynh_de",
+        "cohortId": "CAT3C_PARTIAL_EXT_5",
+        "unitIds": "P2:linh_tinh:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,MDC-SUPCTX/1#SUP-XIANGSHENG,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "linh_tinh:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BIRTH_REGION_DONG_NAM_XI_BEI,BIRTH_YEAR_TRIAD_YIN_WU_XU,BRIGHTNESS_NO_J2_TABLE:LINH_TINH,COSTAR_THAM_VU_TU_PHU_TA_HUU,ESSAY_BEFORE_J2_553_SCOPE,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "linh_tinh:no_boc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "linh_tinh:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:HOA_TINH,BRIGHTNESS_NO_J2_TABLE:LINH_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "linh_tinh:quan_loc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "linh_tinh:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "linh_tinh:tat_ach",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:linh_tinh:tat_ach:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "CORRUPT_PAIR_TOKEN_YANG_LING_VS_YANG_TUO,COSTAR_KINH_DUONG",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "linh_tinh:thien_di",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:thien_di:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,TAIL_VERB_HUU_DONG",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "linh_tinh:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:linh_tinh:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "BRIGHTNESS_NO_J2_TABLE:LINH_TINH,DUI_GONG_JI_DUO_THRESHOLD,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "loc_ton:huynh_de",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:loc_ton:huynh_de:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,XIANG_SHENG_OPERAND",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "loc_ton:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:loc_ton:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,ESSAY_BEFORE_J2_553_SCOPE,HAO_KY_IDENTITY,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,OPPOSITE_OR_MEETING_SCOPE",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "loc_ton:no_boc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:loc_ton:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_COMPOUND,OD-SUP-VERB-HAO-01",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "loc_ton:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:loc_ton:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "MDC-SUPCTX/1#SUP-XIANGSHENG,OD-SUP-VERB-HAO-01,TRIET_LO_KHONG_VONG,WUKE_BASE_SEPARATION,XIANGSHENG_NON_YIN_BRANCHES",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "loc_ton:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:loc_ton:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "ADVERSARIAL_SHIFT_XIAN_WU_HOU_YOU,HAO_KY_COMPOUND,OD-SUP-VERB-HAO-01",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "ta_phu:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,ESSAY_BEFORE_J2_553_SCOPE,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,QUYEN_LOC_IDENTITY,SAN_FANG_ZHAO_AND_CHONG_SCOPE",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "ta_phu:no_boc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "ta_phu:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,GEOMETRIC_DIA_KIEP_INVARIANT,TAIL_VERB_DONG",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "ta_phu:phuc_duc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:phuc_duc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,OPEN_PUNCTUATION_SOLO_ATTACHMENT_J2_807",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "ta_phu:quan_loc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUPBR-EXT-01,TA_PHU_BRIGHTNESS_NO_REPO_TABLE",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "ta_phu:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:tai_bach:1,P2:ta_phu:tai_bach:2",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "ta_phu:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:ta_phu:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COHOST_TU_VI_THIEN_PHU_VS_SOLO,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,PHA_SAT_TOKEN",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "thien_dieu:phu_the",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_dieu:phu_the:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "SAN_GONG_THIRD_PALACE_PHU_THE_VS_THREE_PALACES_REFERENT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "thien_hinh:phu_the",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_hinh:phu_the:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "thien_hinh:tai_bach",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_hinh:tai_bach:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "FEMALE_CHART_MULTI_PALACE_SCOPE,MING_W1_WEI_JI_VS_QING_J3_WEI_XIONG_POLARITY_SPLIT",
+        "decisionPackages": "GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "thien_hinh:tu_tuc",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_hinh:tu_tuc:1",
+        "primaryGate": "GATE-EDITION-VARIANT-04",
+        "missingDiscriminators": "COSTAR_SAT_TINH_AND_CONJUNCTION_HINH_SAT",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,GATE-EDITION-VARIANT-04 (PALEO-W23-04),OD-SPEC-AUX-VAR-01"
+      },
+      {
+        "cell": "thien_khoi:quan_loc",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:thien_khoi:quan_loc:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "COSTAR_MAJOR_TU_VI_MIAO_WANG,COSTAR_SIX_AUSPICIOUS_SET",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "thien_viet:quan_loc",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:thien_viet:quan_loc:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "COSTAR_MAJOR_TU_VI_MIAO_WANG,COSTAR_SIX_AUSPICIOUS_SET",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "tieu_hao:dien_trach",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:dien_trach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING,PHA_QUAN_VS_LIEM_PHA_SCOPE",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:tieu_hao:menh:1",
+        "primaryGate": "OD-P3-COSTARS",
+        "missingDiscriminators": "COSTAR_HOA_QUYEN_YANG_TUO_KONG_JIE,HAO_SHI_ABBREVIATION_AND_SHEN_MING_XIAN_SCOPE",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05,OD-SUP-THAN-01"
+      },
+      {
+        "cell": "tieu_hao:no_boc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:no_boc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:731),COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:phu_mau",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:phu_mau:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J1:86),COHOST_DA_LA_AND_LIEM_TRINH_TU_TINH,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:phu_the",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:phu_the:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "COHOST_THAI_DUONG_THAI_AM_AND_MALEFIC_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:phuc_duc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:phuc_duc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05",
+        "missingDiscriminators": "COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:tai_bach",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:tai_bach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:656),COMPOUND_MALEFIC_LIST_COMBINATOR,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:tat_ach",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:tieu_hao:tat_ach:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (W1_SHISI:149 (dist(kinh_duong, bac_si_hao) ∈ {2,4}, neither 0 nor 6!)),COSTAR_KINH_DUONG_AND_THIEN_SU,HAO_IDENTITY_AND_XUNG_BOUNDARY",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "tieu_hao:tu_tuc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "unitIds": "P2:tieu_hao:tu_tuc:1",
+        "primaryGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "missingDiscriminators": "GATE-P2-HAO-IDENTITY-05 (J2:628),HAO_SHA_JI_COMBINATOR_AT_BEN_GONG,P2_HAO_IDENTITY_DAI_HAO_VS_TIEU_HAO_BINDING",
+        "decisionPackages": "OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:dien_trach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_khuc:dien_trach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,TAIL_VERB_COU_UNRESOLVED,TAIL_VERB_DONG_UNRESOLVED",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_khuc:menh:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "ESSAY_BEFORE_J2_553_SCOPE,HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01,TAIL_VERB_PHUNG_UNRESOLVED,UNDEFINED_STAR_GROUP:E_SHA",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_khuc:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,HAO_KY_IDENTITY,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,XIANG_SHENG_OPERAND",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:quan_loc",
+        "cohortId": "CAT3C_PARTIAL_EXT_5",
+        "unitIds": "P2:van_khuc:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,OD-P3-COSTARS",
+        "decisionPackages": "OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "van_khuc:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_khuc:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:tat_ach",
+        "cohortId": "CAT3C_PARTIAL_EXT_5",
+        "unitIds": "P2:van_khuc:tat_ach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "CLAUSE_ATTACHMENT_OPEN,OD-SUP-VERB-HAO-01",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_khuc:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_khuc:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,ODD_TOKEN_LUO_TUO",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_xuong:no_boc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:no_boc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUPBR-EXT-01,VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "van_xuong:phu_mau",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:phu_mau:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUPBR-EXT-01,VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+        "decisionPackages": "OD-SUPBR-EXT-01"
+      },
+      {
+        "cell": "van_xuong:phu_the",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:phu_the:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,OD-P3-COSTARS,OD-SUPBR-EXT-01,VAN_XUONG_XIAN_NO_J2_REFERENT",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01"
+      },
+      {
+        "cell": "van_xuong:phuc_duc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:phuc_duc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_NGO_UNRESOLVED,VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR,VAN_XUONG_XIAN_NO_J2_REFERENT",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_xuong:quan_loc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:quan_loc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,OD-D3-TUHOA,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,QUYEN_LOC_IDENTITY,TAIL_VERB_DONG_UNRESOLVED,TU_HOA_SCHOOL_VARIANT,VAN_XUONG_BRIGHTNESS_NOT_IN_SUPBR",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_xuong:tai_bach",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:tai_bach:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "COSTAR_RELATION_SCOPE,KONG_IDENTITY_OPEN,OD-P3-COSTARS,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_DONG_UNRESOLVED,VAN_XUONG_XIAN_NO_J2_REFERENT",
+        "decisionPackages": "OD-SUPBR-EXT-01,OD-SUP-VERB-HAO-01,OD-P3-COSTARS,OD-COSTAR-PAIRING-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      },
+      {
+        "cell": "van_xuong:tu_tuc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:tu_tuc:1",
+        "primaryGate": "OD-SUP-TIER1-01 (scope-003)",
+        "missingDiscriminators": "OD-SUP-VERB-HAO-01,QUANTIFIER_GENG_DUO,TAIL_VERB_HUU_UNRESOLVED",
+        "decisionPackages": "OD-SUP-VERB-HAO-01,OD-P2-HAO-01,GATE-P2-HAO-IDENTITY-05"
+      }
+    ],
+    "proofReceiptSha256": "60c0af8f48ff0aa68641a5e8b81be87ff546047499ee3c42cdd4ab3948ab6ad9"
+  },
+  "workstreamC03TemporalD7_29": {
+    "totalD7GatedCells": 29,
+    "datedEventClaimsCount": 0,
+    "d7Ln1Adopted": false,
+    "nguyetHanStatus": "BLOCKED",
+    "dauQuanBoundaryProof": {
+      "natalStatesChecked": 1728,
+      "annualMatchFraction": "12/144",
+      "annualDivergeFraction": "132/144"
+    },
+    "cells29": [
+      {
+        "cell": "bach_ho:menh",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:bach_ho:menh:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L228-L229",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,COSTAR_KINH_DUONG_LINH_TINH_MEETING,NATAL_VS_LIU_NIAN_BACH_HO",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "bach_ho:phu_mau",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:bach_ho:phu_mau:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourceLocator": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,HOST_THAI_AM_XIAN_SHIHUI,TEMPORAL_LIU_NIAN_BACH_HO",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "bach_ho:quan_loc",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:bach_ho:quan_loc:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourceLocator": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt#L3",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,HOST_LIEM_TRINH_QUAN_LOC_SHEN_MING_SCOPE,NATAL_VS_LIU_NIAN_BACH_HO,UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE,XIAN_FENG_TEMPORAL_SCOPE",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:dien_trach",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:dien_trach:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L788",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,HAO_KY_IDENTITY,MDC-D3/1,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_SHA_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:huynh_de",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:huynh_de:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L575",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,EXCEPTION_HUU_HINH_GIA_NOT_HINH,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_SHA_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:menh",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "unitIds": "P2:dau_quan:menh:1",
+        "sourceId": "TOAN_THU_WIKISOURCE_J2",
+        "sourceLocator": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L16-L17",
+        "boundaryClass": "GENERAL_TRANSIT_RULE_END_OF_MENH_BLOCKED",
+        "activationInputs": "viewingYearBranch,D7_TEMPORAL_DAU_QUAN_OVERPASS_SCOPE,GENERAL_TRANSIT_RULE_AT_END_OF_MENH_SECTION",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:no_boc",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:no_boc:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L736",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,HAO_KY_IDENTITY,MDC-D3/1,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_SHA_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:phu_mau",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:phu_mau:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L846",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:phu_the",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:phu_the:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L599",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,EXING_SET_SCOPE,MDC-D2/1,MDC_D7_TEMPORAL_DOUJUN_SCOPE,NATAL_PHU_THE_CROSS_PALACE_CONDITION,OD-SUP-EXING-EX-01,OD-SUP-VERB-HAO-01,TAIL_VERB_PHUNG_OR_NGO",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:phuc_duc",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:phuc_duc:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L815",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,TAIL_VERB_PHUNG_OR_NGO",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:quan_loc",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:quan_loc:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L764",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,nguyetHanMonth,HAO_KY_IDENTITY,MDC-D3/1,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SRC-TB-01,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:tai_bach",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:tai_bach:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L662",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,nguyetHanMonth,HAO_KY_IDENTITY,KONG_JIE_AND_HAO_JI_SET,MDC-D3/1,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-EXING-EX-01,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:tat_ach",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:tat_ach:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L686",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,BEN_SHENG_REN_YOU_WEI_JI_OPERAND,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-NATAL-HOST-SENSITIVITY,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_SHA_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:thien_di",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:thien_di:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L711",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_SHA_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dau_quan:tu_tuc",
+        "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+        "unitIds": "P2:dau_quan:tu_tuc:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L632",
+        "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+        "activationInputs": "viewingYearBranch,MDC_D7_TEMPORAL_DOUJUN_SCOPE,OD-SUP-VERB-HAO-01,OD-SUP-XIONG-EX-01,TAIL_VERB_PHUNG_OR_NGO,XIONG_UNRESOLVED_TOKEN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "dia_vong:menh",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:dia_vong:menh:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L18-L19",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,BRANCH_THIN_TUAT_LA_VONG_DISJUNCTION,CHAO_ZONE_OCCUPY_VS_FACE,COSTAR_TU_VI_PHA_QUAN_AND_KINH_DUONG_TEMPORAL_SPLIT,LA_VONG_BRANCH_LOCUS_VS_STAR_ENTITY",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "hoa_tinh:quan_loc",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:hoa_tinh:quan_loc:1",
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L762",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,BRIGHTNESS_NO_J2_TABLE:HOA_TINH,COSTAR_MAJOR_TU_VI_THAM_LANG,OD-D7-TEMPORAL-PROSE-01,OD-P3-COSTARS,OD-SUPBR-EXT-01,TEMPORAL_PROSE_WAN_NIAN_ZAO_NIAN",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "hong_loan:phu_the",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:hong_loan:phu_the:1",
+        "sourceId": "TOAN_THU_WIKISOURCE_J2",
+        "sourceLocator": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L11-L12",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,MARRIAGE_VERSE_VS_EXPLICIT_PHU_THE_SCOPE,OPPOSITE_HONG_HY_AGE_THRESHOLD_30_50,W1_FOLIO_UNCERTAIN_VARIANT_TEXT",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "quan_phu_f9:quan_loc",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:quan_phu_f9:quan_loc:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourceLocator": "docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt#L3",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,HOST_LIEM_TRINH_NOT_MIAO_WANG_QUAN_LOC_SCOPE,NATAL_VS_LIU_NIAN_QUAN_PHU,UNSTATED_PALACE_GENERAL_LIEM_TRINH_SCOPE",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thai_tue:phu_mau",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:thai_tue:phu_mau:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourceLocator": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,HOST_THAI_AM_XIAN_SHIHUI,TEMPORAL_LIU_NIAN_THAI_TUE",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thai_tue:phuc_duc",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:thai_tue:phuc_duc:1",
+        "sourceId": "TOAN_THU_J2",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L816",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,COSTAR_JI_VS_XIONG,TEMPORAL_SUI_JUN_VS_NATAL_THAI_TUE",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thai_tue:quan_loc",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:thai_tue:quan_loc:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L84-L85",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,COMPOUND_THREE_PALACE_THIEN_DI_TAI_BACH_QUAN_LOC,HUALU_KE_QUAN_COMBINATOR,JUJI_YOU_MENH_PREREQUISITE,TEMPORAL_NATAL_VS_LIUNIAN_TAISUI",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thai_tue:tai_bach",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:thai_tue:tai_bach:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L84-L85",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,COMPOUND_THREE_PALACE_THIEN_DI_TAI_BACH_QUAN_LOC,HUALU_KE_QUAN_COMBINATOR,JUJI_YOU_MENH_PREREQUISITE,TEMPORAL_NATAL_VS_LIUNIAN_TAISUI",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thai_tue:thien_di",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "unitIds": "P2:thai_tue:thien_di:1",
+        "sourceId": "TOAN_THU_J3",
+        "sourceLocator": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt#L433",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,COSTAR_CU_CO_AND_HOA_LOC,TEMPORAL_THAI_TUE_VS_NATAL",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thien_hy:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_hy:menh:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt#L8-L9",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,AGE_THRESHOLD_30_50_TEMPORAL_SCOPE,OPPOSITE_HONG_LOAN_THIEN_HY_AXIS_AND_W1_GLYPH_VARIANT",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thien_hy:phu_the",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_hy:phu_the:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt#L8-L9",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,OPPOSITE_HONG_HY_AGE_THRESHOLD_30_50,W1_FOLIO_UNCERTAIN_VARIANT_TEXT",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thien_la:menh",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:thien_la:menh:1",
+        "sourceId": "NAJ_W1",
+        "sourceLocator": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L18-L19",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,BRANCH_THIN_TUAT_LA_VONG_DISJUNCTION,CHAO_ZONE_OCCUPY_VS_FACE,COSTAR_TU_VI_PHA_QUAN_AND_KINH_DUONG_TEMPORAL_SPLIT,LA_VONG_BRANCH_LOCUS_VS_STAR_ENTITY",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "thien_thuong:no_boc",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_thuong:no_boc:1",
+        "sourceId": "TOAN_THU_WS2",
+        "sourceLocator": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt#L37",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,FIXED_SEAT_CLAMP_AND_SHEN_SUI_JIA",
+        "datedEventClaimed": false
+      },
+      {
+        "cell": "van_xuong:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:van_xuong:menh:1",
+        "sourceId": "ziwei-quanshu-iztro-transcription",
+        "sourceLocator": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L393-L395",
+        "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+        "activationInputs": "viewingYearBranch,BRIGHTNESS_NO_J2_TABLE:VAN_XUONG,ESSAY_BEFORE_J2_553_SCOPE,HAO_KY_IDENTITY,OD-SUP-VERB-HAO-01,OD-SUPBR-EXT-01,TAIL_VERB_PHUNG_UNRESOLVED,TEMPORAL_XIAN_CHONG_SCOPE",
+        "datedEventClaimed": false
+      }
+    ],
+    "proofReceiptSha256": "45ab68c0fd63daea966a40bb061cc7a39320d7bd404c525df6b82c721a489a26"
+  },
+  "workstreamC04HumanPlateNaj_27": {
+    "totalNajPlateGatedCells": 27,
+    "humanAuthClaimedCount": 0,
+    "expertVerifiedCount": 0,
+    "packets27": [
+      {
+        "cell": "benh_phu:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:benh_phu:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and ANXING_SHEN_MING_ZUOSHOU_SCOPE / BENH_PHU_BOSHI_BSARRAY8_VS_TAISUI_HOMONYM_SCOPE on NAJ 子060-0001 plate for benh_phu:menh.",
+        "imageLocator": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L159)",
+        "variantAlternatives": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,BENH_PHU_BOSHI_BSARRAY8_VS_TAISUI_HOMONYM_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"benh_phu\",\"target\":\"menh\"},{\"key\":\"W1_K159_BENH_PHU_RING_IDENTITY_AND_MENH_ZUOSHOU_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_K159_BENH_PHU_RING_IDENTITY_AND_MENH_ZUOSHOU_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dai_hao:thien_di",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:dai_hao:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_SHA_SET_AND_HAO_IDENTITY / NAYIN_MUKU_BRANCH_CONDITION on NAJ 子060-0001 plate for dai_hao:thien_di.",
+        "imageLocator": "== 冊2 frame 62 L (margin: 紫微斗數全書 卷之五 三十四) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L47)",
+        "variantAlternatives": "COSTAR_SHA_SET_AND_HAO_IDENTITY,NAYIN_MUKU_BRANCH_CONDITION",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dai_hao\",\"target\":\"thien_di\"},{\"key\":\"W1_TONGYUAN_NAYIN_MUKU_THIEN_DI_HAO_SHA_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_TONGYUAN_NAYIN_MUKU_THIEN_DI_HAO_SHA_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dao_hoa:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:dao_hoa:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_TU_VI_FAN_ZHU_AT_MENH / TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY / W1_INLINE_GLOSS_ZIWEI_TANLANG_TONGYUAN_SCOPE on NAJ 子060-0001 plate for dao_hoa:menh.",
+        "imageLocator": "== 冊1 frame 56 R (margin: 紫微斗數全書 卷之二, leaf 二十八?) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L99-L100)",
+        "variantAlternatives": "COSTAR_TU_VI_FAN_ZHU_AT_MENH,TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY,W1_INLINE_GLOSS_ZIWEI_TANLANG_TONGYUAN_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dao_hoa\",\"target\":\"menh\"},{\"key\":\"W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_C99_100_TAO_HOA_PHAM_CHU_AND_ZIWEI_TANLANG_GLOSS_AT_MENH_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_khong:phu_mau",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_khong:phu_mau:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_khong:phu_mau.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_khong\",\"target\":\"phu_mau\"},{\"hostStarId\":\"dia_khong\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"phu_mau\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_khong:phu_the",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_khong:phu_the:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_khong:phu_the.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_khong\",\"target\":\"phu_the\"},{\"hostStarId\":\"dia_khong\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"phu_the\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_khong:tu_tuc",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_khong:tu_tuc:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_khong:tu_tuc.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_khong\",\"target\":\"tu_tuc\"},{\"hostStarId\":\"dia_khong\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"tu_tuc\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_kiep:phu_mau",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_kiep:phu_mau:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_kiep:phu_mau.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_kiep\",\"target\":\"phu_mau\"},{\"hostStarId\":\"dia_kiep\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"phu_mau\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_kiep:phu_the",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_kiep:phu_the:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_kiep:phu_the.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_kiep\",\"target\":\"phu_the\"},{\"hostStarId\":\"dia_kiep\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"phu_the\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dia_kiep:tu_tuc",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:dia_kiep:tu_tuc:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3 / TAIL_VERB_OU_YOU on NAJ 子060-0001 plate for dia_kiep:tu_tuc.",
+        "imageLocator": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15)",
+        "variantAlternatives": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dia_kiep\",\"target\":\"tu_tuc\"},{\"hostStarId\":\"dia_kiep\",\"op\":\"supgrp_cohost\",\"stars\":[\"dia_khong\",\"dia_kiep\"],\"target\":\"tu_tuc\"},{\"key\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\",\"op\":\"unresolved\",\"reason\":\"MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "dieu_khach:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:dieu_khach:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_CU_MON_HOA_KY_AND_TANG_MON / SHEN_MING_XIAN_STANZA_SCOPE on NAJ 子060-0001 plate for dieu_khach:menh.",
+        "imageLocator": "== 冊1 frame 52 R (margin: 紫微斗數全書 卷之二, leaf 十三) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L169-L170)",
+        "variantAlternatives": "COSTAR_CU_MON_HOA_KY_AND_TANG_MON,SHEN_MING_XIAN_STANZA_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"dieu_khach\",\"target\":\"menh\"},{\"key\":\"W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "hi_than:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:hi_than:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and ANXING_SHEN_MING_ZUOSHOU_SCOPE / HI_THAN_YAN_GLOSS_SCOPE on NAJ 子060-0001 plate for hi_than:menh.",
+        "imageLocator": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L158)",
+        "variantAlternatives": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,HI_THAN_YAN_GLOSS_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"hi_than\",\"target\":\"menh\"},{\"key\":\"W1_K158_HI_THAN_MENH_ZUOSHOU_AND_YAN_GLOSS_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_K158_HI_THAN_MENH_ZUOSHOU_AND_YAN_GLOSS_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "luc_si:menh",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:luc_si:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_KINH_DUONG_AT_MAOWUYOUZI / STEM_JIA_BING_GENG_REN on NAJ 子060-0001 plate for luc_si:menh.",
+        "imageLocator": "== 冊2 frame 58 R (margin: 紫微斗數全書 卷之五 二十九) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L133)",
+        "variantAlternatives": "COSTAR_KINH_DUONG_AT_MAOWUYOUZI,STEM_JIA_BING_GENG_REN",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"luc_si\",\"target\":\"menh\"},{\"key\":\"COSTAR_KINH_DUONG_AND_NATAL_STEM_SCOPE\",\"op\":\"unresolved\",\"reason\":\"COSTAR_KINH_DUONG_AND_NATAL_STEM_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "phi_liem:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:phi_liem:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and ANXING_SHEN_MING_ZUOSHOU_SCOPE / PHI_LIEM_GU_VS_HU_VARIANT_COLLATION on NAJ 子060-0001 plate for phi_liem:menh.",
+        "imageLocator": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L157)",
+        "variantAlternatives": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,PHI_LIEM_GU_VS_HU_VARIANT_COLLATION",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"phi_liem\",\"target\":\"menh\"},{\"key\":\"W1_K157_PHI_LIEM_MENH_ZUOSHOU_AND_GU_VARIANT_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_K157_PHI_LIEM_MENH_ZUOSHOU_AND_GU_VARIANT_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "phuc_binh:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:phuc_binh:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and ANXING_SHEN_MING_ZUOSHOU_SCOPE / COSTAR_QUAN_PHU_KOU_SHE_PAIR_SCOPE on NAJ 子060-0001 plate for phuc_binh:menh.",
+        "imageLocator": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L158)",
+        "variantAlternatives": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,COSTAR_QUAN_PHU_KOU_SHE_PAIR_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"phuc_binh\",\"target\":\"menh\"},{\"key\":\"W1_K158_PHUC_BINH_MENH_ZUOSHOU_AND_KOUSHE_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_K158_PHUC_BINH_MENH_ZUOSHOU_AND_KOUSHE_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "quan_phu_1ee7:thien_di",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:quan_phu_1ee7:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_THIEN_HINH_AND_SHA_SET / QUAN_PHU_STAR_RING_IDENTITY on NAJ 子060-0001 plate for quan_phu_1ee7:thien_di.",
+        "imageLocator": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226-L227)",
+        "variantAlternatives": "COSTAR_THIEN_HINH_AND_SHA_SET,QUAN_PHU_STAR_RING_IDENTITY",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"quan_phu_1ee7\",\"target\":\"thien_di\"},{\"key\":\"QUAN_PHU_IDENTITY_AND_HINH_SAT_SCOPE\",\"op\":\"unresolved\",\"reason\":\"QUAN_PHU_IDENTITY_AND_HINH_SAT_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "quan_phu_f9:menh",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:quan_phu_f9:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE on NAJ 子060-0001 plate for quan_phu_f9:menh.",
+        "imageLocator": "== 冊1 frame 46 L (margin: 紫微斗數全書 卷之二, leaf 八 a?) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L27-L28)",
+        "variantAlternatives": "COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"quan_phu_f9\",\"target\":\"menh\"},{\"key\":\"COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE\",\"op\":\"unresolved\",\"reason\":\"COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "quan_phu_f9:thien_di",
+        "cohortId": "BATCH_Q3_NAJ_W1_10",
+        "unitIds": "P2:quan_phu_f9:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_THAT_SAT_KINH_DUONG / NATAL_AND_ANNUAL_QUAN_PHU_PAIR on NAJ 子060-0001 plate for quan_phu_f9:thien_di.",
+        "imageLocator": "== 冊2 frame 63 L (margin: 紫微斗數全書 卷之五 三十五) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L77)",
+        "variantAlternatives": "COSTAR_THAT_SAT_KINH_DUONG,NATAL_AND_ANNUAL_QUAN_PHU_PAIR",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"quan_phu_f9\",\"target\":\"thien_di\"},{\"key\":\"COSTAR_SAT_NHAN_AND_DUAL_QUAN_PHU_SCOPE\",\"op\":\"unresolved\",\"reason\":\"COSTAR_SAT_NHAN_AND_DUAL_QUAN_PHU_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "tang_mon:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:tang_mon:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_CU_MON_HOA_KY_AND_DIEU_KHACH / SHEN_MING_XIAN_STANZA_SCOPE on NAJ 子060-0001 plate for tang_mon:menh.",
+        "imageLocator": "== 冊1 frame 52 R (margin: 紫微斗數全書 卷之二, leaf 十三) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L169-L170)",
+        "variantAlternatives": "COSTAR_CU_MON_HOA_KY_AND_DIEU_KHACH,SHEN_MING_XIAN_STANZA_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"tang_mon\",\"target\":\"menh\"},{\"key\":\"W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_GUSUI_TANG_DIEU_CU_MON_HOA_KY_SHEN_MING_XIAN_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "tau_thu:menh",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:tau_thu:menh:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and ANXING_SHEN_MING_ZUOSHOU_SCOPE / TAIWEI_TAUTHU_BACSI_LIULU_SCOPE on NAJ 子060-0001 plate for tau_thu:menh.",
+        "imageLocator": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L157)",
+        "variantAlternatives": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,TAIWEI_TAUTHU_BACSI_LIULU_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"tau_thu\",\"target\":\"menh\"},{\"key\":\"W1_K157_TAU_THU_MENH_ZUOSHOU_AND_PHUC_LOC_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_K157_TAU_THU_MENH_ZUOSHOU_AND_PHUC_LOC_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_hinh:quan_loc",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:thien_hinh:quan_loc:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_LIEM_TRINH_AND_SHA_SET / HINH_STAR_VS_KINH_DUONG_HOA_HINH_IDENTITY on NAJ 子060-0001 plate for thien_hinh:quan_loc.",
+        "imageLocator": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226)",
+        "variantAlternatives": "COSTAR_LIEM_TRINH_AND_SHA_SET,HINH_STAR_VS_KINH_DUONG_HOA_HINH_IDENTITY",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_hinh\",\"target\":\"quan_loc\"},{\"key\":\"W1_TAIWEI_HINH_SAT_LIEM_TRINH_AT_QUAN_LOC_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_TAIWEI_HINH_SAT_LIEM_TRINH_AT_QUAN_LOC_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_hinh:thien_di",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "unitIds": "P2:thien_hinh:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_QUAN_PHU_AND_SHA_SET / QUAN_PHU_STAR_RING_IDENTITY on NAJ 子060-0001 plate for thien_hinh:thien_di.",
+        "imageLocator": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226-L227)",
+        "variantAlternatives": "COSTAR_QUAN_PHU_AND_SHA_SET,QUAN_PHU_STAR_RING_IDENTITY",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_hinh\",\"target\":\"thien_di\"},{\"key\":\"W1_TAIWEI_QUAN_PHU_HINH_SAT_AT_THIEN_DI_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_TAIWEI_QUAN_PHU_HINH_SAT_AT_THIEN_DI_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_khoi:thien_di",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:thien_khoi:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE / OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE / ZUOGUI_XIANGGUI_OPPOSITE_THIEN_VIET_AT_MENH on NAJ 子060-0001 plate for thien_khoi:thien_di.",
+        "imageLocator": "== 冊1 frame 43 R (margin: 紫微斗數全書 卷之二 四) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt#L99)",
+        "variantAlternatives": "GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE,OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE,ZUOGUI_XIANGGUI_OPPOSITE_THIEN_VIET_AT_MENH",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_khoi\",\"target\":\"thien_di\"},{\"key\":\"W1_GUSUI_THIEN_KHOI_THIEN_DI_ZUOGUI_XIANGGUI_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_GUSUI_THIEN_KHOI_THIEN_DI_ZUOGUI_XIANGGUI_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_ma:phu_the",
+        "cohortId": "TIER1D_PLATE_GATED_HW02_HW06_2",
+        "unitIds": "P2:thien_ma:phu_the:1,P2:thien_ma:phu_the:2",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and HW-06 / NON_J2_LOCATOR_GATED on NAJ 子060-0001 plate for thien_ma:phu_the.",
+        "imageLocator": "FOLIO_HEADING_UNPINNED (docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt#L518)",
+        "variantAlternatives": "HW-06,NON_J2_LOCATOR_GATED",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_ma\",\"target\":\"phu_the\"},{\"cohostStarIds\":[],\"hostStarId\":\"thien_ma\",\"mode\":\"condition\",\"op\":\"supset_ji\",\"target\":\"phu_the\",\"verb\":\"gia\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_su:tat_ach",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_su:tat_ach:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and COSTAR_HAO_AND_XUNG_BOUNDARY on NAJ 子060-0001 plate for thien_su:tat_ach.",
+        "imageLocator": "== 冊1 frame 66 L (margin: 紫微斗數全書 卷之二 二十八) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt#L149)",
+        "variantAlternatives": "COSTAR_HAO_AND_XUNG_BOUNDARY",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_su\",\"target\":\"tat_ach\"},{\"op\":\"star_present\",\"starId\":\"kinh_duong\",\"target\":\"tat_ach\"},{\"key\":\"FIXED_SEAT_XUNG_HAO_SU_CLAUSE\",\"op\":\"unresolved\",\"reason\":\"FIXED_SEAT_XUNG_HAO_SU_CLAUSE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "thien_viet:thien_di",
+        "cohortId": "BATCH_R2A_W1_AXIS_7",
+        "unitIds": "P2:thien_viet:thien_di:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE / OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE / ZUOGUI_XIANGGUI_OPPOSITE_THIEN_KHOI_AT_MENH on NAJ 子060-0001 plate for thien_viet:thien_di.",
+        "imageLocator": "== 冊1 frame 43 R (margin: 紫微斗數全書 卷之二 四) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt#L99)",
+        "variantAlternatives": "GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE,OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE,ZUOGUI_XIANGGUI_OPPOSITE_THIEN_KHOI_AT_MENH",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"thien_viet\",\"target\":\"thien_di\"},{\"key\":\"W1_GUSUI_THIEN_VIET_THIEN_DI_ZUOGUI_XIANGGUI_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_GUSUI_THIEN_VIET_THIEN_DI_ZUOGUI_XIANGGUI_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "tieu_hao:quan_loc",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:tieu_hao:quan_loc:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY / LU_WEI_QUAN_LOC_VS_LOC_TON_SEAT_SCOPE on NAJ 子060-0001 plate for tieu_hao:quan_loc.",
+        "imageLocator": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) == (docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L223)",
+        "variantAlternatives": "HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY,LU_WEI_QUAN_LOC_VS_LOC_TON_SEAT_SCOPE",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"tieu_hao\",\"target\":\"quan_loc\"},{\"key\":\"W1_G223_TIEU_HAO_LU_WEI_QUAN_LOC_SCOPE\",\"op\":\"unresolved\",\"reason\":\"W1_G223_TIEU_HAO_LU_WEI_QUAN_LOC_SCOPE\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      },
+      {
+        "cell": "van_khuc:phuc_duc",
+        "cohortId": "TIER1D_PLATE_GATED_HW02_HW06_2",
+        "unitIds": "P2:van_khuc:phuc_duc:1",
+        "exactQuestion": "Confirm woodblock reading, folio boundary, and HW-02 / SUPCTX_W1_RESTORATION_SCOPE / W1_BRIGHTNESS_TABLE_CROSS_CHECK / W1_V2_F0025_PRIMARY_RESTORATION on NAJ 子060-0001 plate for van_khuc:phuc_duc.",
+        "imageLocator": "== 冊2 frame v2_f0025 L (卷之四 福德宮 — 文曲 solo entry) == (docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt#W1:v2_f0025_L#L13)",
+        "variantAlternatives": "HW-02,SUPCTX_W1_RESTORATION_SCOPE,W1_BRIGHTNESS_TABLE_CROSS_CHECK,W1_V2_F0025_PRIMARY_RESTORATION",
+        "affectedAstCanonical": "{\"items\":[{\"op\":\"star_present\",\"starId\":\"van_khuc\",\"target\":\"phuc_duc\"},{\"grades\":[\"入廟\",\"旺地\"],\"op\":\"brightness\",\"star\":\"van_khuc\",\"target\":\"phuc_duc\"},{\"hostStarId\":\"van_khuc\",\"op\":\"supctx_zone_tail\",\"tailStars\":[\"kinh_duong\",\"da_la\",\"hoa_tinh\",\"linh_tinh\",\"dia_khong\",\"dia_kiep\"],\"target\":\"phuc_duc\",\"verb\":\"kien\"},{\"items\":[{\"cohostStarIds\":[],\"hostStarId\":\"van_khuc\",\"mode\":\"condition\",\"op\":\"supset_ji\",\"target\":\"phuc_duc\",\"verb\":\"gia\"},{\"op\":\"star_present\",\"starId\":\"van_khuc\",\"target\":\"phuc_duc\"}],\"op\":\"or\"}],\"op\":\"and\"}",
+        "expertVerified": false,
+        "humanAuthClaimed": false
+      }
+    ],
+    "proofReceiptSha256": "6a42bb6f610cf82d49651fc1f313418b03bf600c6eb571a9082f8b629377caba"
+  },
+  "workstreamC05RightsPrimary23And301": {
+    "rightsPrimary23Count": 23,
+    "unreleasedActive301Count": 301,
+    "rightsClearedCount": 0,
+    "active301ReadinessCategories": {
+      "SOURCE_LOCATOR_ONLY": 34,
+      "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": 184,
+      "WAVE21_EXTERNAL_ACQUIRED": 23,
+      "WAVE20_EXTERNAL_ACQUIRED": 30,
+      "AUTHORED_CANDIDATE_EVIDENCE_COMPLETE": 24,
+      "SOURCE_READY_CANDIDATE": 6
+    },
+    "l241UnreleasedRightsPolicyCounts": {
+      "NAJ_W1_PLATE_GATE_03": 36,
+      "WS_CONTRIB_GATE_02": 30,
+      "IZ_J2_PRECEDENT_222_UNITS": 131,
+      "MIXED_EDITION_VARIANT": 11
+    },
+    "overlappingGatesIn301": {
+      "wikisourceGate02Total": 84,
+      "najPlateGate03Total": 37,
+      "iztroPrecedent222CellsInL241": 131,
+      "wave18WorkingTranscriptionCells": 6,
+      "wave2021ExternalAcquiredCells": 53,
+      "sourceLocatorOnlyCells": 34
+    },
+    "cells23": [
+      {
+        "cell": "bach_ho:phu_the",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:bach_ho:phu_the:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "bach_ho:thien_di",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:bach_ho:thien_di:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "bat_toa:menh",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "unitIds": "P2:bat_toa:menh:1",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "sourcePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-TIER1-01 (scope-003)",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "bat_toa:tu_tuc",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "unitIds": "P2:bat_toa:tu_tuc:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-BAT-TOA-SOLO-COLLATION-08,GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-TIER1-01 (scope-003)",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "dieu_khach:phu_the",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:dieu_khach:phu_the:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "hong_loan:menh",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:hong_loan:menh:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "tam_thai:menh",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "unitIds": "P2:tam_thai:menh:1",
+        "sourceId": "TOAN_THU_WIKISOURCE_J1",
+        "sourcePath": "docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-TIER1-01 (scope-003)",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "tam_thai:quan_loc",
+        "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+        "unitIds": "P2:tam_thai:quan_loc:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-THAN-01,OD-SUP-TIER1-01 (scope-003)",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "tang_mon:phu_the",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:tang_mon:phu_the:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_dieu:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:thien_dieu:menh:1",
+        "sourceId": "toan-thu-qing-qa-iztro-digital",
+        "sourcePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hinh:dien_trach",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:thien_hinh:dien_trach:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hinh:huynh_de",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_hinh:huynh_de:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hinh:menh",
+        "cohortId": "CAT3D_EXT_BLOCKERS_59",
+        "unitIds": "P2:thien_hinh:menh:1",
+        "sourceId": "toan-thu-qing-qa-iztro-digital",
+        "sourcePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "rightsPolicyClass": "MIXED_EDITION_VARIANT",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02,OD-SUP-THAN-01,THIEN_HINH_MIAO_REVERSAL",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hinh:phu_mau",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_hinh:phu_mau:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hinh:tat_ach",
+        "cohortId": "BATCH_R1A_QING_QA_10",
+        "unitIds": "P2:thien_hinh:tat_ach:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-RING-HOMONYM-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hu:menh",
+        "cohortId": "TIER1_BATCH_K1_WS_4",
+        "unitIds": "P2:thien_hu:menh:1",
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_hu:phu_mau",
+        "cohortId": "TIER1_BATCH_K1_WS_4",
+        "unitIds": "P2:thien_hu:phu_mau:1",
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_khoc:menh",
+        "cohortId": "TIER1_BATCH_K1_WS_4",
+        "unitIds": "P2:thien_khoc:menh:1",
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_khoc:phu_mau",
+        "cohortId": "TIER1_BATCH_K1_WS_4",
+        "unitIds": "P2:thien_khoc:phu_mau:1",
+        "sourceId": "TOAN_THU_J1_QA",
+        "sourcePath": "docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "OD-SUP-TIER1-01 (scope-003),GATE-RIGHTS-WIKISOURCE-02",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_ma:menh",
+        "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+        "unitIds": "P2:thien_ma:menh:1",
+        "sourceId": "TOAN_THU_J1_WS1",
+        "sourcePath": "docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_ma:quan_loc",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_ma:quan_loc:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS,OD-SUP-THAN-01",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "thien_ma:tai_bach",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:thien_ma:tai_bach:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS",
+        "rightsStatus": "UNRESOLVED"
+      },
+      {
+        "cell": "tieu_hao:thien_di",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "unitIds": "P2:tieu_hao:thien_di:1",
+        "sourceId": "TOAN_THU_QING_QA",
+        "sourcePath": "docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt",
+        "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+        "openDecisions": "GATE-P2-HAO-IDENTITY-05,GATE-RIGHTS-WIKISOURCE-02,OD-P3-COSTARS",
+        "rightsStatus": "UNRESOLVED"
+      }
+    ],
+    "proofReceiptSha256": "9256a0137f1829fbc4e675cf5c2dc5fae5c4e495b10ba04adec4a7154d1a1c2c"
+  },
+  "workstreamC06HaoReconciliation22": {
+    "totalHaoCells": 22,
+    "primaryHaoGatedCount": 17,
+    "mathematicallyUnreachableCount": 11,
+    "cleanHaoIdentityCount": 6,
+    "otherPrimaryGateCount": 5,
+    "cells22": [
+      {
+        "cell": "dai_hao:dien_trach",
+        "cohortId": "BATCH_Q2_J2_J3_10",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "OD-P3-COSTARS",
+        "haoClass": "OTHER_PRIMARY_BLOCKER",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:no_boc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:phu_mau",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:phu_the",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:phuc_duc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:quan_loc",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:tai_bach",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:tat_ach",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:thien_di",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "GATE-PLATE-NAJ-03",
+        "haoClass": "OTHER_PRIMARY_BLOCKER",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "dai_hao:tu_tuc",
+        "cohortId": "BATCH_R2C_DAI_HAO_6",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_DaiHao_vs_ThaiTue_TuePha_DaiHao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:dien_trach",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:menh",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "OD-P3-COSTARS",
+        "haoClass": "OTHER_PRIMARY_BLOCKER",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:no_boc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:phu_mau",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:phu_the",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:phuc_duc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05",
+        "haoClass": "CLEAN_HAO_IDENTITY_PRIMARY",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:quan_loc",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "singleNextUnmetGate": "GATE-PLATE-NAJ-03",
+        "haoClass": "OTHER_PRIMARY_BLOCKER",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:tai_bach",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:tat_ach",
+        "cohortId": "BATCH_R1B_W1_J2_10",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:thien_di",
+        "cohortId": "BATCH_R1C_TRACK_A_18",
+        "singleNextUnmetGate": "GATE-RIGHTS-WIKISOURCE-02",
+        "haoClass": "OTHER_PRIMARY_BLOCKER",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      },
+      {
+        "cell": "tieu_hao:tu_tuc",
+        "cohortId": "BATCH_R2D_TIEU_HAO_7",
+        "singleNextUnmetGate": "GATE-P2-HAO-IDENTITY-05 (MATHEMATICALLY_UNREACHABLE_CLAUSE)",
+        "haoClass": "MATHEMATICALLY_UNREACHABLE_CLAUSE",
+        "ringAndHomonymScope": "BacSi_TieuHao_vs_ThaiTue_Hao_Homonym_Gate"
+      }
+    ],
+    "proofReceiptSha256": "c02c3e72887585c80ba84c0def0f5b79628ae133a65866c6fd2350910ade9844"
+  },
+  "workstreamC07Wave18AndW21Alternatives": {
+    "wave18SourceReadyCount": 6,
+    "wave18UnGatedReadyCount": 0,
+    "w21ReleasedAlternativesCount": 5,
+    "replacementSpecsAuthorized": 0,
+    "wave18Cells6": [
+      {
+        "cell": "phuc_binh:phu_the",
+        "candidateId": "W18-SUP:phuc_binh:phu_the",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt#FULL_FILE",
+        "evidenceFileLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+        "atomicProposalCount": 1,
+        "primaryDomainBlocker": "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      },
+      {
+        "cell": "thai_tue:phu_the",
+        "candidateId": "W18-SUP:thai_tue:phu_the",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/supporting-campaign/thai-tue-phu-the/evidence/section.txt#FULL_FILE",
+        "evidenceFileLfSha256": "7e729b61ebf1333106d51fa9bd60596630e98648668cae87d4155be5745c3e4a",
+        "atomicProposalCount": 1,
+        "primaryDomainBlocker": "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      },
+      {
+        "cell": "thien_hu:tat_ach",
+        "candidateId": "W18-SUP:thien_hu:tat_ach",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt#L3-L4",
+        "evidenceFileLfSha256": "a441baa7443f2888d9048accc2e46ec42ed12c587b8fded50e2f621839f8d5f0",
+        "atomicProposalCount": 1,
+        "primaryDomainBlocker": "T1_TAT_ACH_CH11_CONTEXT_UNRESOLVED",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      },
+      {
+        "cell": "thien_khoc:tat_ach",
+        "candidateId": "W18-SUP:thien_khoc:tat_ach",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt#L1-L2",
+        "evidenceFileLfSha256": "a441baa7443f2888d9048accc2e46ec42ed12c587b8fded50e2f621839f8d5f0",
+        "atomicProposalCount": 1,
+        "primaryDomainBlocker": "T1_TAT_ACH_CH11_CONTEXT_UNRESOLVED",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      },
+      {
+        "cell": "tue_pha:menh",
+        "candidateId": "W18-SUP:tue_pha:menh",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt#L3-L3",
+        "evidenceFileLfSha256": "d88ca3e9aa1d519fcd9904c62490678afa4985697664bb53f174e8addbd7ac03",
+        "atomicProposalCount": 1,
+        "primaryDomainBlocker": "OD-SUP-THAN-01:THAN_SCOPE_MENH_COMMA_THAN",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      },
+      {
+        "cell": "tuong_quan:phu_the",
+        "candidateId": "W18-SUP:tuong_quan:phu_the",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "evidenceLocator": "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt#L3-L5",
+        "evidenceFileLfSha256": "79253f4701c3da84df30efec6e974e647a1cfe489e1d2f425e0e7f3c428e8499",
+        "atomicProposalCount": 2,
+        "primaryDomainBlocker": "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED",
+        "disposition": "BLOCKED_DO_NOT_EMIT_EXECUTABLE_IMPLEMENTATION_INPUT",
+        "readyForUnGatedImpl": false
+      }
+    ],
+    "w21Alternatives5": [
+      {
+        "cell": "kiep_sat:menh",
+        "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+        "liveV3ContentDigest": "4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8",
+        "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "w21AlternativeClassicalSha256": "7025df50f4ceaf7254748aba9c0d64b455e30fe81465774bca923349d593693b",
+        "disposition": "SEPARATE_RESEARCH_ALTERNATIVE",
+        "replacementAuthorized": false,
+        "rejectDropInReplacement": true
+      },
+      {
+        "cell": "kiep_sat:tat_ach",
+        "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+        "liveV3ContentDigest": "11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8",
+        "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "w21AlternativeClassicalSha256": "8619c9e8ed8456528a87788dace39c3d27b804e9cd6a0ba03496fdd77ed5e223",
+        "disposition": "SEPARATE_RESEARCH_ALTERNATIVE",
+        "replacementAuthorized": false,
+        "rejectDropInReplacement": true
+      },
+      {
+        "cell": "thai_tue:menh",
+        "liveV3CandidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+        "liveV3ContentDigest": "1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e",
+        "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "w21AlternativeClassicalSha256": "fbb472a96a350ef6570c8f93a976d96845a404f6a84effbdc41afdefb6acc934",
+        "disposition": "SEPARATE_RESEARCH_ALTERNATIVE",
+        "replacementAuthorized": false,
+        "rejectDropInReplacement": true
+      },
+      {
+        "cell": "thien_khong:menh",
+        "liveV3CandidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+        "liveV3ContentDigest": "b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560",
+        "w21AlternativeSourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "w21AlternativeClassicalSha256": "cb0b8a297120d8eb5499835802fa57cc9ae3eb0d65a2c3a700929887a65b9277",
+        "disposition": "SEPARATE_RESEARCH_ALTERNATIVE",
+        "replacementAuthorized": false,
+        "rejectDropInReplacement": true
+      },
+      {
+        "cell": "tuong_quan:menh",
+        "liveV3CandidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+        "liveV3ContentDigest": "e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4",
+        "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "w21AlternativeClassicalSha256": "377fd6d4c9ea4d670f7f54625ea158efd1b1bb622188fab00d62b26b282996f7",
+        "disposition": "SEPARATE_RESEARCH_ALTERNATIVE",
+        "replacementAuthorized": false,
+        "rejectDropInReplacement": true
+      }
+    ],
+    "proofReceiptSha256": "119401bc38d9e6ef87b2a731c7bf9f55b2d3624bfcff0b96ddb412f0ea1e860d"
+  },
+  "workstreamC08C09Tier1PinPr999": {
+    "consumedPr999LfSha256": "57cfbaa34c7f8b09148aa2a26e4128f8f5fddc9635455abd6459fc207094d7fd",
+    "consumedPr999PackageSha256": "13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b",
+    "duplicateSubmissionPackageEmitted": false,
+    "totalAtomicCandidates": 33,
+    "approvedCount": 0,
+    "publishedCount": 0,
+    "submissionReadyNowCount": 0,
+    "targetReviewerPolicy": "b3-release-policy/3",
+    "targetReviewerProfile": "carbon-high-editorial",
+    "targetReviewerModel": "gemini-4-carbon-high",
+    "targetReviewerDelegation": "OD-REV-DEFAULT-AGY-01",
+    "prerequisiteAuthorityGate": "OD-SUP-TIER1-01 (AUTHORITY_V2.scope-003.staged.json) + PR1 adoption + PR2 base move + V3 WITHHELD registration",
+    "unitIds33": [
+      "P2:da_la:menh:1",
+      "P2:kinh_duong:dien_trach:1",
+      "P2:kinh_duong:no_boc:1",
+      "P2:kinh_duong:quan_loc:1",
+      "P2:kinh_duong:tai_bach:1",
+      "P2:van_khuc:phu_mau:1",
+      "P2:da_la:dien_trach:1",
+      "P2:hoa_tinh:dien_trach:1",
+      "P2:hoa_tinh:phu_mau:1",
+      "P2:hoa_tinh:thien_di:1",
+      "P2:kinh_duong:tat_ach:1",
+      "P2:linh_tinh:phuc_duc:1",
+      "P2:loc_ton:quan_loc:1",
+      "P2:loc_ton:tat_ach:1",
+      "P2:da_la:no_boc:1",
+      "P2:da_la:thien_di:1",
+      "P2:loc_ton:tu_tuc:1",
+      "P2:van_xuong:dien_trach:1",
+      "P2:van_khuc:huynh_de:1",
+      "P2:van_xuong:huynh_de:1",
+      "P2:da_la:phuc_duc:1",
+      "P2:da_la:phuc_duc:2",
+      "P2:da_la:phuc_duc:3",
+      "P2:da_la:phuc_duc:4",
+      "P2:kinh_duong:thien_di:1",
+      "P2:kinh_duong:thien_di:2",
+      "P2:kinh_duong:thien_di:3",
+      "P2:van_khuc:no_boc:1",
+      "P2:van_khuc:no_boc:2",
+      "P2:van_khuc:no_boc:3",
+      "P2:da_la:tai_bach:1",
+      "P2:da_la:tai_bach:2",
+      "P2:da_la:tai_bach:3"
+    ],
+    "proofReceiptSha256": "1385490e00a2b48eb36d72821a6722226e92e3db42694b6841921a9a2d75693a"
+  },
+  "workstreamC10OwnerEvidenceBriefs": {
+    "speculativeDecisionIdsCount": 0,
+    "fabricatedApprovalsCount": 0,
+    "ct13Brief": {
+      "releasedMajorDistinctCells": 155,
+      "totalMajorDistinctCells": 168,
+      "missingDistinctCells": 13,
+      "eightNoNewPrimaryPassages": [
+        "phu_the:thai_am",
+        "phu_the:thien_phu",
+        "thien_di:liem_trinh",
+        "quan_loc:thien_dong",
+        "thien_di:thien_phu",
+        "tai_bach:that_sat",
+        "dien_trach:that_sat",
+        "tat_ach:tham_lang"
+      ],
+      "fiveNewlyContextualized": [
+        "huynh_de:thai_duong",
+        "tu_tuc:thai_duong",
+        "tat_ach:thai_duong",
+        "phuc_duc:thien_luong",
+        "tat_ach:thien_luong"
+      ],
+      "thatSat19UnitId": "M3:menh:that_sat:19",
+      "thatSat19CandidateContentDigest": "2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616",
+      "existingPackageIds": [
+        "OD-CT13-01",
+        "OD-CT13-02",
+        "OD-CT13-03",
+        "OD-CT13-04",
+        "OD-CT13-05",
+        "OD-CT13-06"
+      ],
+      "chinhTinhEvidenceLfSha256": "b761b3063d39bbb17a1e8ab21a9cd21cf4cfeb6c9ae4b2ceca07fa5d5ecb5a2e"
+    },
+    "haoCostarBrightnessBrief": {
+      "haoDecisionPackages": [
+        "OD-P2-HAO-01",
+        "GATE-P2-HAO-IDENTITY-05",
+        "OD-SUP-VERB-HAO-01"
+      ],
+      "haoCellTotals": {
+        "totalIn184": 22,
+        "unreachable": 11,
+        "cleanPrimary": 6,
+        "otherPrimary": 5
+      },
+      "costarDecisionPackages": [
+        "OD-P3-COSTARS",
+        "OD-COSTAR-PAIRING-01",
+        "Q1-COSTAR-MAJOR-TAIL"
+      ],
+      "costarScopeAuditUnits": 18,
+      "brightnessDecisionPackages": [
+        "MDC-SUPBR/1 (scope-003)",
+        "OD-SUPBR-EXT-01"
+      ],
+      "supbrJ2Wave3Stars": [
+        "van_khuc",
+        "kinh_duong",
+        "da_la"
+      ],
+      "supbrExtendedNonJ2GapCount": 4
+    },
+    "proofReceiptSha256": "01adf55c396f6a47470bf6948fb47bff199f9169b24e4f0b27b1b0442c8b237d"
+  },
+  "workstreamD01ToD03Disjoint91AndInvariants": {
+    "pr998MergeCommitPin": "e34e5137172d375b03a55554c2c7e1b194301e0c",
+    "pr998PackageSha256": "befa50a7c000d1bace487838874439dc6e76a2444604b78fdcf0bbff36eed2a7",
+    "pr998LfSha256": "0a1d3f151d227b6583cef2309210e0af15ba197d8e2317729615f23416337a90",
+    "pr991PackageSha256": "d20a3a4677023bcb9187ca34de88b5554174685982102b73ae73de8114c376f7",
+    "pr991LfSha256": "08465571a62f7b3668818a24be5f3c8fb278c5c0e88a0ca26ab5e51f07b4bca7",
+    "staged991Count": 16,
+    "staged998Count": 75,
+    "staged91UnionCount": 91,
+    "overlap991And998Count": 0,
+    "stagedDraftsRewrittenCount": 0,
+    "preservedAddedSourceRefs": [
+      {
+        "unitId": "P2:liem_trinh:tu_tuc:1",
+        "addedSourceRefIds": [
+          "J2-604"
+        ]
+      },
+      {
+        "unitId": "P2:thien_luong:tu_tuc:1",
+        "addedSourceRefIds": [
+          "J2-604"
+        ]
+      },
+      {
+        "unitId": "P2:thien_phu:tu_tuc:1",
+        "addedSourceRefIds": [
+          "J2-604"
+        ]
+      },
+      {
+        "unitId": "P2:vu_khuc:tu_tuc:1",
+        "addedSourceRefIds": [
+          "J2-604"
+        ]
+      }
+    ],
+    "anti1ReviewResponseReadiness": {
+      "landWave23Revisions33First": true,
+      "wave23QaRange": "V3-QA-11..26",
+      "wave24PostReleaseCohorts": [
+        "COHORT_A1",
+        "COHORT_A2",
+        "COHORT_A3",
+        "COHORT_A4",
+        "COHORT_A5"
+      ],
+      "targetPolicy": "b3-release-policy/3",
+      "targetReviewers": [
+        "gemini-4-carbon-high",
+        "gemini-4-hydrogen-high"
+      ],
+      "ownerDecisionPrerequisite": "none"
+    },
+    "proofReceiptSha256": "f3720472b6c0ee2fd53d6241374c31101c0e699dca30ce4492857ad97ae6eceb"
+  },
+  "workstreamD04ToD06PublishedP2Outside91Audit": {
+    "v3ReleaseTotalCandidates": 248,
+    "v3ReleasePublishedTotal": 237,
+    "v3ReleasePublishedP2Total": 207,
+    "v3ReleasePublishedM3Total": 23,
+    "v3ReleasePublishedP2M3Total": 7,
+    "publishedP2In91Count": 91,
+    "publishedP2Outside91Count": 116,
+    "adverseSubsetReferenceIndex": {
+      "outside91InAdverseSubsetCount": 94,
+      "outside91AdverseSubjectCount": 6,
+      "outside91AdverseNonSubjectCount": 88,
+      "staged91UnitsCount": 91
+    },
+    "ruleGHitsAcross116": 0,
+    "unhedgedHighRiskCertaintyViolationsCount": 0,
+    "actionableFindingsCount": 4,
+    "directEditsToV3ReleaseJson": 0,
+    "actionableFindings4": [
+      {
+        "findingId": "W25-D-01",
+        "unitId": "P2:loc_ton:thien_di:1",
+        "severity": "HIGH",
+        "category": "EVALUATION_SCOPE_AND_PREDICATE_CONTRADICTION",
+        "predecessorContentDigest": "548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba",
+        "observedConditionVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp tại bản cung hoặc trong tam phương tứ chính của cung Thiên Di.",
+        "observedDefect": "conditionVi falsely claims absence of 6 adverse stars across host or tam phuong tu chinh, contradicting condition AST (loc_ton at thien_di only) and exclusionVi (opposite/trine yields UNRESOLVED).",
+        "proposedMinimalRevisionVi": {
+          "field": "conditionVi",
+          "proposedWordingVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di.",
+          "sourceIds": [
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE"
+          ]
+        },
+        "v3ReleaseMutated": false
+      },
+      {
+        "findingId": "W25-D-02",
+        "unitId": "P2:da_la:quan_loc:1",
+        "severity": "MEDIUM",
+        "category": "OMITTED_EXCLUSION_AND_UNRESOLVED_DISCLOSURE",
+        "predecessorContentDigest": "255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3",
+        "observedConditionVi": "Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.",
+        "observedDefect": "exclusionVi discloses only major-star co-occupancy and omits the 12 compared minor stars (Van Xuong, Van Khuc, Ta Phu, Huu Bat, Thien Khoi, Thien Viet, Loc Ton, Kinh Duong, Hoa Tinh, Linh Tinh, Dia Khong, Dia Kiep) whose co-presence triggers UNRESOLVED (SUP_SOLO_OTHER_MINOR_PRESENT).",
+        "proposedMinimalRevisionVi": {
+          "field": "exclusionVi",
+          "proposedWordingVi": "Vế đơn thủ chỉ áp dụng khi cung Quan Lộc không có chính tinh đồng cung; nếu có bất kỳ sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung thì khả năng áp dụng giữ trạng thái chưa xác định (do còn cách hiểu chặt hơn đòi hỏi bản cung không có sao khác).",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE"
+          ]
+        },
+        "v3ReleaseMutated": false
+      },
+      {
+        "findingId": "W25-D-03",
+        "unitId": "P2:tham_lang:phuc_duc:2",
+        "severity": "MEDIUM",
+        "category": "SENTENCE_MAP_EMPTY_CITATIONS",
+        "predecessorContentDigest": "28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21",
+        "observedDefect": "sentenceMap has empty sourceIds [] on 4 fields (exclusionVi, cautionVi, relationNoticeVi, sourceDisclosureVi) despite citable lineage.sourceRefs (J2-PALACE-HEADING, J2-800, J2-CONTEXT).",
+        "proposedSentenceMapSourceIds": {
+          "exclusionVi": [
+            "J2-800",
+            "J2-CONTEXT"
+          ],
+          "cautionVi": [
+            "J2-800"
+          ],
+          "relationNoticeVi": [
+            "J2-800",
+            "J2-CONTEXT"
+          ],
+          "sourceDisclosureVi": [
+            "J2-PALACE-HEADING",
+            "J2-800"
+          ]
+        },
+        "v3ReleaseMutated": false
+      },
+      {
+        "findingId": "W25-D-04",
+        "unitId": "P2:thien_luong:no_boc:2",
+        "severity": "MEDIUM",
+        "category": "SENTENCE_MAP_NON_CANONICAL_OBJECT_SHAPE",
+        "predecessorContentDigest": "898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682",
+        "observedDefect": "editorialDefinition.sentenceMap is a legacy object ({ unitId, editorialVersion, clause, clauseSha256, fields }) using \"paragraphs[0]\" instead of the canonical 8-entry Array<{ field, sha256, sourceIds }> schema used by 115/116 records.",
+        "proposedCanonicalFieldsCount": 8,
+        "citableSourceRefs": [
+          "J2-724",
+          "J2-NO-BOC",
+          "P2-UNITS",
+          "EDITORIAL-POLICY",
+          "J2-NO-BOC-CONTEXT",
+          "P1-RELATIONS",
+          "P1-RELATION-RULINGS",
+          "P1-SCOPE-RULINGS",
+          "J2-IDENTITY"
+        ],
+        "v3ReleaseMutated": false
+      }
+    ],
+    "outside91AuditIndex116": [
+      "P2:tham_lang:phuc_duc:2|28f191a4c451444b41f6f22027e770fffc9e07e6e29c868fee2fabdae403ae21|adv=0|smapOk=0|ruleG=0|DEFECT_MEDIUM_EMPTY_SENTENCE_MAP_CITATIONS",
+      "P2:vu_khuc:thien_di:2|c9dfb285195147b912da1d669f11686c2c9a08da826f5c34b405da4554308b95|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_luong:no_boc:2|898a8e2111d2b4475d9a792e2ca6c4d47b55c9f2870d3a9e8c094fea870d2682|adv=0|smapOk=0|ruleG=0|DEFECT_MEDIUM_NON_CANONICAL_SENTENCE_MAP_SHAPE",
+      "P2:thien_tuong:quan_loc:5|75d23744956f8d97735d914ff5da2a4cbc3f7038d643d66eb7889b5d52107db0|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:phu_the:2|cfe6a8809ca3634eb0a594791cbb28180d69568eccedebcfc88b77db15c035ab|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:phuc_duc:3|18b697ac5f44d98229e4cbbaf332696e2a9e02e833065d6443953c4e51e4c49b|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:phuc_duc:5|cc7f68a9fa88c70f24ef762074f0f3c012adf6bd5e7e970794c3f783dbfec7c2|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tu_vi:tai_bach:1|56b3b4bd4effbb717caa7b915bcc18e966b61f275a04d65eb5dfeb2cd1a8164b|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_phu:tai_bach:1|348e8c9a1dd7be37aac503b829ad731a4307731d72fc8c05a8c9d63e94080409|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:quan_loc:2|6af9af257e97817b332861b15921d34a507eb8f08587e35b807245f7eac71d4d|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_tuong:huynh_de:1|b84ceef3545250fbb531e892df32ba7c73554085e20aa9d96a35ceac29f51523|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:phu_the:1|4005f715361b7a73d6a873e841cb90d8fbdfe09aa7deedb270294dde749faece|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_tuong:tu_tuc:1|a3c373280323d125721c1a797cb64801df0b1dad58f6e4f2609268bf2c194562|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:that_sat:tu_tuc:1|e83bba9fd628e364bda95ee58438c0ce1094b7b7194e7600726f4a334d13fe56|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:that_sat:tu_tuc:2|7e9978271998a77b8ba08cfe48be139aebf3ef1ef0f0f0dea4f1ae0a891e134b|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:no_boc:1|f748eed60407e192be01eafcdd6ed5eac407373cba2692a3d5d4a2b2ff31b726|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:no_boc:2|f91d00eb6acd058a8bb0f07beffada55d650ffd6452d27c8508f3972c18bcde6|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:no_boc:3|b94698fe52f091b559a6e82a11e4a546c9d97df43243dffa971221069e7d2183|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:no_boc:4|0099e8d4230c69c71d7abbe8e1ef7e46019f095783c620a5ea12fda817be30f8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:no_boc:5|6f68423eadf21a1c97c5d344910ab03967fe78f4494c4c1d1ce09d8f16b4bec3|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:no_boc:1|6b40f334f5e94422136136c71e85d9137f2d3dced9802fbf102456c36ee7e0bb|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:no_boc:2|54fca1e14978acce8bcd616ab6c3f16a2a6ab4e84a921fe49353259325fd0c77|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:no_boc:3|3b91bcdc589054551f52341f5d3ca6211dedb22108d05cfc27ce061832f26f25|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:dien_trach:1|f3d3bdd03aacfbcbc2a40653c8709dd3086e764493c14648225653bc8d0da42b|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:dien_trach:2|33ecf90a6c673826d8b51a28368e42837fdd9e7fa7bcb37261ace8e2b8484350|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:dien_trach:3|ee5d642997638d67be7f4b2fc8168c979a51f670d5a119f63c75178d4b7668a5|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:huynh_de:1|424e09c5f581c56ba86ddccd37f91958c33d02684a99cf92594a68b5a4e7d91d|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:huynh_de:2|4e2df7ad136affa97a433157002612e936c442a1eb16c4e5145e86e67eeef9a9|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:huynh_de:3|5a6cfa2140ba38bd68ec91b9801be6a0d34db26af647f63f44f5456be3ac9a39|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:phu_mau:1|922a0586da33e07dff2a15459bec552149e359798ce3cd97b471240a9d154905|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:phu_mau:2|6cf01d586af6f9b879fa9b78bc80bce1c44e777a459f5655d8a3122a28175ea4|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:phuc_duc:1|57df168c057d9a22f8f09f0f19c7b40526a8f1cc66d13e82c7fc13828c54ea21|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:phuc_duc:2|d4ccafb1ec3c915a16dbd40bb0e3870f95948c08d3b7e906ef68cb691786e200|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:tai_bach:1|47a8c44195a0f072ff6f5c6b3ed4c21460e456b85e58773eeaeaae342989130b|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:tai_bach:2|c776e3aaeb17ba2a5e814ae3a78d759c8ee950ae02a084e00d91616e37d779b4|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:phu_the:1|9397aa059cf41ab8141cf8b5c2e25917582cb66cec3f20cccab645c9d1ae3123|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:phu_the:2|cd320f82b0ff78095c927ad3387b086f39f35764394a942e14c64a6a9e213813|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:tu_tuc:1|10bbba4bb9871bb594b82344b1b5112b6689f983a7c8a9d955f98f41a30c2225|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:tu_tuc:2|3942eaf712c035c4b50cae0a5219a0b7bcebfff9b902eec17424c5af33106a78|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_luong:quan_loc:1|3bb2d2a4008a483457a6cb8fa5222e53db2d08dd13dae0f361a02afab72baf53|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_luong:quan_loc:2|6678d105ed5ab05923fbd55096094f9c480fe9c0a271a4ced5e4fdfc26415838|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_phu:quan_loc:1|8a97324a18652f42725541259fc25184f03101e3737cb0d1c4b078eee56aa330|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tu_vi:tu_tuc:1|17f128c9106b288acf018e292cdac8a1adcc208b4881c6a9196669c5667e925e|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:phu_mau:6|877ae5bbaf529b31148857de9a0c5c7cef786aff81356bc46f65cf064cdb0607|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:tu_tuc:7|ff0480aaf86345d6788222fa04a54feaf9ab7a60e2cbe0ddd8023b408f765b8d|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:tat_ach:1|64c5a33a8b2165ca72838f3eab15d3644e515230b5dbaf0436860dad73049fad|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:cu_mon:huynh_de:1|386137f002658e65538192035e4ec3f3efcc5b18ddcdf4a7243ec96d49aede28|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:huynh_de:1|368ae4a4db805f34ed305fe1397ff8ebb46b53223a13e2cdf31c701ba6963634|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:tai_bach:3|1a901b24d735ef569f5f055cb3e8a9daba4c098575c1a59c13d6ce60b498c977|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:tai_bach:2|cb7d12bc1809cb44f414a124275a469284173ca0546a276074cbb529b3ed3d34|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:tat_ach:1|e2c24061e9bdfabbd48dbb02dac2b179b6b3750347b6faae513a9f652e53660a|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:tu_tuc:1|f21b0d0d1913bbfb89d32f6372f51246d7817b24a73ce6361ae1d8f308b0c7fd|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:dien_trach:1|e512aa262e4da0db94bdd71e35ef4a41a81dc29cf62d39a06359cbac96e565c3|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:no_boc:1|4003adf04d777b97195daae1e153bf6827835d7db12d087fd5c902b638b0d986|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:thien_di:1|60b47eb5a6efa933a5618a4ea0d397b664e6a1cd9e79c9e195f4e7e4cc01f476|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:tai_bach:1|0a7ec4c8ac9f516a7f94bf4e073e9cb6375d13531a656aa697a54a7b3f55e830|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_quan:tai_bach:2|fff63841e08c10b397b40d6cb13d31adefaf5e6bfc6b71556ea30afe2917db25|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_luong:huynh_de:1|ca451d8b0a1277cf751a14008a22659cf353c126a747b897fcbd19a9fbf57de3|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:that_sat:phuc_duc:1|4eb868205b7db89dcf1ba1ea8e5875024ea90e3c7fc9e36b97b29411d98211e8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:huynh_de:1|a5607774293dfb7d43d1b62a3460dc49fab30909d31c77ad6249f952036df78b|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:no_boc:1|d37e504e65a61fa0e81cf61019a143c3cfc29720210bbead85bd47b294def1d3|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:tat_ach:1|cf4ea40c2bde82ac5c93c3ee864bf27ab7ec3c4b9c9162d2d4a9f63863d22f30|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:phu_mau:1|a8f526fb6b33ceff6c4ad9bf51f6e519740390f12a5fe5289a76142febac2ffc|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_dong:tu_tuc:1|1db14552d87ccbdbae65b8b61b319d979260435d9ba195b21d677d72a2abdef8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:vu_khuc:tat_ach:1|cfef2a45e4c61caa208d18d4d4ec327e25b7ac75628f593925230e3256822e46|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:giai_than:dien_trach:1|e3d4a74a804170e6cb9ec0e5af2bef6f529b8a31809d1c946e2b4ccb82ad9f32|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:giai_than:tai_bach:1|037cfebc56cc5af196b8d2eda69742545231802318b1c4f03e63ef016c1bb51f|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_khong:menh:1|b049547913e0aa91a8916c3f8761215122c8c2152b248a32f7bad06b0c607560|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_tue:menh:1|1c2098be3c9773037a419a9a38a18deba83f779aa0b50935d8090acf8a54e47e|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tuong_quan:menh:1|e28031baaf3fa229661407e06ba11c7ad28ada06c266ba72a73f26ea38849fa4|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:luu_ha:menh:1|d9dc48a3314a9a87cf3d543832b64f98db885721c9401f7cbd62f917246b7ea2|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:luu_ha:menh:2|a336f9406270f4f41657db066c96b2af6cbe0f590a0a4645731944614c784402|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:pha_toai:menh:1|6480518a0c0d5bcf80a9d1b1f991927852ba5f15ae3749db63fdffd13c78d2b3|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:kiep_sat:menh:1|4ac4c79663c99e6f256a46781194f8e3bb5515e580e1fa2fccc2697ab35cf1a8|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:kiep_sat:tat_ach:1|11126fa2c397cd6b3cd6358fe6cb9c5d0e3e1254fe29997bd547d70d799001f8|adv=0|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:da_la:phu_mau:1|b35090623eee80342491ccd2ee13a31a774f94b575e9693c28da57710796d104|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:da_la:tat_ach:1|12764c4a638fbda38fba1639a3c51b8730820208aa0e9ad122a85124094d13fa|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:linh_tinh:phu_mau:1|f0b64a36270bf3f0c0ed9a2b5a2f3575ef33c277ebebc4e61fe838edb5e2146f|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:cu_mon:dien_trach:5|6d74e4a0ede8a5f6284bde248d20840dfd2622d3248e2c2536ec8eac3c7c4b00|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:quan_loc:2|cd1b4b678bc7fda42363b1c430106fb622f44fa5fd20bc02e339bfe7ff901a85|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:thien_di:1|9d43ad2401443863ad61730b5303672b7a683477c33759539158d9f21941919c|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:quan_loc:1|9a782e9cce5bdebf155e753511b4fdfbccffe24d12dbd27cdef1b13b4115394a|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_co:quan_loc:2|b404dc086c652edffe4faeec7bbf9c035c616131d8f8842bd3e700c1e2cbd47e|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_duong:no_boc:1|fe603f6906a266c92fe64984fb9d1e7c2e1eea32ff59f95e68882d51beee2da8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_duong:no_boc:2|0d4053b520efa9e019dca143cf33ebbe8dce8df91725c240c460401d1deb9190|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_duong:tai_bach:1|477bbfc60317d87a103b0f2a173ff9872f8e2241c26267c7df26c62db65094f7|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:phu_mau:1|2f25a7ebc27e0a291d82b2c3040a5d9c230eced27693135dd139684c6b563df8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:cu_mon:phu_mau:1|bf58ac41904da6a2464fcfbe258ec7141f79a866d7616a4f38db26fcacdd80c1|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:quan_loc:1|7b4db6bf57bd8ecc3f7d9ef53e74cc756b46a7bf5e931fe669ade5d4d89ac93c|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:cu_mon:quan_loc:1|9d1e268f26aad9baa9c6e9eb881059f54d064d2fac2fb5d7a04af6b7329b1b10|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:liem_trinh:tai_bach:1|0fb18f6bd010fdc5d527e7bc3e30a58a85fc1844760e4f073fcd7c03b4618b64|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thien_luong:tai_bach:1|2a7f5ede5df2931c3c5606017178e5a403549cfbbc36d1701b886d147c3e05ed|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_am:no_boc:1|e51a47f84b469cc7241eef3ba682eff80778e4d3e53f2130f872c074acef624f|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:no_boc:1|7924c777d221aa0e1f16ed582ee7e163d6f019aa94fb8c6ae814c34414128c7f|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:cu_mon:no_boc:1|13daed33942d46f1650e4643e906f5677e691669b503b4ab2caf070fb815bc6f|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:tham_lang:thien_di:1|e9cde269845c7c0c9f3585036286ebef10d564357d58bd817c40e14fcd9aafcf|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:thai_duong:phu_mau:1|cfdc19064cb55a09c894875ed0201c7652ad11f2b0fd8714d702268f564a1a77|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:hoa_tinh:phuc_duc:1|6fc5884d5f8c165d6e83037b9a4c0b51950bc59dcfec3d2d1fc7542da7412842|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:dia_kiep:menh:2|82d4a3f07891057ce6cc92929a03b445cc6fb85bbd37458d0f1e4a0e8192a166|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:da_la:quan_loc:1|255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3|adv=1|smapOk=1|ruleG=0|DEFECT_MEDIUM_OMITTED_SOLO_MINOR_GATE",
+      "P2:huu_bat:huynh_de:1|1220955f55dbdd00c15318ae97d6cafcac0e7e0b6ad1d2d4b274b6054058503c|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:huu_bat:phu_mau:1|698a8a04f9de9cb4784a832cd9130c74b414ff08e376ec246f02b14170ead74b|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:huu_bat:phuc_duc:1|9d11b4839047f13a0adf552a4cf9237d7bd37db1cf811f2312c5fba521c1d671|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:huu_bat:tat_ach:1|3e6ff487b5e9e1cb42b28aaa9ef3e80e1f2f3bc5e3c7d0fa9200f312753010a7|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:huu_bat:thien_di:1|b7a52613e559bd254133bd8844400ab7245309eac39559905b3a7afe78f769bc|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:loc_ton:dien_trach:2|06dcdb3f7a14b18efc0a0d2715a6340c2aae7f46f1643e97435a255857ea54e0|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:loc_ton:phu_mau:1|d314bf148efb4ea3acf9ef80b93ba4aa73c55fb8a353416ddefbef30f5a1c6d5|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:loc_ton:phuc_duc:1|4c337918fc144a05c680ab543197a1dac87094e5ed35eb1d8943b1a6b81e10cc|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:loc_ton:thien_di:1|548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba|adv=0|smapOk=1|ruleG=0|DEFECT_HIGH_SCOPE_CONTRADICTION",
+      "P2:ta_phu:dien_trach:1|374c4f75152056e83e3ac5c507dea907ecdb74f453e16360c84f0b92aa62216d|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:ta_phu:huynh_de:1|c73667214edbf271a2db6086a53912b14c4fed8eb53f640942911341c8604c84|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:ta_phu:phu_mau:1|61a7fe4585e9ad01f41012c631f0cb198b65a0bad0f86f70426c65d6d92665d3|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:ta_phu:tat_ach:1|d1b96fd9dd716ec2f4d34edde06f8b021f8f3bc275e96032d9c40cee19f06bd8|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:ta_phu:thien_di:1|7143c7030bf11bddd8564ada4c9c1cf41141e0972d5b06c0db8354c524e9c21d|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:van_xuong:tat_ach:1|6bf017d66a23892189136c6c52a03700dd05f67ad1e4e1d4abf4c7d1e90f9b19|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT",
+      "P2:van_xuong:thien_di:1|1ee58ecc3153efea2873613f594af819a93bbfb85957c59a16ecdff065c7c7f5|adv=1|smapOk=1|ruleG=0|PASS_NO_ACTIONABLE_DEFECT"
+    ],
+    "proofReceiptSha256": "8a36f1bbb30ffc7ba855fbb3f69b1579ab767b75811b10f06bb671709cc73107"
+  },
+  "packageSha256": "f177b21d1628333df45ee431dbe77e694e49a37a6a55bf0e87332f9798108584"
+}

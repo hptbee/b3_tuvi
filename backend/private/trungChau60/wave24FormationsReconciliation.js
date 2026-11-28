@@ -38,13 +38,14 @@ import { FORMATION_CONFLICT_VARIANTS_V1 } from '../../src/knowledge/semantics/fo
 import { prepareFormationChart } from '../../src/knowledge/semantics/formationsV3/chartFacts.js';
 import { snapshotData } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { evaluateFormation } from '../../src/knowledge/semantics/formationsV3/evaluate.js';
-import { M, N, U } from '../../src/knowledge/semantics/formationsV3/status.js';
+import { M, N, U, kleeneOr } from '../../src/knowledge/semantics/formationsV3/status.js';
 import { TU_HOA_PROFILE_IDS } from '../../src/knowledge/tuHoa/tuHoaProfiles.js';
 import { carriersByProfile } from '../../src/knowledge/semantics/domainContracts/d3TuHoa.js';
 
 import {
     createInertSpecProbeToken,
     isInertSpecProbeToken,
+    resolveV3ExtAuthorityGates,
     validateTreeV3Ext,
     prepareFormationChartV3Ext,
     evaluateTreeV3Ext,
@@ -247,6 +248,7 @@ const ALLOWED_EVAL_OPTION_KEYS = new Set([
     'temporalSimulationMode',
     'temporalContext',
     'birthTimeOverride',
+    'includeHoaLinhBreaker',
 ]);
 
 const SNAPSHOT_LIMITS = Object.freeze({
@@ -512,6 +514,13 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
             blockingContracts: [],
         };
     }
+    if (chart.palaces.some((p) => !isPlainRecord(p) || !Array.isArray(p.stars))) {
+        return {
+            ok: false,
+            reasonCodes: ['INVALID_CHART'],
+            blockingContracts: [],
+        };
+    }
     if (hasSpoofKeysShallow(chart)) {
         return {
             ok: false,
@@ -542,7 +551,8 @@ function sanitizeChartAndOptions(rawChart, rawOptions, argCount) {
 
     const castStarSet = new Set();
     for (const p of chart.palaces) {
-        for (const st of p?.stars ?? []) {
+        const pStars = Array.isArray(p?.stars) ? p.stars : [];
+        for (const st of pStars) {
             const sid = st?.starId ?? st?.id;
             if (typeof sid === 'string') castStarSet.add(sid);
         }
@@ -653,6 +663,29 @@ function buildTreeEvalOptions(options) {
         out.conventionAssignment = options.conventionAssignment;
     }
     return out;
+}
+
+function resolveProbeGateFlags(options) {
+    if (!options?.probeToken || !isInertSpecProbeToken(options.probeToken)) {
+        return {
+            probeActive: false,
+            d1BrightnessActive: false,
+            d3TuHoaActive: false,
+            sp01MarkerActive: false,
+            d7TemporalAdopted: false,
+        };
+    }
+    const authGates = resolveV3ExtAuthorityGates(
+        { allowInertSpecProbe: true, probeToken: options.probeToken },
+        { allowInertSpecProbe: true }
+    );
+    return {
+        probeActive: authGates.isInertSpecProbe === true,
+        d1BrightnessActive: authGates.d1BrightnessActive === true,
+        d3TuHoaActive: authGates.d3TuHoaActive === true,
+        sp01MarkerActive: authGates.sp01MarkerActive === true,
+        d7TemporalAdopted: authGates.d7TemporalAdopted === true,
+    };
 }
 
 function inspectStemTuHoaConsensus(stemName, huaId) {
@@ -920,6 +953,21 @@ export function verifyCombo01LocTonKinhDaInvariant() {
     });
 }
 
+export const WAVE25_COMBO01_BREAKER_AST = deepFreeze({
+    op: 'and',
+    items: [
+        { op: 'branch', target: 'menh', branches: ['Dần', 'Thân'] },
+        { op: 'stars_in_zone', target: 'menh', starIds: ['tu_vi', 'thien_phu'], at: 'target', quantifier: 'all' },
+        {
+            op: 'stars_in_zone',
+            target: 'menh',
+            starIds: ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep', 'hoa_tinh', 'linh_tinh'],
+            at: 'tam_phuong_tu_chinh',
+            quantifier: 'any',
+        },
+    ],
+});
+
 export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
     const env = sanitizeChartAndOptions(rawChart, rawOptions, arguments.length);
     if (!env.ok) {
@@ -928,6 +976,8 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
     const { specById } = loadPinnedWave23D01Handoff();
     const spec = specById['A3-SPEC-WM22-01'];
     const [estTree, brkTree, rstTree] = spec.astTrees.map((t) => t.ast);
+    const includeHoaLinhBreaker = env.options.includeHoaLinhBreaker === true;
+    const activeBrkTree = includeHoaLinhBreaker ? WAVE25_COMBO01_BREAKER_AST : brkTree;
     const treeOpts = buildTreeEvalOptions(env.options);
 
     const fd01Def = TRUSTED_FORMATION_DEFINITIONS.find((d) => d.definitionId === 'FD-01');
@@ -937,7 +987,7 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
         : null;
 
     const estEval = evaluateTreeV3Ext(estTree, env.handle, treeOpts);
-    const brkEval = evaluateTreeV3Ext(brkTree, env.handle, treeOpts);
+    const brkEval = evaluateTreeV3Ext(activeBrkTree, env.handle, treeOpts);
 
     // Evaluate restoration both via evaluateTreeV3Ext and optional specific tuHoaProfileId
     const menhP = getPalaceByFn(env.chart, 'menh');
@@ -960,10 +1010,10 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
 
     const stemName = getChartStemName(env.chart);
     const hasExplicitTuHoaProfile = typeof env.options.tuHoaProfileId === 'string' && env.options.tuHoaProfileId.length > 0;
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
 
     if (entryHeadMatched && hasLocTonTptc) {
-        if (!probeActive) {
+        if (!d3ProbeActive) {
             rstStatus = U;
             reasonCodes.push('BLOCKED_OPERAND:tu_hoa_on_star');
             blockingContracts.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
@@ -972,15 +1022,23 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
                 d3TuHoaActive: true,
                 tuHoaProfileId: env.options.tuHoaProfileId,
             });
-            const anyTamHoa = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].some(
+            const tamHoaEvals = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].map(
                 (huaId) => evaluateTuHoaOnStarLeaf(
                     { op: 'tu_hoa_on_star', huaId, target: 'menh', at: 'tam_phuong_tu_chinh' },
                     env.v1Handle,
                     {},
                     profGates
-                ).status === M
+                )
             );
-            rstStatus = anyTamHoa ? M : N;
+            rstStatus = kleeneOr(tamHoaEvals.map((r) => r.status));
+            if (rstStatus === U) {
+                for (const ev of tamHoaEvals) {
+                    if (ev.status === U && ev.reasonCode) reasonCodes.push(ev.reasonCode);
+                }
+                if (reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN')) {
+                    blockingContracts.push('D3_TU_HOA_PROFILE_UNKNOWN');
+                }
+            }
         } else if (stemName) {
             // Without an explicit tuHoaProfileId, check if restoration relies on a D-3 disputed stem cell
             const matchedUnanimousHua = [];
@@ -1007,9 +1065,12 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
         }
     }
 
-    const matchedBreakerStars = ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'].filter((s) => tptcStars.includes(s));
+    const breakerStarList = includeHoaLinhBreaker
+        ? ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep', 'hoa_tinh', 'linh_tinh']
+        : ['kinh_duong', 'da_la', 'dia_khong', 'dia_kiep'];
+    const matchedBreakerStars = breakerStarList.filter((s) => tptcStars.includes(s));
     const activeBreakers = entryHeadMatched && brkEval.status === M
-        ? ['BRK_TU_PHU_SAT_KIEP_TPTC']
+        ? [includeHoaLinhBreaker ? 'BRK_TU_PHU_SAT_KIEP_HOA_LINH_TPTC' : 'BRK_TU_PHU_SAT_KIEP_TPTC']
         : [];
     const rescues = entryHeadMatched && rstStatus === M
         ? ['RSC_LOC_TON_TAM_HOA_TPTC']
@@ -1018,7 +1079,7 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
     let state = 'KHONG_THANH_CACH';
     if (!entryHeadMatched) {
         state = 'KHONG_THANH_CACH';
-    } else if (estEval.status === U || brkEval.status === U || (activeBreakers.length > 0 && rstStatus === U) || (estEval.status !== M && rstStatus === U)) {
+    } else if (estEval.status === U || brkEval.status === U || reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN') || (activeBreakers.length > 0 && rstStatus === U) || (estEval.status !== M && rstStatus === U)) {
         state = 'UNRESOLVED';
     } else if (activeBreakers.length > 0 && rescues.length > 0) {
         state = 'CUU_GIAI_RESTORED';
@@ -1067,6 +1128,19 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
         reasonCodes: uniqueOrdered(reasonCodes),
         blockingContracts: uniqueSorted(blockingContracts),
         ...WAVE24_GOVERNANCE_LOCKS,
+    });
+}
+
+export function evaluateWave25Combo01TuPhu(rawChart, rawOptions = {}) {
+    if (arguments.length > 2) {
+        return failClosedResult('A3-SPEC-WM22-01', 'combo_01', ['CALLER_AUTHORITY_BYPASS_REJECTED'], ['AUTHORITY_BOUNDARY']);
+    }
+    if (rawOptions !== undefined && (!isPlainRecord(rawOptions) || hasHostileDescriptors(rawOptions))) {
+        return failClosedResult('A3-SPEC-WM22-01', 'combo_01', ['INVALID_OPTIONS'], []);
+    }
+    return evaluateWm22Combo01TuPhu(rawChart, {
+        ...(rawOptions ?? {}),
+        includeHoaLinhBreaker: true,
     });
 }
 
@@ -1171,7 +1245,7 @@ export function evaluateWm22Combo03CoNguyetDongLuong(rawChart, rawOptions = {}) 
     const estEval = evaluateTreeV3Ext(estAst, env.handle, treeOpts);
     const stabEval = evaluateTreeV3Ext(stabAst, env.handle, treeOpts);
 
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
     const hasExplicitProfile = typeof env.options.tuHoaProfileId === 'string' && env.options.tuHoaProfileId.length > 0;
     const stemName = getChartStemName(env.chart);
 
@@ -1187,7 +1261,7 @@ export function evaluateWm22Combo03CoNguyetDongLuong(rawChart, rawOptions = {}) 
     const blockingContracts = [];
 
     if (quartetEval.status === M) {
-        if (!probeActive) {
+        if (!d3ProbeActive) {
             reasonCodes.push('BLOCKED_OPERAND:tu_hoa_on_star');
             blockingContracts.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
         } else {
@@ -1329,7 +1403,7 @@ export function evaluateWm22Combo10NhatChieuLoiMon(rawChart, rawOptions = {}) {
     const boundaryPolicy = env.options.boundaryPolicy === 'MAO_THAN_CIVIL'
         ? 'MAO_THAN_CIVIL'
         : 'DN_AGREE_STRICT';
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d1BrightnessActive: d1ProbeActive, d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
     const treeOpts = buildTreeEvalOptions(env.options);
 
     const menhP = getPalaceByFn(env.chart, 'menh');
@@ -1411,12 +1485,12 @@ export function evaluateWm22Combo10NhatChieuLoiMon(rawChart, rawOptions = {}) {
             reasonCodes.push(estEval.reasonCode ?? nightEval.reasonCode ?? 'DN_BOUNDARY_OPEN');
             blockingContracts.push('D1_BIRTH_TIME_BOUNDARY');
         }
-        if (!probeActive) {
+        if (!d3ProbeActive) {
             reasonCodes.push('BLOCKED_OPERAND:tu_hoa_on_star');
             blockingContracts.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
-            if (nightEval.status === M) {
-                blockingContracts.push('D1_BRIGHTNESS_NOT_ADOPTED_FOR_FORMATIONS');
-            }
+        }
+        if (!d1ProbeActive && nightEval.status === M) {
+            blockingContracts.push('D1_BRIGHTNESS_NOT_ADOPTED_FOR_FORMATIONS');
         }
     }
 
@@ -1432,9 +1506,9 @@ export function evaluateWm22Combo10NhatChieuLoiMon(rawChart, rawOptions = {}) {
 
     if (!entryHeadMatched) {
         state = 'KHONG_THANH_CACH';
-    } else if (!probeActive && (tdKyEval.status === U || estEval.status === U || nightEval.status === M)) {
+    } else if ((!d3ProbeActive && tdKyEval.status === U) || estEval.status === U || nightEval.status === U || (!d1ProbeActive && nightEval.status === M)) {
         state = 'UNRESOLVED';
-    } else if (estEval.status === U || nightEval.status === U || tdKyEval.status === U) {
+    } else if (tdKyEval.status === U) {
         state = 'UNRESOLVED';
     } else if (activeBreakers.length > 0) {
         // Upgrader NEVER overrides genuine night, Thái Dương Hóa Kỵ, or Lục Sát breaker
@@ -1536,7 +1610,11 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
     const boundaryPolicy = env.options.boundaryPolicy === 'MAO_THAN_CIVIL'
         ? 'MAO_THAN_CIVIL'
         : 'DN_AGREE_STRICT';
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const {
+        d1BrightnessActive: d1ProbeActive,
+        d3TuHoaActive: d3ProbeActive,
+        sp01MarkerActive: sp01ProbeActive,
+    } = resolveProbeGateFlags(env.options);
     const hasExplicitProfile = typeof env.options.tuHoaProfileId === 'string' && env.options.tuHoaProfileId.length > 0;
     const treeOpts = buildTreeEvalOptions(env.options);
 
@@ -1609,7 +1687,7 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
     const stemName = getChartStemName(env.chart);
 
     if (entryHeadMatched) {
-        if (probeActive && hasExplicitProfile) {
+        if (d3ProbeActive && hasExplicitProfile) {
             const profGates = createSpecProbeGates({
                 d3TuHoaActive: true,
                 tuHoaProfileId: env.options.tuHoaProfileId,
@@ -1625,27 +1703,30 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
             reasonCodes.push(btCode);
             blockingContracts.push('D1_BIRTH_TIME_BOUNDARY');
         }
-        if (sp01Eval.status === U) {
+        if (sp01Eval.status === U || !sp01ProbeActive) {
             reasonCodes.push('BLOCKED_OPERAND:marker');
             blockingContracts.push('SP01_TUAN_TRIET_SCOPE');
         }
-        if (!probeActive) {
+        if (!d1ProbeActive) {
+            blockingContracts.push('D1_BRIGHTNESS_NOT_ADOPTED_FOR_FORMATIONS');
+        }
+        if (!d3ProbeActive) {
             reasonCodes.push('BLOCKED_OPERAND:tu_hoa_on_star');
             blockingContracts.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
-            blockingContracts.push('D1_BRIGHTNESS_NOT_ADOPTED_FOR_FORMATIONS');
         } else if (stemEval.status === M) {
             const profGates = createSpecProbeGates({
                 d3TuHoaActive: true,
                 ...(hasExplicitProfile ? { tuHoaProfileId: env.options.tuHoaProfileId } : {}),
             });
-            const anyTargetTamHoa = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].some(
+            const targetTamHoaEvals = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].map(
                 (huaId) => evaluateTuHoaOnStarLeaf(
                     { op: 'tu_hoa_on_star', huaId, target: 'menh', at: 'target' },
                     env.v1Handle,
                     {},
                     profGates
-                ).status === M
+                )
             );
+            const targetTamHoaStatus = kleeneOr(targetTamHoaEvals.map((r) => r.status));
             if (!hasExplicitProfile && stemName) {
                 // Check whether Thai Am's auspicious Hoa on Canh/Nham/Quy is disputed across profiles
                 let unanimousOnMoon = false;
@@ -1665,7 +1746,15 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
                     auspiciousHoaTargetStatus = N;
                 }
             } else {
-                auspiciousHoaTargetStatus = anyTargetTamHoa ? M : N;
+                auspiciousHoaTargetStatus = targetTamHoaStatus;
+                if (auspiciousHoaTargetStatus === U) {
+                    for (const ev of targetTamHoaEvals) {
+                        if (ev.status === U && ev.reasonCode) reasonCodes.push(ev.reasonCode);
+                    }
+                    if (reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN')) {
+                        blockingContracts.push('D3_TU_HOA_PROFILE_UNKNOWN');
+                    }
+                }
             }
             if (auspiciousHoaTargetStatus === M) {
                 rescues.push('RSC_STEM_TAM_HOA_AT_HOI');
@@ -1676,7 +1765,7 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
     let state = 'KHONG_THANH_CACH';
     if (!entryHeadMatched) {
         state = soleMoonEval.status === U ? 'UNRESOLVED' : 'KHONG_THANH_CACH';
-    } else if (!probeActive || estEval.status === U || kyEval.status === U || sp01Eval.status === U || auspiciousHoaTargetStatus === U) {
+    } else if (!d1ProbeActive || !d3ProbeActive || !sp01ProbeActive || estEval.status === U || kyEval.status === U || sp01Eval.status === U || auspiciousHoaTargetStatus === U) {
         state = 'UNRESOLVED';
     } else if (activeBreakers.length > 0 && rescues.length > 0) {
         state = 'CUU_GIAI_RESTORED';
@@ -1747,7 +1836,7 @@ export function evaluateWm22CoexistenceCombo18And25(rawChart, rawOptions = {}) {
     }
 
     const treeOpts = buildTreeEvalOptions(env.options);
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
 
     // combo_18 readings kept distinct: R_LOC_TON_NHI_HOP vs R_HOA_LOC_NHI_HOP
     const c18LocTonAst = {
@@ -1922,7 +2011,7 @@ export function evaluateWm22CoexistenceCombo18And25(rawChart, rawOptions = {}) {
     const coexistenceActive = c18Status === 'THANH_CACH' && c25Status === 'PHA_CACH_BROKEN';
     const reasonCodes = [];
     const blockingContracts = [];
-    if (!probeActive && (c18Status === 'UNRESOLVED' || c25Status === 'UNRESOLVED')) {
+    if (!d3ProbeActive && (c18Status === 'UNRESOLVED' || c25Status === 'UNRESOLVED')) {
         reasonCodes.push('BLOCKED_OPERAND:tu_hoa_on_star');
         blockingContracts.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
     }
@@ -2046,7 +2135,6 @@ export function evaluateWm22VoChinhDieuCanonical(rawChart, rawOptions = {}) {
     const { specById } = loadPinnedWave23D01Handoff();
     const spec = specById['A3-SPEC-WM22-10'];
     const treeOpts = buildTreeEvalOptions(env.options);
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
 
     // Target-parameterized ASTs (default 'menh', supports 'tai_bach', 'quan_loc', etc.)
     const estAst = targetPalaceId === 'menh'
@@ -2337,7 +2425,7 @@ export function evaluateCombo41SplitFormations(rawChart, rawOptions = {}) {
     const splitSpec = specById['A3-W16-COMBO41-SPLIT'];
     const wm12Spec = specById['A3-SPEC-WM22-12'];
     const treeOpts = buildTreeEvalOptions(env.options);
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
 
     const legacyWf1605 = evaluateWave16Formation(env.chart, 'WF16-05');
 
@@ -2423,10 +2511,10 @@ export function evaluateCombo41SplitFormations(rawChart, rawOptions = {}) {
         if (c41bBrk.status === M) {
             breakers41b.push('BRK_COMBO41B_MA_DAU_DOI_TIEN_HOA_KY');
             state41b = 'PHA_CACH_BROKEN';
-        } else if (c41bBrk.status === U && !probeActive) {
+        } else if (c41bBrk.status === U) {
             state41b = 'UNRESOLVED';
-            reasons41b.push('BLOCKED_OPERAND:tu_hoa_on_star');
-            blocks41b.push('D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS');
+            reasons41b.push(!d3ProbeActive ? 'BLOCKED_OPERAND:tu_hoa_on_star' : (c41bBrk.blocked?.[0]?.reasonCode ?? 'TU_HOA_PROFILE_DEPENDENT'));
+            blocks41b.push(!d3ProbeActive ? 'D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS' : 'D3_TU_HOA_PROFILE_SPLIT');
         } else if (c41bEst.status === M) {
             state41b = 'THANH_CACH';
         } else {
@@ -2798,7 +2886,7 @@ export function evaluateWm22Combo22ThienTuongFlankCanonical(rawChart, rawOptions
     const { specById } = loadPinnedWave23D01Handoff();
     const spec = specById['A3-SPEC-WM22-07'];
     const treeOpts = buildTreeEvalOptions(env.options);
-    const probeActive = Boolean(env.options.probeToken && isInertSpecProbeToken(env.options.probeToken));
+    const { d3TuHoaActive: d3ProbeActive } = resolveProbeGateFlags(env.options);
 
     const tuongAtMenh = evaluateTreeV3Ext(
         { op: 'stars_in_zone', target: 'menh', starIds: ['thien_tuong'], at: 'target', quantifier: 'all' },
@@ -2869,10 +2957,19 @@ export function evaluateWm22Combo22ThienTuongFlankCanonical(rawChart, rawOptions
     const activeBreakers = [];
     const rescues = [];
 
+    const ext07TaiAmStatus = permanentFlankEval.status !== M
+        ? permanentFlankEval.status
+        : kleeneOr([estHoaLocFlank.status, estLocTonPlus1.status]);
+    const ext07HinhKyStatus = kleeneOr([brkDirected.status, brkReversed.status]);
+
     if (tuongAtMenh.status === M) {
-        if (stemName === 'Canh' && !probeActive) {
+        if (stemName === 'Canh' && !d3ProbeActive) {
             reasonCodes.push('D3_CANH_THIEN_TUONG_HOA_KY_HOLD');
             blockingContracts.push('MDC-D3/1');
+        }
+        if (ext07TaiAmStatus === U || ext07HinhKyStatus === U) {
+            reasonCodes.push(!d3ProbeActive ? 'BLOCKED_OPERAND:tu_hoa' : 'TU_HOA_PROFILE_DEPENDENT');
+            blockingContracts.push(!d3ProbeActive ? 'D3_TU_HOA_NOT_ADOPTED_FOR_FORMATIONS' : 'D3_TU_HOA_PROFILE_SPLIT');
         }
         if (brkDirected.status === M || brkReversed.status === M) {
             activeBreakers.push('BRK_EXT07_HINH_KY_GIAP_AN');
@@ -2882,7 +2979,7 @@ export function evaluateWm22Combo22ThienTuongFlankCanonical(rawChart, rawOptions
         }
     }
 
-    const taiAmMatched = permanentFlankEval.status === M && (estHoaLocFlank.status === M || estLocTonPlus1.status === M);
+    const taiAmMatched = permanentFlankEval.status === M && ext07TaiAmStatus === M;
     let state = 'KHONG_THANH_CACH';
     if (tuongAtMenh.status !== M) {
         state = tuongAtMenh.status === U ? 'UNRESOLVED' : 'KHONG_THANH_CACH';
@@ -2917,8 +3014,8 @@ export function evaluateWm22Combo22ThienTuongFlankCanonical(rawChart, rawOptions
         reconciledPaths: {
             wf1208State: wf1208.state,
             formationStatesVuongState: tcVuong.state,
-            ext07TaiAmGiapAn: taiAmMatched ? M : N,
-            ext07HinhKyGiapAn: activeBreakers.length > 0 ? M : N,
+            ext07TaiAmGiapAn: ext07TaiAmStatus,
+            ext07HinhKyGiapAn: ext07HinhKyStatus,
         },
         activeBreakers,
         transformations: [],

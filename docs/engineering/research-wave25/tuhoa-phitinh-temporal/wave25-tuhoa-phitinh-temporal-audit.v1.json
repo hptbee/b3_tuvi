@@ -1,0 +1,624 @@
+{
+  "schema": "b3.engineering.research-wave25.tuhoa-phitinh-temporal-audit/1",
+  "wave": "Wave 25",
+  "cohort": "Cohort 2 — Tứ Hóa, Phi Tinh & Temporal Execution Audit",
+  "workstreams": [
+    "C",
+    "D"
+  ],
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "temporalActivation": "INERT_RESEARCH_SPEC_ONLY",
+  "d7Adopted": false,
+  "d3NonNatalAuthorized": false,
+  "silentSubstitutionAllowed": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "runtimeB3PinnedProfileIds": [
+    "quanshu-ming-w1-ai",
+    "quanshu-qing-ws2",
+    "t1-tan-bien-8-23",
+    "iztro-nanpai-2f00e2ab",
+    "RUNTIME_ENGINE"
+  ],
+  "runtimeDefaultProfileCount": 5,
+  "sourcePins": {
+    "tuHoaProfilesSha256": "f0c7f8e0c3c03b512842c2da10caab45fd7011d6d82b3522f21450b5d9fcdac2",
+    "b3CalendarSha256": "6840c7c9a3031af860d05362d6e8131c0940dd7ce0b1aff14ea41eec344b43ee",
+    "d7TemporalSha256": "cf9768f5d8a2119b341e11e1c87af9cf53a05c12462882a5ca9015aa54e802a0",
+    "wanli1607PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+  },
+  "workstreamC_tuHoaAndSchoolIsolation": {
+    "C01_matrix10x10x4": {
+      "status": "PASS",
+      "profilesCount": 10,
+      "stemsCount": 10,
+      "slotsCount": 4,
+      "totalMatrixCells": 400,
+      "attestedCellsCount": 381,
+      "unresolvedCellsCount": 19,
+      "khamThienAttestedCount": 21,
+      "khamThienUnresolvedCount": 19
+    },
+    "C02_contestedStemsAndFolkSwaps": {
+      "status": "PASS",
+      "contestedStems": [
+        "Mậu",
+        "Canh",
+        "Tân",
+        "Nhâm",
+        "Quý"
+      ],
+      "contestedStemMatrix": {
+        "Mậu": {
+          "quanshu-ming-w1-ai": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "quanshu-qing-ws2": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "t1-tan-bien-8-23": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "RUNTIME_ENGINE": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "vn-thien-luong-canh": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "tham_lang",
+            "thai_am",
+            "thai_duong",
+            "thien_co"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "thai_am",
+            "huu_bat",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "tham_lang",
+            "thai_am",
+            "huu_bat",
+            "thien_co"
+          ]
+        },
+        "Canh": {
+          "quanshu-ming-w1-ai": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thien_tuong"
+          ],
+          "quanshu-qing-ws2": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "t1-tan-bien-8-23": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "RUNTIME_ENGINE": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ],
+          "vn-thien-luong-canh": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thai_am"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_phu",
+            "thien_dong"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "thai_duong",
+            "vu_khuc",
+            "thien_dong",
+            "thai_am"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "thai_duong",
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "thai_duong",
+            "vu_khuc",
+            "thai_am",
+            "thien_dong"
+          ]
+        },
+        "Tân": {
+          "quanshu-ming-w1-ai": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "quanshu-qing-ws2": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "t1-tan-bien-8-23": [
+            "cu_mon",
+            "thien_luong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "RUNTIME_ENGINE": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "vn-thien-luong-canh": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "cu_mon",
+            "thai_duong",
+            "van_khuc",
+            "van_xuong"
+          ]
+        },
+        "Nhâm": {
+          "quanshu-ming-w1-ai": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "quanshu-qing-ws2": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "t1-tan-bien-8-23": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "RUNTIME_ENGINE": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "vn-thien-luong-canh": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "thien_luong",
+            "tu_vi",
+            "thien_phu",
+            "vu_khuc"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "UNRESOLVED_OR_GATED",
+            "UNRESOLVED_OR_GATED",
+            "ta_phu",
+            "UNRESOLVED_OR_GATED"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "thien_luong",
+            "tu_vi",
+            "ta_phu",
+            "vu_khuc"
+          ]
+        },
+        "Quý": {
+          "quanshu-ming-w1-ai": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "quanshu-qing-ws2": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "t1-tan-bien-8-23": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "iztro-nanpai-2f00e2ab": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "RUNTIME_ENGINE": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "vn-thien-luong-canh": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "trung-chau-vuong-dinh-chi-gywft": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ],
+          "trung-chau-luc-ban-trieu-gywty": [
+            "pha_quan",
+            "cu_mon",
+            "thai_duong",
+            "tham_lang"
+          ],
+          "bac-phai-kham-thien-attested-partial": [
+            "pha_quan",
+            "UNRESOLVED_OR_GATED",
+            "thai_am",
+            "tham_lang"
+          ],
+          "bac-phai-phi-tinh-18-star-ref": [
+            "pha_quan",
+            "cu_mon",
+            "thai_am",
+            "tham_lang"
+          ]
+        }
+      },
+      "folkUnattestedCatalogCount": 9,
+      "liveUnattestedAuditCount": 1
+    },
+    "C03_adversarialMappingAndFailClosed": {
+      "status": "PASS",
+      "khamThienCanhUnresolvedEdgesCount": 3,
+      "mixedStemReasonCode": "CHART_BIRTH_STEM_MISMATCH",
+      "unknownProfileReasonCode": "MISSING_OR_UNKNOWN_EXPLICIT_TU_HOA_PROFILE",
+      "forgedPinReasonCode": "B3_PINNED_PROFILE_TAMPERED"
+    },
+    "C04_wanli1607HistoricalComparison": {
+      "status": "PASS",
+      "totalRecords": 44,
+      "dispositionCounts": {
+        "VERIFIED_EQUIVALENT": 0,
+        "CONDITIONAL_EQUIVALENCE": 6,
+        "SCHOOL_SPECIFIC": 0,
+        "NAME_COLLISION": 10,
+        "PLACEMENT_CONFLICT": 23,
+        "PALACE_SCOPE_CONFLICT": 5,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "wanli1607PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1",
+      "giap1984MatchingBlockedCount": 4
+    },
+    "C05_aliasAndNameCollisions": {
+      "status": "PASS",
+      "engineSpellingAliasesCount": 3,
+      "catalogSlugCollisions": [
+        {
+          "slug": "quan_phu",
+          "stars": [
+            {
+              "starId": "quan_phu_f9",
+              "displayName": "Quan Phù"
+            },
+            {
+              "starId": "quan_phu_1ee7",
+              "displayName": "Quan Phủ"
+            }
+          ]
+        }
+      ],
+      "wanli1607FiveRequiredCollisions": [
+        {
+          "starId": "thien_khong",
+          "cell": "thien_khong:tat_ach",
+          "disposition": "PLACEMENT_CONFLICT"
+        },
+        {
+          "starId": "thien_phuc",
+          "cell": "thien_phuc:dien_trach",
+          "disposition": "NAME_COLLISION"
+        },
+        {
+          "starId": "thien_tho",
+          "cell": "thien_tho:dien_trach",
+          "disposition": "PLACEMENT_CONFLICT"
+        },
+        {
+          "starId": "thien_quy",
+          "cell": "thien_quy:no_boc",
+          "disposition": "NAME_COLLISION"
+        },
+        {
+          "starId": "hong_loan",
+          "cell": "hong_loan:no_boc",
+          "disposition": "PLACEMENT_CONFLICT"
+        }
+      ],
+      "additional997Collisions": [
+        {
+          "names": [
+            "直符 (truc_phu, Thái Tuế+11)",
+            "Quan Phủ (quan_phu_1ee7, Thái Tuế+4)"
+          ],
+          "equivalent": false,
+          "ref": "W23-B04-DRAFT-10"
+        },
+        {
+          "names": [
+            "劫殺 (kiep_sat)",
+            "地劫 (dia_kiep)"
+          ],
+          "equivalent": false,
+          "ref": "W23-B04-DRAFT-03"
+        }
+      ]
+    },
+    "C06_schoolOrderingDedupAnd1001Counterexamples": {
+      "status": "PASS",
+      "multiPlateSchoolOrder": [
+        "NAM_PHAI",
+        "TRUNG_CHAU",
+        "BAC_PHAI",
+        "KHAM_THIEN"
+      ],
+      "combo09TyHourSamples": [
+        {
+          "year": 1984,
+          "hour": 0,
+          "menhBranch": 7,
+          "diaKhongPalaceId": "12",
+          "diaKiepPalaceId": "12"
+        },
+        {
+          "year": 1990,
+          "hour": 0,
+          "menhBranch": 7,
+          "diaKhongPalaceId": "12",
+          "diaKiepPalaceId": "12"
+        }
+      ],
+      "combo22NonNatalD3Status": "UNRESOLVED"
+    }
+  },
+  "workstreamD_phiTinhAndTemporalExecution": {
+    "D01_graph48EdgesUniqueness": {
+      "status": "PASS",
+      "profilesChecked": [
+        {
+          "profileId": "iztro-nanpai-2f00e2ab",
+          "edgeCount": 48,
+          "resolved": 48,
+          "unresolved": 0
+        },
+        {
+          "profileId": "quanshu-ming-w1-ai",
+          "edgeCount": 48,
+          "resolved": 48,
+          "unresolved": 0
+        },
+        {
+          "profileId": "t1-tan-bien-8-23",
+          "edgeCount": 48,
+          "resolved": 48,
+          "unresolved": 0
+        },
+        {
+          "profileId": "bac-phai-kham-thien-18-star",
+          "edgeCount": 48,
+          "resolved": 23,
+          "unresolved": 25
+        }
+      ]
+    },
+    "D02_laiNhan120States": {
+      "status": "PASS",
+      "totalStates": 120,
+      "excludedTySuuCount": 0,
+      "selfOriginCount": 10,
+      "tanMenhDanBranchId": 4,
+      "nhamMenhDanBranchId": 3
+    },
+    "D03_tuHoaLyTamHuongTam": {
+      "status": "PASS",
+      "canhLyTamCount": 5,
+      "canhHuongTamCount": 2,
+      "toanThuAndVnTamHopPeriodTuHoa": "ZERO_DAI_HAN_AND_LUU_NIEN_TU_HOA"
+    },
+    "D04_songLocSongKyTwoStratum": {
+      "status": "PASS",
+      "classicalAndMultiPlateKeptSeparate": true,
+      "duplicatePathCount": 0,
+      "stratum2TemporalActivation": "BLOCKED_UNADOPTED"
+    },
+    "D05_kyChuyenKyTraversal": {
+      "status": "PASS",
+      "defaultMaxHops": 12,
+      "caller1HopMaxHops": 1,
+      "incompleteTermination": "TERMINATED_UNRESOLVED_EDGE",
+      "invalidMaxHopsZeroReason": "INVALID_MAX_HOPS",
+      "unknownOptionReason": "INVALID_OPTIONS"
+    },
+    "D06_plateIsolationAndDefaultOff": {
+      "status": "PASS",
+      "defaultPreviewOk": true,
+      "multiPlateNetting": false
+    },
+    "D07_wpq01To08Contracts": {
+      "status": "PASS",
+      "totalPredicates": 8,
+      "statusCounts": {
+        "PARTIAL_PRIVATE_GATED": 3,
+        "PRIVATE_GATED": 4,
+        "IMPLEMENTED_PRIVATE_INERT": 1
+      },
+      "sample1990Age16": {
+        "nominalAge": 16,
+        "quanshuBranch": "Thìn",
+        "modernBranch": "Mão"
+      }
+    },
+    "D08_dauQuanAndLeapBoundaries": {
+      "status": "PASS",
+      "y2023Apr04Day14Dv1": "BLOCKED",
+      "y2023Apr05Day15Dv1": "SUPPORTED_WITH_CONVENTION",
+      "y2023Apr06Day16Dv1": "SUPPORTED_WITH_CONVENTION",
+      "y1995Oct03Leap08Day10Dv1": "BLOCKED"
+    },
+    "D09_uncertainAndInvalidBoundaries": {
+      "status": "PASS",
+      "uncertain2117Reason": "LUNAR_YEAR_BOUNDARY_UNCERTAIN",
+      "uncertainDateCountInTable": 4,
+      "unknownHourBlocked": true,
+      "preBirthReason": "VIEW_DATE_BEFORE_NATAL_YEAR",
+      "preDaiVanStatus": "NOT_APPLIED",
+      "tet2026Transition": {
+        "feb16LunarYear": 2025,
+        "feb17LunarYear": 2026
+      },
+      "invalidPeriodReason": "INVALID_NOMINAL_AGE"
+    },
+    "D10_temporalPredicates997And1001": {
+      "status": "PASS",
+      "operatorExported": "evaluateWave25TemporalTransitBoundaries",
+      "mau2024ChenThienLaFired": true,
+      "mau2024ChenThienLaD7Status": "BLOCKED_UNADOPTED",
+      "age30HardCutoffAdopted": false,
+      "unsupportedForAnti2Clarification": [
+        "T1 annual Truc Phu (直符) vs Quan Phu (官符) transit formula and T1 s10.2/s10.3 conditional rules (#997 Draft-10)",
+        "Limit-transit Kiep Sat (運限逢劫殺) & kiep_sat vs dia_kiep disambiguation scope (#997 Draft-03)",
+        "Annual Thien Ma + Khong Vong + Tuyet/Tu Tràng Sinh transit synthesis (#997 Draft-02)",
+        "Limit Tang Mon + Dieu Khach + Cu Mon Hoa Ky + Quan Phu Yun-Shen-Ming-Xian operator (#997 Drafts-08/09)",
+        "Mệnh-Thân age-30 handover vs Quán Thư joint reading boundary (#1001 D03/D06)",
+        "Toàn Thư 10-stem Lưu Lộc table (U08) and Đồng Hạn childhood limit scope (#989 WPQ-01/WPQ-05)"
+      ]
+    },
+    "P2_hostileOptionsAndCacheHardening": {
+      "status": "PASS",
+      "checks": {
+        "folkNullOptionsBlocked": true,
+        "folkUnknownOptionBlocked": true,
+        "cyclesUnknownOptionBlocked": true,
+        "crossSchoolUnknownOptionBlocked": true,
+        "palaceStemsUnknownOptionBlocked": true
+      }
+    }
+  },
+  "anti2ClarificationItems": [
+    "T1 annual Truc Phu (直符) vs Quan Phu (官符) transit formula and T1 s10.2/s10.3 conditional rules (#997 Draft-10)",
+    "Limit-transit Kiep Sat (運限逢劫殺) & kiep_sat vs dia_kiep disambiguation scope (#997 Draft-03)",
+    "Annual Thien Ma + Khong Vong + Tuyet/Tu Tràng Sinh transit synthesis (#997 Draft-02)",
+    "Limit Tang Mon + Dieu Khach + Cu Mon Hoa Ky + Quan Phu Yun-Shen-Ming-Xian operator (#997 Drafts-08/09)",
+    "Mệnh-Thân age-30 handover vs Quán Thư joint reading boundary (#1001 D03/D06)",
+    "Toàn Thư 10-stem Lưu Lộc table (U08) and Đồng Hạn childhood limit scope (#989 WPQ-01/WPQ-05)"
+  ],
+  "artifactSha256": "78e9aa2654755ff0667a3f8b076498e3484a10f048be977b99daa13a9d7b56a2"
+}

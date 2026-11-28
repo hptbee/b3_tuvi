@@ -20,6 +20,7 @@ import {
     createTemporalEvalContext,
     evaluateDaiVanAndTrangSinhProfileWithContext,
     evaluateTieuVanAndLuuTinhOverlayWithContext,
+    getContextNatalRecord,
     opposite17,
 } from './temporalAndThreePlate.js';
 import { EXTENDED_TU_HOA_PROFILES } from './crossSchoolTuHoaMatrixExt.js';
@@ -245,7 +246,7 @@ function scanForUnsafeOrSpoofKeys(rawValue, maxDepth = 12) {
     return { ok: true, spoofKeys: [] };
 }
 
-function extractBirthInputAndChart(rawChart) {
+function extractBirthInputAndChart(rawChart, ctxHandle = undefined) {
     if (rawChart === null || rawChart === undefined || typeof rawChart !== 'object') {
         return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
     }
@@ -277,6 +278,19 @@ function extractBirthInputAndChart(rawChart) {
             hour: data.input.hour,
             gender: data.input.gender,
         };
+        let dataDigest;
+        try {
+            dataDigest = chartDigest(data);
+        } catch {
+            return { ok: false, reasonCode: 'INVALID_CHART_SNAPSHOT' };
+        }
+        const cached = getContextNatalRecord(birthInput, ctxHandle);
+        if (cached) {
+            if (cached.digest !== dataDigest) {
+                return { ok: false, reasonCode: 'CHART_INPUT_MISMATCH' };
+            }
+            return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
+        }
         let chart;
         try {
             chart = castLocalChart(birthInput)?.normalizedChart;
@@ -288,13 +302,14 @@ function extractBirthInputAndChart(rawChart) {
             return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
         }
         try {
-            if (chartDigest(data) !== chartDigest(chart)) {
+            const recastDigest = chartDigest(chart);
+            if (dataDigest !== recastDigest) {
                 return { ok: false, reasonCode: 'CHART_INPUT_MISMATCH' };
             }
+            return { ok: true, chart, birthInput, digest: recastDigest };
         } catch {
             return { ok: false, reasonCode: 'INVALID_CHART_SNAPSHOT' };
         }
-        return { ok: true, chart, birthInput };
     }
 
     // Case 2: Caller passed a birth input `{ day, month, year, hour, gender }`.
@@ -312,6 +327,10 @@ function extractBirthInputAndChart(rawChart) {
             hour: data.hour,
             gender: data.gender,
         };
+        const cached = getContextNatalRecord(birthInput, ctxHandle);
+        if (cached) {
+            return { ok: true, chart: cached.chart, birthInput: cached.input, digest: cached.digest };
+        }
         let cast;
         try {
             cast = castLocalChart(birthInput);
@@ -325,7 +344,7 @@ function extractBirthInputAndChart(rawChart) {
         if (chart.calendar?.certainty !== 'COMPUTED' || chart.calendar?.lunarYearUncertain === true) {
             return { ok: false, reasonCode: 'NATAL_CALENDAR_UNCERTAIN' };
         }
-        return { ok: true, chart, birthInput };
+        return { ok: true, chart, birthInput, digest: chartDigest(chart) };
     }
 
     return { ok: false, reasonCode: 'INVALID_CHART_INPUT' };
@@ -905,7 +924,7 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         });
     }
 
-    const chartRes = extractBirthInputAndChart(rawChart);
+    const chartRes = extractBirthInputAndChart(rawChart, ctxHandle);
     if (!chartRes.ok) {
         return buildBlockedResult(chartRes.reasonCode, {
             ...(chartRes.spoofKeys?.length ? { rejectedSpoofKeys: chartRes.spoofKeys } : {}),
@@ -919,7 +938,7 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         });
     }
 
-    const { chart, birthInput } = chartRes;
+    const { chart, birthInput, digest } = chartRes;
     const { viewDate, nominalAge: explicitNominalAge } = tempRes.value;
     const { phiTinhMode } = optRes.value;
 
@@ -934,7 +953,7 @@ export function evaluateMultiPlatePhiTinhInteractionsWithContext(
         ?? createTemporalEvalContext({
             input: birthInput,
             chart,
-            digest: chartDigest(chart),
+            digest,
             viewDate,
         });
 
