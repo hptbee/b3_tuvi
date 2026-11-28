@@ -1525,15 +1525,13 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
             typeof sources !== 'object' ||
             types.isProxy(sources) ||
             Array.isArray(sources) ||
+            !types.isMap(sources) ||
+            Object.getPrototypeOf(sources) !== Map.prototype ||
             hasHostileOwnProps(sources, { allowNonPlainProto: true })
         ) {
             return batchFailure('INVALID_OPTIONS', null);
         }
-        const proto = Object.getPrototypeOf(sources);
-        if (!proto || proto === Object.prototype || types.isProxy(proto)) {
-            return batchFailure('INVALID_OPTIONS', null);
-        }
-        const getDesc = Object.getOwnPropertyDescriptor(proto, 'get');
+        const getDesc = Object.getOwnPropertyDescriptor(Map.prototype, 'get');
         if (!getDesc || typeof getDesc.value !== 'function') {
             return batchFailure('INVALID_OPTIONS', null);
         }
@@ -2291,18 +2289,35 @@ function buildThanhPhaBienEnvelope({
 export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedHandle, options = {}) {
     const extractGatesFromRawDef = (rawDef) => {
         const gSet = new Set();
+        const seen = new WeakSet();
+        let visitedNodes = 0;
         const visit = (n) => {
-            if (!n || typeof n !== 'object' || Array.isArray(n)) return;
-            for (const g of mapBlockedCodeToGateIds(n.op)) gSet.add(g);
-            if (Array.isArray(n.items)) n.items.forEach(visit);
-            if (n.item) visit(n.item);
-            if (n.starCondition) visit(n.starCondition);
+            if (!n || typeof n !== 'object' || Array.isArray(n) || hasHostileOwnProps(n)) return;
+            if (seen.has(n) || ++visitedNodes > 512) return;
+            seen.add(n);
+            const opProp = safeProp(n, 'op');
+            if (opProp.ok && opProp.present) {
+                for (const g of mapBlockedCodeToGateIds(opProp.value)) gSet.add(g);
+            }
+            const itemsProp = safeProp(n, 'items');
+            if (itemsProp.ok && isSafeDenseArray(itemsProp.value, 64)) {
+                itemsProp.value.forEach(visit);
+            }
+            const itemProp = safeProp(n, 'item');
+            if (itemProp.ok && itemProp.present) visit(itemProp.value);
+            const starCondProp = safeProp(n, 'starCondition');
+            if (starCondProp.ok && starCondProp.present) visit(starCondProp.value);
         };
-        if (rawDef && typeof rawDef === 'object' && !types.isProxy(rawDef) && Array.isArray(rawDef.readings)) {
-            for (const r of rawDef.readings) {
-                if (r && typeof r === 'object') {
-                    visit(r.condition);
-                    visit(r.exclusion);
+        if (rawDef && typeof rawDef === 'object' && !Array.isArray(rawDef) && !hasHostileOwnProps(rawDef)) {
+            const readingsProp = safeProp(rawDef, 'readings');
+            if (readingsProp.ok && isSafeDenseArray(readingsProp.value, 64)) {
+                for (const r of readingsProp.value) {
+                    if (r && typeof r === 'object' && !Array.isArray(r) && !hasHostileOwnProps(r)) {
+                        const condProp = safeProp(r, 'condition');
+                        const exclProp = safeProp(r, 'exclusion');
+                        if (condProp.ok && condProp.present) visit(condProp.value);
+                        if (exclProp.ok && exclProp.present) visit(exclProp.value);
+                    }
                 }
             }
         }
@@ -2401,7 +2416,12 @@ export function evaluateFormationThanhPhaBienV3Ext(definitionIdOrSpec, preparedH
     const baseEval = evaluateFormationV3Ext(resolvedDefInput, preparedHandle, options);
     if (!baseEval || baseEval.status === 'NOT_EVALUABLE') {
         const rc = baseEval?.reasonCodes?.[0] ?? 'NOT_EVALUABLE';
-        return failClosedEnvelope(baseEval?.definitionId ?? 'UNKNOWN', baseEval?.formationId ?? null, rc, resolvedDefInput);
+        return failClosedEnvelope(
+            baseEval?.definitionId ?? 'UNKNOWN',
+            baseEval?.formationId ?? null,
+            rc,
+            rc === 'DEFINITION_INVALID' ? null : resolvedDefInput,
+        );
     }
 
     const schoolPropTpb = options ? safeProp(options, 'schoolProfileId') : { ok: true, value: undefined };

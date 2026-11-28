@@ -442,3 +442,90 @@ test('B01, B05-B14: 24-gap executable-vs-wrapper matrix, combo_10 NIGHT 1975-03-
     assert.equal(isolation.passed, true);
     assert.equal(WAVE24_GAP_RECONCILIATION_MATRIX_24.length, 24);
 });
+
+test('PR #1009 reviewer regressions (P1 sources Map slot, P2 TPB extractGatesFromRawDef getter, P2 combo_01/09 unknown profile U)', () => {
+    const w22 = castWitnessChart({ year: 1975, month: 3, day: 14, hour: 22, gender: 1 });
+    const probeToken = createInertSpecProbeToken({ d3TuHoaActive: true, d1BrightnessActive: true, sp01MarkerActive: true });
+
+    // P1: non-Map / fake-proto `sources` rejected fail-closed before calling .get()
+    let fakeGetHits = 0;
+    const fakeMapProto = Object.create(Map.prototype);
+    const fakeProtoWithGet = Object.create({
+        get() {
+            fakeGetHits += 1;
+            return undefined;
+        },
+    });
+    class SubMap extends Map {}
+    const subMapInst = new SubMap();
+
+    for (const badSources of [fakeMapProto, fakeProtoWithGet, subMapInst]) {
+        const res = evaluateFormationBatchV3Ext(['FD-01'], w22.handle, { sources: badSources });
+        assert.equal(res.valid, false);
+        assert.equal(res.errors[0].code, 'INVALID_OPTIONS');
+    }
+    assert.equal(fakeGetHits, 0);
+
+    // P2: evaluateFormationThanhPhaBienV3Ext failClosedEnvelope / extractGatesFromRawDef never executes getters
+    let draftTrapHits = 0;
+    const hostileDraft = { definitionId: 'HOSTILE-DRAFT', formationId: 'combo_22' };
+    Object.defineProperty(hostileDraft, 'readings', {
+        enumerable: true,
+        get() {
+            draftTrapHits += 1;
+            return [];
+        },
+    });
+    const tpbDraftOut = evaluateFormationThanhPhaBienV3Ext(
+        { v3ExecutableProbe: { v3DraftDefinition: hostileDraft } },
+        w22.handle
+    );
+    assert.equal(tpbDraftOut.compositeState, 'UNRESOLVED');
+    assert.equal(draftTrapHits, 0);
+
+    const hostileCond = {};
+    Object.defineProperty(hostileCond, 'op', {
+        enumerable: true,
+        get() {
+            draftTrapHits += 1;
+            return 'tu_hoa_on_star';
+        },
+    });
+    const tpbCondOut = evaluateFormationThanhPhaBienV3Ext(
+        {
+            v3ExecutableProbe: {
+                v3DraftDefinition: {
+                    definitionId: 'HOSTILE-COND',
+                    formationId: 'combo_22',
+                    readings: [{ readingId: 'R1', condition: hostileCond }],
+                },
+            },
+        },
+        w22.handle
+    );
+    assert.equal(tpbCondOut.compositeState, 'UNRESOLVED');
+    assert.equal(draftTrapHits, 0);
+
+    // P2: unknown tuHoaProfileId propagates U (TU_HOA_PROFILE_UNKNOWN) via kleeneOr in combo_01 and combo_09
+    const w01Rst = castChartOnly({ year: 1974, month: 5, day: 2, hour: 6, gender: 1 });
+    const w01Clean = castChartOnly({ year: 1974, month: 6, day: 25, hour: 8, gender: 1 });
+    const w09Canh = castChartOnly({ year: 1990, month: 11, day: 15, hour: 22, gender: 1 });
+
+    const c01UnknownRst = evaluateWm22Combo01TuPhu(w01Rst, { probeToken, tuHoaProfileId: 'unknown-profile-id' });
+    assert.equal(c01UnknownRst.state, 'UNRESOLVED');
+    assert.equal(c01UnknownRst.astPhases.restoration, U);
+    assert.ok(c01UnknownRst.reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN'));
+
+    const c01UnknownClean = evaluateWm22Combo01TuPhu(w01Clean, { probeToken, tuHoaProfileId: 'unknown-profile-id' });
+    assert.equal(c01UnknownClean.state, 'UNRESOLVED');
+    assert.equal(c01UnknownClean.astPhases.restoration, U);
+    assert.ok(c01UnknownClean.reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN'));
+
+    const c09Unknown = evaluateWm22Combo09NguyetLangThienMon(w09Canh, {
+        probeToken,
+        boundaryPolicy: 'MAO_THAN_CIVIL',
+        tuHoaProfileId: 'unknown-profile-id',
+    });
+    assert.equal(c09Unknown.state, 'UNRESOLVED');
+    assert.ok(c09Unknown.reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN'));
+});

@@ -1022,15 +1022,23 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
                 d3TuHoaActive: true,
                 tuHoaProfileId: env.options.tuHoaProfileId,
             });
-            const anyTamHoa = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].some(
+            const tamHoaEvals = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].map(
                 (huaId) => evaluateTuHoaOnStarLeaf(
                     { op: 'tu_hoa_on_star', huaId, target: 'menh', at: 'tam_phuong_tu_chinh' },
                     env.v1Handle,
                     {},
                     profGates
-                ).status === M
+                )
             );
-            rstStatus = anyTamHoa ? M : N;
+            rstStatus = kleeneOr(tamHoaEvals.map((r) => r.status));
+            if (rstStatus === U) {
+                for (const ev of tamHoaEvals) {
+                    if (ev.status === U && ev.reasonCode) reasonCodes.push(ev.reasonCode);
+                }
+                if (reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN')) {
+                    blockingContracts.push('D3_TU_HOA_PROFILE_UNKNOWN');
+                }
+            }
         } else if (stemName) {
             // Without an explicit tuHoaProfileId, check if restoration relies on a D-3 disputed stem cell
             const matchedUnanimousHua = [];
@@ -1071,7 +1079,7 @@ export function evaluateWm22Combo01TuPhu(rawChart, rawOptions = {}) {
     let state = 'KHONG_THANH_CACH';
     if (!entryHeadMatched) {
         state = 'KHONG_THANH_CACH';
-    } else if (estEval.status === U || brkEval.status === U || (activeBreakers.length > 0 && rstStatus === U) || (estEval.status !== M && rstStatus === U)) {
+    } else if (estEval.status === U || brkEval.status === U || reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN') || (activeBreakers.length > 0 && rstStatus === U) || (estEval.status !== M && rstStatus === U)) {
         state = 'UNRESOLVED';
     } else if (activeBreakers.length > 0 && rescues.length > 0) {
         state = 'CUU_GIAI_RESTORED';
@@ -1710,14 +1718,15 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
                 d3TuHoaActive: true,
                 ...(hasExplicitProfile ? { tuHoaProfileId: env.options.tuHoaProfileId } : {}),
             });
-            const anyTargetTamHoa = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].some(
+            const targetTamHoaEvals = ['hoa_loc', 'hoa_quyen', 'hoa_khoa'].map(
                 (huaId) => evaluateTuHoaOnStarLeaf(
                     { op: 'tu_hoa_on_star', huaId, target: 'menh', at: 'target' },
                     env.v1Handle,
                     {},
                     profGates
-                ).status === M
+                )
             );
+            const targetTamHoaStatus = kleeneOr(targetTamHoaEvals.map((r) => r.status));
             if (!hasExplicitProfile && stemName) {
                 // Check whether Thai Am's auspicious Hoa on Canh/Nham/Quy is disputed across profiles
                 let unanimousOnMoon = false;
@@ -1737,7 +1746,15 @@ export function evaluateWm22Combo09NguyetLangThienMon(rawChart, rawOptions = {})
                     auspiciousHoaTargetStatus = N;
                 }
             } else {
-                auspiciousHoaTargetStatus = anyTargetTamHoa ? M : N;
+                auspiciousHoaTargetStatus = targetTamHoaStatus;
+                if (auspiciousHoaTargetStatus === U) {
+                    for (const ev of targetTamHoaEvals) {
+                        if (ev.status === U && ev.reasonCode) reasonCodes.push(ev.reasonCode);
+                    }
+                    if (reasonCodes.includes('TU_HOA_PROFILE_UNKNOWN')) {
+                        blockingContracts.push('D3_TU_HOA_PROFILE_UNKNOWN');
+                    }
+                }
             }
             if (auspiciousHoaTargetStatus === M) {
                 rescues.push('RSC_STEM_TAM_HOA_AT_HOI');
