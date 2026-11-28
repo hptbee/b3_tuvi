@@ -2,6 +2,7 @@ import { useState } from 'react';
 import CalculationTrace from './CalculationTrace';
 import MetricMeaning from './MetricMeaning';
 import { unavailableMetricMessage } from './metricAvailability';
+import usePrintDisclosures from './usePrintDisclosures';
 
 const STATES = { present: 'Đủ 3 số', partial: 'Có một phần', absent: 'Không có số nào' };
 const PRESENCE = { both: 'Có trong ngày sinh và tên', birth: 'Chỉ có trong ngày sinh', name: 'Chỉ có trong tên', neither: 'Không có trong ngày sinh lẫn tên' };
@@ -22,6 +23,7 @@ const closedYears = periods => periods.reduce((sum, period) => sum + (period.end
 const trackGrow = (period, total) => (period.endAgeInclusive === null ? Math.max(1, total * 0.22) : period.endAgeInclusive - period.startAgeInclusive + 1);
 
 export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart, cycles, pinnacles, metrics, indicators, onViewDate, includeName = false }) {
+  const printAnchor = usePrintDisclosures();
   const [lineId, setLineId] = useState(null);
   const [selection, setSelection] = useState(null);
   const [selectionDate, setSelectionDate] = useState(pinnacles.asOf);
@@ -46,7 +48,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
     p4: ['Đỉnh 4', pinnacles.periods[3].pinnacle.value, 'Tháng + năm']
   };
 
-  return <div className="num-advanced">
+  return <div className="num-advanced" ref={printAnchor}>
     <section className="num-chapter" id="bieu-do-ngay-sinh" aria-labelledby="num-grid-heading">
       <div className="section-kicker">NHỮNG CHỮ SỐ TRONG NGÀY SINH</div><h2 id="num-grid-heading">Biểu đồ ngày sinh</h2>
       <p>Mỗi ô cho biết số lần một chữ số xuất hiện. Ô không có số chỉ mô tả ngày sinh, không phải đánh giá năng lực của bạn. Số lặp chỉ là số lần đếm được.</p>
