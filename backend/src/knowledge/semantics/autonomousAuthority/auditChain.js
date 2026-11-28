@@ -9,6 +9,7 @@ export function verifyAuditReceiptBytes(files, expectedDelegationId = null) {
     const genesis = '0'.repeat(64);
     const byDigest = new Map();
     const byPredecessor = new Map();
+    let observedDelegationId = null;
     for (const { name: file, bytes } of files) {
         try {
             const parsed = JSON.parse(bytes.toString('utf8'));
@@ -19,11 +20,18 @@ export function verifyAuditReceiptBytes(files, expectedDelegationId = null) {
             const entry = { file, parsed };
             entries.push(entry);
             if (parsed.schema !== AUTONOMOUS_AUDIT_RECEIPT_SCHEMA) problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
-            if (expectedDelegationId !== null &&
-                (typeof expectedDelegationId !== 'string' || !expectedDelegationId.trim() ||
-                 typeof parsed.delegationId !== 'string' || !parsed.delegationId.trim() ||
-                 parsed.delegationId !== expectedDelegationId)) {
-                problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${expectedDelegationId}:actual=${String(parsed.delegationId)}`);
+            if (expectedDelegationId !== null) {
+                if (typeof expectedDelegationId !== 'string' || !expectedDelegationId.trim() ||
+                    typeof parsed.delegationId !== 'string' || !parsed.delegationId.trim() ||
+                    parsed.delegationId !== expectedDelegationId) {
+                    problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${expectedDelegationId}:actual=${String(parsed.delegationId)}`);
+                }
+            } else if (typeof parsed.delegationId !== 'string' || !parsed.delegationId.trim()) {
+                problems.push(`INVALID_AUDIT_SCHEMA:${file}`);
+            } else if (observedDelegationId === null) {
+                observedDelegationId = parsed.delegationId;
+            } else if (parsed.delegationId !== observedDelegationId) {
+                problems.push(`CROSS_DELEGATION_AUDIT_REPLAY:${file}:expected=${observedDelegationId}:actual=${String(parsed.delegationId)}`);
             }
             const { receiptDigest: recorded, ...payload } = parsed;
             if (typeof recorded !== 'string' || !SHA256_RE.test(recorded) || recorded !== canonicalDigest(payload)) {

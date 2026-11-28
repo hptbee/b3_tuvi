@@ -440,18 +440,20 @@ export function buildAppendOnlyAuditArtifact({
         const auditDirPath = dirname(absFile);
         const lockPath = resolve(auditDirPath, '.audit-chain.lock');
         let lockFd;
+        let lockAcquired = false;
         try {
-            lockFd = openSync(lockPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
-            writeFileSync(lockFd, `${process.pid}\n`, 'utf8');
-        } catch (err) {
-            if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_LOCK_CONTENTION');
-            throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
-        } finally {
-            if (lockFd !== undefined) {
-                try { closeSync(lockFd); } catch {}
+            try {
+                lockFd = openSync(lockPath, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW ?? 0), 0o600);
+                lockAcquired = true;
+                writeFileSync(lockFd, `${process.pid}\n`, 'utf8');
+            } catch (err) {
+                if (err?.code === 'EEXIST') throw new Error('AUDIT_WRITE_LOCK_CONTENTION');
+                throw new Error('AUDIT_WRITE_IO_FAILED: reconciliation required');
+            } finally {
+                if (lockFd !== undefined) {
+                    try { closeSync(lockFd); } catch {}
+                }
             }
-        }
-        try {
             const names = readdirSync(auditDirPath).filter((name) => name.endsWith('.audit.v1.json'));
             assertAuditCapacity(names.length, 0, Buffer.byteLength(serialized));
             let existingBytes = 0;
@@ -517,7 +519,9 @@ export function buildAppendOnlyAuditArtifact({
                 }
             }
         } finally {
-            try { unlinkSync(lockPath); } catch {}
+            if (lockAcquired) {
+                try { unlinkSync(lockPath); } catch {}
+            }
         }
     }
 
