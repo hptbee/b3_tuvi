@@ -542,3 +542,18 @@ test('retained cycle exports and print keep the completed snapshot through failu
     await expect(page.locator('#num-day')).toHaveValue('16');
   } finally { release.resolve(); }
 });
+
+test('file import has one visible keyboard stop and still opens the chooser', async ({ page }) => {
+  await page.goto('/than-so-hoc');
+  const button = page.getByRole('button', { name: 'Nhập JSON', exact: true });
+  const input = page.getByLabel('Chọn tệp JSON đã xuất');
+  await button.focus();
+  await page.keyboard.press('Tab');
+  await expect(input).not.toBeFocused();
+  const choosing = page.waitForEvent('filechooser');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  const chooser = await choosing;
+  await chooser.setFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('not json') });
+  await expect(page.getByRole('alert')).toBeVisible();
+});

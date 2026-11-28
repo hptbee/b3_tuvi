@@ -217,7 +217,7 @@ export default function NumerologyPage() {
         </form>
         <div className="num-actions">
           <button type="button" onClick={() => fileInput.current?.click()}>Nhập JSON</button>
-          <input ref={fileInput} className="num-file-input" type="file" accept="application/json,.json" aria-label="Chọn tệp JSON đã xuất" onChange={onImport} />
+          <input ref={fileInput} className="num-file-input" tabIndex={-1} type="file" accept="application/json,.json" aria-label="Chọn tệp JSON đã xuất" onChange={onImport} />
         </div>
         {importError && <p className="num-field-error" role="alert">{importError}</p>}
       </section>
