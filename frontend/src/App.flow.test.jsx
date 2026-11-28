@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -25,8 +25,8 @@ function fillDate(day, month, year) {
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Tháng' }), { target: { value: month } });
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Năm' }), { target: { value: year } });
 }
-beforeEach(() => vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) })));
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+beforeEach(() => { vi.spyOn(window, 'scrollTo').mockImplementation(() => {}); vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) })); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('birth input and result flow', () => {
   it.each(['/', '/la-so'])('starts with empty birth fields and rejects an untouched submission on %s', async path => {
@@ -267,4 +267,58 @@ describe('birth input and result flow', () => {
     await user.click(screen.getByRole('link', { name: 'Tử Vi' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
+});
+
+
+describe('page navigation focus', () => {
+  function NavigationProbe() {
+    const navigate = useNavigate();
+    return <><button onClick={() => navigate(-1)}>Test back</button><button onClick={() => navigate('/tai-lieu#sources')}>Test hash destination</button><button onClick={() => navigate('?view=other')}>Test query</button></>;
+  }
+  it('focuses and scrolls to the new page on a push, while Back, query and hash navigation retain their own behavior', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    render(<MemoryRouter initialEntries={['/kien-thuc']}><NavigationProbe /><App /></MemoryRouter>);
+    try {
+      expect(screen.getByRole('heading', { name: 'Hiểu cách đọc kết quả' })).not.toHaveFocus();
+      await userEvent.click(screen.getByRole('link', { name: /Xem nguồn để đối chiếu/ }));
+      expect(screen.getByRole('heading', { name: 'Nguồn để đối chiếu' })).toHaveFocus();
+      expect(scroll).toHaveBeenCalledTimes(1);
+      await userEvent.click(screen.getByRole('button', { name: 'Test query' }));
+      expect(scroll).toHaveBeenCalledTimes(1);
+      await userEvent.click(screen.getByRole('button', { name: 'Test back' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Test back' }));
+      expect(screen.getByRole('heading', { name: 'Hiểu cách đọc kết quả' })).toBeVisible();
+      expect(scroll).toHaveBeenCalledTimes(1);
+      await userEvent.click(screen.getByRole('button', { name: 'Test hash destination' }));
+      expect(scroll).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('heading', { name: 'Nguồn để đối chiếu' })).not.toHaveFocus();
+    } finally { scroll.mockRestore(); }
+  });
+  it('focuses a ready chart after navigation if the user remains on its heading', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    let resolve;
+    fetch.mockImplementationOnce(() => new Promise(r => { resolve = r; }));
+    try {
+      start('/'); fillDate(1, 1, 1990); fillBirthOptions();
+      await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+      expect(screen.getByRole('heading', { name: 'Lá số của bạn' })).toHaveFocus();
+      resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) });
+      expect(await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' })).toHaveFocus();
+    } finally { scroll.mockRestore(); }
+  });
+  it('does not steal focus if the user navigates elsewhere before the chart arrives', async () => {
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    let resolve;
+    fetch.mockImplementationOnce(() => new Promise(r => { resolve = r; }));
+    try {
+      start('/'); fillDate(1, 1, 1990); fillBirthOptions();
+      await userEvent.click(screen.getByRole('button', { name: /Lập Lá Số/ }));
+      const nav = screen.getByRole('link', { name: 'Kiến thức' });
+      nav.focus();
+      resolve({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) });
+      await screen.findByRole('heading', { name: 'Lá số đã sẵn sàng' });
+      expect(nav).toHaveFocus();
+    } finally { scroll.mockRestore(); }
+  });
+
 });

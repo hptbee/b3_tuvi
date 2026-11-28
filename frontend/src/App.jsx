@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Routes, Route, Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Routes, Route, Link, NavLink, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom';
 import './App.css';
 import './Landing.css';
 import './TuViExperience.css';
@@ -57,11 +57,25 @@ function App() {
   const requestError = useRef(null);
   const resultHeading = useRef(null);
   const birthDetails = useRef(null);
+  const routeHeading = useRef(null);
   const editingBirthDetails = () => birthDetails.current?.contains(document.activeElement) && !document.activeElement.matches('button[type=submit]');
-  const canFocusResult = () => document.activeElement === document.body || document.activeElement?.matches('button[type=submit]');
+  const canFocusResult = () => document.activeElement === document.body || document.activeElement === routeHeading.current || document.activeElement?.matches('button[type=submit]');
   const focusedRequest = useRef('');
   const navigate = useNavigate();
   const location = useLocation();
+  const navigationType = useNavigationType();
+  const previousPath = useRef(location.pathname);
+  useLayoutEffect(() => {
+    const changed = previousPath.current !== location.pathname;
+    previousPath.current = location.pathname;
+    if (!changed || navigationType !== 'PUSH' || location.hash) return;
+    const heading = document.querySelector('main h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    routeHeading.current = heading;
+    window.scrollTo(0, 0);
+    heading.focus({ preventScroll: true });
+  }, [location.pathname, location.hash, navigationType]);
   const isNumerology = location.pathname === '/than-so-hoc';
   const onChartPage = location.pathname === '/la-so';
   useEffect(() => {
