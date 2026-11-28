@@ -1,0 +1,1895 @@
+{
+  "schema": "b3.supporting-wave25-tier1-submission-manifest/1",
+  "wave": "WAVE_25_LANE4_WORKSTREAMS_D_E",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "governanceDisclaimer": "INERT SUBMISSION MANIFEST & READINESS CONSOLIDATION ONLY. Zero domain contracts adopted, zero V3 units registered or released, zero sources authenticated, zero rights cleared, and zero Owner approvals fabricated.",
+  "inputArtifactPins": {
+    "w24Tier1AndDecisions": {
+      "path": "docs/engineering/release-preparation/supporting-wave24-tier1-and-decisions/wave24-tier1-and-decisions.v1.json",
+      "lfSha256": "57cfbaa34c7f8b09148aa2a26e4128f8f5fddc9635455abd6459fc207094d7fd",
+      "packageSha256": "13f276f9f8cd5bc10d5dbb87c4d1f879f36ccb7d61f81c97d4678ce49ce0e47b"
+    },
+    "w24QualityAndCohorts": {
+      "path": "docs/engineering/release-preparation/supporting-wave24-quality-and-cohorts/wave24-supporting-quality-and-cohorts.v1.json",
+      "lfSha256": "e9e6eab07b059a8598bee9fe5a72ff6d399c68834d449e423c2e52aad6cabad7",
+      "packageSha256": "0b50abb95717421488a0376f84a64bfe486e9ebe41b585f422dcd5a5537171e9"
+    },
+    "w14Tier1StagedBatches": {
+      "path": "docs/engineering/release-preparation/supporting-wave14-tier1-batches/tier1-24-pure-j2-staged-batches.v1.json",
+      "lfSha256": "4751dfc015f1ffaae1b15d267fc90b760b85b86982c33f1c164f22fc3ce8d47a"
+    },
+    "w15PureJ2RemediatedV2": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-pure-j2-editorial-remediated.v2.json",
+      "lfSha256": "1986da184d32d0c3c17a2215d5dc5e677b60d2aa5a25081dea9e3cc506e35ef8",
+      "packageSha256": "17d279b9e90c4e1ea0d51fa66acc2ddf0cee263247fc75144aa99962b5575fb5"
+    },
+    "w15SplitRegimeCandidates": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-tier1-remediation/tier1-split-regime-candidates.v1.json",
+      "lfSha256": "565e249c7cc253f60732ea13c97435830eba92cd4982ac378bceba6a44732b9f",
+      "packageSha256": "c132040610b0ef03df380ecd7994d9b00736922a22dd631e89a67192be762339"
+    },
+    "w15OwnerReadiness": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-authority-readiness/wave15-owner-decision-readiness.v1.json",
+      "lfSha256": "7866c092533ac00b398aefe85e283205214dda016e21548bf660deb92e99ebc6"
+    },
+    "scope003Staged": {
+      "path": "docs/planning/adoption/pending/MDC-SUP-ALL/AUTHORITY_V2.scope-003.staged.json",
+      "lfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb"
+    },
+    "supbrAdoptionStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPBR/SUPBR.adoption.v2.staged.json",
+      "lfSha256": "62b5358e603d099bdc51341598e4b8cfb2d2cf62a94ace38fca8eb662cc1a8cd"
+    },
+    "supsetAdoptionStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPSET/SUPSET.adoption.v2.staged.json",
+      "lfSha256": "56e6a0078d5f94f12409cb9db0ff75e1fd9306f1d89d1458cdac806d505bdebf"
+    },
+    "supgrpAdoptionStaged": {
+      "path": "docs/planning/adoption/pending/MDC-SUPGRP/SUPGRP.adoption.v2.staged.json",
+      "lfSha256": "0af7b70a30d7b50ca8f0abe2c4ee86291ee78b83c25c17e6092e7c5024b8aeee"
+    },
+    "odDelTier1Proposed": {
+      "path": "docs/planning/adoption/pending/AUTONOMOUS-DELEGATION/OD-DEL-TIER1-01.delegation.proposed.json",
+      "lfSha256": "714ca04ffd89ec5a94a1ba03a750f06871b0e8b036f3a51ee178ed6fdfd781a5"
+    },
+    "ownerDecisionQueue": {
+      "path": "docs/planning/adoption/pending/owner-decision-queue.v1.json",
+      "lfSha256": "ecc0123638c7277db0067b3363fea6e1b9fcc57baa666a8c9981a1aeab2e77d0"
+    },
+    "thatSatRevisions32Candidate": {
+      "path": "docs/engineering/release-preparation/chinhtinh-wave15-that-sat-19/that-sat-19-revisions-32-candidate.v1.json",
+      "lfSha256": "20e3b2853f343b3864a979fcffd93c197a7603482b4f7c9cad8e73d5439f0e8e"
+    },
+    "thatSatIsolatedHandoff": {
+      "path": "docs/engineering/release-preparation/chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json",
+      "lfSha256": "b5e930e402919e5b8c0fea947d2df87505f459a5fe6325bcd0c993ed948aa158"
+    },
+    "v3Release": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+    }
+  },
+  "authorityBaseline": {
+    "v1Base": "57eee2073cd44fc8c19cfb8aad15f92f2804af3f",
+    "v2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "reviewedCommits": {
+      "MDC-SUPBR/1": {
+        "pr": 682,
+        "commit": "e0eb34cb597f4ebbaefdf042d1522f90fb807e3e"
+      },
+      "MDC-SUPSET/1": {
+        "pr": 728,
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56"
+      },
+      "MDC-SUPGRP/1": {
+        "pr": 728,
+        "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56"
+      },
+      "PR_928_WAVE15_TIER1_REMEDIATION": {
+        "pr": 928,
+        "commit": "fa540f9b03fe6de5c1620ae3f8e876bb2c767c62"
+      }
+    },
+    "reviewedCommitAncestry": {
+      "authorityV2GenesisIntroCommit": "c0597bb5cce6f3b4891734e206d194d708810940",
+      "authorityV2GenesisMainMergeCommit": "8bb26890320da7fd7cf233428b1127339a704995",
+      "verifiedAgainstLiveV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+      "verifiedAgainstCurrentMainHead": "9c8bb9b14b79d2c9b988870e53ffe298eb4a8def",
+      "earliestValidReviewedCommits": {
+        "MDC-SUPBR/1": {
+          "commit": "e0eb34cb597f4ebbaefdf042d1522f90fb807e3e",
+          "pr": 682,
+          "ancestorOfLiveV2Base": true,
+          "ancestorOf289fc22d": true,
+          "ancestorOf9c8bb9b1": true,
+          "contractAndSpecMatchPinnedSha256": true
+        },
+        "MDC-SUPSET/1": {
+          "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+          "pr": 728,
+          "ancestorOfLiveV2Base": true,
+          "ancestorOf289fc22d": true,
+          "ancestorOf9c8bb9b1": true,
+          "contractAndSpecMatchPinnedSha256": true,
+          "rejectedEarlierCommitsMissingSpec": [
+            "6253baabb97262203b8827616408f07e3106f593",
+            "8177c6b280c983307c1eff0d4ce5f808a95d68d3"
+          ]
+        },
+        "MDC-SUPGRP/1": {
+          "commit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+          "pr": 728,
+          "ancestorOfLiveV2Base": true,
+          "ancestorOf289fc22d": true,
+          "ancestorOf9c8bb9b1": true,
+          "contractAndSpecMatchPinnedSha256": true,
+          "rejectedEarlierCommitsMissingSpec": [
+            "0d8381b7f4bc45d42e38b1034f4b6fd9113e29d8"
+          ]
+        }
+      }
+    },
+    "stagedScope003LfSha256": "ac518d973767f01ee317d10917010ecbdcc72ea32e78d7ccb92f80ee1d34bdfb",
+    "delegationStatus": "PROPOSED_NOT_OWNER_APPROVED",
+    "liveAutonomousExecutionStatus": "LIVE_PRODUCTION_EXECUTION_TEMPORARILY_UNAVAILABLE",
+    "manualReviewedPrPathAvailableWithoutDelegation": true
+  },
+  "twoPrAuthorityRunbook": {
+    "pr1": {
+      "titlePrefix": "[Owner-Adopted PR1] Adopt AUTHORITY_V2.scope-003 and {SUPBR,SUPSET,SUPGRP}.adoption.v2.json",
+      "files": [
+        "docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json",
+        "docs/planning/adoption/v2/SUPBR.adoption.v2.json",
+        "docs/planning/adoption/v2/SUPSET.adoption.v2.json",
+        "docs/planning/adoption/v2/SUPGRP.adoption.v2.json",
+        "backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json",
+        "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
+        "backend/src/knowledge/v3Release/v3Inputs.js"
+      ],
+      "baseGuard": "V3_DOMAIN_AUTHORITY_V2_BASE in v3Runtime.js stays pinned to 048371b397227c5c585fb26be3c106e1a71eddd7 during PR1."
+    },
+    "pr2": {
+      "titlePrefix": "[Owner-Adopted PR2] Advance V3_DOMAIN_AUTHORITY_V2_BASE to PR1 merge SHA",
+      "branchFrom": "<PR1_MERGE_SHA>",
+      "files": [
+        "backend/src/knowledge/v3Release/v3Runtime.js"
+      ]
+    },
+    "postAdoptionGatesBeforeRelease": [
+      "V3_DECISION_FOR_BLOCKER + WITHHELD unit registration in backend/src/knowledge/v3Release/v3Inputs.js",
+      "33 fresh digest-bound gemini-4-carbon-high editorial approvals under b3-release-policy/3 (OD-REV-DEFAULT-AGY-01)",
+      "Explicit sourceAuthentication & GATE-RIGHTS-IZTRO-01 disposition",
+      "Anti-partial-coverage check passing on all 4 split-regime bundled cells"
+    ]
+  },
+  "governedBatchPlan": {
+    "baselineReleasedSupportingCells": 33,
+    "conditionalCeilingCells": 57,
+    "totalTier1PureJ2Cells": 24,
+    "totalAtomicUnits": 33,
+    "singleRegimeUnits": 20,
+    "splitRegimeUnits": 13,
+    "bundledSplitCells": 4,
+    "batches": [
+      {
+        "batchId": "WAVE_14A_SUPBR_BATCH_C",
+        "batchName": "Batch C (MDC-SUPBR/1)",
+        "sourceBatchId": "tier1-supbr-batch-c",
+        "targetContracts": [
+          "MDC-SUPBR/1",
+          "MDC-SUPCTX/1"
+        ],
+        "newlyRequiredDecisionKeys": [
+          "MDC-SUPBR/1#SUP-BR"
+        ],
+        "cellProgression": {
+          "fromCells": 33,
+          "deltaCells": 8,
+          "toCells": 41
+        },
+        "distinctCellCount": 8,
+        "atomicUnitCount": 12,
+        "cells": [
+          "da_la:menh",
+          "kinh_duong:dien_trach",
+          "kinh_duong:no_boc",
+          "kinh_duong:quan_loc",
+          "kinh_duong:tai_bach",
+          "van_khuc:phu_mau",
+          "van_khuc:no_boc",
+          "da_la:tai_bach"
+        ],
+        "unitIds": [
+          "P2:da_la:menh:1",
+          "P2:kinh_duong:dien_trach:1",
+          "P2:kinh_duong:no_boc:1",
+          "P2:kinh_duong:quan_loc:1",
+          "P2:kinh_duong:tai_bach:1",
+          "P2:van_khuc:phu_mau:1",
+          "P2:van_khuc:no_boc:1",
+          "P2:van_khuc:no_boc:2",
+          "P2:van_khuc:no_boc:3",
+          "P2:da_la:tai_bach:1",
+          "P2:da_la:tai_bach:2",
+          "P2:da_la:tai_bach:3"
+        ],
+        "maxUnitsPerBatchLimit": 23,
+        "withinDelegationBatchLimit": true
+      },
+      {
+        "batchId": "WAVE_14B_SUPSET_BATCH_DE",
+        "batchName": "Batch DE (MDC-SUPSET/1)",
+        "sourceBatchId": "tier1-supset-batch-de",
+        "targetContracts": [
+          "MDC-SUPSET/1",
+          "MDC-SUPBR/1",
+          "MDC-SUPCTX/1"
+        ],
+        "newlyRequiredDecisionKeys": [
+          "MDC-SUPSET/1#SUP-JI",
+          "MDC-SUPSET/1#SUP-SISHA",
+          "MDC-SUPSET/1#SUP-SHA"
+        ],
+        "cellProgression": {
+          "fromCells": 41,
+          "deltaCells": 14,
+          "toCells": 55
+        },
+        "distinctCellCount": 14,
+        "atomicUnitCount": 19,
+        "cells": [
+          "da_la:dien_trach",
+          "hoa_tinh:dien_trach",
+          "hoa_tinh:phu_mau",
+          "hoa_tinh:thien_di",
+          "kinh_duong:tat_ach",
+          "linh_tinh:phuc_duc",
+          "loc_ton:quan_loc",
+          "loc_ton:tat_ach",
+          "da_la:no_boc",
+          "da_la:thien_di",
+          "loc_ton:tu_tuc",
+          "van_xuong:dien_trach",
+          "da_la:phuc_duc",
+          "kinh_duong:thien_di"
+        ],
+        "unitIds": [
+          "P2:da_la:dien_trach:1",
+          "P2:hoa_tinh:dien_trach:1",
+          "P2:hoa_tinh:phu_mau:1",
+          "P2:hoa_tinh:thien_di:1",
+          "P2:kinh_duong:tat_ach:1",
+          "P2:linh_tinh:phuc_duc:1",
+          "P2:loc_ton:quan_loc:1",
+          "P2:loc_ton:tat_ach:1",
+          "P2:da_la:no_boc:1",
+          "P2:da_la:thien_di:1",
+          "P2:loc_ton:tu_tuc:1",
+          "P2:van_xuong:dien_trach:1",
+          "P2:da_la:phuc_duc:1",
+          "P2:da_la:phuc_duc:2",
+          "P2:da_la:phuc_duc:3",
+          "P2:da_la:phuc_duc:4",
+          "P2:kinh_duong:thien_di:1",
+          "P2:kinh_duong:thien_di:2",
+          "P2:kinh_duong:thien_di:3"
+        ],
+        "maxUnitsPerBatchLimit": 23,
+        "withinDelegationBatchLimit": true
+      },
+      {
+        "batchId": "WAVE_14C_SUPGRP_BATCH_K2",
+        "batchName": "Batch K2 (MDC-SUPGRP/1)",
+        "sourceBatchId": "tier1-supgrp-batch-k2",
+        "targetContracts": [
+          "MDC-SUPGRP/1",
+          "MDC-SUPCTX/1"
+        ],
+        "newlyRequiredDecisionKeys": [
+          "MDC-SUPGRP/1#SUP-GRP"
+        ],
+        "cellProgression": {
+          "fromCells": 55,
+          "deltaCells": 2,
+          "toCells": 57
+        },
+        "distinctCellCount": 2,
+        "atomicUnitCount": 2,
+        "cells": [
+          "van_khuc:huynh_de",
+          "van_xuong:huynh_de"
+        ],
+        "unitIds": [
+          "P2:van_khuc:huynh_de:1",
+          "P2:van_xuong:huynh_de:1"
+        ],
+        "maxUnitsPerBatchLimit": 23,
+        "withinDelegationBatchLimit": true
+      }
+    ],
+    "explicitExclusions": {
+      "wikisourceBatchK1Cells": 4,
+      "wikisourceGate": "GATE-RIGHTS-WIKISOURCE-02",
+      "najW1PlateGatedCells": [
+        "luu_nien_van_tinh:menh (HW-02)",
+        "van_xuong:phuc_duc (HW-06)"
+      ],
+      "najPlateGate": "GATE-PLATE-NAJ-03",
+      "excludedContracts": [
+        "MDC-SUPCTX/1#SUP-XIANGSHENG",
+        "MDC-D2/1",
+        "MDC-D4/1",
+        "MDC-D5/1",
+        "MDC-D7/1",
+        "Q1-COSTAR-MAJOR-TAIL"
+      ],
+      "w24AuditedDrafts25QuarantinedOrHeld": {
+        "DEFECTIVE_NEEDS_REMEDIATION": 15,
+        "PARTIAL_SCHOOL_ISOLATED_MISSING_COSTAR_AST": 4,
+        "PROSE_FAITHFUL_SCHOOL_ISOLATED": 2,
+        "PASS_FIDELITY_PENDING_GOVERNANCE": 2,
+        "PASS_WITH_CELL_BUNDLE_CAVEAT": 2
+      },
+      "w18SourceReadyCellsHeldWithoutForcedPub": 6
+    }
+  },
+  "antiPartialCoverageGuards": [
+    {
+      "cell": "da_la:phuc_duc",
+      "requiredSiblingUnitCount": 4,
+      "siblingUnitIds": [
+        "P2:da_la:phuc_duc:1",
+        "P2:da_la:phuc_duc:2",
+        "P2:da_la:phuc_duc:3",
+        "P2:da_la:phuc_duc:4"
+      ],
+      "replacesBundledUnitIds": [
+        "P2:da_la:phuc_duc:1"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "rule": "ALL_OR_NONE_SIBLING_ACTIVATION_NEVER_RELEASE_PARTIAL_SPLIT_REGIME_AS_FULL_CELL_COVERAGE"
+    },
+    {
+      "cell": "kinh_duong:thien_di",
+      "requiredSiblingUnitCount": 3,
+      "siblingUnitIds": [
+        "P2:kinh_duong:thien_di:1",
+        "P2:kinh_duong:thien_di:2",
+        "P2:kinh_duong:thien_di:3"
+      ],
+      "replacesBundledUnitIds": [
+        "P2:kinh_duong:thien_di:1"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "rule": "ALL_OR_NONE_SIBLING_ACTIVATION_NEVER_RELEASE_PARTIAL_SPLIT_REGIME_AS_FULL_CELL_COVERAGE"
+    },
+    {
+      "cell": "van_khuc:no_boc",
+      "requiredSiblingUnitCount": 3,
+      "siblingUnitIds": [
+        "P2:van_khuc:no_boc:1",
+        "P2:van_khuc:no_boc:2",
+        "P2:van_khuc:no_boc:3"
+      ],
+      "replacesBundledUnitIds": [
+        "P2:van_khuc:no_boc:1"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "rule": "ALL_OR_NONE_SIBLING_ACTIVATION_NEVER_RELEASE_PARTIAL_SPLIT_REGIME_AS_FULL_CELL_COVERAGE"
+    },
+    {
+      "cell": "da_la:tai_bach",
+      "requiredSiblingUnitCount": 3,
+      "siblingUnitIds": [
+        "P2:da_la:tai_bach:1",
+        "P2:da_la:tai_bach:2",
+        "P2:da_la:tai_bach:3"
+      ],
+      "replacesBundledUnitIds": [
+        "P2:da_la:tai_bach:1"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "rule": "ALL_OR_NONE_SIBLING_ACTIVATION_NEVER_RELEASE_PARTIAL_SPLIT_REGIME_AS_FULL_CELL_COVERAGE"
+    }
+  ],
+  "candidates33": [
+    {
+      "unitId": "P2:da_la:menh:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6bWVuaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6bWVuaDox",
+      "cell": "da_la:menh",
+      "starId": "da_la",
+      "palace": "menh",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "263941047efef058052ff89c658146bdddf8658afbff17be67ab47b1ccf9eca6",
+      "sourceRevision": "6717a176fbddf95267cb4279e18560fa4e76f2cb4e4efd50d72e3b37ae08926e",
+      "editorialVersion": "694fc381e1dacad0d6c037cc81142d50db6526e1a9a856b70064d39c2571138a",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 472,
+        "endLine": 472,
+        "lfSpanSha256": "dbe4e5b312d6bb246329a1b1cdb0b79154b3ad8e7ce331cfff8116c27a60860b",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:dien_trach:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+      "cell": "kinh_duong:dien_trach",
+      "starId": "kinh_duong",
+      "palace": "dien_trach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "3a0ced29959fbbd3dd76538ec7dcc0567b3bfd6c9f485b3b0c8fa91fa656f707",
+      "sourceRevision": "40f9c2d5a23b736761ecff32ea1d9b0498acc1143a0584ea3817652ce944e73f",
+      "editorialVersion": "ca41a59336c56d735eb9b4968c21a4aed77476870bfab819e2a32196f3ceccfb",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 784,
+        "endLine": 784,
+        "lfSpanSha256": "d6070a1c0f87834ae1c5c5de92fbd9a4c4ef89cd1d52c62f4c2e2b24e0672e43",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:no_boc:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+      "cell": "kinh_duong:no_boc",
+      "starId": "kinh_duong",
+      "palace": "no_boc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "08c25b43335c4975473cd5ce182927a73ec6020aa877552cfb6fe7e8b4dbc01f",
+      "sourceRevision": "f9bc57edf4152efdb3c8f672b346d500df0f0f05fcfda68b0c3a5291e6b96bc5",
+      "editorialVersion": "c180ba77a7866324da48f69962f4a5b01c9b693046208005d3662d59b7fa0310",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 732,
+        "endLine": 732,
+        "lfSpanSha256": "f2d8f3db1b3af4346ec96c4e880f36e8d51cba5ed69bc906b7bd5a7b492f7fa0",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:quan_loc:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+      "cell": "kinh_duong:quan_loc",
+      "starId": "kinh_duong",
+      "palace": "quan_loc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "320e0a6a009b9d9402b0c525572ec8890e807191e48d08c040544800ef426e59",
+      "sourceRevision": "93a09d0bb53cd8630732834e3530349738f978432726fc75035d5a31c3186cd4",
+      "editorialVersion": "a04efa39db367a3ed3dabe10e67c49bba81add9ad1cb6ea55db52cee067a41e4",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 760,
+        "endLine": 760,
+        "lfSpanSha256": "56099add9d27877bf10ce4896adab31cfcfbee777a7f456332024f32f14f9075",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:tai_bach:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+      "cell": "kinh_duong:tai_bach",
+      "starId": "kinh_duong",
+      "palace": "tai_bach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "c26132671b96a98c7608dd5e3612b8801d7b2a5bf775051ec4c36fb4ee36485a",
+      "sourceRevision": "f891d1b91edd8cc26ca473663982e7ee63e4368d9fd4cb0ab72c42d0227fb55d",
+      "editorialVersion": "d5ea75654eda6616dccac06ac4a8b55dec67720c24625a32b160ea2e50e1fd68",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 657,
+        "endLine": 657,
+        "lfSpanSha256": "e2df468e7618cbc4d04f6ccbee45fbfb15cba2401364bdf7f484c9a70b597d45",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_khuc:phu_mau:1",
+      "candidateId": "v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+      "cell": "van_khuc:phu_mau",
+      "starId": "van_khuc",
+      "palace": "phu_mau",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "8136f19879d40d0b1944ae47f15059ccf557f7a9bc26a309e11b050db74dec8d",
+      "sourceRevision": "e064adb9997f4423c129935d48d73c553d06cfb25415be183c13d1ccd04b5446",
+      "editorialVersion": "c9ea95c025d632cd7d2ffab5f1d1132200e5f736d3fe588f99d94ad70b34d3df",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 837,
+        "endLine": 837,
+        "lfSpanSha256": "b9ecfcadd2eb48dc8a41c1518896bd5ce84aba60a1f2d361a3064c617c31357f",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:dien_trach:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox",
+      "cell": "da_la:dien_trach",
+      "starId": "da_la",
+      "palace": "dien_trach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "364028cde34c210a4a7073aca25e5352588e921554cf8f936a377c635eca44c9",
+      "sourceRevision": "4ed74bd65938fe574a0268c7c80d4e0ab545d825e9e176601d00793c9d2c9eaa",
+      "editorialVersion": "eec789f819acfd8a6f0d981571ec8ba13d3d49098d5bd76f6ec03eb067fe58ab",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 785,
+        "endLine": 785,
+        "lfSpanSha256": "e1c49993be2b533778ebb5a4c2d06cb15a4246f0d9c437fff584b2b751f57966",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:dien_trach:1",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+      "recordId": "v3-interpretation-units.v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+      "cell": "hoa_tinh:dien_trach",
+      "starId": "hoa_tinh",
+      "palace": "dien_trach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "4e5e7267b374de1550d2ad7d8f3138646789f22b1441aec39b8a74ee3a889d6d",
+      "sourceRevision": "c15ddecdae16074efc305f79914d74adf2a50edf0e890d47e1cd1c25bf2702de",
+      "editorialVersion": "cb86804a09c665d3aec163eefdeebecc784f8e9453398c410344515b044bf204",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 786,
+        "endLine": 786,
+        "lfSpanSha256": "3d1923adf69562cabf23f003904427f12bc9df073eedf8538311cc6c8715115c",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:phu_mau:1",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+      "cell": "hoa_tinh:phu_mau",
+      "starId": "hoa_tinh",
+      "palace": "phu_mau",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "734d3f601405d5cc0fd020308f7ed58076f389eca48207fad62f837160fc4e58",
+      "sourceRevision": "fadeff4585a4931597485d773f676afbebbab3f69fab05a76d2889fb72a4144f",
+      "editorialVersion": "992a9cee91113f87b007993fd4c8516f72e08710284c86c72b358b44f3e41025",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 843,
+        "endLine": 843,
+        "lfSpanSha256": "65dd16a6e8adcb32ced19566a24818580e919d28dc897a646dcd5d706b0c2b13",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:hoa_tinh:thien_di:1",
+      "candidateId": "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+      "cell": "hoa_tinh:thien_di",
+      "starId": "hoa_tinh",
+      "palace": "thien_di",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "0cbf0a7094ba47a8cfb61a8f60a248669b6dfd487bdb1c644930d881d550f482",
+      "sourceRevision": "9bb0c4fb867f2f4aec497538423f96f75503e6210a27a2c9243b3ffa3c615ae3",
+      "editorialVersion": "f90b24e47fe27d6dfc3a7929f2bb472969e36d790fb23319f41e329e04dc7427",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 709,
+        "endLine": 709,
+        "lfSpanSha256": "e146e90b2fed53d56102cfead35083294c79170921e064c3bf00877621385cda",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:tat_ach:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE",
+      "cell": "kinh_duong:tat_ach",
+      "starId": "kinh_duong",
+      "palace": "tat_ach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "1e079d94e1cda0db7ad29490cd30c2df216b6f55250645f5008b7586ad92eaa7",
+      "sourceRevision": "532b2a3ae72e6e68412442182928781cdc023a6cdb67465dfdf07630a47baf1c",
+      "editorialVersion": "255d26c15c34effce7fcb3aa0c648c85dc233ce9f8d3e7bde531fb54b418ddad",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 684,
+        "endLine": 684,
+        "lfSpanSha256": "c0c385b451733b33967ec3fbc2356cb1eed69bc515173a132a802bd907f5eb49",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:linh_tinh:phuc_duc:1",
+      "candidateId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE",
+      "cell": "linh_tinh:phuc_duc",
+      "starId": "linh_tinh",
+      "palace": "phuc_duc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "2eb8cfe334aa32d3d919f3066aaabcb43f782a079f10fa6433ba9d8ede4e75d7",
+      "sourceRevision": "5a5525ba589eba5747600bfe44dcce875bcd30739a4aa195875a10ec62bea764",
+      "editorialVersion": "928c66de9106c887ee3c939da19d1d7bd11b8c64830381c63f87e9f95e263b88",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 814,
+        "endLine": 814,
+        "lfSpanSha256": "ba400f7a982e6552ccde6359a2a157faf6ce13b0c7b899eb4dc016bf16e72486",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:loc_ton:quan_loc:1",
+      "candidateId": "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox",
+      "recordId": "v3-interpretation-units.v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox",
+      "cell": "loc_ton:quan_loc",
+      "starId": "loc_ton",
+      "palace": "quan_loc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "708476d471b7513a99f900b10e18e545471f1746a1bb1cbef33c0f730b3e6499",
+      "sourceRevision": "18eb6bd926f8aa0474bd23512ce4054d1745ebed0f5d7bab527514f1821b9081",
+      "editorialVersion": "092cf16848587b96410935a92e97e3e579e785b4ee5b76ba846e61c88ce797de",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 759,
+        "endLine": 759,
+        "lfSpanSha256": "9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:loc_ton:tat_ach:1",
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+      "cell": "loc_ton:tat_ach",
+      "starId": "loc_ton",
+      "palace": "tat_ach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "2bfcff491b3dc9e66bd15e73a5d757fea5cd254914338cb490385d41bac6dcdb",
+      "sourceRevision": "a327ec8b7df607e6687487a38d8f2f09a453cdfade21b860e186e4a867c341ec",
+      "editorialVersion": "8b507a614da09e29c769be0142655b1e056c589cf77d92c3715d127506a36aa5",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 682,
+        "endLine": 682,
+        "lfSpanSha256": "07530b69ff978a732dddbdbbe8f91b9eaf46013ed96253ed4c38122dc002df04",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:no_boc:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+      "cell": "da_la:no_boc",
+      "starId": "da_la",
+      "palace": "no_boc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "4ef4dbdec9796c3901ef81d5334072f104b9ce94fab452c4f5787910fc7c5126",
+      "sourceRevision": "d72b00bdc1d0c4483dcdfe91b93e01855616da43eb99ef11af45a2491b1fd345",
+      "editorialVersion": "bc0009830266ddb0d4e0a3c2d5cc04fda47c1fb9790254d8ff3fb8d71626b378",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 733,
+        "endLine": 733,
+        "lfSpanSha256": "c05261ef3553ca815022b274a3fa71ac100eb6ab04dec0aa03115de594fd830a",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:thien_di:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+      "cell": "da_la:thien_di",
+      "starId": "da_la",
+      "palace": "thien_di",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "deb99988dc29f88db3b34947441daf8db647ca2a7fcaef2c4ee7e3ad4fd02c4a",
+      "sourceRevision": "a60ec3095263591c2949184a383a60eecc6b016e89d9b4204d6c3b3cb977e0a6",
+      "editorialVersion": "43e6878b732bd9d61cfc76444e24be228cb5312ee1cf62323b49dcb16355e803",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 708,
+        "endLine": 708,
+        "lfSpanSha256": "4d3c7fd6ad126de1e6719185ed4140b0ed11d2d619e43077d3ae0f559c5c7319",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:loc_ton:tu_tuc:1",
+      "candidateId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+      "cell": "loc_ton:tu_tuc",
+      "starId": "loc_ton",
+      "palace": "tu_tuc",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "0757f7c7c1bcffbc335b2e65144578a664f931670624877ac9b4902e1a416435",
+      "sourceRevision": "e6f7204c5eeb54d281b68da51633f8681c30dc5f68b1cf3cbe629a58ecc12c72",
+      "editorialVersion": "3f0f2613335218f94f3cfc2cff461cd817580728a9f59989d8e6e1b292e870d3",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 627,
+        "endLine": 627,
+        "lfSpanSha256": "0aed4b9c2aca0347bd6206b709838415350c346c4fa4caf2ccd5d2879f5c0e16",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_xuong:dien_trach:1",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+      "cell": "van_xuong:dien_trach",
+      "starId": "van_xuong",
+      "palace": "dien_trach",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "463e09f3ddade16161b9f7477c3a0fd30254a1113390056717fd46d69fca7c37",
+      "sourceRevision": "c333865914d080af25de5faad093bfbe607ab096f1c6e1fd56f822c9a4fa33f2",
+      "editorialVersion": "a188a9ada75984a3a6bbf7ed7b0b0afd392c3c8bed1128e26306638c6c8c8d54",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 780,
+        "endLine": 780,
+        "lfSpanSha256": "7c91da373c43368c091f5237eb66e994f7f99293e9af00e948742ff612385892",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_khuc:huynh_de:1",
+      "candidateId": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+      "cell": "van_khuc:huynh_de",
+      "starId": "van_khuc",
+      "palace": "huynh_de",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14C_SUPGRP_BATCH_K2",
+      "sourceBatchId": "tier1-supgrp-batch-k",
+      "contentDigest": "2b87206bb969befa46d9a61b9e86afd39a714c4f15537ea1c3a5cf3cb433d21a",
+      "sourceRevision": "77dd7d55d67015dbc2adb0e9e0f4013adcb55b35d13cb873e0478cecfbe5f7b6",
+      "editorialVersion": "912eacb8a07a370e53cf20c750f4f60eaf56e2383bb7d89e1c6c49bc0a5af850",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 568,
+        "endLine": 568,
+        "lfSpanSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_xuong:huynh_de:1",
+      "candidateId": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+      "cell": "van_xuong:huynh_de",
+      "starId": "van_xuong",
+      "palace": "huynh_de",
+      "regimeKind": "SINGLE_REGIME_UNIT",
+      "regimeId": null,
+      "replacesBundledUnitId": null,
+      "stagedWaveId": "WAVE_14C_SUPGRP_BATCH_K2",
+      "sourceBatchId": "tier1-supgrp-batch-k",
+      "contentDigest": "0401880034b58dbcd18cc5815efe14aa5d0f756cd16d98e36e2e4a2681db3968",
+      "sourceRevision": "cadbf90f60fbcf697dc6348a7082130c2ccebf1504f56364d6a5a4e63779c009",
+      "editorialVersion": "0034a9126bd4b6d93683086fbc403921c9ee60fb09d75334b780f25d4beb0f99",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 568,
+        "endLine": 568,
+        "lfSpanSha256": "360682d839e1121401f3b5fb9b0dc3905eec75dbdedd6c959032b1c0b2d128d9",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPGRP/1#SUP-GRP"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:phuc_duc:doc_thu",
+      "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "e33ff43db1bb4998f75dfc0965d65a52a6fcbe2f635ccca8449716571ba83253",
+      "sourceRevision": "38647a60d5e8e184e784ebbe296f2b0cbd0fe304f4dbe1b77e14f4322d1e7da0",
+      "editorialVersion": "61d44d1c23c0eb873bfaf3b9c627dd4d835899e0e890ced30158e49a3f607291",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "endLine": 812,
+        "lfSpanSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-SOLO"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:2",
+      "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mg",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:phuc_duc:miao",
+      "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "29257cc415775a2bd2eba34866036f9cf00b8d439d9a54512f7c06ab3f3a306e",
+      "sourceRevision": "821c31b85100585d2a9c012aaa4df491a4a7205e1d91b3463937cf2bddfd5e22",
+      "editorialVersion": "9cab1c4984b49aaae54d09180bdf1dfd2525155e50890201d26a70873b24379c",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "endLine": 812,
+        "lfSpanSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:3",
+      "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:phuc_duc:xian",
+      "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "ba808b6895c33ef4e21697965b50afe832247b607fce788e0710b9ba53f7c23e",
+      "sourceRevision": "1985358a7b69a947be2ddce4b5667a5272d33384b52785cc45130f0762208523",
+      "editorialVersion": "006b3b2c61d08a362250c6d3cb02d60e895f2118dc9fc240a5c961caa1bcf7f3",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "endLine": 812,
+        "lfSpanSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:phuc_duc:4",
+      "candidateId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+      "cell": "da_la:phuc_duc",
+      "starId": "da_la",
+      "palace": "phuc_duc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:phuc_duc:gia_cat",
+      "replacesBundledUnitId": "P2:da_la:phuc_duc:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "34c20e8713cf1a2bf6f7761667d1860d186d0bf546797453bec39309f2a76d1d",
+      "sourceRevision": "ec18952841f7aff0a31927dcfee5cba1c322db472833256bc6188f044ddd3198",
+      "editorialVersion": "9352dad215d8a329dd3b29dad2b7ab366e611ace298181c64311ca3c9d2594b5",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 812,
+        "endLine": 812,
+        "lfSpanSha256": "705d6bb71dec4fec3dccfae8dbdcfe7525d2ed8218d6b46917773361bb803676",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-SOLO",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:thien_di:1",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaTox",
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palace": "thien_di",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "kinh_duong:thien_di:miao",
+      "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "ed045aa89c47685d9ba34fc42cabc7f2e305bfdbcafd76a634abe3ec2a0d0949",
+      "sourceRevision": "b089af92aa5d0f769c002309aaa19b47c98958122a8101a917abcc18de2c0344",
+      "editorialVersion": "3f11867792f7c0d14521fd93450bdfd97897ff3323720ae9c9757ce7222ef29e",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 707,
+        "endLine": 707,
+        "lfSpanSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:thien_di:2",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palace": "thien_di",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "kinh_duong:thien_di:miao_gia_cat",
+      "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "9a888b2f3823dbd9d4cc8ef4ae2f197c0ada95340e1afda1bf3f225b5e2396aa",
+      "sourceRevision": "b64268b30b46fad91733984d19a7afae0c2b2f17bec629ef65520ac07378a31f",
+      "editorialVersion": "5a5c4773fdbef96f46f16886d6cd2cf2654ac4160c297c6abb93cd7f8f1b0ce0",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 707,
+        "endLine": 707,
+        "lfSpanSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:kinh_duong:thien_di:3",
+      "candidateId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz",
+      "recordId": "v3-interpretation-units.v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz",
+      "cell": "kinh_duong:thien_di",
+      "starId": "kinh_duong",
+      "palace": "thien_di",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "kinh_duong:thien_di:xian",
+      "replacesBundledUnitId": "P2:kinh_duong:thien_di:1",
+      "stagedWaveId": "WAVE_14B_SUPSET_BATCH_DE",
+      "sourceBatchId": "tier1-supset-batch-de",
+      "contentDigest": "7c76637acae30c58c8334d8407134e716640ba2843e11418c05dce375b6a5dec",
+      "sourceRevision": "c3d1f7f887c8ab3c6bb03c2469f0877448120a739c35d5273c04561b469dce43",
+      "editorialVersion": "3457c8926bf5054363341ffda10df5ddfc775e40b4a5b3c44714b1be7074a2ad",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 707,
+        "endLine": 707,
+        "lfSpanSha256": "db9c9238406c794b69fc216620321c9681f692d7a50fcd6cedca5debcc0429f4",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-ZONE",
+        "MDC-SUPSET/1#SUP-JI"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:1",
+      "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "van_khuc:no_boc:miao_clean",
+      "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "b75861ef5aa2b5575cf46dc2d124b286a54c674959062b34d9e83c7cab02449b",
+      "sourceRevision": "157b23e9b2ea7130084b91345f66fe9fb82f6b84e935131894004e48f3add30f",
+      "editorialVersion": "acf771ec129a5cb65b36051081f6b093c9f4d36b8d68aa14311e153f20131de6",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 728,
+        "endLine": 728,
+        "lfSpanSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:2",
+      "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjI",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX2todWM6bm9fYm9jOjI",
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "van_khuc:no_boc:xian",
+      "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "04048cc0bc2029f61b48ec4d01c3e0e0855bce3402fe873e9e4c85547a17b0db",
+      "sourceRevision": "9eac40e8523d955093dd4c0d5792e03da8f120eb6acbeb50895272af3ecd50f7",
+      "editorialVersion": "e4db78fd352a044b168ec277436be26db1112b31d8cdde9a2992ca0549c6beea",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 728,
+        "endLine": 728,
+        "lfSpanSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:van_khuc:no_boc:3",
+      "candidateId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjM",
+      "recordId": "v3-interpretation-units.v3u-UDI6dmFuX2todWM6bm9fYm9jOjM",
+      "cell": "van_khuc:no_boc",
+      "starId": "van_khuc",
+      "palace": "no_boc",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "van_khuc:no_boc:gia_luc_sat",
+      "replacesBundledUnitId": "P2:van_khuc:no_boc:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "a7879284b9c0daba8ca91d81f71fd9c34af4e3fac0a64179db5856ac3633ae68",
+      "sourceRevision": "7f3c1313fecc39b88092cca186adac97a2b4009aba55191d555c17e64b1dd094",
+      "editorialVersion": "57c8ac1e321a9888553f1da0b8d03035194f3a49365570c1060d3198db761709",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 728,
+        "endLine": 728,
+        "lfSpanSha256": "faae2f547e00b791e7c342c75e5bda3efd547451a34f534fe4bd2c9b38fcffc3",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:1",
+      "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:tai_bach:miao_clean",
+      "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "522bffd4c26bd4373d44022f6a0dbfb100abfaf0a4a9f109c7985fb05d99ab2e",
+      "sourceRevision": "a75b3fe2e552dd918b3cbfd7cee8a3ecf1c761eaaee0c4f823c18b91e7d73f4d",
+      "editorialVersion": "b4d3e1547376c23b23ab1a62f1a512dd35a172cb2c8f93b5626cf9d3138accf1",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 658,
+        "endLine": 658,
+        "lfSpanSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:2",
+      "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg",
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:tai_bach:xian",
+      "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "61d0f1d21c8240133bd62405c3d9bb7020d97647e8cc8741780a8a27be3a5fe3",
+      "sourceRevision": "c284e331a914179842e3d8ac0c9a22acaddfd5f0c212e32efe7a44b8213df08e",
+      "editorialVersion": "da390a4613cdc45c05b8464f63486206a76dd8e34cb27f9478bb95ddf6ac9418",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 658,
+        "endLine": 658,
+        "lfSpanSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPBR/1#SUP-BR"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    },
+    {
+      "unitId": "P2:da_la:tai_bach:3",
+      "candidateId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw",
+      "recordId": "v3-interpretation-units.v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw",
+      "cell": "da_la:tai_bach",
+      "starId": "da_la",
+      "palace": "tai_bach",
+      "regimeKind": "SPLIT_REGIME_CANDIDATE",
+      "regimeId": "da_la:tai_bach:gia_kong_jie",
+      "replacesBundledUnitId": "P2:da_la:tai_bach:1",
+      "stagedWaveId": "WAVE_14A_SUPBR_BATCH_C",
+      "sourceBatchId": "tier1-supbr-batch-c",
+      "contentDigest": "26f92853f9fd896bcddb3dfeea672487f710e42458a17c299524ac59021d6c8f",
+      "sourceRevision": "4813f0729c5d7cb5f708fefce930f362e4f5b4b9b330b13a97976cdb838aabc7",
+      "editorialVersion": "2c031cc13ef4ea0e479640571c0aef5dd945a76a1fe2cd2b750e65af64df532c",
+      "sourceLocator": {
+        "sourceId": "TOAN_THU_J2",
+        "path": "docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt",
+        "line": 658,
+        "endLine": 658,
+        "lfSpanSha256": "36d60b6171b65c7af2492afaed0ec7837e12c1ff8af67cfdc0cd79ce0999e5f8",
+        "fileLfSha256": "b824c61e1bdec55ecdc7123ff1e79bce9648f07d67d054c43a59ce731572d4a7"
+      },
+      "requiredDecisions": [
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "cellCoherenceGateDecisions": [
+        "MDC-SUPBR/1#SUP-BR",
+        "MDC-SUPCTX/1#SUP-EX1",
+        "MDC-SUPCTX/1#SUP-ZONE"
+      ],
+      "publication": "WITHHELD",
+      "registeredInV3Release": false,
+      "editorialApproved": false,
+      "submissionReadyNow": false
+    }
+  ],
+  "workstreamEMajorResidualsAndW21Backups": {
+    "thatSat19Validation": {
+      "unitId": "M3:menh:that_sat:19",
+      "liveV3Present": true,
+      "liveV3Publication": "withheld",
+      "isolatedLoaderSchema": "b3.wave2-that-sat-19-isolated-successor/1",
+      "revisions32BaseDigest": "cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e",
+      "revisions32CandidateContentDigest": "2fff637ebaad0e170834cdc7e5b3f2f9d83a97766d3490ae8ee3b1e5900b6616",
+      "revisions32EditorialVersion": "e4553217d4b540908d23514945c5bca47ad489c63a50883b469cb8831ac9923f",
+      "stagedInRevisionsDirNow": false,
+      "eligibleForRound2ReviewNow": false,
+      "wave16HandoffStatus": "ISOLATED_CHANNEL_VERIFIED_AWAITING_OWNER_AND_ROUND2_EDITORIAL_ACTIVATION",
+      "handoffPinSha256": "b5e930e402919e5b8c0fea947d2df87505f459a5fe6325bcd0c993ed948aa158",
+      "handoffNote": "ISOLATED_CHANNEL_VERIFIED_AWAITING_OWNER_AND_ROUND2_EDITORIAL_ACTIVATION",
+      "liemTrinh09CandidateId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
+      "liemTrinh09ContentDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b",
+      "releasedDigestDriftCount": 0
+    },
+    "ct13OwnerPrioritization": {
+      "releasedMajorCells": 155,
+      "totalMajorCells": 168,
+      "releasedMenhCells": 14,
+      "missingDistinctCells": 13,
+      "actionableNowWithoutOwnerOrPlateGates": 0,
+      "groupBNewlyContextualized5": [
+        {
+          "cell": "huynh_de:thai_duong",
+          "decisionGroupId": "OD-CT13-01",
+          "w21NewEvidenceStatus": "NEW_EXTERNAL_PRIMARY_CONTEXT_CAPTURED",
+          "palaceSpecificSupportOverclaimed": false,
+          "remainingBlockers": [
+            "MDC-P2BR/1#P2-BR-DN",
+            "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]"
+          ]
+        },
+        {
+          "cell": "tu_tuc:thai_duong",
+          "decisionGroupId": "OD-CT13-01",
+          "w21NewEvidenceStatus": "NEW_EXTERNAL_PRIMARY_CONTEXT_CAPTURED",
+          "palaceSpecificSupportOverclaimed": false,
+          "remainingBlockers": [
+            "MDC-P2BR/1#P2-BR-DN",
+            "MDC-P2SETS/1#P2-J2-604",
+            "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+            "OPEN:J2-604-LEFT",
+            "OPEN:SET-OUTSIDE-PALACE"
+          ]
+        },
+        {
+          "cell": "tat_ach:thai_duong",
+          "decisionGroupId": "OD-CT13-01",
+          "w21NewEvidenceStatus": "NEW_EXTERNAL_PRIMARY_CONTEXT_CAPTURED",
+          "palaceSpecificSupportOverclaimed": false,
+          "remainingBlockers": [
+            "MDC-P2BR/1#P2-BR-DN",
+            "P2BR_DN_PALACES=[\"no_boc\",\"tai_bach\"]",
+            "D3-HUA-AGREE_ACTIVE=false",
+            "W1_v2_f0012_PUNCTUATION"
+          ]
+        },
+        {
+          "cell": "phuc_duc:thien_luong",
+          "decisionGroupId": "OD-CT13-06",
+          "w21NewEvidenceStatus": "NEW_EXTERNAL_PRIMARY_CONTEXT_CAPTURED",
+          "palaceSpecificSupportOverclaimed": false,
+          "remainingBlockers": [
+            "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+            "OD-UX-01_NEUTRAL_UNAVAILABLE",
+            "OD-CT13-06_AWAITING_OWNER_CHOICE"
+          ]
+        },
+        {
+          "cell": "tat_ach:thien_luong",
+          "decisionGroupId": "OD-CT13-06",
+          "w21NewEvidenceStatus": "NEW_EXTERNAL_PRIMARY_CONTEXT_CAPTURED",
+          "palaceSpecificSupportOverclaimed": false,
+          "remainingBlockers": [
+            "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+            "OD-UX-01_NEUTRAL_UNAVAILABLE",
+            "OD-CT13-06_AWAITING_OWNER_CHOICE"
+          ]
+        }
+      ],
+      "groupALackingNewPrimary8": [
+        {
+          "cell": "phu_the:thai_am",
+          "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+          "decisionGroupId": "OD-CT13-02",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "NAJ_W1_FRAME_5_6_TYPO_CHECK (夫同同 vs 天同同 & 耗忌 glyph inspection)"
+          ],
+          "remainingBlockers": [
+            "MDC-D3/1#L-10",
+            "MDC-P2SETS/1#P2-HAO",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA",
+            "OPEN:HAOJI-COMPOUND",
+            "D3-HUA-AGREE_ACTIVE=false",
+            "W1_FRAME_5_6_TYPO"
+          ]
+        },
+        {
+          "cell": "phu_the:thien_phu",
+          "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+          "decisionGroupId": "OD-CT13-03",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "W1-R09",
+            "W1-R10 (NAJ_W1 v2_f0005.jpg FR collation human paleographic verification)"
+          ],
+          "remainingBlockers": [
+            "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+            "MDC-P2SETS/1#P2-KONG",
+            "MDC-P2SETS/1#P2-SISHA",
+            "OPEN:XIANGSHENG-LEFT(SZ-A_YIN_ONLY)",
+            "W1-R09_R10_VS_B3_CONFLICT"
+          ]
+        },
+        {
+          "cell": "thien_di:liem_trinh",
+          "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+          "decisionGroupId": "OD-CT13-04",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "NAJ_W1_v2_f0015 (Thiên Di folio trace / plate verification)"
+          ],
+          "remainingBlockers": [
+            "MDC-P2SETS/1#P2-KIAN",
+            "OPEN:SET-OUTSIDE-PALACE(三方)",
+            "OPEN:SHA-UNDEFINED(兇殺)",
+            "MORTALITY_TAIL_GUARD"
+          ]
+        },
+        {
+          "cell": "quan_loc:thien_dong",
+          "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+          "decisionGroupId": "OD-CT13-05",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "HQ-01 (human paleographic sign-off on stream-b/naj_w1/v2_f0019.jpg, W1-R12..R18)"
+          ],
+          "remainingBlockers": [
+            "MDC-P2BR/1#P2-BR",
+            "MDC-P2SETS/1#P2-SISHA",
+            "HQ-01_expertVerified=false",
+            "OD-CT13-05_OWNER_DECISION"
+          ]
+        },
+        {
+          "cell": "thien_di:thien_phu",
+          "category": "NON_ABSENT_J2_WITHHELD_SUCCESSOR",
+          "decisionGroupId": "OD-CT13-05",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "W1-J4-THIENDI-HUYNHDE (human paleographic sign-off on stream-b/naj_w1/v2_f0015.jpg & crop_v2_f0015_thienphu.jpg)"
+          ],
+          "remainingBlockers": [
+            "OD-CT13-05:W1-J4-THIENDI-HUYNHDE",
+            "OD-TEXT-J2-694-FUCHI",
+            "W1-J4_expertVerified=false",
+            "OD-TEXT-J2-694-FUCHI"
+          ]
+        },
+        {
+          "cell": "tai_bach:that_sat",
+          "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+          "decisionGroupId": "OD-CT13-06",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "NAJ_W1_v2_f0011.jpg (already verified absent in own entry per NAJ_W1_CLASSICAL_CORRECTIONS_DISPOSITION.md §3.4)"
+          ],
+          "remainingBlockers": [
+            "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+            "OD-UX-01_NEUTRAL_UNAVAILABLE",
+            "OD-CT13-06_AWAITING_OWNER_CHOICE"
+          ]
+        },
+        {
+          "cell": "dien_trach:that_sat",
+          "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+          "decisionGroupId": "OD-CT13-06",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "NAJ_W1_VOL1_QA_THAT_SAT_PLATE (required only if OD-CT13-06 Option B opens J1 Q&A contract)"
+          ],
+          "remainingBlockers": [
+            "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+            "OD-UX-01_NEUTRAL_UNAVAILABLE",
+            "OD-CT13-06_AWAITING_OWNER_CHOICE"
+          ]
+        },
+        {
+          "cell": "tat_ach:tham_lang",
+          "category": "ABSENT_OWN_ENTRY_IN_J2_AND_W1_J4",
+          "decisionGroupId": "OD-CT13-06",
+          "w21NewEvidenceStatus": "NO_NEW_PRIMARY_EVIDENCE_FOUND",
+          "preservedHumanPlateGates": [
+            "NAJ_W1_VOL1_QA_THAM_LANG_PLATE (required only if OD-CT13-06 Option B opens J1 Q&A contract)"
+          ],
+          "remainingBlockers": [
+            "SOURCE:NO_ENTRY_IN_J2_AND_W1_J4",
+            "OD-UX-01_NEUTRAL_UNAVAILABLE",
+            "OD-CT13-06_AWAITING_OWNER_CHOICE"
+          ]
+        }
+      ],
+      "ct13CeilingPolicy": {
+        "verifiedCurrent": "155 / 168 Chinh Tinh cells RELEASED",
+        "withWitnessRepairsOnly_OD_CT13_05": "157 / 168 (adds quan_loc:thien_dong, thien_di:thien_phu after HQ-01/W1-J4 human sign-off + CSI-D-055 + review)",
+        "withAllJ2DomainDecisionsAndRepairs_OD_CT13_01_to_05": "163 / 168 (all 8 non-absent J2 cells unblocked at domain level, still requiring authoring/compilation/review/release)",
+        "ifKeepingStrictJ2Boundary_OD_CT13_06_A": "163 / 168 practical J2 ceiling; remaining 5 cells hold neutral-unavailable (already serving 5/12 reciprocal pairs on host stars)",
+        "withAdditionalJ1QaContract_OD_CT13_06_B": "166 / 168 max across J2 + captured J1 excerpts/leads (tai_bach:that_sat has 0 own-entries in J2, W1, and committed J1 qa-that_sat-excerpt.txt; phuc_duc:thien_luong has 0 own-entries in J2 and W1, with full J1 問天梁 uncaptured in committed repo)"
+      }
+    },
+    "w21Released5AlternativeIsolation": {
+      "totalRecords": 5,
+      "replacementSpecsAuthorized": 0,
+      "records5": [
+        {
+          "cell": "kiep_sat:menh",
+          "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6bWVuaDox",
+          "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+          "verdict": "SEPARATE_RESEARCH_ALTERNATIVE",
+          "rejectDropInReplacement": true
+        },
+        {
+          "cell": "kiep_sat:tat_ach",
+          "liveV3CandidateId": "v3u-UDI6a2llcF9zYXQ6dGF0X2FjaDox",
+          "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+          "verdict": "SEPARATE_RESEARCH_ALTERNATIVE",
+          "rejectDropInReplacement": true
+        },
+        {
+          "cell": "thai_tue:menh",
+          "liveV3CandidateId": "v3u-UDI6dGhhaV90dWU6bWVuaDox",
+          "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "verdict": "SEPARATE_RESEARCH_ALTERNATIVE",
+          "rejectDropInReplacement": true
+        },
+        {
+          "cell": "thien_khong:menh",
+          "liveV3CandidateId": "v3u-UDI6dGhpZW5fa2hvbmc6bWVuaDox",
+          "w21AlternativeSourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "verdict": "SEPARATE_RESEARCH_ALTERNATIVE",
+          "rejectDropInReplacement": true
+        },
+        {
+          "cell": "tuong_quan:menh",
+          "liveV3CandidateId": "v3u-UDI6dHVvbmdfcXVhbjptZW5oOjE",
+          "w21AlternativeSourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "verdict": "SEPARATE_RESEARCH_ALTERNATIVE",
+          "rejectDropInReplacement": true
+        }
+      ]
+    }
+  },
+  "packageSha256": "d6b300e569466f6827914d544d1224137fd06dc2844aa31be346a7ae898f14a9"
+}
