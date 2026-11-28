@@ -493,11 +493,11 @@ function extractBridgeOptions(rawOptions) {
             || key === 'authorityContext'
         ) {
             hubOptions[key] = prop.value;
-        } else {
-            if (DENIED_SPOOF_FLAGS.has(key)) {
-                spoofSet.add(key);
-            }
+        } else if (DENIED_SPOOF_FLAGS.has(key)) {
+            spoofSet.add(key);
             hubOptions[key] = prop.value;
+        } else if (!ALLOWED_BRIDGE_OPTION_KEYS.has(key)) {
+            return { ok: false, reasonCode: 'INVALID_OPTIONS' };
         }
     }
 
@@ -2732,6 +2732,94 @@ export function verifyM6EnvelopeIsolation(bridgeReport) {
 
 // ---- Core Bridge Assembly ----
 
+function hasValidReleasedSynthesisShape(syn) {
+    if (!isPlainRecord(syn) || syn.ok !== true || syn.schema !== RELEASED_SYNTHESIS_SCHEMA) {
+        return false;
+    }
+    if (syn.evidenceUnits !== undefined && (!Array.isArray(syn.evidenceUnits) || !syn.evidenceUnits.every(isPlainRecord))) {
+        return false;
+    }
+    const wc = syn.wholeChart;
+    if (
+        !isPlainRecord(wc)
+        || !Array.isArray(wc.evidenceIndex)
+        || !wc.evidenceIndex.every(isPlainRecord)
+        || !isPlainRecord(wc.menhThanCuc)
+        || !isPlainRecord(wc.phucTaiQuanLinkage)
+        || !Array.isArray(wc.phucTaiQuanLinkage.palaces)
+        || !wc.phucTaiQuanLinkage.palaces.every(isPlainRecord)
+        || !isPlainRecord(wc.phucTaiQuanLinkage.geometry)
+        || !isPlainRecord(wc.formationLinkage)
+        || !Array.isArray(wc.formationLinkage.items)
+        || !wc.formationLinkage.items.every(isPlainRecord)
+        || !isPlainRecord(wc.formationLinkage.d2Authority)
+        || !Array.isArray(wc.countervailingGroups)
+        || !wc.countervailingGroups.every(isPlainRecord)
+        || !isPlainRecord(wc.attributionSummary)
+        || wc.temporalReadiness === undefined
+        || wc.limitations === undefined
+    ) {
+        return false;
+    }
+    if (!Array.isArray(syn.palaces) || syn.palaces.length !== PALACE_FUNCTION_ORDER.length) {
+        return false;
+    }
+    const seenFns = new Set();
+    for (let i = 0; i < syn.palaces.length; i += 1) {
+        const p = syn.palaces[i];
+        if (
+            !isPlainRecord(p)
+            || typeof p.functionId !== 'string'
+            || seenFns.has(p.functionId)
+            || !isPlainRecord(p.structure)
+            || !isPlainRecord(p.structure.satGiai)
+            || !Array.isArray(p.structure.tuHoa)
+            || !Array.isArray(p.gaps)
+            || !p.gaps.every(isPlainRecord)
+            || !isPlainRecord(p.groups)
+            || !Array.isArray(p.groups.unresolved)
+            || !p.groups.unresolved.every(isPlainRecord)
+            || (p.groups.countervailing !== undefined && !Array.isArray(p.groups.countervailing))
+            || (p.formationLinks !== undefined && !Array.isArray(p.formationLinks))
+            || !isPlainRecord(p.tamPhuongTuChinhLinkage)
+            || !isPlainRecord(p.tamPhuongTuChinhLinkage.geometry)
+            || (
+                p.tamPhuongTuChinhLinkage.geometry.giap !== undefined
+                && (
+                    !Array.isArray(p.tamPhuongTuChinhLinkage.geometry.giap)
+                    || !p.tamPhuongTuChinhLinkage.geometry.giap.every((g) => typeof g === 'string')
+                )
+            )
+            || (
+                p.tamPhuongTuChinhLinkage.countervailingPolarity !== undefined
+                && (
+                    !isPlainRecord(p.tamPhuongTuChinhLinkage.countervailingPolarity)
+                    || (
+                        p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs !== undefined
+                        && (
+                            !Array.isArray(p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs)
+                            || !p.tamPhuongTuChinhLinkage.countervailingPolarity.countervailingPairs.every(isPlainRecord)
+                        )
+                    )
+                    || (
+                        p.tamPhuongTuChinhLinkage.countervailingPolarity.polaritiesPresent !== undefined
+                        && !Array.isArray(p.tamPhuongTuChinhLinkage.countervailingPolarity.polaritiesPresent)
+                    )
+                )
+            )
+            || !Array.isArray(p.evidence)
+            || !p.evidence.every(isPlainRecord)
+        ) {
+            return false;
+        }
+        seenFns.add(p.functionId);
+    }
+    for (let i = 0; i < PALACE_FUNCTION_ORDER.length; i += 1) {
+        if (!seenFns.has(PALACE_FUNCTION_ORDER[i])) return false;
+    }
+    return true;
+}
+
 function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, releasedSynthesis) {
     const parsed = validateChartInput(birthInput);
     if (!parsed.ok) {
@@ -2769,10 +2857,12 @@ function assembleBridgeFromResolvedComponents(birthInput, extractedOpts, release
     }
     releasedSynthesis = safeSynthesis.value;
     if (releasedSynthesis.ok !== true) {
-        const code = releasedSynthesis.code ?? 'SYNTHESIS_FAILED';
+        const code = typeof releasedSynthesis.code === 'string' && releasedSynthesis.code.length > 0
+            ? releasedSynthesis.code
+            : 'SYNTHESIS_FAILED';
         return refusedBridgeReport(code, [code]);
     }
-    if (containsMultiPlateObservation(releasedSynthesis)) {
+    if (containsMultiPlateObservation(releasedSynthesis) || !hasValidReleasedSynthesisShape(releasedSynthesis)) {
         return refusedBridgeReport('RELEASED_SYNTHESIS_ISOLATION_FAILED', ['RELEASED_SYNTHESIS_ISOLATION_FAILED']);
     }
 

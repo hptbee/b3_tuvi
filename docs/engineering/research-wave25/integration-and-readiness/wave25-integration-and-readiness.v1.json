@@ -1,0 +1,286 @@
+{
+  "schema": "b3.research-wave25.integration-and-readiness/1",
+  "wave": "WAVE_25",
+  "cohort": "COHORT_4_INTEGRATION_AND_READINESS",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "httpRoutes": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "d2Adopted": false,
+  "d3NatalAdoptedInPrivateHub": false,
+  "d3NonNatalAdopted": false,
+  "d4Adopted": false,
+  "d5Adopted": false,
+  "d7Adopted": false,
+  "scoring": "NONE",
+  "netting": false,
+  "winner": null,
+  "winnerProfileId": null,
+  "universalPrecedence": false,
+  "definiteFutureEventPredictionsAllowed": false,
+  "decisionOutcome": "AI_NO_DECISION",
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "allChecksPassed": true,
+  "pinnedUpstreamDigests": {
+    "wave23HandoffPackageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+    "wave24Evidence1001PackageSha256": "d00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b",
+    "wave25Anti2ValidationPackageSha256": "ec57484d6d50297ed74cd6f23a9bc9af29b44de48250fc950282f4ab1270165e",
+    "wave25Cohort1PackageSha256": "49ae3195dcfb81720280259a7f27f321d19220be239e3bc44cac4ae07657ed39",
+    "wave25Cohort2ArtifactSha256": "78e9aa2654755ff0667a3f8b076498e3484a10f048be977b99daa13a9d7b56a2",
+    "wave25Cohort3ArtifactSha256": "ecde4b67b913fc661d5155df6c6c825a55208cede87f02062cc3a827888a6abc",
+    "wanli1607PackageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+  },
+  "sections": {
+    "F01_F03_integrationHubFixesAndBarrel": {
+      "checks": {
+        "all93Wave24ExportsPreserved": true,
+        "all13Wave25ExportsExposed": true,
+        "m6BridgeAllowedOptionKeysEnforced": true,
+        "m6BridgeMalformedReleasedSynthesisFailsClosedWithoutThrow": true,
+        "pipelineDefaultOffBitIdenticalToExplicitFalse": true,
+        "pipelineNonBooleanOptInFlagsRejectedFailClosed": true,
+        "pipelineDiagAndAxesSingleEvaluationParity": true
+      },
+      "wave24ExportCount": 93,
+      "wave25AddedExportCount": 13,
+      "passed": true
+    },
+    "F04_cacheAndContextLifecycle": {
+      "checks": {
+        "alternatingYearProfileAndOptInZeroCrossContamination": true,
+        "nestedInputAndNormalizedChartMatchDirectCast": true,
+        "inPlaceMutationInvalidatesContextAndNatalCacheCleanly": true,
+        "concurrentPromiseAllMatchesSequential": true
+      },
+      "passed": true
+    },
+    "F05_benchmark7Chart": {
+      "checks": {
+        "sevenChartCohortExecutedCleanly": true,
+        "benchmarkDigestsDeterministicAcrossRuns": true
+      },
+      "measuredRun": {
+        "methodology": "PR_976_SEQUENTIAL_7_CHART_DEFAULT_OFF_VS_FULL_OPT_IN",
+        "cohortId": "DEFAULT_WAVE12_AUDIT_COHORT_7",
+        "nonGatingObservationalBenchmark": true,
+        "defaultOffSummary": {
+          "chartCount": 7,
+          "totalMs": 1023.579,
+          "avgMsPerChart": 146.226,
+          "minMs": 140.528,
+          "maxMs": 162.056
+        },
+        "allOptInSummary": {
+          "chartCount": 7,
+          "totalMs": 2794.016,
+          "avgMsPerChart": 399.145,
+          "minMs": 335.195,
+          "maxMs": 627.48
+        },
+        "heapDeltaBytesObserved": -297746096,
+        "environment": {
+          "nodeVersion": "v22.23.2",
+          "platform": "win32",
+          "arch": "x64",
+          "cpuModel": "12th Gen Intel(R) Core(TM) i7-12700K",
+          "logicalCoreCount": 20
+        },
+        "caveats": [
+          "Small-sample n=7 single-process sequential Node run after 1 warmup pair; observational telemetry only, never a flaky wall-clock test assertion.",
+          "Windows/V8 GC pauses, CPU turbo/thermal state, and background host activity shift individual chart timings across runs.",
+          "Default-off vs all-opt-in delta reflects Layer 2 Wave-24 reconciliation, Layer 3 WPQ/Song-Loc-Ky/Wanli-1607, and Layer 4 Controlled Synthesis Diagnostic + Axes."
+        ],
+        "cohortDigests": [
+          {
+            "caseId": "W12-C01-SAME-PALACE-COUNTERVAILING",
+            "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
+            "defaultOffResultDigest": "576f74781852a6da937d79b039961863b4c30ea0351bc3b93147946b6cd934ec",
+            "allOptInResultDigest": "f6ce8a2cad2b4af8945d48e56aa2f0be4a7b7a238384c9a392a879ce2dde661c",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+            "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
+            "defaultOffResultDigest": "45e1a92a884c4592cb1bf17220123953241d970285b172555989f7ed9c9f842c",
+            "allOptInResultDigest": "d4ac13de7b8eff1db5b94c8b6412e75db1ecd6d13c1a1e91b8874b14a416d503",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C03-MENH-THAN-COLOCATED",
+            "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
+            "defaultOffResultDigest": "b51957817e966ad91c7858d6e38853dc67974f15be85c7ea09a2ae0a2a3487a0",
+            "allOptInResultDigest": "3ff7ab525c5fbc2226e3a1652b14a200d278555d5c89b14c4615f515b25e950e",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+            "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
+            "defaultOffResultDigest": "e2ee225fc7cad2c0777700de6e51fd27b8684986cfb5d1f4ae6824532a26c173",
+            "allOptInResultDigest": "5d012e9aa07c62b92428d760a86e9416da65aa6e9258b94880ec9d9f9a556a95",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+            "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
+            "defaultOffResultDigest": "6fa04af21c69faae8996250fe973843e195ce70d43f87a1c0bf6141652e33414",
+            "allOptInResultDigest": "ffc0a574083ed58d56dd19855bab68ac2d971307386f59dcf2d857cbfe929506",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
+            "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
+            "defaultOffResultDigest": "f9db18f6bd242ce23293f0a01c24de667deca45b5dfc96de2600bb04e1d2b118",
+            "allOptInResultDigest": "353b8a64eb566f375fa502ec677a652a54832e8191f182c955655eb4641fd0d2",
+            "layer1DigestInvariant": true
+          },
+          {
+            "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
+            "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
+            "defaultOffResultDigest": "2badbb17e2502758411637dafa4232555a2cac45b4d3a55ca54ac27dbbd2a31e",
+            "allOptInResultDigest": "bf13e0eb164d2bea87a47d1d5495bd0776224532544a20a5295575b1abcab99c",
+            "layer1DigestInvariant": true
+          }
+        ]
+      },
+      "passed": true
+    },
+    "F06_semanticDigestVsProvenanceDriftBoundary": {
+      "driftAnalysis": {
+        "semanticDigestsUnchangedAcrossCohort": true,
+        "m6m7ProvenanceReportDriftedAfterAnti1SrcEdits": false,
+        "committedWave12ReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
+        "recomputedWave12ReportDigest": "4a422de82a930c867f1446d4c317986d043f646d11bbc7f018fe147f11337868",
+        "committedWave12SoftwareLfSha256": null,
+        "recomputedWave12SoftwareLfSha256": null,
+        "reason": "fingerprint.js hashes backend/src/** plus 4 manifest/script extras (never frontend/src/**), while m6m7-private-consistency/build-and-verify.mjs leaves software.lfSha256 null because it does not invoke fingerprint.js directly; Anti 1 PR #1018 already refreshed m6m7-consistency-report.v1.json to 4a422de8... (0 drift on main), whereas backend/test/anti3Wave24IntegrationAndQa.test.mjs:171 still pins the pre-#1018 #986 digest b6fc7454...",
+        "unmodifiedGovernanceBoundary": "m6m7-consistency-report.v1.json, runTests.mjs, and TEST_FIXTURES.md stay untouched in this Anti 3 integration branch."
+      },
+      "passed": true
+    },
+    "G03_m6m7AuditAndStructuralConsistency": {
+      "checks": {
+        "m6m7CohortSize7ZeroGaps": true,
+        "semanticVsProvenanceDriftDocumentedWithoutTouchingTestFixtures": true
+      },
+      "cohortSize": 7,
+      "privateGapCount": 0,
+      "anti1SharedRuntimeGapCount": 0,
+      "totalInvariantViolations": 0,
+      "passed": true
+    },
+    "G04_G05_liveWitnessesAndBoundaryCharts": {
+      "checks": {
+        "allWave25CohortPinsIntact": true,
+        "all62Wave23LiveWitnessesPass": true,
+        "all18Wave24_1001WitnessesPass": true,
+        "anti2GoldenAdditions10Verified": true,
+        "goldenCorpus106Verified": true,
+        "boundaryCombo22D3ClosedDefaultEnforced": true,
+        "boundaryCombo01HoaLinhEnforcedInWave25": true,
+        "boundaryDauQuanLeap15And2117UncertainVerified": true
+      },
+      "wave23PassedCount": 62,
+      "wave24_1001PassedCount": 18,
+      "anti2GoldenAdditionsPassedCount": 10,
+      "goldenCorpusTotalCount": 106,
+      "passed": true
+    },
+    "G06_G07_catalogAndExecutableRegression": {
+      "checks": {
+        "formations63PartitionExact58Integrated1Gated4Deprecated": true,
+        "laiNhan120StatesZeroTiSuu": true,
+        "tuHoa400Slots381Attested19Unresolved": true,
+        "wanli44Records6_10_23_5": true,
+        "synthesis7Axes18Rules5Implemented8Partial5Blocked": true
+      },
+      "formationsTotal": 63,
+      "laiNhanCount": 120,
+      "tuHoaTotalSlots": 400,
+      "tuHoaAttestedCount": 381,
+      "tuHoaUnresolvedCount": 19,
+      "wanli1607TotalRecords": 44,
+      "synthesisAxesCount": 7,
+      "synthesisRulesCount": 18,
+      "passed": true
+    },
+    "G08_hostileInputsAndHttpIsolation": {
+      "checks": {
+        "allHostilePayloadsFailedClosedWithWithheldLock": true,
+        "zeroProxyTrapsAndZeroGettersExecuted": true,
+        "objectPrototypeUnpolluted": true,
+        "staticIsolationPassed": true,
+        "liveHttpIsolationPassed": true,
+        "domainHoldsD2D3NonNatalD4D5D7StrictlyInactive": true
+      },
+      "hostilePayloadCount": 15,
+      "trapHits": 0,
+      "getterHits": 0,
+      "passed": true
+    },
+    "H01_H05_artifactHygieneAndCrossAntiHandoffs": {
+      "checks": {
+        "allOwnedFilesLfOnlyZeroLeaksUnder4500Lines": true,
+        "allOwnedMarkdownLinksValid": true,
+        "canonical12PalacesAnd518400AlgebraIntact": true
+      },
+      "fileHygiene": [
+        {
+          "file": "backend/private/integrationHub/index.js",
+          "passed": true,
+          "lineCount": 1720,
+          "under4500Lines": true
+        },
+        {
+          "file": "backend/private/integrationHub/m6EvidenceBridge.js",
+          "passed": true,
+          "lineCount": 3296,
+          "under4500Lines": true
+        },
+        {
+          "file": "backend/private/integrationHub/wholeChartPipeline.js",
+          "passed": true,
+          "lineCount": 3655,
+          "under4500Lines": true
+        },
+        {
+          "file": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+          "passed": true,
+          "lineCount": 349,
+          "under4500Lines": true
+        },
+        {
+          "file": "docs/engineering/research-wave25/integration-and-readiness/README.md",
+          "passed": true,
+          "lineCount": 56,
+          "under4500Lines": true
+        },
+        {
+          "file": "docs/engineering/research-wave25/integration-and-readiness/ANTI1_TEST_REGISTRATION_HANDOFF.md",
+          "passed": true,
+          "lineCount": 63,
+          "under4500Lines": true
+        },
+        {
+          "file": "docs/engineering/research-wave25/integration-and-readiness/ADVANCED_ENGINE_READINESS_MATRIX.md",
+          "passed": true,
+          "lineCount": 27,
+          "under4500Lines": true
+        },
+        {
+          "file": "docs/engineering/research-wave25/integration-and-readiness/build-and-verify.mjs",
+          "passed": true,
+          "lineCount": 839,
+          "under4500Lines": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "artifactSha256": "786738ed1f91247a21b473328fb216a67e352b35de67c86da59c22ad282c597b"
+}
