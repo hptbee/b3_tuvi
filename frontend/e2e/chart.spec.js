@@ -228,3 +228,30 @@ test('chart readings have breathing room and visible keyboard focus on mobile an
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('keeps a pending birth draft and focus through chart success or failure', async ({ page }) => {
+  for (const outcome of ['success', 'error']) {
+    let resolveRequest;
+    const gate = new Promise(resolve => { resolveRequest = resolve; });
+    await page.route('**/api/charts/generate', async route => {
+      await gate;
+      if (outcome === 'error') await route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+      else await route.continue();
+    });
+    await page.goto('/la-so?name=An&day=15&month=6&year=1990&hour=8&gender=1');
+    const details = page.locator('#birth-details > details');
+    await expect(details).not.toHaveAttribute('open');
+    await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
+    const name = page.getByRole('textbox', { name: /Họ và tên/ });
+    await name.fill('An Bình');
+    await name.focus();
+    resolveRequest();
+    if (outcome === 'success') await expect(page.locator('.center-info')).toBeVisible();
+    else await expect(page.locator('.error-message')).toBeVisible();
+    await expect(details).toHaveAttribute('open');
+    await expect(name).toHaveValue('An Bình');
+    await expect(name).toBeFocused();
+    if (outcome === 'success') await expect(page.locator('.center-info')).not.toContainText('An Bình');
+    await page.unroute('**/api/charts/generate');
+  }
+});

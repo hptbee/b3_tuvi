@@ -216,6 +216,7 @@ describe('birth input and result flow', () => {
     let finishFirst;
     fetch.mockImplementationOnce(() => new Promise(resolve => { finishFirst = resolve; }));
     start('/la-so?day=1&month=1&year=1990&hour=1&gender=1');
+    await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
     fillDate(2, 1, 1990);
     expect(screen.getByRole('button', { name: /Đang lập lá số/ })).toBeDisabled();
     finishFirst({ ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) });
@@ -231,6 +232,7 @@ describe('birth input and result flow', () => {
     let finish;
     fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
     start('/la-so?name=An&day=1&month=1&year=1990&hour=1&gender=1');
+    await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
     const name = screen.getByRole('textbox', { name: /Họ và tên/ });
     await userEvent.click(name);
     await userEvent.type(name, ' Bình');
@@ -243,6 +245,23 @@ describe('birth input and result flow', () => {
     expect(name).toBeVisible();
     expect(name).toHaveValue('An Bình');
     expect(name).toHaveFocus();
+  });
+  it.each(['success', 'error'])('keeps a user-opened form open when the pending request ends in %s', async outcome => {
+    let finish;
+    fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    start('/la-so?day=1&month=1&year=1990&hour=1&gender=1');
+    const details = document.querySelector('#birth-details > details');
+    expect(details).not.toHaveAttribute('open');
+    await userEvent.click(screen.getByText('Chỉnh sửa thông tin'));
+    expect(details).toHaveAttribute('open');
+    screen.getByRole('link', { name: /Về trang bắt đầu/ }).focus();
+    finish(outcome === 'success'
+      ? { ok: true, json: async () => ({ lunarInfo: {}, tuviInfo: {} }) }
+      : { ok: false, status: 503, json: async () => ({}) });
+    if (outcome === 'success') await screen.findByTestId('rendered-chart');
+    else await screen.findByRole('alert');
+    expect(details).toHaveAttribute('open');
+    expect(screen.getByRole('link', { name: /Về trang bắt đầu/ })).toHaveFocus();
   });
   it.each(['success', 'error'])('does not steal navigation focus when a pending request ends in %s', async outcome => {
     let finish;
