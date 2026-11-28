@@ -1026,7 +1026,7 @@ test('[Anti3] WS-03 evaluateFormationThanhPhaBienV3Ext covers all 5 distinct non
       readingId: 'R1',
       origin: 'SYNTHETIC',
       evidenceRef: 'test',
-      condition: { op: 'brightness', target: 'menh', starId: FIRST_MAIN, grade: 'M' },
+      condition: { op: 'brightness', target: 'menh', starIds: [FIRST_MAIN], at: 'target', quantifier: 'all', grades: ['M'] },
       exclusion: null,
     }],
   };

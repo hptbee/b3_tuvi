@@ -93,16 +93,6 @@ function bindCapture(definition, research, read) {
 
 /** Read-only evidence table: get / has / keys / size only. There is no set, delete or iteration of mutable state. */
 const tables = new WeakMap();
-// Capture intrinsics so a caller cannot replace a table method or prototype getter.
-const weakMapGet = Function.call.bind(WeakMap.prototype.get);
-const mapGet = Function.call.bind(Map.prototype.get);
-/** A loader-owned table is a data source, never an authority grant. */
-export function isFormationEvidenceTable(value) { return weakMapGet(tables, value) !== undefined; }
-/** No caller properties are read; return the original frozen, loader-stamped entry. */
-export function getFormationEvidence(table, id) {
-    const entries = weakMapGet(tables, table);
-    return entries === undefined ? undefined : mapGet(entries, id);
-}
 class FormationEvidence {
     constructor(map) { tables.set(this, map); Object.freeze(this); }
     get(id) { return tables.get(this).get(id); }
