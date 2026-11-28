@@ -35,5 +35,22 @@
     body:has(.chart-inspector) .tuvi-chart { padding-bottom: 60dvh; }
     .chart-focused .major-star, .chart-focused .minor-star { min-height: 44px; }
   }
+  /* The nonmodal sheet must not cover other controls reached by keyboard.
+     Space after the footer lets even the last link scroll above the sheet. */
+  @media (max-width: 1199px) {
+    html:has(.chart-inspector) { scroll-padding-bottom: 60dvh; }
+    body:has(.chart-inspector) .app-footer { padding-bottom: calc(60dvh + env(safe-area-inset-bottom)); }
+  }
+  /* In landscape or a short zoomed viewport, keep room for the detail body. */
+  @media (max-width: 1199px) and (max-height: 500px) {
+    .chart-inspector { max-height: 80dvh; }
+    .chart-inspector-header { padding: .25rem .75rem; }
+    .chart-inspector-header p { display: none; }
+    .chart-inspector h2 { font-size: 1.125rem; }
+    .chart-inspector-body { padding: .5rem .75rem; }
+    .chart-inspector footer { padding: .25rem .75rem; }
+    html:has(.chart-inspector) { scroll-padding-bottom: 82dvh; }
+    body:has(.chart-inspector) .app-footer { padding-bottom: calc(82dvh + env(safe-area-inset-bottom)); }
+  }
 }
 @media print { .chart-inspector { display: none !important; } }

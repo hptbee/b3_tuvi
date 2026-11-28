@@ -5,6 +5,35 @@ import path from 'node:path';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
+test('nonmodal inspector keeps keyboard targets visible and usable in short viewports', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(chartUrl);
+  await page.locator('.cung-name-group:visible').first().click();
+  const inspector = page.getByRole('dialog');
+  const footerLink = page.locator('.app-footer a');
+  for (const [width, height] of [[390, 800], [768, 800], [640, 360], [640, 240]]) {
+    await page.setViewportSize({ width, height });
+    await inspector.getByRole('heading', { level: 2 }).focus();
+    await footerLink.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(footerLink).toBeFocused();
+    const bounds = await footerLink.boundingBox();
+    const panel = await inspector.boundingBox();
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(panel.y + 1);
+    expect(await inspector.evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+    if (height <= 500) {
+      const body = await inspector.locator('.chart-inspector-body').boundingBox();
+      expect(body.height).toBeGreaterThanOrEqual(Math.min(100, height * .3));
+      await expect(inspector.getByRole('button', { name: 'Đóng thông tin' })).toBeInViewport();
+    }
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(inspector).toBeHidden();
+  expect(await page.locator('.app-footer').evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeLessThan(100);
+});
+
 test('opening a palace on tablets keeps the full chart frame usable', async ({ page }) => {
   for (const width of [768, 1024, 1199, 1200]) {
     await page.setViewportSize({ width, height: 900 });
