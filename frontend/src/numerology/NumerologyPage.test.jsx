@@ -336,6 +336,49 @@ it('does not move focus to a stale field error after the user edits the pending 
   expect(name).not.toHaveAttribute('aria-invalid', 'true');
 });
 
+it.each(['success', 'field error', 'general error'])('keeps focus where the user moved it while a %s response is pending', async kind => {
+  let resolveResponse;
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(resolve => { resolveResponse = resolve; })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  await user.click(name);
+  const response = kind === 'success' ? success(result()) : { ok: false, status: 400, json: async () => ({ error: {
+    message: 'Không thể tính', fields: kind === 'field error' ? [{ path: 'birthDate', message: 'Ngày không hợp lệ' }] : []
+  } }) };
+  await act(async () => { resolveResponse(response); });
+  if (kind === 'success') await screen.findByRole('heading', { name: 'Các chỉ số của bạn' });
+  else await screen.findByRole('alert');
+  expect(name).toHaveFocus();
+});
+
+it('focuses the result when the user remains at the submitted request', async () => {
+  let resolveResponse;
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(resolve => { resolveResponse = resolve; })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await act(async () => { resolveResponse(success(result())); });
+  expect(await screen.findByRole('heading', { name: 'Các chỉ số của bạn' })).toHaveFocus();
+});
+
+it('does not move focus after the browser window loses focus during a request', async () => {
+  let resolveResponse;
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(resolve => { resolveResponse = resolve; })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  const submit = screen.getByRole('button', { name: 'Đang tính…' });
+  window.dispatchEvent(new Event('blur'));
+  await act(async () => { resolveResponse(success(result())); });
+  expect(await screen.findByRole('heading', { name: 'Các chỉ số của bạn' })).not.toHaveFocus();
+  expect(submit).toHaveFocus();
+});
+
 it('sends a hidden-only raw name and displays the backend rejection', async () => {
   const fetch = vi.fn(async () => ({ ok: false, status: 400, json: async () => ({ error: {
     message: 'Tên chứa ký tự chưa hỗ trợ', fields: [{ path: 'fullName', message: 'Tên không được chứa ký tự ẩn' }]
@@ -382,6 +425,22 @@ it('retries the failed submitted snapshot rather than unsent edits', async () =>
   await screen.findByRole('status', { name: 'Đường đời', exact: true });
   expect(JSON.parse(fetch.mock.calls[1][1].body).birthDate.day).toBe(15);
   expect(screen.getByText('Theo ngày sinh · 15/6/1990')).toBeVisible();
+});
+
+it('does not steal focus after a retry while the user navigates away', async () => {
+  let resolveRetry;
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValueOnce(new TypeError('offline'))
+    .mockImplementationOnce(() => new Promise(resolve => { resolveRetry = resolve; })));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  await user.click(await screen.findByRole('button', { name: 'Thử lại' }));
+  const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  await user.click(name);
+  await act(async () => { resolveRetry(success(result())); });
+  expect(await screen.findByRole('heading', { name: 'Các chỉ số của bạn' })).toBeVisible();
+  expect(name).toHaveFocus();
 });
 
 it('ignores a stale calculation and aborts it when a changed input is submitted', async () => {
@@ -660,7 +719,7 @@ it('exports the committed cycle snapshot while loading, after failure and during
   await exportSnapshot('2026-10-13');
   await act(async () => { finishRetry(success(second)); });
   await waitFor(() => expect(screen.queryByText(/Đang tính các chỉ số/)).not.toBeInTheDocument());
-  expect(screen.getByRole('heading', { name: 'Các chỉ số của bạn' })).toHaveFocus();
+  expect(screen.getByRole('button', { name: 'Tải JSON' })).toHaveFocus();
   await exportSnapshot('2027-10-01');
 });
 
@@ -772,6 +831,40 @@ it('handles a rejected asynchronous file read without exposing its error', async
   expect(await screen.findByRole('alert')).toHaveTextContent('Không đọc được tệp JSON. Vui lòng chọn lại tệp.');
   expect(screen.getByRole('alert')).not.toHaveTextContent('sensitive');
   expect(fetch).not.toHaveBeenCalled();
+});
+
+it('keeps focus after the user leaves while an imported file is being read', async () => {
+  let finishRead;
+  const file = savedFile();
+  file.text = () => new Promise(resolve => { finishRead = resolve; });
+  vi.stubGlobal('fetch', vi.fn(async () => success(result())));
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await user.upload(screen.getByLabelText('Chọn tệp JSON đã xuất'), file);
+  const name = screen.getByRole('textbox', { name: /Họ tên khai sinh/ });
+  await user.click(name);
+  await act(async () => { finishRead(savedReport()); });
+  expect(await screen.findByRole('heading', { name: 'Các chỉ số của bạn' })).toBeVisible();
+  expect(name).toHaveFocus();
+});
+
+it('does not let an earlier calculation consume the focus intent of a pending import', async () => {
+  let finishCalculation, finishRead;
+  vi.stubGlobal('fetch', vi.fn().mockImplementationOnce(() => new Promise(resolve => { finishCalculation = resolve; }))
+    .mockResolvedValueOnce(success(result(5))));
+  const file = savedFile();
+  file.text = () => new Promise(resolve => { finishRead = resolve; });
+  const user = userEvent.setup();
+  render(<NumerologyPage />);
+  await fillDate(user);
+  await user.click(screen.getByRole('button', { name: 'Xem kết quả' }));
+  const input = screen.getByLabelText('Chọn tệp JSON đã xuất');
+  await user.upload(input, file);
+  await act(async () => { finishCalculation(success(result())); });
+  expect(input).toHaveFocus();
+  await act(async () => { finishRead(savedReport()); });
+  await waitFor(() => expect(screen.getByRole('status', { name: 'Đường đời', exact: true })).toHaveTextContent('5'));
+  expect(screen.getByRole('heading', { name: 'Các chỉ số của bạn' })).toHaveFocus();
 });
 
 it.each(['error', 'abort'])('handles FileReader %s and permits a later import', async outcome => {
