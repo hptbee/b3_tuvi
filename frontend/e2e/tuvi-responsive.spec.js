@@ -5,6 +5,34 @@ import path from 'node:path';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
+test('desktop inspector leaves page navigation and footer links visible to keyboard users', async ({ page }) => {
+  for (const width of [1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    await page.locator('.cung-name-group:visible').first().click();
+    const panel = page.locator('.chart-inspector');
+    for (const selector of ['.nav-cta', '.results-heading a', '.app-footer a']) {
+      const link = page.locator(selector);
+      await link.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      const bounds = await link.boundingBox();
+      const sheet = await panel.boundingBox();
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(sheet.x);
+      expect(await link.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return hit === node || node.contains(hit);
+      })).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.emulateMedia({ media: 'print' });
+    await expect(panel).toBeHidden();
+    await page.emulateMedia({ media: 'screen' });
+  }
+});
+
 test('nonmodal inspector keeps keyboard targets visible and usable in short viewports', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto(chartUrl);

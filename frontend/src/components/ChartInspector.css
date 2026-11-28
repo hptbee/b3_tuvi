@@ -20,6 +20,10 @@
   }
   @media (min-width: 1200px) {
     body:has(.chart-inspector) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
+    /* Keep page navigation and footer links outside the fixed side panel. */
+    body:has(.chart-inspector) .site-nav,
+    body:has(.chart-inspector) .app-footer { padding-right: calc(min(390px, 45vw) + var(--gutter)); }
+    body:has(.chart-inspector) .results-heading { margin-right: min(390px, 45vw); }
   }
   .chart-inspector .palace-details section { margin: 1rem 0; }
   .chart-inspector .detail-star-group ul { list-style: none; padding: 0; }
