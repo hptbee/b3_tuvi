@@ -2839,17 +2839,35 @@ export function evaluateFourLayerNormalizedChart(chart, options = {}) {
         layer3,
     });
 
-    const v3RtOpt = carriers.hasV3Runtime && carriers.v3Runtime ? { v3Runtime: carriers.v3Runtime } : {};
+    const effectiveSynthesisV3Runtime = carriers.hasV3Runtime ? carriers.v3Runtime : effectiveV3Runtime;
+    const diagOpt = carriers.hasV3Runtime && carriers.v3Runtime ? { v3Runtime: carriers.v3Runtime } : {};
+    const axesOpt = effectiveSynthesisV3Runtime ? { v3Runtime: effectiveSynthesisV3Runtime } : {};
     const layer4Base = layer4Bundle.layer4;
+    const controlledSynthesisDiagnostic = includeControlledSynthesisDiagnostic
+        ? buildControlledSynthesisDiagnostic(safeChart, diagOpt)
+        : undefined;
+    const canReuseDiagAxes = Boolean(
+        includeControlledSynthesisAxes
+        && controlledSynthesisDiagnostic?.ok === true
+        && isPlainRecord(controlledSynthesisDiagnostic.layer4ControlledSynthesis?.contractSynthesisAxes)
+        && (!carriers.hasV3Runtime || carriers.v3Runtime !== null)
+    );
+    const controlledSynthesisAxes = includeControlledSynthesisAxes
+        ? (canReuseDiagAxes
+            ? {
+                ok: true,
+                status: 'EVALUATED_INERT',
+                reasonCode: null,
+                spoofedFlags: [],
+                ...controlledSynthesisDiagnostic.layer4ControlledSynthesis.contractSynthesisAxes,
+            }
+            : evaluateControlledSynthesisAxes(safeChart, axesOpt))
+        : undefined;
     const layer4 = (includeControlledSynthesisDiagnostic || includeControlledSynthesisAxes)
         ? deepFreeze({
             ...layer4Base,
-            ...(includeControlledSynthesisDiagnostic
-                ? { controlledSynthesisDiagnostic: buildControlledSynthesisDiagnostic(safeChart, v3RtOpt) }
-                : {}),
-            ...(includeControlledSynthesisAxes
-                ? { controlledSynthesisAxes: evaluateControlledSynthesisAxes(safeChart, v3RtOpt) }
-                : {}),
+            ...(includeControlledSynthesisDiagnostic ? { controlledSynthesisDiagnostic } : {}),
+            ...(includeControlledSynthesisAxes ? { controlledSynthesisAxes } : {}),
         })
         : layer4Base;
 
