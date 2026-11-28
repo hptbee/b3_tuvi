@@ -49,6 +49,7 @@ import {
   evaluateDaiVanAndTrangSinhProfileWithContext,
   evaluateTieuVanAndLuuTinhOverlayWithContext,
   evaluateTrungChauThreePlateOverlayWithContext,
+  getContextNatalRecord,
   validateTemporalPhiTinhAuthorityWithContext,
 } from './temporalAndThreePlate.js';
 
@@ -484,7 +485,7 @@ function wpqClosedFailure(operation, status, reasonCode, extra = {}) {
   });
 }
 
-function resolveBirthAndChart(rawChartOrBirthInput) {
+function resolveBirthAndChart(rawChartOrBirthInput, ctxHandle = undefined) {
   const scan = scanSafe(rawChartOrBirthInput, 12);
   if (!scan.ok) {
     return { ok: false, status: 'BLOCKED', reasonCode: scan.reasonCode, spoofedKeys: scan.spoofedKeys };
@@ -523,6 +524,10 @@ function resolveBirthAndChart(rawChartOrBirthInput) {
     if (conv.calendar?.certainty !== 'COMPUTED') {
       return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', spoofedKeys: [] };
     }
+    const cached = getContextNatalRecord(val, ctxHandle);
+    if (cached) {
+      return { ok: true, birthInput: cached.input, chart: cached.chart, digest: cached.digest };
+    }
     const chart = castLocalChart(val)?.normalizedChart;
     if (!chart?.ok) {
       return { ok: false, status: 'BLOCKED', reasonCode: 'INVALID_CHART_INPUT', spoofedKeys: [] };
@@ -554,11 +559,20 @@ function resolveBirthAndChart(rawChartOrBirthInput) {
     return { ok: false, status: 'UNRESOLVED', reasonCode: 'CALENDAR_CERTAINTY_NOT_COMPUTED', spoofedKeys: [] };
   }
   const birthInput = { day, month, year, hour, gender };
+  const valDigest = chartDigest(val);
+  const cached = getContextNatalRecord(birthInput, ctxHandle);
+  if (cached) {
+    if (cached.digest !== valDigest) {
+      return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_INPUT_MISMATCH', spoofedKeys: [] };
+    }
+    return { ok: true, birthInput: cached.input, chart: cached.chart, digest: cached.digest };
+  }
   const recast = castLocalChart(birthInput)?.normalizedChart;
-  if (!recast?.ok || chartDigest(recast) !== chartDigest(val)) {
+  const recastDigest = recast?.ok ? chartDigest(recast) : null;
+  if (!recastDigest || recastDigest !== valDigest) {
     return { ok: false, status: 'BLOCKED', reasonCode: 'CHART_INPUT_MISMATCH', spoofedKeys: [] };
   }
-  return { ok: true, birthInput, chart: recast, digest: chartDigest(recast) };
+  return { ok: true, birthInput, chart: recast, digest: recastDigest };
 }
 
 /**
@@ -571,6 +585,10 @@ export function auditUnattestedFolkTuHoaVariants(rawRows, rawOptions = {}) {
     return wpqClosedFailure('FOLK_TU_HOA_VARIANT_AUDIT', 'BLOCKED', optScan.reasonCode, {
       ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
     });
+  }
+  const optSnap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
+  if (!optSnap.ok || !isPlainRecord(optSnap.value) || Object.keys(optSnap.value).length > 0) {
+    return wpqClosedFailure('FOLK_TU_HOA_VARIANT_AUDIT', 'BLOCKED', 'INVALID_OPTIONS');
   }
   const rowScan = scanSafe(rawRows, 6);
   if (!rowScan.ok) {
@@ -635,7 +653,7 @@ export function inspectWpqTemporalContractMapping(rawOptions = {}) {
       ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
     });
   }
-  const snap = snapshotData(rawOptions ?? {}, SMALL_LIMITS);
+  const snap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
   if (!snap.ok || !isPlainRecord(snap.value) || Object.keys(snap.value).length > 0) {
     return wpqClosedFailure('INSPECT_WPQ_CONTRACT_MAPPING', 'BLOCKED', 'INVALID_OPTIONS');
   }
@@ -688,7 +706,7 @@ export function evaluateClassicalFiveYearNamBacDauSplit(
       ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
     });
   }
-  const snap = snapshotData(rawOptions ?? {}, SMALL_LIMITS);
+  const snap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
   if (!snap.ok || !isPlainRecord(snap.value)) {
     return wpqClosedFailure('WPQ_06_NAM_BAC_DAU_5_YEAR_SPLIT', 'BLOCKED', 'INVALID_OPTIONS');
   }
@@ -714,7 +732,7 @@ export function evaluateClassicalFiveYearNamBacDauSplit(
     return wpqClosedFailure('WPQ_06_NAM_BAC_DAU_5_YEAR_SPLIT', 'BLOCKED', 'INVALID_SCHOOL_TRADITION');
   }
 
-  const birthRes = resolveBirthAndChart(rawChartOrBirthInput);
+  const birthRes = resolveBirthAndChart(rawChartOrBirthInput, ctxHandle);
   if (!birthRes.ok) {
     return wpqClosedFailure('WPQ_06_NAM_BAC_DAU_5_YEAR_SPLIT', birthRes.status, birthRes.reasonCode, {
       ...(birthRes.spoofedKeys.length ? { spoofedKeys: birthRes.spoofedKeys } : {}),
@@ -861,12 +879,12 @@ export function evaluateDauQuanAndLeapBoundaryContract(
       ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
     });
   }
-  const snap = snapshotData(rawOptions ?? {}, SMALL_LIMITS);
+  const snap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
   if (!snap.ok || !isPlainRecord(snap.value) || Object.keys(snap.value).length > 0) {
     return wpqClosedFailure('WPQ_04_08_DAU_QUAN_AND_CALENDAR_BOUNDARY', 'BLOCKED', 'INVALID_OPTIONS');
   }
 
-  const birthRes = resolveBirthAndChart(rawChartOrBirthInput);
+  const birthRes = resolveBirthAndChart(rawChartOrBirthInput, ctxHandle);
   if (!birthRes.ok) {
     return wpqClosedFailure('WPQ_04_08_DAU_QUAN_AND_CALENDAR_BOUNDARY', birthRes.status, birthRes.reasonCode, {
       ...(birthRes.spoofedKeys.length ? { spoofedKeys: birthRes.spoofedKeys } : {}),
@@ -979,12 +997,12 @@ export function evaluateAllWpqTemporalPredicates(
       ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
     });
   }
-  const snap = snapshotData(rawOptions ?? {}, SMALL_LIMITS);
+  const snap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
   if (!snap.ok || !isPlainRecord(snap.value) || Object.keys(snap.value).length > 0) {
     return wpqClosedFailure('EVALUATE_ALL_WPQ_01_08', 'BLOCKED', 'INVALID_OPTIONS');
   }
 
-  const birthRes = resolveBirthAndChart(rawChartOrBirthInput);
+  const birthRes = resolveBirthAndChart(rawChartOrBirthInput, ctxHandle);
   if (!birthRes.ok) {
     return wpqClosedFailure('EVALUATE_ALL_WPQ_01_08', birthRes.status, birthRes.reasonCode, {
       ...(birthRes.spoofedKeys.length ? { spoofedKeys: birthRes.spoofedKeys } : {}),
@@ -1202,5 +1220,286 @@ export function evaluateAllWpqTemporalPredicates(
     return wpqClosedFailure('EVALUATE_ALL_WPQ_01_08', 'BLOCKED', 'OUTPUT_HYGIENE_OR_DATED_EVENT_VIOLATION');
   }
 
+  return deepFreeze(payload);
+}
+
+// ============================================================================
+// 6. Wave 25 (#997 & #1001) D-7-Gated Temporal Transit Boundary Operator
+// ============================================================================
+
+export const WAVE25_TEMPORAL_PREDICATE_BOUNDARIES_997_1001 = deepFreeze({
+  schemaVersion: TEMPORAL_WPQ_SCHEMA,
+  d7Contract: D7_CONTRACT,
+  d7Status: 'INERT_NOT_ADOPTED',
+  tenImproperTemporalDraftsFrom997: [
+    {
+      draftId: 'W23-B04-DRAFT-02',
+      cell: 'thien_ma:tat_ach',
+      requiredPredicates: ['ANNUAL_THIEN_MA_T1', 'TRANG_SINH_TUYET_TU', 'KHONG_VONG_TRANSIT'],
+      operatorSupport: 'PARTIAL_GEOMETRY_AND_STAGE_ONLY_GATED',
+      d7Status: 'PROPOSED_OR_BLOCKED_NOT_ADOPTED',
+      needsAnti2Clarification: true,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-03',
+      cell: 'kiep_sat:tai_bach',
+      requiredPredicates: ['LIMIT_TRANSIT_KIEP_SAT'],
+      operatorSupport: 'UNIMPLEMENTED_BLOCKED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: true,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-04',
+      cell: 'dia_vong:tai_bach',
+      requiredPredicates: ['BIRTH_YEAR_CHEN_BRANCH', 'LIMIT_OR_ANNUAL_XU_TRANSIT'],
+      operatorSupport: 'GEOMETRY_BOUNDARY_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: false,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-05',
+      cell: 'dia_vong:tat_ach',
+      requiredPredicates: ['BIRTH_YEAR_CHEN_BRANCH', 'LIMIT_OR_ANNUAL_XU_TRANSIT'],
+      operatorSupport: 'GEOMETRY_BOUNDARY_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: false,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-06',
+      cell: 'thien_la:tai_bach',
+      requiredPredicates: ['BIRTH_YEAR_CHEN_BRANCH', 'LIMIT_OR_ANNUAL_CHEN_TRANSIT'],
+      operatorSupport: 'GEOMETRY_BOUNDARY_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: false,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-07',
+      cell: 'thien_la:tat_ach',
+      requiredPredicates: ['BIRTH_YEAR_CHEN_BRANCH', 'LIMIT_OR_ANNUAL_CHEN_TRANSIT'],
+      operatorSupport: 'GEOMETRY_BOUNDARY_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: false,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-08',
+      cell: 'dieu_khach:tat_ach',
+      requiredPredicates: ['LIMIT_DIEU_KHACH_TANG_MON', 'LIMIT_CU_MON_HOA_KY', 'ANNUAL_QUAN_PHU'],
+      operatorSupport: 'PARTIAL_ANNUAL_POINTER_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: true,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-09',
+      cell: 'tang_mon:tat_ach',
+      requiredPredicates: ['LIMIT_DIEU_KHACH_TANG_MON', 'LIMIT_CU_MON_HOA_KY', 'ANNUAL_QUAN_PHU'],
+      operatorSupport: 'PARTIAL_ANNUAL_POINTER_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: true,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-10',
+      cell: 'thai_tue:tat_ach',
+      requiredPredicates: ['LUU_THAI_TUE_AT_TAT_ACH', 'ANNUAL_TRUC_PHU', 'T1_10_2_10_3_INTERACTION'],
+      operatorSupport: 'PARTIAL_LTT_POINTER_ONLY_GATED',
+      d7Status: 'BLOCKED',
+      needsAnti2Clarification: true,
+    },
+    {
+      draftId: 'W23-B04-DRAFT-12',
+      cell: 'thai_tue:menh',
+      requiredPredicates: ['LUU_THAI_TUE_AT_NATAL_MENH_P7_T01'],
+      operatorSupport: 'POINTER_AND_P7_T01_SCOPE_ONLY_GATED',
+      d7Status: 'NOT_ADOPTED_P7_T01_CONTRACT_PENDING',
+      needsAnti2Clarification: false,
+    },
+  ],
+  from1001Boundaries: {
+    age30MenhToThanHardCutoffAdopted: false,
+    quanshuJointMenhThanReading: 'R-AX01-01/02',
+    thanEvenOffsetInvariant: [0, 2, 4, 6, 8, 10],
+    nonNatalD3Adopted: false,
+    d7Adopted: false,
+  },
+  unsupportedForAnti2Clarification: [
+    'T1 annual Truc Phu (直符) vs Quan Phu (官符) transit formula and T1 s10.2/s10.3 conditional rules (#997 Draft-10)',
+    'Limit-transit Kiep Sat (運限逢劫殺) & kiep_sat vs dia_kiep disambiguation scope (#997 Draft-03)',
+    'Annual Thien Ma + Khong Vong + Tuyet/Tu Tràng Sinh transit synthesis (#997 Draft-02)',
+    'Limit Tang Mon + Dieu Khach + Cu Mon Hoa Ky + Quan Phu Yun-Shen-Ming-Xian operator (#997 Drafts-08/09)',
+    'Mệnh-Thân age-30 handover vs Quán Thư joint reading boundary (#1001 D03/D06)',
+    'Toàn Thư 10-stem Lưu Lộc table (U08) and Đồng Hạn childhood limit scope (#989 WPQ-01/WPQ-05)',
+  ],
+});
+
+/**
+ * Evaluates source-supported D-7-gated temporal transit boundary predicates required by
+ * Anti 2 #997 (10 temporal-as-natal drafts) and #1001 (D03/D05/D06) without activating D-7,
+ * inventing missing rules, or emitting personal predictions.
+ */
+export function evaluateWave25TemporalTransitBoundaries(
+  rawChartOrBirthInput,
+  rawViewDate,
+  rawOptions = {},
+  ctxHandle = undefined,
+) {
+  const optScan = scanSafe(rawOptions, 4);
+  if (!optScan.ok) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', 'BLOCKED', optScan.reasonCode, {
+      ...(optScan.spoofedKeys.length ? { spoofedKeys: optScan.spoofedKeys } : {}),
+    });
+  }
+  const snap = snapshotData(rawOptions === undefined ? {} : rawOptions, SMALL_LIMITS);
+  if (!snap.ok || !isPlainRecord(snap.value) || Object.keys(snap.value).length > 0) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', 'BLOCKED', 'INVALID_OPTIONS');
+  }
+
+  const birthRes = resolveBirthAndChart(rawChartOrBirthInput, ctxHandle);
+  if (!birthRes.ok) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', birthRes.status, birthRes.reasonCode, {
+      ...(birthRes.spoofedKeys.length ? { spoofedKeys: birthRes.spoofedKeys } : {}),
+    });
+  }
+  const { birthInput, chart, digest } = birthRes;
+  const evalCtx =
+    ctxHandle ??
+    createTemporalEvalContext({
+      input: birthInput,
+      chart,
+      digest,
+      viewDate: isPlainRecord(rawViewDate) ? rawViewDate : undefined,
+    });
+
+  const tieuVan = evaluateTieuVanAndLuuTinhOverlayWithContext(birthInput, rawViewDate, undefined, evalCtx);
+  if (!tieuVan.ok) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', tieuVan.status, tieuVan.reasonCode, {
+      chartDigest: digest,
+    });
+  }
+  if (tieuVan.status === 'UNRESOLVED') {
+    const normReason =
+      tieuVan.reasonCode === 'CALENDAR_LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+        ? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN'
+        : tieuVan.reasonCode ?? 'LUNAR_YEAR_BOUNDARY_UNCERTAIN';
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', 'UNRESOLVED', normReason, {
+      chartDigest: digest,
+      calendarYearCertainty: tieuVan.view?.calendarYearCertainty ?? 'BOUNDARY_UNCERTAIN',
+    });
+  }
+
+  const nominalAge = tieuVan.nominalAge;
+  const daiVan = evaluateDaiVanAndTrangSinhProfileWithContext(birthInput, { nominalAge }, evalCtx);
+  if (!daiVan.ok) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', daiVan.status, daiVan.reasonCode, {
+      chartDigest: digest,
+    });
+  }
+
+  const menhBranchId = chart.palaces.find((p) => p.functionId === 'menh')?.branchId ?? null;
+  const tatAchBranchId = chart.palaces.find((p) => p.functionId === 'tat_ach')?.branchId ?? null;
+  const birthYearBranchId = chart.lunar.chiIndex;
+  const lttBranchId = tieuVan.ln1BranchId;
+  const activePeriod = daiVan.requestedAgeComparison ?? null;
+  const dv1BranchId = activePeriod?.dv1BranchId ?? null;
+  const dv4BranchId = activePeriod?.dv4BranchId ?? null;
+  const thienMaBranchId = tieuVan.t1AnnualLuuBranchIds?.luuThienMa ?? null;
+  const thienMaEngineStage =
+    thienMaBranchId !== null ? daiVan.trangSinhDetail?.engineByBranchId?.[thienMaBranchId] ?? null : null;
+  const thienMaCol6Stage =
+    thienMaBranchId !== null ? daiVan.trangSinhDetail?.col6ByBranchId?.[thienMaBranchId] ?? null : null;
+
+  const isChenNative = birthYearBranchId === 5;
+  const annualAtChen = lttBranchId === 5;
+  const annualAtXu = lttBranchId === 11;
+  const dv1AtChen = dv1BranchId === 5;
+  const dv4AtChen = dv4BranchId === 5;
+  const dv1AtXu = dv1BranchId === 11;
+  const dv4AtXu = dv4BranchId === 11;
+
+  const payload = {
+    ...TEMPORAL_WPQ_GOVERNANCE_LOCKS,
+    ok: true,
+    operation: 'WAVE25_TEMPORAL_TRANSIT_BOUNDARIES',
+    status: 'EVALUATED_INERT_WITHHELD',
+    reasonCode: null,
+    chartDigest: digest,
+    viewDate: tieuVan.view.date,
+    viewingLunarYear: tieuVan.viewingLunarYear,
+    nominalAge,
+    birthYearBranchId,
+    natalMenhBranchId: menhBranchId,
+    natalTatAchBranchId: tatAchBranchId,
+    luuThaiTueBranchId: lttBranchId,
+    predicates: {
+      luuThaiTueAtMenhP7T01: {
+        draftRef: 'W23-B04-DRAFT-12',
+        conditionMet: lttBranchId !== null && menhBranchId !== null && lttBranchId === menhBranchId,
+        p7T01EmphasisFires: tieuVan.p7T01EmphasisFires,
+        d7Status: 'NOT_ADOPTED_P7_T01_CONTRACT_PENDING',
+        interpretationAllowed: false,
+      },
+      luuThaiTueAtTatAch: {
+        draftRef: 'W23-B04-DRAFT-10',
+        conditionMet: lttBranchId !== null && tatAchBranchId !== null && lttBranchId === tatAchBranchId,
+        d7Status: 'BLOCKED_NO_TAT_ACH_D7_ADOPTION',
+        trucPhuFormulaStatus: 'UNIMPLEMENTED_NEEDS_ANTI2_CLARIFICATION',
+        interpretationAllowed: false,
+      },
+      thienLaAtChenForChenNative: {
+        draftRefs: ['W23-B04-DRAFT-06', 'W23-B04-DRAFT-07'],
+        isChenNative,
+        annualAtChen,
+        dv1AtChen,
+        dv4AtChen,
+        anyTransitAtChen: isChenNative && (annualAtChen || dv1AtChen || dv4AtChen),
+        d7Status: 'BLOCKED_UNADOPTED',
+        interpretationAllowed: false,
+      },
+      diaVongAtXuForChenNative: {
+        draftRefs: ['W23-B04-DRAFT-04', 'W23-B04-DRAFT-05'],
+        isChenNative,
+        annualAtXu,
+        dv1AtXu,
+        dv4AtXu,
+        anyTransitAtXu: isChenNative && (annualAtXu || dv1AtXu || dv4AtXu),
+        d7Status: 'BLOCKED_UNADOPTED',
+        interpretationAllowed: false,
+      },
+      annualThienMaVsTrangSinh: {
+        draftRef: 'W23-B04-DRAFT-02',
+        luuThienMaBranchId: thienMaBranchId,
+        tuviRulesStage: thienMaEngineStage,
+        v1L36Stage: thienMaCol6Stage,
+        annualThienMaStatus: 'PROPOSED_ONLY_NOT_ADOPTED',
+        khongVongTransitStatus: 'UNIMPLEMENTED_NEEDS_ANTI2_CLARIFICATION',
+        interpretationAllowed: false,
+      },
+      annualTangMonDieuKhach: {
+        draftRefs: ['W23-B04-DRAFT-08', 'W23-B04-DRAFT-09'],
+        luuTangMonBranchId: tieuVan.t1AnnualLuuBranchIds?.luuTangMon ?? null,
+        luuDieuKhachStatus: 'UNIMPLEMENTED_NEEDS_ANTI2_CLARIFICATION',
+        luuTangMonGroupD7Status: 'BLOCKED',
+        annualTuHoaD7Status: 'BLOCKED',
+        luuQuanPhuStatus: 'UNIMPLEMENTED_NEEDS_ANTI2_CLARIFICATION',
+        interpretationAllowed: false,
+      },
+      limitKiepSat: {
+        draftRef: 'W23-B04-DRAFT-03',
+        status: 'UNIMPLEMENTED_NEEDS_ANTI2_CLARIFICATION',
+        d7Status: 'BLOCKED',
+        interpretationAllowed: false,
+      },
+      menhThanAge30Boundary: {
+        ref: '#1001_D03_D06',
+        nominalAge,
+        age30HardCutoffAdopted: false,
+        quanshuJointReadingRef: 'R-AX01-01/02',
+        interpretationAllowed: false,
+      },
+    },
+    boundaryRegistry: WAVE25_TEMPORAL_PREDICATE_BOUNDARIES_997_1001,
+  };
+
+  if (datedEventProblems(payload).length > 0 || !auditTemporalThreePlateOutput(payload).ok) {
+    return wpqClosedFailure('WAVE25_TEMPORAL_TRANSIT_BOUNDARIES', 'BLOCKED', 'OUTPUT_HYGIENE_OR_DATED_EVENT_VIOLATION');
+  }
   return deepFreeze(payload);
 }

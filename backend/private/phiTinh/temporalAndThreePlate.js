@@ -722,22 +722,77 @@ function formatViewKey({ day, month, year }) {
 }
 
 function canSeedChart(input, chart, digest) {
-  if (!chart || typeof chart !== 'object' || chart.ok !== true || !Array.isArray(chart.palaces) || chart.palaces.length !== 12) {
-    return false;
+  if (!isPlainRecord(chart) || types.isProxy(chart)) return null;
+  if (typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest)) return null;
+  if (isB3LunarYearUncertain({ day: input.day, month: input.month, year: input.year })) return null;
+  const chartSnap = snapshotData(chart, { nodes: 32768, depth: 24, keys: 1024, string: 16384 });
+  if (!chartSnap.ok || !isPlainRecord(chartSnap.value)) return null;
+  const safeChart = chartSnap.value;
+  if (safeChart.ok !== true || !Array.isArray(safeChart.palaces) || safeChart.palaces.length !== 12) {
+    return null;
   }
-  if (chart.lunarYearUncertain === true || chart.calendarBoundaryUncertain === true) return false;
-  if (chart.calendar?.certainty !== 'COMPUTED') return false;
-  if (isB3LunarYearUncertain({ day: input.day, month: input.month, year: input.year })) return false;
-  return typeof digest === 'string' && /^[a-f0-9]{64}$/.test(digest) && chartDigest(chart) === digest;
+  if (safeChart.lunarYearUncertain === true || safeChart.calendarBoundaryUncertain === true) return null;
+  if (safeChart.calendar?.certainty !== 'COMPUTED') return null;
+  if (safeChart.input !== undefined) {
+    if (
+      !isPlainRecord(safeChart.input) ||
+      safeChart.input.day !== input.day ||
+      safeChart.input.month !== input.month ||
+      safeChart.input.year !== input.year ||
+      safeChart.input.hour !== input.hour ||
+      safeChart.input.gender !== input.gender
+    ) {
+      return null;
+    }
+  }
+  if (chartDigest(safeChart) !== digest) return null;
+  let canonical;
+  try {
+    canonical = castLocalChart(input)?.normalizedChart;
+  } catch {
+    return null;
+  }
+  if (!canonical?.ok || chartDigest(canonical) !== digest) return null;
+  return deepFreeze(safeChart);
 }
 
-export function createTemporalEvalContext({ input, chart, digest, viewDate = undefined, safeAuthority = undefined } = {}) {
+function readContextSeedInit(rawInit) {
+  if (rawInit === undefined) {
+    return { ok: true, fields: {} };
+  }
+  if (!isPlainRecord(rawInit) || types.isProxy(rawInit)) {
+    return { ok: false, fields: {} };
+  }
+  const allowedKeys = new Set(['input', 'chart', 'digest', 'viewDate', 'safeAuthority']);
+  const keys = Reflect.ownKeys(rawInit);
+  if (keys.length > 16) {
+    return { ok: false, fields: {} };
+  }
+  const fields = {};
+  for (let i = 0; i < keys.length; i += 1) {
+    const k = keys[i];
+    if (typeof k !== 'string' || !allowedKeys.has(k)) {
+      return { ok: false, fields: {} };
+    }
+    const desc = Object.getOwnPropertyDescriptor(rawInit, k);
+    if (!desc || !desc.enumerable || !Object.hasOwn(desc, 'value')) {
+      return { ok: false, fields: {} };
+    }
+    fields[k] = desc.value;
+  }
+  return { ok: true, fields };
+}
+
+export function createTemporalEvalContext(rawInit = undefined) {
   const handle = Object.freeze({ kind: 'b3-private-temporal-eval-context/1' });
-  const snapInput = input !== undefined ? natalInputKey(input) : null;
-  const seededNatal = snapInput && canSeedChart(snapInput.value, chart, digest) ? snapInput : null;
-  const seededView = viewDate !== undefined ? viewDateInputKey(viewDate) : null;
+  const parsedInit = readContextSeedInit(rawInit);
+  const { input, chart, digest, viewDate, safeAuthority } = parsedInit.fields;
+  const snapInput = parsedInit.ok && input !== undefined ? natalInputKey(input) : null;
+  const seededChart = snapInput ? canSeedChart(snapInput.value, chart, digest) : null;
+  const seededNatal = snapInput && seededChart ? snapInput : null;
+  const seededView = parsedInit.ok && viewDate !== undefined ? viewDateInputKey(viewDate) : null;
   const state = {
-    natalRes: seededNatal ? { ok: true, input: seededNatal.value, chart, digest } : null,
+    natalRes: seededNatal ? { ok: true, input: seededNatal.value, chart: seededChart, digest } : null,
     natalKey: seededNatal ? seededNatal.key : null,
     viewDateKey: seededView ? seededView.key : null,
     viewRes: null,
@@ -745,7 +800,7 @@ export function createTemporalEvalContext({ input, chart, digest, viewDate = und
     evalNatalDigest: null,
     tempNatal: null,
     tempNatalDigest: null,
-    safeAuthority,
+    safeAuthority: parsedInit.ok ? safeAuthority : undefined,
     defaultEv: null,
     defaultEvHandle: null,
     defaultEvViewKey: null,
@@ -756,6 +811,29 @@ export function createTemporalEvalContext({ input, chart, digest, viewDate = und
   };
   TEMPORAL_EVAL_CONTEXTS.set(handle, state);
   return handle;
+}
+
+export function getContextNatalRecord(rawInput, ctxHandle) {
+  const ctxState = getCtxState(ctxHandle);
+  if (!ctxState || rawInput === undefined || rawInput === null) return null;
+  const parsed = natalInputKey(rawInput);
+  if (!parsed) return null;
+  if (ctxState.natalRes?.ok && parsed.key === ctxState.natalKey) {
+    return {
+      ok: true,
+      input: ctxState.natalRes.input,
+      chart: ctxState.natalRes.chart,
+      digest: ctxState.natalRes.digest,
+    };
+  }
+  const resolved = resolveCtxNatal(rawInput, ctxState);
+  if (!resolved.ok) return null;
+  return {
+    ok: true,
+    input: resolved.input,
+    chart: resolved.chart,
+    digest: resolved.digest,
+  };
 }
 
 function getCtxState(ctxHandle) {
