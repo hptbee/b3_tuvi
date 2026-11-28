@@ -1,0 +1,1232 @@
+{
+  "schema": "b3.research-wave25.controlled-synthesis-correctness/1",
+  "wave": "WAVE_25",
+  "workstream": "E",
+  "workstreamRange": "E01-E10",
+  "correctnessSchema": "b3.private-controlled-synthesis-correctness-v25/1",
+  "governance": {
+    "status": "INERT",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "registeredInV3Release": false,
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "promotedToCatalog": false,
+    "runtimeActivated": false,
+    "ownerAuthorized": false,
+    "releaseAuthorized": false,
+    "isPermissionToPublish": false,
+    "claimedReleasedDelta": 0,
+    "claimedActivatedCount": 0,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED",
+    "expertVerified": false,
+    "winner": null,
+    "winnerProfileId": null,
+    "decisionOutcome": "AI_NO_DECISION",
+    "scoring": "NONE",
+    "netting": false,
+    "universalPrecedence": false,
+    "definitePersonalPredictionsAllowed": false,
+    "definiteFutureEventPredictionsAllowed": false,
+    "d2Adopted": false,
+    "d3Adopted": false,
+    "d4Adopted": false,
+    "d5Adopted": false,
+    "d7Adopted": false,
+    "sp01Adopted": false
+  },
+  "sectionE01_18RuleDispositionsAndPins": {
+    "d03PackageSha256": "4da592ca31a75c132b19472c050a662aa0f4c1e3de631d83f951a2a306638545",
+    "w24Evidence1001PackageSha256": "d00c9191e8dd5ebb64a5e903f8b4f00790377d795bf5f09e6954d6f88a6bb17b",
+    "d03PackageShaMatchesPin": true,
+    "w24PackageShaMatchesPin": true,
+    "totalAxesCount": 7,
+    "totalRulesCount": 18,
+    "claimedActivatedCount": 0,
+    "ruleImplementationStatusSummary": {
+      "IMPLEMENTED": 5,
+      "PARTIAL": 8,
+      "BLOCKED_BY_GATE": 5
+    },
+    "dispositionCounts": {
+      "STRUCTURAL_INVARIANT_ELIGIBLE_INERT": 5,
+      "PARTIAL_STRUCTURAL_ONLY_WITHHELD": 8,
+      "BLOCKED_INELIGIBLE": 5
+    },
+    "perRuleDispositionTable18": [
+      {
+        "ruleId": "R-AX01-01",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "COMPATIBLE",
+        "computedConclusionCategory": "COMPATIBLE",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-1",
+            "D-3",
+            "SP-01"
+          ],
+          "sourceEditionGates": [
+            "W1-I:8_vs_QING_WS3_MING_ZHU_VS_MING_GONG"
+          ],
+          "openQuestions": [
+            "AM-BODY",
+            "OQ-5"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX01-02",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "computedConclusionCategory": "CONFLICTING_SCHOOL",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-4",
+            "D-5"
+          ],
+          "sourceEditionGates": [
+            "CROSS_SCHOOL_AGE30_VS_DIA_BAN_VS_LAI_NHAN"
+          ],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX01-03",
+        "axisId": "SYNTH-AX-01",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "IMPLEMENTED",
+        "executableDisposition": "STRUCTURAL_INVARIANT_ELIGIBLE_INERT",
+        "eligibleAsSynthesisConclusion": true,
+        "activated": false,
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [],
+          "sourceEditionGates": [],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX02-01",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "COMPATIBLE",
+        "computedConclusionCategory": "COMPATIBLE",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-4",
+            "D-5"
+          ],
+          "sourceEditionGates": [
+            "W1-I:10_vs_W1-F:18_ORDERING"
+          ],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX02-02",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "computedConclusionCategory": "CONFLICTING_SCHOOL",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-3",
+            "D-4"
+          ],
+          "sourceEditionGates": [
+            "T1_NHI_HOP_VS_QUANSHU_STATIC_TPTC",
+            "BAC_PHAI_PHI_HOA"
+          ],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX02-03",
+        "axisId": "SYNTH-AX-02",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "IMPLEMENTED",
+        "executableDisposition": "STRUCTURAL_INVARIANT_ELIGIBLE_INERT",
+        "eligibleAsSynthesisConclusion": true,
+        "activated": false,
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [],
+          "sourceEditionGates": [],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX03-01",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "computedConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-4"
+          ],
+          "sourceEditionGates": [
+            "GATE-EDITION-VARIANT-04",
+            "W1-I:13_SIX_EIGHT_SEATS"
+          ],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX03-02",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "RESEARCH_SUPPORTED_COMBINATION",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "executableDisposition": "BLOCKED_INELIGIBLE",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+        "epistemicState": "UNKNOWN",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-4"
+          ],
+          "sourceEditionGates": [
+            "PR971_J3_COMPOUND_HEADERS"
+          ],
+          "openQuestions": [
+            "OD-SUP-J3-COMPOUND-PALACE-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX03-03",
+        "axisId": "SYNTH-AX-03",
+        "provenanceTier": "UNRESOLVED_INFERENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "executableDisposition": "BLOCKED_INELIGIBLE",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "UNRESOLVED_PRECEDENCE",
+        "computedConclusionCategory": "UNRESOLVED_PRECEDENCE",
+        "epistemicState": "UNKNOWN",
+        "remainingGates": {
+          "domainContracts": [
+            "D-4"
+          ],
+          "sourceEditionGates": [
+            "UNVERIFIED_DIRECT_PHUC_DIEN_ADJACENCY"
+          ],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX04-01",
+        "axisId": "SYNTH-AX-04",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "computedConclusionCategory": "CONDITIONAL_INTERACTION",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-5"
+          ],
+          "sourceEditionGates": [
+            "GATE-EDITION-VARIANT-04"
+          ],
+          "openQuestions": [
+            "OD-INTERP-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX04-02",
+        "axisId": "SYNTH-AX-04",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "IMPLEMENTED",
+        "executableDisposition": "STRUCTURAL_INVARIANT_ELIGIBLE_INERT",
+        "eligibleAsSynthesisConclusion": true,
+        "activated": false,
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [],
+          "sourceEditionGates": [],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX05-01",
+        "axisId": "SYNTH-AX-05",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "IMPLEMENTED",
+        "executableDisposition": "STRUCTURAL_INVARIANT_ELIGIBLE_INERT",
+        "eligibleAsSynthesisConclusion": true,
+        "activated": false,
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [],
+          "sourceEditionGates": [],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX05-02",
+        "axisId": "SYNTH-AX-05",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "computedConclusionCategory": "CONDITIONAL_INTERACTION",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-2",
+            "D-3"
+          ],
+          "sourceEditionGates": [
+            "W1-H:89_QUYEN_LOC_NO_BOC",
+            "W1-I:71_FEMALE_SCOPE"
+          ],
+          "openQuestions": [
+            "OD-INTERP-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX06-01",
+        "axisId": "SYNTH-AX-06",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "executableDisposition": "BLOCKED_INELIGIBLE",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONDITIONAL_INTERACTION",
+        "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+        "epistemicState": "UNKNOWN",
+        "remainingGates": {
+          "domainContracts": [
+            "D-1"
+          ],
+          "sourceEditionGates": [
+            "QUARANTINE_1607_SHIBA_FEIXING_XIANGMAO"
+          ],
+          "openQuestions": [
+            "DN_BOUNDARY_OPEN",
+            "OD-INTERP-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX06-02",
+        "axisId": "SYNTH-AX-06",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "IMPLEMENTED",
+        "executableDisposition": "STRUCTURAL_INVARIANT_ELIGIBLE_INERT",
+        "eligibleAsSynthesisConclusion": true,
+        "activated": false,
+        "contractConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "computedConclusionCategory": "INDEPENDENTLY_SUPPORTED",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [],
+          "sourceEditionGates": [],
+          "openQuestions": []
+        }
+      },
+      {
+        "ruleId": "R-AX07-01",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "DIRECTLY_SOURCE_ATTESTED",
+        "implementationStatus": "PARTIAL",
+        "executableDisposition": "PARTIAL_STRUCTURAL_ONLY_WITHHELD",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "computedConclusionCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "epistemicState": "EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-4",
+            "D-1"
+          ],
+          "sourceEditionGates": [
+            "J2:664_BOUNDED_INSPECTION_ORDER_ONLY"
+          ],
+          "openQuestions": [
+            "OD-INTERP-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX07-02",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "ENGINEERING_DERIVED_STRUCTURAL_RELATION",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "executableDisposition": "BLOCKED_INELIGIBLE",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "INSUFFICIENT_EVIDENCE",
+        "computedConclusionCategory": "INSUFFICIENT_EVIDENCE",
+        "epistemicState": "UNKNOWN",
+        "remainingGates": {
+          "domainContracts": [
+            "D-1",
+            "D-5",
+            "SP-01"
+          ],
+          "sourceEditionGates": [
+            "NO_PRIMARY_TAT_ACH_PHUC_THAN_TPTC_PROSE"
+          ],
+          "openQuestions": [
+            "OD-INTERP-01"
+          ]
+        }
+      },
+      {
+        "ruleId": "R-AX07-03",
+        "axisId": "SYNTH-AX-07",
+        "provenanceTier": "SCHOOL_SPECIFIC_INTERPRETATION",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "executableDisposition": "BLOCKED_INELIGIBLE",
+        "eligibleAsSynthesisConclusion": false,
+        "activated": false,
+        "contractConclusionCategory": "CONFLICTING_SCHOOL",
+        "computedConclusionCategory": "CONFLICTING_SCHOOL",
+        "epistemicState": "NOT_EVALUATED",
+        "remainingGates": {
+          "domainContracts": [
+            "D-3",
+            "D-4"
+          ],
+          "sourceEditionGates": [
+            "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+            "BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED"
+          ],
+          "openQuestions": []
+        }
+      }
+    ],
+    "passed": true
+  },
+  "sectionE02ToE06_axesCategoriesAndEligibility": {
+    "e02MenhThanAndTriad": true,
+    "e03PhucDienAndPhuTu": true,
+    "e04DiNoAndPhuHuynh": true,
+    "e05TatAchAndZeroMedicalPredictions": true,
+    "e06CategoriesAndEligibility": true,
+    "conclusionCategoryAuditSample": {
+      "categories7": [
+        "INDEPENDENTLY_SUPPORTED",
+        "COMPATIBLE",
+        "CONDITIONAL_INTERACTION",
+        "CONFLICTING_SCHOOL",
+        "CONTEXT_DEPENDENT_PRECEDENCE",
+        "UNRESOLVED_PRECEDENCE",
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "byCategory": {
+        "INDEPENDENTLY_SUPPORTED": {
+          "categoryId": "INDEPENDENTLY_SUPPORTED",
+          "totalRuleCount": 5,
+          "eligibleCount": 5,
+          "partialWithheldCount": 0,
+          "blockedIneligibleCount": 0,
+          "sourceAttestedCount": 0,
+          "engineeringDerivedCount": 5,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 0,
+          "ruleIds": [
+            "R-AX01-03",
+            "R-AX02-03",
+            "R-AX04-02",
+            "R-AX05-01",
+            "R-AX06-02"
+          ]
+        },
+        "COMPATIBLE": {
+          "categoryId": "COMPATIBLE",
+          "totalRuleCount": 2,
+          "eligibleCount": 0,
+          "partialWithheldCount": 2,
+          "blockedIneligibleCount": 0,
+          "sourceAttestedCount": 2,
+          "engineeringDerivedCount": 0,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 2,
+          "ruleIds": [
+            "R-AX01-01",
+            "R-AX02-01"
+          ]
+        },
+        "CONDITIONAL_INTERACTION": {
+          "categoryId": "CONDITIONAL_INTERACTION",
+          "totalRuleCount": 2,
+          "eligibleCount": 0,
+          "partialWithheldCount": 2,
+          "blockedIneligibleCount": 0,
+          "sourceAttestedCount": 2,
+          "engineeringDerivedCount": 0,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 2,
+          "ruleIds": [
+            "R-AX04-01",
+            "R-AX05-02"
+          ]
+        },
+        "CONFLICTING_SCHOOL": {
+          "categoryId": "CONFLICTING_SCHOOL",
+          "totalRuleCount": 3,
+          "eligibleCount": 0,
+          "partialWithheldCount": 2,
+          "blockedIneligibleCount": 1,
+          "sourceAttestedCount": 0,
+          "engineeringDerivedCount": 0,
+          "schoolSpecificCount": 3,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 3,
+          "ruleIds": [
+            "R-AX01-02",
+            "R-AX02-02",
+            "R-AX07-03"
+          ]
+        },
+        "CONTEXT_DEPENDENT_PRECEDENCE": {
+          "categoryId": "CONTEXT_DEPENDENT_PRECEDENCE",
+          "totalRuleCount": 2,
+          "eligibleCount": 0,
+          "partialWithheldCount": 2,
+          "blockedIneligibleCount": 0,
+          "sourceAttestedCount": 2,
+          "engineeringDerivedCount": 0,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 2,
+          "ruleIds": [
+            "R-AX03-01",
+            "R-AX07-01"
+          ]
+        },
+        "UNRESOLVED_PRECEDENCE": {
+          "categoryId": "UNRESOLVED_PRECEDENCE",
+          "totalRuleCount": 1,
+          "eligibleCount": 0,
+          "partialWithheldCount": 0,
+          "blockedIneligibleCount": 1,
+          "sourceAttestedCount": 0,
+          "engineeringDerivedCount": 0,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 0,
+          "unresolvedInferenceCount": 1,
+          "abstentionTriggeredCount": 1,
+          "ruleIds": [
+            "R-AX03-03"
+          ]
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "categoryId": "INSUFFICIENT_EVIDENCE",
+          "totalRuleCount": 3,
+          "eligibleCount": 0,
+          "partialWithheldCount": 0,
+          "blockedIneligibleCount": 3,
+          "sourceAttestedCount": 1,
+          "engineeringDerivedCount": 1,
+          "schoolSpecificCount": 0,
+          "researchSupportedCount": 1,
+          "unresolvedInferenceCount": 0,
+          "abstentionTriggeredCount": 3,
+          "ruleIds": [
+            "R-AX03-02",
+            "R-AX06-01",
+            "R-AX07-02"
+          ]
+        }
+      },
+      "partialOrBlockedNeverInEligible": true,
+      "nonNettingVerified": true,
+      "zeroTptcCoLocationInference": true,
+      "zeroMedicalMortalityFertilityPredictions": true
+    },
+    "passed": true
+  },
+  "sectionE07_E08_adversarialClaimDedupAndNonNetting": {
+    "displayIdentityMatch": true,
+    "permutationInvariant": true,
+    "tptcNotCollapsedToCoLocation": true,
+    "allDistinctVariantsPreserved": true,
+    "claimsDigestSha256": "d0a8dbae17cbdd399c40ef6aefb5f53f5b13f4fbff8fddef1fb6e9598d41114a",
+    "passed": true,
+    "fullDiagnosticAuditPassed": true
+  },
+  "sectionE09_partialRulesAndBlockedGates": {
+    "partialRuleIds": [
+      "R-AX01-01",
+      "R-AX01-02",
+      "R-AX02-01",
+      "R-AX02-02",
+      "R-AX03-01",
+      "R-AX04-01",
+      "R-AX05-02",
+      "R-AX07-01"
+    ],
+    "blockedRuleIds": [
+      "R-AX03-02",
+      "R-AX03-03",
+      "R-AX06-01",
+      "R-AX07-02",
+      "R-AX07-03"
+    ],
+    "all8PartialEvaluated": true,
+    "all5BlockedStrictlyBlocked": true,
+    "unadoptedContractsInactive": true,
+    "remainingGatesByRule": {
+      "R-AX01-01": {
+        "domainContracts": [
+          "D-2",
+          "D-1",
+          "D-3",
+          "SP-01"
+        ],
+        "sourceEditionGates": [
+          "W1-I:8_vs_QING_WS3_MING_ZHU_VS_MING_GONG"
+        ],
+        "openQuestions": [
+          "AM-BODY",
+          "OQ-5"
+        ]
+      },
+      "R-AX01-02": {
+        "domainContracts": [
+          "D-2",
+          "D-4",
+          "D-5"
+        ],
+        "sourceEditionGates": [
+          "CROSS_SCHOOL_AGE30_VS_DIA_BAN_VS_LAI_NHAN"
+        ],
+        "openQuestions": []
+      },
+      "R-AX02-01": {
+        "domainContracts": [
+          "D-2",
+          "D-4",
+          "D-5"
+        ],
+        "sourceEditionGates": [
+          "W1-I:10_vs_W1-F:18_ORDERING"
+        ],
+        "openQuestions": []
+      },
+      "R-AX02-02": {
+        "domainContracts": [
+          "D-3",
+          "D-4"
+        ],
+        "sourceEditionGates": [
+          "T1_NHI_HOP_VS_QUANSHU_STATIC_TPTC",
+          "BAC_PHAI_PHI_HOA"
+        ],
+        "openQuestions": []
+      },
+      "R-AX03-01": {
+        "domainContracts": [
+          "D-2",
+          "D-4"
+        ],
+        "sourceEditionGates": [
+          "GATE-EDITION-VARIANT-04",
+          "W1-I:13_SIX_EIGHT_SEATS"
+        ],
+        "openQuestions": []
+      },
+      "R-AX03-02": {
+        "domainContracts": [
+          "D-2",
+          "D-4"
+        ],
+        "sourceEditionGates": [
+          "PR971_J3_COMPOUND_HEADERS"
+        ],
+        "openQuestions": [
+          "OD-SUP-J3-COMPOUND-PALACE-01"
+        ]
+      },
+      "R-AX03-03": {
+        "domainContracts": [
+          "D-4"
+        ],
+        "sourceEditionGates": [
+          "UNVERIFIED_DIRECT_PHUC_DIEN_ADJACENCY"
+        ],
+        "openQuestions": []
+      },
+      "R-AX04-01": {
+        "domainContracts": [
+          "D-5"
+        ],
+        "sourceEditionGates": [
+          "GATE-EDITION-VARIANT-04"
+        ],
+        "openQuestions": [
+          "OD-INTERP-01"
+        ]
+      },
+      "R-AX05-02": {
+        "domainContracts": [
+          "D-2",
+          "D-3"
+        ],
+        "sourceEditionGates": [
+          "W1-H:89_QUYEN_LOC_NO_BOC",
+          "W1-I:71_FEMALE_SCOPE"
+        ],
+        "openQuestions": [
+          "OD-INTERP-01"
+        ]
+      },
+      "R-AX06-01": {
+        "domainContracts": [
+          "D-1"
+        ],
+        "sourceEditionGates": [
+          "QUARANTINE_1607_SHIBA_FEIXING_XIANGMAO"
+        ],
+        "openQuestions": [
+          "DN_BOUNDARY_OPEN",
+          "OD-INTERP-01"
+        ]
+      },
+      "R-AX07-01": {
+        "domainContracts": [
+          "D-4",
+          "D-1"
+        ],
+        "sourceEditionGates": [
+          "J2:664_BOUNDED_INSPECTION_ORDER_ONLY"
+        ],
+        "openQuestions": [
+          "OD-INTERP-01"
+        ]
+      },
+      "R-AX07-02": {
+        "domainContracts": [
+          "D-1",
+          "D-5",
+          "SP-01"
+        ],
+        "sourceEditionGates": [
+          "NO_PRIMARY_TAT_ACH_PHUC_THAN_TPTC_PROSE"
+        ],
+        "openQuestions": [
+          "OD-INTERP-01"
+        ]
+      },
+      "R-AX07-03": {
+        "domainContracts": [
+          "D-3",
+          "D-4"
+        ],
+        "sourceEditionGates": [
+          "NO_MING_PRIMARY_TEXT_SCHOOL_TRANSMISSION",
+          "BAC_PHAI_PRIMARY_CORPUS_NOT_INGESTED"
+        ],
+        "openQuestions": []
+      }
+    },
+    "passed": true
+  },
+  "sectionE10_wave24Witnesses1001AndDiscrepancies": {
+    "witnessCount": 18,
+    "all18WitnessesPassed": true,
+    "flaggedSemanticDiscrepanciesCount": 5,
+    "flaggedSemanticDiscrepancies": [
+      {
+        "ruleId": "R-AX03-02",
+        "kind": "CONTRACT_VS_RUNTIME_BLOCKED_CATEGORY",
+        "summary": "#1001 lists contractConclusionCategory CONDITIONAL_INTERACTION, whereas runtime evaluates BLOCKED_BY_GATE -> INSUFFICIENT_EVIDENCE (UNKNOWN) while D-2/D-4/OD-SUP-J3-COMPOUND-PALACE-01 stay open."
+      },
+      {
+        "ruleId": "R-AX06-01",
+        "kind": "CONTRACT_VS_RUNTIME_BLOCKED_CATEGORY",
+        "summary": "#1001 lists contractConclusionCategory CONDITIONAL_INTERACTION, whereas runtime evaluates BLOCKED_BY_GATE -> INSUFFICIENT_EVIDENCE (UNKNOWN) behind D-1/DN_BOUNDARY_OPEN/OD-INTERP-01 and 1607 Xiangmao quarantine."
+      },
+      {
+        "ruleId": "R-AX07-02",
+        "kind": "ASCII_DIACRITIC_BRANCH_AMBIGUITY",
+        "summary": "#1001 structuralNote writes TPTC {Hoi, Mao, Mui, Ti} without diacritics; live cast confirms Phu Mau at branch 6 (Ti_6 / Snake), opposite Tat Ach at Hoi (12), NOT branch 1 (Ti_1 / Rat)."
+      },
+      {
+        "ruleId": "R-AX01-02",
+        "kind": "MARKDOWN_DUAL_VS_JSON_SINGLE_WITNESS",
+        "summary": "SEVEN_AXIS_AND_GOLDEN_WITNESSES.md mentions both (1974, 1, 1, h=2) and (1984, 1, 2, h=10), while #1001 JSON binds (1984, 1, 2, h=10); both pass ENGINE_CAST."
+      },
+      {
+        "ruleId": "R-AX02-02",
+        "kind": "CLOCKWISE_VS_COUNTERCLOCKWISE_ORDINAL",
+        "summary": "SEVEN_AXIS_AND_GOLDEN_WITNESSES.md writes Quan Loc = Menh +4 (clockwise) whereas #989 D03 title writes Quan Loc = Menh 9th (counter-clockwise); both resolve to palace index 4."
+      }
+    ],
+    "witnessVerifications": [
+      {
+        "ruleId": "R-AX01-01",
+        "axisId": "SYNTH-AX-01",
+        "witnessId": "W24-R-AX01-01",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "w24ListedCategory": "COMPATIBLE",
+        "runtimeCategory": "COMPATIBLE",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX01-02",
+        "axisId": "SYNTH-AX-01",
+        "witnessId": "W24-R-AX01-02",
+        "birthTuple": {
+          "year": 1984,
+          "month": 1,
+          "day": 2,
+          "hour": 10,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONFLICTING_SCHOOL",
+        "runtimeCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX01-03",
+        "axisId": "SYNTH-AX-01",
+        "witnessId": "W24-R-AX01-03",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 10,
+          "gender": 1
+        },
+        "w24ListedCategory": "INDEPENDENTLY_SUPPORTED",
+        "runtimeCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX02-01",
+        "axisId": "SYNTH-AX-02",
+        "witnessId": "W24-R-AX02-01",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "w24ListedCategory": "COMPATIBLE",
+        "runtimeCategory": "COMPATIBLE",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX02-02",
+        "axisId": "SYNTH-AX-02",
+        "witnessId": "W24-R-AX02-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 20,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONFLICTING_SCHOOL",
+        "runtimeCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX02-03",
+        "axisId": "SYNTH-AX-02",
+        "witnessId": "W24-R-AX02-03",
+        "birthTuple": {
+          "year": 1977,
+          "month": 6,
+          "day": 23,
+          "hour": 8,
+          "gender": 1
+        },
+        "w24ListedCategory": "INDEPENDENTLY_SUPPORTED",
+        "runtimeCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX03-01",
+        "axisId": "SYNTH-AX-03",
+        "witnessId": "W24-R-AX03-01",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 12,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "runtimeCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX03-02",
+        "axisId": "SYNTH-AX-03",
+        "witnessId": "W24-R-AX03-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 3,
+          "day": 1,
+          "hour": 14,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONDITIONAL_INTERACTION",
+        "runtimeCategory": "INSUFFICIENT_EVIDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "epistemicState": "UNKNOWN",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX03-03",
+        "axisId": "SYNTH-AX-03",
+        "witnessId": "W24-R-AX03-03",
+        "birthTuple": {
+          "year": 1974,
+          "month": 3,
+          "day": 1,
+          "hour": 14,
+          "gender": 1
+        },
+        "w24ListedCategory": "UNRESOLVED_PRECEDENCE",
+        "runtimeCategory": "UNRESOLVED_PRECEDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "epistemicState": "UNKNOWN",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX04-01",
+        "axisId": "SYNTH-AX-04",
+        "witnessId": "W24-R-AX04-01",
+        "birthTuple": {
+          "year": 1985,
+          "month": 6,
+          "day": 15,
+          "hour": 8,
+          "gender": -1
+        },
+        "w24ListedCategory": "CONDITIONAL_INTERACTION",
+        "runtimeCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX04-02",
+        "axisId": "SYNTH-AX-04",
+        "witnessId": "W24-R-AX04-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 2,
+          "day": 9,
+          "hour": 12,
+          "gender": 1
+        },
+        "w24ListedCategory": "INDEPENDENTLY_SUPPORTED",
+        "runtimeCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX05-01",
+        "axisId": "SYNTH-AX-05",
+        "witnessId": "W24-R-AX05-01",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 20,
+          "gender": 1
+        },
+        "w24ListedCategory": "INDEPENDENTLY_SUPPORTED",
+        "runtimeCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX05-02",
+        "axisId": "SYNTH-AX-05",
+        "witnessId": "W24-R-AX05-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 4,
+          "gender": -1
+        },
+        "w24ListedCategory": "CONDITIONAL_INTERACTION",
+        "runtimeCategory": "CONDITIONAL_INTERACTION",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX06-01",
+        "axisId": "SYNTH-AX-06",
+        "witnessId": "W24-R-AX06-01",
+        "birthTuple": {
+          "year": 1984,
+          "month": 6,
+          "day": 15,
+          "hour": 12,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONDITIONAL_INTERACTION",
+        "runtimeCategory": "INSUFFICIENT_EVIDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "epistemicState": "UNKNOWN",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX06-02",
+        "axisId": "SYNTH-AX-06",
+        "witnessId": "W24-R-AX06-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 9,
+          "hour": 0,
+          "gender": 1
+        },
+        "w24ListedCategory": "INDEPENDENTLY_SUPPORTED",
+        "runtimeCategory": "INDEPENDENTLY_SUPPORTED",
+        "implementationStatus": "IMPLEMENTED",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX07-01",
+        "axisId": "SYNTH-AX-07",
+        "witnessId": "W24-R-AX07-01",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "runtimeCategory": "CONTEXT_DEPENDENT_PRECEDENCE",
+        "implementationStatus": "PARTIAL",
+        "epistemicState": "EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX07-02",
+        "axisId": "SYNTH-AX-07",
+        "witnessId": "W24-R-AX07-02",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 18,
+          "gender": 1
+        },
+        "w24ListedCategory": "INSUFFICIENT_EVIDENCE",
+        "runtimeCategory": "INSUFFICIENT_EVIDENCE",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "epistemicState": "UNKNOWN",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      },
+      {
+        "ruleId": "R-AX07-03",
+        "axisId": "SYNTH-AX-07",
+        "witnessId": "W24-R-AX07-03",
+        "birthTuple": {
+          "year": 1974,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "gender": 1
+        },
+        "w24ListedCategory": "CONFLICTING_SCHOOL",
+        "runtimeCategory": "CONFLICTING_SCHOOL",
+        "implementationStatus": "BLOCKED_BY_GATE",
+        "epistemicState": "NOT_EVALUATED",
+        "menhMatched": true,
+        "thanMatched": true,
+        "ruleEvalMatched": true,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "sectionSecurityHardening": {
+    "probeCount": 14,
+    "allFailedClosed": true,
+    "zeroTraps": true,
+    "zeroGetters": true,
+    "passed": true
+  },
+  "sectionHygiene": {
+    "engineHygiene": {
+      "exists": true,
+      "crlfClean": true,
+      "singleTrailingLf": true,
+      "noLocalPathLeak": true,
+      "lineCount": 4241,
+      "under4500Lines": true,
+      "passed": true
+    },
+    "helperHygiene": {
+      "exists": true,
+      "crlfClean": true,
+      "singleTrailingLf": true,
+      "noLocalPathLeak": true,
+      "lineCount": 745,
+      "under4500Lines": true,
+      "passed": true
+    },
+    "verifierHygiene": {
+      "exists": true,
+      "crlfClean": true,
+      "singleTrailingLf": true,
+      "noLocalPathLeak": true,
+      "lineCount": 660,
+      "under4500Lines": true,
+      "passed": true
+    },
+    "testHygiene": {
+      "exists": true,
+      "crlfClean": true,
+      "singleTrailingLf": true,
+      "noLocalPathLeak": true,
+      "lineCount": 399,
+      "under4500Lines": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  "passed": true,
+  "artifactSha256": "ecde4b67b913fc661d5155df6c6c825a55208cede87f02062cc3a827888a6abc"
+}
