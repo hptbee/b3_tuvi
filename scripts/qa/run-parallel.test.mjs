@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import {
     parseArgs, UsageError, computeBudget, allocateWorkers, worstStatus, verdictFor, EXIT, runScheduler, executeStep, classifyStep,
-    buildJobs, acquireLock, compareTrees, createRunDirectory, makeRunId, reportJobs, renderTable, spawnOptions, killTree, parseAuditMetrics, durationLabel,
+    buildJobs, acquireLock, compareTrees, createRunDirectory, makeRunId, reportJobs, renderTable, progressResult, spawnOptions, killTree, parseAuditMetrics, durationLabel,
 } from './run-parallel.mjs';
 
 const tmp = (name) => fs.mkdtempSync(path.join(os.tmpdir(), `b3-qa-${name}-`));
@@ -181,6 +181,10 @@ test('buildJobs: complete command set, serial files only in the exclusive serial
     assert.deepEqual(release, ['p2-decisions-served', 'chinhtinh-operational-status-test', 'v3-release-check', 'star-ledger-check', 'chinhtinh-coverage-check']);
     const covered = buildJobs({ ...base, registry: [...registry, 'test/p2Decisions2Served.integration.test.mjs'], options: opts() }).find((j) => j.id === 'release');
     assert.ok(!covered.steps.some((s) => s.id === 'p2-decisions-served'), 'not repeated when the backend registry already runs it');
+    assert.deepEqual(covered.coveredByBackend, ['test/p2Decisions2Served.integration.test.mjs']);
+    const standalone = buildJobs({ ...base, registry: [...registry, 'test/p2Decisions2Served.integration.test.mjs'], options: opts({ only: ['release'] }) }).find((j) => j.id === 'release');
+    assert.ok(standalone.steps.some((s) => s.id === 'p2-decisions-served'), 'release-only must run the integration test');
+    assert.deepEqual(standalone.coveredByBackend, []);
     const write = buildJobs({ ...base, options: opts({ audit: 'write' }) });
     assert.deepEqual(write.slice(-2).map((j) => j.id), ['audit-write', 'audit-verify']);
     assert.ok(write.find((j) => j.id === 'audit-write').after.includes('backend-serial'));
@@ -195,6 +199,34 @@ test('default modes never name a tracked-report write', () => {
         const jobs = buildJobs({ options: { ...parseArgs([]), audit }, workers: allocateWorkers(2), npmCli: 'n', dir: '/r' });
         assert.ok(!JSON.stringify(jobs).includes('--write'), audit);
     }
+});
+
+test('release reporting requires the backend phase covering its delegated test to pass', () => {
+    const file = 'test/p2Decisions2Served.integration.test.mjs';
+    for (const serial of [[], [file]]) {
+        const jobs = buildJobs({ options: { ...parseArgs([]), only: ['backend', 'release'] }, workers: allocateWorkers(2), npmCli: 'n', dir: '/r', registry: [file], serial });
+        const owner = serial.length ? 'backend-serial' : 'backend-pooled';
+        const results = new Map(jobs.map((j) => [j.id, { status: 'PASS', steps: [] }]));
+        const release = () => reportJobs(jobs, results, ['backend', 'release']).find((row) => row.group === 'release');
+        assert.equal(release().status, 'PASS');
+        for (const status of ['FAIL', 'BLOCKED', 'NOT_RUN']) {
+            results.set(owner, { status, reason: 'TEST_FAILURE', steps: [] });
+            assert.equal(release().status, 'BLOCKED');
+            assert.equal(release().reason, 'BACKEND_COVERAGE_UNVERIFIED');
+        }
+        results.delete(owner);
+        assert.equal(release().status, 'BLOCKED');
+        results.set('release', { status: 'FAIL', reason: 'RELEASE_FAILURE', steps: [] });
+        assert.equal(release().status, 'FAIL');
+        assert.equal(release().reason, 'RELEASE_FAILURE');
+    }
+});
+
+test('release progress does not claim a pass before delegated backend coverage is verified', () => {
+    const delegated = { id: 'release', title: 'Release checks', coveredByBackend: ['test/example.mjs'] };
+    assert.match(progressResult(delegated, { status: 'PASS', durationMs: 10 }), /^\[PENDING\] Release checks local checks passed; backend coverage verification pending/);
+    assert.match(progressResult(delegated, { status: 'FAIL', durationMs: 10 }), /^\[FAIL\]/);
+    assert.match(progressResult({ ...delegated, coveredByBackend: [] }, { status: 'PASS', durationMs: 10 }), /^\[PASS\]/);
 });
 
 test('audit write lock: exclusive, stale locks are reclaimed, released on completion', () => {
