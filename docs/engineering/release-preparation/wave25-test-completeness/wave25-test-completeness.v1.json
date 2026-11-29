@@ -73,41 +73,6 @@
       "failingSubtests": 2,
       "totalSubtests": 7,
       "reason": "2 known failing deploy/backend.Dockerfile V3 packaging checks retained honestly under Owner directive 2026-11-02 (Docker DEFERRED; Dockerfiles untouched)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5FdP328Pilot.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 11,
-      "totalSubtests": 14,
-      "reason": "Pre-existing registered suite broken on 2f472925/e0a80198 after PR #1009 changed evaluateExt.js runBatchInternal Map check, causing evaluateFdP328OnChart extBatchFd28.readings TypeError (tracked by #1020)."
-    },
-    {
-      "runnerPath": "test/anti3FormationExtCompleteness.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 1,
-      "totalSubtests": 67,
-      "reason": "Newly registered suite; subtest 66 fails on 2f472925/e0a80198 (missingAuthorityGates includes D-1 check) after PR #1009 changed evaluateFormationThanhPhaBienV3Ext (tracked by #1020)."
-    },
-    {
-      "runnerPath": "test/anti3Wave6IndependentMathOracle.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 1,
-      "totalSubtests": 5,
-      "reason": "Newly registered suite; 1 subtest calling evaluateFdP328OnChart fails on 2f472925/e0a80198 (extBatchFd28.readings TypeError after PR #1009, tracked by #1020)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5HandoffsAndIntegration.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 2,
-      "totalSubtests": 4,
-      "reason": "Newly registered suite; 2 subtests calling evaluateFdP328OnChart fail on 2f472925/e0a80198 (extBatchFd28.readings TypeError after PR #1009, tracked by #1020)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5SecurityAdversarialQa.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 7,
-      "totalSubtests": 10,
-      "reason": "Newly registered suite; 7 subtests calling evaluateFdP328OnChart fail on 2f472925/e0a80198 (extBatchFd28.readings TypeError after PR #1009, tracked by #1020)."
     }
   ],
   "windowsEpermSymlinkFindings": {
@@ -7394,5 +7359,5 @@
       "reason": "External docs/ test suite registered directly in backend/scripts/runTests.mjs."
     }
   ],
-  "packageSha256": "03600c45fbac4762aedb9ec6c2d5285def2f0a51d1a9d3e5f5615de3c32d46b5"
+  "packageSha256": "7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c"
 }

@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (`INERT` / `WITHHELD` / `AI_NO_DECISION`):**
 > - `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `registeredInV3Release: false`
 > - `interpretationAllowed: false` | `publicExposure: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `claimedReleasedDelta: 0`
-> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 03600c45fbac4762aedb9ec6c2d5285def2f0a51d1a9d3e5f5615de3c32d46b5`)
+> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c`)
 > - **Baseline `origin/main`:** `2f472925f4701402ea02f19e90ee29c369df59b5` (`2f472925`)
 
 ---
@@ -65,10 +65,8 @@
 - **Docker Packaging Scope (Owner Directive 2026-11-02):**
   - Docker builds remain **DEFERRED**; `deploy/backend.Dockerfile` and `.dockerignore` are untouched.
   - `test/starRuntimePackaging.test.mjs` stays registered in `unitTests` and retains its **2 known failing `deploy/backend.Dockerfile` V3 packaging checks** (`5/7` subtests pass, `2/7` fail).
-- **Known Registered Pre-Existing & Post-`#1019` Blocked Suites (`69/74` newly registered pass; `wave16CalendarAndRuntimeIntegration` fixed by `#1018`, `anti3Wave24IntegrationAndQa` fixed in baseline remediation):**
+- **Known Registered Pre-Existing Blocked Suites (`74/74` newly registered pass post-`#1020`; `wave16CalendarAndRuntimeIntegration` fixed by `#1018`, `anti3Wave24IntegrationAndQa` fixed in baseline remediation, and the `5` `#1009` formation suites fixed by `#1020`):**
   - `test/v3TrineDisclosure.test.mjs` (`unitTests`): fails `2/8` subtests (`REVISIONS-33` / tracked on open PR `#968`).
-  - `test/anti3Wave5FdP328Pilot.test.mjs` (`unitTests`, pre-existing): fails `11/14` subtests (`3/14` pass), and 3 newly registered callers (`test/anti3Wave6IndependentMathOracle.test.mjs` `1/5` fail, `test/anti3Wave5HandoffsAndIntegration.test.mjs` `2/4` fail, `test/anti3Wave5SecurityAdversarialQa.test.mjs` `7/10` fail) throw `Cannot read properties of undefined (reading 'readings')` at `evaluateFdP328OnChart` (`fdP328Pilot.js:1332`) after PR `#1009` modified `evaluateExt.js` (`runBatchInternal`, tracked by `#1020`).
-  - `test/anti3FormationExtCompleteness.test.mjs` (`unitTests`, newly registered): fails `1/67` subtests (`missingAuthorityGates.includes('D-1')` at line `1036` after PR `#1009`, tracked by `#1020`).
 - **Preserved Extended / Historical Research Suites (`102` suites):**
   - No historical test files were deleted. `21` pre-update/pre-fix snapshot suites (including Wave 24 `#999` `anti2Wave24Tier1AndDecisions.test.mjs` and `#1001` `anti2Wave24AdvancedEvidence.test.mjs`, plus pre-`#1009` `combo_22` bypass audit snapshots `anti2Wave25Anti3Validation.test.mjs` and `wave25Wave24IntegrationAudit.test.mjs`) and `9` PR-branch-scoped `origin/main...HEAD` diff-guard suites (including `#997` `anti2Wave24SupportingQuality.test.mjs` and `#1002` `anti2Wave24ArchivesAndReconciliation.test.mjs`) stay in `extended_research` rather than mandatory `runTests.mjs`.
 
