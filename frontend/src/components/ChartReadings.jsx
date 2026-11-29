@@ -38,7 +38,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   </details>}
   <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
   <PalaceReadings resource={resource} palaceId={palaceId}/>
-  {resource.retry&&resource.status!=='available'&&<button type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
+  {resource.retry&&resource.status!=='available'&&<button className="secondary-button" type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
   <p>Các mục trên là diễn giải riêng theo sao và cung, không phải kết luận tổng hợp cho toàn cung hay toàn lá số.</p>
   <details><summary>Cách cục và tổng hợp lá số</summary><p>Chưa có bản luận cách cục hoặc tổng hợp đã phát hành cho lá số này. Việc khớp cấu trúc không tự tạo thành lời luận.</p></details>
   <section aria-label="Diễn giải và bối cảnh vận hạn">

@@ -22,6 +22,15 @@ Tài liệu này ghi **runtime hiện hành**, còn các commit ban đầu và p
 
 Frontend chỉ hiển thị kết quả server, không copy công thức. Engine thuần nhận ngày tham chiếu được inject; API chụp ngày một lần theo `Asia/Ho_Chi_Minh`. Không thay công thức Tử Vi, không migration SQLite, không thêm dependency hoặc tài khoản.
 
+### Quy ước trình bày và tương tác frontend
+
+- Chú giải, thông báo và nội dung luận dùng cỡ chữ nhãn chung của ứng dụng; các nhãn trong sơ đồ chật vẫn có quy tắc riêng. Đây là quy ước trình bày, không thay nội dung hay công thức.
+- Khi phản hồi tính toán hoặc nhập tệp đến, giao diện chỉ chuyển focus đến kết quả hay lỗi nếu người dùng vẫn đang chờ tại vị trí ban đầu. Nếu người dùng chuyển focus hoặc rời cửa sổ trong lúc chờ, giao diện không tự lấy lại focus. Nút “Nhập JSON” là điểm thao tác bằng bàn phím; input tệp ẩn không tạo thêm một điểm Tab vô hình.
+- Khi trình duyệt gửi `beforeprint`, các mục chi tiết trong kết quả không thuộc vùng loại khỏi bản in được mở tạm để nguồn, giới hạn và bước tính có thể xuất hiện. Khi nhận `afterprint` hoặc khi thành phần bị gỡ, những mục được mở tạm trở lại trạng thái đóng; mục vốn mở vẫn mở. Việc phục hồi sau hủy phụ thuộc trình duyệt gửi sự kiện `afterprint`. Các phần tên được đánh dấu loại khỏi bản in vẫn bị ẩn khi chưa chọn kèm họ tên; các chỉ số được tính từ tên có thể vẫn xuất hiện.
+- Phân trang bản in dùng ngắt tự nhiên giữa các chương, đồng thời cố gắng giữ nhãn chương với tiêu đề. Kiểm tra PDF Chromium chỉ bao phủ dữ liệu mẫu và không chứng minh mọi nội dung, trình duyệt hoặc máy in đều phân trang đúng.
+
+Các kiểm tra bàn phím, PDF và accessibility tự động được thực hiện theo mẫu; chưa có kết luận đầy đủ về WCAG hoặc kiểm tra thực tế bằng trình đọc màn hình. Xem [tích hợp giao diện lá số](../tuvi/FRONTEND_CHART_INTEGRATION.md) cho ranh giới dữ liệu và kiểm tra giao diện Tử Vi.
+
 ## Quy ước và giới hạn nguồn
 
 - Đường đời cộng tất cả chữ số ngày sinh, khác phương pháp rút gọn từng thành phần.

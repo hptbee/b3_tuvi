@@ -43,6 +43,8 @@ export default function NumerologyPage() {
   const errorBox = useRef(null);
   const resultHeading = useRef(null);
   const focusResult = useRef(true);
+  const focusIntent = useRef(null);
+  const requestFocusIntent = useRef(null);
   const fileInput = useRef(null);
   const importSequence = useRef(0);
   const sharedIdentity = useRef(null);
@@ -51,7 +53,25 @@ export default function NumerologyPage() {
   const [importError, setImportError] = useState('');
   const currentPayload = payload(draft);
   const sameInput = request.input && JSON.stringify(request.input) === JSON.stringify(currentPayload);
-  useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); }, []);
+  const clearFocusIntent = () => {
+    focusIntent.current?.dispose();
+    focusIntent.current = null;
+  };
+  const watchFocus = (alsoAllowed = null) => {
+    clearFocusIntent();
+    const start = document.activeElement;
+    const intent = { allowed: true, dispose: () => {
+      document.removeEventListener('focusin', onFocus);
+      window.removeEventListener('blur', onBlur);
+    } };
+    function onFocus(event) { if (event.target !== start && event.target !== alsoAllowed) intent.allowed = false; }
+    function onBlur() { intent.allowed = false; }
+    document.addEventListener('focusin', onFocus);
+    window.addEventListener('blur', onBlur);
+    focusIntent.current = intent;
+    return intent;
+  };
+  useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); clearFocusIntent(); }, []);
   useEffect(() => {
     const previousLang = document.documentElement.lang;
     document.documentElement.lang = 'vi';
@@ -60,11 +80,19 @@ export default function NumerologyPage() {
     };
   }, []);
   useEffect(() => {
-    if (request.status === 'ready' && focusResult.current) resultHeading.current?.focus();
+    if (request.status !== 'ready') return;
+    const currentIntent = requestFocusIntent.current;
+    const shouldFocus = currentIntent && currentIntent === focusIntent.current && currentIntent.allowed && focusResult.current;
+    if (currentIntent === focusIntent.current) clearFocusIntent();
+    if (shouldFocus) resultHeading.current?.focus();
   }, [request]);
   useEffect(() => {
     if (request.status !== 'error' || handledError.current === request) return;
     handledError.current = request;
+    const currentIntent = requestFocusIntent.current;
+    const shouldFocus = currentIntent && currentIntent === focusIntent.current && currentIntent.allowed;
+    if (currentIntent === focusIntent.current) clearFocusIntent();
+    if (!shouldFocus) return;
     if (!request.error.fields.length) errorBox.current?.focus();
     else if (sameInput) {
       if (request.error.fields.some(field => field.path === 'targetDate')) targetInput.current?.focus();
@@ -92,9 +120,11 @@ export default function NumerologyPage() {
   const targetError = fields.find(field => field.path === 'targetDate');
   const change = event => {
     importSequence.current += 1;
+    clearFocusIntent();
     setDraft(current => ({ ...current, [event.target.name]: event.target.value }));
   };
-  const run = async (input, { focus = true, keepResult = false } = {}) => {
+  const run = async (input, { focus = true, keepResult = false, intent = null } = {}) => {
+    requestFocusIntent.current = intent && focusIntent.current === intent ? intent : watchFocus();
     importSequence.current += 1;
     const identity = JSON.stringify([input.birthDate.year, input.birthDate.month, input.birthDate.day, input.fullName ?? '']);
     if (sharedIdentity.current !== identity) setIncludeName(false);
@@ -120,11 +150,13 @@ export default function NumerologyPage() {
     event.target.value = '';
     if (!file) return;
     const id = ++importSequence.current;
+    clearFocusIntent();
     setImportError('');
     if (file.size === 0 || file.size > 256 * 1024) {
       setImportError('Tệp trống hoặc lớn hơn 256 KB.');
       return;
     }
+    const intent = watchFocus(fileInput.current);
     try {
       const text = typeof file.text === 'function' ? await file.text() : await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -136,6 +168,7 @@ export default function NumerologyPage() {
       if (id !== importSequence.current) return;
       const parsed = parseNumerologyImport(text);
       if (!parsed.ok) {
+        clearFocusIntent();
         setImportError(parsed.message);
         return;
       }
@@ -144,9 +177,9 @@ export default function NumerologyPage() {
         day: String(birth.day), month: String(birth.month), year: String(birth.year),
         fullName: parsed.input.fullName || '', targetDate: parsed.input.targetDate || ''
       });
-      run(parsed.input);
+      run(parsed.input, { intent });
     } catch {
-      if (id === importSequence.current) setImportError('Không đọc được tệp JSON. Vui lòng chọn lại tệp.');
+      if (id === importSequence.current) { clearFocusIntent(); setImportError('Không đọc được tệp JSON. Vui lòng chọn lại tệp.'); }
     }
   };
   const result = request.result;
@@ -184,7 +217,7 @@ export default function NumerologyPage() {
         </form>
         <div className="num-actions">
           <button type="button" onClick={() => fileInput.current?.click()}>Nhập JSON</button>
-          <input ref={fileInput} className="num-file-input" type="file" accept="application/json,.json" aria-label="Chọn tệp JSON đã xuất" onChange={onImport} />
+          <input ref={fileInput} className="num-file-input" tabIndex={-1} type="file" accept="application/json,.json" aria-label="Chọn tệp JSON đã xuất" onChange={onImport} />
         </div>
         {importError && <p className="num-field-error" role="alert">{importError}</p>}
       </section>

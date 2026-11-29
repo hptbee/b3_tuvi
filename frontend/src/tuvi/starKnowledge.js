@@ -3,6 +3,7 @@
 import { SUPPORTING_CLASSIFICATION_TEXT, SUPPORTING_SECTION_TITLES } from './vocabulary.js';
 import { normalizePublicProvenance } from './publicProvenance.js';
 import { isSafePublicText } from './publicTextGuard.js';
+import { readBoundedJson } from './readBoundedJson.js';
 
 const SCHEMA = 'b3.public-star-knowledge/1';
 const MAX_BODY = 65536;
@@ -275,32 +276,6 @@ function safeEndpoint(value) {
   } catch { return false; }
 }
 
-async function readBody(response, limit = MAX_BODY) {
-  const declared = response.headers?.get?.('content-length');
-  if (declared && Number(declared) > limit) throw new Error('Response limit');
-  if (response.body?.getReader) {
-    const reader = response.body.getReader();
-    const chunks = [];
-    let length = 0;
-    try {
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        length += value.byteLength;
-        if (length > limit) { await reader.cancel(); throw new Error('Response limit'); }
-        chunks.push(value);
-      }
-    } finally { reader.releaseLock(); }
-    const bytes = new Uint8Array(length);
-    let offset = 0;
-    chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.byteLength; });
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }
-  const text = await response.text();
-  if (new TextEncoder().encode(text).byteLength > limit) throw new Error('Response limit');
-  return JSON.parse(text);
-}
-
 // The id alone selects the set: main ids use `endpointForStar` and the main
 // adapter, supporting ids use `endpointForSupportingStar` and the supporting
 // adapter. The sets are disjoint, so a cache entry can never cross them.
@@ -337,8 +312,8 @@ export function createStarKnowledgeClient({ fetcher, endpointForStar, endpointFo
       if (response.status >= 500 && response.status <= 599) return { status: 'server_error' };
       if (!response.ok) return failed();
       try {
-        return supported(starId) ? normalizeStarKnowledge(await readBody(response), starId)
-          : normalizeSupportingStarKnowledge(await readBody(response, MAX_SUPPORTING_BODY), starId);
+        return supported(starId) ? normalizeStarKnowledge(await readBoundedJson(response, MAX_BODY), starId)
+          : normalizeSupportingStarKnowledge(await readBoundedJson(response, MAX_SUPPORTING_BODY), starId);
       }
       catch { return failed(); }
     })();

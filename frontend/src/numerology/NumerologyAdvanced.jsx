@@ -2,6 +2,7 @@ import { useState } from 'react';
 import CalculationTrace from './CalculationTrace';
 import MetricMeaning from './MetricMeaning';
 import { unavailableMetricMessage } from './metricAvailability';
+import usePrintDisclosures from './usePrintDisclosures';
 
 const STATES = { present: 'Đủ 3 số', partial: 'Có một phần', absent: 'Không có số nào' };
 const PRESENCE = { both: 'Có trong ngày sinh và tên', birth: 'Chỉ có trong ngày sinh', name: 'Chỉ có trong tên', neither: 'Không có trong ngày sinh lẫn tên' };
@@ -22,6 +23,7 @@ const closedYears = periods => periods.reduce((sum, period) => sum + (period.end
 const trackGrow = (period, total) => (period.endAgeInclusive === null ? Math.max(1, total * 0.22) : period.endAgeInclusive - period.startAgeInclusive + 1);
 
 export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart, cycles, pinnacles, metrics, indicators, onViewDate, includeName = false }) {
+  const printAnchor = usePrintDisclosures();
   const [lineId, setLineId] = useState(null);
   const [selection, setSelection] = useState(null);
   const [selectionDate, setSelectionDate] = useState(pinnacles.asOf);
@@ -46,7 +48,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
     p4: ['Đỉnh 4', pinnacles.periods[3].pinnacle.value, 'Tháng + năm']
   };
 
-  return <div className="num-advanced">
+  return <div className="num-advanced" ref={printAnchor}>
     <section className="num-chapter" id="bieu-do-ngay-sinh" aria-labelledby="num-grid-heading">
       <div className="section-kicker">NHỮNG CHỮ SỐ TRONG NGÀY SINH</div><h2 id="num-grid-heading">Biểu đồ ngày sinh</h2>
       <p>Mỗi ô cho biết số lần một chữ số xuất hiện. Ô không có số chỉ mô tả ngày sinh, không phải đánh giá năng lực của bạn. Số lặp chỉ là số lần đếm được.</p>
@@ -127,6 +129,16 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
       <div className="section-kicker">BỐN GIAI ĐOẠN TUỔI</div><h2 id="num-pinnacle-heading">Đỉnh cao và thử thách</h2>
       <p>Tuổi tính đến {format(pinnacles.asOf)}: <strong>{pinnacles.completedAge}</strong>. Giai đoạn đầu kết thúc ở tuổi {pinnacles.firstCycleEndAge}, vì gốc Đường đời là {pinnacles.lifePathRoot}. Sinh ngày 29/02 dùng 01/03 trong năm không nhuận.</p>
       <p>Thử thách dùng cùng cửa sổ tuổi với đỉnh cao theo quy ước của hồ sơ này. Một số tài liệu khác chỉ ước lượng thời lượng thử thách và để các giai đoạn chồng lên nhau. Số 0 là một thử thách hợp lệ, không có nghĩa là giai đoạn đó không có gì để để ý. Hồ sơ không gọi thử thách thứ ba là thử thách chính.</p>
+      <div className="num-diagram-scroll" role="region" aria-label="Sơ đồ bốn đỉnh, có thể cuộn ngang khi cần" tabIndex={0} onFocus={event => {
+        if (!event.target.classList.contains("num-node")) return;
+        const frame = event.currentTarget;
+        const bounds = frame.getBoundingClientRect();
+        const node = event.target.getBoundingClientRect();
+        const scale = bounds.width / frame.offsetWidth || 1;
+        const margin = 4 * scale;
+        if (node.left < bounds.left + margin) frame.scrollLeft += (node.left - bounds.left - margin) / scale;
+        else if (node.right > bounds.right - margin) frame.scrollLeft += (node.right - bounds.right + margin) / scale;
+      }}>
       <div className="num-diagram" role="group" aria-label="Sơ đồ bốn đỉnh. Đáy là tháng, ngày và năm đã rút gọn với master tắt.">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           {EDGES.map(([from, to]) => <line key={`${from}-${to}`} data-edge={`${from}-${to}`} className={to === 'p4' ? 'is-base-p4' : undefined} x1={NODES[from][0]} y1={NODES[from][1]} x2={NODES[to][0]} y2={NODES[to][1]} />)}
@@ -138,6 +150,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
           return period ? <button type="button" key={id} className={selected.id === id ? 'num-node is-selected' : 'num-node'} style={{ left: `${x}%`, top: `${y}%` }} aria-pressed={selected.id === id} onClick={() => selectPeriod(id)}>{body}</button>
             : <span key={id} className="num-node is-base" style={{ left: `${x}%`, top: `${y}%` }}>{body}</span>;
         })}
+      </div>
       </div>
       <p className="num-sr">Đỉnh 1 nối tháng {month} và ngày {day}. Đỉnh 2 nối ngày {day} và năm {year}. Đỉnh 3 nối đỉnh 1 và đỉnh 2. Đỉnh 4 nối tháng {month} và năm {year}. Đỉnh 4 không nối với đỉnh 3.</p>
       <p className="num-disclaimer">Nét liền đi tới đỉnh 1, đỉnh 2 và đỉnh 3. Nét đứt đi từ tháng và năm tới đỉnh 4. Ba số đáy có master tắt. Đây không phải chu kỳ period của trường phái khác.</p>

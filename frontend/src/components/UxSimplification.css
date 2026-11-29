@@ -4,6 +4,7 @@
   .released-palace-navigation button { min-height: 44px; max-width: 100%; white-space: normal; }
   .released-palace-navigation button[aria-pressed="true"] { outline: 2px solid var(--focus); outline-offset: 2px; }
   .chart-readings-panel { padding: var(--space-4); }
+  .chart-readings-panel .secondary-button:disabled { opacity: .65; cursor: wait; background: var(--surface); border-color: var(--line-strong); }
   @media (min-width: 768px) { .chart-readings-panel { padding: var(--space-5); } }
   .chart-readings-select { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
   .chart-readings-select select { min-height: 44px; max-width: 100%; }

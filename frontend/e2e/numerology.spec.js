@@ -366,7 +366,7 @@ test('print hides the form and import recalculates instead of trusting the file'
     return chunks.join('\n');
   });
   expect(printCss).toContain('@page { size: A4; margin: 14mm; }');
-  expect(printCss).toContain('.num-omit-print { display: none !important; }');
+  expect(printCss).toMatch(/\.num-omit-print(?:\s*,[^{]+|\s*)\{[^}]*display:\s*none\s*!important/);
   await page.emulateMedia({ media: 'screen' });
   await page.reload();
   await expect(page.locator('.num-results')).toHaveCount(0);
@@ -541,4 +541,19 @@ test('retained cycle exports and print keep the completed snapshot through failu
     await exported('2027-10-01');
     await expect(page.locator('#num-day')).toHaveValue('16');
   } finally { release.resolve(); }
+});
+
+test('file import has one visible keyboard stop and still opens the chooser', async ({ page }) => {
+  await page.goto('/than-so-hoc');
+  const button = page.getByRole('button', { name: 'Nhập JSON', exact: true });
+  const input = page.getByLabel('Chọn tệp JSON đã xuất');
+  await button.focus();
+  await page.keyboard.press('Tab');
+  await expect(input).not.toBeFocused();
+  const choosing = page.waitForEvent('filechooser');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  const chooser = await choosing;
+  await chooser.setFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('not json') });
+  await expect(page.getByRole('alert')).toBeVisible();
 });

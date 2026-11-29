@@ -21,7 +21,7 @@ export default defineConfig({
       // (#120: 120 requests / 60 s per socket) would throttle it. Test harness only.
       env: { ...process.env, API_RATE_LIMIT: '100000' },
       reuseExistingServer: true,
-      timeout: 30000
+      timeout: 120000
     },
     {
       command: 'npm run dev -- --host 127.0.0.1 --port 5173',
