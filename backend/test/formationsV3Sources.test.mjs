@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ROOT, SOURCES, prepEngine, makeRoot } from './fixtures/formationsV3Charts.mjs';
-import { bindEvidence, loadFormationSources } from '../src/knowledge/semantics/formationsV3/sources.js';
+import { bindEvidence, loadFormationSources, isFormationEvidenceTable, getFormationEvidence } from '../src/knowledge/semantics/formationsV3/sources.js';
 import { FORMATION_DEFINITIONS_V1, validateFormationDefinition } from '../src/knowledge/semantics/formationsV3/definitions.js';
 import { evaluateFormation } from '../src/knowledge/semantics/formationsV3/evaluate.js';
 
@@ -280,4 +280,28 @@ test('loader reads only validated repository paths and returns one entry per def
     assert.deepEqual(loaded.keys(), FORMATION_DEFINITIONS_V1.map(d => d.definitionId));
     assert.equal(loaded.size, 7);
     assert.throws(() => loadFormationSources(resolve(ROOT, 'backend')), /ENOENT/);
+});
+
+
+test('loader table accessor is non-spoofable, read-only and ignores mutable prototypes', () => {
+    const loaded = loadFormationSources(ROOT);
+    const original = loaded.get('FD-01');
+    assert.equal(isFormationEvidenceTable(loaded), true);
+    assert.equal(Object.isFrozen(loaded), true);
+    assert.equal(Object.isFrozen(original), true);
+    assert.equal(getFormationEvidence(loaded, 'FD-01'), original);
+    assert.equal(getFormationEvidence(loaded, 'not-found'), undefined);
+    assert.throws(() => { original.state = 'COMPLETE'; }, TypeError);
+    let calls = 0;
+    const proxy = new Proxy(loaded, { get() { calls++; throw new Error('getter'); }, getPrototypeOf() { calls++; throw new Error('prototype'); } });
+    assert.equal(isFormationEvidenceTable(proxy), false);
+    assert.equal(getFormationEvidence(proxy, 'FD-01'), undefined);
+    assert.equal(calls, 0);
+    const fake = Object.create(Object.getPrototypeOf(loaded));
+    assert.equal(isFormationEvidenceTable(fake), false);
+    const descriptor = Object.getOwnPropertyDescriptor(Map.prototype, 'get');
+    try {
+        Object.defineProperty(Map.prototype, 'get', { configurable: true, value() { throw new Error('tampered Map.prototype.get'); } });
+        assert.equal(getFormationEvidence(loaded, 'FD-01'), original);
+    } finally { Object.defineProperty(Map.prototype, 'get', descriptor); }
 });
