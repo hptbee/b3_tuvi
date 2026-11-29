@@ -16,7 +16,7 @@ async function select(page, name) {
   return page.getByRole('dialog');
 }
 
-test('released provenance appears once; compact star popup is centered on desktop and remains a mobile sheet', async ({ page }) => {
+test('released provenance appears once; nonmodal star inspector uses side/bottom sheet on desktop and mobile', async ({ page }) => {
   await mkdir(output, { recursive: true });
   await page.route('**/api/stars/tu_vi', route => route.fulfill({ json: main }));
   for (const width of [390, 1280]) {
@@ -28,10 +28,14 @@ test('released provenance appears once; compact star popup is centered on deskto
     await expect(panel.getByText(note, { exact: true })).toHaveCount(1);
     await expect(panel.getByText(note, { exact: true })).toBeVisible();
     const bounds = await panel.boundingBox();
-    if (width >= 768) {
-      expect(Math.abs(bounds.x + bounds.width / 2 - width / 2)).toBeLessThan(2);
-      expect(Math.abs(bounds.y + bounds.height / 2 - 450)).toBeLessThan(2);
+    if (width >= 1200) {
       expect(bounds.width).toBeLessThanOrEqual(420);
+      expect(bounds.x).toBeGreaterThanOrEqual(width / 2);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
+      expect(width - (bounds.x + bounds.width)).toBeLessThanOrEqual(24);
+    } else if (width >= 768) {
+      expect(bounds.height).toBeLessThanOrEqual(900 * .59);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1);
     } else expect(bounds.height).toBeLessThanOrEqual(900 * .59);
     for (const paragraph of main.content.paragraphs) await expect(panel.getByText(paragraph, { exact: true })).toBeVisible();
     await expect(panel.getByText(note, { exact: true })).toHaveCount(1);

@@ -205,10 +205,14 @@ function App() {
   const summary = hasSummary ? { input: current?.input ?? readInput(new URLSearchParams(query)) } : null;
   useLayoutEffect(() => {
     if (!onChartPage || !birthDetails.current) return;
-    if (!hasSummary || honorBirthFragment(fragment.current, birthFragmentSubmitted.current)) birthDetails.current.open = true;
+    if (!hasSummary || status === 'error' || honorBirthFragment(fragment.current, birthFragmentSubmitted.current)) birthDetails.current.open = true;
     else if (!editingBirthDetails()) birthDetails.current.open = false;
     // Keep an explicit user opening intact when loading changes to success or error.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onChartPage, query, hasSummary]);
+  useLayoutEffect(() => {
+    if (onChartPage && status === 'error' && birthDetails.current) birthDetails.current.open = true;
+  }, [onChartPage, status]);
   useEffect(() => {
     if (!onChartPage || !current || focusedRequest.current === request.key) return;
     focusedRequest.current = request.key;
