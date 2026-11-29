@@ -6,6 +6,7 @@ import PalaceBox from './PalaceBox';
 import PalaceDetails from './PalaceDetails';
 import CenterInfo from './CenterInfo';
 import ChartOverview from './ChartOverview';
+import { CHART_GRID, CHART_NAV_ORDER } from './chartGridOrder';
 import StarExplorer from './StarExplorer';
 import ChartPrintSummary from './ChartPrintSummary';
 import { chartInteractionReducer, INITIAL_INTERACTION } from '../tuvi/chartInteraction';
@@ -21,9 +22,6 @@ const InternalV3ChartInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../pr
 const InternalV3PalaceInspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3PalaceInspector')) : null;
 const InternalV3Inspector = __V3_LOCAL_PREVIEW__ ? lazy(() => import('../preview/InternalV3Inspector')) : null;
 
-// Traditional grid order: Tị Ngọ Mùi Thân / Thìn · Dậu / Mão · Tuất / Dần Sửu Tí Hợi.
-const GRID = [6, 7, 8, 9, 5, 'center', 10, 4, 11, 3, 2, 1, 12];
-const NAV_ORDER = [6, 7, 8, 9, 5, 10, 4, 11, 3, 2, 1, 12];
 const NO_OVERLAYS = [];
 const NO_CONTEXT = Object.freeze({});
 
@@ -59,14 +57,14 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
     const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
     useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
     useEffect(() => {
-        if (!isOpen || !triggerPalace.current || window.innerWidth >= 768) return;
+        if (!isOpen || !triggerPalace.current || window.innerWidth >= 1200) return;
         const palace = chartElement.current?.querySelector(`[data-position="${current.palaceId}"]`);
         const target = current.starKey
             ? [...(palace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current.starKey)
             : palace?.querySelector('.cung-name-group');
         const top = document.querySelector('.chart-inspector')?.getBoundingClientRect().top;
         const bounds = target?.getBoundingClientRect();
-        // Keep the actual chart instance above the mobile sheet. Native focus
+        // Keep the actual chart instance above the bottom sheet (mobile & tablet). Native focus
         // scrolling otherwise centers it behind the fixed inspector.
         if (bounds && top > 0 && (bounds.bottom > top || bounds.top < 0)) {
             window.scrollBy({ top: bounds.top - Math.max(16, (top - bounds.height) / 2), behavior: 'instant' });
@@ -146,7 +144,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
 
     if (!chart || !Object.keys(chart.palaces).length) return <p role="status">Chưa có dữ liệu cung để đọc hoặc in lá số.</p>;
     const { palaces } = chart;
-    const available = NAV_ORDER.filter(position => palaces[position]);
+    const available = CHART_NAV_ORDER.filter(position => palaces[position]);
     const focusPosition = available.includes(owned.focusedPosition) ? owned.focusedPosition : timePalace ?? (available.includes(chart.menhId) ? chart.menhId : null) ?? available.find(position => palaces[position].isMenh) ?? available[0];
     const focusPalace = position => { if (mode === 'reading') { select(position); return; } onClearTimeFocus?.(); dispatch({ type: 'focus', chart, palaceId: position }); };
     const movePalace = offset => {
@@ -164,8 +162,9 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
             (chartElement.current?.querySelector('.chart-reading-panel .detail-star[aria-current="true"] .detail-star-name') || readingHeading.current)?.focus();
         } else {
             const palace = chartElement.current?.querySelector(`[data-position="${current?.palaceId}"]`);
-            const star = [...(palace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current?.starKey);
-            (star || palace?.querySelector('.cung-name-group') || chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group'))?.focus();
+            const visiblePalace = palace && (mode !== 'focused' || palace.classList.contains('is-focused')) ? palace : null;
+            const star = [...(visiblePalace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current?.starKey);
+            (star || visiblePalace?.querySelector('.cung-name-group') || chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group') || chartElement.current?.querySelector('.chart-star-explorer > summary'))?.focus();
         }
     };
     const selectedPalace = current && palaces[current.palaceId];
@@ -188,8 +187,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" aria-pressed={mode === 'focused'} onClick={() => setMode('focused')}>Đọc từng cung</button>
                     <button type="button" aria-pressed={mode === 'reading'} onClick={enterReading}>Đọc liên tục</button>
                 </div>
-                {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
-                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
+
                 </details>
                 {mode !== 'traditional' && <div className="chart-palace-nav">
                     <button type="button" aria-label="Cung trước" onClick={() => movePalace(-1)}>←</button>
@@ -199,6 +197,8 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     <button type="button" aria-label="Cung tiếp theo" onClick={() => movePalace(1)}>→</button>
                 </div>}
             </div>
+                {mode !== 'traditional' && <ChartOverview palaces={palaces} focusPosition={mode === 'reading' ? readingPosition : focusPosition} onFocus={focusPalace}
+                overlaysByPalace={overlaysByPalace} formationPalaces={formationPalaces} roles={roles} anchorName={selectedPalace ? palaceTitle(selectedPalace) : ''} />}
             {available.length < 12 && <p className="chart-partial-notice" role="status">Dữ liệu lá số chưa đủ 12 cung. Chỉ hiển thị và in những cung đã được cung cấp.</p>}
             {__V3_LOCAL_PREVIEW__ && import.meta.env.MODE === 'internal-preview' && internalPreviewContext &&
                 <button type="button" onClick={selectWholeChart}>Tổng quan lá số</button>}
@@ -258,7 +258,7 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
                     onNavigate={select} onSelectStar={selectStar} onHighlightFormation={onHighlightFormation} highlightedFormationId={formation?.id} />
             </section>}
             <div className={`grid-container${mode === 'focused' ? ' chart-focused' : ''}`}>
-                {GRID.map(position => position === 'center'
+                {CHART_GRID.map(position => position === 'center'
                     ? <div key="center" className="center-wrapper"><CenterInfo lunarInfo={lunarInfo} tuviInfo={tuviInfo} userInfo={userInfo} chart={chart} calendar={calendar} /></div>
                     : <PalaceBox key={position} palace={palaces[position]} position={position}
                         onStarClick={select} onPalaceClick={select}

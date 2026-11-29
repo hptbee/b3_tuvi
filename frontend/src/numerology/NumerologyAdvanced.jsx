@@ -177,7 +177,7 @@ export default function NumerologyAdvanced({ birthGrid, nameChart, combinedChart
 
     <section className="num-chapter" id="chi-so-bo-sung" aria-labelledby="num-indicators-heading">
       <div className="section-kicker">PHÉP TÍNH THAM KHẢO NGUỒN</div><h2 id="num-indicators-heading">Chỉ số bổ sung</h2>
-      <p>Nhóm này tham khảo cách tính do Hans Decoz công bố và áp dụng quy ước riêng của ứng dụng, phiên bản {indicators?.version || '1.0.0'}. Không đổi các số của hồ sơ pythagorean-vn-v1 1.2.0. Chưa có bài luận đã duyệt cho các số này.</p>
+      <p>Nhóm này tham khảo cách tính do Hans Decoz công bố và áp dụng quy ước riêng của ứng dụng, phiên bản {indicators?.version || '1.0.0'}. Nhóm này không thay đổi các số đã tính trong báo cáo. Chưa có bài luận đã duyệt cho các số này.</p>
       <details className="num-reading-source"><summary>Nguồn và các khác biệt trong cách tính</summary>
         <p>Ứng dụng tách dấu gạch nối và dấu nháy thành ranh giới giữa các phần tên khi tính Cân bằng. Với Tư duy, ứng dụng dùng phần tên đứng đầu đã chuẩn hóa và luôn rút về một chữ số. Với Cầu, ứng dụng lấy hiệu của các số đã công bố, giữ nguyên 11, 22, 33 và không rút hiệu; nguồn được tham khảo không quy định rõ cách xử lý master trong phép này. Vì vậy kết quả có thể khác cách tính của nguồn hoặc phương pháp khác.</p>
         <ul>

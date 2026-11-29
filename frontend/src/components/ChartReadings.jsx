@@ -28,11 +28,14 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   return count?[{palaceId:p.palaceId,count}]:[];
  }):[];
  const focus=temporalFocus&&Object.hasOwn(PALACE_LABELS,temporalFocus.functionPalaceId)?temporalFocus:null;
- return <section className="panel evidence-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
-  <h2 ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
-  {availablePalaces.length>0&&<nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
-   {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
-  </nav>}
+ return <section className="panel evidence-panel chart-readings-panel" aria-label="Diễn giải theo cung" aria-busy={resource.status==='loading'}>
+  <h2 id="chart-readings-heading" ref={readingsHeading} tabIndex={-1}>Diễn giải theo cung</h2>
+  {availablePalaces.length>0&&<details className="released-palace-shortcuts">
+   <summary>Xem các cung có diễn giải ({availablePalaces.length})</summary>
+   <nav className="released-palace-navigation" aria-label="Cung có diễn giải đã phát hành">
+    {availablePalaces.map(p=><button type="button" key={p.palaceId} aria-pressed={palaceId===p.palaceId} onClick={()=>setPalaceId(p.palaceId)}>{PALACE_LABELS[p.palaceId]} · {p.count} mục đã phát hành</button>)}
+   </nav>
+  </details>}
   <label className="chart-readings-select">Cung đang đọc <select value={palaceId} onChange={e=>setPalaceId(e.target.value)}>{Object.entries(PALACE_LABELS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
   <PalaceReadings resource={resource} palaceId={palaceId}/>
   {resource.retry&&resource.status!=='available'&&<button type="button" disabled={resource.status==='loading'} onClick={()=>{readingsHeading.current?.focus();resource.retry();}}>Tải lại diễn giải</button>}
@@ -41,7 +44,7 @@ export default function ChartReadings({resource,temporalFocus=null,onClearTimeFo
   <section aria-label="Diễn giải và bối cảnh vận hạn">
    <h3 ref={temporalHeading} tabIndex={-1}>Diễn giải vận hạn</h3>
    <p>Chưa có diễn giải vận hạn đã phát hành cho mốc đang xem. Vị trí tính toán không phải dự đoán.</p>
-   {!focus?<p>Chọn hồ sơ và tuổi mụ trong công cụ thời gian, rồi chọn xem vị trí trên lá số để đối chiếu nguyên cục.</p>
+   {!focus?<details className="chart-time-help"><summary>Cách đối chiếu vận hạn</summary><p>Chọn hồ sơ và tuổi mụ trong công cụ thời gian, rồi chọn xem vị trí trên lá số để đối chiếu nguyên cục.</p></details>
     :<>
      <p><strong>{focus.label}</strong> — {focus.detail}, cung {PALACE_LABELS[focus.functionPalaceId]}.</p>
      {focus.profile&&<p>Hồ sơ tính vị trí: {focus.profile}. Đây là vị trí tính toán, không phải thẩm quyền diễn giải vận hạn.</p>}

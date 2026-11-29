@@ -8,7 +8,7 @@
   .star-quick-contextual-empty h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
   .star-quick-general { margin-top: 1.25rem; border-top: 1px solid var(--line, #d9d3c5); padding-top: .25rem; }
   .star-quick-general-heading { margin: 0; font-size: 1rem; }
-  .star-quick-preview, .star-quick-status { margin: 0 0 .75rem; line-height: 1.75; overflow-wrap: anywhere; }
+  .star-quick-status { margin: 0 0 .75rem; line-height: 1.75; overflow-wrap: anywhere; }
   .star-quick-note { color: var(--muted, #5b6b6d); font-size: .8rem; line-height: 1.6; }
   .star-quick-expand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; width: 100%; margin: 1rem 0 0; border: 1px solid var(--line, #d9d3c5); border-radius: .65rem; padding: .6rem .85rem; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
   .star-quick-reading { margin-top: 1rem; overflow-wrap: anywhere; }

@@ -115,8 +115,9 @@ it('marks the Tứ Hóa source star, time overlays, formation stars and relation
   render(<PalaceBox palace={model} position={1} overlays={overlays} relation="xungChieu" formationStars={new Set([keyOf(model, 'Thiên Khôi')])} tuHoaBySource={{ vu_khuc: 'Quyền' }} />);
   const region = screen.getByRole('region', { name: 'Cung MỆNH' });
   expect(region).toHaveClass('is-formation', 'rel-xung-chieu');
-  // The badge is decorative; the accessible name stays the original star text.
+  // The visible badge is also identified in the star's accessible description.
   const source = screen.getByRole('button', { name: 'Vũ Khúc (V)' });
+  expect(source).toHaveAccessibleDescription('Hóa Quyền');
   expect(source.querySelector('.tu-hoa-badge')).toHaveTextContent('Quyền');
   expect(screen.getByRole('button', { name: 'Thiên Khôi' })).toHaveClass('in-formation');
   expect(screen.getByRole('button', { name: 'Vũ Khúc (V)' })).not.toHaveClass('in-formation');

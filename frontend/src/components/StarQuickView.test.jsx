@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import StarQuickView from './StarQuickView';
+import * as contextualResource from '../tuvi/useContextualInterpretations';
+import { item as v3Item } from '../test/v3PublicFixtures';
 import { createStarKnowledgeClient } from '../tuvi/starKnowledge';
 import { UNVERIFIED_SOURCE_NOTE } from '../tuvi/publicProvenance';
 import { contextualForStar, normalizeContextualInterpretations } from '../tuvi/contextualInterpretations';
@@ -274,4 +276,81 @@ it('omits aria-controls on the general-knowledge toggle while collapsed and bind
   const controlsId = toggle.getAttribute('aria-controls');
   expect(controlsId).toBeTruthy();
   expect(document.getElementById(controlsId)).toBeInTheDocument();
+});
+
+
+describe('partial contextual availability', () => {
+  const v3Reading = () => ({ status: 'available', availability: 'released', palaces: [{ palaceId: 'menh', readings: [{
+    selection: { starId: 'tu_vi', palaceId: 'menh' }, availability: 'released',
+    interpretations: [{ ...v3Item(), starId: 'tu_vi', palace: 'menh', cohostStarIds: [], paragraphs: ['SYN V3 matched reading'] }]
+  }] }] });
+  it.each([true, false])('moves retry focus only when the user remains at the waiting heading (stay: %s)', async stay => {
+    const user = userEvent.setup(), retry = vi.fn(), client = noFetch();
+    const view = render(<StarQuickView star={star} palace={palace} client={client} contextualByPalace={{}} releasedChartResource={{ status: 'unavailable', retry }} />);
+    await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+    const waitingHeading = screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' });
+    expect(waitingHeading).toHaveFocus();
+    const otherControl = screen.getByRole('button', { name: /Kiến thức chung về sao/ });
+    if (!stay) otherControl.focus();
+    view.rerender(<StarQuickView star={star} palace={palace} client={client} contextualByPalace={{}} releasedChartResource={v3Reading()} />);
+    if (stay) expect(screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' })).toHaveFocus();
+    else expect(otherControl).toHaveFocus();
+  });
+  it('keeps a legacy reading visible and retries only the failed V3 source', async () => {
+    const user = userEvent.setup(), retry = vi.fn();
+    render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={contextual} releasedChartResource={{ status: 'unavailable', retry }} />);
+    expect(screen.getByText(MENH_ONLY)).toBeVisible();
+    expect(screen.getByRole('alert')).toHaveTextContent('Một phần diễn giải chưa tải được');
+    await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+    expect(retry).toHaveBeenCalledOnce();
+    expect(screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: /Kiến thức chung về sao/ })).toHaveAttribute('aria-expanded', 'false');
+  });
+  it('keeps a V3 reading visible and retries only the failed legacy source', async () => {
+    const user = userEvent.setup(), retry = vi.fn(), byPalace = {};
+    const statusSpy = vi.spyOn(contextualResource, 'contextualStatus').mockReturnValue('error');
+    const retrySpy = vi.spyOn(contextualResource, 'retryContextual').mockReturnValue(retry);
+    try {
+      render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={byPalace} releasedChartResource={v3Reading()} />);
+      expect(screen.getByText('SYN V3 matched reading')).toBeVisible();
+      expect(screen.getByRole('alert')).toHaveTextContent('Một phần diễn giải chưa tải được');
+      await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+      expect(retry).toHaveBeenCalledOnce();
+      expect(screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' })).toHaveFocus();
+    } finally { statusSpy.mockRestore(); retrySpy.mockRestore(); }
+  });
+  it('shows V3 uncertainty and a retryable legacy error when neither source has a reading', async () => {
+    const user = userEvent.setup(), retry = vi.fn();
+    const statusSpy = vi.spyOn(contextualResource, 'contextualStatus').mockReturnValue('error');
+    const retrySpy = vi.spyOn(contextualResource, 'retryContextual').mockReturnValue(retry);
+    try {
+      render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={{}}
+        releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: [] }} />);
+      expect(screen.getByRole('alert')).toHaveTextContent('Chưa tải được diễn giải theo sách cổ');
+      expect(screen.getByRole('status')).toHaveTextContent('Chưa đủ dữ liệu chắc chắn');
+      expect(screen.queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Thử lại' }));
+      expect(retry).toHaveBeenCalledOnce();
+      expect(screen.getByRole('heading', { name: 'Tử Vi tại cung MỆNH' })).toHaveFocus();
+    } finally { statusSpy.mockRestore(); retrySpy.mockRestore(); }
+  });
+  it('does not hide uncertainty when the other source also fails', () => {
+    const statusSpy = vi.spyOn(contextualResource, 'contextualStatus').mockReturnValue('error');
+    try {
+      render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={contextual}
+        releasedChartResource={{ status: 'available', availability: 'not_evaluable', palaces: [] }} />);
+      expect(screen.getByText(MENH_ONLY)).toBeVisible();
+      expect(screen.getByRole('alert')).toHaveTextContent('Một phần diễn giải chưa tải được');
+      expect(screen.getByRole('status')).toHaveTextContent('Một số diễn giải chưa đủ dữ liệu chắc chắn');
+    } finally { statusSpy.mockRestore(); }
+  });
+  it.each([
+    [{ status: 'loading' }, 'Đang tải thêm diễn giải theo sách cổ…'],
+    [{ status: 'available', availability: 'not_evaluable', palaces: [] }, 'Một số diễn giải chưa đủ dữ liệu chắc chắn để xác định áp dụng.']
+  ])('shows a partial status alongside an available reading', (resource, message) => {
+    render(<StarQuickView star={star} palace={palace} client={noFetch()} contextualByPalace={contextual} releasedChartResource={resource} />);
+    expect(screen.getByText(MENH_ONLY)).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent(message);
+    expect(screen.queryByText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.')).not.toBeInTheDocument();
+  });
 });

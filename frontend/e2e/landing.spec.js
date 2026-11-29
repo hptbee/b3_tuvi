@@ -49,6 +49,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.getByPlaceholder('Tháng dương').fill('6');
     await page.getByPlaceholder('Năm dương').fill('1990');
     await page.getByRole('combobox', { name: 'Giờ sinh', exact: true }).selectOption('8');
+    await page.getByRole('combobox', { name: 'Giới tính', exact: true }).selectOption('1');
     await page.getByRole('button', { name: 'Lập Lá Số' }).click();
     await expect(page).toHaveURL(/\/la-so\?.*hour=8/);
     if (viewport.width <= 600) {
@@ -131,3 +132,25 @@ for (const width of [320, 390, 1440]) {
     await expect(page.getByRole('heading', { name: 'Tính chỉ số của bạn', exact: true })).toBeVisible();
   });
 }
+
+test('numerology form control boundaries contrast with surrounding surfaces', async ({ page }) => {
+  await page.goto('/than-so-hoc');
+  const input = page.locator('.numerology-page input:visible').first();
+  await expect(input).toBeVisible();
+  const colors = await input.evaluate(node => {
+    const style = getComputedStyle(node);
+    let parent = node.parentElement;
+    while (parent && getComputedStyle(parent).backgroundColor === 'rgba(0, 0, 0, 0)') parent = parent.parentElement;
+    return { border: style.borderTopColor, fill: style.backgroundColor, adjacent: getComputedStyle(parent).backgroundColor };
+  });
+  const luminance = color => {
+    const rgb = color.match(/\d+/g).slice(0, 3).map(Number).map(value => {
+      const channel = value / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  };
+  const contrast = (a, b) => { const values = [luminance(a), luminance(b)].sort((x, y) => y - x); return (values[0] + 0.05) / (values[1] + 0.05); };
+  expect(contrast(colors.border, colors.fill)).toBeGreaterThanOrEqual(3);
+  expect(contrast(colors.border, colors.adjacent)).toBeGreaterThanOrEqual(3);
+});

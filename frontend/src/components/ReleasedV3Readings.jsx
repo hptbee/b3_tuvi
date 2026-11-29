@@ -36,7 +36,6 @@ function Reading({c,index,total}){
   <details className="released-v3-details">
    <summary>Chi tiết và nguồn</summary>
    <p>{c.sourceExplanationVi}</p>
-   <p>{c.attributionVi}</p>
    <p>{SCOPE_NOTE}</p>
   </details>
  </article>;

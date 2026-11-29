@@ -44,6 +44,7 @@ it('shows real source-bound chart readings, reuses them in the inspector and kee
  const user=userEvent.setup(),view=render(<TuViWorkspace chartData={host.charts['positive-that-sat']} userInfo={{...input,name:'SYN_PRIVATE_NAME'}}/>);
  const panel=screen.getByRole('region',{name:'Diễn giải theo cung'});
  await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument(),{timeout:15000});
+ await user.click(within(panel).getByText(/Xem các cung có diễn giải/));
  await user.click(within(panel).getByRole('button',{name:'Thiên di · 1 mục đã phát hành'}));
  expect(within(panel).getByRole('combobox',{name:'Cung đang đọc'})).toHaveValue('thien_di');
  const released=await within(panel).findByRole('region',{name:/Vũ Khúc tại cung.*diễn giải đã phát hành/},{timeout:15000});
@@ -452,6 +453,7 @@ it.each([...phaCases,...otherCases,...palaceCases])('canonical /2 Workspace: %s'
  const regionName=new RegExp(`^${CONTEXT_STAR_NAMES[starId]} tại cung ${PALACE_LABELS[palaceId]} — diễn giải đã phát hành$`,'iu');
  if(palaceId!=='menh'){
   await waitFor(()=>expect(within(panel).queryByText(/Đang tải diễn giải/)).not.toBeInTheDocument(),{timeout:15000});
+  await userEvent.click(within(panel).getByText(/Xem các cung có diễn giải/));
   await userEvent.click(within(panel).getByRole('button',{name:n=>n.startsWith(`${PALACE_LABELS[palaceId]} · `)&&n.endsWith(' mục đã phát hành')}));
  }
  if(ids.length){

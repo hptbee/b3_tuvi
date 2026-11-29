@@ -30,6 +30,8 @@ const __dirname = path.dirname(__filename);
 export const REPO_ROOT = path.resolve(__dirname, '../../../..');
 export const PKG_DIR = __dirname;
 export const PKG_JSON_PATH = path.join(PKG_DIR, 'wave25-test-completeness.v1.json');
+export const LIVE_PKG_PATH = path.join(PKG_DIR, 'wave25-test-completeness.live-v2.json');
+export const LIVE_PKG_SHA256 = '38337c945be614025df45e9ac084e56696b4bc297b4fafc2bf93ec21d3afec7b';
 export const README_PATH = path.join(PKG_DIR, 'README.md');
 export const TEST_PATH = path.join(REPO_ROOT, 'backend/test/wave25TestCompleteness.test.mjs');
 export const TEST_FIXTURES_PATH = path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md');
@@ -427,6 +429,47 @@ export function buildWave25Artifact() {
   return { ...body, packageSha256 };
 }
 
+export function verifyLiveOverlay(overlay, historicalSha, readmeText) {
+  const { packageSha256: overlaySha, ...overlayBody } = overlay;
+  assertCondition(overlay.schema === 'b3.wave25-test-completeness-live/2', 'Unexpected live schema');
+  assertCondition(overlay.status === 'INERT' && overlay.publication === 'WITHHELD' && overlay.claimedReleasedDelta === 0, 'Live governance locks changed');
+  assertCondition(overlay.historicalPackageSha256 === historicalSha, 'Live overlay does not bind the historical package');
+  assertCondition(overlaySha === LIVE_PKG_SHA256 && crypto.createHash('sha256').update(canonicalJson(overlayBody), 'utf8').digest('hex') === overlaySha, 'Live overlay digest mismatch');
+  assertCondition(readmeText.includes(overlaySha), 'README.md must pin the live overlay digest');
+  scanForbiddenKeys(overlay);
+  return true;
+}
+
+// A historical inventory is never rewritten to impersonate a live scan. The reviewed
+// overlay enumerates additions, and both the full live tree and registry must match exactly.
+export function verifyLiveInventory({ historical, additions, diskPaths, unit, integration, serial, fixtureDoc }) {
+  assertCondition(Array.isArray(additions), 'Live additions must be an array');
+  const base = historical.inventory;
+  const sameSet = (actual, expected, message) => {
+    assertCondition(new Set(actual).size === actual.length && new Set(expected).size === expected.length, `Duplicate ${message}`);
+    assertCondition(JSON.stringify([...actual].sort()) === JSON.stringify([...expected].sort()), `${message} mismatch`);
+  };
+  const historicalPaths = base.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath);
+  for (const item of additions) {
+    assertCondition(Object.keys(item).sort().join(',') === 'lane,repoPath,runnerPath,serial', 'Unexpected live addition fields');
+    assertCondition(/^backend\/test\/[A-Za-z0-9._-]+\.test\.mjs$/.test(item.repoPath) && item.runnerPath === item.repoPath.slice('backend/'.length), 'Invalid live addition path');
+    assertCondition(item.lane === 'unitTests' || item.lane === 'integrationTests', 'Invalid live addition lane');
+    assertCondition(typeof item.serial === 'boolean', 'Invalid live addition serial flag');
+  }
+  sameSet(diskPaths, [...historicalPaths, ...additions.map(item => item.repoPath)], 'backend/test inventory');
+  for (const [lane, actual] of [['unitTests', unit], ['integrationTests', integration]]) {
+    sameSet(actual, [...base.filter(item => item.lane === lane).map(item => item.runnerPath),
+      ...additions.filter(item => item.lane === lane).map(item => item.runnerPath)], lane);
+  }
+  sameSet(serial, [...base.filter(item => item.serial).map(item => item.runnerPath),
+    ...additions.filter(item => item.serial).map(item => item.runnerPath)], 'serialTests');
+  for (const repoPath of diskPaths.filter(p => /^backend\/test\/[^/]+\.mjs$/.test(p))) {
+    const name = repoPath.slice('backend/test/'.length);
+    assertCondition(fixtureDoc.split(name).length - 1 === 1, `TEST_FIXTURES.md missing or duplicate classification: ${name}`);
+  }
+  return true;
+}
+
 export function verifyWave25TestCompleteness() {
   const jsonText = checkLfAndPathHygiene(PKG_JSON_PATH);
   const readmeText = checkLfAndPathHygiene(README_PATH);
@@ -506,6 +549,58 @@ export function verifyWave25TestCompleteness() {
   };
 }
 
+
+export function verifyWave25LiveV2() {
+  const jsonText = checkLfAndPathHygiene(PKG_JSON_PATH);
+  const readmeText = checkLfAndPathHygiene(README_PATH);
+  checkLfAndPathHygiene(__filename);
+  checkLfAndPathHygiene(TEST_PATH);
+
+  const linkReport = checkMarkdownFile(README_PATH, REPO_ROOT);
+  assertCondition(
+    linkReport.length === 0,
+    `Broken markdown links in README.md: ${JSON.stringify(linkReport)}`,
+  );
+
+  const pkg = JSON.parse(jsonText);
+  assertCondition(pkg.schema === 'b3.wave25-test-completeness/1', 'Unexpected schema');
+  assertCondition(pkg.baselineCommitSha === BASELINE_ORIGIN_MAIN_SHA, 'Unexpected baselineCommitSha');
+  assertCondition(pkg.status === 'INERT' && pkg.publication === 'WITHHELD', 'Governance locks must stay INERT/WITHHELD');
+  assertCondition(pkg.claimedReleasedDelta === 0 && pkg.scoring === 'NONE' && pkg.netting === false, 'Forbidden policy mutation');
+  scanForbiddenKeys(pkg);
+
+  const { packageSha256: recordedSha, ...withoutSha } = pkg;
+  const computedSha = crypto.createHash('sha256').update(canonicalJson(withoutSha), 'utf8').digest('hex');
+  assertCondition(recordedSha === computedSha, `packageSha256 mismatch: recorded=${recordedSha}, computed=${computedSha}`);
+  assertCondition(readmeText.includes(recordedSha), 'README.md must pin exact packageSha256');
+
+  const liveText = checkLfAndPathHygiene(LIVE_PKG_PATH);
+  const overlay = JSON.parse(liveText);
+  verifyLiveOverlay(overlay, recordedSha, readmeText);
+
+  const regSummary = validateRegistry();
+  const diskBackendTestFiles = walkFiles(path.join(REPO_ROOT, 'backend/test'), 'backend/test');
+  const tfDoc = fs.readFileSync(TEST_FIXTURES_PATH, 'utf8');
+  verifyLiveInventory({ historical: pkg, additions: overlay.additions, diskPaths: diskBackendTestFiles,
+    unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc: tfDoc });
+
+  return {
+    ok: true,
+    verification: 'live-v2',
+    historicalPackageSha256: recordedSha,
+    liveOverlaySha256: overlay.packageSha256,
+    diskBackendTestTotal: diskBackendTestFiles.length,
+    diskBackendTestExecutableSuites: diskBackendTestFiles.filter(f => f.endsWith('.test.mjs')).length,
+    diskBackendTestHelpersAndFixtures: diskBackendTestFiles.filter(f => !f.endsWith('.test.mjs')).length,
+    runTestsUnit: regSummary.unitCount,
+    runTestsIntegration: regSummary.integrationCount,
+    runTestsSerial: regSummary.serialCount,
+    runTestsTotalRegistered: regSummary.totalRegistered,
+    newlyRegisteredTotal: pkg.afterCounts.newlyRegisteredTotal,
+    extendedResearchSuites: pkg.afterCounts.extendedResearchSuites,
+  };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const args = new Set(process.argv.slice(2));
   if (args.has('--write')) {
@@ -513,6 +608,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
     fs.mkdirSync(PKG_DIR, { recursive: true });
     fs.writeFileSync(PKG_JSON_PATH, `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
     console.log(JSON.stringify({ written: 'wave25-test-completeness.v1.json', ...artifact.afterCounts, packageSha256: artifact.packageSha256 }, null, 2));
+  } else if (args.has('--check-live')) {
+    console.log(JSON.stringify(verifyWave25LiveV2(), null, 2));
   } else if (args.has('--check') || args.size === 0) {
     const summary = verifyWave25TestCompleteness();
     console.log(JSON.stringify(summary, null, 2));

@@ -16,19 +16,19 @@ async function search(page) {
   await page.getByRole('searchbox', { name: 'Tìm tên sao' }).fill('tu vi');
   return page.getByRole('button', { name: /^Xem sao Tử Vi tại cung/ }).first();
 }
-test('real public directory releases exactly tu_vi and opens the same context-first inspector at six viewport widths', async ({ page, request }, testInfo) => {
+test('real public directory releases 14 major stars and opens the same context-first inspector at six viewport widths', async ({ page, request }, testInfo) => {
   const { apiBaseURL } = testInfo.config.metadata;
   const index = await request.get(`${apiBaseURL}/api/stars/`);
   expect(index.status()).toBe(200);
   const body = await index.json();
   const entries = Array.isArray(body) ? body : body.stars;
   expect(entries).toHaveLength(14);
-  // Committed release state (b3-release-policy/3): exactly tu_vi is public, with the unverified-source disclosure.
+  // Committed release state (b3-release-policy/3): 14 general major star entries are public, with unverified-source disclosure.
   for (const entry of entries) {
     const response = await request.get(`${apiBaseURL}/api/stars/${entry.starId}`);
     const record = await response.json();
-    expect(record.publication.state).toBe(entry.starId === 'tu_vi' ? 'released' : 'withheld');
-    expect(record.content == null).toBe(entry.starId !== 'tu_vi');
+    expect(record.publication.state).toBe('released');
+    expect(record.content == null).toBe(false);
     if (entry.starId === 'tu_vi') expect(record.provenance.sourceAuthentication).toBe('unverified');
   }
   const forbidden = [];
@@ -47,8 +47,8 @@ test('real public directory releases exactly tu_vi and opens the same context-fi
     const panel = page.getByRole('dialog', { name: 'Tử Vi', exact: true });
     await expect(panel).toBeVisible();
     await expect(panel.getByRole('heading', { name: 'Tử Vi', exact: true })).toBeFocused();
-    // Context first: no contextual reading is released, so a neutral message; general knowledge only on request.
-    await expect(panel).toContainText('Chưa có diễn giải theo sách cổ cho sao này tại cung này.');
+    // Context first: no released contextual reading evaluates for this chart, so a neutral message; general knowledge only on request.
+    await expect(panel).toContainText(/Chưa (?:có diễn giải theo sách cổ|đủ dữ liệu chắc chắn để đánh giá diễn giải) cho sao này tại cung này\./);
     await expect(panel.locator('.star-meaning-prose')).toHaveCount(0);
     const response = page.waitForResponse(res => /\/api\/stars\/tu_vi$/.test(res.url()));
     await panel.getByRole('button', { name: /Kiến thức chung về sao/ }).click();
@@ -189,6 +189,10 @@ test('birth form places required inputs before optional name on mobile and deskt
 test('direct chart selection retains chart context while a stale request is cancelled', async ({ page }) => {
   let finish;
   const gate = new Promise(resolve => { finish = resolve; });
+  await page.route('**/api/stars/thien_phu', route => route.fulfill({
+    json: { schema: 'b3.public-star-knowledge/1', starId: 'thien_phu', displayName: 'Thiên Phủ', scope: 'general',
+      publication: { state: 'withheld', audience: 'public' } }
+  }));
   await page.route('**/api/stars/tu_vi', async route => {
     await gate;
     await route.fulfill({ json: { schema: 'b3.public-star-knowledge/1', starId: 'tu_vi', displayName: 'Tử Vi', scope: 'general',

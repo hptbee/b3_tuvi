@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (`INERT` / `WITHHELD` / `AI_NO_DECISION`):**
 > - `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `registeredInV3Release: false`
 > - `interpretationAllowed: false` | `publicExposure: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `claimedReleasedDelta: 0`
-> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c`)
+> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 6283293b8188beb2d6a64c6bcf34eb2064fe4a82fe8e549f5c12d526c4444158`)
 > - **Baseline `origin/main`:** `2f472925f4701402ea02f19e90ee29c369df59b5` (`2f472925`)
 
 ---
@@ -89,3 +89,7 @@ npm --prefix backend test
 node --test backend/test/anti2Wave23*.test.mjs backend/test/anti2Wave24SupportingQuality.test.mjs backend/test/anti2Wave24ArchivesAndReconciliation.test.mjs
 node --test backend/test/anti3Supporting150*.test.mjs backend/test/ownerDecisionQueue.test.mjs backend/test/supportingWave17DomainClusters.test.mjs backend/test/supportingWave18Expansion.test.mjs backend/test/supportingWave19Canonical948Census.test.mjs backend/test/supportingWave20ExternalAcquisition.test.mjs
 ```
+
+## Live inventory successor
+
+The v1 package above records the canonical inventory (including `#1022`'s `anti3Wave25IntegrationCacheAndReadiness.test.mjs` / `m6m7Wave12Consistency.test.mjs` registrations and `#992`'s `m6m7LiveSuccessor.test.mjs`). The separately pinned [live overlay](wave25-test-completeness.live-v2.json) (`packageSha256 = 38337c945be614025df45e9ac084e56696b4bc297b4fafc2bf93ec21d3afec7b`) binds that canonical package with zero additional uninventoried suites (`additions: []`). The separately named `--check-live` verifier requires the entire live test tree and runner registry to match the canonical inventory plus any explicit additions, with fixture classification and serial lanes intact. Both packages remain INERT and WITHHELD.

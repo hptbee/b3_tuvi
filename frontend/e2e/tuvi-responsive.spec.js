@@ -5,6 +5,152 @@ import path from 'node:path';
 
 const chartUrl = '/la-so?day=15&month=6&year=1990&hour=8&gender=1';
 
+test('desktop inspector leaves page navigation and footer links visible to keyboard users', async ({ page }) => {
+  for (const width of [1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    await page.locator('.cung-name-group:visible').first().click();
+    const panel = page.locator('.chart-inspector');
+    for (const selector of ['.nav-cta', '.results-heading a', '.app-footer a']) {
+      const link = page.locator(selector);
+      await link.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      const bounds = await link.boundingBox();
+      const sheet = await panel.boundingBox();
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(sheet.x);
+      expect(await link.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return hit === node || node.contains(hit);
+      })).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.emulateMedia({ media: 'print' });
+    await expect(panel).toBeHidden();
+    await page.emulateMedia({ media: 'screen' });
+  }
+});
+
+test('nonmodal inspector keeps keyboard targets visible and usable in short viewports', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(chartUrl);
+  await page.locator('.cung-name-group:visible').first().click();
+  const inspector = page.getByRole('dialog');
+  const footerLink = page.locator('.app-footer a');
+  for (const [width, height] of [[390, 800], [768, 800], [640, 360], [640, 240]]) {
+    await page.setViewportSize({ width, height });
+    await inspector.getByRole('heading', { level: 2 }).focus();
+    await footerLink.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(footerLink).toBeFocused();
+    const bounds = await footerLink.boundingBox();
+    const panel = await inspector.boundingBox();
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(panel.y + 1);
+    expect(await inspector.evaluate(node => node.scrollHeight <= node.clientHeight + 1)).toBe(true);
+    if (height <= 500) {
+      const body = await inspector.locator('.chart-inspector-body').boundingBox();
+      expect(body.height).toBeGreaterThanOrEqual(Math.min(100, height * .3));
+      await expect(inspector.getByRole('button', { name: 'Đóng thông tin' })).toBeInViewport();
+    }
+  }
+  await page.emulateMedia({ media: 'print' });
+  await expect(inspector).toBeHidden();
+  expect(await page.locator('.app-footer').evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeLessThan(100);
+});
+
+test('opening a palace on tablets keeps the full chart frame usable', async ({ page }) => {
+  for (const width of [768, 1024, 1199, 1200]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    const origin = page.locator('.cung-name-group:visible').first();
+    await origin.click();
+    const inspector = page.getByRole('dialog');
+    await expect(inspector).toBeVisible();
+    await expect(inspector.getByRole('button', { name: 'Đóng thông tin' })).toBeInViewport();
+    const frame = page.locator('.chart-scroll');
+    expect(await frame.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+    await expect(origin).toBeFocused();
+  }
+});
+
+test('chart inspectors retain space on tablet and desktop', async ({ page }) => {
+  for (const width of [768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    await page.locator('.cung-name-group:visible').first().click();
+    const inspector = page.getByRole('dialog');
+    await expect(inspector).toBeVisible();
+    // The chart-wide inspector is available only in internal preview. Exercise
+    // its presentation class without enabling or exposing preview content.
+    await inspector.evaluate(node => node.classList.replace('chart-inspector--palace', 'chart-inspector--chart'));
+    const layout = page.locator('.tuvi-results-layout.has-chart');
+    const chart = page.locator('.tuvi-chart');
+    if (width < 1200) {
+      const panel = await inspector.boundingBox();
+      expect(panel.x).toBe(0);
+      expect(panel.width).toBe(width);
+      expect(await chart.evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeGreaterThan(500);
+      expect(await page.locator('.chart-scroll').evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    } else {
+      expect(await layout.evaluate(node => parseFloat(getComputedStyle(node).marginRight))).toBeGreaterThan(0);
+    }
+
+  }
+});
+
+test('star inspector keeps the chart usable and restores focus across screen sizes', async ({ page }) => {
+  for (const width of [768, 1024, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartUrl);
+    const origin = page.locator('.major-star:visible').first();
+    await origin.click();
+    const inspector = page.locator('.chart-inspector--star');
+    await expect(inspector).toBeVisible();
+    const panel = await inspector.boundingBox();
+    const frame = page.locator('.chart-scroll');
+    expect(await frame.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width < 1200) {
+      expect(panel.x).toBe(0);
+      expect(panel.width).toBe(width);
+      expect(await page.locator('.tuvi-chart').evaluate(node => parseFloat(getComputedStyle(node).paddingBottom))).toBeGreaterThan(500);
+    } else {
+      const board = await frame.boundingBox();
+      expect(board.x + board.width).toBeLessThanOrEqual(panel.x + 1);
+      expect(panel.x + panel.width).toBeLessThanOrEqual(width);
+    }
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+    await expect(origin).toBeFocused();
+  }
+});
+test('wide chart center uses space without losing facts or changing print layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.goto(`${chartUrl}&name=${encodeURIComponent('Nguyễn Thị Thanh Hương')}`);
+  const center = page.locator('.center-info');
+  await expect(center).toContainText('Nguyễn Thị Thanh Hương');
+  await expect(center).toContainText('Dương lịch');
+  await expect(center).toContainText('Thân cư');
+  expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(2);
+  expect(await center.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  const chart = page.locator('.tuvi-chart');
+  for (const [width, columns] of [[1049, 1], [1050, 2]]) {
+    await chart.evaluate((node, value) => { node.style.width = `${value}px`; }, width);
+    expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(columns);
+    expect(await center.locator('.info-row').evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth))).toBe(true);
+  }
+  await chart.evaluate(node => { node.style.width = ''; });
+  await page.emulateMedia({ media: 'print' });
+  expect(await center.locator('.info-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1);
+  await expect(page.locator('.palace-box:visible')).toHaveCount(12);
+});
 // Browser-only layout/print/download regressions; not domain reference fixtures.
 test('focused and traditional charts fit realistic phone/tablet/desktop layouts', async ({ page }) => {
   for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
@@ -69,6 +215,8 @@ test('focused and traditional charts fit realistic phone/tablet/desktop layouts'
     }
     if (width <= 600) {
       await expect(page.locator('.palace-box:visible')).toHaveCount(1);
+      await expect(page.getByRole('group', { name: 'Sơ đồ 12 cung' })).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Sơ đồ 12 cung' }).getByRole('button')).toHaveCount(12);
       const choice = page.getByRole('combobox', { name: 'Cung đang xem' });
       const original = await choice.inputValue();
       await page.getByRole('button', { name: 'Cung tiếp theo' }).click();
@@ -215,7 +363,8 @@ test('Calendar V4 uncertainty stays committed in reading and A4 print without pr
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/la-so?day=7&month=7&year=1967&hour=23&gender=1&name=CalendarCommitted');
-  await expect(page.locator('.calendar-notice[data-calendar-status="uncertain"]')).toHaveCount(3);
+  await expect(page.locator('.calendar-notice[data-calendar-status="uncertain"]')).toHaveCount(2);
+  await expect(page.locator('.birth-calendar-summary')).toHaveCount(0);
   const notice = page.locator('.chart-view > .calendar-notice');
   await expect(notice).toContainText('Ngày âm lịch này nằm gần thời điểm chuyển tháng.');
   await openViewOptions(page);
@@ -225,7 +374,7 @@ test('Calendar V4 uncertainty stays committed in reading and A4 print without pr
   await page.getByText('Chỉnh sửa thông tin', { exact: true }).click();
   await page.getByRole('textbox', { name: /Họ và tên/ }).fill('CALENDAR_UNSENT_DRAFT');
   await page.getByRole('spinbutton', { name: 'Năm', exact: true }).fill('1990');
-  await expect(page.locator('.birth-calendar-summary .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
+  await expect(notice).toHaveAttribute('data-calendar-status', 'uncertain');
   const artifactDir = path.resolve('..', '.b3', 'autodev', 'frontend-calendar-v4');
   await mkdir(artifactDir, { recursive: true });
   await notice.screenshot({ path: path.join(artifactDir, 'uncertainty-reading-390.png') });
@@ -236,7 +385,7 @@ test('Calendar V4 uncertainty stays committed in reading and A4 print without pr
   await expect(page.locator('.center-info')).toContainText('CalendarCommitted');
   await expect(page.locator('.center-info')).toContainText('7/7/1967');
   await expect(page.locator('.center-info .calendar-notice')).toHaveAttribute('data-calendar-status', 'uncertain');
-  await expect(page.locator('.birth-calendar-summary')).toBeHidden();
+  await expect(page.locator('.birth-calendar-summary')).toHaveCount(0);
   for (const secret of ['CALENDAR_UNSENT_DRAFT', 'CALENDAR_PRIVATE_LOCATOR', 'CALENDAR_PRIVATE_INTERNAL']) {
     expect(await page.locator('body').evaluate((node, value) => node.innerText.includes(value), secret)).toBe(false);
   }

@@ -254,4 +254,26 @@ describe('Chart UI accessibility & OD-UX-01 parity', () => {
     await user.keyboard('{Enter}');
     expect(onStarClick).toHaveBeenCalledWith(1, model.stars[0].key);
   });
+
+  it('describes a displayed Tứ Hóa marker without changing the star button name', () => {
+    const model = mapChart({
+      tuviInfo: {
+        menh: 1,
+        boxes: { 1: { cungName: 'MỆNH', fullCanChi: 'Giáp Tý', chiName: 'Tý', majorStars: ['Tử Vi (M)'], goodStars: [], badStars: [] } }
+      }
+    }).palaces[1];
+    const star = model.stars[0];
+    const sourceKey = star.starId || star.name;
+    const { rerender } = render(<PalaceBox palace={model} position={1} tuHoaBySource={{ [sourceKey]: 'Quyền' }} />);
+    expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).toHaveAccessibleDescription('Hóa Quyền');
+
+    rerender(<PalaceBox palace={model} position={1} />);
+    expect(screen.getByRole('button', { name: 'Tử Vi (M)' })).not.toHaveAccessibleDescription();
+
+    rerender(<><PalaceBox palace={model} position={1} tuHoaBySource={{ [sourceKey]: 'Quyền' }} /><PalaceBox palace={model} position={1} tuHoaBySource={{ [sourceKey]: 'Khoa' }} /></>);
+    const buttons = screen.getAllByRole('button', { name: 'Tử Vi (M)' });
+    expect(buttons[0]).toHaveAccessibleDescription('Hóa Quyền');
+    expect(buttons[1]).toHaveAccessibleDescription('Hóa Khoa');
+    expect(buttons[0].getAttribute('aria-describedby')).not.toBe(buttons[1].getAttribute('aria-describedby'));
+  });
 });

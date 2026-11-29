@@ -906,4 +906,4 @@ These files were added by the 2026-11 registration and release-preparation PRs. 
 - `wave25TestCompleteness.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Workstream C (`C01-C10`) deterministic 100% `backend/test/` inventory, runner registry validation (zero duplicate/missing/stale/case-mismatched paths), and `TEST_FIXTURES.md` completeness guard.
 - `wave25Tier1ActivationAndDelegation.test.mjs`: Property/invariant or adversarial fixture: Wave 25 Tier-1 activation and delegation evidence verification; `INERT`/`WITHHELD`.
 - `wave25Wave24IntegrationAudit.test.mjs`: Property/invariant or adversarial fixture: Wave 25 integration audit package preserving pre-`#1009` `combo_22` D-3 bypass reproduction check (`UNRESOLVED` post-`#1009`).
-
+- `m6m7LiveSuccessor.test.mjs`: Verifies historical and refreshed report digests separately and checks the current isolation scan.

@@ -53,12 +53,9 @@ export default function NumerologyPage() {
   const sameInput = request.input && JSON.stringify(request.input) === JSON.stringify(currentPayload);
   useEffect(() => () => { sequence.current += 1; importSequence.current += 1; controller.current?.abort(); }, []);
   useEffect(() => {
-    const previousTitle = document.title;
     const previousLang = document.documentElement.lang;
-    document.title = 'Thần số học · Chiêm nghiệm';
     document.documentElement.lang = 'vi';
     return () => {
-      document.title = previousTitle;
       document.documentElement.lang = previousLang;
     };
   }, []);
@@ -203,7 +200,7 @@ export default function NumerologyPage() {
           <p className={hideNameInPrint ? 'num-omit-print' : undefined}>{enteredName || 'Theo ngày sinh'} · {dateLabel}</p>
           {hideNameInPrint && <p className="num-print-only">Theo ngày sinh · {dateLabel}</p>}
         </>;
-      })()}</div><p>Quy ước {result.profile.id} · {result.profile.version}<br />Ngày lập {result.referenceDate.split('-').reverse().join('/')}<br />Bản thử nghiệm · lời luận tham khảo</p></div>
+      })()}</div><p>Quy ước Pythagorean<br />Ngày lập {result.referenceDate.split('-').reverse().join('/')}<br />Bản thử nghiệm · lời luận tham khảo</p></div>
       <div className="num-actions">
         <label className="num-include-name"><input type="checkbox" checked={includeName} onChange={event => setIncludeName(event.target.checked)} /> Kèm họ tên khi tải JSON và khi in</label>
         <button type="button" onClick={() => {
@@ -241,7 +238,7 @@ export default function NumerologyPage() {
                 return <article key={id}><span>{label}</span><strong>{available ? metric.value : 'Chưa tính được'}</strong><small>{available ? 'Từ tên' : unavailableMetricMessage(metric)}</small></article>;
               }) : <article className="num-dash-missing"><span>Chỉ số từ tên</span><strong>—</strong><small>Biểu đạt, Linh hồn, Nhân cách và Trưởng thành chưa có vì thiếu tên.</small></article>}
             </div>
-            <p className="num-disclaimer">Quy ước {result.profile.id} {result.profile.version}. Các con số là quy ước biểu tượng của hồ sơ này, không phải đánh giá khoa học hay lời đã được chuyên gia xác minh.</p>
+            <p className="num-disclaimer">Theo quy ước Pythagorean, các con số là quy ước biểu tượng của hồ sơ này, không phải đánh giá khoa học hay lời đã được chuyên gia xác minh.</p>
           </>;
         })()}
       </section>

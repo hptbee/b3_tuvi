@@ -418,6 +418,7 @@ export const unitTests = [
     'test/wave25AuthorityCompletion.test.mjs',
     'test/wave25CanonicalCensusSuccessorV2.test.mjs',
     'test/wave25TestCompleteness.test.mjs',
+    'test/m6m7LiveSuccessor.test.mjs',
     'test/wave25Tier1ActivationAndDelegation.test.mjs',
 ];
 

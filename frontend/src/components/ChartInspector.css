@@ -11,9 +11,19 @@
   .chart-inspector :focus-visible { outline: 3px solid var(--accent, #2c5a46); outline-offset: 2px; }
   @media (min-width: 768px) {
     .chart-inspector { width: min(360px, 42vw); }
+  }
+  /* The full board needs at least 690px. On tablets, use a bottom sheet
+     rather than squeezing the board into the space beside the inspector. */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .chart-inspector { top: auto; right: 0; bottom: 0; width: 100%; max-height: 58dvh; border-radius: 1rem 1rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    body:has(.chart-inspector) .tuvi-chart { padding-bottom: 60dvh; }
+  }
+  @media (min-width: 1200px) {
     body:has(.chart-inspector) .tuvi-results-layout.has-chart { margin-right: min(390px, 45vw); }
-    .chart-inspector--star { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); max-height: min(80dvh, 720px); width: min(420px, calc(100vw - 2rem)); }
-    body:has(.chart-inspector--star) .tuvi-results-layout.has-chart { margin-right: 0; }
+    /* Keep page navigation and footer links outside the fixed side panel. */
+    body:has(.chart-inspector) .site-nav,
+    body:has(.chart-inspector) .app-footer { padding-right: calc(min(390px, 45vw) + var(--gutter)); }
+    body:has(.chart-inspector) .results-heading { margin-right: min(390px, 45vw); }
   }
   .chart-inspector .palace-details section { margin: 1rem 0; }
   .chart-inspector .detail-star-group ul { list-style: none; padding: 0; }
@@ -28,6 +38,23 @@
     .chart-inspector-body { padding: 1rem; }
     body:has(.chart-inspector) .tuvi-chart { padding-bottom: 60dvh; }
     .chart-focused .major-star, .chart-focused .minor-star { min-height: 44px; }
+  }
+  /* The nonmodal sheet must not cover other controls reached by keyboard.
+     Space after the footer lets even the last link scroll above the sheet. */
+  @media (max-width: 1199px) {
+    html:has(.chart-inspector) { scroll-padding-bottom: 60dvh; }
+    body:has(.chart-inspector) .app-footer { padding-bottom: calc(60dvh + env(safe-area-inset-bottom)); }
+  }
+  /* In landscape or a short zoomed viewport, keep room for the detail body. */
+  @media (max-width: 1199px) and (max-height: 500px) {
+    .chart-inspector { max-height: 80dvh; }
+    .chart-inspector-header { padding: .25rem .75rem; }
+    .chart-inspector-header p { display: none; }
+    .chart-inspector h2 { font-size: 1.125rem; }
+    .chart-inspector-body { padding: .5rem .75rem; }
+    .chart-inspector footer { padding: .25rem .75rem; }
+    html:has(.chart-inspector) { scroll-padding-bottom: 82dvh; }
+    body:has(.chart-inspector) .app-footer { padding-bottom: calc(82dvh + env(safe-area-inset-bottom)); }
   }
 }
 @media print { .chart-inspector { display: none !important; } }

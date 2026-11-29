@@ -9,7 +9,7 @@ test('default path keeps exports visible, advanced closed, and native palace sum
   await expect(page.locator('.chart-view-options')).not.toHaveAttribute('open');
   await expect(page.getByRole('button', { name: 'In lá số', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Tải JSON', exact: true })).toBeVisible();
-  expect(await page.locator('.chart-actions').evaluate(node => node.parentElement.classList.contains('chart-view') && node.parentElement.firstElementChild === node)).toBe(true);
+  expect(await page.locator('.chart-actions').evaluate(node => node.parentElement.classList.contains('chart-view') && Boolean(node.parentElement.querySelector('.chart-scroll').compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('default-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url);

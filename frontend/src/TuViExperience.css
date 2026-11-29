@@ -60,6 +60,7 @@
 /* Chart frame: actions, horizontal scroll container */
 .chart-view { display: flex; flex-direction: column; gap: var(--space-3); }
 .chart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.chart-actions h2 { flex: 1 0 100%; font-size: var(--text-h3); }
 .chart-actions .secondary-button { border-radius: var(--radius-pill); }
 .chart-actions p { flex: 1 1 18rem; font-size: var(--text-label); color: var(--muted); }
 .chart-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: var(--space-2); }

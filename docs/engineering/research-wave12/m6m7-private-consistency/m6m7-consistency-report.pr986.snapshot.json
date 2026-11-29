@@ -1,0 +1,864 @@
+{
+  "schema": "b3.wave12-m6m7-private-consistency-report/1",
+  "auditorSchema": "b3.private-m6m7-consistency-auditor/1",
+  "governance": {
+    "schemaVersion": "b3.private-m6m7-consistency-auditor/1",
+    "audience": "PRIVATE_INTERNAL_AUDIT_ONLY",
+    "publication": "WITHHELD",
+    "editorialRelease": "WITHHELD",
+    "interpretationAllowed": false,
+    "publicExposure": false,
+    "httpRoutes": false,
+    "numericScoring": "FORBIDDEN",
+    "polarityNetting": "FORBIDDEN",
+    "crossSourceMerge": "FORBIDDEN",
+    "claimKind": "PERIOD_POSITION_NOT_EVENT",
+    "datedEvents": "FORBIDDEN",
+    "d2HoldRelaxed": false,
+    "d4HoldRelaxed": false,
+    "d5HoldRelaxed": false,
+    "d7HoldRelaxed": false,
+    "promotedToCatalog": false,
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  },
+  "liveV3Artifact": {
+    "artifactPath": "backend/src/knowledge/v3Release/v3-release.v1.json",
+    "artifactLfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421",
+    "totalRegisteredCandidates": 248,
+    "releasedCount": 237,
+    "withheldCount": 11,
+    "distinctReleasedCellCount": 188,
+    "liveActiveDecisionCount": 20,
+    "liveActiveDecisions": [
+      "MDC-D1-D6/1#D1",
+      "MDC-D1-D6/1#DN-COMBINED",
+      "MDC-D3/1#L-10",
+      "MDC-D8/1#D8-REG",
+      "MDC-D8A/1#D8A-SOLO",
+      "MDC-P2BR/1#P2-BR",
+      "MDC-P2BR/1#P2-BR-DN",
+      "MDC-P2BR/1#P2-D6-LABELS",
+      "MDC-P2SETS/1#P2-HAO",
+      "MDC-P2SETS/1#P2-J2-604",
+      "MDC-P2SETS/1#P2-JI",
+      "MDC-P2SETS/1#P2-KIAN",
+      "MDC-P2SETS/1#P2-KONG",
+      "MDC-P2SETS/1#P2-RECIPROCAL",
+      "MDC-P2SETS/1#P2-SHA",
+      "MDC-P2SETS/1#P2-SISHA",
+      "MDC-P2SETS/1#P2-XIANGSHENG-ZHI",
+      "MDC-SUPCTX/1#SUP-EX1",
+      "MDC-SUPCTX/1#SUP-SOLO",
+      "MDC-SUPCTX/1#SUP-ZONE"
+    ]
+  },
+  "staticIsolation": {
+    "scannedBackendSrcFileCount": 283,
+    "scannedFrontendSrcFileCount": 195,
+    "privateImportOrAuditorRefHits": [],
+    "auditorBannedPatternHits": [],
+    "staticIsolationPassed": true
+  },
+  "unifiedEvidenceV2CrossCheck": {
+    "sampleCaseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+    "unifiedEvidenceSchema": "b3.private-unified-evidence/2",
+    "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
+    "resultDigest": "3096f3808f7bc7ca3ac32a4e395c486778d0cfc643388d9b4bd79975917e5fcb",
+    "claimCounts": {
+      "M3": 640,
+      "M3_ARCHIVE": 25,
+      "M5": 7,
+      "M6_LEGACY": 132
+    },
+    "vcdPalaceIds": [
+      "menh",
+      "dien_trach"
+    ],
+    "holds": {
+      "D2": "NOT_ADOPTED",
+      "D4": "NOT_ADOPTED",
+      "D5": "NOT_ADOPTED"
+    },
+    "publication": "WITHHELD",
+    "method": "NONE",
+    "interpretation": null,
+    "route": null
+  },
+  "cohortSummary": {
+    "cohortSize": 7,
+    "allInvariantsPassed": true,
+    "totalInvariantViolations": 0,
+    "distinctServedUnitCount": 24,
+    "distinctServedPalaceCount": 9,
+    "allAdverseUnitsPreserved": true,
+    "allHoldsPreserved": true,
+    "zeroDatedEventProblems": true,
+    "allTemporalPositionsAligned": true,
+    "privateGapCount": 0,
+    "anti1SharedRuntimeGapCount": 0,
+    "distinctPrivateGapCodesFound": [],
+    "distinctAnti1SharedRuntimeGapCodesFound": [],
+    "remediatedPrivateGapCodes": [
+      "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+      "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+      "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT"
+    ],
+    "gapFrequency": {},
+    "distinctGapCodesFound": []
+  },
+  "cohortAuditDigest": "c9112a08f092d75bfa2371b5ffe8398a5e50a4b1cc0ff7f5102b51dc2d5e6cc9",
+  "gapCatalog": [
+    {
+      "gapCode": "GAP_D7_AUTHORITY_KEY_DRIFT",
+      "ownerScope": "ANTI1_SHARED_RUNTIME",
+      "remediationStatus": "REMEDIATED_IN_WAVE15_SHARED_RUNTIME",
+      "privateLayerRemediated": true,
+      "sharedRuntimeRemediated": true,
+      "handoffPatchPath": "docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch",
+      "severity": "MEDIUM",
+      "domain": "M6_M7_AUTHORITY_CONTRACT",
+      "affectedModules": [
+        "backend/src/interpretation/releasedSynthesisSections.js",
+        "backend/private/integrationHub/m6EvidenceBridge.js"
+      ],
+      "observedInCases": [],
+      "description": "Remediated in Wave 14 (private mirror) and Wave 15 (shared runtime): shared runtime buildTemporalBoundaryDisclosure and buildFourLayerIsolationSummary now reference canonical DK.D7_LN1 (MDC-D7/1#D7-LN1) matching d7Temporal.js, wholeChart.domain.d7, wholeChart.temporalReadiness, and private m6EvidenceBridge (d7Adopted === false).",
+      "mitigationInWave12": "0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js enforce canonical d7AuthorityKey === MDC-D7/1#D7-LN1 with d7Adopted === false."
+    },
+    {
+      "gapCode": "GAP_M6_BRIDGE_LIVE_AUTHORITY_SYNC_DRIFT",
+      "ownerScope": "PRIVATE_INTEGRATION_HUB",
+      "remediationStatus": "REMEDIATED_IN_WAVE14_PRIVATE",
+      "privateLayerRemediated": true,
+      "handoffPatchPath": null,
+      "severity": "HIGH",
+      "domain": "M6_AUTHORITY_SYNC",
+      "affectedModules": [
+        "backend/private/integrationHub/m6EvidenceBridge.js",
+        "backend/private/integrationHub/wholeChartPipeline.js",
+        "backend/src/knowledge/v3Release/v3Runtime.js"
+      ],
+      "observedInCases": [],
+      "description": "Remediated in Wave 14: m6EvidenceBridge and wholeChartPipeline preserve experimentalStructuralEnvelope.authorityMode === CLOSED_DEFAULT while exposing verified read-only liveV3AuthoritySync and effectiveDomainStatus synchronized to defaultV3Release.activeDecisionIds() (adopted domains no longer misreported as NOT_ADOPTED blockers; D-2/D-4/D-5/D-7 remain NOT_ADOPTED blockers).",
+      "mitigationInWave12": "0 remaining occurrences across cohort; auditor verifies closed-envelope preservation, live authority sync, spoof rejection, and unadopted hold enforcement."
+    },
+    {
+      "gapCode": "GAP_TEMPORAL_PILOT_PROJECTION_DROPS",
+      "ownerScope": "PRIVATE_INTEGRATION_HUB",
+      "remediationStatus": "REMEDIATED_IN_WAVE14_PRIVATE",
+      "privateLayerRemediated": true,
+      "handoffPatchPath": null,
+      "severity": "MEDIUM",
+      "domain": "M7_TEMPORAL_PROJECTION",
+      "affectedModules": [
+        "backend/private/integrationHub/temporalPilot.js",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js"
+      ],
+      "observedInCases": [],
+      "description": "Remediated in Wave 14: temporalPilot deterministically derives selectedBranchId on DV_1_CLASSICAL_QUANSHU and DV_4_MODERN_IZTRO, maps startAge/endAge on DV_4_MODERN_IZTRO, and preserves both natalFunctionMapping and natalFunctionAtBranch across all b3TemporalEvaluation candidates.",
+      "mitigationInWave12": "0 remaining occurrences across cohort; auditor verifies 0 dropped branch/age/natalFunction projections against temporalEvaluation."
+    },
+    {
+      "gapCode": "GAP_COUNTERVAILING_SCOPE_ASYMMETRY",
+      "ownerScope": "ANTI1_SHARED_RUNTIME",
+      "remediationStatus": "REMEDIATED_IN_WAVE15_SHARED_RUNTIME",
+      "privateLayerRemediated": true,
+      "sharedRuntimeRemediated": true,
+      "handoffPatchPath": "docs/engineering/research-wave14/anti1-m6m7-handoff/anti1-shared-synthesis-m6m7.patch",
+      "severity": "MEDIUM",
+      "domain": "M6_COUNTERVAILING_PRESERVATION",
+      "affectedModules": [
+        "backend/src/interpretation/releasedSynthesisSections.js",
+        "backend/private/integrationHub/m6EvidenceBridge.js"
+      ],
+      "observedInCases": [],
+      "description": "Remediated in Wave 14 (private bridge) and Wave 15 (shared runtime): shared runtime releasedSynthesisSections.buildUnresolvedAndCountervailing and private m6EvidenceBridge both expose full 12-palace tamPhuongTuChinhByPalace, nonMenhTptcCountervailingPalaces, bySection.chartWideAll12Palaces, and chartWideCountervailingPairs while keeping legacy Mệnh-section countervailingPairs backward-compatible.",
+      "mitigationInWave12": "0 remaining occurrences across cohort; both private m6EvidenceBridge and shared releasedSynthesisSections.js preserve 12-palace TPTC and chart-wide countervailing pairs (netting: false, winner: null, bothSidesKept: true, numericScoring: FORBIDDEN, 0 dropped adverse units)."
+    },
+    {
+      "gapCode": "GAP_TEMPORAL_LEAP_STATUS_VOCABULARY_DRIFT",
+      "ownerScope": "PRIVATE_INTEGRATION_HUB",
+      "remediationStatus": "REMEDIATED_IN_WAVE14_PRIVATE",
+      "privateLayerRemediated": true,
+      "handoffPatchPath": null,
+      "severity": "LOW",
+      "domain": "M7_TEMPORAL_UNCERTAINTY",
+      "affectedModules": [
+        "backend/private/integrationHub/temporalPilot.js",
+        "backend/src/knowledge/semantics/interpretationV3/temporalEvaluation.js"
+      ],
+      "observedInCases": [],
+      "description": "Remediated in Wave 14: temporalPilot keeps status BLOCKED backward-compatible while adding canonicalCalculationStatus (UNSUPPORTED_CONVENTION for leap-month days 1..14, COMPUTED for supported conventions) and explicit calendarUncertaintyVocabularyBridge without silently resolving any convention.",
+      "mitigationInWave12": "0 remaining occurrences across cohort; auditor verifies canonicalCalculationStatus parity and vocabulary bridge invariants."
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "W12-C01-SAME-PALACE-COUNTERVAILING",
+      "label": "Same-palace countervailing + supporting/major co-host + Nham disputed stem",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "c303efb7865cfe65beb18a95038a8e89111fa1fb31757be7084eacf966768109",
+      "chartDigest": "c202061cff0160c0bec10988a384bf4890b803f1ce4dd28d51aa84d6d496c71a",
+      "synthesisDigest": "de6e1e7bb5ba95c8da35defdf5aac7dbb1c22ce5bf2b686f9d3a28902ef819d2",
+      "bridgeDigest": "44ca375741a40b2efc01c11a396290483d619b43563befc825d9c38c8c042a80",
+      "input": {
+        "day": 15,
+        "month": 8,
+        "year": 1982,
+        "hour": 16,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 5,
+      "polarityCounts": {
+        "favourable": 2,
+        "unfavourable": 2,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 1,
+      "chartWideCountervailingPairCount": 6,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "startAge": 44,
+          "endAge": 53
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "startAge": 44,
+          "endAge": 53,
+          "decadeStem": "Quý"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C02-CROSS-PALACE-COUNTERVAILING-VCD",
+      "label": "Cross-palace countervailing (8 served units) + Menh VCD + non-Menh TPTC countervailing",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "d1eb96545338ac101eb66a17c0a01f1525033933ecdcc2450d2e2a89cb051987",
+      "chartDigest": "55ab2b4ca15f764aea6dabe81567013751aec6e273f7cd98bf98e11248d42c6c",
+      "synthesisDigest": "4fc9cb6fd2fb716e58c0c128b9f3be332db12cf9d78dd901fc983eeeb468d828",
+      "bridgeDigest": "a5296568760e9a1bcef92051df3fd758dae8d5d71f7af85e186f69f81343bef4",
+      "input": {
+        "day": 3,
+        "month": 11,
+        "year": 1992,
+        "hour": 0,
+        "gender": -1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 8,
+      "polarityCounts": {
+        "favourable": 1,
+        "unfavourable": 6,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 7,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 8,
+          "branchName": "Mùi",
+          "natalFunctionId": "tai_bach",
+          "startAge": 34,
+          "endAge": 43
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 9,
+          "branchName": "Thân",
+          "natalFunctionId": "tu_tuc",
+          "startAge": 34,
+          "endAge": 43,
+          "decadeStem": "Mậu"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C03-MENH-THAN-COLOCATED",
+      "label": "Menh and Than co-located in same palace with released readings",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "c9b221ec7a7da66ebcec5e1ad6ebd684b0867e65d5a0ee5527ad81941a9e3bfe",
+      "chartDigest": "899e98964306d0a96455ef93377e62eee18dfacec45444e69c39cd61e322484a",
+      "synthesisDigest": "b5914db23e3057c68dd5a60892785d601a50efed8dae71ea22df39df1291e604",
+      "bridgeDigest": "4f0d92986c063e61e132fcf8772cc8bd2d563d26b25beb08dcb2ee360e3e4887",
+      "input": {
+        "day": 15,
+        "month": 11,
+        "year": 1982,
+        "hour": 0,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 3,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 3,
+        "mixed": 0,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "startAge": 44,
+          "endAge": 53
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "startAge": 44,
+          "endAge": 53,
+          "decadeStem": "Quý"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 1,
+          "branchName": "Tí",
+          "natalFunctionId": "phu_mau",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C04-FULL-PHUC-TAI-QUAN-TRIAD",
+      "label": "Full Phuc-Tai-Quan triad covered (3/3 triad palaces with released units)",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "2b9a2a5cf02fb18d751b35141aa1e9345b410dad046ccb6a20bb5e98d4e49099",
+      "chartDigest": "cef03144a0ab95748713069d074cca3831c70e0ae2712969d7d0257c1936eb1a",
+      "synthesisDigest": "67ebce9f494a47da2424c7de89673ae45d3be48b06f535e430af95e254dfd6ff",
+      "bridgeDigest": "24e1897c6165fefed946d8957fd737094edcc97e56335b40fd79f5d4301bb6a8",
+      "input": {
+        "day": 15,
+        "month": 11,
+        "year": 1996,
+        "hour": 0,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 5,
+      "polarityCounts": {
+        "favourable": 2,
+        "unfavourable": 2,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 6,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 3,
+          "branchName": "Dần",
+          "natalFunctionId": "dien_trach",
+          "startAge": 23,
+          "endAge": 32
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 2,
+          "branchName": "Sửu",
+          "natalFunctionId": "phuc_duc",
+          "startAge": 23,
+          "endAge": 32,
+          "decadeStem": "Tân"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C05-1984-UTC-SENSITIVE-WINDOW",
+      "label": "1984 UTC+7 vs UTC+8 sensitive calendar window",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "78e233deb94a12dc6e71a967c659ebdc902d263f11147f7180cb6f08838f7f60",
+      "chartDigest": "f8ceee1b750b8e46914fb8a8dc694f58f8f8753e9cdc9e3ca719b37d97f67931",
+      "synthesisDigest": "f92a0c9bd7006ade0698f7328161528ce4185ef7f3ee28908603639ad8d01dcc",
+      "bridgeDigest": "c26aa2eac47eb92d3ce84a884adc0eceb7e1d0d0f097d167389b3b4b12e9c748",
+      "input": {
+        "day": 10,
+        "month": 6,
+        "year": 1984,
+        "hour": 14,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 3,
+      "polarityCounts": {
+        "favourable": 3,
+        "unfavourable": 0,
+        "mixed": 0,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 4,
+          "branchName": "Mão",
+          "natalFunctionId": "quan_loc",
+          "startAge": 36,
+          "endAge": 45
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 3,
+          "branchName": "Dần",
+          "natalFunctionId": "dien_trach",
+          "startAge": 36,
+          "endAge": 45,
+          "decadeStem": "Bính"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "no_boc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "tat_ach",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C06-1990-LEAP-DAYS-1-TO-14",
+      "label": "1990 leap month day 3 (DV-1 blocked window) + 4 VCD palaces + Canh disputed stem",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "31f33f73df147ea868d1f1c1d4ae883cda79a17248f223fe82b174d98886a2df",
+      "chartDigest": "705f1bd36e7bbc12477b6143d05fc5c40b5bbdf32e3d012a8e69d18f14c46dca",
+      "synthesisDigest": "8cc365a5241bce980e261e80f125b2ba21dee573a7e4aee3509c415cc7dbcbff",
+      "bridgeDigest": "2916763e89749c0b871fa58a574b47ec9d1e5d4746a3445e457ddfa9e172df88",
+      "input": {
+        "day": 25,
+        "month": 6,
+        "year": 1990,
+        "hour": 12,
+        "gender": -1
+      },
+      "viewDate": {
+        "day": 15,
+        "month": 6,
+        "year": 2026
+      },
+      "servedUnitCount": 2,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 1,
+        "mixed": 1,
+        "neutral": 0,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "branchName": null,
+          "natalFunctionId": null,
+          "startAge": null,
+          "endAge": null
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 10,
+          "branchName": "Dậu",
+          "natalFunctionId": "tu_tuc",
+          "startAge": 36,
+          "endAge": 45,
+          "decadeStem": "Ất"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 5,
+          "branchName": "Thìn",
+          "natalFunctionId": "quan_loc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "thien_di",
+          "viewingLunarYear": 2026,
+          "viewingYearStem": "Bính",
+          "viewingYearBranch": "Ngọ"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    },
+    {
+      "caseId": "W12-C07-PRE-TET-BOUNDARY-VIEW",
+      "label": "Pre-Tet boundary viewDate (2026-02-16 lunar 2025 At Ty vs 2026-02-17 Binh Ngo)",
+      "ok": true,
+      "status": "AUDITED_CLEAN",
+      "auditDigest": "3e54f4a6453a7871e73ba6edb5769eb0ff03eeb8ebc854945461bdd6a3b2bdba",
+      "chartDigest": "a514725accff5e955c86da8b965b820105063630dd12ba7981669415809816a1",
+      "synthesisDigest": "e4cc55c2f7bb03c53cda013f0e431a405c4e69db7eb42d04638069107f780b1a",
+      "bridgeDigest": "699ee2635b534b27208eb237e7f81c5563f7ffeab3b7b2bcfabf529457f53ebf",
+      "input": {
+        "day": 7,
+        "month": 6,
+        "year": 1988,
+        "hour": 6,
+        "gender": 1
+      },
+      "viewDate": {
+        "day": 16,
+        "month": 2,
+        "year": 2026
+      },
+      "servedUnitCount": 2,
+      "polarityCounts": {
+        "favourable": 0,
+        "unfavourable": 0,
+        "mixed": 1,
+        "neutral": 1,
+        "unknown": 0
+      },
+      "adversePreserved": true,
+      "palaceCountervailingGroupCount": 0,
+      "chartWideCountervailingPairCount": 0,
+      "d2HoldPreserved": true,
+      "d4HoldPreserved": true,
+      "d5HoldPreserved": true,
+      "d7HoldEnforced": true,
+      "datedEventProblemsCount": 0,
+      "allTemporalPositionsAligned": true,
+      "verifiedPositions": {
+        "daiVanClassicalDv1": {
+          "conventionId": "DAI_VAN_CLASSICAL_QUANSHU",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 7,
+          "branchName": "Ngọ",
+          "natalFunctionId": "quan_loc",
+          "startAge": 32,
+          "endAge": 41
+        },
+        "daiVanModernDv4": {
+          "conventionId": "DAI_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 6,
+          "branchName": "Tị",
+          "natalFunctionId": "dien_trach",
+          "startAge": 32,
+          "endAge": 41,
+          "decadeStem": "Đinh"
+        },
+        "tieuVanModernTv3": {
+          "conventionId": "TIEU_VAN_MODERN_IZTRO",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 12,
+          "branchName": "Hợi",
+          "natalFunctionId": "tu_tuc",
+          "classicalAlternativeStatus": "BLOCKED"
+        },
+        "luuThaiTueLn1": {
+          "conventionId": "LUU_THAI_TUE_QUANSHU_YEAR_BRANCH",
+          "decisionKey": "MDC-D7/1#D7-LN1",
+          "adoption": "NOT_ADOPTED",
+          "resolution": "UNRESOLVED",
+          "branchId": 6,
+          "branchName": "Tị",
+          "natalFunctionId": "dien_trach",
+          "viewingLunarYear": 2025,
+          "viewingYearStem": "Ất",
+          "viewingYearBranch": "Tị"
+        },
+        "luuNienGeneric": {
+          "conventionId": "LUU_NIEN_GENERIC_PALACE",
+          "adoption": "BLOCKED",
+          "resolution": "UNRESOLVED",
+          "branchId": null,
+          "natalFunctionId": null
+        }
+      },
+      "detectedGapCodes": [],
+      "privateGapCodes": [],
+      "anti1SharedRuntimeGapCodes": [],
+      "detectedGaps": [],
+      "invariantViolations": []
+    }
+  ],
+  "reportDigest": "b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7"
+}
