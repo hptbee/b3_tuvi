@@ -1,13 +1,13 @@
 import {useEffect,useRef,useState} from 'react';
 import {API_BASE} from '../apiBase.js';
-import {readPublicJson} from './contextualClient.js';
+import {readBoundedJson} from './readBoundedJson.js';
 import {validateBirthInput} from './birthInput.js';
 import {normalizeChartReadings} from './chartReadings.js';
 export async function loadChartReadings(input,{signal}={}){
  try{
   const response=await fetch(`${API_BASE}/api/released-interpretations/v3/chart`,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal,
    headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({input})});
-  return response.ok?normalizeChartReadings(await readPublicJson(response,256*1024)):{status:'unavailable'};
+  return response.ok?normalizeChartReadings(await readBoundedJson(response,256*1024)):{status:'unavailable'};
  }catch{return {status:'unavailable'};}
 }
 export default function useChartReadings(chart,birth,loader=loadChartReadings){
