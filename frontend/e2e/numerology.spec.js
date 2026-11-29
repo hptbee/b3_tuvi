@@ -366,7 +366,7 @@ test('print hides the form and import recalculates instead of trusting the file'
     return chunks.join('\n');
   });
   expect(printCss).toContain('@page { size: A4; margin: 14mm; }');
-  expect(printCss).toContain('.num-omit-print { display: none !important; }');
+  expect(printCss).toMatch(/\.num-omit-print(?:\s*,[^{]+|\s*)\{[^}]*display:\s*none\s*!important/);
   await page.emulateMedia({ media: 'screen' });
   await page.reload();
   await expect(page.locator('.num-results')).toHaveCount(0);
