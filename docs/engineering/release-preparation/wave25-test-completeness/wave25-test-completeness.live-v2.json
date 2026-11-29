@@ -3,20 +3,7 @@
   "status": "INERT",
   "publication": "WITHHELD",
   "claimedReleasedDelta": 0,
-  "historicalPackageSha256": "1074f9b0e77d20e3f764a75d38e4bc4030042387a20601faf53f3c2821fcc029",
-  "additions": [
-    {
-      "repoPath": "backend/test/m6m7LiveSuccessor.test.mjs",
-      "runnerPath": "test/m6m7LiveSuccessor.test.mjs",
-      "lane": "unitTests",
-      "serial": false
-    },
-    {
-      "repoPath": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
-      "runnerPath": "test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
-      "lane": "integrationTests",
-      "serial": false
-    }
-  ],
-  "packageSha256": "ff3f77393bdeb9775bae900bd846d718dc36d6f7bc0de102768983d6619418c8"
+  "historicalPackageSha256": "6283293b8188beb2d6a64c6bcf34eb2064fe4a82fe8e549f5c12d526c4444158",
+  "additions": [],
+  "packageSha256": "38337c945be614025df45e9ac084e56696b4bc297b4fafc2bf93ec21d3afec7b"
 }

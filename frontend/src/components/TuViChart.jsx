@@ -57,14 +57,14 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
     const selectionRuntime = useRef({ isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus });
     useEffect(() => { selectionRuntime.current = { isOpen, reading: mode === 'reading', palaceId: current?.palaceId, onSelectionChange, onClearTimeFocus }; }, [isOpen, mode, current?.palaceId, onSelectionChange, onClearTimeFocus]);
     useEffect(() => {
-        if (!isOpen || !triggerPalace.current || window.innerWidth >= 768) return;
+        if (!isOpen || !triggerPalace.current || window.innerWidth >= 1200) return;
         const palace = chartElement.current?.querySelector(`[data-position="${current.palaceId}"]`);
         const target = current.starKey
             ? [...(palace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current.starKey)
             : palace?.querySelector('.cung-name-group');
         const top = document.querySelector('.chart-inspector')?.getBoundingClientRect().top;
         const bounds = target?.getBoundingClientRect();
-        // Keep the actual chart instance above the mobile sheet. Native focus
+        // Keep the actual chart instance above the bottom sheet (mobile & tablet). Native focus
         // scrolling otherwise centers it behind the fixed inspector.
         if (bounds && top > 0 && (bounds.bottom > top || bounds.top < 0)) {
             window.scrollBy({ top: bounds.top - Math.max(16, (top - bounds.height) / 2), behavior: 'instant' });
@@ -162,8 +162,9 @@ function TuViChart({ internalPreviewContext, lunarInfo, tuviInfo, normalizedChar
             (chartElement.current?.querySelector('.chart-reading-panel .detail-star[aria-current="true"] .detail-star-name') || readingHeading.current)?.focus();
         } else {
             const palace = chartElement.current?.querySelector(`[data-position="${current?.palaceId}"]`);
-            const star = [...(palace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current?.starKey);
-            (star || palace?.querySelector('.cung-name-group') || chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group'))?.focus();
+            const visiblePalace = palace && (mode !== 'focused' || palace.classList.contains('is-focused')) ? palace : null;
+            const star = [...(visiblePalace?.querySelectorAll('[data-star-key]') || [])].find(node => node.dataset.starKey === current?.starKey);
+            (star || visiblePalace?.querySelector('.cung-name-group') || chartElement.current?.querySelector('.palace-box.is-focused .cung-name-group') || chartElement.current?.querySelector('.chart-star-explorer > summary'))?.focus();
         }
     };
     const selectedPalace = current && palaces[current.palaceId];

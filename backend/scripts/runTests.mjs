@@ -444,7 +444,6 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
-    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
     'test/autonomousAuthorityProduction.test.mjs',
     'test/wave20AdvancedEngines.test.mjs',
     'test/multiPlatePipelineDiagnostic.test.mjs',

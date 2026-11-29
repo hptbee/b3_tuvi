@@ -51,24 +51,34 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
   it('rejects unknown, missing, duplicated or misclassified live inventory and registry changes', () => {
     const historical = JSON.parse(fs.readFileSync(PKG_JSON_PATH, 'utf8'));
     const overlay = JSON.parse(fs.readFileSync(LIVE_PKG_PATH, 'utf8'));
-    const basePaths = historical.inventory.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath);
-    const diskPaths = [...basePaths, ...overlay.additions.map(item => item.repoPath)];
+    const sampleAddition = {
+      repoPath: 'backend/test/m6m7LiveSuccessor.test.mjs',
+      runnerPath: 'test/m6m7LiveSuccessor.test.mjs',
+      lane: 'unitTests',
+      serial: false,
+    };
+    const sampleHistorical = {
+      ...historical,
+      inventory: historical.inventory.filter(item => item.repoPath !== sampleAddition.repoPath),
+    };
+    const basePaths = sampleHistorical.inventory.filter(item => item.repoPath.startsWith('backend/test/')).map(item => item.repoPath);
+    const diskPaths = [...basePaths, sampleAddition.repoPath];
     const fixtureDoc = fs.readFileSync(path.join(REPO_ROOT, 'docs/engineering/TEST_FIXTURES.md'), 'utf8');
-    const input = { historical, additions: overlay.additions, diskPaths, unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc };
+    const input = { historical: sampleHistorical, additions: [sampleAddition], diskPaths, unit: unitTests, integration: integrationTests, serial: serialTests, fixtureDoc };
     assert.equal(verifyLiveInventory(input), true);
     const extra = 'backend/test/unapproved.test.mjs';
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: [...diskPaths, extra] }), /inventory mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: diskPaths.slice(1) }), /inventory mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, diskPaths: [...diskPaths, diskPaths[0]] }), /Duplicate/);
-    assert.throws(() => verifyLiveInventory({ ...input, historical: { ...historical, inventory: [...historical.inventory, historical.inventory[0]] } }), /Duplicate/);
-    const changedLane = overlay.additions.map((item, i) => i ? item : { ...item, lane: 'integrationTests' });
+    assert.throws(() => verifyLiveInventory({ ...input, historical: { ...sampleHistorical, inventory: [...sampleHistorical.inventory, sampleHistorical.inventory[0]] } }), /Duplicate/);
+    const changedLane = [{ ...sampleAddition, lane: 'integrationTests' }];
     assert.throws(() => verifyLiveInventory({ ...input, additions: changedLane }), /unitTests mismatch/);
-    assert.throws(() => verifyLiveInventory({ ...input, diskPaths: diskPaths.map(p => p === overlay.additions[0].repoPath ? p.toUpperCase() : p) }), /inventory mismatch/);
-    assert.throws(() => verifyLiveInventory({ ...input, unit: unitTests.filter(p => p !== overlay.additions[0].runnerPath) }), /unitTests mismatch/);
-    assert.throws(() => verifyLiveInventory({ ...input, serial: [...serialTests, overlay.additions[0].runnerPath] }), /serialTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...input, diskPaths: diskPaths.map(p => p === sampleAddition.repoPath ? p.toUpperCase() : p) }), /inventory mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...input, unit: unitTests.filter(p => p !== sampleAddition.runnerPath) }), /unitTests mismatch/);
+    assert.throws(() => verifyLiveInventory({ ...input, serial: [...serialTests, sampleAddition.runnerPath] }), /serialTests mismatch/);
     assert.throws(() => verifyLiveInventory({ ...input, fixtureDoc: fixtureDoc.replace('m6m7LiveSuccessor.test.mjs', 'removed') }), /missing or duplicate classification/);
     assert.throws(() => verifyLiveOverlay({ ...overlay, publication: 'RELEASED' }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /governance locks/);
-    assert.throws(() => verifyLiveOverlay({ ...overlay, additions: [] }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /digest mismatch/);
+    assert.throws(() => verifyLiveOverlay({ ...overlay, additions: [sampleAddition] }, historical.packageSha256, fs.readFileSync(README_PATH, 'utf8')), /digest mismatch/);
     assert.throws(() => verifyLiveOverlay(overlay, 'forged', fs.readFileSync(README_PATH, 'utf8')), /historical package/);
   });
 

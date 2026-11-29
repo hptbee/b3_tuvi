@@ -23,26 +23,26 @@
   "scoring": "NONE",
   "netting": false,
   "beforeCounts": {
-    "diskBackendTestTotal": 691,
-    "diskBackendTestExecutableSuites": 620,
+    "diskBackendTestTotal": 692,
+    "diskBackendTestExecutableSuites": 621,
     "diskBackendTestHelpersAndFixtures": 71,
     "externalRunnerEntries": 3,
-    "runTestsUnit": 355,
+    "runTestsUnit": 356,
     "runTestsIntegration": 94,
     "runTestsSerial": 10,
-    "runTestsTotalRegistered": 449,
+    "runTestsTotalRegistered": 450,
     "unregisteredExecutableSuitesBefore": 174
   },
   "afterCounts": {
-    "diskBackendTestTotal": 693,
-    "diskBackendTestExecutableSuites": 622,
+    "diskBackendTestTotal": 694,
+    "diskBackendTestExecutableSuites": 623,
     "diskBackendTestHelpersAndFixtures": 71,
     "externalRunnerEntries": 3,
-    "inventoryEntriesTotal": 696,
-    "runTestsUnit": 404,
+    "inventoryEntriesTotal": 697,
+    "runTestsUnit": 405,
     "runTestsIntegration": 119,
     "runTestsSerial": 11,
-    "runTestsTotalRegistered": 523,
+    "runTestsTotalRegistered": 524,
     "newlyRegisteredUnit": 49,
     "newlyRegisteredIntegration": 25,
     "newlyRegisteredTotal": 74,
@@ -3633,6 +3633,16 @@
       "kind": "executable_test_suite",
       "disposition": "mandatory_integration",
       "lane": "integrationTests",
+      "serial": false,
+      "newlyRegisteredInWave25": false,
+      "reason": "Previously registered in runTests.mjs mandatory lane."
+    },
+    {
+      "repoPath": "backend/test/m6m7LiveSuccessor.test.mjs",
+      "runnerPath": "test/m6m7LiveSuccessor.test.mjs",
+      "kind": "executable_test_suite",
+      "disposition": "mandatory_unit",
+      "lane": "unitTests",
       "serial": false,
       "newlyRegisteredInWave25": false,
       "reason": "Previously registered in runTests.mjs mandatory lane."
@@ -7359,5 +7369,5 @@
       "reason": "External docs/ test suite registered directly in backend/scripts/runTests.mjs."
     }
   ],
-  "packageSha256": "7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c"
+  "packageSha256": "6283293b8188beb2d6a64c6bcf34eb2064fe4a82fe8e549f5c12d526c4444158"
 }
