@@ -1,4 +1,4 @@
-.num-page { max-width: none; padding: 20px 0; }
+.num-page { max-width: none; padding: 20px 0; container-type: inline-size; }
 .num-hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 30px; padding: 20px 0 65px; }
 .num-hero h1 em { color: #8f77a2; font-weight: 400; }
 .num-hero p { max-width: 520px; font-size: 14px; line-height: 1.9; color: var(--muted); margin: 24px 0; }
@@ -129,7 +129,22 @@ button.num-node { cursor: pointer; }
 .num-combined th, .num-combined td { border-bottom: 1px solid var(--line); text-align: left; padding: 8px; font-size: 14px; }
 .num-reading-title { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .num-node, .num-year-band button, .num-month-band button, .num-timeline button { transition: none; } }
+@container (max-width: 240px) {
+  .num-hero, .num-start { grid-template-columns: minmax(0, 1fr); }
+  .num-hero > *, .num-start > * { min-width: 0; }
+  .num-hero .number-art { font-size: 48px; gap: 6px; }
+  .num-start-copy, .num-form, .num-results { overflow-wrap: anywhere; }
+  .num-form, .num-method, .num-pinnacle-period { padding: 10px; }
+  .num-form .date-fields { grid-template-columns: minmax(0, 1fr); }
+  .num-form .date-fields label:last-child { grid-column: auto; }
+  .num-dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .num-dash-grid article, .num-pinnacle-period, .num-timeline button { min-width: 0; overflow-wrap: anywhere; }
+  .num-year-band, .num-month-band { grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr)); }
+  .num-combined { table-layout: fixed; }
+  .num-combined th, .num-combined td { padding: 3px; overflow-wrap: anywhere; }
+}
 @media print {
+  .num-page { container-type: normal; }
   .num-toc { display: none !important; }
   .site-nav, .app-footer, .skip-link, .num-hero, .num-start, .num-request-status, .num-error, .num-actions, .num-draft-note, .num-omit-print { display: none !important; }
   .num-print-only { display: block; }
