@@ -8,6 +8,8 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 
 import { castLocalChart } from '../src/knowledge/semantics/interpretationV3/natalCast.js';
 import { datedEventProblems } from '../src/knowledge/semantics/interpretationV3/temporalEvaluation.js';
@@ -154,7 +156,7 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.deepEqual(chart, chartSnapshotBefore);
     });
 
-    it('H02–H03: preserves M6/M7 0/0/0 consistency and exact #986 reportDigest (b6fc74549cce9c4d...) on default-off', () => {
+    it('H02–H03: preserves M6/M7 0/0/0 consistency and exact #1020 reportDigest (bb3cc9d58af6833e...) on default-off', () => {
         const committed = JSON.parse(fs.readFileSync(WAVE12_M6M7_REPORT_PATH, 'utf8'));
         const recomputed = buildWave12ConsistencyReport();
         const cohort = auditM6M7CohortConsistency(DEFAULT_WAVE12_AUDIT_COHORT);
@@ -167,9 +169,9 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
         assert.equal(cohort.summary.allHoldsPreserved, true);
         assert.equal(cohort.summary.zeroDatedEventProblems, true);
 
-        // Exact #986 digest lineage verified byte-for-byte without touching m6m7-consistency-report.v1.json
-        assert.equal(committed.reportDigest, 'b6fc74549cce9c4d0c1a8c4da593857d74ae8b30f9613555d01ba9bf4dd665f7');
-        assert.equal(committed.cohortAuditDigest, 'c9112a08f092d75bfa2371b5ffe8398a5e50a4b1cc0ff7f5102b51dc2d5e6cc9');
+        // Exact post-#1020 refreshed M6/M7 digest lineage verified byte-for-byte without touching m6m7-consistency-report.v1.json
+        assert.equal(committed.reportDigest, 'bb3cc9d58af6833e54ad79a16b71e25a9dc4e1363c462e174f0d750f3a2d87b2');
+        assert.equal(committed.cohortAuditDigest, '7010d32758da84bc0bfad6284d32af3dd604095f0b253ffdfc5569b2d6784212');
         assert.equal(recomputed.reportDigest, committed.reportDigest);
         assert.equal(cohort.cohortAuditDigest, committed.cohortAuditDigest);
         assert.deepEqual(recomputed, committed);
@@ -185,7 +187,10 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
             includeControlledSynthesisAxes: true,
         });
 
-        // Measure 5 alternating default vs opt-in iterations on real ENGINE_CAST charts
+        // Measure 5 alternating default vs opt-in iterations on real ENGINE_CAST charts (GC-normalized retained heap)
+        v8.setFlagsFromString('--expose-gc');
+        const forceGc = vm.runInNewContext('gc');
+        forceGc();
         const defaultDurationsMs = [];
         const optInDurationsMs = [];
         const heapBefore = process.memoryUsage().heapUsed;
@@ -213,6 +218,7 @@ describe('Anti 3 Wave 24 Cohort 4 — Single-Writer Integration & Cumulative Adv
             optInDurationsMs.push(t2 - t1);
         }
 
+        forceGc();
         const heapDeltaBytes = process.memoryUsage().heapUsed - heapBefore;
         const avgDefaultMs = defaultDurationsMs.reduce((a, b) => a + b, 0) / defaultDurationsMs.length;
         const avgOptInMs = optInDurationsMs.reduce((a, b) => a + b, 0) / optInDurationsMs.length;

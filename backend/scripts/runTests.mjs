@@ -444,7 +444,6 @@ export const serialTests = [
 ];
 
 export const integrationTests = [
-    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
     'test/autonomousAuthorityProduction.test.mjs',
     'test/wave20AdvancedEngines.test.mjs',
     'test/multiPlatePipelineDiagnostic.test.mjs',
@@ -563,6 +562,8 @@ export const integrationTests = [
     'test/trungChauWave12Formations.test.mjs',
     'test/trungChauWave14FormationsHardening.test.mjs',
     'test/anti1Wave25Revisions33Submission.test.mjs',
+    'test/m6m7Wave12Consistency.test.mjs',
+    'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
 ];
 
 // B3_TEST_PHASE selects which part of the registry one invocation runs. `all` (the default) is the original behaviour. The parallel QA

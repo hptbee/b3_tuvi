@@ -21,7 +21,7 @@ test('palace readings preserve order, counter-readings and one provenance note o
     await page.setViewportSize({ width, height: 900 });
     await page.goto(url);
     await expect(page.locator('.palace-box:visible').first()).toBeVisible();
-    await page.getByRole('button', { name: /^MỆNH/ }).click();
+    await page.locator('.palace-box:visible').getByRole('button', { name: /^MỆNH/ }).click();
     const panel = page.getByRole('dialog');
     const readings = panel.getByRole('region', { name: 'Diễn giải theo sách cổ' });
     await expect(readings).toBeVisible();
@@ -39,7 +39,7 @@ test('palace readings preserve order, counter-readings and one provenance note o
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(panel.getByRole('button', { name: 'Đóng thông tin' })).toBeInViewport();
     await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: /^MỆNH/ }).click();
+    await page.locator('.palace-box:visible').getByRole('button', { name: /^MỆNH/ }).click();
     await expect(readings).toBeVisible();
     expect(contextInputs).toHaveLength(previous + 1);
   }
