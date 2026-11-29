@@ -11,13 +11,14 @@
  * and exact reproduction of main (41) vs PR #968 (16) trine-disclosure lint counts.
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { canonicalJson, RELEASE_POLICY } from '../../../../backend/src/knowledge/stars/starContent.js';
-import { readV3Inputs, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
+import { readV3Inputs, readV3Text, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import {
   digestOf,
   recordOf,
@@ -135,11 +136,38 @@ export function verifyWave25Revisions33Submission() {
   const payloadSha = sha256Lf(canonicalJson(w23.workstreamA07StagedRemediations.stagedRevisions33Payload));
   assertCondition(manifest.upstreamWave23Package.stagedRevisions33PayloadSha256 === payloadSha, 'stagedRevisions33PayloadSha256 mismatch');
 
-  // Verify REVISIONS-32 non-collision and committed revisions directory
-  const revisionsDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
-  const revFiles = fs.readdirSync(revisionsDir).sort();
-  assertCondition(revFiles.length === 31, `Expected 31 committed revisions, got ${revFiles.length}`);
-  assertCondition(!revFiles.includes('REVISIONS-32.json') && !revFiles.includes('REVISIONS-33.json'), 'Neither REVISIONS-32 nor REVISIONS-33 may be committed yet');
+  // Verify historical pre-submission snapshot (e02ca454) AND live post-REVISIONS-32..33 closure
+  const HIST_BASE = 'e02ca4543637cc57758122b29a256523baffa1df';
+  const gitShow = (rel) =>
+    lf(
+      execFileSync('git', ['show', `${HIST_BASE}:${rel}`], {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+  const gitListTree = (relDir) =>
+    execFileSync('git', ['ls-tree', '--name-only', `${HIST_BASE}:${relDir}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+    })
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort();
+
+  const histRevFiles = gitListTree('docs/knowledge/releases/v3-interpretation-units/revisions');
+  assertCondition(histRevFiles.length === 31, `Expected 31 historical revisions at ${HIST_BASE}, got ${histRevFiles.length}`);
+  assertCondition(
+    !histRevFiles.includes('REVISIONS-32.json') && !histRevFiles.includes('REVISIONS-33.json'),
+    'Neither REVISIONS-32 nor REVISIONS-33 existed on pre-submission baseline',
+  );
+  const liveRevisionsDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
+  const liveRevFiles = fs.readdirSync(liveRevisionsDir).sort();
+  assertCondition(
+    liveRevFiles.length === 33 && liveRevFiles.includes('REVISIONS-32.json') && liveRevFiles.includes('REVISIONS-33.json'),
+    `Expected 33 committed revisions on live HEAD, got ${liveRevFiles.length}`,
+  );
   assertCondition(manifest.revisionReservation.reservedForThatSat19 === 'REVISIONS-32', 'REVISIONS-32 reservation missing');
   assertCondition(manifest.revisionReservation.reservedUnitId === 'M3:menh:that_sat:19', 'REVISIONS-32 unit mismatch');
   const r32Cand = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, manifest.revisionReservation.reservedPackageRef), 'utf8'));
@@ -147,17 +175,55 @@ export function verifyWave25Revisions33Submission() {
     r32Cand.revisions32FilePayload?.revisions?.[0]?.starId === manifest.revisionReservation.reservedStarId,
     'REVISIONS-32 candidate starId mismatch',
   );
+  for (const f of ['REVISIONS-32.json', 'REVISIONS-33.json']) {
+    const revTxt = fs.readFileSync(path.join(liveRevisionsDir, f), 'utf8');
+    assertCondition(!revTxt.includes(manifest.revisionReservation.reservedStarId), `M3:menh:that_sat:19 must remain unstaged in ${f}`);
+  }
 
-  // Verify live v3-release and ledger state (0 released mutations, 0 candidate reviews)
-  const artifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  // Verify historical baseline v3-release & inputs (for exact manifest lint/approval provenance) AND live v3-release closure
+  const artifact = JSON.parse(gitShow('backend/src/knowledge/v3Release/v3-release.v1.json'));
   const releasedCount = artifact.candidates.filter((c) => c.publication === 'released').length;
   const withheldCount = artifact.candidates.filter((c) => c.publication !== 'released').length;
   assertCondition(artifact.candidates.length === 248 && releasedCount === 237 && withheldCount === 11, 'v3-release 237/248 baseline changed');
 
-  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
-  assertCondition(!inputs.revisionProblem, `readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
+  const histRevisionsObj = Object.fromEntries(
+    histRevFiles.map((f) => [f, gitShow(`docs/knowledge/releases/v3-interpretation-units/revisions/${f}`)]),
+  );
+  const histReports = {};
+  for (const dirRel of [
+    'docs/knowledge/releases/v3-interpretation-units/ai-reviews',
+    'docs/knowledge/releases/v3-interpretation-units/qa-findings',
+  ]) {
+    for (const f of gitListTree(dirRel)) {
+      if (f.endsWith('.json')) histReports[`${dirRel}/${f}`] = gitShow(`${dirRel}/${f}`);
+    }
+  }
+  const histQaReportPaths = new Set(Object.keys(histReports));
+  const histV3RevisionsSrc = gitShow('backend/src/knowledge/v3Release/v3Revisions.js');
+  const histAiLedger = gitShow('docs/knowledge/releases/v3-interpretation-units/ai-release-ledger.json');
+  const inputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep, {
+    read: (p) => (p === V3_LIBRARY.paths.aiLedger ? histAiLedger : readV3Text(REPO_ROOT, p)),
+    revisions: histRevisionsObj,
+    reports: histReports,
+  });
+  assertCondition(!inputs.revisionProblem, `historical readV3Inputs revisionProblem: ${inputs.revisionProblem}`);
   const packet = JSON.parse(inputs.packet);
   const byStar = new Map(packet.records.map((r) => [r.starId, r]));
+
+  // Live HEAD closure verification (0 hard failures, 0 new offenders under PR #968 lint)
+  const liveArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  assertCondition(
+    liveArtifact.candidates.length === 248
+      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 237,
+    'Live v3-release 237/248 count drift',
+  );
+  const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
+  assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);
+  const liveByStar = new Map(JSON.parse(liveInputs.packet).records.map((r) => [r.starId, r]));
+  const liveCandidates = liveArtifact.candidates.map((c) => liveByStar.get(c.candidateId));
+  const liveBaseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
+  const livePrF = trineFindingsWith(liveCandidates, liveBaseline.unitIds, pr968TrineDisclosureOf);
+  assertCondition(livePrF.hard.length === 0 && livePrF.newOffenders.length === 0, 'Live PR #968 trine lint must yield 0 hard + 0 new');
   const candidates = artifact.candidates.map((c) => byStar.get(c.candidateId));
   const baseline = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/test/fixtures/v3TrineDisclosureBaseline.json'), 'utf8'));
   assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must remain 75 entries');
@@ -213,10 +279,12 @@ export function verifyWave25Revisions33Submission() {
     const rev = w23Rec.stagedRevisionCandidate;
     assertCondition(unit.stagedId === w23Rec.stagedId, `stagedId mismatch at ${i}`);
     assertCondition(unit.qaFindingId === `V3-QA-${11 + i}` && unit.qaFindingId === w23Rec.stagedQaFindingId, `qaFindingId mismatch at ${i}`);
-    assertCondition(!Object.hasOwn(RECORDED_V3_QA_FINDINGS, unit.qaFindingId), `${unit.qaFindingId} unexpectedly committed in v3Revisions.js`);
-    const qaFile = path.join(REPO_ROOT, qaFindingReportPath(unit.starId, unit.predecessorDigest));
-    if (fs.existsSync(qaFile)) existingV3Qa11To26ReportsOnMain += 1;
-    assertCondition(!fs.existsSync(qaFile) && unit.qaFindingReportExistsOnMain === false, `${unit.unitId} QA finding file unexpectedly exists`);
+    assertCondition(!histV3RevisionsSrc.includes(`'${unit.qaFindingId}'`), `${unit.qaFindingId} unexpectedly committed in historical v3Revisions.js`);
+    assertCondition(Object.hasOwn(RECORDED_V3_QA_FINDINGS, unit.qaFindingId), `${unit.qaFindingId} must be registered in live v3Revisions.js`);
+    const qaRel = qaFindingReportPath(unit.starId, unit.predecessorDigest);
+    if (histQaReportPaths.has(qaRel)) existingV3Qa11To26ReportsOnMain += 1;
+    assertCondition(!histQaReportPaths.has(qaRel) && unit.qaFindingReportExistsOnMain === false, `${unit.unitId} QA finding file unexpectedly existed on baseline`);
+    assertCondition(fs.existsSync(path.join(REPO_ROOT, qaRel)), `${unit.unitId} QA finding file must exist on live HEAD`);
     assertCondition(unit.targetRevisionFile === 'REVISIONS-33.json', `${unit.unitId} targetRevisionFile must be REVISIONS-33.json`);
     assertCondition(unit.unitId === w23Rec.unitId && unit.starId === w23Rec.candidateId, `${unit.unitId} identity mismatch`);
     assertCondition(unit.starId !== manifest.revisionReservation.reservedStarId, `${unit.unitId} collides with REVISIONS-32`);
@@ -259,12 +327,9 @@ export function verifyWave25Revisions33Submission() {
       !le.aiVerification.some((d) => d.reviewedDigest === unit.candidateContentDigest),
       `${unit.unitId} candidate digest unexpectedly decided in ledger`,
     );
-    const candReviewFile = path.join(
-      REPO_ROOT,
-      `docs/knowledge/releases/v3-interpretation-units/ai-reviews/${unit.starId}-${unit.candidateContentDigest.slice(0, 12)}.json`,
-    );
-    if (fs.existsSync(candReviewFile)) existingCandidateReviewsOnMain += 1;
-    assertCondition(!fs.existsSync(candReviewFile) && unit.candidateReviewReportExistsOnMain === false, `${unit.unitId} candidate review file unexpectedly exists`);
+    const candReviewRel = `docs/knowledge/releases/v3-interpretation-units/ai-reviews/${unit.starId}-${unit.candidateContentDigest.slice(0, 12)}.json`;
+    if (histQaReportPaths.has(candReviewRel)) existingCandidateReviewsOnMain += 1;
+    assertCondition(!histQaReportPaths.has(candReviewRel) && unit.candidateReviewReportExistsOnMain === false, `${unit.unitId} candidate review file unexpectedly existed on baseline`);
 
     const baseRec = byStar.get(unit.starId);
     const candRec = recordOf(baseRec.definition, {

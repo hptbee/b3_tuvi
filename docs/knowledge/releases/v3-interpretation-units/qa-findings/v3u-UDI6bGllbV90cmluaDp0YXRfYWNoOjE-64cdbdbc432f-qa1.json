@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:tat_ach:1",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+  "reviewedDigest": "64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03",
+  "bundleSha256": "5c62b59bd47c7bb695fa2c5efcb1817378096687e28aff45a8a079f12cd550bd",
+  "allegedDefect": "Alleged: P2:liem_trinh:tat_ach:1 (digest 64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03) tests kinh_duong, da_la, and linh_tinh by host presence at tat_ach under CO-1 (J2:678-685) with no trine or opposite operator, and publicContent.exclusionVi omits both opposite-palace and trine non-evaluation disclosures.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any opposite-palace (đối cung / cung đối diện) scope disclosure explaining that stars present only in the opposite palace of tat_ach are not evaluated under CO-1, violating INTERPRETATION_EDITORIAL_POLICY.md Rules C and H and failing backend/test/v3TrineDisclosure.test.mjs as a newOffender.",
+      "evidence": "definition.exclusion encodes CO-1 star_present at 'tat_ach' over van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, kinh_duong, da_la, linh_tinh (J2:678-685) with no opposite node; neither exclusionVi nor conditionVi mentions đối cung, xung chiếu, or cung đối diện, so trineDisclosureOf(record).opposite === false.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any trine (tam hợp / tam phương) non-evaluation sentence explaining that stars present only in the two tam hợp palaces of tat_ach are not evaluated, violating INTERPRETATION_EDITORIAL_POLICY.md Rules C and H and failing backend/test/v3TrineDisclosure.test.mjs as a newOffender.",
+      "evidence": "definition.exclusion tests ADVERSE stars kinh_duong, da_la, linh_tinh at 'tat_ach' with no tam_phuong_tu_chinh operator, and neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:liem_trinh:tat_ach:1', hard: false, opposite: false, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision appending opposite-palace and tam hợp non-evaluation disclosures to editorial.exclusionVi within already-cited sources J2-670 and J2-678..J2-685.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b9360b14-1b62-4333-ac02-924cb055fea4"
+  },
+  "reviewedAt": "2026-11-29T13:35:00Z"
+}

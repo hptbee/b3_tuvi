@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpodXluaF9kZTox",
+  "reviewedDigest": "781851996710b6188f2a356187aca7d397f6f2e2aa4ced861b63dd63b34ffa7c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:55:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and renders J2:561 clause 天機同二人 ('Thiên Cơ đồng nhị nhân' -> có hai anh chị em) without copying line J2:561 at length. sourceExplanationVi cleanly separates the J2:561 pre-clause opener and post-clause Khoa Quyền limb around the middle co-host clause ('Thái Âm nhập miếu huynh đệ ngũ nhân, Thái Dương đồng diệc ngũ lục nhân ... Khoa Quyền đồng tứ ngũ nhân'). exclusionVi and relationNoticeVi accurately quote the J2:561 six-malefic tail ('kiến Dương Đà Hỏa Linh Không Kiếp giảm bán, thả khắc nghi phân cư tương bối'), the J2:555 Thiên Cơ reciprocal clause ('Thái Âm đồng nhị tam nhân') and four-malefic tail ('kiến Dương Đà Hỏa Linh tuy hữu nhi khắc hại'), and reference the Huynh Đệ supporting-star entries J2:568-574.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(huynh_de, thai_am) and same_palace(huynh_de, [thai_am, thien_co]), structurally Dần/Thân [3, 9]), adding no brightness or branch predicate. exclusionVi faithfully mirrors all three encoded exclusion arms—EX-1 / P2-KIAN host-palace exclusion over the six malefics (kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep) vs PAIR_LEVEL, B3-ADJ-v1-016 opposite-palace UNRESOLVED over the same six malefics vs HOST_ONLY, and CO-1 UNRESOLVED over van_xuong, van_khuc, ta_phu, huu_bat, loc_ton (J2:568-574) vs REPORT_BOTH—and cleanly resolves V3-QA-19 by adding the fourth clause stating that when the six malefics sit only in the two tam hợp palaces of Huynh Đệ (outside host and opposite palaces), they are not evaluated and do not exclude the base clause, while disclosing the wider tam phương tứ chính reading of J2:561 and J2:555.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral sibling-count valence of 天機同二人 is preserved without inflation, and the adverse tails in J2:561 ('giảm bán, thả khắc nghi phân cư tương bối') and J2:555 ('tuy hữu nhi khắc hại') are stated verbatim at full classical strength in both the host-exclusion and tam phương tứ chính disclosures without softening or netting against the reciprocal J2:555 count.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese terms (đồng cung, nhập miếu, chính cung, bản cung, cung đối diện, tam hợp, tam phương tứ chính, sát tinh, phụ tinh) are natural, accurate, and properly toned, with zero Han characters, zero raw internal IDs (no CSI-, P2:, v3u-, snake_case, or filesystem paths), and zero markup or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses EX-1 vs PAIR_LEVEL, P2-KIAN host-presence scope, P2-KONG (Địa Không – Địa Kiếp vs KONG-B reading Không Vong as Tuần Không / Triệt Lộ Không Vong), opposite-palace UNRESOLVED vs host-only, CO-1 UNRESOLVED vs parallel presentation, the newly added tam hợp non-evaluation vs wider tam phương tứ chính reading (resolving V3-QA-19), non-applied J2:561 sibling clauses, and the separate J2:555 Thiên Cơ count variant.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the two-sibling reading as a traditional classical statement on Huynh Đệ rather than a certain personal prediction about actual sibling count; no medical, mortality, fertility, reader-addressed, or unsupported claims appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Huynh Đệ, Thái Âm J2:561, Thiên Cơ J2:555, and supporting stars J2:568-574), revision 2 properly binds post-release QA finding V3-QA-19 on baseDigest 8b7681569c2831a56d9dfbb9d174f595ae17394019d95014ffa7a6a78604901a, sourceDisclosureVi carries the exact canonical unverified-source disclosure, no public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; editorialDefinition.revision"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 2 (V3-QA-19, baseDigest 8b7681569c28) of P2:thai_am:huynh_de:1 at digest 781851996710 cleanly resolves the missing tam hợp non-evaluation disclosure under MDC-P2SETS/1#P2-KIAN and #P2-SISHA while stating the full-strength J2:561 and J2:555 adverse tails under the wider tam phương tứ chính reading. Source fidelity, AST condition/exclusion alignment, polarity preservation, Vietnamese accuracy, Rule G framing, and provenance constraints all pass.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 7cfc05f9-4bb7-4b24-9db0-1cae1de8c434, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpodXluaF9kZTox.json at digest 781851996710b6188f2a356187aca7d397f6f2e2aa4ced861b63dd63b34ffa7c against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

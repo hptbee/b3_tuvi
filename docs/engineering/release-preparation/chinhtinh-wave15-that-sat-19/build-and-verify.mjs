@@ -311,10 +311,11 @@ function buildRevisions32CandidateSpec(realInputs, wave12Prep) {
 
   // In-memory verification using real readV3Inputs({ revisions, reports }) against committed base packet & ledger:
   const pp1Text = readLf(SOURCE_PATHS.pp1Report);
+  const nextRevFile = `REVISIONS-${Object.keys(realInputs.revisions).length + 1}.json`;
   const simInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT, {
     revisions: {
       ...realInputs.revisions,
-      'REVISIONS-32.json': `${JSON.stringify(candidateRevisionFile, null, 2)}\n`,
+      [nextRevFile]: `${JSON.stringify(candidateRevisionFile, null, 2)}\n`,
     },
     reports: {
       ...realInputs.reports,

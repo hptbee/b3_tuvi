@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "265febc4c68202a0a9feed11b0f3ffd153fc55cc877a034e8cd4d9fd4051513b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:52:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs, exclusionVi, and sourceExplanationVi faithfully render J2:703 文曲在外近貴，加吉星得財，加羊陀火鈴少遂誌。 (“ở ngoài gần quý nhân”; “thêm cát tinh thì được tiền của”; “thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí”, with “Toại chí” glossed as “đạt được điều mình mong muốn”), keeping the exact four-malefic list (羊陀火鈴) without adding 空劫 or inventing outcomes.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and relationNoticeVi match definition.condition (star_present(thien_di, van_khuc), distinguishing tọa thủ from chiếu/hội). exclusionVi and cautionVi cleanly resolve both defects of V3-QA-26 under adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE: they align 1-to-1 with definition.exclusion ($.items[0] host exclusion by any of the four malefics kinh_duong, da_la, hoa_tinh, linh_tinh; $.items[1] opposite-palace UNRESOLVED guard SUP_ZONE_OPPOSITE_ONLY), add an explicit hai cung tam hợp non-evaluation disclosure sentence (noting the wider tam phương tứ chính applicability of the ít được toại chí clause), and update cautionVi from pre-adoption “quy ước đề xuất” wording to the adopted project zone convention.",
+          "locator": "conditionVi; exclusionVi; cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) is preserved intact across both favourable limbs (“ở ngoài gần quý nhân”, “thêm cát tinh thì được tiền của”) and the adverse tail (“thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì ít được toại chí” in paragraphs and exclusionVi) without softening or amplification.",
+          "locator": "paragraphs; exclusionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is accurate, natural, properly toned, retains and glosses classical “toại chí”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Clearly and neutrally discloses the unenumerated cát tinh set in 加吉星得財, the opposite-palace UNRESOLVED state for the four malefics, and the open hai cung tam hợp scope alongside the wider tam phương tứ chính reading.",
+          "locator": "exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement rather than a certain prediction for a specific person; zero medical, mortality, fertility, scientific, or reader-addressed certainty claims appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Thiên Di, Văn Khúc, J2:703 and context J2:687-711; server attaches the canonical unverified-source provenance note on release), citation SHA-256 pins match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-26, baseDigest f01556f16900) of P2:van_khuc:thien_di:1 at digest 265febc4c682 cleanly resolves both QA findings under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE: exclusionVi and cautionVi now accurately disclose host four-malefic exclusion, opposite-palace UNRESOLVED handling (SUP_ZONE_OPPOSITE_ONLY), and hai cung tam hợp non-evaluation (alongside the wider tam phương tứ chính reading of ít được toại chí), replacing pre-adoption wording while keeping J2:703 fidelity, polarity, hygiene, and unresolved authentication/rights statuses intact.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6bec625b-a7f4-4b10-9d55-bff2bbf36bd0, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ.json at digest 265febc4c68202a0a9feed11b0f3ffd153fc55cc877a034e8cd4d9fd4051513b against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

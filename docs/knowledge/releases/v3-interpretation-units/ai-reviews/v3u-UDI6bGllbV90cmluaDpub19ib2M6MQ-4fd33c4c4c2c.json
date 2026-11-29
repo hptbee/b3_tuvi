@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "4fd33c4c4c2cff68f9b227f581abe559c19682645a832444249a03fd142bf05d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:718 clause 貪狼同欠力 (“Tham Lang đồng khiếm lực” -> thuộc hạ, người cộng sự hoặc bạn bè kém đắc lực). exclusionVi, sourceExplanationVi, and relationNoticeVi strictly separate J2:718's four-malefic tail (加羊陀火鈴不旺，會走) from J2:721 and J2:727-735 where Không Kiếp appear.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi abbreviates J2:721 with explicit ellipses (“Liêm Trinh đồng diệc thiểu ... gia Dương Đà Hỏa Linh Không Kiếp ...”) across the intervening truncated 紫微同之奴婢 span; the ellipses accurately signal omitted text while contrasting the 4-malefic vs 6-malefic tails.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(no_boc, liem_trinh) and same_palace(no_boc, [liem_trinh, tham_lang])) with no extra branch or brightness filter. exclusionVi matches all three AST arms (EX-1 4 malefics at no_boc vs PAIR_LEVEL; B3-ADJ-v1-016 opposite-palace 4 malefics UNRESOLVED vs HOST_ONLY; CO-1 supporting stars + Địa Không/Địa Kiếp UNRESOLVED from J2:727-735 and J2:721 vs REPORT_BOTH) and genuinely resolves V3-QA-12 by disclosing tam hợp non-evaluation at Nô Bộc alongside the wider tam phương tứ chính reading of J2:718, J2:721, and J2:727-735.",
+          "locator": "conditionVi; exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity of 貪狼同欠力 (“kém đắc lực”) and the adverse J2:718 tail (“gia Dương Đà Hỏa Linh bất vượng, hội tẩu”) are preserved intact without softening or euphemism per OD-INTERP-02.",
+          "locator": "paragraphs; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose and classical terms (đồng cung, khiếm lực, tứ sát, tam hợp, tam phương tứ chính) are accurate and free of Han characters or raw internal IDs; the phrase “bản kế nhiệm này” in sourceExplanationVi has a mildly editorial-meta register without exposing internal identifiers or gate status.",
+          "locator": "publicContent; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Open conventions EX-1 (PAIR_LEVEL), B3-ADJ-v1-016 (HOST_ONLY), and CO-1 (REPORT_BOTH), the 4-malefic vs 6-malefic textual boundary between J2:718 and J2:721/J2:727-735, tam hợp non-evaluation under MDC-P2SETS/1#P2-KIAN and #P2-SISHA, and parallel non-netted presentation with J2:721 are all transparently disclosed.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the adverse reading as traditional commentary rather than a deterministic personal outcome; relationNoticeVi cites “Liêm Trinh đồng diệc thiểu” (J2:721), whose peer unit P2:tham_lang:no_boc:1 is already approved and released.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Nô Bộc, Liêm Trinh J2:718, Tham Lang J2:721, and supporting stars J2:727-735). sourceDisclosureVi matches the canonical unverified-source sentence with no public rights wording; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-12, baseDigest f791aada9a00) of P2:liem_trinh:no_boc:1 at digest 4fd33c4c4c2c genuinely resolves V3-QA-12 by adding explicit tam hợp non-evaluation and wider tam phương tứ chính (J2:718, J2:721, J2:727-735) disclosures to exclusionVi under MDC-P2SETS/1#P2-KIAN and #P2-SISHA, while preserving the strict J2:718 four-malefic vs J2:721/J2:727-735 Không Kiếp boundary, unfavourable polarity, released-peer relation notice, and unresolved provenance/rights.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 4c130aa5-14ab-4f4b-8341-0980d9801f99, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ.json at digest 4fd33c4c4c2cff68f9b227f581abe559c19682645a832444249a03fd142bf05d against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

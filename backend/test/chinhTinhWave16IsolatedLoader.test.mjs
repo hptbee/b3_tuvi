@@ -56,10 +56,15 @@ test('Frozen predecessors and M3:menh:liem_trinh:09 keep 0/237 released digest d
     assert.equal(inv.revisions32Staged, false);
     assert.equal(V3_RECORD_IDS.includes(tokenOf('M3:menh:that_sat:19')), true);
     assert.deepEqual(handoff.isolatedModule.publicRouteImporters, []);
-    assert.equal(
-        fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json')),
-        false,
-    );
+    const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
+    const ts19Token = tokenOf('M3:menh:that_sat:19');
+    for (const f of fs.readdirSync(revDir).filter((n) => n.endsWith('.json'))) {
+        assert.equal(
+            fs.readFileSync(path.join(revDir, f), 'utf8').includes(ts19Token),
+            false,
+            `M3:menh:that_sat:19 must remain unstaged in ${f}`,
+        );
+    }
 });
 
 test('Isolated channel module does not import domainContracts/* or attestation/* (trust-roots isolation)', () => {

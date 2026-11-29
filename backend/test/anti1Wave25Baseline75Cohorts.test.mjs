@@ -61,7 +61,9 @@ describe('Anti 1 Wave 25 (B01-B10) — 75-Unit Baseline Cohorts & REVISIONS-34..
     assert.equal(doc.idCollisionAudit.stagedWorkstreamARevision33.overlapWith75BaselineCount, 0);
 
     const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
-    for (const n of [32, 33, 34, 35, 36, 37, 38]) {
+    assert.equal(fs.existsSync(path.join(revDir, 'REVISIONS-32.json')), true);
+    assert.equal(fs.existsSync(path.join(revDir, 'REVISIONS-33.json')), true);
+    for (const n of [34, 35, 36, 37, 38]) {
       assert.equal(fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), false);
     }
 

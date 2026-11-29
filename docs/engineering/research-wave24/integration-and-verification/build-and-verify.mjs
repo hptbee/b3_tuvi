@@ -93,7 +93,7 @@ export const EXPECTED_PINS = Object.freeze({
     d03ProofReceiptSha256: '189d324b79a1a9c7f3b56776b621fd85d5ff8cd8835b3ae2848dd595e2a72bb2',
     cohort1FormationsPackageSha256: '8ab829e533212fcf019e7585b2678088393e04907bf9a4f356eca0ab58b922f5',
     cohort2PhiTinhArtifactSha256: '659be1ef1929d04c5c91b399542457f915cbc0ed5b86edd3432b73d3f56adcd8',
-    cohort3SynthesisArtifactSha256: 'cb835730c1c9466a607e1c80211a72ede4f17ab91b14a3f09fa9ada8b40e6d4c',
+    cohort3SynthesisArtifactSha256: '9575f59d190059624dafa1a1c9b2af33de6f9c404f66756abd73fd659bea1cff',
     wanli1607PackageSha256: 'd66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1',
 });
 

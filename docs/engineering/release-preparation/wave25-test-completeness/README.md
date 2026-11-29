@@ -66,7 +66,7 @@
   - Docker builds remain **DEFERRED**; `deploy/backend.Dockerfile` and `.dockerignore` are untouched.
   - `test/starRuntimePackaging.test.mjs` stays registered in `unitTests` and retains its **2 known failing `deploy/backend.Dockerfile` V3 packaging checks** (`5/7` subtests pass, `2/7` fail).
 - **Known Registered Pre-Existing Blocked Suites (`74/74` newly registered pass post-`#1020`; `wave16CalendarAndRuntimeIntegration` fixed by `#1018`, `anti3Wave24IntegrationAndQa` fixed in baseline remediation, and the `5` `#1009` formation suites fixed by `#1020`):**
-  - `test/v3TrineDisclosure.test.mjs` (`unitTests`): fails `2/8` subtests (`REVISIONS-33` / tracked on open PR `#968`).
+  - `test/v3TrineDisclosure.test.mjs` (`unitTests`): resolved in PR `#968` (`9/9` subtests PASS after `V3-QA-11..26` / `REVISIONS-32..33`).
 - **Preserved Extended / Historical Research Suites (`102` suites):**
   - No historical test files were deleted. `21` pre-update/pre-fix snapshot suites (including Wave 24 `#999` `anti2Wave24Tier1AndDecisions.test.mjs` and `#1001` `anti2Wave24AdvancedEvidence.test.mjs`, plus pre-`#1009` `combo_22` bypass audit snapshots `anti2Wave25Anti3Validation.test.mjs` and `wave25Wave24IntegrationAudit.test.mjs`) and `9` PR-branch-scoped `origin/main...HEAD` diff-guard suites (including `#997` `anti2Wave24SupportingQuality.test.mjs` and `#1002` `anti2Wave24ArchivesAndReconciliation.test.mjs`) stay in `extended_research` rather than mandatory `runTests.mjs`.
 

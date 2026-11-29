@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpodXluaF9kZTox",
+  "reviewedDigest": "dedd210d2098f42411261de9307b344c8efdb4af26aa74455037eef7d9b6113c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:557 clause 天相同二人 (“Thiên Tướng đồng nhị nhân” -> có hai anh chị em). exclusionVi, sourceExplanationVi, and relationNoticeVi accurately cite the J2:557 brightness opener and Xương Khúc Tả Hữu limb, the J2:557 and J2:564 見羊陀火鈴空劫孤單 tails, the J2:564 reciprocal Thiên Tướng clause, and J2:568-574.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(huynh_de, vu_khuc) and same_palace(huynh_de, [vu_khuc, thien_tuong]), structurally Dần/Thân) with no added brightness or branch filter. exclusionVi matches all three AST arms (EX-1 / P2-KIAN six malefics at huynh_de vs PAIR_LEVEL; B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY; CO-1 supporting stars J2:568-574 UNRESOLVED vs REPORT_BOTH) and genuinely resolves V3-QA-14 by disclosing tam hợp non-evaluation at Huynh Đệ alongside the wider tam phương tứ chính adverse reading of J2:557 and J2:564.",
+          "locator": "conditionVi; exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral classical sibling-count polarity of 天相同二人 is preserved intact, while adverse wordings in J2:557 and J2:564 (“bất hợp”, “hãm cung gia sát chỉ nhất nhân”, “kiến Dương Đà Hỏa Linh Không Kiếp cô đơn”) are disclosed at full strength without softening per OD-INTERP-02.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology (đồng cung, miếu vượng, hãm cung, sát tinh, tam hợp, tam phương tứ chính) are accurate, natural, and free of Han characters, markup, or raw internal identifiers (CSI-, P2:, v3u-, filesystem paths).",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Open conventions EX-1 (PAIR_LEVEL), P2-KIAN, P2-KONG (naming KONG-B accurately without any erroneous Thiên Không gloss), B3-ADJ-v1-016 (HOST_ONLY), CO-1 (REPORT_BOTH), non-applied J2:557 brightness/supporting limbs, and tam hợp non-evaluation under MDC-P2SETS/1#P2-KIAN and #P2-SISHA are all disclosed neutrally.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi names option code KONG-B without glossing it in plain Vietnamese (Tuần Không / Triệt Lộ Không Vong), and relationNoticeVi cites the agreeing reciprocal J2:564 phrase (“Vũ Khúc đồng nhị nhân”) from the unit's bound J2-564 sourceRef while a standalone Thiên Tướng + Vũ Khúc pair unit in Huynh Đệ is not yet separately released.",
+          "locator": "publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the two-sibling figure as a traditional classical statement on Huynh Đệ rather than a deterministic assertion about actual sibling count; no unsupported claims or reader-addressed predictions appear.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Huynh Đệ, Vũ Khúc J2:557, Thiên Tướng J2:564, and J2:568-574). sourceDisclosureVi matches the canonical unverified-source sentence verbatim with no public rights claims; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-14, baseDigest 029b6cca9a10) of P2:vu_khuc:huynh_de:1 at digest dedd210d2098 genuinely resolves V3-QA-14 by appending explicit tam hợp non-evaluation and full-strength J2:557/J2:564 tam phương tứ chính (“kiến Dương Đà Hỏa Linh Không Kiếp cô đơn”) disclosures to exclusionVi under MDC-P2SETS/1#P2-KIAN, #P2-KONG, and #P2-SISHA, while preserving source fidelity, neutral polarity, accurate P2-KONG / KONG-B disclosure, Rule G framing, and unresolved provenance/rights.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 4c130aa5-14ab-4f4b-8341-0980d9801f99, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpodXluaF9kZTox.json at digest dedd210d2098f42411261de9307b344c8efdb4af26aa74455037eef7d9b6113c against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

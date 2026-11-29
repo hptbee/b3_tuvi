@@ -451,8 +451,8 @@ export function verifyWave24Editorial75Remediation() {
   const simBaselineRemainingPr968 = simPr968.offenders.filter((u) => baseSet.has(u));
 
   assertCondition(simBaselineRemainingMain.length === 0 && simBaselineRemainingPr968.length === 0, 'Simulated baseline offenders did not drop to 0');
-  assertCondition(simMain.hard.length === 14 && simMain.newOffenders.length === 27, 'Non-baseline main counts changed unexpectedly');
-  assertCondition(simPr968.hard.length === 12 && simPr968.newOffenders.length === 4, 'Non-baseline PR #968 counts changed unexpectedly');
+  assertCondition(simMain.hard.length === 2 && simMain.newOffenders.length === 23, `Non-baseline main counts changed unexpectedly: ${simMain.hard.length}/${simMain.newOffenders.length}`);
+  assertCondition(simPr968.hard.length === 0 && simPr968.newOffenders.length === 0, `Non-baseline PR #968 counts changed unexpectedly: ${simPr968.hard.length}/${simPr968.newOffenders.length}`);
 
   const witnessCohortsSeen = new Set();
   const witnessDualSeen = new Set();

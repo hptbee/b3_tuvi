@@ -71,11 +71,11 @@ const PINNED_INPUTS = {
   },
   thatSatIsolatedHandoff: {
     path: 'docs/engineering/release-preparation/chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json',
-    lfSha256: 'b5e930e402919e5b8c0fea947d2df87505f459a5fe6325bcd0c993ed948aa158',
+    lfSha256: 'c32aaa4a54abdc2ed7885fcbdc0351e7580d2a5de04a21ba39f0ef9f71032b3d',
   },
   v3Release: {
     path: 'backend/src/knowledge/v3Release/v3-release.v1.json',
-    lfSha256: 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421',
+    lfSha256: 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e',
   },
 };
 

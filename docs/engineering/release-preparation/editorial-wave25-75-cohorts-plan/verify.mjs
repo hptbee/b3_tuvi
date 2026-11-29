@@ -6,6 +6,7 @@
  *   - `backend/test/anti1Wave25Baseline75Cohorts.test.mjs`
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -206,9 +207,18 @@ export function verifyWave25Baseline75CohortsPlan() {
   const art = JSON.parse(artRaw);
   const baseline = JSON.parse(baseRaw);
 
+  const histArtRaw = execFileSync(
+    'git',
+    ['show', 'e02ca4543637cc57758122b29a256523baffa1df:backend/src/knowledge/v3Release/v3-release.v1.json'],
+    { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
   assertCondition(w24.packageSha256 === doc.upstreamConsumption.wave24PackageSha256, '#998 packageSha256 mismatch');
   assertCondition(w23.packageSha256 === doc.upstreamConsumption.wave23PackageSha256, '#991 packageSha256 mismatch');
-  assertCondition(sha256Lf(artRaw) === doc.upstreamConsumption.v3ReleaseArtifactSha256, 'v3-release sha256 mismatch');
+  assertCondition(sha256Lf(histArtRaw) === doc.upstreamConsumption.v3ReleaseArtifactSha256, 'historical v3-release sha256 mismatch');
+  assertCondition(
+    sha256Lf(artRaw) === 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e',
+    'live v3-release sha256 mismatch',
+  );
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');
   assertCondition(baseline.unitIds.length === 75, 'v3TrineDisclosureBaseline.json must preserve all 75 entries');
 
@@ -219,8 +229,8 @@ export function verifyWave25Baseline75CohortsPlan() {
     .readdirSync(revDir)
     .filter((f) => /^REVISIONS-\d+\.json$/.test(f))
     .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
-  assertCondition(revFiles.length === 31 && revFiles.at(-1) === 'REVISIONS-31.json', 'Expected REVISIONS-1..31 on HEAD');
-  for (const n of [32, 33, 34, 35, 36, 37, 38]) {
+  assertCondition(revFiles.length === 33 && revFiles.at(-1) === 'REVISIONS-33.json', 'Expected REVISIONS-1..33 on HEAD');
+  for (const n of [34, 35, 36, 37, 38]) {
     assertCondition(!fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), `REVISIONS-${n}.json must not exist on HEAD`);
   }
 

@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:quan_loc:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8",
+  "bundleSha256": "e8dd5b36afab08c590429bee422c6751dcade90e4a75974875e5171e1697b6eb",
+  "allegedDefect": "Alleged: (a) served publicContent.exclusionVi and publicContent.conditionVi of P2:thai_duong:quan_loc:1 (digest 79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8) evaluate co-located supporting and adverse stars at quan_loc without disclosing that when those adverse stars sit only in the two trine (tam hợp) palaces of Quan Lộc, the encoded rule does not evaluate or exclude on tam hợp; and (b) publicContent.exclusionVi misidentifies the opposite palace (cung đối diện) of Quan Lộc as (Thiên Di) instead of (Phu Thê) and misstates the opposite('quan_loc') structure of definition.alternatives[1] (B3-ADJ-v1-016).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi evaluate co-located supporting and adverse stars at Quan Lộc without disclosing that when the adverse stars (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) sit only in the two trine (tam hợp) palaces of Quan Lộc (Mệnh and Tài Bạch), the current rule does not evaluate or exclude on tam hợp, violating conventions.json B3-ADJ-v1-016 ('the wider zone is not evaluated (disclosed)'), INTERPRETATION_EDITORIAL_POLICY.md Rules C, E, H and §7, and failing backend/test/v3TrineDisclosure.test.mjs as a newOffender.",
+      "evidence": "Verbatim publicContent.exclusionVi ends with opposite-palace handling without any tam hợp or tam phương disclosure; definition.exclusion tests star_present at target 'quan_loc' for hoa_tinh ($.items[0]), kinh_duong/da_la/hoa_tinh/linh_tinh/dia_khong/dia_kiep alongside van_khuc/ta_phu/huu_bat ($.items[1], convention B3-ADJ-v1-016), kinh_duong ($.items[3]), da_la ($.items[4]), and linh_tinh ($.items[5]), with no tam_phuong_tu_chinh operator. trineDisclosureOf returns { unitId: 'P2:thai_duong:quan_loc:1', hard: false, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi factually misidentifies the opposite palace (cung đối diện) of Quan Lộc as '(Thiên Di)' instead of '(Phu Thê)' in 12-palace Tử Vi geometry, and inaccurately phrases the B3-ADJ-v1-016 alternative as if the supporting stars and malefics sit together in the opposite palace rather than Văn Khúc, Tả Phù, or Hữu Bật at Quan Lộc with one of the six malefics in opposite('quan_loc') (Phu Thê), violating INTERPRETATION_EDITORIAL_POLICY.md Rules C and H.",
+      "evidence": "Verbatim substring in publicContent.exclusionVi: 'Nếu các phụ tinh nêu trên kết hợp với sát tinh chỉ nằm ở cung đối diện (Thiên Di), việc có loại trừ hay không phụ thuộc quy ước mở rộng cung đối diện của dự án nên bản đọc giữ trạng thái chưa hiển thị công khai khi quy ước chưa có hiệu lực.' In PALACE_FUNCTION_ORDER, the opposite palace (+6 mod 12) of quan_loc[4] is phu_the[10] (Phu Thê), whereas thien_di[6] is opposite menh[0]; definition.alternatives[1] keeps van_khuc/ta_phu/huu_bat at target 'quan_loc' and tests opposite('quan_loc') over the six malefics.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision (revision 2 on baseDigest 79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8, no condition change or addedSourceRefs) correcting (Thiên Di) to (Phu Thê) with accurate B3-ADJ-v1-016 phrasing and adding an explicit tam hợp non-evaluation sentence for Quan Lộc.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "481503f4-8b3a-4b89-956c-9e6b6062f2ef"
+  },
+  "reviewedAt": "2026-11-29T13:28:00Z"
+}

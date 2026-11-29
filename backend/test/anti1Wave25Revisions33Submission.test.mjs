@@ -96,17 +96,18 @@ describe('Anti 1 Wave 25 (A01-A10) — PR #968 Forensics & REVISIONS-33 Governed
       const text = await res.text();
       assert.doesNotMatch(text, FORBIDDEN_PUBLIC_TOKENS);
       for (const s of withheldTexts) assert.equal(text.includes(s), false, 'must not leak withheld unit text');
-      for (const u of unstagedTrineNotices) assert.equal(text.includes(u), false, 'must not leak unstaged REVISIONS-33 text');
       return { res, dto: JSON.parse(text) };
     };
 
-    // Positive control: serves committed authorized base reading (not unstaged REVISIONS-33 prose)
+    // Positive control: serves committed authorized REVISIONS-32 reading (including corrected Phu Thê opposite-palace disclosure)
     const { res: posRes, dto: posDto } = await post(posWitness, { starId: 'thai_duong', palaceId: 'quan_loc' });
     assert.equal(posRes.status, 200);
     assert.equal(posDto.availability, 'released');
     assert.equal(posDto.interpretations.length, 1);
     assert.equal(posDto.interpretations[0].exclusionVi, tdRec.publicContent.exclusionVi);
-    assert.notEqual(posDto.interpretations[0].exclusionVi, w23.workstreamA07StagedRemediations.records[0].proposedExclusionVi);
+    assert.equal(posDto.interpretations[0].exclusionVi.includes('tam hợp'), true);
+    assert.equal(posDto.interpretations[0].exclusionVi.includes('(Phu Thê)'), true);
+    assert.notEqual(posDto.interpretations[0].exclusionVi, unstagedTrineNotices[0]);
 
     // Negative & withheld controls: serve nothing
     const { res: negRes, dto: negDto } = await post(negWitness, { starId: 'thai_duong', palaceId: 'quan_loc' });

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ",
+  "reviewedDigest": "32c9377dd7ff9d96d8659de5eff220d53437c7cd7b792a58aa825e12ca320209",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:46Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:567 clause 紫微同二人 (“Tử Vi đồng nhị nhân” -> có hai anh chị em). exclusionVi, sourceExplanationVi, and relationNoticeVi accurately cite the J2:567 opener and Xương Khúc Tả Hữu limb, the J2:567 and J2:554 six-malefic tails, the J2:554 reciprocal Tử Vi clause, and J2:568-574.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(huynh_de, pha_quan) and same_palace(huynh_de, [pha_quan, tu_vi]), structurally Sửu/Mùi). exclusionVi matches all three encoded AST arms (EX-1 six malefics at huynh_de vs PAIR_LEVEL; B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY; CO-1 supporting stars J2:568-574 UNRESOLVED vs REPORT_BOTH) and resolves the V3-QA-13 trine omission by adding tam hợp non-evaluation and J2:567/J2:554 tam phương tứ chính disclosures.",
+          "locator": "conditionVi; exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral classical sibling-count polarity of 紫微同二人 is preserved without distortion, and full-strength adverse wordings from J2:567 (“cô đơn”, “hãm địa gia sát cô đơn”) and J2:554 (“khắc hại hữu tắc khiếm hòa”) are kept intact without softening.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; cautionVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese grammar and Sino-Vietnamese terminology are natural and free of Han characters, markup, or raw internal identifiers (CSI-, P2:, v3u-, filesystem paths).",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.exclusionVi misstates the KONG-B alternative under servedUnder MDC-P2SETS/1#P2-KONG (DECISION-RECORD:P2-SETS) as “công bố phương án KONG-B mở khả năng gộp Thiên Không”. Under the authoritative P2_DECISION_CONTRACT_SETS.md (Statement S6 P2-KONG) and RECOMMENDED_DECISIONS.md (“the Tuần/Triệt alternative (KONG-B) is disclosed”), KONG-B is specifically the Tuần/Triệt (Tuần Không / Triệt Lộ Không Vong) alternative for 空亡, whereas Thiên Không belongs to a separate hypothesis (D-04 Option C from J2:92). Serving this erroneous Thiên Không gloss in public prose contradicts the cited P2-SETS decision contract.",
+          "locator": "publicContent.exclusionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "relationNoticeVi quotes the reciprocal J2:554 clause (“Phá Quân đồng diệc hữu tam nhân, hoặc các bào sinh”, a reciprocal count difference under RC-B / CSI-D-022) from the bound J2-554 sourceRef without noting that the corresponding Tử Vi + Phá Quân pair unit in Huynh Đệ is not yet separately released (cf. servingRules[2]).",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the sibling count as a traditional classical statement rather than a deterministic factual guarantee about the reader's family; no unsupported personal predictions appear beyond the KONG-B contract misstatement flagged under disputes_and_gaps.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Huynh Đệ, Phá Quân J2:567, Tử Vi J2:554, and J2:568-574). sourceDisclosureVi carries the canonical unverified-source sentence verbatim with no public rights claims; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected under disputes_and_gaps (MEDIUM). Although post-release revision 1 (V3-QA-13) adds the required tam hợp non-evaluation and J2:567/J2:554 tam phương tứ chính disclosures to exclusionVi, publicContent.exclusionVi retains an inaccurate description of KONG-B under MDC-P2SETS/1#P2-KONG (“công bố phương án KONG-B mở khả năng gộp Thiên Không”): in P2_DECISION_CONTRACT_SETS.md S6 and RECOMMENDED_DECISIONS.md, KONG-B is the Tuần/Triệt (Tuần Không / Triệt Lộ Không Vong) alternative for 空亡, not Thiên Không. Revise exclusionVi to describe KONG-B accurately as the Tuần/Triệt alternative or name KONG-B without the erroneous Thiên Không gloss.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 4c130aa5-14ab-4f4b-8341-0980d9801f99, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ.json at digest 32c9377dd7ff9d96d8659de5eff220d53437c7cd7b792a58aa825e12ca320209 against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

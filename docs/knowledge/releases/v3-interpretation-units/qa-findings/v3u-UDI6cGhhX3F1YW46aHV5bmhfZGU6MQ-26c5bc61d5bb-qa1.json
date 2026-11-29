@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:pha_quan:huynh_de:1",
+  "starId": "v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ",
+  "reviewedDigest": "26c5bc61d5bbcf7c53979224c3271cbfe241041303adebb834b266b85f696889",
+  "bundleSha256": "eca1389ecf68f5afa75d7ee720e5382f3114686078990b4671a2e97f236e22e2",
+  "allegedDefect": "Alleged: served publicContent.exclusionVi and publicContent.conditionVi of P2:pha_quan:huynh_de:1 (digest 26c5bc61d5bbcf7c53979224c3271cbfe241041303adebb834b266b85f696889, served under MDC-P2SETS/1#P2-KONG and MDC-P2SETS/1#P2-SISHA) evaluate the six malefics at huynh_de and disclose opposite-palace handling, but omit any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp non-evaluation disclosure even though P2:pha_quan:huynh_de:1 is served under MDC-P2SETS/1#P2-SISHA and tests the six malefics by host presence at huynh_de with no trine operator, violating P2_DECISION_CONTRACT_SETS.md S2, conventions.json B3-ADJ-v1-016, INTERPRETATION_EDITORIAL_POLICY.md Rules C, E, H and §7, and failing backend/test/v3TrineDisclosure.test.mjs as a hard failure.",
+      "evidence": "editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']. definition.exclusion tests star_present at 'huynh_de' over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep ($.items[0], J2:567 and J2:554) and opposite('huynh_de') ($.items[1]), with no tam_phuong_tu_chinh operator. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:pha_quan:huynh_de:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation sentence to editorial.exclusionVi for Huynh Đệ and noting the wider tam phương tứ chính reading of J2:567 and J2:554.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "481503f4-8b3a-4b89-956c-9e6b6062f2ef"
+  },
+  "reviewedAt": "2026-11-29T13:28:00Z"
+}

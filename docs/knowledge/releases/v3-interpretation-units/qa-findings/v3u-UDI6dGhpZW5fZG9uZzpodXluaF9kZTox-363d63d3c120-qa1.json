@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_dong:huynh_de:1",
+  "starId": "v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox",
+  "reviewedDigest": "363d63d3c1209b5e8b47ae1f08eaedb820a2ab10758258de208288d8dcc8e84e",
+  "bundleSha256": "476dfa6f1c23d8167f5546188938ace008545b223b9cda6f08341843706fb887",
+  "allegedDefect": "Alleged: P2:thien_dong:huynh_de:1 (digest 363d63d3c1209b5e8b47ae1f08eaedb820a2ab10758258de208288d8dcc8e84e, served under MDC-P2SETS/1#P2-KIAN and #P2-SISHA) evaluates same-palace adverse stars at huynh_de and discloses opposite-palace handling in publicContent.exclusionVi, but omits any tam hợp non-evaluation disclosure (and carries a Sino-Vietnamese typo in detailVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation disclosure for a P2 palace unit served under MDC-P2SETS/1#P2-KIAN and MDC-P2SETS/1#P2-SISHA whose definition.exclusion tests the six adverse stars by star_present at huynh_de with no tam_phuong_tu_chinh operator, violating MDC-P2SETS/1, INTERPRETATION_EDITORIAL_POLICY.md Rules C, D, E, and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion tests star_present at 'huynh_de' over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep ($.items[0], J2:558 and J2:565) and opposite('huynh_de') ($.items[1]), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:thien_dong:huynh_de:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.sourceExplanationVi (backed by editorialDefinition.editorial.detailVi) transliterates J2:565 陷宮全無 as 'hanh cung toàn vô' instead of 'hãm cung toàn vô'.",
+      "evidence": "Verbatim substring in publicContent.sourceExplanationVi: 'và vế “hanh cung toàn vô” của mục Thiên Lương (J2:565)', whereas J2:565 reads '天梁廟旺二人和順，或多不同胞且不和，陷宮全無'.",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation clause to editorial.exclusionVi for J2:558 and J2:565 and correcting 'hanh cung toàn vô' to 'hãm cung toàn vô' in editorial.detailVi.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "87f9a7bc-8865-4d19-a90c-2e67f2c66144"
+  },
+  "reviewedAt": "2026-11-29T13:25:00Z"
+}

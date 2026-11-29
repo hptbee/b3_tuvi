@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thien_luong:phu_mau:1",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox",
+  "reviewedDigest": "ec83b1ee8f744f1770c54614e1f3e759fa57a191f51f484ea444e2f6a347a685",
+  "bundleSha256": "7a068088010b5a1d70590384af6b176e992fafb12dfae0830feca2698d9aa5e6",
+  "allegedDefect": "Alleged: P2:thien_luong:phu_mau:1 (digest ec83b1ee8f744f1770c54614e1f3e759fa57a191f51f484ea444e2f6a347a685, served under MDC-P2SETS/1#P2-SHA and #P2-SISHA) tests the six malefics by host presence at phu_mau with no trine operator, discloses opposite-palace handling, and omits any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any disclosure that the two tam hợp palaces of phu_mau are not evaluated for the six malefics, violating MDC-P2SETS/1#P2-SISHA and #P2-SHA, convention B3-ADJ-v1-016, INTERPRETATION_EDITORIAL_POLICY.md Rules C, E, and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion tests star_present at 'phu_mau' over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep ($.items[0], J2:821, J2:832, J2:833) and opposite('phu_mau') ($.items[1]), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SHA', 'MDC-P2SETS/1#P2-SISHA']. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:thien_luong:phu_mau:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation clause to editorial.exclusionVi for Phụ Mẫu and noting the wider tam phương tứ chính reading of J2:821, J2:832, and J2:833.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b9360b14-1b62-4333-ac02-924cb055fea4"
+  },
+  "reviewedAt": "2026-11-29T13:35:00Z"
+}

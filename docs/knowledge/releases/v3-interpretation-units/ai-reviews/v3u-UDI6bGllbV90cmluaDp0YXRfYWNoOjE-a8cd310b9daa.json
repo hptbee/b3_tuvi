@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE",
+  "reviewedDigest": "a8cd310b9daa2002b6993b1606ee50ec36914c08af2eb471368d8db6eebb8ea9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:55:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and renders J2:670 clause 遇貪狼同，陷地眼疾災多 ('ngộ Tham Lang đồng, hãm địa nhãn tật tai đa' -> dễ có tật ở mắt và nhiều tai ách). sourceExplanationVi, exclusionVi, and relationNoticeVi accurately cite the sibling J2:670 clauses ('cưỡng bảo tai sang yêu túc chi tật', 'nhập miếu gia cát hòa bình', 'Thất Sát Phá Quân Thiên Phủ đồng tai thiểu'), confirm against J2:664-686 that Tật Ách has no standalone Tham Lang entry, and cite the exact eight supporting stars in J2:678-685 (with Kình Dương, Đà La, and Linh Tinh specifically at J2:683-685).",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(tat_ach, liem_trinh), same_palace(tat_ach, [liem_trinh, tham_lang]), and brightness(tat_ach, liem_trinh, ['H'])), verified against Juan 2 W2 J2:223/J2:219 (巳亥宮陷地, with zero nhàn cung entry in J2:57-60) at shared branches Tị/Hợi [6, 12], while keeping Tân Biên UI display brightness separate per MDC-P2BR/1#P2-BR (BR-ATTRIBUTION/1). exclusionVi matches CO-1 UNRESOLVED vs REPORT_BOTH across the exact eight Tật Ách supporting stars (van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, kinh_duong, da_la, linh_tinh) at tat_ach, and cleanly resolves both findings of V3-QA-22 by disclosing that opposite-palace presence is not automatically excluded under CO-1 (host-only scope, keeping opposite-palace expansion as a separate reference note) and that presence only in the two tam hợp palaces of Tật Ách is not evaluated and does not exclude the base clause (noting J2:683-685 under a wider tam phương tứ chính view).",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Adverse health and calamity polarity of 陷地眼疾災多 ('nhãn tật tai đa' / 'dễ có tật ở mắt và nhiều tai ách') and the J2:670 opener ('cưỡng bảo tai sang yêu túc chi tật') is preserved intact without euphemism or suppression per OD-INTERP-02.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and classical Sino-Vietnamese terms (Tật Ách, đồng cung, hãm địa, nhãn tật tai đa, cưỡng bảo tai sang yêu túc chi tật, nhập miếu, chính cung, cung đối diện, đối cung, tam hợp, tam phương tứ chính) are natural and accurate, with zero Han characters, zero raw internal IDs, and zero markup or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses Juan 2 vs Tân Biên brightness separation under MDC-P2BR/1#P2-BR, CO-1 host-palace UNRESOLVED vs REPORT_BOTH across J2:678-685, the newly added opposite-palace and tam hợp non-evaluation boundaries with J2:683-685 tam phương tứ chính cross-reference (resolving V3-QA-22), the absence of a standalone Tham Lang entry in Tật Ách, and the separate Thất Sát dispute between J2:670 and J2:676 without quoting unreleased peer text or exposing raw dispute IDs.",
+          "locator": "conditionVi; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "sourceExplanationVi groups the unconditioned J2:670 opener ('cưỡng bảo tai sang yêu túc chi tật') with conditioned sibling limbs under 'thuộc những điều kiện khác' without naming the open entry-opener convention explicitly, while cautionVi clarifies that this clause does not erase other readings on the chart.",
+          "locator": "publicContent.sourceExplanationVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi strictly satisfies Rule G and OD-INTERP-01/02: frames eye-ailment and calamity imagery as a traditional tendency rather than a medical diagnosis or deterministic health prediction, directs health concerns to medical professionals, and preserves other chart readings.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Tật Ách, Liêm Trinh J2:670, supporting stars J2:678-685, and Juan 2 brightness table), revision 1 properly binds post-release QA finding V3-QA-22 on baseDigest 64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03, sourceDisclosureVi carries the exact canonical unverified-source disclosure, no public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; editorialDefinition.revision"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (V3-QA-22, baseDigest 64cdbdbc432f) of P2:liem_trinh:tat_ach:1 at digest a8cd310b9daa cleanly resolves both confirmed findings by adding the missing opposite-palace CO-1 scope boundary and tam hợp non-evaluation disclosure (referencing J2:683-685) to exclusionVi while preserving full adverse polarity, MDC-P2BR/1#P2-BR brightness attribution separation, strict medical non-diagnosis framing, and unresolved provenance/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 7cfc05f9-4bb7-4b24-9db0-1cae1de8c434, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE.json at digest a8cd310b9daa2002b6993b1606ee50ec36914c08af2eb471368d8db6eebb8ea9 against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

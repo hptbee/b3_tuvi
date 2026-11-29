@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ",
+  "reviewedDigest": "dd4bf8f90d38f699b051430a29a55da38df955da4ee928896e9e740f8b658ced",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:07Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:615 clause 天機同二人 ('Thiên Cơ đồng nhị nhân': Thái Âm co-hosted with Thiên Cơ in Tử Tức indicates two children) without inventing claims, and exclusionVi, sourceExplanationVi, and attributionVi align with J2:601, J2:607, J2:614-615, and J2:623-630 (the incomplete J2:604 luminary rendering in relationNoticeVi is evaluated under polarity_preservation and vietnamese_accuracy).",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present thai_am and same_palace [thai_am, thien_co] at tu_tuc; branches [3, 9] Dần/Thân) with no added brightness or branch leaf. exclusionVi matches all three encoded exclusion arms (EX-1 six-malefic host presence from J2:615 and J2:607 under P2-SISHA and P2-KONG; B3-ADJ-v1-016 opposite-palace UNRESOLVED gate; CO-1 supporting stars van_xuong, van_khuc, ta_phu, huu_bat, loc_ton from J2:623-630) and resolves V3-QA-17 by adding explicit tam hợp non-evaluation and J2:615/J2:607 tam phương tứ chính disclosures.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under servedUnder decision MDC-P2SETS/1#P2-J2-604 (S8: H5-A modified) and OD-INTERP-02, the J2:604 luminary arm (日生最怕太陰臨，夜生最怕太陽照，此星若在兒女宮方恐無兒) attaches directly to tu_tuc:thai_am by occupancy and must preserve both the adverse fertility outcome 恐無兒 ('sao ấy nếu ở cung con cái thì e không có con') and the source's strength contrast between 必然 ('tất nhiên / tất yếu') in predicate 1 and 恐 ('e / khủng') in predicate 2. In publicContent.relationNoticeVi, after rendering predicate 1 ('tất yếu tuyệt tự, không có con nối dõi'), the text cites only the condition fragment 'nhật sinh tối phạ Thái Âm lâm' and completely omits the adverse fertility verdict 此星若在兒女宮方恐無兒 ('e không có con') as well as the 必然 vs 恐 strength contrast (cf. J2_604_NOTICE.text and released peer P2:thien_co:tu_tuc:7).",
+          "locator": "publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "In publicContent.relationNoticeVi, the closing J2:604 sentence refers to 'phạm vi của chữ “chiếu” và sao mà chữ “thử tinh” chỉ tới', but because the second half of J2:604 (夜生最怕太陽照，此星若在兒女宮方恐無兒) was omitted before it, neither 'chiếu' nor 'thử tinh' appears anywhere earlier in relationNoticeVi or publicContent, leaving dangling references to unquoted words; in addition, 'nhật sinh tối phạ Thái Âm lâm' is left in Sino-Vietnamese without plain-Vietnamese translation ('sinh ban ngày sợ nhất Thái Âm lâm').",
+          "locator": "publicContent.relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi retain compact project convention and line labels (EX-1, P2-KONG, KONG-B, CO-1, J2:601, J2:604, J2:607, J2:614-615, J2:623-630); plain-Vietnamese phrasing without shorthand codes would read slightly more naturally.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Discloses the open EX-1, B3-ADJ-v1-016, CO-1, P2-KONG/KONG-B, and tam hợp / tam phương tứ chính alternatives, the non-applied J2:614-615 brightness clauses, the unresolved operands in J2:601 and J2:604, and the released reciprocal J2:607 Thiên Cơ reading ('Thái Âm đồng nhị tam nhân') without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi frame both the main clause and the J2:601/J2:604 companion warnings as traditional classical statements rather than deterministic fertility predictions about the reader; no unsupported or scientific claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Tử Tức, J2:601, J2:604, J2:614-615, J2:607, J2:623-630); sourceDisclosureVi carries the canonical unverified-transcription notice with no public rights wording; unresolved.sourceAuthentication and unresolved.rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. While post-release revision 1 (V3-QA-17, baseDigest a05b1838d62b) resolves the tam hợp non-evaluation disclosure in exclusionVi, independent review of publicContent.relationNoticeVi against J2:604, MDC-P2SETS/1#P2-J2-604, and OD-INTERP-02 found two MEDIUM defects inherited from the base text: (1) polarity_preservation FAIL — for cell tu_tuc:thai_am where the J2:604 luminary arm attaches by occupancy, relationNoticeVi cites only 'nhật sinh tối phạ Thái Âm lâm' and omits the adverse fertility verdict 此星若在兒女宮方恐無兒 ('sao ấy nếu ở cung con cái thì e không có con') as well as the required strength contrast between 必然 ('tất yếu') and 恐 ('e'); (2) vietnamese_accuracy FAIL — omitting 夜生最怕太陽照，此星若在兒女宮方恐無兒 leaves 'phạm vi của chữ “chiếu” và sao mà chữ “thử tinh” chỉ tới' in the next sentence as dangling references to unquoted terms and leaves 'nhật sinh tối phạ Thái Âm lâm' untranslated.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6ea3b606-97ad-41c6-98bf-fe129593d490, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ.json at digest dd4bf8f90d38f699b051430a29a55da38df955da4ee928896e9e740f8b658ced against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

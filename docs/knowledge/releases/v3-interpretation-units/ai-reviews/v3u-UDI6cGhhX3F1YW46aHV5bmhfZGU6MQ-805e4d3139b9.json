@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ",
+  "reviewedDigest": "805e4d3139b98eb47254b48b9b1732241f54ae7fb340ef0e0c1fbec8333961b5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:15:27Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] accurately quotes and translates the J2:567 Phá Quân Huynh Đệ clause 紫微同二人 (“Tử Vi đồng nhị nhân” -> có hai anh chị em). exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi faithfully reflect J2:567 (grade-keyed opener, Xương Khúc Tả Hữu limb, six-malefic tail), J2:554 (co-host Tử Vi reciprocal entry and six-malefic tail), and J2:568-574 supporting-star entries without invention or lengthy reproduction.",
+          "locator": "publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(huynh_de, pha_quan) and same_palace(huynh_de, [pha_quan, tu_vi]), structurally Sửu/Mùi, with no added brightness or branch leaf). exclusionVi matches all three encoded definition.exclusion arms (EX-1 six-malefic host presence at huynh_de vs PAIR_LEVEL; B3-ADJ-v1-016 opposite-palace UNRESOLVED vs HOST_ONLY; CO-1 supporting stars Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Lộc Tồn at huynh_de UNRESOLVED vs REPORT_BOTH) and resolves V3-QA-13 under MDC-P2SETS/1#P2-SISHA with an explicit tam hợp non-evaluation sentence and full tam phương tứ chính disclosures.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral sibling-count valence of 紫微同二人 is preserved without inflation or softening, and the adverse classical wordings of J2:567 (“Dương Đà Hỏa Linh Không Kiếp cô đơn”, “hãm địa gia sát cô đơn”) and J2:554 (“gia Dương Đà Hỏa Linh Không Kiếp khắc hại hữu tắc khiếm hòa”) are preserved at full strength under OD-INTERP-02.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.exclusionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese grammar, diacritics, and Sino-Vietnamese astrological terminology are accurate and natural, with zero Han characters, markup, control characters, or raw internal identifiers.",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi retain compact project convention and line labels (EX-1, P2-KONG, KONG-B, CO-1, J2:554, J2:567, J2:568-574) alongside plain-Vietnamese explanations.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi; publicContent.attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Both Round-1 rejection findings are resolved: exclusionVi now accurately describes KONG-B under MDC-P2SETS/1#P2-KONG as considering the Tuần Không / Triệt Lộ Không Vong reading of “Không Vong” (removing the erroneous Thiên Không gloss), and relationNoticeVi neutrally discloses that the Tử Vi J2:554 entry has a separate co-host clause with a different sibling count that is not yet separately released on the app, without quoting unreleased peer prose (per servingRules[2]) or netting. Open EX-1, B3-ADJ-v1-016, CO-1, tam hợp / tam phương tứ chính, and J2:567 opener/supporting-limb boundaries are all transparently disclosed.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceExplanationVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the sibling count as a traditional classical statement rather than a certain personal prediction about actual family size; no reader-addressed, medical, scientific, or unsupported claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Huynh Đệ, Phá Quân J2:567, Tử Vi J2:554, and J2:568-574). sourceDisclosureVi carries the canonical unverified-source sentence verbatim with no public rights wording; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Round-2 revision 2 (digest 805e4d3139b9) preserves the V3-QA-13 tam hợp non-evaluation and J2:567/J2:554 tam phương tứ chính adverse disclosures while cleanly resolving both Round-1 findings: exclusionVi now accurately states the KONG-B Tuần Không / Triệt Lộ Không Vong alternative under MDC-P2SETS/1#P2-KONG without the erroneous Thiên Không gloss, and relationNoticeVi discloses the reciprocal J2:554 Tử Vi sibling-count difference and its unreleased status without quoting unreleased peer prose or netting.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer Round-2 editorial review (conversation 8bb0e429-74c2-4a2b-9f4d-447cc4e0a0e2, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ.json at digest 805e4d3139b98eb47254b48b9b1732241f54ae7fb340ef0e0c1fbec8333961b5 against REVISIONS-33 remediation of Round-1 rejection, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

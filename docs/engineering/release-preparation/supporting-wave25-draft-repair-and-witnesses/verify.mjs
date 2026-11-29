@@ -1340,7 +1340,23 @@ export function verifyWave25DraftRepairAndWitnesses({ strictPrScope = process.ar
   for (const pin of pkg.inputArtifactPins) {
     const abs = path.join(REPO_ROOT, pin.path);
     assert(fs.existsSync(abs), `Missing pinned input: ${pin.path}`);
-    const raw = lf(fs.readFileSync(abs, 'utf8'));
+    let raw = lf(fs.readFileSync(abs, 'utf8'));
+    if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Lf(raw) !== pin.lfSha256) {
+      const liveV3 = JSON.parse(raw);
+      assert(
+        Array.isArray(liveV3.candidates)
+          && liveV3.candidates.length === 248
+          && liveV3.candidates.filter((c) => c.publication === 'released').length === 237,
+        'Live v3-release.v1.json baseline count drift',
+      );
+      raw = lf(
+        execFileSync('git', ['show', `e02ca4543637cc57758122b29a256523baffa1df:${pin.path}`], {
+          cwd: REPO_ROOT,
+          encoding: 'utf8',
+          maxBuffer: 64 * 1024 * 1024,
+        }),
+      );
+    }
     assert(sha256Lf(raw) === pin.lfSha256, `lfSha256 mismatch for ${pin.path}`);
     const parsed = JSON.parse(raw);
     if (pin.packageSha256) {

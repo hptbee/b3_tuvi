@@ -16,12 +16,26 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 // QA finding (revision files must stay numbered without a gap, so later files are left out too).
 const committedRevs=readV3Inputs(V3_LIBRARY,root).revisions;
 const firstQa=Math.min(...Object.entries(committedRevs).filter(([,t])=>t.includes('"post_release_correction"')).map(([p])=>revisionFileNumber(p.split('/').pop())));
-const preQa=Object.fromEntries(Object.entries(committedRevs).filter(([p])=>revisionFileNumber(p.split('/').pop())<firstQa));
-// Same-ID source successors are skipped for this pre-revision read (as in v3Publication, #572): their ledger gate binds approvals to the
-// successor's text-revision chain, which does not exist without the later revision files (the gate is covered by palaceSourceSuccessors).
-const preQaInputs=readV3Inputs(V3_LIBRARY,root,{revisions:preQa,sourceSuccessors:[]});
-assert.equal(preQaInputs.revisionProblem,null,'the pre-QA revision files are numbered without a gap');
-const base=JSON.parse(preQaInputs.packet);
+const revsBelow=n=>Object.fromEntries(Object.entries(committedRevs).filter(([p])=>revisionFileNumber(p.split('/').pop())<n));
+const preQa=revsBelow(firstQa);
+// Same-ID source successors are skipped for pre-Wave-7.6 reads (n <= 30, as in v3Publication, #572): their ledger gate binds approvals
+// to the successor's text-revision chain, which does not exist without the later revision files (the gate is covered by palaceSourceSuccessors).
+const preInputsCache=new Map();
+function preInputsAt(n){
+ if(!preInputsCache.has(n)){
+  const inp=readV3Inputs(V3_LIBRARY,root,{revisions:revsBelow(n),sourceSuccessors:[]});
+  assert.equal(inp.revisionProblem,null,`pre-QA revision files below REVISIONS-${n} are numbered without a gap`);
+  preInputsCache.set(n,{inputs:inp,packet:JSON.parse(inp.packet)});
+ }
+ return preInputsCache.get(n);
+}
+const qaRevNum=new Map();
+for(const [p,t] of Object.entries(committedRevs)){
+ const n=revisionFileNumber(p.split('/').pop()),f=JSON.parse(t);
+ for(const rev of f.revisions??[])if(rev?.motivatedBy?.kind===V3_POST_RELEASE_KIND)qaRevNum.set(rev.motivatedBy.findingId,n);
+}
+const preQaInputs=preInputsAt(firstQa).inputs;
+const base=preInputsAt(firstQa).packet;
 const lf=p=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n','\n');
 const reports=Object.fromEntries(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.reportPath,lf(e.reportPath)]));
 const DT='v3u-UDI6dGhpZW5fdHVvbmc6ZGllbl90cmFjaDox',dt=base.records.find(r=>r.starId===DT);
@@ -39,7 +53,8 @@ test('each listed QA finding binds its own record, digest, report path and commi
  assert.ok(Object.isFrozen(RECORDED_V3_QA_FINDINGS));
  for(const [id,e] of Object.entries(RECORDED_V3_QA_FINDINGS)){
   assert.equal(e.reportPath,qaFindingReportPath(e.starId,e.reviewedDigest));
-  assert.equal(base.records.find(r=>r.starId===e.starId).contentDigest,e.reviewedDigest,`${id} binds the base digest`);
+  const revN=qaRevNum.get(id)??firstQa;
+  assert.equal(preInputsAt(revN).packet.records.find(r=>r.starId===e.starId).contentDigest,e.reviewedDigest,`${id} binds the base digest`);
   assert.equal(qaFindingProblem(id,reports),null,id);
   assert.equal(e.recordedBy.kind,'ai-agent');
   const r=JSON.parse(reports[e.reportPath]);assert.equal(r.verdict,'defect_confirmed');assert.equal(r.reviewer.kind,'ai-agent');
@@ -68,17 +83,23 @@ test('the path cannot be used without a recorded, matching QA finding',()=>{
 });
 
 test('a listed finding withholds its digest (fail closed) and nothing else',()=>{
- const pre=readV3Inputs(V3_LIBRARY,root,{revisions:preQa,sourceSuccessors:[]}); // pre-revision read without source successors (see above)
- // The ledger as it stood before the corrected digests were reviewed: drop decisions bound to a corrected digest.
- const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>[e.starId,e.reviewedDigest]));
- for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
- const inputs={...pre,aiLedger:serialize(synced)};
- const {evaluation}=deriveV3Release(inputs);
- for(const e of Object.values(RECORDED_V3_QA_FINDINGS)){
-  const r=evaluation.records.find(x=>x.starId===e.starId);assert.equal(r.eligible,false);
-  assert.deepEqual(qaFindingsFor(e.starId,e.reviewedDigest).length,1);
+ const byRevN=new Map();
+ for(const [id,e] of Object.entries(RECORDED_V3_QA_FINDINGS)){
+  const n=qaRevNum.get(id)??firstQa;
+  if(!byRevN.has(n))byRevN.set(n,[]);
+  byRevN.get(n).push([id,e]);
  }
- assert.deepEqual(evaluation.records.find(x=>x.starId===DT).reasons,[QA_FINDING_OPEN]);
+ for(const [n,items] of byRevN){
+  const pre=preInputsAt(n).inputs;
+  const synced=syncAiLedger(V3_LIBRARY,pre.packet,pre.aiLedger),found=new Map(items.map(([,e])=>[e.starId,e.reviewedDigest]));
+  for(const entry of synced.entries)if(found.has(entry.starId)){const i=entry.aiVerification.findLastIndex(d=>d.reviewedDigest===found.get(entry.starId));entry.aiVerification=entry.aiVerification.slice(0,i+1);}
+  const {evaluation}=deriveV3Release({...pre,aiLedger:serialize(synced)});
+  for(const [,e] of items){
+   const r=evaluation.records.find(x=>x.starId===e.starId);assert.equal(r.eligible,false);
+   assert.deepEqual(qaFindingsFor(e.starId,e.reviewedDigest).length,1);
+  }
+  if(n===firstQa)assert.deepEqual(evaluation.records.find(x=>x.starId===DT).reasons,[QA_FINDING_OPEN]);
+ }
  assert.deepEqual(qaFindingsFor(DT,'0'.repeat(64)),[]);
 });
 

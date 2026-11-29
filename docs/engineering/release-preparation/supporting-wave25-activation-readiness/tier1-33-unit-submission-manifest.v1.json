@@ -72,11 +72,11 @@
     },
     "thatSatIsolatedHandoff": {
       "path": "docs/engineering/release-preparation/chinhtinh-wave16-isolated-loader/wave16-that-sat-19-isolated-handoff.v1.json",
-      "lfSha256": "b5e930e402919e5b8c0fea947d2df87505f459a5fe6325bcd0c993ed948aa158"
+      "lfSha256": "c32aaa4a54abdc2ed7885fcbdc0351e7580d2a5de04a21ba39f0ef9f71032b3d"
     },
     "v3Release": {
       "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
-      "lfSha256": "ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421"
+      "lfSha256": "d5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e"
     }
   },
   "authorityBaseline": {
@@ -1646,7 +1646,7 @@
       "stagedInRevisionsDirNow": false,
       "eligibleForRound2ReviewNow": false,
       "wave16HandoffStatus": "ISOLATED_CHANNEL_VERIFIED_AWAITING_OWNER_AND_ROUND2_EDITORIAL_ACTIVATION",
-      "handoffPinSha256": "b5e930e402919e5b8c0fea947d2df87505f459a5fe6325bcd0c993ed948aa158",
+      "handoffPinSha256": "c32aaa4a54abdc2ed7885fcbdc0351e7580d2a5de04a21ba39f0ef9f71032b3d",
       "handoffNote": "ISOLATED_CHANNEL_VERIFIED_AWAITING_OWNER_AND_ROUND2_EDITORIAL_ACTIVATION",
       "liemTrinh09CandidateId": "v3u-TTM6bWVuaDpsaWVtX3RyaW5oOjA5",
       "liemTrinh09ContentDigest": "18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b",
@@ -1891,5 +1891,5 @@
       ]
     }
   },
-  "packageSha256": "d6b300e569466f6827914d544d1224137fd06dc2844aa31be346a7ae898f14a9"
+  "packageSha256": "50a4cd3e90890a3c7840af52e41ef666274b1e5a14633082df713e7b06f4d18e"
 }
