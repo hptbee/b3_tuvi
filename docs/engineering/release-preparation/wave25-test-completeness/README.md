@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (`INERT` / `WITHHELD` / `AI_NO_DECISION`):**
 > - `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `registeredInV3Release: false`
 > - `interpretationAllowed: false` | `publicExposure: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `claimedReleasedDelta: 0`
-> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 1074f9b0e77d20e3f764a75d38e4bc4030042387a20601faf53f3c2821fcc029`)
+> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c`)
 > - **Baseline `origin/main`:** `2f472925f4701402ea02f19e90ee29c369df59b5` (`2f472925`)
 
 ---
@@ -12,19 +12,19 @@
 
 | Metric | Before (`2f472925`) | After (Wave 25) | Delta |
 | :--- | ---: | ---: | ---: |
-| Disk files under `backend/test/` | `691` | `692` | `+1` (`wave25TestCompleteness.test.mjs`) |
-| Executable `.test.mjs` suites in `backend/test/` | `620` | `621` | `+1` |
+| Disk files under `backend/test/` | `691` | `693` | `+2` (`wave25TestCompleteness.test.mjs`, `anti3Wave25IntegrationCacheAndReadiness.test.mjs`) |
+| Executable `.test.mjs` suites in `backend/test/` | `620` | `622` | `+2` |
 | Helper / fixture / JSON files in `backend/test/` | `71` | `71` | `0` |
 | External `../docs/` entries in `runTests.mjs` | `3` | `3` | `0` |
-| Total inventory entries (`backend/test/` + external) | `694` | `695` | `+1` |
+| Total inventory entries (`backend/test/` + external) | `694` | `696` | `+2` |
 | `runTests.mjs` `unitTests` | `355` | `404` | `+49` |
-| `runTests.mjs` `integrationTests` | `94` | `117` | `+23` |
+| `runTests.mjs` `integrationTests` | `94` | `119` | `+25` |
 | `runTests.mjs` `serialTests` | `10` | `11` | `+1` |
-| `runTests.mjs` total registered suites | `449` | `521` | `+72` |
-| Unregistered `extended_research` `.test.mjs` suites | `174` | `103` | `-71` net (`72` registered incl. `1` new) |
+| `runTests.mjs` total registered suites | `449` | `523` | `+74` |
+| Unregistered `extended_research` `.test.mjs` suites | `174` | `102` | `-72` net (`74` registered incl. `2` new) |
 | — Active research-packet / campaign verifiers | — | `72` | — |
 | — PR-branch-scoped diff-guard verifiers | — | `9` | — |
-| — Historical pre-update / pre-fix snapshots (preserved) | — | `22` | — |
+| — Historical pre-update / pre-fix snapshots (preserved) | — | `21` | — |
 | `scripts/**/*.test.mjs` suites (external to `backend/test/`) | `97` | `97` | `0` |
 
 ### Registry Hardening (`validateRegistry`)
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. Newly Registered Mandatory Suites (`+72`)
+## 2. Newly Registered Mandatory Suites (`+74`)
 
 - **Release / Reviewer / Authority / Served-V3 / Calendar / Synthesis (`unitTests` + `integrationTests`):**
   - `test/aiReviewerCarbonMedium.test.mjs` (`OD-REV-CARBON-01` & `OD-REV-DEFAULT-AGY-01` policy)
@@ -51,7 +51,7 @@
   - `test/anti1Wave25Baseline75Cohorts.test.mjs`, `test/anti1Wave25Revisions33Submission.test.mjs` (integration lane), `test/anti2Wave25DraftRepairAndWitnesses.test.mjs`, `test/anti2Wave25GatedAndEditorialAudit.test.mjs`, `test/anti2Wave25SourcesAndHandoffs.test.mjs`, `test/anti3Wave25ControlledSynthesisCorrectness.test.mjs`, `test/anti3Wave25D3GatesAndFormationParity.test.mjs`, `test/anti3Wave25TuHoaPhiTinhTemporal.test.mjs`, `test/wave25AuthorityCompletion.test.mjs`, `test/wave25CanonicalCensusSuccessorV2.test.mjs`, `test/wave25Tier1ActivationAndDelegation.test.mjs`
 - **Private-Engine, Four-Layer, Security, Formations, Phi Tinh & Trung Châu Regressions:**
   - `test/anti3CrossSchoolParity.test.mjs`, `test/anti3FormationExtCompleteness.test.mjs`, `test/anti3P1RemediationAdversarial.test.mjs`, `test/anti3Wave4DeepAdversarial.test.mjs`, `test/anti3Wave4SecurityHardening.test.mjs`, `test/anti3Wave5CrossSchoolVerification.test.mjs`, `test/anti3Wave5GoldenCorpus.test.mjs`, `test/anti3Wave6IndependentMathOracle.test.mjs`, `test/anti3Wave6SupportingWitnesses.test.mjs`, `test/controlledSynthesisDiagnostic.test.mjs`, `test/formationsV3Wave15Fixes.test.mjs`, `test/locTonDienTrachLineage.test.mjs`, `test/phiTinhWave12CrossSchool.test.mjs`, `test/phiTinhWave14Hardening.test.mjs`, `test/trungChauWave16Formations.test.mjs`, `test/tuHoaLaiNhan120Engine.test.mjs`, `test/vnTamHopFoundation.test.mjs`, `test/wave25TestCompleteness.test.mjs`
-  - Integration lane: `test/anti3E2eDemo.test.mjs`, `test/anti3IntegrationHub.test.mjs`, `test/anti3Wave5FourLayerPipeline.test.mjs`, `test/anti3Wave5HandoffsAndIntegration.test.mjs`, `test/anti3Wave5M6EvidenceBridge.test.mjs`, `test/anti3Wave5SecurityAdversarialQa.test.mjs`, `test/anti3Wave5TemporalPilot.test.mjs`, `test/anti3Wave14FourLayerAdversarial.test.mjs`, `test/anti3Wave15SecurityAdversarialQa.test.mjs`, `test/anti3Wave15TemporalCalendar.test.mjs`, `test/m6m7Wave14Remediation.test.mjs`, `test/m6m7Wave15SharedIntegration.test.mjs`, `test/p3FormationPilotFdP328.test.mjs`, `test/trungChau58PipelineIntegration.test.mjs`, `test/trungChauWave12Formations.test.mjs`, `test/trungChauWave14FormationsHardening.test.mjs`
+  - Integration lane: `test/anti3E2eDemo.test.mjs`, `test/anti3IntegrationHub.test.mjs`, `test/anti3Wave5FourLayerPipeline.test.mjs`, `test/anti3Wave5HandoffsAndIntegration.test.mjs`, `test/anti3Wave5M6EvidenceBridge.test.mjs`, `test/anti3Wave5SecurityAdversarialQa.test.mjs`, `test/anti3Wave5TemporalPilot.test.mjs`, `test/anti3Wave14FourLayerAdversarial.test.mjs`, `test/anti3Wave15SecurityAdversarialQa.test.mjs`, `test/anti3Wave15TemporalCalendar.test.mjs`, `test/m6m7Wave12Consistency.test.mjs`, `test/m6m7Wave14Remediation.test.mjs`, `test/m6m7Wave15SharedIntegration.test.mjs`, `test/p3FormationPilotFdP328.test.mjs`, `test/trungChau58PipelineIntegration.test.mjs`, `test/trungChauWave12Formations.test.mjs`, `test/trungChauWave14FormationsHardening.test.mjs`, `test/anti3Wave25IntegrationCacheAndReadiness.test.mjs`
 
 [`TEST_FIXTURES.md`](../../TEST_FIXTURES.md) now classifies all Wave 24–25 suites (including the 4 Wave 24 Anti 3 suites, `wave25TestCompleteness.test.mjs`, and the 12 Wave 25 suites) so `test/fixtureClasses.test.mjs` stays green.
 
@@ -65,14 +65,10 @@
 - **Docker Packaging Scope (Owner Directive 2026-11-02):**
   - Docker builds remain **DEFERRED**; `deploy/backend.Dockerfile` and `.dockerignore` are untouched.
   - `test/starRuntimePackaging.test.mjs` stays registered in `unitTests` and retains its **2 known failing `deploy/backend.Dockerfile` V3 packaging checks** (`5/7` subtests pass, `2/7` fail).
-- **Known Registered Pre-Existing & `2f472925` Failures (Honest Execution Ledger — `66/72` newly registered pass):**
+- **Known Registered Pre-Existing Blocked Suites (`74/74` newly registered pass post-`#1020`; `wave16CalendarAndRuntimeIntegration` fixed by `#1018`, `anti3Wave24IntegrationAndQa` fixed in baseline remediation, and the `5` `#1009` formation suites fixed by `#1020`):**
   - `test/v3TrineDisclosure.test.mjs` (`unitTests`): fails `2/8` subtests (`REVISIONS-33` / tracked on open PR `#968`).
-  - `test/anti3Wave5FdP328Pilot.test.mjs` (`unitTests`, pre-existing): fails `11/14` subtests (`3/14` pass), and 3 newly registered callers (`test/anti3Wave6IndependentMathOracle.test.mjs` `1/5` fail, `test/anti3Wave5HandoffsAndIntegration.test.mjs` `2/4` fail, `test/anti3Wave5SecurityAdversarialQa.test.mjs` `7/10` fail) throw `Cannot read properties of undefined (reading 'readings')` at `evaluateFdP328OnChart` (`fdP328Pilot.js:1332`) on `2f472925` after PR `#1009` modified `evaluateExt.js` (`runBatchInternal`).
-  - `test/anti3FormationExtCompleteness.test.mjs` (`unitTests`, newly registered): fails `1/67` subtests (`missingAuthorityGates.includes('D-1')` at line `1036` after PR `#1009`).
-  - `test/wave16CalendarAndRuntimeIntegration.test.mjs` (`integrationTests`, newly registered): fails `1/5` subtests (`bridgeDigest` `'bf42f9c3...'` vs Wave 16 report pin `'a5296568...'`).
-  - `test/anti3Wave24IntegrationAndQa.test.mjs` (`integrationTests` + `serialTests`, newly registered Wave 24 `#1005`): fails `2/4` subtests (`#986 reportDigest` `'4a422de8...'` vs Wave 24 pin `'b6fc7454...'` on `2f472925`).
-- **Preserved Extended / Historical Research Suites (`103` suites):**
-  - No historical test files were deleted. `22` pre-update/pre-fix snapshot suites (including Wave 24 `#999` `anti2Wave24Tier1AndDecisions.test.mjs` and `#1001` `anti2Wave24AdvancedEvidence.test.mjs`, plus pre-`#1009` `combo_22` bypass audit snapshots `anti2Wave25Anti3Validation.test.mjs` and `wave25Wave24IntegrationAudit.test.mjs`) and `9` PR-branch-scoped `origin/main...HEAD` diff-guard suites (including `#997` `anti2Wave24SupportingQuality.test.mjs` and `#1002` `anti2Wave24ArchivesAndReconciliation.test.mjs`) stay in `extended_research` rather than mandatory `runTests.mjs`.
+- **Preserved Extended / Historical Research Suites (`102` suites):**
+  - No historical test files were deleted. `21` pre-update/pre-fix snapshot suites (including Wave 24 `#999` `anti2Wave24Tier1AndDecisions.test.mjs` and `#1001` `anti2Wave24AdvancedEvidence.test.mjs`, plus pre-`#1009` `combo_22` bypass audit snapshots `anti2Wave25Anti3Validation.test.mjs` and `wave25Wave24IntegrationAudit.test.mjs`) and `9` PR-branch-scoped `origin/main...HEAD` diff-guard suites (including `#997` `anti2Wave24SupportingQuality.test.mjs` and `#1002` `anti2Wave24ArchivesAndReconciliation.test.mjs`) stay in `extended_research` rather than mandatory `runTests.mjs`.
 
 ---
 

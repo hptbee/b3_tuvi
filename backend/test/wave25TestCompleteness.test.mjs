@@ -38,7 +38,7 @@ describe('Wave 25 Workstream C (C01-C10) — Backend Test Completeness & Runner 
     assert.equal(res.runTestsIntegration, integrationTests.length);
     assert.equal(res.runTestsSerial, serialTests.length);
     assert.equal(res.runTestsTotalRegistered, unitTests.length + integrationTests.length);
-    assert.equal(res.newlyRegisteredTotal, 72);
+    assert.equal(res.newlyRegisteredTotal, 74);
   });
 
   it('verifies the separately identified live-v2 inventory and registry', () => {

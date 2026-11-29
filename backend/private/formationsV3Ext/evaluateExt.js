@@ -19,7 +19,7 @@ import {
     validateFormationConvention,
     validateFormationRelation,
 } from '../../src/knowledge/semantics/formationsV3/definitions.js';
-import { normalizeEvidence } from '../../src/knowledge/semantics/formationsV3/sources.js';
+import { normalizeEvidence, isFormationEvidenceTable, getFormationEvidence } from '../../src/knowledge/semantics/formationsV3/sources.js';
 import {
     TRUSTED_FORMATION_DEFINITIONS,
     TRUSTED_FORMATION_CONVENTIONS,
@@ -1519,7 +1519,8 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
 
     const sources = options ? safeProp(options, 'sources').value : undefined;
     let sourceGetFn = null;
-    if (sources !== undefined) {
+    const trustedSourceTable = isFormationEvidenceTable(sources);
+    if (sources !== undefined && !trustedSourceTable) {
         if (
             sources === null ||
             typeof sources !== 'object' ||
@@ -1673,9 +1674,10 @@ function runBatchInternal(definitionIds, chartOrHandle, options = {}, internalPr
             );
             continue;
         }
-        const rawSrcEntry = sourceGetFn ? sourceGetFn.call(sources, id) : undefined;
-        let srcEntry;
-        if (rawSrcEntry !== undefined) {
+        const rawSrcEntry = trustedSourceTable ? getFormationEvidence(sources, id) : sourceGetFn ? sourceGetFn.call(sources, id) : undefined;
+        // Only the loader-owned table can supply original, frozen identity-stamped evidence.
+        let srcEntry = trustedSourceTable ? rawSrcEntry : undefined;
+        if (rawSrcEntry !== undefined && !trustedSourceTable) {
             const guardedSrc = guardSafePlainData(rawSrcEntry, { maxDepth: 6, maxNodes: 64 });
             if (!guardedSrc.ok) {
                 byId.set(

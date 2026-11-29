@@ -1000,6 +1000,7 @@ test('5a: zero imports of formationsV3Ext, formationParity, phiTinh, or trungCha
         assert.equal(b.definitionId, a.definitionId);
         assert.equal(b.status, a.status, `V1 parity drift on ${a.definitionId}.status`);
         assert.equal(b.intrinsicResult, a.intrinsicResult, `V1 parity drift on ${a.definitionId}.intrinsicResult`);
+        assert.deepEqual(b.evidence, a.evidence, `V1 parity drift on ${a.definitionId}.evidence`);
         assert.deepEqual(b.matchedAnchors, a.matchedAnchors, `V1 parity drift on ${a.definitionId}.matchedAnchors`);
         assert.deepEqual(b.reasonCodes, a.reasonCodes, `V1 parity drift on ${a.definitionId}.reasonCodes`);
         assert.equal(b.schoolProfileId, 'vn-tam-hop-default');
@@ -1012,4 +1013,52 @@ test('5a: zero imports of formationsV3Ext, formationParity, phiTinh, or trungCha
     const publicCast = normalizedChartCastOf({ day: 15, month: 2, year: 1984, hour: 0, gender: 1, name: '' });
     assert.equal(publicCast.chart.ok, true);
     assert.equal(typeof defaultV3Release.interpretIdentified, 'function');
+});
+
+
+test('5b: loader-owned evidence table ignores hostile prototypes and refuses counterfeit tables', () => {
+    const ids = ['FD-01', 'FD-P3-19', 'FD-C60A', 'FD-C60B'];
+    const sources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+    const v1Handle = prepareFormationChart({ chart: CW01.chart, provenance: { kind: 'ENGINE_CAST' } }).handle;
+    const expected = evaluateFormationBatch(ids, v1Handle, { sources });
+    const prototype = Object.getPrototypeOf(sources);
+    const oldGet = Object.getOwnPropertyDescriptor(prototype, 'get');
+    let calls = 0;
+    try {
+        Object.defineProperty(prototype, 'get', { configurable: true, get() { calls++; throw new Error('prototype trap'); } });
+        const result = ext.evaluateFormationBatchV3Ext(ids, EXT_CW01.handle, { sources });
+        assert.equal(result.valid, true);
+        assert.equal(calls, 0);
+        for (let i = 0; i < ids.length; i++) {
+            assert.deepEqual(result.results[i].evidence, expected.results[i].evidence);
+            assert.equal(result.results[i].publication, 'WITHHELD');
+            assert.equal(result.results[i].interpretationAllowed, false);
+        }
+    } finally { Object.defineProperty(prototype, 'get', oldGet); }
+    assert.throws(() => { sources.set('FD-01', {}); }, TypeError);
+    let traps = 0;
+    const fake = new Proxy(sources, { get() { traps++; throw new Error('proxy get'); }, getPrototypeOf() { traps++; throw new Error('proxy proto'); } });
+    const rejected = ext.evaluateFormationBatchV3Ext(['FD-01'], EXT_CW01.handle, { sources: fake });
+    assert.equal(rejected.valid, false);
+    assert.equal(traps, 0);
+    const lookalike = Object.create(Object.getPrototypeOf(sources));
+    assert.equal(ext.evaluateFormationBatchV3Ext(['FD-01'], EXT_CW01.handle, { sources: lookalike }).valid, false);
+});
+
+
+test('5c: missing evidence and swapped capture evidence do not acquire trust', () => {
+    const definition = TRUSTED_FORMATION_DEFINITIONS.find(d => d.definitionId === 'FD-C60A');
+    const sources = loadFormationSources(REPO_ROOT, TRUSTED_FORMATION_DEFINITIONS);
+    const absent = loadFormationSources(REPO_ROOT, []);
+    const result = ext.evaluateFormationBatchV3Ext(['FD-C60A'], EXT_CW01.handle, { sources: absent });
+    assert.equal(result.valid, true);
+    assert.equal(result.results[0].evidence.passageDigest, null);
+    const swapped = new Map([['FD-C60A', sources.get('FD-C60B')]]);
+    const rejected = ext.evaluateFormationBatchV3Ext(['FD-C60A'], EXT_CW01.handle, { sources: swapped });
+    assert.equal(rejected.valid, true);
+    assert.equal(rejected.results[0].evidence.passageDigest, null);
+    assert.equal(rejected.results[0].evidence.locator, null);
+    assert.equal(rejected.results[0].publication, 'WITHHELD');
+    assert.equal(rejected.results[0].interpretationAllowed, false);
+    assert.ok(definition);
 });

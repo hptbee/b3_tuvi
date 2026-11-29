@@ -123,6 +123,8 @@ export const NEWLY_REGISTERED_INTEGRATION_TESTS = Object.freeze([
   'test/trungChauWave12Formations.test.mjs',
   'test/trungChauWave14FormationsHardening.test.mjs',
   'test/anti1Wave25Revisions33Submission.test.mjs',
+  'test/m6m7Wave12Consistency.test.mjs',
+  'test/anti3Wave25IntegrationCacheAndReadiness.test.mjs',
 ]);
 
 const PR_BRANCH_SCOPED_SUITES = new Set([
@@ -144,7 +146,6 @@ const HISTORICAL_SNAPSHOT_SUITES = new Set([
   'test/anti3Wave15FormationsCrossSchool.test.mjs',
   'test/chinhTinhWave14Remediation.test.mjs',
   'test/chinhTinhWave15ThatSat19Successor.test.mjs',
-  'test/m6m7Wave12Consistency.test.mjs',
   'test/supportingKiepSatP2.test.mjs',
   'test/supportingKiepSatV3Registration.test.mjs',
   'test/supportingPreparedWitnesses.test.mjs',
@@ -330,8 +331,8 @@ export function buildWave25Artifact() {
   };
 
   const beforeCounts = {
-    diskBackendTestTotal: counts.diskBackendTestTotal - 1,
-    diskBackendTestExecutableSuites: counts.diskBackendTestExecutableSuites - 1,
+    diskBackendTestTotal: counts.diskBackendTestTotal - 2,
+    diskBackendTestExecutableSuites: counts.diskBackendTestExecutableSuites - 2,
     diskBackendTestHelpersAndFixtures: counts.diskBackendTestHelpersAndFixtures,
     externalRunnerEntries: 3,
     runTestsUnit: counts.runTestsUnit - NEWLY_REGISTERED_UNIT_TESTS.length,
@@ -339,7 +340,7 @@ export function buildWave25Artifact() {
     runTestsSerial: counts.runTestsSerial - 1,
     runTestsTotalRegistered: counts.runTestsTotalRegistered - newlyRegSet.size,
     unregisteredExecutableSuitesBefore:
-      counts.diskBackendTestExecutableSuites - 1 - (counts.runTestsTotalRegistered - newlyRegSet.size - 3),
+      counts.diskBackendTestExecutableSuites - 2 - (counts.runTestsTotalRegistered - newlyRegSet.size - 3),
   };
 
   const body = {
@@ -389,55 +390,6 @@ export function buildWave25Artifact() {
         failingSubtests: 2,
         totalSubtests: 7,
         reason: '2 known failing deploy/backend.Dockerfile V3 packaging checks retained honestly under Owner directive 2026-11-02 (Docker DEFERRED; Dockerfiles untouched).',
-      },
-      {
-        runnerPath: 'test/anti3Wave5FdP328Pilot.test.mjs',
-        lane: 'unitTests',
-        failingSubtests: 11,
-        totalSubtests: 14,
-        reason: 'Pre-existing registered suite broken on 2f472925 after PR #1009 changed evaluateExt.js runBatchInternal Map check, causing evaluateFdP328OnChart extBatchFd28.readings TypeError.',
-      },
-      {
-        runnerPath: 'test/anti3FormationExtCompleteness.test.mjs',
-        lane: 'unitTests',
-        failingSubtests: 1,
-        totalSubtests: 67,
-        reason: 'Newly registered suite; subtest 66 fails on 2f472925 (missingAuthorityGates includes D-1 check) after PR #1009 changed evaluateFormationThanhPhaBienV3Ext.',
-      },
-      {
-        runnerPath: 'test/anti3Wave6IndependentMathOracle.test.mjs',
-        lane: 'unitTests',
-        failingSubtests: 1,
-        totalSubtests: 5,
-        reason: 'Newly registered suite; 1 subtest calling evaluateFdP328OnChart fails on 2f472925 (extBatchFd28.readings TypeError after PR #1009).',
-      },
-      {
-        runnerPath: 'test/wave16CalendarAndRuntimeIntegration.test.mjs',
-        lane: 'integrationTests',
-        failingSubtests: 1,
-        totalSubtests: 5,
-        reason: 'Newly registered suite; subtest 4 fails on 2f472925 bridgeDigest drift (bf42f9c3 vs Wave 16 report pin a5296568).',
-      },
-      {
-        runnerPath: 'test/anti3Wave5HandoffsAndIntegration.test.mjs',
-        lane: 'integrationTests',
-        failingSubtests: 2,
-        totalSubtests: 4,
-        reason: 'Newly registered suite; 2 subtests calling evaluateFdP328OnChart fail on 2f472925 (extBatchFd28.readings TypeError after PR #1009).',
-      },
-      {
-        runnerPath: 'test/anti3Wave5SecurityAdversarialQa.test.mjs',
-        lane: 'integrationTests',
-        failingSubtests: 7,
-        totalSubtests: 10,
-        reason: 'Newly registered suite; 7 subtests calling evaluateFdP328OnChart fail on 2f472925 (extBatchFd28.readings TypeError after PR #1009).',
-      },
-      {
-        runnerPath: 'test/anti3Wave24IntegrationAndQa.test.mjs',
-        lane: 'integrationTests',
-        failingSubtests: 2,
-        totalSubtests: 4,
-        reason: 'Newly registered Wave 24 #1005 suite (also serialTests); subtests H02-H03 & H04 fail on 2f472925 #986 reportDigest drift (4a422de8 vs Wave 24 pin b6fc7454).',
       },
     ],
     windowsEpermSymlinkFindings: {

@@ -34,22 +34,22 @@
     "unregisteredExecutableSuitesBefore": 174
   },
   "afterCounts": {
-    "diskBackendTestTotal": 692,
-    "diskBackendTestExecutableSuites": 621,
+    "diskBackendTestTotal": 693,
+    "diskBackendTestExecutableSuites": 622,
     "diskBackendTestHelpersAndFixtures": 71,
     "externalRunnerEntries": 3,
-    "inventoryEntriesTotal": 695,
+    "inventoryEntriesTotal": 696,
     "runTestsUnit": 404,
-    "runTestsIntegration": 117,
+    "runTestsIntegration": 119,
     "runTestsSerial": 11,
-    "runTestsTotalRegistered": 521,
+    "runTestsTotalRegistered": 523,
     "newlyRegisteredUnit": 49,
-    "newlyRegisteredIntegration": 23,
-    "newlyRegisteredTotal": 72,
-    "extendedResearchSuites": 103,
+    "newlyRegisteredIntegration": 25,
+    "newlyRegisteredTotal": 74,
+    "extendedResearchSuites": 102,
     "extendedResearchActive": 72,
     "extendedResearchPrBranchScoped": 9,
-    "extendedResearchHistoricalSnapshots": 22,
+    "extendedResearchHistoricalSnapshots": 21,
     "scriptsTestFilesCount": 97
   },
   "registryValidation": {
@@ -73,55 +73,6 @@
       "failingSubtests": 2,
       "totalSubtests": 7,
       "reason": "2 known failing deploy/backend.Dockerfile V3 packaging checks retained honestly under Owner directive 2026-11-02 (Docker DEFERRED; Dockerfiles untouched)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5FdP328Pilot.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 11,
-      "totalSubtests": 14,
-      "reason": "Pre-existing registered suite broken on 2f472925 after PR #1009 changed evaluateExt.js runBatchInternal Map check, causing evaluateFdP328OnChart extBatchFd28.readings TypeError."
-    },
-    {
-      "runnerPath": "test/anti3FormationExtCompleteness.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 1,
-      "totalSubtests": 67,
-      "reason": "Newly registered suite; subtest 66 fails on 2f472925 (missingAuthorityGates includes D-1 check) after PR #1009 changed evaluateFormationThanhPhaBienV3Ext."
-    },
-    {
-      "runnerPath": "test/anti3Wave6IndependentMathOracle.test.mjs",
-      "lane": "unitTests",
-      "failingSubtests": 1,
-      "totalSubtests": 5,
-      "reason": "Newly registered suite; 1 subtest calling evaluateFdP328OnChart fails on 2f472925 (extBatchFd28.readings TypeError after PR #1009)."
-    },
-    {
-      "runnerPath": "test/wave16CalendarAndRuntimeIntegration.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 1,
-      "totalSubtests": 5,
-      "reason": "Newly registered suite; subtest 4 fails on 2f472925 bridgeDigest drift (bf42f9c3 vs Wave 16 report pin a5296568)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5HandoffsAndIntegration.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 2,
-      "totalSubtests": 4,
-      "reason": "Newly registered suite; 2 subtests calling evaluateFdP328OnChart fail on 2f472925 (extBatchFd28.readings TypeError after PR #1009)."
-    },
-    {
-      "runnerPath": "test/anti3Wave5SecurityAdversarialQa.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 7,
-      "totalSubtests": 10,
-      "reason": "Newly registered suite; 7 subtests calling evaluateFdP328OnChart fail on 2f472925 (extBatchFd28.readings TypeError after PR #1009)."
-    },
-    {
-      "runnerPath": "test/anti3Wave24IntegrationAndQa.test.mjs",
-      "lane": "integrationTests",
-      "failingSubtests": 2,
-      "totalSubtests": 4,
-      "reason": "Newly registered Wave 24 #1005 suite (also serialTests); subtests H02-H03 & H04 fail on 2f472925 #986 reportDigest drift (4a422de8 vs Wave 24 pin b6fc7454)."
     }
   ],
   "windowsEpermSymlinkFindings": {
@@ -209,7 +160,9 @@
     "test/trungChau58PipelineIntegration.test.mjs",
     "test/trungChauWave12Formations.test.mjs",
     "test/trungChauWave14FormationsHardening.test.mjs",
-    "test/anti1Wave25Revisions33Submission.test.mjs"
+    "test/anti1Wave25Revisions33Submission.test.mjs",
+    "test/m6m7Wave12Consistency.test.mjs",
+    "test/anti3Wave25IntegrationCacheAndReadiness.test.mjs"
   ],
   "newlyRegisteredSerialTests": [
     "test/anti3Wave24IntegrationAndQa.test.mjs"
@@ -926,6 +879,16 @@
       "kind": "executable_test_suite",
       "disposition": "mandatory_unit",
       "lane": "unitTests",
+      "serial": false,
+      "newlyRegisteredInWave25": true,
+      "reason": "Newly registered in Wave 25 Workstream C mandatory lane."
+    },
+    {
+      "repoPath": "backend/test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+      "runnerPath": "test/anti3Wave25IntegrationCacheAndReadiness.test.mjs",
+      "kind": "executable_test_suite",
+      "disposition": "mandatory_integration",
+      "lane": "integrationTests",
       "serial": false,
       "newlyRegisteredInWave25": true,
       "reason": "Newly registered in Wave 25 Workstream C mandatory lane."
@@ -3678,12 +3641,11 @@
       "repoPath": "backend/test/m6m7Wave12Consistency.test.mjs",
       "runnerPath": "test/m6m7Wave12Consistency.test.mjs",
       "kind": "executable_test_suite",
-      "disposition": "extended_research",
-      "researchSubcategory": "historical_snapshot",
-      "lane": null,
+      "disposition": "mandatory_integration",
+      "lane": "integrationTests",
       "serial": false,
-      "newlyRegisteredInWave25": false,
-      "reason": "Preserved historical baseline/pre-registration/pre-fix assertion suite; excluded from mandatory runTests.mjs without deleting tests."
+      "newlyRegisteredInWave25": true,
+      "reason": "Newly registered in Wave 25 Workstream C mandatory lane."
     },
     {
       "repoPath": "backend/test/m6m7Wave14Remediation.test.mjs",
@@ -7397,5 +7359,5 @@
       "reason": "External docs/ test suite registered directly in backend/scripts/runTests.mjs."
     }
   ],
-  "packageSha256": "1074f9b0e77d20e3f764a75d38e4bc4030042387a20601faf53f3c2821fcc029"
+  "packageSha256": "7159e71e7711542b3cd64055646bd07a7868ae53b8613e28f0e544596ea0548c"
 }
