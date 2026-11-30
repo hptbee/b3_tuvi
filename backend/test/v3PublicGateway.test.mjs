@@ -269,7 +269,30 @@ test('declared production image data supports canonical checks and real released
   'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-TTM6bWVuaDp0aGllbl9kb25nOjA0YQ-ffd4ac612b20-qa1.json',
   // V3-QA-03 / V3-QA-04: the governed post-release correction of the released Lưu Hà × Mệnh :1/:2 (REVISIONS-19).
   'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6MQ-7347ad93e6bd-qa1.json',
-  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json'];
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bHV1X2hhOm1lbmg6Mg-a17f4f219f6d-qa1.json',
+  // V3-QA-05..07, V3-QA-09 (Tử Tức J2:604 notice) and V3-QA-10 (Thái Dương × Quan Lộc :1 REGRESSION_RAW_ID).
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dnVfa2h1Yzp0dV90dWM6MQ-272899f654a6-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bGllbV90cmluaDp0dV90dWM6MQ-b197e47257ab-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fcGh1OnR1X3R1Yzox-a760081b9a28-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fbHVvbmc6dHVfdHVjOjE-1fd1fc71bd42-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox-62559d2d693c-qa1.json',
+  // V3-QA-11..26: the 16 governed post-release trine/zone disclosure corrections (REVISIONS-32..33).
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox-79e3efd2eea0-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ-f791aada9a00-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ-26c5bc61d5bb-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dnVfa2h1YzpodXluaF9kZTox-029b6cca9a10-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox-363d63d3c120-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox-8d0fe371de53-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ-a05b1838d62b-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE-d99c56b7daa3-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9hbTpodXluaF9kZTox-8b7681569c28-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE-6505cefb8f77-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox-ec83b1ee8f74-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE-64cdbdbc432f-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE-d4f1083cfe3f-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE-be228e7633fa-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ-cf994f1d8cb6-qa1.json',
+  'docs/knowledge/releases/v3-interpretation-units/qa-findings/v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ-f01556f16900-qa1.json'];
  assert.deepEqual(Object.values(RECORDED_V3_QA_FINDINGS).map(e=>e.reportPath).sort(),[...qaFindings].sort());
  const shipped=[...Object.keys(real.revisions),...Object.keys(real.reports),...qaFindings];assert.ok(shipped.length>=2);
  for(const file of shipped){assert.ok(copies.some(src=>file.startsWith(src+'/')),`image must include ${file}`);const destination=path.join(dir,file);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,file),destination);}
