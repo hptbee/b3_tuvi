@@ -47,10 +47,15 @@ test('Baseline V3 release holds 237/248 with 0/237 digest drift and M3:menh:that
   assert.equal(disp.v3ReleaseInvarianceOnHead.thatSat19Publication, 'withheld');
   assert.equal(disp.v3ReleaseInvarianceOnHead.revisions32Staged, false);
   assert.equal(V3_RECORD_IDS.includes(tokenOf('M3:menh:that_sat:19')), true);
-  assert.equal(
-    fs.existsSync(path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json')),
-    false,
-  );
+  const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
+  const ts19Token = tokenOf('M3:menh:that_sat:19');
+  for (const f of fs.readdirSync(revDir).filter((n) => n.endsWith('.json'))) {
+    assert.equal(
+      fs.readFileSync(path.join(revDir, f), 'utf8').includes(ts19Token),
+      false,
+      `M3:menh:that_sat:19 must remain unstaged in ${f}`,
+    );
+  }
 });
 
 test('Direct wave2-relation-successors.v1.json mutation is empirically proven to break released liem_trinh:09', () => {

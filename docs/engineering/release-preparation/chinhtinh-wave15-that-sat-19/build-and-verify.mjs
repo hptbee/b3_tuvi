@@ -349,7 +349,7 @@ function buildRevisions32CandidateSpec(realInputs, wave12Prep) {
     stagedInRevisionsDir: false,
     eligibleForRound2ReviewNow: false,
     reasonNotStaged: 'Direct wave2-* mutation violates 0/237 released digest invariance (drifts M3:menh:liem_trinh:09) and frozen pins; M3:menh:that_sat:19 conditional_applicability MEDIUM defect cannot be closed by prose alone until 09a ZONE_TAM_PHUONG_TU_CHINH + W2B-TS19-TS09A LIVE_PEER land in runtime.',
-    committedRevisions32ExistsOnHead: fs.existsSync(path.join(REPO_ROOT, SOURCE_PATHS.revisions32Committed)),
+    committedRevisions32ExistsOnHead: Object.values(realInputs.revisions ?? {}).some((txt) => txt.includes(starId)),
     wave12RejectedDigest: '768ed7dfca1549eafc7af3335622dc5f247bde11d2a723d819a4ffa6cac0b529',
     lowFindingsAddressed: [
       'LOW-1 (source_fidelity): removed adversative "nhưng" before "không có con trai con gái"',
