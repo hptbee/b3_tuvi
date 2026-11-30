@@ -224,14 +224,15 @@ export function buildJobs({ options, workers, npmCli, dir, registry = [...unitTe
     }
     if (selected('release')) {
         const steps = [];
-        // A registered backend file is executed by the backend job only; running it here too would just repeat it.
-        if (!registry.includes(REGISTRY_TEST_IN_RELEASE)) steps.push(node('p2-decisions-served', ['--test', 'backend/test/p2Decisions2Served.integration.test.mjs'], { expect: { kind: 'tap' } }));
+        // Deduplicate only when the selected backend job actually covers this test.
+        const coveredByBackend = selected('backend') && registry.includes(REGISTRY_TEST_IN_RELEASE);
+        if (!coveredByBackend) steps.push(node('p2-decisions-served', ['--test', 'backend/test/p2Decisions2Served.integration.test.mjs'], { expect: { kind: 'tap' } }));
         steps.push(node('chinhtinh-operational-status-test', ['--test', 'scripts/planning/chinhtinh-operational-status.test.mjs'], { expect: { kind: 'tap' } }),
             node('v3-release-check', ['backend/scripts/buildV3Release.mjs', '--check']),
             node('star-ledger-check', ['scripts/release/check-star-ledger.mjs']),
             node('chinhtinh-coverage-check', ['scripts/planning/build-chinhtinh-coverage.mjs', '--check']));
         jobs.push({ id: 'release', group: 'release', title: 'Release checks', logName: 'release-checks', weight: workers.light, priority: 40, requires: BACKEND_PACKAGES, steps,
-            coveredByBackend: registry.includes(REGISTRY_TEST_IN_RELEASE) ? [REGISTRY_TEST_IN_RELEASE] : [] });
+            coveredByBackend: coveredByBackend ? [REGISTRY_TEST_IN_RELEASE] : [] });
     }
     const phaseOne = jobs.map((j) => j.id);
     if (selected('backend')) {
@@ -399,13 +400,23 @@ export function reportJobs(jobs, results, selectedGroups) {
         const parts = members.map((j) => ({ id: j.id, ...results.get(j.id) }));
         const times = parts.filter((p) => p.startedAt).map((p) => [Date.parse(p.startedAt), Date.parse(p.finishedAt)]);
         const steps = parts.flatMap((p) => p.steps ?? []);
-        const status = worstStatus(parts.map((p) => p.status));
-        out.push({ group, title: TITLES[group], status, reason: parts.find((p) => p.status !== 'PASS')?.reason ?? null,
+        const coveredByBackend = members.flatMap((j) => j.coveredByBackend ?? []);
+        const coverageVerified = coveredByBackend.every((file) => {
+            const owners = jobs.filter((j) => j.group === 'backend' && j.steps.some((s) => s.expect?.kind === 'backend' && s.expect.registry.includes(file)));
+            return owners.length === 1 && results.get(owners[0].id)?.status === 'PASS';
+        });
+        let status = worstStatus(parts.map((p) => p.status));
+        let reason = parts.find((p) => p.status !== 'PASS')?.reason ?? null;
+        if (status === 'PASS' && !coverageVerified) {
+            status = 'BLOCKED';
+            reason = 'BACKEND_COVERAGE_UNVERIFIED';
+        }
+        out.push({ group, title: TITLES[group], status, reason,
             startedAt: times.length ? new Date(Math.min(...times.map((t) => t[0]))).toISOString() : null, finishedAt: times.length ? new Date(Math.max(...times.map((t) => t[1]))).toISOString() : null,
             durationMs: parts.reduce((n, p) => n + (p.durationMs ?? 0), 0), wallMs: times.length ? Math.max(...times.map((t) => t[1])) - Math.min(...times.map((t) => t[0])) : 0,
             phases: parts.map((p) => ({ id: p.id, status: p.status, reason: p.reason, weight: p.weight, durationMs: p.durationMs ?? 0 })), steps,
             logs: { stdout: `${members[0].logName}.stdout.log`, stderr: `${members[0].logName}.stderr.log` },
-            coveredByBackend: members.flatMap((j) => j.coveredByBackend ?? []) });
+            coveredByBackend });
     }
     return out;
 }
@@ -414,6 +425,12 @@ export function renderTable(rows, overall, wallMs) {
     for (const row of rows) lines.push(`${row.title.padEnd(18)}${row.status.padEnd(11)}${row.status === 'NOT_RUN' ? '-' : durationLabel(row.wallMs ?? row.durationMs)}${row.reason && row.status !== 'PASS' ? `   (${row.reason})` : ''}`);
     lines.push('', `Overall: ${overall.status}`, `Total wall time: ${durationLabel(wallMs)}`, '');
     return lines.join('\n');
+}
+export function progressResult(job, result) {
+    if (result.status === 'PASS' && job.coveredByBackend?.length) {
+        return `[PENDING] ${job.title} local checks passed; backend coverage verification pending ${durationLabel(result.durationMs)}\n`;
+    }
+    return `[${result.status}] ${job.title}${job.id.includes('serial') ? ' (serial phase)' : ''} ${result.status === 'NOT_RUN' ? result.reason : durationLabel(result.durationMs)}\n`;
 }
 export function renderMarkdown(summary) {
     const lines = [`# Parallel QA run ${summary.runId}`, '', `**Overall: ${summary.overall.status}** (exit ${summary.overall.exitCode}), wall time ${durationLabel(summary.elapsedMs)}.`, '',
@@ -464,7 +481,7 @@ export async function runQa(options, { root = ROOT, out = process.stdout, err = 
         const scheduled = await runScheduler(jobs, { budget, failFast: options.failFast, abort: Object.assign((reason) => abortController.abort(reason), { get aborted() { return abortController.signal.aborted; } }),
             execute: (job) => executeJob(job, ctx),
             onStart: (job, weight) => out.write(`[RUNNING] ${job.title}${job.id.includes('serial') ? ' (serial phase, alone)' : ''} (${weight} worker${weight === 1 ? '' : 's'})\n`),
-            onEnd: (job, result) => out.write(`[${result.status}] ${job.title}${job.id.includes('serial') ? ' (serial phase)' : ''} ${result.status === 'NOT_RUN' ? result.reason : durationLabel(result.durationMs)}\n`) });
+            onEnd: (job, result) => out.write(progressResult(job, result)) });
         const after = workingTreeState(root), allowed = [...generated];
         const tree = compareTrees(before, after, allowed);
         const rows = reportJobs(jobs, scheduled.results, options.only);
