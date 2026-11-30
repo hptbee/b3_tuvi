@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "0f0a9426c31b76a6d60d7fd28008192082234d9aa14c7e918050501d9a906e5f",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:774 clause 天機同自創置 ('Thiên Cơ đồng tự sáng trí': Thái Âm co-hosted with Thiên Cơ in Điền Trạch indicates self-acquired property) without copying J2:774 at length or inventing claims. exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi align accurately with derived-juan2.txt lines J2:774, J2:767, and J2:780-787.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present thai_am and same_palace [thai_am, thien_co] at dien_trach), accurately states co-location occurs only at Dần or Thân (branches [3, 9]), and adds no brightness or branch leaf. exclusionVi matches all three encoded exclusion arms (EX-1 six-malefic host presence from J2:774 under P2-SISHA and P2-KONG; B3-ADJ-v1-016 opposite-palace UNRESOLVED gate; CO-1 four supporting stars van_xuong, van_khuc, ta_phu, loc_ton from J2:780-787, accurately noting Điền Trạch has no separate Hữu Bật entry), discloses unactivated hãm địa and Kỵ in J2:774, and resolves V3-QA-18 by explicitly disclosing non-evaluation of the two tam hợp palaces alongside the tam phương tứ chính alternative.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 天機同自創置 is preserved without exaggerating asset scale, while the severe adverse J2:774 limb ('hãm địa gia Kỵ cập Dương Đà Hỏa Linh Không Kiếp điền toàn vô') is retained unsoftened across both host/opposite and tam phương tứ chính disclosures.",
+          "locator": "paragraphs; exclusionVi; cautionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese classical terms (Điền Trạch, đồng cung, tự sáng trí, nhập miếu, hãm địa, điền toàn vô, tự trí vượng tướng) are accurate, natural, and free of Han characters, markup, and forbidden raw IDs (checks.regression: true).",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi retain compact project convention and line labels (EX-1, P2-KONG, KONG-B, CO-1, J2:774, J2:767, J2:780-787); while permitted by validPublicContent / checks.regression, plain-Vietnamese phrasing without shorthand codes would read slightly more naturally for general readers.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally discloses all open conventions and encoded alternatives (EX-1 vs PAIR_LEVEL, opposite-palace expansion vs HOST_ONLY, CO-1 vs REPORT_BOTH, P2-KONG vs KONG-B, and host/opposite vs tam phương tứ chính zone readings), unactivated hãm địa and Kỵ tokens and sibling clauses in J2:774, absence of a standalone Hữu Bật entry in Điền Trạch J2:780-787, and the separate J2:767 Thiên Cơ co-host clause ('Thái Âm đồng tự trí vượng tướng') without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement on self-built property inclination rather than a deterministic guarantee of actual wealth or real estate; no unsupported, scientific, medical, mortality, or withheld peer-unit prose claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, J2:774, J2:767, J2:780-787); sourceDisclosureVi carries the canonical unverified-transcription notice with no public rights wording; unresolved.sourceAuthentication and unresolved.rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (V3-QA-18, baseDigest d99c56b7daa3) of P2:thai_am:dien_trach:1 resolves the confirmed QA finding by adding explicit tam hợp non-evaluation and full-strength J2:774 tam phương tứ chính adverse disclosures in exclusionVi, while preserving exact AST condition/exclusion alignment under MDC-P2SETS/1 (#P2-KONG, #P2-SISHA), favourable polarity, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6ea3b606-97ad-41c6-98bf-fe129593d490, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE.json at digest 0f0a9426c31b76a6d60d7fd28008192082234d9aa14c7e918050501d9a906e5f against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

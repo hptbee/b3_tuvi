@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "2f8136e862e5e64876badf56125ebbb18a13214d11df02dd5b4e62584972feef",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:52:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs renders J2:580 clause 巨門同無羊陀火鈴空劫不克 literally (“Cự Môn đồng vô Dương Đà Hỏa Linh Không Kiếp bất khắc”: Thái Dương co-hosting Cự Môn in Phu Thê without the six malefics Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp is read as free from marital khắc) without inventing outcomes or copying at length. exclusionVi, sourceExplanationVi, and relationNoticeVi faithfully cite all sibling clauses in J2:579-580 (太陽廟旺遲娶吉，早娶克，因妻得貴; 與天梁同加左右招賢明之妻; 太陰同內助; 有此四殺，反空劫定克; 遇耗非禮成婚), reciprocal Cự Môn J2:587 (太陽同無四殺加諧老 and 加羊陀火鈴空劫定克二妻或主生離), and Phu Thê supporting-star lines J2:592-595 and J2:598.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(phu_the, thai_duong) and same_palace(phu_the, [thai_duong, cu_mon]), structurally Dần/Thân [3, 9], without adding brightness or branch filters). exclusionVi aligns 1-to-1 with definition.exclusion across $.items[0] (direct six-malefic host exclusion under MDC-P2SETS/1#P2-SISHA and #P2-KONG), $.items[1] (EX-1 J2:580 Hao tail dai_hao/tieu_hao under #P2-HAO, alt PAIR_LEVEL), $.items[2] (B3-ADJ-v1-016 opposite-palace UNRESOLVED for the six malefics, alt HOST_ONLY), and $.items[3] (CO-1 UNRESOLVED for van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, thien_khoi, thien_viet in J2:592-595 and J2:598, alt REPORT_BOTH), and resolves V3-QA-23 by adding an explicit hai cung tam hợp non-evaluation disclosure sentence under MDC-P2SETS/1#P2-SISHA while disclosing the wider tam phương tứ chính applicability of J2:580 and J2:587.",
+          "locator": "conditionVi; exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable “bất khắc” polarity when free of the six malefics is preserved at exact classical strength, while all adverse counter-limbs in J2:579-580 (“tảo thú khắc”, “hữu thử Tứ Sát, phản Không Kiếp định khắc”, “ngộ Hao phi lễ thành hôn”) and J2:587 (“gia Dương Đà Hỏa Linh Không Kiếp định khắc nhị thê hoặc chủ sinh ly”) remain intact without softening or euphemism across both host and wider tam phương tứ chính disclosures.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology are natural, accurate, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording. Minor stylistic note: in exclusionVi, the appended sentence opens with “Thứ tư, ...” after an opener introducing “ba quy ước tách biệt: thứ nhất...; thứ hai...; thứ ba...” (where the fourth item is a non-evaluation disclosure rather than a fourth convention), and inline option labels KONG-B / HAO-B appear beside full plain-Vietnamese explanations; clarity and tone are unaffected.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally discloses KONG-B (Tuần Không / Triệt Lộ Không Vong under MDC-P2SETS/1#P2-KONG), HAO-B (Đại Hao only, excluding Phá Quân, under #P2-HAO), open convention alternatives EX-1 (PAIR_LEVEL), B3-ADJ-v1-016 (HOST_ONLY), and CO-1 (REPORT_BOTH), the unevaluated hai cung tam hợp zone and wider tam phương tứ chính reading of J2:580/J2:587, separate J2:579-580 clauses, and concordant reciprocal J2:587 without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement when malefics are absent rather than a guarantee or certain prediction about actual marriage, and notes that other chart readings are not erased; no medical, mortality, fertility, scientific, or reader-addressed certainty claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Phu Thê, Thái Dương J2:579-580, Cự Môn J2:587, supporting entries J2:592-598) with verified SHA-256 source pins; sourceDisclosureVi carries the canonical unverified-source disclosure verbatim; zero public rights wording appears; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-23, baseDigest d4f1083cfe3f) of P2:thai_duong:phu_the:1 at digest 2f8136e862e5 cleanly adds the required hai cung tam hợp non-evaluation disclosure under MDC-P2SETS/1#P2-SISHA and preserves the full-strength wider tam phương tứ chính adverse readings of J2:580 and J2:587 in exclusionVi, while keeping all source claims, conditions, conventions (EX-1, B3-ADJ-v1-016, CO-1, KONG-B, HAO-B), hygiene checks, and unresolved authentication/rights statuses intact.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6bec625b-a7f4-4b10-9d55-bff2bbf36bd0, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE.json at digest 2f8136e862e5e64876badf56125ebbb18a13214d11df02dd5b4e62584972feef against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

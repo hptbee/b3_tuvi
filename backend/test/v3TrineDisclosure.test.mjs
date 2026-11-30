@@ -21,7 +21,7 @@ const ADVERSE=new Set(['kinh_duong','da_la','hoa_tinh','linh_tinh','dia_khong','
 const HARD_DECISION=/^MDC-P2SETS\/1#P2-(KIAN|SISHA|SHA)$/;
 const OPPOSITE=/đối cung|xung chiếu|cung đối diện/iu;
 const TRINE=/tam hợp|tam phương/iu;
-const NOT_EVALUATED=/không xét|chưa (?:được )?xét|không được xét|không (?:được )?đánh giá|chưa (?:được )?đánh giá|không tính|chưa (?:được )?tính/iu;
+const NOT_EVALUATED=/không (?:được |tự động )?(?:xét|đánh giá|tính)|chưa (?:được )?(?:xét|đánh giá|tính)|không loại trừ|không thuộc điều kiện|nằm ngoài phạm vi/iu;
 
 const nodes=n=>!n||typeof n!=='object'?[]:Array.isArray(n)?n.flatMap(nodes):[...(typeof n.op==='string'?[n]:[]),...Object.values(n).flatMap(nodes)];
 const sentences=s=>typeof s==='string'?s.split(/(?<=[.;:!?])\s+/u):[];
@@ -31,6 +31,10 @@ export function trineDisclosureOf(record){
  const d=record.definition;if(!/^P2:/.test(d?.unitId??''))return null;
  const palace=d.anchors?.functionPalaceId,all=nodes([d.condition,d.exclusion]);
  if(!all.some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)))return null;
+ const subjectStar=d.unitId.split(':')[1]??'';
+ const exclAdverse=nodes([d.exclusion]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId));
+ const condOtherAdverse=nodes([d.condition]).some(n=>n.op==='star_present'&&n.target===palace&&ADVERSE.has(n.starId)&&n.starId!==subjectStar);
+ if(ADVERSE.has(subjectStar)&&!exclAdverse&&!condOtherAdverse)return null; // adverse star is the unit's own primary subject star
  if(all.some(n=>n.op==='tam_phuong_tu_chinh'&&(n.starIds??[]).some(s=>ADVERSE.has(s))))return null; // the zone is named and evaluated
  const text=[record.publicContent?.exclusionVi,record.publicContent?.conditionVi].flatMap(sentences);
  return {unitId:d.unitId,hard:(record.editorialDefinition?.servedUnder?.decisions??[]).some(k=>HARD_DECISION.test(k)),
@@ -73,6 +77,21 @@ test('fixture: a unit that names the zone (tam_phuong_tu_chinh over an adverse s
  assert.equal(trineDisclosureOf(record({exclusion:{op:'or',items:[present('ta_phu')]},exclusionVi:''})),null);
  assert.equal(trineDisclosureOf(record({exclusion:{op:'or',items:[{op:'star_present',target:'menh',starId:'kinh_duong'}]},exclusionVi:''})),null,'another palace');
  assert.equal(trineDisclosureOf(record({unitId:'M3:menh:fixture:01',exclusionVi:''})),null,'not a P2 palace unit');
+ assert.equal(trineDisclosureOf({
+  definition:{unitId:'P2:da_la:huynh_de:1',anchors:{functionPalaceId:P},condition:present('da_la'),exclusion:null},
+  editorialDefinition:{},publicContent:{exclusionVi:'',conditionVi:''}
+ }),null,'adverse star as sole primary subject star with no adverse exclusion');
+});
+
+test('fixture: verified non-evaluation Vietnamese phrasings pass while genuine omissions still fail',()=>{
+ for(const tri of [
+  'Khi các sao này chỉ ở hai cung tam hợp, phần tam hợp không được tính.',
+  'Hai cung tam hợp không tự động đánh giá trong quy ước này.',
+  'Khi chỉ ở hai cung tam hợp thì không loại trừ vế nền theo quy ước vùng đã thông qua.',
+ ]){
+  assert.deepEqual(trineDisclosureFindings([record({exclusionVi:`${OPP_VI} ${tri}`})],[]),{hard:[],offenders:[],newOffenders:[]},tri);
+ }
+ assert.deepEqual(trineDisclosureFindings([record({exclusionVi:OPP_VI})],[]).hard,['P2:fixture:huynh_de:1']);
 });
 
 test('fixture: other units fail only as NEW offenders against the baseline',()=>{

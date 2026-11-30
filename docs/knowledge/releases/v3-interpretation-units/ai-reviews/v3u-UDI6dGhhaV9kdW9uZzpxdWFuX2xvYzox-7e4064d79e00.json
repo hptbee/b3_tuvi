@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:46Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs renders J2:740 clause 太陰同貴顯 literally (“Thái Âm đồng, quý hiển” -> đường công danh hiển vinh, sang quý) without inventing rank/timing or copying line J2:740 at length. exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi align accurately with derived-juan2.txt J2:740, J2:746 (陷地氣高橫破難顯達 and 會太陽...), J2:756-758, J2:760-763, the J2:740 iztro vs woodblock variant (更君科祿權 vs 更加科權祿), and the Văn Xương vs Văn Khúc witness variant.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(quan_loc, thai_duong) and same_palace(quan_loc, [thai_duong, thai_am]), structurally Sửu/Mùi) and excludes brightness, opposite palace, and the J2:740 入廟 opener. Post-release revision 2 (V3-QA-11) genuinely resolves both QA defects in exclusionVi: (1) corrects the opposite palace of Quan Lộc from (Thiên Di) to (Phu Thê) and accurately states definition.alternatives[1] (B3-ADJ-v1-016: Văn Khúc, Tả Phù, or Hữu Bật at Quan Lộc with one of the six malefics only in opposite('quan_loc') Phu Thê, withheld fail-closed while unadopted); and (2) explicitly discloses that supporting/malefic stars sitting only in the two tam hợp palaces of Quan Lộc are not evaluated or excluded by the active rule while noting the wider tam phương tứ chính reading of J2:756-758 and J2:760-763.",
+          "locator": "conditionVi; exclusionVi; definition.exclusion; definition.alternatives[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 貴顯 is preserved at classical strength without rank or timing amplification, while supporting-star exclusions (J2:756-758, J2:760-763) and the adverse J2:746 Thái Âm 陷地氣高橫破難顯達 reading remain visible and un-netted.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose across publicContent is accurate, natural, and retains classical terms (đồng cung, quý hiển, nhập miếu, hãm địa, hội chiếu, tam hợp, tam phương tứ chính). Zero raw internal identifiers (CSI-, P2:, v3u-, filesystem paths) appear; V3-QA-10 remediation remains intact.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Witness variants (J2:740 更君科祿權 vs 更加科權祿; Văn Xương vs Văn Khúc across J3:321 and W1D:112), J2:746 parallel Thái Âm clauses, unresolved H-grade leaves (Hữu Bật, Kình Dương, Linh Tinh), the undefined 吉星 set (Đà La J2:761), the pending Phu Thê opposite-palace convention, and tam hợp non-evaluation are all disclosed neutrally.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional tendency rather than a deterministic individual prediction of rank or timing and preserves adverse/exception readings; peer P2:thai_am:quan_loc:2 (J2:746) is already released and paraphrased neutrally.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Quan Lộc, Thái Dương, J2:756-758, J2:760-763, and Thái Âm J2:746). sourceDisclosureVi carries the canonical unverified-source disclosure verbatim with no public rights wording; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 2 (finding V3-QA-11, baseDigest 79e3efd2eea0) of P2:thai_duong:quan_loc:1 at digest 7e4064d79e00 genuinely resolves both confirmed QA defects in exclusionVi by correcting the opposite palace of Quan Lộc from (Thiên Di) to (Phu Thê) with accurate B3-ADJ-v1-016 phrasing (Văn Khúc/Tả Phù/Hữu Bật at Quan Lộc with a malefic only in Phu Thê) and adding explicit tam hợp non-evaluation and tam phương tứ chính (J2:756-758, J2:760-763) disclosures, while keeping V3-QA-10 raw-ID remediation, classical fidelity, polarity, Rule G framing, and unresolved provenance/rights intact.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 4c130aa5-14ab-4f4b-8341-0980d9801f99, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox.json at digest 7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223 against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

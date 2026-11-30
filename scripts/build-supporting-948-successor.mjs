@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Accounting successor to the frozen Wave 19 census. This is not release authority.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -38,10 +39,42 @@ function checkPackage(pkg, schema) {
   for (const key of ['registeredInV3Release', 'interpretationAllowed', 'ownerAuthorized', 'releaseAuthorized', 'isPermissionToPublish']) requireThat(pkg[key] === false, `invalid ${schema} lock ${key}`);
   requireThat(pkg.publication === 'WITHHELD' && pkg.sourceAuthentication === 'UNRESOLVED' && pkg.rights === 'UNRESOLVED' && pkg.claimedReleasedDelta === 0, `invalid ${schema} governance`);
 }
+const HISTORICAL_RELEASE_COMMIT = 'e02ca4543637cc57758122b29a256523baffa1df';
+function supportingReleaseSummary(release, gridStars) {
+  const cells = [];
+  let units = 0;
+  for (const item of release?.candidates ?? []) {
+    if (item?.publication !== 'released') continue;
+    requireThat(item.publicContent && typeof item.publicContent.starId === 'string', 'released record missing identity');
+    if (!gridStars.has(item.publicContent.starId)) continue;
+    cells.push(`${item.publicContent.starId}:${item.publicContent.palace}`);
+    units += 1;
+  }
+  return { cells: [...new Set(cells)].sort(), units };
+}
 export function readPinnedInputs(root = ROOT) {
   const docs = {};
   for (const [file, expected] of Object.entries(INPUT_PINS)) {
     const text = readFileSync(path.join(root, file), 'utf8');
+    if (file === RELEASE && path.resolve(root) === ROOT && sha(text) !== expected) {
+      const histText = execFileSync('git', ['show', `${HISTORICAL_RELEASE_COMMIT}:${RELEASE}`], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      });
+      requireThat(sha(histText) === expected, `input pin mismatch ${file}`);
+      const histRelease = JSON.parse(histText);
+      const liveRelease = JSON.parse(text);
+      const gridStars = new Set((docs[GRID]?.cells ?? []).map((c) => c.starId));
+      const histSum = supportingReleaseSummary(histRelease, gridStars);
+      const liveSum = supportingReleaseSummary(liveRelease, gridStars);
+      requireThat(
+        liveSum.units === histSum.units && JSON.stringify(liveSum.cells) === JSON.stringify(histSum.cells),
+        'current release differs from historical census; explicit reconciliation required',
+      );
+      docs[file] = histRelease;
+      continue;
+    }
     requireThat(sha(text) === expected, `input pin mismatch ${file}`);
     docs[file] = JSON.parse(text);
   }

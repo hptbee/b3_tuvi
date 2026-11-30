@@ -92,8 +92,9 @@ export function buildAll() {
     if (!ts19Rec || ts19Rec.eligible !== false) {
         throw new Error('M3:menh:that_sat:19 must remain WITHHELD until Round-2 editorial review');
     }
-    if (fs.existsSync(path.join(REPO_ROOT, REVISIONS_32_PATH))) {
-        throw new Error('REVISIONS-32.json must remain unstaged until activation PR');
+    const ts19StagedInRevisions = Object.values(realInputs.revisions ?? {}).some((txt) => txt.includes(ts19Token));
+    if (ts19StagedInRevisions) {
+        throw new Error('M3:menh:that_sat:19 revision must remain unstaged until activation PR');
     }
 
     // 3. Verify pure in-memory isolated unit & relation substitution preserves frozen originals

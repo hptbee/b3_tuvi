@@ -185,6 +185,8 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
   const rev31 = JSON.parse(read(REVISIONS_31_REL));
   assert.equal(rev31.revisions.length, 15);
   const rev31Tokens = new Set(rev31.revisions.map((r) => r.starId));
+  const rev32 = JSON.parse(read('docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json'));
+  const rev32Tokens = new Set(rev32.revisions.map((r) => r.starId));
 
   for (const baseRec of derivedRecords) {
     const unitId = baseRec.definition.unitId;
@@ -206,11 +208,24 @@ test('canonical V3 registration, REVISIONS-31 chain, and editorial integrity: 19
       assert.ok(eff.publicContent.relationNoticeVi.includes(SECTION_SCOPE_NOTICES[cell.palace].text), `${unitId}: section notice`);
     }
 
-    assertGenuinelyReleased({ record: eff, evaluation, ledger, artifact });
+    assertGenuinelyReleased({ record: eff, evaluation, ledger, artifact, postReleaseBases: raw.postReleaseBases });
     const entry = ledger.entries.find((e) => e.starId === tok);
-    if (rev31Tokens.has(tok)) {
+    if (rev31Tokens.has(tok) && rev32Tokens.has(tok)) {
+      assert.equal(entry.aiVerification.length, 3, `${unitId}: Round-1 reject + Round-2 approve + REVISIONS-32 approve`);
+      assert.equal(entry.aiVerification[0].decision, 'rejected', unitId);
+      assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
+      assert.equal(entry.aiVerification[1].decision, 'approved', unitId);
+      assert.equal(entry.aiVerification[2].decision, 'approved', unitId);
+      assert.equal(entry.aiVerification[2].reviewedDigest, eff.contentDigest, unitId);
+    } else if (rev31Tokens.has(tok)) {
       assert.equal(entry.aiVerification.length, 2, `${unitId}: Round-1 reject + Round-2 approve`);
       assert.equal(entry.aiVerification[0].decision, 'rejected', unitId);
+      assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
+      assert.equal(entry.aiVerification[1].decision, 'approved', unitId);
+      assert.equal(entry.aiVerification[1].reviewedDigest, eff.contentDigest, unitId);
+    } else if (rev32Tokens.has(tok)) {
+      assert.equal(entry.aiVerification.length, 2, `${unitId}: Round-1 approve + REVISIONS-32 post-release correction approve`);
+      assert.equal(entry.aiVerification[0].decision, 'approved', unitId);
       assert.equal(entry.aiVerification[0].reviewedDigest, baseRec.contentDigest, unitId);
       assert.equal(entry.aiVerification[1].decision, 'approved', unitId);
       assert.equal(entry.aiVerification[1].reviewedDigest, eff.contentDigest, unitId);

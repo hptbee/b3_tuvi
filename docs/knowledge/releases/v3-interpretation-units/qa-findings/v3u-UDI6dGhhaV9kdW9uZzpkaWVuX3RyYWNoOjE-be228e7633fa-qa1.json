@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:dien_trach:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180",
+  "bundleSha256": "6163eebdd74b2c74ca9d586fd45546b11bc2b4ef1b6670e8ee2abe1fb8e88339",
+  "allegedDefect": "Alleged: P2:thai_duong:dien_trach:1 (digest be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180, served under MDC-P2SETS/1#P2-SISHA) checks six malefics at dien_trach without a trine operator, discloses opposite-palace handling, and omits any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation sentence for a hard-decision P2 unit served under MDC-P2SETS/1#P2-SISHA testing the six malefics at dien_trach without a tam_phuong_tu_chinh operator, violating MDC-P2SETS/1 S2, INTERPRETATION_EDITORIAL_POLICY.md Rules C and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion encodes star_present at 'dien_trach' over the six malefics ($.items[0], J2:768 and J2:776) and opposite('dien_trach') ($.items[1]), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']. trineDisclosureOf returns { unitId: 'P2:thai_duong:dien_trach:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation sentence to editorial.exclusionVi for Điền Trạch and noting the wider tam phương tứ chính reading of J2:768 and J2:776.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "6a0e6617-12dc-40e3-8940-03545d3bb439"
+  },
+  "reviewedAt": "2026-11-29T13:25:00Z"
+}

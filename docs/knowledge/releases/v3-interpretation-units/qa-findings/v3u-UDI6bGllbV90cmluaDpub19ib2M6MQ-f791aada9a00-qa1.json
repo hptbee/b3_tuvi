@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:liem_trinh:no_boc:1",
+  "starId": "v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ",
+  "reviewedDigest": "f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac",
+  "bundleSha256": "214abf2fa7f446704153f763563ad00df9a96bb9cd6302ab099889c752538a6e",
+  "allegedDefect": "Alleged: served publicContent.exclusionVi and publicContent.conditionVi of P2:liem_trinh:no_boc:1 (digest f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac, served under MDC-P2SETS/1#P2-KIAN and MDC-P2SETS/1#P2-SISHA) evaluate adverse stars at no_boc and disclose opposite-palace handling, but omit any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp non-evaluation disclosure even though P2:liem_trinh:no_boc:1 is served under MDC-P2SETS/1#P2-KIAN and MDC-P2SETS/1#P2-SISHA and tests all six adverse stars by host presence at no_boc with no trine operator, violating P2_DECISION_CONTRACT_SETS.md S2/S7, INTERPRETATION_EDITORIAL_POLICY.md Rules C, E, H and §7, and failing backend/test/v3TrineDisclosure.test.mjs as a hard failure.",
+      "evidence": "editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-SISHA']. definition.exclusion tests star_present at 'no_boc' for kinh_duong, da_la, hoa_tinh, linh_tinh ($.items[0], J2:718) and dia_khong, dia_kiep alongside supporting stars ($.items[2], J2:727-735 / J2:721), plus opposite('no_boc') ($.items[1]), with no tam_phuong_tu_chinh operator. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:liem_trinh:no_boc:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation sentence to editorial.exclusionVi for Nô Bộc and noting the wider tam phương tứ chính reading of J2:718 and J2:721 / J2:727-735.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "481503f4-8b3a-4b89-956c-9e6b6062f2ef"
+  },
+  "reviewedAt": "2026-11-29T13:28:00Z"
+}

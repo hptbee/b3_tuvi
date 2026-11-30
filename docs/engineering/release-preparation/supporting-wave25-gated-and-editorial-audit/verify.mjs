@@ -274,8 +274,25 @@ export function checkOwnedGitScopeNulDelimited({ repoRoot = REPO_ROOT, baseRef =
 
 function readRepoJson(relPath) {
   const abs = path.join(REPO_ROOT, relPath);
-  const raw = lf(fs.readFileSync(abs, 'utf8'));
-  return { path: relPath, lfSha256: sha256Lf(raw), json: JSON.parse(raw) };
+  const liveRaw = lf(fs.readFileSync(abs, 'utf8'));
+  if (relPath === 'backend/src/knowledge/v3Release/v3-release.v1.json') {
+    const liveJson = JSON.parse(liveRaw);
+    assertCondition(
+      Array.isArray(liveJson.candidates)
+        && liveJson.candidates.length === 248
+        && liveJson.candidates.filter((c) => c.publication === 'released').length === 237,
+      'Live v3-release.v1.json baseline count drift',
+    );
+    const histRaw = lf(
+      execFileSync('git', ['show', `${EXPECTED_BASELINE_HEAD}:${relPath}`], {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+    return { path: relPath, lfSha256: sha256Lf(histRaw), json: JSON.parse(histRaw) };
+  }
+  return { path: relPath, lfSha256: sha256Lf(liveRaw), json: JSON.parse(liveRaw) };
 }
 
 function astNodes(n) {

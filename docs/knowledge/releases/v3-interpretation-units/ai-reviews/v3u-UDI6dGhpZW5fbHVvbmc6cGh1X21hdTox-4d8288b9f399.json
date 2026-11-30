@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox",
+  "reviewedDigest": "4d8288b9f399cba0514a7fb0b9c841700c5abe48c7d1bbe3ba9b55c14694cdfa",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:55:03Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:833 clause 天機同無刑 ('Thiên Cơ đồng vô hình' -> không có hình khắc cha mẹ). conditionVi accurately notes that at Thìn/Tuất Thiên Lương is nhập miếu in Juan 2 (verified at J2:336, with nhàn cung only at Tị/Dậu in J2:59). exclusionVi, sourceExplanationVi, and relationNoticeVi accurately cite the J2:832 hãm-địa opener ('gia Dương Đà Hỏa Linh cô khắc'), the sibling J2:833 Thiên Đồng / Thái Dương limbs and trailing malefic clause ('gia Tứ Sát Không Kiếp diệc khắc tảo'), the reciprocal J2:821 Thiên Cơ clause ('Thiên Lương đồng vô hình, câu yếu vô sát' / 'câu yếu vô sát, gia hữu sát, gia dã bất miễn hình thương'), the verbatim J2:818 Phụ Mẫu section notice, and J2:836-845.",
+          "locator": "paragraphs; conditionVi; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(phu_mau, thien_luong) and same_palace(phu_mau, [thien_luong, thien_co]), structurally Thìn/Tuất [5, 11]) with only co-location encoded. exclusionVi faithfully reflects all three encoded arms—EX-1 / P2-SISHA / P2-SHA / P2-KONG hard-excluding the six malefics in Phụ Mẫu vs PAIR_LEVEL, B3-ADJ-v1-016 opposite-palace UNRESOLVED over the six malefics vs HOST_ONLY, and CO-1 UNRESOLVED over the seven auspicious supporting stars (van_xuong, van_khuc, ta_phu, huu_bat, loc_ton, thien_khoi, thien_viet) vs REPORT_BOTH—and cleanly resolves V3-QA-21 by adding the fourth clause stating that when the six malefics sit only in the two tam hợp palaces of Phụ Mẫu, they are not evaluated and do not exclude the base clause, while disclosing the wider tam phương tứ chính reading of J2:821, J2:832, and J2:833. relationNoticeVi carries the exact OD-H5-SCOPE-01 P-D notice.",
+          "locator": "conditionVi; exclusionVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi cites J2:836-845 for the seven auspicious CO-1 stars (whose entries are J2:836-840 and J2:845, while J2:841-844 are the four sát already hard-excluded in EX-1) and summarizes P2-SHA via the four Tứ Sát stars; at Thìn/Tuất [5, 11], wider P2-SHA members Địa Không / Địa Kiếp are already hard-excluded in EX-1 while Thất Sát (at Tị/Hợi) and Kiếp Sát (placed only at Dần/Tị/Thân/Hợi) cannot occur in the host palace.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity of 天機同無刑 ('không có hình khắc cha mẹ') is kept without exaggeration, while the adverse counter-clauses in J2:821 ('bất miễn hình thương'), J2:832 ('cô khắc'), J2:833 ('diệc khắc tảo'), and J2:818 ('khắc cha trước', 'khắc mẹ trước') are preserved intact in full classical strength.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and classical Sino-Vietnamese terms (Phụ Mẫu, đồng cung, nhập miếu, hãm địa, vô hình, bất miễn hình thương, cô khắc, khắc tảo, phản bối, tam hợp, tam phương tứ chính) are natural and accurate, with zero Han characters, zero raw internal IDs, and zero markup or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses EX-1 vs PAIR_LEVEL, unsettled attachment scope of J2:833 加四殺空劫亦克早 per P2-SETS leftUnresolved, P2-SISHA / P2-SHA and P2-KONG (with KONG-B), opposite-palace UNRESOLVED vs host-only, CO-1 vs REPORT_BOTH, the newly added tam hợp non-evaluation vs wider tam phương tứ chính reading of J2:821, J2:832, and J2:833 (resolving V3-QA-21), the separate disputed Thái Dương clause in J2:833 (without raw dispute ID), the reciprocal J2:821 clause, and the J2:818 section notice with unresolved brightness and day/night boundary.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi names 'phương án KONG-B' concisely without expanding its Tuần Không / Triệt Lộ Không Vong gloss in prose; accurate and consistent with approved sibling units.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi frame both the favourable reading and the J2:818 section warning as classical astrological commentary rather than deterministic predictions about actual parents or family outcomes; no reader-addressed or unsupported claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Phụ Mẫu, J2:818, Thiên Lương J2:832-833, Thiên Cơ J2:820-821, and supporting stars J2:836-845), revision 1 properly binds post-release QA finding V3-QA-21 on baseDigest ec83b1ee8f744f1770c54614e1f3e759fa57a191f51f484ea444e2f6a347a685, sourceDisclosureVi carries the exact canonical unverified-source disclosure, no public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; editorialDefinition.revision"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (V3-QA-21, baseDigest ec83b1ee8f74) of P2:thien_luong:phu_mau:1 at digest 4d8288b9f399 cleanly resolves the missing tam hợp non-evaluation disclosure under MDC-P2SETS/1#P2-SHA and #P2-SISHA while stating the full-strength adverse clauses of J2:821, J2:832, and J2:833 under the wider tam phương tứ chính reading and retaining the verbatim OD-H5-SCOPE-01 P-D section notice. All seven rubric dimensions pass.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 7cfc05f9-4bb7-4b24-9db0-1cae1de8c434, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox.json at digest 4d8288b9f399cba0514a7fb0b9c841700c5abe48c7d1bbe3ba9b55c14694cdfa against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

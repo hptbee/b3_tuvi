@@ -300,7 +300,7 @@ function buildThatSat19Prep(realInputs, capability) {
       rightsWordingInPublicContent: false,
       privateTokensInPublicContent: false,
       inMemoryRevisionCheck: {
-        stagedFilePreview: syntheticRevPath,
+        stagedFilePreview: `${V3_LIBRARY.revisionsDir}/REVISIONS-32.json`,
         revisionProblem: revisedInputs.revisionProblem,
         baseDigest: baseRecord.contentDigest,
         newContentDigest: revisedRecord.contentDigest,

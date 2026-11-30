@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:vu_khuc:quan_loc:1",
+  "starId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox",
+  "reviewedDigest": "8d0fe371de53b1f89bb3e517bae0c3e32d5e99cda396380a3633f94dad879b56",
+  "bundleSha256": "730c21ab9df723ef4731a26c5f205d75ac777c059eeecddcc3f90f33ce4113ac",
+  "allegedDefect": "Alleged: P2:vu_khuc:quan_loc:1 (digest 8d0fe371de53b1f89bb3e517bae0c3e32d5e99cda396380a3633f94dad879b56, served under MDC-P2SETS/1#P2-SISHA) evaluates same-palace adverse stars at quan_loc and discloses opposite-palace handling in publicContent.exclusionVi, but omits any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation disclosure for a P2 palace unit served under MDC-P2SETS/1#P2-SISHA whose definition.exclusion tests the six adverse stars by star_present at quan_loc with no tam_phuong_tu_chinh operator, violating MDC-P2SETS/1, INTERPRETATION_EDITORIAL_POLICY.md Rules C, D, E, and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion tests star_present at 'quan_loc' over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep ($.items[0], J2:742 and J2:754) and opposite('quan_loc') ($.items[1]), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:vu_khuc:quan_loc:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation clause to editorial.exclusionVi for Quan Lộc and noting the wider tam phương tứ chính reading of J2:742 and J2:754.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "87f9a7bc-8865-4d19-a90c-2e67f2c66144"
+  },
+  "reviewedAt": "2026-11-29T13:25:00Z"
+}

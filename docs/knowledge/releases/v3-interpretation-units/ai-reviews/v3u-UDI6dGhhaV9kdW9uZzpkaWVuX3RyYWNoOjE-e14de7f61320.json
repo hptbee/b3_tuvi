@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE",
+  "reviewedDigest": "e14de7f6132097ffdd1a31e9cad7de69c787f774fb21258753aafbbc3605a9ba",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:52:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs renders J2:768 clause 巨門同在寅宮旺盛 literally (“Cự Môn đồng tại Dần cung vượng thịnh”: Thái Dương co-hosting Cự Môn in Điền Trạch at Dần indicates flourishing house and land) without invention or long verbatim copying. exclusionVi, sourceExplanationVi, and relationNoticeVi faithfully cite all sibling clauses in J2:768 (太陽入廟得祖業，初旺未平; 太陰同加吉星田多; 在申宮退祖，不為無田產; 陷地逢羊陀火鈴空劫全無), reciprocal Cự Môn J2:776 (太陽同先無後有 and 加羊陀火鈴空劫田宅全無), and Điền Trạch supporting-star lines J2:780-783 (accurately noting J2:780-787 has no separate Hữu Bật entry).",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present(dien_trach, thai_duong), same_palace(dien_trach, [thai_duong, cu_mon]), and branch(dien_trach, [3]) for Dần only, keeping Thân separate). exclusionVi aligns 1-to-1 with definition.exclusion across $.items[0] (EX-1 six-malefic host exclusion from J2:768 and J2:776 under MDC-P2SETS/1#P2-SISHA and #P2-KONG, alt PAIR_LEVEL), $.items[1] (B3-ADJ-v1-016 opposite-palace UNRESOLVED, alt HOST_ONLY), and $.items[2] (CO-1 UNRESOLVED for van_xuong, van_khuc, ta_phu, loc_ton in J2:780-783, alt REPORT_BOTH), and resolves V3-QA-24 by adding an explicit hai cung tam hợp non-evaluation disclosure sentence under MDC-P2SETS/1#P2-SISHA while disclosing the wider tam phương tứ chính applicability of J2:768 and J2:776.",
+          "locator": "conditionVi; exclusionVi; definition.condition; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable “vượng thịnh” polarity at Dần is preserved without amplification, while contrasting and adverse clauses in J2:768 (“tại Thân cung thoái tổ, bất vi vô điền sản”, “hãm địa phùng Dương Đà Hỏa Linh Không Kiếp toàn vô”) and J2:776 (“Thái Dương đồng tiên vô hậu hữu”, “gia Dương Đà Hỏa Linh Không Kiếp điền trạch toàn vô”) remain at full classical strength without softening across both host and wider tam phương tứ chính disclosures.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose and Sino-Vietnamese terminology are natural, accurate, and free of Han characters, raw internal IDs (including zero CSI-D-061 exposure), markup, control characters, or public rights wording. Minor stylistic note: in exclusionVi, the appended sentence opens with “Thứ tư, ...” after an opener introducing “ba quy ước dự án tách biệt...: thứ nhất...; thứ hai...; thứ ba...” (where the fourth item is a non-evaluation disclosure rather than a fourth convention), and KONG-B appears inline beside its full Vietnamese explanation; clarity and tone are unaffected.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally discloses the soft reciprocal progression divergence between J2:768 at Dần/Thân and J2:776 (“Thái Dương đồng tiên vô hậu hữu”, noting that the reciprocal Cự Môn clause currently has no separate released reading on the app and is not merged or netted), alongside KONG-B (MDC-P2SETS/1#P2-KONG), EX-1 (PAIR_LEVEL), B3-ADJ-v1-016 (HOST_ONLY), CO-1 (REPORT_BOTH and absence of Hữu Bật in J2:780-787), and the unevaluated hai cung tam hợp zone / wider tam phương tứ chính reading.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement on Điền Trạch when the two stars sit at Dần rather than a guarantee or certain prediction about actual property or real estate; no medical, mortality, fertility, scientific, or reader-addressed certainty claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Điền Trạch, Thái Dương J2:768, Cự Môn J2:776, supporting entries J2:780-783) with verified SHA-256 source pins; sourceDisclosureVi carries the canonical unverified-source disclosure verbatim; zero public rights wording appears; sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-24, baseDigest be228e7633fa) of P2:thai_duong:dien_trach:1 at digest e14de7f61320 cleanly adds the required hai cung tam hợp non-evaluation disclosure under MDC-P2SETS/1#P2-SISHA and preserves the full-strength wider tam phương tứ chính adverse readings of J2:768 and J2:776 in exclusionVi, while keeping Dần branch scoping, soft reciprocal divergence disclosure, conventions (EX-1, B3-ADJ-v1-016, CO-1, KONG-B), hygiene checks, and unresolved authentication/rights statuses intact.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6bec625b-a7f4-4b10-9d55-bff2bbf36bd0, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE.json at digest e14de7f6132097ffdd1a31e9cad7de69c787f774fb21258753aafbbc3605a9ba against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

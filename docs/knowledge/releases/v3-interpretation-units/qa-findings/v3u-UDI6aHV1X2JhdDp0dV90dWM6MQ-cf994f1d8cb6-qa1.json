@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:huu_bat:tu_tuc:1",
+  "starId": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+  "reviewedDigest": "cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d",
+  "bundleSha256": "2198359e50e74670661844a444802efcb63db97ccc8996d9710f2d51c20b62ba",
+  "allegedDefect": "Alleged: supporting-star P2 unit P2:huu_bat:tu_tuc:1 (digest cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d, served under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE) checks six malefics at tu_tuc and omits both opposite-palace (đối cung UNRESOLVED) and trine (tam hợp non-evaluation) disclosures in publicContent.exclusionVi (with pre-adoption wording in cautionVi).",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi (and cautionVi) omits the encoded opposite-palace UNRESOLVED exclusion arm (SUP_ZONE_OPPOSITE_ONLY) for the six malefics and states that when absent from the host palace the three-children base reading is kept, contradicting definition.exclusion.items[1], MDC-SUPCTX/1 S2 (SUP-ZONE), INTERPRETATION_EDITORIAL_POLICY.md Rules C and H, and backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "Verbatim publicContent.exclusionVi: 'Khi cung Tử Tức thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì xét theo vế số con giảm một nửa; khi không có các sao này tại bản cung thì giữ vế ba người con.' (publicContent.cautionVi also retains pre-adoption 'xét tại bản cung theo quy ước đề xuất'.) definition.exclusion.items[1] encodes opposite('tu_tuc', 6 malefics) + unresolved('SUP_ZONE_OPPOSITE_ONLY'). trineDisclosureOf returns opposite: false.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi omits any tam hợp / tam phương non-evaluation disclosure for the six malefics tested at tu_tuc without a tam_phuong_tu_chinh operator, violating MDC-SUPCTX/1 S2 (SUP-ZONE), INTERPRETATION_EDITORIAL_POLICY.md Rules C and H, and failing backend/test/v3TrineDisclosure.test.mjs as a newOffender.",
+      "evidence": "Neither publicContent.exclusionVi nor publicContent.conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:huu_bat:tu_tuc:1', hard: false, opposite: false, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision updating editorial.exclusionVi and editorial.cautionVi to align with MDC-SUPCTX/1#SUP-ZONE (host exclusion, opposite-palace unresolved, and tam hợp non-evaluation disclosure).",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "6a0e6617-12dc-40e3-8940-03545d3bb439"
+  },
+  "reviewedAt": "2026-11-29T13:25:00Z"
+}

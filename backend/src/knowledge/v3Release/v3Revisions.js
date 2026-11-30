@@ -102,7 +102,55 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ['no served field renders the J2:604 notice required by MDC-P2SETS/1 S8 (P2-J2-604)'],'MDC-P2SETS/1#P2-J2-604'),
  // P2:thai_duong:quan_loc:1 (released, approved digest 62559d2d…)
  'V3-QA-10':qaEntry('v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox','62559d2d693c531daa2f6b50deb4ff4b7db76c6bd9cdfec0c87130c61d174ec4','ca9281372da5d94986d52b643f633eabf4429419fe3225cd2f1f69f5134dd4be',
-  ['sourceExplanationVi and relationNoticeVi expose internal dispute identifier CSI-D-056 and internal technical-table vocabulary to public readers (REGRESSION_RAW_ID)'],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-pro-orchestrator-argon'})
+  ['sourceExplanationVi and relationNoticeVi expose internal dispute identifier CSI-D-056 and internal technical-table vocabulary to public readers (REGRESSION_RAW_ID)'],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-pro-orchestrator-argon'}),
+ // P2:thai_duong:quan_loc:1 (released, approved digest 79e3efd2…)
+ 'V3-QA-11':qaEntry('v3u-UDI6dGhhaV9kdW9uZzpxdWFuX2xvYzox','79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8','72f67de103bb3c78932bf81d2395ffa7ab5c55df28feb8e9cc1305cc6a7e35ff',
+  ["exclusionVi omits tam hợp non-evaluation disclosure for adverse/supporting stars checked at quan_loc","exclusionVi misidentifies the opposite palace of Quan Lộc as (Thiên Di) instead of (Phu Thê) and misstates B3-ADJ-v1-016"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:liem_trinh:no_boc:1 (released, approved digest f791aada…)
+ 'V3-QA-12':qaEntry('v3u-UDI6bGllbV90cmluaDpub19ib2M6MQ','f791aada9a0047d9c7f7a38e2dcf172c2ec8fb512a6eaec0e425522628f7e6ac','96ea53baf601c91421de2f7bf0195ce13929d33e568c969b5e042b8ef6edf076',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-KIAN and #P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:pha_quan:huynh_de:1 (released, approved digest 26c5bc61…)
+ 'V3-QA-13':qaEntry('v3u-UDI6cGhhX3F1YW46aHV5bmhfZGU6MQ','26c5bc61d5bbcf7c53979224c3271cbfe241041303adebb834b266b85f696889','113ea0b74a6ee6218e8723a42e6e5744af95e0f937b5f50549e56f08e86cbc84',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:vu_khuc:huynh_de:1 (released, approved digest 029b6cca…)
+ 'V3-QA-14':qaEntry('v3u-UDI6dnVfa2h1YzpodXluaF9kZTox','029b6cca9a106063cd82057f74985b2e2009571e3f91702d411c6f4fab030138','b39ebe52e65bfc2eb16735b8e67d9d5ed0e57d9ae7f525484bbac9a0f588ef39',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-KIAN and #P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thien_dong:huynh_de:1 (released, approved digest 363d63d3…)
+ 'V3-QA-15':qaEntry('v3u-UDI6dGhpZW5fZG9uZzpodXluaF9kZTox','363d63d3c1209b5e8b47ae1f08eaedb820a2ab10758258de208288d8dcc8e84e','790f4196d2bc2bd4f8f8be532ebd781565f48d368523b8168497af9ef5c10766',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-KIAN and #P2-SISHA","detailVi transliterates J2:565 陷宮全無 as \"hanh cung toàn vô\" instead of \"hãm cung toàn vô\""],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:vu_khuc:quan_loc:1 (released, approved digest 8d0fe371…)
+ 'V3-QA-16':qaEntry('v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox','8d0fe371de53b1f89bb3e517bae0c3e32d5e99cda396380a3633f94dad879b56','9ecea780d355f2ae90c5f47fc9677f548f99ee7a312005d3d70ec397f1895deb',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thai_am:tu_tuc:1 (released, approved digest a05b1838…)
+ 'V3-QA-17':qaEntry('v3u-UDI6dGhhaV9hbTp0dV90dWM6MQ','a05b1838d62b72271c6bc5730f11b7208350d41face03aa7cf7b2bffe17779f4','ecc4591bd57fb5cc2e0abbc5089838de4ca6b57dbae69fc06707c863f6721047',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thai_am:dien_trach:1 (released, approved digest d99c56b7…)
+ 'V3-QA-18':qaEntry('v3u-UDI6dGhhaV9hbTpkaWVuX3RyYWNoOjE','d99c56b7daa31d8683a0e399905577c40a5e7bc291dc16a7f5f88bec7fb787f0','e64f54210e368a402f653f313cf0f1c3e70901c6aa783820a8a82f295bdfc5f5',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thai_am:huynh_de:1 (released, approved digest 8b768156…)
+ 'V3-QA-19':qaEntry('v3u-UDI6dGhhaV9hbTpodXluaF9kZTox','8b7681569c2831a56d9dfbb9d174f595ae17394019d95014ffa7a6a78604901a','354a6dca641e7ac145b4ffcba2e64e34289cb075d4bf41f0c13ab6e30f03251a',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-KIAN and #P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:vu_khuc:phu_the:1 (released, approved digest 6505cefb…)
+ 'V3-QA-20':qaEntry('v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE','6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22','e1a85ccad06240ff1566d62e25003221db298896803bfa86a1b84b62fc1edf27',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-KIAN"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thien_luong:phu_mau:1 (released, approved digest ec83b1ee…)
+ 'V3-QA-21':qaEntry('v3u-UDI6dGhpZW5fbHVvbmc6cGh1X21hdTox','ec83b1ee8f744f1770c54614e1f3e759fa57a191f51f484ea444e2f6a347a685','9f74429682cdf48e682c6eb59dbae9646f8a6e0d29e43e8b3acafd0a765afa73',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SHA and #P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:liem_trinh:tat_ach:1 (released, approved digest 64cdbdbc…)
+ 'V3-QA-22':qaEntry('v3u-UDI6bGllbV90cmluaDp0YXRfYWNoOjE','64cdbdbc432f48b749134fb3f69770fe576529479258f40ae270ec4f144b1c03','1beba6fa5cb148e5bc61c7e6e279fe6fc2724b2fa8aa010631a30eb10dcd276c',
+  ["exclusionVi omits opposite-palace non-evaluation disclosure for CO-1 stars checked at tat_ach","exclusionVi omits tam hợp non-evaluation disclosure for adverse CO-1 stars checked at tat_ach"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thai_duong:phu_the:1 (released, approved digest d4f1083c…)
+ 'V3-QA-23':qaEntry('v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE','d4f1083cfe3f1bdb4f923cd5f9fb98f46de1c771cc16c0d5f94ce0952f1a7fe2','1be7384afc1f6545ade3dc5f2595c1db909710bf6306bcbe3c5e64e7a049ea2c',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:thai_duong:dien_trach:1 (released, approved digest be228e76…)
+ 'V3-QA-24':qaEntry('v3u-UDI6dGhhaV9kdW9uZzpkaWVuX3RyYWNoOjE','be228e7633fabb585fa3378116b900941ff62b8075a2e0c672ae45a053894180','e0a1a239bd7584b80b684f77784f9fca22834d314db621af6ee63295d7802fd5',
+  ["exclusionVi omits tam hợp non-evaluation disclosure required under MDC-P2SETS/1#P2-SISHA"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:huu_bat:tu_tuc:1 (released, approved digest cf994f1d…)
+ 'V3-QA-25':qaEntry('v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ','cf994f1d8cb697e3f6bced9936444e1e3e8c7f67fca47cb7454a17e13bd67f8d','a2967c4ebb77faaca5fb05e26e2118da83c9de4a3d1a68679879584f4b578e62',
+  ["exclusionVi and cautionVi omit opposite-palace UNRESOLVED arm under MDC-SUPCTX/1#SUP-ZONE","exclusionVi omits tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // P2:van_khuc:thien_di:1 (released, approved digest f01556f1…)
+ 'V3-QA-26':qaEntry('v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ','f01556f16900fb32121709094d39bd140f60d4311e5b6b0e2ef51306419d48c3','dd2fb04aa9952427b87a74cddf284485014627868b217c6d5250e3cca72f7f0b',
+  ["exclusionVi and cautionVi omit opposite-palace UNRESOLVED arm under MDC-SUPCTX/1#SUP-ZONE","exclusionVi omits tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'})
 });
 const QA_MODELS=['claude-opus-5-5','claude-fable-5-1','gemini-4-carbon-high','gemini-4-hydrogen-high','gemini-4-carbon-medium'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */

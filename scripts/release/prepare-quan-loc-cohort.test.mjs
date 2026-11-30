@@ -58,7 +58,7 @@ test('records derive from the pinned cohort, match the source units and keep sou
     for(const successor of V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS){
         assert.equal(prepared.find(r=>r.definition.unitId===successor.unitId).contentDigest,successor.baseDigest);
     }
-    const TD='P2:thai_duong:quan_loc:1',TD_EFFECTIVE_DIGEST='79e3efd2eea03e883a6c2c350c98572bb21dfe718bd4c55ad63ff4ca09f18be8';
+    const TD='P2:thai_duong:quan_loc:1',TD_EFFECTIVE_DIGEST='7e4064d79e0020d534ed2fad081991aa2e5c08e17aae0b8b4b0b4fd737673223';
     assert.deepEqual(quan.map(r=>r.contentDigest),prepared.map(r=>{
         if(r.definition.unitId===TD)return TD_EFFECTIVE_DIGEST; // REVISIONS-30 V3-QA-10 successor digest
         const s=V3_QUAN_LOC_SUCCESSOR_REGISTRATIONS.find(x=>x.unitId===r.definition.unitId);

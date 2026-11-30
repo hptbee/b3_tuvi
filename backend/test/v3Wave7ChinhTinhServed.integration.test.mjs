@@ -59,6 +59,7 @@ const WAVE7_UNITS = Object.freeze([
         wrongPalace: 'menh',
         wrongStar: 'thien_luong',
         hadPriorRejection: true,
+        hadPostReleaseCorrection: true,
         positive: { day: 3, month: 3, year: 1982, hour: 0, gender: -1 },
     },
     {
@@ -68,6 +69,7 @@ const WAVE7_UNITS = Object.freeze([
         wrongPalace: 'menh',
         wrongStar: 'thai_am',
         hadPriorRejection: true,
+        hadPostReleaseCorrection: true,
         positive: { day: 12, month: 8, year: 1981, hour: 6, gender: -1 },
     },
     {
@@ -77,6 +79,7 @@ const WAVE7_UNITS = Object.freeze([
         wrongPalace: 'menh',
         wrongStar: 'vu_khuc',
         hadPriorRejection: false,
+        hadPostReleaseCorrection: true,
         positive: { day: 21, month: 5, year: 1980, hour: 4, gender: -1 },
     },
     {
@@ -86,6 +89,7 @@ const WAVE7_UNITS = Object.freeze([
         wrongPalace: 'menh',
         wrongStar: 'tham_lang',
         hadPriorRejection: false,
+        hadPostReleaseCorrection: true,
         positive: { day: 3, month: 9, year: 1980, hour: 8, gender: -1 },
     },
     {
@@ -95,6 +99,7 @@ const WAVE7_UNITS = Object.freeze([
         wrongPalace: 'menh',
         wrongStar: 'liem_trinh',
         hadPriorRejection: false,
+        hadPostReleaseCorrection: false,
         positive: { day: 3, month: 9, year: 1980, hour: 6, gender: -1 },
     },
 ]);
@@ -147,12 +152,16 @@ test('Wave 7 Anti 1 five Chính Tinh units are released with exact digest-bound 
         assert.equal(latest.decision, 'approved', spec.unitId);
         assert.equal(latest.reviewedDigest, cand.contentDigest, spec.unitId);
         assert.equal(latest.profileId, 'carbon-high-editorial', spec.unitId);
+        const expectedDecisions = 1 + (spec.hadPriorRejection ? 1 : 0) + (spec.hadPostReleaseCorrection ? 1 : 0);
+        assert.equal(entry.aiVerification.length, expectedDecisions, spec.unitId);
         if (spec.hadPriorRejection) {
-            assert.equal(entry.aiVerification.length, 2, spec.unitId);
             assert.equal(entry.aiVerification[0].decision, 'rejected', spec.unitId);
             assert.notEqual(entry.aiVerification[0].reviewedDigest, cand.contentDigest, spec.unitId);
-        } else {
-            assert.equal(entry.aiVerification.length, 1, spec.unitId);
+        }
+        if (spec.hadPostReleaseCorrection) {
+            const priorApproval = entry.aiVerification[spec.hadPriorRejection ? 1 : 0];
+            assert.equal(priorApproval.decision, 'approved', spec.unitId);
+            assert.notEqual(priorApproval.reviewedDigest, cand.contentDigest, spec.unitId);
         }
     }
 });

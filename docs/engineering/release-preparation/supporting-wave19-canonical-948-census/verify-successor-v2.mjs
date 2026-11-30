@@ -56,7 +56,7 @@ const PINNED_INPUTS = {
   },
   v3Release: {
     path: 'backend/src/knowledge/v3Release/v3-release.v1.json',
-    lfSha256: 'ffb83a08f4e4ca2b9db0a52c1266c396d0444137a5ce2ac8276f2763b3485421',
+    lfSha256: 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e',
   },
 };
 

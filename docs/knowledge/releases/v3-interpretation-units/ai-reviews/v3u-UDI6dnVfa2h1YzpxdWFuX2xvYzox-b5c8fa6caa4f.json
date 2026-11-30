@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox",
+  "reviewedDigest": "b5c8fa6caa4f7cf0eb614cb7d1db654ca357b9c70963768c217d032cb9292142",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T14:03:07Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs accurately quotes and translates J2:741 clause 破軍同軍旅內出身 ('Phá Quân đồng quân lữ nội xuất thân': Vũ Khúc co-hosted with Phá Quân in Quan Lộc indicates career origin within military ranks) without copying J2:741-742 at length or inventing outcomes. exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi align with derived-juan2.txt lines J2:741-742, J2:754, and J2:755-763.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        },
+        {
+          "severity": "LOW",
+          "text": "Neither J2:742 (陷宮及陀鈴劫忌功名無分) nor J2:754 (加羊陀火鈴平常) contains the literal character 空, though J2:742 names 劫; exclusionVi quotes both tails verbatim without inserting Không into the quotes and explains that Địa Không enters the six-malefic EX-1 arm via the P2-KONG Không–Kiếp pairing convention.",
+          "locator": "exclusionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi matches definition.condition (star_present vu_khuc and same_palace [vu_khuc, pha_quan] at quan_loc), accurately states co-location occurs only at Tị or Hợi (branches [6, 12]), and adds no brightness or branch leaf. exclusionVi matches all three encoded exclusion arms (EX-1 six-malefic host presence combining J2:742 and J2:754 under P2-SISHA and P2-KONG; B3-ADJ-v1-016 opposite-palace UNRESOLVED gate; CO-1 supporting stars van_xuong, van_khuc, ta_phu, huu_bat, loc_ton from J2:755-763), discloses unactivated hãm cung and Kỵ in J2:742, and resolves V3-QA-16 by explicitly disclosing non-evaluation of the two tam hợp palaces alongside the tam phương tứ chính alternative.",
+          "locator": "conditionVi; exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutral occupational polarity of 破軍同軍旅內出身 is preserved without rank inflation or softening, while the adverse tails in J2:742 ('hãm cung cập Đà Linh Kiếp Kỵ công danh vô phận') and J2:754 ('gia Dương Đà Hỏa Linh bình thường') remain unsoftened across both host/opposite and tam phương tứ chính disclosures.",
+          "locator": "paragraphs; exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose and Sino-Vietnamese classical terms (Quan Lộc, đồng cung, quân lữ nội xuất thân, nhập miếu, võ chức tranh vinh, công danh vô phận, hiển đạt) are accurate, natural, and free of Han characters, markup, and forbidden raw IDs (checks.regression: true).",
+          "locator": "publicContent"
+        },
+        {
+          "severity": "LOW",
+          "text": "exclusionVi, sourceExplanationVi, relationNoticeVi, and attributionVi retain compact project convention and line labels (EX-1, P2-KONG, KONG-B, CO-1, J2:741-742, J2:754, J2:755-763); while permitted by validPublicContent / checks.regression, plain-Vietnamese phrasing without shorthand codes would read slightly more naturally for general readers.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi; attributionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally discloses all open conventions and encoded alternatives (EX-1 vs PAIR_LEVEL, opposite-palace expansion vs HOST_ONLY, CO-1 vs REPORT_BOTH, P2-KONG vs KONG-B, and host/opposite vs tam phương tứ chính zone readings), unactivated hãm cung and Kỵ tokens in J2:742, non-applied J2:741-742 sibling clauses, and the separate conditional J2:754 Phá Quân–Vũ Khúc clause without netting.",
+          "locator": "exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as a traditional classical statement on occupational inclination rather than a deterministic career prediction; no unsupported, scientific, medical, mortality, or withheld peer-unit prose claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi accurately cites Tử Vi Đẩu Số Toàn Thư quyển 2 (Quan Lộc, J2:741-742, J2:754, J2:755-763); sourceDisclosureVi carries the canonical unverified-transcription notice with no public rights wording; unresolved.sourceAuthentication and unresolved.rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (V3-QA-16, baseDigest 8d0fe371de53) of P2:vu_khuc:quan_loc:1 resolves the confirmed QA finding by adding explicit tam hợp non-evaluation and full-strength J2:742/J2:754 tam phương tứ chính adverse disclosures in exclusionVi, while preserving exact AST condition/exclusion alignment under MDC-P2SETS/1 (#P2-KONG, #P2-SISHA), neutral polarity, and unresolved source/rights statuses.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6ea3b606-97ad-41c6-98bf-fe129593d490, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dnVfa2h1YzpxdWFuX2xvYzox.json at digest b5c8fa6caa4f7cf0eb614cb7d1db654ca357b9c70963768c217d032cb9292142 against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

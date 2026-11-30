@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:thai_duong:phu_the:1",
+  "starId": "v3u-UDI6dGhhaV9kdW9uZzpwaHVfdGhlOjE",
+  "reviewedDigest": "d4f1083cfe3f1bdb4f923cd5f9fb98f46de1c771cc16c0d5f94ce0952f1a7fe2",
+  "bundleSha256": "6e448dfc22d501b66d893bd1a6390531badcccf31d914470858909e5f27f77b7",
+  "allegedDefect": "Alleged: P2:thai_duong:phu_the:1 (digest d4f1083cfe3f1bdb4f923cd5f9fb98f46de1c771cc16c0d5f94ce0952f1a7fe2, served under MDC-P2SETS/1#P2-SISHA) checks six malefics at phu_the without a trine operator, discloses opposite-palace handling, and omits any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any tam hợp / tam phương non-evaluation sentence for a hard-decision P2 unit served under MDC-P2SETS/1#P2-SISHA testing the six malefics at phu_the without a tam_phuong_tu_chinh operator, violating MDC-P2SETS/1 S2, INTERPRETATION_EDITORIAL_POLICY.md Rules C and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion encodes star_present at 'phu_the' over the six malefics ($.items[0], J2:580 and J2:587) and opposite('phu_the') ($.items[2]), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-HAO', 'MDC-P2SETS/1#P2-KONG', 'MDC-P2SETS/1#P2-SISHA']. trineDisclosureOf returns { unitId: 'P2:thai_duong:phu_the:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation sentence to editorial.exclusionVi for Phu Thê and noting the wider tam phương tứ chính reading of J2:580 and J2:587.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "6a0e6617-12dc-40e3-8940-03545d3bb439"
+  },
+  "reviewedAt": "2026-11-29T13:25:00Z"
+}

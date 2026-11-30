@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ",
+  "reviewedDigest": "6eb79227793eb6ebc9db1e954e96544b2e8dfdc4de15573505dbda2032ffa373",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-11-29T13:52:39Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs, exclusionVi, and sourceExplanationVi faithfully render J2:624 右弼三人加吉星有貴子，見羊陀火鈴空劫減半。 (“ba người”; “thêm cát tinh thì có con quý” with “Quý tử” glossed as “con hiển đạt”; “gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa”). relationNoticeVi preserves both Tử Tức section notices J2:601 and J2:604 (including the 必然 vs 恐 modality distinction). Minor note: in relationNoticeVi, J2:601 凡看子女先看本宮星宿主有幾子 is slightly compressed to “xem con cái trước xem sao ở bản cung” (omitting “chủ có mấy con”) without affecting any condition or warning.",
+          "locator": "paragraphs; exclusionVi; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and relationNoticeVi match definition.condition (star_present(tu_tuc, huu_bat), distinguishing tọa thủ from chiếu/hội). exclusionVi and cautionVi cleanly resolve both defects of V3-QA-25 under adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE: they align 1-to-1 with definition.exclusion ($.items[0] host exclusion by any of the six malefics; $.items[1] opposite-palace UNRESOLVED guard SUP_ZONE_OPPOSITE_ONLY), add an explicit hai cung tam hợp non-evaluation disclosure sentence (noting the wider tam phương tứ chính applicability of the giảm một nửa clause), and update cautionVi from pre-adoption “quy ước đề xuất” wording to the adopted project zone convention.",
+          "locator": "conditionVi; exclusionVi; cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) is preserved intact across the base count (“ba người”), favourable limb (“thêm cát tinh thì có con quý”), adverse tail (“gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì giảm một nửa” in paragraphs and exclusionVi), and severe section notices in relationNoticeVi (J2:601 “sinh con cái có hình khắc”; J2:604 “tất yếu tuyệt tự, không có con nối dõi” and “e không có con”) with zero softening or topic-based sanitization.",
+          "locator": "paragraphs; exclusionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose is natural, clear, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording. Minor note: sourceExplanationVi glosses “Quý tử” while paragraphs[1] uses “con quý”, and relationNoticeVi renders J2:604 必然 as “tất yếu” in the summary sentence before noting ‘Sách dùng chữ “tất nhiên”, tức tất yếu’; both remain accurate and transparent.",
+          "locator": "publicContent; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Neutrally and completely discloses the opposite-palace UNRESOLVED state, the open hai cung tam hợp scope (alongside the wider tam phương tứ chính reading), the unenumerated cát tinh set in 加吉星有貴子, and the undecided operands in J2:601 (“sát”, “kỵ”) and J2:604 (“hình sát”, “chế hóa tương sinh”).",
+          "locator": "exclusionVi; cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi explicitly frame classical offspring counts and J2:601/J2:604 warnings as traditional classical statements rather than deterministic predictions about an individual's childbearing; zero reader-addressed predictions, medical/fertility diagnoses, or scientific claims appear.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Tử Tức, Hữu Bật, J2:624 and context J2:600-632; server attaches the canonical unverified-source provenance note on release), citation SHA-256 pins match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. Post-release revision 1 (finding V3-QA-25, baseDigest cf994f1d8cb6) of P2:huu_bat:tu_tuc:1 at digest 6eb79227793e cleanly resolves both QA findings under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE: exclusionVi and cautionVi now accurately disclose host six-malefic exclusion, opposite-palace UNRESOLVED handling (SUP_ZONE_OPPOSITE_ONLY), and hai cung tam hợp non-evaluation (alongside the wider tam phương tứ chính reading of giảm một nửa), replacing pre-adoption wording while keeping J2:624, J2:601, and J2:604 fidelity, polarity, hygiene, and unresolved authentication/rights statuses intact.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 6bec625b-a7f4-4b10-9d55-bff2bbf36bd0, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6aHV1X2JhdDp0dV90dWM6MQ.json at digest 6eb79227793eb6ebc9db1e954e96544b2e8dfdc4de15573505dbda2032ffa373 against REVISIONS-32 post-release QA correction, derived-juan2.txt, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

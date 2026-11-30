@@ -1,0 +1,27 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:vu_khuc:phu_the:1",
+  "starId": "v3u-UDI6dnVfa2h1YzpwaHVfdGhlOjE",
+  "reviewedDigest": "6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22",
+  "bundleSha256": "ed74b7a0d5c34cc0e4f6c06475c2fc77af645e92caf4172f12d6692bff8f5267",
+  "allegedDefect": "Alleged: P2:vu_khuc:phu_the:1 (digest 6505cefb8f77b509eaed88664864881cfc973eb9e0829e09550f8de83f13ee22, served under MDC-P2SETS/1#P2-KIAN) tests adverse stars by host presence at phu_the with no trine operator, discloses opposite-palace handling, and omits any tam hợp non-evaluation disclosure.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.exclusionVi and publicContent.conditionVi omit any disclosure that the two tam hợp palaces of phu_the are not evaluated for adverse stars, violating MDC-P2SETS/1#P2-KIAN, convention B3-ADJ-v1-016, INTERPRETATION_EDITORIAL_POLICY.md Rules C, E, and H, and failing backend/test/v3TrineDisclosure.test.mjs.",
+      "evidence": "definition.exclusion tests star_present at 'phu_the' over kinh_duong, da_la, hoa_tinh, linh_tinh among J2:592-598 supporting stars ($.items[0], CO-1) and opposite('phu_the') over the six malefics ($.items[1], J2:581 and J2:590), with no tam_phuong_tu_chinh node; editorialDefinition.servedUnder.decisions = ['MDC-P2SETS/1#P2-KIAN', 'MDC-P2SETS/1#P2-KONG']. Neither exclusionVi nor conditionVi mentions tam hợp or tam phương; trineDisclosureOf returns { unitId: 'P2:vu_khuc:phu_the:1', hard: true, opposite: true, trine: false }.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision adding an explicit tam hợp non-evaluation clause to editorial.exclusionVi for Phu Thê and noting the wider tam phương tứ chính reading of J2:581 and J2:590.",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "b9360b14-1b62-4333-ac02-924cb055fea4"
+  },
+  "reviewedAt": "2026-11-29T13:35:00Z"
+}
