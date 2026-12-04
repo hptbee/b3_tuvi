@@ -148,7 +148,16 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   assert.equal(postVerif.tier1Supctx18Base.conflictCount, 0);
   assert.equal(postVerif.tier1Supctx18Base.promotionAuthorized, false);
 
-  const isPost859 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE;
+  const POST_1027_TARGET_V2_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
+  const TIER1_KEYS = [
+    'MDC-SUPBR/1#SUP-BR',
+    'MDC-SUPGRP/1#SUP-GRP',
+    'MDC-SUPSET/1#SUP-JI',
+    'MDC-SUPSET/1#SUP-SHA',
+    'MDC-SUPSET/1#SUP-SISHA',
+  ];
+  const isPost1027 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_1027_TARGET_V2_BASE;
+  const isPost859 = V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE || isPost1027;
   assert.ok(
     V3_DOMAIN_AUTHORITY_V2_BASE === PRE_859_V2_BASE || isPost859,
     `Unexpected V3_DOMAIN_AUTHORITY_V2_BASE ${V3_DOMAIN_AUTHORITY_V2_BASE}`,
@@ -157,8 +166,8 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
   const activeKeys = liveAuth.liveActive;
   assert.deepEqual(
     liveAuth.summary.activeSupportingDecisions,
-    isPost859 ? SUPCTX_S1_S3_KEYS : [],
-    'Live activeSupportingDecisions must be [] pre-#859 or strictly MDC-SUPCTX/1 S1-S3 post-#859',
+    isPost1027 ? [...SUPCTX_S1_S3_KEYS, ...TIER1_KEYS].sort() : isPost859 ? SUPCTX_S1_S3_KEYS : [],
+    'Live activeSupportingDecisions must reflect pre-#859 ([]), post-#859 (SUPCTX), or post-#1027 (SUPCTX+Tier-1)',
   );
 
   const rawOfUnit = loadRawUnitsById();
@@ -210,7 +219,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     if (livePf.promotionAuthorized) liveAuthorizedSubsetCount += 1;
   }
   assert.equal(post859AuthorizedSubsetCount, 0, 'All 3 MDC-SUPCTX/1 (S1-S3) Tier 1 subsets are now released in Wave 7.6');
-  assert.equal(liveAuthorizedSubsetCount, 0);
+  assert.equal(liveAuthorizedSubsetCount, isPost1027 ? 15 : 0);
 
   for (const u of doc.units) {
     assert.equal(u.publication, 'WITHHELD');
@@ -257,7 +266,9 @@ test('authorityTransitionReadiness & post-#859 capability unlock ONLY MDC-SUPCTX
   const liveAuth = resolvePreflightAuthority(ROOT);
   assert.equal(liveAuth.summary.trustedBaseRevisionV2, V3_DOMAIN_AUTHORITY_V2_BASE);
   assert.ok(
-    liveAuth.summary.trustedBaseRevisionV2 === PRE_859_V2_BASE || liveAuth.summary.trustedBaseRevisionV2 === POST_859_TARGET_V2_BASE,
+    liveAuth.summary.trustedBaseRevisionV2 === PRE_859_V2_BASE
+    || liveAuth.summary.trustedBaseRevisionV2 === POST_859_TARGET_V2_BASE
+    || liveAuth.summary.trustedBaseRevisionV2 === '84b94e339e3cecacdf661e5ed07ff06caca3804c',
   );
 
   const now = Date.now();
@@ -415,5 +426,8 @@ test('wave71SupctxCleanJ2Variants resolves loc_ton:dien_trach (:2 vs :3) into co
     varB.unitIds.filter((id) => !varA.unitIds.includes(id)),
     ['P2:loc_ton:dien_trach:3'],
   );
-  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE, isPost859);
+  assert.equal(
+    isPost859 && (V3_DOMAIN_AUTHORITY_V2_BASE === POST_859_TARGET_V2_BASE || V3_DOMAIN_AUTHORITY_V2_BASE === '84b94e339e3cecacdf661e5ed07ff06caca3804c'),
+    isPost859,
+  );
 });

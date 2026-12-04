@@ -113,25 +113,38 @@ test('Wave 14 38 cohorts are NOT_REGISTERED, bind exact J2/W1 hashes, clean acro
   }
 });
 
-test('All 178 Wave 14 ENGINE_CAST controls fail closed INERT under live AUTHORITY_V2 and match expected statuses under simulated active contracts', () => {
+test('All 178 Wave 14 ENGINE_CAST controls evaluate accurately under live AUTHORITY_V2, fail closed without Tier-1 keys, and match expected simulated statuses', () => {
   const pkg = readJson('docs/engineering/release-preparation/supporting-wave14-prepared-cohorts/wave14-prepared-cohorts.json');
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+  const activeTier1AndSupCtx = new Set([
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
+    DK.SUP_BR,
+    DK.SUP_JI,
+    DK.SUP_SISHA,
+    DK.SUP_SHA,
+    DK.SUP_GRP,
+  ]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
+    assert.equal(liveActive.has(k), activeTier1AndSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
+  const closedSupCtxOnly = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
   const simAll = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 
   let controls = 0;
   for (const c of pkg.cohorts) {
     const unlocked = (c.p2Unit.requiredDecisions ?? []).every((d) => liveActive.has(d));
+    const preTier1Unlocked = (c.p2Unit.requiredDecisions ?? []).every((d) => closedSupCtxOnly.has(d));
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       controls += 1;
       const chart = normalizedChartCastOf(ctrl.input || ctrl).chart;
       const liveRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
       const expected = c.expectedStatuses?.[ctrlKey] ?? ctrl.expectedStatus ?? ctrl.expectedSimStatus;
       assert.equal(liveRes.status, unlocked ? expected : 'UNRESOLVED', `${c.unitId} [${ctrlKey}] live AUTHORITY_V2 mismatch`);
+      const closedRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: closedSupCtxOnly });
+      assert.equal(closedRes.status, preTier1Unlocked ? expected : 'UNRESOLVED', `${c.unitId} [${ctrlKey}] closed pre-Tier-1 mismatch`);
 
       const pal = chart.palaces.find((p) => p.functionId === c.palace);
       assert.ok(pal, `${c.unitId} [${ctrlKey}] missing ${c.palace}`);

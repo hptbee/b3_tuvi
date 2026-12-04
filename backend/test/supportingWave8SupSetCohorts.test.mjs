@@ -17,7 +17,7 @@ const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const HAN_RE = /[\u4e00-\u9fff]/;
 const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP|SUPSET)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J2:\d+|\bdòng \d+\b/;
 
-test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 8 editorial fields, and fail closed under live AUTHORITY_V2', () => {
+test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 8 editorial fields, fail closed without SUPSET, and evaluate accurately under live AUTHORITY_V2', () => {
   const pkg = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supset-prepared/supset-prepared-cohorts.json');
   assert.equal(pkg.registeredInV3Release, false);
   assert.equal(pkg.count, 17);
@@ -25,17 +25,22 @@ test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
-    assert.equal(liveActive.has(k), true, `${k} expected active in AUTHORITY_V2`);
-  }
   for (const k of [
-    DK.SUP_XIANGSHENG,
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
     SUPSET_DECISION_KEYS.SUP_JI,
     SUPSET_DECISION_KEYS.SUP_SISHA,
     SUPSET_DECISION_KEYS.SUP_SHA,
   ]) {
+    assert.equal(liveActive.has(k), true, `${k} expected active in AUTHORITY_V2`);
+  }
+  for (const k of [DK.SUP_XIANGSHENG]) {
     assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
   }
+  const closedWithoutSupSet = new Set([...liveActive].filter(
+    (k) => ![SUPSET_DECISION_KEYS.SUP_JI, SUPSET_DECISION_KEYS.SUP_SISHA, SUPSET_DECISION_KEYS.SUP_SHA].includes(k),
+  ));
 
   let totalControls = 0;
   for (const c of pkg.cohorts) {
@@ -70,8 +75,15 @@ test('All 17 MDC-SUPSET/1 prepared cohorts are NOT_REGISTERED, clean across all 
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       totalControls += 1;
       const chart = normalizedChartCastOf(ctrl.input).chart;
-      const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
-      assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under live AUTHORITY_V2`);
+      const closedRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: closedWithoutSupSet });
+      assert.equal(closedRes.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed without MDC-SUPSET/1`);
+      const liveUnlocked = c.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
+      const liveRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
+      assert.equal(
+        liveRes.status,
+        liveUnlocked ? c.expectedStatuses[ctrlKey] : 'UNRESOLVED',
+        `${c.unitId} [${ctrlKey}] live status mismatch`,
+      );
     }
   }
   assert.equal(totalControls, 60);

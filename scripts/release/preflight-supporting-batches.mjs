@@ -1093,6 +1093,7 @@ export function classifyPostAuthorityEligibility({
   hasUnresolvedLeaf = false,
   extraBlockedOperands = [],
   extraRegistrationBlockers = [],
+  nestedRegistrationBlockers = [],
 } = {}) {
   const contractDecisionsUnlocked =
     Array.isArray(effectiveRequiredDecisions)
@@ -1105,7 +1106,9 @@ export function classifyPostAuthorityEligibility({
     && Array.isArray(extraBlockedOperands)
     && extraBlockedOperands.length === 0
     && Array.isArray(extraRegistrationBlockers)
-    && extraRegistrationBlockers.length === 0;
+    && extraRegistrationBlockers.length === 0
+    && Array.isArray(nestedRegistrationBlockers)
+    && nestedRegistrationBlockers.length === 0;
   return Object.freeze({
     contractDecisionsUnlocked,
     authorityUnlocked: contractDecisionsUnlocked,
@@ -1324,6 +1327,7 @@ export function preflightSupportingBatches(options = {}) {
       hasUnresolvedLeaf,
       extraBlockedOperands: sortedExtraBlockedOperands,
       extraRegistrationBlockers: sortedExtraRegistrationBlockers,
+      nestedRegistrationBlockers: norm.nestedRegistrationBlockers,
     });
 
     const editorialDigestSha256 = isPlainObject(norm.editorial) ? sha256Lf(canonicalJson(norm.editorial)) : null;

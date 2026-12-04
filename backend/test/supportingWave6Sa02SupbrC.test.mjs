@@ -331,10 +331,20 @@ test('SA-02-02: evaluateSupBrBrightness validates supbr-j2-wave3 grades, permitt
 test('SA-02-03: Sub-Wave C1 unlocks 4/8 cohorts under MDC-SUPBR/1 alone, while Sub-Wave C1+C2 unlocks 8/8 under MDC-SUPBR/1 + MDC-SUPCTX/1', () => {
   const batch = readJson(BATCH_C_REL);
 
-  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+  const expectedActiveSup = new Set([
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
+    DK.SUP_BR,
+    DK.SUP_JI,
+    DK.SUP_SISHA,
+    DK.SUP_SHA,
+    DK.SUP_GRP,
+  ]);
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(LIVE_ACTIVE.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
+    assert.equal(LIVE_ACTIVE.has(k), expectedActiveSup.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
+  const closedWithoutSupBr = new Set([...LIVE_ACTIVE].filter((k) => k !== DK.SUP_BR));
 
   let unlockedUnderSupBrAloneCount = 0;
   let unlockedUnderSupBrPlusSupCtxCount = 0;
@@ -362,9 +372,11 @@ test('SA-02-03: Sub-Wave C1 unlocks 4/8 cohorts under MDC-SUPBR/1 alone, while S
       const chart = SHARED_CHART_CACHE.cast(ctrl).chart;
       assert.equal(chart?.ok, true, `${cand.unitId} [${ctrlKey}] failed chart cast`);
 
-      // 1. Live authority fails closed UNRESOLVED on all 8 cohorts
+      // 1. Pre-Tier-1 closed control (without DK.SUP_BR) fails closed UNRESOLVED; live AUTHORITY_V2 matches expected
+      const closedRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: closedWithoutSupBr });
+      assert.equal(closedRes.status, 'UNRESOLVED', `${cand.unitId} [${ctrlKey}] must fail closed without DK.SUP_BR`);
       const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: LIVE_ACTIVE });
-      assert.equal(liveRes.status, 'UNRESOLVED', `${cand.unitId} [${ctrlKey}] must fail closed under live authority`);
+      assert.equal(liveRes.status, expectedMap[ctrlKey], `${cand.unitId} [${ctrlKey}] expected ${expectedMap[ctrlKey]} under live AUTHORITY_V2`);
 
       // 2. Under MDC-SUPBR/1 alone: Sub-Wave C1 (4/8) matches expected statuses; Sub-Wave C2 (4/8) stays UNRESOLVED
       const c1Res = evaluateSupportingPendingUnit({ p2Unit, chart, active: SUPBR_ONLY_ACTIVE });
@@ -407,8 +419,8 @@ test('SA-02-04: runSupportingBatchPreflight validates Batch C (0 errors, 0 confl
   assert.equal(preflight.preflightValid, true);
   assert.equal(preflight.validationOk, true);
   assert.equal(preflight.hasConflicts, false);
-  assert.equal(preflight.promotionAuthorized, false);
-  assert.equal(preflight.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(preflight.promotionAuthorized, true);
+  assert.equal(preflight.promotionStatus, 'READY_FOR_ANTI1_EDITORIAL_REVIEW');
   assert.equal(preflight.publication, 'WITHHELD');
   assert.equal(preflight.registeredInV3Release, false);
   assert.equal(preflight.interpretationAllowed, false);
@@ -417,7 +429,7 @@ test('SA-02-04: runSupportingBatchPreflight validates Batch C (0 errors, 0 confl
   assert.equal(preflight.summary.distinctCellCount, 8);
   assert.equal(preflight.summary.cleanEvaluatableCount, 8);
   assert.equal(preflight.summary.partialUnresolvedCount, 0);
-  assert.equal(preflight.summary.authorityUnlockedCount, 0);
+  assert.equal(preflight.summary.authorityUnlockedCount, 8);
   assert.equal(preflight.summary.validationErrorCount, 0);
   assert.equal(preflight.summary.conflictCount, 0);
 

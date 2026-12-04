@@ -34,12 +34,13 @@ test('Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-fie
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
     assert.equal(liveActive.has(k), true, `${k} expected active in AUTHORITY_V2`);
   }
-  for (const k of [DK.SUP_BR, DK.SUP_XIANGSHENG]) {
+  for (const k of [DK.SUP_XIANGSHENG]) {
     assert.equal(liveActive.has(k), false, `${k} must stay INERT in AUTHORITY_V2`);
   }
+  const closedWithoutSupBr = new Set([...liveActive].filter((k) => k !== DK.SUP_BR));
 
   for (const c of pkg.cohorts) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
@@ -65,6 +66,7 @@ test('Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-fie
     }
 
     const unlocked = c.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
+    const closedUnlocked = c.p2Unit.requiredDecisions.every((d) => closedWithoutSupBr.has(d));
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       const chart = normalizedChartCastOf(ctrl.input).chart;
       const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
@@ -72,6 +74,12 @@ test('Wave 13 cohorts are NOT_REGISTERED, bind exact J2 hashes, have clean 8-fie
         res.status,
         unlocked ? c.expectedStatuses[ctrlKey] : 'UNRESOLVED',
         `${c.unitId} [${ctrlKey}] live AUTHORITY_V2 mismatch`,
+      );
+      const closedRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: closedWithoutSupBr });
+      assert.equal(
+        closedRes.status,
+        closedUnlocked ? c.expectedStatuses[ctrlKey] : 'UNRESOLVED',
+        `${c.unitId} [${ctrlKey}] closed-gate mismatch`,
       );
     }
   }

@@ -59,7 +59,7 @@ test('Post-Wave-7.6: WAVE_7_1_SUPCTX_CLEAN_J2 with P2:loc_ton:dien_trach:2 sees 
   assert.equal(plan1.registeredInV3Release, false);
   assert.equal(plan1.interpretationAllowed, false);
   assert.equal(plan1.authority.mode, 'OWNER_ADOPTION_V1_V2');
-  assert.equal(plan1.authority.activeSupportingDecisions.length, 3);
+  assert.equal(plan1.authority.activeSupportingDecisions.length, 8);
   assert.deepEqual(plan1.wave.missingDecisions, []);
   assert.equal(plan1.activationAuthorized, false);
   assert.equal(plan1.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
@@ -255,7 +255,7 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   );
   assert.equal(codeAlreadyReleased, 1);
   assert.match(ioAlreadyReleased.getOut(), /projectedCoverage: 33 -> 33\/948/);
-  assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=3, missing=0\)/);
+  assert.match(ioAlreadyReleased.getOut(), /authorityMode: OWNER_ADOPTION_V1_V2 \(activeSupporting=8, missing=0\)/);
   assert.match(ioAlreadyReleased.getOut(), /activationAuthorized: false \(BLOCKED_ACTIVE_CONFLICTS\)/);
   assert.match(ioAlreadyReleased.getErr(), /ACTIVATION_PLAN_BLOCKED: ACTIVE_CONFLICT:V3_RELEASED_CELL_OVERLAP/);
 
@@ -273,29 +273,47 @@ test('CLI exits 1 on duplicate-released WAVE_7_1 plan, exits 0/2 on clean unadop
   const parsedAlreadyReleased = JSON.parse(ioAlreadyReleasedJson.getOut());
   assert.equal(parsedAlreadyReleased.activationAuthorized, false);
   assert.equal(parsedAlreadyReleased.activationStatus, 'BLOCKED_ACTIVE_CONFLICTS');
-  assert.equal(parsedAlreadyReleased.authority.activeSupportingDecisions.length, 3);
+  assert.equal(parsedAlreadyReleased.authority.activeSupportingDecisions.length, 8);
   assert.equal(parsedAlreadyReleased.wave.missingDecisions.length, 0);
 
-  const ioCleanUnadopted = makeIo();
-  const codeCleanUnadopted = runActivationPlanCli(
+  const ioCleanAdopted = makeIo();
+  const codeCleanAdopted = runActivationPlanCli(
     ['--wave=WAVE_7_2_SUPBR_CLEAN_J2'],
-    { repoRoot: ROOT, ...ioCleanUnadopted },
+    { repoRoot: ROOT, ...ioCleanAdopted },
   );
-  assert.equal(codeCleanUnadopted, 0, ioCleanUnadopted.getErr());
+  assert.equal(codeCleanAdopted, 0, ioCleanAdopted.getErr());
 
-  const ioBlocked = makeIo();
-  const codeBlocked = runActivationPlanCli(
+  const ioAuthorizedJson = makeIo();
+  const codeAuthorized = runActivationPlanCli(
     [
       '--wave=WAVE_7_2_SUPBR_CLEAN_J2',
       '--require-authorized',
       '--json',
     ],
-    { repoRoot: ROOT, ...ioBlocked },
+    { repoRoot: ROOT, ...ioAuthorizedJson },
   );
-  assert.equal(codeBlocked, 2);
-  const parsedBlocked = JSON.parse(ioBlocked.getOut());
-  assert.equal(parsedBlocked.activationAuthorized, false);
-  assert.equal(parsedBlocked.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(codeAuthorized, 0);
+  const parsedAuthorized = JSON.parse(ioAuthorizedJson.getOut());
+  assert.equal(parsedAuthorized.activationAuthorized, true);
+  assert.equal(parsedAuthorized.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(parsedAuthorized.publication, 'WITHHELD');
+  assert.equal(parsedAuthorized.registeredInV3Release, false);
+  assert.equal(parsedAuthorized.interpretationAllowed, false);
+
+  // Blocked unadopted wave (WAVE_7_6_OR_BRANCH_PARTIAL_MATCH) still exits 2 with --require-authorized
+  const ioStillBlocked = makeIo();
+  const codeStillBlocked = runActivationPlanCli(
+    [
+      '--wave=WAVE_7_6_OR_BRANCH_PARTIAL_MATCH',
+      '--require-authorized',
+      '--json',
+    ],
+    { repoRoot: ROOT, ...ioStillBlocked },
+  );
+  assert.equal(codeStillBlocked, 2);
+  const parsedStillBlocked = JSON.parse(ioStillBlocked.getOut());
+  assert.equal(parsedStillBlocked.activationAuthorized, false);
+  assert.equal(parsedStillBlocked.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
 
   const ioBadWave = makeIo();
   const codeBadWave = runActivationPlanCli(['--wave', 'WAVE_DOES_NOT_EXIST'], { repoRoot: ROOT, ...ioBadWave });
@@ -324,10 +342,21 @@ test('Forged/simulated authority capabilities, forbidden options, and forbidden 
     authority: realAuth.capability,
     wave: 'WAVE_7_4_SUPGRP_CLEAN_J1_J2',
   });
-  assert.equal(genuinePlan.activationAuthorized, false);
-  assert.equal(genuinePlan.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(genuinePlan.activationAuthorized, true);
+  assert.equal(genuinePlan.activationStatus, 'AUTHORIZED_READY_FOR_WITHHELD_REGISTRATION_AND_GEMINI_REVIEW');
+  assert.equal(genuinePlan.publication, 'WITHHELD');
+  assert.equal(genuinePlan.registeredInV3Release, false);
+  assert.equal(genuinePlan.interpretationAllowed, false);
   assert.deepEqual(genuinePlan.dtoErrors, []);
   assert.equal(genuinePlan.summary.selectedUnitCount, 6);
+
+  const blockedGenuinePlan = planWave7SupportingActivation({
+    repoRoot: ROOT,
+    authority: realAuth.capability,
+    wave: 'WAVE_7_6_OR_BRANCH_PARTIAL_MATCH',
+  });
+  assert.equal(blockedGenuinePlan.activationAuthorized, false);
+  assert.equal(blockedGenuinePlan.activationStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
 
   const simulatedCap = createSimulatedAdoption({ decisions: [...SUPPORTING_REACHABLE_DECISION_KEYS] });
   const forgedCaps = [
