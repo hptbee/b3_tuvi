@@ -172,7 +172,7 @@ describe('Wave 25 Tier-1 Activation Readiness, Two-PR Adoption & Delegation Nega
     const f = createTwoPrScope003Fixture(t);
     const genesis = parseV2Genesis(f.read(V2_GENESIS_PATH));
     const pinsWithScope3 = [
-      ...V2_SCOPE_EXTENSIONS,
+      ...V2_SCOPE_EXTENSIONS.slice(0, 2),
       { path: f.scope3Rel, sha256: f.scope3Sha },
     ];
 

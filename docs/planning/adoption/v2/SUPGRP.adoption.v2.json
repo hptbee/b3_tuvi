@@ -1,0 +1,31 @@
+{
+  "id": "SUPGRP.adoption",
+  "schema": "b3.owner-adoption/1",
+  "status": "ADOPTED",
+  "decisionRef": {
+    "spec": "docs/planning/adoption/pending/MDC-SUPGRP/supporting-group-decisions.v1.draft.json",
+    "specSha256": "1561d92a1bac7b93b5d7e5297f76fb0ee6110d09b1418f82bab84b48caeeab86",
+    "decisionId": "SUP-GRP-DFR/1",
+    "reviewedContract": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md"
+  },
+  "decision": "ADOPT",
+  "statementsAdopted": [
+    "S1"
+  ],
+  "owner": {
+    "kind": "owner",
+    "login": "hptbee"
+  },
+  "adoptedAt": "2026-12-04T16:58:32Z",
+  "reviewedCommit": "bc96447fabbbab7297505d3940e84c3a4d9cad56",
+  "ownerStatement": {
+    "kind": "github-issue-comment",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1026#issuecomment-7418239685"
+  },
+  "answers": {
+    "recordedBy": "Agent relay of owner decision OD-SUP-TIER1-01 (Antigravity session 2026-12-04 recorded on issue #1026); the comment does not prove which human acted.",
+    "scopeExtension": "docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json (one-off extension for Tier-1 supporting contracts; generic mechanism stays PROPOSED).",
+    "decisionRecord": "docs/planning/adoption/pending/MDC-SUPGRP/SUPPORTING_DECISION_CONTRACT_SUPGRP.md",
+    "notAdopted": "DZ1485, OD-SUP-KV-01 Point 2, COSTAR_RELATION_SCOPE, LIMITED_TEMPORAL, BRIGHTNESS_OUTSIDE_SUPBR, LIMITED_COMPOUND"
+  }
+}
