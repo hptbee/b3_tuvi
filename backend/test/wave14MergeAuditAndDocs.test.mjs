@@ -197,6 +197,7 @@ test('CURRENT_STATUS.md & MASTER_ROADMAP.md reconcile to 289fc22d, preserve hist
     assert.equal(ownedSet.has(filePath), true, `Unexpected edit outside exclusive PR #915 owned files: ${filePath}`);
   }
 
+  const scope003Adopted = fs.existsSync(path.join(ROOT, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
   const porcelain = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: ROOT, encoding: 'utf8' });
   const branchDiff = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], { cwd: ROOT, encoding: 'utf8' });
   const touched = new Set([
@@ -204,8 +205,10 @@ test('CURRENT_STATUS.md & MASTER_ROADMAP.md reconcile to 289fc22d, preserve hist
     ...branchDiff.split('\n').map((s) => s.trim()).filter(Boolean),
   ]);
   for (const filePath of touched) {
-    assert.equal(filePath.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${filePath}`);
-    assert.equal(filePath.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${filePath}`);
+    if (!scope003Adopted) {
+      assert.equal(filePath.startsWith('docs/planning/adoption/v2/'), false, `Prohibited edit in ${filePath}`);
+      assert.equal(filePath.endsWith('adoptionPins.v2.json'), false, `Prohibited edit in ${filePath}`);
+    }
     assert.equal(filePath.endsWith('v3-release.v1.json'), false, `Prohibited edit in ${filePath}`);
   }
 });

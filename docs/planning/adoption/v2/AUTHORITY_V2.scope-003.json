@@ -1,0 +1,34 @@
+{
+  "schema": "b3.domain-authority-v2-scope-extension/1",
+  "lane": "AUTHORITY_V2",
+  "purpose": "One-off AUTHORITY_V2 scope extension for Tier-1 supporting contracts (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1) atop scope-002 (MDC-SUPCTX/1 S1-S3), authorized by the owner in OD-SUP-TIER1-01. The generic scope-extension mechanism stays PROPOSED.",
+  "extendsGenesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
+  "ownerInstruction": {
+    "decisionId": "OD-SUP-TIER1-01",
+    "url": "https://github.com/hptbee/b3_tuvi/issues/1026#issuecomment-7418239685",
+    "verbatim": "OD-SUP-TIER1-01 APPROVED (Option B: adopt MDC-SUPBR/1 S1, MDC-SUPSET/1 S1-S3, MDC-SUPGRP/1 S1 via AUTHORITY_V2.scope-003.staged.json per pinned LF SHA-256 and reviewedCommit ancestry in OWNER_GITHUB_APPROVAL_INSTRUCTIONS.md; two-PR adoption + V3_DOMAIN_AUTHORITY_V2_BASE move; 0 automatic releases; sourceAuthentication/rights remain UNRESOLVED).\n\nRelay disclosure (AGENTS.md): Posted by agent relay of Owner (hptbee) instruction given in an Antigravity chat session on 2026-12-04; a GitHub account post is an audit trail, not proof of human action.",
+    "recordedBy": "agent relay of the owner's Antigravity decision recorded in the GitHub comment; the comment does not prove which human acted"
+  },
+  "contracts": [
+    {
+      "contractId": "MDC-SUPBR/1",
+      "decisions": [
+        "SUP-BR"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPSET/1",
+      "decisions": [
+        "SUP-JI",
+        "SUP-SISHA",
+        "SUP-SHA"
+      ]
+    },
+    {
+      "contractId": "MDC-SUPGRP/1",
+      "decisions": [
+        "SUP-GRP"
+      ]
+    }
+  ]
+}

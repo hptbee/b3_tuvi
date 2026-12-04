@@ -22,16 +22,18 @@ const GENESIS_TEXT = readFileSync(join(root, V2_GENESIS_PATH), 'utf8');
 const GENESIS = parseV2Genesis(GENESIS_TEXT);
 const EXT_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-001.json';
 const EXT2_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json';
+const EXT3_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json';
 const extension = (patch = {}) => JSON.stringify({ schema: V2_SCOPE_EXTENSION_SCHEMA, lane: 'AUTHORITY_V2', purpose: 'SYNTHETIC test extension only',
     extendsGenesisSha256: V2_GENESIS_SHA256,
     ownerInstruction: { decisionId: 'SYNTHETIC-OD', url: 'https://github.com/hptbee/b3_tuvi/pull/999999#issuecomment-1', verbatim: 'SYNTHETIC', recordedBy: 'synthetic fixture' },
     contracts: [{ contractId: 'MDC-P2BR/1', decisions: ['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'] }], ...patch }, null, 2) + '\n';
 const PRIOR = GENESIS.contracts.map((c) => c.contractId);
 
-test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02) and MDC-SUPCTX/1 (OD-SUPCTX-W7-01) extensions are pinned; both pin lists agree; bytes match', () => {
+test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02), MDC-SUPCTX/1 (OD-SUPCTX-W7-01), and Tier-1 (OD-SUP-TIER1-01) extensions are pinned; both pin lists agree; bytes match', () => {
     assert.deepEqual(V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), [
         { path: EXT_PATH, sha256: 'e3ad08e9b49a68fe6432a1108be774237202e77474f4f1ab28cc12c8c3589089' },
         { path: EXT2_PATH, sha256: 'b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295' },
+        { path: EXT3_PATH, sha256: 'e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a' },
     ]);
     assert.deepEqual(V3_V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })), V2_SCOPE_EXTENSIONS.map((x) => ({ ...x })));
     const text = readFileSync(join(root, EXT_PATH), 'utf8');
@@ -48,14 +50,29 @@ test('repository state: exactly the one-off MDC-P2BR/1 (OD-D1D6-P2-02) and MDC-S
     assert.equal(ext2.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057');
     assert.deepEqual(ext2.contracts, [{ contractId: 'MDC-SUPCTX/1', decisions: ['SUP-EX1', 'SUP-ZONE', 'SUP-SOLO'] }]);
     assert.equal(ext2.contracts[0].decisions.includes('SUP-XIANGSHENG'), false);
+    const text3 = readFileSync(join(root, EXT3_PATH), 'utf8');
+    assert.equal(hash(text3), V2_SCOPE_EXTENSIONS[2].sha256);
+    const ext3 = parseV2ScopeExtension(text3, hash(text3), [...PRIOR, 'MDC-P2BR/1', 'MDC-SUPCTX/1']);
+    assert.ok(ext3);
+    assert.equal(ext3.ownerInstruction.decisionId, 'OD-SUP-TIER1-01');
+    assert.equal(ext3.ownerInstruction.url, 'https://github.com/hptbee/b3_tuvi/issues/1026#issuecomment-7418239685');
+    assert.deepEqual(ext3.contracts, [
+        { contractId: 'MDC-SUPBR/1', decisions: ['SUP-BR'] },
+        { contractId: 'MDC-SUPSET/1', decisions: ['SUP-JI', 'SUP-SISHA', 'SUP-SHA'] },
+        { contractId: 'MDC-SUPGRP/1', decisions: ['SUP-GRP'] },
+    ]);
     // Head-only, the extensions are never active: each needs the trusted base (moved by a separate PR after merge).
     const scoped = effectiveV2Scope({ genesis: GENESIS, readHead: (p) => readFileSync(join(root, p), 'utf8'), readBase: () => null, historyProblems: () => [] });
     assert.deepEqual(scoped.scope.map((s) => s.contractId), ['MDC-D1-D6/1', 'MDC-D3/1', 'MDC-P2SETS/1']);
     const r = resolveDomainContractAuthorityV2({ readText: (p) => { try { return readFileSync(join(root, p), 'utf8'); } catch { return null; } }, now: Date.now() });
     assert.equal(r.report.contracts['MDC-P2BR/1'].adopted, false);
     assert.equal(r.report.contracts['MDC-SUPCTX/1'].adopted, false);
+    assert.equal(r.report.contracts['MDC-SUPBR/1'].adopted, false);
+    assert.equal(r.report.contracts['MDC-SUPSET/1'].adopted, false);
+    assert.equal(r.report.contracts['MDC-SUPGRP/1'].adopted, false);
     assert.equal(r.report.scopeExtensions[0].active, false);
     assert.equal(r.report.scopeExtensions[1].active, false);
+    assert.equal(r.report.scopeExtensions[2].active, false);
 });
 
 test('parseV2ScopeExtension: exact pinned bytes, genesis link, owner-instruction URL and add-only contracts', () => {

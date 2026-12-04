@@ -28,6 +28,10 @@ const carriesP2BR = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '-
 const SUPCTX_KEYS = ['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-SOLO', 'MDC-SUPCTX/1#SUP-ZONE'];
 const WITH_SUPCTX = [...WITH_P2BR, ...SUPCTX_KEYS].sort();
 const carriesSUPCTX = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/SUPCTX.adoption.v2.json'], { encoding: 'utf8' }).trim() !== '';
+// One-off Tier-1 supporting contracts (OD-SUP-TIER1-01, #1026): MDC-SUPBR/1 S1, MDC-SUPSET/1 S1-S3, MDC-SUPGRP/1 S1; active only at a base carrying scope-003, records and pins.
+const TIER1_KEYS = ['MDC-SUPBR/1#SUP-BR', 'MDC-SUPSET/1#SUP-JI', 'MDC-SUPSET/1#SUP-SISHA', 'MDC-SUPSET/1#SUP-SHA', 'MDC-SUPGRP/1#SUP-GRP'];
+const WITH_TIER1 = [...WITH_SUPCTX, ...TIER1_KEYS].sort();
+const carriesSUPBR = (revision) => execFileSync('git', ['-C', root, 'ls-tree', '--name-only', revision, '--', 'docs/planning/adoption/v2/SUPBR.adoption.v2.json'], { encoding: 'utf8' }).trim() !== '';
 
 function candidate(t) {
     const head = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -48,11 +52,14 @@ test('v2 records at this HEAD as a candidate accepted base activate exactly the 
     assert.equal([...activeDecisions(v1.capability)].some(k => SCOPED.some(id => k.startsWith(`${id}#`))), false);
     const r = loadDomainContractAuthorityV2(root, Date.now(), { trustedBase: makeTrustedBaseV2({ repoRoot: dir, revision: head }), v1Capability: v1.capability });
     for (const id of SCOPED) assert.deepEqual(r.report.contracts[id].problems, [], id);
-    const expectedHead = carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
+    const expectedHead = carriesSUPBR(head) ? WITH_TIER1 : carriesSUPCTX(head) ? WITH_SUPCTX : carriesP2BR(head) ? WITH_P2BR : EXPECTED;
     if (carriesP2BR(head)) assert.deepEqual(r.report.contracts['MDC-P2BR/1'].problems, []);
     if (carriesSUPCTX(head)) {
         assert.deepEqual(r.report.contracts['MDC-SUPCTX/1'].problems, []);
         assert.equal(expectedHead.includes('MDC-SUPCTX/1#SUP-XIANGSHENG'), false, 'SUP-XIANGSHENG (S4) was deferred in OD-SUPCTX-W7-01');
+    }
+    if (carriesSUPBR(head)) {
+        for (const id of ['MDC-SUPBR/1', 'MDC-SUPSET/1', 'MDC-SUPGRP/1']) assert.deepEqual(r.report.contracts[id].problems, [], id);
     }
     assert.deepEqual([...activeDecisionsV2(r.capability)].sort(), expectedHead);
     assert.deepEqual(r.report.decisions, expectedHead);
@@ -66,7 +73,7 @@ test('the real repository activates the v2 records on actual origin/main (main s
     const accepted = execFileSync('git', ['-C', root, 'rev-parse', 'refs/remotes/origin/main'], { encoding: 'utf8' }).trim();
     const merge = '8bb26890320da7fd7cf233428b1127339a704995';
     // Actual origin/main and the reviewed merge that first carried the records on the main line both activate exactly the v2 decisions.
-    assert.deepEqual(at(accepted), carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
+    assert.deepEqual(at(accepted), carriesSUPBR(accepted) ? WITH_TIER1 : carriesSUPCTX(accepted) ? WITH_SUPCTX : carriesP2BR(accepted) ? WITH_P2BR : EXPECTED);
     assert.deepEqual(at(merge), EXPECTED);
     // The #606 merge (previous v2 base) adds the three MDC-P2BR/1 decisions; #854 merge (current v2 base) adds the three MDC-SUPCTX/1 decisions.
     assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);
