@@ -10,7 +10,7 @@ import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domain
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-test('MDC-SUPCTX/1 S1-S3 are active on live authority while SUP-XIANGSHENG (S4) and sibling supporting keys remain INERT', () => {
+test('MDC-SUPCTX/1 S1-S3 and Tier-1 supporting keys are active on live authority while SUP-XIANGSHENG (S4) remains INERT', () => {
   const c = contractById('MDC-SUPCTX/1');
   assert.ok(c);
   assert.equal(c.decisionId, 'SUP-CTX-DFR/1');
@@ -18,11 +18,21 @@ test('MDC-SUPCTX/1 S1-S3 are active on live authority while SUP-XIANGSHENG (S4) 
   assert.ok(soloDecision.title.includes('13 named minor stars'), 'SUP-SOLO title must match 13 named minor stars');
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+  const expectedActiveSup = new Set([
+    DK.SUP_EX1,
+    DK.SUP_ZONE,
+    DK.SUP_SOLO,
+    DK.SUP_BR,
+    DK.SUP_JI,
+    DK.SUP_SISHA,
+    DK.SUP_SHA,
+    DK.SUP_GRP,
+  ]);
+  for (const k of expectedActiveSup) {
     assert.equal(active.has(k), true, `expected active at current V3_DOMAIN_AUTHORITY_V2_BASE: ${k}`);
   }
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    if (![DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO].includes(k)) {
+    if (!expectedActiveSup.has(k)) {
       assert.equal(active.has(k), false, `must stay inert: ${k}`);
     }
   }

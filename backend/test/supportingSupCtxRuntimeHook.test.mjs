@@ -419,13 +419,14 @@ test('createSupCtxHook matches supCtx evaluators, rejects invalid/adversarial in
   assert.equal(expandedSupCtxOk.result, 'APPLIES_UNDER_CONVENTION');
 });
 
-test('full 28-cell Tier-1 x 125-control runtime parity: live AUTHORITY_V2 stays fail-closed UNRESOLVED while p2PendingOutcome matches evaluateSupportingPendingUnit under simulated Tier-1 adoption', () => {
+test('full 28-cell Tier-1 x 125-control runtime parity: pre-Tier-1 base stays fail-closed UNRESOLVED while live AUTHORITY_V2 matches evaluateSupportingPendingUnit across all 125 controls', () => {
   const cache = createChartCastCache();
   const liveCap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(liveCap);
-  const simTier1 = activeDecisions(createSimulatedAdoption({
-    decisions: [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP],
-  }));
+  const tier1Keys = [DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP];
+  for (const k of tier1Keys) assert.equal(liveActive.has(k), true, `Expected active under PR 2 base move: ${k}`);
+  const preTier1Active = new Set([...liveActive].filter((k) => !tier1Keys.includes(k)));
+  const simTier1 = liveActive;
 
   let totalCandidates = 0;
   let totalControls = 0;
@@ -444,12 +445,12 @@ test('full 28-cell Tier-1 x 125-control runtime parity: live AUTHORITY_V2 stays 
         totalControls += 1;
         const { chart } = cache.cast(ctrl.input);
 
-        // Live AUTHORITY_V2: strictly fail-closed UNRESOLVED on every Tier-1 unit & control
-        const liveOut = p2PendingOutcome(info, ctxOf(liveActive, chart), {
+        // Pre-Tier-1 closed authority: strictly fail-closed UNRESOLVED on every Tier-1 unit & control
+        const closedOut = p2PendingOutcome(info, ctxOf(preTier1Active, chart), {
           baseline: () => baselineClosedRow(info.pendingDecisions),
-          overlay: () => assert.fail(`Live authority must stay closed for ${c.unitId}:${ctrlKey}`),
+          overlay: () => assert.fail(`Pre-Tier-1 authority must stay closed for ${c.unitId}:${ctrlKey}`),
         });
-        assert.equal(liveOut.result, 'UNRESOLVED', `${c.unitId}:${ctrlKey} live authority must stay UNRESOLVED`);
+        assert.equal(closedOut.result, 'UNRESOLVED', `${c.unitId}:${ctrlKey} pre-Tier-1 authority must stay UNRESOLVED`);
 
         // Simulated Tier-1 adoption: p2PendingOutcome + compose(brHook, supSetHook, supGrpHook, supCtxHook)
         // must match evaluateSupportingPendingUnit and c.witnesses.expectedStatuses on all 125 controls

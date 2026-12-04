@@ -23,11 +23,12 @@ export const PUBLIC_V3_SCHEMA='b3.v3-public-interpretations/2';
 // is honoured only after a reviewed change moves this pin to an accepted commit that carries it.
 export const V3_DOMAIN_AUTHORITY_BASE='57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
 // AUTHORITY_V2 lane (docs/engineering/M3_DOMAIN_CONTRACT_RUNTIME.md, v2 section). Set by a reviewed change to the full SHA of an accepted
-// origin/main commit that contains the v2 records: merge 048371b3 (#854) carries the genesis, the v2 records, both one-off scope extensions
-// AUTHORITY_V2.scope-001 (MDC-P2BR/1, active since d539bf6e / #621) and AUTHORITY_V2.scope-002 (MDC-SUPCTX/1 S1-S3, OD-SUPCTX-W7-01), and
-// the 5-pin adoptionPins.v2.json. Earlier v2 bases: 8bb26890 (#530/#600) and d539bf6e (#606/#621). null would close the lane (v1 only).
+// origin/main commit that contains the v2 records: merge 84b94e33 (#1027) carries the genesis, the v2 records, all three one-off scope
+// extensions AUTHORITY_V2.scope-001 (MDC-P2BR/1, active since d539bf6e / #621), AUTHORITY_V2.scope-002 (MDC-SUPCTX/1 S1-S3, OD-SUPCTX-W7-01,
+// active since 048371b3 / #854), and AUTHORITY_V2.scope-003 (Tier-1 MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1, OD-SUP-TIER1-01), and the 8-pin
+// adoptionPins.v2.json. Earlier v2 bases: 8bb26890 (#530/#600), d539bf6e (#606/#621), and 048371b3 (#854). null would close the lane (v1 only).
 // No environment variable, flag, option or request input sets or overrides it.
-export const V3_DOMAIN_AUTHORITY_V2_BASE='048371b397227c5c585fb26be3c106e1a71eddd7';
+export const V3_DOMAIN_AUTHORITY_V2_BASE='84b94e339e3cecacdf661e5ed07ff06caca3804c';
 const OWNER_MODES=new Set(['OWNER_ADOPTION',COMBINED_AUTHORITY_MODE]);
 /**
  * Owner domain-contract capability from the pinned accepted base, or null. Any failure (no Git, shallow or rewritten history,

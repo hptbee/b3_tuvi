@@ -22,14 +22,15 @@ const readJson = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const HAN_RE = /[\u4e00-\u9fff]/;
 const INTERNAL_CODE_RE = /MDC-(?:SUPCTX|SUPBR|SUPGRP)\/1|COSTAR_RELATION_SCOPE|P2:[a-z0-9_:]+|J2:\d+|\bdòng \d+\b/;
 
-test('4 standalone MDC-SUPGRP/1 Khoc-Hu cohorts are NOT_REGISTERED, complete, and fail closed under AUTHORITY_V2', () => {
+test('4 standalone MDC-SUPGRP/1 Khoc-Hu cohorts are NOT_REGISTERED, active under AUTHORITY_V2, and fail closed when missing SUP-GRP', () => {
   const doc = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supgrp-prepared/supgrp-prepared-cohorts.json');
   assert.equal(doc.registeredInV3Release, false);
   assert.equal(doc.cohorts.length, 4);
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  assert.equal(liveActive.has(SUPGRP_DECISION_KEY), false);
+  assert.equal(liveActive.has(SUPGRP_DECISION_KEY), true);
+  const closedWithoutSupGrp = new Set([...liveActive].filter((k) => k !== SUPGRP_DECISION_KEY));
 
   for (const c of doc.cohorts) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
@@ -44,7 +45,8 @@ test('4 standalone MDC-SUPGRP/1 Khoc-Hu cohorts are NOT_REGISTERED, complete, an
     assert.equal(c.p2Unit?.encodeStatus, 'READY_PENDING_DECISION');
 
     const posChart = normalizedChartCastOf(c.engineCastControls.positive.input).chart;
-    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive }).status, 'UNRESOLVED');
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: closedWithoutSupGrp }).status, 'UNRESOLVED');
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: posChart, active: liveActive }).status, 'MATCH');
   }
 
   for (const c of doc.cohorts.filter(x => x.palace === 'phu_mau')) {
@@ -65,6 +67,7 @@ test('Real ENGINE_CAST co-host geometry: Khoc-Hu / Ta-Huu / Xuong-Khuc / Khong-K
 
   assert.ok(doc.supplementalNegativeControls, 'supgrp-prepared-cohorts must carry supplementalNegativeControls');
   const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
+  const closedWithoutSupGrp = new Set([...liveActive].filter((k) => k !== SUPGRP_DECISION_KEY));
   let supNegCount = 0;
   for (const c of doc.cohorts) {
     const extra = doc.supplementalNegativeControls[c.unitId];
@@ -72,7 +75,7 @@ test('Real ENGINE_CAST co-host geometry: Khoc-Hu / Ta-Huu / Xuong-Khuc / Khong-K
     for (const [k, ctrl] of Object.entries(extra)) {
       supNegCount += 1;
       const ch = normalizedChartCastOf(ctrl.input).chart;
-      assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: liveActive }).status, 'UNRESOLVED');
+      assert.equal(evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: closedWithoutSupGrp }).status, 'UNRESOLVED');
       const simRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: grpActive });
       assert.equal(simRes.status, ctrl.verifiedSimStatus, `${c.unitId} [${k}] sim status mismatch`);
       assert.deepEqual(simRes.reasons, ctrl.verifiedSimReasons, `${c.unitId} [${k}] sim reasons mismatch`);

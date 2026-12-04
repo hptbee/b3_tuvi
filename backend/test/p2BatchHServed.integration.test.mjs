@@ -38,7 +38,7 @@ function simulatedMain(t) {
 }
 
 test('batch H: every unit serves exactly on its APPLIES engine-cast witnesses, only under the v2 lane', (t) => {
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7', 'production v2 lane at the reviewed base');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c', 'production v2 lane at the reviewed base');
     const sim = simulatedMain(t);
     assert.ok(sim.combined && sim.v1Only);
     for (const k of KEYS) { assert.ok(activeDecisions(sim.combined).has(k), k); assert.ok(!activeDecisions(sim.v1Only).has(k), `${k} off with the v2 lane off`); }

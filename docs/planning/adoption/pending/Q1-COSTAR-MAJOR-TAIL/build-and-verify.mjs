@@ -211,7 +211,7 @@ export function buildQ1CostarSpec(repoRoot = DEFAULT_REPO_ROOT) {
   assertCondition(Boolean(liveCap), 'Failed to load published AUTHORITY_V2 capability');
   const activeV2Decisions = activeDecisions(liveCap);
   assertCondition(activeV2Decisions.has(DK.SUP_ZONE), 'Expected MDC-SUPCTX/1#SUP-ZONE active on main');
-  assertCondition(!activeV2Decisions.has(DK.SUP_GRP), 'Expected MDC-SUPGRP/1#SUP-GRP inactive on main');
+  assertCondition(activeV2Decisions.has(DK.SUP_GRP), 'Expected MDC-SUPGRP/1#SUP-GRP active on main');
 
   const clauseAudits = [];
   let pureCount = 0;

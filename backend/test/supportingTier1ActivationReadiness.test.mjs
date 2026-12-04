@@ -159,13 +159,13 @@ test('staged SUPBR/SUPSET/SUPGRP Owner adoption templates pass adoptionRecordPro
   }
 });
 
-test('live AUTHORITY_V2 keeps all 5 Tier-1 decision keys and SUP-XIANGSHENG strictly INACTIVE', () => {
+test('live AUTHORITY_V2 activates SUPCTX (S1-S3) + all 5 Tier-1 decision keys while keeping SUP-XIANGSHENG and unadopted contracts INACTIVE', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const live = activeDecisions(cap);
-  for (const key of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+  for (const key of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP]) {
     assert.equal(live.has(key), true, `Expected active: ${key}`);
   }
-  for (const key of [DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP, DK.SUP_XIANGSHENG]) {
+  for (const key of [DK.SUP_XIANGSHENG, DK.D2_STRUCT, DK.D4_A, DK.D7_LN1]) {
     assert.equal(live.has(key), false, `Expected strictly inactive on live base: ${key}`);
   }
 });
@@ -190,11 +190,13 @@ test('p2PendingOutcome enforces fail-closed DK.SUP_BR gates and createSupBrHook 
     natalStem: 0,
   });
 
-  // 1. Live authority missing DK.SUP_BR stays UNRESOLVED and never runs overlay
+  // 1. Live authority carries DK.SUP_BR; missing DK.SUP_BR negative control stays UNRESOLVED and never runs overlay
   const cap = loadPublishedDomainAuthority(ROOT);
+  const activeWithoutSupBr = [...activeDecisions(cap)].filter((k) => k !== DK.SUP_BR);
+  assert.equal(activeDecisions(cap).has(DK.SUP_BR), true);
   const liveOut = p2PendingOutcome(
     { unit: unitJ2, pendingDecisions: [DK.SUP_BR] },
-    ctxOf(activeDecisions(cap)),
+    ctxOf(activeWithoutSupBr),
     { baseline: () => baselineClosedRow([DK.SUP_BR]), overlay: () => assert.fail('must stay closed when DK.SUP_BR is inactive') },
   );
   assert.equal(liveOut.result, 'UNRESOLVED');

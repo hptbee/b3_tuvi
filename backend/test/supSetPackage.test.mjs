@@ -38,6 +38,6 @@ test('MDC-SUPSET/1 decision package is complete, INERT, enforces self-exclusion,
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
   for (const key of draft.decisionKeys) {
-    assert.equal(liveActive.has(key), false, `${key} must remain INERT until explicitly adopted`);
+    assert.equal(liveActive.has(key), true, `${key} active under OD-SUP-TIER1-01 PR 2 base move`);
   }
 });

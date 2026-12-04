@@ -54,7 +54,7 @@ describe('Wave 12 Track B — Supporting-Star Contextual Candidate Production (B
   before(() => {
     liveCap = loadPublishedDomainAuthority(REPO_ROOT, Date.now());
     assert.ok(liveCap, 'Live AUTHORITY_V2 capability must load cleanly');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
     cache = createChartCastCache();
     diskR1A = JSON.parse(fs.readFileSync(R1A_BATCH_PATH, 'utf8'));
     diskR1B = JSON.parse(fs.readFileSync(R1B_BATCH_PATH, 'utf8'));

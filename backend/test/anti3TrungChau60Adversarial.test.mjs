@@ -837,7 +837,7 @@ test('Zero public exposure & vn-tam-hop-default / V3 runtime zero-regression aud
     // Re-verify 100% zero regression after private research evaluations.
     assert.equal(DEFAULT_SCHOOL.id, 'vn-tam-hop-default');
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
     assertUnmutated(DEFAULT_SCHOOL, defaultSchoolBefore, 'DEFAULT_SCHOOL must remain unchanged');
     assertUnmutated(resolveSchool(), resolvedSchoolBefore, 'resolveSchool() must remain unchanged');
     assertUnmutated(rawStarStatus, starStatusBefore, 'starStatus.json must remain unchanged');

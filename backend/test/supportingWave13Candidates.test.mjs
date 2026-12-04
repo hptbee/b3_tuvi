@@ -62,7 +62,7 @@ describe('Anti 2 Wave 13 — Supporting-Star Contextual Candidates (Batches R2A.
   before(() => {
     liveCap = loadPublishedDomainAuthority(REPO_ROOT, Date.now());
     assert.ok(liveCap);
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
     cache = createChartCastCache();
     diskR2A = JSON.parse(fs.readFileSync(R2A_BATCH_PATH, 'utf8'));
     diskR2B = JSON.parse(fs.readFileSync(R2B_BATCH_PATH, 'utf8'));
