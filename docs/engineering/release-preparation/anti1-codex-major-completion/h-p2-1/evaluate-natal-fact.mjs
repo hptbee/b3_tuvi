@@ -1,3 +1,4 @@
+import { LIMITS } from '../../../../../backend/src/knowledge/conditional/contract.js';
 import { DIA_CHI } from '../../../../../backend/src/engine/constants.js';
 import { getPalaceById } from '../../../../../backend/src/engine/palaceCatalog.js';
 import { normalizedFacts } from '../../../../../backend/src/knowledge/conditional/chartFacts.js';
@@ -20,13 +21,17 @@ function validLeaf(node) {
   return false;
 }
 
-/**
- * Evaluate one proposed natal fact in an isolated engineering proof.
- * The input is a birth request, so chart facts and certainty always come from the same local engine cast.
- */
-export function evaluateNatalFact(rawLeaf, rawBirthInput) {
-  const leaf = snapshotData(rawLeaf, { nodes: 16, depth: 2, keys: 12, string: 32 });
-  if (!leaf.ok || !validLeaf(leaf.value)) return unresolved('INVALID_LEAF');
+function invalidNatalOperand(node) {
+  if (!isPlainRecord(node)) return false; // The condition compiler rejects malformed nodes.
+  if (node.op === 'body_palace' || node.op === 'birth_year_branch') return !validLeaf(node);
+  if (node.op === 'and' || node.op === 'or') return Array.isArray(node.items) && node.items.some(invalidNatalOperand);
+  return node.op === 'not' && invalidNatalOperand(node.item);
+}
+
+// Private integration entry point. Reuse the condition compiler for the tree and opt into the two natal leaves for this cast.
+export function evaluateNatalCondition(rawTree, rawBirthInput) {
+  const tree = snapshotData(rawTree, { nodes: 2048, depth: LIMITS.depth * 2, keys: 128, string: 256 });
+  if (!tree.ok || invalidNatalOperand(tree.value)) return unresolved('INVALID_LEAF');
   const birthInput = snapshotData(rawBirthInput, { nodes: 8, depth: 1, keys: 5, string: 16 });
   if (!birthInput.ok || !isPlainRecord(birthInput.value) || !birthKeys.every((key) => Object.hasOwn(birthInput.value, key))) {
     return unresolved('INVALID_BIRTH_INPUT');
@@ -58,6 +63,15 @@ export function evaluateNatalFact(rawLeaf, rawBirthInput) {
       return branches.includes(chiName) ? 'MATCH' : 'NO_MATCH';
     },
   };
-  const { status } = evaluateSemanticCondition(leaf.value, facts, { resolvers });
+  const { status, reasons } = evaluateSemanticCondition(tree.value, facts, { resolvers });
+  if (reasons.some((reason) => ['INVALID_LEAF', 'MALFORMED_NODE', 'UNKNOWN_OPERATOR', 'BLOCKED_OPERATOR', 'TREE_LIMIT'].includes(reason))) {
+    return unresolved('INVALID_LEAF');
+  }
   return status === 'UNRESOLVED' ? unresolved('FACT_UNAVAILABLE_OR_INCONSISTENT') : { status, reason: null };
+}
+
+export function evaluateNatalFact(rawLeaf, rawBirthInput) {
+  const leaf = snapshotData(rawLeaf, { nodes: 16, depth: 2, keys: 12, string: 32 });
+  if (!leaf.ok || !validLeaf(leaf.value)) return unresolved('INVALID_LEAF');
+  return evaluateNatalCondition(leaf.value, rawBirthInput);
 }
