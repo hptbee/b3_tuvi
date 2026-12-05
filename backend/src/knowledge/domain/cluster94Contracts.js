@@ -1,11 +1,7 @@
 // Production-compatible fail-closed domain contract metadata and release-eligibility guard for OD-DOM-CLUSTERS-94-01.
-// Strictly read-only & INERT: pure data + fail-closed evaluator guard; zero fs, zero env, zero clock, zero network.
-// Integrates cleanly with backend/src/knowledge/semantics/domainContracts/ without mutating CONTRACTS (13) or ALL_DECISION_KEYS (34).
+// Strictly read-only & INERT: pure data + fail-closed evaluator guard; zero fs, zero env, zero clock, zero network,
+// and zero imports from trust-root-protected authority modules (callers inject authority accessors when checking live state).
 // All 94 cluster cells (96 atomic units) remain non-serving (WITHHELD) until Owner adopts OD-DOM-CLUSTERS-94-01 via AUTHORITY_V2 PR 1 + PR 2.
-
-import { activeDecisions, DECISION_LANES, decisionLanes, inspectAuthority } from '../semantics/domainContracts/authority.js';
-import { AUTHORITY_V2_MODE, V2_GENESIS_SHA256, V2_SCOPE_EXTENSIONS } from '../semantics/domainContracts/authorityV2.js';
-import { VALID_FUNCTIONAL_PALACES } from '../semantics/domainContracts/supGrp.js';
 
 const deepFreeze = (val) => {
   if (!val || typeof val !== 'object' || Object.isFrozen(val)) return val;
@@ -25,11 +21,17 @@ export const CLUSTER94_STAGED_AUTHORITY_PATH = 'docs/planning/adoption/pending/O
 export const CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH = 'docs/planning/adoption/v2/AUTHORITY_V2.scope-004.json';
 export const CLUSTER94_PACKED_ARTIFACT_PATH = 'docs/planning/adoption/pending/OD-DOM-CLUSTERS-94-01/od-dom-clusters-94-and-gated-184.v1.json';
 export const CLUSTER94_PACKED_ARTIFACT_SHA256 = '571c312b9aa94d2873cb537415464d32f40d265795c7e5729eb65bd879f72cd8';
-export const CLUSTER94_EXTENDS_GENESIS_SHA256 = V2_GENESIS_SHA256;
+export const CLUSTER94_EXTENDS_GENESIS_SHA256 = 'a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e';
 export const CLUSTER94_TOTAL_CELLS = 94;
 export const CLUSTER94_TOTAL_UNITS = 96;
 
-const OWNER_ELIGIBLE_MODES = new Set([AUTHORITY_V2_MODE, 'OWNER_ADOPTION_V1_V2']);
+const AUTHORITY_V2_MODE_ID = 'OWNER_ADOPTION_V2';
+const AUTHORITY_V2_LANE_ID = 'AUTHORITY_V2';
+const OWNER_ELIGIBLE_MODES = new Set([AUTHORITY_V2_MODE_ID, 'OWNER_ADOPTION_V1_V2']);
+const VALID_FUNCTIONAL_PALACES = new Set([
+  'menh', 'phu_mau', 'phuc_duc', 'dien_trach', 'quan_loc', 'no_boc',
+  'thien_di', 'tat_ach', 'tai_bach', 'tu_tuc', 'phu_the', 'huynh_de',
+]);
 
 export const CLUSTER94_CLUSTERS = deepFreeze({
   CLUSTER_HAO_INTERPRETATION: {
@@ -303,18 +305,36 @@ export function getCluster94UnitSpec(unitId) {
 export const isCluster94Cell = (cell) => Boolean(getCluster94CellSpec(cell));
 export const isCluster94Unit = (unitId) => Boolean(getCluster94UnitSpec(unitId));
 
-/** True only when AUTHORITY_V2.scope-004.json is code-pinned in V2_SCOPE_EXTENSIONS. */
-export function isCluster94ScopePinned() {
-  return V2_SCOPE_EXTENSIONS.some((ext) => ext?.path === CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH);
+/** True only when AUTHORITY_V2.scope-004.json is explicitly supplied in pinned scopeExtensions. */
+export function isCluster94ScopePinned(scopeExtensions = []) {
+  return Array.isArray(scopeExtensions)
+    && scopeExtensions.some((ext) => ext?.path === CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH);
 }
 
 /**
  * Checks whether a genuine, non-simulated OWNER_ADOPTION capability actively carries
  * both the pinned scope-004 extension and the target cluster's AUTHORITY_V2 decision key.
- * Always returns false until Owner adopts OD-DOM-CLUSTERS-94-01 via PR 1 + PR 2.
+ * Callers must inject verified authority accessors (`inspectAuthority`, `decisionLanes`,
+ * `activeDecisions`, `scopeExtensions`); absent or unverified accessors fail closed (`false`).
  */
-export function isCluster94AdoptedInAuthority(capability, clusterIdOrDecisionKey) {
-  if (!isCluster94ScopePinned()) return false;
+export function isCluster94AdoptedInAuthority(
+  capability,
+  clusterIdOrDecisionKey,
+  {
+    inspectAuthority = null,
+    decisionLanes = null,
+    activeDecisions = null,
+    scopeExtensions = [],
+  } = {},
+) {
+  if (!isCluster94ScopePinned(scopeExtensions)) return false;
+  if (
+    typeof inspectAuthority !== 'function'
+    || typeof decisionLanes !== 'function'
+    || typeof activeDecisions !== 'function'
+  ) {
+    return false;
+  }
   const cluster = CLUSTER94_CLUSTERS[clusterIdOrDecisionKey]
     ?? Object.values(CLUSTER94_CLUSTERS).find(
       (c) => c.decisionKey === clusterIdOrDecisionKey || c.authorityDecisionKey === clusterIdOrDecisionKey,
@@ -334,7 +354,7 @@ export function isCluster94AdoptedInAuthority(capability, clusterIdOrDecisionKey
 
   if (!report || report.adopted !== true || report.simulated !== false) return false;
   if (!OWNER_ELIGIBLE_MODES.has(report.mode)) return false;
-  if (!lanes || lanes[cluster.authorityDecisionKey] !== DECISION_LANES.V2) return false;
+  if (!lanes || lanes[cluster.authorityDecisionKey] !== AUTHORITY_V2_LANE_ID) return false;
   return Boolean(active instanceof Set && active.has(cluster.authorityDecisionKey));
 }
 
@@ -379,15 +399,52 @@ export function evaluateCluster94ReleaseEligibility({
   unitId = null,
   capability = null,
   authorityContext = null,
+  authorityAccessors = null,
   secondaryGatesCleared = false,
   editorialApproved = false,
 } = {}) {
+  const hasCellArg = cell !== null && cell !== undefined;
+  const hasUnitArg = unitId !== null && unitId !== undefined;
   const byUnit = getCluster94UnitSpec(unitId);
   const byCell = getCluster94CellSpec(cell);
-  const resolvedCell = byUnit?.cell ?? byCell?.cell ?? (typeof cell === 'string' ? cell : null);
+
+  if (
+    (hasCellArg && typeof cell !== 'string')
+    || (hasUnitArg && typeof unitId !== 'string')
+  ) {
+    return withheldResult({
+      cell: typeof cell === 'string' ? cell : null,
+      unitId: typeof unitId === 'string' ? unitId : null,
+      status: 'UNRESOLVED',
+      reasons: ['UNKNOWN_CLUSTER94_TARGET'],
+    });
+  }
+
+  if (
+    (byCell && hasUnitArg && !byCell.unitIds.includes(unitId))
+    || (byUnit && hasCellArg && byUnit.cell !== cell)
+  ) {
+    return withheldResult({
+      cell,
+      unitId,
+      status: 'UNRESOLVED',
+      reasons: ['CLUSTER94_CELL_UNIT_MISMATCH'],
+    });
+  }
+
+  const resolvedCell = byUnit?.cell ?? byCell?.cell ?? (hasCellArg ? cell : null);
 
   if (resolvedCell && IMPOSSIBLE_HAO_SET.has(resolvedCell)) {
     const sep = SEPARABLE_HAO_CELLS[resolvedCell] ?? null;
+    const expectedHaoUnit = sep?.unitId ?? `P2:${resolvedCell}:1`;
+    if (hasUnitArg && unitId !== expectedHaoUnit) {
+      return withheldResult({
+        cell: resolvedCell,
+        unitId,
+        status: 'UNRESOLVED',
+        reasons: ['CLUSTER94_CELL_UNIT_MISMATCH'],
+      });
+    }
     return withheldResult({
       cell: resolvedCell,
       unitId,
@@ -397,15 +454,6 @@ export function evaluateCluster94ReleaseEligibility({
         'GATE-P2-HAO-IDENTITY-05:MATHEMATICALLY_UNREACHABLE_CLAUSE',
         ...(sep ? ['SEPARABLE_VALID_CLAUSE_REQUIRES_CONTRADICTION_DISCLOSURE'] : ['WHOLLY_IMPOSSIBLE_HAO_CLAUSE']),
       ],
-    });
-  }
-
-  if (byUnit && byCell && byUnit.cell !== byCell.cell) {
-    return withheldResult({
-      cell,
-      unitId,
-      status: 'UNRESOLVED',
-      reasons: ['CLUSTER94_CELL_UNIT_MISMATCH'],
     });
   }
 
@@ -429,12 +477,14 @@ export function evaluateCluster94ReleaseEligibility({
   }
 
   const cluster = CLUSTER94_CLUSTERS[spec.clusterId];
+  const accessors = authorityAccessors && typeof authorityAccessors === 'object' ? authorityAccessors : {};
+  const scopeExtensions = accessors.scopeExtensions ?? [];
   const reasons = [];
 
-  if (!isCluster94ScopePinned()) {
+  if (!isCluster94ScopePinned(scopeExtensions)) {
     reasons.push('AUTHORITY_V2_SCOPE_004_NOT_PINNED');
   }
-  if (!isCluster94AdoptedInAuthority(capability, cluster.clusterId)) {
+  if (!isCluster94AdoptedInAuthority(capability, cluster.clusterId, accessors)) {
     reasons.push(`OD_DOM_CLUSTERS_94_01_NOT_ADOPTED:${cluster.authorityDecisionKey}`);
   }
   if (!authorityContext || authorityContext.ownerAuthorized !== true) {

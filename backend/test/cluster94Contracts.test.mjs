@@ -44,6 +44,11 @@ import {
   isCluster94Unit,
 } from '../src/knowledge/domain/cluster94Contracts.js';
 import {
+  activeDecisions,
+  decisionLanes,
+  inspectAuthority,
+} from '../src/knowledge/semantics/domainContracts/authority.js';
+import {
   AUTHORITY_V2_LANE,
   V2_GENESIS_PATH,
   V2_GENESIS_SHA256,
@@ -78,6 +83,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(/node:fs|process\s*\.\s*env|child_process|Date\.now\(|new Date\(/.test(stripped), false);
     assert.equal(/simulation/i.test(stripped), false);
     assert.equal(/import\s*\(\s*[^'"\s)]/.test(stripped), false);
+    assert.equal(/domainContracts|attestation/.test(stripped), false);
 
     assert.equal(CONTRACTS.length, 13);
     assert.equal(ALL_DECISION_KEYS.length, 34);
@@ -188,6 +194,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.deepEqual(staged.contracts, CLUSTER94_AUTHORITY_CONTRACTS);
 
     // Must NOT be pinned in V2_SCOPE_EXTENSIONS or live docs/planning/adoption/v2/
+    assert.equal(isCluster94ScopePinned(V2_SCOPE_EXTENSIONS), false);
     assert.equal(isCluster94ScopePinned(), false);
     assert.equal(V2_SCOPE_EXTENSIONS.some((e) => e.path === CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH), false);
     assert.equal(fs.existsSync(path.join(REPO_ROOT, CLUSTER94_LIVE_AUTHORITY_SCOPE_PATH)), false);
@@ -207,10 +214,16 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     });
     const simCap = createSimulatedAdoption();
     const caps = [null, undefined, {}, 'invalid', forgedV2, simCap];
+    const accessors = {
+      inspectAuthority,
+      decisionLanes,
+      activeDecisions,
+      scopeExtensions: V2_SCOPE_EXTENSIONS,
+    };
 
     for (const cid of CLUSTER94_CLUSTER_IDS) {
       for (const cap of caps) {
-        assert.equal(isCluster94AdoptedInAuthority(cap, cid), false);
+        assert.equal(isCluster94AdoptedInAuthority(cap, cid, accessors), false);
       }
     }
 
@@ -222,6 +235,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
             unitId: uid,
             capability: cap,
             authorityContext: { ownerAuthorized: true },
+            authorityAccessors: accessors,
             secondaryGatesCleared: true,
             editorialApproved: true,
           });
@@ -253,7 +267,7 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
       }
     }
 
-    // Mismatched cell / unitId or unknown target fails closed
+    // Mismatched cell / unitId (including valid cell + unrecognized non-null unitId: C94-GAP-01) fails closed
     const mismatch = evaluateCluster94ReleaseEligibility({
       cell: 'dai_hao:menh',
       unitId: 'P2:tieu_hao:menh:1',
@@ -261,6 +275,22 @@ describe('Workstream E/F/H/I — OD-DOM-CLUSTERS-94-01 Contracts, Staged Scope-0
     assert.equal(mismatch.eligible, false);
     assert.equal(mismatch.status, 'UNRESOLVED');
     assert.deepEqual(mismatch.reasons, ['CLUSTER94_CELL_UNIT_MISMATCH']);
+
+    const unrecognizedUnitForValidCell = evaluateCluster94ReleaseEligibility({
+      cell: 'dai_hao:menh',
+      unitId: 'P2:dai_hao:menh:999',
+    });
+    assert.equal(unrecognizedUnitForValidCell.eligible, false);
+    assert.equal(unrecognizedUnitForValidCell.status, 'UNRESOLVED');
+    assert.deepEqual(unrecognizedUnitForValidCell.reasons, ['CLUSTER94_CELL_UNIT_MISMATCH']);
+
+    const unknownCellWithValidUnit = evaluateCluster94ReleaseEligibility({
+      cell: 'thien_thuong:no_boc',
+      unitId: 'P2:dai_hao:menh:1',
+    });
+    assert.equal(unknownCellWithValidUnit.eligible, false);
+    assert.equal(unknownCellWithValidUnit.status, 'UNRESOLVED');
+    assert.deepEqual(unknownCellWithValidUnit.reasons, ['CLUSTER94_CELL_UNIT_MISMATCH']);
 
     const unknown = evaluateCluster94ReleaseEligibility({ cell: 'thien_thuong:no_boc' });
     assert.equal(unknown.eligible, false);
