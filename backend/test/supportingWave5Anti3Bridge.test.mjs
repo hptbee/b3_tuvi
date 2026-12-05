@@ -9,7 +9,8 @@ import { calculateTuVi } from '../src/engine/tuviRules.mjs';
 import { normalizeChart } from '../src/engine/normalizeChart.js';
 import { hourBranchIndex } from '../src/engine/hourBranch.js';
 import { createSimulatedAdoption } from '../src/knowledge/semantics/domainContracts/simulation.js';
-import { DK, SUPPORTING_REACHABLE_DECISION_KEYS } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { DK, SUPPORTING_REACHABLE_DECISION_KEYS, closeDecisions } from '../src/knowledge/semantics/domainContracts/contracts.js';
+import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 
 import {
     SUPPORTING_BRIDGE_VERSION,
@@ -182,12 +183,19 @@ test('1. resolveBridgeAuthority enforces live Owner AUTHORITY_V2, keeps MDC-SUP*
 test('2. projectSupportingUnitToFormationSignals verifies 100% zone agreement across Wave 14 + Wave 15 cohorts and all 7 structural leaf ops while isolating school profiles', () => {
     assert.equal(ALL_50_COHORTS.length, 50);
 
+    const liveActive = new Set(resolveBridgeAuthority().activeDecisionKeys);
+
     // Exercise first ENGINE_CAST control of all 50 Wave 14 + Wave 15 prepared cohorts (passing full cohort wrapper to prove editorial stripping)
     const seenOps = new Set();
+    let sawVkPhucDucProfileNotBound = false;
     for (const cohort of ALL_50_COHORTS) {
-        const firstCtrl = Object.values(cohort.engineCastControls)[0];
+        const [firstCtrlKey, firstCtrl] = Object.entries(cohort.engineCastControls)[0];
         const chart = getCachedChart(firstCtrl);
         const proj = projectSupportingUnitToFormationSignals(chart, cohort);
+        const reqClosed = closeDecisions(cohort.p2Unit.requiredDecisions ?? []);
+        const unlocked = [...reqClosed].every((k) => liveActive.has(k));
+        const live = proj.unit.liveStatusUnderAuthorityV2;
+        const expected = cohort.expectedStatuses[firstCtrlKey];
 
         assertDeepFrozen(proj);
         assertZeroHanStrings(proj);
@@ -196,7 +204,36 @@ test('2. projectSupportingUnitToFormationSignals verifies 100% zone agreement ac
         assert.equal(proj.schoolProfileId, DEFAULT_V1_SCHOOL_PROFILE_ID);
         assert.equal(proj.schoolProfileIsolation, 'ISOLATED_LAYER2_RESEARCH_ONLY_NEVER_OVERRIDE_NAM_PHAI');
         assert.equal(proj.unit.unitId, cohort.unitId);
-        assert.equal(proj.unit.liveStatusUnderAuthorityV2, 'UNRESOLVED', `${cohort.unitId} must stay UNRESOLVED under live AUTHORITY_V2`);
+
+        // 1. Bridge parity (preserving cohort.source as extractPlainP2Unit does, without profile)
+        const unitWithSource = typeof cohort.source === 'string' && !cohort.p2Unit.source
+            ? { ...cohort.p2Unit, source: cohort.source }
+            : cohort.p2Unit;
+        const directNoProfile = evaluateSupportingPendingUnit({ p2Unit: unitWithSource, chart, active: liveActive });
+        assert.equal(live, directNoProfile.status, `${cohort.unitId} bridge parity mismatch`);
+
+        // 2 & 3. Locked -> UNRESOLVED; Unlocked -> expected OR SUP_BR + UNRESOLVED + PROFILE_NOT_BOUND
+        if (!unlocked) {
+            assert.equal(live, 'UNRESOLVED', `${cohort.unitId} locked unit must stay UNRESOLVED`);
+        } else if (live === expected) {
+            // matches expected witness status cleanly
+        } else {
+            assert.equal(reqClosed.has(DK.SUP_BR), true, `${cohort.unitId} unlocked mismatch only permitted on SUP_BR PROFILE_NOT_BOUND`);
+            assert.equal(live, 'UNRESOLVED', `${cohort.unitId} unlocked non-expected status must be UNRESOLVED`);
+            assert.equal(
+                Array.isArray(proj.unit.liveReasons) && proj.unit.liveReasons.includes('PROFILE_NOT_BOUND'),
+                true,
+                `${cohort.unitId} unlocked SUP_BR UNRESOLVED must cite PROFILE_NOT_BOUND`,
+            );
+            if (cohort.unitId === 'P2:van_khuc:phuc_duc:1') sawVkPhucDucProfileNotBound = true;
+        }
+
+        // 4. Fail-closed check when required decisions removed
+        if (unlocked && reqClosed.size > 0 && live !== 'UNRESOLVED') {
+            const closedActive = new Set([...liveActive].filter((k) => !reqClosed.has(k)));
+            const closedEval = evaluateSupportingPendingUnit({ p2Unit: cohort.p2Unit, chart, active: closedActive });
+            assert.equal(closedEval.status, 'UNRESOLVED', `${cohort.unitId} must fail closed UNRESOLVED when required keys removed`);
+        }
         assert.equal(proj.structuralZoneAgreement, true, `${cohort.unitId} structuralZoneAgreement`);
         assert.equal(proj.tamPhuongCatSatComparison.agreed, true);
         assert.equal(proj.publication, 'WITHHELD');
@@ -208,6 +245,7 @@ test('2. projectSupportingUnitToFormationSignals verifies 100% zone agreement ac
             assert.equal(lp.agreedWithFormationsExt, true, `${cohort.unitId} leaf ${lp.op} agreement`);
         }
     }
+    assert.equal(sawVkPhucDucProfileNotBound, true, 'P2:van_khuc:phuc_duc:1 must explicitly hit branch (b) PROFILE_NOT_BOUND');
 
     // Explicitly cover any remaining of the 7 required leaf ops (`supctx_solo`, `supset_sha`, `supset_sisha`, `supset_ji`, `supgrp_cohost`, `supctx_zone_tail`, `star_present`)
     const sampleChart = getCachedChart({
@@ -458,18 +496,30 @@ test('5. runOfflineSupportingCrossEngineComparison stays strictly quarantined OF
     assert.equal(report.netPolarity, null);
     assert.equal(report.unitComparisons.length, sampleCohorts.length);
 
-    // First cohort on its own positiveMui control should probe MATCH offline while staying UNRESOLVED live
+    // First cohort on its own positiveMui control should match offline structural probe when unlocked while keeping governance WITHHELD
+    const liveActive = new Set(resolveBridgeAuthority().activeDecisionKeys);
+    const reqClosed0 = closeDecisions(sampleCohorts[0].p2Unit.requiredDecisions ?? []);
+    const unlocked0 = [...reqClosed0].every((k) => liveActive.has(k));
     assert.equal(report.unitComparisons[0].unitId, sampleCohorts[0].unitId);
-    assert.equal(report.unitComparisons[0].liveAuthorityV2Status, 'UNRESOLVED');
+    assert.equal(report.unitComparisons[0].liveAuthorityV2Status, unlocked0 ? 'MATCH' : 'UNRESOLVED');
+    if (unlocked0 && reqClosed0.size > 0) {
+        const closed0 = new Set([...liveActive].filter((k) => !reqClosed0.has(k)));
+        assert.equal(
+            evaluateSupportingPendingUnit({ p2Unit: sampleCohorts[0].p2Unit, chart, active: closed0 }).status,
+            'UNRESOLVED',
+        );
+    }
     assert.equal(report.unitComparisons[0].offlineStructuralProbeStatus, 'MATCH');
     assert.equal(report.unitComparisons[0].structuralZoneAgreement, true);
     assert.equal(report.unitComparisons[0].authorityVerified, false);
     assert.equal(report.unitComparisons[0].decisionAdopted, false);
     assert.equal(report.unitComparisons[0].prose, null);
 
-    // Every unit stays live UNRESOLVED
-    for (const row of report.unitComparisons) {
-        assert.equal(row.liveAuthorityV2Status, 'UNRESOLVED');
+    // Research comparison stays WITHHELD even when live decisions unlock evaluation
+    for (const [idx, row] of report.unitComparisons.entries()) {
+        const reqClosedRow = closeDecisions(sampleCohorts[idx].p2Unit.requiredDecisions ?? []);
+        const unlockedRow = [...reqClosedRow].every((k) => liveActive.has(k));
+        assert.equal(row.liveAuthorityV2Status, unlockedRow ? row.offlineStructuralProbeStatus : 'UNRESOLVED');
         assert.equal(row.publication, 'WITHHELD');
         assert.equal(row.interpretationAllowed, false);
         assert.equal(row.publicServingAllowed, false);

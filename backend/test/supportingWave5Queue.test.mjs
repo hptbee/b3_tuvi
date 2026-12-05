@@ -308,9 +308,12 @@ test('Representative witnesses across all 13 batches and overlap cells fail clos
   }
 
   const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
-  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+  const POST_1027_ACTIVE = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
+  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, 'MDC-SUPCTX/1#SUP-XIANGSHENG must stay INERT');
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    assert.equal(liveActive.has(k), activeSupCtx.has(k), `${k} live AUTHORITY_V2 mismatch`);
+    assert.equal(liveActive.has(k), POST_1027_ACTIVE.has(k), `${k} live AUTHORITY_V2 mismatch`);
   }
   const simAll4 = new Set(SUPPORTING_REACHABLE_DECISION_KEYS);
 
@@ -323,7 +326,8 @@ test('Representative witnesses across all 13 batches and overlap cells fail clos
     const rawCtrl = cohort.engineCastControls[firstKey];
     const chart = normalizedChartCastOf(rawCtrl.input ?? rawCtrl).chart;
 
-    const unlocked = cohort.p2Unit.requiredDecisions.every((d) => liveActive.has(d));
+    const reqClosed = closeDecisions(cohort.p2Unit.requiredDecisions ?? []);
+    const unlocked = [...reqClosed].every((d) => liveActive.has(d));
     const liveRes = evaluateSupportingPendingUnit({ p2Unit: cohort.p2Unit, chart, active: liveActive });
     assert.equal(
       liveRes.status,

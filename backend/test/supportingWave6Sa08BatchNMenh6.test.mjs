@@ -391,7 +391,7 @@ test('runSupportingBatchPreflight on batch-n-pre553-menh-ext-6/batch.v1.json pas
   assert.equal(preflight.validationOk, true);
   assert.equal(preflight.hasConflicts, false);
   assert.equal(preflight.promotionAuthorized, false);
-  assert.equal(preflight.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(preflight.promotionStatus, 'BLOCKED_EXTRA_UNRESOLVED_OPERANDS');
   assert.equal(preflight.publication, 'WITHHELD');
   assert.equal(preflight.registeredInV3Release, false);
   assert.equal(preflight.interpretationAllowed, false);

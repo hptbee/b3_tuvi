@@ -208,7 +208,15 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
       inlineBatches: makeInlineBatch(`<test-live:${sub.dependencyGroupId}>`, sub.conflictFreeUnitIds.map((uid) => rawOfUnit.get(uid))),
       chartCache,
     });
-    const expectedLiveAuthorized = sub.requiredDecisions.every((k) => activeKeys.has(k));
+    const expectedLiveAuthorized =
+      sub.requiredDecisions.every((k) => activeKeys.has(k))
+      && livePf.candidates.every(
+        (c) =>
+          !c.hasUnresolvedLeaf
+          && c.extraBlockedOperands.length === 0
+          && c.extraRegistrationBlockers.length === 0
+          && (c.nestedRegistrationBlockers?.length ?? 0) === 0,
+      );
     assert.equal(livePf.preflightValid, true);
     assert.equal(livePf.summary.conflictCount, 0);
     assert.equal(
@@ -219,7 +227,7 @@ test('Wave 8 handoff enforces INERT governance, 130/125 deduplication, 0 P1-P4/r
     if (livePf.promotionAuthorized) liveAuthorizedSubsetCount += 1;
   }
   assert.equal(post859AuthorizedSubsetCount, 0, 'All 3 MDC-SUPCTX/1 (S1-S3) Tier 1 subsets are now released in Wave 7.6');
-  assert.equal(liveAuthorizedSubsetCount, isPost1027 ? 15 : 0);
+  assert.equal(liveAuthorizedSubsetCount, isPost1027 ? 14 : 0);
 
   for (const u of doc.units) {
     assert.equal(u.publication, 'WITHHELD');

@@ -848,6 +848,11 @@ test('P2:van_khuc:phuc_duc:1 preserves nestedRegistrationBlockers in release-QA 
   ]);
   assert.equal(vk.authorityUnlocked, true);
   assert.equal(vk.releaseEligiblePostAuthority, false);
+  assert.equal(pfK.promotionAuthorized, false);
+  assert.equal(pfK.promotionStatus, 'BLOCKED_EXTRA_UNRESOLVED_OPERANDS');
+  const kBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfK);
+  const vkBreakdown = kBreakdown.candidates.find((c) => c.unitId === 'P2:van_khuc:phuc_duc:1');
+  assert.deepEqual(vkBreakdown.nestedRegistrationBlockers, vk.nestedRegistrationBlockers);
   assert.equal(pfK.publication, 'WITHHELD');
   assert.equal(pfK.registeredInV3Release, false);
 

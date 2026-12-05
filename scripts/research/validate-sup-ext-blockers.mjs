@@ -164,10 +164,10 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
 
   const cap = loadPublishedAuthorityCached(repoRoot);
   const liveActive = activeDecisions(cap);
-  const adoptedSupCtx = new Set([DK.SUP_EX1, DK.SUP_SOLO, DK.SUP_ZONE]);
+  const POST_1027_ACTIVE = new Set(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG));
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    if (adoptedSupCtx.has(k)) {
-      if (!liveActive.has(k)) errors.push(`Expected adopted MDC-SUPCTX/1 decision ${k} active on live AUTHORITY_V2`);
+    if (POST_1027_ACTIVE.has(k)) {
+      if (!liveActive.has(k)) errors.push(`Expected adopted supporting decision ${k} active on live AUTHORITY_V2`);
     } else if (liveActive.has(k)) {
       errors.push(`Unadopted supporting decision key ${k} unexpectedly active on live AUTHORITY_V2`);
     }
@@ -285,12 +285,22 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
       if (ctrl.oppositeBranchId !== oppBranchId || JSON.stringify((oppPal?.stars ?? []).map((s) => s.starId)) !== JSON.stringify(ctrl.oppositeStars)) {
         errors.push(`${c.unitId} [${ctrlKey}]: oppositeStars mismatch`);
       }
+      const reqClosedUnit = closeDecisions(c.p2Unit?.requiredDecisions ?? []);
+      const unlockedLive = [...reqClosedUnit].every((k) => liveActive.has(k));
+      const expected = c.expectedStatuses?.[ctrlKey];
+      const expectedLive = unlockedLive ? expected : 'UNRESOLVED';
       const liveRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: liveActive });
-      if (liveRes.status !== 'UNRESOLVED') {
-        errors.push(`${c.unitId} [${ctrlKey}]: must evaluate UNRESOLVED under live AUTHORITY_V2, got ${liveRes.status}`);
+      if (liveRes.status !== expectedLive) {
+        errors.push(`${c.unitId} [${ctrlKey}]: expected live status ${expectedLive} under AUTHORITY_V2, got ${liveRes.status}`);
+      }
+      if (unlockedLive && reqClosedUnit.size > 0) {
+        const closedActive = new Set([...liveActive].filter((k) => !reqClosedUnit.has(k)));
+        const closedRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: closedActive });
+        if (closedRes.status !== 'UNRESOLVED') {
+          errors.push(`${c.unitId} [${ctrlKey}]: expected fail-closed UNRESOLVED without required decisions, got ${closedRes.status}`);
+        }
       }
       const simRes = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart, active: simAll });
-      const expected = c.expectedStatuses?.[ctrlKey];
       if (simRes.status !== expected) {
         errors.push(`${c.unitId} [${ctrlKey}]: expected ${expected} under simAll, got ${simRes.status}`);
       }
@@ -396,12 +406,22 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
     ) {
       errors.push(`Batch N ${cand.unitId}: releaseEligibility or candidateDigestSha256 mismatch`);
     }
+    const unlockedCandLive = [...reqClosed].every((k) => liveActive.has(k));
+    const closedCandActive = new Set([...liveActive].filter((k) => !reqClosed.has(k)));
     for (const [ctrlKey, ctrl] of Object.entries(cand.witnesses?.engineCastControls ?? {})) {
       const cast = castChartCached(ctrl.input);
       const liveRes = evaluateSupportingPendingUnit({ p2Unit: cand.conditionsAndExceptions.p2Unit, chart: cast.chart, active: liveActive });
       const reqRes = evaluateSupportingPendingUnit({ p2Unit: cand.conditionsAndExceptions.p2Unit, chart: cast.chart, active: reqClosed });
-      if (liveRes.status !== 'UNRESOLVED' || reqRes.status !== cand.witnesses.expectedStatusesUnderRequiredDecisions[ctrlKey]) {
+      const expectedReq = cand.witnesses.expectedStatusesUnderRequiredDecisions[ctrlKey];
+      const expectedLive = unlockedCandLive ? expectedReq : 'UNRESOLVED';
+      if (liveRes.status !== expectedLive || reqRes.status !== expectedReq) {
         errors.push(`Batch N ${cand.unitId} [${ctrlKey}]: witness evaluation mismatch`);
+      }
+      if (unlockedCandLive && reqClosed.size > 0) {
+        const closedRes = evaluateSupportingPendingUnit({ p2Unit: cand.conditionsAndExceptions.p2Unit, chart: cast.chart, active: closedCandActive });
+        if (closedRes.status !== 'UNRESOLVED') {
+          errors.push(`Batch N ${cand.unitId} [${ctrlKey}]: fail-closed closed-gate mismatch`);
+        }
       }
     }
   }

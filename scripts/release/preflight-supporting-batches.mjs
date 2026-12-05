@@ -1536,7 +1536,11 @@ export function preflightSupportingBatches(options = {}) {
   const preflightValid = validationOk && !hasConflicts && finalCandidates.length > 0;
   const allAuthorityUnlocked = finalCandidates.length > 0 && finalCandidates.every((c) => c.authorityUnlocked);
   const anyExtraBlockers = finalCandidates.some(
-    (c) => c.hasUnresolvedLeaf || c.extraBlockedOperands.length > 0 || c.extraRegistrationBlockers.length > 0,
+    (c) =>
+      c.hasUnresolvedLeaf
+      || c.extraBlockedOperands.length > 0
+      || c.extraRegistrationBlockers.length > 0
+      || (c.nestedRegistrationBlockers?.length ?? 0) > 0,
   );
 
   let promotionAuthorized = false;
@@ -1697,6 +1701,7 @@ export function summarizeAnti1ReviewPostAuthorityEligibility(preflightOrOptions 
       hasUnresolvedLeaf: c.hasUnresolvedLeaf,
       extraBlockedOperands: c.extraBlockedOperands,
       extraRegistrationBlockers: c.extraRegistrationBlockers,
+      nestedRegistrationBlockers: c.nestedRegistrationBlockers ?? [],
     })),
   });
 }

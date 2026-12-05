@@ -554,7 +554,7 @@ export function planWave7SupportingActivation(options = {}) {
       extraUnresolvedOperandUnitIds.push(qCand.unitId);
       candWaveBlockers.push('EXTRA_UNRESOLVED_OPERANDS');
     }
-    if (preCand.extraRegistrationBlockers.length > 0) {
+    if (preCand.extraRegistrationBlockers.length > 0 || (preCand.nestedRegistrationBlockers?.length ?? 0) > 0) {
       extraRegistrationBlockerUnitIds.push(qCand.unitId);
       candWaveBlockers.push('EXTRA_REGISTRATION_BLOCKERS');
     }
