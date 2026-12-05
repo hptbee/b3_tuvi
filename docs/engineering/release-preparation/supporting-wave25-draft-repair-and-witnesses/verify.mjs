@@ -1345,7 +1345,7 @@ export function verifyWave25DraftRepairAndWitnesses({ strictPrScope = process.ar
       const liveV3 = JSON.parse(raw);
       assert(
         Array.isArray(liveV3.candidates)
-          && liveV3.candidates.length === 248
+          && liveV3.candidates.length === 281
           && liveV3.candidates.filter((c) => c.publication === 'released').length === 237,
         'Live v3-release.v1.json baseline count drift',
       );

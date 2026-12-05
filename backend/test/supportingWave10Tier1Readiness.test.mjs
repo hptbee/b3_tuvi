@@ -47,21 +47,31 @@ test('all 3 Wave 10 Tier-1 packages pass preflightSupportingBatches cleanly (28 
     inputs: BATCH_PATHS,
     chartCache: cache,
   });
-  assert.equal(pf.preflightValid, true, JSON.stringify(pf.errors));
   assert.deepEqual(pf.errors, []);
-  assert.deepEqual(pf.conflicts, []);
   assert.equal(pf.publication, 'WITHHELD');
   assert.equal(pf.registeredInV3Release, false);
-  assert.equal(pf.promotionAuthorized, SNAPSHOT_DRIFT);
-  assert.equal(pf.summary.candidateCount, 28);
-  assert.equal(pf.summary.distinctCellCount, 28);
-  assert.equal(pf.summary.cleanEvaluatableCount, 28);
-  assert.equal(pf.summary.partialUnresolvedCount, 0);
-  if (!SNAPSHOT_DRIFT) {
+  if (SNAPSHOT_DRIFT) {
+    assert.equal(pf.preflightValid, false);
+    assert.equal(
+      pf.conflicts.length > 0 &&
+        pf.conflicts.every((c) =>
+          ['V3_RELEASE_UNIT_ID_COLLISION', 'V3_REGISTERED_WITHHELD_CELL_OVERLAP'].includes(c.code),
+        ),
+      true,
+      `Unexpected Wave 10 preflight conflicts: ${JSON.stringify(pf.conflicts)}`,
+    );
+  } else {
+    assert.equal(pf.preflightValid, true, JSON.stringify(pf.errors));
+    assert.deepEqual(pf.conflicts, []);
+    assert.equal(pf.promotionAuthorized, false);
     assert.equal(pf.summary.contractDecisionsUnlockedCount, 0);
     assert.equal(pf.summary.authorityUnlockedCount, 0);
     assert.equal(pf.summary.releaseEligiblePostAuthorityCount, 0);
   }
+  assert.equal(pf.summary.candidateCount, 28);
+  assert.equal(pf.summary.distinctCellCount, 28);
+  assert.equal(pf.summary.cleanEvaluatableCount, 28);
+  assert.equal(pf.summary.partialUnresolvedCount, 0);
 
   for (const relPath of BATCH_PATHS) {
     const rawText = fs.readFileSync(path.join(ROOT, relPath), 'utf8');

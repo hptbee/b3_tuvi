@@ -11,6 +11,7 @@ import {
     QUAN_LOC_BATCH1_CANDIDATE_UNIT_IDS,
     TAT_ACH_WHB_UNIT_IDS,
     SUPPORTING_TOAN_THU_WAVE3_C_UNIT_IDS,
+    SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
     tokenOf,
     unitIdOf,
     digestOf,
@@ -41,14 +42,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all 11 WITHHELD V3 candidates while live V3 advances to 248 candidates (237 RELEASED, 11 WITHHELD, 155/168 major cells)', () => {
-    assert.equal(releaseArtifact.candidates.length, 248);
-    assert.equal(V3_UNIT_IDS.length, 248);
+test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 281 candidates (237 RELEASED, 44 WITHHELD, 155/168 major cells)', () => {
+    assert.equal(releaseArtifact.candidates.length, 281);
+    assert.equal(V3_UNIT_IDS.length, 281);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
     assert.equal(released.length, 237);
-    assert.equal(withheld.length, 11);
+    assert.equal(withheld.length, 44);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);
@@ -59,8 +60,14 @@ test('Wave 5 remediation matrix accounts for all 11 WITHHELD V3 candidates while
         ...remediationMatrix.odPp1MenhRejectedRecords.map((r) => r.candidateId),
         ...remediationMatrix.otherWithheldV3Records.map((r) => r.candidateId),
     ].sort();
-    const actualWithheldIds = withheld.map((c) => c.candidateId).sort();
-    assert.deepEqual(matrixWithheldIds, actualWithheldIds);
+    const tier1Tokens = new Set(
+        SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.map((u) => tokenOf(u)),
+    );
+    const actualPreTier1WithheldIds = withheld
+        .filter((c) => !tier1Tokens.has(c.candidateId))
+        .map((c) => c.candidateId)
+        .sort();
+    assert.deepEqual(matrixWithheldIds, actualPreTier1WithheldIds);
 
     // Every withheld candidate in the public artifact strips publicContent and provenance
     for (const c of withheld) {

@@ -227,10 +227,10 @@ test('W14-B-01: v3Inputs.js namedStars() collects supgrp_cohost.stars and cohort
     }),
   );
 
-  // 3. Zero digest changes across all 248 existing V3 units
+  // 3. Zero digest changes across all existing V3 units
   const v3Inputs = readV3Inputs(V3_LIBRARY, ROOT);
   const { artifact: v3Artifact } = deriveV3Release(v3Inputs);
-  assert.equal(v3Artifact.candidates.length, 248);
+  assert.equal(v3Artifact.candidates.length, 281);
   assert.deepEqual(
     v3CheckProblems(v3Inputs, v3Artifact, readV3Text(ROOT, V3_PATHS.artifact), { root: ROOT }),
     [],

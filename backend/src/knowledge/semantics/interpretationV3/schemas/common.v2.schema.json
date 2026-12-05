@@ -416,7 +416,14 @@
             "tam_hop",
             "tam_phuong_tu_chinh",
             "nhi_hop",
-            "flank_split"
+            "flank_split",
+            "supset_ji",
+            "supset_sisha",
+            "supset_sha",
+            "supgrp_cohost",
+            "supctx_solo",
+            "supctx_zone_tail",
+            "supctx_xiangsheng"
           ]
         },
         "origin": {
@@ -503,8 +510,51 @@
           "type": "string",
           "enum": [
             "includes",
-            "exact"
+            "exact",
+            "exclusion",
+            "softening",
+            "adverse_only",
+            "condition",
+            "positive"
           ]
+        },
+        "hostStarId": {
+          "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+        },
+        "cohostStarIds": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "tailStars": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "verb": {
+          "type": "string",
+          "enum": [
+            "gia",
+            "kien",
+            "hoi",
+            "xung",
+            "jia",
+            "jian",
+            "hui"
+          ]
+        },
+        "clauseMode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
         },
         "stems": {
           "type": "array",
@@ -555,7 +605,19 @@
               "V",
               "Đ",
               "B",
-              "H"
+              "H",
+              "入廟",
+              "廟",
+              "廟地",
+              "旺地",
+              "旺宮",
+              "旺",
+              "得地",
+              "和平",
+              "平和",
+              "陷地",
+              "陷宮",
+              "陷"
             ]
           },
           "minItems": 1,
@@ -1142,7 +1204,19 @@
                     "V",
                     "Đ",
                     "B",
-                    "H"
+                    "H",
+                    "入廟",
+                    "廟",
+                    "廟地",
+                    "旺地",
+                    "旺宮",
+                    "旺",
+                    "得地",
+                    "和平",
+                    "平和",
+                    "陷地",
+                    "陷宮",
+                    "陷"
                   ]
                 },
                 "minItems": 1,
@@ -1467,6 +1541,305 @@
                 "minItems": 2,
                 "maxItems": 2,
                 "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "supset_ji",
+                  "supset_sisha",
+                  "supset_sha"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "hostStarId",
+                "cohostStarIds",
+                "verb",
+                "mode",
+                "clauseMode",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "hostStarId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "cohostStarIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 0,
+                "maxItems": 8,
+                "uniqueItems": true
+              },
+              "verb": {
+                "type": "string",
+                "enum": [
+                  "gia",
+                  "kien",
+                  "hoi",
+                  "xung",
+                  "jia",
+                  "jian",
+                  "hui"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "exclusion",
+                  "softening",
+                  "adverse_only",
+                  "condition",
+                  "positive"
+                ]
+              },
+              "clauseMode": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "supgrp_cohost"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "stars"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "stars",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "stars": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "supctx_solo"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "hostStarId"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "hostStarId",
+                "starId",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "hostStarId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "supctx_zone_tail"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "hostStarId",
+              "verb",
+              "tailStars"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "hostStarId",
+                "verb",
+                "tailStars",
+                "mode",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "hostStarId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "verb": {
+                "type": "string",
+                "enum": [
+                  "gia",
+                  "kien",
+                  "hoi",
+                  "xung",
+                  "jia",
+                  "jian",
+                  "hui"
+                ]
+              },
+              "tailStars": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "adverse_only"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "supctx_xiangsheng"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "target",
+              "hostStarId"
+            ],
+            "propertyNames": {
+              "enum": [
+                "op",
+                "origin",
+                "ruleCode",
+                "evidence",
+                "decisionRef",
+                "schoolRef",
+                "alternativeRefs",
+                "target",
+                "hostStarId",
+                "starId",
+                "originRef",
+                "conventions",
+                "withinConventions"
+              ]
+            },
+            "properties": {
+              "target": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/palaceId"
+              },
+              "hostStarId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
+              },
+              "starId": {
+                "$ref": "urn:b3:interpretation-v3:common:2#/definitions/starId"
               }
             }
           }

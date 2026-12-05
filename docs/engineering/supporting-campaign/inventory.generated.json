@@ -23,7 +23,7 @@
     },
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
-    "contextualCanonicalUnits": 35,
+    "contextualCanonicalUnits": 68,
     "contextualReleasedUnits": 34,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
@@ -4968,9 +4968,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -4984,9 +4986,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:quan_loc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -5000,9 +5004,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:no_boc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -5016,9 +5022,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:thien_di:1",
+        "P2:kinh_duong:thien_di:2",
+        "P2:kinh_duong:thien_di:3"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -5034,9 +5044,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:tat_ach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -5050,9 +5062,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:kinh_duong:tai_bach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "kinh_duong",
@@ -5116,9 +5130,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:menh:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5154,9 +5170,14 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:phuc_duc:1",
+        "P2:da_la:phuc_duc:2",
+        "P2:da_la:phuc_duc:3",
+        "P2:da_la:phuc_duc:4"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5172,9 +5193,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5208,9 +5231,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:no_boc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5224,9 +5249,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:thien_di:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5264,9 +5291,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:da_la:tai_bach:1",
+        "P2:da_la:tai_bach:2",
+        "P2:da_la:tai_bach:3"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "da_la",
@@ -5344,9 +5375,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:hoa_tinh:phu_mau:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "hoa_tinh",
@@ -5380,9 +5413,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:hoa_tinh:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "hoa_tinh",
@@ -5428,9 +5463,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:hoa_tinh:thien_di:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "hoa_tinh",
@@ -5562,9 +5599,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:linh_tinh:phuc_duc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "linh_tinh",
@@ -9127,9 +9166,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:loc_ton:quan_loc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -9186,9 +9227,11 @@
           "T1:186:15:11.2.17"
         ]
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:loc_ton:tat_ach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -9222,9 +9265,11 @@
         ],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:loc_ton:tu_tuc:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "loc_ton",
@@ -11658,9 +11703,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:van_xuong:dien_trach:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_xuong",
@@ -11794,9 +11841,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:van_xuong:huynh_de:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_khuc",
@@ -11826,9 +11875,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:van_khuc:phu_mau:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_khuc",
@@ -11890,9 +11941,13 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:van_khuc:no_boc:1",
+        "P2:van_khuc:no_boc:2",
+        "P2:van_khuc:no_boc:3"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "van_khuc",
@@ -11990,9 +12045,11 @@
         "individualHeadingIds": [],
         "groupHeadingIds": []
       },
-      "canonicalUnitIds": [],
+      "canonicalUnitIds": [
+        "P2:van_khuc:huynh_de:1"
+      ],
       "releasedUnitIds": [],
-      "executionStatus": "UNREGISTERED"
+      "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
       "starId": "ta_phu",
@@ -20435,7 +20492,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "e6ff2521e9ca7522653ddd93554d4fe9ffb9d7041020faf7d242343dc49b156b",
+    "effectiveV3PacketSha256": "bf074cef879c0e5ea5965f45aeefcd333a1d8a77e4f0a3a9939c4315d096f089",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20467,11 +20524,11 @@
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2Encoding.js",
-        "sha256": "5fff7497d9ed5391d2a80f1f582551a4cc5ef004cd07a45d08ca1989fe646ac8"
+        "sha256": "b58fdd28bddaf1ee20323cbed4f2aee2ab36e18bc840644644a6cd03fbeee051"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/p2SupportingContext.js",
-        "sha256": "72ded4c6965683da60ec2d72aba05253a4e4e0dc6cd4ced2babd18d1abf2cfda"
+        "sha256": "8cd3b88d4f70fd85189d0c448425cb2eb99922d1d9dd6149aa2729785b308619"
       },
       {
         "file": "backend/src/knowledge/semantics/interpretationV3/supporting-context-registry-pins.v1.json",
@@ -20519,7 +20576,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "d5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e"
+        "sha256": "95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",
