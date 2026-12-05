@@ -42,7 +42,7 @@ function collectBrightnessLeaves(node, out = []) {
   return out;
 }
 
-test('SUPBR prepared cohorts stay unregistered, INERT under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
+test('SUPBR prepared cohorts stay unregistered, closed when missing DK.SUP_BR, active under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
   const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
   const v3Release = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
   const registeredIds = new Set((v3Release.candidates || []).map((c) => c.candidateId));
@@ -53,12 +53,11 @@ test('SUPBR prepared cohorts stay unregistered, INERT under live AUTHORITY_V2, a
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_BR, DK.SUP_XIANGSHENG]) {
-    assert.equal(liveActive.has(k), false, `${k} must remain INERT under live AUTHORITY_V2`);
+  assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, `${DK.SUP_XIANGSHENG} must remain INERT under live AUTHORITY_V2`);
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
+    assert.equal(liveActive.has(k), true, `${k} is active under OD-SUPCTX-W7-01 / OD-SUP-TIER1-01`);
   }
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
-    assert.equal(liveActive.has(k), true, `${k} is active under OD-SUPCTX-W7-01`);
-  }
+  const closedWithoutSupBr = new Set([...liveActive].filter((k) => k !== DK.SUP_BR));
 
   for (const c of supbr.cohorts) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
@@ -78,12 +77,12 @@ test('SUPBR prepared cohorts stay unregistered, INERT under live AUTHORITY_V2, a
 
     for (const [ctrlKey, ctrl] of Object.entries(c.engineCastControls)) {
       const ch = normalizedChartCastOf(ctrl).chart;
-      const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: liveActive });
-      assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed under AUTHORITY_V2`);
+      const res = evaluateSupportingPendingUnit({ p2Unit: c.p2Unit, chart: ch, active: closedWithoutSupBr });
+      assert.equal(res.status, 'UNRESOLVED', `${c.unitId} [${ctrlKey}] must fail closed without DK.SUP_BR`);
       for (const r of c.regimeSplit || []) {
-        const rRes = evalRegime(r, ch, liveActive);
-        if (r.requiredDecisions.some((d) => !liveActive.has(d))) {
-          assert.equal(rRes.status, 'UNRESOLVED', `${r.regimeId} [${ctrlKey}] must fail closed under AUTHORITY_V2`);
+        const rRes = evalRegime(r, ch, closedWithoutSupBr);
+        if (r.requiredDecisions.some((d) => !closedWithoutSupBr.has(d))) {
+          assert.equal(rRes.status, 'UNRESOLVED', `${r.regimeId} [${ctrlKey}] must fail closed without DK.SUP_BR`);
         }
       }
     }

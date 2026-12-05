@@ -29,10 +29,9 @@ test('All 13 SUPCTX + 7 SUPBR prepared cohorts are NOT_REGISTERED, clean across 
 
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]) {
+  for (const k of [DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR]) {
     assert.equal(liveActive.has(k), true, `${k} expected active in live AUTHORITY_V2`);
   }
-  assert.equal(liveActive.has(DK.SUP_BR), false, `${DK.SUP_BR} must stay INERT in AUTHORITY_V2`);
   assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, `${DK.SUP_XIANGSHENG} must stay INERT in AUTHORITY_V2`);
 
   for (const c of [...supctx.cohorts, ...supbr.cohorts]) {

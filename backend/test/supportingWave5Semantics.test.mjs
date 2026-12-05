@@ -70,11 +70,20 @@ function assertDeepFrozen(value, seen = new Set()) {
     }
 }
 
-test('W5-SEM-01: Live AUTHORITY_V2 keeps the 6 unadopted supporting decision keys INERT (failing closed UNRESOLVED) while S1-S3 SUPCTX keys are active', () => {
+test('W5-SEM-01: Live AUTHORITY_V2 activates SUPCTX S1-S3 + 5 Tier-1 keys while keeping SUP-XIANGSHENG INERT (failing closed UNRESOLVED)', () => {
     assert.equal(SUPPORTING_REACHABLE_DECISION_KEYS.length, 9);
-    const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+    const activeSup = new Set([
+        DK.SUP_EX1,
+        DK.SUP_ZONE,
+        DK.SUP_SOLO,
+        DK.SUP_BR,
+        DK.SUP_JI,
+        DK.SUP_SISHA,
+        DK.SUP_SHA,
+        DK.SUP_GRP,
+    ]);
     for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
-        assert.equal(LIVE_ACTIVE.has(key), activeSupCtx.has(key), `${key} live AUTHORITY_V2 mismatch`);
+        assert.equal(LIVE_ACTIVE.has(key), activeSup.has(key), `${key} live AUTHORITY_V2 mismatch`);
     }
 
     const cast = normalizedChartCastOf({ name: 'w5', day: 15, month: 5, year: 1984, hour: 4, gender: 1 }).chart;
@@ -92,7 +101,7 @@ test('W5-SEM-01: Live AUTHORITY_V2 keeps the 6 unadopted supporting decision key
             chart: cast,
             active: LIVE_ACTIVE,
         });
-        if (activeSupCtx.has(key)) {
+        if (activeSup.has(key)) {
             assert.equal(res.reasons?.some((r) => r.startsWith('P2_DECISION_NOT_ACTIVE:')), false);
             assert.notEqual(res.status, 'UNRESOLVED');
         } else {
@@ -1009,9 +1018,13 @@ test('W5-SEM-19: Real normalizedChartCastOf witness exercises SUPBR + native_sex
         },
     };
 
-    // Live AUTHORITY_V2 fails closed UNRESOLVED
+    // Closed pre-Tier-1 authority (without Tier-1 keys) fails closed UNRESOLVED; live AUTHORITY_V2 matches male cast
+    const closedPreTier1 = new Set([...LIVE_ACTIVE].filter((k) => ![DK.SUP_BR, SUP_JI].includes(k)));
+    const closedRes = evaluateSupportingPendingUnit({ p2Unit: jiBrUnit, chart: maleCast, active: closedPreTier1, profile: SUPBR_PROFILE });
+    assert.equal(closedRes.status, 'UNRESOLVED');
+    assertDeepFrozen(closedRes);
     const liveRes = evaluateSupportingPendingUnit({ p2Unit: jiBrUnit, chart: maleCast, active: LIVE_ACTIVE, profile: SUPBR_PROFILE });
-    assert.equal(liveRes.status, 'UNRESOLVED');
+    assert.equal(liveRes.status, 'MATCH');
     assertDeepFrozen(liveRes);
 
     // Simulated authority matches male cast via thien_viet + thien_ma (excluding host van_khuc!) and rejects female cast
@@ -1063,7 +1076,9 @@ test('W5-SEM-20: Real normalizedChartCastOf co-host pair witnesses enforce SUPGR
             ],
         },
     };
-    assert.equal(evaluateSupportingPendingUnit({ p2Unit: cohostZoneUnit, chart: selfExChart, active: LIVE_ACTIVE }).status, 'UNRESOLVED');
+    const closedWithoutSupGrp = new Set([...LIVE_ACTIVE].filter((k) => k !== SUPGRP_DECISION_KEY));
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: cohostZoneUnit, chart: selfExChart, active: closedWithoutSupGrp }).status, 'UNRESOLVED');
+    assert.equal(evaluateSupportingPendingUnit({ p2Unit: cohostZoneUnit, chart: selfExChart, active: LIVE_ACTIVE }).status, 'MATCH');
     const simZoneRes = evaluateSupportingPendingUnit({ p2Unit: cohostZoneUnit, chart: selfExChart, active: ALL_SIMULATED_ACTIVE });
     assert.equal(simZoneRes.status, 'MATCH');
     assert.equal(simZoneRes.leaves[2].reason, 'SELF_EXCLUDED_TAIL');

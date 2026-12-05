@@ -4,7 +4,7 @@
   "targetDecisionKey": "MDC-SUPCTX/1#SUP-XIANGSHENG",
   "status": "DRAFT_PENDING_OWNER_DECISION_INERT",
   "liveAuthoritySnapshot": {
-    "authorityV2Base": "048371b397227c5c585fb26be3c106e1a71eddd7",
+    "authorityV2Base": "84b94e339e3cecacdf661e5ed07ff06caca3804c",
     "genesisSha256": "a5509d0bb6e794a1ee69f8691966c04a4036936c543c29a3e5c79bbe72427b2e",
     "supEx1Active": true,
     "supZoneActive": true,
@@ -67,7 +67,7 @@
     "enforcingCodeAnchors": {
       "authorityV2Js": {
         "path": "backend/src/knowledge/semantics/domainContracts/authorityV2.js",
-        "fileLfSha256": "5b8c88cbdfe97b69348761a6a69e949e009dd554c6e3f761aa2e5bd59cf8b12f",
+        "fileLfSha256": "6098f00e8350f83ed8c9f7b07a9e5fc8f9f35088bb66a6041f3198b17ed2d486",
         "parseV2ScopeExtensionDuplicateReject": {
           "startLine": 92,
           "endLine": 105,
@@ -222,5 +222,5 @@
       ]
     }
   ],
-  "packageSha256": "d4f114b0734737cf73399c69dce74c6ec4fd46290bf280e514424244b56d463f"
+  "packageSha256": "1b0108613a7da275afbd9edde52ba92c8d44d98f9255dc659770801a0cfdf544"
 }

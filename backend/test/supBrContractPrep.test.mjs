@@ -25,7 +25,7 @@ import {
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const profilePath = path.join(root, 'backend/src/data/brightness-profiles/supporting/supbr-j2-wave3.v1.json');
 
-test('MDC-SUPBR/1 is registered as INERT, isolated from MDC-P2BR/1 and major loadSourceProfiles()', () => {
+test('MDC-SUPBR/1 is active via OD-SUP-TIER1-01, isolated from MDC-P2BR/1 and major loadSourceProfiles()', () => {
   const c = CONTRACTS.find((x) => x.id === SUPBR_CONTRACT);
   assert.ok(c);
   assert.equal(c.decisionId, 'SUP-BR-DFR/1');
@@ -37,10 +37,10 @@ test('MDC-SUPBR/1 is registered as INERT, isolated from MDC-P2BR/1 and major loa
   const majorProfiles = loadSourceProfiles();
   assert.equal(Object.hasOwn(majorProfiles, 'supbr-j2-wave3'), false);
 
-  // Published AUTHORITY_V2 never activates MDC-SUPBR/1.
+  // Published AUTHORITY_V2 activates MDC-SUPBR/1 after OD-SUP-TIER1-01 PR 2 base move.
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  assert.equal(active.has(DK.SUP_BR), false);
+  assert.equal(active.has(DK.SUP_BR), true);
 
   // Default contextualLeaves.js fails closed on brightness leaves.
   const cast = normalizedChartCastOf({ day: 1, month: 1, year: 1984, hour: 2, gender: 1, name: '' });

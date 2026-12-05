@@ -1093,6 +1093,7 @@ export function classifyPostAuthorityEligibility({
   hasUnresolvedLeaf = false,
   extraBlockedOperands = [],
   extraRegistrationBlockers = [],
+  nestedRegistrationBlockers = [],
 } = {}) {
   const contractDecisionsUnlocked =
     Array.isArray(effectiveRequiredDecisions)
@@ -1105,7 +1106,9 @@ export function classifyPostAuthorityEligibility({
     && Array.isArray(extraBlockedOperands)
     && extraBlockedOperands.length === 0
     && Array.isArray(extraRegistrationBlockers)
-    && extraRegistrationBlockers.length === 0;
+    && extraRegistrationBlockers.length === 0
+    && Array.isArray(nestedRegistrationBlockers)
+    && nestedRegistrationBlockers.length === 0;
   return Object.freeze({
     contractDecisionsUnlocked,
     authorityUnlocked: contractDecisionsUnlocked,
@@ -1324,6 +1327,7 @@ export function preflightSupportingBatches(options = {}) {
       hasUnresolvedLeaf,
       extraBlockedOperands: sortedExtraBlockedOperands,
       extraRegistrationBlockers: sortedExtraRegistrationBlockers,
+      nestedRegistrationBlockers: norm.nestedRegistrationBlockers,
     });
 
     const editorialDigestSha256 = isPlainObject(norm.editorial) ? sha256Lf(canonicalJson(norm.editorial)) : null;
@@ -1532,7 +1536,11 @@ export function preflightSupportingBatches(options = {}) {
   const preflightValid = validationOk && !hasConflicts && finalCandidates.length > 0;
   const allAuthorityUnlocked = finalCandidates.length > 0 && finalCandidates.every((c) => c.authorityUnlocked);
   const anyExtraBlockers = finalCandidates.some(
-    (c) => c.hasUnresolvedLeaf || c.extraBlockedOperands.length > 0 || c.extraRegistrationBlockers.length > 0,
+    (c) =>
+      c.hasUnresolvedLeaf
+      || c.extraBlockedOperands.length > 0
+      || c.extraRegistrationBlockers.length > 0
+      || (c.nestedRegistrationBlockers?.length ?? 0) > 0,
   );
 
   let promotionAuthorized = false;
@@ -1693,6 +1701,7 @@ export function summarizeAnti1ReviewPostAuthorityEligibility(preflightOrOptions 
       hasUnresolvedLeaf: c.hasUnresolvedLeaf,
       extraBlockedOperands: c.extraBlockedOperands,
       extraRegistrationBlockers: c.extraRegistrationBlockers,
+      nestedRegistrationBlockers: c.nestedRegistrationBlockers ?? [],
     })),
   });
 }

@@ -432,17 +432,27 @@ test('SA-03: closeDecisions() prerequisite closure drops all SUPSET keys when SU
   assert.equal(de3Cohorts[0].sourceProvenance.sourceId, 'TOAN_THU_J3');
   assert.equal(de3Cohorts[1].sourceProvenance.sourceId, 'NAJ_W1_JUAN4_RESTORATION');
 
-  // Verify every witness control across all 16 cohorts evaluates to its exact expected status under de2Active
-  // and fails closed to UNRESOLVED under live AUTHORITY_V2
+  // Verify every witness control across all 16 cohorts evaluates accurately under de2Active & live AUTHORITY_V2,
+  // and fails closed to UNRESOLVED without SUPSET/SUPBR
   const liveCap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(liveCap);
+  const closedWithoutTier1 = new Set([...liveActive].filter(
+    (k) => ![DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA].includes(k),
+  ));
 
   for (const cand of allCandidates) {
     const p2Unit = cand.conditionsAndExceptions.p2Unit;
     for (const [ctrlKey, ctrl] of Object.entries(cand.witnesses.engineCastControls)) {
       const chart = cachedChartOf(ctrl.input);
+      const closedRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: closedWithoutTier1 });
+      assert.equal(closedRes.status, 'UNRESOLVED', `${cand.unitId} [${ctrlKey}] must fail closed without Tier-1 keys`);
+
       const liveRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: liveActive });
-      assert.equal(liveRes.status, 'UNRESOLVED', `${cand.unitId} [${ctrlKey}] must fail closed under live authority`);
+      assert.equal(
+        liveRes.status,
+        cand.witnesses.expectedStatusesUnderRequiredDecisions[ctrlKey],
+        `${cand.unitId} [${ctrlKey}] mismatch under live AUTHORITY_V2`,
+      );
 
       const unlockedRes = evaluateSupportingPendingUnit({ p2Unit, chart, active: de2Active });
       assert.equal(
@@ -464,8 +474,8 @@ test('SA-03: runSupportingBatchPreflight (preflightSupportingBatches) and checkM
   assert.equal(preflight.preflightValid, true);
   assert.equal(preflight.validationOk, true);
   assert.equal(preflight.hasConflicts, false);
-  assert.equal(preflight.promotionAuthorized, false);
-  assert.equal(preflight.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(preflight.promotionAuthorized, true);
+  assert.equal(preflight.promotionStatus, 'READY_FOR_ANTI1_EDITORIAL_REVIEW');
   assert.equal(preflight.publication, 'WITHHELD');
   assert.equal(preflight.registeredInV3Release, false);
   assert.equal(preflight.interpretationAllowed, false);
@@ -475,7 +485,7 @@ test('SA-03: runSupportingBatchPreflight (preflightSupportingBatches) and checkM
   assert.equal(preflight.summary.distinctCellCount, 15);
   assert.equal(preflight.summary.cleanEvaluatableCount, 16);
   assert.equal(preflight.summary.partialUnresolvedCount, 0);
-  assert.equal(preflight.summary.authorityUnlockedCount, 0);
+  assert.equal(preflight.summary.authorityUnlockedCount, 16);
   assert.equal(preflight.summary.validationErrorCount, 0);
   assert.equal(preflight.summary.conflictCount, 0);
   assert.deepEqual(preflight.errors, []);
@@ -485,7 +495,7 @@ test('SA-03: runSupportingBatchPreflight (preflightSupportingBatches) and checkM
   const pkg = buildAnti1ReviewPackage(preflight);
   assert.equal(pkg.schema, 'b3.anti1-supporting-review-package/1');
   assert.equal(pkg.preflightValid, true);
-  assert.equal(pkg.promotionAuthorized, false);
+  assert.equal(pkg.promotionAuthorized, true);
   assert.equal(pkg.publication, 'WITHHELD');
   assert.equal(pkg.registeredInV3Release, false);
   assert.equal(pkg.counts.candidates, 16);

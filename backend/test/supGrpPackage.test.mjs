@@ -28,5 +28,5 @@ test('MDC-SUPGRP/1 decision package is complete, INERT, and hard-excludes DZ1485
   assert.equal(staged.status, 'INERT_STAGED_NOT_ADOPTED');
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
-  assert.equal(liveActive.has('MDC-SUPGRP/1#SUP-GRP'), false);
+  assert.equal(liveActive.has('MDC-SUPGRP/1#SUP-GRP'), true);
 });

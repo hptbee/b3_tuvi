@@ -78,6 +78,7 @@ test('the real repository activates the v2 records on actual origin/main (main s
     // The #606 merge (previous v2 base) adds the three MDC-P2BR/1 decisions; #854 merge (current v2 base) adds the three MDC-SUPCTX/1 decisions.
     assert.deepEqual(at('d539bf6e1f1c0464b448273265ad5457e93b8864'), WITH_P2BR);
     assert.deepEqual(at('048371b397227c5c585fb26be3c106e1a71eddd7'), WITH_SUPCTX);
+    assert.deepEqual(at('84b94e339e3cecacdf661e5ed07ff06caca3804c'), WITH_TIER1);
     // The main-line commit before that merge (its first parent) has no genesis or v2 records: nothing is active.
     const before = execFileSync('git', ['-C', root, 'rev-parse', `${merge}^1`], { encoding: 'utf8' }).trim();
     assert.deepEqual(at(before), []);

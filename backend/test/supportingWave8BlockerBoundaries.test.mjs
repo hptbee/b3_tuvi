@@ -116,16 +116,27 @@ test('SUPGRP_COHOST_REACHABILITY_GEOMETRY & inspectSupGrpPairGeometry: zero Han,
   assert.equal(inspectSupGrpPairGeometry(['hoa_tinh', 'linh_tinh'], 9).branchReachableForCohost, true);
   assert.equal(inspectSupGrpPairGeometry(['hoa_tinh', 'linh_tinh'], 2).branchReachableForCohost, false);
 
-  // Inspecting geometry never activates MDC-SUPGRP/1 authority
+  // Inspecting geometry stays fail-closed when MDC-SUPGRP/1 is absent, and matches once active on live AUTHORITY_V2
+  const liveActive = activeDecisions(loadPublishedDomainAuthority(ROOT));
   assert.equal(
     evalSupGrpCohost({
       stars: ['hoa_tinh', 'linh_tinh'],
       hostStars: new Set(['hoa_tinh', 'linh_tinh']),
       target: 'menh',
       hostStarId: 'hoa_tinh',
-      active: activeDecisions(loadPublishedDomainAuthority(ROOT)),
+      active: new Set([...liveActive].filter((k) => k !== 'MDC-SUPGRP/1#SUP-GRP')),
     }).result,
     'UNRESOLVED',
+  );
+  assert.equal(
+    evalSupGrpCohost({
+      stars: ['hoa_tinh', 'linh_tinh'],
+      hostStars: new Set(['hoa_tinh', 'linh_tinh']),
+      target: 'menh',
+      hostStarId: 'hoa_tinh',
+      active: liveActive,
+    }).result,
+    'MATCH',
   );
 
   // Empirical sweep across all 12 year branches x 10 stems x 12 months x 12 hours x 2 genders + 28 days

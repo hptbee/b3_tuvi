@@ -9,6 +9,7 @@ import {
   activeDecisions,
   COMBINED_AUTHORITY_MODE,
 } from '../src/knowledge/semantics/domainContracts/authority.js';
+import { closeDecisions } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import {
   checkSupGrpGate,
   evalSupGrpCohost,
@@ -194,7 +195,7 @@ test('Wave 6 SA-04: all 7 Batch K candidates pass runSupportingBatchPreflight, 8
   assert.deepEqual(unitIds, [...EXPECTED_UNIT_IDS]);
 
   const liveActive = getLiveActiveDecisions();
-  assert.equal(liveActive.has(SUPGRP_DECISION_KEY), false);
+  assert.equal(liveActive.has(SUPGRP_DECISION_KEY), true, 'Post-#1027 V2 base activates MDC-SUPGRP/1#SUP-GRP');
 
   const forbiddenBrightnessSet = new Set(FORBIDDEN_BRIGHTNESS_5);
 
@@ -245,6 +246,10 @@ test('Wave 6 SA-04: all 7 Batch K candidates pass runSupportingBatchPreflight, 8
     );
 
     const p2Unit = candidate.conditionsAndExceptions.p2Unit;
+    const ops = collectPredicateOps(p2Unit.predicate);
+    const reqClosed = closeDecisions(candidate.requiredDecisionKeys);
+    const hasUnresolvedLeaf = ops.some((n) => n.op === 'unresolved');
+    const fullyUnlocked = !hasUnresolvedLeaf && [...reqClosed].every((k) => liveActive.has(k));
     for (const [slotName, control] of Object.entries(candidate.witnesses.controls)) {
       const cast = CHART_CACHE.cast(control.input);
       const liveEval = evaluateSupportingPendingUnit({
@@ -252,14 +257,16 @@ test('Wave 6 SA-04: all 7 Batch K candidates pass runSupportingBatchPreflight, 8
         chart: cast.chart,
         active: liveActive,
       });
+      const expectedLiveStatus = fullyUnlocked
+        ? (candidate.witnesses.expectedStatuses?.[slotName] ?? control.simulatedMinimalSubsetStatus)
+        : 'UNRESOLVED';
       assert.equal(
         liveEval.status,
-        'UNRESOLVED',
-        `${candidate.unitId} slot ${slotName} must evaluate to UNRESOLVED under live authority`,
+        expectedLiveStatus,
+        `${candidate.unitId} slot ${slotName} must match post-#1027 live authority status (${expectedLiveStatus})`,
       );
     }
 
-    const ops = collectPredicateOps(p2Unit.predicate);
     if (forbiddenBrightnessSet.has(candidate.starId)) {
       assert.equal(
         ops.some((n) => n.op === 'brightness'),
@@ -287,7 +294,8 @@ test('Wave 6 SA-04: all 8 supplemental negative controls and 4 primary solo-Khoc
   assert.equal(SUPGRP_NEVER_COHOST_PAIRS.length, 2);
 
   const liveActive = getLiveActiveDecisions();
-  const supgrpGateClosed = checkSupGrpGate([SUPGRP_DECISION_KEY], liveActive);
+  const closedLiveActive = new Set([...liveActive].filter((k) => k !== SUPGRP_DECISION_KEY));
+  const supgrpGateClosed = checkSupGrpGate([SUPGRP_DECISION_KEY], closedLiveActive);
   assert.equal(supgrpGateClosed.ok, false);
 
   const supgrpActive = new Set([...liveActive, SUPGRP_DECISION_KEY]);
@@ -310,7 +318,7 @@ test('Wave 6 SA-04: all 8 supplemental negative controls and 4 primary solo-Khoc
     const primaryNegLive = evaluateSupportingPendingUnit({
       p2Unit,
       chart: primaryNegChart,
-      active: liveActive,
+      active: closedLiveActive,
     });
     assert.equal(primaryNegLive.status, 'UNRESOLVED');
 
@@ -341,12 +349,12 @@ test('Wave 6 SA-04: all 8 supplemental negative controls and 4 primary solo-Khoc
       const liveEval = evaluateSupportingPendingUnit({
         p2Unit,
         chart: castChart,
-        active: liveActive,
+        active: closedLiveActive,
       });
       assert.equal(
         liveEval.status,
         'UNRESOLVED',
-        `${unitId} supplemental.${slotKey} must evaluate to UNRESOLVED under live authority`,
+        `${unitId} supplemental.${slotKey} must evaluate to UNRESOLVED under filtered closed authority`,
       );
 
       const simEval = evaluateSupportingPendingUnit({

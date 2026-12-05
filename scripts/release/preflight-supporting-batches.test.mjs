@@ -189,18 +189,23 @@ test('Wave 15 prepared cohorts pass structural/editorial/witness preflight, stay
   assert.equal(res.registeredInV3Release, false);
   assert.equal(res.interpretationAllowed, false);
   assert.deepEqual(res.authority.activeSupportingDecisions, [
+    'MDC-SUPBR/1#SUP-BR',
     'MDC-SUPCTX/1#SUP-EX1',
     'MDC-SUPCTX/1#SUP-SOLO',
     'MDC-SUPCTX/1#SUP-ZONE',
+    'MDC-SUPGRP/1#SUP-GRP',
+    'MDC-SUPSET/1#SUP-JI',
+    'MDC-SUPSET/1#SUP-SHA',
+    'MDC-SUPSET/1#SUP-SISHA',
   ]);
   assert.equal(res.summary.candidateCount, 12);
   assert.equal(res.summary.distinctCellCount, 12);
-  assert.equal(res.summary.authorityUnlockedCount, 2);
+  assert.equal(res.summary.authorityUnlockedCount, 11);
 
   for (const c of res.candidates) {
     assert.equal(c.publication, 'WITHHELD');
     assert.equal(c.registeredInV3Release, false);
-    const unlocked = ['P2:huu_bat:no_boc:1', 'P2:hoa_tinh:quan_loc:1'].includes(c.unitId);
+    const unlocked = c.unitId !== 'P2:loc_ton:phu_the:1';
     assert.equal(c.authorityUnlocked, unlocked, `${c.unitId} authorityUnlocked=${unlocked}`);
     if (!unlocked) {
       assert.equal(c.liveAuthorityEvaluation.status, 'UNRESOLVED');
@@ -278,8 +283,11 @@ test('Wave 5 b3.supporting-wave5-release-batch/1 schema passes preflight cleanly
   assert.deepEqual(res.conflicts, []);
   assert.equal(res.inputs[0].inputKind, 'WAVE5_RELEASE_BATCH');
   assert.equal(res.summary.candidateCount, 2);
-  assert.equal(res.promotionAuthorized, false);
-  assert.equal(res.promotionStatus, 'BLOCKED_AWAITING_OWNER_ADOPTION');
+  assert.equal(res.promotionAuthorized, true);
+  assert.equal(res.promotionStatus, 'READY_FOR_ANTI1_EDITORIAL_REVIEW');
+  assert.equal(res.publication, 'WITHHELD');
+  assert.equal(res.registeredInV3Release, false);
+  assert.equal(res.interpretationAllowed, false);
 });
 
 test('All 99 prepared cohorts across 8 packages run in <3s with chart caching and 0 validation errors', () => {
@@ -734,13 +742,18 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
     chartCache: cache,
   });
   assert.deepEqual(pfCleanAndF.authority.activeSupportingDecisions, [
+    DK.SUP_BR,
     DK.SUP_EX1,
     DK.SUP_SOLO,
     DK.SUP_ZONE,
+    DK.SUP_GRP,
+    DK.SUP_JI,
+    DK.SUP_SHA,
+    DK.SUP_SISHA,
   ]);
-  assert.equal(pfCleanAndF.summary.contractDecisionsUnlockedCount, 28);
-  assert.equal(pfCleanAndF.summary.authorityUnlockedCount, 28);
-  assert.equal(pfCleanAndF.summary.releaseEligiblePostAuthorityCount, 20);
+  assert.equal(pfCleanAndF.summary.contractDecisionsUnlockedCount, 30);
+  assert.equal(pfCleanAndF.summary.authorityUnlockedCount, 30);
+  assert.equal(pfCleanAndF.summary.releaseEligiblePostAuthorityCount, 21);
 
   const fCandidates = pfCleanAndF.candidates.filter((c) => c.inputPath === batchFPath);
   assert.equal(fCandidates.length, 10);
@@ -758,8 +771,8 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
 
   const pfW15 = preflightSupportingBatches({ repoRoot: ROOT, inputs: [wave15Path], chartCache: cache });
   assert.equal(pfW15.preflightValid, true);
-  assert.equal(pfW15.summary.contractDecisionsUnlockedCount, 2);
-  assert.equal(pfW15.summary.authorityUnlockedCount, 2);
+  assert.equal(pfW15.summary.contractDecisionsUnlockedCount, 11);
+  assert.equal(pfW15.summary.authorityUnlockedCount, 11);
   assert.equal(pfW15.summary.releaseEligiblePostAuthorityCount, 0);
   const hoaW15Preflight = pfW15.candidates.find((c) => c.unitId === 'P2:hoa_tinh:quan_loc:1');
   assert.deepEqual(hoaW15Preflight.extraRegistrationBlockers, [
@@ -809,11 +822,11 @@ test('Workstream 2 P0 defects: linh_tinh:tai_bach:1 supctx_solo short-circuit, h
   assert.equal(fReleaseEligible, 0);
 
   const pkgBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfCleanAndF);
-  assert.equal(pkgBreakdown.contractDecisionsUnlockedCount, 28);
-  assert.equal(pkgBreakdown.authorityUnlockedCount, 28);
-  assert.equal(pkgBreakdown.releaseEligiblePostAuthorityCount, 20);
+  assert.equal(pkgBreakdown.contractDecisionsUnlockedCount, 30);
+  assert.equal(pkgBreakdown.authorityUnlockedCount, 30);
+  assert.equal(pkgBreakdown.releaseEligiblePostAuthorityCount, 21);
   const pkgFull = buildAnti1ReviewPackage(pfCleanAndF);
-  assert.equal(pkgFull.counts.authorityUnlockedCandidates, 28);
+  assert.equal(pkgFull.counts.authorityUnlockedCandidates, 30);
   assert.equal(pkgFull.packageSha256, buildAnti1ReviewPackage({ repoRoot: ROOT, inputs: [batchAPath, batchBPath, batchMPath, batchFPath], chartCache: cache }).packageSha256);
 });
 
@@ -833,8 +846,15 @@ test('P2:van_khuc:phuc_duc:1 preserves nestedRegistrationBlockers in release-QA 
     'W1_BRIGHTNESS_TABLE_CROSS_CHECK',
     'W1_V2_F0025_PRIMARY_RESTORATION',
   ]);
-  assert.equal(vk.authorityUnlocked, false);
+  assert.equal(vk.authorityUnlocked, true);
   assert.equal(vk.releaseEligiblePostAuthority, false);
+  assert.equal(pfK.promotionAuthorized, false);
+  assert.equal(pfK.promotionStatus, 'BLOCKED_EXTRA_UNRESOLVED_OPERANDS');
+  const kBreakdown = summarizeAnti1ReviewPostAuthorityEligibility(pfK);
+  const vkBreakdown = kBreakdown.candidates.find((c) => c.unitId === 'P2:van_khuc:phuc_duc:1');
+  assert.deepEqual(vkBreakdown.nestedRegistrationBlockers, vk.nestedRegistrationBlockers);
+  assert.equal(pfK.publication, 'WITHHELD');
+  assert.equal(pfK.registeredInV3Release, false);
 
   const qaRows = explainCandidateReleaseQa(pfK, []);
   const vkQa = qaRows.find((r) => r.unitId === 'P2:van_khuc:phuc_duc:1');

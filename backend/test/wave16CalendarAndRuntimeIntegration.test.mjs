@@ -68,7 +68,7 @@ test('1: verify-anti1-calendar-patch.mjs reports ALREADY_APPLIED cleanly while p
 
     // Authority pins and canonical V3 release artifact remain strictly unchanged
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
     const active = new Set(defaultV3Release.activeDecisionIds());
     assert.equal(active.has(DK.D2_STRUCT), false);
     assert.equal(active.has(DK.D4_A), false);

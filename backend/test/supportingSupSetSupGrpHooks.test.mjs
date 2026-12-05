@@ -68,40 +68,45 @@ function baseRow(result, pendingDecisions, determiningNodes = []) {
   };
 }
 
-test('live AUTHORITY_V2 keeps MDC-SUPSET/1 and MDC-SUPGRP/1 runtime hooks strictly INERT and fail-closed', () => {
+test('live AUTHORITY_V2 activates MDC-SUPSET/1 and MDC-SUPGRP/1 while closed-authority control keeps runtime hooks fail-closed', () => {
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
+  const closedActive = new Set([...liveActive].filter(
+    (k) => ![DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP].includes(k),
+  ));
 
   for (const [op, key] of [
     ['supset_ji', DK.SUP_JI],
     ['supset_sisha', DK.SUP_SISHA],
     ['supset_sha', DK.SUP_SHA],
   ]) {
+    assert.equal(liveActive.has(key), true, `Expected active under OD-SUP-TIER1-01: ${key}`);
     const unit = { source: 'J2', condition: { op, target: 'dien_trach', hostStarId: 'da_la', mode: 'softening' }, exclusion: null, statement: { clause: '陀羅' } };
     const out = p2PendingOutcome(
       { unit, pendingDecisions: [key, DK.SUP_ZONE] },
-      ctxOf(liveActive),
-      { baseline: () => baselineClosedRow([key, DK.SUP_ZONE]), overlay: () => assert.fail(`must stay closed on live authority for ${key}`) },
+      ctxOf(closedActive),
+      { baseline: () => baselineClosedRow([key, DK.SUP_ZONE]), overlay: () => assert.fail(`must stay closed when missing ${key}`) },
     );
     assert.equal(out.result, 'UNRESOLVED');
     assert.equal(out.domainContracts.reasons.includes(`P2_DECISION_NOT_ACTIVE:${key}`), true);
 
-    const hook = createSupSetHook({ unit, active: liveActive });
+    const hook = createSupSetHook({ unit, active: closedActive });
     const hookRes = hook(unit.condition, 'condition', '$.items[0]', { normalized: { palaces: [{ functionId: 'dien_trach', branchId: 1, stars: [] }] } });
     assert.equal(hookRes.status, 'UNRESOLVED');
     assert.equal(hookRes.detail.reasons.some((r) => r.startsWith('P2_DECISION_NOT_ACTIVE:')), true);
   }
 
+  assert.equal(liveActive.has(DK.SUP_GRP), true, 'Expected MDC-SUPGRP/1#SUP-GRP active under OD-SUP-TIER1-01');
   const grpUnit = { source: 'J1', condition: { op: 'supgrp_cohost', target: 'menh', stars: ['thien_khoc', 'thien_hu'] }, exclusion: null, statement: { clause: '哭虛' } };
   const grpOut = p2PendingOutcome(
     { unit: grpUnit, pendingDecisions: [DK.SUP_GRP] },
-    ctxOf(liveActive),
-    { baseline: () => baselineClosedRow([DK.SUP_GRP]), overlay: () => assert.fail('SUP-GRP must stay closed on live authority') },
+    ctxOf(closedActive),
+    { baseline: () => baselineClosedRow([DK.SUP_GRP]), overlay: () => assert.fail('SUP-GRP must stay closed when missing DK.SUP_GRP') },
   );
   assert.equal(grpOut.result, 'UNRESOLVED');
   assert.deepEqual(grpOut.domainContracts.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_GRP}`]);
 
-  const grpHook = createSupGrpHook({ unit: grpUnit, active: liveActive });
+  const grpHook = createSupGrpHook({ unit: grpUnit, active: closedActive });
   const grpHookRes = grpHook(grpUnit.condition, 'condition', '$.items[0]', { normalized: { palaces: [{ functionId: 'menh', branchId: 1, stars: [] }] } });
   assert.equal(grpHookRes.status, 'UNRESOLVED');
   assert.deepEqual(grpHookRes.detail.reasons, [`P2_DECISION_NOT_ACTIVE:${DK.SUP_GRP}`]);

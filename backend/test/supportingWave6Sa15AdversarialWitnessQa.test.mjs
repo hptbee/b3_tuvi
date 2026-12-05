@@ -289,12 +289,15 @@ function makeSyntheticZoneChart({
 // ============================================================================
 // Test 1: All 105 Batches A–N Candidates × Live AUTHORITY_V2 Fail-Closed Verification
 // ============================================================================
-test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 verification (MDC-SUPCTX/1 S1-S3 active, unadopted UNRESOLVED) across 379 origin & 389 batch controls', () => {
-  const activeSupCtx = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO]);
+test('SA-15 Test 1: All 105 Batches A-N candidates x live AUTHORITY_V2 verification (post-#1027 active keys; SUP-XIANGSHENG and unresolved gates fail closed) across 379 origin & 389 batch controls', () => {
+  const POST_1027_ACTIVE = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
+  assert.equal(LIVE_ACTIVE_DECISIONS.has(DK.SUP_XIANGSHENG), false, 'MDC-SUPCTX/1#SUP-XIANGSHENG must stay INERT');
   for (const key of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(
       LIVE_ACTIVE_DECISIONS.has(key),
-      activeSupCtx.has(key),
+      POST_1027_ACTIVE.has(key),
       `Live AUTHORITY_V2 mismatch for ${key}`,
     );
   }
@@ -522,8 +525,20 @@ test('SA-15 Test 2: All 105 Batches A-N candidates x offline ENGINE_CAST witness
       });
       assert.equal(
         liveRes.status,
+        'NO_MATCH',
+        `SUPGRP supplemental control ${unitId} [${role}] must evaluate NO_MATCH under post-#1027 active SUP-GRP`,
+      );
+      const closedSupgrp = new Set([...LIVE_ACTIVE_DECISIONS].filter((k) => k !== DK.SUP_GRP));
+      const closedRes = evaluateSupportingPendingUnit({
+        p2Unit,
+        chart,
+        active: closedSupgrp,
+        profile: SUPBR_PROFILE,
+      });
+      assert.equal(
+        closedRes.status,
         'UNRESOLVED',
-        `SUPGRP supplemental control ${unitId} [${role}] must fail closed to UNRESOLVED under live AUTHORITY_V2`,
+        `SUPGRP supplemental control ${unitId} [${role}] must fail closed to UNRESOLVED without SUP-GRP`,
       );
       const simRes = evaluateSupportingPendingUnit({
         p2Unit,

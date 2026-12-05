@@ -50,7 +50,7 @@ test('MDC-SUPSET/1 constants, INERT posture under AUTHORITY_V2, and gate prerequ
   const cap = loadPublishedDomainAuthority(ROOT);
   const liveActive = activeDecisions(cap);
   for (const key of Object.values(SUPSET_DECISION_KEYS)) {
-    assert.equal(liveActive.has(key), false, `${key} must stay INERT in AUTHORITY_V2`);
+    assert.equal(liveActive.has(key), true, `${key} active in AUTHORITY_V2 under OD-SUP-TIER1-01`);
   }
 
   // Missing keys and missing prerequisites fail closed

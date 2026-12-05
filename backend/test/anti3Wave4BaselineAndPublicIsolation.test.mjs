@@ -367,7 +367,7 @@ test('3a: release artifacts, AI reviewer registry, and domain adoption pins rema
     assert.equal(v3Released.length, 237);
     assert.equal(v3Withheld.length, 11);
     assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+    assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '84b94e339e3cecacdf661e5ed07ff06caca3804c');
     // Full non-shallow repo authorizes all 237 released records; shallow/Git-less repo fails closed to the 119 undeclared records.
     const activeIds = defaultV3Release.activeDecisionIds();
     assert.equal(defaultV3Release.releasedCount(), activeIds === null ? 119 : 237);
