@@ -1,0 +1,4076 @@
+{
+  "schema": "b3.supporting-noncluster-and-pipeline-closure/1",
+  "wave": "SUPPORTING_ULTIMATE_COMPLETION_LANE3",
+  "lane": "anti1/supporting-noncluster-and-pipeline-closure",
+  "baselineCommitSha": "75fec5d2",
+  "authorityV2BaseSha": "84b94e339e3cecacdf661e5ed07ff06caca3804c",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "disclaimer": "STRICTLY INERT / WITHHELD / AI_NO_DECISION CLOSURE ARTIFACT. Zero automatic releases, zero owner approvals invented, zero human paleography or legal/source clearances claimed. Preserves all frozen upstream artifacts untouched.",
+  "pinnedUpstreamArtifacts": {
+    "v3Release": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b"
+    },
+    "adoptionPinsV2": {
+      "path": "backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json",
+      "lfSha256": "18d1d0248177046bdb10650d9bfa91e5653f76c4ee4513d8f1bd54435b29958d"
+    },
+    "authorityV2Scope002": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+      "lfSha256": "b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295"
+    },
+    "authorityV2Scope003": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json",
+      "lfSha256": "e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a"
+    },
+    "odDomClusters94AndGated184": {
+      "path": "docs/planning/adoption/pending/OD-DOM-CLUSTERS-94-01/od-dom-clusters-94-and-gated-184.v1.json",
+      "lfSha256": "bac1b76a7862caafa12dd770eb60ca1526fb003526c1b0091a0007e58d808572",
+      "packageSha256": "571c312b9aa94d2873cb537415464d32f40d265795c7e5729eb65bd879f72cd8"
+    },
+    "dauQuanNatalVsAnnualD7Spec": {
+      "path": "docs/planning/adoption/pending/WAVE8-SUPPORTING-BLOCKERS/DAU-QUAN-NATAL-VS-ANNUAL-D7.spec.v1.json",
+      "lfSha256": "7d53f83d4a0c79580efe8720241ce7871d9624bb085492705bd660c1c5d8a7b1"
+    },
+    "temporalWpqContracts": {
+      "path": "backend/private/phiTinh/temporalWpqContracts.js",
+      "lfSha256": "6b9a777424744f0ad4fc20d0cc228f6c370cc4f9fec9ee4f7ff8e194f6ff1125"
+    },
+    "phaseDeReconciliation": {
+      "path": "docs/engineering/release-preparation/supporting-phase-de-reconciliation-and-triage/supporting-phase-de-reconciliation-and-triage.v1.json",
+      "lfSha256": "026b6987acbbdc9199292b1877a3a617c634725264ea9c314bc17dc1fe510bbe",
+      "packageSha256": "d12fbf55b91a4a2602820629ca117112806f1ac46b2e97e84fc945ddc06e24b6"
+    },
+    "w25GatedAndEditorialAudit": {
+      "path": "docs/engineering/release-preparation/supporting-wave25-gated-and-editorial-audit/wave25-gated-and-editorial-audit.v1.json",
+      "lfSha256": "a0774280aded612cbf0759622daec04c51ff0455a14007c821f50245f55174f9",
+      "packageSha256": "f177b21d1628333df45ee431dbe77e694e49a37a6a55bf0e87332f9798108584"
+    },
+    "w25DraftRepairAndWitnesses": {
+      "path": "docs/engineering/release-preparation/supporting-wave25-draft-repair-and-witnesses/wave25-draft-repair-and-witnesses.v1.json",
+      "lfSha256": "d47381854251ab1d47b4ed0c9b0f308e526f3f7c7d742243cf32b08e86167a6d",
+      "packageSha256": "4b7cf46e1502b3fa01874312622dde19b8b3575898901d5297fb1d0283419e02"
+    },
+    "w22AccountingAndSchool44": {
+      "path": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+    },
+    "w15RightsDecisionClosure": {
+      "path": "docs/engineering/release-preparation/supporting-wave15-rights-and-blockers/source-rights-decision-closure.v1.json",
+      "lfSha256": "a57a49fadbbc5f4adcd49480b32cb7f0c01dbbcc8f418b9139ae3f09062e2b69",
+      "packageSha256": "3c49bb062789d67cd80f90ce8a46053a6f3f725a04ea4e42b37097cea052980a"
+    },
+    "w20ExternalAcquisition": {
+      "path": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json",
+      "lfSha256": "05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f",
+      "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93"
+    },
+    "w21ExternalAcquisition": {
+      "path": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/supporting-wave21-external-classical-acquisition.v1.json",
+      "lfSha256": "bec42d3444d96221b5b2642d2e9f6649c7071ddb9a97de4a974c90f3a3c56f8c",
+      "packageSha256": "cb9963fc89d96c086c5f99de8f3a69c6d697d5e0a2dddd6b30bd8294defe18a0"
+    },
+    "w18Expansion49": {
+      "path": "docs/engineering/release-preparation/supporting-wave18-wave3-expansion/supporting-wave18-wave3-expansion.v1.json",
+      "lfSha256": "fab473dd1a47a0209b69a393ccbbc064d521754b2f1f9ce36b69e6e359d292ac",
+      "packageSha256": "7ee5ea41b9b68b2c6649b4f0340af5e39822d9cd15e785ef4966d712ff3725c9"
+    },
+    "w25SuccessorV2": {
+      "path": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v2.json",
+      "lfSha256": "cf0b21a577883ad369d174b4e12ebcf58e5cf0a5eb2520355c84ff917ec74076",
+      "packageSha256": "1070ed03fed81582a8d7ebb33d76f17b9a261aada8e9f9d4ab46da07bf878d7e"
+    }
+  },
+  "workstreamDNonCluster90Closure": {
+    "totalNonClusterGatedCells": 90,
+    "totalNonClusterActiveUnits": 91,
+    "disjointCluster94Verification": {
+      "cluster94Count": 94,
+      "nonCluster90Count": 90,
+      "totalGated184": 184,
+      "intersectionWithCluster94": 0,
+      "pairwiseNonClusterOverlap": 0
+    },
+    "partitionCounts": {
+      "TEMPORAL_D7_GATED": 29,
+      "HUMAN_PLATE_VERIFICATION_GATED": 27,
+      "RIGHTS_GATED": 23,
+      "DOMAIN_HAO_IMPOSSIBLE_CLAUSE_GATED": 11
+    },
+    "temporalD7Gated29": {
+      "count": 29,
+      "subgroupCounts": {
+        "CAT3E_DAU_QUAN_NON_MENH_11": 11,
+        "DAU_QUAN_MENH_1": 1,
+        "ANNUAL_AND_AGE_TRANSIT_17": 17
+      },
+      "dauQuanNatalVsAnnualProof": {
+        "checkedNatalEngineStates": 1728,
+        "engineMismatchCount": 0,
+        "checkedYearBranchPairs": 144,
+        "coincidingYearPairs": 12,
+        "divergingYearPairs": 132,
+        "coincidesRatio": "12/144",
+        "divergesRatio": "132/144"
+      },
+      "d7Ln1AloneUnlocksCount": 0,
+      "datedEventClaimsCount": 0,
+      "records": [
+        {
+          "cell": "bach_ho:menh",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:bach_ho:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L228-L229",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-05",
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | WPQ-05 (LUU_NIEN_CHU_TINH_UNADOPTED)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "bach_ho:phu_mau",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "unitIds": [
+            "P2:bach_ho:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-05",
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | WPQ-05 (LUU_NIEN_CHU_TINH_UNADOPTED)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "bach_ho:quan_loc",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:bach_ho:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-05",
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | WPQ-05 (LUU_NIEN_CHU_TINH_UNADOPTED)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:dien_trach",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:dien_trach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D3/1",
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L788",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:huynh_de",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:huynh_de:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L575",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:menh",
+          "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+          "unitIds": [
+            "P2:dau_quan:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J2:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L16-L17",
+          "publication": "WITHHELD",
+          "boundaryClass": "GENERAL_TRANSIT_RULE_END_OF_MENH_BLOCKED",
+          "temporalSubgroup": "DAU_QUAN_MENH_1",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:no_boc",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:no_boc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D3/1",
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L736",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:phu_mau",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L846",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:phu_the",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D2/1",
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L599",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:phuc_duc",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:phuc_duc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L815",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:quan_loc",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D3/1",
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SRC-TB-01 (SA09 Group-2 separation audit)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L764",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK | NGUYET_HAN (BLOCKED)",
+          "nguyetHanBlocked": true,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:tai_bach",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:tai_bach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D3/1",
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L662",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK | NGUYET_HAN (BLOCKED)",
+          "nguyetHanBlocked": true,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:tat_ach",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:tat_ach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L686",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:thien_di",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L711",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dau_quan:tu_tuc",
+          "cohortId": "CAT3E_TEMPORAL_D7_DAU_QUAN_11",
+          "unitIds": [
+            "P2:dau_quan:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (DAU-QUAN-NATAL-VS-ANNUAL-D7)",
+            "OD-SUP-VERB-HAO-01"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L632",
+          "publication": "WITHHELD",
+          "boundaryClass": "DAU_QUAN_12_OF_144_MATCH_132_OF_144_DIVERGE_LOCKED",
+          "temporalSubgroup": "CAT3E_DAU_QUAN_NON_MENH_11",
+          "wpqContractIds": [
+            "WPQ-04",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#DAU-QUAN-NATAL-VS-ANNUAL | D7_DAU_QUAN_BOUNDARY_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "dia_vong:menh",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:dia_vong:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-BRANCH-LOCUS-LAVONG-06",
+            "GATE-PLATE-NAJ-03",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L18-L19",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | GATE-BRANCH-LOCUS-LAVONG-06",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "hoa_tinh:quan_loc",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "unitIds": [
+            "P2:hoa_tinh:quan_loc:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1",
+            "OD-P3-COSTARS",
+            "OD-SUPBR-EXT-01"
+          ],
+          "sourceLink": "ziwei-quanshu-iztro-transcription:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L762",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | OD-D7-TEMPORAL-PROSE-01",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "hong_loan:phu_the",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:hong_loan:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-EDITION-VARIANT-04",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J2:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L11-L12",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | AGE_BRACKET_30_50_NOMINAL_AGE_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "quan_phu_f9:quan_loc",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:quan_phu_f9:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-11/qa-liem_trinh-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-05",
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | WPQ-05 (LUU_NIEN_CHU_TINH_UNADOPTED)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thai_tue:phu_mau",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:thai_tue:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#D7-LN1 (NOT_ADOPTED) | MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thai_tue:phuc_duc",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "unitIds": [
+            "P2:thai_tue:phuc_duc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L816",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#D7-LN1 (NOT_ADOPTED) | MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thai_tue:quan_loc",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:thai_tue:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L84-L85",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#D7-LN1 (NOT_ADOPTED) | MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thai_tue:tai_bach",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:thai_tue:tai_bach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L84-L85",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#D7-LN1 (NOT_ADOPTED) | MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thai_tue:thien_di",
+          "cohortId": "BATCH_Q2_J2_J3_10",
+          "unitIds": [
+            "P2:thai_tue:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_J3:docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt#L433",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1#D7-LN1 (NOT_ADOPTED) | MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thien_hy:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:thien_hy:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt#L8-L9",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | AGE_BRACKET_30_50_NOMINAL_AGE_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thien_hy:phu_the",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_hy:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-EDITION-VARIANT-04",
+            "GATE-PLATE-NAJ-03",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt#L8-L9",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | AGE_BRACKET_30_50_NOMINAL_AGE_LOCK",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thien_la:menh",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:thien_la:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-BRANCH-LOCUS-LAVONG-06",
+            "GATE-PLATE-NAJ-03",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L18-L19",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | GATE-BRANCH-LOCUS-LAVONG-06",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "thien_thuong:no_boc",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_thuong:no_boc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07)"
+          ],
+          "sourceLink": "TOAN_THU_WS2:docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws2-1963110.txt#L37",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-03",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | SHEN_SUI_JIA_BOUNDARY",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        },
+        {
+          "cell": "van_xuong:menh",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "unitIds": [
+            "P2:van_xuong:menh:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "MDC-D7/1",
+            "OD-SUP-VERB-HAO-01",
+            "OD-SUPBR-EXT-01"
+          ],
+          "sourceLink": "ziwei-quanshu-iztro-transcription:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L393-L395",
+          "publication": "WITHHELD",
+          "boundaryClass": "LIU_NIAN_OR_AGE_TRANSIT_SCOPE_BLOCKED",
+          "temporalSubgroup": "ANNUAL_AND_AGE_TRANSIT_17",
+          "wpqContractIds": [
+            "WPQ-01",
+            "WPQ-02",
+            "WPQ-07",
+            "WPQ-08"
+          ],
+          "d7PrerequisitesSummary": "MDC-D7/1 (GATE-D7-TEMPORAL-SCOPE-07) | TEMPORAL_XIAN_CHONG_SCOPE",
+          "nguyetHanBlocked": false,
+          "d7Ln1AloneUnlocks": false,
+          "datedEventClaimed": false,
+          "definiteFutureEventPredictionsAllowed": false
+        }
+      ]
+    },
+    "humanPlateVerificationGated27": {
+      "count": 27,
+      "tier1dHw02Hw06Count": 2,
+      "p4ClassicalNajW1Count": 25,
+      "totalNajPlateOverlapIn184": 37,
+      "expertVerifiedCount": 0,
+      "humanAuthClaimedCount": 0,
+      "najLoci22Reference": [
+        {
+          "locusId": "NAJ-W1-LOCUS-01-HW02",
+          "gateRef": "HW-02 / W1-J4-PHUCDUC-VANKHUC",
+          "najVolume": 2,
+          "frameId": "v2_f0025_L",
+          "frameHeader": "== 冊2 frame v2_f0025 L (卷之四 福德宮 — 文曲 solo entry) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+          "lineRange": "L13-L13",
+          "spanLfSha256": "a8918f257e514c12984dea7be533d2f22c9293a0adbaaf1f9416c797ca45bbf7",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-02-HW06",
+          "gateRef": "HW-06 / W1-J4-PHUTHE-THIENMA",
+          "najVolume": 2,
+          "frameId": "v2_f0006_L",
+          "frameHeader": "== 冊2 frame v2_f0006 L cols 5-6 (卷之四 妻妾宮 — separate headings) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt",
+          "lineRange": "L34-L35",
+          "spanLfSha256": "4f1c3dfe2a30142cf42408c701ca4b8ad28a64f7b167fd4da9e4b374411d8588",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-03",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+          "najVolume": 2,
+          "frameId": "v2_f0029_L",
+          "frameHeader": "== 冊2 frame 29 L (margin: 紫微斗数全書 卷之五, folio 一) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt",
+          "lineRange": "L14-L15",
+          "spanLfSha256": "5d3a11a4ec9edf6fd9a856074d51512336f193adc2231298187398f725372aa2",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-04",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+          "najVolume": 2,
+          "frameId": "v2_f0058_R",
+          "frameHeader": "== 冊2 frame 58 R (margin: 紫微斗數全書 卷之五 二十九) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "lineRange": "L133-L133",
+          "spanLfSha256": "0f9ec743a826ef8fdcc4b6700919d8e26f465e7d77c4474058cc6d1c830c4d63",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-05",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+          "najVolume": 1,
+          "frameId": "v1_f0007_R",
+          "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L228-L229",
+          "spanLfSha256": "cce0cabe4177bc609a18bd1745ddabb4b85b6a6b5945b46cd2341ba5420bf19c",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-06",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+          "najVolume": 1,
+          "frameId": "v1_f0007_R",
+          "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L226-L227",
+          "spanLfSha256": "8a989949d9fb96d370d508b6caf7b86dc73699d51847ac34abb4815556413dcc",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-07",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q3)",
+          "najVolume": 2,
+          "frameId": "v2_f0063_L",
+          "frameHeader": "== 冊2 frame 63 L (margin: 紫微斗數全書 卷之五 三十五) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "lineRange": "L77-L77",
+          "spanLfSha256": "9e69b9bde58b471bcd84756fbe4c92357eca3ab388e6749ed912af1402787809",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-08",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+          "najVolume": 1,
+          "frameId": "v1_f0079_R",
+          "frameHeader": "== 冊1 frame 79 R (margin: 紫微斗數全書 卷之三 [六?] folio number uncertain) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-3/temporal/w1_juan3_f79_C.txt",
+          "lineRange": "L8-L9",
+          "spanLfSha256": "56553e787113a4eaf486ad18262ba79860e7f5906a1a779a5b80b32fd019127c",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-09",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+          "najVolume": 1,
+          "frameId": "v1_f0046_L",
+          "frameHeader": "== 冊1 frame 46 L (margin: 紫微斗數全書 卷之二, leaf 八 a?) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L27-L28",
+          "spanLfSha256": "fa8c760c1503283a18104df43289cfd75972f92cdddb48c0018460b97785aaf4",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-10",
+          "gateRef": "GATE-PLATE-NAJ-03 (Q4)",
+          "najVolume": 1,
+          "frameId": "v1_f0066_L",
+          "frameHeader": "== 冊1 frame 66 L (margin: 紫微斗數全書 卷之二 二十八) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt",
+          "lineRange": "L149-L149",
+          "spanLfSha256": "5009146cc9c39b34202f3c4a8856353b85a2f0a942763d6241a8fd811604fe54",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-11",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+          "najVolume": 1,
+          "frameId": "v1_f0007_R",
+          "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L226-L226",
+          "spanLfSha256": "e6d9dfc907728cb4833d61e756dc01ff5d2fd7b4e6beb5aebc7c88c850363b3b",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-12",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+          "najVolume": 1,
+          "frameId": "v1_f0052_R",
+          "frameHeader": "== 冊1 frame 52 R (margin: 紫微斗數全書 卷之二, leaf 十三) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L169-L170",
+          "spanLfSha256": "f98c5976c8aef51f831252863864191211f6b2457929f58db98fd2ba56369876",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-13",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+          "najVolume": 2,
+          "frameId": "v2_f0064_R",
+          "frameHeader": "== 冊2 frame 64 R (margin: 紫微斗數全書 卷之五 三十五) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "lineRange": "L84-L84",
+          "spanLfSha256": "c0219b6b5804daedc88ad4fceb02357caf4535be5ce7dd3799c6d393a226f513",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-14",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1B)",
+          "najVolume": 2,
+          "frameId": "v2_f0062_L",
+          "frameHeader": "== 冊2 frame 62 L (margin: 紫微斗數全書 卷之五 三十四) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+          "lineRange": "L47-L47",
+          "spanLfSha256": "b488c41e30ac0f49433dbbff0304bfb375bd8752812eb7d0007e04db73f3b822",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-15",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+          "najVolume": 1,
+          "frameId": "v1_f0084_R",
+          "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineRange": "L159-L159",
+          "spanLfSha256": "adf836ea74590fb689ed97e82ede9550383f807cf97475747079b77999b67b4d",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-16",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+          "najVolume": 1,
+          "frameId": "v1_f0084_R",
+          "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineRange": "L158-L158",
+          "spanLfSha256": "c008abb78c16814f3788fafcbfa2e7b1fe345a90cf211e894bc411ece05838bd",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-17",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+          "najVolume": 1,
+          "frameId": "v1_f0084_R",
+          "frameHeader": "== 冊1 frame 84 R (margin: 紫微斗數全書 卷之三 [folio ~十二]; brown water stain upper half, text legible) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt",
+          "lineRange": "L157-L157",
+          "spanLfSha256": "fefe0b4dc0c275397e7cfe5c8e8f1bed75eb09e5e31efa2adaa5ad7b443104ea",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-18",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+          "najVolume": 1,
+          "frameId": "v1_f0056_R",
+          "frameHeader": "== 冊1 frame 56 R (margin: 紫微斗數全書 卷之二, leaf 二十八?) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "lineRange": "L99-L100",
+          "spanLfSha256": "3de8bf59933f3cef89c19a1f73b4e02bacb2033932e9a61555e25ccd4f3826de",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-19",
+          "gateRef": "GATE-PLATE-NAJ-03 (R1C)",
+          "najVolume": 1,
+          "frameId": "v1_f0007_R",
+          "frameHeader": "== 冊1 frame 7 R (margin: 紫微斗數全書 卷之一) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt",
+          "lineRange": "L223-L223",
+          "spanLfSha256": "15aa53346c02464188f33dd98ee27bed062ab62da59d44a2efe77ad64afb507e",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-20",
+          "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+          "najVolume": 1,
+          "frameId": "v1_f0071_R",
+          "frameHeader": "== 冊1 frame 71 R (margin: 紫微斗數全書 卷之二, leaf no. illegible) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt",
+          "lineRange": "L18-L19",
+          "spanLfSha256": "8a77b8ec547dd60dd1bf8962520fc78930c306a36d02891f40350bcda8941851",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-21",
+          "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+          "najVolume": 2,
+          "frameId": "v2_f0056_R",
+          "frameHeader": "== 冊2 frame 56 R (margin: 紫微斗數全書 卷之五 二十七) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt",
+          "lineRange": "L84-L85",
+          "spanLfSha256": "cd1c4709fc85d813474c5e8b3e865175a3463f0b6c69586ea5a738d03a66cfef",
+          "expertVerified": false
+        },
+        {
+          "locusId": "NAJ-W1-LOCUS-22",
+          "gateRef": "GATE-PLATE-NAJ-03 (R2A)",
+          "najVolume": 1,
+          "frameId": "v1_f0043_R",
+          "frameHeader": "== 冊1 frame 43 R (margin: 紫微斗數全書 卷之二 四) ==",
+          "committedTranscriptionPath": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt",
+          "lineRange": "L99-L99",
+          "spanLfSha256": "5fd1942de2c75bcf279e5dcd917c97519dd0dc29badbce65dc3ce723f84b042e",
+          "expertVerified": false
+        }
+      ],
+      "records": [
+        {
+          "cell": "benh_phu:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:benh_phu:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-RING-HOMONYM-01",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L159",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-15"
+          ],
+          "variantAlternativesSummary": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,BENH_PHU_BOSHI_BSARRAY8_VS_TAISUI_HOMONYM_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dai_hao:thien_di",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:dai_hao:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L47",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-14"
+          ],
+          "variantAlternativesSummary": "COSTAR_SHA_SET_AND_HAO_IDENTITY,NAYIN_MUKU_BRANCH_CONDITION",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dao_hoa:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:dao_hoa:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_dingju_C.txt#L99-L100",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-18"
+          ],
+          "variantAlternativesSummary": "COSTAR_TU_VI_FAN_ZHU_AT_MENH,TAOHUA_STAR_VS_TAN_LANG_LIEM_TRINH_IDENTITY,W1_INLINE_GLOSS_ZIWEI_TANLANG_TONGYUAN_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_khong:phu_mau",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_khong:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_khong:phu_the",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_khong:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_khong:tu_tuc",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_khong:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_kiep:phu_mau",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_kiep:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_kiep:phu_the",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_kiep:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dia_kiep:tu_tuc",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:dia_kiep:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "MDC-D3/1"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan5a_I.txt#L14-L15",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-03"
+          ],
+          "variantAlternativesSummary": "MULTI_PALACE_CONJUNCTION_SHA_JI_AND_D3,TAIL_VERB_OU_YOU",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "dieu_khach:menh",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:dieu_khach:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L169-L170",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-12"
+          ],
+          "variantAlternativesSummary": "COSTAR_CU_MON_HOA_KY_AND_TANG_MON,SHEN_MING_XIAN_STANZA_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "hi_than:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:hi_than:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L158",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-16"
+          ],
+          "variantAlternativesSummary": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,HI_THAN_YAN_GLOSS_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "luc_si:menh",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:luc_si:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_E.txt#L133",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-04"
+          ],
+          "variantAlternativesSummary": "COSTAR_KINH_DUONG_AT_MAOWUYOUZI,STEM_JIA_BING_GENG_REN",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "phi_liem:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:phi_liem:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L157",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-17"
+          ],
+          "variantAlternativesSummary": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,PHI_LIEM_GU_VS_HU_VARIANT_COLLATION",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "phuc_binh:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:phuc_binh:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L158",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-16"
+          ],
+          "variantAlternativesSummary": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,COSTAR_QUAN_PHU_KOU_SHE_PAIR_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "quan_phu_1ee7:thien_di",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:quan_phu_1ee7:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-RING-HOMONYM-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226-L227",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-06"
+          ],
+          "variantAlternativesSummary": "COSTAR_THIEN_HINH_AND_SHA_SET,QUAN_PHU_STAR_RING_IDENTITY",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "quan_phu_f9:menh",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:quan_phu_f9:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L27-L28",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-09"
+          ],
+          "variantAlternativesSummary": "COSTAR_THAI_TUE_AND_SHEN_MING_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "quan_phu_f9:thien_di",
+          "cohortId": "BATCH_Q3_NAJ_W1_10",
+          "unitIds": [
+            "P2:quan_phu_f9:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L77",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-07"
+          ],
+          "variantAlternativesSummary": "COSTAR_THAT_SAT_KINH_DUONG,NATAL_AND_ANNUAL_QUAN_PHU_PAIR",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "tang_mon:menh",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:tang_mon:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L169-L170",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-12"
+          ],
+          "variantAlternativesSummary": "COSTAR_CU_MON_HOA_KY_AND_DIEU_KHACH,SHEN_MING_XIAN_STANZA_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "tau_thu:menh",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:tau_thu:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_juan3_K.txt#L157",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-17"
+          ],
+          "variantAlternativesSummary": "ANXING_SHEN_MING_ZUOSHOU_SCOPE,TAIWEI_TAUTHU_BACSI_LIULU_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_hinh:quan_loc",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:thien_hinh:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-RING-HOMONYM-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-11"
+          ],
+          "variantAlternativesSummary": "COSTAR_LIEM_TRINH_AND_SHA_SET,HINH_STAR_VS_KINH_DUONG_HOA_HINH_IDENTITY",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_hinh:thien_di",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:thien_hinh:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS",
+            "OD-SUP-RING-HOMONYM-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L226-L227",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-06"
+          ],
+          "variantAlternativesSummary": "COSTAR_QUAN_PHU_AND_SHA_SET,QUAN_PHU_STAR_RING_IDENTITY",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_khoi:thien_di",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:thien_khoi:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt#L99",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-22"
+          ],
+          "variantAlternativesSummary": "GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE,OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE,ZUOGUI_XIANGGUI_OPPOSITE_THIEN_VIET_AT_MENH",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_ma:phu_the",
+          "cohortId": "TIER1D_PLATE_GATED_HW02_HW06_2",
+          "unitIds": [
+            "P2:thien_ma:phu_the:1",
+            "P2:thien_ma:phu_the:2"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03 (HW-02/HW-06 paleographic sign-off & W1 restoration scope)"
+          ],
+          "sourceLink": "TOAN_THU_J3:docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt#L518 ; NAJ_W1_JUAN4_RESTORATION:docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt#L35",
+          "publication": "WITHHELD",
+          "plateTier": "TIER1D_HW02_HW06_2",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-02-HW06",
+            "NAJ-W1-LOCUS-02-HW06"
+          ],
+          "variantAlternativesSummary": "HW-06,NON_J2_LOCATOR_GATED",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_su:tat_ach",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_su:tat_ach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt#L149",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-10"
+          ],
+          "variantAlternativesSummary": "COSTAR_HAO_AND_XUNG_BOUNDARY",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "thien_viet:thien_di",
+          "cohortId": "BATCH_R2A_W1_AXIS_7",
+          "unitIds": [
+            "P2:thien_viet:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_F.txt#L99",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-22"
+          ],
+          "variantAlternativesSummary": "GENG_HUI_JIHUA_ENHANCER_OR_PREREQUISITE,OD_SUP_THAN_01_SHENMING_DUIGONG_SCOPE,ZUOGUI_XIANGGUI_OPPOSITE_THIEN_KHOI_AT_MENH",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "tieu_hao:quan_loc",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:tieu_hao:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_gusui_G.txt#L223",
+          "publication": "WITHHELD",
+          "plateTier": "P4_CLASSICAL_NAJ_W1_25",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-19"
+          ],
+          "variantAlternativesSummary": "HAO_STAR_VS_PHA_QUAN_HOA_HAO_IDENTITY,LU_WEI_QUAN_LOC_VS_LOC_TON_SEAT_SCOPE",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        },
+        {
+          "cell": "van_khuc:phuc_duc",
+          "cohortId": "TIER1D_PLATE_GATED_HW02_HW06_2",
+          "unitIds": [
+            "P2:van_khuc:phuc_duc:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-PLATE-NAJ-03 (HW-02/HW-06 paleographic sign-off & W1 restoration scope)"
+          ],
+          "sourceLink": "W1_NAJ:docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt#W1:v2_f0025_L#L13",
+          "publication": "WITHHELD",
+          "plateTier": "TIER1D_HW02_HW06_2",
+          "najLocusIds": [
+            "NAJ-W1-LOCUS-01-HW02"
+          ],
+          "variantAlternativesSummary": "HW-02,SUPCTX_W1_RESTORATION_SCOPE,W1_BRIGHTNESS_TABLE_CROSS_CHECK,W1_V2_F0025_PRIMARY_RESTORATION",
+          "expertVerified": false,
+          "humanAuthClaimed": false
+        }
+      ]
+    },
+    "rightsGated23": {
+      "count": 23,
+      "batchK1Wikisource4Count": 4,
+      "otherWsRightsMixed19Count": 19,
+      "requiresOdSupThan01Count": 8,
+      "wave15Ws30ChecklistTotal": 30,
+      "totalWsOverlapIn301Unreleased": 84,
+      "rightsClearedCount": 0,
+      "records": [
+        {
+          "cell": "bach_ho:phu_the",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:bach_ho:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "bach_ho:thien_di",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:bach_ho:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "bat_toa:menh",
+          "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+          "unitIds": [
+            "P2:bat_toa:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J1:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L9",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "bat_toa:tu_tuc",
+          "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+          "unitIds": [
+            "P2:bat_toa:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-BAT-TOA-SOLO-COLLATION-08",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-duong-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "dieu_khach:phu_the",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:dieu_khach:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "hong_loan:menh",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:hong_loan:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt#L3-L6",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "tam_thai:menh",
+          "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+          "unitIds": [
+            "P2:tam_thai:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J1:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L9",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "tam_thai:quan_loc",
+          "cohortId": "BATCH_R2B_QING_TAIZUO_DAUQUAN_5",
+          "unitIds": [
+            "P2:tam_thai:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "tang_mon:phu_the",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:tang_mon:phu_the:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-10/qa-am-excerpt.txt#L5",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_dieu:menh",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "unitIds": [
+            "P2:thien_dieu:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "toan-thu-qing-qa-iztro-digital:docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-dieu.txt#FILE_EXCERPT",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hinh:dien_trach",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:thien_hinh:dien_trach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hinh:huynh_de",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_hinh:huynh_de:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hinh:menh",
+          "cohortId": "CAT3D_EXT_BLOCKERS_59",
+          "unitIds": [
+            "P2:thien_hinh:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01",
+            "THIEN_HINH_MIAO_REVERSAL"
+          ],
+          "sourceLink": "toan-thu-qing-qa-iztro-digital:docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt#FILE_EXCERPT",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "MIXED_EDITION_VARIANT",
+          "inWave15Ws30Checklist": false,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hinh:phu_mau",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_hinh:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/engineering/release-preparation/supporting-five-foundation/evidence/qing-hinh.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hinh:tat_ach",
+          "cohortId": "BATCH_R1A_QING_QA_10",
+          "unitIds": [
+            "P2:thien_hinh:tat_ach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS",
+            "OD-SUP-RING-HOMONYM-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-11/qa-cu_mon-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hu:menh",
+          "cohortId": "TIER1_BATCH_K1_WS_4",
+          "unitIds": [
+            "P2:thien_hu:menh:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_J1_QA:docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt#J1:KHOC_HU#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "BATCH_K1_WIKISOURCE_4",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": true,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_hu:phu_mau",
+          "cohortId": "TIER1_BATCH_K1_WS_4",
+          "unitIds": [
+            "P2:thien_hu:phu_mau:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_J1_QA:docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt#J1:KHOC_HU#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "BATCH_K1_WIKISOURCE_4",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": true,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_khoc:menh",
+          "cohortId": "TIER1_BATCH_K1_WS_4",
+          "unitIds": [
+            "P2:thien_khoc:menh:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_J1_QA:docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt#J1:KHOC_HU#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "BATCH_K1_WIKISOURCE_4",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": true,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_khoc:phu_mau",
+          "cohortId": "TIER1_BATCH_K1_WS_4",
+          "unitIds": [
+            "P2:thien_khoc:phu_mau:1"
+          ],
+          "inPreparedCohorts105": true,
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02"
+          ],
+          "sourceLink": "TOAN_THU_J1_QA:docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt#J1:KHOC_HU#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "BATCH_K1_WIKISOURCE_4",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": true,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_ma:menh",
+          "cohortId": "BATCH_Q4_J1_FAWEI_W1_8",
+          "unitIds": [
+            "P2:thien_ma:menh:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_J1_WS1:docs/knowledge/research/source-reproducibility-v3/qing-excerpts/excerpts/ws1-7913704.txt#L12",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_ma:quan_loc",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:thien_ma:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS",
+            "OD-SUP-THAN-01"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-9/qa-ziwei-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": true,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "thien_ma:tai_bach",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:thien_ma:tai_bach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-11/qa-vu_khuc-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        },
+        {
+          "cell": "tieu_hao:thien_di",
+          "cohortId": "BATCH_R1C_TRACK_A_18",
+          "unitIds": [
+            "P2:tieu_hao:thien_di:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_QING_QA:docs/knowledge/research/knowledge-first-batch-12/qa-that_sat-excerpt.txt#L3",
+          "publication": "WITHHELD",
+          "rightsPartition": "OTHER_WS_RIGHTS_MIXED_19",
+          "rightsPolicyClass": "WS_CONTRIB_GATE_02",
+          "inWave15Ws30Checklist": true,
+          "scope003ClearedAt84b94e33": false,
+          "requiresOdSupThan01": false,
+          "rightsStatus": "UNRESOLVED",
+          "sourceAuthentication": "UNRESOLVED"
+        }
+      ]
+    },
+    "domainHaoImpossibleClauseGated11": {
+      "count": 11,
+      "whollyImpossibleCount": 7,
+      "separableValidClauseWithContradictionDisclosureCount": 4,
+      "silentDeletionAllowed": false,
+      "geometryAndWitnessVerification": {
+        "checkedStates": 1728,
+        "impossibleHaoKinhDaLocCoHosts": 0,
+        "linhKhongKiepHaoNoBocReachable": 0,
+        "separableTaiBachJ2_642Verified": true,
+        "separableTuTucWs13_2Verified": true
+      },
+      "records": [
+        {
+          "cell": "dai_hao:no_boc",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "unitIds": [
+            "P2:dai_hao:no_boc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L729",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "J2:729/730/731 require kinh/da or loc_ton + dai_hao (0/1,728); J2:735 (鈴星...加空劫耗忌全欠力) requires Linh Tinh + Khong/Kiep + dai_hao at no_boc, also 0 reachable (Linh+KK only meet at Tu Mo {2,8} while Hao never lands on Tu Mo).",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "dai_hao:phu_mau",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "unitIds": [
+            "P2:dai_hao:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J1:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L3",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "Single clause ws-toan-thu-wave13-excerpts.txt:3 (陀耗囚之星守父母之纏) requires da_la + dai_hao + liem_trinh; dist(dai_hao, da_la) in {2,4} (0/1,728). Also GATE-RIGHTS-WIKISOURCE-02.",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "dai_hao:quan_loc",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:dai_hao:quan_loc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt#L84",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "Single clause w1_tongyuan_H.txt:84 (2 破耗羊陀官祿位到處乞求) requires pha_quan + hao + kinh_duong + da_la; dist(kinh_duong, da_la)=2 & dist(dai_hao, kinh/da) in {2,4} (0/1,728). Also GATE-PLATE-NAJ-03.",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "dai_hao:tai_bach",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "unitIds": [
+            "P2:dai_hao:tai_bach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L648",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "SEPARABLE_VALID_CLAUSE_WITH_CONTRADICTION_DISCLOSURE",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "impossibleClausesDisclosed": [
+            "derived-juan2.txt:648",
+            "derived-juan2.txt:655",
+            "derived-juan2.txt:656"
+          ],
+          "separableValidClause": "derived-juan2.txt:642 (廉貞同...如耗劫天空常在官府中破財)",
+          "separableWitnessReachable": true,
+          "separableRemainingGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-P3-COSTARS",
+            "OD-SUPCTX/1#SUP-EX1",
+            "OD-SUP-VERB-HAO-01",
+            "GATE-RIGHTS-IZTRO-01",
+            "b3-release-policy/3"
+          ]
+        },
+        {
+          "cell": "dai_hao:tat_ach",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:dai_hao:tat_ach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt#L149",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "Single clause w1_shisi_A.txt:149 (疾厄擎羊冲耗使) requires kinh_duong opposite hao (dist=6) + thien_su at tat_ach; dist(kinh_duong, dai_hao) in {2,4} (never 0 or 6) & thien_su fixed at no_boc (0/1,728). Also GATE-PLATE-NAJ-03.",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "dai_hao:tu_tuc",
+          "cohortId": "BATCH_R2C_DAI_HAO_6",
+          "unitIds": [
+            "P2:dai_hao:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L628",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "SEPARABLE_VALID_CLAUSE_WITH_CONTRADICTION_DISCLOSURE",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "impossibleClausesDisclosed": [
+            "derived-juan2.txt:628",
+            "ws-toan-thu-wave13-excerpts.txt:5"
+          ],
+          "separableValidClause": "ws-toan-thu-wave13-excerpts.txt:2 (形性賦 L85: 機刑殺蔭孤星論嗣續之宮加惡星忌耗，不為奇特)",
+          "separableWitnessReachable": true,
+          "separableRemainingGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-SUP-EXING-EX-01",
+            "MDC-D3/1",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-H5",
+            "J2:604",
+            "b3-release-policy/3"
+          ]
+        },
+        {
+          "cell": "tieu_hao:no_boc",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "unitIds": [
+            "P2:tieu_hao:no_boc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L729",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "J2:729/730/731 require kinh/da or loc_ton + tieu_hao (0/1,728); J2:735 (鈴星...加空劫耗忌全欠力) requires Linh Tinh + Khong/Kiep + tieu_hao at no_boc, also 0 reachable (Linh+KK only meet at Tu Mo {2,8} while Hao never lands on Tu Mo).",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "tieu_hao:phu_mau",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "unitIds": [
+            "P2:tieu_hao:phu_mau:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "TOAN_THU_WIKISOURCE_J1:docs/knowledge/research/supporting-wave13-classical-excerpts/ws-toan-thu-wave13-excerpts.txt#L3",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "Single clause ws-toan-thu-wave13-excerpts.txt:3 (陀耗囚之星守父母之纏) requires da_la + tieu_hao + liem_trinh; dist(tieu_hao, da_la) in {2,4} (0/1,728). Also GATE-RIGHTS-WIKISOURCE-02.",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "tieu_hao:tai_bach",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "unitIds": [
+            "P2:tieu_hao:tai_bach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L648",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "SEPARABLE_VALID_CLAUSE_WITH_CONTRADICTION_DISCLOSURE",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "impossibleClausesDisclosed": [
+            "derived-juan2.txt:648",
+            "derived-juan2.txt:655",
+            "derived-juan2.txt:656"
+          ],
+          "separableValidClause": "derived-juan2.txt:642 (廉貞同...如耗劫天空常在官府中破財)",
+          "separableWitnessReachable": true,
+          "separableRemainingGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-P3-COSTARS",
+            "OD-SUPCTX/1#SUP-EX1",
+            "OD-SUP-VERB-HAO-01",
+            "GATE-RIGHTS-IZTRO-01",
+            "b3-release-policy/3"
+          ]
+        },
+        {
+          "cell": "tieu_hao:tat_ach",
+          "cohortId": "BATCH_R1B_W1_J2_10",
+          "unitIds": [
+            "P2:tieu_hao:tat_ach:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "GATE-PLATE-NAJ-03",
+            "OD-P3-COSTARS"
+          ],
+          "sourceLink": "NAJ_W1:docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_shisi_A.txt#L149",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "WHOLLY_IMPOSSIBLE_PLACEMENT_GEOMETRY",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "whollyImpossibleProofSummary": "Single clause w1_shisi_A.txt:149 (疾厄擎羊冲耗使) requires kinh_duong opposite hao (dist=6) + thien_su at tat_ach; dist(kinh_duong, tieu_hao) in {2,4} & thien_su fixed at no_boc (0/1,728). Also GATE-PLATE-NAJ-03.",
+          "reachableNatalStatesForAllCitedClauses": 0
+        },
+        {
+          "cell": "tieu_hao:tu_tuc",
+          "cohortId": "BATCH_R2D_TIEU_HAO_7",
+          "unitIds": [
+            "P2:tieu_hao:tu_tuc:1"
+          ],
+          "post1028RemainingOwnerGates": [
+            "GATE-P2-HAO-IDENTITY-05"
+          ],
+          "sourceLink": "TOAN_THU_J2:docs/knowledge/research/juan2-palace/foundational-family-packet/derived-juan2.txt#L628",
+          "publication": "WITHHELD",
+          "clauseStructureClass": "SEPARABLE_VALID_CLAUSE_WITH_CONTRADICTION_DISCLOSURE",
+          "silentDeletionProhibited": true,
+          "reachableNatalStatesForImpossibleClause": 0,
+          "impossibleClausesDisclosed": [
+            "derived-juan2.txt:628",
+            "ws-toan-thu-wave13-excerpts.txt:5"
+          ],
+          "separableValidClause": "ws-toan-thu-wave13-excerpts.txt:2 (形性賦 L85: 機刑殺蔭孤星論嗣續之宮加惡星忌耗，不為奇特)",
+          "separableWitnessReachable": true,
+          "separableRemainingGates": [
+            "GATE-P2-HAO-IDENTITY-05",
+            "OD-SUP-EXING-EX-01",
+            "MDC-D3/1",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "OD-H5",
+            "J2:604",
+            "b3-release-policy/3"
+          ]
+        }
+      ]
+    }
+  },
+  "workstreamEPipeline93AndBackups5Closure": {
+    "totalPipelineCells": 93,
+    "totalW21BackupRecordsOnReleased": 5,
+    "totalTrackedRecords": 98,
+    "doubleCountOverlapCount": 0,
+    "pipelineBucketCounts": {
+      "WAVE20_EXTERNAL_ACQUIRED_30": 30,
+      "WAVE21_EXTERNAL_ACQUIRED_23": 23,
+      "SOURCE_READY_CANDIDATE_6": 6,
+      "SOURCE_LOCATOR_ONLY_34": 34
+    },
+    "sourceReady6ReleasableTodayCount": 0,
+    "sourceReady6ProofSummary": "0/6 SOURCE_READY_CANDIDATE cells (7 Tan Bien proposals) are releasable today: all 6 require GATE-T1-CONTEXT-CONTRACT, OD-SUP-THAN-01 (Q1 on tue_pha:menh; Q2 Ch.11/14 notice-vs-gate on 5 cells), OD-SRC-TB-01/T1 auth & rights, and b3-release-policy/3.",
+    "wave25AuditedDrafts25CrossTab": {
+      "totalDrafts": 25,
+      "bucketCounts": {
+        "QUANSHU_PIPELINE_10": 10,
+        "W21_RELEASED_BACKUP_5": 5,
+        "WANLI_1607_CONDITIONAL_EQUIVALENCE_6": 6,
+        "TIER1_PURE_J2_4": 4
+      },
+      "undraftedWanli1607PipelineCount": 37,
+      "wanli1607TotalMatrixCheck": {
+        "draftedConditionalEquivalence6": 6,
+        "undraftedIncompatible37": 37,
+        "w21BackupReleased1": 1,
+        "total44": 44
+      },
+      "records": [
+        {
+          "draftId": "W23-B04-DRAFT-01",
+          "cell": "benh_phu:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+          "w25Disposition": "partial",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-02",
+          "cell": "thien_ma:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-03",
+          "cell": "kiep_sat:tai_bach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-04",
+          "cell": "dia_vong:tai_bach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-05",
+          "cell": "dia_vong:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-06",
+          "cell": "thien_la:tai_bach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-07",
+          "cell": "thien_la:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-08",
+          "cell": "dieu_khach:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-09",
+          "cell": "tang_mon:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-10",
+          "cell": "thai_tue:tat_ach",
+          "bucket": "QUANSHU_PIPELINE_10",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-11",
+          "cell": "thien_khong:menh",
+          "bucket": "W21_RELEASED_BACKUP_5",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-12",
+          "cell": "thai_tue:menh",
+          "bucket": "W21_RELEASED_BACKUP_5",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-13",
+          "cell": "tuong_quan:menh",
+          "bucket": "W21_RELEASED_BACKUP_5",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+          "w25Disposition": "partial",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-14",
+          "cell": "kiep_sat:menh",
+          "bucket": "W21_RELEASED_BACKUP_5",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+          "w25Disposition": "blocked",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-15",
+          "cell": "kiep_sat:tat_ach",
+          "bucket": "W21_RELEASED_BACKUP_5",
+          "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+          "w25Disposition": "corrected",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-16",
+          "cell": "thien_dieu:no_boc",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-17",
+          "cell": "thien_hinh:no_boc",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-18",
+          "cell": "thien_hu:huynh_de",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-19",
+          "cell": "thien_hu:phu_the",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-20",
+          "cell": "thien_hu:thien_di",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-21",
+          "cell": "thien_dieu:thien_di",
+          "bucket": "WANLI_1607_CONDITIONAL_EQUIVALENCE_6",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "w25Disposition": "source-only",
+          "executableNatalAstEmitted": false,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-22",
+          "cell": "da_la:menh",
+          "bucket": "TIER1_PURE_J2_4",
+          "sourceId": "TOAN_THU_J2",
+          "w25Disposition": "corrected",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-23",
+          "cell": "loc_ton:tat_ach",
+          "bucket": "TIER1_PURE_J2_4",
+          "sourceId": "TOAN_THU_J2",
+          "w25Disposition": "corrected",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-24",
+          "cell": "van_khuc:no_boc",
+          "bucket": "TIER1_PURE_J2_4",
+          "sourceId": "TOAN_THU_J2",
+          "w25Disposition": "partial",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        },
+        {
+          "draftId": "W23-B04-DRAFT-25",
+          "cell": "kinh_duong:thien_di",
+          "bucket": "TIER1_PURE_J2_4",
+          "sourceId": "TOAN_THU_J2",
+          "w25Disposition": "partial",
+          "executableNatalAstEmitted": true,
+          "rejectDropInReplacement": true,
+          "publication": "WITHHELD"
+        }
+      ]
+    },
+    "wave20Acquired30": [
+      {
+        "cell": "benh_phu:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "chapterOrSection": "卷二·安十二宮太歲殺祿訣（博士十二神）",
+        "classicalTextSha256": "8e8a39bc7776c993152bd5118ffe23b66af10da855b56f6be8707e5642063ca6",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-01",
+        "w25DraftDisposition": "partial",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_NATAL_DRAFT (W23-B04-DRAFT-01, partial): resolve OD-QUANSHU-PALACE-SPECIFICITY + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04, then submit for b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dia_vong:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+        "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-05",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-05, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + OD-QUANSHU-CHEN-BIRTH-SCOPE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "hong_loan:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮（參七妻妾宮）",
+        "classicalTextSha256": "5d463f98682ac1ea23241ccb5e50249495caa7c91dd15b084c5fc6b47625045e",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "kiep_sat:tai_bach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "chapterOrSection": "卷一·斗數骨髓賦",
+        "classicalTextSha256": "b92eb7c6a7e0361d9cfcc86a1dd46153d73d9183aff605ab8e5347a58a23ff0a",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-03",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-03, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + OD-QUANSHU-PALACE-SPECIFICITY + OD-QUANSHU-KIEP-SAT-TOKEN + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_dieu:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮",
+        "classicalTextSha256": "e29a04ebeebd941d615170822b399387057bbbacd6ee2801942d51fdd2db341a",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-16",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-16, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_hinh:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮",
+        "classicalTextSha256": "15b88aa83c67dc320f539dae6d82abfbcb5a98bbff03df6cc631bbd5b26bfa8f",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-17",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-17, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_hu:huynh_de",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·三兄弟宮",
+        "classicalTextSha256": "2e4d6a79e967c7aa0b1d7fd9ef99d439ab8377cb66a3a5e40393d4ae885bbb47",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-18",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-18, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_hu:phu_the",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·七妻妾宮",
+        "classicalTextSha256": "b7ac6a11cef1713713f7df90f056ffaa1ed32a117d8998d2d377d6cd1bbd98e2",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-19",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-19, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_hu:thien_di",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "8fb30079437fb13cca077d1fe9f1db5a1496067265e70c74f6b692fd82c77ae4",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-20",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-20, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·八疾厄宮",
+        "classicalTextSha256": "e4fe2f987097b62f0be2e5dff6ace20c57fe8082ffcc092c27cb9a8210ce27d4",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_la:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+        "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-07",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-07, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + OD-QUANSHU-CHEN-BIRTH-SCOPE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "chapterOrSection": "卷一·諸星問答論·問天馬星所主若何",
+        "classicalTextSha256": "28bf9c9a67bc1f01fad76615bd545614684e25a8d88bb94395a7d5f21e7d91c9",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-02",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-02, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + P7-T05 + OD-QUANSHU-PALACE-SPECIFICITY + GATE-RIGHTS-WIKISOURCE-02 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:dien_trach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·四田宅宮",
+        "classicalTextSha256": "415f0be0d48b388bae8e14b171f90dbe6e54bdcfee8df4a6a8345c8412409b07",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮",
+        "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:phu_mau",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+        "classicalTextSha256": "e6848c106d379782df768871994656db6954830f6df4ea82e97ccfc45ef18a17",
+        "wanli1607Disposition": "PALACE_SCOPE_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PALACE_SCOPE_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:phuc_duc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十一福德宮",
+        "classicalTextSha256": "a2c9c113412cff131efae3ef503f045b6c52f47bb9e5a2d7125c4cd7757e0eb6",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·八疾厄宮",
+        "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:thien_di",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "4904324cc6642be5a64abbb1ef07235ec042387009b8b6926e3bfc6c5674fa3f",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_quy:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮",
+        "classicalTextSha256": "b98146a3f60d2d80f1cdc2e610ad8312313217efcaf1fd8cb0c9475ffab5738a",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_quy:phu_mau",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+        "classicalTextSha256": "2e1709afd462ad031962284104f86410b6afb4ef3a7742b9c4edb3b8eba0ece3",
+        "wanli1607Disposition": "PALACE_SCOPE_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PALACE_SCOPE_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_quy:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·八疾厄宮",
+        "classicalTextSha256": "7b3b92b347de5d47381ee205f5a37981e76b6b981efa7386321e93076f6644c0",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_quy:thien_di",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "97b26564bc5333900f8e7e3e8596a812ba40480a248418f4706a3f5cbcc8de92",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:dien_trach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·四田宅宮",
+        "classicalTextSha256": "55e31b9a144ff866179c3a3da5b9694780f397cbb46215b274e96fac0cca212b",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:huynh_de",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·三兄弟宮",
+        "classicalTextSha256": "e06f4c1593e09444878f52f9813455cdc45fd4d44152be329c8ac75a5283bf46",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:no_boc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·六奴僕宮",
+        "classicalTextSha256": "c4c386c9be2b1110eaa5955d5484e0678a8a788521e15eb7239b28f2567c53db",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:phu_mau",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+        "classicalTextSha256": "f29a0063c5b1bfd8a1336a64c52b0f2c9c93b1056e969e07c12cc358ff90140d",
+        "wanli1607Disposition": "PALACE_SCOPE_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PALACE_SCOPE_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:phuc_duc",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十一福德宮",
+        "classicalTextSha256": "c3e2097997c4b482925b43755bf57e5b9b0050dfa71aaccc2f9c2268f48ad1fa",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:tai_bach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·二財帛宮",
+        "classicalTextSha256": "445d9b80db9e87ba860b1c7aa701b13fa5c25ee771bd827fcffbfc6c9c907657",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:tat_ach",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·八疾厄宮",
+        "classicalTextSha256": "c876326f428d01e2f258e2218619ea19c84f86272ba5d0170a085d8be612c056",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:thien_di",
+        "pipelineBucket": "WAVE20_EXTERNAL_ACQUIRED_30",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "9a84b140a936cf3a579519d97ec1d0cd7e0ffa8e2e0c75c98c1a76cc4c20ffef",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      }
+    ],
+    "wave21AcquiredPipeline23": [
+      {
+        "cell": "bat_toa:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·三台入座",
+        "classicalTextSha256": "8c4bf5879632fe043621567bd2c6c542fe584960a744253b2c7694effaed6f68",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dia_vong:tai_bach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+        "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-04",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-04, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + OD-QUANSHU-CHEN-BIRTH-SCOPE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dieu_khach:phu_mau",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷三·洞微十八星斷·貫索星（酉宮）",
+        "classicalTextSha256": "ced308b4f55a8775c2d6403dfedae091c92e01783d81a753e0ed91772596d0c8",
+        "wanli1607Disposition": "PALACE_SCOPE_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PALACE_SCOPE_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dieu_khach:tat_ach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "chapterOrSection": "卷一·斗數骨髓賦（L609–L611）",
+        "classicalTextSha256": "4f791a40538d65a4420caa524448c37520e721380e35f6169d90c3a8c8998ead",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-08",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-08, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + WPQ-05 + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "hong_loan:tu_tuc",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·五男女宮（L581, L587, L601）",
+        "classicalTextSha256": "20b73b5c98992f096218240617f068054caca963c4c197d1a93912861a8bc4c2",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tam_thai:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·三台入座",
+        "classicalTextSha256": "8c4bf5879632fe043621567bd2c6c542fe584960a744253b2c7694effaed6f68",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tang_mon:tat_ach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN1",
+        "chapterOrSection": "卷一·斗數骨髓賦（L609–L611）",
+        "classicalTextSha256": "4f791a40538d65a4420caa524448c37520e721380e35f6169d90c3a8c8998ead",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-09",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-09, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + WPQ-05 + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thai_tue:tat_ach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "UPGRADE_FROM_SOURCE_LOCATOR_ONLY",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論大限十年禍福何如（L107）",
+        "classicalTextSha256": "bc0a31c2ba125ac1b274eae0c8d7c2ca0ed1289f1772e996f6a2394b4837e3b8",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-10",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-10, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1#D7-LN1 + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_dieu:phu_mau",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+        "classicalTextSha256": "3f291ca2b3416a767bb333cda23343a979ad6b3ebe9707edf8cd3fc7719377ce",
+        "wanli1607Disposition": "PALACE_SCOPE_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PALACE_SCOPE_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_dieu:thien_di",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "efba7d40ffcc91d0fbffe6beebf38f18c665d2bb5574d44c7097cc8767e3198e",
+        "wanli1607Disposition": "CONDITIONAL_EQUIVALENCE",
+        "w25DraftId": "W23-B04-DRAFT-21",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "ISOLATED_1607_DRAFT (W23-B04-DRAFT-21, source-only): keep INERT until Owner adopts OD-WANLI-1607-SCHOOL-PROFILE + catalog extensions + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khoc:huynh_de",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·三兄弟宮",
+        "classicalTextSha256": "ceab170bb660ac62467e32b1aaacc8100c3fe253c929c8adc83a27b3cf575f40",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khoc:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·七妻妾宮",
+        "classicalTextSha256": "93186652ac799248dd225c85e9bd1624cd094877b0491145156da133f377fe38",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khoc:thien_di",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "72d652484c8f7fc067120cec3ae0aae5780a10f39b400c48a18ebf88122385a7",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:dien_trach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·四田宅宮",
+        "classicalTextSha256": "da60e05c0ce371b7e274d2567d676c2f3edf8d12af110254ebf1f37e091f9165",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·七妻妾宮",
+        "classicalTextSha256": "f65d9117054188b4e3c6d91860be63b8ed9a7124f4111a2e9049a75e059c63d5",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:thien_di",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·九遷移宮",
+        "classicalTextSha256": "fbce99bb643cc690db76ab52e8ab320d9d96cfe56cf9c210c3368ea657937028",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_la:tai_bach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論大小限星辰過十二宮遇十二支所忌訣",
+        "classicalTextSha256": "bf449f537a1d8286fac7360440f122d5c5a0ec9d5d1e2da036e7fa52e04126e3",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-06",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "QUANSHU_TEMPORAL_SPEC (W23-B04-DRAFT-06, blocked, ast:null): do NOT emit static natal AST; await MDC-D7/1 + OD-QUANSHU-CHEN-BIRTH-SCOPE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04 + Anti3 temporal evaluator.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·七妻妾宮",
+        "classicalTextSha256": "8d9ed4e7ca1355d2f6a8b0592fb4d7c6157f7c79656847246fb775d718bd7be8",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_phuc:tai_bach",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·二財帛宮",
+        "classicalTextSha256": "16fe6de8fce24cbde3cd0fa4d1c8be2544000914f0ccc1d5d844228c07085ecd",
+        "wanli1607Disposition": "NAME_COLLISION",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (NAME_COLLISION): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:menh",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷二·洞微十八星斷·天壽星（參卷一·一命宮、卷一·天壽）",
+        "classicalTextSha256": "f95a2f6020f8469328f3b748c38e495bdc5529d27096fbc8853bac2cfcf52169",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:phu_the",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·七妻妾宮",
+        "classicalTextSha256": "8d1f1ea0506d8c7b502d27c35bcbb81ace626ab7fb0e30a26b3536ce3d00a1f3",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:quan_loc",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·十官祿宮（參卷二·洞微十八星斷·天壽星）",
+        "classicalTextSha256": "665624b9df4a0695f10cf1c261aa80d92f0bb20e0995ae46180efa39e5d7d0a5",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_tho:tu_tuc",
+        "pipelineBucket": "WAVE21_EXTERNAL_ACQUIRED_23",
+        "acquisitionAction": "NEW_ENTRY_FROM_NO_SOURCE",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·五男女宮",
+        "classicalTextSha256": "d25a9ee5eee1f4cbce31d050af295f210e52aded69d629d797ebef94c0aa9396",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": null,
+        "w25DraftDisposition": null,
+        "rejectDropInReplacement": false,
+        "nextExecutableStep": "UNDRAFTED_1607_INCOMPATIBLE (PLACEMENT_CONFLICT): do NOT author B3 Quanshu/Nam Phai unit; isolate strictly behind OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04.",
+        "publication": "WITHHELD"
+      }
+    ],
+    "wave21ReleasedBackups5": [
+      {
+        "cell": "kiep_sat:menh",
+        "pipelineBucket": "W21_RELEASED_BACKUP_5",
+        "acquisitionAction": "SOURCE_REVIEW_RESOLUTION",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "chapterOrSection": "卷二·一 命宮·擎羊入命吉凶訣（L1115）",
+        "classicalTextSha256": "7025df50f4ceaf7254748aba9c0d64b455e30fe81465774bca923349d593693b",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-14",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "LOCKED_BACKUP_ONLY (W23-B04-DRAFT-14): rejectDropInReplacement=true; keep live V3 RELEASED unit untouched until Owner adopts OD-SRC-TB-01 / Quanshu replacement scope.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "kiep_sat:tat_ach",
+        "pipelineBucket": "W21_RELEASED_BACKUP_5",
+        "acquisitionAction": "SOURCE_REVIEW_RESOLUTION",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN2",
+        "chapterOrSection": "卷二·六疾厄（L1448）",
+        "classicalTextSha256": "8619c9e8ed8456528a87788dace39c3d27b804e9cd6a0ba03496fdd77ed5e223",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-15",
+        "w25DraftDisposition": "corrected",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "LOCKED_BACKUP_ONLY (W23-B04-DRAFT-15): rejectDropInReplacement=true; keep live V3 RELEASED unit untouched until Owner adopts OD-SRC-TB-01 / Quanshu replacement scope.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thai_tue:menh",
+        "pipelineBucket": "W21_RELEASED_BACKUP_5",
+        "acquisitionAction": "SOURCE_REVIEW_RESOLUTION",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論流年太歲吉凶星殺（L118）",
+        "classicalTextSha256": "fbb472a96a350ef6570c8f93a976d96845a404f6a84effbdc41afdefb6acc934",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-12",
+        "w25DraftDisposition": "blocked",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "LOCKED_BACKUP_ONLY (W23-B04-DRAFT-12): rejectDropInReplacement=true; keep live V3 RELEASED unit untouched until Owner adopts OD-SRC-TB-01 / Quanshu replacement scope.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:menh",
+        "pipelineBucket": "W21_RELEASED_BACKUP_5",
+        "acquisitionAction": "SOURCE_REVIEW_RESOLUTION",
+        "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+        "chapterOrSection": "卷一·一命宮（L373）",
+        "classicalTextSha256": "cb0b8a297120d8eb5499835802fa57cc9ae3eb0d65a2c3a700929887a65b9277",
+        "wanli1607Disposition": "PLACEMENT_CONFLICT",
+        "w25DraftId": "W23-B04-DRAFT-11",
+        "w25DraftDisposition": "source-only",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "LOCKED_BACKUP_ONLY (W23-B04-DRAFT-11): rejectDropInReplacement=true; keep live V3 RELEASED unit untouched until Owner adopts OD-SRC-TB-01 / OD-WANLI-1607-SCHOOL-PROFILE.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tuong_quan:menh",
+        "pipelineBucket": "W21_RELEASED_BACKUP_5",
+        "acquisitionAction": "SOURCE_REVIEW_RESOLUTION",
+        "sourceId": "EXT_ZWDSS_QUANSHU_JUAN3",
+        "chapterOrSection": "卷三·論諸星同垣各司所宜分別富貴貧賤夭壽·廉貞",
+        "classicalTextSha256": "377fd6d4c9ea4d670f7f54625ea158efd1b1bb622188fab00d62b26b282996f7",
+        "wanli1607Disposition": null,
+        "w25DraftId": "W23-B04-DRAFT-13",
+        "w25DraftDisposition": "partial",
+        "rejectDropInReplacement": true,
+        "nextExecutableStep": "LOCKED_BACKUP_ONLY (W23-B04-DRAFT-13): rejectDropInReplacement=true; keep live V3 RELEASED unit untouched until Owner adopts OD-SRC-TB-01 / Quanshu replacement scope.",
+        "publication": "WITHHELD"
+      }
+    ],
+    "sourceReady6": [
+      {
+        "cell": "phuc_binh:phu_the",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt#FULL_FILE"
+        ],
+        "proposalCount": 1,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED"
+        ],
+        "hasCrossSchoolWanliParallel": false,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q2 (Ch.14 notice vs condition) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thai_tue:phu_the",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/supporting-campaign/thai-tue-phu-the/evidence/section.txt#FULL_FILE"
+        ],
+        "proposalCount": 1,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED"
+        ],
+        "hasCrossSchoolWanliParallel": false,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q2 (Ch.14 notice vs condition) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_hu:tat_ach",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt#L3-L4"
+        ],
+        "proposalCount": 1,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "T1_TAT_ACH_CH11_CONTEXT_UNRESOLVED"
+        ],
+        "hasCrossSchoolWanliParallel": true,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q2 (Ch.11 notice vs condition) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3. (Wanli 1607 cross-school parallel stays INERT & separate.)",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khoc:tat_ach",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/supporting-campaign/contextual-sources/evidence/t1-khoc-hu.txt#L1-L2"
+        ],
+        "proposalCount": 1,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "T1_TAT_ACH_CH11_CONTEXT_UNRESOLVED"
+        ],
+        "hasCrossSchoolWanliParallel": false,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q2 (Ch.11 notice vs condition) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tue_pha:menh",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/release-preparation/supporting-cohort-d-1/evidence/tue-pha.txt#L3-L3"
+        ],
+        "proposalCount": 1,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "OD-SUP-THAN-01:THAN_SCOPE_MENH_COMMA_THAN"
+        ],
+        "hasCrossSchoolWanliParallel": false,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q1 (THAN_SCOPE_MENH_COMMA_THAN) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tuong_quan:phu_the",
+        "pipelineBucket": "SOURCE_READY_CANDIDATE_6",
+        "sourceId": "T1_WORKING_TRANSCRIPTION",
+        "sourceFiles": [
+          "docs/engineering/supporting-campaign/phuc-binh-phu-the/evidence/section.txt#L3-L5"
+        ],
+        "proposalCount": 2,
+        "primaryGate": "GATE-T1-CONTEXT-CONTRACT",
+        "openDecisions": [
+          "GATE-T1-CONTEXT-CONTRACT",
+          "T1_PHU_THE_CH14_CONTEXT_UNRESOLVED"
+        ],
+        "hasCrossSchoolWanliParallel": false,
+        "readyForReleaseNow": false,
+        "nextExecutableStep": "BLOCKED_0_OF_6_RELEASABLE: requires Owner ruling on GATE-T1-CONTEXT-CONTRACT + OD-SUP-THAN-01#Q2 (Ch.14 notice vs condition) + T1 local-PDF auth/rights (OD-SRC-TB-01) + b3-release-policy/3.",
+        "publication": "WITHHELD"
+      }
+    ],
+    "locatorOnly34": [
+      {
+        "cell": "bac_si:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:181:32:11.1.4",
+        "exhaustedReasonCode": "EXHAUSTED_NO_PALACE_SPECIFIC_CLASSICAL_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "bach_ho:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:187:10:11.2.23",
+        "exhaustedReasonCode": "EXHAUSTED_SUBJECT_STAR_IS_THIEN_LUONG_NOT_STANDALONE_BACH_HO",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dao_hoa:no_boc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:172:35:9.2.10",
+        "exhaustedReasonCode": "EXHAUSTED_ZERO_CLASSICAL_NO_BOC_PASSAGES",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dia_giai:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:181:30:11.1.3",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "dieu_khach:tai_bach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:195:30:12.33",
+        "exhaustedReasonCode": "EXHAUSTED_NO_TAI_BACH_CLASSICAL_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "giai_than:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:181:30:11.1.3",
+        "exhaustedReasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PROSE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "hoa_cai:menh",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "L7-L7",
+        "exhaustedReasonCode": "EXHAUSTED_FORMATION_NAME_ONLY_NO_HOA_CAI_STAR",
+        "odSrcTb01Posture": "TAN_BIEN_TEXT_COMMITTED_PRE_OD_SRC_TB_01_WITH_TAN_TOKEN_UNRESOLVED",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): resolve pre-OD-SRC-TB-01 TAN_TOKEN_IDENTITY_UNRESOLVED on t1-section-3.44.txt:L7 or acquire non-TB classical witness + auth/rights.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "hoa_cai:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:188:29:11.2.37",
+        "exhaustedReasonCode": "EXHAUSTED_ZERO_CLASSICAL_PASSAGES",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "kiep_sat:thien_di",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:180:3:10.35",
+        "exhaustedReasonCode": "EXHAUSTED_NO_THIEN_DI_CLASSICAL_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "long_tri:dien_trach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:155:25:7.36,T1:155:27:7.37,T1:156:33:7.56",
+        "exhaustedReasonCode": "EXHAUSTED_GENERAL_STRONG_PALACE_RULE_ONLY_NO_DIEN_TRACH_CLAUSE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "long_tri:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:187:26:11.2.27",
+        "exhaustedReasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "luu_ha:tai_bach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:197:14:12.54",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "luu_ha:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:188:24:11.3.36",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "luu_ha:thien_di",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:180:3:10.35",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "pha_toai:quan_loc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:166:30:8.44",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "phuc_binh:no_boc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:172:30:9.2.9",
+        "exhaustedReasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_NO_BOC_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "phuc_binh:tai_bach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:195:23:12.30",
+        "exhaustedReasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_TAI_BACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "phuc_duc:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:182:3:11.1.7",
+        "exhaustedReasonCode": "EXHAUSTED_NO_THAI_TUE_RING_PHUC_DUC_STAR_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "quan_phu_f9:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:188:5:11.2.30",
+        "exhaustedReasonCode": "EXHAUSTED_WRONG_RING_OR_NO_TAT_ACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thanh_long:dien_trach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:155:27:7.37,T1:156:33:7.56",
+        "exhaustedReasonCode": "EXHAUSTED_XIAOER_AND_GENERAL_GLOSS_ONLY",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thanh_long:phu_the",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:216:15:14.48",
+        "exhaustedReasonCode": "EXHAUSTED_NO_PHU_THE_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thanh_long:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:182:3:11.1.7",
+        "exhaustedReasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_TAT_ACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_duc:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:182:3:11.1.7",
+        "exhaustedReasonCode": "EXHAUSTED_PLACEMENT_FORMULA_ONLY_NO_TAT_ACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_giai:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:181:30:11.1.3",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_khong:tai_bach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:197:16:12.55",
+        "exhaustedReasonCode": "EXHAUSTED_QUANSHU_IS_DIA_KHONG_AND_WANLI_OMITS_TAI_BACH",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:dien_trach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:154:30:7.26",
+        "exhaustedReasonCode": "EXHAUSTED_NO_DIEN_TRACH_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:huynh_de",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:222:28:15.2.23",
+        "exhaustedReasonCode": "EXHAUSTED_NO_HUYNH_DE_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:phu_mau",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:131:7:5.2.26",
+        "exhaustedReasonCode": "EXHAUSTED_NO_PHU_MAU_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:phuc_duc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:139:22:6.1.29",
+        "exhaustedReasonCode": "EXHAUSTED_NO_PHUC_DUC_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_ma:thien_di",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:179:6:10.24",
+        "exhaustedReasonCode": "EXHAUSTED_NO_THIEN_DI_PASSAGE_UNPALACED_THIEN_LUONG_APHORISM",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thien_quan:phuc_duc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:142:16:6.1.55",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thieu_am:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:182:3:11.1.7",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "thieu_duong:tat_ach",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:182:3:11.1.7",
+        "exhaustedReasonCode": "EXHAUSTED_STAR_ABSENT_FROM_CHECKED_PRIMARY_CLASSICS",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      },
+      {
+        "cell": "tuong_quan:no_boc",
+        "pipelineBucket": "SOURCE_LOCATOR_ONLY_34",
+        "t1LocatorsSummary": "T1:172:28:9.2.8",
+        "exhaustedReasonCode": "EXHAUSTED_GENERAL_GLOSS_ONLY_NO_NO_BOC_PASSAGE",
+        "odSrcTb01Posture": "HEADING_LOCATOR_ONLY_NEW_TEXT_BARRED_BY_OD_SRC_TB_01_REQUIRES_LOCAL_PDF_MANIFEST_AND_RIGHTS",
+        "nextExecutableStep": "DO_NOT_COMMIT_NEW_TB_TEXT (OD-SRC-TB-01): locator-only heading in barred 1956 PDF; either acquire independent pre-1912 non-TB classical edition (auth/rights required) or record formal Owner local-PDF/rights disposition.",
+        "publication": "WITHHELD"
+      }
+    ]
+  },
+  "workstreamBCKRightsAndOwnerClosure": {
+    "consolidatedBriefFile": "docs/engineering/release-preparation/supporting-noncluster-and-pipeline-closure/OWNER_CONSOLIDATED_NEXT_DECISIONS.md",
+    "liveV3RegisteredCount": 281,
+    "liveV3ReleasedCount": 237,
+    "liveV3WithheldCount": 44,
+    "rightsClearedCount": 0,
+    "authenticatedSourcesCount": 0,
+    "expertVerifiedPlateCount": 0,
+    "decisionAndRightsMatrix": [
+      {
+        "decisionOrGateId": "OD-DOM-CLUSTERS-94-01 (OD-P2-HAO-01, OD-COSTAR-PAIRING-01, OD-SUPBR-EXT-01, OD-SPEC-AUX-VAR-01)",
+        "scopeCells": 94,
+        "scopeUnits": 96,
+        "truthfulStatus": "Awaiting Owner disposition",
+        "targetEvaluatorActivation": "Promote cluster94InertEvaluator.mjs leaves (evalHaoIdentityLeaf, evalCostarPairingLeaf, evalExtendedBrightnessLeaf, evalSpecialAuxVariantLeaf) into backend/src/knowledge/semantics/domainContracts/ via reviewed PR 1 (contracts + AUTHORITY_V2.scope-004+ + adoptionPins.v2.json + v3Inputs.js) and PR 2 (V3_DOMAIN_AUTHORITY_V2_BASE move in v3Runtime.js).",
+        "secondaryGateDependencies": [
+          "OD-P2-HAO-01: OD-P3-COSTARS, OD-SUP-THAN-01, 11 impossible Hao clauses remain permanently non-synthesized",
+          "OD-COSTAR-PAIRING-01: OD-Q1-COSTAR-01 (12), OD-SUP-J3-COMPOUND-PALACE-01 (4), OD-P3-COSTARS, OD-SUP-VERB-HAO-01, OD-SUPBR-EXT-01, OD-SUP-QUANTITY-01, MDC-D3/1, OD-SUPCTX-S4-01",
+          "OD-SUPBR-EXT-01: Qing WQC/WS3 vs Ming W1V 12-branch Hỏa/Linh table choice + OD-SUP-QUANTITY-01",
+          "OD-SPEC-AUX-VAR-01: GATE-EDITION-VARIANT-04 (6 R1C female polarity splits + 2 Fawei referents), OD-SUPCTX-S4-01, OD-SUP-VERB-HAO-01",
+          "Post-domain gates on ALL 94: GATE-RIGHTS-IZTRO-01 / GATE-RIGHTS-WIKISOURCE-02 / GATE-PLATE-NAJ-03 + sourceAuthentication:UNRESOLVED + b3-release-policy/3 (gemini-4-carbon-high)"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "OD-RIGHTS-IZTRO-01 (GATE-RIGHTS-IZTRO-01)",
+        "scopeCells": 131,
+        "precedentReleasedUnits": 226,
+        "tier1PureJ2Cells": 24,
+        "tier1PureJ2Units": 33,
+        "truthfulStatus": "Awaiting Owner disposition",
+        "secondaryGateDependencies": [
+          "LICENSE MIT (e6c7b6e3...) vs ancientBook-2.html footer \"© 2025 iztro.com All rights reserved.\" (438d8a20...)",
+          "Owner disposition (IZTRO-OPT-A risk-accepted MIT precedence + dual notice + no-new-mirror, or B1/B2/C) is engineering/risk governance, NOT legal advice (Awaiting legal review if legal sign-off is sought)",
+          "Tier-1 24 cells / 33 units also await 0/33 gemini-4-carbon-high editorial approvals (b3-release-policy/3) and sourceAuthentication:UNRESOLVED"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "OD-RIGHTS-WIKISOURCE-02 (GATE-RIGHTS-WIKISOURCE-02)",
+        "scopeCells": 30,
+        "batchK1Cells": 4,
+        "downstreamWsCells": 26,
+        "totalWsOverlapIn301Unreleased": 84,
+        "truthfulStatus": "Awaiting Owner disposition",
+        "secondaryGateDependencies": [
+          "Awaiting legal review (WS-LEG-01..05 on CC BY-SA 3.0/4.0 + GFDL share-alike vs original Vietnamese prose) & docs/knowledge/sources.json L21 scoping amendment",
+          "Primary RIGHTS_GATED partition has 23 cells (4 Batch K1 + 18 WS_CONTRIB_GATE_02 + thien_hinh:menh mixed-edition); 8 of 30 checklist cells sit under TEMPORAL_D7_GATED (6) or DOMAIN_HAO_IMPOSSIBLE_CLAUSE_GATED (2)",
+          "8 cells in RIGHTS_GATED also require OD-SUP-THAN-01; thien_hinh:menh also requires THIEN_HINH_MIAO_REVERSAL"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "OD-SUP-THAN-01 (Q1 / Q1b / Q2)",
+        "scopeCells": 18,
+        "q1TanBienCells": 8,
+        "q1bToanThuCells": 2,
+        "q2ChapterNoticeUnits": 6,
+        "truthfulStatus": "Awaiting Owner disposition",
+        "secondaryGateDependencies": [
+          "Q1 (8 Tan Bien Mệnh/Thân units incl. tue_pha:menh) + Q1b (thien_hinh:menh, thien_dieu:menh) + Q2 (6 Ch.11/14 units incl. phuc_binh:phu_the, thai_tue:phu_the, tuong_quan:phu_the, thien_hu:tat_ach, thien_khoc:tat_ach)",
+          "6 SOURCE_READY_CANDIDATE cells also require GATE-T1-CONTEXT-CONTRACT + OD-SRC-TB-01 / T1 local-PDF auth & rights + b3-release-policy/3"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "MDC-D7/1 (D7-LN1, NGUYET_HAN, DAU-QUAN-NATAL-VS-ANNUAL-D7, WPQ-01..08)",
+        "scopeCells": 29,
+        "quanshuTemporalDrafts": 10,
+        "truthfulStatus": "Awaiting Owner disposition",
+        "secondaryGateDependencies": [
+          "Even if MDC-D7/1#D7-LN1 is adopted, it activates ONLY calculation-only LUU_THAI_TUE_QUANSHU_YEAR_BRANCH (0 palace rotation); D7_DAU_QUAN_BOUNDARY_LOCK keeps all 11 CAT3E Dau Quan clauses UNRESOLVED (12/144 match vs 132/144 divergence) and NGUYET_HAN remains BLOCKED",
+          "10 Quanshu temporal drafts (DRAFT-02..10, 12) emit ast:null and await Anti 3 temporal evaluator + domain/rights/auth/editorial gates"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "GATE-PLATE-NAJ-03 (NAJ 子060-0001 Human Paleography)",
+        "scopeCells": 37,
+        "primaryPlateGatedCells": 27,
+        "uniqueLoci": 22,
+        "truthfulStatus": "Awaiting human specialist verification",
+        "secondaryGateDependencies": [
+          "0/27 primary (0/37 total) expertVerified; 22 unique loci (2 Tier-1D HW-02/HW-06 + 20 P4 loci) require signed human paleographer check",
+          "Owner addendum for source-identity.json L30 (imageReuseTermsChecked:false) + mandatory credit 「国立公文書館所蔵」 (never IA re-upload)"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "GATE-HIST-AUTH-04 & 14 Blocked External Editions (AUTH-PREREQ-01..05)",
+        "scopeCells": 301,
+        "blockedExternalEditions": 14,
+        "truthfulStatus": "Access blocked",
+        "secondaryGateDependencies": [
+          "0/301 unreleased active cells have authenticated historical sources (sourceAuthentication: UNRESOLVED across 281/281 v3Release entries and 301/301 active queue)",
+          "14 external editions (NAJ Juan 4 ff.1-3 lacuna affecting 11 menh NO_SOURCE cells, Quanji, Jielan, Toyo Bunko VII-3-157, NLK 1129884, ctext.org, Class D) remain Access blocked / Unresolved"
+        ],
+        "automaticReleaseCount": 0
+      },
+      {
+        "decisionOrGateId": "OD-SRC-TB-01 & 34 SOURCE_LOCATOR_ONLY + 44 Wanli 1607 Isolation",
+        "scopeCells": 78,
+        "locatorOnlyCells": 34,
+        "wanli1607TotalMatrix": 44,
+        "truthfulStatus": "Unresolved",
+        "secondaryGateDependencies": [
+          "OD-SRC-TB-01 bars new Tan Bien verbatim commits across 34 locator-only cells (0 non-barred recoveries) and 171 barred TB cells",
+          "OD-WANLI-1607-SCHOOL-PROFILE unresolved: 44 Wanli 1607 records (43 pipeline + 1 backup DRAFT-11) stay isolated from B3 Quanshu/Nam Phai"
+        ],
+        "automaticReleaseCount": 0
+      }
+    ]
+  },
+  "packageSha256": "6d1f4974cd456a0125bb29c2434f003e2d30a352a38fcdeda8cba6847b43aada"
+}
