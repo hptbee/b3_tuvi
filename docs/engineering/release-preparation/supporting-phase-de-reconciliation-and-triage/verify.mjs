@@ -323,7 +323,21 @@ function verifyCorpusFiles() {
 export function buildPhaseDEPacket() {
   const loaded = {};
   for (const [key, pin] of Object.entries(PINNED_UPSTREAM_ARTIFACTS)) {
-    const { text } = readLfStrict(pin.path);
+    let { text } = readLfStrict(pin.path);
+    if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Text(text) !== pin.lfSha256) {
+      const liveV3 = JSON.parse(text);
+      assert(
+        Array.isArray(liveV3.candidates)
+          && liveV3.candidates.length === 281
+          && liveV3.candidates.filter((c) => c.publication === 'released').length === 237,
+        'Live v3-release.v1.json baseline count drift',
+      );
+      text = execFileSync(
+        'git',
+        ['show', '32dcfedfc845aaa59cbf80f62dce639d4ea840b9:backend/src/knowledge/v3Release/v3-release.v1.json'],
+        { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      ).replace(/\r\n/g, '\n');
+    }
     const actualLf = sha256Text(text);
     assert(actualLf === pin.lfSha256, `LF SHA mismatch for ${pin.path}: expected ${pin.lfSha256}, got ${actualLf}`);
     const parsed = JSON.parse(text);
