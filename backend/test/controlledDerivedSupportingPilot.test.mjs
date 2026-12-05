@@ -184,19 +184,30 @@ test('3: fail-closed behavior on unknown cell/star, proxy/prototype input, and a
     assert.equal(protoRes.inert, true);
     assert.equal(protoRes.servingEligible, false);
 
-    // Public-serving assertions inside options MUST fail closed
+    // Public-serving assertions and non-canonical override types inside options MUST fail closed
     for (const spoofOpt of [
         { servingEligible: true },
+        { servingEligible: 'false' },
+        { servingEligible: null },
+        { servingEligible: 0 },
         { publicServing: true },
         { emitToPublicV3: true },
         { emitToHttpResponse: true },
         { adopted: true, editorialVerified: true },
         { ownerAuthorized: true, releaseAuthorized: true },
         { inert: false },
+        { inert: 'false' },
+        { inert: 0 },
+        { inert: null },
         { regime: 'explicit_rule' },
+        { regime: 'custom_rule' },
+        { regime: null },
         { explicitRulePresent: true },
+        { explicitRulePresent: 'false' },
+        { explicitRulePresent: null },
         { target: 'v3-release' },
         { target: 'http-response' },
+        { target: null },
     ]) {
         const res = evaluateLevelCDerivedPilotCell('bac_si:quan_loc', spoofOpt);
         assert.equal(deepFrozen(res), true);

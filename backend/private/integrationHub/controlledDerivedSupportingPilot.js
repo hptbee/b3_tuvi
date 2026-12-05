@@ -337,14 +337,14 @@ function collectLevelCSpoofAndOverrideFlags(plainValue) {
             }
             const val = node[key];
             if (LEVEL_C_OVERRIDE_KEY_SET.has(key)) {
-                if (val !== false && val !== null && val !== undefined) {
+                if (val !== false) {
                     found.add(key);
                 }
-            } else if (key === 'inert' && val === false) {
-                found.add('inert:false');
-            } else if (key === 'regime' && val === CONTROLLED_DERIVED_FORBIDDEN_REGIME) {
-                found.add(`regime:${CONTROLLED_DERIVED_FORBIDDEN_REGIME}`);
-            } else if ((key === 'target' || key === 'channel' || key === 'surface') && val !== undefined && val !== null && val !== 'private-inert-pilot') {
+            } else if (key === 'inert' && val !== true) {
+                found.add(`inert:${String(val)}`);
+            } else if (key === 'regime' && val !== CONTROLLED_DERIVED_ALLOWED_REGIME) {
+                found.add(`regime:${String(val)}`);
+            } else if ((key === 'target' || key === 'channel' || key === 'surface') && val !== 'private-inert-pilot') {
                 found.add(`${key}:${String(val)}`);
             }
             walk(val, depth + 1);
