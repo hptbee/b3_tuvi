@@ -85,6 +85,15 @@ describe('Supporting Stars Phases D & E Reconciliation & Triage (anti1/lane-de)'
     assert.equal(sum400, 400);
     assert.equal(obj.workstreamE1NoSource400Triage.neverClaimGlobalNonExistence, true);
 
+    // Verify all 4 Tier-1 pure-J2 drafts have 0 remaining domain blockers (both scope-002 and scope-003 stripped)
+    const tier1Drafts = obj.workstreamD2SourceRecoveryAndCohorts.auditedDrafts25Summary.records.filter(
+      (r) => r.cohortBucket === 'TIER1_PURE_J2_24',
+    );
+    assert.equal(tier1Drafts.length, 4);
+    for (const td of tier1Drafts) {
+      assert.deepEqual(td.remainingBlockers, [], `Tier-1 draft ${td.draftId} must have empty remainingBlockers`);
+    }
+
     // Verify all upstream pins remain untouched
     for (const pin of Object.values(PINNED_UPSTREAM_ARTIFACTS)) {
       const actual = sha256Text(fs.readFileSync(path.join(REPO_ROOT, pin.path), 'utf8'));

@@ -1589,9 +1589,7 @@
           "w25Disposition": "corrected",
           "executableNatalAstEmitted": true,
           "scope003ClearedAt84b94e33": true,
-          "remainingBlockers": [
-            "MDC-SUPCTX/1#SUP-ZONE"
-          ],
+          "remainingBlockers": [],
           "remainingPostDomainGates": [
             "b3-release-policy/3 (gemini-4-carbon-high)",
             "GATE-RIGHTS-IZTRO-01",
@@ -1609,10 +1607,7 @@
           "w25Disposition": "partial",
           "executableNatalAstEmitted": true,
           "scope003ClearedAt84b94e33": true,
-          "remainingBlockers": [
-            "MDC-SUPCTX/1#SUP-EX1",
-            "MDC-SUPCTX/1#SUP-ZONE"
-          ],
+          "remainingBlockers": [],
           "remainingPostDomainGates": [
             "b3-release-policy/3 (gemini-4-carbon-high)",
             "GATE-RIGHTS-IZTRO-01",
@@ -2019,7 +2014,7 @@
         "affectedStars": [
           "bach_ho"
         ],
-        "finding": "Added explicitly disproved Cu Mon Q&A opposite-palace Baich Ho clause (qa-cu_mon-excerpt.txt:5, HOST_PALACE_UNSPECIFIED + OPPOSITE_AXIS_OF_MAJOR_HOST) to bach_ho:{huynh_de, no_boc} exhaustion provenance."
+        "finding": "Added explicitly disproved Cu Mon Q&A opposite-palace Bach Ho clause (qa-cu_mon-excerpt.txt:5, HOST_PALACE_UNSPECIFIED + OPPOSITE_AXIS_OF_MAJOR_HOST) to bach_ho:{huynh_de, no_boc} exhaustion provenance."
       }
     ],
     "externalBlockedArchivesRef": {
@@ -3261,5 +3256,5 @@
       ]
     }
   },
-  "packageSha256": "6e96bc6c9aea27299d182c887343a33d63ae64997c74ef732c8db24f4e4cd528"
+  "packageSha256": "d12fbf55b91a4a2602820629ca117112806f1ac46b2e97e84fc945ddc06e24b6"
 }

@@ -6,7 +6,7 @@
 - **Schema:** `b3.supporting-phase-de-reconciliation-and-triage/1`
 - **Baseline Commit:** `32dcfedfc845aaa59cbf80f62dce639d4ea840b9` (PR `#1028`)
 - **Live `V3_DOMAIN_AUTHORITY_V2_BASE`:** `84b94e339e3cecacdf661e5ed07ff06caca3804c` (`AUTHORITY_V2.scope-003` active via PR `#1027` / `#1028`)
-- **Canonical `packageSha256`:** `6e96bc6c9aea27299d182c887343a33d63ae64997c74ef732c8db24f4e4cd528` (`3,265` lines `< 4,500`)
+- **Canonical `packageSha256`:** `d12fbf55b91a4a2602820629ca117112806f1ac46b2e97e84fc945ddc06e24b6` (`3,260` lines `< 4,500`)
 - **Machine Artifact:** [`supporting-phase-de-reconciliation-and-triage.v1.json`](./supporting-phase-de-reconciliation-and-triage.v1.json)
 - **Deterministic Verifier:** [`verify.mjs`](./verify.mjs) (`--check` / `--write` / `--strict-pr-scope`)
 - **Regression Suite:** [`verify.test.mjs`](./verify.test.mjs)

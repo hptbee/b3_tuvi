@@ -431,6 +431,16 @@ export function buildPhaseDEPacket() {
   const quanshuPipeline10 = [...ext53Set].filter((c) => !wanliPipelineSet.has(c));
   assert(quanshuPipeline10.length === 10, 'Expected 10 Quanshu pipeline cells');
 
+  const activeV2DecisionSet = new Set();
+  for (const scopeDoc of [loaded.authorityV2Scope002, loaded.authorityV2Scope003]) {
+    if (scopeDoc.ownerInstruction?.decisionId) activeV2DecisionSet.add(scopeDoc.ownerInstruction.decisionId);
+    for (const entry of scopeDoc.contracts || []) {
+      for (const dec of entry.decisions || []) {
+        activeV2DecisionSet.add(`${entry.contractId}#${dec}`);
+      }
+    }
+  }
+
   // Verify 25 audited drafts mapping
   const drafts25 = w25d.workstreamA_draftSemanticRepair.a16_a17DraftRepairRecords25;
   assert(drafts25.length === 25, 'Expected 25 audited drafts in W25');
@@ -447,6 +457,10 @@ export function buildPhaseDEPacket() {
     assert(cohortBucket, `Unclassified draft cell ${d.cell}`);
     const reqDecs = d.successorSemanticSpec?.requiredDecisions || [];
     const clearedBy84b94e33 = cohortBucket === 'TIER1_PURE_J2_24';
+    const remainingBlockers = reqDecs.filter((r) => !activeV2DecisionSet.has(r));
+    if (clearedBy84b94e33) {
+      assert(remainingBlockers.length === 0, `Expected 0 remaining domain blockers on Tier-1 draft ${d.draftId}, got ${remainingBlockers.join(', ')}`);
+    }
     return {
       draftId: d.draftId,
       cell: d.cell,
@@ -456,10 +470,10 @@ export function buildPhaseDEPacket() {
       w25Disposition: d.disposition,
       executableNatalAstEmitted: Boolean(d.successorSemanticSpec?.executableNatalAstEmitted),
       scope003ClearedAt84b94e33: clearedBy84b94e33,
-      remainingBlockers: reqDecs.filter((r) => !(clearedBy84b94e33 && (r === 'OD-SUP-TIER1-01' || r.startsWith('MDC-SUPBR/') || r.startsWith('MDC-SUPSET/') || r.startsWith('MDC-SUPGRP/')))),
+      remainingBlockers,
       remainingPostDomainGates: clearedBy84b94e33
         ? ['b3-release-policy/3 (gemini-4-carbon-high)', 'GATE-RIGHTS-IZTRO-01', 'sourceAuthentication:UNRESOLVED', ...(d.w24AuditVerdict === 'PASS_WITH_CELL_BUNDLE_CAVEAT' ? ['ANTI_PARTIAL_BUNDLE_COHERENCE'] : [])]
-        : reqDecs,
+        : remainingBlockers,
       rejectDropInReplacement: Boolean(d.v3ReleasedAlternativeGuard?.rejectDropInReplacement),
       publication: 'WITHHELD',
     };
@@ -765,7 +779,7 @@ export function buildPhaseDEPacket() {
         {
           id: 'W26-DE-C03-02',
           affectedStars: ['bach_ho'],
-          finding: 'Added explicitly disproved Cu Mon Q&A opposite-palace Baich Ho clause (qa-cu_mon-excerpt.txt:5, HOST_PALACE_UNSPECIFIED + OPPOSITE_AXIS_OF_MAJOR_HOST) to bach_ho:{huynh_de, no_boc} exhaustion provenance.',
+          finding: 'Added explicitly disproved Cu Mon Q&A opposite-palace Bach Ho clause (qa-cu_mon-excerpt.txt:5, HOST_PALACE_UNSPECIFIED + OPPOSITE_AXIS_OF_MAJOR_HOST) to bach_ho:{huynh_de, no_boc} exhaustion provenance.',
         },
       ],
       externalBlockedArchivesRef: {
