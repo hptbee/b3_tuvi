@@ -13,7 +13,15 @@ node docs/engineering/release-preparation/anti1-codex-major-completion/prepare-e
 node docs/engineering/release-preparation/anti1-codex-major-completion/prepare-editorial.mjs --write
 ```
 
-The second command emits five revision proposals, 74 predecessor QA inputs, 74 successor previews, and `manifest.json` under the printed Git-ignored, digest-named directory. The manifest contains full old and new digests and byte hashes. Its default uses historical finding IDs for preview parity. Append the first QA number assigned by Anti 1 to generate new digests using that numbering. The script rejects numbers at or below the live registry high-water mark and lists path conflicts. It checks the exact Wave 24 predecessor and baseline before generating; after a covered cohort lands, refresh the predecessor evidence for the remaining scope before reusing any proposals.
+The second command emits five revision proposals, 74 predecessor QA inputs, 74 successor previews, and `manifest.json` under the printed Git-ignored, digest-named directory. The manifest contains full old and new digests and byte hashes. Its default uses historical finding IDs for preview parity. Append the first QA number assigned by Anti 1 to generate new digests using that numbering. The script rejects numbers at or below the live registry high-water mark and lists path conflicts. The default checks the complete Wave 24 baseline and reproduces the original QA manifest. Use targeted continuation after an Anti 1 handback or an incremental landing:
+
+```sh
+node docs/engineering/release-preparation/anti1-codex-major-completion/prepare-editorial.mjs --check --resume
+node docs/engineering/release-preparation/anti1-codex-major-completion/prepare-editorial.mjs --write --resume --cohort=A2
+node docs/engineering/release-preparation/anti1-codex-major-completion/prepare-editorial.mjs --bundles --cohort=A2
+```
+
+Resume validates each current record against the two pinned packages. It skips a completed correction only when its exact source, text, sentence map and QA-bound successor match, lists exact successors awaiting editorial review, and blocks unrelated predecessor drift without stopping other units. With a single-cohort selector, an optional Anti 1-assigned first QA number starts at that cohort's first manifest position. Positions remain stable for blocked and already-staged records. The number is a preview until the matching official finding and revision are present. Use the clean exact integration checkout to generate canonical bundles. Bundle mode runs the existing writer only for verified staged corrections, and reports any source-context prerequisite.
 
 1. Anti 1 assigns the final free revision slots after fetching the integration target. `REVISIONS-32` and `REVISIONS-33` already exist. Keep the original packages as historical evidence.
 2. Send each digest-bound predecessor input for independent registered QA. Place the actual finding at its manifest `qaReportPath` and pin its actual report digest in `backend/src/knowledge/v3Release/v3Revisions.js`. The QA input carries the allegation and sources for evaluation.
