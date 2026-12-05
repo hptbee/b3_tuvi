@@ -11,9 +11,9 @@
    - `dai_hao:dien_trach`, `dai_hao:menh`, `dai_hao:phu_the`, `dai_hao:phuc_duc`
    - `tieu_hao:dien_trach`, `tieu_hao:menh`, `tieu_hao:phu_the`, `tieu_hao:phuc_duc`
    - Post-`#1028` blockers: `3` pure `GATE-P2-HAO-IDENTITY-05`, `3` `GATE-P2-HAO-IDENTITY-05 + OD-P3-COSTARS`, `2` `OD-P3-COSTARS + OD-SUP-THAN-01` (`dai_hao:menh`, `tieu_hao:menh`).
-2. **Mathematically Unreachable Hao Clauses (`11` cells / `11` units — outside `94`, inside `184`):**
-   - `dai_hao:{no_boc, phu_mau, quan_loc, tai_bach, tat_ach, tu_tuc}` (`6`)
-   - `tieu_hao:{no_boc, phu_mau, tai_bach, tat_ach, tu_tuc}` (`5`)
+2. **Mathematically Unreachable Hao Clauses (`11` cells / `11` units — outside `94`, inside `184`; split `7` wholly impossible + `4` separable):**
+   - **Wholly impossible (`7` cells, `0/1,728` across all cited clauses):** `dai_hao:{no_boc, phu_mau, quan_loc, tat_ach}` (`4`), `tieu_hao:{no_boc, phu_mau, tat_ach}` (`3`).
+   - **Separable valid sub-clause with mandatory contradiction disclosure (`4` cells, silent deletion prohibited):** `dai_hao/tieu_hao:tai_bach` (`derived-juan2.txt:642` reachable, disclosing impossible `J2:648/655/656`) and `dai_hao/tieu_hao:tu_tuc` (`ws-toan-thu-wave13-excerpts.txt:2` reachable, disclosing impossible `J2:628` & `ws13:5`). Reconciled in [`noncluster-and-pipeline-closure.v1.json`](../../../../engineering/release-preparation/supporting-noncluster-and-pipeline-closure/noncluster-and-pipeline-closure.v1.json) (`#1033`) and [`cluster94Contracts.js`](../../../../../backend/src/knowledge/domain/cluster94Contracts.js) (`SEPARABLE_HAO_CELLS`).
    - Verified across all `1,728` natal birth states in [`tuviRules.mjs`](../../../../../backend/src/engine/tuviRules.mjs):
      - `dist(dai_hao, tieu_hao) = 6` (always 180° opposite),
      - `dist(hao, loc_ton) = 3` (always 90° square),
