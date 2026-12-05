@@ -1,0 +1,4112 @@
+{
+  "schema": "b3.supporting-open-source-acquisition-and-recovery/1",
+  "wave": "SUPPORTING_ULTIMATE_COMPLETION_LANE2_WS_FG",
+  "branch": "anti1/supporting-open-source-acquisition-and-recovery",
+  "baselineCommitSha": "75fec5d24c9eca125bb5ffd8f0d86863377d6a42",
+  "status": "INERT",
+  "publication": "WITHHELD",
+  "editorialRelease": "WITHHELD",
+  "registeredInV3Release": false,
+  "interpretationAllowed": false,
+  "publicExposure": false,
+  "promotedToCatalog": false,
+  "runtimeActivated": false,
+  "ownerAuthorized": false,
+  "releaseAuthorized": false,
+  "isPermissionToPublish": false,
+  "claimedReleasedDelta": 0,
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED",
+  "expertVerified": false,
+  "winnerProfileId": null,
+  "decisionOutcome": "AI_NO_DECISION",
+  "definiteFutureEventPredictionsAllowed": false,
+  "scoring": "NONE",
+  "netting": false,
+  "universalPrecedence": null,
+  "disclaimer": "STRICTLY INERT / WITHHELD RESEARCH AUDIT FOR WORKSTREAMS F & G. Records only directly observed open-web catalog/text evidence and repo-pinned baselines. Zero records published, authenticated, rights-cleared, paraphrased around OD-SRC-TB-01, or unblocked.",
+  "pinnedUpstreamArtifacts": {
+    "v3Release": {
+      "path": "backend/src/knowledge/v3Release/v3-release.v1.json",
+      "lfSha256": "95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b"
+    },
+    "adoptionPinsV2": {
+      "path": "backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json",
+      "lfSha256": "18d1d0248177046bdb10650d9bfa91e5653f76c4ee4513d8f1bd54435b29958d"
+    },
+    "authorityV2Scope002": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-002.json",
+      "lfSha256": "b30a45d8aa21f92d4575b2107a815b4e66395e8ceb57e5bbd05a1432b6c66295"
+    },
+    "authorityV2Scope003": {
+      "path": "docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json",
+      "lfSha256": "e77bdd88acd723b73bf3bddb3c207e1a8168fb4b71ebdb20fb49c206f817a16a"
+    },
+    "w19ClassificationV1": {
+      "path": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/supporting-948-canonical-classification.v1.json",
+      "lfSha256": "d71acd2dce7ab87fe0d4c4c07fbba687dc7b1f27887ae186e3b747daca1237fa",
+      "packageSha256": "15015adb19e322ada13acc4e75c14695de085b11b9521660340f8272283bf22f"
+    },
+    "w25SuccessorV2": {
+      "path": "docs/engineering/release-preparation/supporting-wave19-canonical-948-census/successor.v2.json",
+      "lfSha256": "cf0b21a577883ad369d174b4e12ebcf58e5cf0a5eb2520355c84ff917ec74076",
+      "packageSha256": "1070ed03fed81582a8d7ebb33d76f17b9a261aada8e9f9d4ab46da07bf878d7e"
+    },
+    "w20ExternalAcquisition": {
+      "path": "docs/engineering/release-preparation/supporting-wave20-external-classical-acquisition/supporting-wave20-external-classical-acquisition.v1.json",
+      "lfSha256": "05778b872efe3bb61254892e8b678f711f36df65b63f00e36ee673c2eaabfa9f",
+      "packageSha256": "f004efa95f523a19c67301e41d8e2919d85d65fa8e8bd64e8223098f8b6a1d93"
+    },
+    "w21ExternalAcquisition": {
+      "path": "docs/engineering/release-preparation/supporting-wave21-external-classical-acquisition/supporting-wave21-external-classical-acquisition.v1.json",
+      "lfSha256": "bec42d3444d96221b5b2642d2e9f6649c7071ddb9a97de4a974c90f3a3c56f8c",
+      "packageSha256": "cb9963fc89d96c086c5f99de8f3a69c6d697d5e0a2dddd6b30bd8294defe18a0"
+    },
+    "w21ShibaFeixingCompatibility": {
+      "path": "docs/engineering/release-preparation/school-mapping-wave21-shiba-feixing/wave21-shiba-feixing-25-compatibility.v1.json",
+      "lfSha256": "d7ae7ba5229a39c3f832f95f63398f8c337f56b75c9d433f91daca3496457795",
+      "packageSha256": "94f3ebf1b811f8a9a31fa00e4fdc60f3da893f6582dcd035578060feefb2a6d3"
+    },
+    "w22AccountingAndSchool44": {
+      "path": "docs/engineering/release-preparation/supporting-wave22-accounting-and-school44/wave22-corrected-948-accounting-and-school44.v1.json",
+      "lfSha256": "ab81de5fbe72e6d78a22caed9edd3e646c60958f18b21c44bd9ea9c1b196299d",
+      "packageSha256": "d66050a3aeff3d12ceaaa9cdf17f0ade6bd878f686c4412c41cf7005bb1d48f1"
+    },
+    "w23MingQuanshuExpansion": {
+      "path": "docs/engineering/release-preparation/sources-wave23-ming-quanshu-expansion/wave23-ming-quanshu-and-source-expansion.v1.json",
+      "lfSha256": "0a8b62ecddd0f2ba805763696978e2564575ece8620bde1c3b771de105e8c7d9",
+      "packageSha256": "f2412450f1ebd90094128652b98bdb33b75c9cc1ce6329e7a613ae697f2de74c"
+    },
+    "w25ArchivesSourcesAndHandoffs": {
+      "path": "docs/engineering/release-preparation/archives-wave25-sources-and-handoffs/wave25-sources-and-handoffs.v1.json",
+      "lfSha256": "200377c912b5d6c83ac7b9a9e71db94d744457ca9b9b67a93536134600636aae",
+      "packageSha256": "972213195e623198631ead841c00944dd03e1190fbbe1e76541086e9a0bbba05"
+    },
+    "pr1031PhaseDEReconciliation": {
+      "path": "docs/engineering/release-preparation/supporting-phase-de-reconciliation-and-triage/supporting-phase-de-reconciliation-and-triage.v1.json",
+      "lfSha256": "026b6987acbbdc9199292b1877a3a617c634725264ea9c314bc17dc1fe510bbe",
+      "packageSha256": "d12fbf55b91a4a2602820629ca117112806f1ac46b2e97e84fc945ddc06e24b6"
+    }
+  },
+  "disjoint592Accounting": {
+    "totalCanonicalSupportingCells": 948,
+    "auditedTargetCellsTotal": 592,
+    "nonTargetActiveAndUnreachableTotal": 356,
+    "overlapCount": 0,
+    "omissionCount": 0,
+    "liveReleasedSupportingCells": 33,
+    "liveReleasedSupportingUnits": 34,
+    "targetBreakdown": {
+      "NO_SOURCE": 400,
+      "BARRED_TAN_BIEN_OD_SRC_TB_01": 171,
+      "BARRED_KV_POINT2_OD_SUP_KV_01": 12,
+      "BARRED_KV_POINT4_OD_SUP_KV_01": 1,
+      "QUARANTINED": 8
+    },
+    "nonTargetBreakdown": {
+      "RELEASED": 33,
+      "AUTHORED_CANDIDATE_EVIDENCE_COMPLETE": 24,
+      "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": 184,
+      "SOURCE_READY_CANDIDATE": 6,
+      "WAVE20_EXTERNAL_ACQUIRED": 30,
+      "WAVE21_EXTERNAL_ACQUIRED": 23,
+      "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": 34,
+      "MATHEMATICALLY_UNREACHABLE": 22
+    },
+    "exactCellLists": {
+      "noSource400": [
+        "an_quang:no_boc",
+        "an_quang:phu_mau",
+        "an_quang:tat_ach",
+        "an_quang:thien_di",
+        "bac_si:dien_trach",
+        "bac_si:huynh_de",
+        "bac_si:no_boc",
+        "bac_si:phu_mau",
+        "bac_si:phu_the",
+        "bac_si:phuc_duc",
+        "bac_si:quan_loc",
+        "bac_si:tai_bach",
+        "bac_si:thien_di",
+        "bac_si:tu_tuc",
+        "bach_ho:huynh_de",
+        "bach_ho:no_boc",
+        "bat_toa:dien_trach",
+        "bat_toa:huynh_de",
+        "bat_toa:no_boc",
+        "bat_toa:phu_mau",
+        "bat_toa:tai_bach",
+        "bat_toa:thien_di",
+        "benh_phu:dien_trach",
+        "benh_phu:huynh_de",
+        "benh_phu:no_boc",
+        "benh_phu:phu_mau",
+        "benh_phu:phu_the",
+        "benh_phu:quan_loc",
+        "benh_phu:tai_bach",
+        "benh_phu:thien_di",
+        "benh_phu:tu_tuc",
+        "co_than:no_boc",
+        "co_than:quan_loc",
+        "co_than:thien_di",
+        "dia_giai:dien_trach",
+        "dia_giai:huynh_de",
+        "dia_giai:menh",
+        "dia_giai:no_boc",
+        "dia_giai:phu_mau",
+        "dia_giai:phu_the",
+        "dia_giai:phuc_duc",
+        "dia_giai:quan_loc",
+        "dia_giai:tai_bach",
+        "dia_giai:thien_di",
+        "dia_giai:tu_tuc",
+        "dia_vong:dien_trach",
+        "dia_vong:huynh_de",
+        "dia_vong:no_boc",
+        "dia_vong:phu_mau",
+        "dia_vong:phu_the",
+        "dia_vong:phuc_duc",
+        "dia_vong:quan_loc",
+        "dia_vong:thien_di",
+        "dia_vong:tu_tuc",
+        "dieu_khach:dien_trach",
+        "dieu_khach:huynh_de",
+        "dieu_khach:no_boc",
+        "dieu_khach:phuc_duc",
+        "dieu_khach:quan_loc",
+        "dieu_khach:thien_di",
+        "dieu_khach:tu_tuc",
+        "duong_phu:dien_trach",
+        "duong_phu:huynh_de",
+        "duong_phu:menh",
+        "duong_phu:no_boc",
+        "duong_phu:phu_mau",
+        "duong_phu:phu_the",
+        "duong_phu:phuc_duc",
+        "duong_phu:quan_loc",
+        "duong_phu:tai_bach",
+        "duong_phu:tat_ach",
+        "duong_phu:thien_di",
+        "duong_phu:tu_tuc",
+        "giai_than:huynh_de",
+        "giai_than:no_boc",
+        "giai_than:phu_mau",
+        "giai_than:phu_the",
+        "giai_than:phuc_duc",
+        "giai_than:quan_loc",
+        "giai_than:thien_di",
+        "giai_than:tu_tuc",
+        "hi_than:dien_trach",
+        "hi_than:huynh_de",
+        "hi_than:no_boc",
+        "hi_than:phu_mau",
+        "hi_than:phu_the",
+        "hi_than:quan_loc",
+        "hi_than:tai_bach",
+        "hi_than:thien_di",
+        "hoa_cai:no_boc",
+        "hoa_cai:phu_mau",
+        "hoa_cai:quan_loc",
+        "hoa_cai:tai_bach",
+        "hoa_cai:thien_di",
+        "hoa_cai:tu_tuc",
+        "kiep_sat:dien_trach",
+        "kiep_sat:huynh_de",
+        "kiep_sat:no_boc",
+        "kiep_sat:phu_mau",
+        "kiep_sat:phu_the",
+        "kiep_sat:phuc_duc",
+        "kiep_sat:quan_loc",
+        "long_duc:dien_trach",
+        "long_duc:huynh_de",
+        "long_duc:menh",
+        "long_duc:no_boc",
+        "long_duc:phu_mau",
+        "long_duc:phu_the",
+        "long_duc:phuc_duc",
+        "long_duc:quan_loc",
+        "long_duc:tai_bach",
+        "long_duc:tat_ach",
+        "long_duc:thien_di",
+        "long_duc:tu_tuc",
+        "long_tri:huynh_de",
+        "long_tri:no_boc",
+        "long_tri:phu_mau",
+        "long_tri:thien_di",
+        "luc_si:dien_trach",
+        "luc_si:huynh_de",
+        "luc_si:no_boc",
+        "luc_si:phu_mau",
+        "luc_si:phu_the",
+        "luc_si:phuc_duc",
+        "luc_si:tat_ach",
+        "luc_si:thien_di",
+        "luc_si:tu_tuc",
+        "luu_ha:dien_trach",
+        "luu_ha:huynh_de",
+        "luu_ha:no_boc",
+        "luu_ha:phu_mau",
+        "luu_ha:phu_the",
+        "luu_ha:phuc_duc",
+        "luu_ha:quan_loc",
+        "luu_ha:tu_tuc",
+        "nguyet_duc:dien_trach",
+        "nguyet_duc:huynh_de",
+        "nguyet_duc:menh",
+        "nguyet_duc:no_boc",
+        "nguyet_duc:phu_mau",
+        "nguyet_duc:phu_the",
+        "nguyet_duc:phuc_duc",
+        "nguyet_duc:quan_loc",
+        "nguyet_duc:tai_bach",
+        "nguyet_duc:tat_ach",
+        "nguyet_duc:thien_di",
+        "nguyet_duc:tu_tuc",
+        "pha_toai:dien_trach",
+        "pha_toai:huynh_de",
+        "pha_toai:no_boc",
+        "pha_toai:phu_mau",
+        "pha_toai:phu_the",
+        "pha_toai:phuc_duc",
+        "pha_toai:tai_bach",
+        "pha_toai:thien_di",
+        "pha_toai:tu_tuc",
+        "phi_liem:dien_trach",
+        "phi_liem:no_boc",
+        "phi_liem:phu_mau",
+        "phi_liem:phu_the",
+        "phi_liem:quan_loc",
+        "phi_liem:tai_bach",
+        "phi_liem:thien_di",
+        "phong_cao:dien_trach",
+        "phong_cao:huynh_de",
+        "phong_cao:no_boc",
+        "phong_cao:phu_mau",
+        "phong_cao:phu_the",
+        "phong_cao:quan_loc",
+        "phong_cao:tai_bach",
+        "phong_cao:tat_ach",
+        "phong_cao:thien_di",
+        "phong_cao:tu_tuc",
+        "phuc_binh:phu_mau",
+        "phuc_duc:dien_trach",
+        "phuc_duc:huynh_de",
+        "phuc_duc:menh",
+        "phuc_duc:no_boc",
+        "phuc_duc:phu_mau",
+        "phuc_duc:phu_the",
+        "phuc_duc:phuc_duc",
+        "phuc_duc:quan_loc",
+        "phuc_duc:tai_bach",
+        "phuc_duc:thien_di",
+        "phuc_duc:tu_tuc",
+        "phuong_cac:huynh_de",
+        "phuong_cac:no_boc",
+        "phuong_cac:phu_mau",
+        "phuong_cac:thien_di",
+        "qua_tu:no_boc",
+        "qua_tu:quan_loc",
+        "qua_tu:thien_di",
+        "quan_phu_1ee7:dien_trach",
+        "quan_phu_1ee7:huynh_de",
+        "quan_phu_1ee7:no_boc",
+        "quan_phu_1ee7:phu_mau",
+        "quan_phu_1ee7:phu_the",
+        "quan_phu_1ee7:phuc_duc",
+        "quan_phu_1ee7:quan_loc",
+        "quan_phu_1ee7:tai_bach",
+        "quan_phu_1ee7:tat_ach",
+        "quan_phu_1ee7:tu_tuc",
+        "quan_phu_f9:dien_trach",
+        "quan_phu_f9:huynh_de",
+        "quan_phu_f9:no_boc",
+        "quan_phu_f9:phu_mau",
+        "quan_phu_f9:phu_the",
+        "quan_phu_f9:phuc_duc",
+        "quan_phu_f9:tai_bach",
+        "quan_phu_f9:tu_tuc",
+        "quoc_an:dien_trach",
+        "quoc_an:huynh_de",
+        "quoc_an:no_boc",
+        "quoc_an:phu_mau",
+        "quoc_an:phu_the",
+        "quoc_an:phuc_duc",
+        "quoc_an:tai_bach",
+        "quoc_an:tat_ach",
+        "quoc_an:thien_di",
+        "quoc_an:tu_tuc",
+        "tam_thai:dien_trach",
+        "tam_thai:huynh_de",
+        "tam_thai:no_boc",
+        "tam_thai:phu_mau",
+        "tam_thai:tai_bach",
+        "tam_thai:thien_di",
+        "tam_thai:tu_tuc",
+        "tang_mon:thien_di",
+        "tau_thu:huynh_de",
+        "tau_thu:no_boc",
+        "tau_thu:phu_mau",
+        "tau_thu:phu_the",
+        "tau_thu:tai_bach",
+        "tau_thu:thien_di",
+        "thai_phu:dien_trach",
+        "thai_phu:huynh_de",
+        "thai_phu:no_boc",
+        "thai_phu:phu_mau",
+        "thai_phu:phu_the",
+        "thai_phu:quan_loc",
+        "thai_phu:tai_bach",
+        "thai_phu:tat_ach",
+        "thai_phu:thien_di",
+        "thai_phu:tu_tuc",
+        "thai_tue:dien_trach",
+        "thai_tue:no_boc",
+        "thanh_long:huynh_de",
+        "thanh_long:no_boc",
+        "thanh_long:phu_mau",
+        "thanh_long:quan_loc",
+        "thanh_long:tai_bach",
+        "thanh_long:thien_di",
+        "thanh_long:tu_tuc",
+        "thien_duc:dien_trach",
+        "thien_duc:huynh_de",
+        "thien_duc:menh",
+        "thien_duc:no_boc",
+        "thien_duc:phu_mau",
+        "thien_duc:phu_the",
+        "thien_duc:phuc_duc",
+        "thien_duc:quan_loc",
+        "thien_duc:tai_bach",
+        "thien_duc:thien_di",
+        "thien_duc:tu_tuc",
+        "thien_giai:dien_trach",
+        "thien_giai:huynh_de",
+        "thien_giai:menh",
+        "thien_giai:no_boc",
+        "thien_giai:phu_mau",
+        "thien_giai:phu_the",
+        "thien_giai:phuc_duc",
+        "thien_giai:quan_loc",
+        "thien_giai:tai_bach",
+        "thien_giai:thien_di",
+        "thien_giai:tu_tuc",
+        "thien_hy:no_boc",
+        "thien_hy:phu_mau",
+        "thien_hy:quan_loc",
+        "thien_hy:tai_bach",
+        "thien_hy:tu_tuc",
+        "thien_khong:no_boc",
+        "thien_khong:phu_mau",
+        "thien_khong:quan_loc",
+        "thien_khong:tu_tuc",
+        "thien_la:dien_trach",
+        "thien_la:huynh_de",
+        "thien_la:no_boc",
+        "thien_la:phu_mau",
+        "thien_la:phu_the",
+        "thien_la:phuc_duc",
+        "thien_la:quan_loc",
+        "thien_la:thien_di",
+        "thien_la:tu_tuc",
+        "thien_ma:no_boc",
+        "thien_ma:tu_tuc",
+        "thien_quan:dien_trach",
+        "thien_quan:huynh_de",
+        "thien_quan:no_boc",
+        "thien_quan:phu_mau",
+        "thien_quan:phu_the",
+        "thien_quan:tai_bach",
+        "thien_quan:tat_ach",
+        "thien_quan:thien_di",
+        "thien_tai:dien_trach",
+        "thien_tai:huynh_de",
+        "thien_tai:menh",
+        "thien_tai:no_boc",
+        "thien_tai:phu_mau",
+        "thien_tai:phu_the",
+        "thien_tai:phuc_duc",
+        "thien_tai:quan_loc",
+        "thien_tai:tai_bach",
+        "thien_tai:tat_ach",
+        "thien_tai:thien_di",
+        "thien_tai:tu_tuc",
+        "thien_tru:dien_trach",
+        "thien_tru:huynh_de",
+        "thien_tru:menh",
+        "thien_tru:no_boc",
+        "thien_tru:phu_mau",
+        "thien_tru:phu_the",
+        "thien_tru:phuc_duc",
+        "thien_tru:quan_loc",
+        "thien_tru:tai_bach",
+        "thien_tru:tat_ach",
+        "thien_tru:thien_di",
+        "thien_tru:tu_tuc",
+        "thien_y:dien_trach",
+        "thien_y:huynh_de",
+        "thien_y:no_boc",
+        "thien_y:phu_mau",
+        "thien_y:phu_the",
+        "thien_y:phuc_duc",
+        "thien_y:tat_ach",
+        "thien_y:thien_di",
+        "thien_y:tu_tuc",
+        "thieu_am:dien_trach",
+        "thieu_am:huynh_de",
+        "thieu_am:no_boc",
+        "thieu_am:phu_mau",
+        "thieu_am:phu_the",
+        "thieu_am:phuc_duc",
+        "thieu_am:tai_bach",
+        "thieu_am:thien_di",
+        "thieu_am:tu_tuc",
+        "thieu_duong:dien_trach",
+        "thieu_duong:huynh_de",
+        "thieu_duong:no_boc",
+        "thieu_duong:phu_mau",
+        "thieu_duong:phu_the",
+        "thieu_duong:phuc_duc",
+        "thieu_duong:tai_bach",
+        "thieu_duong:thien_di",
+        "thieu_duong:tu_tuc",
+        "truc_phu:dien_trach",
+        "truc_phu:menh",
+        "truc_phu:no_boc",
+        "truc_phu:phu_mau",
+        "truc_phu:phu_the",
+        "truc_phu:phuc_duc",
+        "truc_phu:quan_loc",
+        "truc_phu:tai_bach",
+        "truc_phu:tat_ach",
+        "truc_phu:thien_di",
+        "truc_phu:tu_tuc",
+        "tu_phu:dien_trach",
+        "tu_phu:huynh_de",
+        "tu_phu:no_boc",
+        "tu_phu:phu_mau",
+        "tu_phu:phu_the",
+        "tu_phu:phuc_duc",
+        "tu_phu:quan_loc",
+        "tu_phu:tai_bach",
+        "tu_phu:tat_ach",
+        "tu_phu:thien_di",
+        "tu_phu:tu_tuc",
+        "tue_pha:dien_trach",
+        "tue_pha:huynh_de",
+        "tue_pha:no_boc",
+        "tue_pha:phu_mau",
+        "tue_pha:phu_the",
+        "tue_pha:phuc_duc",
+        "tue_pha:quan_loc",
+        "tue_pha:tai_bach",
+        "tue_pha:thien_di",
+        "tue_pha:tu_tuc",
+        "tuong_quan:phu_mau",
+        "tuong_quan:tat_ach",
+        "van_tinh:dien_trach",
+        "van_tinh:huynh_de",
+        "van_tinh:menh",
+        "van_tinh:no_boc",
+        "van_tinh:phu_mau",
+        "van_tinh:phu_the",
+        "van_tinh:phuc_duc",
+        "van_tinh:quan_loc",
+        "van_tinh:tai_bach",
+        "van_tinh:tat_ach",
+        "van_tinh:thien_di",
+        "van_tinh:tu_tuc"
+      ],
+      "barredTanBien171": [
+        "an_quang:dien_trach",
+        "an_quang:huynh_de",
+        "an_quang:menh",
+        "an_quang:phu_the",
+        "an_quang:phuc_duc",
+        "an_quang:quan_loc",
+        "an_quang:tai_bach",
+        "an_quang:tu_tuc",
+        "bach_ho:dien_trach",
+        "bach_ho:phuc_duc",
+        "bach_ho:tai_bach",
+        "bach_ho:tu_tuc",
+        "bat_toa:phuc_duc",
+        "bat_toa:quan_loc",
+        "bat_toa:tat_ach",
+        "benh_phu:phuc_duc",
+        "co_than:huynh_de",
+        "co_than:menh",
+        "co_than:phuc_duc",
+        "co_than:tai_bach",
+        "co_than:tat_ach",
+        "dai_hao:huynh_de",
+        "dao_hoa:huynh_de",
+        "dao_hoa:phu_mau",
+        "dao_hoa:phuc_duc",
+        "dao_hoa:quan_loc",
+        "dao_hoa:tat_ach",
+        "dao_hoa:thien_di",
+        "giai_than:menh",
+        "hi_than:phuc_duc",
+        "hi_than:tat_ach",
+        "hi_than:tu_tuc",
+        "hoa_cai:dien_trach",
+        "hoa_cai:huynh_de",
+        "hoa_cai:phu_the",
+        "hoa_cai:phuc_duc",
+        "hong_loan:dien_trach",
+        "hong_loan:huynh_de",
+        "hong_loan:phu_mau",
+        "hong_loan:phuc_duc",
+        "hong_loan:quan_loc",
+        "hong_loan:tai_bach",
+        "hong_loan:tat_ach",
+        "hong_loan:thien_di",
+        "long_tri:menh",
+        "long_tri:phu_the",
+        "long_tri:phuc_duc",
+        "long_tri:quan_loc",
+        "long_tri:tai_bach",
+        "long_tri:tu_tuc",
+        "luc_si:quan_loc",
+        "luc_si:tai_bach",
+        "pha_toai:tat_ach",
+        "phi_liem:huynh_de",
+        "phi_liem:phuc_duc",
+        "phi_liem:tat_ach",
+        "phi_liem:tu_tuc",
+        "phong_cao:menh",
+        "phong_cao:phuc_duc",
+        "phuc_binh:dien_trach",
+        "phuc_binh:huynh_de",
+        "phuc_binh:phuc_duc",
+        "phuc_binh:quan_loc",
+        "phuc_binh:tat_ach",
+        "phuc_binh:thien_di",
+        "phuc_binh:tu_tuc",
+        "phuong_cac:dien_trach",
+        "phuong_cac:menh",
+        "phuong_cac:phu_the",
+        "phuong_cac:phuc_duc",
+        "phuong_cac:quan_loc",
+        "phuong_cac:tai_bach",
+        "phuong_cac:tat_ach",
+        "phuong_cac:tu_tuc",
+        "qua_tu:dien_trach",
+        "qua_tu:huynh_de",
+        "qua_tu:menh",
+        "qua_tu:phu_mau",
+        "qua_tu:phu_the",
+        "qua_tu:phuc_duc",
+        "qua_tu:tai_bach",
+        "qua_tu:tat_ach",
+        "qua_tu:tu_tuc",
+        "quoc_an:menh",
+        "quoc_an:quan_loc",
+        "tam_thai:phuc_duc",
+        "tam_thai:tat_ach",
+        "tang_mon:dien_trach",
+        "tang_mon:huynh_de",
+        "tang_mon:no_boc",
+        "tang_mon:phu_mau",
+        "tang_mon:phuc_duc",
+        "tang_mon:quan_loc",
+        "tang_mon:tai_bach",
+        "tang_mon:tu_tuc",
+        "tau_thu:dien_trach",
+        "tau_thu:phuc_duc",
+        "tau_thu:quan_loc",
+        "tau_thu:tat_ach",
+        "tau_thu:tu_tuc",
+        "thai_phu:menh",
+        "thai_phu:phuc_duc",
+        "thai_tue:huynh_de",
+        "thai_tue:tu_tuc",
+        "thanh_long:phuc_duc",
+        "thien_dieu:dien_trach",
+        "thien_dieu:huynh_de",
+        "thien_dieu:phuc_duc",
+        "thien_dieu:quan_loc",
+        "thien_dieu:tai_bach",
+        "thien_dieu:tat_ach",
+        "thien_dieu:tu_tuc",
+        "thien_hinh:phuc_duc",
+        "thien_hu:dien_trach",
+        "thien_hu:no_boc",
+        "thien_hu:phuc_duc",
+        "thien_hu:quan_loc",
+        "thien_hu:tai_bach",
+        "thien_hu:tu_tuc",
+        "thien_hy:dien_trach",
+        "thien_hy:huynh_de",
+        "thien_hy:phuc_duc",
+        "thien_hy:tat_ach",
+        "thien_hy:thien_di",
+        "thien_khoc:dien_trach",
+        "thien_khoc:no_boc",
+        "thien_khoc:phuc_duc",
+        "thien_khoc:quan_loc",
+        "thien_khoc:tai_bach",
+        "thien_khoc:tu_tuc",
+        "thien_khoi:dien_trach",
+        "thien_khoi:huynh_de",
+        "thien_khoi:no_boc",
+        "thien_khong:huynh_de",
+        "thien_khong:phuc_duc",
+        "thien_phuc:huynh_de",
+        "thien_phuc:menh",
+        "thien_phuc:quan_loc",
+        "thien_phuc:tu_tuc",
+        "thien_quan:menh",
+        "thien_quan:quan_loc",
+        "thien_quan:tu_tuc",
+        "thien_quy:dien_trach",
+        "thien_quy:huynh_de",
+        "thien_quy:menh",
+        "thien_quy:phu_the",
+        "thien_quy:phuc_duc",
+        "thien_quy:quan_loc",
+        "thien_quy:tai_bach",
+        "thien_quy:tu_tuc",
+        "thien_viet:dien_trach",
+        "thien_viet:huynh_de",
+        "thien_viet:no_boc",
+        "thien_viet:tat_ach",
+        "thien_y:menh",
+        "thien_y:quan_loc",
+        "thien_y:tai_bach",
+        "thieu_am:menh",
+        "thieu_am:quan_loc",
+        "thieu_duong:menh",
+        "thieu_duong:quan_loc",
+        "tieu_hao:huynh_de",
+        "truc_phu:huynh_de",
+        "tue_pha:tat_ach",
+        "tuong_quan:dien_trach",
+        "tuong_quan:huynh_de",
+        "tuong_quan:phuc_duc",
+        "tuong_quan:quan_loc",
+        "tuong_quan:tai_bach",
+        "tuong_quan:thien_di",
+        "tuong_quan:tu_tuc"
+      ],
+      "barredKvPt2_12": [
+        "thien_khoi:menh",
+        "thien_khoi:phu_mau",
+        "thien_khoi:phu_the",
+        "thien_khoi:phuc_duc",
+        "thien_khoi:tai_bach",
+        "thien_khoi:tu_tuc",
+        "thien_viet:menh",
+        "thien_viet:phu_mau",
+        "thien_viet:phu_the",
+        "thien_viet:phuc_duc",
+        "thien_viet:tai_bach",
+        "thien_viet:tu_tuc"
+      ],
+      "barredKvPt4_1": [
+        "thien_khoi:tat_ach"
+      ],
+      "quarantined8": [
+        "bac_si:menh",
+        "co_than:dien_trach",
+        "co_than:phu_mau",
+        "co_than:phu_the",
+        "co_than:tu_tuc",
+        "quan_phu_1ee7:menh",
+        "thanh_long:menh",
+        "tu_phu:menh"
+      ]
+    }
+  },
+  "workstreamF_OpenSourceAcquisition": {
+    "totalNoSourceCellsAudited": 400,
+    "newlyRecoveredCompatiblePassagesCount": 0,
+    "exhaustedInAccessibleOpenArchivesCount": 400,
+    "neverClaimGlobalNonExistence": true,
+    "juan4MenhLacunaAffectedCount": 11,
+    "juan4MenhLacunaAffectedCells11": [
+      "dia_giai:menh",
+      "duong_phu:menh",
+      "long_duc:menh",
+      "nguyet_duc:menh",
+      "phuc_duc:menh",
+      "thien_duc:menh",
+      "thien_giai:menh",
+      "thien_tai:menh",
+      "thien_tru:menh",
+      "truc_phu:menh",
+      "van_tinh:menh"
+    ],
+    "blockedEditions14FromWave25": {
+      "totalBlocked": 14,
+      "unlockedInOpenArchivesCount": 0,
+      "editions": [
+        {
+          "bibliographicId": "WIT-IND-NLK-1129884",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_NLK_ERROR_010_API_KEY_REQUIRED / OFFLINE_ONSITE_TERMINAL_ONLY",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-TB-VII-3-157",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_JSON_LIVE (hasImage=false; 特別複写許可申請書 required)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-1143448",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_NLK_ERROR_010_API_KEY_REQUIRED / OFFLINE_5F_DONOR_ROOM_ONLY",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-XUBAILU-QUANJI-LIANYUAN-WENCHENG",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "PRIVATE_COLLECTION_UNLOCATED_IN_PUBLIC_APIS (0 hits)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-TANGQIAN-6JUAN-CHEN2021-ROW4",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_ZERO_NEW_SCANS (NDL 0, OpenLibrary 0, IA 0, Wikisource missing)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-MINGJINGGE-1870-6JUAN",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_ZERO_NEW_SCANS",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-1303038693-GUANGYI",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_NLK_ERROR_010_API_KEY_REQUIRED / OFFLINE_DONOR_ROOM_ONLY",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-XIAOJING-JINZHANG",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_NLK_ERROR_010_API_KEY_REQUIRED / ONSITE_TERMINAL_ONLY",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-NLK-15970983-FANGSHU",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_NLK_ERROR_010_API_KEY_REQUIRED / BROKEN_VIEWER_404",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-IND-NCL-RBOOK-LEADS",
+          "witnessCategory": "INDEPENDENT_PHYSICAL_OR_DIGITAL_WITNESS",
+          "priorProbeCondition": "HTTP_200_META_REFRESH_TO_JS_UI_SHELL (no public API)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-DER-ZIHAI-2016-HOLLIS-990147409190203941",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "priorProbeCondition": "HTTP_403_FORBIDDEN",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-DER-XINYITANG-2016-AND-WEB-JIELAN",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "priorProbeCondition": "OPENLIBRARY_HTTP_404 / IA_0_HITS / COMMERCIAL_QUARANTINED",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-DER-MODERN-TAIWAN-REPRINTS-AND-IA-202109",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "priorProbeCondition": "IN_COPYRIGHT_OR_UNAUTHENTICATED_USER_UPLOADS (CiNii 202 / Harvard 403)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        },
+        {
+          "bibliographicId": "WIT-DER-GUANGLING-1997-DZ1485",
+          "witnessCategory": "DERIVATIVE_REPRODUCTION",
+          "priorProbeCondition": "LIBRARY_CIRCULATING_PRINT_ONLY (CiNii HTTP 202 / NDL metadata only)",
+          "openArchiveDisposition": "ACCESS_BLOCKED_OR_REQUIRES_PHYSICAL_OR_PAYWALLED_EDITION"
+        }
+      ]
+    },
+    "openArchivePortalObservations": [
+      {
+        "portalId": "OPEN-ARCHIVE-WIKISOURCE-ZH",
+        "url": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%85%A8%E6%9B%B8",
+        "checkedWorks": [
+          "紫微斗數全書 (卷一, 卷二, 卷三; 卷四 remains missing)",
+          "紫微斗數 (萬曆續道藏本 1607 三卷)",
+          "古今圖書集成 / 三命通會 / 星學大成 / 張果星宗 / 淵海子平 (Ziping & Qizheng Siyu homonym check)",
+          "醒世姻緣傳 第六十一回 (literary witness to Shiba Feixing star sequence)"
+        ],
+        "outcomeFor400NoSource": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES (0 missed compatible palace passages in 400 NO_SOURCE)",
+        "outcomeFor171BarredTanBien": "26 independent pre-1956 Shiba Feixing cross-school antecedents documented in Wanli 1607 (strictly INERT & school-isolated; 0 Nam Phai substitution)"
+      },
+      {
+        "portalId": "OPEN-ARCHIVE-NDL-JP",
+        "url": "https://dl.ndl.go.jp/",
+        "checkedQuery": "site:dl.ndl.go.jp \"紫微斗数\" OR \"紫微斗數\"",
+        "observedResult": "Modern Japanese book info:ndljp/pid/14888589 (1980, onsite-only 館内限定公開); 0 open Ming/Qing Quanji or Jielan scans.",
+        "outcomeFor400NoSource": "ACCESS_BLOCKED / NO_OPEN_CLASSICAL_EDITION"
+      },
+      {
+        "portalId": "OPEN-ARCHIVE-NAJ-JP",
+        "url": "https://www.digital.archives.go.jp/file/1078787",
+        "checkedTarget": "NAJ 子060-0001 (Ming Quanshu Vols. 1-7; Juan 4 ff. 1-3 physically missing)",
+        "observedResult": "11 NO_SOURCE menh cells remain blocked by Juan 4 ff. 1-3 physical lacuna (PALEO-PKT-01, GATE-PLATE-NAJ-03); 0 open replacement scans found.",
+        "outcomeFor400NoSource": "ACCESS_BLOCKED_LACUNA_UNRECOVERED"
+      },
+      {
+        "portalId": "OPEN-ARCHIVE-INTERNET-ARCHIVE",
+        "url": "https://archive.org/",
+        "checkedQuery": "site:archive.org \"紫微斗數\"",
+        "observedResult": "Surfaces borrow-restricted/garbled-OCR items (飛星紫微斗數, 命康節說易全書紫微斗數, 紫微斗數實例分析, 紫微面相學) alongside previously excluded ia:20260506_20260506_1217 and ia:20210924_20210924_0431; 0 clean open Quanji/Jielan texts.",
+        "outcomeFor400NoSource": "ACCESS_BLOCKED_OR_GARBLED_OCR"
+      },
+      {
+        "portalId": "OPEN-ARCHIVE-SHUGE-ORG",
+        "url": "https://www.shuge.org/",
+        "checkedQuery": "site:shuge.org \"紫微斗數\" OR \"紫微斗数\"",
+        "observedResult": "Archives 《新锓希夷陈先生紫微斗数全书》 Ming woodblock scan and community bibliographical notes referencing 1581 《新刻纂集紫微斗数捷览》 (Anhui Museum / 2016 Xinyitang facsimile) and 《十八飞星策天紫微斗数全集》; unverified image plates, rights/auth UNRESOLVED.",
+        "outcomeFor400NoSource": "CATALOG_LEAD_REQUIRES_MANUAL_PLATE_AND_RIGHTS_CHECK"
+      },
+      {
+        "portalId": "OPEN-ARCHIVE-AKS-KOREA",
+        "url": "https://aks.ac.kr/",
+        "checkedQuery": "site:aks.ac.kr \"紫微斗數\" OR \"紫微斗数\" OR \"十八飛星\"",
+        "observedResult": "Catalog records for 《新刊希夷陳先生紫微斗數全集》, 《紫微斗數補遺》 (Jangseogak), 《新刻合倂十八飛星策天紫微斗數全集》 (Hanyang Univ. Ilsa Collection), and 《古今命星圖》; no open machine-readable full text indexed.",
+        "outcomeFor400NoSource": "ACCESS_BLOCKED / CATALOG_METADATA_ONLY"
+      }
+    ],
+    "noSourceBucketsAudit": {
+      "STAR_ABSENT_FROM_CHECKED_CLASSICS": {
+        "cellCount": 99,
+        "cells": [
+          "dia_giai:dien_trach",
+          "dia_giai:huynh_de",
+          "dia_giai:menh",
+          "dia_giai:no_boc",
+          "dia_giai:phu_mau",
+          "dia_giai:phu_the",
+          "dia_giai:phuc_duc",
+          "dia_giai:quan_loc",
+          "dia_giai:tai_bach",
+          "dia_giai:thien_di",
+          "dia_giai:tu_tuc",
+          "duong_phu:dien_trach",
+          "duong_phu:huynh_de",
+          "duong_phu:menh",
+          "duong_phu:no_boc",
+          "duong_phu:phu_mau",
+          "duong_phu:phu_the",
+          "duong_phu:phuc_duc",
+          "duong_phu:quan_loc",
+          "duong_phu:tai_bach",
+          "duong_phu:tat_ach",
+          "duong_phu:thien_di",
+          "duong_phu:tu_tuc",
+          "luu_ha:dien_trach",
+          "luu_ha:huynh_de",
+          "luu_ha:no_boc",
+          "luu_ha:phu_mau",
+          "luu_ha:phu_the",
+          "luu_ha:phuc_duc",
+          "luu_ha:quan_loc",
+          "luu_ha:tu_tuc",
+          "pha_toai:dien_trach",
+          "pha_toai:huynh_de",
+          "pha_toai:no_boc",
+          "pha_toai:phu_mau",
+          "pha_toai:phu_the",
+          "pha_toai:phuc_duc",
+          "pha_toai:tai_bach",
+          "pha_toai:thien_di",
+          "pha_toai:tu_tuc",
+          "quoc_an:dien_trach",
+          "quoc_an:huynh_de",
+          "quoc_an:no_boc",
+          "quoc_an:phu_mau",
+          "quoc_an:phu_the",
+          "quoc_an:phuc_duc",
+          "quoc_an:tai_bach",
+          "quoc_an:tat_ach",
+          "quoc_an:thien_di",
+          "quoc_an:tu_tuc",
+          "thien_giai:dien_trach",
+          "thien_giai:huynh_de",
+          "thien_giai:menh",
+          "thien_giai:no_boc",
+          "thien_giai:phu_mau",
+          "thien_giai:phu_the",
+          "thien_giai:phuc_duc",
+          "thien_giai:quan_loc",
+          "thien_giai:tai_bach",
+          "thien_giai:thien_di",
+          "thien_giai:tu_tuc",
+          "thien_quan:dien_trach",
+          "thien_quan:huynh_de",
+          "thien_quan:no_boc",
+          "thien_quan:phu_mau",
+          "thien_quan:phu_the",
+          "thien_quan:tai_bach",
+          "thien_quan:tat_ach",
+          "thien_quan:thien_di",
+          "thien_tai:dien_trach",
+          "thien_tai:huynh_de",
+          "thien_tai:menh",
+          "thien_tai:no_boc",
+          "thien_tai:phu_mau",
+          "thien_tai:phu_the",
+          "thien_tai:phuc_duc",
+          "thien_tai:quan_loc",
+          "thien_tai:tai_bach",
+          "thien_tai:tat_ach",
+          "thien_tai:thien_di",
+          "thien_tai:tu_tuc",
+          "thieu_am:dien_trach",
+          "thieu_am:huynh_de",
+          "thieu_am:no_boc",
+          "thieu_am:phu_mau",
+          "thieu_am:phu_the",
+          "thieu_am:phuc_duc",
+          "thieu_am:tai_bach",
+          "thieu_am:thien_di",
+          "thieu_am:tu_tuc",
+          "thieu_duong:dien_trach",
+          "thieu_duong:huynh_de",
+          "thieu_duong:no_boc",
+          "thieu_duong:phu_mau",
+          "thieu_duong:phu_the",
+          "thieu_duong:phuc_duc",
+          "thieu_duong:tai_bach",
+          "thieu_duong:thien_di",
+          "thieu_duong:tu_tuc"
+        ],
+        "openArchiveVerdict": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES (absent from Quanshu Vols. 1-3 & Wanli 1607; occurrences in 星學大成/張果星宗 belong to Qizheng Siyu/Ziping/Liuren; 4 menh cells also blocked by Juan 4 ff. 1-3 lacuna)"
+      },
+      "GENERAL_GLOSS_OR_FORMULA_ONLY": {
+        "cellCount": 139,
+        "cells": [
+          "an_quang:no_boc",
+          "an_quang:phu_mau",
+          "an_quang:tat_ach",
+          "an_quang:thien_di",
+          "bac_si:dien_trach",
+          "bac_si:huynh_de",
+          "bac_si:no_boc",
+          "bac_si:phu_mau",
+          "bac_si:phu_the",
+          "bac_si:phuc_duc",
+          "bac_si:quan_loc",
+          "bac_si:tai_bach",
+          "bac_si:thien_di",
+          "bac_si:tu_tuc",
+          "giai_than:huynh_de",
+          "giai_than:no_boc",
+          "giai_than:phu_mau",
+          "giai_than:phu_the",
+          "giai_than:phuc_duc",
+          "giai_than:quan_loc",
+          "giai_than:thien_di",
+          "giai_than:tu_tuc",
+          "hi_than:dien_trach",
+          "hi_than:huynh_de",
+          "hi_than:no_boc",
+          "hi_than:phu_mau",
+          "hi_than:phu_the",
+          "hi_than:quan_loc",
+          "hi_than:tai_bach",
+          "hi_than:thien_di",
+          "long_duc:dien_trach",
+          "long_duc:huynh_de",
+          "long_duc:menh",
+          "long_duc:no_boc",
+          "long_duc:phu_mau",
+          "long_duc:phu_the",
+          "long_duc:phuc_duc",
+          "long_duc:quan_loc",
+          "long_duc:tai_bach",
+          "long_duc:tat_ach",
+          "long_duc:thien_di",
+          "long_duc:tu_tuc",
+          "long_tri:huynh_de",
+          "long_tri:no_boc",
+          "long_tri:phu_mau",
+          "long_tri:thien_di",
+          "luc_si:dien_trach",
+          "luc_si:huynh_de",
+          "luc_si:no_boc",
+          "luc_si:phu_mau",
+          "luc_si:phu_the",
+          "luc_si:phuc_duc",
+          "luc_si:tat_ach",
+          "luc_si:thien_di",
+          "luc_si:tu_tuc",
+          "nguyet_duc:dien_trach",
+          "nguyet_duc:huynh_de",
+          "nguyet_duc:menh",
+          "nguyet_duc:no_boc",
+          "nguyet_duc:phu_mau",
+          "nguyet_duc:phu_the",
+          "nguyet_duc:phuc_duc",
+          "nguyet_duc:quan_loc",
+          "nguyet_duc:tai_bach",
+          "nguyet_duc:tat_ach",
+          "nguyet_duc:thien_di",
+          "nguyet_duc:tu_tuc",
+          "phi_liem:dien_trach",
+          "phi_liem:no_boc",
+          "phi_liem:phu_mau",
+          "phi_liem:phu_the",
+          "phi_liem:quan_loc",
+          "phi_liem:tai_bach",
+          "phi_liem:thien_di",
+          "phong_cao:dien_trach",
+          "phong_cao:huynh_de",
+          "phong_cao:no_boc",
+          "phong_cao:phu_mau",
+          "phong_cao:phu_the",
+          "phong_cao:quan_loc",
+          "phong_cao:tai_bach",
+          "phong_cao:tat_ach",
+          "phong_cao:thien_di",
+          "phong_cao:tu_tuc",
+          "phuc_binh:phu_mau",
+          "phuong_cac:huynh_de",
+          "phuong_cac:no_boc",
+          "phuong_cac:phu_mau",
+          "phuong_cac:thien_di",
+          "tau_thu:huynh_de",
+          "tau_thu:no_boc",
+          "tau_thu:phu_mau",
+          "tau_thu:phu_the",
+          "tau_thu:tai_bach",
+          "tau_thu:thien_di",
+          "thanh_long:huynh_de",
+          "thanh_long:no_boc",
+          "thanh_long:phu_mau",
+          "thanh_long:quan_loc",
+          "thanh_long:tai_bach",
+          "thanh_long:thien_di",
+          "thanh_long:tu_tuc",
+          "thien_duc:dien_trach",
+          "thien_duc:huynh_de",
+          "thien_duc:menh",
+          "thien_duc:no_boc",
+          "thien_duc:phu_mau",
+          "thien_duc:phu_the",
+          "thien_duc:phuc_duc",
+          "thien_duc:quan_loc",
+          "thien_duc:tai_bach",
+          "thien_duc:thien_di",
+          "thien_duc:tu_tuc",
+          "thien_hy:no_boc",
+          "thien_hy:phu_mau",
+          "thien_hy:quan_loc",
+          "thien_hy:tai_bach",
+          "thien_hy:tu_tuc",
+          "truc_phu:dien_trach",
+          "truc_phu:menh",
+          "truc_phu:no_boc",
+          "truc_phu:phu_mau",
+          "truc_phu:phu_the",
+          "truc_phu:phuc_duc",
+          "truc_phu:quan_loc",
+          "truc_phu:tai_bach",
+          "truc_phu:tat_ach",
+          "truc_phu:thien_di",
+          "truc_phu:tu_tuc",
+          "tue_pha:dien_trach",
+          "tue_pha:huynh_de",
+          "tue_pha:no_boc",
+          "tue_pha:phu_mau",
+          "tue_pha:phu_the",
+          "tue_pha:phuc_duc",
+          "tue_pha:quan_loc",
+          "tue_pha:tai_bach",
+          "tue_pha:thien_di",
+          "tue_pha:tu_tuc"
+        ],
+        "openArchiveVerdict": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES (placement formulas, Doctor-12 general glosses, or Xiaoer physiognomy only; universal-vs-contextual rule prohibits promotion to 12-palace readings without owner decision)"
+      },
+      "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY": {
+        "cellCount": 112,
+        "cells": [
+          "bat_toa:dien_trach",
+          "bat_toa:huynh_de",
+          "bat_toa:no_boc",
+          "bat_toa:phu_mau",
+          "bat_toa:tai_bach",
+          "bat_toa:thien_di",
+          "co_than:no_boc",
+          "co_than:quan_loc",
+          "co_than:thien_di",
+          "hoa_cai:no_boc",
+          "hoa_cai:phu_mau",
+          "hoa_cai:quan_loc",
+          "hoa_cai:tai_bach",
+          "hoa_cai:thien_di",
+          "hoa_cai:tu_tuc",
+          "phuc_duc:dien_trach",
+          "phuc_duc:huynh_de",
+          "phuc_duc:menh",
+          "phuc_duc:no_boc",
+          "phuc_duc:phu_mau",
+          "phuc_duc:phu_the",
+          "phuc_duc:phuc_duc",
+          "phuc_duc:quan_loc",
+          "phuc_duc:tai_bach",
+          "phuc_duc:thien_di",
+          "phuc_duc:tu_tuc",
+          "qua_tu:no_boc",
+          "qua_tu:quan_loc",
+          "qua_tu:thien_di",
+          "quan_phu_1ee7:dien_trach",
+          "quan_phu_1ee7:huynh_de",
+          "quan_phu_1ee7:no_boc",
+          "quan_phu_1ee7:phu_mau",
+          "quan_phu_1ee7:phu_the",
+          "quan_phu_1ee7:phuc_duc",
+          "quan_phu_1ee7:quan_loc",
+          "quan_phu_1ee7:tai_bach",
+          "quan_phu_1ee7:tat_ach",
+          "quan_phu_1ee7:tu_tuc",
+          "quan_phu_f9:dien_trach",
+          "quan_phu_f9:huynh_de",
+          "quan_phu_f9:no_boc",
+          "quan_phu_f9:phu_mau",
+          "quan_phu_f9:phu_the",
+          "quan_phu_f9:phuc_duc",
+          "quan_phu_f9:tai_bach",
+          "quan_phu_f9:tu_tuc",
+          "tam_thai:dien_trach",
+          "tam_thai:huynh_de",
+          "tam_thai:no_boc",
+          "tam_thai:phu_mau",
+          "tam_thai:tai_bach",
+          "tam_thai:thien_di",
+          "tam_thai:tu_tuc",
+          "thai_phu:dien_trach",
+          "thai_phu:huynh_de",
+          "thai_phu:no_boc",
+          "thai_phu:phu_mau",
+          "thai_phu:phu_the",
+          "thai_phu:quan_loc",
+          "thai_phu:tai_bach",
+          "thai_phu:tat_ach",
+          "thai_phu:thien_di",
+          "thai_phu:tu_tuc",
+          "thien_khong:no_boc",
+          "thien_khong:phu_mau",
+          "thien_khong:quan_loc",
+          "thien_khong:tu_tuc",
+          "thien_tru:dien_trach",
+          "thien_tru:huynh_de",
+          "thien_tru:menh",
+          "thien_tru:no_boc",
+          "thien_tru:phu_mau",
+          "thien_tru:phu_the",
+          "thien_tru:phuc_duc",
+          "thien_tru:quan_loc",
+          "thien_tru:tai_bach",
+          "thien_tru:tat_ach",
+          "thien_tru:thien_di",
+          "thien_tru:tu_tuc",
+          "thien_y:dien_trach",
+          "thien_y:huynh_de",
+          "thien_y:no_boc",
+          "thien_y:phu_mau",
+          "thien_y:phu_the",
+          "thien_y:phuc_duc",
+          "thien_y:tat_ach",
+          "thien_y:thien_di",
+          "thien_y:tu_tuc",
+          "tu_phu:dien_trach",
+          "tu_phu:huynh_de",
+          "tu_phu:no_boc",
+          "tu_phu:phu_mau",
+          "tu_phu:phu_the",
+          "tu_phu:phuc_duc",
+          "tu_phu:quan_loc",
+          "tu_phu:tai_bach",
+          "tu_phu:tat_ach",
+          "tu_phu:thien_di",
+          "tu_phu:tu_tuc",
+          "van_tinh:dien_trach",
+          "van_tinh:huynh_de",
+          "van_tinh:menh",
+          "van_tinh:no_boc",
+          "van_tinh:phu_mau",
+          "van_tinh:phu_the",
+          "van_tinh:phuc_duc",
+          "van_tinh:quan_loc",
+          "van_tinh:tai_bach",
+          "van_tinh:tat_ach",
+          "van_tinh:thien_di",
+          "van_tinh:tu_tuc"
+        ],
+        "openArchiveVerdict": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES (Ziping/Bazi 孤辰寡宿, formation names 兩重華蓋/三台八座, major-star epithets, or Quanshu 天空=dia_khong vs Wanli 1607 silence in 4 palaces)"
+      },
+      "PARTIAL_PALACE_COVERAGE_SILENT_HERE": {
+        "cellCount": 50,
+        "cells": [
+          "bach_ho:huynh_de",
+          "bach_ho:no_boc",
+          "benh_phu:dien_trach",
+          "benh_phu:huynh_de",
+          "benh_phu:no_boc",
+          "benh_phu:phu_mau",
+          "benh_phu:phu_the",
+          "benh_phu:quan_loc",
+          "benh_phu:tai_bach",
+          "benh_phu:thien_di",
+          "benh_phu:tu_tuc",
+          "dia_vong:dien_trach",
+          "dia_vong:huynh_de",
+          "dia_vong:no_boc",
+          "dia_vong:phu_mau",
+          "dia_vong:phu_the",
+          "dia_vong:phuc_duc",
+          "dia_vong:quan_loc",
+          "dia_vong:thien_di",
+          "dia_vong:tu_tuc",
+          "dieu_khach:dien_trach",
+          "dieu_khach:huynh_de",
+          "dieu_khach:no_boc",
+          "dieu_khach:phuc_duc",
+          "dieu_khach:quan_loc",
+          "dieu_khach:thien_di",
+          "dieu_khach:tu_tuc",
+          "kiep_sat:dien_trach",
+          "kiep_sat:huynh_de",
+          "kiep_sat:no_boc",
+          "kiep_sat:phu_mau",
+          "kiep_sat:phu_the",
+          "kiep_sat:phuc_duc",
+          "kiep_sat:quan_loc",
+          "tang_mon:thien_di",
+          "thai_tue:dien_trach",
+          "thai_tue:no_boc",
+          "thien_la:dien_trach",
+          "thien_la:huynh_de",
+          "thien_la:no_boc",
+          "thien_la:phu_mau",
+          "thien_la:phu_the",
+          "thien_la:phuc_duc",
+          "thien_la:quan_loc",
+          "thien_la:thien_di",
+          "thien_la:tu_tuc",
+          "thien_ma:no_boc",
+          "thien_ma:tu_tuc",
+          "tuong_quan:phu_mau",
+          "tuong_quan:tat_ach"
+        ],
+        "openArchiveVerdict": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES (star attested in other palaces/limits in Quanshu/Wanli 1607, strictly silent in these 50 cells)"
+      }
+    },
+    "priorityStarFamiliesAudit": [
+      {
+        "starId": "thien_ma",
+        "canonical948Partition": {
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "dien_trach",
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "thien_di"
+          ],
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "menh",
+            "phu_the",
+            "quan_loc",
+            "tai_bach"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "tu_tuc"
+          ],
+          "WAVE20_EXTERNAL_ACQUIRED": [
+            "tat_ach"
+          ]
+        },
+        "inNoSource400Count": 2,
+        "inBarredTanBienCount": 0,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu Vol. 1 問天馬星所主若何 explicitly governs 身命, 夫妻宮 (寅申巳亥), and 大限/小限; Vol. 3 談星要論 covers 祿馬不落空亡; 0 passages for no_boc or tu_tuc."
+      },
+      {
+        "starId": "hoa_cai",
+        "canonical948Partition": {
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "dien_trach",
+            "huynh_de",
+            "phu_the",
+            "phuc_duc"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "menh",
+            "tat_ach"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "phu_mau",
+            "quan_loc",
+            "tai_bach",
+            "thien_di",
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 6,
+        "inBarredTanBienCount": 4,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu Vol. 1 兩重華蓋 (謂祿存化祿坐命遇空劫是也) is a formation name (EX-FF-03), not Tuong Tinh ring Hoa Cai; 0 palace prose."
+      },
+      {
+        "starId": "hong_loan",
+        "canonical948Partition": {
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "dien_trach",
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di"
+          ],
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "menh",
+            "phu_the"
+          ],
+          "WAVE20_EXTERNAL_ACQUIRED": [
+            "no_boc"
+          ],
+          "WAVE21_EXTERNAL_ACQUIRED": [
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 0,
+        "inBarredTanBienCount": 8,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 8,
+        "openSearchStatus": "CROSS_SCHOOL_ANTECEDENT_IN_BARRED_TAN_BIEN_ONLY",
+        "summaryNote": "0 NO_SOURCE cells; 2 authored/gated (menh, phu_the), 2 W20/W21 acquired (no_boc, tu_tuc), 8 BARRED_TAN_BIEN_OD_SRC_TB_01 — all 8/8 carry verified Wanli 1607 cross-school antecedents (school-isolated behind OD-WANLI-1607-SCHOOL-PROFILE; OD-SRC-TB-01 preserved)."
+      },
+      {
+        "starId": "thien_hy",
+        "canonical948Partition": {
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "tat_ach",
+            "thien_di"
+          ],
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "menh",
+            "phu_the"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "phu_mau",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 5,
+        "inBarredTanBienCount": 5,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu Vol. 2 安紅鸞天喜訣 (對宮天喜不差移，年少婚姻喜事奇…) & 紅鸞天喜屬水 are general/age-stage rules; 0 palace prose for these 5 palaces."
+      },
+      {
+        "starId": "dao_hoa",
+        "canonical948Partition": {
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "dien_trach",
+            "menh",
+            "phu_the",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tat_ach",
+            "thien_di"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "no_boc"
+          ]
+        },
+        "inNoSource400Count": 0,
+        "inBarredTanBienCount": 6,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "NO_NO_SOURCE_CELLS_OR_EXHAUSTED",
+        "summaryNote": "0 NO_SOURCE cells; 5 authored/gated, 1 locator-only (no_boc), 6 BARRED_TAN_BIEN_OD_SRC_TB_01; Wanli 1607 equates 天姚 with 咸池 (not year-triad Dao Hoa), preserving OD-SRC-TB-01."
+      },
+      {
+        "starId": "thien_khong",
+        "canonical948Partition": {
+          "WAVE21_EXTERNAL_ACQUIRED": [
+            "dien_trach",
+            "phu_the",
+            "thien_di"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "huynh_de",
+            "phuc_duc"
+          ],
+          "RELEASED": [
+            "menh"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "phu_mau",
+            "quan_loc",
+            "tu_tuc"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "tai_bach"
+          ],
+          "WAVE20_EXTERNAL_ACQUIRED": [
+            "tat_ach"
+          ]
+        },
+        "inNoSource400Count": 4,
+        "inBarredTanBienCount": 2,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu 天空 is hour-based dia_khong (EX-FF / W19); Wanli 1607 天空 (thien_khong) omits 五男女宮/六奴僕宮/十官祿宮/十二相貌宮 (0 hits in 4 cells)."
+      },
+      {
+        "starId": "tieu_hao",
+        "canonical948Partition": {
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "dien_trach",
+            "menh",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "huynh_de"
+          ]
+        },
+        "inNoSource400Count": 0,
+        "inBarredTanBienCount": 1,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "NO_NO_SOURCE_CELLS_OR_EXHAUSTED",
+        "summaryNote": "0 NO_SOURCE cells; 11 palaces authored/gated, 1 palace (huynh_de) BARRED_TAN_BIEN_OD_SRC_TB_01 with 0 palace-specific pre-1956 prose in Quanshu/Wanli 1607 (Doctor-12 glosses only)."
+      },
+      {
+        "starId": "dai_hao",
+        "canonical948Partition": {
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "dien_trach",
+            "menh",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "huynh_de"
+          ]
+        },
+        "inNoSource400Count": 0,
+        "inBarredTanBienCount": 1,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "NO_NO_SOURCE_CELLS_OR_EXHAUSTED",
+        "summaryNote": "0 NO_SOURCE cells; 11 palaces authored/gated, 1 palace (huynh_de) BARRED_TAN_BIEN_OD_SRC_TB_01 with 0 palace-specific pre-1956 prose in Quanshu/Wanli 1607 (Doctor-12 glosses only)."
+      },
+      {
+        "starId": "co_than",
+        "canonical948Partition": {
+          "QUARANTINED": [
+            "dien_trach",
+            "phu_mau",
+            "phu_the",
+            "tu_tuc"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "huynh_de",
+            "menh",
+            "phuc_duc",
+            "tai_bach",
+            "tat_ach"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "quan_loc",
+            "thien_di"
+          ]
+        },
+        "inNoSource400Count": 3,
+        "inBarredTanBienCount": 5,
+        "inQuarantinedCount": 4,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu 實成敗之孤辰 refers to That Sat (EX-FF-01); Wanli 1607 孤神 refers to Tu Vi; 古今圖書集成/三命通會/星學大成 (珞琭子/玉門集/燭神經) 孤辰寡宿 are Ziping/Bazi year-branch rules; 0 Tu Vi palace prose."
+      },
+      {
+        "starId": "qua_tu",
+        "canonical948Partition": {
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "dien_trach",
+            "huynh_de",
+            "menh",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "tai_bach",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "NO_SOURCE": [
+            "no_boc",
+            "quan_loc",
+            "thien_di"
+          ]
+        },
+        "inNoSource400Count": 3,
+        "inBarredTanBienCount": 9,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu 女命骨髓賦 武曲之宿為寡宿 refers to Vu Khuc (EX-FF-02); 古今圖書集成/星學大成 孤辰寡宿 are Ziping/Bazi; 0 Tu Vi palace prose."
+      },
+      {
+        "starId": "pha_toai",
+        "canonical948Partition": {
+          "NO_SOURCE": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "tai_bach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "RELEASED": [
+            "menh"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "quan_loc"
+          ],
+          "BARRED_TAN_BIEN_OD_SRC_TB_01": [
+            "tat_ach"
+          ]
+        },
+        "inNoSource400Count": 9,
+        "inBarredTanBienCount": 1,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org search confirms 破碎 occurs in Qizheng Siyu / Ziping / Liuren texts (星學大成, 張果星宗), NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607."
+      },
+      {
+        "starId": "kiep_sat",
+        "canonical948Partition": {
+          "NO_SOURCE": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc"
+          ],
+          "RELEASED": [
+            "menh",
+            "tat_ach"
+          ],
+          "WAVE20_EXTERNAL_ACQUIRED": [
+            "tai_bach"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "thien_di"
+          ],
+          "AUTHORED_CANDIDATE_BLOCKED_OR_GATED": [
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 7,
+        "inBarredTanBienCount": 0,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu Vol. 1 增補太微賦 (多學少成只為擎羊逢劫殺) and 骨髓賦 (運限逢劫殺) are limit/general; EX-FF-04 excludes generic 擎囚耗殺 / 耗殺; 0 passages for 7 silent palaces."
+      },
+      {
+        "starId": "bac_si",
+        "canonical948Partition": {
+          "NO_SOURCE": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "QUARANTINED": [
+            "menh"
+          ],
+          "SOURCE_LOCATOR_ONLY_INSUFFICIENT_EVIDENCE": [
+            "tat_ach"
+          ]
+        },
+        "inNoSource400Count": 10,
+        "inBarredTanBienCount": 0,
+        "inQuarantinedCount": 1,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org Quanshu Vol. 1 (奏書博士與流祿盡作吉祥), Vol. 2 (博士屬水主聰明), Vol. 3 Xiaoer (小兒博士力士上短下長); universal/Xiaoer only, 0 palace prose."
+      },
+      {
+        "starId": "thien_tai",
+        "canonical948Partition": {
+          "NO_SOURCE": [
+            "dien_trach",
+            "huynh_de",
+            "menh",
+            "no_boc",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di",
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 12,
+        "inBarredTanBienCount": 0,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "summaryNote": "zh.wikisource.org search confirms 天才 occurs in Qizheng Siyu / Ziping works (張果星宗, 星學大成), NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607; menh also blocked by Juan 4 ff. 1-3 lacuna."
+      },
+      {
+        "starId": "thien_tho",
+        "canonical948Partition": {
+          "WAVE20_EXTERNAL_ACQUIRED": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "phu_mau",
+            "phuc_duc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di"
+          ],
+          "WAVE21_EXTERNAL_ACQUIRED": [
+            "menh",
+            "phu_the",
+            "quan_loc",
+            "tu_tuc"
+          ]
+        },
+        "inNoSource400Count": 0,
+        "inBarredTanBienCount": 0,
+        "inQuarantinedCount": 0,
+        "wanli1607BarredAntecedentsObservedCount": 0,
+        "openSearchStatus": "NO_NO_SOURCE_CELLS_OR_EXHAUSTED",
+        "summaryNote": "0 NO_SOURCE and 0 BARRED_TAN_BIEN cells; all 12 palaces already acquired in Wave 20 (8) and Wave 21 (4) from Wanli 1607."
+      }
+    ],
+    "all52NoSourceStarsAudit": [
+      {
+        "starId": "an_quang",
+        "noSourceCount": 4,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "tat_ach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Only general blessing verse in Vol. 1 (恩光) and generic 小限/流年 template mentions in Vol. 7 n250/n258; 0 palace entries for these 4 cells.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "bac_si",
+        "noSourceCount": 10,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Doctor-12 general glosses only (Vol. 2 L104/L265, Vol. 3 Xiaoer L82); absent from Vol. 4 12-palace sections and Wanli 1607.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 (奏書博士與流祿盡作吉祥), Vol. 2 (博士屬水主聰明), Vol. 3 Xiaoer (小兒博士力士上短下長); universal/Xiaoer only, 0 palace prose.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "bach_ho",
+        "noSourceCount": 2,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "huynh_de",
+          "no_boc"
+        ],
+        "repoBaselineAuditNote": "Vol. 1 L331-332 mentions 白虎 inside Thiên Lương mitigation; Vol. 3 L485/521/545 cover 官非/命宮; 0 passages for huynh_de or no_boc. Also checked qa-cu_mon-excerpt.txt L5 對宮遇火鈴、白虎，無帝壓製，決配千裏 (HOST_PALACE_UNSPECIFIED + OPPOSITE_AXIS_OF_MAJOR_HOST).",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vols. 1-3 cover 白虎喪門弔客 (妻妾/命/官非) & Vol. 3 Xiaoer (白虎太歲遇七殺幼弱遭傷); qa-cu_mon-excerpt.txt:5 opposite-palace clause disproved (W26-DE-C03-02); 0 passages for huynh_de or no_boc.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "bat_toa",
+        "noSourceCount": 6,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "tai_bach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Wanli 1607 L299 covers 妻宮 (W21) and 命身; Quanshu Vol. 1 L219/qs_j3 L12 use 八座 as six-palace/rank idiom; 0 hits for these 6 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "benh_phu",
+        "noSourceCount": 9,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Vol. 2 L105 病符帶疾 covered tat_ach (W20); 0 palace passages for remaining 9 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 2 Doctor-12 (病符帶疾 / 病符主病) & Vol. 3 Xiaoer (死符病符聲高性雄) + Vol. 1 (病符官符皆作禍); 0 passages for 9 silent palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "co_than",
+        "noSourceCount": 3,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "no_boc",
+          "quan_loc",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Quanshu Vol. 1 L342 孤辰 refers to 七殺; Wanli 1607 孤神 refers to 紫微; 0 co_than passages for no_boc, quan_loc, thien_di.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu 實成敗之孤辰 refers to That Sat (EX-FF-01); Wanli 1607 孤神 refers to Tu Vi; 古今圖書集成/三命通會/星學大成 (珞琭子/玉門集/燭神經) 孤辰寡宿 are Ziping/Bazi year-branch rules; 0 Tu Vi palace prose.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "dia_giai",
+        "noSourceCount": 11,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across Ming Vols. 4-7 plates, Quanshu Vols. 1-3, and Wanli 1607.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 地解 appears in 星學大成 star-omen lists, NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607; menh also blocked by Juan 4 ff. 1-3 lacuna.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "dia_vong",
+        "noSourceCount": 9,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Quanshu Vol. 3 / Ming n165 R (水厄之險) covers 戌=地網 (W20 tat_ach, W21 tai_bach); 0 passages for remaining 9 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 3 論大小限 covers 辰=天羅 / 戌=地網 limit transit (W20 tat_ach, W21 tai_bach) + Vol. 2 天羅地網遇擎羊 limit verse; 0 passages for 9 silent palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "dieu_khach",
+        "noSourceCount": 7,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 hits in remaining 7 palaces across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607 (L2879 子 is 天姚 section corruption).",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 & Vol. 2 placement rule only outside already-acquired phu_mau/tat_ach/phu_the; 0 passages for 7 silent palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "duong_phu",
+        "noSourceCount": 12,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "0 occurrences of 唐符 in Quanshu Vols. 1-3 or Wanli 1607; menh also blocked by Juan 4 ff. 1-3 lacuna.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "giai_than",
+        "noSourceCount": 8,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Placement formula only (Vol. 2 L155); 0 interpretive prose for remaining 8 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "hi_than",
+        "noSourceCount": 8,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Doctor-12 general gloss (喜神屬火主喜氣) only; 0 palace clauses for these 8 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "hoa_cai",
+        "noSourceCount": 6,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Only formation name 兩重華蓋 (Vol. 1 L859); 0 star-palace prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 兩重華蓋 (謂祿存化祿坐命遇空劫是也) is a formation name (EX-FF-03), not Tuong Tinh ring Hoa Cai; 0 palace prose.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "kiep_sat",
+        "noSourceCount": 7,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc"
+        ],
+        "repoBaselineAuditNote": "0 hits for remaining 7 palaces across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 增補太微賦 (多學少成只為擎羊逢劫殺) and 骨髓賦 (運限逢劫殺) are limit/general; EX-FF-04 excludes generic 擎囚耗殺 / 耗殺; 0 passages for 7 silent palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "long_duc",
+        "noSourceCount": 12,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Listed in Wanli 1607 12-god sequence (L205/L273) without palace interpretation.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "long_tri",
+        "noSourceCount": 4,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Placement formula (Vol. 2 L120) and general palace-strength rule (Wanli L307); 0 specific hits for these 4 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "luc_si",
+        "noSourceCount": 9,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "General glosses (力士權) and 李廣難封 (menh); 0 hits for remaining 9 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "luu_ha",
+        "noSourceCount": 8,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 流霞煞 appears in Ziping/Bazi works (星學大成), NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "nguyet_duc",
+        "noSourceCount": 12,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Placement formula only (Vol. 2 L153); 0 interpretive prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "pha_toai",
+        "noSourceCount": 9,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 破碎 occurs in Qizheng Siyu / Ziping / Liuren texts (星學大成, 張果星宗), NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "phi_liem",
+        "noSourceCount": 7,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "General glosses (蜚廉屬火主孤) only; 0 hits for remaining 7 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "phong_cao",
+        "noSourceCount": 10,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Placement heading only (Vol. 2 L126); 0 interpretive prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "phuc_binh",
+        "noSourceCount": 1,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "phu_mau"
+        ],
+        "repoBaselineAuditNote": "General glosses (伏兵口舌) only; 0 hits for phu_mau.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "phuc_duc",
+        "noSourceCount": 11,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "All 福德/福星 hits in Quanshu/Wanli denote 11th palace 福德宮, Hóa Lộc/Thiên Đồng, or Shiba Feixing 天福 (W20/W21); 0 Thái Tuế-ring 福德 star prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "phuong_cac",
+        "noSourceCount": 4,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Placement formula (Vol. 2 L120) and general palace-strength rule (Wanli L307); 0 hits for these 4 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "qua_tu",
+        "noSourceCount": 3,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "no_boc",
+          "quan_loc",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "Quanshu 武曲之宿為寡宿 refers to 武曲; 0 qua_tu prose for no_boc, quan_loc, thien_di.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu 女命骨髓賦 武曲之宿為寡宿 refers to Vu Khuc (EX-FF-02); 古今圖書集成/星學大成 孤辰寡宿 are Ziping/Bazi; 0 Tu Vi palace prose.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "quan_phu_1ee7",
+        "noSourceCount": 10,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Vol. 2 L642 官府中破財 means government/yamen lawsuit (not star 官府); W1 gusui_G L226 官府加刑殺於遷移 covered thien_di (241-ledger), menh is Xiaoer-quarantined; 0 hits for remaining 10 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "quan_phu_f9",
+        "noSourceCount": 8,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Vol. 2 L504 官符星遇有官符 is temporal limit verse (W19 NM-02), and W1 tongyuan_H L77 羊刄二官符 covers thien_di (plus menh/quan_loc in 241-ledger and tat_ach locator-only); 0 valid prose for remaining 8 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "quoc_an",
+        "noSourceCount": 10,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search yields 0 12-palace star-palace prose for 國印 in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tam_thai",
+        "noSourceCount": 7,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Wanli 1607 L299 covers 妻宮 (W21) and 命身; 0 hits for remaining 7 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tang_mon",
+        "noSourceCount": 1,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "0 hits for thien_di across Ming Vols. 4-7, Quanshu Vols. 1-3, and Wanli 1607.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 (弔客喪門綠珠有墮樓之厄 / 若逢白虎喪門弔客妻亦慎之) and Vol. 2 placement rule; 0 passages for thien_di.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tau_thu",
+        "noSourceCount": 6,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "tai_bach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "General glosses and 飛天三殺 (Vol. 2 L162) without palace scope; 0 hits for these 6 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thai_phu",
+        "noSourceCount": 10,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Quanshu 臺輔 denotes ministerial rank; Wanli 1607 L2419 aliases 文昌 as 台輔; 0 hour-star 台輔 prose for these 10 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thai_tue",
+        "noSourceCount": 2,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "no_boc"
+        ],
+        "repoBaselineAuditNote": "Quanshu Vol. 3 L102 奴僕成行 describes pre-limit wealth, not 太歲 in 奴僕宮; 0 hits for dien_trach or no_boc.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 3 covers annual/limit 太歲 rules only; 0 passages for dien_trach or no_boc.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thanh_long",
+        "noSourceCount": 7,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "General glosses (青龍喜氣) and Xiaoer only; 0 hits for remaining 7 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_duc",
+        "noSourceCount": 11,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Placement formula only (Vol. 2 L153); 0 interpretive prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_giai",
+        "noSourceCount": 11,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 天解 appears in 星學大成 star-omen lists, NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607; menh also blocked by Juan 4 ff. 1-3 lacuna.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_hy",
+        "noSourceCount": 5,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tai_bach",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Placement formula (Vol. 2 L136); Vol. 1 L511 refers to 天刑; Wanli L1907 refers to 紫微 at 戌; 0 hits for these 5 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 2 安紅鸞天喜訣 (對宮天喜不差移，年少婚姻喜事奇…) & 紅鸞天喜屬水 are general/age-stage rules; 0 palace prose for these 5 palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_khong",
+        "noSourceCount": 4,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "no_boc",
+          "phu_mau",
+          "quan_loc",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Quanshu 天空 is hour-based dia_khong (n76 R); Wanli 1607 omits 天空 from 奴僕/父母/官祿/男女.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu 天空 is hour-based dia_khong (EX-FF / W19); Wanli 1607 天空 (thien_khong) omits 五男女宮/六奴僕宮/十官祿宮/十二相貌宮 (0 hits in 4 cells).",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_la",
+        "noSourceCount": 9,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Quanshu Vol. 3 / Ming n165 R covers 辰=天羅 (W20 tat_ach, W21 tai_bach); 0 passages for remaining 9 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 3 論大小限 covers 辰=天羅 / 戌=地網 limit transit (W20 tat_ach, W21 tai_bach); 0 passages for 9 silent palaces.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_ma",
+        "noSourceCount": 2,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "no_boc",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Ming Vol. 4 confirms 天馬 appears only in 妻妾 (n134 HW-06), absent from 奴僕 and 子女.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 問天馬星所主若何 explicitly governs 身命, 夫妻宮 (寅申巳亥), and 大限/小限; Vol. 3 談星要論 covers 祿馬不落空亡; 0 passages for no_boc or tu_tuc.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_quan",
+        "noSourceCount": 8,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "tai_bach",
+          "tat_ach",
+          "thien_di"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 天官 occurs in Qizheng Siyu / Ziping works, NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_tai",
+        "noSourceCount": 12,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org search confirms 天才 occurs in Qizheng Siyu / Ziping works (張果星宗, 星學大成), NOT as 12-palace prose in Quanshu Vols. 1-3 or Wanli 1607; menh also blocked by Juan 4 ff. 1-3 lacuna.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_tru",
+        "noSourceCount": 12,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Wanli 1607 L2573 uses 天廚 as an epithet inside 天祿星; 0 annual-stem Thiên Trù prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thien_y",
+        "noSourceCount": 9,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Wanli 1607 L2059 uses 天醫 as branch gloss under 天貴星; 0 month-star Thiên Y prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thieu_am",
+        "noSourceCount": 9,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "0 12-palace star-palace prose for 少陰 in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "thieu_duong",
+        "noSourceCount": 9,
+        "exhaustionClass": "STAR_ABSENT_FROM_CHECKED_CLASSICS",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "0 occurrences across checked classical corpora.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "0 12-palace star-palace prose for 少陽 in Quanshu Vols. 1-3 or Wanli 1607.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "truc_phu",
+        "noSourceCount": 11,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "飛天三殺 (Vol. 2 L162) without palace scope; 0 hits for remaining 11 palaces.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tu_phu",
+        "noSourceCount": 11,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Xiaoer L82 and Wanli 1607 L2835 alias of 天刑; 0 Thái Tuế-ring 死符 palace prose.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tue_pha",
+        "noSourceCount": 10,
+        "exhaustionClass": "GENERAL_GLOSS_OR_FORMULA_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "Listed in Wanli 1607 12-god list (L205/L273) without palace interpretation.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 GENERAL_GLOSS_OR_FORMULA_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "tuong_quan",
+        "noSourceCount": 2,
+        "exhaustionClass": "PARTIAL_PALACE_COVERAGE_SILENT_HERE",
+        "palaces": [
+          "phu_mau",
+          "tat_ach"
+        ],
+        "repoBaselineAuditNote": "Vol. 2 定武官 (n149 L) covers quan_loc; 0 passages for phu_mau or tat_ach.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "zh.wikisource.org Quanshu Vol. 1 (仲由威猛廉貞入廟遇將軍) & Vol. 2 Doctor-12 (將軍屬木主威猛) & Vol. 3 Xiaoer (青龍將軍腮小頭圓); 0 passages for phu_mau or tat_ach.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      },
+      {
+        "starId": "van_tinh",
+        "noSourceCount": 12,
+        "exhaustionClass": "HOMONYM_OR_PALACE_NAME_COLLISION_ONLY",
+        "palaces": [
+          "dien_trach",
+          "huynh_de",
+          "menh",
+          "no_boc",
+          "phu_mau",
+          "phu_the",
+          "phuc_duc",
+          "quan_loc",
+          "tai_bach",
+          "tat_ach",
+          "thien_di",
+          "tu_tuc"
+        ],
+        "repoBaselineAuditNote": "All 文星 hits in Quanshu/Wanli denote 文昌/文曲 or 天相, not annual-stem Lưu Niên Văn Tinh.",
+        "openWebSearchStatus": "EXHAUSTED_IN_ACCESSIBLE_OPEN_ARCHIVES",
+        "openArchiveVerificationNote": "Checked zh.wikisource.org Quanshu Vols. 1-3, Wanli 1607, and open catalog indexes; matches PR #1031 HOMONYM_OR_PALACE_NAME_COLLISION_ONLY with 0 missed compatible 12-palace passages.",
+        "newlyAcquiredCompatiblePassages": 0,
+        "disposition": "REMAINS_NO_SOURCE_INERT"
+      }
+    ]
+  },
+  "workstreamG_BarredAndQuarantinedRecovery": {
+    "totalBarredAndQuarantinedCells": 192,
+    "barredTanBien171": {
+      "totalCells": 171,
+      "distinctStars": 44,
+      "odSrcTb01StrictlyPreserved": true,
+      "paraphraseEvasionAttempted": false,
+      "independentWanli1607CrossSchoolAntecedentsCount": 26,
+      "independentWanli1607CrossSchoolAntecedentRecords": [
+        {
+          "cell": "hong_loan:dien_trach",
+          "starId": "hong_loan",
+          "palaceId": "dien_trach",
+          "chapterOrSection": "卷一·四田宅宮",
+          "verbatimSnippet": "四田宅宮：紅：田宅盛旺。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 places Hong Loan forward from Chou (matches B3 only in Chou/Wei 2/12 years).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:huynh_de",
+          "starId": "hong_loan",
+          "palaceId": "huynh_de",
+          "chapterOrSection": "卷一·三兄弟宮",
+          "verbatimSnippet": "三兄弟宮：紅可招。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 places Hong Loan forward from Chou (matches B3 only in Chou/Wei 2/12 years).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:phu_mau",
+          "starId": "hong_loan",
+          "palaceId": "phu_mau",
+          "chapterOrSection": "卷一·十二相貌宮（父母宮）",
+          "verbatimSnippet": "十二相貌宮：見貴大吉。貴紅文美貌。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PALACE_SCOPE_CONFLICT",
+          "conflictSummary": "十二相貌宮 (physiognomy) conflicts with B3 phu_mau (Parents) AND 10/12 year-branch placement diverges.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:phuc_duc",
+          "starId": "hong_loan",
+          "palaceId": "phuc_duc",
+          "chapterOrSection": "卷一·十一福德宮",
+          "verbatimSnippet": "十一福德宮：紫壽紅一生衣食安康。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Co-star cluster (1607 Tu Vi + Thien Tho + Hong Loan) + 10/12 year-branch placement divergence.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:quan_loc",
+          "starId": "hong_loan",
+          "palaceId": "quan_loc",
+          "chapterOrSection": "卷一·十官祿宮",
+          "verbatimSnippet": "十官祿宮：紫名復金甌…如會鸞少年登科，沖破者不貴。紅有仁義主得慶，主得慶好禮夾狂妄。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 places Hong Loan forward from Chou (matches B3 only in Chou/Wei 2/12 years).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:tai_bach",
+          "starId": "hong_loan",
+          "palaceId": "tai_bach",
+          "chapterOrSection": "卷一·二財帛宮",
+          "verbatimSnippet": "二財帛宮：紫微、紅鸞、天壽、入廟旺臨財帛，俱富。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Co-star cluster (1607 Tu Vi + Hong Loan + Thien Tho) + 10/12 year-branch placement divergence.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:tat_ach",
+          "starId": "hong_loan",
+          "palaceId": "tat_ach",
+          "chapterOrSection": "卷一·八疾厄宮",
+          "verbatimSnippet": "八疾厄宮：印紅庫貫文刃之福祿。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "1607 co-stars (An/Kho/Quan/Nhan absent in B3) + 10/12 year-branch placement divergence.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "hong_loan:thien_di",
+          "starId": "hong_loan",
+          "palaceId": "thien_di",
+          "chapterOrSection": "卷一·九遷移宮",
+          "verbatimSnippet": "九遷移宮：紅有外才喜慶，會三合才吉利…",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 places Hong Loan forward from Chou (matches B3 only in Chou/Wei 2/12 years).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:dien_trach",
+          "starId": "thien_quy",
+          "palaceId": "dien_trach",
+          "chapterOrSection": "卷一·四田宅宮",
+          "verbatimSnippet": "四田宅宮：紫貴印：祖果盛。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day (8.33% accidental coincidence).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:huynh_de",
+          "starId": "thien_quy",
+          "palaceId": "huynh_de",
+          "chapterOrSection": "卷一·三兄弟宮",
+          "verbatimSnippet": "三兄弟宮：貴成行。…天貴兄弟成行。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day (8.33% accidental coincidence).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:phuc_duc",
+          "starId": "thien_quy",
+          "palaceId": "phuc_duc",
+          "chapterOrSection": "卷一·十一福德宮",
+          "verbatimSnippet": "十一福德宮：貴文衣祿清厚。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day (8.33% accidental coincidence).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:quan_loc",
+          "starId": "thien_quy",
+          "palaceId": "quan_loc",
+          "chapterOrSection": "卷一·十官祿宮",
+          "verbatimSnippet": "十官祿宮：貴主遇事不懼，無惡者平生不善安康也。天貴主拜將封侯，大貴之命少年登科早擁旌旗，若庶人不得地者亦平息。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day (8.33% accidental coincidence).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:tai_bach",
+          "starId": "thien_quy",
+          "palaceId": "tai_bach",
+          "chapterOrSection": "卷一·二財帛宮",
+          "verbatimSnippet": "二財帛宮：天貴遇貫星，巨富。一生富貴足。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day + invokes 1607 Thien Quan (貫).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_quy:tu_tuc",
+          "starId": "thien_quy",
+          "palaceId": "tu_tuc",
+          "chapterOrSection": "卷一·五男女宮",
+          "verbatimSnippet": "五男女宮：天貴：二三子，榮後代。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Quy is year-branch-based vs B3 hour+day (8.33% accidental coincidence).",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_hu:dien_trach",
+          "starId": "thien_hu",
+          "palaceId": "dien_trach",
+          "chapterOrSection": "卷一·四田宅宮",
+          "verbatimSnippet": "四田宅宮：虛杖刃：主先享福。田宅見毛虛與異，袒業宗才如掃地。先破後成印破吉，天虛田宅到頭空。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Year-branch placement matches B3 12/12, but 1607 Menh/palace-slot order & co-stars (Truong/Nhan/Mao/Di) diverge.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_hu:phuc_duc",
+          "starId": "thien_hu",
+          "palaceId": "phuc_duc",
+          "chapterOrSection": "卷一·十一福德宮",
+          "verbatimSnippet": "十一福德宮：如凡虛星照破，一生無福，或在陷溺。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Year-branch placement matches B3 12/12, subject to 1607 palace geometry isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_hu:quan_loc",
+          "starId": "thien_hu",
+          "palaceId": "quan_loc",
+          "chapterOrSection": "卷一·十官祿宮",
+          "verbatimSnippet": "十官祿宮：不宜虛星，一生無祿。虛主虛名奇人，勢自無決斷之事。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Year-branch placement matches B3 12/12, subject to 1607 palace geometry isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_hu:tu_tuc",
+          "starId": "thien_hu",
+          "palaceId": "tu_tuc",
+          "chapterOrSection": "卷一·五男女宮",
+          "verbatimSnippet": "五男女宮：有哭虛亦夭折、多不成。天虛：老來無子，不成器…",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Year-branch placement matches B3 12/12, subject to 1607 palace geometry isolation & medical/fertility prohibition.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_khoc:dien_trach",
+          "starId": "thien_khoc",
+          "palaceId": "dien_trach",
+          "chapterOrSection": "卷一·四田宅宮",
+          "verbatimSnippet": "四田宅宮：哭：共加庫貫二星，先破後成，入廟旺增產勝祖田宅。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Khoc placement differs from B3 (Wu backward) AND invokes 1607 Kho/Quan.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_khoc:no_boc",
+          "starId": "thien_khoc",
+          "palaceId": "no_boc",
+          "chapterOrSection": "卷一·六奴僕宮",
+          "verbatimSnippet": "六奴僕宮：杖刃壽福祿哭貫紅祿主如仆畏懼。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Khoc placement differs from B3 AND invokes 1607 Truong/Nhan/Quan co-stars.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_khoc:quan_loc",
+          "starId": "thien_khoc",
+          "palaceId": "quan_loc",
+          "chapterOrSection": "卷一·十官祿宮",
+          "verbatimSnippet": "十官祿宮：哭去文。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Terse 3-character 1607 gloss + placement divergence from B3.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_khoc:tu_tuc",
+          "starId": "thien_khoc",
+          "palaceId": "tu_tuc",
+          "chapterOrSection": "卷一·五男女宮",
+          "verbatimSnippet": "五男女宮：有哭虛亦夭折、多不成。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "PLACEMENT_CONFLICT",
+          "conflictSummary": "Wanli 1607 Thien Khoc placement differs from B3 + medical/mortality prohibition.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_dieu:dien_trach",
+          "starId": "thien_dieu",
+          "palaceId": "dien_trach",
+          "chapterOrSection": "卷一·四田宅宮",
+          "verbatimSnippet": "四田宅宮：姚：破祖。福祿印壽多田宅，姚毛刑異父母重。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Month-based placement matches B3 12/12 ordinary lunar months, subject to 1607 palace geometry isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_dieu:quan_loc",
+          "starId": "thien_dieu",
+          "palaceId": "quan_loc",
+          "chapterOrSection": "卷一·十官祿宮",
+          "verbatimSnippet": "十官祿宮：姚惡事易戒，言事多事多亦口…",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Month-based placement matches B3 12/12 ordinary lunar months, subject to 1607 palace geometry isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_dieu:tat_ach",
+          "starId": "thien_dieu",
+          "palaceId": "tat_ach",
+          "chapterOrSection": "卷一·八疾厄宮",
+          "verbatimSnippet": "八疾厄宮：不宜見姚異星，主有駝腰屈背…紫虛貴壽姚毛空，異疾纏身…姚哭，髒不甯，主背曲跛足之患。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Month-based placement matches B3 12/12 ordinary lunar months, subject to 1607 palace geometry & co-star isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        },
+        {
+          "cell": "thien_hinh:phuc_duc",
+          "starId": "thien_hinh",
+          "palaceId": "phuc_duc",
+          "chapterOrSection": "卷一·十一福德宮",
+          "verbatimSnippet": "十一福德宮：及見刑刃臨之，必是耳目聾瞽瘤癖之疾。",
+          "sourceUrl": "https://zh.wikisource.org/wiki/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8",
+          "schoolCompatibilityDisposition": "CONDITIONAL_EQUIVALENCE",
+          "conflictSummary": "Month-based placement matches B3 12/12 ordinary lunar months, subject to 1607 co-star (天刃) & palace geometry isolation.",
+          "sourceId": "EXT_WANLI_XU_DAOZANG_ZWDSS_1607",
+          "schoolAttribution": "WANLI_XU_DAOZANG_SHIBA_FEIXING_1607",
+          "replacesOrOverridesTanBien": false,
+          "requiredGates": [
+            "OD-WANLI-1607-SCHOOL-PROFILE",
+            "GATE-RIGHTS-WIKISOURCE-02",
+            "GATE-HIST-AUTH-04"
+          ],
+          "status": "INERT",
+          "publication": "WITHHELD"
+        }
+      ],
+      "byStar44": [
+        {
+          "starId": "an_quang",
+          "cellCount": 8,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "menh",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "bach_ho",
+          "cellCount": 4,
+          "palaces": [
+            "dien_trach",
+            "phuc_duc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "bat_toa",
+          "cellCount": 3,
+          "palaces": [
+            "phuc_duc",
+            "quan_loc",
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "benh_phu",
+          "cellCount": 1,
+          "palaces": [
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "co_than",
+          "cellCount": 5,
+          "palaces": [
+            "huynh_de",
+            "menh",
+            "phuc_duc",
+            "tai_bach",
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "dai_hao",
+          "cellCount": 1,
+          "palaces": [
+            "huynh_de"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "dao_hoa",
+          "cellCount": 6,
+          "palaces": [
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tat_ach",
+            "thien_di"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "giai_than",
+          "cellCount": 1,
+          "palaces": [
+            "menh"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "hi_than",
+          "cellCount": 3,
+          "palaces": [
+            "phuc_duc",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "hoa_cai",
+          "cellCount": 4,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phu_the",
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "hong_loan",
+          "cellCount": 8,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "dien_trach",
+            "huynh_de",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "thien_di"
+          ],
+          "independentPre1956AntecedentCount": 8,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "long_tri",
+          "cellCount": 6,
+          "palaces": [
+            "menh",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "luc_si",
+          "cellCount": 2,
+          "palaces": [
+            "quan_loc",
+            "tai_bach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "pha_toai",
+          "cellCount": 1,
+          "palaces": [
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "phi_liem",
+          "cellCount": 4,
+          "palaces": [
+            "huynh_de",
+            "phuc_duc",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "phong_cao",
+          "cellCount": 2,
+          "palaces": [
+            "menh",
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "phuc_binh",
+          "cellCount": 7,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "quan_loc",
+            "tat_ach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "phuong_cac",
+          "cellCount": 8,
+          "palaces": [
+            "dien_trach",
+            "menh",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "qua_tu",
+          "cellCount": 9,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "menh",
+            "phu_mau",
+            "phu_the",
+            "phuc_duc",
+            "tai_bach",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "quoc_an",
+          "cellCount": 2,
+          "palaces": [
+            "menh",
+            "quan_loc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tam_thai",
+          "cellCount": 2,
+          "palaces": [
+            "phuc_duc",
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tang_mon",
+          "cellCount": 8,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "phu_mau",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tau_thu",
+          "cellCount": 5,
+          "palaces": [
+            "dien_trach",
+            "phuc_duc",
+            "quan_loc",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thai_phu",
+          "cellCount": 2,
+          "palaces": [
+            "menh",
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thai_tue",
+          "cellCount": 2,
+          "palaces": [
+            "huynh_de",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thanh_long",
+          "cellCount": 1,
+          "palaces": [
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_dieu",
+          "cellCount": 7,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tat_ach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "dien_trach",
+            "quan_loc",
+            "tat_ach"
+          ],
+          "independentPre1956AntecedentCount": 3,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "thien_hinh",
+          "cellCount": 1,
+          "palaces": [
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "phuc_duc"
+          ],
+          "independentPre1956AntecedentCount": 1,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "thien_hu",
+          "cellCount": 6,
+          "palaces": [
+            "dien_trach",
+            "no_boc",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "dien_trach",
+            "phuc_duc",
+            "quan_loc",
+            "tu_tuc"
+          ],
+          "independentPre1956AntecedentCount": 4,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "thien_hy",
+          "cellCount": 5,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "tat_ach",
+            "thien_di"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_khoc",
+          "cellCount": 6,
+          "palaces": [
+            "dien_trach",
+            "no_boc",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "dien_trach",
+            "no_boc",
+            "quan_loc",
+            "tu_tuc"
+          ],
+          "independentPre1956AntecedentCount": 4,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "thien_khoi",
+          "cellCount": 3,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_khong",
+          "cellCount": 2,
+          "palaces": [
+            "huynh_de",
+            "phuc_duc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_phuc",
+          "cellCount": 4,
+          "palaces": [
+            "huynh_de",
+            "menh",
+            "quan_loc",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_quan",
+          "cellCount": 3,
+          "palaces": [
+            "menh",
+            "quan_loc",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_quy",
+          "cellCount": 8,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "menh",
+            "phu_the",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "tu_tuc"
+          ],
+          "independentPre1956AntecedentCount": 6,
+          "nonSubstitutableNote": "Wanli 1607 Shiba Feixing cross-school antecedents documented as INERT research only; never replaces Tan Bien or Nam Phai without OD-WANLI-1607-SCHOOL-PROFILE + GATE-RIGHTS-WIKISOURCE-02 + GATE-HIST-AUTH-04."
+        },
+        {
+          "starId": "thien_viet",
+          "cellCount": 4,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "no_boc",
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thien_y",
+          "cellCount": 3,
+          "palaces": [
+            "menh",
+            "quan_loc",
+            "tai_bach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thieu_am",
+          "cellCount": 2,
+          "palaces": [
+            "menh",
+            "quan_loc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "thieu_duong",
+          "cellCount": 2,
+          "palaces": [
+            "menh",
+            "quan_loc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tieu_hao",
+          "cellCount": 1,
+          "palaces": [
+            "huynh_de"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "truc_phu",
+          "cellCount": 1,
+          "palaces": [
+            "huynh_de"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tue_pha",
+          "cellCount": 1,
+          "palaces": [
+            "tat_ach"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        },
+        {
+          "starId": "tuong_quan",
+          "cellCount": 7,
+          "palaces": [
+            "dien_trach",
+            "huynh_de",
+            "phuc_duc",
+            "quan_loc",
+            "tai_bach",
+            "thien_di",
+            "tu_tuc"
+          ],
+          "odSrcTb01Posture": "STRICTLY_PRESERVED_NO_NEW_TAN_BIEN_TEXT_NO_PARAPHRASE_EVASION",
+          "independentPre1956Wanli1607AntecedentPalaces": [],
+          "independentPre1956AntecedentCount": 0,
+          "nonSubstitutableNote": "No independent pre-1956 12-palace antecedent recovered in accessible open archives; remains barred under OD-SRC-TB-01."
+        }
+      ]
+    },
+    "barredKv13": {
+      "totalCount": 13,
+      "clause2PairSubject12": [
+        {
+          "cell": "thien_khoi:menh",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_khoi:phu_mau",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_khoi:phu_the",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_khoi:phuc_duc",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_khoi:tai_bach",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_khoi:tu_tuc",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:menh",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:phu_mau",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:phu_the",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:phuc_duc",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:tai_bach",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        },
+        {
+          "cell": "thien_viet:tu_tuc",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 2 Answer (c) — Khong ma hoa",
+          "reason": "Classical source subject is the pair 魁鉞 while B3 places thien_khoi and thien_viet in separate palaces; stays barred until formations/pair rules are reopened.",
+          "status": "BARRED_PRESERVED"
+        }
+      ],
+      "clause4Variant1": [
+        {
+          "cell": "thien_khoi:tat_ach",
+          "decisionId": "OD-SUP-KV-01",
+          "clause": "Point 4 — Ming/Qing variant witness lock",
+          "reason": "Ming v2_f0059 R c7 vs Qing variant (痼疾烟霞 vs 痼疾尤多); barred pending human paleographer verification of PALEO-PKT-03 (GATE-PLATE-NAJ-03).",
+          "status": "BARRED_PRESERVED"
+        }
+      ]
+    },
+    "quarantined8": {
+      "totalCount": 8,
+      "wave4CoThanRetracted4": [
+        {
+          "cell": "co_than:dien_trach",
+          "subBucket": "WAVE4_CO_THAN_WIKISOURCE_RETRACTED",
+          "exclusionRef": "EX-FF-01 (Quanshu Vol. 1 問七殺星: 實成敗之孤辰)",
+          "openArchiveReverification": "Confirmed Quanshu epithet belongs to major star That Sat (七殺), Wanli 1607 孤神 refers to Tu Vi, and Wikisource 古今圖書集成/星學大成 孤辰寡宿 passages belong to Ziping/Bazi. 0 valid Tu Vi 12-palace prose found.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "co_than:phu_mau",
+          "subBucket": "WAVE4_CO_THAN_WIKISOURCE_RETRACTED",
+          "exclusionRef": "EX-FF-01 (Quanshu Vol. 1 問七殺星: 實成敗之孤辰)",
+          "openArchiveReverification": "Confirmed Quanshu epithet belongs to major star That Sat (七殺), Wanli 1607 孤神 refers to Tu Vi, and Wikisource 古今圖書集成/星學大成 孤辰寡宿 passages belong to Ziping/Bazi. 0 valid Tu Vi 12-palace prose found.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "co_than:phu_the",
+          "subBucket": "WAVE4_CO_THAN_WIKISOURCE_RETRACTED",
+          "exclusionRef": "EX-FF-01 (Quanshu Vol. 1 問七殺星: 實成敗之孤辰)",
+          "openArchiveReverification": "Confirmed Quanshu epithet belongs to major star That Sat (七殺), Wanli 1607 孤神 refers to Tu Vi, and Wikisource 古今圖書集成/星學大成 孤辰寡宿 passages belong to Ziping/Bazi. 0 valid Tu Vi 12-palace prose found.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "co_than:tu_tuc",
+          "subBucket": "WAVE4_CO_THAN_WIKISOURCE_RETRACTED",
+          "exclusionRef": "EX-FF-01 (Quanshu Vol. 1 問七殺星: 實成敗之孤辰)",
+          "openArchiveReverification": "Confirmed Quanshu epithet belongs to major star That Sat (七殺), Wanli 1607 孤神 refers to Tu Vi, and Wikisource 古今圖書集成/星學大成 孤辰寡宿 passages belong to Ziping/Bazi. 0 valid Tu Vi 12-palace prose found.",
+          "disposition": "QUARANTINED_PRESERVED"
+        }
+      ],
+      "wave13Xiaoer4": [
+        {
+          "cell": "bac_si:menh",
+          "subBucket": "WAVE13_XIAOER_QUARANTINED",
+          "exclusionRef": "Quanshu Vol. 3 論小兒命 (pediatric Xiaoer physiognomy)",
+          "openArchiveReverification": "Verified via zh.wikisource.org Quanshu Vol. 3 (小兒博士力士上短下長，青龍將軍腮小頭圓…死符病符聲高性雄。官府奏書逢惡曜落地無聲); pediatric physiognomy is not adult Natal Menh prose, and Wanli 1607 死符 is an alias of 天刑.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "quan_phu_1ee7:menh",
+          "subBucket": "WAVE13_XIAOER_QUARANTINED",
+          "exclusionRef": "Quanshu Vol. 3 論小兒命 (pediatric Xiaoer physiognomy)",
+          "openArchiveReverification": "Verified via zh.wikisource.org Quanshu Vol. 3 (小兒博士力士上短下長，青龍將軍腮小頭圓…死符病符聲高性雄。官府奏書逢惡曜落地無聲); pediatric physiognomy is not adult Natal Menh prose, and Wanli 1607 死符 is an alias of 天刑.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "thanh_long:menh",
+          "subBucket": "WAVE13_XIAOER_QUARANTINED",
+          "exclusionRef": "Quanshu Vol. 3 論小兒命 (pediatric Xiaoer physiognomy)",
+          "openArchiveReverification": "Verified via zh.wikisource.org Quanshu Vol. 3 (小兒博士力士上短下長，青龍將軍腮小頭圓…死符病符聲高性雄。官府奏書逢惡曜落地無聲); pediatric physiognomy is not adult Natal Menh prose, and Wanli 1607 死符 is an alias of 天刑.",
+          "disposition": "QUARANTINED_PRESERVED"
+        },
+        {
+          "cell": "tu_phu:menh",
+          "subBucket": "WAVE13_XIAOER_QUARANTINED",
+          "exclusionRef": "Quanshu Vol. 3 論小兒命 (pediatric Xiaoer physiognomy)",
+          "openArchiveReverification": "Verified via zh.wikisource.org Quanshu Vol. 3 (小兒博士力士上短下長，青龍將軍腮小頭圓…死符病符聲高性雄。官府奏書逢惡曜落地無聲); pediatric physiognomy is not adult Natal Menh prose, and Wanli 1607 死符 is an alias of 天刑.",
+          "disposition": "QUARANTINED_PRESERVED"
+        }
+      ]
+    }
+  },
+  "packageSha256": "d9b2afcb401f618f5398ec7f946a45e202e67fc51c958a364b5a4912ea11975e"
+}
