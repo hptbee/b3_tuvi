@@ -2,13 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 import {
     readV3Inputs,
     deriveV3Release,
     V3_LIBRARY,
+    v3CheckProblems,
 } from '../../../../backend/scripts/buildV3Release.mjs';
-import { V3_PALACE_SOURCE_SUCCESSORS } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
+import { V3_PALACE_SUCCESSOR_PINS_PATH } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
 import { V3_RECORD_IDS, tokenOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import { loadPublishedDomainAuthority } from '../../../../backend/src/knowledge/v3Release/v3Runtime.js';
 import { activeDecisions } from '../../../../backend/src/knowledge/semantics/domainContracts/authority.js';
@@ -35,7 +37,16 @@ const readJson = (relPath) => JSON.parse(readLf(relPath));
 const sha256Lf = (text) => createHash('sha256').update(lf(text), 'utf8').digest('hex');
 
 const WAVE14_DISPOSITION_PATH = 'docs/engineering/release-preparation/chinhtinh-wave14-remediation/wave14-chinhtinh-disposition.v1.json';
-const REVISIONS_32_PATH = 'docs/knowledge/releases/v3-interpretation-units/revisions/REVISIONS-32.json';
+// Last pre-Tier-1 package checkpoint. Its artifact hash is retained in the isolated successor pins.
+const WAVE16_CHECKPOINT = '08e1a05ee135646a977c67fa5675e7d0e131824f';
+const WAVE16_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+const WAVE16_AUTHORITY_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
+
+function readCheckpoint(relativePath) {
+    return execFileSync('git', ['show', `${WAVE16_CHECKPOINT}:${relativePath}`], {
+        cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+    });
+}
 
 function verifyNoPublicRouteImports(repoRoot) {
     const publicScanDirs = [
@@ -66,30 +77,43 @@ export function buildAll() {
     // 1. Load & verify PR #931 isolated successor bundle + all frozen predecessor SHA-256 pins
     const bundle = loadThatSat19IsolatedSuccessor(REPO_ROOT);
 
-    // 2. Verify live V3 release invariance (0/237 digest drift, M3:menh:liem_trinh:09 bit-identical, M3:menh:that_sat:19 WITHHELD)
+    // 2. Reproduce historical package totals and separately verify current V3 integrity and lineage.
+    const v3Pin = THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors.v3Release;
+    const historicalText = readCheckpoint(v3Pin.path);
+    if (sha256Lf(historicalText) !== v3Pin.lfSha256) {
+        throw new Error('Wave 16 historical V3 artifact hash mismatch');
+    }
+    const historical = JSON.parse(historicalText).candidates;
+    const historicalReleased = historical.filter((candidate) => candidate.publication === 'released');
+    const historicalWithheld = historical.filter((candidate) => candidate.publication === 'withheld');
+    if (historicalReleased.length !== 237 || historicalWithheld.length !== 11
+        || historical.length !== historicalReleased.length + historicalWithheld.length
+        || new Set(historical.map(({ candidateId }) => candidateId)).size !== historical.length) {
+        throw new Error('Wave 16 historical V3 artifact inventory mismatch');
+    }
+    const historicalPins = JSON.parse(readCheckpoint(V3_PALACE_SUCCESSOR_PINS_PATH));
+    const historicalPalaceSuccessors = new Set(historicalPins.families.flatMap((family) => Object.keys(family.supersedes)));
+
     const realInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT);
-    if (realInputs.revisionProblem) {
-        throw new Error(`Unexpected revisionProblem: ${realInputs.revisionProblem}`);
-    }
-    const { evaluation } = deriveV3Release(realInputs);
-    const releasedEval = evaluation.records.filter((r) => r.eligible);
-    const withheldEval = evaluation.records.filter((r) => !r.eligible);
-    let digestDriftCount = 0;
-    for (const [starId, expectedDigest] of Object.entries(V3_COMMITTED_RELEASED_DIGESTS)) {
-        const rec = releasedEval.find((r) => r.starId === starId);
-        if (!rec || rec.contentDigest !== expectedDigest) digestDriftCount += 1;
-    }
-    if (digestDriftCount !== 0 || releasedEval.length !== 237 || withheldEval.length !== 11) {
-        throw new Error(`V3 release invariance failed: released=${releasedEval.length}, withheld=${withheldEval.length}, drift=${digestDriftCount}`);
+    const { artifact, evaluation } = deriveV3Release(realInputs);
+    const liveProblems = [...evaluation.fileReasons,
+        ...v3CheckProblems(realInputs, artifact, readLf(v3Pin.path), { root: REPO_ROOT })];
+    if (liveProblems.length > 0) throw new Error(`Live V3 release verification failed: ${liveProblems.join(', ')}`);
+    const releasedEval = evaluation.records.filter((record) => record.eligible);
+    const digestDriftCount = releasedEval.filter((record) =>
+        V3_COMMITTED_RELEASED_DIGESTS[record.starId] !== record.contentDigest).length;
+    if (digestDriftCount !== 0 || releasedEval.length !== Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length) {
+        throw new Error(`Live V3 released digest inventory mismatch: released=${releasedEval.length}, drift=${digestDriftCount}`);
     }
     const liemToken = tokenOf('M3:menh:liem_trinh:09');
     const liemRec = releasedEval.find((r) => r.starId === liemToken);
-    if (!liemRec || liemRec.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest) {
+    if (!liemRec || liemRec.contentDigest !== THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.expectedDigests.liemTrinh09BaseContentDigest
+        || !historicalReleased.some((record) => record.candidateId === liemToken && record.contentDigest === liemRec.contentDigest)) {
         throw new Error('M3:menh:liem_trinh:09 released digest drifted');
     }
     const ts19Token = tokenOf('M3:menh:that_sat:19');
     const ts19Rec = evaluation.records.find((r) => r.starId === ts19Token);
-    if (!ts19Rec || ts19Rec.eligible !== false) {
+    if (!ts19Rec || ts19Rec.eligible !== false || !historicalWithheld.some((record) => record.candidateId === ts19Token)) {
         throw new Error('M3:menh:that_sat:19 must remain WITHHELD until Round-2 editorial review');
     }
     const ts19StagedInRevisions = Object.values(realInputs.revisions ?? {}).some((txt) => txt.includes(ts19Token));
@@ -148,11 +172,11 @@ export function buildAll() {
         throw new Error(`Expected 12 matrix cases with 0 Case A/B false positives; got count=${matrixResults.length}, fp=${caseABFalsePositives}`);
     }
 
-    // 6. Re-verify Final-13 Major-Star Blockers on 3455a367 (0/13 actionable without Owner rulings or human expert gates)
-    const capability = loadPublishedDomainAuthority(REPO_ROOT);
-    if (!capability) throw new Error('Failed to load published domain authority');
+    // 6. Replay the Final-13 audit under its original published authority pins.
+    const capability = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), WAVE16_AUTHORITY_BASE, WAVE16_AUTHORITY_V2_BASE);
+    if (!capability) throw new Error('Failed to load the Wave 16 published domain authority');
     const activeKeys = [...activeDecisions(capability)].sort();
-    const wave14 = readJson(WAVE14_DISPOSITION_PATH);
+    const wave14 = JSON.parse(readCheckpoint(WAVE14_DISPOSITION_PATH));
     const missingCells = wave14.priority2Remaining13Audit.cells;
     if (missingCells.length !== 13) {
         throw new Error(`Expected 13 missing cells, got ${missingCells.length}`);
@@ -183,9 +207,9 @@ export function buildAll() {
         pr931ConsumedPins: THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.pr931Artifacts,
         frozenPredecessorPins: THAT_SAT_19_ISOLATED_SUCCESSOR_PINS.frozenPredecessors,
         v3ReleaseInvarianceProof: {
-            totalCandidates: evaluation.records.length,
-            releasedUnits: releasedEval.length,
-            withheldUnits: withheldEval.length,
+            totalCandidates: historical.length,
+            releasedUnits: historicalReleased.length,
+            withheldUnits: historicalWithheld.length,
             releasedDigestDriftCount: digestDriftCount,
             liemTrinh09StarId: liemToken,
             liemTrinh09Publication: 'released',
@@ -193,7 +217,7 @@ export function buildAll() {
             thatSat19StarId: ts19Token,
             thatSat19Publication: 'withheld',
             revisions32Staged: false,
-            palaceSourceSuccessorsCount: V3_PALACE_SOURCE_SUCCESSORS.length,
+            palaceSourceSuccessorsCount: historicalPalaceSuccessors.size,
             majorReleasedCells: 155,
             majorUnreleasedCells: 13,
         },
