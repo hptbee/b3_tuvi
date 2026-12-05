@@ -3,7 +3,7 @@
 > **GOVERNANCE LOCK (`INERT` / `WITHHELD` / `AI_NO_DECISION`):**
 > - `status: "INERT"` | `publication: "WITHHELD"` | `editorialRelease: "WITHHELD"` | `registeredInV3Release: false`
 > - `interpretationAllowed: false` | `publicExposure: false` | `ownerAuthorized: false` | `releaseAuthorized: false` | `claimedReleasedDelta: 0`
-> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 0395475de4ae3dd478e49e2cfb68916f42e32e90f79abdb2ccf020766f84aa01`)
+> - **Canonical Inventory Artifact:** [`wave25-test-completeness.v1.json`](wave25-test-completeness.v1.json) (`packageSha256 = 5a8a2079e2baaa68753cbbbd5b0762b592f5f0569cbd80bcc4f8651f56f1c99b`)
 > - **Baseline `origin/main`:** `2f472925f4701402ea02f19e90ee29c369df59b5` (`2f472925`)
 
 ---
@@ -92,4 +92,4 @@ node --test backend/test/anti3Supporting150*.test.mjs backend/test/ownerDecision
 
 ## Live inventory successor
 
-The v1 package above records the canonical inventory (including `#1022`'s `anti3Wave25IntegrationCacheAndReadiness.test.mjs` / `m6m7Wave12Consistency.test.mjs` registrations, `#992`'s `m6m7LiveSuccessor.test.mjs`, and `cluster94Contracts.test.mjs`). The separately pinned [live overlay](wave25-test-completeness.live-v2.json) (`packageSha256 = d27c433aa0b11c28f8c9bf1513b134809b20439d5c3638ab0f8675d49540bc8a`) binds that canonical package with zero additional uninventoried suites (`additions: []`). The separately named `--check-live` verifier requires the entire live test tree and runner registry to match the canonical inventory plus any explicit additions, with fixture classification and serial lanes intact. Both packages remain INERT and WITHHELD.
+The v1 package above records the canonical inventory (including `#1022`'s `anti3Wave25IntegrationCacheAndReadiness.test.mjs` / `m6m7Wave12Consistency.test.mjs` registrations, `#992`'s `m6m7LiveSuccessor.test.mjs`, `cluster94Contracts.test.mjs`, and `controlledDerivedSupportingPilot.test.mjs`). The separately pinned [live overlay](wave25-test-completeness.live-v2.json) (`packageSha256 = 26c0892151ce57b965a8c48b9bec5dadc6e099805c56bb3afa1579301357a22b`) binds that canonical package with zero additional uninventoried suites (`additions: []`). The separately named `--check-live` verifier requires the entire live test tree and runner registry to match the canonical inventory plus any explicit additions, with fixture classification and serial lanes intact. Both packages remain INERT and WITHHELD.

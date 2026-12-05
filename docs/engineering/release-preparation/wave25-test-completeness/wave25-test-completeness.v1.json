@@ -23,26 +23,26 @@
   "scoring": "NONE",
   "netting": false,
   "beforeCounts": {
-    "diskBackendTestTotal": 693,
-    "diskBackendTestExecutableSuites": 622,
+    "diskBackendTestTotal": 694,
+    "diskBackendTestExecutableSuites": 623,
     "diskBackendTestHelpersAndFixtures": 71,
     "externalRunnerEntries": 3,
-    "runTestsUnit": 357,
+    "runTestsUnit": 358,
     "runTestsIntegration": 94,
     "runTestsSerial": 10,
-    "runTestsTotalRegistered": 451,
+    "runTestsTotalRegistered": 452,
     "unregisteredExecutableSuitesBefore": 174
   },
   "afterCounts": {
-    "diskBackendTestTotal": 695,
-    "diskBackendTestExecutableSuites": 624,
+    "diskBackendTestTotal": 696,
+    "diskBackendTestExecutableSuites": 625,
     "diskBackendTestHelpersAndFixtures": 71,
     "externalRunnerEntries": 3,
-    "inventoryEntriesTotal": 698,
-    "runTestsUnit": 406,
+    "inventoryEntriesTotal": 699,
+    "runTestsUnit": 407,
     "runTestsIntegration": 119,
     "runTestsSerial": 11,
-    "runTestsTotalRegistered": 525,
+    "runTestsTotalRegistered": 526,
     "newlyRegisteredUnit": 49,
     "newlyRegisteredIntegration": 25,
     "newlyRegisteredTotal": 74,
@@ -1630,6 +1630,16 @@
     {
       "repoPath": "backend/test/contradictionRegressionV2.test.mjs",
       "runnerPath": "test/contradictionRegressionV2.test.mjs",
+      "kind": "executable_test_suite",
+      "disposition": "mandatory_unit",
+      "lane": "unitTests",
+      "serial": false,
+      "newlyRegisteredInWave25": false,
+      "reason": "Previously registered in runTests.mjs mandatory lane."
+    },
+    {
+      "repoPath": "backend/test/controlledDerivedSupportingPilot.test.mjs",
+      "runnerPath": "test/controlledDerivedSupportingPilot.test.mjs",
       "kind": "executable_test_suite",
       "disposition": "mandatory_unit",
       "lane": "unitTests",
@@ -7379,5 +7389,5 @@
       "reason": "External docs/ test suite registered directly in backend/scripts/runTests.mjs."
     }
   ],
-  "packageSha256": "0395475de4ae3dd478e49e2cfb68916f42e32e90f79abdb2ccf020766f84aa01"
+  "packageSha256": "5a8a2079e2baaa68753cbbbd5b0762b592f5f0569cbd80bcc4f8651f56f1c99b"
 }
