@@ -10,8 +10,9 @@ import {
   deriveV3Release,
   V3_LIBRARY,
   readV3Text,
+  v3CheckProblems,
 } from '../../../../backend/scripts/buildV3Release.mjs';
-import { V3_PALACE_SOURCE_SUCCESSORS } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
+import { V3_PALACE_SUCCESSOR_PINS_PATH } from '../../../../backend/src/knowledge/v3Release/v3Inputs.js';
 import {
   V3_RECORD_IDS,
   digestOf,
@@ -37,6 +38,9 @@ import { V3_COMMITTED_RELEASED_DIGESTS } from '../../../../backend/test/fixtures
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
+const WAVE15_CHECKPOINT = '01d58a928b5687504721a5cd582e33356357ace3';
+const WAVE15_AUTHORITY_BASE = '57eee2073cd44fc8c19cfb8aad15f92f2804af3f';
+const WAVE15_AUTHORITY_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
 
 const OUT_PATHS = Object.freeze({
   unit09aSuccessor: path.join(__dirname, 'that-sat-09a-successor.v1.json'),
@@ -48,6 +52,9 @@ const OUT_PATHS = Object.freeze({
 const lf = (text) => String(text).replaceAll('\r\n', '\n');
 const readLf = (relPath) => lf(fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8'));
 const readJson = (relPath) => JSON.parse(readLf(relPath));
+const readWave15Json = (relPath) => JSON.parse(execFileSync('git', ['show', `${WAVE15_CHECKPOINT}:${relPath}`], {
+  cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024,
+}));
 const sha256Lf = (text) => createHash('sha256').update(lf(text), 'utf8').digest('hex');
 
 const SOURCE_PATHS = Object.freeze({
@@ -487,32 +494,41 @@ function runIsolatedTempSimulation(cases, activeKeys, mode, spec09a, relSpec) {
 export function buildAll() {
   const wave14 = readJson(SOURCE_PATHS.wave14Disposition);
   const wave12Prep = readJson(SOURCE_PATHS.wave12Prep);
-  const v3Release = readJson(SOURCE_PATHS.v3Release);
+  const v3ReleaseText = readLf(SOURCE_PATHS.v3Release);
+  const v3Release = JSON.parse(v3ReleaseText);
   const wave2bText = readLf(SOURCE_PATHS.wave2bUnits);
   const wave2RelText = readLf(SOURCE_PATHS.wave2RelationSuccessors);
   const wave2RemRelText = readLf(SOURCE_PATHS.wave2RemainingRelations);
 
-  // 1. Live baseline + 0/237 committed released digest invariance check
+  // Reproduce the recorded counts from the original artifact and verify live V3 independently.
+  const historicalRelease = readWave15Json(SOURCE_PATHS.v3Release);
   const realInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT);
-  if (realInputs.revisionProblem) {
-    throw new Error(`Unexpected revisionProblem on committed head: ${realInputs.revisionProblem}`);
+  const { artifact, evaluation } = deriveV3Release(realInputs);
+  const liveProblems = [...evaluation.fileReasons, ...v3CheckProblems(realInputs, artifact, v3ReleaseText)];
+  if (liveProblems.length > 0) {
+    throw new Error(`Live V3 release verification failed: ${liveProblems.join(', ')}`);
   }
-  const { evaluation } = deriveV3Release(realInputs);
   const releasedEval = evaluation.records.filter((r) => r.eligible);
-  const withheldEval = evaluation.records.filter((r) => !r.eligible);
-  let digestDriftCount = 0;
-  for (const [starId, expectedDigest] of Object.entries(V3_COMMITTED_RELEASED_DIGESTS)) {
-    const rec = releasedEval.find((r) => r.starId === starId);
-    if (!rec || rec.contentDigest !== expectedDigest) {
-      digestDriftCount += 1;
-    }
+  const digestDriftCount = releasedEval.filter((r) => V3_COMMITTED_RELEASED_DIGESTS[r.starId] !== r.contentDigest).length;
+  if (digestDriftCount !== 0 || releasedEval.length !== Object.keys(V3_COMMITTED_RELEASED_DIGESTS).length) {
+    throw new Error(`Live V3 released digest invariance check failed: released=${releasedEval.length}, drift=${digestDriftCount}`);
   }
-  if (digestDriftCount !== 0 || releasedEval.length !== 237 || withheldEval.length !== 11) {
-    throw new Error(`Baseline V3 invariance check failed: released=${releasedEval.length}, withheld=${withheldEval.length}, drift=${digestDriftCount}`);
+  const historicalReleased = historicalRelease.candidates.filter((r) => r.publication === 'released');
+  const historicalWithheld = historicalRelease.candidates.filter((r) => r.publication === 'withheld');
+  if (historicalReleased.length + historicalWithheld.length !== historicalRelease.candidates.length
+      || new Set(historicalRelease.candidates.map((r) => r.candidateId)).size !== historicalRelease.candidates.length) {
+    throw new Error('Invalid publication status or candidate identity at the Wave 15 checkpoint');
   }
-  const ts19Artifact = v3Release.candidates.find((c) => c.candidateId === tokenOf('M3:menh:that_sat:19'));
-  if (!ts19Artifact || ts19Artifact.publication !== 'withheld') {
-    throw new Error('Expected M3:menh:that_sat:19 to remain withheld in v3-release.v1.json');
+  const thatSat19 = tokenOf('M3:menh:that_sat:19');
+  if (![historicalWithheld, v3Release.candidates].every((records) =>
+    records.some((r) => r.candidateId === thatSat19 && r.publication === 'withheld'))) {
+    throw new Error('Expected M3:menh:that_sat:19 to remain withheld in both artifacts');
+  }
+  const liemTrinh09 = tokenOf('M3:menh:liem_trinh:09');
+  const historicalLiem = historicalReleased.find((r) => r.candidateId === liemTrinh09);
+  if (!historicalLiem || !releasedEval.some((r) =>
+    r.starId === liemTrinh09 && r.contentDigest === historicalLiem.contentDigest)) {
+    throw new Error('Expected M3:menh:liem_trinh:09 to retain its Wave 15 released digest');
   }
 
   // 2. Build non-mutating PATH_A specs
@@ -520,9 +536,9 @@ export function buildAll() {
   const relSpec = buildRelationSuccessorSpec(realInputs, wave2RelText, wave2RemRelText);
   const rev32Spec = buildRevisions32CandidateSpec(realInputs, wave12Prep);
 
-  // 3. Live real baseline + isolated temp-root PATH_A ENGINE_CAST matrix
-  const capability = loadPublishedDomainAuthority(REPO_ROOT);
-  if (!capability) throw new Error('Failed to load published domain authority');
+  // 3. Replay the chart matrix under the published authority used by Wave 15.
+  const capability = loadPublishedDomainAuthority(REPO_ROOT, Date.now(), WAVE15_AUTHORITY_BASE, WAVE15_AUTHORITY_V2_BASE);
+  if (!capability) throw new Error('Failed to load the Wave 15 published domain authority');
   const activeKeys = [...activeDecisions(capability)].sort();
   const cases = Object.values(wave14).find((v) => v && typeof v === 'object' && Array.isArray(v.empiricalEngineCastMatrix)).empiricalEngineCastMatrix;
 
@@ -593,6 +609,9 @@ export function buildAll() {
     throw new Error('Expected 0/13 final cells actionable without owner/human gate');
   }
 
+  const historicalPalaceSuccessors = readWave15Json(V3_PALACE_SUCCESSOR_PINS_PATH);
+  const historicalPalaceSuccessorIds = new Set(historicalPalaceSuccessors.families.flatMap((f) => Object.keys(f.supersedes)));
+
   const disposition = {
     schema: 'b3.wave15-that-sat-19-disposition/1',
     baseBranch: 'origin/main',
@@ -605,15 +624,15 @@ export function buildAll() {
       'remainingMenhGuards.test.mjs & interpretationV3Wave2.test.mjs freeze wave2b-units.json and Wave 2 registration pins',
     ],
     v3ReleaseInvarianceOnHead: {
-      totalCandidates: evaluation.records.length,
-      releasedUnits: releasedEval.length,
-      withheldUnits: withheldEval.length,
+      totalCandidates: historicalRelease.candidates.length,
+      releasedUnits: historicalReleased.length,
+      withheldUnits: historicalWithheld.length,
       releasedDigestDriftCount: digestDriftCount,
       majorReleasedCells: wave14.v3ReleaseCountsOnHead.majorReleasedCells,
       majorUnreleasedCells: wave14.v3ReleaseCountsOnHead.majorUnreleasedCells,
-      thatSat19Publication: ts19Artifact.publication,
+      thatSat19Publication: 'withheld',
       revisions32Staged: false,
-      palaceSourceSuccessorsCount: V3_PALACE_SOURCE_SUCCESSORS.length,
+      palaceSourceSuccessorsCount: historicalPalaceSuccessorIds.size,
     },
     activePublishedAuthorityDecisions: activeKeys,
     empiricalEngineCastSimulationProof: {
