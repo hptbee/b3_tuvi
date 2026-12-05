@@ -48,7 +48,7 @@ test('actual artifact returns only the released Tham Lang at Phuc Duc, Cu Mon at
 test('synthetic approved P2 records produce real chart-scoped source paragraphs, with no synthesized or temporal conclusion',async t=>{
  // This fixture's `now` (2026-10-27) predates the D-8a adoption (2026-11-05), so the owner capability is refused and the
  // eleven records declared under it are not authorized (INTERPRETATION_F_PUBLIC_GATEWAY.md); every other record is.
- const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,119); // 12 M3 + 10 decisions-2 + batch E/F/G/H + P2-BR/G1/G2/G3/BR1/WHB/disputed + NOD + Wave 7.6 MDC-SUPCTX/1 servedUnder records
+ const declared=JSON.parse(fixture.packet).records.filter(r=>r.editorialDefinition.servedUnder).length;assert.equal(declared,152); // 12 M3 + 10 decisions-2 + batch E/F/G/H + P2-BR/G1/G2/G3/BR1/WHB/disputed + NOD + Wave 7.6 MDC-SUPCTX/1 + 33 Wave 26 Tier-1 servedUnder records
  // Every synthetic approval is honoured except M3:menh:thien_dong:04a, whose candidate text states a rights status in sourceDisclosureVi:
  // the release policy refuses it (V3_PUBLIC_RIGHTS_WORDING). That text belongs to the Mệnh session and is not fixed here, so it is the one expected exception.
  const policyBlocked=deriveV3Release(fixture,{now}).evaluation.records.filter(r=>r.reasons.length);

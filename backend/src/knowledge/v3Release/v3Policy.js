@@ -1,7 +1,7 @@
 // Additive family base; policy/3 remains the sole publication evaluator.
 import {createAiReleaseEvaluator,REASONS} from '../stars/aiReleasePolicy.js';
 import {parseStrictJson} from '../stars/starReleaseGates.js';
-import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
+import {V3_LIBRARY_ID,V3_PACKET_SCHEMA,V3_RECORD_IDS,V3_UNIT_IDS,recordOf,equal,exact,validPublicContent,servedTexts,requiredRelationProblem,requiredPairPeerOf,splitCellSiblingsOf,tokenOf,unitIdOf,rightsWordingIn} from './v3Content.js';
 import {qaFindingsFor} from './v3Revisions.js';
 import {sectionNoticeProblem,j2_604NoticeProblem} from './sectionScopeNotices.js';
 // Versioned registry binding of the sole source definition. Editorial revisions cannot change it.
@@ -130,7 +130,9 @@ const DEFINITIONS=Object.freeze(["1e9cacedb12d34c63a2699390c4ac4ff977f9b0e451db0
  // Toàn Thư wave 3 batch C supporting contextual (loc_ton:dien_trach, W3-J2-L783; registration only, unreviewed WITHHELD).
  "44406b2c44fc36e4a134c46d88d1604c585315919b2be313b4038d2077cf77c8",
  // Wave 7.1 SUPCTX supporting contextual units (19 conflict-free J2 cells under MDC-SUPCTX/1 SUP-EX1, SUP-ZONE, SUP-SOLO).
- "a136a5a2ca8f897063bed7da91d673a94fbd6f2c9b098b0fed683c0a9e391987","1eb1236256a31c05a51920cf2b81268e3078524f13c2ec0775e26c12726dc264","8e7f00f165888441a4f6c6d27b9cfa181dff0feb72769de9f81f01bfeb6db3fe","8850a036d9a910cb06df7a6a720e13d3894cecd654dfee36244866cd4c9db007","a9e9a9e53cfa7739696c1e010a89b28c3b83d2df684f9e35fe8478006b38851f","e8ae8c2ba82a0dad79c41cbffc0168746560ce560a1627a9e0c5d6eaacc7c542","6f0954970886b44f54394d5ec0ec6a21c61d0307e76f3facf5f13d4c0a29deca","6ae6801e81859c348643ae4ca5533d5b07be7a1f562dd1b006b7f7426d251bf2","da28dbd68e508f858f01f6cb13a1b0f10035e275b8009ce8f883343ec1686756","050ceb810ad64c2c365410c258aff597b249a4f72dda23b63d184c7c10b6d218","e28a2c537d52dd5fb1477b6dee99f98cedbe39c04ca817c10e91854d8f48eca7","7409157f9785ffd86d40c3c6e6cf6961f0872d2b94127de7cc064a1791073e88","aa2503c5be7ffcccf5931d384de0a6c186e0bfbcfd45d1a7a195031cc386bc0c","8ad05767f6191483019a6d834f1e170d8dee572d8a9e073fabf3371c8ea33165","7016b42b3fe697e1f6b7f2e0ae533b0b4afefd415b2ed5b0389a69a9c359d2e9","5d4ce474f2d5fb0a0826137ac7ecb2940324040f73f2087aea14b859a67760d1","ce827852f79699cfe4e4f50fea4a62f1ce0302ea062e5f9af57958725b9ff768","0973bedb6f9683a07f7ea3a36c31e95f75f0ad55f722f791b4a12dac49a82c34","189bd65a283a790e69e3bec5f45ccb6218485a6a6338565bcfb446ce2ba6158f"]);
+ "a136a5a2ca8f897063bed7da91d673a94fbd6f2c9b098b0fed683c0a9e391987","1eb1236256a31c05a51920cf2b81268e3078524f13c2ec0775e26c12726dc264","8e7f00f165888441a4f6c6d27b9cfa181dff0feb72769de9f81f01bfeb6db3fe","8850a036d9a910cb06df7a6a720e13d3894cecd654dfee36244866cd4c9db007","a9e9a9e53cfa7739696c1e010a89b28c3b83d2df684f9e35fe8478006b38851f","e8ae8c2ba82a0dad79c41cbffc0168746560ce560a1627a9e0c5d6eaacc7c542","6f0954970886b44f54394d5ec0ec6a21c61d0307e76f3facf5f13d4c0a29deca","6ae6801e81859c348643ae4ca5533d5b07be7a1f562dd1b006b7f7426d251bf2","da28dbd68e508f858f01f6cb13a1b0f10035e275b8009ce8f883343ec1686756","050ceb810ad64c2c365410c258aff597b249a4f72dda23b63d184c7c10b6d218","e28a2c537d52dd5fb1477b6dee99f98cedbe39c04ca817c10e91854d8f48eca7","7409157f9785ffd86d40c3c6e6cf6961f0872d2b94127de7cc064a1791073e88","aa2503c5be7ffcccf5931d384de0a6c186e0bfbcfd45d1a7a195031cc386bc0c","8ad05767f6191483019a6d834f1e170d8dee572d8a9e073fabf3371c8ea33165","7016b42b3fe697e1f6b7f2e0ae533b0b4afefd415b2ed5b0389a69a9c359d2e9","5d4ce474f2d5fb0a0826137ac7ecb2940324040f73f2087aea14b859a67760d1","ce827852f79699cfe4e4f50fea4a62f1ce0302ea062e5f9af57958725b9ff768","0973bedb6f9683a07f7ea3a36c31e95f75f0ad55f722f791b4a12dac49a82c34","189bd65a283a790e69e3bec5f45ccb6218485a6a6338565bcfb446ce2ba6158f",
+ // Wave 26 Tier-1 supporting contextual units (33 atomic units / 24 pure-J2 cells under MDC-SUPBR/1, MDC-SUPCTX/1, MDC-SUPGRP/1, MDC-SUPSET/1).
+ "22e4d8c7a6060ede27369a85cb0e1305f5d289a02b6559ca6bdf7eccd12e9602","def3d23aaa03256b522852deede81ff3a1890cab98a04b478af75af2ff1b6255","fc7ac9ef7c0a8896e33de59a137e63a55db1c644bfb4ef30af8d4d416795d15e","7e65c0b83a0321d831b8915bee28597d2b9f70cf3eeab75116dedfb2bfd0afb6","4721491b469f2afc6903cdabc3cc1e0a094f2b1d680b9b46833ce4f5345c45fc","33c6d001fb0a9f125054b221482e805e3139bab6b6388e1d086145f73ba233d5","694db824d1a78708e72a04fe0bc963eda407097f0e06c494a0d2e1d935f29ac3","3af74ead6d99001b27d6d587b224a0f2d41f3772890f6e3e8c9e7c6d1cab8bb9","7b8e662beead0b0fa01c90985b57e138121bb14027eddf13b3346f079825df6c","132459e40c69cc3dacf6a6e528238c34cb8b0de1f204865f04b73ea31b2a422f","275c50b81a63494405ceda4bca17c914e96b793e4d4732931e415c61ee13a12b","46ade86929cf4390d231f47e0d36bee7ccd371735dbf8e8f20bcfb14636e1308","5b82cd9a050568b30eb482e76d78f9983a4f0bc456e0fb6ea4b86c91ee42ac7b","a5544acfd97b2ea7e22fa26ac42d6f4cff69b0916362975060800dd71157863f","066e36d953c9d3aea705a3b365e58f08c7fcd96ac49b36acb6150227f6a82b13","77d2ac995656d8b40b56dfffbe003920a3f72f7885d8ac16adc3380ff1b55708","89a6be78f4397609af41488b969dbecacad3363f3fe210f648d68c3fa8ffc80f","975d08f0ba2c404b07723b949590892bb0bbb3b8c6dad929136cb623f5567a04","7d34b0ffed6844101373f60bee19bfc145c247904656d878f2462432010d5ee7","0f10d9fce7a2d55b32010016f804565e085a091565ac52f0441f9232c466f548","5e2867014f9f92578a5cf8b4ccb13c73a5014d6a77439a0ddc76fda394d05569","7c98b8b5c760153131d3b9689ae6d60e1041a5018fd9aff8e6f9143c6195d591","055d7f921bc31b02c4bc7e84c6f6a0ce2497d2999fbaaecc510270912e1942ee","d76fbd05204062ce37a14905dfa88101a56e98782d3bb9ac8b357da069ed6f1e","293a45d395c4fdb20d92ae20a1f5269534a57f8dad55468d66ff9be081eb5a2b","fdb6f73a7bb81a6ca577dde15f35ee39430f428b6d6982e09680a1a73a27d732","aa2ff3e0709d16aab645a8de9ac5100da1c3070b8a14c6db91bcafb70ebe13ef","74f44be0f0c745b9c7ddffca9929e688928501e82de872e71dbbf07512d4ca63","c59575a130e37e39e7a2b4314a21abd4c2ed0582f4a0919d7e760b79cb99a57f","8f68e761338aed0a54859124d24b88cea707ebfdc64af5becb692bd57cc454ea","1cc95e7093ce1195568d48f135ace88a0b90c46a150c14d1ff6722344a7516c3","860934b16e01912483028019c8eead00deccbc7455a16aaa7cf4e29790953915","ab7873f70c363b12ce0637e1ebcd48c3e3c93d428f504da1d3550be021cf3a4d"]);
 export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS,
  readPacket(source){
   if(source==null)return {reason:REASONS.PACKET_MISSING};
@@ -159,6 +161,7 @@ export const v3Base=Object.freeze({libraryId:V3_LIBRARY_ID,starIds:V3_RECORD_IDS
 });
 const baseEvaluator=createAiReleaseEvaluator({base:v3Base,servedTexts});
 export const PAIR_PEER_NOT_RELEASED='QUAN_LOC_PAIR_PEER_NOT_RELEASED';
+export const SPLIT_SIBLING_NOT_RELEASED='TIER1_SPLIT_SIBLING_NOT_RELEASED';
 export const RIGHTS_WORDING_SERVED='V3_PUBLIC_RIGHTS_WORDING';
 export const QA_FINDING_OPEN='V3_QA_FINDING_OPEN';
 /**
@@ -177,9 +180,12 @@ function evaluate(args){
  const byId=new Map(held.map(r=>[r.starId,r]));
  const records=held.map(r=>{
   if(!r.eligible)return r;
-  const peerUnit=requiredPairPeerOf(unitIdOf(r.starId));if(!peerUnit)return r;
-  const peer=byId.get(tokenOf(peerUnit));
-  return peer?.eligible?r:{...r,eligible:false,reasons:[...r.reasons,PAIR_PEER_NOT_RELEASED]};
+  const uId=unitIdOf(r.starId);
+  const peerUnit=requiredPairPeerOf(uId);
+  if(peerUnit&&!byId.get(tokenOf(peerUnit))?.eligible)return {...r,eligible:false,reasons:[...r.reasons,PAIR_PEER_NOT_RELEASED]};
+  const siblings=splitCellSiblingsOf(uId);
+  if(siblings&&siblings.some(s=>s!==uId&&!byId.get(tokenOf(s))?.eligible))return {...r,eligible:false,reasons:[...r.reasons,SPLIT_SIBLING_NOT_RELEASED]};
+  return r;
  });
  return {...out,records,eligibleStarIds:records.filter(r=>r.eligible).map(r=>r.starId),eligibleRecordKeys:records.filter(r=>r.eligible).map(r=>r.recordKey)};
 }

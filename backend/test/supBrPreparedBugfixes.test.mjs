@@ -10,7 +10,7 @@ import { normalizedChartCastOf } from '../src/routes/contextualRoutes.js';
 import { evaluateSupportingPendingUnit } from '../src/knowledge/semantics/domainContracts/supportingPendingEval.js';
 import { evaluateSupBrLeaf, loadSupportingBrightnessProfile } from '../src/knowledge/semantics/domainContracts/supBr.js';
 import { DK } from '../src/knowledge/semantics/domainContracts/contracts.js';
-import { tokenOf } from '../src/knowledge/v3Release/v3Content.js';
+import { SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, tokenOf } from '../src/knowledge/v3Release/v3Content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -42,10 +42,11 @@ function collectBrightnessLeaves(node, out = []) {
   return out;
 }
 
-test('SUPBR prepared cohorts stay unregistered, closed when missing DK.SUP_BR, active under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
+test('SUPBR prepared cohorts stay unreleased (WITHHELD-only if Tier-1 W26 registered), closed when missing DK.SUP_BR, active under live AUTHORITY_V2, and clean of Han/internal codes in editorial', () => {
   const supbr = readJson('docs/engineering/release-preparation/supporting-toan-thu-wave3-supbr-prepared/supbr-prepared-cohorts.json');
   const v3Release = readJson('backend/src/knowledge/v3Release/v3-release.v1.json');
-  const registeredIds = new Set((v3Release.candidates || []).map((c) => c.candidateId));
+  const candidateById = new Map((v3Release.candidates || []).map((c) => [c.candidateId, c]));
+  const tier1W26Set = new Set(SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS);
 
   assert.equal(supbr.registeredInV3Release, false);
   assert.equal(supbr.count, 7);
@@ -61,7 +62,12 @@ test('SUPBR prepared cohorts stay unregistered, closed when missing DK.SUP_BR, a
 
   for (const c of supbr.cohorts) {
     assert.equal(c.registrationStatus, 'NOT_REGISTERED');
-    assert.equal(registeredIds.has(tokenOf(c.unitId)), false, `${c.unitId} must not be registered`);
+    const cand = candidateById.get(tokenOf(c.unitId));
+    if (tier1W26Set.has(c.unitId)) {
+      assert.equal(cand?.publication, 'withheld', `${c.unitId} Tier-1 registration must stay withheld`);
+    } else {
+      assert.equal(cand, undefined, `${c.unitId} must not be registered`);
+    }
     assert.ok(Array.isArray(c.editorial?.paragraphs) && c.editorial.paragraphs.length > 0);
     for (const p of c.editorial.paragraphs) {
       assert.equal(HAN_RE.test(p), false, `${c.unitId} paragraphs must have no Han chars`);

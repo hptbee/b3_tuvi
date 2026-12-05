@@ -281,7 +281,7 @@ test('full 237/237 released V3 units serve on real ENGINE_CAST charts (234 serve
     assert.equal(defaultV3Release.warm(), true);
     assert.equal(defaultV3Release.releasedCount(), 237);
     assert.equal(releasedCandidates.length, 237);
-    assert.equal(withheldCandidates.length, 11);
+    assert.equal(withheldCandidates.length, 44);
 
     const withheldUnitIds = new Set(withheldCandidates.map((c) => unitIdOf(c.candidateId)));
     const expectedHeldSet = new Set(EXPECTED_HELD_UNITS);

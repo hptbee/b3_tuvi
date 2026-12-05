@@ -279,7 +279,7 @@ function readRepoJson(relPath) {
     const liveJson = JSON.parse(liveRaw);
     assertCondition(
       Array.isArray(liveJson.candidates)
-        && liveJson.candidates.length === 248
+        && liveJson.candidates.length === 281
         && liveJson.candidates.filter((c) => c.publication === 'released').length === 237,
       'Live v3-release.v1.json baseline count drift',
     );

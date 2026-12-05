@@ -16,6 +16,7 @@ import { canonicalJson, RELEASE_POLICY } from '../../../../backend/src/knowledge
 import { readV3Inputs, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import {
   EDITORIAL_FIELDS,
+  SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS,
   digestOf,
   exact,
   recordOf,
@@ -447,11 +448,13 @@ export function verifyWave24Editorial75Remediation() {
   const simMain = trineFindingsWith(simulatedAll, [], mainTrineDisclosureOf);
   const simPr968 = trineFindingsWith(simulatedAll, [], pr968TrineDisclosureOf);
   const baseSet = new Set(baseline.unitIds);
+  const tier1W26Set = new Set(SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS);
   const simBaselineRemainingMain = simMain.offenders.filter((u) => baseSet.has(u));
   const simBaselineRemainingPr968 = simPr968.offenders.filter((u) => baseSet.has(u));
+  const simNonTier1MainNewOffenders = simMain.newOffenders.filter((u) => !tier1W26Set.has(u));
 
   assertCondition(simBaselineRemainingMain.length === 0 && simBaselineRemainingPr968.length === 0, 'Simulated baseline offenders did not drop to 0');
-  assertCondition(simMain.hard.length === 2 && simMain.newOffenders.length === 23, `Non-baseline main counts changed unexpectedly: ${simMain.hard.length}/${simMain.newOffenders.length}`);
+  assertCondition(simMain.hard.length === 2 && simNonTier1MainNewOffenders.length === 23, `Non-baseline main counts changed unexpectedly: ${simMain.hard.length}/${simNonTier1MainNewOffenders.length}`);
   assertCondition(simPr968.hard.length === 0 && simPr968.newOffenders.length === 0, `Non-baseline PR #968 counts changed unexpectedly: ${simPr968.hard.length}/${simPr968.newOffenders.length}`);
 
   const witnessCohortsSeen = new Set();

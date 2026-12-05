@@ -29,6 +29,11 @@ const snapshot = value => snapshotData(value, { nodes: 65536, depth: 48, keys: 1
 const fault = (path, code) => ({ path, code });
 const key = (side, path) => `${side}:${path}`;
 const metadata = new Set(['origin', 'originRef', 'ruleCode', 'evidence', 'conventions', 'withinConventions']);
+const DOMAIN_CONTRACT_PENDING_OPS = new Set([
+    'supset_ji', 'supset_sisha', 'supset_sha',
+    'supgrp_cohost',
+    'supctx_solo', 'supctx_zone_tail', 'supctx_xiangsheng',
+]);
 function structural(node) {
     if (node === null) return null;
     return Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)).map(([k, v]) => [k,
@@ -144,6 +149,12 @@ function runTree(tree, side, chart, { overrides = new Map(), constants = false, 
             row.dependency = dependency; row.operandIdentity = dependency.originalOperand;
             discloseUnresolved(row, { operand: node.op, reasonCode: 'TU_HOA_BINDING_UNRESOLVED',
                 blocker: 'TU_HOA_BINDING_UNRESOLVED', additionalReasons: [] });
+        }
+        else if (DOMAIN_CONTRACT_PENDING_OPS.has(node.op)) {
+            status = U;
+            row.operandIdentity = Object.fromEntries(Object.entries(node).filter(([k]) => !metadata.has(k)));
+            discloseUnresolved(row, { operand: node.op, reasonCode: 'P2_DECISION_PENDING',
+                blocker: 'P2_DECISION_PENDING', additionalReasons: [] });
         }
         else {
             let expression = expressions.get(node);

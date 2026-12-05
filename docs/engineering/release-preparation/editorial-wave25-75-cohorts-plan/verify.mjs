@@ -216,7 +216,7 @@ export function verifyWave25Baseline75CohortsPlan() {
   assertCondition(w23.packageSha256 === doc.upstreamConsumption.wave23PackageSha256, '#991 packageSha256 mismatch');
   assertCondition(sha256Lf(histArtRaw) === doc.upstreamConsumption.v3ReleaseArtifactSha256, 'historical v3-release sha256 mismatch');
   assertCondition(
-    sha256Lf(artRaw) === 'd5488e8815143350df1ba66727da3d55f0dc73bade3a3c66d16d1b8d23fd685e',
+    sha256Lf(artRaw) === '95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b',
     'live v3-release sha256 mismatch',
   );
   assertCondition(sha256Lf(baseRaw) === doc.upstreamConsumption.v3TrineDisclosureBaselineSha256, 'baseline sha256 mismatch');

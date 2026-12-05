@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { profileContentSha256, validateBrightnessProfile } from '../brightnessProfiles.js';
 import { DK, SUPBR_PROFILE_PIN, SUPPORTING_REACHABLE_DECISION_KEYS } from './contracts.js';
+import { isJ2BoundUnit } from './d1Brightness.js';
 
 export const SUPBR_CONTRACT = 'MDC-SUPBR/1';
 export const SUPBR_CONTRACT_STARS = Object.freeze(['van_khuc', 'kinh_duong', 'da_la']);
@@ -70,6 +71,7 @@ export function supBrProfilePinProblem(profile) {
 /** True only when a unit explicitly binds to TOAN_THU_J2 / J2. */
 export function isSupBrJ2BoundUnit(unit) {
     if (!unit || typeof unit !== 'object') return false;
+    if (isJ2BoundUnit(unit)) return true;
     const source = unit.source ?? unit.locator?.source ?? unit.binding?.clauseSource ?? null;
     if (source === 'J2' || source === 'TOAN_THU_J2' || source === 'SUPPORTING_TOAN_THU') return true;
     const sources = unit.binding?.sources;
