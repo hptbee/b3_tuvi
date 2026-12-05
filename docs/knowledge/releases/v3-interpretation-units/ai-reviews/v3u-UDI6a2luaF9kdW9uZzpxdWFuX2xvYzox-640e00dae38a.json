@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+  "reviewedDigest": "640e00dae38a18ae2526298eda6cbf29633b5d3a5b7332defef0e3213905216d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:03:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] translates J2:760 同吉星權貴 as 'đồng cung với cát tinh thì quyền quý', narrowing bare 同 ('đồng / đi cùng') to same-palace co-presence ('đồng cung') in direct contradiction with cautionVi ('Động từ “đồng” trong “đồng cát tinh quyền quý” chưa được sách gốc xác định rõ phạm vi đồng cung hay hội chiếu') and MDC-SUPCTX/1. Fix: replace 'đồng cung với cát tinh thì quyền quý' in paragraphs[0] with 'đi cùng cát tinh thì quyền quý' (or 'đồng cát tinh thì quyền quý').",
+          "locator": "publicContent.paragraphs[0]; publicContent.cautionVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "conditionVi ('Vế “đồng cát tinh” hiện giữ trạng thái chưa xác định phạm vi động từ') and cautionVi ('nên vế phụ này giữ chưa xác định') imply that the unit evaluates an UNRESOLVED guard for 同吉星權貴 at runtime, whereas definition.condition encodes ONLY star_present(quan_loc, kinh_duong) and brightness(kinh_duong, quan_loc) in {'入廟', '陷地'} (with definition.exclusion = null), returning MATCH at Thìn, Tuất, Sửu, Mùi and Tí, Ngọ, Mão, Dậu regardless of whether cát tinh are present. Fix: state explicitly in conditionVi/exclusionVi/cautionVi (matching canonical approved units such as P2:huu_bat:tu_tuc:1) that the auxiliary clause 'đi cùng cát tinh thì quyền quý' is NOT encoded as an automatic runtime condition and is cited alongside the base reading for classical reference.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity across nhập miếu ('rất lợi võ chức', 'quyền quý') and hãm địa ('bình thường, chỉ là hư danh mà thôi') is preserved faithfully without softening.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is clear, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "conditionVi, cautionVi, and sourceDisclosureVi disclose only the verb-scope ambiguity of 同 ('đồng cung hay hội chiếu') while omitting that the 吉星 ('tập cát tinh') star set itself in J2:760 同吉星權貴 is unenumerated in the source and undecided under MDC-SUPCTX/1 (one of the primary reasons the limb is left unencoded). Fix: explicitly disclose both the unenumerated 'tập cát tinh' and the undecided scope of 'đồng' in cautionVi/exclusionVi.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the career/status reading as traditional classical guidance rather than a deterministic personal prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Quan Lộc, Kình Dương, J2:760 and J2:454), citation hashes match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on source_fidelity, conditional_applicability, and disputes_and_gaps. paragraphs[0] narrows J2:760 同吉星權貴 to 'đồng cung với cát tinh' while cautionVi says the scope of 'đồng' is undecided; conditionVi and cautionVi misleadingly describe the unencoded 同吉星權貴 limb as 'giữ trạng thái chưa xác định' instead of stating it is unencoded in definition.condition and shown alongside for reference; and cautionVi omits disclosing that the 'tập cát tinh' set itself is unenumerated.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 9a796fc8-ffe4-4e71-8756-7e8cec28974c, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox.json at digest 640e00dae38a18ae2526298eda6cbf29633b5d3a5b7332defef0e3213905216d against derived-juan2.txt (J2:454, J2:760), MDC-SUPBR/1, MDC-SUPCTX/1, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

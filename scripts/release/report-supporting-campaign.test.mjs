@@ -11,7 +11,7 @@ const mutate = change => {const copy = structuredClone(input); change(copy); ret
 // (supporting-pha-toai-context-2), on approvals of the successor digest only; Kiep Sat x2 (#641); the two Toan Thu Phu Mau units on
 // the wave-3 reviews (873b85e1). Da La Tat Ach :1 is canonical but withheld on its recorded rejection (AI_REJECTED).
 // The inventory reads publication from the committed V3 artifact; these expectations name the committed release state.
-const RELEASED_CONTEXTUAL = ["P2:da_la:phu_mau:1","P2:da_la:quan_loc:1","P2:da_la:tat_ach:1","P2:hoa_tinh:phuc_duc:1","P2:linh_tinh:phu_mau:1","P2:dia_kiep:menh:2","P2:thien_khong:menh:1","P2:thai_tue:menh:1","P2:loc_ton:phu_mau:1","P2:loc_ton:phuc_duc:1","P2:loc_ton:dien_trach:2","P2:loc_ton:thien_di:1","P2:tuong_quan:menh:1","P2:van_xuong:thien_di:1","P2:van_xuong:tat_ach:1","P2:van_khuc:thien_di:1","P2:ta_phu:phu_mau:1","P2:ta_phu:dien_trach:1","P2:ta_phu:thien_di:1","P2:ta_phu:tat_ach:1","P2:ta_phu:huynh_de:1","P2:huu_bat:phu_mau:1","P2:huu_bat:phuc_duc:1","P2:huu_bat:thien_di:1","P2:huu_bat:tat_ach:1","P2:huu_bat:tu_tuc:1","P2:huu_bat:huynh_de:1","P2:giai_than:dien_trach:1","P2:giai_than:tai_bach:1","P2:luu_ha:menh:1","P2:luu_ha:menh:2","P2:kiep_sat:menh:1","P2:kiep_sat:tat_ach:1","P2:pha_toai:menh:1"];
+import { SUPPORTING_CONTEXTUAL_RELEASED_UNIT_IDS as RELEASED_CONTEXTUAL } from '../../backend/test/fixtures/supportingContextualRelease.mjs';
 const releasedIn = (star, palace) => RELEASED_CONTEXTUAL.filter(id => id.startsWith(`P2:${star}:${palace}:`));
 
 test('current 79-identity and 948-cell census is deterministic and preserves general/contextual separation', () => {

@@ -137,8 +137,9 @@ test('Tier-1 W26 pins, /3 compilation, LF integrity, cohort verification, and 33
     assert.equal(IDS.includes(excluded), false, `${excluded} is in w7, not tier1-w26`);
   }
 
-  // All 33 derived records verify against COHORT_REL and stay WITHHELD with AI_NO_DECISION in committed artifact
+  // All 33 derived base records verify against COHORT_REL + CONTENT_DIGESTS and are RELEASED via REVISIONS-34..35 + gemini-4-carbon-high
   const derived = deriveSupportingToanThuTier1W26Records(read);
+  const derivedByStar = new Map(derived.map((r) => [r.starId, r]));
   assert.equal(derived.length, 33);
   for (const c of cohortDoc.candidates) {
     const u = unitsDoc.units.find((x) => x.unitId === c.unitId);
@@ -149,14 +150,20 @@ test('Tier-1 W26 pins, /3 compilation, LF integrity, cohort verification, and 33
   assert.equal(artifact.candidates.length, V3_RECORD_IDS.length);
   for (const unitId of IDS) {
     const tok = tokenOf(unitId);
+    const baseRec = derivedByStar.get(tok);
     const rec = packet.records.find((r) => r.starId === tok);
-    assert.ok(rec, unitId);
-    assert.equal(rec.contentDigest, CONTENT_DIGESTS[unitId], unitId);
+    assert.ok(baseRec && rec, unitId);
+    assert.equal(baseRec.contentDigest, CONTENT_DIGESTS[unitId], unitId);
     assert.equal(validPublicContent(rec.publicContent, unitId), true, unitId);
     assert.equal(rightsWordingIn(rec.publicContent), false, unitId);
-    assert.equal(ledger.entries.some((e) => e.starId === tok && e.aiVerification.length > 0), false, `${unitId} unreviewed`);
+    const entry = ledger.entries.find((e) => e.starId === tok);
+    const latest = entry?.aiVerification?.at(-1);
+    assert.equal(latest?.decision, 'approved', `${unitId} latest ledger decision approved`);
+    assert.equal(latest?.model, 'gemini-4-carbon-high', `${unitId} carbon-high provenance`);
+    assert.equal(latest?.reviewedDigest, rec.contentDigest, `${unitId} digest-bound approval`);
     const cand = artifact.candidates.find((c) => c.candidateId === tok);
-    assert.deepEqual(cand, { candidateId: tok, publication: 'withheld' }, unitId);
+    assert.equal(cand?.publication, 'released', unitId);
+    assert.equal(cand?.contentDigest, rec.contentDigest, unitId);
   }
 });
 
@@ -259,32 +266,40 @@ test('Live AUTHORITY_V2 3-valued runtime executor parity across all 33 units & H
   }
   assert.ok(controlCount >= 100, `verified ${controlCount} controls across 33 Tier-1 units`);
 
-  // HTTP /api/released-interpretations/v3 must NEVER serve any of the 33 WITHHELD Tier-1 units
+  // HTTP /api/released-interpretations/v3 SERVES all RELEASED Tier-1 units on positive MATCH controls with attribution & zero WITHHELD loc_ton:1 leak
   const app = createApp({ v3Release: defaultV3Release, publicRateLimit: { limit: 1000 } });
   const server = app.listen(0, '127.0.0.1');
   await new Promise((resolve, reject) => { server.once('listening', resolve); server.once('error', reject); });
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const url = `http://127.0.0.1:${server.address().port}`;
 
-  const heldSnippets = IDS.map((unitId) => {
-    const rec = packet.records.find((r) => r.starId === tokenOf(unitId));
-    return { unitId, paragraph: rec.publicContent.paragraphs[0] };
-  });
+  const heldLocTon1Rec = packet.records.find((r) => r.starId === tokenOf('P2:loc_ton:dien_trach:1'));
+  const heldLocTon1Para = heldLocTon1Rec.publicContent.paragraphs[0];
 
-  // Query sample MATCH inputs for Tier-1 cells; none of the 33 WITHHELD Tier-1 paragraphs may appear
   for (const unitId of IDS) {
     const { controls } = DATA_BY_UNIT.get(unitId);
     const pos = controls.find((c) => c.expected === 'MATCH') ?? controls[0];
     const cell = CELLS[unitId];
+    const cand = artifact.candidates.find((c) => c.candidateId === tokenOf(unitId));
     const res = await fetch(`${url}/api/released-interpretations/v3?approved=1&includeDraft=1&source=1`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ input: { ...pos.input, name: 'SENTINEL' }, selection: { starId: cell.starId, palaceId: cell.palace } }),
+      body: JSON.stringify({ input: { ...pos.input, name: 'PRIVATE_BIRTH_SENTINEL' }, selection: { starId: cell.starId, palaceId: cell.palace } }),
     });
     assert.equal(res.status, 200);
+    assert.equal(res.headers.get('cache-control'), 'no-store');
     const text = await res.text();
-    for (const h of heldSnippets) {
-      assert.equal(text.includes(h.paragraph), false, `WITHHELD ${h.unitId} must never leak via HTTP`);
+    assert.equal(text.includes('PRIVATE_BIRTH_SENTINEL'), false, `${unitId} must not leak input name`);
+    assert.equal(text.includes(heldLocTon1Para), false, 'WITHHELD P2:loc_ton:dien_trach:1 must never leak via HTTP');
+    const body = JSON.parse(text);
+    if (pos.expected === 'MATCH') {
+      assert.equal(body.availability, 'released', `${unitId} positive MATCH control must serve`);
+      assert.equal(
+        body.interpretations.some((i) => i.paragraphs[0] === cand.publicContent.paragraphs[0]),
+        true,
+        `${unitId} positive MATCH control must include its released paragraph`,
+      );
+      assert.equal(body.interpretations.every((i) => Boolean(i.attributionVi && i.sourceDisclosureVi)), true, `${unitId} source attribution`);
     }
   }
 });

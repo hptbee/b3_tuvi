@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox",
+  "reviewedDigest": "102177cf885559d604b322ad812a8580710f74a2b4c94ad886897441267446bf",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] faithfully paraphrases J2:759 (祿存會吉文武皆良，財官雙美，子孫爵秩，諸宮為美。), with SHA-256 9c78b0d67d8e01a06b956f7dd8fa088370aaa9f2edad0d095cd7eb7f323567d6 matching derived-juan2.txt. Minor note: J2:759 子孫爵秩 denotes noble titles and official rank/emolument grades (“tước trật”), which paragraphs[0] renders slightly loosely as “tước lộc” while sourceExplanationVi glosses “Tước trật”; consider aligning paragraphs[0] to “con cháu có tước trật” during revision.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPSET/1#SUP-JI (evalSupSetMatch kind=\"ji\", hostStarId=\"loc_ton\", verb=\"hoi\"), when Lộc Tồn sits in Quan Lộc without any of the seven core JI-B' stars (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) at bản cung, co-presence of any wider-arm auspicious star (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; Lộc Tồn itself is self-excluded) in Quan Lộc evaluates to UNRESOLVED (JI_WIDER_ARM_UNRESOLVED) rather than DOES_NOT_APPLY. publicContent.conditionVi only discloses the HOI_OUTSIDE_HOST UNRESOLVED case (tam hợp or đối diện) and omits the host-palace wider-arm UNRESOLVED condition. Text fix for conditionVi: append “; nếu tại cung Quan Lộc chưa có bảy cát tinh phụ nêu trên nhưng có Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm đồng cung thì cũng giữ trạng thái chưa xác định.”",
+          "locator": "publicContent.conditionVi; definition.condition.items[1]"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) preserves all four positive limbs of J2:759 without amplification or omission.",
+          "locator": "publicContent.polarity; publicContent.paragraphs[0]"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, or control characters; minor lexical mismatch between “tước lộc” in paragraphs[0] and “Tước trật” in sourceExplanationVi.",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "MDC-SUPSET/1#SUP-JI S1 requires disclosing the unresolved wider 吉 arm (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm after self-excluding host Lộc Tồn), yet publicContent.cautionVi mentions only the seven-star supporting set and host-palace scope, omitting both the wider-arm UNRESOLVED rule at bản cung and the MDC-SUPCTX/1#SUP-ZONE convention that bare “hội” only matches deterministically at bản cung while leaving tam phương tứ chính presence outside bản cung UNRESOLVED. Text fix for cautionVi: “Sách gốc không kể tên các cát tinh và không nói rõ hội ở cùng cung hay tam phương tứ chính; theo quy ước đã thông qua của dự án, chỉ kết luận áp dụng khi có ít nhất một trong bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; Lộc Tồn không tự tính cho mình) ngay tại bản cung, đồng thời giữ trạng thái chưa xác định nếu các sao này chỉ ở tam hợp hoặc đối diện, hoặc nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương hay Thái Âm. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.”",
+          "locator": "publicContent.cautionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Statements are attributed to Toàn Thư and framed as traditional classical readings in cautionVi, with zero personal, medical, mortality, or fertility predictions.",
+          "locator": "publicContent.paragraphs; publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 cung Quan Lộc (J2:759 and context J2:737-764 verified), zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:loc_ton:quan_loc:1 at digest 102177cf8855 faithfully paraphrases J2:759 and preserves favourable polarity, hygiene, and provenance, but conditionVi and cautionVi omit the mandatory MDC-SUPSET/1#SUP-JI wider-arm UNRESOLVED disclosure (co-presence of Tử Vi, Thiên Phủ, Thái Dương, or Thái Âm in Quan Lộc when the seven core JI-B' stars are absent evaluates to UNRESOLVED rather than DOES_NOT_APPLY) and leave the SUP-ZONE three-way “hội” convention incomplete in cautionVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox.json at digest 102177cf885559d604b322ad812a8580710f74a2b4c94ad886897441267446bf under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

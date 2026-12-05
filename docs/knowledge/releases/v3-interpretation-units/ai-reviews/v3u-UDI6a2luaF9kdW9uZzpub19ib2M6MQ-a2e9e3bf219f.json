@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+  "reviewedDigest": "a2e9e3bf219f1111c938a7a62b7efd97da8f3c7c7762825426078c4873812bbc",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:50Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Trong sourceExplanationVi, cụm 'người dưới quyền hoặc bạn bè phản chủ' ghép 'bạn bè' với 'phản chủ' hơi lỏng về kết hợp từ cổ văn (vì 'chủ' vốn đối ứng với nô bộc/kẻ dưới quyền), nhưng paragraphs[0] vẫn giữ nguyên thuật ngữ 'phản chủ, chiêu oán, không đắc lực' chuẩn xác.",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-2 independent review: fabricated 'ở thế hãm địa' in paragraphs[0] and softening 'dễ' in detailVi were removed. Public prose faithfully renders unpunctuated J2:732 (擎羊背主招怨不得力，有也不長久入廟晚年方可招), neutrally discloses the clause-boundary interpretation across nhập miếu (Thìn/Tuất/Sửu/Mùi) vs hãm địa (Tí/Ngọ/Mão/Dậu) with Dần/Tị/Thân/Hợi unreachable UNRESOLVED matching definition.condition, and keeps provenance/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent read-only editorial review in Antigravity subagent session 3f1862d1-6467-44df-99bd-101693f9d581 (caller 156231b0-87e4-433a-97d2-cdc681cdc3b3, requested 2026-12-05T09:22:25Z) for unit P2:kinh_duong:no_boc:1 (v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ) at digest a2e9e3bf219f1111c938a7a62b7efd97da8f3c7c7762825426078c4873812bbc.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

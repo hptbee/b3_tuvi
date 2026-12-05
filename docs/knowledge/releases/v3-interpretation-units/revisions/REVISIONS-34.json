@@ -1,0 +1,3269 @@
+{
+  "schema": "b3.v3-editorial-revisions/1",
+  "libraryId": "v3-interpretation-units",
+  "policy": "b3-release-policy/3",
+  "revisions": [
+    {
+      "starId": "v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox",
+      "baseDigest": "548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-102"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn tọa thủ ở cung Thiên Di chủ ra ngoài cơm áo, bổng lộc được như ý.",
+          "Sách ghi thêm rằng khi hội Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì khi giao thiệp với người ngoài nhiều điều không vừa ý."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ ngay tại cung Thiên Di.",
+        "exclusionVi": "Khi cung Thiên Di có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền thuận lợi (ra ngoài cơm áo, bổng lộc được như ý) bị loại trừ theo quy ước loại trừ vế đuôi đã thông qua của dự án; vế bất lợi trong câu nguồn (giao thiệp với người ngoài nhiều điều không vừa ý) được nêu kèm nguyên ý và hiện chưa có mục luận tự động riêng. Khi một hoặc nhiều trong sáu sát tinh này chỉ xuất hiện ở cung đối diện hoặc hai cung tam hợp của cung Thiên Di mà không có tại bản cung thì kết quả giữ trạng thái chưa xác định theo quy ước vùng đã thông qua.",
+        "cautionVi": "Theo quy ước đã thông qua của dự án cho câu sao phụ đơn lẻ trong quyển 2, vế đuôi bất lợi hội sáu sát tinh loại trừ vế nền khi sát tinh có mặt ngay tại bản cung (vẫn còn cách đọc giữ vế đuôi tách riêng, không tự động loại trừ vế nền); vì chữ “hội” trong câu nguồn không ghi rõ vùng nên trường hợp sát tinh chỉ nằm ở cung đối diện hoặc hai cung tam hợp (ngoài bản cung) được giữ trạng thái chưa xác định giữa cách hiểu chỉ xét bản cung và cách hiểu tính rộng cả tam phương tứ chính. Đây là lời sách cổ theo Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về tài lộc hay quan hệ giao tế của một người cụ thể.",
+        "detailVi": "“Y lộc toại tâm” chỉ cơm áo, bổng lộc được toại nguyện, vừa lòng; vế bất lợi “dữ nhân đa bất túc ý” chỉ sự không vừa ý trong quan hệ với người ngoài.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Thiên Di; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Thiên Di trong quyển 2; giữ đủ mọi vế của câu, cả vế thuận về y lộc lẫn vế bất lợi khi hội sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "bb5ff25dab31585a683c5024b1e168331be7eaadcd7c0fbf5ac5acd551257b5c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "abd8043b82846f8b589eea59b7661205cd27789772b612874faf51f08fd42a92",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "c7cf0e4cc4a8d1adb02e1df3f039a992d8a6d9a7f095bc3e464b8cf416bf1397",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e2f2e516fdf34a52f422f2e70c7a2e85f8766348c20b2392a6cd2748124500e6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3de118062bf5d78963e438d6e08b4214ef5e9ea3ac29057bec0f06ad601f7c3d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2c89c2899c97030511f9ec948b834e5e5037970b9375885e09836b0e65bbfaaf",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "9d6df5db623595998d338b0fe924dc887d75f8e30fdf5b0f6d8f621b2193e669",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e9131785422b12686a355ee6aef0bba93ee9c2e13d8120545d9b8cb4086f07b0",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-B",
+            "SUPCTX-W7-UNITS",
+            "TT3-LOC_TON-THIEN_DI-CLAUSE",
+            "TT3-LOC_TON-THIEN_DI-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-102 (W25-D-01): separate malefic exclusion out of conditionVi so it matches definition.condition (star_present loc_ton at thien_di), add explicit host base-exclusion wording without \"bất mãn\", and disclose adopted MDC-SUPCTX/1#SUP-EX1 & #SUP-ZONE rules in exclusionVi and cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ",
+      "baseDigest": "255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3",
+      "revision": 1,
+      "motivatedBy": {
+        "kind": "post_release_correction",
+        "findingId": "V3-QA-103"
+      },
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La độc thủ ở cung Quan Lộc thì bình thường.",
+          "Sách ghi dù thêm cát tinh cũng chỉ là hư danh mà thôi."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ (chỉ áp dụng khi cung Quan Lộc không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu cùng cung).",
+        "exclusionVi": "Câu nguồn không nêu điều kiện loại trừ tách riêng. Theo quy ước độc thủ cho sao phụ đã thông qua, nếu cung Quan Lộc có chính tinh đồng cung thì vế độc thủ không áp dụng; nếu không có chính tinh nhưng có bất kỳ sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung thì khả năng áp dụng giữ trạng thái chưa xác định. Vế “thêm cát tinh cũng chỉ là hư danh mà thôi” chưa được mã hóa thành điều kiện tự động nên được nêu kèm nguyên ý.",
+        "cautionVi": "Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đã thông qua của dự án là cung Quan Lộc không có chính tinh và không có sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung; vẫn còn phương án chặt hơn là bản cung hoàn toàn không có sao nào khác. Riêng vế “thêm cát tinh cũng chỉ là hư danh mà thôi” chưa xác định tập cát tinh và phạm vi vế đuôi trên nền bất lợi nên chưa được mã hóa tự động. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Hư danh” là có tiếng mà không có thực quyền, thực lợi.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Quan Lộc; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải sát hai vế của câu Đà La ở cung Quan Lộc trong Toàn Thư quyển 2 (vế độc thủ bình thường và vế thêm cát tinh cũng chỉ là hư danh); giữ nguyên sắc thái bất lợi mà không làm nhẹ nghĩa."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0a247a3dd77d1095db9402a624d0f738aeefd0cc88492db3e40f8e1cfe27e1af",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "35ddebd03906339f0bc25a913ed3e06a9e5eb5a7ebeb46d71b6291f151b4bea4",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "58cd838afe85cd7628d5ecc09a07cdcf7ed239fb005136c420cac6326acdd491",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "62b4dcbf65417e6dc05073c1d2546cb6be0436560a24814690c14e7a6cf561dd",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "0abc20c08bee10fd6984afc1358a5732629269fe28dc0c2d21dd229a8c22d60a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "c9d8f985aefa15f13d84b141c7e813bdb65076a6aa70ec75fb8831462d88ed26",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8e70c58f3f68670debb2231c0a4313343c2ad300fdc81f1e31606a197749a70b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "47af82d8226c2dbb9abe61ff1748613e262f58890df6395336970b85b20d1483",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "SUPCTX-W7-BATCH-A",
+            "SUPCTX-W7-UNITS",
+            "TT3-DA_LA-QUAN_LOC-CLAUSE",
+            "TT3-DA_LA-QUAN_LOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "V3-QA-103 (W25-D-02): align conditionVi/exclusionVi/cautionVi with definition.condition (MDC-SUPCTX/1#SUP-SOLO 12 minor star watch list and SUP_SOLO_OTHER_MINOR_PRESENT UNRESOLVED arm), replace \"đơn thủ\" with \"độc thủ\", update pre-adoption wording, and align sourceDisclosureVi with both limbs."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6bWVuaDox",
+      "baseDigest": "8956a16944a3e0fa753f2cd4781285a5f54c30fe20d49380039a53988c6bdd9b",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6bWVuaDox-8956a16944a3.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư (bài quyết nam mệnh), Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) là cách xấu chẳng nỡ nghe, chủ trọn đời bị khẩu thiệt, quan phi xâm nhiễu, tài sản tiêu tán, người thân ly tán, thân cô độc, mọi việc làm đều không như ý."
+        ],
+        "conditionVi": "Nam mệnh có Đà La tọa thủ ngay tại cung Mệnh ở các chi hãm địa (Dần, Thân, Tị, Hợi) theo bảng quyển 2 (dưới tiêu đề Đà La nhập nam mệnh cát hung quyết). Các chi Tí, Ngọ, Mão, Dậu không thể an Đà La nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Bài thơ thất ngôn này không nêu điều kiện loại trừ riêng; đoạn văn tổng quát về Đà La ở cung Mệnh và các chi nhập miếu (Thìn, Tuất, Sửu, Mùi) được giữ tách riêng.",
+        "cautionVi": "Đây là lời bài quyết cổ về nam mệnh trong Toàn Thư quyển 2; không phải dự báo chắc chắn cho mọi trường hợp.",
+        "detailVi": "“Bất kham văn” nghĩa là chẳng nỡ nghe; “khẩu thiệt, quan phi nhất thế xâm” chỉ thị phi, kiện tụng suốt một đời xâm nhiễu. Bài thơ nằm ngay dưới mục “Đà La nhập nam mệnh cát hung quyết” nên được giới hạn phạm vi cho nam mệnh.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng cho nam mệnh có Đà La tọa thủ ngay trong cung Mệnh ở thế hãm theo quyển 2 Toàn Thư; Đà La chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần Đà La nhập nam mệnh cát hung quyết.",
+        "sourceDisclosureVi": "Diễn giải bài thơ thất ngôn về Đà La hãm địa ở cung Mệnh nam mệnh trong quyển 2; giữ nguyên sắc thái nặng nề của cổ văn và tách biệt với đoạn văn tổng quát về Đà La ở cung Mệnh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "67b28607fa7c8aa8cf4f52eb0c9c817cbaeb661f96e5815416394e9da8304371",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "da38d35c0a0d63379d7a8a1f46eaeae04441c658d1a0b4bbef3943ed3d5dccb6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a89e7e371ab0b7343e17dd4493ad63800b9866e6350efc5ec92fcac8ccc5af3a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f033afe4fb5a5ebce6230b4657e7adebab1ce5f15ee57b7a51b374d876bfa651",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f7680454ea0739113266a469d811de8d58da8be057ffda8b219e7387dd7c4c73",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3bfd021da456b9443e49436436822479de3018ce263d5295467e6a6356e46c67",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "803400f12f2f53e1a94066324fb43570326dfdb3d32d3030cff0ea7f570d95c3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e04f381c71ecec42370a476be3bcf86e8a408ea109d2858e55fc54a5e330b356",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-MENH-CLAUSE",
+            "TT3-DA_LA-MENH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: restore Bất kham văn (chẳng nỡ nghe) and một đời bị khẩu thiệt, quan phi xâm nhiễu (remove \"dễ gặp\"), gloss Bất kham văn in detailVi, note Tí/Ngọ/Mão/Dậu impossible branches in conditionVi, clarify tọa thủ vs chiếu/hội in relationNoticeVi, and harmonize \"câu thơ\" -> \"bài thơ thất ngôn\"."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE",
+      "baseDigest": "4ebda751981b0da994b1e4cb75901b19023ae7af73184d3917122473617af6b4",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzpkaWVuX3RyYWNoOjE-4ebda751981b.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Điền Trạch khi nhập miếu (Thìn, Tuất, Sửu, Mùi) thì trước phá sau thành.",
+          "Nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Điền Trạch mà gia thêm Địa Không hoặc Địa Kiếp thì thoái bại tổ nghiệp."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Điền Trạch, xét độ sáng theo bảng quyển 2 Toàn Thư theo hai nhánh tách biệt: nhánh nhập miếu (Thìn, Tuất, Sửu, Mùi) áp dụng độc lập về ý nghĩa trước phá sau thành; nhánh hãm địa (Tí, Ngọ, Mão, Dậu) chỉ kích hoạt khi có thêm Địa Không hoặc Địa Kiếp ngay tại bản cung Điền Trạch (nếu hai sao này chỉ ở cung đối diện Tử Tức thì giữ trạng thái chưa xác định). Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Điều kiện gia Địa Không, Địa Kiếp chỉ gắn với nhánh hãm địa, không loại trừ nhánh nhập miếu (trước phá sau thành vẫn giữ nguyên dù bản cung có Địa Không, Địa Kiếp). Với nhánh hãm địa: nếu Địa Không hoặc Địa Kiếp có mặt ngay tại bản cung Điền Trạch thì vế thoái tổ nghiệp kích hoạt; nếu không có tại bản cung mà có ở cung đối diện (Tử Tức) thì giữ trạng thái chưa xác định; nếu không có cả ở bản cung lẫn cung đối diện thì nhánh hãm địa không áp dụng. Theo quy ước vùng đã thông qua cho chữ “gia”, trường hợp Địa Không hoặc Địa Kiếp chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) không kích hoạt nhánh hãm địa, dù theo cách hiểu tính rộng cả tam phương tứ chính vế thoái tổ nghiệp vẫn được ghi nhận minh bạch tại đây.",
+        "cautionVi": "Nhánh nhập miếu mang sắc thái pha trộn (trước hao tán sau thành tựu), còn nhánh hãm địa gia Địa Không, Địa Kiếp mang sắc thái bất lợi thuần túy; trường hợp hãm địa không gia hai sao này không được sách nêu riêng trong câu này. Theo quy ước vùng đã thông qua của dự án đối với chữ “gia”, cặp “Không Kiếp” được đối chiếu bằng Địa Không và Địa Kiếp ngay tại bản cung (giữ trạng thái chưa xác định nếu chỉ ở cung đối diện và không xét nếu chỉ ở hai cung tam hợp, trong khi cách đọc mở rộng cả tam phương tứ chính hoặc xét rộng Không Vong vẫn được nêu minh bạch). Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo, không phải khẳng định chắc chắn về nhà đất hay gia sản.",
+        "detailVi": "“Tiên phá hậu thành” nghĩa là ban đầu hao tán rồi về sau mới gây dựng thành tựu; “thoái tổ nghiệp” là sa sút, hao tổn sản nghiệp tổ tiên để lại. Hai nhánh được giữ tách biệt để không loại trừ nhầm nhánh nhập miếu.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Điền Trạch; Kình Dương chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Kình Dương.",
+        "sourceDisclosureVi": "Diễn giải đủ và tách biệt hai nhánh của Kình Dương ở Điền Trạch trong quyển 2: nhánh nhập miếu trước phá sau thành và nhánh bất lợi khi hãm địa gia Địa Không, Địa Kiếp tại bản cung."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "59feafc4b9dfb1e7556b6283f047382ce7e50ebd604a907704e1e0a53cd4e988",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "9d49613705d2d2d578838bdf05199144cb115cd1087f7e0f181d07d835b63dce",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9c1297ac7752df1fce557e89d8efeb93b31314bad924d6ce7c0194c9e5a20aa5",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e3caed7e96a2bf550337b269248009498dc380497e06e78462890585c6135351",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "4f443d928f64e63d9aeee494961dabcfcf99704f34de2a77f106d8308e014843",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "125bdcfb42a96bab55e9a5eac30eb77775b8873711d40d86ead15943aab71d65",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "71cb3cb197990e94905ac1c85d974d5ad2a750e2ec14d072d09c6a85a5d6d11f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "1d169b2b754eada5fec1bd29e29d4a15f0fac62a1f98cb92500caf7bbbf94fda",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-DIEN_TRACH-CLAUSE",
+            "TT3-KINH_DUONG-DIEN_TRACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: move \"ngay tại bản cung\" out of paragraphs[1] source paraphrase, fix opposite-palace vs host-absence contradiction in exclusionVi, disclose Dần/Tị/Thân/Hợi unreachable UNRESOLVED in conditionVi, add SAN_FANG hai cung tam hợp non-evaluation & SUP-EX1/SUP-ZONE + Không Kiếp disclosures in exclusionVi/cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ",
+      "baseDigest": "ffce114245ae2ca4cf9c38d51f7fae5a3c7f6a8843c074a2a89133b2261536a3",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzpub19ib2M6MQ-ffce114245ae.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Nô Bộc chủ phản chủ, chiêu oán, không đắc lực; có người giúp cũng không bền lâu.",
+          "Sách ghi tiếp rằng khi nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) thì đến tuổi muộn mới có thể chiêu nạp được."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Nô Bộc theo tám chi có thể an Kình Dương trong bảng quyển 2 Toàn Thư: nhập miếu (Thìn, Tuất, Sửu, Mùi) và hãm địa (Tí, Ngọ, Mão, Dậu). Câu nguồn nêu vế bất lợi chung ở đầu câu và vế riêng khi nhập miếu (đến tuổi muộn mới có thể chiêu nạp); các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Câu nguồn không nêu điều kiện loại trừ riêng. Toàn bộ vế bất lợi đầu câu (phản chủ, chiêu oán, không đắc lực, có cũng không bền lâu) cùng vế định mức riêng cho thế nhập miếu (Thìn, Tuất, Sửu, Mùi: đến tuổi muộn mới có thể chiêu nạp) được giữ nguyên theo đúng văn bản gốc; các chi hãm địa (Tí, Ngọ, Mão, Dậu) không có vế nhập miếu muộn màng này.",
+        "cautionVi": "Câu văn gốc trong Toàn Thư quyển 2 không nêu chữ “hãm địa” mà viết nối liền vế “phản chủ, chiêu oán, không đắc lực, có cũng không bền lâu” với vế “nhập miếu tuổi muộn mới có thể chiêu nạp”. Do đó có thể hiểu vế bất lợi đầu câu là nền chung vẫn diễn ra trước khi chiêu nạp được vào tuổi muộn ở thế nhập miếu (Thìn, Tuất, Sửu, Mùi), hoặc hiểu đối chiếu với các chi hãm địa còn lại (Tí, Ngọ, Mão, Dậu). Vế nhập miếu mang tính pha trộn có điều kiện chứ không xóa phần bất lợi ban đầu. Đây là lời sách cổ theo Toàn Thư quyển 2 về quan hệ chủ tớ và bạn bè cộng sự.",
+        "detailVi": "“Bội chủ chiêu oán” chỉ người dưới quyền hoặc bạn bè phản chủ, sinh oán trách; “nhập miếu vãn niên phương khả chiêu” chỉ ở thế nhập miếu (Thìn, Tuất, Sửu, Mùi) thì đến tuổi muộn mới chiêu nạp, giữ được người giúp việc.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Nô Bộc; Kình Dương chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Kình Dương.",
+        "sourceDisclosureVi": "Diễn giải nguyên vẹn câu Kình Dương ở cung Nô Bộc trong quyển 2; giữ nguyên sắc thái bất lợi của vế đầu cùng giới hạn tuổi muộn ở thế nhập miếu, nêu rõ chỗ nối câu trong bản gốc mà không tự thêm từ chưa có."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "38fb369ec8a69f5cac42e7df902fb2567be4e77319e407c495c759c3b8eea856",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5fa4e855db2cf34bbaf64fa7d56b157b4ab6cfa050a6a1c287abbb4d5878ec21",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "28b6a932613096fa4efdbbcaec2f916a8a1d9a36016d6c6fc10e502f5069c88c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "d96004203da1d92930465ff665386abbce12abef231e091e0f5e6dea22a584af",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "16898e0c89c3c871686483121b026543f3c1edfd17727f6b9ef3af69880ae5c2",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3f0f90b30b0939e34a05595bba17ecaf21e7826a1e762161bfff7e9a00c569b4",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "5d19b26fc1918237dde8883646757247b9d6f5d9bc0c949a5b04296f057f71d7",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "2d7ffcf8056ee34fc740d438b451f4384bffd5cc8d172ab5e94056736a0e47f8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-NO_BOC-CLAUSE",
+            "TT3-KINH_DUONG-NO_BOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: remove fabricated \"ở thế hãm địa\" from J2:732 paragraphs[0], remove \"dễ\" softening in detailVi, harmonize paragraphs/conditionVi/exclusionVi/cautionVi/detailVi/sourceDisclosureVi with unpunctuated J2:732 across Kình Dương reachable branches (Thìn/Tuất/Sửu/Mùi nhập miếu vs Tí/Ngọ/Mão/Dậu hãm địa; Dần/Tị/Thân/Hợi UNRESOLVED), and disclose the clause-boundary ambiguity neutrally."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox",
+      "baseDigest": "640e00dae38a18ae2526298eda6cbf29633b5d3a5b7332defef0e3213905216d",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzpxdWFuX2xvYzox-640e00dae38a.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Quan Lộc khi nhập miếu (tại các chi Thìn, Tuất, Sửu, Mùi) thì rất lợi cho võ chức; đi cùng cát tinh thì quyền quý.",
+          "Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Quan Lộc thì bình thường, chỉ có hư danh mà thôi."
+        ],
+        "conditionVi": "Kình Dương tọa thủ ngay tại cung Quan Lộc; đánh giá độ sáng theo bảng quyển 2 Toàn Thư với hai chế độ tách biệt: nhập miếu (Thìn, Tuất, Sửu, Mùi) và hãm địa (Tí, Ngọ, Mão, Dậu). Vế phụ “đi cùng cát tinh thì quyền quý” chưa được mã hóa thành điều kiện tự động (mục này áp dụng theo độ sáng tại bản cung và nêu kèm vế phụ để tham khảo). Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ chưa xác định.",
+        "exclusionVi": "Câu nguồn không nêu điều kiện loại trừ riêng; vế thuận ở nhập miếu và vế bình thường, hư danh ở hãm địa được tách theo từng địa chi. Riêng vế “đi cùng cát tinh thì quyền quý” không loại trừ vế nền và chưa được mã hóa tự động do sách gốc không kể tên tập cát tinh và chưa phân định rõ động từ “đồng” (đồng cung hay hội chiếu).",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và động từ “đồng” trong “đồng cát tinh quyền quý” chưa xác định rõ phạm vi đồng cung hay hội chiếu, nên vế phụ này chưa được mã hóa vào điều kiện tự động mà chỉ được nêu kèm để đối chiếu. Hai vế nhập miếu và hãm địa có sắc thái đối lập nên không gộp chung. Đây là lời sách cổ, không phải lời đoán chắc chắn về nghề nghiệp hay chức vị.",
+        "detailVi": "“Võ chức” chỉ các ngành nghề thiên về quân sự, chấp pháp hoặc hành động quyết đoán; “hư danh” chỉ tiếng tăm bề ngoài mà thiếu thực quyền hay thực lợi.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Kình Dương nằm ngay trong cung Quan Lộc; Kình Dương chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư. Ý nghĩa chung của Kình Dương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Kình Dương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kình Dương ở cung Quan Lộc trong quyển 2; giữ tách bạch vế lợi võ chức ở nhập miếu, vế hư danh ở hãm địa và công khai rõ vế đi cùng cát tinh chưa mã hóa tự động."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d360e90b3ed525dfdb59276220d82da608c1ff028a26fc61d6052063d0433b0f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "c286f1a4823208a248952d5ada3f5bc34727e4c6ba62637062bf2c9eb58fe7d4",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "2a509aa8ba20338a12139700b6d9a9a5e42ea325abebe20b2d3079cfb0ac0b42",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "339723a6f5e02ddec2ff33e96bdadd3bf56375a41cfabb899445ec3cb2d50b82",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2e3092aa8ca16c4c7422846aa0e9937b142f059b30eea8667e83e8e4883f1177",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "b65a400a89e434e28eb82d3d042a2549c5dfd8fd30fa4ce44a1ea297a4017282",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "73a40ebd265999b6a795ef11bda1884f3e4ba69e1dba71ddf9c810e6918c8192",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8d971ba8db1b0379e9f98cf7c2662a9bed16dbc0977cf8f904417c357a28b375",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-QUAN_LOC-CLAUSE",
+            "TT3-KINH_DUONG-QUAN_LOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: change \"đồng cung với cát tinh\" in paragraphs[0] to \"đi cùng cát tinh\", clarify conditionVi/exclusionVi/cautionVi/sourceDisclosureVi so J2:760 同吉星權貴 is explicitly disclosed as unencoded for automatic conditions (neither runtime UNRESOLVED nor tập cát tinh enumerated; verb 同 scope undecided)."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+      "baseDigest": "518894af0707eecd3ee3b006d2aedc793225ce789c4c208d15c7d9d64814d1b9",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox-518894af0707.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Tài Bạch tại các chi Thìn, Tuất, Sửu, Mùi (nhập miếu) thì sinh tài giữa cảnh náo nhiệt.",
+          "Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Tài Bạch thì phá tổ nghiệp, tiền tài không tụ, rốt cuộc không thể phát đạt, chỉ sinh tài trong nghề cá muối hoặc chốn nhơ bẩn, lam lũ."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Tài Bạch; đánh giá độ sáng theo bảng quyển 2 Toàn Thư với hai trạng thái tách biệt: nhập miếu ở Thìn, Tuất, Sửu, Mùi (vế thuận sinh tài) và hãm địa ở Tí, Ngọ, Mão, Dậu (vế bất lợi phá tổ, khó tụ tài). Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên luôn giữ chưa xác định.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ riêng; hai trạng thái nhập miếu và hãm địa phân tách rạch ròi theo từng chi cung Tài Bạch.",
+        "cautionVi": "Hai vế nhập miếu (thuận lợi) và hãm địa (bất lợi) mang sắc thái trái ngược nhau theo từng địa chi, không được gộp chung. Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định tuyệt đối về tài vận.",
+        "detailVi": "“Ngư diêm ô cấu trung sinh tài” nghĩa là sinh tài trong nghề cá muối, chỗ nhơ bẩn, lam lũ; “chung bất năng phát đạt” nghĩa là rốt cuộc không thể phát đạt. Vế thuận nhập miếu và vế bất lợi hãm địa được tách riêng theo từng chế độ độ sáng.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Kình Dương nằm ngay trong cung Tài Bạch; Kình Dương chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Kình Dương.",
+        "sourceDisclosureVi": "Diễn giải câu Kình Dương ở cung Tài Bạch trong quyển 2; giữ tách bạch rạch ròi sắc thái thuận lợi ở Thìn, Tuất, Sửu, Mùi với sắc thái bất lợi ở Tí, Ngọ, Mão, Dậu mà không làm nhẹ lời cổ."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e60b465a621b852c31b22bebd9905cab77c5f5bf9d8fdbbd620b6f9a029dba40",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3de40fff5ecfb5922976f4272ad830982c004f122b13619631690e86c63fd68c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6c7ebb434f9b4343111a0e9a620e638ddf62f5c9e6035157127205a03571f83a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "6971d0094d61e028005299b51b3efe0445001105fa9e616463f47085b161ac2b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "69235bd71f7f8985202c1d54c202a10713f276d7616cf7c4dd386e6abbfd7898",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "ad99fb206f602caec4e7eb42118bc232895e7f2cfba03b403dc78eaf047d22fb",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0f6dd40e8cc8221c46c66b3525f7d0eaca5b50e9e07f4e6cb2b8f53bee6eae57",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "31f72cb2f170910097b044b7bf00a99e045543d3f5e14e91a26703d7fa1b1316",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAI_BACH-CLAUSE",
+            "TT3-KINH_DUONG-TAI_BACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: restore 終不能發達 (\"rốt cuộc không thể phát đạt\", remove \"khó\") and 只魚鹽汙垢中生財 (\"chỉ sinh tài trong nghề cá muối hoặc chốn nhơ bẩn, lam lũ\") in paragraphs[1] and detailVi."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+      "baseDigest": "a5189e4eb02b79e382c98c9f29f3bc66d410e5845262152687128a1f2152da9c",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6cGh1X21hdTox-a5189e4eb02b.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Văn Khúc độc thủ ở cung Phụ Mẫu mà nhập miếu (tại các chi Sửu, Tị, Dậu) thì không hình khắc cha mẹ.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì cha mẹ đều không chu toàn."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ ngay tại cung Phụ Mẫu ở thế nhập miếu (Sửu, Tị hoặc Dậu theo bảng độ sáng quyển 2) và đứng độc thủ theo quy ước đã thông qua (không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp đồng cung), đồng thời ngay tại bản cung không có sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp (nếu bản cung không có chính tinh nhưng có sao nào trong sáu sao còn lại của nhóm 12 sao đối chiếu là Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, hoặc nếu sáu sát tinh chỉ ở cung đối diện Tật Ách, thì giữ trạng thái chưa xác định).",
+        "exclusionVi": "Vế độc thủ nhập miếu này chỉ áp dụng khi cung Phụ Mẫu ở Sửu, Tị, Dậu và không có chính tinh đồng cung; nếu không có chính tinh nhưng bản cung có bất kỳ sao nào trong sáu sao còn lại của danh sách 12 sao phụ đối chiếu (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn) thì giữ trạng thái chưa xác định. Khi cung Phụ Mẫu ở thế nhập miếu có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận độc thủ nhập miếu không hình khắc cha mẹ bị loại trừ theo quy ước loại trừ vế đuôi đã thông qua, còn vế bất lợi (cha mẹ đều không chu toàn) được nêu kèm nguyên ý và hiện chưa có mục luận tự động riêng. Nếu sáu sát tinh này chỉ có ở cung đối diện (Tật Ách) thì giữ trạng thái chưa xác định; nếu chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không loại trừ vế thuận theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính cho vế gia sáu sát tinh vẫn được nêu rõ tại đây).",
+        "cautionVi": "Sách gốc không định nghĩa “độc thủ” cho sao phụ; quy ước đã thông qua đối chiếu không có chính tinh và không có 12 sao phụ (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung, trong khi vẫn còn phương án chặt hơn đòi hỏi bản cung hoàn toàn không có bất kỳ sao nào khác (như Thiên Mã, Tứ Hóa hay tạp diệu, hiện chưa mã hóa). Bảng độ sáng quyển 2 của Văn Khúc xếp nhập miếu tại Sửu, Tị, Dậu và khác với một số bảng hiện đại ở vài chi khác; việc xét vế gia sáu sát tinh tại bản cung, giữ chưa xác định ở cung đối diện và không loại trừ ở hai cung tam hợp cũng theo quy ước vùng đã thông qua (còn khả năng vế bất lợi áp dụng sang nhánh không nhập miếu hoặc không độc thủ chưa được mã hóa tự động). Đây là lời sách cổ về cung Phụ Mẫu để tham khảo truyền thống, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Phụ mẫu câu bất chu toàn” chỉ tình trạng cha mẹ đều không được trọn vẹn, bình yên. Ở các chi không phải nhập miếu của Văn Khúc theo bảng quyển 2 (như vượng, đắc, bình hòa hay hãm địa), vế độc thủ nhập miếu không áp dụng, còn phạm vi vế bất lợi “gia sáu sát tinh cha mẹ đều không chu toàn” đối với các thế không nhập miếu hoặc không độc thủ hiện chưa được mã hóa tự động nên chỉ nêu kèm để tham khảo.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Văn Khúc nằm ngay trong cung Phụ Mẫu; Văn Khúc chiếu hay hội về cung này không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư. Ý nghĩa chung của Văn Khúc thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Khúc ở cung Phụ Mẫu trong quyển 2; giữ đủ mọi vế của câu, cả vế thuận không hình khắc khi độc thủ nhập miếu lẫn vế bất lợi nghiêm trọng đối với cha mẹ khi gia sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6efa1abf3eb4b1ca06f3667c50475758e66ca10c23482c2ca6f2b6afa71a14c3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "459a94f4fef753a153af39441f98cf4fb22e69a96bba2656557a400a1a2e13cc",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "78d475c2e4b17703e4a400b4e4d1d4f029f52f65d957f2bf1876457a8e865026",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8e36a3d4bee49ad5ccf50d5d3af306a7c5b98ad5e5d169f31936af64da37da80",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f5c5a58dbd7c95c3d00a0452a43ea8a167845a5104ebaf6464b8f822678eb737",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "be6c0fb3d601568491c0a45f6911b0b48199a58a1d9bd2372bdef6846a904f5c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "3317ea22e5fb4f8f04bf351f3f4d7f5187e83b9ab58c013bb85253fe13741610",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "8986e738f274738c09e80f40d6f023be61c5721f042df0fcfe6b1912a0dfe424",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-PHU_MAU-CLAUSE",
+            "TT3-VAN_KHUC-PHU_MAU-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: enumerate all 12 SUP-SOLO comparison minor stars (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp), disclose UNRESOLVED when non-malefic watched minors co-occupy and the open NO_OTHER_STAR alternative, state host-palace base exclusion (\"bị loại trừ\") without promising a nonexistent companion unit, disclose SUP-ZONE hai cung tam hợp non-exclusion & wider reading, and note non-nhập-miếu tail ambiguity."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+      "baseDigest": "4fe9f0652ab79697b8d1fc052dce27b34411218df9b5e8af756260c4485c48de",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ-4fe9f0652ab7.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Đà La đứng độc thủ ở cung Phúc Đức thì chủ về vất vả, nhọc nhằn."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Phúc Đức ở trạng thái độc thủ theo quy ước đã thông qua (bản cung không có 14 chính tinh và không có sao nào trong 12 sao phụ đối chiếu: Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp; trong đó Lộc Tồn và Kình Dương về cấu trúc không đồng cung với Đà La, còn có bất kỳ sao nào trong 10 sao phụ còn lại khi không có chính tinh sẽ giữ trạng thái chưa xác định). Các chi Tí, Mão, Ngọ, Dậu không thể an Đà La.",
+        "exclusionVi": "Khi cung Phúc Đức có chính tinh đồng cung thì vế độc thủ này không áp dụng; nếu không có chính tinh nhưng có bất kỳ sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung thì giữ trạng thái chưa xác định. Vì đây là vế bất lợi nên không bị loại trừ bởi vế cát lợi khác và có thể đồng thời hiển thị song song với mục luận độ sáng (nhập miếu hoặc hãm địa) — hoặc mục gia cát tinh nếu có sao ngoài danh sách 12 sao như Thiên Mã khi không có chính tinh — trong các mục luận giải anh em riêng biệt.",
+        "cautionVi": "Sách gốc không định nghĩa riêng chữ “độc thủ” cho sao phụ; quy ước đã thông qua xét không có 14 chính tinh và không có 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung, nhưng vẫn còn phương án chặt hơn là bản cung hoàn toàn không có bất kỳ sao nào khác (như Thiên Mã, Tứ Hóa hoặc tạp diệu ngoài 12 sao nêu trên, hiện còn bỏ ngỏ). Đây là lời sách cổ theo Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời đoán chắc chắn về phúc phận hay hậu vận.",
+        "detailVi": "“Tân cần” nghĩa là vất vả, nhọc nhằn. Việc tách riêng vế độc thủ giúp chỉ hiển thị lời luận này khi Đà La thực sự đứng độc thủ tại cung Phúc Đức.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Phúc Đức ở thế độc thủ; Đà La chiếu hay hội về không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Đà La (vế độc thủ).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ nhất về Đà La độc thủ ở cung Phúc Đức trong quyển 2; giữ nguyên sắc thái bất lợi vất vả và tách biệt với ba vế nhập miếu, hãm địa, gia cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "4764b09f7f2705905c80d94326ade579c04d421282985f0853e93d5b13da0e9a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6d7ea37fe2f178db0048945f0fed51f66cd68d027c8cc6206105b42fbb00063d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "249a11ec9cde116b69dc1322d54c0c74e8582631031fbe04d3ac5f5b08428719",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8e992b1fa8ddda6140dae4c8ac4fab133c1066502e0c78a589e6efc40a7eb6ed",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "76623bf6371014ed17cb31b3b1775b13402af294f94dc8fc79554d5b3ce795b1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "67b32ab544c3c9ae547419979db1bc199176d5dcddd85e495d6528fafcd020bc",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "c176384232c586dc787ca1d5e5f07b3cf6d042fcd9bccebb0311c099b9bd3f32",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b8f6af3bb705ce1768f418b37f8d7541e7cf976321cb7ebc6372dcb722681e80",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: enumerate all 12 watched minor stars of MDC-SUPCTX/1#SUP-SOLO (noting Lộc Tồn and Kình Dương cannot structurally co-locate with Đà La while the other 10 yield UNRESOLVED), disclose the open NO_OTHER_STAR alternative (including Thiên Mã / tạp diệu / Tứ Hóa outside the 12-star list), and note parallel co-application with siblings :2/:3/:4."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+      "baseDigest": "32a0699359560fd391153da76d45063c3988eeac1b0c825c6821a7b07b70a038",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA-32a069935956.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Đà La ở cung Phúc Đức khi gia thêm cát tinh tại bản cung thì về tuổi muộn có phúc."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Phúc Đức và có thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã ngay tại bản cung Phúc Đức.",
+        "exclusionVi": "Nếu tại cung Phúc Đức không có bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) nhưng có ít nhất một trong năm sao cát mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; trong đó Lộc Tồn không đồng cung với Đà La còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc D-3 Tứ Hóa ngoài phạm vi này), hoặc nếu bảy cát tinh phụ chỉ nằm ở cung đối diện (Tài Bạch) mà không ở bản cung, thì giữ trạng thái chưa xác định. Nếu bảy cát tinh phụ chỉ xuất hiện ở hai cung tam hợp (Mệnh hoặc Phu Thê, ngoài Phúc Đức và Tài Bạch) thì mục này không kích hoạt theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính vẫn được ghi nhận minh bạch tại đây). Vì đây là vế gia cát tinh, mục này kích hoạt song song với mục độ sáng nhập miếu hoặc hãm địa; các vế độc thủ, nhập miếu và hãm địa được tách thành các mục luận giải anh em riêng.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và không nêu rõ chữ “gia” tính riêng bản cung hay tam phương tứ chính. Theo quy ước đã thông qua của dự án, nhóm kích hoạt gồm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung; giữ trạng thái chưa xác định nếu chỉ có ở cung đối diện (Tài Bạch) hoặc nếu bản cung thiếu bảy sao này nhưng có năm sao cát mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, tách biệt với Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa); và không kích hoạt nếu chỉ có ở hai cung tam hợp (phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ để tham khảo truyền thống, không phải lời đoán chắc chắn về hậu vận.",
+        "detailVi": "“Vãn niên hữu phúc” chỉ về tuổi già, hậu vận được hưởng phúc. Việc tách riêng vế gia cát tinh giúp kiểm định chính xác điều kiện bảy cát tinh phụ tại bản cung và giữ trạng thái chưa xác định khi gặp năm sao cát mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) tại bản cung hoặc bảy cát tinh phụ tại cung đối diện.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Phúc Đức và gia thêm cát tinh tại bản cung; Đà La chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Đà La (vế gia cát tinh).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ tư về Đà La gia cát tinh ở cung Phúc Đức trong quyển 2; giữ nguyên sắc thái thuận về tuổi muộn và tách biệt với ba vế độc thủ, nhập miếu, hãm địa."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "597d481a4f1143faf557c33a5c93a890dc3c420ae6f9bdf1167a3a77cca3d387",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "0f3bb8d69dc9245db1cd2b7bd4f857ceab53065dc4e6f371821f9293eb0ac2d1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "49921b0f69ac73a892c998d8842658ac28087139586f42d46528f260034975fa",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e8b48da4b0a82113660aad5b66b33edc3147bd7935b4224d45327969d1da6ff5",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "6f01440e04ad00c6a041e67878fad712934fbff3d74e00d07cf9907fbcbf69cb",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "1ef84d5ce1726ec6d6e73ffe5a92bd7b87d10d41bb25623af3311cedfa67a954",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "38583dbb9eafb0e6912e1d1897c21496ec3daaa99583c207d3645e30cbb3f05c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "92c57b081442a26aa7af89fd8e1bd147dc96bc980b48b641d560eb42bbabcb9c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-PHUC_DUC-CLAUSE",
+            "TT3-DA_LA-PHUC_DUC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes: enumerate the 5 wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; noting Lộc Tồn does not co-locate with Đà La and Tứ Hóa Hóa Lộc/Hóa Quyền/Hóa Khoa remain outside SUP-JI under D-3), add hai cung tam hợp (Mệnh, Phu Thê) non-match / SAN_FANG_DISCLOSED disclosure under SUP-ZONE, and clarify parallel co-application with :2/:3."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ",
+      "baseDigest": "8f1b1a689e2759c2a1e51ca469d24c045e91c258f647917bf3631fff92bbd528",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6aHV5bmhfZGU6MQ-8f1b1a689e27.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ thì sách ghi ở các cung đều chủ có ba người anh chị em.",
+          "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh."
+        ],
+        "conditionVi": "Văn Xương và Văn Khúc phải đồng thời cùng tọa thủ ngay tại cung Huynh Đệ (chỉ xảy ra ở Sửu hoặc Mùi), đồng thời ngay tại bản cung Huynh Đệ không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp (nếu các sao này chỉ ở cung đối diện Nô Bộc thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp ngoài bản cung và cung đối diện thì không loại trừ vế nền theo quy ước vùng đã thông qua).",
+        "exclusionVi": "Nếu tại cung Huynh Đệ có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền có ba người anh chị em bị loại trừ; nếu các sát tinh nêu trên chỉ ở cung đối diện (Nô Bộc) thì giữ trạng thái chưa xác định; nếu chỉ có ở hai cung tam hợp (ngoài Huynh Đệ và Nô Bộc) thì ứng dụng không loại trừ vế nền theo quy ước vùng đã thông qua (trong khi theo cách hiểu tính rộng cả tam phương tứ chính cho chữ “kiến”, các vế gặp tứ sát hoặc Không Kiếp vẫn được nêu rõ tại đây). Nhánh phân hóa “miếu vượng không khắc, hãm cung cô đơn” khi gặp tứ sát hiện chưa mã hóa tự động vì quyển 2 tuy đã chép đủ độ sáng 12 chi cho cả Văn Xương (nhưng xếp Hợi, Mão, Mùi là lợi ích chứ không phải miếu/vượng/hãm và Văn Xương chưa thuộc quy ước độ sáng đã thông qua) lẫn Văn Khúc, đồng thời sách không nêu quy tắc gộp độ sáng của cặp đồng cung thành miếu vượng hay hãm cung chung (bên cạnh sự khác biệt với bảng Nam Phái xếp Sửu hãm).",
+        "cautionVi": "Con số ba người anh chị em là cách nói truyền thống trong sách cổ Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về nhân thân hay gia đình của một người cụ thể. Quyển 2 viết “chư cung giai hữu tam nhân” (có cách đọc rộng qua các cung), nhưng ứng dụng đang dùng quy ước cặp đồng cung chỉ kích hoạt khi cả Văn Xương và Văn Khúc cùng tọa thủ tại Sửu hoặc Mùi và loại trừ tại bản cung theo quy ước vùng đã thông qua (cũng có khác biệt trường phái độ sáng ở Sửu giữa Toàn Thư và Nam Phái). Về cấu trúc an sao, khi Văn Xương và Văn Khúc đồng cung tại Sửu hoặc Mùi thì Địa Không và Địa Kiếp luôn nằm ở hai cung Dần và Thân nên không lọt vào bản cung Sửu, Mùi hay tam phương tứ chính.",
+        "detailVi": "Câu sách gốc luận chung cho cặp Văn Xương – Văn Khúc đồng cung ở Huynh Đệ: vế nền thuận lợi khi không có sát tinh; gặp tứ sát thì phân hóa theo miếu vượng hay hãm địa; gặp Địa Không, Địa Kiếp thì suy giảm hoàn toàn.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Văn Xương và Văn Khúc đồng thời tọa thủ ngay trong cung Huynh Đệ; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi mở cung Huynh Đệ từ biểu tượng một sao thì vẫn giữ nguyên phạm vi đồng cung bắt buộc đủ cả hai sao; ý nghĩa đơn lẻ thuộc kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Văn Xương – Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải sát vế nền của câu Văn Xương – Văn Khúc tại cung Huynh Đệ trong quyển 2 dưới hình thức luận giải cặp sao đồng cung bắt buộc cả Văn Xương lẫn Văn Khúc cùng ở một cung; giữ minh bạch vế loại trừ khi gặp tứ sát và Không Kiếp, không làm nhẹ sắc thái cổ văn."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5a6aba48ddce8152243effd3729d236729aae810811b938a14676ff90a5f3e86",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "df7db459b9ffb17080831b8f47ee9b67efddc98b71ec1119c1198af9e7cb1de6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "0ebb6a51b01926ce15c6b243506b55df2c14c82014149058facf09da576f2870",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "bd51e6c657e093d9257c03b884f7bc2e83febb0bc8c487a24a29c2d21eaaa41c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ac4f983cfd8aa9852233bbae5079e874612d13425ce50ec4473a0afe562fe218",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "33f8b5710e6cad3b013a527c75292e1846c38fb2220dd8602ce522d1e017cce3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "168762ad8af624fff6f8005abe1c712c2572ac484674a009b6801fef164f6d09",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "69b690ca7583ab704ffc12c2952619b5a9ca340e0f9b05fe4f959a06278cd2d2",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-HUYNH_DE-CLAUSE",
+            "TT3-VAN_KHUC-HUYNH_DE-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPGRP): replace inflated \"gia đình có đông anh chị em (sách cổ ước lệ khoảng ba người)\" / \"khoảng ba anh chị em\" with exact J2:568 \"ở các cung đều chủ có ba người anh chị em\" / \"ba người\", remove false claim that J2 lacks 12-branch brightness entries (state MDC-SUPBR/1 scope for Văn Xương / 利益 / pair-grade & Nam Phái divergence), add hai cung tam hợp non-exclusion & distributive 諸宮皆 vs CO_HOST_ONLY disclosure, and remove \"kề bên\" for Dần/Thân."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE",
+      "baseDigest": "876f18d7869150b0976fa4c66f7327cf63eb1c683cd8f86912fbcc294807db0e",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX3h1b25nOmh1eW5oX2RlOjE-876f18d78691.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Tử Vi Đẩu Số Toàn Thư (quyển 2, phần cung Huynh Đệ), khi Văn Xương và Văn Khúc đồng thời tọa thủ tại cung Huynh Đệ thì sách ghi ở các cung đều chủ có ba người anh chị em.",
+          "Sách ghi rõ ngoại lệ: nếu gặp Kình Dương, Đà La, Hỏa Tinh, Linh Tinh thì phải xét thêm miếu vượng hay hãm địa (miếu vượng không khắc, hãm cung cô đơn), còn gia Địa Không hoặc Địa Kiếp thì chủ không có anh chị em; các nhánh biến đổi này được tách khỏi vế nền sạch sát tinh."
+        ],
+        "conditionVi": "Văn Xương và Văn Khúc phải đồng thời cùng tọa thủ ngay tại cung Huynh Đệ (chỉ xảy ra ở Sửu hoặc Mùi), đồng thời ngay tại bản cung Huynh Đệ không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp (nếu các sao này chỉ ở cung đối diện Nô Bộc thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp ngoài bản cung và cung đối diện thì không loại trừ vế nền theo quy ước vùng đã thông qua).",
+        "exclusionVi": "Nếu tại cung Huynh Đệ có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế nền có ba người anh chị em bị loại trừ; nếu các sát tinh nêu trên chỉ ở cung đối diện (Nô Bộc) thì giữ trạng thái chưa xác định; nếu chỉ có ở hai cung tam hợp (ngoài Huynh Đệ và Nô Bộc) thì ứng dụng không loại trừ vế nền theo quy ước vùng đã thông qua (trong khi theo cách hiểu tính rộng cả tam phương tứ chính cho chữ “kiến”, các vế gặp tứ sát hoặc Không Kiếp vẫn được nêu rõ tại đây). Nhánh phân hóa “miếu vượng không khắc, hãm cung cô đơn” khi gặp tứ sát hiện chưa mã hóa tự động vì dù sách quyển 2 chép đủ độ sáng 12 chi cho Văn Xương (xếp Hợi, Mão, Mùi là lợi ích chứ không phải miếu/vượng/hãm), độ sáng của Văn Xương chưa nằm trong quy ước độ sáng đã thông qua và sách không nêu quy tắc gộp độ sáng hai sao đồng cung thành miếu vượng hay hãm cung chung (bên cạnh sự khác biệt với bảng Nam Phái xếp Sửu hãm).",
+        "cautionVi": "Con số ba người anh chị em là cách nói truyền thống trong sách cổ Tử Vi Đẩu Số Toàn Thư quyển 2 để tham khảo truyền thống, không phải lời khẳng định chắc chắn về nhân thân hay gia đình của một người cụ thể. Quyển 2 viết “chư cung giai hữu tam nhân” (có cách đọc rộng qua các cung), nhưng ứng dụng đang dùng quy ước cặp đồng cung chỉ kích hoạt khi cả Văn Xương và Văn Khúc cùng tọa thủ tại Sửu hoặc Mùi và loại trừ tại bản cung theo quy ước vùng đã thông qua (cũng có khác biệt trường phái độ sáng ở Sửu giữa Toàn Thư và Nam Phái). Về cấu trúc an sao, khi Văn Xương và Văn Khúc đồng cung tại Sửu hoặc Mùi thì Địa Không và Địa Kiếp luôn nằm ở hai cung Dần và Thân nên không lọt vào bản cung Sửu, Mùi hay tam phương tứ chính.",
+        "detailVi": "Câu sách gốc luận chung cho cặp Văn Xương – Văn Khúc đồng cung ở Huynh Đệ: vế nền thuận lợi khi không có sát tinh; gặp tứ sát thì phân hóa theo miếu vượng hay hãm địa; gặp Địa Không, Địa Kiếp thì suy giảm hoàn toàn.",
+        "relationNoticeVi": "Lời luận cặp sao đồng cung này chỉ áp dụng khi cả Văn Xương và Văn Khúc đồng thời tọa thủ ngay trong cung Huynh Đệ; chỉ có một sao đơn lẻ hoặc chiếu từ cung khác không kích hoạt. Khi mở cung Huynh Đệ từ biểu tượng một sao thì vẫn giữ nguyên phạm vi đồng cung bắt buộc đủ cả hai sao; ý nghĩa đơn lẻ thuộc kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Huynh Đệ, câu về Văn Xương – Văn Khúc.",
+        "sourceDisclosureVi": "Diễn giải sát vế nền của câu Văn Xương – Văn Khúc tại cung Huynh Đệ trong quyển 2 dưới hình thức luận giải cặp sao đồng cung bắt buộc cả Văn Xương lẫn Văn Khúc cùng ở một cung; giữ minh bạch vế loại trừ khi gặp tứ sát và Không Kiếp, không làm nhẹ sắc thái cổ văn."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "5a6aba48ddce8152243effd3729d236729aae810811b938a14676ff90a5f3e86",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "df7db459b9ffb17080831b8f47ee9b67efddc98b71ec1119c1198af9e7cb1de6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5b5f42237a96e3838670d0ad9b9859ea47404bec19c28255ee499919f6586b35",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "bd51e6c657e093d9257c03b884f7bc2e83febb0bc8c487a24a29c2d21eaaa41c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "ac4f983cfd8aa9852233bbae5079e874612d13425ce50ec4473a0afe562fe218",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "33f8b5710e6cad3b013a527c75292e1846c38fb2220dd8602ce522d1e017cce3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "168762ad8af624fff6f8005abe1c712c2572ac484674a009b6801fef164f6d09",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "69b690ca7583ab704ffc12c2952619b5a9ca340e0f9b05fe4f959a06278cd2d2",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPGRP",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-HUYNH_DE-CLAUSE",
+            "TT3-VAN_XUONG-HUYNH_DE-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPGRP): exact same J2:568 fidelity (\"ở các cung đều chủ có ba người anh chị em\"), replace false missing-12-branch claim for Văn Xương (J2:389-392 lists all 12 branches with Hợi/Mão/Mùi as 利益) with exact MDC-SUPBR/1 & pair-grade & school-divergence disclosure, add hai cung tam hợp non-exclusion & CO_HOST_ONLY disclosures, and drop \"kề bên\" for Dần/Thân."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+      "baseDigest": "c4b2037b0caf544fbe94cd48fcf100b0c2f5d7b353b85ec27c5af9cf86519b85",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy-c4b2037b0caf.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương nhập miếu ở cung Thiên Di (tại các chi Thìn, Tuất, Sửu, Mùi) mà gia thêm cát tinh thì phát tài giữa chốn náo nhiệt."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Thiên Di ở các chi nhập miếu (Thìn, Tuất, Sửu, Mùi) theo bảng quyển 2 Toàn Thư, đồng thời có thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại cung Thiên Di. Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Không áp dụng khi Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu), hoặc khi bản cung không có bảy cát tinh phụ nêu trên, không có năm sao cát mở rộng và cung đối diện (Mệnh) cũng không có bảy cát tinh phụ. Nếu ở thế nhập miếu mà thiếu bảy cát tinh phụ tại bản cung nhưng bản cung có một trong năm sao mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) hoặc bảy cát tinh phụ chỉ nằm ở cung đối diện (Mệnh) thì giữ trạng thái chưa xác định; nếu bảy cát tinh phụ chỉ xuất hiện ở hai cung tam hợp (Phúc Đức, Phu Thê) ngoài bản cung và cung đối diện thì mục này không kích hoạt theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính vẫn được ghi nhận minh bạch tại đây). Vế nhập miếu nền và vế hãm địa được tách thành các mục luận giải anh em riêng.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và không nói rõ chữ “gia” tính riêng bản cung hay cả tam phương tứ chính. Theo quy ước tập cát tinh, quy ước độ sáng và quy ước vùng đã thông qua của dự án, nhóm kích hoạt gồm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung; giữ trạng thái chưa xác định nếu chỉ có ở cung đối diện (Mệnh) hoặc nếu bản cung thiếu bảy sao này nhưng có một trong năm sao mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, tách biệt với Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa); và không kích hoạt nếu chỉ có ở hai cung tam hợp (Phúc Đức, Phu Thê; phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ để tham khảo truyền thống, không phải lời khẳng định chắc chắn về tài vận.",
+        "detailVi": "“Náo trung phát tài” chỉ việc làm ăn phát đạt giữa môi trường sôi động, náo nhiệt. Việc tách riêng vế nhập miếu gia cát tinh khỏi vế nhập miếu nền giúp kiểm tra đầy đủ điều kiện gia cát tinh tại bản cung và giữ trạng thái chưa xác định khi gặp năm sao mở rộng hoặc cát tinh ở cung đối diện.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Kình Dương nằm ngay trong cung Thiên Di ở thế nhập miếu và gia thêm cát tinh tại bản cung; Kình Dương chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Kình Dương (vế nhập miếu gia cát tinh).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ hai về Kình Dương nhập miếu gia cát tinh ở cung Thiên Di trong quyển 2; giữ nguyên sắc thái thuận và công khai trạng thái chưa xác định cho nhánh cát tinh mở rộng."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "63020a31544b4f7a7a7fc5590505cf538c0740151745582613e0886d08a2877b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "8512c960d527b3242dc5daf528499fb5b8b13c886e7cf929ec5b77929e41c258",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7aae4bcd17c8cb424159be6ff06ecb97998bcb47770e5f89dbbe2a73fb0baaa2",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "265854c13d6ad1778266e776c899944ec327d4f7e21193d6b509da08bee60317",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "6b892566d65768b8092fbd65406d696703ac71eab2d57c9a0266f68e063356b3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "af0d60dab5ba3dc4b338eba15e6b5cb3a9008e1dde90a351f947271a1e19bd01",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a41ea3677ccd7b17226038f5d845ba1d70f04b183a91eae94d53a420b11ca357",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "fd687a2fd9aeb2d7525d37f73b10592258b63ea7dfc76cdeca9a3618359c79ed",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (Split Cell 2 sibling): keep \"tại bản cung\" out of J2:707 paragraphs[0], qualify exclusionVi so Sentence 1/2 agree with UNRESOLVED wider-arm & opposite-palace arms, enumerate 5 wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), disclose SUP-ZONE hai cung tam hợp non-evaluation & Dần/Tị/Thân/Hợi impossible branches, and replace internal jargon in detailVi."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz",
+      "baseDigest": "ce16626fe8b0db003fb623323f7c8bf9f30b0d66ad0009b91b6f265610b1d03d",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz-ce16626fe8b0.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Kình Dương ở cung Thiên Di khi rơi vào hãm địa (tại các chi Tí, Ngọ, Mão, Dậu) thì tuy có thành tựu nhưng kẻ dưới nhiều điều không đủ, bất mãn."
+        ],
+        "conditionVi": "Kình Dương tọa thủ ngay tại cung Thiên Di ở các chi hãm địa (Tí, Ngọ, Mão, Dậu) theo bảng độ sáng quyển 2 Toàn Thư. Các chi Dần, Tị, Thân, Hợi không thể an Kình Dương nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Không áp dụng khi Kình Dương ở các chi nhập miếu (Thìn, Tuất, Sửu, Mùi). Hai vế nhập miếu và nhập miếu gia cát tinh trong cùng câu sách được tách thành các mục luận giải riêng.",
+        "cautionVi": "Bản chép nguồn quyển 2 ghi chữ “hữu thành” đi liền với “hạ nhân đa bất túc” ở thế hãm địa; bản dịch giữ trung thực cả hai ý mà không tự ý sửa chữ cổ văn. Đây là lời sách cổ để tham khảo truyền thống, không phải lời đoán chắc chắn về giao tế.",
+        "detailVi": "“Hữu thành, hạ nhân đa bất túc” vừa ghi nhận phần có thành tựu khi ra ngoài vừa nêu rõ sự thiếu hụt, bất mãn từ người dưới quyền hoặc người giúp việc, nên mang sắc thái pha trộn riêng biệt với thế nhập miếu.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Kình Dương nằm ngay trong cung Thiên Di ở thế hãm địa; Kình Dương chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Kình Dương (vế hãm địa).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ ba về Kình Dương hãm địa ở cung Thiên Di trong quyển 2; bảo toàn nguyên văn sắc thái vừa có thành tựu vừa bất mãn với kẻ dưới của bản gốc."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "9dc026ec3cec4d73111071cb7057e73c24999a8435e3c7756324c5ebc057ff93",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "caa7bfa88e25fb98be4fb32e1026c95a563065c09bfe54533a58194d1af857ec",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "539fe013e2326f0a8b0c7d42107e7947c2086d13a4d329baa05f38b6f5c2c600",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c3904613a4a8e2cf8bb2f27ed1bdaf1c531c6efc5b51d9839a68a87cfd5ae122",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f78215582b1fe1ecf5a28eee9f57ee8ffb6b4d629614085f9f75a29fadb147ac",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "bce2e3a2d690e1cc468a25b05460ff569dc608eccdc7e92a110e30c6e6bfc136",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "0b5259185e140476ea10a2dd18545e1b0317de377525172e39c0509cdd1c59ac",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c949f592a29170642ca09802943440444bdef9a34e1e70a64cb851c7e1ed685b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-THIEN_DI-CLAUSE",
+            "TT3-KINH_DUONG-THIEN_DI-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fix (Split Cell 2 sibling): replace false woodblock claim \"Bản khắc quyển 2 chép nguyên văn...\" with \"Bản chép nguồn quyển 2 ghi...\" in cautionVi so it complies with sourceAuthentication: UNRESOLVED."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+      "baseDigest": "59b4ceb9aa8917ebff7b1351d70a6620a48b5dabe53d398a1b6cebf9fe6b45ca",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX2todWM6bm9fYm9jOjE-59b4ceb9aa89.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Văn Khúc ở cung Nô Bộc khi nhập miếu (tại các chi Tị, Dậu, Sửu) thì được người dưới đắc lực."
+        ],
+        "conditionVi": "Văn Khúc tọa thủ tại cung Nô Bộc ở các chi nhập miếu (Tị, Dậu, Sửu) theo bảng độ sáng quyển 2 Toàn Thư, đồng thời ngay tại bản cung Nô Bộc không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hay Địa Kiếp (nếu các sao này chỉ ở cung đối diện Huynh Đệ thì giữ trạng thái chưa xác định). Các chi đắc địa, vượng địa và hòa bình không có lời luận độ sáng riêng trong câu này.",
+        "exclusionVi": "Khi Văn Khúc nhập miếu tại cung Nô Bộc mà có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế thuận đắc lực này bị loại trừ (khi đó mục luận giải anh em riêng về vế gia sáu sát tinh tại bản cung sẽ kích hoạt); nếu các sát tinh này chỉ ở cung đối diện (Huynh Đệ) thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (Phụ Mẫu, Tử Tức) ngoài bản cung và cung đối diện thì ứng dụng không loại trừ vế thuận đắc lực theo quy ước vùng đã thông qua (trong khi theo cách hiểu tính rộng cả tam phương tứ chính cho chữ “gia”, lời bất lợi “tôi tớ oán chủ mà bỏ đi” vẫn có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua).",
+        "cautionVi": "Bảng độ sáng quyển 2 Toàn Thư xếp Văn Khúc nhập miếu tại Tị, Dậu, Sửu. Theo quy ước loại trừ vế đuôi và quy ước vùng đã thông qua của dự án đối với chữ “gia”, sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp chỉ loại trừ vế thuận khi có tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện (Huynh Đệ) và không loại trừ nếu chỉ ở hai cung tam hợp (Phụ Mẫu, Tử Tức; phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ để tham khảo truyền thống về quan hệ cộng sự và người giúp việc, không phải lời khẳng định tuyệt đối.",
+        "detailVi": "Ở các chi đắc địa (Tí, Thìn, Thân), vượng địa (Mão, Mùi, Hợi) và hòa bình (Dần), câu nguồn không nêu kết luận độ sáng riêng cho cung Nô Bộc nên vế nhập miếu đắc lực này không áp dụng.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Văn Khúc nằm ngay trong cung Nô Bộc ở thế nhập miếu và bản cung không có sáu sát tinh nêu trên (nếu sáu sát tinh chỉ ở cung đối diện Huynh Đệ thì giữ trạng thái chưa xác định); Văn Khúc chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Văn Khúc (vế nhập miếu).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ nhất về Văn Khúc nhập miếu đắc lực ở cung Nô Bộc trong quyển 2; giữ tách biệt với mục luận giải hãm cung và mục luận giải gia sáu sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "e1c514c52d91c8a4d4c157fa2c29d9df5f31ed6b9472e7b46fa41f2cf8df7013",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "5a6b49c5d38941b55791c7d92e61ea7f1cc996e0884413b234ca7a7663864008",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "7d0c58477fbc1aa077f8c6e6c057f7c3a67cfe36560f9a52b1825042916b017b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "dcc196768673bdaa94a46a412a4ecd505627288d7686d1471a2de559a76acdca",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "09aafc7df90dc758d99b7e8a629aa310ab389487fe0270e9981f25dede32a13c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6ad9a552c56bd0f1cbb5051ebe60ae9aea35be7f9ca0516436439d45c4d1bfe3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1a2d53ac0408459dbff1a1db0e0aa20ae09869a775d1fba4efae51631a574a19",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "b7fb0b1e3386fa9e972eba0fbac46455ec598a72f98ae2279363df36a932516b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_KHUC-NO_BOC-CLAUSE",
+            "TT3-VAN_KHUC-NO_BOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (Split Cell 3 sibling): keep host-palace SUP-EX1/SUP-ZONE convention separate from J2:728 in paragraphs[0], align conditionVi/relationNoticeVi with opposite-palace (Huynh Đệ) UNRESOLVED handling, add hai cung tam hợp (Phụ Mẫu, Tử Tức) non-exclusion + wider tam phương tứ chính adverse-tail disclosure in exclusionVi, and disclose SUP-EX1/SUP-ZONE conventions in cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+      "baseDigest": "3d5a2c86e0113f2780e50deb5fff3be730d95bc5d119cd900f7a386cd2aa5ebd",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ-3d5a2c86e011.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Đà La ở cung Tài Bạch chủ sinh tài giữa cảnh náo nhiệt (ứng với thế nhập miếu ở các chi Thìn, Tuất, Sửu, Mùi khi đối chiếu với vế hãm cung trong cùng câu sách)."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Tài Bạch ở các chi nhập miếu (Thìn, Tuất, Sửu, Mùi) theo bảng độ sáng quyển 2 Toàn Thư, đồng thời ngay tại bản cung Tài Bạch không có Địa Không hay Địa Kiếp (nếu Địa Không hoặc Địa Kiếp chỉ ở cung đối diện Phúc Đức thì giữ trạng thái chưa xác định). Các chi Tí, Ngọ, Mão, Dậu không thể an Đà La nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Không áp dụng khi Đà La ở các chi hãm cung (Dần, Thân, Tị, Hợi). Khi Đà La nhập miếu tại bản cung mà có thêm Địa Không hoặc Địa Kiếp ngay trong cung Tài Bạch thì vế thuận sinh tài này bị loại trừ (khi đó mục luận giải anh em riêng về vế gia Địa Không, Địa Kiếp sẽ kích hoạt); nếu Địa Không hoặc Địa Kiếp chỉ nằm ở cung đối diện (Phúc Đức) thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (Mệnh, Quan Lộc) ngoài bản cung và cung đối diện thì ứng dụng không loại trừ vế thuận sinh tài theo quy ước vùng đã thông qua (trong khi theo cách hiểu tính rộng cả tam phương tứ chính cho chữ “gia”, lời bất lợi “tiền tài đông đến tây đi” vẫn có thể được xét áp dụng và được nêu rõ tại đây, không bị bỏ qua).",
+        "cautionVi": "Trong câu nguồn quyển 2, vế đầu nêu sinh tài giữa cảnh náo nhiệt được đối chiếu trực tiếp với vế thứ hai ở hãm cung nên được xác định cho bốn chi nhập miếu (Thìn, Tuất, Sửu, Mùi) theo quy ước độ sáng đã thông qua; đồng thời theo quy ước loại trừ vế đuôi và quy ước vùng đã thông qua đối với chữ “gia”, Địa Không và Địa Kiếp chỉ loại trừ vế thuận khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện (Phúc Đức) và không loại trừ nếu chỉ ở hai cung tam hợp (Mệnh, Quan Lộc; phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ để tham khảo truyền thống, không phải lời khẳng định tuyệt đối về tài chính.",
+        "detailVi": "“Náo trung sinh tài” chỉ việc kiếm được tiền tài trong môi trường bận rộn, náo nhiệt khi Đà La đắc thế nhập miếu và không bị Không Kiếp đồng cung làm tán tài.",
+        "relationNoticeVi": "Lời luận chỉ áp dụng khi Đà La nằm ngay trong cung Tài Bạch ở thế nhập miếu và bản cung không có Địa Không, Địa Kiếp (nếu hai sao này chỉ ở cung đối diện Phúc Đức thì giữ trạng thái chưa xác định); Đà La chiếu hay hội về không phải là tọa thủ.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tài Bạch, câu về Đà La (vế nhập miếu).",
+        "sourceDisclosureVi": "Diễn giải riêng vế thứ nhất về Đà La nhập miếu sinh tài ở cung Tài Bạch trong quyển 2; giữ tách biệt với mục luận giải hãm cung và mục luận giải gia Địa Không, Địa Kiếp."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "73d5ddea54e2b19d3a318fb68ff0828a72413cb583b88fd3b9ac732d66c88751",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ae7b3f140d308446fa8646226d1aa28c7a998a77757bedabfd4e5bf6de8de608",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "97140876aa3de4f86eae0233e23c0755626426545e54dddfe4cfff6aab14ca38",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "c8c4aeb0215e30af8950454a1ee74e7ea223d14d66464acb37e1556b0009195d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8075150feac0b66422984a91d1cde8af7e5bbe3c288cbe29ecaf6f15ae455d16",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "edb5aad855d4e5c526330c71038f6879286252bcc1ea30d88e43c404e11da9f3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "f96131c8d7cd9702b5ed5bf93c124f6b3658ec3b54bae6fe34ba930eb5d33cba",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c58c63453b5b401f477ee7481b9fbf0d3f9893a3d3d20d8df7d22bb3a3bdf0c3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "TIER1-W26-SPLIT-V1",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-TAI_BACH-CLAUSE",
+            "TT3-DA_LA-TAI_BACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (Split Cell 4 sibling): separate inferred nhập miếu and host-palace SUP-EX1/SUP-ZONE Không/Kiếp exclusion from J2:658 in paragraphs[0], align conditionVi/relationNoticeVi with opposite-palace (Phúc Đức) UNRESOLVED, add hãm cung non-applicability + hai cung tam hợp (Mệnh, Quan Lộc) non-exclusion & wider adverse-tail disclosure in exclusionVi, and disclose SUP-EX1/SUP-ZONE in cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox",
+      "baseDigest": "c67c68785bddc920795a9db70508bd8ebdb29612989993432258094c9c3717ec",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6ZGllbl90cmFjaDox-c67c68785bdd.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Đà La ở cung Điền Trạch chủ thoái tổ, sống ngày tháng vất vả.",
+          "Sách ghi thêm cát tinh thì trước không sau có; thêm Địa Không, Địa Kiếp thì hoàn toàn không có."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Điền Trạch, bản cung không có cát tinh thuộc nhóm bảy sao phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) cũng như năm sao mở rộng chưa phân giải (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), đồng thời cung đối diện không có bảy cát tinh phụ nói trên.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm cát tinh thuộc nhóm bảy sao phụ đã thông qua (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung thì vế bất lợi nền bị loại trừ theo quy ước làm dịu để xét theo vế chuyển biến trước không sau có (chưa có mục luận tự động riêng); khi chưa có sao nào trong bảy sao này tại bản cung mà bản cung có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thì giữ trạng thái chưa xác định; khi bảy cát tinh phụ chỉ có ở cung đối diện thì giữ trạng thái chưa xác định; khi chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính rộng cả tam phương tứ chính, vế chuyển biến trước không sau có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua). Vế thêm Địa Không, Địa Kiếp là biến thể bất lợi hơn chưa mã hóa tự động nên được nêu kèm để đối chiếu.",
+        "cautionVi": "Sách gốc không liệt kê tên các cát tinh và không nói rõ Địa Không, Địa Kiếp gặp tại cung nào hay hội chiếu. Theo quy ước tập cát tinh và quy ước vùng đã thông qua của dự án, nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) dùng để loại trừ vế bất lợi nền khi ở tại bản cung (giữ trạng thái chưa xác định khi chỉ ở cung đối diện, không loại trừ khi chỉ ở hai cung tam hợp); nhóm mở rộng gồm Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung giữ trạng thái chưa xác định, còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc phạm vi Tứ Hóa riêng chưa xét tại đây. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Thoái tổ” là rời xa nhà tổ hoặc không giữ được ruộng đất, nhà cửa của tổ tiên.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Điền Trạch; Đà La chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Điền Trạch trong quyển 2; giữ đủ vế bất lợi gốc, vế nặng hơn khi thêm Địa Không, Địa Kiếp và vế chuyển biến trước không sau có khi thêm cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "326a12223470a8b30049632ebffa3a1c5c6de4b0a569f1ca008d3fad91cefae7",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "db5f64fc75c3fea19a15da242548f928aa3c64c94b981bcf9b8feb9e7fc618d8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ae0bb2b3b5b2e0aed80d682c0a12a114f40847a4ed47f16b0ca2c0e0f3565b33",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "3387ac1cef6f67e39a4e02acdf1932886ca30a674da06ea52b1119d10d8bd9b1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5dc45d40844ed94466a5a939678baf90b96f358e205e7edcf0bcfabe8ce144ed",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "4b5817c55ebb1f126a9619efaf0677d283e2e28921f8672caf2ed87395a24c8d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "013c5f880b142a82a837ae1f7d84948708d6b17d839064accb21e2cc74deb2e8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "188e7dc7a7935982dabb405fe3188e2a36145336ec034c0dd16bb901022a2882",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-DIEN_TRACH-CLAUSE",
+            "TT3-DA_LA-DIEN_TRACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and D-3 Tứ Hóa boundary, add SUP-ZONE hai cung tam hợp non-exclusion & wider reading + \"vế bất lợi nền bị loại trừ\" wording, and replace pre-adoption wording in cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+      "baseDigest": "a16d4203ed1b84330c3e7f9209eb6278beb0c7813459153a6bb0bb02c26017b7",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox-a16d4203ed1b.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Điền Trạch chủ thoái tổ nghiệp.",
+          "Sách ghi hội cát tinh thì trước không sau có; thêm Địa Không, Địa Kiếp thì hoàn toàn không có."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Điền Trạch, đứng độc thủ theo quy ước đã thông qua (không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp đồng cung) và không có bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) trong tam phương tứ chính của cung Điền Trạch (cũng không có năm sao mở rộng Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung).",
+        "exclusionVi": "Vế độc thủ không áp dụng khi cung Điền Trạch có chính tinh đồng cung. Khi không có chính tinh đồng cung: nếu cung Điền Trạch hội thêm cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại bản cung thì vế nền bị loại trừ để xét theo vế chuyển biến trước không sau có (chưa có mục luận tự động riêng); nếu bảy cát tinh phụ này chỉ nằm ở cung đối diện hoặc hai cung tam hợp (ngoài bản cung) thì giữ trạng thái chưa xác định; nếu không có bảy cát tinh phụ tại bản cung nhưng có một trong sáu sao còn lại thuộc danh sách 12 sao phụ đối chiếu độc thủ (Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp; trong đó Lộc Tồn cũng thuộc nhóm mở rộng) hoặc có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung thì giữ trạng thái chưa xác định. Vế thêm Địa Không, Địa Kiếp hoàn toàn không có là biến thể bất lợi hơn chưa mã hóa riêng (khi Địa Không hoặc Địa Kiếp đồng cung với Hỏa Tinh độc thủ tại bản cung thì giữ trạng thái chưa xác định theo quy ước độc thủ).",
+        "cautionVi": "Sách gốc không định nghĩa “độc thủ” cho sao phụ, không liệt kê tên các cát tinh và không nói rõ Địa Không, Địa Kiếp hay chữ “hội” tính ở cung nào. Theo quy ước đã thông qua của dự án: “độc thủ” kiểm tra không có chính tinh và không có 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung (vẫn còn phương án chặt hơn đòi hỏi bản cung hoàn toàn không có sao khác); chữ “hội” xét nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) để loại trừ vế nền khi ở tại bản cung và giữ trạng thái chưa xác định khi chỉ ở hai cung tam hợp, cung đối diện hoặc khi bản cung thiếu bảy sao phụ nhưng có năm sao mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây). Vế thêm Địa Không, Địa Kiếp chưa mã hóa tự động (và nếu đồng cung với Hỏa Tinh độc thủ tại bản cung sẽ giữ trạng thái chưa xác định theo quy ước độc thủ). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Thoái tổ nghiệp” là không giữ được ruộng đất, nhà cửa của tổ tiên.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hỏa Tinh nằm ngay trong cung Điền Trạch; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hỏa Tinh thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Hỏa Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hỏa Tinh ở cung Điền Trạch trong quyển 2; giữ đủ vế bất lợi gốc khi độc thủ, vế nặng hơn khi thêm Địa Không, Địa Kiếp và vế trước không sau có khi hội cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "292724f7fb904e4f84f80a5a6832431b2458dda07ad98aa5409fa66cebdc3526",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "a48753b59449b186ecb41f436b1be7b2997370c55ea870ee7c5f0062b9cf1c38",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "733072b83c26b04fc7ca9d66de45ac3a68f36241fa415b4c65ff9d485a8b4731",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "e818b0cfd9b74ef1f8877d58f3bc62ed4f16702793047cd87ea32a3ff8bc32c3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "5287f2f4ea131124ba9507ed972fef46c03c1240d6e262695298927d10a2defa",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "965acbd3e360390d1e0d578173053d67ffca5c6ac81e3a9b8f343082f7d40832",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7b905a7e9b036b4b440c0c5e09d2c9da8eacb73a333073ca1d58d79fc3683a1d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "bd27ce027d168cd975d4084e538421af542fc1e4db4d1b4a8a472fb75337f297",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-DIEN_TRACH-CLAUSE",
+            "TT3-HOA_TINH-DIEN_TRACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET+SUPCTX): fix paragraphs[1] \"gặp cát tinh\" -> \"hội cát tinh\", fix conditionVi positive applicability across all tam phương tứ chính (verb: hoi), enumerate 12 watched minor stars of SUP-SOLO + stricter NO_OTHER_STAR alternative + Địa Không/Địa Kiếp UNRESOLVED co-location impact, and disclose SUP-JI 5-star wider UNRESOLVED arm + D-3 Tứ Hóa boundary."
+    },
+    {
+      "starId": "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+      "baseDigest": "0ac822abf5fffadf673955b9e16ef82e808ae981b11b6d2d8aaa0a7591be8c8d",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox-0ac822abf5ff.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Phụ Mẫu chủ cô khắc; sống dưới hai họ thì được kéo dài sự sống.",
+          "Sách ghi thêm cát tinh thì bình hòa."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Phụ Mẫu, đứng độc thủ theo quy ước đã thông qua (không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp đồng cung), đồng thời không có bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ở bản cung hay cung đối diện (và không có năm sao mở rộng Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung).",
+        "exclusionVi": "Vế độc thủ không áp dụng khi cung Phụ Mẫu có chính tinh đồng cung. Khi không có chính tinh đồng cung: nếu cung Phụ Mẫu gia thêm cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại bản cung thì vế nền bị loại trừ để xét theo nhánh bình hòa (chưa có mục luận tự động riêng); nếu không có bảy cát tinh phụ này tại bản cung nhưng có một trong sáu sao còn lại thuộc danh sách 12 sao phụ đối chiếu độc thủ (Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp; trong đó Lộc Tồn cũng thuộc nhóm mở rộng) hoặc có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung thì giữ trạng thái chưa xác định; nếu bảy cát tinh phụ chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính rộng cả tam phương tứ chính, nhánh thêm cát tinh bình hòa có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua).",
+        "cautionVi": "Sách gốc không định nghĩa “độc thủ” cho sao phụ và không liệt kê tên các cát tinh. Theo quy ước đã thông qua của dự án: “độc thủ” kiểm tra không có chính tinh và không có 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung (vẫn còn phương án chặt hơn là bản cung hoàn toàn không có sao nào khác); vế gia cát tinh dùng nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) để loại trừ vế nền khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có năm sao mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây), và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Cô khắc” là lẻ loi và xung khắc với người thân; “nhị tính” là sống với họ khác, làm con nuôi hoặc nhận cha mẹ nuôi.",
+        "relationNoticeVi": "Lưu ý chung của cung Phụ Mẫu (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Phụ Mẫu): sách lấy Thái Dương làm sao chỉ cha, Thái Âm làm sao chỉ mẹ; Thái Dương ở cung hãm chủ khắc cha trước, Thái Âm ở cung hãm chủ khắc mẹ trước. Nếu cả hai sao cùng ở đất hãm thì xét giờ sinh: sinh ban ngày chủ cha còn, sinh ban đêm chủ mẹ còn; sinh ban đêm mà Thái Âm phản bối không sáng thì chủ khắc mẹ trước, sinh ban ngày mà Thái Dương phản bối tối thì chủ khắc cha trước. Ứng dụng chưa áp dụng cách xác định miếu hãm và ranh giới ngày đêm cho câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Hỏa Tinh nằm ngay trong cung Phụ Mẫu; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hỏa Tinh thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phụ Mẫu, câu về Hỏa Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hỏa Tinh ở cung Phụ Mẫu trong quyển 2; giữ đủ vế bất lợi cô khắc khi độc thủ và nhánh chủ bình hòa khi thêm cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "1a0749b6b3175e58058a08009378ea2af25121403f6e966e57b129d0594d110f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "647f2932e1e1641e866f2ea00c2b92bfc23306844baa9a6443cc30dfa6d957a1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "e6fb822bd9d131551098f5a608d0085b83ae51252d453703a2b00464abeab703",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "4509420581e34b2a1983e9cd48702649142f7edead5d76eb9fb5c291daa999b8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "067bbbedcbdf266e21384073f7fda99beb0da018ae0ca3a6b31346dc58cb0223",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5bc3c26b4147b3f635c2ab2ba7ac60b62a6c09188e1a5bc2cd972d5fbbefa324",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "7f9d4d294abd2e174c7521d6cf0ad86db9997c382d645c203dafb1fd8d6c383c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "f47a9dbbd6699efe5a8a934606ceb064be08908bb5ef52450bfd33cf3fda4faf",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-PHU_MAU-CLAUSE",
+            "TT3-HOA_TINH-PHU_MAU-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET+SUPCTX): enumerate 12 watched minor stars of SUP-SOLO + stricter NO_OTHER_STAR alternative, enumerate 5-star SUP-JI wider UNRESOLVED arm + D-3 Tứ Hóa boundary, add SUP-ZONE hai cung tam hợp non-exclusion + wider reading, align paragraphs[0]/detailVi note cleanly without altering relationNoticeVi Phụ Mẫu opening block."
+    },
+    {
+      "starId": "v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ",
+      "baseDigest": "9b9ee9cb9626c84129886d38b7fa02fd80bf43d1473efd59742e2b8286e7c731",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6aG9hX3Rpbmg6dGhpZW5fZGk6MQ-9b9ee9cb9626.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Hỏa Tinh độc thủ ở cung Thiên Di chủ ra ngoài không yên.",
+          "Sách ghi thêm cát tinh thì giữa chỗ ồn ào mà kiếm được tiền; thêm Kình Dương, Đà La, Địa Không, Địa Kiếp thì chuốc thị phi, ở ngoài ít được toại chí."
+        ],
+        "conditionVi": "Hỏa Tinh tọa thủ tại cung Thiên Di, đứng độc thủ theo quy ước đã thông qua (không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp đồng cung), đồng thời không có bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ở bản cung hay cung đối diện (và không có năm sao mở rộng Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung).",
+        "exclusionVi": "Vế độc thủ không áp dụng khi cung Thiên Di có chính tinh đồng cung. Khi không có chính tinh đồng cung: nếu cung Thiên Di gia thêm cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại bản cung thì vế nền bị loại trừ để xét theo vế giữa chỗ ồn ào mà kiếm được tiền (chưa có mục luận tự động riêng); nếu không có bảy cát tinh phụ này tại bản cung nhưng có một trong sáu sao còn lại thuộc danh sách 12 sao phụ đối chiếu độc thủ (Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp; trong đó Lộc Tồn cũng thuộc nhóm mở rộng) hoặc có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung thì giữ trạng thái chưa xác định; nếu bảy cát tinh phụ chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính rộng cả tam phương tứ chính, vế thêm cát tinh có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua). Vế thêm Kình Dương, Đà La, Địa Không, Địa Kiếp chuốc thị phi, ở ngoài ít được toại chí là biến thể bất lợi hơn chưa mã hóa riêng (khi bốn sao này đồng cung với Hỏa Tinh độc thủ tại bản cung thì giữ trạng thái chưa xác định theo quy ước độc thủ).",
+        "cautionVi": "Sách gốc không định nghĩa “độc thủ” cho sao phụ và không liệt kê tên các cát tinh. Theo quy ước đã thông qua của dự án: “độc thủ” kiểm tra không có chính tinh và không có 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung (vẫn còn phương án chặt hơn là bản cung hoàn toàn không có sao nào khác); vế gia cát tinh dùng nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) để loại trừ vế nền khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có năm sao mở rộng (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây), và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch). Riêng vế thêm Kình Dương, Đà La, Địa Không, Địa Kiếp chưa mã hóa phạm vi cung riêng (và nếu đồng cung với Hỏa Tinh độc thủ tại bản cung sẽ giữ trạng thái chưa xác định theo quy ước độc thủ). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Thị phi” là chuyện tranh cãi, điều tiếng.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Hỏa Tinh nằm ngay trong cung Thiên Di; Hỏa Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Hỏa Tinh thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Hỏa Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Hỏa Tinh ở cung Thiên Di trong quyển 2; giữ đủ vế bất lợi gốc khi độc thủ, vế nặng hơn khi thêm sát tinh và vế kiếm tiền giữa chỗ ồn ào khi thêm cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "d2e8cf01115edb30a3ddbce94252cac73bc1ffee6dab352f8412b22b200747c1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "329c11313477cdc3ca142192c29d0f65a0b4e3803d178ca4f9e0e7fee9921bab",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "c5a6b4f2fa315b9367c4848c42b804ec342cfef1c2b1a474123546cecc6f854c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "66bd41a74e4d583e623272fe39a6c25cf493fbf55de2ca79c985d18f0a007edd",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3cae7bad31ca252605c2bb7a51399e9ecb578fe0dd5731acb51b0f7cdef771e4",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "40dee73d4f1f9ddba5aad30dd88d941024db8e4bc4947fabb8f212ac301524a1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "46b5607d23880e8865b4c0cb8bfe1b26f6bfba5692e1e4c36241a87b777c5dc7",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e64cc3ae58142780ad06103fba08c843edce0edccf46c53a9ce2ac4ec935164a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-HOA_TINH-THIEN_DI-CLAUSE",
+            "TT3-HOA_TINH-THIEN_DI-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET+SUPCTX): enumerate 12 watched minor stars of SUP-SOLO + stricter NO_OTHER_STAR alternative, disclose co-location UNRESOLVED impact of Kình Dương/Đà La/Địa Không/Địa Kiếp on solo Hỏa Tinh, enumerate 5-star SUP-JI wider UNRESOLVED arm + D-3 Tứ Hóa boundary, add SUP-ZONE hai cung tam hợp non-exclusion, and customize cautionVi (fixing copied phu_mau cautionVi)."
+    },
+    {
+      "starId": "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE",
+      "baseDigest": "4050abf4ede419ca986f077c4ca42a736e05f56eaaadde0167eed4e21ef88b48",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE-4050abf4ede4.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Kình Dương ở cung Tật Ách có chứng “đầu phong” (bệnh vùng đầu), hoặc tứ chi kém sức; đầu, mặt bị phá tướng thì được kéo dài tuổi thọ.",
+          "Sách ghi thêm cát tinh thì tai ách ít."
+        ],
+        "conditionVi": "Kình Dương tọa thủ tại cung Tật Ách, bản cung không có cát tinh thuộc nhóm bảy sao phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) cũng như năm sao mở rộng chưa phân giải (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), đồng thời cung đối diện không có bảy cát tinh phụ nói trên.",
+        "exclusionVi": "Khi cung Tật Ách gia thêm cát tinh thuộc nhóm bảy sao phụ đã thông qua (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung thì vế bất lợi nền bị loại trừ theo quy ước làm dịu để xét theo vế tai ách ít (chưa có mục luận tự động riêng); khi chưa có sao nào trong bảy sao này tại bản cung mà bản cung có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thì giữ trạng thái chưa xác định; khi bảy cát tinh phụ chỉ có ở cung đối diện thì giữ trạng thái chưa xác định; khi chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính rộng cả tam phương tứ chính, vế tai ách ít có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua).",
+        "cautionVi": "Sách gốc không liệt kê tên các cát tinh. Theo quy ước tập cát tinh và quy ước vùng đã thông qua của dự án, nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) dùng để loại trừ vế bất lợi nền khi ở tại bản cung (giữ trạng thái chưa xác định khi chỉ ở cung đối diện, không loại trừ khi chỉ ở hai cung tam hợp); nhóm mở rộng gồm Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung giữ trạng thái chưa xác định, còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc phạm vi Tứ Hóa riêng chưa xét tại đây. Đây là lời sách cổ về cung Tật Ách, không phải chẩn đoán hay lời đoán cho một người cụ thể. Lời “phá tướng thì kéo dài tuổi thọ” là cách nói giải hạn của sách cổ.",
+        "detailVi": "“Phá tướng” là có vết thương, vết sẹo làm thay đổi tướng mạo; “đầu phong” là chứng đau nhức vùng đầu (bản chép nguồn ghi chữ có nét tương đồng về mặt tự dạng cổ thư, được giữ đúng nghĩa chứng vùng đầu).",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Kình Dương nằm ngay trong cung Tật Ách; Kình Dương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Kình Dương thuộc phần kiến thức chung về sao. Câu ngay sau trong sách nói về “Dương, Linh” chung, chưa xác định là sao nào, nên không gộp vào đây.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Kình Dương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Kình Dương ở cung Tật Ách trong quyển 2; giữ nguyên sắc thái bất lợi của vế gốc và nêu đủ vế giảm nhẹ tai ách khi thêm cát tinh, không làm nhẹ lời cổ."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "01911e185c83c7e2cf4e8537c6108b47b576936bd38f2d99a7386088ed48d9e8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "d54ea32a11af16bcfcf721e20e1ba25588a5bffd697796f6fd25473bf0541b83",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "6ee57609c9620aede499e0ceab7963ed721bf45e0dd2bfcab6bd5992d8f6bb0a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "af8ce6d6d35d5f5f135533a7120a6d6c67c02652743012e51470d4e3691a397e",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "f2b254c7850117f7040ef296fd16c08ffed7c5471c2d97a7d5eda284afc84e81",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "49c67060a145ec66a2b7015879575621bbf3e4da6ef6598c67169fca6f7d2408",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1f9dde2fa2da4cc9ea35d6284e2a0123f980017c618d0a63e5d65437ee21ad62",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "2ecb0fae0b9392141fb94aad528d7dbb30724892ed61b4edfdcb78293110ccb5",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-KINH_DUONG-TAT_ACH-CLAUSE",
+            "TT3-KINH_DUONG-TAT_ACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and D-3 Tứ Hóa boundary, add SUP-ZONE hai cung tam hợp non-exclusion & wider reading + \"vế bất lợi nền bị loại trừ\" wording, note \"đầu phong\" vs transcription glyph \"瘋\" in detailVi, and update pre-adoption wording in cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE",
+      "baseDigest": "f9da2651c6d14f734d9d243fae445395d22e0e07085123f5272f76d7a0c03d65",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bGluaF90aW5oOnBodWNfZHVjOjE-f9da2651c6d1.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Linh Tinh ở cung Phúc Đức chủ lao khổ.",
+          "Sách ghi thêm cát tinh thì bình hòa; độc thủ thì vất vả."
+        ],
+        "conditionVi": "Linh Tinh tọa thủ tại cung Phúc Đức, bản cung không có cát tinh thuộc nhóm bảy sao phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) cũng như năm sao mở rộng chưa phân giải (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), đồng thời cung đối diện không có bảy cát tinh phụ nói trên.",
+        "exclusionVi": "Khi cung Phúc Đức gia thêm cát tinh thuộc nhóm bảy sao phụ đã thông qua (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung thì vế bất lợi nền bị loại trừ theo quy ước làm dịu để xét theo nhánh bình hòa (chưa có mục luận tự động riêng); khi chưa có sao nào trong bảy sao này tại bản cung mà bản cung có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm thì giữ trạng thái chưa xác định; khi bảy cát tinh phụ chỉ có ở cung đối diện thì giữ trạng thái chưa xác định; khi chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính rộng cả tam phương tứ chính, nhánh thêm cát tinh bình hòa có thể được xét áp dụng và được nêu rõ ở đây, không bị bỏ qua). Vế độc thủ vất vả là biến thể cùng chiều bất lợi chưa mã hóa riêng nên được nêu kèm trong nội dung.",
+        "cautionVi": "Sách gốc không định nghĩa “độc thủ” cho sao phụ và không liệt kê tên các cát tinh. Theo quy ước tập cát tinh và quy ước vùng đã thông qua của dự án, nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) dùng để loại trừ vế bất lợi nền khi ở tại bản cung (giữ trạng thái chưa xác định khi chỉ ở cung đối diện, không loại trừ khi chỉ ở hai cung tam hợp); nhóm mở rộng gồm Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung giữ trạng thái chưa xác định, còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc phạm vi Tứ Hóa riêng chưa xét tại đây. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Lao khổ” là vất vả, nhọc nhằn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Linh Tinh nằm ngay trong cung Phúc Đức; Linh Tinh chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Linh Tinh thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Phúc Đức, câu về Linh Tinh.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Linh Tinh ở cung Phúc Đức trong quyển 2; giữ đủ các vế bất lợi vất vả lẫn nhánh chủ bình hòa khi thêm cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "cef676d74f2098d64d23d9278dede5f7dc067ecb0832ffe22e62808ba7ee8ae5",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "3eb1572ebbab495c209750037ff480c05a6146832d9e4c9aad037cc12e93afd5",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "d491245f9b935204a3cac4d0fa722aea19364aa61d26112575981ef1faeaad20",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "5000c559abeb1610b711b74bd3c0b8a087baedced4d33890b85206010c2303f8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "3aaaf5bcd80470422f8731007e51052b698a2993fded26505716dcdd97e3d8bb",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "8cbf39276e9b78dd36a2f7353e269ec6aa80c25d38fee8e9d183d87befa15a5c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "a4a02e8e2e7f329dc751940934f7588fdfee16582c29d059adf12b7bdbbf3e67",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "470dc2d8ecc766f62a71a398edcd948ee79351d0c990768450e9feee4e81bfc6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LINH_TINH-PHUC_DUC-CLAUSE",
+            "TT3-LINH_TINH-PHUC_DUC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and D-3 Tứ Hóa boundary, add SUP-ZONE hai cung tam hợp non-exclusion & wider reading + \"vế bất lợi nền bị loại trừ\" wording, and update pre-adoption wording in cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox",
+      "baseDigest": "102177cf885559d604b322ad812a8580710f74a2b4c94ad886897441267446bf",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bG9jX3RvbjpxdWFuX2xvYzox-102177cf8855.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Quan Lộc hội cát tinh thì văn võ đều tốt, tài và quan đều đẹp, con cháu có tước trật; sách nói ở các cung đều đẹp."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Quan Lộc và có ít nhất một cát tinh thuộc nhóm bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) cùng ở cung Quan Lộc (Lộc Tồn không tự tính cho mình); nếu các sao này chỉ ở tam hợp hoặc đối diện mà không ở bản cung, hoặc nếu tại cung Quan Lộc chưa có bảy cát tinh phụ nêu trên nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung, thì giữ trạng thái chưa xác định.",
+        "exclusionVi": "Câu nguồn này không nêu điều kiện loại trừ.",
+        "cautionVi": "Sách gốc không kể tên các cát tinh và không nói rõ hội ở cùng cung hay tam phương tứ chính; theo quy ước đã thông qua của dự án, chỉ kết luận áp dụng khi có ít nhất một trong bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; Lộc Tồn không tự tính cho mình) ngay tại bản cung, đồng thời giữ trạng thái chưa xác định nếu các sao này chỉ ở tam hợp hoặc đối diện, hoặc nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc phạm vi Tứ Hóa riêng chưa xét tại đây). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Tước trật” là phẩm hàm, chức tước.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Quan Lộc; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Quan Lộc, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Quan Lộc trong quyển 2; câu nguồn chỉ mang nghĩa cát lợi, giữ nguyên sắc thái thuận của sách."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "cd4a474f3305e102e0e1265b2139621499795872e8bccdbf308de9be06c817b1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "7f00b97cd328fd1eca51fda7f113b4aa66f6433b0b09e312625569006b622aba",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "b0ed5de3542279482f8b45e6c2152a40f276d320484aa0378c1e060a207f2c28",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "39af9bb318dd56c99accae7718290b36e882f5c51bfa9c9d8676769e49deaff3",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "523671dbf8f08301f869e0ddb7c13a4b231cee527bbbd6bb1153881789c4efb8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "5a708cd78479f9f7753fa531a79ddef841c4f384d76180dd7506260a0e7b0dde",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "e45f9e99ad26cf683c6f7c2652cfeed46faf01df5927dff852d8ecd29b1b3aeb",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "e291ccc732792e97e42ee5d068eb3c8fd216c7554abbf480b267ef1be172ba2e",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-QUAN_LOC-CLAUSE",
+            "TT3-LOC_TON-QUAN_LOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 4-star wider UNRESOLVED arm (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; Lộc Tồn self-excluded) + SUP-ZONE three-way \"hội\" convention in conditionVi/cautionVi, and align paragraphs[0] \"tước lộc\" -> \"tước trật\" with J2:759 & detailVi."
+    },
+    {
+      "starId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+      "baseDigest": "32337e442c9343b24f0fea876080ee5d5fa0a36ab26111a7aee472cf76dcdcd5",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE-32337e442c93.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Lộc Tồn ở cung Tật Ách chủ thuở thiếu niên nhiều tai ách.",
+          "Sách ghi thêm cát tinh thì tai ách ít; sách cổ luận rằng thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì tứ chi tất gặp thương tật; sách chép thêm Địa Không, Địa Kiếp thì có bệnh kín (ám tật) và kéo dài sự sống (diên sinh)."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Tật Ách và bản cung không có cát tinh thuộc nhóm bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; Lộc Tồn không tự tính cho mình); nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung, hoặc nếu bảy cát tinh phụ chỉ có ở cung đối diện, thì giữ trạng thái chưa xác định.",
+        "exclusionVi": "Khi cung Tật Ách gia thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại bản cung thì vế nền thuở thiếu niên nhiều tai ách bị loại trừ để xét theo vế làm dịu tai ách ít (chưa có mục luận tự động riêng); nếu các sao này chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không loại trừ vế nền theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính vẫn được ghi nhận minh bạch tại đây); nếu bản cung thiếu bảy sao phụ nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung thì giữ trạng thái chưa xác định. Hai vế tăng nặng thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc thêm Địa Không, Địa Kiếp chưa được mã hóa thành điều kiện tự động nên được nêu kèm để đối chiếu, không loại trừ vế nền.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và bản chép nguồn có một chữ nghi vấn (âm Hán Việt là “mai”) đứng trước cụm “ám tật” ở vế thêm Địa Không, Địa Kiếp. Theo quy ước đã thông qua của dự án, vế gia cát tinh dùng tập bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; tự loại trừ Lộc Tồn) tại bản cung để loại trừ vế nền, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung chỉ có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm mà thiếu bảy sao phụ (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây), và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam phương tứ chính còn bỏ ngỏ được giữ minh bạch); hai vế tăng nặng khi gặp tứ sát hoặc Không Kiếp chưa được mã hóa tự động nên vế nền không được xem là vô điều kiện. Đây là lời sách cổ theo Toàn Thư quyển 2 về cung Tật Ách, không phải chẩn đoán y khoa hay lời khẳng định về sức khỏe cho một người cụ thể.",
+        "detailVi": "“Ám tật” là bệnh tật kín đáo hoặc khó nhận biết; “diên sinh” đặt cạnh ý thương phá kéo dài tuổi thọ ở hai câu kế tiếp trong mục Tật Ách quyển 2 (“hữu thương phá phương khả diên thọ”, “đầu diện phá tướng diên thọ”) chỉ việc kéo dài sự sống dù mang tật. Chữ đứng trước “ám tật” trong bản chép nguồn (âm Hán Việt là “mai”) tối nghĩa, chưa rõ nguyên chữ (có cách đọc nghi là chữ chép nhầm chỉ việc dẫn đến hoặc mang ám tật) nên được giữ ghi chú nghi vấn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Tật Ách; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tật Ách, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Tật Ách trong quyển 2; giữ nguyên sắc thái bất lợi gốc, các vế tăng nặng khi gặp tứ sát hoặc Không Kiếp và vế giảm nhẹ khi thêm cát tinh; không tự tính chính Lộc Tồn (và sao đồng cung nếu có) khi xét tập cát tinh bổ trợ."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "54415391bd12b6e49a3afeec991f55853d70b58b692e0a7463bec09057ff8302",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "ee569427a3b9365bab4af5a7ffb5ce06ef09974c43f54dea9a30afb8248663ce",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "a7c5491dd8c0f2cb59501dc9e225af5e27ed34433a1c494dcea939c5a7c1b523",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "f32a1b68da3c4be3c46490fe9fed808f0bb30d52e77a6e38eb0984cfcf2c6b8a",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "29afd0020b121d11a2f161d13fa941f5cee5f1d6a55e686bb11541ee01fb3a0f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "45e6164fab2e01b076516fb1f28c8349a25719be5c9a5953c29e58f8270747ef",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "1ff36147b8e5281d0de4833a826b684aa86da0a76c1c2ff022197a17ab40e109",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "c514f214c41cc232bd3419e478a5ba6cf1ef657a350f419f251de9d12d899ea1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TAT_ACH-CLAUSE",
+            "TT3-LOC_TON-TAT_ACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET+Provenance): remove silent \"mang\" conjecture from paragraphs[1], fix detailVi false \"đái tật diên sinh\" / \"bản khắc\" / uncited consensus claims, fix false \"tách riêng minh bạch\" in exclusionVi and disclose SUP-JI 4-star wider UNRESOLVED arm + SUP-ZONE hai cung tam hợp non-exclusion & unencoded aggravating limbs in conditionVi/exclusionVi/cautionVi."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6bm9fYm9jOjE",
+      "baseDigest": "ca7cce94a2b41c4dfd5fec5cebf600425552b12a48d82aa397cf8d063dbb2050",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6bm9fYm9jOjE-ca7cce94a2b4.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Đà La ở cung Nô Bộc thì kẻ dưới kém đắc lực, oán trách chủ.",
+          "Sách ghi thêm rằng nếu nhập miếu (theo bảng quyển 2 là tại các chi Thìn, Tuất, Sửu, Mùi) mà gia thêm cát tinh thì có phần được nhờ cậy."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Nô Bộc. Khi ở hãm địa (Dần, Tị, Thân, Hợi), hoặc khi ở nhập miếu (Thìn, Tuất, Sửu, Mùi) mà bản cung và cung đối diện đều không có bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; đồng thời bản cung không có năm sao cát mở rộng Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm), thì xét vế kém đắc lực, oán chủ; khi ở nhập miếu và có ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại cung Nô Bộc thì xét vế có phần nhờ cậy. Các chi Tí, Mão, Ngọ, Dậu không thể an Đà La nên giữ trạng thái chưa xác định.",
+        "exclusionVi": "Vế làm dịu “nhập miếu gia cát tinh hữu phần” chỉ áp dụng khi Đà La ở thế nhập miếu (Thìn, Tuất, Sửu, Mùi) và có ít nhất một trong bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung; ở thế nhập miếu mà thiếu bảy cát tinh phụ tại bản cung, nếu bản cung có một trong năm sao Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm hoặc nếu bảy cát tinh phụ chỉ xuất hiện ở cung đối diện thì giữ trạng thái chưa xác định; nếu bảy cát tinh phụ chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không tính làm dịu theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính vẫn được ghi nhận minh bạch tại đây).",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và không nêu rõ chữ “gia” tính riêng bản cung hay tính cả cung chiếu; theo quy ước đã thông qua của dự án, tập bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; không tự tính sao chủ Đà La) chỉ kích hoạt vế làm dịu khi ở ngay bản cung ở thế nhập miếu, giữ trạng thái chưa xác định khi chỉ ở cung đối diện hoặc khi bản cung thiếu bảy sao phụ nhưng có một trong năm sao Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây), và không tính làm dịu khi chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn về người giúp việc hay bằng hữu.",
+        "detailVi": "“Khiếm lực oán chủ” là kém đắc lực và có lòng oán trách; “hữu phần” ở nhập miếu gia cát tinh chỉ còn phần được giúp đỡ, nhờ cậy.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Nô Bộc; Đà La chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Nô Bộc, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Nô Bộc trong quyển 2; giữ nguyên vế bất lợi gốc và tách bạch chế độ làm dịu khi nhập miếu gia cát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "acebcdf424295933ac3047bf32234488b46dfadb8e8c08f21e0fe7e60e8d3d9d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "614f5f08dcd97e692c552e02348b312cbad91a35cc7fefdf6eb9adea03860ae6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "9aa96d75eb236f39ee03e96f57e9e90d15b60dbd613b72b5a00c70ad8483d5ad",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "b600993f4339f78ff6dd8443de2e26b620996127c913be9e9410208d09b92656",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "2ddfdec6492bc9c51cd8bcdf6a8a67b32351077768705a70f0663a3813d5083d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "909bfd333e38772b516109bf154bbdafa659ec76139f1f1e63af44ced1a85afe",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "fa4979101797d3f85b767100c5440786cbca18efce69215c163786f41fb300bf",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "6525fd169be24b7f90ef42bb54004f7502229589c9f8d69f369bf9e3993b8e56",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-NO_BOC-CLAUSE",
+            "TT3-DA_LA-NO_BOC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): remove B3 host-only \"ngay tại bản cung\" from J2:733 paragraphs[1], enumerate closed 5-star wider arm without \"như\", disclose opposite-palace UNRESOLVED & hai cung tam hợp non-softening at nhập miếu in conditionVi/exclusionVi/cautionVi, and refine detailVi \"gắn bó\" wording."
+    },
+    {
+      "starId": "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+      "baseDigest": "b3f5ba81f957673de429180bc5ec6ab5d2068d21f1b7ae025f70156292d746b2",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ-b3f5ba81f957.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư quyển 2, Đà La ở cung Thiên Di hội cát tinh thì ra ngoài gặp quý nhân, được tài lộc.",
+          "Sách ghi nếu ở hãm địa (theo bảng quyển 2 là Dần, Tị, Thân, Hợi) mà gia thêm Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì chuốc nhiều chuyện thị phi, người dưới không vừa ý."
+        ],
+        "conditionVi": "Đà La tọa thủ tại cung Thiên Di (nhập miếu ở Thìn, Tuất, Sửu, Mùi; hãm địa ở Dần, Tị, Thân, Hợi; các chi Tí, Mão, Ngọ, Dậu không thể an Đà La nên giữ trạng thái chưa xác định). Vế thuận hội cát tinh áp dụng khi có ít nhất một trong bảy cát tinh phụ Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại cung Thiên Di (ở hãm địa cần thêm điều kiện bản cung không có Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp); nếu bảy cát tinh phụ chỉ ở cung tam hợp hoặc đối diện, hoặc nếu bản cung thiếu bảy sao này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (khi chưa rơi vào nhánh sát tinh hãm địa), thì giữ trạng thái chưa xác định. Vế bất lợi xét khi Đà La ở hãm địa và bản cung có ít nhất một trong năm sao Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp (không tự tính Đà La).",
+        "exclusionVi": "Khi Đà La ở hãm địa tại cung Thiên Di mà bản cung có Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp thì vế thuận hội cát tinh bị loại trừ để xét theo vế bất lợi; nếu năm sát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không loại trừ vế thuận và không kích hoạt vế bất lợi theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính vẫn được ghi nhận minh bạch tại đây). Ở thế nhập miếu (Thìn, Tuất, Sửu, Mùi), vế hãm địa không áp dụng.",
+        "cautionVi": "Sách gốc không liệt kê tên tập cát tinh và không chỉ rõ phạm vi cung của chữ “hội” và chữ “gia”. Theo quy ước đã thông qua của dự án, độ sáng của Đà La xét theo bảng quyển 2 Toàn Thư; điều kiện “hội cát tinh” chỉ kết luận khi có ít nhất một trong bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở tam hợp, đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây); vế “gia” năm sát tinh còn lại (tự loại trừ Đà La) ở hãm địa chỉ xét tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện và không xét nếu chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn về tài lộc hay giao tế.",
+        "detailVi": "“Ngộ quý đắc tài” là gặp người giúp đỡ mà có tài lộc; “đa chiêu thị phi hạ nhân bất túc” chỉ hay vướng điều tiếng và kẻ dưới bất mãn.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Đà La nằm ngay trong cung Thiên Di; Đà La chiếu hay hội về không phải là tọa thủ. Độ sáng đánh giá theo bảng quyển 2 Toàn Thư. Ý nghĩa chung của Đà La thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Thiên Di, câu về Đà La.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Đà La ở cung Thiên Di trong quyển 2; giữ tách bạch vế thuận hội cát tinh và vế bất lợi khi ở hãm địa gia sát tinh, Không Kiếp."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "74da93027e3538d2dc15cc4fc407029d483b0f117c30a82e0db22636060614ca",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "224e0d4669e6319e8d151597e6c5aca386b4c583755d1f929962ba375601d397",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "5f2e49925fbeb19004ca750b1179b992366468121d700fb36366d02b4e02bede",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "73819360be9093b4e2e051b228b038b925e98f0470123d4170e2691324ccea7e",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "7a3dcccddfdf1fdd1205a45131be19af66e12d7ad5f7c8d6de6836eaa06ef8c6",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "2bd339b56e093a353f6f9a198cc28064cb1e09a57107aa3f680d4366712b1058",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "63d4d1264da4240c54d6173a35cb72afa74003496c5b174b3f37a88f97d088ca",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "581eee3d176619e3c7301de3215721c1a990f0e24b66fbbb42fb0ecc8e1c60de",
+          "sourceIds": [
+            "DECISION-RECORD:SUPBR",
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-DA_LA-THIEN_DI-CLAUSE",
+            "TT3-DA_LA-THIEN_DI-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): keep host-zone rules out of J2:708 paragraphs and remove \"dễ\" softening in paragraphs[1], list all 7 JI-B' stars & 5 wider-arm UNRESOLVED stars + D-3 Tứ Hóa boundary, disclose hai cung tam hợp non-evaluation/non-exclusion at hãm địa, and state Tí/Mão/Ngọ/Dậu UNRESOLVED in conditionVi."
+    },
+    {
+      "starId": "v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ",
+      "baseDigest": "ceeee9c1f6b6d78d3b20deab9d07bd8e9a62c21f4560fc19a9bfcf2304292e73",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6bG9jX3Rvbjp0dV90dWM6MQ-ceeee9c1f6b6.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Lộc Tồn ở cung Tử Tức chủ cô, nên có con thứ xuất hoặc một người con nuôi.",
+          "Sách ghi thêm cát tinh thì “có một người”; thêm Hỏa Tinh và các sát tinh thì cô độc, hình khắc."
+        ],
+        "conditionVi": "Lộc Tồn tọa thủ tại cung Tử Tức và bản cung không có cát tinh thuộc nhóm bảy cát tinh phụ quy ước (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; Lộc Tồn không tự tính cho mình); nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung, hoặc nếu bảy cát tinh phụ chỉ có ở cung đối diện, thì giữ trạng thái chưa xác định.",
+        "exclusionVi": "Khi cung Tử Tức gia thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã ngay tại bản cung thì vế nền chủ cô (nên có con thứ xuất hoặc con nuôi) bị loại trừ để xét theo vế có một người con (chưa có mục luận tự động riêng); nếu các cát tinh này chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không loại trừ vế nền theo quy ước vùng đã thông qua (theo cách hiểu tính cả tam phương tứ chính, vế thêm cát tinh có thể được xét và được nêu rõ ở đây, không bị bỏ qua); nếu bản cung thiếu bảy sao phụ nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung thì giữ trạng thái chưa xác định. Vế tăng nặng thêm Hỏa Tinh và các sát tinh chưa mã hóa tập “chư sát” nên được nêu kèm để đối chiếu, không loại trừ vế nền.",
+        "cautionVi": "Số con trong sách là cách nói của sách cổ về cung con cái, không phải lời đoán về việc sinh con của một người cụ thể. Sách gốc không kể tên các cát tinh hay nhóm “chư sát”; theo quy ước đã thông qua của dự án, vế gia cát tinh dùng tập bảy cát tinh phụ (Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã; tự loại trừ Lộc Tồn) để loại trừ vế nền khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung thiếu bảy sao phụ nhưng có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây), và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi vùng tam hợp còn bỏ ngỏ được giữ minh bạch). Nhóm “chư sát” trong vế thêm Hỏa Tinh và các sát tinh chưa xác định được danh sách sao nên vế tăng nặng ấy được nêu kèm mà chưa mã hóa tự động, do đó vế nền không được xem là vô điều kiện. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Thứ xuất” là con của vợ lẽ; “minh linh” là con nuôi.",
+        "relationNoticeVi": "Lưu ý chung của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2, câu mở đầu cung Tử Tức): sách viết rằng xem con cái trước xem sao ở bản cung; nếu có thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, “sát” hoặc “kỵ” thì chủ sinh con cái có hình khắc, rồi xem cung đối diện có xung hình hay không. Ứng dụng chưa xác định được “sát” và “kỵ” trong câu này, nên điều kiện của lời cảnh báo chưa được xác định. Lời cảnh báo được nêu kèm, không loại bỏ luận giải trên, và không phải là dự đoán chắc chắn. Lời cổ nhân của cung Tử Tức (Tử Vi Đẩu Số Toàn Thư, quyển 2): sách viết rằng chuyên xem hình sát thủ bản cung mà không có chế hóa tương sinh thì sách luận là tất yếu tuyệt tự, không có con nối dõi. Sách lại viết sinh ban ngày sợ nhất Thái Âm lâm, sinh ban đêm sợ nhất Thái Dương chiếu; sao ấy nếu ở cung con cái thì sách luận là e không có con. Sách dùng chữ “tất nhiên”, tức tất yếu, cho vế thứ nhất và chữ “e” cho vế thứ hai; sự khác biệt ấy được giữ nguyên. Ứng dụng chưa xác định được điều kiện của câu này (“hình sát”, “chế hóa tương sinh”), nên đây là một câu của sách cổ được nêu kèm, không loại bỏ hay thay đổi luận giải trên, và không phải là dự đoán chắc chắn. Lời luận chỉ dành cho trường hợp Lộc Tồn nằm ngay trong cung Tử Tức; Lộc Tồn chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Lộc Tồn thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Tử Tức, câu về Lộc Tồn.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Lộc Tồn ở cung Tử Tức trong quyển 2; giữ nguyên sắc thái bất lợi về đường con cái của câu gốc cùng vế thêm cát tinh và vế thêm Hỏa Tinh cùng các sát tinh."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "0e7dd1ad71fde9a296ea4e9ad3fa9fd92c1ce91e4ccfbea468cafaf723017f7b",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "e0c6b4ab59059559f36a2f42d00052f367bee8afb68113925fc7357d697479c8",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ef2381ba37b0572733c3605d6b3d98e92e7695f01f4862b68423537033604108",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "8b1c1c665d6cc8210e3351cc947d93800bade82152e4d91b845d90b73966c9d1",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "8aebf5bab3360bc3123f55be1c404ef75a723f35b60ac72a5d3859afbb3f8c67",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "6959909c8dcc69e559ca84c5710c36a8c9b2c0db09ef7e7807af628e0c3d969f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "8a612213e5bd9390ca1e559865734c13e139d332106700194408161046a6535f",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "68a3718b826481e377aae147999e7eca23701992cd8e2b3c4ada278785913ca9",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-LOC_TON-TU_TUC-CLAUSE",
+            "TT3-LOC_TON-TU_TUC-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 4-star wider UNRESOLVED arm (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; Lộc Tồn self-excluded) + SUP-ZONE hai cung tam hợp non-exclusion & wider reading + \"vế nền ... bị loại trừ\" without erasing mandatory J2:601/604 Tử Tức relationNoticeVi, and clarify \"chư sát\" is unencoded aggravating limb rather than leaving the base unit UNRESOLVED."
+    },
+    {
+      "starId": "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+      "baseDigest": "85191e027708eac85688de5cb817e7921d5c63c088b4d7bf4a6e453a9b2d7205",
+      "revision": 1,
+      "motivatedBy": "docs/knowledge/releases/v3-interpretation-units/ai-reviews/v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ-85191e027708.json",
+      "editorial": {
+        "paragraphs": [
+          "Theo Toàn Thư, Văn Xương ở cung Điền Trạch gặp các cát tinh thì tậu được nhiều ruộng vườn.",
+          "Sách ghi thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì bại tổ nghiệp."
+        ],
+        "conditionVi": "Văn Xương tọa thủ tại cung Điền Trạch, hội thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã ngay tại bản cung (Văn Xương tự loại trừ, không tự tính cho mình), và không có Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp tại bản cung. Nếu sáu cát tinh phụ nêu trên chỉ ở cung tam hợp hoặc đối diện, hoặc nếu tại cung Điền Trạch thiếu sáu cát tinh phụ này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm đồng cung (khi không vướng sát tinh loại trừ tại bản cung), thì giữ trạng thái chưa xác định.",
+        "exclusionVi": "Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế cát lợi bị loại trừ để xét theo vế bại tổ nghiệp nêu kèm (chưa có mục luận tự động riêng); khi một hoặc nhiều trong sáu sát tinh này chỉ có ở cung đối diện thì kết quả giữ trạng thái chưa xác định; khi chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế cát lợi theo quy ước vùng đã thông qua (trong khi cách hiểu tính rộng cả tam phương tứ chính cho vế gia sáu sát tinh vẫn được nêu rõ tại đây, không bị bỏ qua).",
+        "cautionVi": "Sách gốc không liệt kê tên các cát tinh và không nói rõ chữ “hội” hay chữ “gia” tính ở cung nào. Theo quy ước đã thông qua của dự án, điều kiện “hội chư cát” dùng sáu cát tinh phụ còn lại sau khi tự loại trừ Văn Xương (Tả Phù, Hữu Bật, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) ngay tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở tam hợp, đối diện hoặc nếu bản cung thiếu sáu sao này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm (còn Hóa Lộc, Hóa Quyền, Hóa Khoa thuộc Tứ Hóa riêng chưa xét tại đây); vế “gia” sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp chỉ loại trừ vế thuận khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.",
+        "detailVi": "“Bại tổ” là làm tiêu tán cơ nghiệp tổ tiên.",
+        "relationNoticeVi": "Lời luận chỉ dành cho trường hợp Văn Xương nằm ngay trong cung Điền Trạch; Văn Xương chiếu hay hội về cung này không phải là tọa thủ. Ý nghĩa chung của Văn Xương thuộc phần kiến thức chung về sao.",
+        "attributionVi": "Theo Tử Vi Đẩu Số Toàn Thư, quyển 2, phần cung Điền Trạch, câu về Văn Xương.",
+        "sourceDisclosureVi": "Diễn giải riêng câu Văn Xương ở cung Điền Trạch trong quyển 2; giữ đủ cả vế cát lợi hội cát tinh (không tự tính sao chủ) lẫn vế bất lợi gia sát tinh, Không Kiếp."
+      },
+      "sentenceMap": [
+        {
+          "field": "paragraphs",
+          "sha256": "6ffd0c559c8a5090c02a859d79952ea667482d608ea1080a962d82fcdc978e4d",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "conditionVi",
+          "sha256": "6729356f614d63340a79f0634dc688e9b7e49b7dc180eb6e88f5cd0cc9c55846",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "exclusionVi",
+          "sha256": "ad8cd81940e23516101876dc1721358b52adf6e5dd284cf1c7684ab7eba4ad9c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "cautionVi",
+          "sha256": "28b1fc945f73eb68727aae8bce30c57222bf47fcdcd160c37553641bd4b94d15",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "detailVi",
+          "sha256": "9716f78180b514d12b6cc11c09c9de6b8ef38ec553e194611677951d92ae26ad",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "relationNoticeVi",
+          "sha256": "3eac6b487d51b84c8e0b23ae185a999ce7e09dcae1968b3f60b8b19e22c0161c",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "attributionVi",
+          "sha256": "3fe850165150fb9bf0873834e918b0d4054741e44564a57a4020426b9b85b2c2",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        },
+        {
+          "field": "sourceDisclosureVi",
+          "sha256": "49b3df34836e3bc55a9e5877b0193f2cdd0e4ced36cc94f4cc5907c4d68ce884",
+          "sourceIds": [
+            "DECISION-RECORD:SUPCTX",
+            "DECISION-RECORD:SUPSET",
+            "TIER1-W26-PURE-J2-V2",
+            "TIER1-W26-UNITS",
+            "TT3-VAN_XUONG-DIEN_TRACH-CLAUSE",
+            "TT3-VAN_XUONG-DIEN_TRACH-CONTEXT"
+          ]
+        }
+      ],
+      "rationale": "Round-1 Carbon High fixes (SUPSET): disclose SUP-JI 5-star wider UNRESOLVED arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) when the 6 remaining JI-B' stars are absent at bản cung, add SUP-ZONE hai cung tam hợp non-exclusion & open trine scope disclosure on the 6-malefic tail, and clarify no separate automated companion unit exists for \"bại tổ nghiệp\"."
+    }
+  ]
+}

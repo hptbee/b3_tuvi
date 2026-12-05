@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6bWVuaDox",
+  "reviewedDigest": "8956a16944a3e0fa753f2cd4781285a5f54c30fe20d49380039a53988c6bdd9b",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:03:10Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] and sourceExplanationVi completely omit the opening evaluative predicate 不堪聞 ('chẳng nỡ nghe / tệ hại khôn xiết') of J2:472 line 1 (陀羅在陷不堪聞), reducing the entire first seven-character verse line to bare condition framing ('Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi)'). Fix: render 不堪聞 explicitly in paragraphs[0] (e.g. 'Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) là cách xấu chẳng nỡ nghe...') and gloss 'Bất kham văn' in detailVi.",
+          "locator": "publicContent.paragraphs[0]; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi and exclusionVi accurately reflect definition.condition (star_present(menh, da_la), brightness(da_la, menh) == '陷地' mapped to Dần, Thân, Tị, Hợi under MDC-SUPBR/1#SUP-BR, gender == 'male') and definition.exclusion (null), and properly refrain from extrapolating to female charts or nhập miếu branches (Thìn, Tuất, Sửu, Mùi). Minor improvement when revising: note in conditionVi (as in sibling SUP-BR units) that Tí, Ngọ, Mão, Dậu cannot place Đà La and remain chưa xác định, and explicitly contrast tọa thủ with chiếu/hội in relationNoticeVi.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[0] softens J2:472 口舌官非一世侵 ('khẩu thiệt, quan phi suốt một đời xâm nhiễu') into 'trọn đời dễ gặp khẩu thiệt, quan phi' by inserting 'dễ gặp' and dropping 侵 ('xâm nhiễu') alongside omitting 不堪聞, weakening classical adverse intensity on a non-medical/mortality/fertility reading in violation of INTERPRETATION_EDITORIAL_POLICY.md Rules A, G, and H and OD-INTERP-02 (and contradicting sourceDisclosureVi 'không làm nhẹ các từ ngữ nặng nề'). Fix: replace paragraphs[0] with \"Theo Toàn Thư (bài quyết nam mệnh), Đà La ở cung Mệnh gặp hãm địa (Dần, Thân, Tị, Hợi) là cách xấu chẳng nỡ nghe, chủ trọn đời bị khẩu thiệt, quan phi xâm nhiễu, tài sản tiêu tán, người thân ly tán, thân cô độc, mọi việc làm đều không như ý.\"",
+          "locator": "publicContent.paragraphs[0]; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose is fluent and free of Han characters, raw internal IDs, markup, or rights terms, but exclusionVi ('Câu thơ này...') and sourceDisclosureVi ('câu thơ thất ngôn') call a four-line, 28-character heptasyllabic quatrain (J2:472) a single 'câu thơ', inconsistent with 'Bài thơ' in sourceExplanationVi; prefer 'bài thơ thất ngôn tứ tuyệt' / 'bài quyết thất ngôn'.",
+          "locator": "publicContent.exclusionVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and exclusionVi neutrally disclose the MDC-SUPBR/1#SUP-BR brightness convention for Đà La (including alternative folk/school tables) and keep female charts and nhập miếu branches out of scope without invention.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical traditional reference rather than a deterministic personal fate verdict; zero reader-addressed predictions or medical/mortality/fertility claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (Thập nhị cung chư tinh đắc địa phú, Đà La quyết nam mệnh, J2:471-472 and context J2:468-475), citation hashes match committed source files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on source_fidelity and polarity_preservation. J2:472 (陀羅在陷不堪聞，口舌官非一世侵，財散人離人孤獨，所為所作不如心。) loses its opening predicate 不堪聞 in both paragraphs[0] and detailVi, and 口舌官非一世侵 is softened to 'trọn đời dễ gặp khẩu thiệt, quan phi' in violation of INTERPRETATION_EDITORIAL_POLICY.md Rules A, G, and H and OD-INTERP-02. Restore 不堪聞 and 'bị khẩu thiệt, quan phi xâm nhiễu' in paragraphs[0]/detailVi (and harmonize 'câu thơ' -> 'bài thơ thất ngôn' in exclusionVi/sourceDisclosureVi).",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 9a796fc8-ffe4-4e71-8756-7e8cec28974c, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6bWVuaDox.json at digest 8956a16944a3e0fa753f2cd4781285a5f54c30fe20d49380039a53988c6bdd9b against derived-juan2.txt (J2:468-475), MDC-SUPBR/1, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

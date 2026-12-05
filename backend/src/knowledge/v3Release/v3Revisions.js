@@ -150,7 +150,13 @@ export const RECORDED_V3_QA_FINDINGS=Object.freeze({
   ["exclusionVi and cautionVi omit opposite-palace UNRESOLVED arm under MDC-SUPCTX/1#SUP-ZONE","exclusionVi omits tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
  // P2:van_khuc:thien_di:1 (released, approved digest f01556f1…)
  'V3-QA-26':qaEntry('v3u-UDI6dmFuX2todWM6dGhpZW5fZGk6MQ','f01556f16900fb32121709094d39bd140f60d4311e5b6b0e2ef51306419d48c3','dd2fb04aa9952427b87a74cddf284485014627868b217c6d5250e3cca72f7f0b',
-  ["exclusionVi and cautionVi omit opposite-palace UNRESOLVED arm under MDC-SUPCTX/1#SUP-ZONE","exclusionVi omits tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'})
+  ["exclusionVi and cautionVi omit opposite-palace UNRESOLVED arm under MDC-SUPCTX/1#SUP-ZONE","exclusionVi omits tam hợp non-evaluation disclosure under MDC-SUPCTX/1#SUP-ZONE"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // W25-D-01: P2:loc_ton:thien_di:1 (released, approved digest 548610ff…; V3-QA-27..101 reserved in wave25 75-cohort plan)
+ 'V3-QA-102':qaEntry('v3u-UDI6bG9jX3Rvbjp0aGllbl9kaTox','548610ff40ec2433a4f5b477e6020ffd9e5879d98097352db54e98328008b0ba','12b84dd5f83c7caf05c2b24a1f613b136e70677696a4f0e99c3bfeb73233860a',
+  ["conditionVi folds six-malefic exclusion predicate across bản cung and tam phương tứ chính","exclusionVi and cautionVi omit host-palace base exclusion and SUP-EX1/SUP-ZONE disclosures"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'}),
+ // W25-D-02: P2:da_la:quan_loc:1 (released, approved digest 255c5c1da3b7…)
+ 'V3-QA-103':qaEntry('v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ','255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3','80b2a791d667482c122360a48393a6603c94c26e3d8cdb0c8412e09b690a4b30',
+  ["conditionVi and exclusionVi omit 12-minor-star SUP_SOLO_OTHER_MINOR_PRESENT UNRESOLVED arm under MDC-SUPCTX/1#SUP-SOLO","exclusionVi uses đơn thủ instead of độc thủ and sourceDisclosureVi misstates limb count"],undefined,{kind:'ai-agent',agent:'antigravity-argon',model:'gemini-4-carbon-high'})
 });
 const QA_MODELS=['claude-opus-5-5','claude-fable-5-1','gemini-4-carbon-high','gemini-4-hydrogen-high','gemini-4-carbon-medium'];
 /** The listed QA findings of (starId, digest). Listing alone withholds that digest (fail closed). */

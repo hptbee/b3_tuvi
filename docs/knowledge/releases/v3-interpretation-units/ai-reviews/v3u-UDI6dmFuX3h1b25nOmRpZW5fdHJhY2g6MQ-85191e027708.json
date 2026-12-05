@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ",
+  "reviewedDigest": "85191e027708eac85688de5cb817e7921d5c63c088b4d7bf4a6e453a9b2d7205",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs and sourceExplanationVi (“Bại tổ”) accurately and concisely paraphrase J2:780 (文昌會諸吉田園廣置，加羊陀火鈴空劫敗祖。; SHA-256 7c91da373c43368c091f5237eb66e994f7f99293e9af00e948742ff612385892 verified against derived-juan2.txt) without inventing conditions in paragraphs.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPSET/1#SUP-JI (evalSupSetMatch kind=\"ji\", hostStarId=\"van_xuong\", verb=\"hoi\"), conditionVi accurately lists the six self-excluded core JI-B' stars (Tả Phù, Hữu Bật, Văn Khúc, Thiên Khôi, Thiên Việt, Thiên Mã) and the HOI_OUTSIDE_HOST UNRESOLVED case, but omits JI_WIDER_ARM_UNRESOLVED: when none of those six core JI-B' stars sits in Điền Trạch (and none of the six malefics excludes at bản cung), co-presence of any wider-arm auspicious star (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) in Điền Trạch evaluates to UNRESOLVED rather than DOES_NOT_APPLY. Text fix for conditionVi: append “; nếu tại cung Điền Trạch thiếu sáu cát tinh phụ này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm đồng cung (và không vướng sát tinh loại trừ tại bản cung) thì cũng giữ trạng thái chưa xác định.”",
+          "locator": "publicContent.conditionVi; definition.condition.items[1]"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE (evalSupZoneTail verb=\"gia\" on six malefics), publicContent.exclusionVi states host-palace exclusion and opposite-palace UNRESOLVED, but omits the hai cung tam hợp non-exclusion disclosure (SAN_FANG_DISCLOSED) and says “và chuyển sang vế bại tổ nghiệp” even though no separate automated companion unit (:2) is registered for van_xuong:dien_trach. Text fix for exclusionVi: “Khi cung Điền Trạch gia thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không hoặc Địa Kiếp ngay tại bản cung thì vế cát lợi bị loại trừ để xét theo vế bại tổ nghiệp nêu kèm (chưa có mục luận tự động riêng); khi một hoặc nhiều trong sáu sát tinh này chỉ có ở cung đối diện thì kết quả giữ trạng thái chưa xác định; khi chỉ có ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì ứng dụng không xét đến và không loại trừ vế cát lợi theo quy ước vùng đã thông qua (phạm vi tam phương tứ chính còn bỏ ngỏ được nêu rõ tại đây, không bị bỏ qua).”",
+          "locator": "publicContent.exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) preserves both the favourable limb (“tậu được nhiều ruộng vườn”) and the adverse limb (“bại tổ nghiệp”) at full classical strength.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is clear, natural, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi mentions only the core supporting auspicious set and host scope for “hội”, omitting both the five-star unresolved wider 吉 arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm at bản cung under MDC-SUPSET/1#SUP-JI) and the MDC-SUPCTX/1#SUP-EX1 + #SUP-ZONE convention for the “gia” six-malefic tail (bản cung exclusion, cung đối diện UNRESOLVED, hai cung tam hợp non-exclusion with open trine scope transparent). Text fix for cautionVi: “Sách gốc không liệt kê tên các cát tinh và không nói rõ chữ “hội” hay chữ “gia” tính ở cung nào. Theo quy ước đã thông qua của dự án, điều kiện “hội chư cát” dùng sáu cát tinh phụ còn lại sau khi tự loại trừ Văn Xương ngay tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở tam hợp, đối diện hoặc nếu bản cung thiếu sáu sao này nhưng có Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương hay Thái Âm; vế “gia” sáu sát tinh Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp chỉ loại trừ vế thuận khi ở tại bản cung, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được giữ minh bạch). Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.”",
+          "locator": "publicContent.cautionVi; editorialDefinition.servedUnder"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical tradition rather than a deterministic personal prediction, with zero medical, mortality, or fertility claims.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and SHA-256 pins for J2:780 and J2:765-788 match derived-juan2.txt, zero public rights claims appear, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:van_xuong:dien_trach:1 at digest 85191e027708 accurately paraphrases J2:780, enforces Văn Xương self-exclusion from the core JI-B' set, and preserves mixed polarity and provenance, but conditionVi, exclusionVi, and cautionVi omit the MDC-SUPSET/1#SUP-JI wider-arm UNRESOLVED rule (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm in Điền Trạch when the six remaining JI-B' stars are absent), omit the MDC-SUPCTX/1#SUP-ZONE hai cung tam hợp non-exclusion and zone-convention disclosures on the six-malefic tail, and phrase exclusionVi as switching to an unregistered companion unit.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX3h1b25nOmRpZW5fdHJhY2g6MQ.json at digest 85191e027708eac85688de5cb817e7921d5c63c088b4d7bf4a6e453a9b2d7205 under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

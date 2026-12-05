@@ -50,29 +50,24 @@ test('Wave 7 Phase A supporting release queue matches committed artifacts byte-f
     q.v3ReleaseBaseline.v3ReleaseLfSha256,
     lfSha256('backend/src/knowledge/v3Release/v3-release.v1.json'),
   );
-  assert.equal(q.v3ReleaseBaseline.totalV3Units, 248);
-  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 237);
+  assert.equal(q.v3ReleaseBaseline.totalV3Units, 281);
+  assert.equal(q.v3ReleaseBaseline.releasedV3Units, 270);
   assert.equal(q.v3ReleaseBaseline.withheldV3Units, 11);
-  assert.equal(q.v3ReleaseBaseline.supportingUnitsTotal, 35);
-  assert.equal(q.v3ReleaseBaseline.supportingUnitsReleased, 34);
+  assert.equal(q.v3ReleaseBaseline.supportingUnitsTotal, 68);
+  assert.equal(q.v3ReleaseBaseline.supportingUnitsReleased, 67);
   assert.equal(q.v3ReleaseBaseline.supportingUnitsWithheld, 1);
-  assert.equal(q.v3ReleaseBaseline.supportingReleasedCells, 33);
-  assert.equal(q.registeredV3SupportingUnits.length, 35);
+  assert.equal(q.v3ReleaseBaseline.supportingReleasedCells, 57);
+  assert.equal(q.registeredV3SupportingUnits.length, 68);
 
   // Preflight & bucket partition invariants across all 105 cohorts / 100 cells
   assert.equal(q.preflightDiagnostics.inputFileCount, 14);
   assert.equal(q.preflightDiagnostics.candidateCount, 105);
   assert.equal(q.preflightDiagnostics.distinctCellCount, 100);
   assert.equal(q.preflightDiagnostics.validationErrorCount, 0);
-  assert.equal(q.preflightDiagnostics.conflictCount, 29);
-  assert.equal(q.preflightDiagnostics.authorityUnlockedCount, 28);
+  assert.equal(q.preflightDiagnostics.conflictCount, 62);
+  assert.equal(q.preflightDiagnostics.authorityUnlockedCount, 103);
   assert.deepEqual(q.preflightDiagnostics.missingDecisions, [
-    'MDC-SUPBR/1#SUP-BR',
     'MDC-SUPCTX/1#SUP-XIANGSHENG',
-    'MDC-SUPGRP/1#SUP-GRP',
-    'MDC-SUPSET/1#SUP-JI',
-    'MDC-SUPSET/1#SUP-SHA',
-    'MDC-SUPSET/1#SUP-SISHA',
   ]);
   assert.equal(q.preflightDiagnostics.promotionAuthorized, false);
   assert.equal(q.preparedCandidates.length, 105);

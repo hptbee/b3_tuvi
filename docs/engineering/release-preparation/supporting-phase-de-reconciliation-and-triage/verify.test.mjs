@@ -101,7 +101,7 @@ describe('Supporting Stars Phases D & E Reconciliation & Triage (anti1/lane-de)'
       if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Text(text) !== pin.lfSha256) {
         const liveV3 = JSON.parse(text);
         assert.equal(liveV3.candidates.length, 281);
-        assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 237);
+        assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 270);
         text = execFileSync(
           'git',
           ['show', '32dcfedfc845aaa59cbf80f62dce639d4ea840b9:backend/src/knowledge/v3Release/v3-release.v1.json'],

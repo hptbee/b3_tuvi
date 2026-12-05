@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+  "reviewedDigest": "c198b36f5cc1cf2bcb486c38cc6569c006e70da1ce3bb274b934a3761235f0c7",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:49Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 calque defect ('các mục luận giải anh em riêng') is resolved; exclusionVi now reads naturally as 'Vế nhập miếu nền và vế hãm địa được tách thành các mục luận giải riêng.'",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-3 independent editorial review. Faithful to J2:707 ('擎羊入廟...加吉星鬧中發財'), exact Thìn/Tuất/Sửu/Mùi nhập miếu, Tí/Ngọ/Mão/Dậu hãm địa, and Dần/Tị/Thân/Hợi unreachable-branch disclosures, accurate Thiên Di opposite (Mệnh) and trine (Phúc Đức, Phu Thê) palace geometry under SUP-JI/SUP-ZONE, preserved favourable polarity, and natural Vietnamese phrasing after fixing the Round-2 calque.",
+  "provenanceEvidence": "Independent read-only subagent session 44eb9065-77a6-4f10-8b58-9f95cad6d5e8 invoked by parent 156231b0-87e4-433a-97d2-cdc681cdc3b3 reviewing bundle .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy.json (unit P2:kinh_duong:thien_di:2, digest c198b36f5cc1cf2bcb486c38cc6569c006e70da1ce3bb274b934a3761235f0c7).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

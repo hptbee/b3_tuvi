@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+  "reviewedDigest": "59b4ceb9aa8917ebff7b1351d70a6620a48b5dabe53d398a1b6cebf9fe6b45ca",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] faithfully renders 文曲入廟得力 (“được người dưới đắc lực” at Tị, Dậu, Sửu), though inserting “và không gia sát tinh tại bản cung” inside “Theo Toàn Thư quyển 2...” blends the project's SUP-EX1/SUP-ZONE six-malefic host-exclusion convention (and generalizes the 6 named stars 羊陀火鈴空劫 to “sát tinh”) into the attributed classical clause.",
+          "locator": "publicContent.paragraphs"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Under servedUnder.decisions (MDC-SUPBR/1#SUP-BR, MDC-SUPCTX/1#SUP-EX1, MDC-SUPCTX/1#SUP-ZONE) and definition.exclusion (supctx_zone_tail over kinh_duong, da_la, hoa_tinh, linh_tinh, dia_khong, dia_kiep at no_boc), publicContent.exclusionVi discloses host-palace exclusion and opposite-palace (Huynh Đệ) UNRESOLVED handling, but omits the hai cung tam hợp (Phụ Mẫu, Tử Tức) non-evaluation disclosure (SAN_FANG_DISCLOSED) required by MDC-SUPCTX/1 S2 (SUP-ZONE, cf. V3-QA-25/V3-QA-26) and omits stating the adverse tail meaning (“tôi tớ oán chủ mà bỏ đi”) when one of the six malefics sits in tam hợp (where sibling :3 evaluates NO_MATCH and :1 serves alone). In addition, conditionVi and relationNoticeVi state host-palace absence of the six malefics without noting that opposite-palace (Huynh Đệ) presence also withholds applicability as UNRESOLVED.",
+          "locator": "publicContent.exclusionVi; publicContent.conditionVi; publicContent.relationNoticeVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable polarity (favourable / FAVOURABLE) of 文曲入廟得力 is preserved accurately without exaggeration.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi discloses only the J2 brightness table (MDC-SUPBR/1#SUP-BR) and omits any disclosure that scoping the J2:728 加羊陀火鈴空劫怨主逃走 tail as a host-palace exclusion (MDC-SUPCTX/1#SUP-EX1), holding opposite-palace (Huynh Đệ) presence UNRESOLVED, and not excluding on hai cung tam hợp (Phụ Mẫu, Tử Tức) presence (MDC-SUPCTX/1#SUP-ZONE, alongside the wider tam phương tứ chính reading) are adopted project conventions.",
+          "locator": "publicContent.cautionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference about subordinates/collaborators rather than an absolute prediction; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi, sourceDisclosureVi, and all citation SHA-256 pins accurately bind J2:728, J2:712-736, and the SUPBR/SUPCTX adoption records, with zero public rights wording and UNRESOLVED sourceAuthentication and rights.",
+          "locator": "publicContent.attributionVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds approved siblings P2:van_khuc:no_boc:2 and P2:van_khuc:no_boc:3 via TIER1_SPLIT_SIBLING_NOT_RELEASED). Revise publicContent to: (1) add the hai cung tam hợp (Phụ Mẫu, Tử Tức) non-evaluation disclosure and wider tam phương tứ chính adverse-tail disclosure (“tôi tớ oán chủ mà bỏ đi”) in exclusionVi under MDC-SUPCTX/1#SUP-ZONE (matching V3-QA-25/V3-QA-26); (2) disclose the adopted MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE conventions alongside MDC-SUPBR/1#SUP-BR in cautionVi; (3) align conditionVi and relationNoticeVi with opposite-palace (Huynh Đệ) UNRESOLVED handling; and (4) keep verbatim J2:728 文曲入廟得力 distinct from the project's six-malefic host-exclusion convention in paragraphs[0].",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6bm9fYm9jOjE.json at digest 59b4ceb9aa8917ebff7b1351d70a6620a48b5dabe53d398a1b6cebf9fe6b45ca against derived-juan2.txt (J2:728, J2:404-407), MDC-SUPBR/1, MDC-SUPCTX/1, supCtx.js, REVISIONS-32, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

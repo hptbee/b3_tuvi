@@ -1,0 +1,59 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ",
+  "reviewedDigest": "5d1d5793ffc7de794277c6a1370fdfb2051642d8c0cca376bdfb1c9c41f0f0ae",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:26:05Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Trong publicContent.exclusionVi, cụm từ mới thêm ở vòng 2 “(khi đó mục luận giải anh em riêng về vế gia Địa Không, Địa Kiếp sẽ kích hoạt)” dịch sát chữ từ thuật ngữ kỹ thuật tiếng Anh “separate sibling unit” thành “mục luận giải anh em riêng”. Trong tiếng Việt Tử Vi, “luận giải anh em” mang nghĩa luận giải về anh em (Huynh Đệ) chứ không phải mục luận giải cùng cụm tách ra từ một câu nguồn. Cần diễn đạt tự nhiên tương tự sourceDisclosureVi (ví dụ: “thuộc phạm vi mục luận giải tách riêng về vế gia Địa Không, Địa Kiếp”).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Cụm “sẽ kích hoạt” trong publicContent.exclusionVi ngầm giả định đơn vị luận giải của vế gia Địa Không, Địa Kiếp đã được phát hành công khai đồng thời; theo servingRules[0] (phát hành từng đơn vị độc lập), nên dùng cách diễn đạt trung tính về phạm vi thay vì khẳng định kích hoạt runtime.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected in Round 2 due to a newly introduced Vietnamese calque defect in publicContent.exclusionVi ('mục luận giải anh em riêng' for English 'separate sibling unit', which in Vietnamese means a reading about brothers/siblings). All Round-1 SUP-BR, unreachable-branch, and SUP-EX1/SUP-ZONE fixes are otherwise accurate.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session 844a4982-7898-4021-a79b-2db8dec8ecf3 for unit P2:da_la:tai_bach:1 (v3u-UDI6ZGFfbGE6dGFpX2JhY2g6MQ, digest 5d1d5793ffc7de794277c6a1370fdfb2051642d8c0cca376bdfb1c9c41f0f0ae).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

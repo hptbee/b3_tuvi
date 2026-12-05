@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg",
+  "reviewedDigest": "837d657a3c4a35ec54f98deea702a1ab7686bf0155b0916b7b1dea099fb053b1",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the second limb of J2:658 陷宮辛勤求財度日 (“khi rơi vào hãm cung (tại các chi Dần, Thân, Tị, Hợi) thì chủ về vất vả, nhọc nhằn cầu tài qua ngày”, glossing “Tân cần cầu tài độ nhật”) without invention or omission.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(tai_bach, da_la) AND brightness(tai_bach, da_la, [\"陷地\"])) and definition.exclusion (null) under MDC-SUPBR/1#SUP-BR: Dần, Thân, Tị, Hợi match via INF-SUPBR-FOLD-01 (陷地/陷宮 -> 陷), Thìn, Tuất, Sửu, Mùi nhập miếu do not apply, Tí, Ngọ, Mão, Dậu are unreachable UNRESOLVED placements, and adverse base :2 is never excluded by Địa Không/Địa Kiếp (co-activating with sibling :3 when Không/Kiếp sits in Tài Bạch). Minor note: J2:469 prints 寅申巳亥陷地 while J2:658 prints 陷宮; cautionVi renders the folded table grade as “hãm cung của Đà La tại Dần, Thân, Tị, Hợi”.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 陷宮辛勤求財度日 is preserved intact without softening or euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is accurate, natural, properly toned, retains and glosses “Tân cần cầu tài độ nhật”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the J2 brightness table mapping for Dần, Thân, Tị, Hợi under MDC-SUPBR/1#SUP-BR, the unreachable Tí, Ngọ, Mão, Dậu UNRESOLVED branches, and co-activation with sibling :3.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than an absolute prediction about income or livelihood; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Tài Bạch, Đà La, J2:658 and context J2:633-662), citation SHA-256 pins match committed bytes, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:da_la:tai_bach:2 (digest 837d657a3c4a) faithfully renders the second limb of J2:658 (陷宮辛勤求財度日) under MDC-SUPBR/1#SUP-BR at Dần, Thân, Tị, Hợi with exact Thìn/Tuất/Sửu/Mùi non-applicability, Tí/Ngọ/Mão/Dậu impossible-branch UNRESOLVED disclosure, unexcluded adverse polarity co-activating with sibling :3 when Địa Không/Địa Kiếp is at Tài Bạch, clean Vietnamese hygiene, and UNRESOLVED authentication/rights statuses. Note: release remains gated by TIER1_SPLIT_SIBLING_NOT_RELEASED until sibling P2:da_la:tai_bach:1 is revised and approved.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mg.json at digest 837d657a3c4a35ec54f98deea702a1ab7686bf0155b0916b7b1dea099fb053b1 against derived-juan2.txt (J2:658, J2:468-469), MDC-SUPBR/1, v3Policy.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

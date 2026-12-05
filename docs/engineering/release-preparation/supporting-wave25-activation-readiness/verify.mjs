@@ -120,7 +120,7 @@ export function buildWave25ManifestPayload() {
       assert(
         Array.isArray(liveV3.candidates)
           && liveV3.candidates.length === 281
-          && liveV3.candidates.filter((c) => c.publication === 'released').length === 237,
+          && liveV3.candidates.filter((c) => c.publication === 'released').length === 270,
         'Live v3-release.v1.json baseline count drift',
       );
       text = execFileSync(

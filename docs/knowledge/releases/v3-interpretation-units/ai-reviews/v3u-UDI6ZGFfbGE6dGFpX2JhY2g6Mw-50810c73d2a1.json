@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw",
+  "reviewedDigest": "50810c73d2a11fb1a213b7de6c346e254237116438a6275f455546904c6e4fc3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the third limb of J2:658 加空劫東來西去 (“gia thêm Địa Không hoặc Địa Kiếp ... thì tiền tài đông đến tây đi, khó tụ giữ”, glossing “Đông lai tây khứ” as “tiền tài luân chuyển qua tay rồi lại tán đi”). Minor note: paragraphs[0] includes “ngay tại bản cung” (clarified in cautionVi as the adopted convention for “gia”) and unpacks 東來西去 in Tài Bạch with “khó tụ giữ”.",
+          "locator": "publicContent.paragraphs; publicContent.cautionVi; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, cautionVi, and relationNoticeVi align 1-to-1 with definition.condition (star_present(tai_bach, da_la) AND supctx_zone_tail(tai_bach, verb: \"gia\", [\"dia_khong\", \"dia_kiep\"], mode: \"adverse_only\")) and definition.exclusion (null) under MDC-SUPCTX/1#SUP-ZONE: host co-location matches across all reachable Đà La branches (noting Tí, Ngọ, Mão, Dậu cannot place Đà La), opposite-palace-only presence at Phúc Đức is UNRESOLVED, and absence from both or presence only in hai cung tam hợp does not apply.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 加空劫東來西去 is preserved intact without softening or euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "Vietnamese prose is natural, properly toned, retains and glosses “Đông lai tây khứ”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording. Minor note: “khoảng trống loại trừ” in sourceExplanationVi and sourceDisclosureVi is slightly meta-editorial.",
+          "locator": "publicContent; publicContent.sourceExplanationVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Transparently discloses the adopted MDC-SUPCTX/1#SUP-ZONE host-palace convention for bare “gia”, the opposite-palace (Phúc Đức) UNRESOLVED state, non-application when Không/Kiếp appears only in hai cung tam hợp, and the unreachable Tí, Ngọ, Mão, Dậu branches.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference rather than an absolute financial prediction; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Tài Bạch, Đà La, J2:658 and context J2:633-662), citation SHA-256 pins match committed bytes, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:da_la:tai_bach:3 (digest 50810c73d2a1) faithfully renders the third limb of J2:658 (加空劫東來西去) under MDC-SUPCTX/1#SUP-ZONE across all reachable branches of Đà La at Tài Bạch, accurately disclosing host Địa Không/Địa Kiếp presence, opposite-palace (Phúc Đức) UNRESOLVED handling, hai cung tam hợp non-application, and the “gia” zone convention while preserving full unfavourable polarity and UNRESOLVED authentication/rights statuses. Note: release remains gated by TIER1_SPLIT_SIBLING_NOT_RELEASED until sibling P2:da_la:tai_bach:1 is revised and approved.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGFpX2JhY2g6Mw.json at digest 50810c73d2a11fb1a213b7de6c346e254237116438a6275f455546904c6e4fc3 against derived-juan2.txt (J2:658), MDC-SUPCTX/1, supCtx.js, v3Policy.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

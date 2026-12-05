@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ",
+  "reviewedDigest": "f325a57166b8b9f747d3a4069b1c13197dbdc388b6944cf2a8ca3e8674eb2605",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:42Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 2. Paragraphs accurately translate J2:708 with unsoftened adverse polarity (\"chuốc nhiều chuyện thị phi, người dưới không vừa ý\") and no B3 zone interpolation; conditionVi, exclusionVi, and cautionVi match the SUP-BR + SUP-EX1 + SUP-ZONE + SUP-JI AST across nhập miếu, hãm địa, Tí/Mão/Ngọ/Dậu UNRESOLVED, all 7 JI-B' stars, the 5-star wider UNRESOLVED arm, the 5-malefic tail (host override, opposite UNRESOLVED, two-trine non-evaluation), and the D-3 Tứ Hóa boundary.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session bfb280ac-121f-4dbb-a26b-5be4848ceddc (parent request 156231b0-87e4-433a-97d2-cdc681cdc3b3) on .b3/ai-review/v3/v3u-UDI6ZGFfbGE6dGhpZW5fZGk6MQ.json (unit P2:da_la:thien_di:1, digest f325a57166b8b9f747d3a4069b1c13197dbdc388b6944cf2a8ca3e8674eb2605).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

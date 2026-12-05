@@ -131,14 +131,66 @@ const RELEASED_MATCH_FIXTURES = Object.freeze([
     expectedSnippet: 'Đà La',
     forbiddenSnippet: null,
   },
+  // Newly RELEASED Tier-1 W26 singles + split-cell representatives:
+  {
+    cell: 'da_la:menh',
+    unitId: 'P2:da_la:menh:1',
+    input: { day: 5, month: 1, year: 1984, hour: 4, gender: 1 },
+    expectedSnippet: 'Đà La',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'van_khuc:phu_mau',
+    unitId: 'P2:van_khuc:phu_mau:1',
+    input: { day: 28, month: 5, year: 1994, hour: 2, gender: 1 },
+    expectedSnippet: 'Văn Khúc',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'van_khuc:huynh_de',
+    unitId: 'P2:van_khuc:huynh_de:1',
+    input: { day: 3, month: 11, year: 1986, hour: 5, gender: 1 },
+    expectedSnippet: 'Văn Khúc',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'hoa_tinh:phu_mau',
+    unitId: 'P2:hoa_tinh:phu_mau:1',
+    input: { day: 7, month: 12, year: 1986, hour: 0, gender: 1 },
+    expectedSnippet: 'Hỏa Tinh',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'da_la:phuc_duc',
+    unitId: 'P2:da_la:phuc_duc:1',
+    input: { day: 17, month: 3, year: 1986, hour: 2, gender: 1 },
+    expectedSnippet: 'Đà La',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'kinh_duong:thien_di',
+    unitId: 'P2:kinh_duong:thien_di:1',
+    input: { day: 1, month: 1, year: 1984, hour: 10, gender: 1 },
+    expectedSnippet: 'Kình Dương',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'van_khuc:no_boc',
+    unitId: 'P2:van_khuc:no_boc:1',
+    input: { day: 5, month: 3, year: 1984, hour: 4, gender: 1 },
+    expectedSnippet: 'Văn Khúc',
+    forbiddenSnippet: null,
+  },
+  {
+    cell: 'da_la:tai_bach',
+    unitId: 'P2:da_la:tai_bach:1',
+    input: { day: 1, month: 3, year: 1984, hour: 18, gender: 1 },
+    expectedSnippet: 'Đà La',
+    forbiddenSnippet: null,
+  },
 ]);
 
 const UNRELEASED_PRESENT_FIXTURES = Object.freeze([
-  { starId: 'da_la', palaceId: 'menh', input: { day: 15, month: 1, year: 1975, hour: 0, gender: 1 } },
-  { starId: 'da_la', palaceId: 'phuc_duc', input: { day: 15, month: 1, year: 1975, hour: 4, gender: 1 } },
-  { starId: 'kinh_duong', palaceId: 'thien_di', input: { day: 15, month: 1, year: 1975, hour: 8, gender: 1 } },
-  { starId: 'da_la', palaceId: 'tai_bach', input: { day: 15, month: 1, year: 1975, hour: 16, gender: 1 } },
-  { starId: 'van_khuc', palaceId: 'no_boc', input: { day: 15, month: 7, year: 1975, hour: 8, gender: 1 } },
   { starId: 'thien_thuong', palaceId: 'no_boc', input: { day: 15, month: 1, year: 1975, hour: 0, gender: 1 } },
   { starId: 'thien_su', palaceId: 'tat_ach', input: { day: 15, month: 1, year: 1975, hour: 0, gender: 1 } },
   { starId: 'bach_ho', palaceId: 'menh', input: { day: 15, month: 7, year: 1975, hour: 16, gender: 1 } },
@@ -197,10 +249,10 @@ test('Live HTTP /api/supporting-stars serves 79/79 RELEASED general supporting s
   }
 });
 
-test('Live HTTP /api/released-interpretations/v3 & /chart serve RELEASED contextual supporting units with attribution and zero loc_ton:1 leak', async (t) => {
+test('Live HTTP /api/released-interpretations/v3 & /chart serve RELEASED contextual supporting units (incl. Tier-1 W26 + W25-D-01/D-02) with attribution and zero loc_ton:1 leak', async (t) => {
   const baseUrl = await startLiveServer(t);
-  assert.equal(defaultV3Release.releasedCount(), 237);
-  assert.equal(v3Artifact.candidates.filter((c) => c.publication === 'released').length, 237);
+  assert.equal(defaultV3Release.releasedCount(), 270);
+  assert.equal(v3Artifact.candidates.filter((c) => c.publication === 'released').length, 270);
 
   for (const fx of RELEASED_MATCH_FIXTURES) {
     const [starId, palaceId] = fx.cell.split(':');
@@ -251,7 +303,7 @@ test('OD-UX-01 & leak guard: unreleased cells return unavailable with zero gener
 
   // Build general-star paragraph corpus to prove zero general-knowledge substitution into contextual endpoints
   const generalParagraphsByStar = new Map();
-  for (const starId of ['da_la', 'kinh_duong', 'van_khuc', 'thien_thuong', 'thien_su', 'bach_ho', 'thien_ma']) {
+  for (const starId of ['thien_thuong', 'thien_su', 'bach_ho', 'thien_ma']) {
     const res = await fetch(`${baseUrl}/api/supporting-stars/${starId}`);
     const body = await res.json();
     generalParagraphsByStar.set(
@@ -260,16 +312,12 @@ test('OD-UX-01 & leak guard: unreleased cells return unavailable with zero gener
     );
   }
 
-  // Build withheld contextual text probes for all 33 Tier-1 W26 units + P2:loc_ton:dien_trach:1
+  // Build withheld probe for P2:loc_ton:dien_trach:1 (only remaining WITHHELD supporting unit after 33/33 Tier-1 release)
   const withheldProbes = [
     {
       unitId: 'P2:loc_ton:dien_trach:1',
       snippet: packetByUnit.get('P2:loc_ton:dien_trach:1').publicContent.paragraphs[0],
     },
-    ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS.map((uid) => ({
-      unitId: uid,
-      snippet: packetByUnit.get(uid).publicContent.paragraphs[0],
-    })),
   ];
 
   for (const fx of UNRELEASED_PRESENT_FIXTURES) {
@@ -386,13 +434,10 @@ test('Split-cohort real verification: da_la:phuc_duc (x4), kinh_duong:thien_di (
   for (const group of TIER1_SPLIT_CELL_SIBLING_GROUPS) {
     const tokens = group.map(tokenOf);
 
-    // 1. Committed baseline: all siblings remain WITHHELD
+    // 1. Committed live artifact: all siblings in all 4 Tier-1 split-cell cohorts are RELEASED atomically
     for (const tok of tokens) {
-      assert.deepEqual(
-        v3Artifact.candidates.find((c) => c.candidateId === tok),
-        { candidateId: tok, publication: 'withheld' },
-        `${tok} must be withheld on main`,
-      );
+      const cand = v3Artifact.candidates.find((c) => c.candidateId === tok);
+      assert.equal(cand?.publication, 'released', `${tok} must be released atomically`);
     }
 
     // 2. Partial synthetic approval blocks ALL siblings with SPLIT_SIBLING_NOT_RELEASED

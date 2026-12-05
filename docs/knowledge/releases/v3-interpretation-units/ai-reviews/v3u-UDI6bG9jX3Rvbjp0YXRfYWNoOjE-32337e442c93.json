@@ -1,0 +1,99 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+  "reviewedDigest": "32337e442c9343b24f0fea876080ee5d5fa0a36ab26111a7aee472cf76dcdcd5",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:57:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "publicContent.sourceExplanationVi (editorial.detailVi) asserts “(tương tự “đái tật diên sinh”, “phá tướng diên thọ” ở các câu kế tiếp trong quyển 2)”. In derived-juan2.txt (TT3-LOC_TON-TAT_ACH-CONTEXT, J2:683-686), J2:683 writes “有傷破方可延壽” and J2:684 writes “頭面破相延壽”, whereas “đái tật diên sinh” (帶疾延生) does not appear in J2:683-686 or anywhere in derived-juan2.txt.",
+          "locator": "publicContent.sourceExplanationVi; TT3-LOC_TON-TAT_ACH-CONTEXT"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "J2:682 writes “加空劫玫暗疾延生” with the garbled/uncertain token 玫 (“mai”), which sourceExplanationVi notes could be “trí” (dẫn đến) or “đái” (mang), yet paragraphs[1] states “sách chép thêm Địa Không, Địa Kiếp thì mang bệnh kín (ám tật), mang tật nhưng vẫn kéo dài tuổi thọ”, silently adopting the “đái” (“mang”) conjecture twice as what “sách chép”. Text fix for paragraphs[1]: “Sách ghi thêm cát tinh thì tai ách ít; sách cổ luận rằng thấy Kình Dương, Đà La, Hỏa Tinh hoặc Linh Tinh thì tứ chi tất gặp thương tật; sách chép thêm Địa Không, Địa Kiếp thì có bệnh kín (ám tật) và kéo dài sự sống (diên sinh).”",
+          "locator": "publicContent.paragraphs[1]; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "publicContent.exclusionVi claims “Các vế thấy tứ sát hay thêm Địa Không, Địa Kiếp là biến thể bất lợi tăng nặng và được tách riêng minh bạch.” This contradicts definition.condition (star_present(tat_ach, loc_ton)), definition.exclusion (only supset_ji), and the release inventory (zero companion units exist for loc_ton:tat_ach): when Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, or Địa Kiếp sit in Tật Ách without core JI-B' stars, P2:loc_ton:tat_ach:1 still MATCHES and fires rather than separating those cases out. In addition, when a core JI-B' star is in Tật Ách, exclusionVi writes “thì xét theo vế tai ách ít” without stating that this base adverse unit is excluded (“vế nền thuở thiếu niên nhiều tai ách bị loại trừ”) and that no separate automated unit exists for “tai ách ít”.",
+          "locator": "publicContent.exclusionVi; definition.condition; definition.exclusion"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "Under MDC-SUPSET/1#SUP-JI and MDC-SUPCTX/1#SUP-ZONE (evalSupSetMatch kind=\"ji\", hostStarId=\"loc_ton\", verb=\"gia\"): (1) when none of the seven core JI-B' stars is in Tật Ách and any wider-arm auspicious star (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm; Lộc Tồn self-excluded) is in Tật Ách, definition.exclusion evaluates to UNRESOLVED (JI_WIDER_ARM_UNRESOLVED), making the unit UNRESOLVED, which conditionVi and exclusionVi omit; (2) when the seven core JI-B' stars appear only in hai cung tam hợp (outside bản cung and cung đối diện), they do not exclude the base reading under SUP-ZONE (SAN_FANG_DISCLOSED), which exclusionVi and cautionVi omit. Text fix — conditionVi: “Lộc Tồn tọa thủ tại cung Tật Ách và bản cung không có cát tinh thuộc nhóm bảy cát tinh phụ quy ước (Lộc Tồn không tự tính cho mình); nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm thì giữ trạng thái chưa xác định.”; exclusionVi: “Khi cung Tật Ách gia thêm ít nhất một cát tinh thuộc nhóm Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt hoặc Thiên Mã ngay tại bản cung thì vế nền thuở thiếu niên nhiều tai ách bị loại trừ để xét theo vế làm dịu tai ách ít (chưa có mục luận tự động riêng); nếu các sao này chỉ ở cung đối diện thì giữ trạng thái chưa xác định; nếu chỉ ở hai cung tam hợp (ngoài bản cung và cung đối diện) thì không loại trừ vế nền theo quy ước vùng đã thông qua; nếu bản cung thiếu bảy sao này nhưng có Tử Vi, Thiên Phủ, Thái Dương hoặc Thái Âm thì giữ trạng thái chưa xác định. Hai vế tăng nặng thấy Kình Dương, Đà La, Hỏa Tinh, Linh Tinh hoặc thêm Địa Không, Địa Kiếp chưa được mã hóa thành điều kiện tự động nên được nêu kèm để đối chiếu, không loại trừ vế nền.”",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) preserves the juvenile misfortune base, the categorical four-malefic limb (“tứ chi tất gặp thương tật”), the Không Kiếp “ám tật” limb, and the “tai ách ít” softening limb without topic sanitization.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese phrasing is properly toned and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi omits the MDC-SUPSET/1#SUP-JI wider-arm UNRESOLVED disclosure (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm at bản cung), omits the MDC-SUPCTX/1#SUP-ZONE convention disclosure for bare “gia” (bản cung exclusion, cung đối diện UNRESOLVED, hai cung tam hợp non-exclusion with open trine scope transparent), and fails to note that the two aggravating limbs (tứ sát; Địa Không, Địa Kiếp) are unencoded so the base reading is not unqualified. Text fix for cautionVi: “Sách gốc không liệt kê tên tập cát tinh và bản chép nguồn có một chữ nghi vấn (âm Hán Việt là “mai”) đứng trước cụm “ám tật” ở vế thêm Địa Không, Địa Kiếp. Theo quy ước đã thông qua của dự án, vế gia cát tinh dùng tập bảy cát tinh phụ (tự loại trừ Lộc Tồn) tại bản cung để loại trừ vế nền, giữ trạng thái chưa xác định nếu chỉ ở cung đối diện hoặc nếu bản cung chỉ có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm mà thiếu bảy sao phụ, và không loại trừ nếu chỉ ở hai cung tam hợp (phạm vi tam hợp còn bỏ ngỏ được nêu minh bạch); hai vế tăng nặng khi gặp tứ sát hoặc Không Kiếp chưa được mã hóa tự động nên vế nền không được xem là vô điều kiện. Đây là lời sách cổ theo Toàn Thư quyển 2 về cung Tật Ách, không phải chẩn đoán y khoa hay lời khẳng định về sức khỏe cho một người cụ thể.”",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.sourceExplanationVi makes two ungrounded textual claims beyond the cited bundle: citing “đái tật diên sinh” as present in the following J2 lines (absent from J2:683-686) and invoking an uncited external scholarly consensus (“được giới khảo văn bản cổ thư xem là chữ khắc nhầm từ “trí” (dẫn đến) hoặc “đái” (mang)”). Text fix for detailVi/sourceExplanationVi: ““Ám tật” là bệnh tật kín đáo hoặc khó nhận biết; “diên sinh” đặt cạnh ý thương phá kéo dài tuổi thọ ở hai câu kế tiếp trong mục Tật Ách quyển 2 (“hữu thương phá phương khả diên thọ”, “đầu diện phá tướng diên thọ”) chỉ việc kéo dài sự sống dù mang tật. Chữ đứng trước “ám tật” trong bản chép nguồn (âm Hán Việt là “mai”) tối nghĩa, chưa rõ nguyên chữ (có cách đọc nghi là chữ chép nhầm chỉ việc dẫn đến hoặc mang ám tật) nên được giữ ghi chú nghi vấn.”",
+          "locator": "publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.sourceExplanationVi refers to the corrupt token in J2:682 as “trong bản khắc” (“chữ khắc nhầm”), mischaracterizing the uncollated electronic transcription ziwei-quanshu-iztro-transcription (derived-juan2.txt) as a woodblock print while sourceAuthentication against any woodblock print remains UNRESOLVED. Replace “trong bản khắc” / “chữ khắc nhầm” with “trong bản chép nguồn” / “chữ chép nhầm”.",
+          "locator": "publicContent.sourceExplanationVi; citations[4]"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected. P2:loc_ton:tat_ach:1 at digest 32337e442c93 preserves classical adverse polarity and Rule G medical framing, but fails review due to: (1) sourceExplanationVi falsely citing “đái tật diên sinh” in J2:683-686, claiming an uncited external textual-criticism consensus, and calling the uncollated iztro transcription “trong bản khắc” while paragraphs[1] silently adopts the “đái” (“mang”) emendation; and (2) exclusionVi/conditionVi/cautionVi falsely claiming the unencoded tứ sát and Không Kiếp limbs are separated out, omitting “bị loại trừ” on the softening exclusion, and omitting both the SUP-JI wider-arm UNRESOLVED case (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) and SUP-ZONE hai cung tam hợp non-exclusion disclosures.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 80e3bfa4-31fc-4698-909e-b70b870dd4d1, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE.json at digest 32337e442c9343b24f0fea876080ee5d5fa0a36ab26111a7aee472cf76dcdcd5 under b3-release-policy/3, rubric b3-ai-editorial-rubric/1, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

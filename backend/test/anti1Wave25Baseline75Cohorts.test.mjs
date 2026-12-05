@@ -63,7 +63,16 @@ describe('Anti 1 Wave 25 (B01-B10) — 75-Unit Baseline Cohorts & REVISIONS-34..
     const revDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
     assert.equal(fs.existsSync(path.join(revDir, 'REVISIONS-32.json')), true);
     assert.equal(fs.existsSync(path.join(revDir, 'REVISIONS-33.json')), true);
-    for (const n of [34, 35, 36, 37, 38]) {
+    // REVISIONS-34..35 hold supporting-star Tier-1 & W25-D-01/D-02 revisions only (0 overlap with Cohort A 75)
+    for (const n of [34, 35]) {
+      assert.equal(fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), true);
+      const rDoc = JSON.parse(fs.readFileSync(path.join(revDir, `REVISIONS-${n}.json`), 'utf8'));
+      const cohortStars = new Set(doc.cohorts.flatMap((c) => c.units.map((u) => u.starId)));
+      for (const rev of rDoc.revisions) {
+        assert.equal(cohortStars.has(rev.starId), false, `REVISIONS-${n}.json must not overlap Cohort A`);
+      }
+    }
+    for (const n of [36, 37, 38]) {
       assert.equal(fs.existsSync(path.join(revDir, `REVISIONS-${n}.json`)), false);
     }
 

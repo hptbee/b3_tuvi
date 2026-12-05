@@ -165,8 +165,8 @@ export function verifyWave25Revisions33Submission() {
   const liveRevisionsDir = path.join(REPO_ROOT, 'docs/knowledge/releases/v3-interpretation-units/revisions');
   const liveRevFiles = fs.readdirSync(liveRevisionsDir).sort();
   assertCondition(
-    liveRevFiles.length === 33 && liveRevFiles.includes('REVISIONS-32.json') && liveRevFiles.includes('REVISIONS-33.json'),
-    `Expected 33 committed revisions on live HEAD, got ${liveRevFiles.length}`,
+    liveRevFiles.length === 35 && liveRevFiles.includes('REVISIONS-32.json') && liveRevFiles.includes('REVISIONS-33.json') && liveRevFiles.includes('REVISIONS-34.json') && liveRevFiles.includes('REVISIONS-35.json'),
+    `Expected 35 committed revisions on live HEAD, got ${liveRevFiles.length}`,
   );
   assertCondition(manifest.revisionReservation.reservedForThatSat19 === 'REVISIONS-32', 'REVISIONS-32 reservation missing');
   assertCondition(manifest.revisionReservation.reservedUnitId === 'M3:menh:that_sat:19', 'REVISIONS-32 unit mismatch');
@@ -175,7 +175,7 @@ export function verifyWave25Revisions33Submission() {
     r32Cand.revisions32FilePayload?.revisions?.[0]?.starId === manifest.revisionReservation.reservedStarId,
     'REVISIONS-32 candidate starId mismatch',
   );
-  for (const f of ['REVISIONS-32.json', 'REVISIONS-33.json']) {
+  for (const f of ['REVISIONS-32.json', 'REVISIONS-33.json', 'REVISIONS-34.json', 'REVISIONS-35.json']) {
     const revTxt = fs.readFileSync(path.join(liveRevisionsDir, f), 'utf8');
     assertCondition(!revTxt.includes(manifest.revisionReservation.reservedStarId), `M3:menh:that_sat:19 must remain unstaged in ${f}`);
   }
@@ -213,9 +213,9 @@ export function verifyWave25Revisions33Submission() {
   // Live HEAD closure verification (0 hard failures, 0 new offenders under PR #968 lint)
   const liveArtifact = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
   assertCondition(
-    liveArtifact.candidates.length === 248
-      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 237,
-    'Live v3-release 237/248 count drift',
+    liveArtifact.candidates.length === 281
+      && liveArtifact.candidates.filter((c) => c.publication === 'released').length === 270,
+    'Live v3-release 270/281 count drift',
   );
   const liveInputs = readV3Inputs(V3_LIBRARY, REPO_ROOT + path.sep);
   assertCondition(!liveInputs.revisionProblem, `live readV3Inputs revisionProblem: ${liveInputs.revisionProblem}`);

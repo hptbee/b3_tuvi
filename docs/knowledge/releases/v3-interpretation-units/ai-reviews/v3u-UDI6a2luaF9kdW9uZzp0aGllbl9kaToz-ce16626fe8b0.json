@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz",
+  "reviewedDigest": "ce16626fe8b0db003fb623323f7c8bf9f30b0d66ad0009b91b6f265610b1d03d",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the third limb of J2:707 陷地有成下人多不足 (“khi rơi vào hãm địa (tại các chi Tí, Ngọ, Mão, Dậu) thì tuy có thành tựu nhưng kẻ dưới nhiều điều không đủ, bất mãn”) without emending 有成 or omitting 下人多不足.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(thien_di, kinh_duong) AND brightness(thien_di, kinh_duong, [\"陷地\"])) and definition.exclusion (null) under MDC-SUPBR/1#SUP-BR across Tí, Ngọ, Mão, Dậu, excluding Thìn, Tuất, Sửu, Mùi and noting Dần, Tị, Thân, Hợi as unreachable UNRESOLVED placements.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.relationNoticeVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) accurately preserves both the positive 有成 (“có thành tựu”) element and the adverse 下人多不足 (“kẻ dưới nhiều điều không đủ, bất mãn”) element without softening either side.",
+          "locator": "publicContent.polarity; publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, glosses “Hữu thành, hạ nhân đa bất túc”, and contains zero Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Appropriately notes that the source text places “hữu thành” directly alongside “hạ nhân đa bất túc” at hãm địa without speculative emendation, and discloses the unreachable Dần, Tị, Thân, Hợi branches.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "publicContent.cautionVi asserts “Bản khắc quyển 2 chép nguyên văn chữ ‘hữu thành’ đi liền với ‘hạ nhân đa bất túc’ ở thế hãm địa”, claiming verbatim verification against a woodblock print (“bản khắc”) when the sole cited witness (iztro-juan2-2f00e2ab0c80) is an uncollated digital transcription (“bản chép”).",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "HIGH",
+          "text": "publicContent.cautionVi refers to the cited iztro-juan2-2f00e2ab0c80 transcription as “Bản khắc quyển 2” (woodblock print), violating RELEASE_GOVERNANCE_V2.md §1 & §4 (sourceAuthentication is UNRESOLVED; never claim collation against an original print) and directly contradicting the canonical server provenance disclosure (“Diễn giải theo sách cổ Tử Vi; bản chép nguồn chưa được đối chiếu với bản khắc gốc.”).",
+          "locator": "publicContent.cautionVi; citations[3]"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (text-fixable via V3 editorial revision; also holds sibling P2:kinh_duong:thien_di:1 via TIER1_SPLIT_SIBLING_NOT_RELEASED). publicContent.cautionVi calls the unauthenticated iztro-juan2-2f00e2ab0c80 transcription “Bản khắc quyển 2 chép nguyên văn...”, implying verified woodblock-print provenance in contradiction to sourceAuthentication: UNRESOLVED and the canonical server provenance disclosure (“bản chép nguồn chưa được đối chiếu với bản khắc gốc”). Fix guidance: replace “Bản khắc quyển 2 chép nguyên văn...” with “Bản chép nguồn quyển 2 ghi chữ...” in editorial.cautionVi.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToz.json at digest ce16626fe8b0db003fb623323f7c8bf9f30b0d66ad0009b91b6f265610b1d03d against derived-juan2.txt (J2:707, J2:454-455), MDC-SUPBR/1, v3Content.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

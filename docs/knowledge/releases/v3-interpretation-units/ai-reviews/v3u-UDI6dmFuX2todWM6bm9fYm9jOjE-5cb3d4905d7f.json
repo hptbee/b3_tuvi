@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjE",
+  "reviewedDigest": "5cb3d4905d7f987daaf91fa5aecf8261c959d9bb6a925f8b080f1b35ece073f4",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:56Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Round-2 calque defect ('mục luận giải anh em riêng') is resolved; exclusionVi now uses 'mục luận giải tách riêng về vế gia sáu sát tinh tại bản cung', eliminating any collision with cung Huynh Đệ.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round-3 independent editorial review. Faithful to J2:728 ('文曲入廟得力'), exact Văn Khúc brightness mapping (nhập miếu Tị/Dậu/Sửu; đắc/vượng/hòa bình omitted in source clause), accurate 6-sha tail exclusion at Nô Bộc with Huynh Đệ opposite UNRESOLVED and Phụ Mẫu/Tử Tức trine non-exclusion plus transparent wider-zone adverse disclosure ('tôi tớ oán chủ mà bỏ đi'), and clean Vietnamese phrasing.",
+  "provenanceEvidence": "Independent read-only subagent session 44eb9065-77a6-4f10-8b58-9f95cad6d5e8 invoked by parent 156231b0-87e4-433a-97d2-cdc681cdc3b3 reviewing bundle .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6bm9fYm9jOjE.json (unit P2:van_khuc:no_boc:1, digest 5cb3d4905d7f987daaf91fa5aecf8261c959d9bb6a925f8b080f1b35ece073f4).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

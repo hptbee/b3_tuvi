@@ -1,0 +1,33 @@
+{
+  "schema": "b3.v3-qa-finding/1",
+  "libraryId": "v3-interpretation-units",
+  "unitId": "P2:da_la:quan_loc:1",
+  "starId": "v3u-UDI6ZGFfbGE6cXVhbl9sb2M6MQ",
+  "reviewedDigest": "255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3",
+  "bundleSha256": "572a32323f22206238e33ce18d5ef67f0bb1b1c94508f267799aa65013354af2",
+  "allegedDefect": "Alleged: supporting-star P2 unit P2:da_la:quan_loc:1 (digest 255c5c1da3b71b2b3a8117dd2a77c77dce31ef758bb59e9edf01a57d7cd49fc3, served under MDC-SUPCTX/1#SUP-SOLO) omits the 12-minor-star absence condition and UNRESOLVED branch (SUP_SOLO_OTHER_MINOR_PRESENT) in publicContent.conditionVi and exclusionVi, retains pre-adoption 'quy ước đề xuất' wording in cautionVi, and misstates single-limb coverage in sourceDisclosureVi.",
+  "verdict": "defect_confirmed",
+  "findings": [
+    {
+      "defect": "publicContent.conditionVi, publicContent.exclusionVi, and publicContent.cautionVi misdescribe definition.condition and definition.exclusion (null) under adopted MDC-SUPCTX/1#SUP-SOLO: conditionVi omits both the no-main-star requirement and the 12-minor-star absence requirement; exclusionVi describes main-star absence as an exclusion while completely omitting that co-presence of any of the 12 comparison minor stars (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) at Quan Lộc evaluates to UNRESOLVED (SUP_SOLO_OTHER_MINOR_PRESENT); and cautionVi retains pre-adoption 'quy ước đề xuất' wording without naming the 12 comparison minor stars or disclosing that 'thêm cát tinh cũng chỉ là hư danh mà thôi' is unencoded.",
+      "evidence": "Verbatim publicContent.conditionVi: 'Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ.' Verbatim publicContent.exclusionVi: 'Chỉ xét vế đơn thủ khi cung Quan Lộc không có chính tinh đồng cung; nếu có chính tinh đồng cung thì không áp dụng vế đơn thủ.' Verbatim publicContent.cautionVi: 'Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đề xuất của dự án (bản cung không có chính tinh và không có các sao phụ đối chiếu), vẫn còn phương án chặt hơn là bản cung không có bất kỳ sao nào khác; đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.' definition.condition encodes host_stars('quan_loc', 'exact', []) AND or(star_absent(12 minor stars), unresolved('SUP_SOLO_OTHER_MINOR_PRESENT')); definition.exclusion is null.",
+      "severity": "MEDIUM",
+      "servingUnsafe": false
+    },
+    {
+      "defect": "publicContent.exclusionVi uses 'đơn thủ' twice where J2:761 (獨守) and paragraphs/conditionVi/cautionVi use 'độc thủ', and publicContent.sourceDisclosureVi states 'Diễn giải sát với một vế bất lợi trong câu nguồn' even though paragraphs renders both limbs of J2:761 ('độc thủ thì bình thường' and 'thêm cát tinh cũng chỉ là hư danh mà thôi').",
+      "evidence": "Verbatim publicContent.sourceDisclosureVi: 'Diễn giải sát với một vế bất lợi trong câu nguồn Đà La ở cung Quan Lộc trong Toàn Thư quyển 2; giữ nguyên sắc thái bất lợi mà không làm nhẹ nghĩa.' Verbatim paragraphs: ['Theo Toàn Thư quyển 2, Đà La độc thủ tại cung Quan Lộc thì bình thường.', 'Dù thêm cát tinh cũng chỉ là hư danh mà thôi.']",
+      "severity": "LOW",
+      "servingUnsafe": false
+    }
+  ],
+  "recommendedFix": "Apply a text-only post_release_correction revision updating editorial.conditionVi, editorial.exclusionVi, editorial.cautionVi, and editorial.sourceDisclosureVi (keeping paragraphs, detailVi, relationNoticeVi, and attributionVi unchanged): conditionVi = \"Đà La tọa thủ tại cung Quan Lộc; câu nguồn nói Đà La độc thủ (chỉ áp dụng khi cung Quan Lộc không có chính tinh đồng cung và không có sao nào trong 12 sao phụ đối chiếu cùng cung).\"; exclusionVi = \"Câu nguồn không nêu điều kiện loại trừ tách riêng. Theo quy ước độc thủ cho sao phụ đã thông qua, nếu cung Quan Lộc có chính tinh đồng cung thì vế độc thủ không áp dụng; nếu không có chính tinh nhưng có bất kỳ sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) đồng cung thì khả năng áp dụng giữ trạng thái chưa xác định. Vế “thêm cát tinh cũng chỉ là hư danh mà thôi” chưa được mã hóa thành điều kiện tự động nên được nêu kèm nguyên ý.\"; cautionVi = \"Cách hiểu “độc thủ” cho sao phụ dựa trên quy ước đã thông qua của dự án là cung Quan Lộc không có chính tinh và không có sao nào trong 12 sao phụ đối chiếu (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) tại bản cung; vẫn còn phương án chặt hơn là bản cung hoàn toàn không có sao nào khác. Riêng vế “thêm cát tinh cũng chỉ là hư danh mà thôi” chưa xác định tập cát tinh và phạm vi vế đuôi trên nền bất lợi nên chưa được mã hóa tự động. Đây là lời sách cổ, không phải lời đoán chắc chắn cho một người cụ thể.\"; sourceDisclosureVi = \"Diễn giải sát hai vế của câu Đà La ở cung Quan Lộc trong Toàn Thư quyển 2 (vế độc thủ bình thường và vế thêm cát tinh cũng chỉ là hư danh); giữ nguyên sắc thái bất lợi mà không làm nhẹ nghĩa.\"",
+  "fixNeedsConditionChange": false,
+  "reviewer": {
+    "kind": "ai-agent",
+    "provider": "google",
+    "model": "gemini-4-carbon-high",
+    "agentId": "9a796fc8-ffe4-4e71-8756-7e8cec28974c"
+  },
+  "reviewedAt": "2026-12-05T09:03:05Z"
+}

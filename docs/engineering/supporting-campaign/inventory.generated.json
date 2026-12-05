@@ -24,7 +24,7 @@
     "contextualAuthoredPrivateProposals": 9,
     "contextualCompiledSourceUnits": 13,
     "contextualCanonicalUnits": 68,
-    "contextualReleasedUnits": 34,
+    "contextualReleasedUnits": 67,
     "contextualRuntimeAuthorized": "NOT_EVALUATED",
     "realChartHttpReact": "NOT_EXECUTED_BY_INVENTORY"
   },
@@ -4971,7 +4971,9 @@
       "canonicalUnitIds": [
         "P2:kinh_duong:dien_trach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:dien_trach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -4989,7 +4991,9 @@
       "canonicalUnitIds": [
         "P2:kinh_duong:quan_loc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:quan_loc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5007,7 +5011,9 @@
       "canonicalUnitIds": [
         "P2:kinh_duong:no_boc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:no_boc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5027,7 +5033,11 @@
         "P2:kinh_duong:thien_di:2",
         "P2:kinh_duong:thien_di:3"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:thien_di:1",
+        "P2:kinh_duong:thien_di:2",
+        "P2:kinh_duong:thien_di:3"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5047,7 +5057,9 @@
       "canonicalUnitIds": [
         "P2:kinh_duong:tat_ach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:tat_ach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5065,7 +5077,9 @@
       "canonicalUnitIds": [
         "P2:kinh_duong:tai_bach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:kinh_duong:tai_bach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5133,7 +5147,9 @@
       "canonicalUnitIds": [
         "P2:da_la:menh:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:menh:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5176,7 +5192,12 @@
         "P2:da_la:phuc_duc:3",
         "P2:da_la:phuc_duc:4"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:phuc_duc:1",
+        "P2:da_la:phuc_duc:2",
+        "P2:da_la:phuc_duc:3",
+        "P2:da_la:phuc_duc:4"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5196,7 +5217,9 @@
       "canonicalUnitIds": [
         "P2:da_la:dien_trach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:dien_trach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5234,7 +5257,9 @@
       "canonicalUnitIds": [
         "P2:da_la:no_boc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:no_boc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5252,7 +5277,9 @@
       "canonicalUnitIds": [
         "P2:da_la:thien_di:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:thien_di:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5296,7 +5323,11 @@
         "P2:da_la:tai_bach:2",
         "P2:da_la:tai_bach:3"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:da_la:tai_bach:1",
+        "P2:da_la:tai_bach:2",
+        "P2:da_la:tai_bach:3"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5378,7 +5409,9 @@
       "canonicalUnitIds": [
         "P2:hoa_tinh:phu_mau:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:hoa_tinh:phu_mau:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5416,7 +5449,9 @@
       "canonicalUnitIds": [
         "P2:hoa_tinh:dien_trach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:hoa_tinh:dien_trach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5466,7 +5501,9 @@
       "canonicalUnitIds": [
         "P2:hoa_tinh:thien_di:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:hoa_tinh:thien_di:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -5602,7 +5639,9 @@
       "canonicalUnitIds": [
         "P2:linh_tinh:phuc_duc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:linh_tinh:phuc_duc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -9169,7 +9208,9 @@
       "canonicalUnitIds": [
         "P2:loc_ton:quan_loc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:loc_ton:quan_loc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -9230,7 +9271,9 @@
       "canonicalUnitIds": [
         "P2:loc_ton:tat_ach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:loc_ton:tat_ach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -9268,7 +9311,9 @@
       "canonicalUnitIds": [
         "P2:loc_ton:tu_tuc:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:loc_ton:tu_tuc:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -11706,7 +11751,9 @@
       "canonicalUnitIds": [
         "P2:van_xuong:dien_trach:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:van_xuong:dien_trach:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -11844,7 +11891,9 @@
       "canonicalUnitIds": [
         "P2:van_xuong:huynh_de:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:van_xuong:huynh_de:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -11878,7 +11927,9 @@
       "canonicalUnitIds": [
         "P2:van_khuc:phu_mau:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:van_khuc:phu_mau:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -11946,7 +11997,11 @@
         "P2:van_khuc:no_boc:2",
         "P2:van_khuc:no_boc:3"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:van_khuc:no_boc:1",
+        "P2:van_khuc:no_boc:2",
+        "P2:van_khuc:no_boc:3"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -12048,7 +12103,9 @@
       "canonicalUnitIds": [
         "P2:van_khuc:huynh_de:1"
       ],
-      "releasedUnitIds": [],
+      "releasedUnitIds": [
+        "P2:van_khuc:huynh_de:1"
+      ],
       "executionStatus": "REGISTERED_UNVERIFIED"
     },
     {
@@ -20492,7 +20549,7 @@
   ],
   "pins": {
     "effectiveSupportingPacketSha256": "07684f1b4316856817796608a7f265abc2bf0abe22f2dc246abe0e8d49b0e64a",
-    "effectiveV3PacketSha256": "bf074cef879c0e5ea5965f45aeefcd333a1d8a77e4f0a3a9939c4315d096f089",
+    "effectiveV3PacketSha256": "bb73f5bec5fca104435ddda21e4ed9c32cd2abaa78bff4abc3df0e3a754dc89c",
     "files": [
       {
         "file": "backend/src/calendar/profiles/b3-vietnamese-utc7-v1.overrides.json",
@@ -20576,7 +20633,7 @@
       },
       {
         "file": "backend/src/knowledge/v3Release/v3-release.v1.json",
-        "sha256": "95a8d17f9e00e9bf27a3eaf4f76a1ec36657e0ca22d1de8b984a5ce703364e9b"
+        "sha256": "ef5d375eab0352711b909735bff012ca9c45515ceabbdda77087d111d86473b2"
       },
       {
         "file": "docs/engineering/release-preparation/cohort-a-tai-giai-canonical/evidence/t1-giai-anchors.txt",

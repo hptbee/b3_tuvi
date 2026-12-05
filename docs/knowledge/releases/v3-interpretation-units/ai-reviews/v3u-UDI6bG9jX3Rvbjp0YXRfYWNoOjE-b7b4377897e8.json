@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE",
+  "reviewedDigest": "b7b4377897e878d67af9fca6271697fb002d6c4d48fe9c92fbe082534bd43793",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:21Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 3 (revision 2). Classical clause J2:682 ('祿存少年多災，加吉星災少，見羊陀火鈴四肢必傷殘，加空劫玫暗疾延生。') is faithfully represented with full classical adverse polarity, transparent textual disclosure of the questionable '玫' ('mai') transcription glyph, contextual J2:683-684 explanation of 'diên sinh', and explicit non-diagnostic framing. The Round-2 defect in sourceDisclosureVi claiming '(và sao đồng cung nếu có)' is excluded from the auspicious set is cleanly removed, leaving exact host-star self-exclusion ('không tự tính chính Lộc Tồn khi xét tập cát tinh bổ trợ') fully aligned with cohostStarIds: [], SUP-ZONE ('gia'), and SUP-JI.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session ebfb488d-8432-4897-a1e3-8642a98d2933 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) on bundle .b3/ai-review/v3/v3u-UDI6bG9jX3Rvbjp0YXRfYWNoOjE.json (unit P2:loc_ton:tat_ach:1, digest b7b4377897e878d67af9fca6271697fb002d6c4d48fe9c92fbe082534bd43793).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

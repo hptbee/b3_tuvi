@@ -42,14 +42,14 @@ const supportingBundles = JSON.parse(
     readLf('docs/engineering/release-preparation/supporting-withheld-review-bundles/review-bundles.json'),
 );
 
-test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 281 candidates (237 RELEASED, 44 WITHHELD, 155/168 major cells)', () => {
+test('Wave 5 remediation matrix accounts for all 11 pre-Tier-1 WITHHELD V3 candidates while live V3 advances to 281 candidates (270 RELEASED, 11 WITHHELD, 155/168 major cells)', () => {
     assert.equal(releaseArtifact.candidates.length, 281);
     assert.equal(V3_UNIT_IDS.length, 281);
 
     const released = releaseArtifact.candidates.filter((c) => c.publication === 'released');
     const withheld = releaseArtifact.candidates.filter((c) => c.publication !== 'released');
-    assert.equal(released.length, 237);
-    assert.equal(withheld.length, 44);
+    assert.equal(released.length, 270);
+    assert.equal(withheld.length, 11);
 
     assert.equal(remediationMatrix.totals.v3RegisteredCandidates, 215);
     assert.equal(remediationMatrix.totals.v3Released, 204);

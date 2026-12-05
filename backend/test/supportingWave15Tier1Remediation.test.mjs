@@ -732,8 +732,8 @@ test('Wave 15 Workstream B: live v3-release.v1.json and protected Wave 12/14/gov
     (c) => c.publication === 'withheld',
   ).length;
   assert.equal(v3Rel.candidates.length, 281);
-  assert.equal(releasedCount, 237);
-  assert.equal(withheldCount, 44);
+  assert.equal(releasedCount, 270);
+  assert.equal(withheldCount, 11);
 
   const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
     cwd: REPO_ROOT,

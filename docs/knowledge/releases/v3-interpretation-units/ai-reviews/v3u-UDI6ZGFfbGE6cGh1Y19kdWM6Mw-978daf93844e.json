@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw",
+  "reviewedDigest": "978daf93844e53b0442f87a243596db6f9975ff6ec4c75fa8208682e4e47e64e",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:24Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs and sourceExplanationVi faithfully render segment 3 陷地奔馳 of J2:812 together with J2:469 寅申巳亥陷地 (“Đà La ở cung Phúc Đức khi rơi vào hãm địa (tại các chi Dần, Tị, Thân, Hợi) thì chủ về bôn ba, tất tả”, glossing “Bôn trì” accurately).",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(phuc_duc, da_la) ∧ brightness(phuc_duc, da_la, ['陷地'])) and definition.exclusion: null under MDC-SUPBR/1#SUP-BR: matching {Dần, Tị, Thân, Hợi}, not applying at {Thìn, Tuất, Sửu, Mùi}, and noting {Tí, Mão, Ngọ, Dậu} as UNRESOLVED in the SUP-BR profile/geometry guard (while star_present evaluates DOES_NOT_APPLY on valid cast charts). Across Split Cell 1 da_la:phuc_duc:1..4, :3 and :2 form a mutually exclusive and exhaustive brightness partition over all 8 reachable Đà La branches, while orthogonal limbs :1 and :4 may co-apply in parallel and TIER1_SPLIT_SIBLING_NOT_RELEASED enforces atomic 4-unit release.",
+          "locator": "conditionVi; exclusionVi; relationNoticeVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE, “bôn ba, tất tả” / “chạy vạy vất vả nhiều nơi”) preserves J2:812 陷地奔馳 at full classical strength without euphemising.",
+          "locator": "paragraphs; sourceExplanationVi; sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, accurate, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Explicitly attributes the hãm địa grade at {Dần, Tị, Thân, Hợi} to the Toàn Thư quyển 2 brightness table, notes the four unreachable Tứ Chính branches, and discloses that the độc thủ, nhập miếu, and gia cát tinh limbs of J2:812 are separated into dedicated sibling entries.",
+          "locator": "conditionVi; exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference material rather than a deterministic prediction about a specific person's life.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Toàn Thư quyển 2 Phúc Đức Đà La (limb 3), SHA-256 citation pins verify against committed files, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:da_la:phuc_duc:3 (Split Cell 1 limb 3, 陷地奔馳) at digest 978daf93844e faithfully renders J2:812 and J2:469 under MDC-SUPBR/1#SUP-BR, cleanly partitions the four hãm địa branches {Dần, Tị, Thân, Hợi} from sibling :2 {Thìn, Tuất, Sửu, Mùi} while remaining atomically release-gated with siblings :1..4 (TIER1_SPLIT_SIBLING_NOT_RELEASED), preserves unfavourable polarity and Vietnamese hygiene, and keeps sourceAuthentication/rights UNRESOLVED.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6Mw.json at digest 978daf93844e53b0442f87a243596db6f9975ff6ec4c75fa8208682e4e47e64e under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

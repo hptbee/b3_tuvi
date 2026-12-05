@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA",
+  "reviewedDigest": "32a0699359560fd391153da76d45063c3988eeac1b0c825c6821a7b07b70a038",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:25Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs and sourceExplanationVi faithfully render segment 4 加吉星晚年有福 of J2:812 (“Đà La ở cung Phúc Đức khi gia thêm cát tinh tại bản cung thì về tuổi muộn có phúc”, glossing “Vãn niên hữu phúc” accurately).",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): definition.condition.items[1] encodes supset_ji(phuc_duc, hostStarId: 'da_la', verb: 'gia', mode: 'condition') under MDC-SUPSET/1#SUP-JI and MDC-SUPCTX/1#SUP-ZONE, which matches when any of the 7 core JI-B' stars occupies phuc_duc and evaluates UNRESOLVED (JI_WIDER_ARM_UNRESOLVED) when none of those 7 is in phuc_duc and any of the 5 wider-arm stars (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) occupies phuc_duc (whereas other stars such as Thiên Đồng, Thiên Lương, Thiên Tướng or Hóa Lộc, Hóa Quyền, Hóa Khoa evaluate NO_MATCH). However, exclusionVi, cautionVi, and sourceExplanationVi refer only to an unnamed “nhóm cát tinh mở rộng” / “nhánh sao cát mở rộng” without listing the 5 wider-arm stars. Fix guidance: explicitly name Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm in exclusionVi/cautionVi (noting Lộc Tồn never structurally co-occupies with Đà La and Tứ Hóa Hóa Lộc/Hóa Quyền/Hóa Khoa are outside SUP-JI).",
+          "locator": "exclusionVi; cautionVi; sourceExplanationVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): under MDC-SUPCTX/1#SUP-ZONE (listed in servedUnder.decisions), when none of the 7 core JI-B' stars (or 5 wider-arm stars) occupies phuc_duc and none of the 7 core stars occupies the opposite palace (Tài Bạch), presence of any of the 7 core JI-B' stars only in hai cung tam hợp (Mệnh or Phu Thê) evaluates NO_MATCH (DOES_NOT_APPLY) with SAN_FANG_DISCLOSED. exclusionVi discloses the opposite-palace UNRESOLVED case (Tài Bạch) but completely omits the hai cung tam hợp non-match rule. Fix guidance: state explicitly in exclusionVi and cautionVi that when the 7 core cát tinh appear only in hai cung tam hợp (outside Phúc Đức and Tài Bạch), this unit does not match under the adopted zone convention while disclosing the wider tam phương tứ chính reading.",
+          "locator": "exclusionVi; cautionVi; definition.condition"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Favourable late-life polarity (favourable / FAVOURABLE, “về tuổi muộn có phúc”) preserves J2:812 加吉星晚年有福 accurately without overstatement.",
+          "locator": "paragraphs; sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, clear, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable disclosure defect: publicContent leaves the 5-star SUP-JI wider unresolved set (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm vs D-3 Tứ Hóa Hóa Lộc, Hóa Quyền, Hóa Khoa) unspecified behind “nhóm cát tinh mở rộng” and omits the hai cung tam hợp zone scope gap (SAN_FANG_DISCLOSED) under SUP-ZONE. Minor note: exclusionVi can also note that because definition.exclusion is null, this gia cát tinh entry co-applies in parallel alongside brightness sibling :2 (nhập miếu) or :3 (hãm địa) on matching charts. Fix guidance: add the explicit 5-star wider-arm list, D-3 Tứ Hóa boundary note, and hai cung tam hợp disclosure in exclusionVi and cautionVi.",
+          "locator": "exclusionVi; cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as classical reference material rather than a deterministic prediction about late life.",
+          "locator": "cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Toàn Thư quyển 2 Phúc Đức Đà La (limb 4), SHA-256 citation pins verify against committed files, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (100% text-fixable via V3 editorial revision; AST and split-cell cohort structure are sound). J2:812 limb-4 fidelity, 7-star core JI-B' conditionVi list, favourable late-life polarity, Vietnamese hygiene, and provenance/rights checks pass, but exclusionVi/cautionVi hide the 5-star SUP-JI wider unresolved arm (Lộc Tồn, Tử Vi, Thiên Phủ, Thái Dương, Thái Âm vs D-3 Tứ Hóa) behind unnamed “nhóm cát tinh mở rộng” and omit the SUP-ZONE hai cung tam hợp non-match / wider tam phương tứ chính disclosure.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6ZGFfbGE6cGh1Y19kdWM6NA.json at digest 32a0699359560fd391153da76d45063c3988eeac1b0c825c6821a7b07b70a038 under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

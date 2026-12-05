@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox",
+  "reviewedDigest": "22413eb111d4f765b19bc8ee26faf7fc8efd3edfe6c7f763a0e372f7c0962199",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T14:24:18Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Nested parenthetical '(khi Địa Không hoặc Địa Kiếp đồng cung với Hỏa Tinh tại bản cung (khi không có chính tinh)...)' in exclusionVi and cautionVi is slightly dense stylistically, though grammatically clear and logically exact.",
+          "locator": "publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved in Round 3 (revision 2). Classical clause J2:786 ('火星獨守，退祖業，會吉星先無後有，加空劫全無。') is rendered faithfully with full unfavourable polarity and accurate 'thoái tổ nghiệp' gloss. The Round-2 AST-vs-prose contradiction treating Tử Vi, Thiên Phủ, Thái Dương, and Thái Âm as UNRESOLVED under 'Khi không có chính tinh đồng cung' is cleanly resolved: co-occupying chính tinh are correctly stated as making supctx_solo non-applicable, the 6 non-core solo-check stars (including Lộc Tồn) and outer tam phương tứ chính 'hội' positions of the 7 core auspicious stars are accurately mapped to UNRESOLVED, and the '(khi không có chính tinh)' qualifier on Không/Kiếp co-occupation is exact.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session ebfb488d-8432-4897-a1e3-8642a98d2933 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) on bundle .b3/ai-review/v3/v3u-UDI6aG9hX3Rpbmg6ZGllbl90cmFjaDox.json (unit P2:hoa_tinh:dien_trach:1, digest 22413eb111d4f765b19bc8ee26faf7fc8efd3edfe6c7f763a0e372f7c0962199).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

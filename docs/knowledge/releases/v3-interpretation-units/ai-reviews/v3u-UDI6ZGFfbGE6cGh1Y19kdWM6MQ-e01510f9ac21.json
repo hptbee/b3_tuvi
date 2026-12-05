@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6ZGFfbGE6cGh1Y19kdWM6MQ",
+  "reviewedDigest": "e01510f9ac219d8c42e5b90b021e8fe6d160816f4c7c85fb130e5bc4ea8b25c9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Câu cuối của exclusionVi dùng cụm dịch máy từ thuật ngữ kỹ thuật tiếng Anh ‘sibling units’ là ‘trong các mục luận giải anh em riêng biệt’, vừa bất hợp lý về quan hệ cú pháp (‘hiển thị song song với mục luận độ sáng ... trong các mục luận giải anh em riêng biệt’) vừa trùng trực tiếp với thuật ngữ luận giải về anh em (cung Huynh Đệ) trong khi đang luận cung Phúc Đức. Cần diễn đạt tự nhiên bằng tiếng Việt, ví dụ ‘dưới dạng các mục luận giải riêng trong cùng câu sách’ (nhất quán với P2:kinh_duong:thien_di:3).",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected in Round-2 independent review: Round-1 SUP-SOLO 12-star enumeration, structural Lộc Tồn/Kình Dương note, Tí/Mão/Ngọ/Dậu placement impossibility, and NO_OTHER_STAR alternative disclosures are accurate, but publicContent.exclusionVi introduces an unidiomatic English calque (‘trong các mục luận giải anh em riêng biệt’ for ‘sibling units’) that breaks Vietnamese phrasing and collides with Huynh Đệ terminology.",
+  "provenanceEvidence": "Independent Antigravity editorial review session d9321ea3-42fe-476f-9b4c-1022ace87457 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) for unit P2:da_la:phuc_duc:1 digest e01510f9ac219d8c42e5b90b021e8fe6d160816f4c7c85fb130e5bc4ea8b25c9.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

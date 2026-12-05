@@ -1,0 +1,47 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE",
+  "reviewedDigest": "c36c271d70df0e6231c3326391f12169f6f77eacd2c0d9d6a482250ad8e9a6d0",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:26:30Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Approved. Classical J2:684 translation and 'đầu phong' transcription note (without woodblock or source-authentication claims), unsoftened health/injury polarity with non-diagnostic framing, SUP-JI 7-star + 5-star wider UNRESOLVED arm at host palace (valid here as Kình Dương has no supctx_solo gate), D-3 Tứ Hóa boundary, SUP-ZONE host/opposite/hai cung tam hợp rules, and UNRESOLVED statuses all pass.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session 844a4982-7898-4021-a79b-2db8dec8ecf3 for unit P2:kinh_duong:tat_ach:1 (v3u-UDI6a2luaF9kdW9uZzp0YXRfYWNoOjE, digest c36c271d70df0e6231c3326391f12169f6f77eacd2c0d9d6a482250ad8e9a6d0).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6bm9fYm9jOjI",
+  "reviewedDigest": "4ff7f39e855e019ffa11afb2d619e14c2847c92600088000658b4dfad9688ab3",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:56:00Z",
+  "decision": "approved",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs[0] and sourceExplanationVi faithfully render the second limb of J2:728 陷宮無分 (“khi rơi vào hãm cung (tại các chi Ngọ, Tuất) thì vô duyên, không có phần nhờ cậy người dưới”, glossing “Vô phận”) without inventing or omitting claims.",
+          "locator": "publicContent.paragraphs; publicContent.sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi, exclusionVi, and relationNoticeVi match definition.condition (star_present(no_boc, van_khuc) AND brightness(no_boc, van_khuc, [\"陷地\"])) and definition.exclusion (null) under MDC-SUPBR/1#SUP-BR: Ngọ and Tuất match via INF-SUPBR-FOLD-01 (陷地/陷宮 -> 陷), Tị/Dậu/Sửu nhập miếu and the 7 đắc địa/vượng địa/hòa bình branches do not apply, and adverse base :2 is never excluded by aggravating malefics (co-activating with sibling :3 when any of the six malefics is in Nô Bộc). Minor note: J2:404 prints 午戌陷地 while J2:728 prints 陷宮; cautionVi renders the folded table grade as “hãm cung tại Ngọ và Tuất”.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Unfavourable polarity (unfavourable / UNFAVOURABLE) of 陷宮無分 is preserved intact without softening or euphemism.",
+          "locator": "publicContent.polarity; publicContent.paragraphs"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is accurate, natural, properly toned, retains and glosses “Vô phận”, and contains zero Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Clearly discloses the J2 brightness table mapping for Ngọ and Tuất under MDC-SUPBR/1#SUP-BR, the absence of standalone brightness conclusions in J2:728 for the 7 đắc địa/vượng địa/hòa bình branches, and co-activation with sibling :3.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the reading as traditional classical reference rather than a deterministic prediction about subordinates or collaborators; zero medical, mortality, fertility, or reader-addressed certainty claims appear.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately attribute the reading to Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Nô Bộc, Văn Khúc, J2:728 and context J2:712-736), citation SHA-256 pins match committed bytes, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Approved. P2:van_khuc:no_boc:2 (digest 4ff7f39e855e) faithfully renders the second limb of J2:728 (陷宮無分) under MDC-SUPBR/1#SUP-BR at Ngọ and Tuất with exact non-applicability across the remaining 10 branches, unexcluded adverse polarity co-activating with sibling :3 when six malefics are present at Nô Bộc, clean Vietnamese hygiene, and UNRESOLVED authentication/rights statuses. Note: release remains gated by TIER1_SPLIT_SIBLING_NOT_RELEASED until sibling P2:van_khuc:no_boc:1 is revised and approved.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 23deb39a-55e2-4c93-9af5-f15073465f20, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6bm9fYm9jOjI.json at digest 4ff7f39e855e019ffa11afb2d619e14c2847c92600088000658b4dfad9688ab3 against derived-juan2.txt (J2:728, J2:404-407), MDC-SUPBR/1, v3Policy.js, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

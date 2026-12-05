@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0aGllbl9kaToy",
+  "reviewedDigest": "6c5ad095d24b617cdcda7fcf3023aae28bb39c006c693256004f1ad5a45fbc28",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:25:00Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Câu cuối của exclusionVi viết ‘Vế nhập miếu nền và vế hãm địa được tách thành các mục luận giải anh em riêng’, dịch sát máy móc thuật ngữ kỹ thuật ‘sibling units’ sang ‘mục luận giải anh em’, vừa thiếu tự nhiên vừa trùng nghĩa với luận giải về anh em (cung Huynh Đệ) và bất nhất trực tiếp với mục cùng câu P2:kinh_duong:thien_di:3 (‘được tách thành các mục luận giải riêng’). Cần bỏ chữ ‘anh em’ để thống nhất tiếng Việt tự nhiên.",
+          "locator": "publicContent.exclusionVi"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected in Round-2 independent review: Round-1 fixes for paragraphs[0], SUP-JI 7-star + 5-star wider-arm + Tứ Hóa boundaries, Mệnh opposite-palace UNRESOLVED & Phúc Đức/Phu Thê two-trine non-match disclosures, and Dần/Tị/Thân/Hợi placement impossibility are verified, but publicContent.exclusionVi introduces the English calque ‘các mục luận giải anh em riêng’ (‘sibling units’), colliding with Huynh Đệ terminology and diverging from sibling P2:kinh_duong:thien_di:3.",
+  "provenanceEvidence": "Independent Antigravity editorial review session d9321ea3-42fe-476f-9b4c-1022ace87457 (dispatched by 156231b0-87e4-433a-97d2-cdc681cdc3b3) for unit P2:kinh_duong:thien_di:2 digest 6c5ad095d24b617cdcda7fcf3023aae28bb39c006c693256004f1ad5a45fbc28.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

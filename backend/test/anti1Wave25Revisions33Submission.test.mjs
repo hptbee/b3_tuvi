@@ -22,7 +22,7 @@ const __filename = fileURLToPath(import.meta.url);
 const FORBIDDEN_PUBLIC_TOKENS = /PRIVATE_BIRTH_SENTINEL|conditionTree|"op"|reviewedDigest|sourceRevision|reviewer|profileId|aiVerification|P2:|v3u-|docs[\\/]|"year"|"month"|"day"|"hour"|"gender"|"chart"/u;
 
 describe('Anti 1 Wave 25 (A01-A10) — PR #968 Forensics & REVISIONS-33 Governed Submission Package', () => {
-  it('passes manifest, verifier, #991 parity, REVISIONS-32 non-collision, and buildV3Release --check (237/248 unchanged)', () => {
+  it('passes manifest, verifier, #991 parity, REVISIONS-32 non-collision, and buildV3Release --check (270/281 live)', () => {
     const rawSelf = fs.readFileSync(__filename);
     assert.equal(rawSelf.includes(0x0d), false);
     assert.equal(rawSelf.at(-1), 0x0a);
@@ -46,9 +46,9 @@ describe('Anti 1 Wave 25 (A01-A10) — PR #968 Forensics & REVISIONS-33 Governed
     const { artifact, evaluation } = deriveV3Release(inputs);
     const committed = readV3Text(REPO_ROOT, V3_PATHS.artifact);
     assert.deepEqual(v3CheckProblems(inputs, artifact, committed), []);
-    assert.equal(evaluation.records.filter((r) => r.eligible).length, 237);
-    assert.equal(evaluation.records.length, 248);
-    assert.equal(defaultV3Release.releasedCount(), 237);
+    assert.equal(evaluation.records.filter((r) => r.eligible).length, 270);
+    assert.equal(evaluation.records.length, 281);
+    assert.equal(defaultV3Release.releasedCount(), 270);
   });
 
   it('preserves 237 authorized units and leaks 0 withheld or unstaged REVISIONS-33 readings over ENGINE_CAST + HTTP /api/released-interpretations/v3', async (t) => {

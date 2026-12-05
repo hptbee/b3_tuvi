@@ -1,0 +1,89 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox",
+  "reviewedDigest": "518894af0707eecd3ee3b006d2aedc793225ce789c4c208d15c7d9d64814d1b9",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:03:30Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] renders J2:657 只魚鹽汙垢中生財 as 'chỉ kiếm sống trong những nghề vất vả, lam lũ' (and sourceExplanationVi glosses 'Ngư diêm ô cấu trung sinh tài' only as 'kiếm sống trong những công việc lao lực, vất vả, môi trường lam lũ'), stripping the concrete classical terms 魚鹽 ('nghề cá muối') and 汙垢 ('chốn nhơ bẩn, ô uế') and downgrading 生財 ('sinh tài', identical to 鬧中生財 in paragraphs[0]) to 'kiếm sống'. Fix: preserve both the literal classical imagery and 生財 in paragraphs[1] and detailVi.",
+          "locator": "publicContent.paragraphs[1]; sourceExplanationVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "LOW",
+          "text": "conditionVi and exclusionVi accurately match definition.condition (star_present(tai_bach, kinh_duong) and brightness(kinh_duong, tai_bach) in {'入廟', '陷地'} across Thìn, Tuất, Sửu, Mùi vs Tí, Ngọ, Mão, Dậu under MDC-SUPBR/1#SUP-BR) and disclose Dần, Tị, Thân, Hợi as chưa xác định. Minor note: J2:657 names 辰戌丑未宮 directly in the text while the AST matches those exact four branches via brightness == '入廟' (J2:454 辰戌丑未入廟), which conditionVi explains clearly.",
+          "locator": "publicContent.conditionVi; publicContent.exclusionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "paragraphs[1] softens J2:657 終不能發達 ('rốt cuộc không thể phát đạt') into 'trọn đời khó phát đạt' ('khó' instead of 'không thể') and sanitizes 魚鹽汙垢 ('nghề cá muối, chốn nhơ bẩn ô uế') into 'những nghề vất vả, lam lũ', violating INTERPRETATION_EDITORIAL_POLICY.md Rules A and H and OD-INTERP-02 (never weaken or euphemise wealth/status readings) and contradicting sourceDisclosureVi ('không làm nhẹ lời cổ'). Fix: replace paragraphs[1] with \"Ngược lại, nếu Kình Dương ở hãm địa (Tí, Ngọ, Mão, Dậu) tại cung Tài Bạch thì phá tổ nghiệp, tiền tài không tụ, rốt cuộc không thể phát đạt, chỉ sinh tài trong nghề cá muối hoặc chốn nhơ bẩn, lam lũ.\" and update detailVi to gloss 'Ngư diêm ô cấu trung sinh tài' as 'sinh tài trong nghề cá muối, chỗ nhơ bẩn, lam lũ'.",
+          "locator": "publicContent.paragraphs[1]; sourceExplanationVi; publicContent.sourceDisclosureVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, control characters, or public rights wording.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "conditionVi and cautionVi neutrally disclose the MDC-SUPBR/1#SUP-BR brightness convention (including the unreachable Dần, Tị, Thân, Hợi UNRESOLVED branches and alternative school tables) without over-claiming.",
+          "locator": "publicContent.conditionVi; publicContent.cautionVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi frames the wealth/livelihood reading as traditional classical reference rather than a deterministic personal financial prediction.",
+          "locator": "publicContent.cautionVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "attributionVi and sourceDisclosureVi accurately cite Tử Vi Đẩu Số Toàn Thư quyển 2 (cung Tài Bạch, Kình Dương, J2:657 and J2:454), citation hashes match committed files, zero public rights wording appears, and sourceAuthentication and rights remain UNRESOLVED.",
+          "locator": "publicContent.attributionVi; publicContent.sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected on source_fidelity and polarity_preservation. In J2:657 (擎羊辰戌丑未宮鬧中生財，陷地破祖不聚終不能發達，只魚鹽汙垢中生財。), paragraphs[1] softens 終不能發達 ('rốt cuộc không thể phát đạt') to 'trọn đời khó phát đạt' and euphemises 只魚鹽汙垢中生財 into 'chỉ kiếm sống trong những nghề vất vả, lam lũ' (dropping 魚鹽 'cá muối', 汙垢 'nhơ bẩn', and 生財 'sinh tài') in violation of INTERPRETATION_EDITORIAL_POLICY.md Rules A and H and OD-INTERP-02.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer editorial review (conversation 9a796fc8-ffe4-4e71-8756-7e8cec28974c, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6a2luaF9kdW9uZzp0YWlfYmFjaDox.json at digest 518894af0707eecd3ee3b006d2aedc793225ce789c4c208d15c7d9d64814d1b9 against derived-juan2.txt (J2:454, J2:657), MDC-SUPBR/1, aiReleasePolicy.js, RELEASE_GOVERNANCE_V2.md, and INTERPRETATION_EDITORIAL_POLICY.md.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6dmFuX2todWM6cGh1X21hdTox",
+  "reviewedDigest": "a5189e4eb02b79e382c98c9f29f3bc66d410e5845262152687128a1f2152da9c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T08:55:21Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "paragraphs, sourceExplanationVi, relationNoticeVi, attributionVi, and sourceDisclosureVi faithfully paraphrase J2:837 文曲獨守入廟無刑，加羊陀火鈴空劫父母俱不周全。 alongside J2:406 巳酉丑宮入廟 (“Sửu, Tị, Dậu”; “không hình khắc cha mẹ”; “thêm Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp thì cha mẹ đều không chu toàn”) without softening or copying at length.",
+          "locator": "paragraphs; sourceExplanationVi; relationNoticeVi"
+        }
+      ]
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): definition.condition.items[2] encodes supctx_solo(phu_mau, van_khuc) under MDC-SUPCTX/1#SUP-SOLO, which evaluates NO_MATCH if any of the 14 main stars co-occupies phu_mau and evaluates UNRESOLVED (OTHER_MINOR_PRESENT) when no main star is present, none of the 6 excluding malefics is in phu_mau, and any of the remaining 6 minor stars in the 12-star SUP-SOLO watch list (Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn — out of the 12 comparison minor stars Văn Xương, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp) co-occupies phu_mau. Yet conditionVi writes vaguely “không có các phụ tinh được nêu khác đồng cung” (implying only the 6 malefics named in the text) and exclusionVi states only “Vế độc thủ chỉ áp dụng khi cung Phụ Mẫu không có chính tinh đồng cung”, omitting the 12-minor-star list and its UNRESOLVED arm. Fix guidance: explicitly list all 12 comparison minor stars in conditionVi/exclusionVi/cautionVi and state that co-occupancy by any non-excluding comparison minor star without a main star leaves applicability chưa xác định.",
+          "locator": "conditionVi; exclusionVi; cautionVi; definition.condition"
+        },
+        {
+          "severity": "MEDIUM",
+          "text": "AST alignment defect (text-fixable; AST is sound): definition.exclusion encodes supctx_zone_tail(phu_mau, verb: 'gia', 6 malefics) under MDC-SUPCTX/1#SUP-EX1 and #SUP-ZONE, which excludes (EXCLUDED) the favourable độc thủ nhập miếu base when any of the 6 malefics occupies phu_mau (no standalone adverse unit P2:van_khuc:phu_mau:2 is registered), evaluates UNRESOLVED when present only in the opposite palace (Tật Ách), and evaluates NO_MATCH with SAN_FANG_DISCLOSED when present only in hai cung tam hợp. However, exclusionVi writes “thì xét theo vế bất lợi (cha mẹ đều không chu toàn)” without stating that the độc thủ nhập miếu không hình khắc base reading bị loại trừ, and completely omits the hai cung tam hợp non-exclusion rule. Fix guidance: state in exclusionVi and cautionVi that host-palace presence of any of the 6 malefics excludes the độc thủ nhập miếu không hình khắc base (noting the adverse clause from J2:837 as context rather than promising an active switch), opposite-palace-only presence stays chưa xác định, and hai cung tam hợp-only presence does not exclude the base under the adopted zone convention while disclosing the wider tam phương tứ chính reading.",
+          "locator": "exclusionVi; cautionVi; definition.exclusion"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mixed polarity (mixed / MIXED) preserves both the favourable limb (“không hình khắc cha mẹ”) and the severe adverse kin limb (“cha mẹ đều không chu toàn”) at full traditional strength per OD-INTERP-01/02.",
+          "locator": "paragraphs; sourceExplanationVi"
+        }
+      ]
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Vietnamese prose is natural, properly toned, and free of Han characters, raw internal IDs, markup, or control characters.",
+          "locator": "publicContent"
+        }
+      ]
+    },
+    "disputes_and_gaps": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Text-fixable gap disclosure defect: publicContent omits (1) the exact 12-star SUP-SOLO comparison boundary vs unmonitored stars (e.g. Thiên Mã, Tứ Hóa, tạp diệu) for which the stricter NO_OTHER_STAR reading remains open/uncomputable; (2) the hai cung tam hợp non-evaluation vs wider tam phương tứ chính scope (SAN_FANG_DISCLOSED) under SUP-ZONE; and (3) in sourceExplanationVi/cautionVi, clarification that while J2:837 states its favourable無刑 verdict only for độc thủ nhập miếu (so non-nhập-miếu branches do not match this unit), whether the adverse tail 加羊陀火鈴空劫父母俱不周全 also reaches non-nhập-miếu or non-solo placements is left unencoded because this unit encodes only the độc thủ nhập miếu base with SUP-EX1 exclusion. Fix guidance: add these three disclosures across exclusionVi, cautionVi, and detailVi.",
+          "locator": "exclusionVi; cautionVi; sourceExplanationVi"
+        }
+      ]
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "cautionVi and relationNoticeVi frame both J2:837 and the J2:818 Phụ Mẫu section warning as traditional classical statements rather than deterministic predictions about a specific person.",
+          "locator": "cautionVi; relationNoticeVi"
+        }
+      ]
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "INFO",
+          "text": "Mandatory P-D Phụ Mẫu section notice is included verbatim in relationNoticeVi, attributionVi and sourceDisclosureVi accurately cite Toàn Thư quyển 2 Phụ Mẫu Văn Khúc, SHA-256 citation pins verify cleanly, zero public rights wording appears, and sourceAuthentication/rights remain UNRESOLVED.",
+          "locator": "relationNoticeVi; attributionVi; sourceDisclosureVi; citations"
+        }
+      ]
+    }
+  },
+  "summary": "Rejected (100% text-fixable via V3 editorial revision; AST is sound). J2:837 and J2:406 fidelity, mixed polarity, Vietnamese hygiene, mandatory P-D notice, and provenance/rights checks pass, but conditionVi/exclusionVi/cautionVi omit the 12-minor-star SUP-SOLO comparison list and its UNRESOLVED arm, omit explicit host-palace base exclusion wording (bị loại trừ), and omit the SUP-ZONE hai cung tam hợp non-exclusion / wider tam phương tứ chính and non-nhập-miếu tail-scope disclosures.",
+  "provenanceEvidence": "Independent Antigravity b3-reviewer read-only editorial review (conversation 99ecb9ca-df49-4b34-9139-35b34892af53, profile carbon-high-editorial, model gemini-4-carbon-high) of .b3/ai-review/v3/v3u-UDI6dmFuX2todWM6cGh1X21hdTox.json at digest a5189e4eb02b79e382c98c9f29f3bc66d410e5845262152687128a1f2152da9c under b3-release-policy/3 and b3-ai-editorial-rubric/1.",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

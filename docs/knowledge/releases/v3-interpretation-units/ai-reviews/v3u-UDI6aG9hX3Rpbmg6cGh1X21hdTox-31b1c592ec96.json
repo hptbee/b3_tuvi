@@ -1,0 +1,53 @@
+{
+  "schema": "b3.ai-review-report/1",
+  "libraryId": "v3-interpretation-units",
+  "starId": "v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox",
+  "reviewedDigest": "31b1c592ec96ed2849e07b24d87c571473b67add0fb8e6a72c8850c3e7464e3c",
+  "profileId": "carbon-high-editorial",
+  "model": "gemini-4-carbon-high",
+  "rubricVersion": "b3-ai-editorial-rubric/1",
+  "reviewedAt": "2026-12-05T09:26:20Z",
+  "decision": "rejected",
+  "dimensions": {
+    "source_fidelity": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "conditional_applicability": {
+      "verdict": "FAIL",
+      "findings": [
+        {
+          "severity": "MEDIUM",
+          "text": "Mâu thuẫn nội tại và lệch AST giữa supctx_solo và supset_ji: publicContent.exclusionVi viết “Vế độc thủ không áp dụng khi cung Phụ Mẫu có chính tinh đồng cung. Khi không có chính tinh đồng cung: ... hoặc có Tử Vi, Thiên Phủ, Thái Dương, Thái Âm tại bản cung thì giữ trạng thái chưa xác định”, và publicContent.cautionVi cũng nói bản cung có năm sao mở rộng (gồm Tử Vi, Thiên Phủ, Thái Dương, Thái Âm) thì giữ trạng thái chưa xác định. Vì Tử Vi, Thiên Phủ, Thái Dương, Thái Âm là 4 trong 14 chính tinh nên không thể có mặt tại bản cung trong nhánh “Khi không có chính tinh đồng cung”; khi chúng đồng cung tại Phụ Mẫu, toán tử supctx_solo trong definition.condition trả về false (không áp dụng) chứ không trả về UNRESOLVED (chỉ Lộc Tồn trong nhóm mở rộng SUP-JI còn hiệu lực chưa xác định tại bản cung khi không có chính tinh).",
+          "locator": "publicContent.exclusionVi, publicContent.cautionVi, publicContent.conditionVi"
+        }
+      ]
+    },
+    "polarity_preservation": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "vietnamese_accuracy": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "disputes_and_gaps": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "unsupported_assertions": {
+      "verdict": "PASS",
+      "findings": []
+    },
+    "provenance_and_rights_constraints": {
+      "verdict": "PASS",
+      "findings": []
+    }
+  },
+  "summary": "Rejected due to a Round-2 AST-vs-prose mismatch and domain self-contradiction in conditional_applicability: exclusionVi and cautionVi state that Tử Vi, Thiên Phủ, Thái Dương, or Thái Âm at bản cung under 'Khi không có chính tinh đồng cung' yields UNRESOLVED, whereas those 4 stars are chính tinh that make supctx_solo evaluate to false (non-applicable). Phụ Mẫu relationNoticeVi, classical fidelity, and SUP-ZONE fixes are otherwise intact.",
+  "provenanceEvidence": "Independent read-only Antigravity editorial review session 844a4982-7898-4021-a79b-2db8dec8ecf3 for unit P2:hoa_tinh:phu_mau:1 (v3u-UDI6aG9hX3Rpbmg6cGh1X21hdTox, digest 31b1c592ec96ed2849e07b24d87c571473b67add0fb8e6a72c8850c3e7464e3c).",
+  "unresolved": {
+    "sourceAuthentication": "UNRESOLVED",
+    "rights": "UNRESOLVED"
+  }
+}

@@ -9,7 +9,7 @@ import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/
 import {servedUnderOf} from '../src/knowledge/v3Release/v3Inputs.js';
 import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
-import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
+import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {inspectAuthority, activeDecisions, COMBINED_AUTHORITY_MODE} from '../src/knowledge/semantics/domainContracts/authority.js';
 import {createSimulatedAdoption} from '../src/knowledge/semantics/domainContracts/simulation.js';
 import {normalizedChartOf} from '../src/routes/contextualRoutes.js';
@@ -94,7 +94,7 @@ test('declaration: each declared record carries exactly its own cohort decision 
         ...DECISIONS2_UNIT_IDS, ...BATCH_E_DECISION_UNIT_IDS, ...BATCH_F_DECISION_UNIT_IDS,
         ...BATCH_G_DECISION_UNIT_IDS, ...BATCH_H_DECISION_UNIT_IDS, ...TAT_ACH_G1_DECISION_UNIT_IDS,
         ...P2BR_G2_UNIT_IDS, ...P2BR_G3_UNIT_IDS, ...P2BR_BR1_UNIT_IDS, ...P2BR_WHB_UNIT_IDS,
-        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a',
+        ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS, 'M3:menh:that_sat:02', 'M3:menh:thai_duong:02a',
     ]);
     assert.deepEqual(packet.records.filter(r => r.editorialDefinition.servedUnder && !OTHER_DECLARED.has(r.definition.unitId)).map(r => r.definition.unitId).sort(), [...DECLARED].sort()); // decisions-2 palace units: p2Decisions2Served.integration.test.mjs; batch E: p2BatchEServed.integration.test.mjs; batch F: p2BatchFServed.integration.test.mjs
 });
@@ -255,7 +255,8 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
     // (using role instead of id) and at Thin/Tuat carries overlay ["閑"] (OVERLAY_PENDING_QBR01A in maskedUnresolved), so runtime fail-closed
     // withholding holds until Q-BR-01a or EX-1 masked-unresolved handling is adopted.
     // SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS: Wave 7.1 supporting witnesses are exercised in supportingToanThuSupCtxW7.test.mjs.
-    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS]);
+    // SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS: Tier-1 W26 supporting witnesses are exercised in tier1W26.test.mjs & regimeAndHttpAcceptance.test.mjs.
+    const NO_WITNESS_INPUTS_P2 = new Set([...P2BR_G2_UNIT_IDS, ...P2BR_DISPUTED_COHORTS_UNIT_IDS, ...NOD_WAVE_UNIT_IDS, ...TAT_ACH_WHB_UNIT_IDS, ...SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, ...SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS]);
     const ids = V3_COMMITTED_V2_CITED.map(t => Buffer.from(t.slice(4), 'base64url').toString()).filter(id => id.startsWith('P2:') && !NO_WITNESS_INPUTS_P2.has(id));
     const CONVENTION_DECIDED = new Set(['P2:thien_tuong:tai_bach:2#opposite_only_tail_star', 'P2:thien_tuong:tai_bach:3#opposite_only_tail_star']);
     // Witnesses from each unit's research packet; the latest source successor packet (*-r2) replaces its base packet's cases for that unit.
