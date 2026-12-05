@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readV3Inputs, readV3Text, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
+import { deriveV3Release, readV3Inputs, readV3Text, V3_LIBRARY } from '../../../../backend/scripts/buildV3Release.mjs';
 import { digestOf, EDITORIAL_FIELDS, equal, recordOf } from '../../../../backend/src/knowledge/v3Release/v3Content.js';
 import {
   qaFindingProblem, qaFindingReportPath, qaFindingsFor, RECORDED_V3_QA_FINDINGS, V3_POST_RELEASE_KIND, V3_REVISIONS_SCHEMA,
@@ -57,6 +57,7 @@ const authored = asMap(wave24.workstreamA02ToA07Cohorts.records, 'unitId');
 const live = asMap(packet.records, 'starId');
 const artifactPath = 'backend/src/knowledge/v3Release/v3-release.v1.json';
 const artifact = asMap(read(artifactPath).candidates, 'candidateId');
+const evaluated = resume ? asMap(deriveV3Release(inputs).artifact.candidates, 'candidateId') : null;
 const revisionPaths = readdirSync(join(ROOT, RELEASES, 'revisions')).filter((name) => /^REVISIONS-[0-9]+\.json$/u.test(name));
 const files = new Map();
 const add = (name, value) => {
@@ -93,7 +94,9 @@ const cohorts = wave25.cohorts.filter(({ cohortId }) => !selected || cohortId ==
       if (base && unitId !== 'P2:cu_mon:tu_tuc:1' && matchesStagedCorrection(base, planned, staged)
         && digestOf(base.publicContent) === planned.candidatePublicContentSha256
         && registered.includes(base.editorialDefinition.revision.motivatedBy.findingId)) {
-        const released = published?.publication === 'released' && published.contentDigest === base.contentDigest;
+        const currentEvaluation = evaluated.get(starId);
+        const released = published?.publication === 'released' && published.contentDigest === base.contentDigest
+          && currentEvaluation?.publication === 'released' && currentEvaluation.contentDigest === base.contentDigest;
         const status = released ? 'COMPLETED' : 'STAGED_FOR_EDITORIAL';
         const result = { unitId, starId, status, baseDigest: preview.baseDigest, proposedDigest: base.contentDigest,
           findingId: base.editorialDefinition.revision.motivatedBy.findingId };
@@ -211,21 +214,32 @@ if (command === '--write') {
     }
   }
 }
+let bundlesWritten = 0;
+let bundleBlockers = 0;
 if (command === '--bundles') {
-  for (const { unitId, starId, record } of stagedUnits.sort((left, right) => left.unitId.localeCompare(right.unitId))) {
-    const bundle = buildV3Bundle(starId, { root: ROOT });
-    assert.equal(bundle.contentDigest, record.contentDigest, unitId);
-    assert.equal(bundle.sourceRevision, record.sourceRevision, unitId);
-    assert.ok(equal(bundle.editorialDefinition.sentenceMap, record.editorialDefinition.sentenceMap), unitId);
-    if (bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT') {
-      console.log(JSON.stringify({ unitId, status: bundle.reviewInputReadiness }));
-      continue;
+  for (const { unitId, starId, record } of stagedUnits) {
+    try {
+      const bundle = buildV3Bundle(starId, { root: ROOT });
+      assert.equal(bundle.contentDigest, record.contentDigest, unitId);
+      assert.equal(bundle.sourceRevision, record.sourceRevision, unitId);
+      assert.ok(equal(bundle.editorialDefinition.sentenceMap, record.editorialDefinition.sentenceMap), unitId);
+      if (bundle.reviewInputReadiness === 'BLOCKED_FULL_ORIGINAL_CONTEXT') {
+        bundleBlockers++;
+        console.log(JSON.stringify({ unitId, status: bundle.reviewInputReadiness }));
+        continue;
+      }
+      console.log(JSON.stringify({ unitId, bundle: writeBundle(ROOT, 'v3', starId, bundle) }));
+      bundlesWritten++;
+    } catch (error) {
+      bundleBlockers++;
+      console.error(JSON.stringify({ unitId, status: 'BUNDLE_GENERATION_FAILED', reason: error.message }));
+      process.exitCode = 1;
     }
-    console.log(JSON.stringify({ unitId, bundle: writeBundle(ROOT, 'v3', starId, bundle) }));
   }
 }
 console.log(JSON.stringify({
   mode: command, output: command === '--write' ? output.replaceAll('\\', '/') : null, manifestSha256: manifest.sha256,
   cohorts: cohorts.length, candidates: offset, trineOnly, dual, prepared, blocked, ...(resume ? { stagedForEditorial: stagedUnits.length, completed: offset - blocked - prepared - stagedUnits.length } : {}),
+  ...(command === '--bundles' ? { bundlesWritten, bundleBlockers } : {}),
   inheritedJ2604: cohorts.flatMap(({ units }) => units).filter(({ inheritedSourceIds }) => inheritedSourceIds.includes('J2-604')).length, releasedDelta: 0,
 }));
