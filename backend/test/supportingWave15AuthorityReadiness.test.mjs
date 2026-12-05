@@ -20,6 +20,7 @@ import {
 } from '../src/knowledge/semantics/domainContracts/authorityV2.js';
 import { DK, contractById } from '../src/knowledge/semantics/domainContracts/contracts.js';
 import { canonicalJson } from '../src/knowledge/stars/starContent.js';
+import { V3_DECISION_FOR_BLOCKER } from '../src/knowledge/v3Release/v3Inputs.js';
 import {
   V3_DOMAIN_AUTHORITY_BASE,
   V3_DOMAIN_AUTHORITY_V2_BASE,
@@ -29,16 +30,26 @@ import { checkMarkdownFile } from '../../scripts/check-doc-links.mjs';
 import { makeTrustedBaseV2 } from '../../scripts/trust/authority-v2-adapter.mjs';
 import {
   BASELINE_MAIN_SHA,
+  EXPECTED_WAVE14_FIRST_PARENT_MERGES,
   OUTPUT_JSON_REL,
   PRIOR_WAVE14_BASELINE_SHA,
   PR909_MERGE_SHA,
   PR916_MERGE_SHA,
-  computeWave15AuthorityReadiness,
 } from '../../docs/engineering/release-preparation/supporting-wave15-authority-readiness/build-and-verify.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const WAVE15_PR927_MERGE_SHA = '6eef58cf60c4cf09b3f3891e4590195a5a529461';
+const HISTORICAL_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
+const LIVE_V2_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
+const HISTORICAL_POST_ADOPTION_CHANGED_PATHS = new Set([
+  'backend/src/knowledge/semantics/domainContracts/adoptionPins.v2.json',
+  'backend/src/knowledge/v3Release/v3-release.v1.json',
+  'backend/src/knowledge/v3Release/v3Inputs.js',
+]);
 const lf = (s) => s.replaceAll('\r\n', '\n');
 const sha256Lf = (s) => crypto.createHash('sha256').update(lf(s), 'utf8').digest('hex');
+const readGitText = (rev, relPath) =>
+  lf(execFileSync('git', ['show', `${rev}:${relPath}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
 
 const OWNED_FILES = Object.freeze([
   'docs/engineering/release-preparation/supporting-wave15-authority-readiness/build-and-verify.mjs',
@@ -52,26 +63,22 @@ const OWNED_FILES = Object.freeze([
   'backend/test/wave14MergeAuditAndDocs.test.mjs',
 ]);
 
-let cached = null;
-const SCOPE_003_ADOPTED = fs.existsSync(path.join(ROOT, 'docs/planning/adoption/v2/AUTHORITY_V2.scope-003.json'));
-const SNAPSHOT_DRIFT_REASON = 'HISTORICAL_SNAPSHOT_DRIFT: OD-SUP-TIER1-01 (scope-003) adopted in #1026 after pre-adoption Wave 15 baseline';
-function getComputed() {
-  if (!cached) cached = computeWave15AuthorityReadiness(ROOT);
-  return cached;
+let cachedPayload = null;
+function getPayload() {
+  if (!cachedPayload) {
+    cachedPayload = JSON.parse(fs.readFileSync(path.join(ROOT, OUTPUT_JSON_REL), 'utf8'));
+  }
+  return cachedPayload;
 }
 
-test('Wave 15 authority readiness artifact is deterministic, LF-only, self-digested, refreshed to 9c8bb9b1, and enforces STOP boundary', (t) => {
-  if (SCOPE_003_ADOPTED) return t.skip(SNAPSHOT_DRIFT_REASON);
-  const { payload, files } = getComputed();
-  assert.equal(Object.keys(files).length, 1);
-
+test('Wave 15 authority readiness artifact matches PR #927 snapshot, LF-only, self-digested, refreshed to 9c8bb9b1, and enforces STOP boundary', () => {
   for (const relPath of OWNED_FILES) {
     const raw = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
     assert.equal(raw.includes('\r'), false, `${relPath} must be LF-only (hasCR=false)`);
   }
 
   const committedRaw = fs.readFileSync(path.join(ROOT, OUTPUT_JSON_REL), 'utf8');
-  assert.equal(committedRaw, files[OUTPUT_JSON_REL], `${OUTPUT_JSON_REL} drifted from generator output`);
+  assert.equal(committedRaw, readGitText(WAVE15_PR927_MERGE_SHA, OUTPUT_JSON_REL), `${OUTPUT_JSON_REL} drifted from PR #927 snapshot`);
 
   const parsed = JSON.parse(committedRaw);
   const { packageSha256, ...body } = parsed;
@@ -86,13 +93,12 @@ test('Wave 15 authority readiness artifact is deterministic, LF-only, self-diges
   assert.equal(parsed.interpretationAllowed, false);
   assert.equal(parsed.sourceAuthentication, 'UNRESOLVED');
   assert.equal(parsed.rights, 'UNRESOLVED');
-  assert.equal(payload.baselineMainSha, '9c8bb9b14b79d2c9b988870e53ffe298eb4a8def');
-  assert.equal(payload.supersedesBaselineMainSha, PRIOR_WAVE14_BASELINE_SHA);
+  assert.equal(parsed.baselineMainSha, '9c8bb9b14b79d2c9b988870e53ffe298eb4a8def');
+  assert.equal(parsed.supersedesBaselineMainSha, PRIOR_WAVE14_BASELINE_SHA);
 });
 
-test('Wave 15 revalidates #915-#924 merge chain, PR #909 & #916 preservation, all 28 pinned digests + 8 Wave 14 packages, and reviewedCommit ancestry + trap guards', (t) => {
-  if (SCOPE_003_ADOPTED) return t.skip(SNAPSHOT_DRIFT_REASON);
-  const { payload } = getComputed();
+test('Wave 15 revalidates #915-#924 merge chain, PR #909 & #916 preservation, all 28 pinned digests + 8 Wave 14 packages, and reviewedCommit ancestry + trap guards', () => {
+  const payload = getPayload();
   assert.equal(Object.keys(payload.pinnedArtifacts).length, 28);
   assert.equal(Object.keys(payload.wave14IntegratedArtifacts).length, 8);
 
@@ -100,9 +106,22 @@ test('Wave 15 revalidates #915-#924 merge chain, PR #909 & #916 preservation, al
     ...Object.values(payload.pinnedArtifacts),
     ...Object.values(payload.wave14IntegratedArtifacts),
   ]) {
-    const diskRaw = fs.readFileSync(path.join(ROOT, item.path), 'utf8');
-    assert.equal(sha256Lf(diskRaw), item.lfSha256, `SHA-256 mismatch for ${item.path}`);
+    const content = HISTORICAL_POST_ADOPTION_CHANGED_PATHS.has(item.path)
+      ? readGitText(WAVE15_PR927_MERGE_SHA, item.path)
+      : fs.readFileSync(path.join(ROOT, item.path), 'utf8');
+    assert.equal(sha256Lf(content), item.lfSha256, `SHA-256 mismatch for ${item.path}`);
   }
+
+  // Re-verify immutable #915-#924 first-parent merge sequence in Git
+  const firstParentMerges = execFileSync(
+    'git',
+    ['rev-list', '--first-parent', '--reverse', `${PRIOR_WAVE14_BASELINE_SHA}..${BASELINE_MAIN_SHA}`],
+    { cwd: ROOT, encoding: 'utf8' },
+  )
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  assert.deepEqual(firstParentMerges, EXPECTED_WAVE14_FIRST_PARENT_MERGES.map((m) => m.commit));
 
   const reval = payload.wave14MergeRevalidation;
   assert.equal(reval.firstParentMergeCount, 10);
@@ -122,8 +141,25 @@ test('Wave 15 revalidates #915-#924 merge chain, PR #909 & #916 preservation, al
     reval.verifiedWave14ReadinessPackageSha256,
     'a797d74c2f7195c3f4e42c2d552b2f703495d129be08fb6695f90f2f84a64e15',
   );
+  for (const relPath of [
+    'docs/engineering/release-preparation/supporting-wave14-authority-readiness/build-and-verify.mjs',
+    'docs/engineering/release-preparation/supporting-wave14-authority-readiness/wave14-owner-decision-readiness.v1.json',
+    'docs/engineering/release-preparation/supporting-wave14-authority-readiness/OWNER_APPROVAL_READY_PACKAGE.md',
+    'docs/engineering/release-preparation/supporting-wave14-authority-readiness/README.md',
+  ]) {
+    assert.equal(
+      sha256Lf(fs.readFileSync(path.join(ROOT, relPath), 'utf8')),
+      sha256Lf(readGitText(PR916_MERGE_SHA, relPath)),
+      `Wave 14 readiness file drifted on disk: ${relPath}`,
+    );
+  }
   assert.equal(reval.pr920NamedStarsSupgrpCohostExtended, true);
   assert.equal(reval.v3DecisionForBlockerTier1EntriesCount, 0);
+  // On live main post-#1029, the 5 adopted Tier-1 decision keys are wired in V3_DECISION_FOR_BLOCKER while S4 stays excluded
+  for (const k of [DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP]) {
+    assert.ok(Object.hasOwn(V3_DECISION_FOR_BLOCKER, k), `Live V3_DECISION_FOR_BLOCKER missing ${k}`);
+  }
+  assert.equal(Object.hasOwn(V3_DECISION_FOR_BLOCKER, DK.SUP_XIANGSHENG), false);
 
   const liveBase = makeTrustedBaseV2({ repoRoot: ROOT, revision: V3_DOMAIN_AUTHORITY_V2_BASE });
   const mainBase = makeTrustedBaseV2({ repoRoot: ROOT, revision: BASELINE_MAIN_SHA });
@@ -180,25 +216,55 @@ test('Wave 15 revalidates #915-#924 merge chain, PR #909 & #916 preservation, al
   }
 });
 
-test('Wave 15 verifies live AUTHORITY_V2 fail-closed state, zero Owner approvals in adoption dirs, 9-key legacy rejection, and INERT guards', (t) => {
-  if (SCOPE_003_ADOPTED) return t.skip(SNAPSHOT_DRIFT_REASON);
-  const { payload } = getComputed();
+test('Wave 15 verifies historical pre-adoption AUTHORITY_V2 snapshot vs live post-#1028 OD-SUP-TIER1-01 authority, 9-key legacy rejection, and INERT guards', () => {
+  const payload = getPayload();
 
+  // 1. Historical pre-adoption snapshot anchored to WAVE15_PR927_MERGE_SHA (048371b3)
   assert.equal(V3_DOMAIN_AUTHORITY_BASE, '57eee2073cd44fc8c19cfb8aad15f92f2804af3f');
-  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, '048371b397227c5c585fb26be3c106e1a71eddd7');
+  const histRuntimeSrc = readGitText(WAVE15_PR927_MERGE_SHA, 'backend/src/knowledge/v3Release/v3Runtime.js');
+  assert.equal(histRuntimeSrc.includes(`V3_DOMAIN_AUTHORITY_V2_BASE='${HISTORICAL_V2_BASE}'`), true);
+  const histAuth = loadPublishedDomainAuthority(ROOT, Date.now(), V3_DOMAIN_AUTHORITY_BASE, HISTORICAL_V2_BASE);
+  assert.deepEqual(
+    [...activeDecisions(histAuth)].filter((k) => k.startsWith('MDC-SUP')).sort(),
+    ['MDC-SUPCTX/1#SUP-EX1', 'MDC-SUPCTX/1#SUP-SOLO', 'MDC-SUPCTX/1#SUP-ZONE'],
+  );
+  assert.equal(parseAdoptionPins(readGitText(WAVE15_PR927_MERGE_SHA, V2_PINS_PATH)).length, 5);
+  const histV2Files = execFileSync('git', ['ls-tree', '--name-only', WAVE15_PR927_MERGE_SHA, `${V2_RECORD_DIR}/`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  assert.equal(histV2Files.length, 8);
+  assert.equal(payload.adoptionDirectoryAudit.tier1OwnerAuthorizationRecordsFound, 0);
+  assert.equal(payload.adoptionDirectoryAudit.scope003ExistsInV2Dir, false);
+  assert.equal(payload.adoptionDirectoryAudit.supbrV2RecordExists, false);
+  assert.equal(payload.adoptionDirectoryAudit.supsetV2RecordExists, false);
+  assert.equal(payload.adoptionDirectoryAudit.supgrpV2RecordExists, false);
 
+  // 2. Live current-main authority invariants (post-#1028 OD-SUP-TIER1-01 adoption at 84b94e33)
+  assert.equal(V3_DOMAIN_AUTHORITY_V2_BASE, LIVE_V2_BASE);
   const liveAuth = loadPublishedDomainAuthority();
   const activeSup = [...activeDecisions(liveAuth)].filter((k) => k.startsWith('MDC-SUP')).sort();
   assert.deepEqual(activeSup, [
+    'MDC-SUPBR/1#SUP-BR',
     'MDC-SUPCTX/1#SUP-EX1',
     'MDC-SUPCTX/1#SUP-SOLO',
     'MDC-SUPCTX/1#SUP-ZONE',
+    'MDC-SUPGRP/1#SUP-GRP',
+    'MDC-SUPSET/1#SUP-JI',
+    'MDC-SUPSET/1#SUP-SHA',
+    'MDC-SUPSET/1#SUP-SISHA',
   ]);
   assert.equal(activeDecisions(liveAuth).has(DK.SUP_XIANGSHENG), false);
   assert.equal(activeDecisions(liveAuth).has(DK.D2_STRUCT), false);
   assert.equal(activeDecisions(liveAuth).has(DK.D4_A), false);
   assert.equal(activeDecisions(liveAuth).has(DK.D7_LN1), false);
+  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 8);
+  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 12);
 
+  // 3. Staged templates & legacy 9-key rejection remain fail-closed
   assert.deepEqual(payload.liveAuthority.scopeTemplateChecks, {
     scope003Combined6Key: { rawRejected: true, syntheticFilledAccepted: true },
     standaloneSupbr6Key: { rawRejected: true, syntheticFilledAccepted: true },
@@ -222,21 +288,12 @@ test('Wave 15 verifies live AUTHORITY_V2 fail-closed state, zero Owner approvals
     assert.equal(res.decisions.length, 0);
     assert.equal(res.problems.some((p) => p.code === ADOPTION_PROBLEM.ADOPTION_MALFORMED), true);
   }
-
-  assert.equal(payload.adoptionDirectoryAudit.tier1OwnerAuthorizationRecordsFound, 0);
-  assert.equal(payload.adoptionDirectoryAudit.scope003ExistsInV2Dir, false);
-  assert.equal(payload.adoptionDirectoryAudit.supbrV2RecordExists, false);
-  assert.equal(payload.adoptionDirectoryAudit.supsetV2RecordExists, false);
-  assert.equal(payload.adoptionDirectoryAudit.supgrpV2RecordExists, false);
-  assert.equal(parseAdoptionPins(fs.readFileSync(path.join(ROOT, V2_PINS_PATH), 'utf8')).length, 5);
-  assert.equal(fs.readdirSync(path.join(ROOT, V2_RECORD_DIR)).length, 8);
 });
 
-test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MASTER_ROADMAP sync with verbatim historical preservation, doc-links, and protected scope', (t) => {
-  if (SCOPE_003_ADOPTED) return t.skip(SNAPSHOT_DRIFT_REASON);
-  const { payload } = getComputed();
+test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MASTER_ROADMAP sync with verbatim historical preservation, doc-links, and protected scope', () => {
+  const payload = getPayload();
 
-  // 1. Live counts on 9c8bb9b1
+  // 1. Historical counts on 9c8bb9b1 (anchored via git show 9c8bb9b1) + live v3-release.v1.json counts on disk
   const counts = payload.liveRepositoryCountsOn9c8bb9b1;
   assert.deepEqual(counts.generalMajorStars, { released: 14, total: 14 });
   assert.deepEqual(counts.generalSupportingStars, { released: 79, total: 79 });
@@ -248,6 +305,16 @@ test('Wave 15 verifies GitHub approval instructions, 9c8bb9b1 CURRENT_STATUS/MAS
   assert.equal(counts.v3Contextual.supporting.releasedDistinctCells, 33);
   assert.equal(counts.v3Contextual.supporting.disjointCandidatePipelineCells, 241);
   assert.equal(counts.v3Contextual.supporting.newReleasesSinceWave76, 0);
+
+  const histV3 = JSON.parse(readGitText(BASELINE_MAIN_SHA, 'backend/src/knowledge/v3Release/v3-release.v1.json'));
+  assert.equal(histV3.candidates.length, 248);
+  assert.equal(histV3.candidates.filter((c) => c.publication === 'released').length, 237);
+  assert.equal(histV3.candidates.filter((c) => c.publication !== 'released').length, 11);
+
+  const liveV3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend/src/knowledge/v3Release/v3-release.v1.json'), 'utf8'));
+  assert.equal(liveV3.candidates.length, 281);
+  assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 237);
+  assert.equal(liveV3.candidates.filter((c) => c.publication !== 'released').length, 44);
 
   // 2. OWNER_GITHUB_APPROVAL_INSTRUCTIONS.md content & 6-step sequence
   assert.equal(payload.postApprovalSixStepSequence.steps.length, 6);
