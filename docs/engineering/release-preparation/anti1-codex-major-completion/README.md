@@ -1,6 +1,6 @@
 # Anti 1 Major-Star integration handoff
 
-Verified against `origin/main` at `f1d44e2d3355c2075927ff9d69e6ffda48b277c2`. The canonical artifact has 281 V3 contextual candidates, with 237 released and 44 withheld. The Major-Star subtotal is 213 registered, 203 released and 10 withheld. Coverage is 155/168 contextual cells, including all 14 Mệnh cells and 141/154 non-Mệnh cells. The general library has 14/14 Major Stars released. The existing coverage extractor reports 203 runtime-authorized Major-Star units across 155 cells. No release or served-coverage delta is claimed by this handoff.
+Verified against `origin/main` at `f1d44e2d3355c2075927ff9d69e6ffda48b277c2`. The canonical artifact has 281 V3 contextual candidates, with 237 released and 44 withheld. The Major-Star subtotal is 213 registered, 203 released and 10 withheld. Coverage is 155/168 contextual cells, including all 14 Mệnh cells and 141/154 non-Mệnh cells. The general library has 14/14 Major Stars released. The existing coverage extractor reports 203 runtime-authorized Major-Star units across 155 cells. The live V2 authority base is `84b94e339e3cecacdf661e5ed07ff06caca3804c` and its Supporting-Star keys leave the Major-Star domain restrictions in effect. No release or served-coverage delta is claimed by this handoff.
 
 ## A1–A5 editorial corrections
 
@@ -28,6 +28,23 @@ A4's `P2:cu_mon:tu_tuc:1` predecessor `bca52482c77c64efa5049492094d33cf18a7b8af3
 - **Phá Quân Mệnh `04a`, `05`, `07`, `12`, `14`**. These remain `AI_REJECTED`. The frozen successor packet carries conservative conditional repairs and witness controls. Units 04a, 05 and 07 still depend on J2:379 Thân and J2:367 opening or adverse scope. Unit 04a also depends on DSP-61/64 and its SCOPE-1 peers. Unit 07 additionally needs the :08 attachment and Thủy Hương disposition. Unit 12 retains the J2:381 :23 contest with :19/:20. Unit 14 retains D3 and brightness conditions for J2:378 and peer scope at J2:367. [Phá Quân successor packet](../../../knowledge/research/v3-m3-menh-pp1-successors/)
 - **Quan Lộc batch 1 `P2:{that_sat,liem_trinh,thai_am,tu_vi}:quan_loc:1`**. These remain `AI_NO_DECISION`. Reuse the seven-unit preflight and its exact classical scope. Thất Sát :1 needs the Vũ Khúc brightness and Hóa Kỵ scope at J2:742. Liêm Trinh :1 needs the reciprocal Tham Lang tail at J2:747. Thái Âm :1 needs the Thiên Đồng brightness and section conditions at J2:746/743. Tử Vi :1 needs the Thiên Phủ and Hao contradiction at J2:738/745. Preserve CO-1 and mandatory atomic peers. The existing released pair is Thất Sát :2 with Liêm Trinh :2. [Quan Lộc batch 1](../quan-loc-batch1-cohort/README.md)
 - **Thất Sát Mệnh `M3:menh:that_sat:19`**. The current state is `AI_REJECTED` at predecessor `cc85b099…`. The existing isolated successor keeps the `CONJUNCTIVE_ZONE` and peer interaction separate from immutable Wave 2. A scoped Owner activation ruling, free revision slot, final successor digest and fresh registered Round 2 review are pending. The Liêm Trinh Mệnh `:09` release digest must remain `18991308b0b8648931ee1171340e8495dee2d497ce0f0e6e62c167eccfcd4e9b`. A successful promotion adds one unit to an already covered cell. Use the existing activation blueprint with a newly assigned revision number. [Isolated successor handoff](../chinhtinh-wave16-isolated-loader/OWNER_AND_EDITORIAL_HANDOFF.md)
+
+The isolated H-P2-1 proof evaluates body-palace and lunar-year-branch facts in fresh engine casts with matching, nonmatching, uncertain and invalid-input controls. It supplies the narrow engineering premise for a future reviewed source-unit and grammar change. The relationship scope and terminal release decisions remain open. [H-P2-1 proof and test command](./h-p2-1/README.md)
+
+Exact current withheld predecessors, in the same order as the roster above:
+
+~~~text
+P2M3:pha_quan:menh:04a    8ec29412cff1c290aee7189d229b2008d151a41bfb5d050f3c7d2a6c8ffdba0e
+P2M3:pha_quan:menh:05     c478a9b4c5ad13cbb856b121dcd23e7036a0c1a7986109558e5e35b083fb4fdb
+P2M3:pha_quan:menh:07     7ad7ffc4f2be81e64c8715d53b5c4bdeab4d28f7d025f28b45708a8749f2f227
+P2M3:pha_quan:menh:12     5511c317d1a7c90bbaa029d0f0ced750d3f080a71a80d56b2aec7789c61f1cb5
+P2M3:pha_quan:menh:14     f71de84a6bcd708e56e9f8b3db2094d82a4eaa5219e20c1ae0534d95e1a56ff0
+P2:that_sat:quan_loc:1    4a3caea1364c9c8b9cd7fc5a239731699a4207fbbea5e162de7bca0557276b6b
+P2:liem_trinh:quan_loc:1  4442dcc34a0e71119f8edfe8dd76ab85097bc7a61a1f3f2d609069b23a31cb5d
+P2:thai_am:quan_loc:1     a3ae38b3f116f3067b9edcab2eed7187f43900f3e5ef7513d25e527f51c06928
+P2:tu_vi:quan_loc:1       a85f37ecb6bc9070a24a8ba9cf4f9dddc2897283134911f05f8a0247ef2f07d6
+M3:menh:that_sat:19       cc85b0998da8b498b01246377c51e2530836478a7da28531ef550eb53dd7453e
+~~~
 
 ## The 13 open contextual cells and domain gates
 
