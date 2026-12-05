@@ -10,6 +10,10 @@
 >   - **Chính Tinh (Major Stars):** **`155 / 168` distinct cells** (`203` units) — **`14 / 14` Mệnh cells (already 100% complete)** + **`141 / 154` non-Mệnh cells**.
 >   - **Phụ Tinh (Supporting Stars):** **`33 / 948` distinct cells** (`34` units) across **`16 / 79` distinct supporting stars**.
 > - **Zero AI Fabrication Rule:** Under `AUTHORITY_V2`, no AI agent can self-authorize an Owner decision, adopt a domain contract, authenticate a source, or clear legal rights. Items activate **only** after an authentic Owner comment is recorded on a GitHub PR or issue, followed by reviewed adoption PRs and independent Gemini editorial verification.
+>
+> **Post-`#1027`–`#1035` Queue Reconciliation (`2026-12-05`, `origin/main` `1528156a`):**
+> - **Queue 1 (`OD-SUP-TIER1-01` + `OD-DEL-TIER1-01`):** `OD-SUP-TIER1-01` **ADOPTED** via Issue `#1026`, PR `#1027` (`84b94e33`), and PR `#1028` (`V3_DOMAIN_AUTHORITY_V2_BASE = 84b94e339e3cecacdf661e5ed07ff06caca3804c`); all `33` Tier-1 atomic units (`24` pure-`J2` cells) registered as **`WITHHELD`** (`281` V3 total = `237` `RELEASED` + `44` `WITHHELD`, `#1029`) with local bundles indexed in [`TIER1_REVIEW_SUBMISSION_INDEX.md`](../../../engineering/release-preparation/supporting-toan-thu-tier1-w26-context-1/TIER1_REVIEW_SUBMISSION_INDEX.md), now awaiting genuine independent `gemini-4-carbon-high` editorial reviews (`OD-DEL-TIER1-01` live autonomous production remains deferred in favor of manual reviewed PRs).
+> - **Queue 3 (`OD-DOM-CLUSTERS-94-01`):** Spec & `INERT` evaluators landed in PR `#1032` (`75fec5d2`, corrected `94` cells / `96` units across `8 + 46 + 26 + 14`), with consolidated Owner & rights/plate decision templates (`OD-DOM-CLUSTERS-94-01` formal adoption, `OD-RIGHTS-IZTRO-01`, `OD-RIGHTS-WIKISOURCE-02`, `OD-SUP-THAN-01`, `MDC-D7/1`) published in [`OWNER_CONSOLIDATED_NEXT_DECISIONS.md`](../../../engineering/release-preparation/supporting-noncluster-and-pipeline-closure/OWNER_CONSOLIDATED_NEXT_DECISIONS.md) (`#1033`). Historical Wave 25 baseline table below is retained unchanged for pinned manifest parity.
 
 ---
 

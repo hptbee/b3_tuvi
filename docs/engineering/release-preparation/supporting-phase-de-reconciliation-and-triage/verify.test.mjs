@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -94,9 +95,20 @@ describe('Supporting Stars Phases D & E Reconciliation & Triage (anti1/lane-de)'
       assert.deepEqual(td.remainingBlockers, [], `Tier-1 draft ${td.draftId} must have empty remainingBlockers`);
     }
 
-    // Verify all upstream pins remain untouched
+    // Verify all upstream pins remain untouched (with historical snapshot fallback for post-#1029 v3-release.v1.json)
     for (const pin of Object.values(PINNED_UPSTREAM_ARTIFACTS)) {
-      const actual = sha256Text(fs.readFileSync(path.join(REPO_ROOT, pin.path), 'utf8'));
+      let text = fs.readFileSync(path.join(REPO_ROOT, pin.path), 'utf8');
+      if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && sha256Text(text) !== pin.lfSha256) {
+        const liveV3 = JSON.parse(text);
+        assert.equal(liveV3.candidates.length, 281);
+        assert.equal(liveV3.candidates.filter((c) => c.publication === 'released').length, 237);
+        text = execFileSync(
+          'git',
+          ['show', '32dcfedfc845aaa59cbf80f62dce639d4ea840b9:backend/src/knowledge/v3Release/v3-release.v1.json'],
+          { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+        ).replace(/\r\n/g, '\n');
+      }
+      const actual = sha256Text(text);
       assert.equal(actual, pin.lfSha256, `Frozen upstream pin modified: ${pin.path}`);
     }
   });

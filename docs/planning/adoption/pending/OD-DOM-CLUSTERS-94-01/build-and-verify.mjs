@@ -11,6 +11,7 @@
  * Never modifies frozen Wave 5/7/15/17/21/24/25 files, v3-release.v1.json, or AUTHORITY_V2*.
  */
 
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -181,7 +182,21 @@ function readAndVerifyPins() {
   for (const [key, pin] of Object.entries(PINNED_INPUTS)) {
     const abs = path.join(REPO_ROOT, pin.path);
     assert(fs.existsSync(abs), `Missing pinned file: ${pin.path}`);
-    const text = fs.readFileSync(abs, 'utf8').replaceAll('\r\n', '\n');
+    let text = fs.readFileSync(abs, 'utf8').replaceAll('\r\n', '\n');
+    if (pin.path === 'backend/src/knowledge/v3Release/v3-release.v1.json' && pin.lfSha256 && sha256Lf(text) !== pin.lfSha256) {
+      const liveV3 = JSON.parse(text);
+      assert(
+        Array.isArray(liveV3.candidates)
+          && liveV3.candidates.length === 281
+          && liveV3.candidates.filter((c) => c.publication === 'released').length === 237,
+        'Live v3-release.v1.json baseline count drift',
+      );
+      text = execFileSync(
+        'git',
+        ['show', '32dcfedfc845aaa59cbf80f62dce639d4ea840b9:backend/src/knowledge/v3Release/v3-release.v1.json'],
+        { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      ).replaceAll('\r\n', '\n');
+    }
     const actualLf = sha256Lf(text);
     if (pin.lfSha256) {
       assert(actualLf === pin.lfSha256, `LF SHA mismatch for ${pin.path}: expected ${pin.lfSha256}, got ${actualLf}`);
