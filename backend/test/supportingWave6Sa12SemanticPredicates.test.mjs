@@ -670,20 +670,13 @@ test('SA-12 Wave 6 semantic predicates: evaluateWave6SupportingUnitWithTrace ver
   let totalWitnessControlsChecked = 0;
 
   const liveActive = activeDecisions(loadPublishedDomainAuthority(REPO_ROOT));
-  const POST_1027_ACTIVE = new Set([
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
-    DK.SUP_BR,
-    DK.SUP_GRP,
-    DK.SUP_JI,
-    DK.SUP_SISHA,
-    DK.SUP_SHA,
-  ]);
+  const POST_1027_ACTIVE = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
   const liveSupportingActiveCount = SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) =>
     liveActive.has(k),
   ).length;
-  assert.equal(liveSupportingActiveCount, 8);
+  assert.equal(liveSupportingActiveCount, 22);
   assert.equal(liveActive.has(DK.SUP_XIANGSHENG), false, 'MDC-SUPCTX/1#SUP-XIANGSHENG must stay INERT');
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
     assert.equal(liveActive.has(k), POST_1027_ACTIVE.has(k), `${k} live AUTHORITY_V2 mismatch`);

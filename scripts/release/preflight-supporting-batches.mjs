@@ -59,6 +59,7 @@ const KNOWN_SOURCE_PATHS = Object.freeze({
   NAJ_W1: 'docs/knowledge/research/knowledge-wave-13/w1_juan4_restorations_wave13.txt',
   TOAN_THU_WIKISOURCE_J1: 'docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt',
   J1: 'docs/knowledge/research/supporting-stars-c2/evidence/qing-ku-xu.txt',
+  LEVELC_BASIS: 'docs/knowledge/research/v3-p2-supporting-levelc-general-basis/supporting-general-basis-79.txt',
 });
 
 const EDITORIAL_SCALAR_FIELDS = Object.freeze([

@@ -18,16 +18,9 @@ test('MDC-SUPCTX/1 S1-S3 and Tier-1 supporting keys are active on live authority
   assert.ok(soloDecision.title.includes('13 named minor stars'), 'SUP-SOLO title must match 13 named minor stars');
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  const expectedActiveSup = new Set([
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
-    DK.SUP_BR,
-    DK.SUP_JI,
-    DK.SUP_SISHA,
-    DK.SUP_SHA,
-    DK.SUP_GRP,
-  ]);
+  const expectedActiveSup = new Set(
+    SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG),
+  );
   for (const k of expectedActiveSup) {
     assert.equal(active.has(k), true, `expected active at current V3_DOMAIN_AUTHORITY_V2_BASE: ${k}`);
   }

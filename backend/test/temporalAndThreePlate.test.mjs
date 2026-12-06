@@ -570,19 +570,20 @@ test('validateTemporalPhiTinhAuthority: 6 capability probes + Proxy/getter capab
   const probes = [null, undefined, {}, forged, simAuth, liveAuth, proxyCap, getterCap];
 
   for (const cap of probes) {
+    const isGenuineLive = cap === liveAuth && liveAuth !== null;
     const authRes = validateTemporalPhiTinhAuthority({ authority: cap, input: natal, viewDate });
     assert.equal(authRes.ok, true);
     assertGovernanceAndAudit(authRes);
     assert.equal(authRes.conventionsCheckedCount, 20);
     assert.equal(authRes.onlyLiftableD7Convention, 'LUU_THAI_TUE_QUANSHU_YEAR_BRANCH');
-    assert.equal(authRes.luuThaiTueEffectiveAdoption, 'NOT_ADOPTED');
-    assert.equal(authRes.d7Adopted, false);
+    assert.equal(authRes.luuThaiTueEffectiveAdoption, isGenuineLive ? 'OWNER_ADOPTED' : 'NOT_ADOPTED');
+    assert.equal(authRes.d7Adopted, isGenuineLive);
     assert.equal(authRes.d3NonNatalAuthorized, false);
     assert.equal(authRes.d3NonNatalReasonCode, 'TU_HOA_DECADAL_OUT_OF_SCOPE');
     assert.deepEqual(authRes.nonNatalD3HookRefusedLayers, ['DECADE', 'DAI_HAN', 'LUU_NIEN', 'PHI_HOA']);
-    assert.equal(authRes.liveTemporalEvaluation.luuThaiTueLayerResolution, 'UNRESOLVED');
+    assert.equal(authRes.liveTemporalEvaluation.luuThaiTueLayerResolution, isGenuineLive ? 'RESOLVED' : 'UNRESOLVED');
     assert.equal(authRes.liveTemporalEvaluation.publicRelease, 'WITHHELD');
-    assert.equal(authRes.liveTemporalEvaluation.resolvedLayersCount, 0);
+    assert.equal(authRes.liveTemporalEvaluation.resolvedLayersCount, isGenuineLive ? 1 : 0);
   }
   assert.equal(trapCount, 0, 'Zero Proxy traps or getters may be invoked on authority capabilities');
 });

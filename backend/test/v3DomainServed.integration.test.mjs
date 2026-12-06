@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readV3Inputs, readV3Text, deriveV3Release, V3_LIBRARY} from '../scripts/buildV3Release.mjs';
-import {servedUnderOf} from '../src/knowledge/v3Release/v3Inputs.js';
-import {createV3ReleaseRuntime, createV3Interpreter, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
+import {servedUnderOf, V3_DECISION_FOR_BLOCKER} from '../src/knowledge/v3Release/v3Inputs.js';
+import {createV3ReleaseRuntime, createV3Interpreter, defaultV3Release, loadPublishedDomainAuthority, V3_DOMAIN_AUTHORITY_BASE, V3_DOMAIN_AUTHORITY_V2_BASE} from '../src/knowledge/v3Release/v3Runtime.js';
+import {SUPPORTING_LEVELC_BASIS_SOURCE} from '../src/knowledge/semantics/interpretationV3/p2Encoding.js';
 import {createPublishedP2Executor} from '../src/knowledge/v3Release/v3Execution.js';
 import {tokenOf, DECISIONS2_UNIT_IDS, BATCH_E_DECISION_UNIT_IDS, BATCH_F_DECISION_UNIT_IDS, BATCH_G_DECISION_UNIT_IDS, BATCH_H_DECISION_UNIT_IDS, TAT_ACH_G1_DECISION_UNIT_IDS, P2BR_G2_UNIT_IDS, P2BR_G3_UNIT_IDS, P2BR_BR1_UNIT_IDS, P2BR_WHB_UNIT_IDS, P2BR_DISPUTED_COHORTS_UNIT_IDS, NOD_WAVE_UNIT_IDS, TAT_ACH_WHB_UNIT_IDS, SUPPORTING_TOAN_THU_SUPCTX_W7_UNIT_IDS, SUPPORTING_TOAN_THU_TIER1_W26_UNIT_IDS} from '../src/knowledge/v3Release/v3Content.js';
 import {inspectAuthority, activeDecisions, COMBINED_AUTHORITY_MODE} from '../src/knowledge/semantics/domainContracts/authority.js';
@@ -44,13 +45,18 @@ const capability = loadPublishedDomainAuthority(root);
 const v1Capability = loadPublishedDomainAuthority(root, Date.now(), V3_DOMAIN_AUTHORITY_BASE, null);
 const V2_DECISIONS = ['MDC-D1-D6/1#D1', 'MDC-D1-D6/1#DN-COMBINED', 'MDC-D3/1#L-10',
     ...['P2-HAO', 'P2-J2-604', 'P2-JI', 'P2-KIAN', 'P2-KONG', 'P2-RECIPROCAL', 'P2-SHA', 'P2-SISHA', 'P2-XIANGSHENG-ZHI'].map(d => `MDC-P2SETS/1#${d}`),
-    // one-off MDC-P2BR/1 (OD-D1D6-P2-02, #606), active at d539bf6e; MDC-SUPCTX/1 S1-S3 (OD-SUPCTX-W7-01, #854), active at 048371b3;
-    // and Tier-1 OD-SUP-TIER1-01 (AUTHORITY_V2.scope-003, #1027), active at 84b94e33
+    // one-off MDC-P2BR/1 (#606), MDC-SUPCTX/1 S1-S3 (#854), Tier-1 OD-SUP-TIER1-01 (#1027), and Scope-004 (#1052, active at e66d483b)
     ...['P2-BR', 'P2-BR-DN', 'P2-D6-LABELS'].map(d => `MDC-P2BR/1#${d}`),
     ...['SUP-EX1', 'SUP-SOLO', 'SUP-ZONE'].map(d => `MDC-SUPCTX/1#${d}`),
     'MDC-SUPBR/1#SUP-BR',
     ...['SUP-JI', 'SUP-SHA', 'SUP-SISHA'].map(d => `MDC-SUPSET/1#${d}`),
-    'MDC-SUPGRP/1#SUP-GRP'];
+    'MDC-SUPGRP/1#SUP-GRP',
+    'MDC-P2-HAO/1#OD-P2-HAO-01', 'MDC-P2-HAO/1#GATE-P2-HAO-IDENTITY-05',
+    'MDC-COSTAR/1#OD-COSTAR-PAIRING-01', 'MDC-COSTAR/1#OD-P3-COSTARS', 'MDC-COSTAR/1#OD-Q1-COSTAR-01',
+    'MDC-COSTAR/1#OD-SUP-VERB-HAO-01', 'MDC-COSTAR/1#GEOMETRIC-DIA-KIEP-INVARIANT', 'MDC-COSTAR/1#OD-SUP-THAN-01',
+    'MDC-SUPBR-EXT/1#OD-SUPBR-EXT-01', 'MDC-SPEC-AUX-VAR/1#OD-SPEC-AUX-VAR-01',
+    'MDC-D2/1#D2-STRUCT', 'MDC-D2/1#D2-DIGEST', 'MDC-D2/1#D2-UNIT', 'MDC-D4/1#D4-A', 'MDC-D7/1#D7-LN1',
+    'MDC-LEVELC/1#OD-SUP-DERIVED-01'];
 const inputs = readV3Inputs();
 const packet = JSON.parse(inputs.packet);
 const synthetic = () => {
@@ -59,7 +65,7 @@ const synthetic = () => {
     return {texts, artifactText: JSON.stringify(artifact)};
 };
 
-test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 23 AUTHORITY_V2 ones; every failure is a null capability', () => {
+test('authority: the pinned accepted bases yield exactly the owner D-8a and D-8 (D8-REG) decisions plus the 39 AUTHORITY_V2 ones; every failure is a null capability', () => {
     const report = inspectAuthority(v1Capability);
     assert.equal(report.mode, 'OWNER_ADOPTION');
     assert.equal(report.adopted, true);
@@ -296,4 +302,138 @@ test('committed runtime: every AUTHORITY_V2-cited released record is served exac
     }
     assert.ok(positives >= ids.length && negatives > positives, `${positives} positives, ${negatives} negatives`);
     console.log(`AUTHORITY_V2-cited records served on the committed runtime: ${ids.length} units, ${positives} APPLIES witnesses served, ${negatives} non-APPLIES witnesses not served`);
+});
+
+test('OD-QBR01A-01 narrowed Option B: P2:vu_khuc:tat_ach:1 serves live at Thin/Tuat without sisha and stays not_evaluable with sisha', () => {
+    const sel = {starId: 'vu_khuc', palaceId: 'tat_ach'};
+    for (const [inp, branchId] of [
+        [{day: 15, month: 12, year: 1989, hour: 6, gender: -1}, 5],
+        [{day: 3, month: 12, year: 1984, hour: 18, gender: -1}, 11],
+    ]) {
+        const chart = normalizedChartOf({...inp, name: ''});
+        assert.equal(chart.palaces.find(p => p.functionId === 'tat_ach').branchId, branchId);
+        const out = defaultV3Release.interpret(inp, sel);
+        assert.equal(out.availability, 'released');
+        assert.equal(out.interpretations.length, 1);
+        assert.equal(Object.keys(out.interpretations[0]).length, 14, 'explicit_rule DTO stays 14-key');
+        assert.equal(Object.hasOwn(out.interpretations[0], 'regime'), false);
+    }
+    for (const [inp, branchId] of [
+        [{year: 1983, month: 4, day: 25, hour: 14, gender: -1}, 5],
+        [{year: 1980, month: 3, day: 25, hour: 0, gender: -1}, 11],
+    ]) {
+        const chart = normalizedChartOf({...inp, name: ''});
+        assert.equal(chart.palaces.find(p => p.functionId === 'tat_ach').branchId, branchId);
+        const out = defaultV3Release.interpret(inp, sel);
+        assert.equal(out.availability, 'not_evaluable');
+        assert.deepEqual(out.interpretations, []);
+    }
+});
+
+test('v3Runtime canonical cell precedence & regime=derived_rule: explicit_rule suppresses derived_rule across APPLIES, EXCLUDED/DOES_NOT_APPLY, and UNRESOLVED; derived-only cell serves regime=derived_rule', () => {
+    const artifact = JSON.parse(fs.readFileSync(new URL('../src/knowledge/v3Release/v3-release.v1.json', import.meta.url), 'utf8'));
+    const template = artifact.candidates.find(c => c.publication === 'released');
+    const birth = {day: 15, month: 12, year: 1989, hour: 6, gender: -1};
+    const chart = normalizedChartOf({...birth, name: ''});
+    const hostPalace = chart.palaces.find(p => p.functionId === 'tat_ach');
+    assert.ok(hostPalace.stars.some(s => s.starId === 'vu_khuc'));
+
+    const explicitUnitId = 'P2:vu_khuc:tat_ach:90';
+    const derivedUnitId = 'P2:vu_khuc:tat_ach:91';
+    const derivedDecision = 'MDC-LEVELC/1#OD-SUP-DERIVED-01';
+    const baseContent = {
+        ...template.publicContent,
+        starId: 'vu_khuc',
+        palace: 'tat_ach',
+        cohostStarIds: [],
+    };
+    const explicitRecord = {
+        candidateId: tokenOf(explicitUnitId),
+        publication: 'released',
+        contentDigest: 'a'.repeat(64),
+        publicContent: {...baseContent, paragraphs: ['SYN_EXPLICIT_RULE_PARAGRAPH']},
+        provenance: template.provenance,
+    };
+    const derivedRecord = {
+        candidateId: tokenOf(derivedUnitId),
+        publication: 'released',
+        contentDigest: 'b'.repeat(64),
+        publicContent: {...baseContent, paragraphs: ['SYN_DERIVED_RULE_PARAGRAPH']},
+        provenance: template.provenance,
+        servedUnder: {decisions: [derivedDecision], adoptionRecordSha256: 'c'.repeat(64)},
+    };
+    const liftedDerivedRow = {
+        unitId: derivedUnitId,
+        result: 'APPLIES_UNDER_CONVENTION',
+        conventions: [],
+        domainContracts: {
+            authorityMode: COMBINED_AUTHORITY_MODE,
+            adopted: true,
+            simulated: false,
+            lifted: true,
+            flags: [],
+            reasons: [],
+            decisions: [derivedDecision],
+        },
+    };
+
+    // 1. Mixed cell (explicit_rule + derived_rule): APPLIES, DOES_NOT_APPLY, EXCLUDED, and UNRESOLVED on explicit_rule all suppress derived_rule
+    for (const [explicitResult, expectedAvailability, expectedParagraphs] of [
+        ['APPLIES', 'released', ['SYN_EXPLICIT_RULE_PARAGRAPH']],
+        ['DOES_NOT_APPLY', 'no_applicable', []],
+        ['EXCLUDED', 'no_applicable', []],
+        ['UNRESOLVED', 'not_evaluable', []],
+    ]) {
+        let derivedEvaluated = false;
+        const interp = createV3Interpreter([explicitRecord, derivedRecord], {
+            root,
+            capability,
+            executorFactory: () => (_c, uid) => {
+                if (uid === derivedUnitId) {
+                    derivedEvaluated = true;
+                    return liftedDerivedRow;
+                }
+                return {unitId: explicitUnitId, result: explicitResult, conventions: []};
+            },
+        });
+        const res = interp.interpret(birth, {starId: 'vu_khuc', palaceId: 'tat_ach'});
+        assert.equal(derivedEvaluated, false, `derived_rule must not evaluate when explicit_rule exists (${explicitResult})`);
+        assert.equal(res.availability, expectedAvailability);
+        assert.deepEqual(res.interpretations.map(x => x.paragraphs[0]), expectedParagraphs);
+        if (res.interpretations.length === 1) {
+            assert.equal(Object.keys(res.interpretations[0]).length, 14);
+            assert.equal(Object.hasOwn(res.interpretations[0], 'regime'), false);
+        }
+    }
+
+    // 2. Derived-only cell: serves 15-key DTO with regime === 'derived_rule' when lifted, no_applicable on DOES_NOT_APPLY, not_evaluable on UNRESOLVED
+    for (const [row, expectedAvailability] of [
+        [liftedDerivedRow, 'released'],
+        [{unitId: derivedUnitId, result: 'DOES_NOT_APPLY', conventions: []}, 'no_applicable'],
+        [{unitId: derivedUnitId, result: 'UNRESOLVED', conventions: []}, 'not_evaluable'],
+    ]) {
+        const derivedOnly = createV3Interpreter([derivedRecord], {
+            root,
+            capability,
+            executorFactory: () => () => row,
+        });
+        const res = derivedOnly.interpret(birth, {starId: 'vu_khuc', palaceId: 'tat_ach'});
+        assert.equal(res.availability, expectedAvailability);
+        if (expectedAvailability === 'released') {
+            assert.equal(res.interpretations.length, 1);
+            assert.equal(Object.keys(res.interpretations[0]).length, 15);
+            assert.equal(res.interpretations[0].regime, 'derived_rule');
+            assert.equal(res.interpretations[0].paragraphs[0], 'SYN_DERIVED_RULE_PARAGRAPH');
+        } else {
+            assert.deepEqual(res.interpretations, []);
+        }
+    }
+
+    // 3. Level-C basis source constant & extended supporting V3_DECISION_FOR_BLOCKER pins
+    const basisRaw = fs.readFileSync(new URL(`../../${SUPPORTING_LEVELC_BASIS_SOURCE.path}`, import.meta.url), 'utf8');
+    assert.equal(basisRaw.includes('\r'), false);
+    assert.equal(basisRaw.trimEnd().split('\n').length, 79);
+    assert.equal(V3_DECISION_FOR_BLOCKER['MDC-D3/1#L-10'].adoptionRecord, 'docs/planning/adoption/v2/M3-D3.ai-delegated.v2.json');
+    assert.equal(V3_DECISION_FOR_BLOCKER['MDC-P2SETS/1#P2-HAO'].adoptionRecord, 'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json');
+    assert.equal(V3_DECISION_FOR_BLOCKER['MDC-P2SETS/1#P2-KONG'].adoptionRecord, 'docs/planning/adoption/v2/P2-SETS.ai-delegated.v2.json');
 });

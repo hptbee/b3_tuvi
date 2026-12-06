@@ -58,6 +58,18 @@ function contractRows(result) {
     return [...(result.determiningNodes ?? []), ...(result.unresolved ?? []), ...(result.maskedUnresolved ?? [])].filter((r) => r.contract);
 }
 const leafReasons = (result) => [...new Set(contractRows(result).filter((r) => r.status === 'UNRESOLVED').flatMap((r) => r.contract.reasons ?? []))].sort();
+// OD-QBR01A-01 (narrowed Option B): inside p2PendingOutcome only, a masked exclusion-side OVERLAY_PENDING_QBR01A leaf
+// (masked inside an `and(...)` subtree because a sibling conjunct evaluated determinately to NO_MATCH) does not populate meta.reasons.
+const isMaskedExclusionQbr01a = (r) =>
+    r.side === 'exclusion'
+    && Array.isArray(r.contract?.reasons)
+    && r.contract.reasons.length > 0
+    && r.contract.reasons.every((x) => x === 'OVERLAY_PENDING_QBR01A');
+const p2PendingLeafReasons = (result) => {
+    const activeRows = [...(result.determiningNodes ?? []), ...(result.unresolved ?? [])].filter((r) => r.contract);
+    const maskedRows = (result.maskedUnresolved ?? []).filter((r) => r.contract && !isMaskedExclusionQbr01a(r));
+    return [...new Set([...activeRows, ...maskedRows].filter((r) => r.status === 'UNRESOLVED').flatMap((r) => r.contract.reasons ?? []))].sort();
+};
 
 function metaOf(ctx, extra = {}) {
     return {
@@ -745,7 +757,7 @@ export function p2PendingOutcome(info, ctx, { baseline, overlay }) {
         merge = mergeProfiles(runs, ctx.natalStem, slots);
         base = merge.merged;
     } else base = overlay(leafHook);
-    const meta = metaOf(ctx, { reasons: base.domainOverlay ? leafReasons(base) : [] });
+    const meta = metaOf(ctx, { reasons: base.domainOverlay ? p2PendingLeafReasons(base) : [] });
     finishDecisions(meta, pending);
     meta.details.p2Pending = pending;
     if (br) {

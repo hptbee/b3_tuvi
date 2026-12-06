@@ -93,9 +93,9 @@ test('2: GAP_COUNTERVAILING_SCOPE_ASYMMETRY resolved — real cross-palace ENGIN
 
     assert.equal(synSync.publication, 'WITHHELD');
     assert.equal(synSync.temporalBoundary.d7AuthorityKey, 'MDC-D7/1#D7-LN1');
-    assert.equal(synSync.temporalBoundary.d7Adopted, false);
+    assert.equal(synSync.temporalBoundary.d7Adopted, true);
     assert.equal(synSync.temporalBoundary.temporalProseAllowed, false);
-    assert.equal(synSync.fourLayerIsolation.layer3FormationsAndTemporal.temporalStatus, 'WITHHELD_PENDING_MDC_D7_1');
+    assert.equal(synSync.fourLayerIsolation.layer3FormationsAndTemporal.temporalStatus, 'AUTHORITY_ACTIVE_ZERO_RELEASED_UNITS');
     assert.equal(synSync.fourLayerIsolation.layer4CrossSchoolExperimental.publicProseAllowed, false);
 
     const uc = synSync.wholeChart.unresolvedAndCountervailing;

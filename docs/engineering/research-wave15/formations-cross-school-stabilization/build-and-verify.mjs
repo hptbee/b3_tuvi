@@ -999,11 +999,9 @@ function buildDimension5AuthorityTemporalLocksAndIsolationAudit() {
         Array.isArray(rawDecisionIds) &&
         liveKeys.every(
             (k) =>
-                !k.startsWith('MDC-D2/') &&
-                !k.startsWith('MDC-D4/') &&
+                !k.startsWith('MDC-D4/1#D4-SYN') &&
                 !k.startsWith('D4-SYNTHESIS-METHOD/') &&
-                !k.startsWith('MDC-D5/') &&
-                !k.startsWith('MDC-D7/'),
+                !k.startsWith('MDC-D5/'),
         );
 
     const lockAudit = evaluateNatalVsTemporalBoundaryLock();

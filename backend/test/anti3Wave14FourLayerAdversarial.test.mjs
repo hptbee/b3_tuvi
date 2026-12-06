@@ -909,26 +909,31 @@ test('Layer 4.2 (Authority propagation & adversarial spoofing): D-2, D-4, D-5, D
     const birthInput = DEFAULT_WAVE12_AUDIT_COHORT[0].input;
     const viewDate = DEFAULT_WAVE12_AUDIT_COHORT[0].viewDate;
 
-    // 1. Public V3 runtime & releasedSynthesis keep D-2, D-4, D-5, D-7 strictly inactive
+    // 1. Public V3 runtime & releasedSynthesis keep D-5 and whole-chart synthesis prose strictly withheld under minimal Scope-004
     const activeIds = defaultV3Release.activeDecisionIds();
     assert.ok(Array.isArray(activeIds) && activeIds.length >= 20);
     for (const key of activeIds) {
-        assert.equal(key.startsWith('MDC-D2/'), false, `D-2 must not be active: ${key}`);
-        assert.equal(key.startsWith('MDC-D4/'), false, `D-4 must not be active: ${key}`);
-        assert.equal(key.startsWith('D4-SYNTHESIS-METHOD/'), false, `D-4 must not be active: ${key}`);
+        assert.equal(key.startsWith('D4-SYNTHESIS-METHOD/'), false, `D-4 method must not be active: ${key}`);
+        assert.equal(key.startsWith('MDC-D4/1#D4-SYN'), false, `D-4 synthesis prose must not be active: ${key}`);
         assert.equal(key.startsWith('D5-'), false, `D-5 must not be active: ${key}`);
-        assert.equal(key.startsWith('MDC-D7/'), false, `D-7 must not be active: ${key}`);
+        assert.equal(key.startsWith('MDC-D5/'), false, `D-5 must not be active: ${key}`);
     }
 
     const syn = await buildReleasedSynthesis(birthInput);
     assert.equal(syn.ok, true);
     assert.equal(syn.publication, 'WITHHELD');
-    assert.equal(syn.wholeChart.domain.d2.struct.status, 'INACTIVE');
-    assert.equal(syn.wholeChart.domain.d2.digest.status, 'INACTIVE');
-    assert.equal(syn.wholeChart.domain.d2.unit.status, 'INACTIVE');
-    assert.notEqual(syn.wholeChart.domain.d4.status, 'ACTIVE');
+    assert.equal(syn.wholeChart.domain.d2.struct.status, 'ACTIVE');
+    assert.equal(syn.wholeChart.domain.d2.digest.status, 'ACTIVE');
+    assert.equal(syn.wholeChart.domain.d2.unit.status, 'ACTIVE');
+    assert.equal(syn.sections.formationLinkage.interpretationAllowed, false);
+    assert.equal(syn.sections.formationLinkage.releasedFormationIds.length, 0);
+    assert.equal(syn.wholeChart.domain.d4.status, 'ACTIVE');
+    assert.equal(syn.wholeChart.d4ContractBoundary.method, 'NONE');
+    assert.equal(syn.wholeChart.d4ContractBoundary.publication, 'WITHHELD');
+    assert.equal(syn.wholeChart.d4ContractBoundary.interpretation, null);
     assert.equal(syn.wholeChart.domain.d5.status, 'UNRESOLVED_D5');
-    assert.equal(syn.wholeChart.domain.d7.status, 'INACTIVE');
+    assert.equal(syn.wholeChart.domain.d7.status, 'ACTIVE');
+    assert.equal(syn.temporalBoundary.temporalProseAllowed, false);
 
     // 2. Private pipeline, M6 bridge, and temporalPilot preserve D-2, D-4, D-5, D-7 + d3NonNatal holds
     const pipe = runFourLayerChartPipeline(birthInput, { queryYear: viewDate.year, age: 45 });
@@ -1393,7 +1398,8 @@ test('Layer 4.5: Wave 14 four-layer-verification-summary.v1.json matches build-a
     assert.equal(computed.schema, SUMMARY_SCHEMA);
     assert.equal(computed.allFourLayersPassed, true);
     assert.equal(computed.publicV3AuthorityBaseline.passed, true);
-    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 0);
+    assert.equal(computed.publicV3AuthorityBaseline.d2d4d5d7ActiveInPublicCount, 5);
+    assert.equal(computed.publicV3AuthorityBaseline.d5AndD4SynInactiveInPublic, true);
     assert.equal(computed.verificationMatrix.layer1NatalGeometryAndBoundaries.layer1Passed, true);
     assert.equal(computed.verificationMatrix.layer2TrungChauFormationsAndSchools.layer2Passed, true);
     assert.equal(computed.verificationMatrix.layer3TuHoaPhiTinhAndTemporalLocks.layer3Passed, true);

@@ -30,7 +30,7 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PR915_MERGE_SHA = '9d7c5d785726ee06780dc206f767abed990bc044';
 const EXPECTED_HISTORICAL_V2_BASE = '048371b397227c5c585fb26be3c106e1a71eddd7';
-const EXPECTED_LIVE_V2_BASE = '84b94e339e3cecacdf661e5ed07ff06caca3804c';
+const EXPECTED_LIVE_V2_BASE = 'e66d483bd6d244bee657a0181f06be2f9faf6b64';
 const lf = (s) => String(s).replaceAll('\r\n', '\n');
 const sha256Lf = (s) => crypto.createHash('sha256').update(lf(s), 'utf8').digest('hex');
 const sha256Bytes = (buf) => crypto.createHash('sha256').update(buf).digest('hex');

@@ -141,6 +141,13 @@ describe('ReleasedV3Readings (contract /2)', () => {
     else expect(screen.queryByText(UNDETERMINED_NOTE)).not.toBeInTheDocument();
   });
 
+  it('renders the controlled-derived Vietnamese badge when regime is derived_rule and classical badge otherwise', () => {
+    const view = render(<ReleasedV3Readings interpretations={[{ ...first(), regime: 'derived_rule' }]} starName="Phá Quân" palaceName="Mệnh" />);
+    expect(view.container.querySelector('.released-v3-kind')).toHaveTextContent('· Diễn giải suy dẫn có kiểm soát — không có câu sách cổ riêng tại cung này');
+    view.rerender(<ReleasedV3Readings interpretations={[first()]} starName="Phá Quân" palaceName="Mệnh" />);
+    expect(view.container.querySelector('.released-v3-kind')).toHaveTextContent('· Diễn giải theo sách cổ tại cung đang xem');
+  });
+
   it('resets detail disclosure state when switching stars in ReleasedV3Readings', async () => {
     const user = userEvent.setup();
     const view = render(<ReleasedV3Readings interpretations={[first()]} starName="Phá Quân" palaceName="Mệnh" />);

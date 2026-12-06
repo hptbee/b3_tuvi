@@ -309,13 +309,18 @@ test('D7_DAU_QUAN_BOUNDARY_LOCK & computeNatalVsAnnualDauQuanBoundary: zero Han,
   }
   assert.equal(checkedStates, 1728);
 
-  // Confirm d7ConventionAdoption stays NOT_ADOPTED under null, live authority, and forged capabilities
+  // Confirm d7ConventionAdoption reflects OWNER_ADOPTED on live #1052 authority for D7-LN1 while NGUYET_HAN stays BLOCKED and null/forged capabilities stay NOT_ADOPTED
   const liveCap = loadPublishedDomainAuthority(ROOT);
+  assert.equal(
+    d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', liveCap),
+    'OWNER_ADOPTED',
+  );
+  assert.equal(d7ConventionAdoption('NGUYET_HAN', 'BLOCKED', liveCap), 'BLOCKED');
   const forgedCap = {
     activeDecisions: new Set([DK.D7_LN1]),
     decisionLanes: { [DK.D7_LN1]: 'AUTHORITY_V2' },
   };
-  for (const cap of [null, liveCap, forgedCap]) {
+  for (const cap of [null, forgedCap]) {
     assert.equal(
       d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', cap),
       'NOT_ADOPTED',

@@ -1598,7 +1598,7 @@ test('10: Wave 6 WS-11 verifiers enforce fail-closed authority isolation, hostil
         [...hub.AUTHORITY_CONTEXT.inactiveSupportingContracts],
         ['MDC-SUPCTX', 'MDC-SUPBR', 'MDC-SUPGRP', 'MDC-SUPSET']
     );
-    assert.equal(hub.SUPPORTING_REACHABLE_DECISION_KEYS.length, 20);
+    assert.equal(hub.SUPPORTING_REACHABLE_DECISION_KEYS.length, 23);
 
     // 2. Hostile options/inputs (Proxy, hostile getter, spoofed authority flags) are rejected fail-closed across Wave 6 entrypoints
     const proxyPayload = new Proxy({ year: 1984, month: 4, day: 18, hour: 1, gender: 1 }, {});

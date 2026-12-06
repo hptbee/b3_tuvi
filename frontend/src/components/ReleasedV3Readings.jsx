@@ -17,7 +17,7 @@ function Reading({c,index,total}){
   <h4 id={`${id}-title`} className="released-v3-reading-title">
    {position&&<><span className="released-v3-position">{position}</span>{' '}</>}
    <strong className="contextual-polarity">{CONTEXT_POLARITIES[c.polarity]}</strong>
-   <span className="released-v3-kind"> · Diễn giải theo sách cổ tại cung đang xem</span>
+   <span className="released-v3-kind">{c.regime==='derived_rule'?' · Diễn giải suy dẫn có kiểm soát — không có câu sách cổ riêng tại cung này':' · Diễn giải theo sách cổ tại cung đang xem'}</span>
   </h4>
   {cohosts.length>0&&<p className="released-v3-cohosts">Sao nêu trong điều kiện: {cohosts.join(', ')}.</p>}
   <div className="released-v3-text">{c.paragraphs.map((text,i)=><p key={i}>{text}</p>)}</div>

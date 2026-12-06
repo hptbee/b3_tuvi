@@ -164,18 +164,9 @@ export function validateSupExtBlockers({ repoRoot = REPO_ROOT, overrides = {} } 
 
   const cap = loadPublishedAuthorityCached(repoRoot);
   const liveActive = activeDecisions(cap);
-  const POST_1027_ACTIVE = new Set([
-    DK.SUP_EX1,
-    DK.SUP_ZONE,
-    DK.SUP_SOLO,
-    DK.SUP_BR,
-    DK.SUP_GRP,
-    DK.SUP_JI,
-    DK.SUP_SISHA,
-    DK.SUP_SHA,
-  ]);
+  const POST_1052_ACTIVE = new Set(SUPPORTING_REACHABLE_DECISION_KEYS.filter((k) => k !== DK.SUP_XIANGSHENG));
   for (const k of SUPPORTING_REACHABLE_DECISION_KEYS) {
-    if (POST_1027_ACTIVE.has(k)) {
+    if (POST_1052_ACTIVE.has(k)) {
       if (!liveActive.has(k)) errors.push(`Expected adopted supporting decision ${k} active on live AUTHORITY_V2`);
     } else if (liveActive.has(k)) {
       errors.push(`Unadopted supporting decision key ${k} unexpectedly active on live AUTHORITY_V2`);

@@ -1,6 +1,6 @@
 // AUTHORITY_V2: a separately versioned, forward-only domain-authority lane (owner decision OD-AUTH-HIST-1, option B;
 // docs/engineering/major-remaining/authority-history/FORWARD_OPTIONS.md row 2). MECHANISM ONLY: v3Runtime.js loads this lane at the reviewed base
-// V3_DOMAIN_AUTHORITY_V2_BASE (on since #600; moved to #606 merge d539bf6e for MDC-P2BR/1, #854 merge 048371b3 for MDC-SUPCTX/1 S1-S3, and #1027 merge 84b94e33 for Tier-1 scope-003), and this file adopts nothing.
+// V3_DOMAIN_AUTHORITY_V2_BASE (on since #600; moved to #606 merge d539bf6e for MDC-P2BR/1, #854 merge 048371b3 for MDC-SUPCTX/1 S1-S3, #1027 merge 84b94e33 for Tier-1 scope-003, and #1052 merge e66d483b for Scope-004), and this file adopts nothing.
 //
 // Rules: a hash-pinned genesis must be present at head and on the accepted base; v2 records live at their own immutable paths and
 // are pinned only in adoptionPins.v2.json; record semantics reuse the v1 validators (adoptionRecordProblems /
@@ -73,7 +73,7 @@ export function parseV2Genesis(text) {
 // https://github.com/hptbee/b3_tuvi/pull/606#issuecomment-6893396379, active at d539bf6e), AUTHORITY_V2.scope-002 (MDC-SUPCTX/1,
 // OD-SUPCTX-W7-01, https://github.com/hptbee/b3_tuvi/pull/852#issuecomment-7063630057, active at 048371b3), AUTHORITY_V2.scope-003
 // (MDC-SUPBR/1, MDC-SUPSET/1, MDC-SUPGRP/1, OD-SUP-TIER1-01, https://github.com/hptbee/b3_tuvi/issues/1026#issuecomment-7418239685, active at 84b94e33), and AUTHORITY_V2.scope-004
-// (MDC-P2-HAO/1, MDC-COSTAR/1, MDC-SUPBR-EXT/1, MDC-SPEC-AUX-VAR/1, MDC-D2/1, MDC-D4/1, MDC-D7/1, MDC-LEVELC/1, OD-DOM-CLUSTERS-94-01, https://github.com/hptbee/b3_tuvi/issues/1048#issuecomment-7455652225); the reusable mechanism
+// (MDC-P2-HAO/1, MDC-COSTAR/1, MDC-SUPBR-EXT/1, MDC-SPEC-AUX-VAR/1, MDC-D2/1, MDC-D4/1, MDC-D7/1, MDC-LEVELC/1, OD-DOM-CLUSTERS-94-01, https://github.com/hptbee/b3_tuvi/issues/1048#issuecomment-7455652225, active at e66d483b); the reusable mechanism
 // itself stays PROPOSED, so another extension needs a new owner decision on the mechanism, not only on its contract. An extension that
 // is absent, edited, not on the trusted base or out of order contributes NOTHING and closes no other contract (it is reported, never global).
 export const V2_SCOPE_EXTENSION_SCHEMA = 'b3.domain-authority-v2-scope-extension/1';

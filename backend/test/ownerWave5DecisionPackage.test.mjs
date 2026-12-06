@@ -233,10 +233,14 @@ test('every contract file, spec file, and pending .adoption.v2.json template SHA
   assert.ok(pkgText.includes(definitionDigestV1(fd28)), 'package must record exact FD-P3-28 definitionDigestV1');
 });
 
-test('all unadopted Wave 5 decision keys remain strictly INERT at runtime while MDC-SUPCTX/1 (S1-S3) and Tier-1 (OD-SUP-TIER1-01) are active', () => {
+test('Wave 5 decision keys reflect Scope-004 live authority while SUP-XIANGSHENG remains strictly INERT at runtime', () => {
   const cap = loadPublishedDomainAuthority(root);
   const active = activeDecisions(cap);
-  const expectedActive = new Set([DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO, DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP]);
+  const expectedActive = new Set([
+    DK.SUP_EX1, DK.SUP_ZONE, DK.SUP_SOLO,
+    DK.SUP_BR, DK.SUP_JI, DK.SUP_SISHA, DK.SUP_SHA, DK.SUP_GRP,
+    DK.D2_STRUCT, DK.D2_DIGEST, DK.D2_UNIT, DK.D4_A, DK.D7_LN1,
+  ]);
 
   for (const pkg of WAVE5_PACKAGES) {
     const c = contractById(pkg.contractId);
@@ -293,15 +297,24 @@ test('all unadopted Wave 5 decision keys remain strictly INERT at runtime while 
     assert.equal(pins.includes(lfSha(pkg.adoptionPath)), false, `adoptionPins.v2.json must not pin staged ${pkg.adoptionPath}`);
   }
 
-  assert.equal(v2ActiveStagedKeys(cap).size, 0);
-  assert.equal(d245Authority(cap).adopted, false);
-  assert.equal(
-    applyD2Policy({ definition: {}, readings: [{ status: 'APPLIES' }], evidenceState: 'COMPLETE', authority: cap }).reasonCodes[0],
-    'D2_NOT_ADOPTED'
-  );
+  assert.deepEqual([...v2ActiveStagedKeys(cap)].sort(), [
+    DK.D2_DIGEST,
+    DK.D2_STRUCT,
+    DK.D2_UNIT,
+    DK.D4_A,
+    DK.D7_LN1,
+  ]);
+  const liveD245 = d245Authority(cap);
+  assert.equal(liveD245.adopted, true);
+  assert.deepEqual(liveD245.holds, ['D5_NOT_ADOPTED']);
+  const d2Res = applyD2Policy({ definition: {}, readings: [{ status: 'APPLIES' }], evidenceState: 'COMPLETE', authority: cap });
+  assert.equal(d2Res.reasonCodes[0], 'DEFINITION_IDENTITY_INCOMPLETE');
+  assert.equal(d2Res.publication, 'WITHHELD');
+  assert.equal(d2Res.interpretation.state, 'UNAVAILABLE');
   const syn = synthesize({ scope: 'CHART', authority: cap });
-  assert.deepEqual(syn.holds, ['D4_NOT_ADOPTED']);
+  assert.deepEqual(syn.holds, []);
   assert.equal(syn.method, 'NONE');
   assert.equal(syn.publication, 'WITHHELD');
-  assert.equal(d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', cap), 'NOT_ADOPTED');
+  assert.equal(syn.interpretation, null);
+  assert.equal(d7ConventionAdoption('LUU_THAI_TUE_QUANSHU_YEAR_BRANCH', 'NOT_ADOPTED', cap), 'OWNER_ADOPTED');
 });

@@ -212,6 +212,7 @@ export function buildQ1CostarSpec(repoRoot = DEFAULT_REPO_ROOT) {
   const activeV2Decisions = activeDecisions(liveCap);
   assertCondition(activeV2Decisions.has(DK.SUP_ZONE), 'Expected MDC-SUPCTX/1#SUP-ZONE active on main');
   assertCondition(activeV2Decisions.has(DK.SUP_GRP), 'Expected MDC-SUPGRP/1#SUP-GRP active on main');
+  assertCondition(activeV2Decisions.has(DK.OD_Q1_COSTAR_01), 'Expected MDC-COSTAR/1#OD-Q1-COSTAR-01 active on main');
 
   const clauseAudits = [];
   let pureCount = 0;
@@ -347,7 +348,7 @@ export function buildQ1CostarSpec(repoRoot = DEFAULT_REPO_ROOT) {
       authorityV2Base: V3_DOMAIN_AUTHORITY_V2_BASE,
       supZoneActiveOnMain: activeV2Decisions.has(DK.SUP_ZONE),
       supGrpActiveOnMain: activeV2Decisions.has(DK.SUP_GRP),
-      costarMajorAndTailScopeAdoptedOnMain: false,
+      costarMajorAndTailScopeAdoptedOnMain: activeV2Decisions.has(DK.OD_Q1_COSTAR_01),
     },
     governance: {
       sourceAuthentication: 'UNRESOLVED',
