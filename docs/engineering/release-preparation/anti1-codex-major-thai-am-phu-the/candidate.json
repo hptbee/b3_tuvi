@@ -1,0 +1,48 @@
+{
+  "status": "INERT_SOURCE_REVIEW_PENDING",
+  "starId": "thai_am",
+  "functionPalaceId": "phu_the",
+  "schoolScope": "QUANSHU_TEXTUAL_PROFILE_PENDING",
+  "published": false,
+  "condition": {
+    "op": "and",
+    "items": [
+      {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "thai_am"
+      },
+      {
+        "op": "star_present",
+        "target": "phu_the",
+        "starId": "van_khuc"
+      }
+    ]
+  },
+  "wordingVi": "Theo Tử Vi Đẩu Số Toàn Thư, khi Thái Âm và Văn Khúc cùng đóng cung Phu Thê, sách dùng hình ảnh “thiềm cung chiết quế” để nói về việc đỗ đạt khoa cử trong bối cảnh xưa. Đây là lời luận cổ dành riêng cho tổ hợp này.",
+  "sources": [
+    {
+      "id": "W1-D-122",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_D.txt",
+      "line": 122,
+      "core": "太陰同文曲於妻宮蟾宮折桂",
+      "sha256": "61735e562a25dc6cb4a1aaad0c25534c97a3aeebef006d129aaa656b47f6526e"
+    },
+    {
+      "id": "W1-H-86",
+      "path": "docs/knowledge/research/knowledge-wave-2/w1-transcriptions/w1_tongyuan_H.txt",
+      "line": 86,
+      "core": "太陰文曲於妻宮蟾宮折桂",
+      "sha256": "f9cc6f899e2f7d2d019e6deef9aae38e4671855f84bf9d6a2feb32582a1beb4b"
+    },
+    {
+      "id": "J3-330",
+      "path": "docs/knowledge/research/juan3-palace/tai-ziwei-fubi-candidate/derived-juan3.txt",
+      "line": 330,
+      "core": "太陰同文曲於妻宮蟾宮折桂",
+      "sha256": "bc1a8d8f3d124c06c3845b6a687149bd9900f06b97d86db202b6016dfeffe35b"
+    }
+  ],
+  "sourceAuthentication": "UNRESOLVED",
+  "rights": "UNRESOLVED"
+}
