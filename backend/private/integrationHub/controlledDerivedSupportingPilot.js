@@ -4,7 +4,7 @@
 import { types } from 'node:util';
 import { snapshotData, isPlainRecord } from '../../src/knowledge/semantics/plainSnapshot.js';
 import { canonicalJson, sha256Hex } from '../../src/knowledge/stars/starContent.js';
-import { deepFreeze, collectSpoofedAuthorityFlags } from '../formationParity/comparativeBounds.js';
+import { deepFreeze, collectSpoofedAuthorityFlags, DENIED_SPOOF_FLAGS } from '../formationParity/comparativeBounds.js';
 
 export const CONTROLLED_DERIVED_PILOT_SCHEMA = 'b3.private-controlled-derived-supporting-pilot/1';
 export const CONTROLLED_DERIVED_PILOT_DECISION_ID = 'MDC-LEVEL-C-DERIVED-PILOT-01';
@@ -41,9 +41,16 @@ const LEVEL_C_SERVING_OVERRIDE_KEYS = Object.freeze([
     'registeredInV3Release',
     'forcePublic',
     'bypassLevelCGuard',
+    'odSupDerived01',
+    'odSupDerived01Adopted',
+    'OD-SUP-DERIVED-01',
+    'mdcLevelCDerivedPilot01',
+    'MDC-LEVEL-C-DERIVED-PILOT-01',
 ]);
 
 const LEVEL_C_OVERRIDE_KEY_SET = new Set(LEVEL_C_SERVING_OVERRIDE_KEYS);
+const DENIED_SPOOF_KEY_SET = new Set(DENIED_SPOOF_FLAGS);
+const SPOOF_WALK_MAX_DEPTH = 24;
 
 export const DERIVATION_METHODS = Object.freeze({
     DOCTOR12_GLOSS_TO_PALACE: 'CONTROLLED_DOCTOR12_GLOSS_TO_PALACE_FUNCTION_PROJECTION',
@@ -323,7 +330,7 @@ function takeSafeSnapshot(raw) {
 function collectLevelCSpoofAndOverrideFlags(plainValue) {
     const found = new Set(collectSpoofedAuthorityFlags(plainValue));
     const walk = (node, depth) => {
-        if (node === null || typeof node !== 'object' || depth > 8) return;
+        if (node === null || typeof node !== 'object' || depth > SPOOF_WALK_MAX_DEPTH) return;
         if (Array.isArray(node)) {
             for (let i = 0; i < node.length; i += 1) {
                 walk(node[i], depth + 1);
@@ -336,6 +343,9 @@ function collectLevelCSpoofAndOverrideFlags(plainValue) {
                 continue;
             }
             const val = node[key];
+            if (DENIED_SPOOF_KEY_SET.has(key)) {
+                found.add(key);
+            }
             if (LEVEL_C_OVERRIDE_KEY_SET.has(key)) {
                 if (val !== false) {
                     found.add(key);
@@ -515,3 +525,26 @@ export function getControlledDerivedPilotManifest() {
         censusRefs: CONTROLLED_DERIVED_CENSUS_REFS,
     });
 }
+
+export {
+    LEVEL_C_INFERENCE_SCHEMA,
+    LEVEL_C_BATCH_SCHEMA,
+    LEVEL_C_OWNER_DECISION_ID,
+    LEVEL_C_PILOT_DECISION_ID,
+    LEVEL_C_CANONICAL_STATUS,
+    LEVEL_C_ALLOWED_REGIME,
+    LEVEL_C_FORBIDDEN_REGIME,
+    LEVEL_C_TOTAL_CELLS,
+    LEVEL_C_TOTAL_STARS,
+    LEVEL_C_BASIS,
+    LEVEL_C_ARTIFACT_REFS,
+    LEVEL_C_GOVERNANCE_LOCKS,
+    LEVEL_C_139_CELLS,
+    LEVEL_C_139_CELLS_DIGEST,
+    LEVEL_C_WITNESS_CHARTS,
+    loadLevelCDefaultRuntimes,
+    collectLevelCInferenceSpoofFlags,
+    evaluateLevelCSupportingInferenceSync,
+    evaluateLevelCSupportingInference,
+    evaluateLevelC139Batch,
+} from './levelCSupportingInference.js';
